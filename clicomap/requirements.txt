@@ -1,0 +1,22 @@
+# ClicoMap Phase 1 dependencies
+# Streamlit + 데이터 처리 + 시각화
+
+streamlit>=1.31.0
+pandas>=2.0.0
+numpy>=1.24.0
+geopandas>=0.14.0
+plotly>=5.18.0
+pyyaml>=6.0
+pyarrow>=14.0.0  # parquet I/O
+openpyxl>=3.1.0  # xlsx 파싱 (airkorea.xlsx)
+requests>=2.31.0  # 에어코리아 OpenAPI
+
+# Phase 1 모델링 (현재 미사용, Mock으로 대체)
+# scikit-learn>=1.3.0
+# statsmodels>=0.14.0
+# linearmodels>=5.0
+
+# Phase 2 모델링 (현재 미사용)
+# xgboost>=2.0.0
+# prophet>=1.1.0
+# shap>=0.44.0

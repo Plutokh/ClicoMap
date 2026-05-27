@@ -1,0 +1,19 @@
+# ClicoMap PM2.5 농도 기준선
+# 출처: WHO Air Quality Guidelines (2021), 한국 환경기준
+
+pm25_thresholds:
+  who_annual: 5.0        # WHO 2021 연평균 권고치 (μg/m³)
+  korea_annual: 15.0     # 한국 연평균 환경기준 (μg/m³)
+  who_24h: 15.0          # WHO 2021 24시간 권고치
+  korea_24h: 35.0        # 한국 24시간 환경기준
+
+# 지도 색상 스케일 (μg/m³)
+color_scale:
+  - {max: 5,   color: "#e8f4f8", label: "< 5 (WHO 권고)"}
+  - {max: 10,  color: "#c5e4ed"}
+  - {max: 15,  color: "#9ad0de", label: "≤ 15 (한국 기준)"}
+  - {max: 20,  color: "#6db8cc"}
+  - {max: 25,  color: "#4a9bb8"}
+  - {max: 30,  color: "#2d7a99"}
+  - {max: 35,  color: "#1a5a78"}
+  - {max: 999, color: "#0a3a58", label: "> 35"}

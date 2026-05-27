@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Streamlit secrets (API keys, credentials)
+**/secrets.toml
+.streamlit/secrets.toml
+clicomap/.streamlit/secrets.toml
+
+# Generated databases (recreated by DB/06_verify_catalogs.py)
+*.duckdb
+*.duckdb.wal
+
+# Build / dist
+build/
+dist/
+*.egg-info/
+
+# Test cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Large raw data files (xlsx/csv from fetchers — keep parquet small outputs)
+clicomap/data/historical/*.xlsx
+clicomap/data/historical/*.csv
+clicomap/data/airkorea/
+data/raw/

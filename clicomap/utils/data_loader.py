@@ -1,0 +1,143 @@
+"""데이터 로딩 + 캐싱 유틸리티."""
+
+from pathlib import Path
+
+import geopandas as gpd
+import pandas as pd
+import streamlit as st
+import yaml
+
+PROJECT_ROOT = Path(__file__).parent.parent
+DATA_DIR = PROJECT_ROOT / "data"
+CONFIG_DIR = PROJECT_ROOT / "config"
+
+_HISTORICAL_PARQUET = DATA_DIR / "historical" / "pm25_sgg_2015_2024.parquet"
+
+
+@st.cache_data(ttl=24 * 3600)
+def load_sgg_geojson() -> gpd.GeoDataFrame:
+    """시군구 GeoJSON 로딩."""
+    return gpd.read_file(DATA_DIR / "static" / "sgg.geojson")
+
+
+@st.cache_data(ttl=24 * 3600)
+def load_pm25_historical() -> pd.DataFrame:
+    """
+    PM2.5 historical 데이터 (2015–2024).
+
+    우선순위:
+      1. data/historical/pm25_sgg_2015_2024.parquet (실측 + 보정 Mock)
+      2. Mock 생성 (parquet 없을 때)
+
+    Columns: sgg_code, sgg_name, sido, year, pm25, is_real(optional)
+    """
+    if _HISTORICAL_PARQUET.exists():
+        return pd.read_parquet(_HISTORICAL_PARQUET)
+    from mock.variable_values import generate_pm25_historical
+    return generate_pm25_historical()
+
+
+@st.cache_data(ttl=24 * 3600)
+def load_bau_prediction() -> pd.DataFrame:
+    """BAU 예측 (2025–2030). 항상 Mock (실모델 미확보)."""
+    from mock.variable_values import generate_bau_prediction
+    hist = load_pm25_historical()
+    baseline_2024 = hist[hist["year"] == 2024].copy()
+    return generate_bau_prediction(baseline_2024=baseline_2024)
+
+
+@st.cache_data(ttl=24 * 3600)
+def load_variable_values() -> pd.DataFrame:
+    """시군구별 변수 현재값 (11개 변수). Mock."""
+    from mock.variable_values import generate_variable_values
+    return generate_variable_values()
+
+
+@st.cache_data(ttl=24 * 3600)
+def load_thresholds() -> dict:
+    """PM2.5 기준선 (WHO, 한국)."""
+    with open(CONFIG_DIR / "thresholds.yaml", "r", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+@st.cache_data(ttl=24 * 3600)
+def load_shap_values() -> pd.DataFrame:
+    """SHAP 값 (Mock)."""
+    from mock.model_outputs import generate_shap_values
+    return generate_shap_values()
+
+
+@st.cache_data(ttl=24 * 3600)
+def load_meta_weights() -> pd.DataFrame:
+    """메타가중치 (Mock)."""
+    from mock.model_outputs import generate_meta_weights
+    return generate_meta_weights()
+
+
+@st.cache_data(ttl=24 * 3600)
+def load_model_metrics() -> pd.DataFrame:
+    """5개 모델 성능 메트릭 (Mock)."""
+    from mock.model_outputs import generate_model_metrics
+    return generate_model_metrics()
+
+
+@st.cache_data(ttl=24 * 3600)
+def load_validation_results() -> dict:
+    """검증 가설 1·2·3 결과 (Mock)."""
+    from mock.model_outputs import get_validation_results
+    return get_validation_results()
+
+
+@st.cache_data(ttl=24 * 3600)
+def load_vif_results() -> pd.DataFrame:
+    """VIF 다중공선성 진단 (Mock)."""
+    from mock.model_outputs import get_vif_results
+    return get_vif_results()
+
+
+# ─── 실시간 API 데이터 ──────────────────────────────────────────────
+
+def load_realtime_pm25() -> pd.DataFrame | None:
+    """전국 실시간 PM2.5. API 미설정·오류 시 None. (캐시는 airkorea_api 레이어에 있음)"""
+    from utils.airkorea_api import fetch_national_realtime
+    df = fetch_national_realtime()
+    return df if not df.empty else None
+
+
+def load_sido_realtime_avg() -> dict[str, float]:
+    """시도별 실시간 평균 PM2.5 dict. API 미설정 시 {}."""
+    from utils.airkorea_api import get_sido_avg_pm25
+    return get_sido_avg_pm25()
+
+
+def load_pm25_forecast() -> pd.DataFrame | None:
+    """PM2.5 예보. API 미설정·오류 시 None. (캐시는 airkorea_api 레이어에 있음)"""
+    from utils.airkorea_api import fetch_pm25_daily_forecast
+    df = fetch_pm25_daily_forecast()
+    return df if not df.empty else None
+
+
+def load_pm25_weekly_forecast() -> pd.DataFrame | None:
+    """초미세먼지 주간예보. API 미설정·오류 시 None."""
+    from utils.airkorea_api import fetch_pm25_weekly_forecast
+    df = fetch_pm25_weekly_forecast()
+    return df if not df.empty else None
+
+
+# ─── 상태 확인 ──────────────────────────────────────────────────────
+
+def is_using_real_data() -> bool:
+    """실측 parquet 파일 존재 여부 (UI 배너용)."""
+    return _HISTORICAL_PARQUET.exists()
+
+
+def get_data_status() -> dict:
+    """
+    데이터 소스 현황 요약.
+    Returns: {"historical_real": bool, "api_configured": bool}
+    """
+    from utils.airkorea_api import is_api_configured
+    return {
+        "historical_real": _HISTORICAL_PARQUET.exists(),
+        "api_configured": is_api_configured(),
+    }
