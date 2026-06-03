@@ -117,6 +117,7 @@ def main() -> None:
             comparison_panel.render_scenario_summary(
                 scenario_df=scenario_ts_df, selected_sgg=selected_sgg
             )
+            comparison_panel.render_sensitivity(scenario_deltas, selected_sgg)
         col_shap, col_meta = st.columns([1.5, 1])
         with col_shap:
             comparison_panel.render_shap(selected_sgg)

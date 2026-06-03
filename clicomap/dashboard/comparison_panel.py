@@ -26,6 +26,7 @@ _EN_LABELS = {
     "nox_emission": "NOx",
     "sox_emission": "SOx",
     "nh3_emission": "NH3",
+    "voc_emission": "VOC",
     "wind_speed": "Wind speed",
     "pblh": "PBLH",
 }
@@ -134,6 +135,43 @@ def render_scenario_summary(scenario_df: pd.DataFrame, selected_sgg: str | None)
         st.plotly_chart(fig, width="stretch", key="delta_hist")
 
 
+def render_sensitivity(delta_pct: dict | None, selected_sgg: str | None = None) -> None:
+    """결합계수(활동→배출, Mock) 가정에 대한 ΔPM2.5 민감도 — 결론 강건성 표시.
+
+    결합계수를 ±50%(×0.5/×1.0/×1.5) 흔들어 ΔPM 밴드를 보여준다.
+    Mock 가정에 결론이 얼마나 의존하는지 정직하게 노출 (결과 타당성 검증).
+    """
+    if not delta_pct or all(v == 0 for v in delta_pct.values()):
+        return
+    from scenarios.simulate import simulate_sensitivity
+
+    sens = simulate_sensitivity(delta_pct, selected_sgg=selected_sgg)
+    d = dict(zip(sens["scale"], sens["delta_mean"]))
+    lo, mid, hi = d[0.5], d[1.0], d[1.5]
+    band_lo, band_hi = min(lo, mid, hi), max(lo, mid, hi)
+    band = band_hi - band_lo
+
+    st.markdown("**결합 가정 민감도** — 결합계수 절대크기(가정) ±50%, 구조는 CAPSS 2023 실측")
+    cols = st.columns(4)
+    cols[0].metric("×0.5 약결합", f"{lo:+.2f}")
+    cols[1].metric("×1.0 기준", f"{mid:+.2f}")
+    cols[2].metric("×1.5 강결합", f"{hi:+.2f}")
+    cols[3].metric("밴드폭", f"{band:.2f}", help="×0.5~×1.5 ΔPM2.5 범위 (전국 평균, μg/m³)")
+
+    if band < 1e-6:
+        verdict = "🟢 결합 무관 — 배출관리·녹지 단독 시나리오라 결합 가정의 영향 없음"
+    elif band_lo < 0 < band_hi:
+        verdict = "🔴 부호 반전 — 결합 가정에 따라 개선/악화 결론이 뒤집힘 (결과 신뢰 주의)"
+    else:
+        rel = band / (abs(mid) + 1e-9) * 100
+        verdict = f"🟡 방향은 robust · 밴드폭 {band:.2f} μg/m³ (기준 대비 ±{rel/2:.0f}%)"
+    st.caption(
+        f"{verdict} · 전국 평균 ΔPM2.5 기준. 결합 구조·비중은 CAPSS 2023 실측이나 "
+        f"절대크기(탄력성)는 가정 → 결론이 이 가정에 얼마나 민감한지 표시. "
+        f"Phase 2에서 활동변수 실측 확보 시 탄력성 직접 추정."
+    )
+
+
 def render_shap(selected_sgg: str | None) -> None:
     """
     SHAP 변수 기여도 막대 차트.
@@ -183,7 +221,8 @@ def render_shap(selected_sgg: str | None) -> None:
     st.markdown(f"**Why? Variable contributions** — {sgg_name}")
     st.plotly_chart(fig, width="stretch", key=f"shap_{selected_sgg}")
     st.caption(
-        "Positive (red) = increases PM2.5 · Negative (blue) = decreases PM2.5 · Based on mock XGBoost model"
+        "Positive (red) = increases PM2.5 · Negative (blue) = decreases PM2.5 · Based on mock XGBoost model · "
+        "SHAP attributes emissions as model features; the scenario *input* layer treats them as derived (reduced form)."
     )
 
 

@@ -10,7 +10,16 @@ UX 흐름:
 
 import streamlit as st
 
-from mock.beta_coefficients import VARIABLE_META
+from mock.beta_coefficients import (
+    VARIABLE_META,
+    VARIABLE_DESC,
+    ACTIVITY_VARS,
+    EMISSION_VARS,
+    CONTROL_VARS,
+    ABATEMENT_VAR,
+    LEVER_VARS,
+    derive_emission_deltas,
+)
 from scenarios.presets import PRESETS
 
 EN_LABELS = {
@@ -20,9 +29,11 @@ EN_LABELS = {
     "construction_area": "Construction",
     "road_area": "Roads",
     "forest_area": "Forest",
+    "emission_control": "Emission control",
     "nox_emission": "NOx",
     "sox_emission": "SOx",
     "nh3_emission": "NH3",
+    "voc_emission": "VOC",
     "wind_speed": "Wind speed",
     "pblh": "PBLH",
 }
@@ -35,20 +46,16 @@ PRESET_EN = {
     "대기개선 종합": "Comprehensive Air Quality",
 }
 
-_GROUPS = [
+# 슬라이더 대상: 정책 레버(활동 6 + 배출관리 1) + 통제(데모). 배출 3종은 파생 표시.
+_SLIDER_GROUPS = [
     (
-        "Policy variables",
-        ["pop_density", "vehicle_count", "industrial_area", "construction_area", "road_area", "forest_area"],
-        None,
-    ),
-    (
-        "Atmospheric emissions",
-        ["nox_emission", "sox_emission", "nh3_emission"],
-        None,
+        "Policy levers",
+        LEVER_VARS,
+        "Emissions (NOx/SOx/NH3) are auto-derived from these levers — see below.",
     ),
     (
         "Meteorological control",
-        ["wind_speed", "pblh"],
+        CONTROL_VARS,
         "For demonstration only — not policy inputs.",
     ),
 ]
@@ -144,6 +151,7 @@ def _open_policy_dialog() -> None:
     st.caption("Adjust sliders or pick a preset. Click **Save** to apply to the map.")
 
     _render_dialog_sliders()
+    _render_derived_emissions()
 
     st.markdown(
         '<hr style="margin:1rem 0 0.6rem;border:none;border-top:1px solid #eee;">',
@@ -191,8 +199,8 @@ def _open_policy_dialog() -> None:
 
 
 def _render_dialog_sliders() -> None:
-    tabs = st.tabs([g[0] for g in _GROUPS])
-    for tab, (_, var_list, note) in zip(tabs, _GROUPS):
+    tabs = st.tabs([g[0] for g in _SLIDER_GROUPS])
+    for tab, (_, var_list, note) in zip(tabs, _SLIDER_GROUPS):
         with tab:
             if note:
                 st.caption(note)
@@ -210,6 +218,22 @@ def _render_dialog_sliders() -> None:
                         step=1.0,
                         format="%+d%%",
                         key=f"draft_slider_{var}",
-                        help=f"{meta['direction']} · {meta['source']}",
+                        help=VARIABLE_DESC.get(
+                            var, f"{meta['direction']} · {meta['source']}"
+                        ),
                     )
                     st.session_state["_draft_deltas"][var] = val
+
+
+def _render_derived_emissions() -> None:
+    """활동·배출관리 레버에서 자동 산정된 배출 변화 — 읽기전용 (PM 직접합산 X)."""
+    draft = st.session_state["_draft_deltas"]
+    act = {v: draft.get(v, 0.0) for v in ACTIVITY_VARS}
+    derived = derive_emission_deltas(act, abatement_pct=draft.get(ABATEMENT_VAR, 0.0))
+    st.caption(
+        "🔗 Derived emissions — auto-estimated from activity + emission-control levers "
+        "(coupling structure from CAPSS 2023; magnitude assumed). Not separately adjustable in v2."
+    )
+    cols = st.columns(len(EMISSION_VARS))
+    for col, e in zip(cols, EMISSION_VARS):
+        col.metric(EN_LABELS.get(e, e), f"{derived[e]:+.1f}%", help=VARIABLE_DESC.get(e))

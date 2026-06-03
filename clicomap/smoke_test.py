@@ -8,6 +8,10 @@ Streamlit context 없이 컴포넌트의 데이터 의존 로직을 검증하는
 import sys
 import traceback
 
+# Windows 콘솔(cp949)에서도 ✓·한글 출력이 깨지지 않도록 UTF-8로 강제
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
 
 def test_data_layer():
     """데이터 로딩 모듈 검증."""
@@ -35,7 +39,7 @@ def test_data_layer():
     assert len(var) == 250
     
     shap = generate_shap_values()
-    assert len(shap) == 250 * 11
+    assert len(shap) == 250 * 12
     
     meta = generate_meta_weights()
     assert len(meta) == 250
@@ -47,7 +51,7 @@ def test_data_layer():
     assert all(k in val for k in ["hypothesis_1", "hypothesis_2", "hypothesis_3"])
     
     vif = get_vif_results()
-    assert len(vif) == 11
+    assert len(vif) == 12
     
     print("  ✓ All data loads correctly")
 
@@ -102,7 +106,7 @@ def test_plotly_figures():
     hist = generate_pm25_historical()
     plot_df = hist[hist["year"] == 2024]
     
-    with open("data/static/sgg.geojson") as f:
+    with open("data/static/sgg.geojson", encoding="utf-8") as f:
         geojson = json.load(f)
     
     fig = px.choropleth_map(
@@ -131,7 +135,7 @@ def test_threshold_yaml():
     import yaml
     from pathlib import Path
     
-    with open(Path("config") / "thresholds.yaml") as f:
+    with open(Path("config") / "thresholds.yaml", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     
     assert cfg["pm25_thresholds"]["who_annual"] == 5.0

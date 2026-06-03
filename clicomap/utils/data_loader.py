@@ -12,6 +12,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 CONFIG_DIR = PROJECT_ROOT / "config"
 
 _HISTORICAL_PARQUET = DATA_DIR / "historical" / "pm25_sgg_2015_2024.parquet"
+_CAPSS_PARQUET = DATA_DIR / "capss" / "emissions_sgg_2023.parquet"
 
 
 @st.cache_data(ttl=24 * 3600)
@@ -47,8 +48,20 @@ def load_bau_prediction() -> pd.DataFrame:
 
 
 @st.cache_data(ttl=24 * 3600)
+def load_capss_emissions() -> pd.DataFrame | None:
+    """시군구별 CAPSS 2023 실측 배출량 (NOx·SOx·NH3·PM2.5). 없으면 None.
+
+    Columns: sgg_code, sgg_name, nox_emission, sox_emission, nh3_emission, pm25_emission
+    빌드: python utils/build_capss.py
+    """
+    if _CAPSS_PARQUET.exists():
+        return pd.read_parquet(_CAPSS_PARQUET)
+    return None
+
+
+@st.cache_data(ttl=24 * 3600)
 def load_variable_values() -> pd.DataFrame:
-    """시군구별 변수 현재값 (11개 변수). Mock."""
+    """시군구별 변수 현재값 (11개 변수). 배출 3종은 CAPSS 실측, 나머지는 Mock."""
     from mock.variable_values import generate_variable_values
     return generate_variable_values()
 

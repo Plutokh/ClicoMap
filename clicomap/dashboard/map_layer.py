@@ -96,8 +96,12 @@ def render(mode: str, scenario_delta_df: pd.DataFrame | None = None, height: int
             plot_df = scenario_delta_df.copy()
             value_col = "delta_pm25"
             color_scale = "RdBu_r"  # 음수=파랑(개선), 양수=빨강(악화)
-            # 발산 스케일 자동 대칭화
-            abs_max = max(abs(plot_df[value_col].min()), abs(plot_df[value_col].max()))
+            # 발산 스케일 자동 대칭화 — 로버스트 분위수(97%) 사용.
+            # 실측 활동분포가 편중되어 일부 공업 시군구 ΔPM이 극단적으로 크므로,
+            # raw max를 쓰면 이상치가 전체 색을 지배(나머지 백색화). 분위수로 클램프.
+            abs_max = plot_df[value_col].abs().quantile(0.97)
+            if not abs_max or abs_max <= 0:
+                abs_max = max(abs(plot_df[value_col].min()), abs(plot_df[value_col].max()), 1.0)
             range_color = (-abs_max, abs_max)
             title_suffix = "Scenario ΔPM2.5"
     
