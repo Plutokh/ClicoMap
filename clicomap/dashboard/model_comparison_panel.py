@@ -13,6 +13,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard import theme
 from utils.data_loader import (
     load_meta_weights,
     load_model_metrics,
@@ -81,9 +82,9 @@ def render_compact() -> None:
             margin=dict(l=10, r=10, t=5, b=40),
             xaxis=dict(tickangle=-20, gridcolor="#eee", tickfont=dict(size=9)),
             yaxis=dict(title="RMSE", gridcolor="#eee", title_font=dict(size=10)),
-            plot_bgcolor="white",
             showlegend=False,
         )
+        theme.style_fig(fig)
         st.plotly_chart(fig, width="stretch", key="rmse_compact")
 
 
@@ -126,9 +127,9 @@ def render() -> None:
             margin=dict(l=10, r=10, t=10, b=50),
             xaxis=dict(tickangle=-20, gridcolor="#eee"),
             yaxis=dict(title="RMSE (μg/m³)", gridcolor="#eee"),
-            plot_bgcolor="white",
             showlegend=False,
         )
+        theme.style_fig(fig)
         st.plotly_chart(fig, width="stretch", key="rmse_compare")
     
     # ─── 검증 가설 1·2·3 결과 ────────
@@ -136,6 +137,7 @@ def render() -> None:
     
     val = load_validation_results()
     
+    p = theme.palette()
     cols = st.columns(3)
     for col, (key, h) in zip(cols, val.items()):
         pass_label = "✅ PASS" if h["pass"] else "❌ FAIL"
@@ -143,15 +145,15 @@ def render() -> None:
         with col:
             st.markdown(
                 f"""
-                <div style='border:1px solid #e8e8e8;border-radius:8px;padding:12px;background:white;'>
-                    <div style='font-size:11px;color:#999;'>{key.replace('_', ' ').upper()}</div>
-                    <div style='font-size:14px;font-weight:600;color:#1a1a1a;margin-top:2px;'>
+                <div style='border:1px solid {p["border"]};border-radius:8px;padding:12px;background:{p["surface"]};'>
+                    <div style='font-size:11px;color:{p["text_faint"]};'>{key.replace('_', ' ').upper()}</div>
+                    <div style='font-size:14px;font-weight:600;color:{p["text"]};margin-top:2px;'>
                         {h['name']}
                     </div>
-                    <div style='font-size:11px;color:#666;margin-top:6px;'>
+                    <div style='font-size:11px;color:{p["text_muted"]};margin-top:6px;'>
                         Target: {h['target']}
                     </div>
-                    <div style='font-size:13px;color:#1a1a1a;margin-top:4px;'>
+                    <div style='font-size:13px;color:{p["text"]};margin-top:4px;'>
                         Actual: <b>{h['actual']}</b>
                     </div>
                     <div style='font-size:13px;color:{pass_color};font-weight:600;margin-top:6px;'>
@@ -188,10 +190,10 @@ def render() -> None:
             margin=dict(l=10, r=10, t=30, b=10),
             yaxis=dict(title="α 가중치", gridcolor="#eee", range=[0, 1]),
             xaxis=dict(gridcolor="#eee"),
-            plot_bgcolor="white",
             title=dict(text="검증 2: 시군구별 가중치", font=dict(size=11)),
             showlegend=False,
         )
+        theme.style_fig(fig)
         st.plotly_chart(fig, width="stretch", key="meta_box")
     
     with col_best:
@@ -210,10 +212,10 @@ def render() -> None:
             margin=dict(l=10, r=10, t=30, b=10),
             yaxis=dict(title="시군구 수", gridcolor="#eee"),
             xaxis=dict(gridcolor="#eee"),
-            plot_bgcolor="white",
             title=dict(text="검증 3: 시군구별 best 모델", font=dict(size=11)),
             showlegend=False,
         )
+        theme.style_fig(fig)
         st.plotly_chart(fig, width="stretch", key="best_dist")
     
     with col_vif:
@@ -244,8 +246,8 @@ def render() -> None:
             margin=dict(l=10, r=10, t=30, b=10),
             xaxis=dict(title="VIF (>10 위험)", gridcolor="#eee", range=[0, 12]),
             yaxis=dict(gridcolor="#eee", tickfont=dict(size=9)),
-            plot_bgcolor="white",
             title=dict(text="다중공선성 진단", font=dict(size=11)),
             showlegend=False,
         )
+        theme.style_fig(fig)
         st.plotly_chart(fig, width="stretch", key="vif_chart")

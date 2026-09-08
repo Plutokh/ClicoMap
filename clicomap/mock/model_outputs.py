@@ -138,11 +138,19 @@ def get_validation_results() -> dict:
 
 
 def get_vif_results() -> pd.DataFrame:
-    """VIF 다중공선성 진단 Mock."""
+    """VIF 다중공선성 진단 Mock. (BETA_MOCK 키 순서와 정렬)"""
+    vif_map = {
+        "pop_density": 2.1, "vehicle_count": 3.4, "industrial_area": 4.8,
+        "construction_area": 2.3, "road_area": 5.2, "forest_area": 2.8,
+        "nox_emission": 6.7, "sox_emission": 4.5, "nh3_emission": 3.1,
+        "voc_emission": 3.6, "wind_speed": 1.8, "pblh": 2.4,
+    }
+    variables = list(BETA_MOCK.keys())
+    vifs = [vif_map.get(v, 2.0) for v in variables]
     return pd.DataFrame({
-        "variable": list(BETA_MOCK.keys()),
-        "VIF": [2.1, 3.4, 4.8, 2.3, 5.2, 2.8, 6.7, 4.5, 3.1, 1.8, 2.4],
-        "status": ["OK", "OK", "OK", "OK", "OK", "OK", "주의", "OK", "OK", "OK", "OK"],
+        "variable": variables,
+        "VIF": vifs,
+        "status": ["주의" if x >= 6 else "OK" for x in vifs],
     })
 
 

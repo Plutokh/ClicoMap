@@ -12,6 +12,8 @@ DATA_DIR = PROJECT_ROOT / "data"
 CONFIG_DIR = PROJECT_ROOT / "config"
 
 _HISTORICAL_PARQUET = DATA_DIR / "historical" / "pm25_sgg_2015_2024.parquet"
+_CAPSS_PARQUET = DATA_DIR / "capss" / "emissions_sgg_2023.parquet"
+_DAILY_OBSERVED = DATA_DIR / "processed" / "pm25_sgg_daily.parquet"
 
 
 @st.cache_data(ttl=24 * 3600)
@@ -23,14 +25,30 @@ def load_sgg_geojson() -> gpd.GeoDataFrame:
 @st.cache_data(ttl=24 * 3600)
 def load_pm25_historical() -> pd.DataFrame:
     """
-    PM2.5 historical 데이터 (2015–2024).
+    PM2.5 historical 데이터. 새 일별 패널이 있으면 그 관측기간을 사용.
 
     우선순위:
-      1. data/historical/pm25_sgg_2015_2024.parquet (실측 + 보정 Mock)
-      2. Mock 생성 (parquet 없을 때)
+      1. data/processed/pm25_sgg_daily.parquet (관측만, 결측 유지)
+      2. data/historical/pm25_sgg_2015_2024.parquet (실측 + 보정 Mock)
+      3. Mock 생성 (parquet 없을 때)
 
     Columns: sgg_code, sgg_name, sido, year, pm25, is_real(optional)
     """
+    if _DAILY_OBSERVED.exists():
+        daily = pd.read_parquet(_DAILY_OBSERVED)
+        daily['year'] = daily.date.dt.year
+        annual = daily.groupby(['sgg_code', 'year']).agg(
+            pm25=('pm25', 'mean'), valid_days=('pm25', 'count'), total_days=('date', 'count')).reset_index()
+        # Annual coverage gate is a project QA rule, not an official certification.
+        expected_days = annual.year.map(lambda y: 366 if pd.Timestamp(int(y), 12, 31).is_leap_year else 365)
+        annual['coverage'] = annual.valid_days / expected_days
+        annual.loc[annual.coverage < 0.75, 'pm25'] = float('nan')
+        annual['is_real'] = annual.pm25.notna()
+        geo = load_sgg_geojson()
+        labels = geo[['sgg_code', 'sido_name', 'sgg_short_name']].copy()
+        labels['sgg_name'] = labels.sido_name + ' ' + labels.sgg_short_name
+        labels['sido'] = labels.sido_name
+        return annual.merge(labels[['sgg_code', 'sgg_name', 'sido']], on='sgg_code', validate='many_to_one')
     if _HISTORICAL_PARQUET.exists():
         return pd.read_parquet(_HISTORICAL_PARQUET)
     from mock.variable_values import generate_pm25_historical
@@ -47,8 +65,20 @@ def load_bau_prediction() -> pd.DataFrame:
 
 
 @st.cache_data(ttl=24 * 3600)
+def load_capss_emissions() -> pd.DataFrame | None:
+    """시군구별 CAPSS 2023 실측 배출량 (NOx·SOx·NH3·PM2.5). 없으면 None.
+
+    Columns: sgg_code, sgg_name, nox_emission, sox_emission, nh3_emission, pm25_emission
+    빌드: python utils/build_capss.py
+    """
+    if _CAPSS_PARQUET.exists():
+        return pd.read_parquet(_CAPSS_PARQUET)
+    return None
+
+
+@st.cache_data(ttl=24 * 3600)
 def load_variable_values() -> pd.DataFrame:
-    """시군구별 변수 현재값 (11개 변수). Mock."""
+    """시군구별 변수 현재값 (11개 변수). 배출 3종은 CAPSS 실측, 나머지는 Mock."""
     from mock.variable_values import generate_variable_values
     return generate_variable_values()
 
@@ -127,8 +157,8 @@ def load_pm25_weekly_forecast() -> pd.DataFrame | None:
 # ─── 상태 확인 ──────────────────────────────────────────────────────
 
 def is_using_real_data() -> bool:
-    """실측 parquet 파일 존재 여부 (UI 배너용)."""
-    return _HISTORICAL_PARQUET.exists()
+    """True only for the new observed-only daily pipeline, not the hybrid mock file."""
+    return _DAILY_OBSERVED.exists()
 
 
 def get_data_status() -> dict:
@@ -138,6 +168,8 @@ def get_data_status() -> dict:
     """
     from utils.airkorea_api import is_api_configured
     return {
-        "historical_real": _HISTORICAL_PARQUET.exists(),
+        "historical_real": _DAILY_OBSERVED.exists(),
+        "historical_mixed": _HISTORICAL_PARQUET.exists() and not _DAILY_OBSERVED.exists(),
+        "forecast_mock": True,
         "api_configured": is_api_configured(),
     }

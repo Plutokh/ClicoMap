@@ -10,6 +10,8 @@
 ⚠️ 모든 값은 Mock. 실데이터 확보 시 pm25_sgg_2015_2024.parquet에 적재하여 교체.
 """
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -18,6 +20,39 @@ from .beta_coefficients import VARIABLE_META
 
 # 재현성을 위한 seed
 RNG = np.random.default_rng(42)
+
+_CAPSS_PARQUET = Path(__file__).parent.parent / "data" / "capss" / "emissions_sgg_2023.parquet"
+_ACTIVITY_PARQUET = Path(__file__).parent.parent / "data" / "activity" / "activity_sgg.parquet"
+
+
+def _overlay_activity(data: pd.DataFrame) -> pd.DataFrame:
+    """활동변수(인구밀도·산림·산단)를 실측 스냅샷으로 교체. parquet 없으면 Mock 유지.
+
+    ⚠️ 단년 스냅샷이라 패널 회귀용 아님 — 공간분포(local_factor)만 실측화.
+    차량·도로·건설은 시도 단위뿐이라 미반영(Mock 유지).
+    """
+    if not _ACTIVITY_PARQUET.exists():
+        return data
+    act = pd.read_parquet(_ACTIVITY_PARQUET).set_index("sgg_code")
+    for col in ["pop_density", "forest_area", "industrial_area"]:
+        if col not in act.columns:
+            continue
+        mapped = data["sgg_code"].map(act[col])
+        data[col] = mapped.fillna(data[col])  # 만일의 미매칭은 Mock
+    return data
+
+
+def _overlay_capss_emissions(data: pd.DataFrame) -> pd.DataFrame:
+    """배출 4종(NOx·SOx·NH3·VOC)을 CAPSS 2023 실측으로 교체. parquet 없으면 Mock 유지."""
+    if not _CAPSS_PARQUET.exists():
+        return data
+    capss = pd.read_parquet(_CAPSS_PARQUET).set_index("sgg_code")
+    for col in ["nox_emission", "sox_emission", "nh3_emission", "voc_emission"]:
+        if col not in capss.columns:
+            continue  # 구버전 parquet 호환
+        mapped = data["sgg_code"].map(capss[col])  # data 인덱스에 정렬
+        data[col] = mapped.fillna(data[col])        # 미매칭 시군구는 Mock 값 유지
+    return data
 
 
 # 시도별 PM2.5 baseline (2024년 기준, μg/m³)
@@ -108,6 +143,12 @@ def generate_variable_values() -> pd.DataFrame:
     livestock = sgg_df["sido"].isin(["충남", "전남", "경북", "전북"]) & ~urban_mask
     nh3_base[livestock] *= 1.8
     data["nh3_emission"] = nh3_base
+
+    # VOC 배출량 (Mock fallback) — 차량·산단 기반. CAPSS 있으면 실측으로 교체됨
+    data["voc_emission"] = np.clip(
+        vehicle * 8 + data["industrial_area"].values * 60 + RNG.normal(0, 150, n),
+        30, None,
+    )
     
     # 10. 풍속 (m/s) - 해안 높음, 내륙 낮음
     coastal = sgg_df["sido"].isin(["부산", "인천", "울산", "전남", "제주", "강원"])
@@ -115,7 +156,12 @@ def generate_variable_values() -> pd.DataFrame:
     
     # 11. 혼합고 PBLH (m) - 변동 작음
     data["pblh"] = RNG.uniform(700, 1000, n)
-    
+
+    # 배출 4종(NOx·SOx·NH3·VOC) → CAPSS 2023 실측으로 교체 (있으면)
+    data = _overlay_capss_emissions(data)
+    # 활동 3종(인구밀도·산림·산단) → 실측 스냅샷으로 교체 (있으면)
+    data = _overlay_activity(data)
+
     return data
 
 
