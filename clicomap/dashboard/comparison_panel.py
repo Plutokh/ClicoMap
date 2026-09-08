@@ -13,26 +13,66 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard import theme
 from mock.beta_coefficients import VARIABLE_META
 from utils.data_loader import load_meta_weights, load_shap_values
 
 _EN_LABELS = {
-    "pop_density": "Population",
-    "vehicle_count": "Vehicles",
-    "industrial_area": "Industrial area",
-    "construction_area": "Construction",
-    "road_area": "Road area",
-    "forest_area": "Forest area",
+    "pop_density": "인구·생활 활동",
+    "vehicle_count": "친환경 교통",
+    "industrial_area": "산업 활동",
+    "construction_area": "건설 활동",
+    "road_area": "도로·재비산",
+    "forest_area": "도시숲·녹지",
     "nox_emission": "NOx",
     "sox_emission": "SOx",
     "nh3_emission": "NH3",
     "voc_emission": "VOC",
-    "wind_speed": "Wind speed",
+    "wind_speed": "풍속",
     "pblh": "PBLH",
 }
 
 
-def render_scenario_summary(scenario_df: pd.DataFrame, selected_sgg: str | None) -> None:
+def render_policy_outcome(scenario_df: pd.DataFrame | None, target_sgg: str | None) -> None:
+    """지도 옆에서 바로 읽는 대상지 중심 결과 카드."""
+    if scenario_df is None or scenario_df.empty or not target_sgg:
+        return
+
+    target_year = scenario_df["year"].max()
+    target_df = scenario_df[scenario_df["year"] == target_year]
+    target_row = target_df[target_df["sgg_code"] == target_sgg]
+    if target_row.empty:
+        return
+
+    row = target_row.iloc[0]
+    spillover = target_df[target_df.get("impact_scope", "") == "spillover"]
+    neighbour_avg = spillover["delta_pm25"].mean() if not spillover.empty else 0.0
+    color = "#d62728" if row["delta_pm25"] > 0 else "#2ca02c"
+    arrow = "▲" if row["delta_pm25"] > 0 else "▼"
+    p = theme.palette()
+    st.markdown(
+        f"""
+        <div style='margin:8px 0;border:1px solid {p["border"]};border-left:4px solid {color};
+                    border-radius:8px;padding:10px 12px;background:{p["surface"]};'>
+            <div style='font-size:11px;color:{p["text_muted"]};'>정책 결과 · {target_year}년 · 대상지 직접효과</div>
+            <div style='font-size:21px;font-weight:700;color:{color};margin-top:2px;'>
+                {arrow} {row["delta_pm25"]:+.2f} μg/m³
+            </div>
+            <div style='font-size:11px;color:{p["text_muted"]};margin-top:3px;'>
+                {row["sgg_name"]} · 주변 파급 평균 {neighbour_avg:+.2f} μg/m³ ·
+                Phase 1 거리 기반 추정 (Mock)
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_scenario_summary(
+    scenario_df: pd.DataFrame,
+    selected_sgg: str | None,
+    target_sgg: str | None = None,
+) -> None:
     """
     Section D 핵심: ΔPM2.5 요약.
     
@@ -49,65 +89,53 @@ def render_scenario_summary(scenario_df: pd.DataFrame, selected_sgg: str | None)
     target_df = scenario_df[scenario_df["year"] == target_year]
     delta_avg = target_df["delta_pm25"].mean()
     
-    # ─── ΔPM2.5 카드 ────────
+    # ─── 대상지·주변·전국 카드 ────────
+    p = theme.palette()
     cols = st.columns([1, 1, 2])
-    
+
     with cols[0]:
+        # 대상 시군구 직접효과
+        target_row = target_df[target_df["sgg_code"] == target_sgg] if target_sgg else pd.DataFrame()
+        if not target_row.empty:
+            row = target_row.iloc[0]
+            color = "#d62728" if row["delta_pm25"] > 0 else "#2ca02c"
+            st.metric(
+                f"대상지 직접효과 ({row['sgg_name']}, {target_year})",
+                f"{row['delta_pm25']:+.2f} μg/m³",
+                help="대상 시군구에 입력한 정책 변화량의 직접효과입니다.",
+            )
+        else:
+            st.info("대상 시군구를 선택하면 직접효과가 표시됩니다.")
+
+    with cols[1]:
+        # 주변 파급효과
+        spillover = target_df[target_df.get("impact_scope", "") == "spillover"]
+        spillover_avg = spillover["delta_pm25"].mean() if not spillover.empty else 0.0
+        st.metric(
+            f"주변 파급 평균 ({len(spillover)}개 시군구)",
+            f"{spillover_avg:+.2f} μg/m³",
+            help="Phase 1 mock의 거리 기반 공간 가중치로 계산한 주변 지역 평균입니다.",
+        )
+
+    with cols[2]:
         # 전국 평균 ΔPM2.5
         color = "#d62728" if delta_avg > 0 else "#2ca02c"
         arrow = "▲" if delta_avg > 0 else "▼"
         sign = "+" if delta_avg > 0 else ""
         st.markdown(
             f"""
-            <div style='border:1px solid #e8e8e8;border-radius:8px;padding:14px;background:white;'>
-                <div style='font-size:11px;color:#666;'>전국 평균 ΔPM2.5 ({target_year})</div>
+            <div style='border:1px solid {p["border"]};border-radius:8px;padding:14px;background:{p["surface"]};'>
+                <div style='font-size:11px;color:{p["text_muted"]};'>전국 평균 ΔPM2.5 ({target_year})</div>
                 <div style='font-size:28px;font-weight:700;color:{color};margin-top:4px;'>
                     {arrow} {sign}{delta_avg:.2f}
                 </div>
-                <div style='font-size:11px;color:#999;'>μg/m³ · BAU 대비</div>
+                <div style='font-size:11px;color:{p["text_faint"]};'>μg/m³ · BAU 대비</div>
             </div>
             """,
             unsafe_allow_html=True,
         )
-    
-    with cols[1]:
-        # 선택 시군구 ΔPM2.5
-        if selected_sgg:
-            sgg_row = target_df[target_df["sgg_code"] == selected_sgg]
-            if not sgg_row.empty:
-                delta_sgg = sgg_row["delta_pm25"].iloc[0]
-                bau_val = sgg_row["pm25_bau"].iloc[0]
-                scen_val = sgg_row["pm25_scenario"].iloc[0]
-                sgg_name = sgg_row["sgg_name"].iloc[0]
-                color = "#d62728" if delta_sgg > 0 else "#2ca02c"
-                st.markdown(
-                    f"""
-                    <div style='border:1px solid #e8e8e8;border-radius:8px;padding:14px;background:white;'>
-                        <div style='font-size:11px;color:#666;'>{sgg_name} ({target_year})</div>
-                        <div style='font-size:18px;color:#888;margin-top:2px;'>
-                            {bau_val:.1f} → <span style='color:{color};font-weight:600;'>{scen_val:.1f}</span>
-                        </div>
-                        <div style='font-size:11px;color:{color};margin-top:2px;'>
-                            Δ = {'+' if delta_sgg > 0 else ''}{delta_sgg:.2f} μg/m³
-                        </div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-            else:
-                st.info("시군구 데이터 없음")
-        else:
-            st.markdown(
-                """
-                <div style='border:1px dashed #ddd;border-radius:8px;padding:14px;
-                            background:#fafafa;color:#999;text-align:center;'>
-                    지도에서 시군구를 클릭하면<br>상세 ΔPM2.5가 표시됩니다.
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-    
-    with cols[2]:
+
+    with st.expander("공간 파급 분포", expanded=False):
         # 분포 히스토그램
         fig = go.Figure()
         fig.add_trace(go.Histogram(
@@ -123,19 +151,23 @@ def render_scenario_summary(scenario_df: pd.DataFrame, selected_sgg: str | None)
         ))
         fig.add_vline(x=0, line=dict(color="#888", dash="dash", width=1))
         fig.update_layout(
-            height=130,
+            height=180,
             margin=dict(l=10, r=10, t=10, b=10),
             xaxis_title=f"ΔPM2.5 분포 (250개 시군구, {target_year})",
             yaxis_title="",
             xaxis_title_font_size=10,
-            plot_bgcolor="white",
             showlegend=False,
             bargap=0.05,
         )
+        theme.style_fig(fig)
         st.plotly_chart(fig, width="stretch", key="delta_hist")
 
 
-def render_sensitivity(delta_pct: dict | None, selected_sgg: str | None = None) -> None:
+def render_sensitivity(
+    delta_pct: dict | None,
+    selected_sgg: str | None = None,
+    target_sgg: str | None = None,
+) -> None:
     """결합계수(활동→배출, Mock) 가정에 대한 ΔPM2.5 민감도 — 결론 강건성 표시.
 
     결합계수를 ±50%(×0.5/×1.0/×1.5) 흔들어 ΔPM 밴드를 보여준다.
@@ -145,7 +177,9 @@ def render_sensitivity(delta_pct: dict | None, selected_sgg: str | None = None) 
         return
     from scenarios.simulate import simulate_sensitivity
 
-    sens = simulate_sensitivity(delta_pct, selected_sgg=selected_sgg)
+    sens = simulate_sensitivity(
+        delta_pct, selected_sgg=selected_sgg, target_sgg=target_sgg
+    )
     d = dict(zip(sens["scale"], sens["delta_mean"]))
     lo, mid, hi = d[0.5], d[1.0], d[1.5]
     band_lo, band_hi = min(lo, mid, hi), max(lo, mid, hi)
@@ -211,18 +245,17 @@ def render_shap(selected_sgg: str | None) -> None:
     fig.update_layout(
         height=280,
         margin=dict(l=10, r=10, t=10, b=10),
-        xaxis_title="SHAP value (μg/m³)",
-        plot_bgcolor="white",
-        xaxis=dict(gridcolor="#eee", zeroline=False),
-        yaxis=dict(gridcolor="#eee"),
+        xaxis_title="SHAP 값 (μg/m³)",
+        xaxis=dict(zeroline=False),
         showlegend=False,
     )
 
-    st.markdown(f"**Why? Variable contributions** — {sgg_name}")
+    theme.style_fig(fig)
+    st.markdown(f"**변수별 기여도 (BAU 기준)** — {sgg_name}")
     st.plotly_chart(fig, width="stretch", key=f"shap_{selected_sgg}")
     st.caption(
-        "Positive (red) = increases PM2.5 · Negative (blue) = decreases PM2.5 · Based on mock XGBoost model · "
-        "SHAP attributes emissions as model features; the scenario *input* layer treats them as derived (reduced form)."
+        "빨강은 PM2.5를 높인 변수, 파랑은 낮춘 변수입니다. Mock XGBoost의 BAU 기준 설명값이며, "
+        "정책 입력 레이어에서는 배출을 파생값으로 취급합니다."
     )
 
 
@@ -237,7 +270,7 @@ def render_meta_weights(selected_sgg: str | None) -> None:
         sgg_row = sgg_row.iloc[0]
         sgg_name = sgg_row["sgg_name"]
         
-        st.markdown(f"**{sgg_name} — Stacking meta-weights**")
+        st.markdown(f"**{sgg_name} — Stacking 메타 가중치**")
         
         weights = {
             "Panel": sgg_row["alpha_panel"],
@@ -256,13 +289,12 @@ def render_meta_weights(selected_sgg: str | None) -> None:
         fig.update_layout(
             height=160,
             margin=dict(l=10, r=10, t=20, b=10),
-            yaxis=dict(range=[0, 1.0], gridcolor="#eee", title="α (정규화 합=1)"),
-            xaxis=dict(gridcolor="#eee"),
-            plot_bgcolor="white",
+            yaxis=dict(range=[0, 1.0], title="α (정규화 합=1)"),
             showlegend=False,
         )
+        theme.style_fig(fig)
         st.plotly_chart(fig, width="stretch", key=f"meta_{selected_sgg}")
-        st.caption(f"Best model for {sgg_name}: **{sgg_row['best_model']}**")
+        st.caption(f"{sgg_name}의 최적 모델: **{sgg_row['best_model']}**")
     else:
-        st.markdown("**Stacking meta-weights**")
-        st.info("Select a region on the map to see ensemble weights.")
+        st.markdown("**Stacking 메타 가중치**")
+        st.info("지도에서 시군구를 선택하면 앙상블 가중치가 표시됩니다.")

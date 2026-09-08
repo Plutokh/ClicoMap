@@ -7,6 +7,7 @@ __pycache__/
 
 # Virtual env
 .venv/
+.venv-policy/
 venv/
 env/
 
@@ -45,6 +46,11 @@ clicomap/data/historical/*.xlsx
 clicomap/data/historical/*.csv
 clicomap/data/airkorea/
 data/raw/
+clicomap/data/processed/
+clicomap/data/models/
+clicomap/data/earth_engine/
+/airkorea/
+/CAPSS/
 
 # CAPSS raw emission statistics (root-level, ~5MB; processed parquet kept in clicomap/data/capss/)
 /*배출량 통계*.csv

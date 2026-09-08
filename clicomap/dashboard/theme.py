@@ -1,0 +1,180 @@
+"""전역 라이트/다크 테마.
+
+토글 상태(`st.session_state["dark_mode"]`)에 따라
+- 색상 팔레트(`palette()`)
+- 전역 CSS(`inject_css()`)
+- Plotly 레이아웃(`style_fig()`)
+- 지도 베이스 스타일(`palette()["map_style"]`)
+를 제공해, 컴포넌트들이 하드코딩 색상 대신 팔레트를 참조하도록 한다.
+"""
+
+import streamlit as st
+
+# 라이트 모드 — 기존 디자인 색상 유지
+_LIGHT = {
+    "bg": "#ffffff",
+    "surface": "#ffffff",
+    "surface_alt": "#fafafa",
+    "border": "#e8e8e8",
+    "border_soft": "#eeeeee",
+    "text": "#1a1a1a",
+    "text_muted": "#666666",
+    "text_faint": "#999999",
+    "accent": "#1f77b4",
+    "grid": "#eeeeee",
+    "map_style": "carto-voyager",
+    "plotly_template": "plotly_white",
+    "badge_bg": "#e6f3ff",
+    "badge_border": "#2c5aa0",
+    "badge_text": "#1a4080",
+    "badge_off_bg": "#f5f5f5",
+    "badge_off_border": "#dddddd",
+    "badge_off_text": "#666666",
+}
+
+# 다크 모드 — Streamlit 기본 다크(#0e1117) 계열에 맞춤
+_DARK = {
+    "bg": "#0e1117",
+    "surface": "#1a1d24",
+    "surface_alt": "#21252e",
+    "border": "#333842",
+    "border_soft": "#2a2e37",
+    "text": "#e8eaed",
+    "text_muted": "#9aa0a8",
+    "text_faint": "#6b7178",
+    "accent": "#4da3ff",
+    "grid": "#2a2e37",
+    "map_style": "carto-darkmatter",
+    "plotly_template": "plotly_dark",
+    "badge_bg": "#16324d",
+    "badge_border": "#3b7cc4",
+    "badge_text": "#9ecbff",
+    "badge_off_bg": "#21252e",
+    "badge_off_border": "#333842",
+    "badge_off_text": "#9aa0a8",
+}
+
+
+def is_dark() -> bool:
+    return bool(st.session_state.get("dark_mode", False))
+
+
+def palette() -> dict:
+    """현재 모드의 색상 팔레트."""
+    return _DARK if is_dark() else _LIGHT
+
+
+def render_toggle() -> None:
+    """라이트/다크 토글 위젯 (헤더에서 호출)."""
+    st.toggle(
+        "🌙 다크 모드",
+        key="dark_mode",
+        help="전체 UI를 라이트/다크 테마로 전환합니다.",
+    )
+
+
+def style_fig(fig):
+    """Plotly figure를 현재 테마에 맞게 정리 (투명 배경 + 폰트/그리드 색)."""
+    p = palette()
+    fig.update_layout(
+        template=p["plotly_template"],
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color=p["text"]),
+    )
+    # 카테시안 축이 있는 차트만 그리드 색 교체 (지도/히트맵엔 무해)
+    fig.update_xaxes(gridcolor=p["grid"], zerolinecolor=p["grid"])
+    fig.update_yaxes(gridcolor=p["grid"], zerolinecolor=p["grid"])
+    return fig
+
+
+def inject_css() -> None:
+    """레이아웃 + 테마 색상 전역 CSS 주입 (app.py 최상단에서 1회 호출)."""
+    p = palette()
+    st.markdown(
+        f"""
+        <style>
+            /* ── 레이아웃 (스크롤 최소화 단일 화면) ── */
+            .main .block-container {{
+                padding-top: 0.4rem;
+                padding-bottom: 0.4rem;
+                max-width: 1600px;
+            }}
+            h1, h2, h3, h4, h5 {{
+                color: {p['text']} !important;
+                letter-spacing: -0.01em;
+                margin-top: 0.15rem !important;
+                margin-bottom: 0.15rem !important;
+            }}
+            hr {{ margin: 0.2rem 0 !important; border-color: {p['border_soft']} !important; }}
+            .stSlider {{ padding-top: 0.1rem; padding-bottom: 0 !important; }}
+            .stButton > button {{
+                border-radius: 6px;
+                font-size: 12px;
+                padding: 3px 8px;
+            }}
+            .stTabs [data-baseweb="tab-list"] {{ gap: 2px; }}
+            .stTabs [data-baseweb="tab"] {{ font-size: 12px; padding: 4px 8px; }}
+            .element-container {{ margin-bottom: 0.05rem !important; }}
+            [data-testid="stMarkdownContainer"] p {{ margin-bottom: 0.05rem; }}
+            .stAlert {{ padding: 0.25rem 0.75rem !important; margin-bottom: 0.15rem !important; }}
+            [data-testid="stInfo"] {{ padding: 0.25rem 0.75rem !important; }}
+            [data-testid="column"] {{
+                padding-left: 0.3rem !important;
+                padding-right: 0.3rem !important;
+            }}
+            .stCaptionContainer {{ margin-top: 0 !important; margin-bottom: 0 !important; }}
+            [data-testid="stCheckbox"] label {{ white-space: nowrap; }}
+
+            /* ── 테마 색상 ── */
+            .stApp {{ background-color: {p['bg']}; }}
+            header[data-testid="stHeader"] {{ background: {p['bg']}; }}
+            .stApp, .stApp p, .stApp span, .stApp label, .stApp li,
+            [data-testid="stMarkdownContainer"] {{ color: {p['text']}; }}
+            [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {{
+                color: {p['text_muted']} !important;
+            }}
+            .stTabs [data-baseweb="tab"] {{ color: {p['text_muted']}; }}
+            [data-testid="stExpander"] {{
+                border-color: {p['border']};
+                background: {p['surface']};
+            }}
+            [data-testid="stExpander"] summary {{ color: {p['text']}; }}
+            [data-testid="stMetricValue"] {{ color: {p['text']}; }}
+            [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * {{
+                color: {p['text_muted']} !important;
+            }}
+
+            /* ── 다이얼로그(Edit policy 모달) ──
+               st.dialog은 .stApp 밖 포털에 렌더되어 위 규칙이 닿지 않고
+               Streamlit 기본 베이스 테마를 따라가므로 배경/텍스트를 명시 지정. */
+            [data-testid="stDialog"] [role="dialog"] {{
+                background-color: {p['surface']} !important;
+            }}
+            [data-testid="stDialog"] [data-testid="stMarkdownContainer"],
+            [data-testid="stDialog"] [data-testid="stMarkdownContainer"] *,
+            [data-testid="stDialog"] [data-testid="stWidgetLabel"],
+            [data-testid="stDialog"] [data-testid="stWidgetLabel"] * {{
+                color: {p['text']};
+            }}
+            [data-testid="stDialog"] [data-testid="stCaptionContainer"],
+            [data-testid="stDialog"] [data-testid="stCaptionContainer"] * {{
+                color: {p['text_muted']} !important;
+            }}
+            /* 프리셋/Reset/Cancel 등 secondary 버튼 — 네이티브 위젯이라 별도 지정.
+               (active 프리셋·Save는 primary라 강조색 유지) */
+            [data-testid="stDialog"] button[kind="secondary"],
+            [data-testid="stDialog"] [data-testid="stBaseButton-secondary"] {{
+                background-color: {p['surface_alt']} !important;
+                color: {p['text']} !important;
+                border: 1px solid {p['border']} !important;
+            }}
+            [data-testid="stDialog"] button[kind="secondary"]:hover,
+            [data-testid="stDialog"] [data-testid="stBaseButton-secondary"]:hover {{
+                border-color: {p['accent']} !important;
+                color: {p['accent']} !important;
+            }}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )

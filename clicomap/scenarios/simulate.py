@@ -20,7 +20,7 @@ from mock.beta_coefficients import (
     reduced_beta,
     derive_emission_deltas,
 )
-from utils.data_loader import load_bau_prediction, load_variable_values
+from utils.data_loader import load_bau_prediction, load_sgg_geojson, load_variable_values
 
 
 def _pm_betas(coupling_scale: float = 1.0) -> dict[str, float]:
@@ -62,10 +62,68 @@ def _apply_deltas(
     return delta_pm25
 
 
+def _spatial_weights(sgg_codes: pd.Series, target_sgg: str) -> pd.Series:
+    """대상 시군구에서의 거리 기반 파급 가중치 (Phase 1 mock proxy).
+
+    실제 풍향·인접성 가중치가 적재되기 전까지는 시군구 중심점 간 거리로만
+    파급 범위를 표현한다. 대상지는 0, 180 km 밖 지역은 0으로 제한한다.
+    """
+    geo = load_sgg_geojson()[["sgg_code", "geometry"]].copy()
+    geo = geo.to_crs("EPSG:5179")
+    centers = geo.geometry.centroid
+    center_by_code = dict(zip(geo["sgg_code"].astype(str), centers))
+    target_center = center_by_code.get(str(target_sgg))
+
+    if target_center is None:
+        return pd.Series(0.0, index=sgg_codes.index)
+
+    unique_codes = pd.Series(sgg_codes.astype(str).unique())
+    distances_km = unique_codes.map(
+        lambda code: center_by_code[code].distance(target_center) / 1000
+        if code in center_by_code else float("inf")
+    )
+    # 거리 감쇠 + 과도한 전국 파급 방지. 실제 W(i,j,t)로 교체 예정.
+    weights = np.exp(-distances_km / 70.0)
+    weights[(distances_km < 1.0) | (distances_km > 180.0)] = 0.0
+    weight_by_code = dict(zip(unique_codes, weights))
+    return sgg_codes.astype(str).map(weight_by_code).fillna(0.0)
+
+
+def _apply_target_scope(
+    delta_pm25: pd.Series,
+    sgg_codes: pd.Series,
+    target_sgg: str | None,
+) -> tuple[pd.Series, pd.Series, pd.Series]:
+    """정책 변화량을 대상지 직접효과와 주변 파급효과로 분리한다."""
+    if not target_sgg:
+        return (
+            delta_pm25,
+            pd.Series("national", index=delta_pm25.index),
+            pd.Series(1.0, index=delta_pm25.index),
+        )
+
+    mask = sgg_codes.astype(str) == str(target_sgg)
+    if not mask.any():
+        raise ValueError(f"Unknown target_sgg: {target_sgg}")
+
+    # 같은 시군구가 여러 연도에 반복되는 시계열에서도 동일한 직접효과를 사용한다.
+    direct_effect = float(delta_pm25.loc[mask].iloc[0])
+    weights = _spatial_weights(sgg_codes, str(target_sgg))
+    # Phase 1에서는 대상지 직접효과의 최대 35%를 거리 기반으로 전파한다.
+    scoped_delta = direct_effect * 0.35 * weights
+    scoped_delta.loc[mask] = direct_effect
+
+    scope = pd.Series("none", index=delta_pm25.index)
+    scope.loc[weights > 0] = "spillover"
+    scope.loc[mask] = "direct"
+    return scoped_delta, scope, weights
+
+
 def simulate(
     delta_pct: dict[str, float],
     target_year: int = 2030,
     coupling_scale: float = 1.0,
+    target_sgg: str | None = None,
 ) -> pd.DataFrame:
     """
     변수 변화량 입력 → 시군구별 시나리오 PM2.5 산출.
@@ -74,6 +132,7 @@ def simulate(
         delta_pct: 변수별 % 변화량. e.g. {"pop_density": 30, "forest_area": -10, ...}
         target_year: 시뮬레이션 시점 (BAU 예측 연도)
         coupling_scale: 결합계수 배율 (민감도 분석용, 1.0=기준)
+        target_sgg: 정책 시행 대상 시군구 코드. 지정 시 직접·거리 기반 파급효과를 계산.
 
     Returns:
         DataFrame [sgg_code, sgg_name, sido, pm25_bau, pm25_scenario, delta_pm25]
@@ -93,6 +152,9 @@ def simulate(
         how="left",
     )
     delta_pm25 = _apply_deltas(delta_pct, delta_df, coupling_scale)
+    delta_pm25, impact_scope, spatial_weight = _apply_target_scope(
+        delta_pm25, delta_df["sgg_code"], target_sgg
+    )
 
     bau_target["pm25_scenario"] = bau_target["pm25_bau"] + delta_pm25.values
     bau_target["delta_pm25"] = delta_pm25.values
@@ -101,7 +163,9 @@ def simulate(
 
     result = bau_target[["sgg_code", "sgg_name", "sido", "year",
                          "pm25_bau_val", "pm25_scenario", "delta_pm25",
-                         "pm25_lower", "pm25_upper"]]
+                         "pm25_lower", "pm25_upper"]].copy()
+    result["impact_scope"] = impact_scope.values
+    result["spatial_weight"] = spatial_weight.values
     # 파생 배출(표시 전용) — PM에는 더하지 않음
     result.attrs["derived_emissions"] = derive_emission_deltas(
         {v: delta_pct.get(v, 0.0) for v in ACTIVITY_VARS},
@@ -110,7 +174,9 @@ def simulate(
     return result
 
 
-def simulate_timeseries(delta_pct: dict[str, float]) -> pd.DataFrame:
+def simulate_timeseries(
+    delta_pct: dict[str, float], target_sgg: str | None = None
+) -> pd.DataFrame:
     """
     BAU 예측 전체 기간 (2025~2030) 시나리오 시계열 생성.
     
@@ -125,11 +191,16 @@ def simulate_timeseries(delta_pct: dict[str, float]) -> pd.DataFrame:
         how="left",
     )
     delta_pm25 = _apply_deltas(delta_pct, delta_df)
+    delta_pm25, impact_scope, spatial_weight = _apply_target_scope(
+        delta_pm25, delta_df["sgg_code"], target_sgg
+    )
 
     bau["pm25_scenario"] = bau["pm25_bau"] + delta_pm25.values
     bau["delta_pm25"] = delta_pm25.values
     bau["scenario_lower"] = bau["pm25_lower"] + delta_pm25.values
     bau["scenario_upper"] = bau["pm25_upper"] + delta_pm25.values
+    bau["impact_scope"] = impact_scope.values
+    bau["spatial_weight"] = spatial_weight.values
     
     return bau
 
@@ -144,6 +215,7 @@ def simulate_sensitivity(
     target_year: int = 2030,
     scales: tuple[float, ...] = (0.5, 1.0, 1.5),
     selected_sgg: str | None = None,
+    target_sgg: str | None = None,
 ) -> pd.DataFrame:
     """결합계수(활동→배출 가정)를 ±배율했을 때 ΔPM2.5가 어떻게 변하는지 — 가정 민감도.
 
@@ -154,7 +226,12 @@ def simulate_sensitivity(
     """
     rows = []
     for s in scales:
-        r = simulate(delta_pct, target_year=target_year, coupling_scale=s)
+        r = simulate(
+            delta_pct,
+            target_year=target_year,
+            coupling_scale=s,
+            target_sgg=target_sgg,
+        )
         row = {"scale": s, "delta_mean": float(r["delta_pm25"].mean())}
         if selected_sgg:
             sgg = r[r["sgg_code"] == selected_sgg]

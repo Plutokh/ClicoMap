@@ -4,6 +4,8 @@
 
 import streamlit as st
 
+from dashboard import theme
+
 
 LIMITATIONS = [
     ("화학수송모델 부재 (GAINS-Korea 대비)",
@@ -75,18 +77,20 @@ REFERENCES = [
 
 def render() -> None:
     """푸터 렌더링."""
+    p = theme.palette()
+    accent = "#6db8cc" if theme.is_dark() else "#1a5a78"
     st.divider()
     st.markdown("##### 학술 기여")
-    
+
     cols = st.columns(2)
     for col, c in zip(cols, CONTRIBUTIONS):
         with col:
             st.markdown(
                 f"""
-                <div style='background:#fafafa;border-left:3px solid #1a5a78;padding:10px 14px;
+                <div style='background:{p["surface_alt"]};border-left:3px solid {accent};padding:10px 14px;
                             border-radius:4px;'>
-                    <div style='font-weight:600;color:#1a5a78;font-size:13px;'>{c['title']}</div>
-                    <div style='color:#444;font-size:12px;margin-top:6px;line-height:1.5;'>{c['body']}</div>
+                    <div style='font-weight:600;color:{accent};font-size:13px;'>{c['title']}</div>
+                    <div style='color:{p["text_muted"]};font-size:12px;margin-top:6px;line-height:1.5;'>{c['body']}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -119,10 +123,10 @@ def render() -> None:
         """)
     
     st.markdown(
-        """
-        <div style='text-align:center;color:#999;font-size:11px;margin-top:24px;'>
-            ClicoMap v2 prototype · Phase 1.5 (UI 골격) · 
-            <a href='https://github.com' style='color:#999;'>repo</a>
+        f"""
+        <div style='text-align:center;color:{p["text_faint"]};font-size:11px;margin-top:24px;'>
+            ClicoMap v2 prototype · Phase 1.5 (UI 골격) ·
+            <a href='https://github.com' style='color:{p["text_faint"]};'>repo</a>
         </div>
         """,
         unsafe_allow_html=True,
