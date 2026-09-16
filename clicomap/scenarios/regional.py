@@ -28,31 +28,53 @@ class PolicyScenario:
     eligible_fraction: float = 1.0
     efficiency: float = 1.0
     ramp_months: int = 0
+    effect_mode: str = 'persistent'
+    implementation_lag_months: int = 0
+    pollutants: tuple[str, ...] | None = None
 
     def validate(self, codes):
         if self.policy_type not in POLICY_SECTORS:
             raise ValueError('Unsupported policy type')
         if not self.targets or len(set(self.targets)) != len(self.targets) or not set(self.targets) <= set(codes):
             raise ValueError('Select unique known target regions')
-        if pd.isna(pd.Timestamp(self.start_date)) or pd.isna(pd.Timestamp(self.end_date)):
-            raise ValueError('Policy dates cannot be missing')
+        dates = [pd.Timestamp(self.start_date), pd.Timestamp(self.end_date)]
+        if any(pd.isna(day) or day.tz is not None or day != day.normalize() for day in dates):
+            raise ValueError('Policy dates must be complete, timezone-naive KST calendar days')
         if pd.Timestamp(self.start_date) > pd.Timestamp(self.end_date):
             raise ValueError('End date precedes start date')
-        nums = [self.reduction_pct, self.eligible_fraction, self.efficiency, self.ramp_months]
+        nums = [self.reduction_pct, self.eligible_fraction, self.efficiency, self.ramp_months,
+                self.implementation_lag_months]
         if not np.isfinite(nums).all() or not 0 <= self.reduction_pct <= 100:
             raise ValueError('Reduction must be finite, 0..100%')
-        if not 0 <= self.eligible_fraction <= 1 or not 0 <= self.efficiency <= 1 or not 0 <= self.ramp_months <= 12:
-            raise ValueError('Coverage/efficiency must be 0..1; ramp 0..12 months')
+        if not 0 <= self.eligible_fraction <= 1 or not 0 <= self.efficiency <= 1:
+            raise ValueError('Coverage/efficiency must be 0..1')
+        if any(int(n) != n or not 0 <= n <= 60 for n in [self.ramp_months, self.implementation_lag_months]):
+            raise ValueError('Ramp/implementation lag must be integer months, 0..60')
+        if self.effect_mode not in {'persistent', 'temporary'}:
+            raise ValueError('Effect mode must be persistent or temporary')
+        if self.policy_type == 'ev_transition' and self.effect_mode != 'persistent':
+            raise ValueError('EV adoption is a persistent stock change, not a temporary operating restriction')
+        if self.pollutants is not None and (not self.pollutants or len(set(self.pollutants)) != len(self.pollutants)
+                                           or not set(self.pollutants) <= set(POLLUTANTS)):
+            raise ValueError('Select unique known pollutants affected by this measure')
+        if self.effective_start() > pd.Timestamp(self.end_date):
+            raise ValueError('Implementation lag places commissioning after deployment/operating end')
+
+    def effective_start(self):
+        return pd.Timestamp(self.start_date) + pd.DateOffset(months=int(self.implementation_lag_months))
 
     def fraction(self, date):
-        date, start, end = pd.Timestamp(date), pd.Timestamp(self.start_date), pd.Timestamp(self.end_date)
+        date, start, end = pd.Timestamp(date), self.effective_start(), pd.Timestamp(self.end_date)
         if date < start:
             return 0.0
-        if date > end and self.policy_type == 'industrial_control':
+        if date > end and self.effect_mode == 'temporary':
             return 0.0
-        # EV stock remains after deployment ends. end_date closes new deployment.
+        # Adoption/retrofit capacity remains after deployment. No fleet retirement
+        # or equipment degradation is inferred without cohort/activity evidence.
         effective_date = min(date, end)
-        ramp = 1.0 if self.ramp_months == 0 else min(1.0, ((effective_date - start).days + 1) / (self.ramp_months * 30.4375))
+        ramp_end = start + pd.DateOffset(months=int(self.ramp_months))
+        ramp_days = (ramp_end - start).days
+        ramp = 1.0 if ramp_days == 0 else min(1.0, ((effective_date - start).days + 1) / ramp_days)
         return self.reduction_pct / 100 * self.eligible_fraction * self.efficiency * ramp
 
 
@@ -89,6 +111,8 @@ def simulate_regional(emissions, edges, codes, policies, date, base_year, pollut
         raise ValueError('Baseline emissions must be nonnegative finite values or missing')
     base['remaining_fraction'] = 1.0
     for policy in policies:
+        if policy.pollutants is not None and pollutant not in policy.pollutants:
+            continue
         fraction = policy.fraction(date)
         selected = base.sgg_code.isin(policy.targets) & base.sector.isin(POLICY_SECTORS[policy.policy_type])
         if fraction > 0:

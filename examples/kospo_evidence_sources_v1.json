@@ -1,0 +1,15 @@
+[
+  {"id":"emissions_metadata","url":"https://www.data.go.kr/data/15099713/fileData.do","kind":"metadata"},
+  {"id":"equipment","url":"https://www.kospo.co.kr/kospo/194/subview.do","kind":"metadata"},
+  {"id":"renewable_history","url":"https://www.kospo.co.kr/kospo/199/subview.do","kind":"metadata"},
+  {"id":"namjeju_profile","url":"https://www.kospo.co.kr/kospo/618/subview.do","kind":"metadata"},
+  {"id":"generation_api","url":"https://www.data.go.kr/data/15125305/openapi.do","kind":"metadata"},
+  {"id":"dispatch_api","url":"https://www.data.go.kr/data/15125338/openapi.do","kind":"metadata"},
+  {"id":"api_migration","url":"https://www.data.go.kr/bbs/ntc/selectNotice.do?originId=NOTICE_0000000004652","kind":"metadata"},
+  {"id":"green_bond","url":"https://www.kospo.co.kr/bbs/kospo/92/110588/94975/download.do","kind":"document"},
+  {"id":"board_202509","url":"https://www.kospo.co.kr/director/kospo/7/323/fileDownload.do","kind":"document"},
+  {"id":"krx_2016","url":"https://kind.krx.co.kr/external/2016/11/14/001399/20161114002931/11013.htm","kind":"metadata"},
+  {"id":"krx_2023","url":"https://kind.krx.co.kr/external/2024/03/29/003746/20240329006277/11011.htm","kind":"metadata"},
+  {"id":"cleantech_2018","url":"https://d2j16w31g89z0j.cloudfront.net/site/cleantech/abs/cleanTech_fallConference_2018.pdf","kind":"document"},
+  {"id":"dispatch_policy_2018","url":"https://www.korea.kr/goNews/resources/attaches/2018.06/29/e63728c7381d721ef14b7aa4757e9369.pdf","kind":"document"}
+]

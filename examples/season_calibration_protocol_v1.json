@@ -1,0 +1,28 @@
+{
+  "scope": "Research cutoff replay with chronological online interval correction; historical provisional values and receipt times unverified",
+  "created_before_new_season_targets_read": true,
+  "development_years": [2023, 2024],
+  "reused_diagnostic_year": 2025,
+  "already_seen_warmup": "2026-01-01/2026-02-28; never called independent",
+  "independent_target_period": "2026-03-01/2026-05-31",
+  "independent_scope": "First-access temporal test of a frozen online algorithm. Earlier test outcomes may update only its prespecified state after release; no fitting/selection/hyperparameter changes on the new season",
+  "full_season_required_days": 92,
+  "partial_availability": "Report available predeclared spring months as partial only. Never substitute already-seen winter or monthly/regional averages for daily district targets",
+  "source_gate": "Official hourly urban AirKorea with station mapping and >=18 valid hours/day; compare identical fixed 250-district daily population. Raw downloads may be inventoried, but new targets cannot be normalized or viewed before model/method freeze",
+  "issue": "D-1 21:00 KST; observation features through D-1 20:00",
+  "outcome_release_assumption": "Daily outcome t becomes usable at t+1 day 18:00 KST, so latest usable outcome at issue for D is D-2. This is a simulated delay, not observed provider publication",
+  "point_and_quantiles": "Use preceding frozen CAMS-only point and four quantile models for development/2025. For 2026 fit identical hyperparameters on 2018..2024 only; probability calibration/initial residual seed 2025",
+  "methods": {
+    "static": {"window_days": null, "risk_groups": false, "adaptive": false},
+    "rolling90": {"window_days": 90, "risk_groups": false, "adaptive": false},
+    "rolling180_risk": {"window_days": 180, "risk_groups": true, "adaptive": false},
+    "aci90": {"window_days": 90, "risk_groups": false, "adaptive": true}
+  },
+  "intervals": [90, 95],
+  "correction": "Nonnegative CQR residual; corrected finite-sample quantile. Daily window ends at latest released outcome. Predicted-point groups <15,15..35,>=35; need >=200 observations and >=20 days, otherwise global",
+  "aci": "For each released target day with issued intervals, update alpha <- clip(alpha + 0.02*(nominal_alpha - across-district miss rate), 0.002, 0.25). One update per target day; no future/pending outcomes. Warmup uses the identical rule",
+  "initial_static_bank": "Freeze the preceding calendar-year residuals actually usable at the first evaluation issue; omit any unreleased year-end targets",
+  "selection": "Use development only. Eligible nonstatic methods require each-year 95% coverage >=0.94; each-year/season >=0.90 and >=static-0.01; each-year high-PM 95% coverage >=static-0.01; mean 95% width <=1.15*static; mean 95% interval score <=static. Choose lowest mean interval score, then shorter width, otherwise static. Fallback does not imply operational approval",
+  "new_season_assessment": "Report RMSE/MAE, overall/month/high-PM/region 90/95% coverage and width, interval score, weekly clustered uncertainty, missing rows and severe misses. Full spring requires all 92 dates. Operational receipt evidence is separately required",
+  "deployment_approved": false
+}

@@ -1,0 +1,324 @@
+{
+  "audit": "2026-09-10 model robustness review",
+  "scope": "read-only; synthetic tests plus local data checks; not real forecast validation",
+  "invariants": {
+    "random_cases": 50,
+    "seed": 20260910,
+    "status": "pass",
+    "properties": [
+      "identical_packages_zero",
+      "swap_antisymmetry",
+      "region_row_permutation",
+      "inventory_scale_linearity",
+      "package_order",
+      "emission_bounds",
+      "assumed_range_order",
+      "no_false_validated_flag",
+      "no_input_mutation",
+      "wind_weights_finite_nonnegative_normalized_zero_diagonal",
+      "uncalibrated_pm_missing"
+    ]
+  },
+  "adversarial": {
+    "findings": [
+      {
+        "id": "missing_entire_sector_not_detected",
+        "full_delta_tpy": -179.99999999999997,
+        "partial_delta_tpy": -99.99999999999997,
+        "partial_inventory_flag": true
+      },
+      {
+        "id": "numeric_equivalent_policy_duplicates",
+        "single_delta_tpy": -19.999999999999996,
+        "duplicated_delta_tpy": -35.999999999999986
+      },
+      {
+        "id": "precomputed_transport_order_unchecked",
+        "intended_region": "11110",
+        "assigned_regions": [
+          "11170"
+        ]
+      },
+      {
+        "id": "invalid_adjacency_silent_flow_loss",
+        "source_weight_sum": 0,
+        "isolated_flag": false
+      },
+      {
+        "id": "ols_negative_out_of_support_prediction",
+        "training_max_abs_error": 1.0658141036401503e-14,
+        "test_temperature_c": -20,
+        "predicted_pm25": -15.000000000000004
+      },
+      {
+        "id": "ols_missing_prediction_not_rejected",
+        "returned_nonfinite": true
+      }
+    ],
+    "not_reproduced_or_guarded": []
+  },
+  "real_data": {
+    "fixed_boundary_regions": 250,
+    "pm_rows": 730500,
+    "pm_date_min": "2018-01-01",
+    "pm_date_max": "2025-12-31",
+    "pm_observed_rows": 683730,
+    "pm_missing_rows": 46770,
+    "pm_observed_fraction": 0.9359753593429158,
+    "pm_quality_counts": {
+      "observed": 683730,
+      "no_station_data": 29248,
+      "insufficient_hours": 17522
+    },
+    "pm_coverage_by_year": [
+      {
+        "year": 2018,
+        "sum": 67505,
+        "count": 91250,
+        "mean": 0.7397808219178083
+      },
+      {
+        "year": 2019,
+        "sum": 81378,
+        "count": 91250,
+        "mean": 0.891813698630137
+      },
+      {
+        "year": 2020,
+        "sum": 88319,
+        "count": 91500,
+        "mean": 0.9652349726775956
+      },
+      {
+        "year": 2021,
+        "sum": 89325,
+        "count": 91250,
+        "mean": 0.9789041095890411
+      },
+      {
+        "year": 2022,
+        "sum": 89257,
+        "count": 91250,
+        "mean": 0.9781589041095891
+      },
+      {
+        "year": 2023,
+        "sum": 89091,
+        "count": 91250,
+        "mean": 0.9763397260273973
+      },
+      {
+        "year": 2024,
+        "sum": 89322,
+        "count": 91500,
+        "mean": 0.9761967213114754
+      },
+      {
+        "year": 2025,
+        "sum": 89533,
+        "count": 91250,
+        "mean": 0.9811835616438356
+      }
+    ],
+    "regions_below_80_percent_pm_coverage": 28,
+    "pm_lowest_coverage": [
+      {
+        "sgg_code": "47720",
+        "name": "경상 군위군",
+        "fraction": 0.636208076659822
+      },
+      {
+        "sgg_code": "28720",
+        "name": "인천 옹진군",
+        "fraction": 0.686858316221766
+      },
+      {
+        "sgg_code": "47940",
+        "name": "경상 울릉군",
+        "fraction": 0.6964407939767283
+      },
+      {
+        "sgg_code": "47820",
+        "name": "경상 청도군",
+        "fraction": 0.7002053388090349
+      },
+      {
+        "sgg_code": "47840",
+        "name": "경상 성주군",
+        "fraction": 0.7084188911704312
+      },
+      {
+        "sgg_code": "47750",
+        "name": "경상 청송군",
+        "fraction": 0.7111567419575633
+      },
+      {
+        "sgg_code": "47760",
+        "name": "경상 영양군",
+        "fraction": 0.7183436002737851
+      },
+      {
+        "sgg_code": "47900",
+        "name": "경상 예천군",
+        "fraction": 0.7207392197125256
+      },
+      {
+        "sgg_code": "48860",
+        "name": "경상 산청군",
+        "fraction": 0.7217659137577002
+      },
+      {
+        "sgg_code": "47280",
+        "name": "경상 문경시",
+        "fraction": 0.7245037645448323
+      }
+    ],
+    "capss_rows": 18371,
+    "capss_mapped_rows": 18365,
+    "capss_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "capss_latest_sector_checks": [
+      {
+        "policy": "ev_transition",
+        "expected_sector_count": 1,
+        "regions_with_fewer_sector_rows": 0,
+        "present_rows_with_missing_NOx": 0,
+        "regions_accepted_for_NOx_control": 250,
+        "accepted_regions_with_fewer_sector_rows": 0
+      },
+      {
+        "policy": "industrial_control",
+        "expected_sector_count": 3,
+        "regions_with_fewer_sector_rows": 155,
+        "present_rows_with_missing_NOx": 199,
+        "regions_accepted_for_NOx_control": 51,
+        "accepted_regions_with_fewer_sector_rows": 29
+      }
+    ],
+    "capss_missing_cells_by_pollutant": {
+      "nox_tpy": 1188,
+      "sox_tpy": 1438,
+      "pm25_tpy": 847,
+      "voc_tpy": 497,
+      "nh3_tpy": 878
+    },
+    "materialized_inputs": {
+      "weather_sgg_daily.parquet": false,
+      "policy_registry.parquet": false,
+      "model_panel.parquet": false,
+      "trained_baseline_model.json": false
+    },
+    "spatial_edges": 62250,
+    "no_weather_fallback_regions": 250,
+    "distance_isolated_regions": [],
+    "distance_sweep": {
+      "source": "11110",
+      "name": "서울 종로구",
+      "weather": "none; distance-only assumption, not observed meteorology",
+      "cases": [
+        {
+          "max_km": 50,
+          "decay_km": 30,
+          "positive_receptors": 68,
+          "largest_receptor_weight": 0.044011588498594774,
+          "top5_overlap_default": 5,
+          "l1_from_default": 0.43125086994747697
+        },
+        {
+          "max_km": 50,
+          "decay_km": 70,
+          "positive_receptors": 68,
+          "largest_receptor_weight": 0.03373695939884776,
+          "top5_overlap_default": 5,
+          "l1_from_default": 0.3767401598998244
+        },
+        {
+          "max_km": 50,
+          "decay_km": 150,
+          "positive_receptors": 68,
+          "largest_receptor_weight": 0.029882419340117792,
+          "top5_overlap_default": 5,
+          "l1_from_default": 0.376740159899825
+        },
+        {
+          "max_km": 100,
+          "decay_km": 30,
+          "positive_receptors": 87,
+          "largest_receptor_weight": 0.04228950788919608,
+          "top5_overlap_default": 5,
+          "l1_from_default": 0.36733963155313937
+        },
+        {
+          "max_km": 100,
+          "decay_km": 70,
+          "positive_receptors": 87,
+          "largest_receptor_weight": 0.030268178534543472,
+          "top5_overlap_default": 5,
+          "l1_from_default": 0.19071202924415664
+        },
+        {
+          "max_km": 100,
+          "decay_km": 150,
+          "positive_receptors": 87,
+          "largest_receptor_weight": 0.02543867355176764,
+          "top5_overlap_default": 5,
+          "l1_from_default": 0.21908778558882114
+        },
+        {
+          "max_km": 180,
+          "decay_km": 30,
+          "positive_receptors": 132,
+          "largest_receptor_weight": 0.04170550304633291,
+          "top5_overlap_default": 5,
+          "l1_from_default": 0.34592629531741903
+        },
+        {
+          "max_km": 180,
+          "decay_km": 70,
+          "positive_receptors": 132,
+          "largest_receptor_weight": 0.027381925659619857,
+          "top5_overlap_default": 5,
+          "l1_from_default": 0
+        },
+        {
+          "max_km": 180,
+          "decay_km": 150,
+          "positive_receptors": 132,
+          "largest_receptor_weight": 0.020565914252492885,
+          "top5_overlap_default": 5,
+          "l1_from_default": 0.25155838796237273
+        },
+        {
+          "max_km": 300,
+          "decay_km": 30,
+          "positive_receptors": 205,
+          "largest_receptor_weight": 0.041665348541596356,
+          "top5_overlap_default": 5,
+          "l1_from_default": 0.34638760515313505
+        },
+        {
+          "max_km": 300,
+          "decay_km": 70,
+          "positive_receptors": 205,
+          "largest_receptor_weight": 0.02640587442547851,
+          "top5_overlap_default": 5,
+          "l1_from_default": 0.07129164298190574
+        },
+        {
+          "max_km": 300,
+          "decay_km": 150,
+          "positive_receptors": 205,
+          "largest_receptor_weight": 0.017783030880915707,
+          "top5_overlap_default": 5,
+          "l1_from_default": 0.4349716431217674
+        }
+      ]
+    }
+  }
+}

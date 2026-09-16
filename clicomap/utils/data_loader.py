@@ -14,6 +14,7 @@ CONFIG_DIR = PROJECT_ROOT / "config"
 _HISTORICAL_PARQUET = DATA_DIR / "historical" / "pm25_sgg_2015_2024.parquet"
 _CAPSS_PARQUET = DATA_DIR / "capss" / "emissions_sgg_2023.parquet"
 _DAILY_OBSERVED = DATA_DIR / "processed" / "pm25_sgg_daily.parquet"
+_ANNUAL_METHOD = 'available_observation_days_v1'
 
 
 @st.cache_data(ttl=24 * 3600)
@@ -22,10 +23,50 @@ def load_sgg_geojson() -> gpd.GeoDataFrame:
     return gpd.read_file(DATA_DIR / "static" / "sgg.geojson")
 
 
-@st.cache_data(ttl=24 * 3600)
+def _file_revision(path):
+    return (str(path), path.stat().st_size, path.stat().st_mtime_ns) if path.exists() else (str(path), None)
+
+
+def aggregate_observed_annual(daily, geo):
+    """Average available valid days, retaining coverage and regions with no observations."""
+    daily = daily.copy()
+    daily['date'] = pd.to_datetime(daily.date)
+    if daily.date.isna().any():
+        raise ValueError('Observation dates must be present')
+    daily['pm25'] = pd.to_numeric(daily.pm25, errors='coerce').replace([float('inf'), -float('inf')], float('nan'))
+    daily.loc[daily.pm25 < 0, 'pm25'] = float('nan')
+    daily['sgg_code'] = daily.sgg_code.astype(str).str.strip().str.replace(r'\.0$', '', regex=True).str.zfill(5)
+    if daily.duplicated(['sgg_code', 'date']).any():
+        raise ValueError('Duplicate region/day observations cannot be counted as extra valid days')
+    daily['year'] = daily.date.dt.year
+    annual = daily.groupby(['sgg_code', 'year']).agg(
+        pm25=('pm25', 'mean'), valid_days=('pm25', 'count'), total_days=('date', 'count')).reset_index()
+    years = sorted(daily.year.dropna().astype(int).unique())
+    full = pd.MultiIndex.from_product([geo.sgg_code.astype(str), years], names=['sgg_code', 'year']).to_frame(index=False)
+    annual = full.merge(annual, on=['sgg_code', 'year'], how='left', validate='one_to_one')
+    annual[['valid_days', 'total_days']] = annual[['valid_days', 'total_days']].fillna(0).astype(int)
+    annual['expected_days'] = annual.year.map(lambda y: 366 if pd.Timestamp(int(y), 12, 31).is_leap_year else 365)
+    annual['coverage'] = annual.valid_days / annual.expected_days
+    annual['is_real'] = annual.pm25.notna()
+    annual['data_source'] = 'observed_daily'
+    annual['value_status'] = annual.apply(lambda r: '관측값 없음' if r.valid_days == 0 else
+        (f'관측 연평균 · 유효일 75% 미만 ({r.valid_days}/{r.expected_days}일, {r.coverage:.1%})'
+         if r.coverage < .75 else '관측 연평균'), axis=1)
+    labels = geo[['sgg_code', 'sido_name', 'sgg_short_name']].copy()
+    labels['sgg_name'] = labels.sido_name + ' ' + labels.sgg_short_name
+    labels['sido'] = labels.sido_name
+    return annual.merge(labels[['sgg_code', 'sgg_name', 'sido']], on='sgg_code', validate='many_to_one')
+
+
 def load_pm25_historical() -> pd.DataFrame:
+    return _load_pm25_historical(_file_revision(_DAILY_OBSERVED), _file_revision(_HISTORICAL_PARQUET), _ANNUAL_METHOD)
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def _load_pm25_historical(daily_revision, legacy_revision, annual_method) -> pd.DataFrame:
     """
-    PM2.5 historical 데이터. 새 일별 패널이 있으면 그 관측기간을 사용.
+    PM2.5 historical 데이터. 유효 관측일 평균을 사용하며 75% 미만도 표시한다.
+    annual_method는 집계 방식 변경 시 기존 캐시를 갱신하는 키다.
 
     우선순위:
       1. data/processed/pm25_sgg_daily.parquet (관측만, 결측 유지)
@@ -36,32 +77,24 @@ def load_pm25_historical() -> pd.DataFrame:
     """
     if _DAILY_OBSERVED.exists():
         daily = pd.read_parquet(_DAILY_OBSERVED)
-        daily['year'] = daily.date.dt.year
-        annual = daily.groupby(['sgg_code', 'year']).agg(
-            pm25=('pm25', 'mean'), valid_days=('pm25', 'count'), total_days=('date', 'count')).reset_index()
-        # Annual coverage gate is a project QA rule, not an official certification.
-        expected_days = annual.year.map(lambda y: 366 if pd.Timestamp(int(y), 12, 31).is_leap_year else 365)
-        annual['coverage'] = annual.valid_days / expected_days
-        annual.loc[annual.coverage < 0.75, 'pm25'] = float('nan')
-        annual['is_real'] = annual.pm25.notna()
-        geo = load_sgg_geojson()
-        labels = geo[['sgg_code', 'sido_name', 'sgg_short_name']].copy()
-        labels['sgg_name'] = labels.sido_name + ' ' + labels.sgg_short_name
-        labels['sido'] = labels.sido_name
-        return annual.merge(labels[['sgg_code', 'sgg_name', 'sido']], on='sgg_code', validate='many_to_one')
+        return aggregate_observed_annual(daily, load_sgg_geojson())
     if _HISTORICAL_PARQUET.exists():
         return pd.read_parquet(_HISTORICAL_PARQUET)
     from mock.variable_values import generate_pm25_historical
     return generate_pm25_historical()
 
 
-@st.cache_data(ttl=24 * 3600)
 def load_bau_prediction() -> pd.DataFrame:
     """BAU 예측 (2025–2030). 항상 Mock (실모델 미확보)."""
-    from mock.variable_values import generate_bau_prediction
     hist = load_pm25_historical()
     baseline_2024 = hist[hist["year"] == 2024].copy()
-    return generate_bau_prediction(baseline_2024=baseline_2024)
+    return _bau_from_baseline(baseline_2024)
+
+
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def _bau_from_baseline(baseline):
+    from mock.variable_values import generate_bau_prediction
+    return generate_bau_prediction(baseline_2024=baseline)
 
 
 @st.cache_data(ttl=24 * 3600)

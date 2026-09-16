@@ -225,7 +225,7 @@ def generate_bau_prediction(
 ) -> pd.DataFrame:
     """
     BAU 예측 (2025~2030) Mock.
-    추세 지속 가정. 신뢰구간 ±15%.
+    연 -2%의 화면 시연 가정. 음영은 예시 범위이며 신뢰구간이 아님.
 
     Args:
         baseline_2024: Historical 2024 기준값을 직접 전달하면,
@@ -243,10 +243,11 @@ def generate_bau_prediction(
     for _, row in baseline_2024.iterrows():
         pm_2024 = row["pm25"]
         # 추세 지속: 매년 -2% 감소
-        for i, y in enumerate(years):
-            pm_y = pm_2024 * (0.98 ** (i + 1))
-            # 신뢰구간 (불확실성은 시간이 갈수록 커짐)
-            ci_width = pm_y * 0.15 * (1 + i * 0.05)
+        for y in years:
+            steps = y - 2024
+            pm_y = pm_2024 * (0.98 ** steps)
+            # Illustrative band, not an estimated prediction/confidence interval.
+            ci_width = pm_y * 0.15 * (1 + (steps - 1) * 0.05)
             rows.append({
                 "sgg_code": row["sgg_code"],
                 "sgg_name": row["sgg_name"],
@@ -255,9 +256,15 @@ def generate_bau_prediction(
                 "pm25_bau": round(pm_y, 2),
                 "pm25_lower": round(pm_y - ci_width, 2),
                 "pm25_upper": round(pm_y + ci_width, 2),
+                "baseline_year": 2024,
+                "baseline_pm25": pm_2024,
+                "baseline_status": row.get('value_status', '기준자료 있음' if pd.notna(pm_2024) else '기준자료 없음'),
+                "data_source": 'illustrative_projection',
+                "value_status": '시연용 예시' if pd.notna(pm_2024) else '2024년 기준값 부족 · 예시 미산출',
             })
 
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=['sgg_code', 'sgg_name', 'sido', 'year', 'pm25_bau',
+        'pm25_lower', 'pm25_upper', 'baseline_year', 'baseline_pm25', 'baseline_status', 'data_source', 'value_status'])
 
 
 def get_combined_timeseries(sgg_code: str) -> pd.DataFrame:

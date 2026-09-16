@@ -1,11 +1,12 @@
 # ClicoMap Phase 1 dependencies
 # Streamlit + 데이터 처리 + 시각화
 
-streamlit>=1.31.0
+streamlit>=1.63
 pandas>=2.0.0
 numpy>=1.24.0
 geopandas>=0.14.0
 plotly>=5.18.0
+pydeck>=0.9.3
 pyyaml>=6.0
 pyarrow>=14.0.0  # parquet I/O
 openpyxl>=3.1.0  # xlsx 파싱 (airkorea.xlsx)

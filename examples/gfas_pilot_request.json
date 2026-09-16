@@ -1,0 +1,19 @@
+{
+  "dataset": "cams-global-fire-emissions-gfas",
+  "request": {
+    "variable": [
+      "altitude_of_plume_bottom",
+      "altitude_of_plume_top",
+      "mean_altitude_of_maximum_injection",
+      "wildfire_flux_of_particulate_matter_d_2_5_µm"
+    ],
+    "date": ["2025-03-26/2025-03-26"],
+    "data_format": "netcdf"
+  },
+  "source_page": "https://ads.atmosphere.copernicus.eu/datasets/cams-global-fire-emissions-gfas",
+  "version": "1.2",
+  "purpose": "One-day global pilot submitted in Chrome after user accepted the licence. Not a training dataset or a new independent test.",
+  "time_warning": "UTC daily mean. NetCDF may label the end of the averaging period, one day after the requested emission date. Inspect each variable, not only the file timestamp.",
+  "availability_end": "2025-12-03",
+  "credentials_stored": false
+}

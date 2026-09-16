@@ -1,0 +1,5 @@
+Internal source material used for this deck:
+- C:\Users\ekh29\Desktop\ClicoMap\README.md (project scope, current status, system and validation plan)
+- C:\Users\ekh29\Desktop\ClicoMap\docs\expected_sign_protocol.md (academic integrity principle)
+
+No external images, charts, or externally researched claims were used.

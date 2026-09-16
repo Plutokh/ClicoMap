@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "contract_id": "pm25_sgg_next_day_21kst_v1",
+  "timezone": "Asia/Seoul",
+  "issue_hour_kst": 21,
+  "observation_end_hour_kst": 20,
+  "observation_buffer_hours": 1,
+  "buffer_is_availability_evidence": false,
+  "target": "Next KST calendar day urban-station PM2.5 mean; station >=18 valid hours, then equal station weights within fixed district",
+  "target_hour_labels": "AirKorea 01..24, hourly intervals ending at those hours",
+  "units": "ug/m3",
+  "required_availability_evidence": ["original_receipt", "archived_release"],
+  "rejected_forecast_products": ["reanalysis", "hindcast", "seamless_latest_runs"],
+  "unknown_availability_policy": "reject; never infer actual publication from observation or model initialization time",
+  "historical_finalized_observation_policy": "diagnostic reconstruction only unless exact issue-time version and availability have independent evidence",
+  "evaluation_roles": {
+    "2018-2024": "previously inspected development; chronological training/calibration/validation only",
+    "2025": "previously inspected diagnostic; not a new independent test",
+    "2026-01-01/2026-02-28": "previously inspected; not a new independent test",
+    "future_unseen_period": "freeze candidates, calibration, input rules and criteria before opening targets"
+  },
+  "next_stage_gate": "Issue-time input provenance and coverage must pass before claiming an operational interval or high-PM comparison",
+  "deployment_approved": false
+}

@@ -1,0 +1,12 @@
+{
+  "purpose": "Development-only follow-up to failed full anchor replacement: reduce new correction amplitude while preserving a continuous path",
+  "parent": "continuous_anchor_v1; full additive and ratio candidates failed development guards",
+  "design_evidence": "Only 2023/2024 results and selection_before_2025 were inspected before defining this extension",
+  "candidates": "For each additive/ratio trained point, prediction=(1-w)*old_point+w*new_point, fixed w in [0.25,0.5,0.75]. No outcome-defined forecast gate",
+  "calibration": "Recompute shifted quantiles, held-calibration-year offsets and logistic probabilities for every blend, using calibration outcomes through Dec30",
+  "selection": "All original continuous_anchor_protocol_v1 guards unchanged. Among eligible blends select minimum mean 2023/2024 RMSE, tie MAE. Freeze choice before reading 2025 blend outcomes",
+  "splits": "Reuse the same training and chronological calibration periods as parent; 2025 is reused diagnosis, not independent",
+  "final_model": "Fit only the selected component anew on 2018..2024 and calibrate its fixed blend on 2025 through Dec30; separate 2026 research artifact",
+  "deployment_approved": false,
+  "independent_validation_pending": true
+}

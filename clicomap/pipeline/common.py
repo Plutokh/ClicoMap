@@ -93,6 +93,14 @@ def validate_keys(frame, keys=('sgg_code', 'date')):
         raise ValueError('sgg_code must be a five-digit string')
 
 
+def daily_dates(values):
+    """Validate local calendar-day labels; never silently shift UTC or truncate hours."""
+    dates = pd.to_datetime(values, errors='raise')
+    if dates.isna().any() or dates.dt.tz is not None or not dates.eq(dates.dt.normalize()).all():
+        raise ValueError('Dates must be nonmissing, timezone-naive daily labels (KST convention)')
+    return dates
+
+
 def fingerprint(path):
     path = Path(path)
     digest = hashlib.sha256()

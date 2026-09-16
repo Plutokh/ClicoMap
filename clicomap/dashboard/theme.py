@@ -12,15 +12,15 @@ import streamlit as st
 
 # 라이트 모드 — 기존 디자인 색상 유지
 _LIGHT = {
-    "bg": "#ffffff",
+    "bg": "#f5f7f8",
     "surface": "#ffffff",
     "surface_alt": "#fafafa",
     "border": "#e8e8e8",
     "border_soft": "#eeeeee",
     "text": "#1a1a1a",
     "text_muted": "#666666",
-    "text_faint": "#999999",
-    "accent": "#1f77b4",
+    "text_faint": "#697785",
+    "accent": "#176e87",
     "grid": "#eeeeee",
     "map_style": "carto-voyager",
     "plotly_template": "plotly_white",
@@ -41,7 +41,7 @@ _DARK = {
     "border_soft": "#2a2e37",
     "text": "#e8eaed",
     "text_muted": "#9aa0a8",
-    "text_faint": "#6b7178",
+    "text_faint": "#a0a9b6",
     "accent": "#4da3ff",
     "grid": "#2a2e37",
     "map_style": "carto-darkmatter",
@@ -67,7 +67,7 @@ def palette() -> dict:
 def render_toggle() -> None:
     """라이트/다크 토글 위젯 (헤더에서 호출)."""
     st.toggle(
-        "🌙 다크 모드",
+        "다크 모드",
         key="dark_mode",
         help="전체 UI를 라이트/다크 테마로 전환합니다.",
     )
@@ -178,3 +178,60 @@ def inject_css() -> None:
         """,
         unsafe_allow_html=True,
     )
+    # Comfortable reading and touch targets replace the original dense prototype.
+    st.markdown(f"""
+    <style>
+    [data-testid="stMainBlockContainer"], .main .block-container {{
+        max-width: 1480px; padding: 2rem 2.2rem 3rem;
+    }}
+    [data-testid="stVerticalBlock"] {{ gap: .65rem; }}
+    h1 {{ font-size: clamp(1.6rem, 2.6vw, 2.35rem) !important; line-height: 1.3 !important; word-break: keep-all; }}
+    h3 {{ font-size: 1.15rem !important; margin: .3rem 0 !important; }}
+    .policy-eyebrow {{ color: {p['accent']}; font-size: .8rem; font-weight: 700; letter-spacing: .06em; margin-top: .8rem; }}
+    .st-key-policy_editor_card, .st-key-policy_result_card {{ background: {p['surface']}; border-radius: 14px; }}
+    [data-testid="stVerticalBlockBorderWrapper"] > div {{ border-radius: 14px; }}
+    [data-testid="stVerticalBlockBorderWrapper"] {{ background: {p['surface']}; border-radius: 14px; }}
+    [data-testid="stMarkdownContainer"] p {{ line-height: 1.65; margin-bottom: .2rem; }}
+    [data-testid="stCaptionContainer"] {{ opacity: 1 !important; }}
+    .st-key-planning_context {{ background: {p['surface']}; border-radius: 14px; }}
+    [data-testid="stWidgetLabel"] p {{ font-weight: 550; }}
+    .stButton > button, .stDownloadButton > button {{
+        min-height: 42px; border-radius: 8px; font-size: 14px; padding: .4rem .7rem;
+    }}
+    button[kind="primary"], [data-testid="stBaseButton-primary"] {{ background: {p['accent']}; border-color: {p['accent']}; }}
+    button[kind="primary"] p {{ color: {'#0e1117' if is_dark() else '#fff'} !important; }}
+    button:focus-visible, input:focus-visible {{ outline: 3px solid {p['accent']} !important; outline-offset: 2px; }}
+    .stTabs [data-baseweb="tab-list"] {{ gap: 12px; }}
+    .stTabs [data-baseweb="tab"] {{ font-size: 14px; padding: 10px 2px; min-height: 44px; }}
+    .stAlert {{ padding: .7rem .9rem !important; border-radius: 10px; }}
+    [data-testid="stMetricValue"] {{ font-size: clamp(1rem, 1.6vw, 1.65rem); line-height: 1.45; white-space: normal; overflow-wrap: anywhere; }}
+    [data-testid="stCheckbox"] label {{ white-space: normal; }}
+    [data-testid="stExpander"] {{ border-radius: 9px; }}
+    [data-baseweb="input"], [data-baseweb="input"] input,
+    [data-baseweb="select"] > div, [data-baseweb="textarea"] {{
+        background-color: {p['surface_alt']} !important; color: {p['text']} !important;
+    }}
+    [data-testid="stSelectbox"] [role="group"], [data-testid="stSelectbox"] input,
+    [data-testid="stMultiSelect"] [role="group"], [data-testid="stMultiSelect"] input,
+    [data-testid="stDateInputField"], [data-testid="stDateInputField"] [role="group"],
+    [data-testid="stNumberInput"] input, [data-testid="stTextInput"] input,
+    [data-testid="stTextArea"] textarea, [data-testid="stNumberInput"] button {{
+        background: {p['surface_alt']} !important; color: {p['text']} !important;
+    }}
+    [data-testid="stDateInputField"] span, [data-testid="stSelectbox"] button,
+    [data-testid="stMultiSelect"] button {{ color: {p['text']} !important; }}
+    [data-testid="stExpander"] summary {{ background: {p['surface']} !important; border-radius: 9px; }}
+    [data-rac][role="listbox"], [data-rac][role="option"] {{ background: {p['surface']}; color: {p['text']}; }}
+    [data-rac][role="option"][data-focused] {{ background: {p['surface_alt']}; }}
+    button[kind="secondary"], [data-testid="stBaseButton-secondary"],
+    [data-testid="stBaseButton-secondaryFormSubmit"] {{ background: {p['surface']}; color: {p['text']}; border-color: {p['border']}; }}
+    @media (max-width: 850px) {{
+        [data-testid="stMainBlockContainer"] {{ padding: 2rem 1rem; }}
+        [data-testid="stHorizontalBlock"] {{ flex-wrap: wrap; }}
+        [data-testid="stColumn"] {{ min-width: min(100%, 310px); flex: 1 1 310px; }}
+        [data-testid="stMetricValue"] {{ font-size: 1.35rem; }}
+        [data-testid="stHorizontalBlock"] {{ gap: .7rem; }}
+        [data-testid="stRadio"] > div {{ flex-wrap: wrap; }}
+    }}
+    </style>
+    """, unsafe_allow_html=True)

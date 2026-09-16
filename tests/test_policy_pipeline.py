@@ -93,7 +93,8 @@ def test_policy_null_calibration_overlap_bounds_and_dates():
     before = simulate_regional(base, edges(), list(base.sgg_code), [policy()], '2023-12-31', 2023, **kwargs)
     assert before.delta_emission_tpy.sum() == 0
     assert policy().fraction('2025-01-01') == .2  # adopted EV stock persists
-    assert replace(policy(), policy_type='industrial_control').fraction('2025-01-01') == 0
+    assert replace(policy(), policy_type='industrial_control', effect_mode='temporary').fraction('2025-01-01') == 0
+    assert replace(policy(), policy_type='industrial_control', effect_mode='persistent').fraction('2025-01-01') == .2
     assert replace(policy(), reduction_pct=0).fraction('2024-05-01') == 0
     with pytest.raises(ValueError):
         replace(policy(), targets=('99999',)).validate(list(base.sgg_code))

@@ -1,0 +1,16 @@
+{
+  "purpose": "Combine earlier conditional intervals with the new archived CAMS predictor after development-year scaled intervals lost high-PM coverage",
+  "decision_basis": "2023 and 2024 transport development results only; all later 2025 scores remain reused diagnostics",
+  "point_model": "Frozen transport_replay_v1 CAMS-only Poisson model; no refit",
+  "features": "The same 25 cutoff features plus cams_pm25_forecast",
+  "candidates": ["cams_cqr", "cams_cqr_season_risk"],
+  "reference": "Frozen cutoff_control with scaled intervals",
+  "training": "Quantile models fit 2018..Y-2, interval calibration Y-1, evaluation Y",
+  "development": [2023, 2024],
+  "diagnostic": 2025,
+  "selection": "Lowest mean 95% interval score among eligible candidates, tie shorter width. Require mean RMSE/MAE and each-fold high-PM absolute bias no worse than cutoff control, mean 95% interval score strictly better, mean width no wider, each-fold high-PM 95% coverage no worse, and each-fold overall/season 95% coverage at least min(reference,0.95)-0.01. Otherwise retain cutoff control.",
+  "gfAS_not_in_this_extension": "Incremental local GFAS benefit was inconsistent between the two development years; isolate CAMS and interval correction",
+  "new_independent_test": false,
+  "operational_forecast_validated": false,
+  "deployment_approved": false
+}

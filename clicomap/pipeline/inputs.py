@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .common import (DATA, PROCESSED, WEATHER_COLUMNS, boundaries, fingerprint,
+from .common import (DATA, PROCESSED, WEATHER_COLUMNS, boundaries, daily_dates, fingerprint,
                      lineage, require_columns, validate_keys, write_frame, write_json)
 
 
@@ -15,7 +15,7 @@ def ingest_weather(files):
         require_columns(raw, ['sgg_code', 'date', 'timezone', 'hour_count', 'valid_hours', 'aggregation', *WEATHER_COLUMNS])
         if not raw.timezone.eq('Asia/Seoul').all():
             raise ValueError('Weather must be KST daily aggregates. UTC daily means cannot be relabeled.')
-        raw['date'] = pd.to_datetime(raw.date, format='%Y-%m-%d')
+        raw['date'] = daily_dates(raw.date)
         if not set(raw.sgg_code) <= valid_codes:
             raise ValueError('Weather contains codes absent from the fixed boundary')
         validate_keys(raw)
@@ -24,12 +24,25 @@ def ingest_weather(files):
         limits = {'temperature_2m_c': (-90, 65), 'dewpoint_temperature_2m_c': (-100, 65),
                   'surface_pressure_hpa': (300, 1100), 'u10_ms': (-150, 150),
                   'v10_ms': (-150, 150), 'pblh_m': (0, 15000), 'precipitation_mm': (0, 2000)}
-        good = raw.hour_count.eq(24) & raw.valid_hours.ge(24 - 1e-8)
+        for col in ['hour_count', 'valid_hours']:
+            raw[col] = pd.to_numeric(raw[col], errors='raise')
+        good = raw.hour_count.eq(24) & np.isclose(raw.valid_hours, 24, rtol=0, atol=1e-8)
         for col, (lo, hi) in limits.items():
             good &= raw[col].between(lo, hi)
         raw['quality_flag'] = np.where(good, 'reanalysis', 'invalid_or_incomplete_weather')
         raw.loc[~good, WEATHER_COLUMNS] = np.nan
-        raw = lineage(raw, str(path), 'ECMWF/ERA5/HOURLY')
+        source = 'ECMWF/ERA5/HOURLY'  # Backward-compatible Earth Engine CSV contract.
+        if 'source' in raw:
+            sources = raw.source.drop_duplicates().tolist()
+            if len(sources) != 1 or sources[0] not in ('ECMWF/ERA5/HOURLY', 'CDS/reanalysis-era5-single-levels'):
+                raise ValueError('Unknown or mixed ERA5 weather source')
+            source = sources[0]
+        interpolation = raw.get('is_interpolated')
+        if interpolation is not None and (interpolation.isna().any() or interpolation.dtype != bool):
+            raise ValueError('is_interpolated must contain booleans')
+        raw = lineage(raw, str(path), source)
+        if interpolation is not None:
+            raw['is_interpolated'] = interpolation
         raw['source_sha256'] = fingerprint(path)['sha256']
         frames.append(raw)
     if not frames:
@@ -37,6 +50,12 @@ def ingest_weather(files):
     out = pd.concat(frames, ignore_index=True)
     validate_keys(out)
     write_frame(PROCESSED / 'weather_sgg_daily.parquet', out)
+    write_json(PROCESSED / 'weather_quality.json', {
+        'sources': [fingerprint(path) for path in files],
+        'rows': len(out), 'regions': int(out.sgg_code.nunique()),
+        'start': str(out.date.min().date()), 'end': str(out.date.max().date()),
+        'quality': out.quality_flag.value_counts().to_dict(),
+        'timezone': 'Asia/Seoul', 'policy_effect_validated': False})
     return f'Weather: {len(out):,} rows; {out.quality_flag.value_counts().to_dict()}'
 
 
@@ -96,15 +115,41 @@ def build_panel():
     if not pm_path.exists() or not weather_path.exists():
         raise ValueError('Build observed PM and ingest KST weather first')
     pm, weather = pd.read_parquet(pm_path), pd.read_parquet(weather_path)
+    require_columns(pm, ['is_real', 'pm25', 'source'])
+    require_columns(weather, ['source', *WEATHER_COLUMNS])
+    if pm.is_real.dtype != bool:
+        raise ValueError('PM is_real must contain booleans')
+    for frame in (pm, weather):
+        frame['date'] = daily_dates(frame.date)
+        if 'timezone' in frame and not frame.timezone.eq('Asia/Seoul').all():
+            raise ValueError('Panel sources must use the same KST calendar')
     validate_keys(pm)
     validate_keys(weather)
     out = pm.merge(weather, on=['sgg_code', 'date'], how='left', suffixes=('_pm', '_weather'), validate='one_to_one')
     required_weather = [c for c in WEATHER_COLUMNS if c != 'pblh_m']
-    complete_weather = out[required_weather].notna().all(axis=1)
+    complete_weather = pd.Series(np.isfinite(out[required_weather].to_numpy(float)).all(axis=1), index=out.index)
     # PBLH may be omitted only for explicitly labeled ASOS records, not missing ERA5.
-    complete_weather &= out.pblh_m.notna() | out.source_weather.eq('KMA ASOS')
-    out['training_eligible'] = out.is_real.fillna(False) & complete_weather
+    complete_weather &= np.isfinite(out.pblh_m) | (out.pblh_m.isna() & out.source_weather.eq('KMA ASOS'))
+    if 'quality_flag_weather' in out:
+        complete_weather &= out.quality_flag_weather.isin(['reanalysis', 'asos_idw'])
+    real_pm = out.is_real.fillna(False) & np.isfinite(out.pm25) & out.pm25.ge(0)
+    if 'quality_flag_pm' in out:
+        real_pm &= out.quality_flag_pm.eq('observed')
+    out['pm_eligible'], out['weather_eligible'] = real_pm, complete_weather
+    out['training_eligible'] = real_pm & complete_weather
     write_frame(PROCESSED / 'model_panel.parquet', out)
+    def coverage(keys):
+        return out.assign(year=out.date.dt.year).groupby(keys).agg(
+            rows=('training_eligible', 'size'), observed_pm=('pm_eligible', 'sum'),
+            valid_weather=('weather_eligible', 'sum'), eligible=('training_eligible', 'sum')
+        ).reset_index().to_dict('records')
+    write_json(PROCESSED / 'panel_quality.json', {
+        'sources': {'pm': fingerprint(pm_path), 'weather': fingerprint(weather_path)},
+        'rows': len(out), 'eligible': int(out.training_eligible.sum()),
+        'excluded_pm': int((~real_pm).sum()), 'excluded_weather': int((~complete_weather).sum()),
+        'coverage_by_year': coverage('year'), 'coverage_by_region': coverage('sgg_code'),
+        'coverage_by_region_year': coverage(['sgg_code', 'year']),
+        'missing_values_filled': False, 'policy_effect_validated': False})
     return f'Panel: {len(out)} rows; eligible {out.training_eligible.sum()}'
 
 

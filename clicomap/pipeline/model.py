@@ -7,8 +7,9 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+import warnings
 
-from .common import DATA, WEATHER_COLUMNS, fingerprint, require_columns, validate_keys, write_frame, write_json
+from .common import DATA, WEATHER_COLUMNS, daily_dates, require_columns, validate_keys
 
 
 def calendar_features(frame, origin, weather_columns=None):
@@ -26,14 +27,28 @@ def calendar_features(frame, origin, weather_columns=None):
 
 class ForecastBaseline:
     """Within-region OLS slopes + region intercept; train-only standardization."""
+    def __init__(self, weather_columns=None):
+        self.requested_weather_columns = WEATHER_COLUMNS if weather_columns is None else list(weather_columns)
+
     def fit(self, frame):
-        require_columns(frame, ['sgg_code', 'date', 'pm25', *WEATHER_COLUMNS])
-        self.weather_columns = [col for col in WEATHER_COLUMNS if col != 'pblh_m' or frame[col].notna().all()]
+        require_columns(frame, ['sgg_code', 'date', 'pm25', *self.requested_weather_columns])
+        validate_keys(frame)
+        daily_dates(frame.date)
+        self.weather_columns = list(self.requested_weather_columns)
+        if 'pblh_m' in self.weather_columns and frame.pblh_m.isna().all():
+            if 'source_weather' in frame and not frame.source_weather.eq('KMA ASOS').all():
+                raise ValueError('Only ASOS training may omit PBLH')
+            self.weather_columns.remove('pblh_m')
         if frame.sgg_code.nunique() < 2 or len(frame) < 100:
             raise ValueError('Insufficient regions/observations')
         if not np.isfinite(frame[['pm25', *self.weather_columns]].to_numpy(float)).all():
             raise ValueError('Nonfinite training data')
+        if frame.pm25.lt(0).any():
+            raise ValueError('Training PM must be nonnegative')
         self.origin = str(pd.to_datetime(frame.date).min().date())
+        self.train_end = str(pd.to_datetime(frame.date).max().date())
+        self.weather_min = frame[self.weather_columns].min()
+        self.weather_max = frame[self.weather_columns].max()
         x = calendar_features(frame, self.origin, self.weather_columns)
         self.center, self.scale = x.mean(), x.std().replace(0, 1)
         x = (x - self.center) / self.scale
@@ -51,67 +66,82 @@ class ForecastBaseline:
         return self
 
     def predict(self, frame, allow_unseen=False):
+        result = self.predict_diagnostics(frame, allow_unseen=allow_unseen)
+        if (result.weather_out_of_range | result.negative_prediction).any():
+            warnings.warn('OLS has out-of-training-range weather or negative predictions; '
+                          'use predict_diagnostics and do not treat these as supported concentrations.',
+                          RuntimeWarning, stacklevel=2)
+        return result.prediction
+
+    def predict_diagnostics(self, frame, allow_unseen=False):
+        """Keep raw predictions for honest scoring; flag, never silently clip/select them."""
+        require_columns(frame, ['sgg_code', 'date', *self.weather_columns])
+        validate_keys(frame)
+        daily_dates(frame.date)
+        if not np.isfinite(frame[self.weather_columns].to_numpy(float)).all():
+            raise ValueError('Nonfinite prediction weather')
         x = (calendar_features(frame, self.origin, self.weather_columns) - self.center) / self.scale
         alpha = frame.sgg_code.map(self.intercepts)
         if alpha.isna().any() and not allow_unseen:
             raise ValueError('Unseen regions need explicit spatial-holdout mode')
-        return alpha.fillna(self.global_intercept) + x.dot(self.coefficients)
+        prediction = alpha.fillna(self.global_intercept) + x.dot(self.coefficients)
+        if not np.isfinite(prediction).all():
+            raise ValueError('Nonfinite model prediction')
+        weather = frame[self.weather_columns]
+        outside = (weather.lt(self.weather_min) | weather.gt(self.weather_max)).any(axis=1)
+        return pd.DataFrame({'prediction': prediction, 'unseen_region': alpha.isna(),
+                             'weather_out_of_range': outside, 'negative_prediction': prediction.lt(0),
+                             'prediction_supported': ~alpha.isna() & ~outside & prediction.ge(0)})
 
     def artifact(self):
-        return {'model_type': 'region_FE_calendar_weather_OLS', 'origin': self.origin,
+        return {'model_type': 'region_FE_calendar_weather_OLS', 'schema_version': 2, 'origin': self.origin,
+                'train_end': self.train_end, 'weather_min': self.weather_min.to_dict(),
+                'weather_max': self.weather_max.to_dict(),
                 'weather_columns': self.weather_columns,
                 'center': self.center.to_dict(), 'scale': self.scale.to_dict(),
                 'coefficients': self.coefficients.to_dict(), 'intercepts': self.intercepts.to_dict(),
                 'global_intercept': self.global_intercept,
-                'policy_effect_validated': False, 'forecast_requires_weather': True}
+                'policy_effect_validated': False, 'forecast_requires_weather': True,
+                'prediction_contract': 'Raw OLS; check negative_prediction, weather_out_of_range and unseen_region. '
+                                       'Marginal training ranges are not a validated applicability domain.'}
+
+    @classmethod
+    def from_artifact(cls, artifact):
+        if artifact.get('schema_version') != 2 or artifact.get('model_type') != 'region_FE_calendar_weather_OLS':
+            raise ValueError('Unsupported baseline artifact')
+        obj = cls(artifact['weather_columns'])
+        obj.weather_columns = list(artifact['weather_columns'])
+        for key in ['origin', 'train_end', 'global_intercept']:
+            setattr(obj, key, artifact[key])
+        for key in ['center', 'scale', 'coefficients', 'intercepts', 'weather_min', 'weather_max']:
+            values = pd.Series(artifact[key], dtype=float)
+            if not np.isfinite(values).all():
+                raise ValueError('Nonfinite model artifact')
+            setattr(obj, key, values)
+        if (obj.scale <= 0).any() or not np.isfinite(obj.global_intercept):
+            raise ValueError('Invalid model standardization/intercept')
+        expected = [*obj.weather_columns, 'trend_years', 'sin1', 'cos1', 'sin2', 'cos2', 'sin3', 'cos3', 'weekend']
+        if any(list(getattr(obj, key).index) != expected for key in ['center', 'scale', 'coefficients']):
+            raise ValueError('Model feature order mismatch')
+        if any(list(getattr(obj, key).index) != obj.weather_columns for key in ['weather_min', 'weather_max']):
+            raise ValueError('Model weather range mismatch')
+        if (obj.weather_min > obj.weather_max).any():
+            raise ValueError('Invalid model weather ranges')
+        return obj
 
 
 def scores(y, predicted):
-    error = np.asarray(y) - np.asarray(predicted)
+    y, predicted = np.asarray(y, dtype=float), np.asarray(predicted, dtype=float)
+    if y.ndim != 1 or y.shape != predicted.shape or not len(y) or not np.isfinite([y, predicted]).all():
+        raise ValueError('Scores require equally sized, nonempty finite vectors')
+    error = y - predicted
     return {'rmse': float(np.sqrt(np.mean(error**2))), 'mae': float(np.mean(np.abs(error))),
             'bias': float(np.mean(-error)), 'n': len(error)}
 
 
 def train_baseline(path, test_year=2025):
-    if not path.exists():
-        raise ValueError('No real joined panel. Run weather ingestion and panel first.')
-    panel = pd.read_parquet(path)
-    validate_keys(panel)
-    require_columns(panel, ['training_eligible'])
-    panel = panel[panel.training_eligible].sort_values(['date', 'sgg_code']).reset_index(drop=True)
-    dates = pd.to_datetime(panel.date)
-    train = panel[dates.dt.year < test_year].copy()
-    test = panel[dates.dt.year == test_year].copy()
-    if train.empty or test.empty or train.date.nunique() < 365:
-        raise ValueError('Need >=1 year training and a nonempty held-out test year')
-    model = ForecastBaseline().fit(train)
-    test['prediction'] = model.predict(test, allow_unseen=True)
-    test['unseen_region'] = ~test.sgg_code.isin(model.intercepts.index)
-    seasonal = train.assign(month=train.date.dt.month).groupby(['sgg_code', 'month']).pm25.mean()
-    test['seasonal_baseline'] = [seasonal.get((c, m), np.nan) for c, m in zip(test.sgg_code, test.date.dt.month)]
-    comparable = test.dropna(subset=['seasonal_baseline'])
-    if comparable.empty:
-        raise ValueError('No comparable seasonal-baseline test records')
-    report = {'data': fingerprint(path), 'train_end': str(train.date.max().date()), 'test_year': test_year,
-              'temporal_test': scores(comparable.pm25, comparable.prediction),
-              'seasonal_reference': scores(comparable.pm25, comparable.seasonal_baseline),
-              'unseen_region_rows': int(test.unseen_region.sum()),
-              'interpretation': 'Weather-conditioned hindcast, not an ex-ante weather forecast',
-              'policy_effect_validated': False}
-    # Geographic groups fixed without inspecting test outcomes.
-    codes = sorted(train.sgg_code.unique())
-    holdout = set(codes[::5])
-    geo_train = train[~train.sgg_code.isin(holdout)].copy()
-    geo_test = test[test.sgg_code.isin(holdout)].copy()
-    if not geo_test.empty:
-        geo_model = ForecastBaseline().fit(geo_train)
-        report['spatial_temporal_holdout'] = scores(geo_test.pm25, geo_model.predict(geo_test, allow_unseen=True))
-    report['beats_seasonal'] = report['temporal_test']['rmse'] < report['seasonal_reference']['rmse']
-    directory = DATA / 'models' / 'baseline'
-    write_json(directory / 'model.json', model.artifact())
-    write_json(directory / 'validation.json', report)
-    write_frame(directory / 'test_predictions.parquet', test)
-    return report
+    from .baseline_validation import evaluate_baseline
+    return evaluate_baseline(path, test_year, DATA / 'models' / 'baseline')
 
 
 def two_way_fit(frame, features, outcome='pm25'):

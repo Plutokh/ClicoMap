@@ -35,6 +35,7 @@ clicomap/.streamlit/secrets.toml
 build/
 dist/
 *.egg-info/
+node_modules/
 
 # Test cache
 .pytest_cache/
@@ -46,11 +47,29 @@ clicomap/data/historical/*.xlsx
 clicomap/data/historical/*.csv
 clicomap/data/airkorea/
 data/raw/
+/clicomap/data/raw/public_collection_2026-09-09/
+/clicomap/data/raw/weather/cds/
+/clicomap/data/raw/weather/cds_validation_2026/
+/clicomap/data/raw/model_improvement_2026-09-12/
+# CDS credentials must never be committed, including accidental workspace copies.
+.cdsapirc
+.cdsapirc.*
+.adsapirc
+.adsapirc.*
+.firms_map_key*
 clicomap/data/processed/
 clicomap/data/models/
 clicomap/data/earth_engine/
 /airkorea/
 /CAPSS/
+
+# Downloaded research inputs and machine-local temporary output.
+/clicomap/data/raw/
+/tmp/
+.env
+.env.*
+!.env.example
+!.env.sample
 
 # CAPSS raw emission statistics (root-level, ~5MB; processed parquet kept in clicomap/data/capss/)
 /*배출량 통계*.csv

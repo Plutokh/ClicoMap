@@ -1,0 +1,11 @@
+{
+  "role": "Development-informed independent-test challenger, not promotion of a method that failed the original strict guard",
+  "basis": "2023/2024 development only; original season_calibration_v1 selection remains unchanged",
+  "rationale": "Evaluate nominal-coverage stability rather than requiring reproduction of the static method's 97-98% overcoverage in some seasons",
+  "challenger_rule": "Among nonstatic methods, require both development years overall 95% coverage >=0.94, every season >=0.93, mean width <=1.15*static, and mean 95% interval score <=static; choose lowest mean interval score. If none, no challenger",
+  "confirmatory_comparison": "Frozen challenger versus static on all 92 days 2026-03-01..2026-05-31; January/February are already-seen warmup",
+  "fresh_assessment": "Overall 95% coverage >=0.94, each month >=0.93, high-PM coverage >=static-0.01, width <=1.15*static and mean interval score <=static. Report all criteria without refitting or switching candidates",
+  "post_target_selection_forbidden": true,
+  "operational_forecast_validated": false,
+  "deployment_approved": false
+}

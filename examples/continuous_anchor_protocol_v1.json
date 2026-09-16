@@ -1,0 +1,21 @@
+{
+  "purpose": "Repair lost continuous concentration amplitude after the completed suppression diagnosis; development-informed design, not a new independent test",
+  "reference": "season_calibration_v1 static CAMS point and CQR bounds",
+  "features": "Same 26 issue-cutoff features plus input-only ratios to a continuous anchor; no target-day reanalysis, future outcomes or new source",
+  "anchor": "recent = mean of available prior-day 01-20 and 15-20 PM means; fallback CAMS if both missing. anchor=max(1,0.75*recent+0.25*CAMS)",
+  "candidates": {
+    "additive": "anchor + HGB squared-error residual model trained on y-anchor; clamp final prediction at zero",
+    "ratio": "anchor * HGB Poisson model trained on y/anchor with sample_weight=anchor; equivalent Poisson offset objective up to constants"
+  },
+  "hyperparameters": "Existing HGB settings: 220 trees, learning_rate .07, max_leaf_nodes 31, min_samples_leaf 80, l2 5, no early stopping. No hyperparameter search in this run",
+  "intervals": "Reuse frozen same-training-period CQR shape, shift all quantiles by new point minus old point, enforce nonnegative ordering, then independently recalibrate nonnegative CQR scores using Y-1 outcomes released by first issue (through Dec30). Static calibration only",
+  "splits": "Train 2018..Y-2, interval/probability calibration Y-1 through Dec30, evaluate all requested days of Y",
+  "development_years": [2023, 2024],
+  "diagnostic_year": 2025,
+  "selection": "Min mean development RMSE among eligible; tie MAE. Require mean RMSE strictly below static, mean MAE <=1.01*static; each year RMSE<=1.02*static, high-PM RMSE<=1.05*static, absolute high-PM bias<=static+1ug/m3, rapid-rise and rapid-fall RMSE<=1.05*static. Mean 95% interval score<=1.02*static, mean width<=1.10*static; each-year high coverage>=static-0.01 and overall/each-season coverage>=min(static,0.95)-0.01. Otherwise retain static and record rejection reasons",
+  "stress_groups": "Actual>=35 high-PM; actual-prior01_20>=20 rapid-rise; <=-20 rapid-fall. Outcome-defined groups are evaluation only, never forecast gates",
+  "new_2026_model": "Fit a separate selected research candidate on 2018..2024; calibrate on 2025 through Dec30. Preserve previous spring-frozen models and protocols",
+  "unseen_season_evaluated": false,
+  "operational_validation": false,
+  "deployment_approved": false
+}

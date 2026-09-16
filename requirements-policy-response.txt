@@ -1,0 +1,5 @@
+# Optional parser for public LassoCMAQ RDS acquisition/audits.
+# Install alongside the project's policy environment; does not change production model dependencies.
+rdata==1.1.0
+# Public Shiny protocol collection; geospatial packages come from project requirements.
+websockets>=15,<17
