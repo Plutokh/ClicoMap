@@ -1,0 +1,27 @@
+{
+  "checked_on": "2026-09-13",
+  "dataset": "cams-global-fire-emissions-gfas",
+  "version": "1.2",
+  "scope": "Source documentation advisories; not missing local files, replacement values, or reasons to remove evaluation rows",
+  "source": "https://confluence.ecmwf.int/spaces/CKB/pages/88247734/CAMS+global+biomass+burning+emissions+based+on+fire+radiative+power+GFAS+v1.2+data+documentation",
+  "source_last_updated": "2026-02-09",
+  "requested_bbox_wsen": [110, 25, 135, 45],
+  "emission_date_utc_to_model_target_days": 2,
+  "events": [
+    {"start": "2018-06-23", "end": "2018-06-27", "event": "limited_modis_observations", "scope": "global production input advisory"},
+    {"start": "2020-08-16", "end": "2020-08-16", "event": "limited_aqua_coverage", "scope": "global production input advisory"},
+    {"start": "2020-08-17", "end": "2020-11-17", "event": "aqua_unavailable", "scope": "global production input advisory", "end_interpretation": "Aqua reintroduced on 2020-11-18"},
+    {"start": "2021-02-22", "end": "2021-02-22", "event": "modis_collection_6_to_6_1_change", "scope": "production regime change date; not a one-day outage"},
+    {"start": "2022-03-31", "end": "2022-04-17", "event": "aqua_unavailable", "scope": "global production input advisory"},
+    {"start": "2024-08-09", "end": "2024-08-14", "event": "false_aqua_detection_eastern_arctic", "scope": "eastern Arctic; outside requested 25-45N box", "directly_contaminated_local_rows_identified": false, "archive_correction_status_verified": false}
+  ],
+  "interpretation": "Finite GFAS estimates do not establish complete satellite observation coverage. These dates are retained for source-regime sensitivity diagnostics; no values are imputed or removed.",
+  "height_datum_verified": false,
+  "actual_release_times_verified": false,
+  "version_cutoff": {
+    "last_supported_day": "2025-12-03",
+    "subsequent_product": "GFAS hourly 1.4.2 through ECMWF Data Portal",
+    "source": "https://forum.ecmwf.int/t/changes-to-cams-global-biomass-burning-emissions-based-on-fire-radiative-power-gfas-data-availability-on-ads-and-ecmwf-data-portal/14325",
+    "mixed_into_this_collection": false
+  }
+}

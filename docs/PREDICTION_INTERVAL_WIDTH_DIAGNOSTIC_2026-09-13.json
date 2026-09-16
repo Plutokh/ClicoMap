@@ -1,0 +1,35 @@
+{
+  "evaluation_year": 2025,
+  "evaluated_rows": 89533,
+  "high_pm_threshold_ug_m3": 35,
+  "high_pm_rows": 4866,
+  "method": "Hold stored point predictions fixed; multiply original calibrated 95% radius by factor; clip lower bound at zero. Reduced intervals have no assigned nominal coverage.",
+  "scope": "Retrospective width sensitivity diagnosis only; no model or calibration updated; not a new independent evaluation.",
+  "sources": {
+    "clicomap\\data\\models\\prediction_intervals_v1\\evaluation_2025_predictions.parquet": "a598f55ea8ee18b497c186a5ee9a9ed76edc1d370232ca76a36843dd92d0b182",
+    "clicomap\\data\\models\\prediction_intervals_v1\\calibration.json": "929413e2cf1fc6a7f85cf2becf7fa37a89679ae00dd402ab865d281e13e8c41e"
+  },
+  "scenarios": [
+    {
+      "original_95_radius_factor": 1.0,
+      "nominal_coverage": 0.95,
+      "mean_total_width_ug_m3": 16.564513464869606,
+      "empirical_coverage": 0.9462432845989747,
+      "high_pm_empirical_coverage": 0.7488697081792026
+    },
+    {
+      "original_95_radius_factor": 0.8,
+      "nominal_coverage": null,
+      "mean_total_width_ug_m3": 13.258377394501974,
+      "empirical_coverage": 0.8941954363195693,
+      "high_pm_empirical_coverage": 0.6584463625154131
+    },
+    {
+      "original_95_radius_factor": 0.6,
+      "nominal_coverage": null,
+      "mean_total_width_ug_m3": 9.944171103963827,
+      "empirical_coverage": 0.788312689176058,
+      "high_pm_empirical_coverage": 0.542334566378956
+    }
+  ]
+}

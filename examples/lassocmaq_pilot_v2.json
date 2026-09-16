@@ -1,0 +1,34 @@
+{
+  "bundle_id": "lassocmaq_chungnam_industry_four_month_v2",
+  "status": "research_interpolation_checked",
+  "source_region_id": "44",
+  "source_sector": "Industry",
+  "pollutant_mode": "source_model_sector_bundle",
+  "period": "source_model_representative_four_months",
+  "construction_reductions": [
+    0,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "external_contact_policy": "forbidden_by_user",
+  "production_enabled": false,
+  "conditions": [
+    "충남 도 전체의 공개 모형 Industry 배출 묶음만 비례 조정. 특정 시군구·사업장 또는 NOx 단독 저감이 아님.",
+    "공개 모형의 대표4개월 조건 평균. 미래 예보·완전한 연평균·현재 배출재고의 효과로 전용하지 않음.",
+    "프로젝트 행정경계와 격자의 교차 면적 가중 평균. 경북 동쪽 도서 일부 제외; 인구 가중 아님.",
+    "보간 검증은 동일 공개 축약모형 기준. 실제 정책효과 신뢰구간이나 원 CMAQ 독립 검증이 아님.",
+    "논문상2015재고·2017기상. 공개 배포 모델의 별도 버전 식별자는 제공되지 않음."
+  ],
+  "bundle_path": "clicomap\\data\\processed\\lassocmaq_pilot_v2\\response_bundle.json",
+  "heldout_reductions": [
+    0.05,
+    0.15,
+    0.25
+  ],
+  "geography_recovered": true,
+  "regional_curve_fitted": true,
+  "interpolation_checked": true,
+  "raw_ctm_validated": false,
+  "causal_effect_validated": false
+}

@@ -1,0 +1,29 @@
+{
+  "version": "1",
+  "scope": "Research-grade weather-conditioned PM2.5 hindcast; NOT a causal policy model or operational weather forecast",
+  "development_years": [2023, 2024],
+  "reused_benchmark_year": 2025,
+  "fresh_test_year": 2026,
+  "selection_rule": "Select using development years only; inspect fresh test only after freezing model and features. A failed fresh test is not reused as an untouched holdout.",
+  "thresholds_are": "Project engineering targets fixed before candidate fitting, not regulatory or universal scientific standards",
+  "criteria": {
+    "rmse_improvement_over_each_reference_min": 0.10,
+    "mae_improvement_over_persistence_min": 0.05,
+    "absolute_bias_max_ug_m3": 1.0,
+    "high_pm_threshold_ug_m3": 35.0,
+    "high_pm_rmse_max_ug_m3": 20.0,
+    "high_pm_absolute_bias_max_ug_m3": 10.0,
+    "season_rmse_ratio_to_persistence_max": 1.05,
+    "district_fraction_not_worse_than_persistence_min": 0.80,
+    "district_min_evaluation_days": 60,
+    "finite_nonnegative_prediction_fraction": 1.0,
+    "prediction_coverage_of_eligible_rows_min": 0.99,
+    "paired_week_block_bootstrap_rmse_difference_ci_upper_max": 0.0,
+    "fresh_test_min_days": 30
+  },
+  "references": ["previous_calendar_day_pm25", "training_region_month_mean"],
+  "diagnostics_required": ["time-ordered development splits", "fixed geographic block with labeled historical-observation availability", "extreme event audit", "missingness and source lineage", "saved-model roundtrip"],
+  "never_approve_from": ["repeated 2025 tuning", "dropping high errors", "synthetic targets", "same-day PM or future PM predictors", "unverified wildfire zeroes"],
+  "policy_effect_validated": false,
+  "operational_forecast_validated": false
+}

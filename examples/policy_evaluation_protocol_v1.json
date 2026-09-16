@@ -1,0 +1,38 @@
+{
+  "version": "kospo_feasibility_2026-09-13_v1",
+  "status": "data_readiness_protocol_not_effect_estimation_registration",
+  "scope": "KOSPO industrial P0 only; Seoul vehicle and CTM audits remain unstarted",
+  "readiness": "insufficient_policy_evidence",
+  "policy_effect_validated": false,
+  "first_candidate": "hadong_environmental_retrofit",
+  "candidate_selection_basis": "Evidence and data coverage; no treatment date or candidate selected from emission drops or estimated effect size",
+  "candidate_registry": "examples/kospo_policy_candidates_v1.json",
+  "observation_grain": "reported plant-unit-pollutant-calendar month",
+  "raw_unit": "kg per calendar month",
+  "pollutants": ["SOx", "NOx", "total_dust"],
+  "convert_total_dust_to_pm25": false,
+  "physical_unit_crosswalk_status": "pending; reported keys are not certified physical generator IDs",
+  "zero_rule": "Keep reported zero; LNG SOx/dust as unmeasured by published scope, other zeros unresolved pending activity and measurement logs",
+  "measurement_conflict_rule": "Quarantine positive LNG SOx/dust values; retain raw values and audit trail until provider confirms coverage and facility type",
+  "missing_month_rule": "No zero fill or interpolated fake operation. Coverage within first-last observed row is not lifecycle coverage",
+  "pre_period_target_months": 24,
+  "post_period_target_months": 12,
+  "period_target_is_statistical_guarantee": false,
+  "minimum_evidence_before_estimation": [
+    "Actual unit-specific control-equipment commissioning dates and operational records, distinct from announcements/spending",
+    "Verified vintage-aware unit/stack-to-generator crosswalk with capacity and fuel history",
+    "Monthly generation with documented units and gross/net boundary, fuel use and start/stop/outage history",
+    "Measurement flags including unmeasured/offline/valid zero and anomaly resolution",
+    "Untreated or not-yet-treated comparators with spillover and simultaneous-policy review",
+    "Pretreatment coverage, missingness rules, estimator and inference unit fixed before effect estimation"
+  ],
+  "effect_targets": {
+    "technical_performance": "Pollutant kg/MWh at comparable load/fuel; conditional engineering performance, not automatically total policy effect",
+    "total_stack_emissions": "kg/month policy counterfactual including generation changes when generation is affected by policy",
+    "ambient_concentration": "Separate causal and dispersion validation; stack emission change alone cannot establish local PM2.5 effect"
+  },
+  "generation_as_control": "For dispatch restrictions generation is a policy mediator; do not adjust it away when estimating total effect",
+  "controls": "No automatic use of same-site other units, nearby districts, post-policy PM/CAMS or domestic emission inputs as exogenous controls",
+  "api_data_access": "GW metadata and machine-readable unit fields verified; authenticated actual generation/dispatch records not acquired",
+  "next_gate": "Resolve first candidate unit/date/activity join, then write a case-specific estimation protocol; otherwise retain insufficient_policy_evidence"
+}

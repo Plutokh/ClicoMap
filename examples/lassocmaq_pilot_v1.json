@@ -1,0 +1,54 @@
+{
+  "schema_version": "lassocmaq_pilot_v1",
+  "status": "two_emulator_outputs_acquired_regional_mapping_missing",
+  "scope_decided_before_response_evaluation": true,
+  "source_region": "Chungnam",
+  "source_region_label": "충청남도",
+  "region_selection_reason": "사업장 감축 시범을 위한 도 단위 산업 후보. 효과가 큰 지역을 사후 선택한 것이 아님.",
+  "source_sector": "Industry",
+  "emission_control": "one published sector-region scaling factor; species mixture follows source model",
+  "nox_only_control": false,
+  "capss_manufacturing_combustion_equivalent": false,
+  "inventory_year_documented_in_paper": 2015,
+  "meteorological_year_documented_in_paper": 2017,
+  "simulated_months": [
+    1,
+    4,
+    7,
+    10
+  ],
+  "output": "mean over available four-month PM2.5 outputs, not a complete annual mean",
+  "source_type": "LassoCMAQ public emulator output, not original CMAQ perturbation output",
+  "source_url": "http://220.70.0.234:8080/",
+  "paper_url": "https://eartharxiv.org/repository/view/12418/",
+  "construction_reductions": [
+    0.0,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "heldout_reductions": [
+    0.05,
+    0.15,
+    0.25
+  ],
+  "validation_scope": "interpolation against the same public emulator only",
+  "engineering_mae_target_ug_m3": 0.1,
+  "engineering_p90_target_ug_m3": 0.25,
+  "material_difference_ug_m3": 0.5,
+  "paired_delta": "G(alternative) - G(reference)",
+  "monotonicity_constraint": false,
+  "extrapolation": "reject",
+  "tonnes_to_concentration_coefficient": null,
+  "raw_ctm_validation": false,
+  "observed_causal_validation": false,
+  "production_enabled": false,
+  "original_municipality_nox_annual_mvp_status": "unchanged_not_acquired",
+  "acquired_reductions": [
+    0,
+    0.1
+  ],
+  "remaining_acquisition_condition": "grid coordinates/order and sector/species mapping must be resolved first",
+  "regional_coefficients_confirmed": false,
+  "grid_secant_available": true
+}

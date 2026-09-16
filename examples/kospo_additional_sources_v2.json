@@ -1,0 +1,19 @@
+[
+  {"id":"public_data_list","url":"https://www.kospo.co.kr/kospo/869/subview.do","kind":"metadata"},
+  {"id":"sustainability_index","url":"https://www.kospo.co.kr/kospo/841/subview.do","kind":"metadata"},
+  {"id":"environment_index","url":"https://www.kospo.co.kr/kospo/266/subview.do","kind":"metadata"},
+  {"id":"data_guide","url":"https://www.kospo.co.kr/kospo/kospo/fileDownload.do?fileName=%2Fsites%2Fkospo%2Fdownload%2F%ED%95%9C%EA%B5%AD%EB%82%A8%EB%B6%80%EB%B0%9C%EC%A0%84+%EA%B3%B5%EA%B3%B5%EB%8D%B0%EC%9D%B4%ED%84%B0+%ED%99%9C%EC%9A%A9+%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81.pdf","kind":"document"},
+  {"id":"fuel_api","url":"https://www.data.go.kr/data/15125322/openapi.do","kind":"metadata"},
+  {"id":"generation_keyless_probe","url":"https://apis.data.go.kr/B552520/GenInfo/getDataService?strSdate=20231128&strEdate=20231128&numOfRows=1&pageNo=1","kind":"access_probe"},
+  {"id":"sustainability_26","url":"https://www.kospo.co.kr/kospo/kospo/fileDownload.do?fileName=%2Fsites%2Fkospo%2Fdownload%2Fsustainability_report_kor_26.pdf","kind":"document"},
+  {"id":"environment_details","url":"https://www.kospo.co.kr/kospo/497/subview.do","kind":"metadata"},
+  {"id":"sustainability_2023_ksa","url":"https://ksaesg.or.kr/pop_file_download.php?img_type=img_list&no=1230&target=display","kind":"document"},
+  {"id":"sustainability_2024_ksa","url":"https://ksaesg.or.kr/pop_file_download.php?img_type=img_list&no=1721&target=display","kind":"document"},
+  {"id":"generation_by_fuel_metadata","url":"https://www.data.go.kr/data/15119363/fileData.do","kind":"metadata"},
+  {"id":"kogas_2024","url":"https://kind.krx.co.kr/external/2024/09/09/000186/20240909000509/2024%20KOGAS%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C.pdf","kind":"document"},
+  {"id":"air_kospo","url":"https://air.kospo.co.kr/","kind":"metadata"},
+  {"id":"air_discharge","url":"https://air.kospo.co.kr/discharge/","kind":"metadata"},
+  {"id":"air_density","url":"https://air.kospo.co.kr/density/","kind":"metadata"},
+  {"id":"air_density_script","url":"https://air.kospo.co.kr/assets/density-c59b7a34.js","kind":"public_script","local_filename":"air_density.js"},
+  {"id":"generation_by_fuel","url":"https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003509304&fileDetailSn=1&insertDataPrcus=N","kind":"csv"}
+]

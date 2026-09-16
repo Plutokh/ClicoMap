@@ -54,29 +54,29 @@ def weight_matrix(edges, codes, weather=None, max_km=180.0, decay_km=70.0, calm_
     base[dist > max_km] = 0
     if weather is not None and weather.sgg_code.duplicated().any():
         raise ValueError('Weather must contain at most one date per region')
-    lookup = {} if weather is None else weather.set_index('sgg_code')[['u10_ms', 'v10_ms']].to_dict('index')
-    matrix = np.zeros((len(codes), len(codes)))
-    fallback = []
-    for code in codes:
-        mask = edges.source_sgg.eq(code).to_numpy()
-        weights = base[mask].copy()
-        wind = lookup.get(code, {})
-        u, v = wind.get('u10_ms', np.nan), wind.get('v10_ms', np.nan)
-        missing = not np.isfinite([u, v]).all() or np.hypot(u, v) < calm_ms
-        if not missing:
-            angle = np.deg2rad(edges.loc[mask, 'bearing_deg'].to_numpy())
-            alignment = (u * np.sin(angle) + v * np.cos(angle)) / np.hypot(u, v)
-            weights *= np.maximum(alignment, 0)**2
-            if weights.sum() == 0:
-                weights = base[mask].copy()
-                missing = True
-        total = weights.sum()
-        if total > 0:
-            weights /= total
-        for receptor, weight in zip(edges.loc[mask, 'receptor_sgg'], weights):
-            matrix[index[code], index[receptor]] = weight
-        fallback.append({'sgg_code': code, 'weather_fallback': bool(missing), 'isolated': bool(total == 0)})
-    return matrix, pd.DataFrame(fallback)
+    # Vectorized source/receptor calculation makes daily paired runs practical.
+    n = len(codes)
+    source = edges.source_sgg.map(index).to_numpy(dtype=int)
+    receptor = edges.receptor_sgg.map(index).to_numpy(dtype=int)
+    wind = pd.DataFrame(index=codes, columns=['u10_ms', 'v10_ms'], dtype=float)
+    if weather is not None:
+        wind = weather.set_index('sgg_code')[['u10_ms', 'v10_ms']].reindex(codes)
+    u, v = wind.u10_ms.to_numpy(float), wind.v10_ms.to_numpy(float)
+    speed = np.hypot(u, v)
+    fallback = ~np.isfinite(u) | ~np.isfinite(v) | (speed < calm_ms) | (speed == 0)
+    angle = np.deg2rad(edges.bearing_deg.to_numpy())
+    alignment = (u[source] * np.sin(angle) + v[source] * np.cos(angle)) / np.where(speed[source] > 0, speed[source], 1)
+    directed = base * np.maximum(alignment, 0)**2
+    weights = np.where(fallback[source], base, directed)
+    totals = np.bincount(source, weights=weights, minlength=n)
+    fallback |= totals == 0
+    weights = np.where(fallback[source], base, weights)
+    totals = np.bincount(source, weights=weights, minlength=n)
+    weights = np.divide(weights, totals[source], out=np.zeros_like(weights), where=totals[source] > 0)
+    matrix = np.zeros((n, n))
+    matrix[source, receptor] = weights
+    quality = pd.DataFrame({'sgg_code': codes, 'weather_fallback': fallback, 'isolated': totals == 0})
+    return matrix, quality
 
 
 def export_boundaries():

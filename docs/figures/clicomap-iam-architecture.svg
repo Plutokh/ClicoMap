@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1200" viewBox="0 0 1320 1200" role="img" aria-labelledby="title description">
+  <title id="title">ClicoMap: GAINS 계열의 모듈 구성을 참고한 지역 대기질 정책평가 아키텍처</title>
+  <desc id="description">왼쪽의 배출 산정, 공간 영향과 농도 반응, 정책 평가 모듈이 단일 수직 화살표로 연결된다. 오른쪽의 배출 및 정책 자료, 기상 및 공간 자료, 농도 환산 가정이 각 대응 모듈로 들어간다. 점선 영역은 아직 구현되지 않은 CTM 반응계수와 건강영향 및 비용평가 확장을 뜻한다. 이는 GAINS-Korea나 SHERPA의 구현을 그대로 사용했다는 의미가 아니다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#53687A" stroke-width="1.8" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: 'Malgun Gothic', '맑은 고딕', 'Noto Sans CJK KR', sans-serif; fill: #22384A; }
+      .title { font-size: 37px; font-weight: 700; }
+      .sub { font-size: 23px; fill: #526879; }
+      .column { font-size: 24px; font-weight: 700; }
+      .heading { font-size: 29px; font-weight: 700; }
+      .number { font-size: 24px; font-weight: 700; fill: #4A7488; }
+      .body { font-size: 24px; }
+      .small { font-size: 21px; fill: #526879; }
+      .tiny { font-size: 19px; fill: #526879; }
+      .future { font-size: 22px; fill: #657783; }
+      .box { stroke: #A9BEC9; stroke-width: 1.6; }
+      .input { fill: #F7F9FB; stroke: #C8D3DC; stroke-width: 1.6; }
+      .planned { fill: #FFFFFF; stroke: #A9B7C1; stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .link { fill: none; stroke: #53687A; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1320" height="1200" fill="#FFFFFF"/>
+
+  <text x="64" y="64" class="title">ClicoMap 모델 아키텍처</text>
+  <text x="64" y="105" class="sub">GAINS 계열의 배출–대기 반응–정책평가 구조를 지역 단위로 재구성</text>
+  <line x1="64" y1="131" x2="1256" y2="131" stroke="#DDE4E9" stroke-width="1.4"/>
+  <text x="64" y="166" class="small">평가 설계: 같은 활동 경로·기상·외부 배경 조건에서 기준 패키지와 정책 패키지를 비교</text>
+
+  <text x="64" y="220" class="column">모델 계산</text>
+  <text x="768" y="220" class="column">입력·외부 자료</text>
+  <line x1="64" y1="234" x2="640" y2="234" stroke="#BBCDD5" stroke-width="2"/>
+  <line x1="768" y1="234" x2="1256" y2="234" stroke="#D6DFE6" stroke-width="2"/>
+
+  <!-- Stage 1. The paired packages stay inside the emissions module. -->
+  <rect x="64" y="256" width="576" height="218" rx="7" fill="#EDF5F8" class="box"/>
+  <text x="88" y="300" class="number">01</text>
+  <text x="137" y="300" class="heading">배출 산정</text>
+  <text x="88" y="340" class="body">공통 배출경로 × 정책별 잔여 배출비율</text>
+  <rect x="88" y="361" width="252" height="47" rx="4" fill="#FFFFFF" stroke="#C5D3DD"/>
+  <rect x="364" y="361" width="252" height="47" rx="4" fill="#FFFFFF" stroke="#A9C7BA"/>
+  <text x="214" y="392" text-anchor="middle" class="body">기준 패키지 E_ref</text>
+  <text x="490" y="392" text-anchor="middle" class="body">정책 패키지 E_policy</text>
+  <text x="352" y="448" text-anchor="middle" class="body">ΔE = E_policy − E_ref</text>
+
+  <rect x="768" y="256" width="488" height="218" rx="7" class="input"/>
+  <text x="792" y="300" class="heading">배출·활동·정책 자료</text>
+  <text x="792" y="341" class="body">CAPSS · 지역 × 부문 × 물질</text>
+  <text x="792" y="380" class="body">활동량·잔여 배출계수 경로 가정</text>
+  <text x="792" y="419" class="body">EV 전환 · 사업장 저감 패키지</text>
+  <text x="792" y="452" class="small">대상·물질·감축률·적용비중·도입 일정</text>
+  <path d="M768 365 H640" class="link"/>
+
+  <path d="M352 474 V539" class="link"/>
+  <text x="374" y="514" class="small">물질별·지역별 배출 변화 ΔE</text>
+
+  <!-- Stage 2. Current screening is explicitly distinguished from a future CTM emulator. -->
+  <rect x="64" y="540" width="576" height="222" rx="7" fill="#EEF6F2" class="box"/>
+  <text x="88" y="584" class="number">02</text>
+  <text x="137" y="584" class="heading">공간 영향·농도 반응</text>
+  <text x="88" y="625" class="body">현재: 직접 ΔE · 주변 Wᵀ × ΔE</text>
+  <text x="88" y="664" class="body">θ 입력 시 가정 ΔPM₂.₅ 환산</text>
+  <rect x="88" y="686" width="528" height="52" rx="4" class="planned"/>
+  <text x="352" y="720" text-anchor="middle" class="future">후속 교체: CTM 기반 배출원–수용지 모형</text>
+
+  <rect x="768" y="540" width="488" height="222" rx="7" class="input"/>
+  <text x="792" y="584" class="heading">기상·공간·환산 조건</text>
+  <text x="792" y="625" class="body">경계·거리·인접성 · 일별 바람</text>
+  <text x="792" y="664" class="body">가정 θ · 주변 파급비율</text>
+  <text x="792" y="703" class="small">국외 배경: 공유 조건명만 기록</text>
+  <text x="792" y="737" class="small">후속: 동아시아 CTM 실험·반응계수</text>
+  <path d="M768 651 H640" class="link"/>
+
+  <path d="M352 762 V827" class="link"/>
+  <text x="374" y="803" class="small">ΔE · 공간 영향지표 · 가정 ΔPM₂.₅</text>
+
+  <!-- Stage 3. The impact-and-cost branch is a future extension, not a current model output. -->
+  <rect x="64" y="828" width="576" height="218" rx="7" fill="#FCF6EB" class="box"/>
+  <text x="88" y="872" class="number">03</text>
+  <text x="137" y="872" class="heading">정책 평가</text>
+  <text x="88" y="913" class="body">지역·기간별 배출 변화와 파급 비교</text>
+  <text x="88" y="952" class="body">일별 → 기간 평균 · 지도 · 가정 범위</text>
+  <rect x="88" y="974" width="528" height="48" rx="4" class="planned"/>
+  <text x="352" y="1006" text-anchor="middle" class="future">후속 확장: 건강영향 · 비용편익·최적화</text>
+
+  <rect x="768" y="828" width="488" height="218" rx="7" class="planned"/>
+  <text x="792" y="872" class="heading">영향·비용 자료</text>
+  <text x="792" y="913" class="body">인구 노출 · 농도–반응 함수</text>
+  <text x="792" y="952" class="body">저감기술 비용 · 편익 평가 기준</text>
+  <text x="792" y="1006" class="small">후속 확장용 · 현재 미연결</text>
+  <path d="M768 998 H640" class="link" stroke-dasharray="6 5"/>
+
+  <line x1="64" y1="1080" x2="1256" y2="1080" stroke="#DDE4E9" stroke-width="1.4"/>
+  <path d="M64 1112 H110" class="link"/>
+  <text x="122" y="1119" class="small">현재 계산·자료 흐름</text>
+  <rect x="378" y="1099" width="37" height="24" rx="2" class="planned"/>
+  <text x="429" y="1119" class="small">후속 교체·확장</text>
+  <text x="756" y="1119" class="small">250개 고정 시군구 · 일별 계산</text>
+  <text x="64" y="1162" class="tiny">구조 참고: Woo et al. (2024), Fig. 1 · Thunis et al. (2016) · Pisoni et al. (2019)</text>
+</svg>

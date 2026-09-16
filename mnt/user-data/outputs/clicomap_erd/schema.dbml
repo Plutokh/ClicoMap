@@ -1,0 +1,578 @@
+// =====================================================================
+// ClicoMap DB Schema v1.0
+// =====================================================================
+// Storage  : DuckDB + Parquet
+// 구조      : 3-layer (Raw → Long Tidy → Wide Model View)
+// 단위 통일 : 모델 학습 최종 단위 = sgg × year
+// Raw 보존  : 시간·일 단위 그대로 (Phase 2 nowcasting 재활용)
+// 출처      : DATA.md (Tier 1·2·3 총 30개 변수)
+// dbdiagram.io 에 붙여넣으면 ERD 자동 렌더링됨.
+// =====================================================================
+
+
+// =====================================================================
+// 0. 마스터 / 매핑 테이블 (모든 변수의 join key 기준)
+// =====================================================================
+
+Table sgg_master {
+  sgg_code       varchar [pk, note: 'KOSIS 5자리 행정코드 (예: 11110 = 서울 종로구)']
+  sido_code      varchar [not null, note: '시도 2자리 (예: 11 = 서울)']
+  sido_name      varchar [not null]
+  sgg_name       varchar [not null]
+  area_km2       double  [note: '시군구 면적, 인구밀도 계산용']
+  centroid_lat   double  [note: '시군구 중심 위도, ASOS·격자 최근접 매핑용']
+  centroid_lon   double
+  is_active      boolean [default: true, note: '행정구역 변경으로 폐지된 코드 false']
+  effective_from date    [note: '코드 발효일']
+  effective_to   date    [note: '폐지일 (현재 active면 NULL)']
+
+  indexes {
+    sido_code
+    (sido_code, sgg_name) [unique]
+  }
+
+  Note: '''
+  226개 시군구 마스터 테이블. 모든 변수의 join key.
+  sgg_alias.yaml 로 행정구역 변경 (2014 청주·청원 통합 등) 통일 후 적재.
+  '''
+}
+
+Table sgg_alias {
+  old_sgg_name varchar [pk, note: '폐지된 시군구명 (예: 충북_청원군)']
+  new_sgg_code varchar [not null, ref: > sgg_master.sgg_code]
+  changed_date date    [not null]
+  reason       varchar [note: '변경 사유 (통합·분리·승격)']
+
+  Note: '원천 데이터의 옛 행정구역명을 현재 sgg_code 로 매핑.'
+}
+
+Table station_master {
+  station_code varchar [pk, note: '에어코리아 측정소 코드']
+  station_name varchar [not null]
+  sgg_code     varchar [not null, ref: > sgg_master.sgg_code, note: '공간조인 결과']
+  lat          double
+  lon          double
+  station_type varchar [note: '도시대기 / 도로변 / 국가배경 등']
+  is_active    boolean [default: true]
+  effective_from date
+  effective_to   date  [note: '측정소 이전·폐쇄 추적 (대기환경연보 부록)']
+
+  indexes {
+    sgg_code
+    station_type
+  }
+
+  Note: '''
+  PM2.5·NH3 측정소. 시군구 공간조인은 1회성 처리 후 저장.
+  station_code 변경 이력은 effective_from/to 로 추적.
+  '''
+}
+
+Table asos_station_master {
+  asos_id        varchar [pk, note: 'KMA ASOS 지점번호 (예: 108 = 서울)']
+  asos_name      varchar [not null]
+  lat            double
+  lon            double
+  elevation_m    double
+  effective_from date
+  effective_to   date
+
+  Note: 'ASOS 102개소. 시군구별 최근접 매핑은 sgg_asos_mapping 에 별도 저장.'
+}
+
+Table sgg_asos_mapping {
+  sgg_code      varchar [ref: > sgg_master.sgg_code]
+  asos_id       varchar [ref: > asos_station_master.asos_id]
+  distance_km   double  [note: '시군구 centroid 와 ASOS 간 거리, 가중치 보간용']
+  is_primary    boolean [default: false, note: '시군구의 최근접 ASOS면 true']
+
+  indexes {
+    (sgg_code, asos_id) [pk]
+    sgg_code
+  }
+
+  Note: 'ASOS 102 → 시군구 226 최근접 매핑. 1:N (1 ASOS 가 여러 시군구 커버 가능).'
+}
+
+Table era5_grid_master {
+  grid_id varchar [pk, note: '0.25° 격자 식별자 (예: 37.50N_127.00E)']
+  lat     double  [not null]
+  lon     double  [not null]
+
+  Note: 'ERA5 한국 영토 격자 약 80개. PBLH·V850 출처.'
+}
+
+Table sgg_era5_mapping {
+  sgg_code varchar [ref: > sgg_master.sgg_code]
+  grid_id  varchar [ref: > era5_grid_master.grid_id]
+  weight   double  [note: 'IDW 가중치 (합=1)']
+
+  indexes {
+    (sgg_code, grid_id) [pk]
+    sgg_code
+  }
+
+  Note: '시군구별 ERA5 격자 IDW 보간 가중치 (4개 인접 격자 기준).'
+}
+
+Table variable_catalog {
+  var_id          varchar [pk, note: 'DATA.md ID (TGT, M1..M9, C1..C5, P1..P10, L1..L4)']
+  var_name        varchar [not null]
+  category        varchar [not null, note: 'target/meteorology/precursor/policy/foreign']
+  unit            varchar [not null]
+  raw_resolution  varchar [not null, note: 'hourly/daily/monthly/quarterly/yearly/5yearly']
+  spatial_scope   varchar [not null, note: 'station/sgg/grid/national']
+  source_id       varchar [not null, ref: > source_catalog.source_id]
+  tier            int     [not null, note: '1=Phase1 필수, 2=Tier2, 3=Tier3']
+  expected_sign   varchar [note: 'PM2.5 에 대한 예상 부호 (+/-/complex)']
+  reference_doi   varchar [note: '예상 부호 근거 문헌 DOI']
+  is_simulation_input boolean [default: false, note: '시나리오 슬라이더 입력 가능 여부']
+  notes           text
+
+  Note: '''
+  30개 변수의 메타정보 단일 진실 공급원.
+  Wide 패널의 모든 컬럼이 이 카탈로그를 통해 정의된다.
+  '''
+}
+
+Table source_catalog {
+  source_id    varchar [pk, note: '예: airkorea, kma_asos, era5, capss, kosis, ...']
+  source_name  varchar [not null]
+  url          varchar
+  api_endpoint varchar
+  requires_auth boolean
+  rate_limit   varchar [note: '예: 500/day (개발계정)']
+  license      varchar
+  contact      varchar
+
+  Note: '데이터 출처 카탈로그. 가입·API 한도 추적용.'
+}
+
+
+// =====================================================================
+// 1. LAYER 1 — Raw 원천 해상도 보존
+// =====================================================================
+// 시간·일 단위 그대로 적재. Phase 2 nowcasting 에서 재활용.
+// 적재 후 불변 (append-only). 결측은 NaN 보존.
+// =====================================================================
+
+Table raw_pm25_hourly {
+  station_code varchar [not null, ref: > station_master.station_code]
+  obs_datetime timestamp [not null]
+  pm25         double  [note: '결측 시 NULL, 0 대체 금지']
+  pm10         double  [note: '보조 변수']
+  data_grade   varchar [note: '확정/잠정']
+  source_file  varchar [note: '원천 파일명 (재현성 추적)']
+  fetched_at   timestamp [default: `now()`]
+
+  indexes {
+    (station_code, obs_datetime) [pk]
+    obs_datetime
+  }
+
+  Note: '''
+  TGT (PM2.5). 한국환경공단 최종확정 측정자료.
+  2015~ 시간 단위 보존. Phase 1 에서는 연 집계 후 패널 투입.
+  '''
+}
+
+Table raw_asos_hourly {
+  asos_id      varchar [not null, ref: > asos_station_master.asos_id]
+  obs_datetime timestamp [not null]
+  wind_speed   double  [note: 'M2, m/s']
+  wind_direction double [note: 'M2 보조, degree']
+  precipitation double [note: 'M3, mm']
+  rh           double  [note: 'M4, %']
+  temperature  double  [note: 'M5, °C']
+  mslp         double  [note: 'M6, hPa']
+  is_dust_day  boolean [note: 'M8, 황사관측 일']
+  source_file  varchar
+  fetched_at   timestamp [default: `now()`]
+
+  indexes {
+    (asos_id, obs_datetime) [pk]
+  }
+
+  Note: 'M2~M6, M8. ASOS 시간 단위 원천. Phase 2 nowcasting 활용 가능.'
+}
+
+Table raw_era5_hourly {
+  grid_id      varchar [not null, ref: > era5_grid_master.grid_id]
+  obs_datetime timestamp [not null]
+  pblh         double  [note: 'M1, m (Planetary Boundary Layer Height)']
+  v850         double  [note: 'M7, m/s (850hPa 자오풍속)']
+  source_file  varchar
+  fetched_at   timestamp [default: `now()`]
+
+  indexes {
+    (grid_id, obs_datetime) [pk]
+  }
+
+  Note: '''
+  M1, M7. ECMWF ERA5.
+  한국 영토 80개 격자만 저장 → 압축 시 관리 가능한 크기.
+  '''
+}
+
+Table raw_lrtt_baengnyeong_hourly {
+  obs_datetime timestamp [pk]
+  pm25         double  [note: 'L1, 백령도 측정소 PM2.5']
+  source_file  varchar
+  fetched_at   timestamp [default: `now()`]
+
+  Note: 'L1. 백령도 단일 측정소이므로 station_code 별도 없이 시간만 PK.'
+}
+
+Table raw_lrtt_china_hourly {
+  city_name    varchar [not null, note: '베이징/톈진/상하이/칭다오/지난']
+  obs_datetime timestamp [not null]
+  pm25         double  [note: 'L2']
+  source_id    varchar [default: 'openaq']
+  fetched_at   timestamp [default: `now()`]
+
+  indexes {
+    (city_name, obs_datetime) [pk]
+  }
+
+  Note: 'L2. OpenAQ 중국 5도시 PM2.5.'
+}
+
+
+// =====================================================================
+// 2. LAYER 2 — Long Tidy (single source of truth)
+// =====================================================================
+// 시군구 × 연 × 변수ID × 값 + 풍부한 메타플래그.
+// 새 변수 추가가 ALTER TABLE 없이 INSERT 한 줄로 끝남.
+// VIF·결측률·source 추적이 SQL 한 줄.
+// =====================================================================
+
+Table var_panel_long {
+  sgg_code        varchar [not null, ref: > sgg_master.sgg_code]
+  year            int     [not null]
+  var_id          varchar [not null, ref: > variable_catalog.var_id]
+  value           double  [note: '결측 NaN 보존']
+
+  // ─ 메타플래그 (모델 학습 시 필수 추적 정보) ─
+  is_interpolated boolean [default: false, note: '시간/공간 보간 여부 (산림 5년 → 연 등)']
+  is_lagged_value boolean [default: false, note: 'CAPSS 2~3년 lag 로 최신값 carry-forward 여부']
+  is_aggregated   boolean [default: false, note: '시간/분기 → 연 집계 여부']
+  source_id       varchar [ref: > source_catalog.source_id]
+  source_file     varchar [note: '원천 파일 추적']
+  quality_flag    varchar [note: 'OK/PARTIAL/PROXY/MISSING']
+
+  // ─ 적재 추적 ─
+  ingested_at     timestamp [default: `now()`]
+  ingested_by     varchar [note: '스크립트명 (예: ingest_capss.py v0.3)']
+
+  indexes {
+    (sgg_code, year, var_id) [pk]
+    var_id
+    (year, var_id)
+    source_id
+  }
+
+  Note: '''
+  single source of truth.
+  새 변수 추가 = INSERT 한 줄. ALTER 불필요.
+  Wide 패널은 이 테이블 위의 PIVOT View 로 생성.
+
+  쿼리 예시:
+    -- 2022년 모든 변수의 결측률
+    SELECT var_id,
+           SUM(CASE WHEN value IS NULL THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS missing_rate
+    FROM var_panel_long
+    WHERE year = 2022
+    GROUP BY var_id;
+
+    -- 보간/lag 값 비율 추적
+    SELECT var_id,
+           AVG(CAST(is_interpolated AS INT)) AS interp_rate,
+           AVG(CAST(is_lagged_value AS INT))  AS lag_rate
+    FROM var_panel_long
+    GROUP BY var_id;
+  '''
+}
+
+// 인구는 월 단위 원천을 보존 후 연 평균으로 var_panel_long 에 적재.
+Table raw_population_monthly {
+  sgg_code  varchar [not null, ref: > sgg_master.sgg_code]
+  year_month date   [not null, note: '월말 기준']
+  population int    [note: '주민등록 인구']
+  households int
+  source_file varchar
+  fetched_at timestamp [default: `now()`]
+
+  indexes {
+    (sgg_code, year_month) [pk]
+  }
+
+  Note: 'P1 원천. 월말 기준. 연 평균 = 12개월 평균으로 var_panel_long 에 적재.'
+}
+
+
+// =====================================================================
+// 3. LAYER 3 — Wide Model View (DuckDB VIEW, 저장 안 함)
+// =====================================================================
+// PanelOLS·XGBoost·Prophet 입력 형식.
+// 실제 SQL VIEW 정의는 sql/views/panel_wide.sql 참조.
+// =====================================================================
+
+// 가상 테이블 (VIEW). dbdiagram.io 시각화용으로만 정의.
+Table panel_wide_view {
+  sgg_code          varchar [not null]
+  year              int     [not null]
+  pm25              double  [note: 'TGT']
+  // ─ 기상 (M1-M9) ─
+  pblh              double  [note: 'M1']
+  wind_speed        double  [note: 'M2']
+  precipitation     double  [note: 'M3']
+  rh                double  [note: 'M4']
+  temperature       double  [note: 'M5']
+  mslp              double  [note: 'M6']
+  v850              double  [note: 'M7']
+  dust_days         double  [note: 'M8']
+  ventilation_coef  double  [note: 'M9 (M1×M2 파생)']
+  // ─ 2차 생성 전구체 (C1-C5) ─
+  nox_emission      double  [note: 'C1']
+  sox_emission      double  [note: 'C2']
+  nh3_emission      double  [note: 'C3']
+  voc_emission      double  [note: 'C4']
+  nh3_concentration double  [note: 'C5 (보조)']
+  // ─ 정책 통제 (P1-P10) ─
+  pop_density       double  [note: 'P1']
+  vehicle_count     double  [note: 'P2']
+  industrial_area   double  [note: 'P3']
+  construction_area double  [note: 'P4']
+  road_area         double  [note: 'P5']
+  forest_area       double  [note: 'P6']
+  livestock_count   double  [note: 'P7']
+  agriculture_area  double  [note: 'P8']
+  energy_consumption double [note: 'P9']
+  port_proximity    double  [note: 'P10']
+  // ─ 국외 유입 (L1-L4) ─
+  lrtt_baengnyeong  double  [note: 'L1']
+  lrtt_china_avg    double  [note: 'L2']
+  hysplit_origin    varchar [note: 'L3']
+  aod_satellite     double  [note: 'L4']
+
+  indexes {
+    (sgg_code, year) [pk]
+  }
+
+  Note: '''
+  ⚠️ 실제 테이블 아님 — DuckDB VIEW.
+  var_panel_long 의 PIVOT 결과를 동적 생성.
+  PanelOLS·XGBoost 학습 직전에:
+      df = con.execute("SELECT * FROM panel_wide_view").df()
+  '''
+}
+
+
+// =====================================================================
+// 4. 모델 학습 결과 / 검증 결과
+// =====================================================================
+
+Table model_registry {
+  model_id       varchar [pk, note: '예: panel_ols_v1_20260601']
+  model_name     varchar [not null, note: 'ols/panel_ols/xgboost/prophet/stacking']
+  phase          int     [not null, note: '1 또는 2']
+  trained_at     timestamp
+  training_period varchar [note: '예: 2015-2023']
+  test_period    varchar [note: '예: 2024']
+  rmse           double
+  mae            double
+  r2             double
+  feature_set    text    [note: 'JSON 배열, 학습에 사용한 var_id 목록']
+  hyperparams    text    [note: 'JSON, 모델별 하이퍼파라미터']
+  notes          text
+  is_current     boolean [default: false, note: '현재 운영 중인 버전']
+
+  indexes {
+    model_name
+    (model_name, is_current)
+  }
+
+  Note: '5개 모델의 학습 이력. Section E (모델 비교) 데이터 원천.'
+}
+
+Table panel_coefficients {
+  model_id   varchar [not null, ref: > model_registry.model_id]
+  var_id     varchar [not null, ref: > variable_catalog.var_id]
+  beta       double  [not null, note: '패널 회귀 β계수']
+  std_error  double
+  p_value    double
+  ci_lower   double  [note: '95% CI']
+  ci_upper   double
+
+  indexes {
+    (model_id, var_id) [pk]
+  }
+
+  Note: '''
+  PanelOLS β계수.
+  시뮬레이션 엔진의 핵심: ΔPM2.5 = Σ(Δvar_k × β_k).
+  KPI: 4개 P0 정책변수 중 3개 이상 p < 0.05, 부호 일치.
+  '''
+}
+
+Table bau_predictions {
+  sgg_code       varchar [not null, ref: > sgg_master.sgg_code]
+  year           int     [not null]
+  pm25_bau       double  [not null, note: '앙상블 예측 BAU 농도']
+  pm25_lower_ci  double  [note: '95% 신뢰구간 하한']
+  pm25_upper_ci  double  [note: '95% 신뢰구간 상한']
+  model_id       varchar [ref: > model_registry.model_id, note: 'Stacking 앙상블']
+  predicted_at   timestamp [default: `now()`]
+
+  indexes {
+    (sgg_code, year) [pk]
+  }
+
+  Note: '시군구 × 미래연 BAU 베이스라인. 시뮬레이션 출발점.'
+}
+
+Table meta_weights {
+  sgg_code      varchar [not null, ref: > sgg_master.sgg_code]
+  model_id      varchar [not null, ref: > model_registry.model_id]
+  weight_panel  double  [note: '패널 회귀 가중치 (α₁)']
+  weight_xgb    double  [note: 'XGBoost 가중치 (α₂)']
+  weight_prophet double [note: 'Prophet 가중치 (α₃)']
+  intercept     double  [note: 'α₀']
+
+  indexes {
+    (sgg_code, model_id) [pk]
+  }
+
+  Note: '''
+  Stacking 메타모델 가중치 (시군구별).
+  검증 2 평가: 가중치 std > 0.1 ?
+  '''
+}
+
+Table validation_results {
+  result_id       int     [pk, increment]
+  hypothesis_id   varchar [not null, note: 'H1 / H2 / H3 / VIF / FALLBACK']
+  metric_name     varchar [not null]
+  metric_value    double
+  threshold       double
+  passed          boolean
+  evaluated_at    timestamp [default: `now()`]
+  model_id        varchar [ref: > model_registry.model_id]
+  notes           text
+
+  indexes {
+    hypothesis_id
+    (hypothesis_id, evaluated_at)
+  }
+
+  Note: '''
+  학술 기여 검증 가설 1·2·3 + VIF + Fallback 평가 이력.
+  Section E (모델 비교 정밀 패널) 표출 원천.
+  '''
+}
+
+Table vif_diagnostics {
+  diagnosis_id int    [pk, increment]
+  var_id       varchar [not null, ref: > variable_catalog.var_id]
+  vif          double [not null]
+  feature_set  text   [note: '진단 시 함께 포함된 변수 set (JSON)']
+  diagnosed_at timestamp [default: `now()`]
+  is_excluded  boolean [default: false, note: 'VIF >= 10 으로 제외했는지']
+
+  indexes {
+    var_id
+    diagnosed_at
+  }
+
+  Note: '''
+  변수 추가/제거 시마다 진단. VIF >= 10 이면 변수 선택 검토.
+  특히 주의: C1(NOx)↔P2(차량), C3(NH3)↔P7(축산), L1↔L2, P3↔C1/C2.
+  '''
+}
+
+
+// =====================================================================
+// 5. 시나리오 / 시뮬레이션 (Phase 2)
+// =====================================================================
+
+Table scenario_runs {
+  scenario_id    int     [pk, increment]
+  session_id     varchar [note: 'Streamlit session_state 식별자']
+  preset_name    varchar [note: 'newtown/industrial/green/transport/air_improvement, NULL이면 자유입력']
+  created_at     timestamp [default: `now()`]
+  model_id       varchar [ref: > model_registry.model_id, note: '시뮬레이션에 사용된 모델']
+  notes          text
+
+  Note: '사용자 시나리오 실행 이력 (Streamlit session 기준).'
+}
+
+Table scenario_inputs {
+  scenario_id  int     [ref: > scenario_runs.scenario_id]
+  var_id       varchar [ref: > variable_catalog.var_id]
+  delta_value  double  [not null, note: '변수 변화량 Δ']
+  delta_pct    double  [note: '변화 비율 (%, 표시용)']
+
+  indexes {
+    (scenario_id, var_id) [pk]
+  }
+
+  Note: 'B = BAU + Σ(Δvar_k × β_k) 의 Δvar 입력값.'
+}
+
+Table scenario_results {
+  scenario_id   int     [ref: > scenario_runs.scenario_id]
+  sgg_code      varchar [ref: > sgg_master.sgg_code]
+  year          int     [not null]
+  pm25_bau      double  [note: '비교 기준선']
+  pm25_scenario double  [note: '시나리오 적용 결과']
+  delta_pm25    double  [note: 'pm25_scenario - pm25_bau']
+
+  indexes {
+    (scenario_id, sgg_code, year) [pk]
+    sgg_code
+  }
+
+  Note: '시뮬레이션 결과. 지도 ΔPM2.5 choropleth 원천.'
+}
+
+
+// =====================================================================
+// 6. 운영 / 캐싱 / 데이터 품질
+// =====================================================================
+
+Table coverage_report {
+  report_id      int     [pk, increment]
+  var_id         varchar [not null, ref: > variable_catalog.var_id]
+  year           int
+  sgg_total      int     [default: 226]
+  sgg_observed   int     [note: '결측 아닌 시군구 수']
+  sgg_interpolated int   [note: '보간된 시군구 수']
+  sgg_missing    int
+  coverage_rate  double  [note: 'sgg_observed / sgg_total']
+  reported_at    timestamp [default: `now()`]
+
+  indexes {
+    (var_id, year)
+    reported_at
+  }
+
+  Note: 'KPI: 시군구 226개 중 결측 < 10%. coverage_report.md 자동 생성 원천.'
+}
+
+Table api_call_log {
+  log_id       int     [pk, increment]
+  source_id    varchar [ref: > source_catalog.source_id]
+  endpoint     varchar
+  called_at    timestamp [default: `now()`]
+  http_status  int
+  retry_count  int     [default: 0]
+  bytes_received int
+  notes        text
+
+  indexes {
+    source_id
+    called_at
+  }
+
+  Note: '에어코리아 일 500건 한도 모니터링. KPI: 정상 20건/일.'
+}
