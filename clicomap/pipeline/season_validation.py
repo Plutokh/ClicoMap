@@ -12,6 +12,7 @@ import pandas as pd
 
 from . import season_calibration as sc
 from . import season_sources as ss
+from .provenance import verify_fingerprint
 from .common import DATA, PROCESSED, ROOT, RegionMapper, boundaries, fingerprint, validate_keys, write_frame, write_json
 from .improvement_features import exact_lag, geometry_table
 from .intraday_features import COLS
@@ -30,8 +31,7 @@ def prepare_challenger():
     if destination.exists():
         frozen=json.loads(destination.read_text(encoding='utf-8'))
         for stamp in frozen['sources'].values():
-            if fingerprint(ROOT/stamp['source_file'])['sha256']!=stamp['sha256']:
-                raise ValueError('Frozen challenger sources changed')
+            verify_fingerprint(stamp)
         return frozen
     folds=[json.loads((sc.OUT/f'results_{y}.json').read_text(encoding='utf-8')) for y in [2023,2024]]
     eligible=[]
@@ -71,12 +71,10 @@ def verify_freeze():
     path=sc.OUT/'freeze_before_new_season.json'
     frozen=json.loads(path.read_text(encoding='utf-8'))
     for stamp in frozen['files'].values():
-        if fingerprint(ROOT/stamp['source_file'])['sha256']!=stamp['sha256']:
-            raise ValueError('Frozen seasonal model or procedure changed')
+        verify_fingerprint(stamp)
     protocol=json.loads((sc.OUT/'protocol.json').read_text(encoding='utf-8'))
     for stamp in protocol['sources'].values():
-        if fingerprint(ROOT/stamp['source_file'])['sha256']!=stamp['sha256']:
-            raise ValueError('Frozen methodology/source changed')
+        verify_fingerprint(stamp)
     sc.verify_prior()
     return frozen
 
@@ -140,8 +138,7 @@ def run(archive=ARCHIVE):
     forecast_meta=json.loads(ss.HISTORY.with_suffix('.json').read_text(encoding='utf-8'))
     for key in ['source','output','code','weights_code','boundary']:
         stamp=forecast_meta[key]
-        if fingerprint(ROOT/stamp['source_file'])['sha256']!=stamp['sha256']:
-            raise ValueError('New-season forecast source changed')
+        verify_fingerprint(stamp)
     write_json(OUT/'first_target_access.json',{'at':pd.Timestamp.now(tz='UTC').isoformat(),
         'freeze':fingerprint(sc.OUT/'freeze_before_new_season.json'),'archive':fingerprint(archive),
         'evaluator':fingerprint(__file__),'point_model':fingerprint(sc.OUT/'model_2026.joblib'),

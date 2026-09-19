@@ -26,10 +26,11 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 PROJECT_ROOT = Path(__file__).parent.parent
-sys.path.insert(0, str(PROJECT_ROOT))
+if __package__ in (None, ''):
+    sys.path.insert(0, str(PROJECT_ROOT.parent))
 ROOT = PROJECT_ROOT.parent
 
-from mock.sgg_list import SGG_LIST  # noqa: E402
+from clicomap.mock.sgg_list import SGG_LIST  # noqa: E402
 
 POP_CSV = ROOT / "202605_202605_주민등록인구및세대현황_월간.csv"
 FOREST_CSV = ROOT / "행정구역별_산림_면적_및_축적_20260603222813.csv"

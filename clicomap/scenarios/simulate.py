@@ -11,7 +11,7 @@
 import numpy as np
 import pandas as pd
 
-from mock.beta_coefficients import (
+from clicomap.mock.beta_coefficients import (
     BETA_MOCK,
     ACTIVITY_VARS,
     CONTROL_VARS,
@@ -20,7 +20,7 @@ from mock.beta_coefficients import (
     reduced_beta,
     derive_emission_deltas,
 )
-from utils.data_loader import load_bau_prediction, load_sgg_geojson, load_variable_values
+from clicomap.utils.data_loader import load_bau_prediction, load_sgg_geojson, load_variable_values
 
 
 def _pm_betas(coupling_scale: float = 1.0) -> dict[str, float]:
@@ -242,7 +242,7 @@ def simulate_sensitivity(
 
 if __name__ == "__main__":
     # 신도시 시나리오 테스트
-    from scenarios.presets import get_preset
+    from clicomap.scenarios.presets import get_preset
     
     delta = get_preset("신도시")
     print("=== 신도시 시나리오 입력 ===")

@@ -1,0 +1,30 @@
+{
+  "date": "2026-09-18",
+  "environment": {
+    "os": "Windows AMD64",
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "streamlit": "1.63.0",
+    "geopandas": "1.1.4"
+  },
+  "method": "Three sequential runs per case before and after; median seconds; Streamlit result cache bypassed; synthetic calculation inputs; no network or training. Timings are not whole-app latency.",
+  "policy_250_regions_31_days_AB": {
+    "before_seconds": [10.695925799998804, 11.541092699990259, 10.937321999997948],
+    "after_seconds": [5.093367900000885, 5.216908399990643, 5.034405099999276],
+    "before_median_seconds": 10.937321999997948,
+    "after_median_seconds": 5.093367900000885,
+    "output_comparison": "All columns in 500 region/plan JSON records were exactly equal."
+  },
+  "annual_730500_rows": {
+    "before_seconds": [1.1574016999948071, 1.1216634000011254, 1.153965600009542],
+    "after_seconds": [0.9508962000109022, 0.9839312999974936, 1.0604902999912156],
+    "before_median_seconds": 1.153965600009542,
+    "after_median_seconds": 0.9839312999974936
+  },
+  "local_dataframe_memory": {
+    "method": "DataFrame.memory_usage(deep=True).sum() / 2**20; not process RSS or peak memory",
+    "weather": {"rows": 730500, "before_columns": 26, "after_columns": 4, "before_MiB": 452.92, "after_MiB": 25.78},
+    "observations": {"rows": 730500, "before_columns": 17, "after_columns": 3, "before_MiB": 226.37, "after_MiB": 20.20}
+  }
+}

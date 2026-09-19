@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-18",
+  "current_source_hashing": "sha256_lf",
+  "archived_sources": {
+    "clicomap/pipeline/continuous_anchor.py": {
+      "3b50ef31da7fe59a70d1db474d143744cfd5678cd3b85496a2a16d5f9a8fc611": "docs/refactors/2026-09-18/sources/continuous_anchor-3b50ef31da7f.py.txt"
+    },
+    "clicomap/pipeline/continuous_anchor_blend.py": {
+      "819b2dea2e86d33f190e011f16da8961dbdc830ddb0c3d0a85cb983aa6d0a765": "docs/refactors/2026-09-18/sources/continuous_anchor_blend-819b2dea2e86.py.txt"
+    },
+    "clicomap/pipeline/model_reliability.py": {
+      "c3b961a261d647c9a1543a5b5f8cbc91b5208e9d8e41781c6eb3899553d2fae2": "docs/refactors/2026-09-18/sources/model_reliability-c3b961a261d6.py.txt"
+    },
+    "clicomap/pipeline/model_transport_intervals.py": {
+      "38ab91e6d1d64a3b0802f1fea2736739d95b5728c9f0e0f2655170498730daf4": "docs/refactors/2026-09-18/sources/model_transport_intervals-38ab91e6d1d6.py.txt"
+    },
+    "clicomap/pipeline/model_transport_replay.py": {
+      "7899c4b8b762f49edc9b0b2375449314845196d40402ac8c645dfbf91b49c4f0": "docs/refactors/2026-09-18/sources/model_transport_replay-7899c4b8b762.py.txt"
+    },
+    "clicomap/pipeline/season_calibration.py": {
+      "9e47eae236159f312b70e97d5daf3e2bcb69aacc5d4433aeb33f2031fe49d4f2": "docs/refactors/2026-09-18/sources/season_calibration-9e47eae23615.py.txt"
+    },
+    "clicomap/pipeline/season_validation.py": {
+      "b601a11bd53b09be8d01cbf2fa918f5e91a946c92c71a653452503af02b1e98e": "docs/refactors/2026-09-18/sources/season_validation-b601a11bd53b.py.txt"
+    },
+    "scripts/build_continuous_anchor_report.py": {
+      "63f8228ed6ed04fdde161f2f097c638495c6af08783fe9ca3c15063df0dfd238": "docs/refactors/2026-09-18/sources/build_continuous_anchor_report-63f8228ed6ed.py.txt"
+    },
+    "scripts/check_reliability_replay.py": {
+      "0a6b7c564c6e2e393c852799524276fd682233b54a7f6be02fd34638dfef4068": "docs/refactors/2026-09-18/sources/check_reliability_replay-0a6b7c564c6e.py.txt"
+    },
+    "scripts/check_transport_intervals.py": {
+      "c1a992d67a716ee2102f179f53fca7ae8a8635b83bfc8ad2be7124aba0c8ad9f": "docs/refactors/2026-09-18/sources/check_transport_intervals-c1a992d67a71.py.txt"
+    },
+    "scripts/check_transport_replay.py": {
+      "3cea49072ed67bc28bc558cd838fc52adf1806e46d6dd18eb2d24d103d68296f": "docs/refactors/2026-09-18/sources/check_transport_replay-3cea49072ed6.py.txt"
+    },
+    "scripts/verify_continuous_anchor.py": {
+      "1797a965837238cb7ec7688efe9d37d749e53ca8208d6c18f8333347f8f62ca8": "docs/refactors/2026-09-18/sources/verify_continuous_anchor-1797a9658372.py.txt"
+    }
+  },
+  "current_sources": {
+    "clicomap/__init__.py": "8558d8d688636ca4e9b9e14be9717ef52cbb18c78a90d29d2c00f8221a35aee9",
+    "clicomap/pipeline/__init__.py": "9f3d041a85a7c221a69e66bd8e515aa130ef592d719320a5136223f6a94b780d",
+    "clicomap/pipeline/baseline_validation.py": "c40ddd5098bbc44baa953abc7e809135960045f13fc7f4a4c5f12759747ce420",
+    "clicomap/pipeline/cams_forecast.py": "2526b7451fdda2d6ab26e01d515dca4f86a4af12120dde618c7a73b2669dea69",
+    "clicomap/pipeline/common.py": "66885d2490567fa6b0fde3345142f7d94eef7931b14ea5a50aeeeebe76a5bf51",
+    "clicomap/pipeline/continuous_anchor.py": "33378651464e0c91c4d999dfe8188cc9da0f19ceea85c8f937e7c99f13ba673d",
+    "clicomap/pipeline/continuous_anchor_blend.py": "d57a6a9ca6bff7d9e75427a8d9353eef301e1b65691c23f25b6d8b710ec96cd9",
+    "clicomap/pipeline/forecast_contract.py": "8dee63118bc27b64e18a06a1914861c8b1c265eaef325eaf77e3de1a3d2ddfdb",
+    "clicomap/pipeline/gfas.py": "ae0b4622268e3a4c5780ba1336e5b809d1f0530424fcd63c5ff53aa8461fc63d",
+    "clicomap/pipeline/gfas_collect.py": "465f9aed41adb7fda6d6aef48c568a4601f927a1060c93937e6b0be701c68ebc",
+    "clicomap/pipeline/gfas_features.py": "7591ec18c925e6a90b06c00e5935699398f6a2802c440cbb67501d3d8a8738ea",
+    "clicomap/pipeline/improvement_features.py": "6a4cf797e895532c607658a344f0bf1cb3203b7c9c5e8aa89586fabd1d6d8aa0",
+    "clicomap/pipeline/intraday_features.py": "d4dd428520ee6f53c3aa723177d20f5941a26c686d8f472475b848c199bf30de",
+    "clicomap/pipeline/issue_time_features.py": "acaa23ffc11655edce80552c931b9024d78203c6cc93801ede934f8f747921a9",
+    "clicomap/pipeline/model.py": "1cc8d9ecad0877c67b9dda3f78bbc6d1a96bd6b0dcf15872500fbadd3638ff7c",
+    "clicomap/pipeline/model_gfas.py": "0cec962bbb09a3a62192a9c501f14bb6fd275b63c910015f1f18d95edfb58200",
+    "clicomap/pipeline/model_improvement.py": "fad1d4a1c1510bd841d19963d59ce2b48f11f174a8d0badfd7a108396c63dfd9",
+    "clicomap/pipeline/model_intervals.py": "3b8bd7d122d5f62c898369551abba7e1e693db0d7a2b8d791c8733a3f0aca9a1",
+    "clicomap/pipeline/model_refinement.py": "52d79a05025b0423e4930d8358e3f40dd61c9d0a3ee38d1c32f21c0376c15863",
+    "clicomap/pipeline/model_reliability.py": "b2b56ad0afe3a89016efed1200b078ae1d65a5f9fd2cc1f981fa74f7af0096b5",
+    "clicomap/pipeline/model_state.py": "1bab528455c5ea8208fd57c9b4badc1e934c36bc44f056ca52cc7e8a5308864f",
+    "clicomap/pipeline/model_transport_intervals.py": "ccf9d73be74397ab2416c98c3602d6ea0f85705bea1dd35b15ac40e353b15eef",
+    "clicomap/pipeline/model_transport_replay.py": "a72578e05e3099a6c09546489cb2d0aaa16f5ddc3cd4f113cb855e618627961e",
+    "clicomap/pipeline/nonnegative_boosting.py": "d93fab67e5d8134c9c56c30761306a4a23b640a5de1e952f0a1f7ae275f0eb4d",
+    "clicomap/pipeline/observations.py": "c3387dadb596a8379942f6e78e314460167af2f010255d0ed8861e536e4e15d3",
+    "clicomap/pipeline/prediction_intervals.py": "15783640e512f005bd7d21a06942a7dc9284c7abeae2d092e0598ca40866fe38",
+    "clicomap/pipeline/provenance.py": "4d0fba65410f0c62f5eb23cbb79354bb58eea1a67cb6e291afb727d1137c45f5",
+    "clicomap/pipeline/research_common.py": "eaf57536b46dd115f0c24ebbfb4a738a8f784b88b07eb9fe526d552a1699fca0",
+    "clicomap/pipeline/season_calibration.py": "72ba322fcfa488c73633d209469ec7926dee81733c4839bb26630696a1b7a1e0",
+    "clicomap/pipeline/season_sources.py": "2cfd896b2b6d86f7ea25a8d28efc7d4990ea6c3ea255ef6080f2d9647bfe535f",
+    "clicomap/pipeline/season_validation.py": "b99e5ca44e9d1387d619ee40b7ec6486fdbdb7b349f9fe290c0304a458c13aba",
+    "scripts/build_continuous_anchor_report.py": "22f2e009af18da024027eb9c840008eb6b8d2355280e4c2b571450d008278f05",
+    "scripts/build_error_audit_report.py": "246688b32f4b9e048986715397889849f4d80f5ebff72159196a8d67d0e454c7",
+    "scripts/check_refactor.py": "3b433b1b8a57bd62324400e298ab0055789257d2497380249a6b22680477943f",
+    "scripts/check_reliability_replay.py": "ebbd514fcdf267a3ebf52aec7a543139e7b402b38302c1f4adefbd1449442687",
+    "scripts/check_transport_intervals.py": "740e16cbf1073ab9309fd569775245e6a5165e52858eba6f29ae60fe0b2d9647",
+    "scripts/check_transport_replay.py": "8668ea2efb8c7fc69453dc156e3bcdb1f530ff045898484e70a7bc270ba9d936",
+    "scripts/verify_continuous_anchor.py": "61b41ed69643d25052bf3796d455d181a93ce13b52626dfefde30208bad6132b"
+  },
+  "replay_report": {
+    "path": "docs/refactors/2026-09-18/replay.json",
+    "sha256": "e1b0af2ea6f45ab5e4413c252f98f95beee86d9e03360d00eb30d640e0ca1dbb"
+  }
+}

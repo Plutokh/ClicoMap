@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from clicomap.pipeline import model_transport_replay as mt
+from clicomap.pipeline.provenance import verify_fingerprint
 from clicomap.pipeline.common import ROOT, fingerprint, write_json
 
 
@@ -17,8 +18,7 @@ def check():
     frozen = json.loads((mt.OUT / 'freeze.json').read_text(encoding='utf-8'))
     protocol = json.loads((mt.OUT / 'protocol.json').read_text(encoding='utf-8'))
     for stamp in [*frozen['files'].values(), *protocol['sources'].values()]:
-        if fingerprint(ROOT / stamp['source_file'])['sha256'] != stamp['sha256']:
-            raise ValueError('Frozen artifact/source changed')
+        verify_fingerprint(stamp)
     data = mt.load_frame()
     checks = []
     for year in [2023, 2024, 2025]:

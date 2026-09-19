@@ -3,17 +3,20 @@ from dataclasses import asdict
 import json
 import numpy as np
 
-POLICY_LABELS = {'ev_transition': '전기차 전환', 'industrial_control': '사업장 배출저감'}
+POLICY_LABELS = {'ev_transition': '전기차 전환', 'industrial_control': '사업장 배출저감', 'vehicle_restriction': '차량 2부제'}
 SPECIES_LABELS = {'NOx': 'NOx · 질소산화물', 'SOx': 'SOx · 황산화물', 'PM2.5': 'PM2.5 · 직접 배출 먼지',
                   'VOC': 'VOC · 휘발성유기화합물', 'NH3': 'NH3 · 암모니아'}
 PLAN_LABELS = {'regional_policies': 'A안', 'regional_policies_b': 'B안', 'regional_reference_policies': '기준 계획'}
 
 def policy_identity(spec):
-    from scenarios.regional import PolicyScenario
+    from clicomap.scenarios.regional import PolicyScenario
     record = asdict(PolicyScenario(**spec))
+    record.pop('assumption_note', None)
     record['targets'] = sorted(record['targets'])
     if record['pollutants'] is not None:
         record['pollutants'] = sorted(record['pollutants'])
+    if record['active_dates'] is not None:
+        record['active_dates'] = sorted(record['active_dates'])
     for key in ['reduction_pct', 'eligible_fraction', 'efficiency', 'ramp_months', 'implementation_lag_months']:
         record[key] = float(record[key])
     return json.dumps(record, sort_keys=True)
@@ -35,7 +38,7 @@ def amount_label(value):
 def policy_description(spec, names):
     places = [names.get(code, code) for code in spec['targets']]
     place = places[0] + (f' 외 {len(places)-1}곳' if len(places) > 1 else '')
-    title = '사업장 일시 가동제한' if spec.get('effect_mode') == 'temporary' else POLICY_LABELS[spec['policy_type']]
+    title = '사업장 일시 가동제한' if spec['policy_type'] == 'industrial_control' and spec.get('effect_mode') == 'temporary' else POLICY_LABELS[spec['policy_type']]
     return f'{title} {spec["reduction_pct"]:g}% · {place}'
 
 def user_error(exc):

@@ -1,0 +1,156 @@
+"""Planning input sections and import controls."""
+import streamlit as st
+from clicomap.pipeline.common import PROCESSED
+from clicomap.scenarios.regional import POLLUTANTS
+from . import planning_data as data, planning_state as state, policy_editor as editor
+from .planning_state import PACKAGES
+from .plan_document import document_mode, parse_document
+from .policy_presentation import SPECIES_LABELS, policy_description
+
+
+def render_context(draft, geo, capss=None):
+    with st.expander('관측 현황 · 자료 기준 확인'):
+        path = PROCESSED / 'pm25_sgg_daily.parquet'
+        annual = data.observed_context(path.stat().st_mtime_ns if path.exists() else None)
+        if annual.empty:
+            st.caption('현황을 보여줄 실측 자료가 없습니다. 정책 입력과 비교는 계속할 수 있습니다.')
+        else:
+            latest = int(annual.year.max())
+            region = draft['region']
+            selected = annual[annual.year.eq(latest) & (annual.sgg_code.str.startswith(region) if draft['workflow'] == 'research' else annual.sgg_code.eq(region))]
+            valid = selected.pm25.notna()
+            if valid.any():
+                st.write(f'**{latest}년 관측 PM2.5: {selected.pm25.mean():.1f} µg/m³**')
+                st.caption(f'AirKorea 실측 · 관측값이 있는 시군구 {valid.sum()}/{len(selected)}곳 · 각 지역은 보유 관측일 평균, 시도값은 이 지역들의 단순평균')
+                partial = int((valid & selected.coverage.lt(.75)).sum())
+                if partial:
+                    st.caption(f'유효 관측일이 연간 일수의 75% 미만인 시군구 {partial}곳도 포함합니다.')
+            else:
+                st.caption(f'{latest}년에는 이 지역의 유효 관측값이 없습니다.')
+        if draft['workflow'] == 'research':
+            st.caption('농도 변화 계산은 공개 모형의 2015년 배출재고·2017년 기상 조건입니다. 위 관측 현황에 변화량을 더해 미래 농도로 표시하지 않습니다.')
+        elif capss is not None:
+            column = POLLUTANTS[draft['pollutant']]
+            part = capss[capss.year.eq(draft['base_year']) & capss.sgg_code.eq(draft['region'])]
+            if column in part and part[column].notna().any():
+                major = part.sort_values(column, ascending=False).iloc[0]
+                st.write(f'주요 배출 부문 · {major.sector}: {major[column]:,.1f} t/년 ({draft["pollutant"]}, {draft["base_year"]}년 CAPSS)')
+            else:
+                st.caption('선택 지역·물질의 부문별 배출자료가 없습니다.')
+            st.caption('관측연도, 배출재고 기준연도, 평가연도는 서로 다릅니다. 평가연도의 실제 날씨나 농도를 예보하지 않습니다.')
+
+
+def render_import_panel(geo, curve):
+    with st.expander('저장한 계획 불러오기'):
+        uploaded = st.file_uploader('계획 JSON 파일', type=['json'], key='pw_upload',
+                                    help='v5/v4 계획 또는 이전 v3 설정 파일. 파일 선택만으로 현재 계획을 바꾸지 않습니다.')
+        st.caption('불러오면 이 비교 유형의 현재 입력을 대체합니다. 필요한 계획은 먼저 상단의 계획 파일 저장으로 내려받으세요.')
+        if st.button('파일 확인 후 불러오기', disabled=uploaded is None, key='pw_import'):
+            try:
+                receptors = curve.bundle['receptor_ids'] if curve else geo.sgg_code.str[:2].unique().tolist()
+                document, legacy = parse_document(uploaded.getvalue(), geo.sgg_code.tolist(), receptors)
+                mode = document_mode(document['draft'])
+                st.session_state.setdefault('planning_editors', {}).pop(mode, None)
+                st.session_state.setdefault('planning_documents', {})[mode] = document
+                st.session_state['planning_pending_import'] = mode
+                st.session_state['planning_import_notice'] = ('이전 v3 설정을 변환했습니다. ' if legacy else '계획을 불러왔습니다. ') + '입력과 자료 버전을 확인하고 다시 계산해 주세요. 저장된 결과는 이전 기록으로 보존합니다.'
+                st.rerun()
+            except (ValueError, UnicodeError) as exc:
+                st.error(f'{exc} 현재 계획은 유지했습니다.')
+
+
+def render_research_inputs(draft):
+    st.subheader('2. 비교할 대안 구성')
+    st.caption('감축 대상은 충청남도 전체 Industry 배출 묶음입니다. 결과 지역을 바꿔도 감축 대상은 이동하지 않습니다.')
+    if draft['reference_mode'] == 'planned':
+        st.number_input('기준 계획 감축률 (%)', 0., 30., step=1., key='pw_rate_reference')
+        st.caption('기준과 대안의 감축률은 모두 원모형 재고 대비 누적 비율입니다.')
+    st.number_input('A안 감축률 (%)', 0., 30., step=1., key='pw_rate_A')
+    if st.session_state.pw_b_enabled:
+        st.number_input('B안 감축률 (%)', 0., 30., step=1., key='pw_rate_B')
+    st.caption('지원 범위 0~30% · 권장 감축률은 제공하지 않습니다. 0%는 추가 감축 없음입니다.')
+    with st.expander('감축률 입력 예시'):
+        st.write('기준 10%, A안 20%는 원모형 재고에서 각각 10%, 20%를 줄인 두 상태를 비교합니다. 기준에서 추가로 20%를 줄인다는 뜻이 아닙니다.')
+
+
+def render_copy_controls(draft):
+    a, b = st.columns(2)
+    with a:
+        has_a = bool(st.session_state.get('pw_rate_A', 0)) if draft['workflow'] == 'research' else bool(st.session_state.regional_policies)
+        if has_a:
+            with st.expander('기준으로 A안 다시 만들기'):
+                st.caption('A안의 현재 입력이 기준 계획의 복사본으로 바뀝니다.')
+                st.button('A안을 기준으로 교체', on_click=state.copy_plan, args=('reference', 'A'), key='pw_copy_reference')
+        else:
+            st.button('기준에서 A안 만들기', on_click=state.copy_plan, args=('reference', 'A'), width='stretch', key='pw_copy_reference')
+    with b:
+        if st.session_state.pw_b_enabled:
+            with st.expander('B안 관리'):
+                st.caption('복사하면 현재 B안이 A안의 복사본으로 바뀝니다.')
+                st.button('A안으로 B안 교체', on_click=state.copy_plan, args=('A', 'B'), key='pw_copy_b')
+                st.button('B안 비교에서 제외', key='pw_hide_b', on_click=lambda: st.session_state.update(pw_b_enabled=False))
+        else:
+            st.button('A안 복사해 B안 만들기', on_click=state.copy_plan, args=('A', 'B'), width='stretch', key='pw_copy_b')
+
+
+def render_plans(draft, names):
+    for key in ('reference', 'A', 'B'):
+        if key == 'B' and not draft['b_enabled']:
+            continue
+        if key == 'reference' and draft['reference_mode'] == 'none':
+            continue
+        package = PACKAGES[key]
+        records = st.session_state[package]
+        with st.expander(f'{"기준 계획" if key == "reference" else key + "안"} · 저장된 정책 {len(records)}개', expanded=bool(records)):
+            if not records:
+                st.caption('추가 조치 없음 · 기준 재고에 포함된 과거 정책은 유지합니다.')
+            for index, spec in enumerate(records):
+                st.write(f'**{policy_description(spec, names)}**')
+                st.caption(f'{spec["start_date"]} ~ {spec["end_date"]} · 대상 {spec.get("eligible_fraction", 1):.0%} · 실현율 {spec.get("efficiency", 1):.0%} · {", ".join(spec.get("pollutants") or SPECIES_LABELS)}')
+                if spec.get('pollutants') is None:
+                    st.warning('이전 파일에 적용 물질이 지정되지 않아 모든 물질 감축으로 가정합니다. 수정에서 실제 대상 물질을 선택해 주세요.')
+                a, b = st.columns(2)
+                a.button('수정', key=f'edit_{package}_{index}', on_click=editor.queue_edit, args=(package, index), width='stretch')
+                b.button('삭제', key=f'delete_{package}_{index}', on_click=editor.remove_policy, args=(package, index), width='stretch')
+    if draft['reference_mode'] == 'planned':
+        st.caption('A/B는 독립적인 전체 계획입니다. 기준 변경이 A/B에 자동 적용되지는 않습니다. 유지할 조치는 기준에서 다시 복사하거나 해당 안에서 수정하세요.')
+
+
+def render_emission_settings(draft, capss):
+    with st.expander('배출자료 · 공통 조건 · 전문가 설정'):
+        st.selectbox('배출재고 기준연도', sorted(map(int, capss.year.unique()), reverse=True), key='pw_base_year')
+        st.number_input('공통 활동량 연 증감률 (%)', -30., 30., key='pw_activity')
+        st.number_input('공통 잔여 배출계수 연 증감률 (%)', -30., 30., key='pw_factor')
+        st.caption('0%는 재고 유지 가정입니다. 검증된 미래 전망이 아닙니다.')
+        st.text_input('공통 외부 조건 이름', key='pw_background')
+        st.slider('영향 최대 거리 (km)', 10., 500., key='pw_max_km')
+        st.slider('거리 감쇠 길이 (km)', 10., 200., key='pw_decay_km')
+        if draft['sensitivity'] is not None:
+            st.caption('이전 파일의 수동 농도계수는 입력 기록에 보존했습니다. 이 화면은 검증되지 않은 수동 농도를 보고 결과로 제공하지 않습니다.')
+
+
+def render_project_period(draft, capss):
+    from datetime import date
+    render_emission_settings(draft, capss)
+    base = st.session_state.pw_base_year
+    years = list(range(base + 1, base + 6))
+    if st.session_state.pw_year not in years:
+        st.session_state.pw_year = years[0]
+    a, b = st.columns(2)
+    if draft['project_kind'] == 'long_term':
+        a.selectbox('평가 시작연도', years, key='pw_year')
+        if st.session_state.pw_end_year not in range(st.session_state.pw_year, base + 6):
+            st.session_state.pw_end_year = st.session_state.pw_year
+        b.selectbox('평가 종료연도', list(range(st.session_state.pw_year, base + 6)), key='pw_end_year')
+        st.caption('도입 일정은 아래 대책별로 정합니다. 도입 종료 후에도 차량·설비의 효과는 유지됩니다.')
+    else:
+        start = a.date_input('평가 시작일', date.fromisoformat(st.session_state.pw_start), key='pw_start_date')
+        end = b.date_input('평가 종료일', date.fromisoformat(st.session_state.pw_end), key='pw_end_date')
+        st.session_state.pw_start, st.session_state.pw_end = str(start), str(end)
+        st.session_state.pw_year = start.year
+        st.caption('같은 평가기간에서 A/B를 비교합니다. 최대 30일 · 실제 시행일은 아래 대책별로 선택하세요.')
+    species = [p for p, column in POLLUTANTS.items() if column in capss]
+    if st.session_state.pw_pollutant not in species:
+        st.session_state.pw_pollutant = species[0]
+    st.selectbox('비교할 배출물질', species, format_func=SPECIES_LABELS.get, key='pw_pollutant')
+    st.caption(f'CAPSS {base}년 기준 · 지원 평가연도 {base + 1}~{base + 5}년 · 연간 배출량의 일별 균등 배분 가정')

@@ -6,8 +6,12 @@ Streamlit context 없이 컴포넌트의 데이터 의존 로직을 검증하는
 """
 
 import sys
-import traceback
 from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import traceback
 
 # Windows 콘솔(cp949)에서도 ✓·한글 출력이 깨지지 않도록 UTF-8로 강제
 if hasattr(sys.stdout, "reconfigure"):
@@ -17,12 +21,12 @@ if hasattr(sys.stdout, "reconfigure"):
 def test_data_layer():
     """데이터 로딩 모듈 검증."""
     print("[1] Data layer...")
-    from mock.variable_values import (
+    from clicomap.mock.variable_values import (
         generate_pm25_historical,
         generate_bau_prediction,
         generate_variable_values,
     )
-    from mock.model_outputs import (
+    from clicomap.mock.model_outputs import (
         generate_shap_values,
         generate_meta_weights,
         generate_model_metrics,
@@ -60,8 +64,8 @@ def test_data_layer():
 def test_simulation():
     """시뮬레이션 엔진 검증."""
     print("[2] Simulation engine...")
-    from scenarios.presets import PRESETS
-    from scenarios.simulate import simulate, simulate_timeseries
+    from clicomap.scenarios.presets import PRESETS
+    from clicomap.scenarios.simulate import simulate, simulate_timeseries
     
     for name in PRESETS:
         delta = PRESETS[name]["deltas"]
@@ -90,7 +94,7 @@ def test_geojson():
     """GeoJSON 로딩 + 매칭 검증."""
     print("[3] GeoJSON match...")
     import geopandas as gpd
-    from mock.sgg_list import get_sgg_df
+    from clicomap.mock.sgg_list import get_sgg_df
     
     gdf = gpd.read_file(Path(__file__).parent / "data/static/sgg.geojson")
     mock_df = get_sgg_df()
@@ -107,7 +111,7 @@ def test_geojson():
 def test_map_selection_event():
     """Plotly 지도 클릭 이벤트에서 시군구 코드 추출 검증."""
     print("[4] Map selection event...")
-    from dashboard.map_layer import _selected_sgg_from_event
+    from clicomap.dashboard.map_layer import _selected_sgg_from_event
 
     assert _selected_sgg_from_event(
         {"selection": {"points": [{"location": "43750"}]}}
@@ -128,7 +132,7 @@ def test_plotly_figures():
     import plotly.express as px
     import plotly.graph_objects as go
     
-    from mock.variable_values import generate_pm25_historical
+    from clicomap.mock.variable_values import generate_pm25_historical
     
     hist = generate_pm25_historical()
     plot_df = hist[hist["year"] == 2024]

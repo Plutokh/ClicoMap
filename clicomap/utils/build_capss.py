@@ -31,9 +31,10 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")  # Windows cp949 콘솔에서 한글·✓ 출력
 
 PROJECT_ROOT = Path(__file__).parent.parent
-sys.path.insert(0, str(PROJECT_ROOT))
+if __package__ in (None, ''):
+    sys.path.insert(0, str(PROJECT_ROOT.parent))
 
-from mock.sgg_list import SGG_LIST  # noqa: E402
+from clicomap.mock.sgg_list import SGG_LIST  # noqa: E402
 
 CSV_PATH = PROJECT_ROOT.parent / (
     "기후에너지환경부 국가미세먼지정보센터_"

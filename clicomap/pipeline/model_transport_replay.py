@@ -4,6 +4,7 @@ Same cutoff features, chronological folds and Poisson model as the preceding
 selected replay control. CAMS embodies transport; GFAS is only an emission proxy.
 """
 import json
+from functools import partial
 from pathlib import Path
 
 import joblib
@@ -15,6 +16,8 @@ from threadpoolctl import threadpool_limits
 from . import model_reliability as mr
 from .common import DATA, PROCESSED, ROOT, fingerprint, validate_keys, write_frame, write_json
 from .model_improvement import paired_week_bootstrap
+
+from .research_common import shared_sources, chronological_split, mean_fold_metric
 
 OUT = DATA / 'models/transport_replay_v1'
 CAMS = PROCESSED / 'forecast_readiness_v1/cams_history/cams_forecast_history.parquet'
@@ -61,11 +64,7 @@ def load_frame():
 
 
 def fold(data, year):
-    train = data.loc[data.date.dt.year.lt(year-1) & data.pm25.notna()]
-    cal = data.loc[data.date.dt.year.eq(year-1) & data.pm25.notna()]
-    test = data.loc[data.date.dt.year.eq(year)]
-    if train.date.max() >= cal.date.min() or cal.date.max() >= test.date.min():
-        raise ValueError('Temporal split overlap')
+    train, cal, test = chronological_split(data, year)
     reference = pd.read_parquet(mr.OUT / f'base_scaled_{year}.parquet')
     pd.testing.assert_frame_equal(test[['sgg_code','date']].reset_index(drop=True), reference[['sgg_code','date']].reset_index(drop=True))
     reports = {}
@@ -113,14 +112,7 @@ def fold(data, year):
 
 
 def choose(folds):
-    def mean(name, *path):
-        vals = []
-        for f in folds.values():
-            value = f[name]
-            for key in path:
-                value = value[key]
-            vals.append(value)
-        return float(np.mean(vals))
+    mean = partial(mean_fold_metric, folds)
     eligible = ['cutoff_control']
     for name in ['cams','cams_gfas']:
         ok = all(mean(name, 'point', k) <= mean('cutoff_control', 'point', k) for k in ['rmse','mae'])
@@ -139,8 +131,8 @@ def run():
     if OUT.exists():
         raise FileExistsError('Preserve attempted transport experiments')
     data = load_frame()
-    write_json(OUT / 'protocol.json', {'sources': {name:fingerprint(path) for name,path in
-        [('cams',CAMS),('gfas',GFAS),('cutoff_freeze',mr.OUT/'freeze.json'),('code',Path(__file__)),('shared_code',Path(mr.__file__))]},
+    write_json(OUT / 'protocol.json', {'sources': {**shared_sources(), **{name:fingerprint(path) for name,path in
+        [('cams',CAMS),('gfas',GFAS),('cutoff_freeze',mr.OUT/'freeze.json'),('code',Path(__file__)),('shared_code',Path(mr.__file__))]}},
         'candidates': EXTRA, 'development': [2023,2024], 'diagnostic': 2025,
         'selection': 'Mean RMSE then fewer features; candidates must not worsen mean RMSE/MAE, must improve 95% interval score, must not worsen each-fold high-PM absolute bias or coverage; overall 95% coverage floor=min(control,0.95)-0.01',
         'coverage_floor_note': 'Prespecified for new transport candidates before fitting; uses nominal coverage to avoid requiring replication of control overcoverage. Does not change the preceding interval experiment selection.',

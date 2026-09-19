@@ -11,6 +11,8 @@ from . import model_transport_replay as mt
 from .common import DATA, ROOT, fingerprint, write_frame, write_json
 
 mr = mt.mr
+from .research_common import shared_sources, chronological_split, mean_fold_metric
+
 OUT = DATA / 'models/transport_cqr_v1'
 PROTOCOL = ROOT / 'examples/transport_cqr_protocol_v1.json'
 METHODS = ('cqr', 'cqr_season_risk')
@@ -33,9 +35,7 @@ def predict(bundle, rows):
 
 
 def fold(data, year):
-    train = data.loc[data.date.dt.year.lt(year-1) & data.pm25.notna()]
-    cal = data.loc[data.date.dt.year.eq(year-1) & data.pm25.notna()]
-    test = data.loc[data.date.dt.year.eq(year)]
+    train, cal, test = chronological_split(data, year)
     point_path = mt.OUT / f'cams_{year}.joblib'
     bundle = {'point':joblib.load(point_path), 'point_source':fingerprint(point_path), 'quantiles':{}}
     assert bundle['point']['columns'] == [*mr.COLUMNS, 'cams_pm25_forecast']
@@ -78,19 +78,11 @@ def fold(data, year):
 
 def choose(folds, controls):
     names = ['cams_' + m for m in METHODS]
-    def average(records, name, *path):
-        values = []
-        for group in records.values():
-            value = group[name]
-            for key in path:
-                value = value[key]
-            values.append(value)
-        return float(np.mean(values))
     eligible = []
     for name in names:
-        ok = all(average(folds,name,'point',k) <= average(controls,'cutoff_control','point',k) for k in ['rmse','mae'])
-        ok &= average(folds,name,'intervals','95','overall','mean_interval_score') < average(controls,'cutoff_control','intervals','95','overall','mean_interval_score')
-        ok &= average(folds,name,'intervals','95','overall','mean_width') <= average(controls,'cutoff_control','intervals','95','overall','mean_width')
+        ok = all(mean_fold_metric(folds,name,'point',k) <= mean_fold_metric(controls,'cutoff_control','point',k) for k in ['rmse','mae'])
+        ok &= mean_fold_metric(folds,name,'intervals','95','overall','mean_interval_score') < mean_fold_metric(controls,'cutoff_control','intervals','95','overall','mean_interval_score')
+        ok &= mean_fold_metric(folds,name,'intervals','95','overall','mean_width') <= mean_fold_metric(controls,'cutoff_control','intervals','95','overall','mean_width')
         for year, group in folds.items():
             row, ref = group[name], controls[year]['cutoff_control']
             ok &= abs(row['high_point']['bias']) <= abs(ref['high_point']['bias'])
@@ -100,8 +92,8 @@ def choose(folds, controls):
                 ok &= new['coverage'] >= min(old['coverage'], .95) - .01
         if ok:
             eligible.append(name)
-    selected = min(eligible, key=lambda n:(average(folds,n,'intervals','95','overall','mean_interval_score'),
-        average(folds,n,'intervals','95','overall','mean_width'))) if eligible else 'cutoff_control'
+    selected = min(eligible, key=lambda n:(mean_fold_metric(folds,n,'intervals','95','overall','mean_interval_score'),
+        mean_fold_metric(folds,n,'intervals','95','overall','mean_width'))) if eligible else 'cutoff_control'
     return {'selected':selected, 'eligible':eligible}
 
 
@@ -113,8 +105,8 @@ def run():
         assert fingerprint(ROOT / stamp['source_file'])['sha256'] == stamp['sha256']
     data = mt.load_frame()
     write_json(OUT / 'protocol.json', {'rules':json.loads(PROTOCOL.read_text(encoding='utf-8')),
-        'sources':{n:fingerprint(p) for n,p in [('contract',PROTOCOL),('code',Path(__file__)),('transport_code',Path(mt.__file__)),
-                    ('interval_code',Path(mr.__file__)),('transport_freeze',mt.OUT/'freeze.json')]}})
+        'sources':{**shared_sources(), **{n:fingerprint(p) for n,p in [('contract',PROTOCOL),('code',Path(__file__)),('transport_code',Path(mt.__file__)),
+                    ('interval_code',Path(mr.__file__)),('transport_freeze',mt.OUT/'freeze.json')]}}})
     controls = {str(y):json.loads((mt.OUT / f'results_{y}.json').read_text(encoding='utf-8')) for y in [2023,2024]}
     development = {str(y):fold(data,y) for y in [2023,2024]}
     selection = choose(development, controls)

@@ -23,9 +23,10 @@ from pathlib import Path
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).parent.parent
-sys.path.insert(0, str(PROJECT_ROOT))
+if __package__ in (None, ''):
+    sys.path.insert(0, str(PROJECT_ROOT.parent))
 
-from utils.airkorea_api import SIDO_SHORT  # shared 시도명 정규화 dict
+from clicomap.utils.airkorea_api import SIDO_SHORT  # shared 시도명 정규화 dict
 
 XLSX_PATH = PROJECT_ROOT / "data" / "historical" / "airkorea.xlsx"
 OUTPUT_PATH = PROJECT_ROOT / "data" / "historical" / "pm25_sgg_2015_2024.parquet"
@@ -111,8 +112,8 @@ def _expand_to_children(
 
 
 def process() -> pd.DataFrame:
-    from mock.sgg_list import SGG_LIST
-    from mock.variable_values import generate_pm25_historical as gen_mock
+    from clicomap.mock.sgg_list import SGG_LIST
+    from clicomap.mock.variable_values import generate_pm25_historical as gen_mock
 
     print("━" * 50)
     print("1. airkorea.xlsx 로딩...")

@@ -81,3 +81,8 @@ clicomap/data/earth_engine/
 /*자동차등록현황*.csv
 /Status_of_Road_by_City*.csv
 /*건축허가현황*.csv
+
+# Local-only harness engineering plans, task specifications, and execution notes.
+/.local-harness/
+/docs/PARALLEL_HARNESS_DESIGN.md
+/docs/harness/

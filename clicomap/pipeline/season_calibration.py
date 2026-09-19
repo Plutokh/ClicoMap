@@ -9,6 +9,7 @@ from sklearn.linear_model import LogisticRegression
 from threadpoolctl import threadpool_limits
 
 from . import model_transport_intervals as mc
+from .provenance import verify_fingerprint
 from .common import DATA, ROOT, fingerprint, validate_keys, write_frame, write_json
 from .prediction_intervals import corrected_quantile
 
@@ -174,8 +175,7 @@ def verify_prior():
     freeze = json.loads((mc.OUT/'freeze.json').read_text(encoding='utf-8'))
     protocol = json.loads((mc.OUT/'protocol.json').read_text(encoding='utf-8'))
     for stamp in [*freeze['files'].values(),*protocol['sources'].values()]:
-        if fingerprint(ROOT/stamp['source_file'])['sha256']!=stamp['sha256']:
-            raise ValueError('Previous frozen inputs changed')
+        verify_fingerprint(stamp)
 
 
 def fold(data,year):
