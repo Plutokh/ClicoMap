@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from clicomap.pipeline import continuous_anchor as ca,continuous_anchor_blend as cb
 from clicomap.pipeline.common import ROOT,fingerprint,write_json
+from clicomap.pipeline.provenance import verify_fingerprint
 from scripts.build_error_audit_report import table as markdown_table
 
 
@@ -62,7 +63,8 @@ def build():
     out=cb.OUT;selected=json.loads((out/'selection_before_2025.json').read_text(encoding='utf-8'));name=selected['selected']
     assert name!='static','No accepted revised model; write a rejection report instead'
     checks=json.loads((out/'verification/checks.json').read_text(encoding='utf-8'))
-    for stamp in checks['sources']:assert fingerprint(ROOT/stamp['source_file'])['sha256']==stamp['sha256']
+    for stamp in checks['sources']:
+        verify_fingerprint(stamp)
     summary=pd.read_parquet(out/'verification/metric_summary.parquet')
     chosen=summary.loc[summary.experiment.eq(out.name)&summary.model.isin(['static',name])].copy()
     cases=pd.read_parquet(out/'verification/cases.parquet')

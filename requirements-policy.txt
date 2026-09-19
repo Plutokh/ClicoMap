@@ -1,7 +1,4 @@
 -r clicomap/requirements.txt
-streamlit>=1.63
-plotly>=6.0
-pydeck>=0.9.3
 scipy>=1.11
 statsmodels>=0.14
 python-calamine>=0.2

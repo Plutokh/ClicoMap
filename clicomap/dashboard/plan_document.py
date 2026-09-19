@@ -6,9 +6,10 @@ from html import escape
 import json
 import math
 
-from scenarios.regional import PolicyScenario, POLLUTANTS
+from clicomap.scenarios.regional import PolicyScenario, POLLUTANTS
+from clicomap.scenarios.policy_catalog import validate_project_policy
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 PLAN_KEYS = ('reference', 'A', 'B')
 RESEARCH_PERIOD = 'source_model_representative_four_months'
 
@@ -25,8 +26,11 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
 
 
-def new_draft(workflow, region, base_year=2023):
-    return dict(name='우리 지역 저감대책 비교', workflow=workflow, region=region,
+def new_draft(workflow, region, base_year=2023, project_kind=None):
+    year = min(max(date.today().year, base_year + 1), base_year + 5)
+    kind = project_kind or ('research' if workflow == 'research' else 'legacy')
+    draft = dict(name='우리 지역 저감대책 비교', workflow=workflow, region=region,
+                project_kind=kind, end_year=year,
                 reference_mode='none', plans={key: [] for key in PLAN_KEYS},
                 reductions={key: 0.0 for key in PLAN_KEYS}, b_enabled=False,
                 year=min(max(date.today().year, base_year + 1), base_year + 5),
@@ -35,9 +39,21 @@ def new_draft(workflow, region, base_year=2023):
                 background='공통 외부 조건 · 국외 유입량 미추정',
                 max_km=180.0, decay_km=70.0, spill=0.35, sensitivity=None,
                 input_note='', example=False)
+    if kind == 'long_term':
+        draft.update(name='우리 지역 장기 저감 계획', period_mode='multi_year', end_year=min(year + 2, base_year + 5))
+    elif kind == 'short_term':
+        draft.update(name='우리 지역 단기 저감 실행', period_mode='custom', start=f'{year}-01-01', end=f'{year}-01-07')
+    return draft
+
+
+def document_mode(draft):
+    kind = draft.get('project_kind', 'legacy')
+    return kind if kind in ('long_term', 'short_term') else draft['workflow']
 
 
 def evaluation_window(draft):
+    if draft['period_mode'] == 'multi_year':
+        return f"{draft['year']}-01-01", f"{draft['end_year']}-12-31"
     if draft['period_mode'] == 'annual':
         return f"{draft['year']}-01-01", f"{draft['year']}-12-31"
     return draft['start'], draft['end']
@@ -47,6 +63,8 @@ def period_label(draft):
     if draft['workflow'] == 'research':
         return '공개 모형 대표 4개월 평균'
     start, end = evaluation_window(draft)
+    if draft.get('project_kind') in ('long_term', 'short_term'):
+        return f'{start} ~ {end} 누적' if draft['project_kind'] == 'long_term' else f'{start} ~ {end} 시행기간'
     return f"{draft['year']}년 연평균" if draft['period_mode'] == 'annual' else f'{start} ~ {end} 평균'
 
 
@@ -59,8 +77,14 @@ def validate_draft(draft, codes, receptor_ids):
     if not isinstance(draft, dict) or draft.get('workflow') not in ('research', 'emissions'):
         raise ValueError('지원하지 않는 비교 유형입니다.')
     expected = set(new_draft(draft['workflow'], ''))
+    # Original v3/v4 drafts and calculation inputs keep their exact signed shape.
+    if 'project_kind' not in draft and 'end_year' not in draft:
+        expected -= {'project_kind', 'end_year'}
     if set(draft) != expected:
         raise ValueError('계획의 필수 항목이 없거나 알 수 없는 항목이 있습니다.')
+    kind = draft.get('project_kind', 'legacy')
+    if kind not in ('research', 'legacy', 'long_term', 'short_term') or (kind in ('long_term', 'short_term') and draft['workflow'] != 'emissions'):
+        raise ValueError('프로젝트 유형을 확인해 주세요.')
     if not isinstance(draft['name'], str) or not 1 <= len(draft['name'].strip()) <= 120:
         raise ValueError('계획 이름은 1~120자로 입력해 주세요.')
     for key in ('input_note', 'background'):
@@ -86,11 +110,18 @@ def validate_draft(draft, codes, receptor_ids):
                 raise ValueError('정책 항목의 형식이 올바르지 않습니다.')
             policy = PolicyScenario(**record)
             policy.validate(codes)
+            validate_project_policy(kind, policy)
     for key in ('year', 'base_year'):
         if type(draft[key]) is not int or not 2000 <= draft[key] <= 2100:
             raise ValueError('평가연도 또는 기준연도를 확인해 주세요.')
-    if draft['pollutant'] not in POLLUTANTS or draft['period_mode'] not in ('annual', 'custom'):
+    if 'end_year' in draft and (type(draft['end_year']) is not int or not 2000 <= draft['end_year'] <= 2100):
+        raise ValueError('평가 종료연도를 확인해 주세요.')
+    if draft['pollutant'] not in POLLUTANTS or draft['period_mode'] not in ('annual', 'custom', 'multi_year'):
         raise ValueError('배출물질 또는 기간 단위를 확인해 주세요.')
+    if ((kind == 'long_term' and draft['period_mode'] != 'multi_year')
+            or (kind == 'short_term' and draft['period_mode'] != 'custom')
+            or (draft['period_mode'] == 'multi_year' and kind != 'long_term')):
+        raise ValueError('프로젝트 유형과 평가기간 단위가 다릅니다.')
     for key, low, high in [('activity', -30, 30), ('factor', -30, 30), ('max_km', 10, 500),
                            ('decay_km', 10, 200), ('spill', 0, 1)]:
         _number(draft[key], low, high, key)
@@ -107,8 +138,9 @@ def validate_draft(draft, codes, receptor_ids):
             raise ValueError('날짜는 YYYY-MM-DD 형식이어야 합니다.')
     if draft['workflow'] == 'emissions':
         start, end = map(date.fromisoformat, evaluation_window(draft))
-        if start > end or (end - start).days >= 366:
-            raise ValueError('평가기간은 시작일 이후 최대 366일까지 선택해 주세요.')
+        limit = 30 if kind == 'short_term' else 366
+        if start > end or (kind != 'long_term' and (end - start).days >= limit):
+            raise ValueError(f'평가기간은 시작일 이후 최대 {limit}일까지 선택해 주세요.')
         if not draft['base_year'] < start.year <= end.year <= draft['base_year'] + 5:
             raise ValueError('평가기간은 배출 기준연도 다음 해부터 5년 이내여야 합니다.')
     return deepcopy(draft)
@@ -152,8 +184,8 @@ def parse_document(raw, codes, receptor_ids):
         legacy = document.get('schema_version') == 3
         if legacy:
             document = migrate_v3(document, codes)
-        elif document.get('schema_version') != SCHEMA_VERSION or document.get('application') != 'ClicoMap':
-            raise ValueError('지원하지 않는 파일 버전입니다. ClicoMap 계획 JSON(v4) 또는 이전 설정 JSON(v3)을 선택해 주세요.')
+        elif document.get('schema_version') not in (4, SCHEMA_VERSION) or document.get('application') != 'ClicoMap':
+            raise ValueError('지원하지 않는 파일 버전입니다. ClicoMap 계획 JSON(v5/v4) 또는 이전 설정 JSON(v3)을 선택해 주세요.')
         for key in ('created_at', 'saved_at'):
             datetime.fromisoformat(document[key])
         validate_draft(document['draft'], codes, receptor_ids)
@@ -192,6 +224,9 @@ def parse_document(raw, codes, receptor_ids):
                 raise ValueError('저장된 결과에 대안·지역이 중복되거나 계획과 다릅니다.')
             if calculation['input_hash'] != fingerprint(calculation['input']):
                 raise ValueError('계산 입력과 저장된 기록이 일치하지 않습니다.')
+            if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
+                from .project_document import validate_project_results
+                validate_project_results(calculation, evaluation_window(calculation['input']))
         dumps(document)  # Reject NaN and Infinity, including inside imported metadata.
         return document, legacy
     except (KeyError, TypeError, OverflowError, RecursionError, json.JSONDecodeError) as exc:
@@ -217,11 +252,15 @@ def research_comparisons(draft, curve):
     return records
 
 
-def snapshot(draft, versions, records, conditions):
-    return dict(input=deepcopy(draft), input_hash=fingerprint(draft), versions=deepcopy(versions),
+def snapshot(draft, versions, records, conditions, series=None):
+    result = dict(input=deepcopy(draft), input_hash=fingerprint(draft), versions=deepcopy(versions),
                 calculated_at=now(), records=deepcopy(records), conditions=list(conditions),
                 concentration_unit='µg/m³', emission_unit='t/년 상당',
                 sign='alternative_minus_reference', policy_effect_validated=False)
+    if series is not None:
+        result.update(series=deepcopy(series), emission_unit='t over evaluation period',
+                      series_resolution='annual' if draft['project_kind'] == 'long_term' else 'daily')
+    return result
 
 
 def is_stale(calculation, draft, versions):
@@ -233,8 +272,9 @@ def report_html(calculation, names):
     d = calculation['input']
     local = [r for r in calculation['records'] if r['region'] == d['region']]
     research = d['workflow'] == 'research'
-    unit = 'µg/m³' if research else f"{d['pollutant']} t/년 상당"
-    key = 'delta_pm25' if research else 'delta_emission_tpy'
+    project = d.get('project_kind') in ('long_term', 'short_term')
+    unit = 'µg/m³' if research else f"{d['pollutant']} " + ('t' if project else 't/년 상당')
+    key = 'delta_pm25' if research else ('delta_emission_tonnes' if project else 'delta_emission_tpy')
     rows = ''.join(f'<tr><th>{escape(r["plan"])}안</th><td>{"미산출" if r[key] is None else format(r[key], "+.6g")} {escape(unit)}</td></tr>' for r in local)
     conditions = ''.join(f'<li>{escape(str(c))}</li>' for c in calculation['conditions'])
     if research:
@@ -262,7 +302,7 @@ def report_html(calculation, names):
 <table><tr><th>대안</th><th>내 지역의 기준 대비 변화</th></tr>{rows}</table>
 <p>{escape(inputs)}<br>{escape(interpretation)}</p>
 <p>음수는 감소, 양수는 증가입니다. 실제 정책효과 검증 결과가 아닙니다.</p>
-<p>{'물질별 톤수·완전한 연평균·미래 절대농도는 제공하지 않습니다. 대안 차이가 설계 기준보다 작으면 우열 판단을 보류합니다.' if research else '연간 배출률의 평가기간 평균입니다. 농도 미산출은 변화 0을 뜻하지 않습니다. 주변 영향지표는 이동 질량이나 농도가 아닙니다.'}</p>
+<p>{'물질별 톤수·완전한 연평균·미래 절대농도는 제공하지 않습니다. 대안 차이가 설계 기준보다 작으면 우열 판단을 보류합니다.' if research else ('일별 배출 질량의 평가기간 합계입니다. 연간 자료를 균등 배분한 가정 기반 결과입니다.' if project else '연간 배출률의 평가기간 평균입니다.') + ' 농도 미산출은 변화 0을 뜻하지 않습니다. 주변 영향지표는 이동 질량이나 농도가 아닙니다.'}</p>
 <h2>주요 조건</h2><ul>{conditions}</ul><p>{escape(d['input_note'])}</p>
 <p class="muted">모델: {escape(calculation['versions']['response_model'])}<br>입력 기록: {escape(calculation['input_hash'])}</p>
 <details><summary>입력과 자료 버전 전체 보기</summary><pre>{escape(dumps(d))}\n{escape(dumps(calculation['versions']))}</pre></details></html>'''

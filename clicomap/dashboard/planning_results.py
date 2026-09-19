@@ -1,0 +1,166 @@
+"""Calculated results, stale-state feedback, charts and downloads."""
+from datetime import datetime, timedelta, timezone
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+from . import policy_editor as editor, policy_map, theme, project_results
+from .planning_calculation import calculate_emissions, calculate_project, EMISSION_CONDITIONS, PROJECT_CONDITIONS
+from .plan_document import (document_mode, dumps, is_stale, period_label, report_html, research_comparisons,
+                            snapshot, validate_draft)
+from .policy_presentation import change_label
+
+
+def _local_results(calculation, names):
+    d = calculation['input']
+    research = d['workflow'] == 'research'
+    project = d.get('project_kind') in ('long_term', 'short_term')
+    local = [r for r in calculation['records'] if r['region'] == d['region']]
+    st.markdown(f'### {names.get(d["region"], d["region"])}의 변화')
+    calculated_at = datetime.fromisoformat(calculation['calculated_at']).astimezone(timezone(timedelta(hours=9)))
+    st.caption(f'{period_label(d)} · 각 대안 − 기준 계획 · 마지막 계산 {calculated_at:%Y-%m-%d %H:%M} KST')
+    columns = st.columns(max(len(local), 1))
+    key, unit = ('delta_pm25', 'µg/m³') if research else ('delta_emission_tonnes', 't') if project else ('delta_emission_tpy', 't/년 상당')
+    for col, row in zip(columns, local):
+        col.metric(f'{row["plan"]}안 · {"PM2.5 농도" if research else d["pollutant"] + (" 기간 총배출" if project else " 배출")}',
+                   change_label(np.nan if row[key] is None else row[key], unit))
+    if len(local) == 2:
+        delta = local[1][key] - local[0][key] if all(r[key] is not None for r in local) else None
+        if delta is None:
+            st.info('자료가 부족해 두 안의 차이를 산출할 수 없습니다.')
+        elif abs(delta) < 1e-9:
+            st.info('A안과 B안의 결과가 같습니다. 서로 다른 규모나 대책으로 수정한 뒤 다시 계산해 보세요.')
+        elif research and abs(delta) < max(r['guard'] for r in local):
+            st.info(f'우열 판단 어려움 · B안 − A안은 {change_label(delta, unit)}입니다. 설계상 차이 구별 기준 {max(r["guard"] for r in local):g} µg/m³보다 작습니다.')
+        else:
+            st.write(f'B안은 A안보다 {change_label(delta, unit)}입니다.')
+            if research:
+                st.caption('설계상 차이 기준을 넘는 모형 결과입니다. 실제 정책 우열의 검증을 뜻하지 않습니다.')
+    elif local and local[0][key] == 0:
+        st.info('기준 대비 변화가 없습니다. 같은 계획인지, 정책 시행 전·종료 후인지 확인해 보세요.' if not research else '기준과 A안의 감축률이 같아 추가 변화가 0입니다.')
+    if research:
+        st.caption('물질별 배출 변화: 미산출 · 이 곡선은 산업 배출 묶음의 비율만 지원합니다. 절대 기준농도와 완전한 연평균도 제공하지 않습니다.')
+    else:
+        st.info('이 조건의 PM2.5 농도 변화는 아직 산출할 수 없습니다. 배출 변화·주변 영향지표·계획 저장을 이용할 수 있습니다.')
+        for row in local:
+            st.caption(f'{row["plan"]}안 · 내 지역의 주변 영향지표: {change_label(row["neighbor_emission_exposure_tpy"], "t/년 상당")} · 거리 가중치 대체일 비율 {row["weather_fallback_fraction"]:.0%}')
+        st.caption('다른 지역의 정책을 선택해도 내 지역 결과를 먼저 보여줍니다. 직접 배출 변화 0과 주변 영향은 서로 다릅니다.')
+
+
+def _result_details(calculation, names, geo):
+    d = calculation['input']
+    research = d['workflow'] == 'research'
+    project = d.get('project_kind') in ('long_term', 'short_term')
+    frame = pd.DataFrame(calculation['records'])
+    frame['지역'] = frame.region.map(names)
+    with st.expander('다른 지역의 변화 · 지도 · 상세 표'):
+        if st.session_state.get('pw_detail_plan') not in frame.plan.unique():
+            st.session_state['pw_detail_plan'] = 'A'
+        plan = st.radio('자세히 볼 대안', list(frame.plan.unique()), format_func=lambda v: v + '안', horizontal=True, key='pw_detail_plan')
+        part = frame[frame.plan.eq(plan)].copy()
+        if research:
+            chart = px.bar(part, x='delta_pm25', y='지역', orientation='h',
+                           labels={'delta_pm25': '기준 대비 PM2.5 변화 (µg/m³)'}, height=500,
+                           color_discrete_sequence=[theme.palette()['accent']])
+            chart.update_layout(margin=dict(l=0, r=0, t=0, b=0), yaxis=dict(autorange='reversed'))
+            st.plotly_chart(theme.style_fig(chart), width='stretch')
+            display = part[['지역', 'delta_pm25', 'guard']].rename(columns={'delta_pm25': '농도 변화 (µg/m³)', 'guard': '설계상 차이 구별 기준 (µg/m³)'})
+            st.caption('17개 시도 경계의 면적 가중 평균입니다. 인구 가중 노출이나 시군구별 결과가 아닙니다.')
+        else:
+            emission = 'delta_emission_tonnes' if project else 'delta_emission_tpy'
+            unit = 't' if project else 't/년 상당'
+            layers = {'직접 배출 변화': (emission, f'배출 변화 ({unit})'),
+                      '주변 영향지표': ('neighbor_emission_exposure_tpy', '주변 영향지표 (t/년 상당)')}
+            layer = st.radio('지도에서 볼 결과', list(layers), horizontal=True, key='pw_map_layer')
+            field, label = layers[layer]
+            part['sgg_code'] = part.region
+            part['sgg_name'] = part['지역']
+            policy_map.render(geo, part, field, label)
+            st.caption('파랑: 감소 · 주황: 증가 · 옅은 색: 작은 변화 · 점: 정책 적용 지역')
+            if st.session_state.get('rp_detail_region') not in part.region.tolist():
+                st.session_state['rp_detail_region'] = d['region']
+            selected = st.selectbox('지역별 결과 찾아보기', part.region.tolist(), format_func=names.get, key='rp_detail_region')
+            row = part.set_index('region').loc[selected]
+            st.write(f'**{names[selected]} · {change_label(row[emission], unit)}**')
+            st.caption(f'이 지역에 연결된 주변 영향지표: {change_label(row.neighbor_emission_exposure_tpy, "t/년 상당")}')
+            display = part[['지역', 'reference_emission_tpy', 'scenario_emission_tpy', 'delta_emission_tpy', 'neighbor_emission_exposure_tpy']].rename(columns={
+                'reference_emission_tpy': '기준 (t/년 상당)', 'scenario_emission_tpy': f'{plan}안 (t/년 상당)',
+                'delta_emission_tpy': '배출 변화 (t/년 상당)', 'neighbor_emission_exposure_tpy': '주변 영향지표 (t/년 상당)'})
+            if project:
+                display = part[['지역', 'reference_emission_tonnes', 'scenario_emission_tonnes', 'reduction_tonnes']].rename(columns={
+                    'reference_emission_tonnes': '기준 기간 배출량 (t)', 'scenario_emission_tonnes': '대안 기간 배출량 (t)',
+                    'reduction_tonnes': '감축량 (t, 양수는 감소)'})
+        st.dataframe(display, hide_index=True, width='stretch')
+        st.caption('빈칸은 미산출 또는 자료 부족입니다. 감축량 열은 양수가 감소이며, 변화량 지도는 음수가 감소입니다.' if project else
+                   '빈칸은 미산출 또는 자료 부족입니다. 감소는 음수, 증가는 양수입니다.')
+    with st.expander('계산에 사용한 입력 · 적용 조건'):
+        for condition in calculation['conditions']:
+            st.write('• ' + condition)
+        if research:
+            st.caption('같은 공개 축약모형의 보류 시나리오로 보간을 검수했습니다. 실측 정책효과·원 CMAQ 독립 검증·신뢰구간은 아닙니다.')
+        st.json({'입력': d, '자료·모델 버전': calculation['versions']}, expanded=False)
+
+
+def render(draft, document, versions, names, geo, curve, inputs, editor_pending=False):
+    st.subheader('3. 결과 비교 · 저장')
+    calculation = document.get('calculation')
+    imported = st.session_state.get('planning_imported_mode') == document_mode(draft)
+    stale = is_stale(calculation, draft, versions) or imported
+    calculation_status = st.empty()
+    if stale and calculation:
+        calculation_status.warning('설정이 변경되었거나 불러온 기록입니다. 아래는 이전 계산 결과입니다. 다시 계산해 현재 계획에 반영하세요.')
+    else:
+        st.caption('기준과 대안을 같은 조건에서 계산합니다. 정책 편집 중이면 먼저 수정 저장해 주세요.')
+    if editor_pending:
+        st.info('저장하지 않은 정책 입력이 있습니다. 정책 입력에서 추가·수정 저장한 뒤 계산하세요.')
+    if st.button('다시 계산' if calculation else '기준과 대안 비교하기', type='primary', width='stretch', key='pw_calculate',
+                 disabled=editor_pending or bool(st.session_state.get('regional_editing'))):
+        try:
+            validate_draft(draft, geo.sgg_code.tolist(), curve.bundle['receptor_ids'] if curve else [])
+            with st.spinner('같은 조건에서 기준과 대안을 계산하고 있습니다…'):
+                series = None
+                if draft.get('project_kind') in ('long_term', 'short_term'):
+                    status = st.empty()
+                    try:
+                        records, series = calculate_project(dumps(draft), dumps(versions), *inputs, geo.sgg_code.tolist(),
+                            _progress=lambda year, end: status.caption(f'{year}년 계산 중 · 평가 종료 {end}년'))
+                    finally:
+                        status.empty()
+                    conditions = PROJECT_CONDITIONS
+                else:
+                    records = research_comparisons(draft, curve) if draft['workflow'] == 'research' else calculate_emissions(
+                        dumps(draft), dumps(versions), *inputs, geo.sgg_code.tolist())
+                    conditions = curve.bundle['conditions'] if draft['workflow'] == 'research' else EMISSION_CONDITIONS
+                calculation = snapshot(draft, versions, records, conditions, series)
+            document['calculation'] = calculation
+            st.session_state.pop('planning_imported_mode', None)
+            stale = False
+            calculation_status.success('계산을 완료했습니다. 현재 입력의 결과를 확인하고 저장하세요.')
+        except (ValueError, KeyError) as exc:
+            editor.render_error(exc)
+    if calculation is None:
+        st.markdown('### 첫 비교를 준비하고 있어요')
+        st.write('기준을 확인하고 A안의 규모를 입력한 뒤 비교하세요. A안을 복사하면 B안도 함께 볼 수 있습니다.')
+        st.caption('아직 계산하지 않았습니다. 0인 결과나 임의의 예측값을 미리 표시하지 않습니다.')
+        return
+    if stale:
+        st.caption('이전 결과의 지역·기간·입력은 아래 계산 기록을 따릅니다. 현재 편집 내용으로 해석하지 마세요.')
+    _local_results(calculation, names)
+    if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
+        project_results.render(calculation, stale=stale)
+    a, b = st.columns(2)
+    a.download_button('요약 보고서 내려받기', report_html(calculation, names), 'clicomap-summary.html', 'text/html',
+                      disabled=stale, width='stretch', key='pw_report')
+    export = pd.DataFrame(calculation['records'])
+    export['region_name'] = export.region.map(names)
+    export['evaluation_period'] = period_label(calculation['input'])
+    export['calculated_at'] = calculation['calculated_at']
+    export['input_hash'] = calculation['input_hash']
+    export['model_version'] = calculation['versions']['response_model']
+    export['concentration_unit'] = 'µg/m³'
+    export['emission_unit'] = calculation['emission_unit']
+    export['exposure_index_unit'] = 't/년 상당 (물리적 감축 질량 아님)'
+    b.download_button('지역별 결과 CSV', export.to_csv(index=False).encode('utf-8-sig'), 'clicomap-results.csv', 'text/csv',
+                      disabled=stale, width='stretch', key='pw_csv')
+    st.caption('요약은 브라우저에서 열어 인쇄할 수 있습니다. 계획 JSON에는 입력·계산 결과·자료 버전을 함께 저장합니다.')
+    _result_details(calculation, names, geo)

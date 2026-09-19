@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from clicomap.pipeline import model_reliability as mr
+from clicomap.pipeline.provenance import verify_fingerprint
 from clicomap.pipeline.common import ROOT, fingerprint, write_json
 
 
@@ -17,13 +18,13 @@ def check(directory=mr.OUT):
     directory = Path(directory)
     frozen = json.loads((directory / 'freeze.json').read_text(encoding='utf-8'))
     for stamp in frozen['files'].values():
-        if fingerprint(ROOT / stamp['source_file'])['sha256'] != stamp['sha256']:
-            raise ValueError('Saved experiment changed')
+        verify_fingerprint(stamp)
     protocol = json.loads((directory / 'protocol.json').read_text(encoding='utf-8'))
     for name in ['code', 'source_history', 'base_cache', 'contract']:
         stamp = protocol[name]
-        if fingerprint(ROOT / stamp['source_file'])['sha256'] != stamp['sha256']:
-            raise ValueError('Protocol source changed')
+        verify_fingerprint(stamp)
+    for stamp in protocol.get('shared_sources', {}).values():
+        verify_fingerprint(stamp)
     data = mr.frame()
     checks = []
     for year in [2023, 2024, 2025]:

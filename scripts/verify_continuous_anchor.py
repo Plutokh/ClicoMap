@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 from clicomap.pipeline import continuous_anchor as ca,continuous_anchor_blend as cb
+from clicomap.pipeline.provenance import verify_fingerprint
 from clicomap.pipeline.common import ROOT,DATA,fingerprint,write_frame,write_json
 
 OUT=cb.OUT/'verification'
@@ -55,10 +56,10 @@ def run():
     for directory in [ca.OUT,cb.OUT]:
         freeze=json.loads((directory/'freeze.json').read_text(encoding='utf-8'))
         for stamp in freeze['files'].values():
-            assert fingerprint(ROOT/stamp['source_file'])['sha256']==stamp['sha256']
+            verify_fingerprint(stamp)
         protocol=json.loads((directory/'protocol.json').read_text(encoding='utf-8'))
         for stamp in protocol['sources']:
-            assert fingerprint(ROOT/stamp['source_file'])['sha256']==stamp['sha256']
+            verify_fingerprint(stamp)
         stamps.extend([fingerprint(directory/'freeze.json'),fingerprint(directory/'protocol.json')])
     data=ca.mt.load_frame();checks={};summary=[]
     for directory in [ca.OUT,cb.OUT]:

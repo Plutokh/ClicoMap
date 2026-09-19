@@ -9,7 +9,8 @@ from sklearn.linear_model import LogisticRegression
 from threadpoolctl import threadpool_limits
 from . import continuous_anchor as ca
 from .common import ROOT,DATA,write_frame,write_json,fingerprint
-from .prediction_intervals import corrected_quantile
+
+from .research_common import shared_sources, add_cqr_bounds, cqr_offsets, require_released_calibration
 
 OUT=DATA/'models/continuous_anchor_blend_v1'
 PROTOCOL=ROOT/'examples/continuous_anchor_blend_protocol_v1.json'
@@ -30,8 +31,7 @@ def calibrate(component,reference,weight,cal):
     cal=cal.loc[cal.pm25.notna()];x=cal.drop(columns='pm25');y=cal.pm25.to_numpy()
     bundle={'component':component,'reference':reference,'weight':weight}
     predicted,_=point(bundle,x);q=ca.shifted_quantiles(reference,x,predicted)
-    bundle['offsets']={name:corrected_quantile(np.maximum.reduce([q[:,i]-y,y-q[:,j],np.zeros(len(y))]),level)
-        for name,level,i,j in [('90',.9,1,2),('95',.95,0,3)]}
+    bundle['offsets']=cqr_offsets(y,q)
     bundle['probability']=LogisticRegression(C=1.,random_state=1926).fit(predicted.reshape(-1,1),y>=35)
     bundle.update(calibration_start=str(cal.date.min().date()),calibration_end=str(cal.date.max().date()),
         calibration_n=len(cal),scope=ca.mt.mr.SCOPE,deployment_approved=False)
@@ -40,19 +40,12 @@ def calibrate(component,reference,weight,cal):
 
 def predict(bundle,x):
     ca.prepare(x)
-    issue=pd.Timestamp(x.date.min()).tz_localize('Asia/Seoul')-pd.Timedelta(hours=3)
-    released=pd.Timestamp(bundle['calibration_end']).tz_localize('Asia/Seoul')+pd.Timedelta(days=1,hours=18)
-    if released>issue:raise ValueError('Calibration outcome not available at first issue')
+    require_released_calibration(bundle['calibration_end'],x.date)
     predicted,anchor=point(bundle,x);q=ca.shifted_quantiles(bundle['reference'],x,predicted)
     out=x[['sgg_code','date','pm_mean_01_20']].reset_index(drop=True).copy()
     out['prediction']=predicted;out['continuous_anchor']=anchor
     out['high_pm_probability']=bundle['probability'].predict_proba(predicted.reshape(-1,1))[:,1]
-    for name,i,j in [('90',1,2),('95',0,3)]:
-        out['lower_'+name]=np.maximum(0,q[:,i]-bundle['offsets'][name])
-        out['upper_'+name]=q[:,j]+bundle['offsets'][name]
-    out['lower_95']=np.minimum(out.lower_95,out.lower_90)
-    out['upper_95']=np.maximum(out.upper_95,out.upper_90)
-    return out
+    return add_cqr_bounds(out,q,bundle['offsets'])
 
 
 def fold(data,year,names):
@@ -93,7 +86,7 @@ def run():
     if OUT.exists():raise FileExistsError('Preserve prior blend experiment')
     ca.sv.verify_freeze()
     write_json(OUT/'protocol.json',{'rules':json.loads(PROTOCOL.read_text(encoding='utf-8')),
-        'sources':[fingerprint(PROTOCOL),fingerprint(Path(__file__).resolve()),fingerprint(ca.OUT/'selection_before_2025.json'),
+        'sources':[*shared_sources().values(),fingerprint(PROTOCOL),fingerprint(Path(__file__).resolve()),fingerprint(ca.OUT/'selection_before_2025.json'),
                    fingerprint(ca.OUT/'results_2023.json'),fingerprint(ca.OUT/'results_2024.json')],
         'started_at':pd.Timestamp.now(tz='UTC').isoformat()})
     data=ca.mt.load_frame()

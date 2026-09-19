@@ -14,7 +14,8 @@ from threadpoolctl import threadpool_limits
 from . import model_transport_replay as mt, model_transport_intervals as mc
 from . import season_calibration as sc, season_validation as sv
 from .common import ROOT,DATA,fingerprint,validate_keys,write_frame,write_json
-from .prediction_intervals import corrected_quantile
+
+from .research_common import shared_sources, add_cqr_bounds, chronological_split, cqr_offsets, require_released_calibration
 
 OUT=DATA/'models/continuous_anchor_v1'
 PROTOCOL=ROOT/'examples/continuous_anchor_protocol_v1.json'
@@ -84,10 +85,7 @@ def calibrate_bundle(point,reference,cal):
     prediction,_=predict_point(point,x)
     q=shifted_quantiles(reference,x,prediction)
     y=cal.pm25.to_numpy()
-    offsets={}
-    for name,level,i,j in [('90',.9,1,2),('95',.95,0,3)]:
-        residual=np.maximum.reduce([q[:,i]-y,y-q[:,j],np.zeros(len(y))])
-        offsets[name]=corrected_quantile(residual,level)
+    offsets=cqr_offsets(y,q)
     probability=LogisticRegression(C=1.,random_state=1926).fit(prediction.reshape(-1,1),y>=35)
     return {'point':point,'reference':reference,'offsets':offsets,'probability':probability,
         'calibration_start':str(cal.date.min().date()),'calibration_end':str(cal.date.max().date()),
@@ -99,20 +97,13 @@ def predict(bundle,x):
     prepare(x)
     # Last calibration target must be available under the same t+1 18 KST
     # assumption as the original release-aware experiment.
-    first_issue=pd.Timestamp(x.date.min()).tz_localize('Asia/Seoul')-pd.Timedelta(hours=3)
-    released=pd.Timestamp(bundle['calibration_end']).tz_localize('Asia/Seoul')+pd.Timedelta(days=1,hours=18)
-    if released>first_issue:raise ValueError('Calibration outcome not available at first issue')
+    require_released_calibration(bundle['calibration_end'],x.date)
     point,anchor=predict_point(bundle['point'],x)
     q=shifted_quantiles(bundle['reference'],x,point)
     out=x[['sgg_code','date','pm_mean_01_20']].reset_index(drop=True).copy()
     out['prediction']=point;out['continuous_anchor']=anchor
     out['high_pm_probability']=bundle['probability'].predict_proba(point.reshape(-1,1))[:,1]
-    for name,i,j in [('90',1,2),('95',0,3)]:
-        out['lower_'+name]=np.maximum(0,q[:,i]-bundle['offsets'][name])
-        out['upper_'+name]=q[:,j]+bundle['offsets'][name]
-    out['lower_95']=np.minimum(out.lower_95,out.lower_90)
-    out['upper_95']=np.maximum(out.upper_95,out.upper_90)
-    return out
+    return add_cqr_bounds(out,q,bundle['offsets'])
 
 
 def report(rows):
@@ -129,9 +120,8 @@ def report(rows):
 
 
 def fold(data,year,families=FAMILIES):
-    train=data.loc[data.date.dt.year.lt(year-1)&data.pm25.notna()]
-    cal=data.loc[data.date.dt.year.eq(year-1)&data.date.le(f'{year-1}-12-30')]
-    test=data.loc[data.date.dt.year.eq(year)]
+    train,cal,test=chronological_split(data,year,calibration_observed_only=False,
+                                       calibration_last_day=f'{year-1}-12-30')
     reference=joblib.load(mc.OUT/f'model_{year}.joblib')
     assert pd.Timestamp(reference['point']['train_end'])==train.date.max()
     baseline=pd.read_parquet(sc.OUT/f'static_{year}.parquet')
@@ -209,7 +199,7 @@ def run():
     if OUT.exists():raise FileExistsError('Preserve prior continuous-anchor experiments')
     sv.verify_freeze();data=mt.load_frame()
     write_json(OUT/'protocol.json',{'rules':json.loads(PROTOCOL.read_text(encoding='utf-8')),
-        'sources':[fingerprint(PROTOCOL),fingerprint(Path(__file__).resolve()),fingerprint(sc.OUT/'freeze_before_new_season.json')],
+        'sources':[*shared_sources().values(),fingerprint(PROTOCOL),fingerprint(Path(__file__).resolve()),fingerprint(sc.OUT/'freeze_before_new_season.json')],
         'started_at':pd.Timestamp.now(tz='UTC').isoformat()})
     development={str(y):fold(data,y) for y in [2023,2024]}
     selection=choose(development)

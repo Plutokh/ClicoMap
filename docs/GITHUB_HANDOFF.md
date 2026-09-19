@@ -11,6 +11,7 @@
 - `clicomap/data/models/`: 학습된 모델
 - `.venv-policy/`, `node_modules/`: 설치된 실행 의존성
 - `tmp/`, API 인증정보와 `.env`, Streamlit secrets
+- `.local-harness/`: 로컬 전용 하네스 설계·작업 명세·실행 기록 (2026-09-19 분리)
 
 위 파일들은 GitHub 업로드에서 제외하며 로컬에서 삭제하지 않는다. 따라서 **Git clone만으로 현재 컴퓨터의 모든 관측·학습 결과가 복원되지는 않는다.** 기존 추적 Parquet은 최신 수집 전체를 대체하지 않는다. 이 저장소는 원자료·학습 모델의 전체 백업이 아니다.
 

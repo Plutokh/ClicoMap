@@ -1,8 +1,14 @@
 """ClicoMap — 정책 비교, 관측 자료와 시연용 예시 전망의 독립된 사용자 흐름."""
 
+import sys
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import streamlit as st
 
-from dashboard import header, theme
+from clicomap.dashboard import header, theme
 
 
 # ─── Streamlit 페이지 설정 ────────
@@ -28,11 +34,11 @@ def main() -> None:
     mode = header.render(default_mode=st.session_state.get("view_mode", "Scenario"))
 
     if mode == "Scenario":
-        from dashboard.planning_workspace import render as render_regional_policy
+        from clicomap.dashboard.planning_workspace import render as render_regional_policy
         render_regional_policy()
         return
 
-    from dashboard.data_explorer import render as render_data_explorer
+    from clicomap.dashboard.data_explorer import render as render_data_explorer
     render_data_explorer(mode)
 
 

@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from clicomap.pipeline import model_transport_intervals as mc
+from clicomap.pipeline.provenance import verify_fingerprint
 from clicomap.pipeline.common import ROOT, fingerprint, write_json
 
 
@@ -17,7 +18,7 @@ def check():
     frozen = json.loads((mc.OUT / 'freeze.json').read_text(encoding='utf-8'))
     protocol = json.loads((mc.OUT / 'protocol.json').read_text(encoding='utf-8'))
     for stamp in [*frozen['files'].values(), *protocol['sources'].values()]:
-        assert fingerprint(ROOT / stamp['source_file'])['sha256'] == stamp['sha256']
+        verify_fingerprint(stamp)
     data = mc.mt.load_frame()
     checks = []
     for year in [2023,2024,2025]:
@@ -26,7 +27,7 @@ def check():
         model_path = mc.OUT / f'model_{year}.joblib'
         bundle = joblib.load(model_path)
         stamp = bundle['point_source']
-        assert fingerprint(ROOT / stamp['source_file'])['sha256'] == stamp['sha256']
+        verify_fingerprint(stamp)
         prediction = mc.predict(bundle, test)
         for key, report in reports.items():
             rows = pd.read_parquet(mc.OUT / f'{key}_{year}.parquet')

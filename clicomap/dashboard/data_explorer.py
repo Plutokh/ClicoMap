@@ -10,8 +10,8 @@ import plotly.graph_objects as go
 import pydeck as pdk
 import streamlit as st
 
-from dashboard import theme
-from utils.data_loader import load_bau_prediction, load_pm25_historical, load_sgg_geojson
+from clicomap.dashboard import theme
+from clicomap.utils.data_loader import load_bau_prediction, load_pm25_historical, load_sgg_geojson
 
 
 VALUE_COLUMNS = {'Historical': 'pm25', 'BAU': 'pm25_bau'}

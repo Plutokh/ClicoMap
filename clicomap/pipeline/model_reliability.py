@@ -24,6 +24,8 @@ from .model import scores
 from .model_improvement import SEASONS, paired_week_bootstrap
 from .prediction_intervals import corrected_quantile, interval_metrics, week_coverage_interval
 
+from .research_common import shared_sources, chronological_split, cqr_residual, nest_intervals
+
 OUT = DATA / 'models/reliability_replay_v1'
 HISTORY = PROCESSED / 'forecast_readiness_v1/cutoff_history.parquet'
 CACHE = PROCESSED / 'model_improvement/historic_features.parquet'
@@ -137,7 +139,7 @@ def calibrate(x, predicted, point, method):
             residual = np.abs(y - p) / np.sqrt(np.maximum(p, 1))
         else:
             # Nonnegative CQR correction: allow expansion, never negative shrinkage.
-            residual = np.maximum.reduce([q[:, lo_col] - y, y - q[:, hi_col], np.zeros(len(y))])
+            residual = cqr_residual(y, q, lo_col, hi_col)
         level = int(key) / 100
         entry = {'global': corrected_quantile(residual, level), 'groups': {}}
         if method == 'cqr_season_risk':
@@ -169,9 +171,7 @@ def intervals(x, predicted, calibration):
             lo, hi = q[:, lc] - correction, q[:, uc] + correction
         out['lower_' + key], out['upper_' + key] = np.maximum(0, lo), hi
     # Preserve nesting without decreasing either interval's coverage.
-    out['lower_95'] = np.minimum(out.lower_95, out.lower_90)
-    out['upper_95'] = np.maximum(out.upper_95, out.upper_90)
-    return out
+    return nest_intervals(out)
 
 
 def report(rows):
@@ -196,11 +196,7 @@ def report(rows):
 
 
 def run_fold(data, year, directory, columns=None):
-    train = data.loc[data.date.dt.year.lt(year - 1) & data.pm25.notna()].copy()
-    cal = data.loc[data.date.dt.year.eq(year - 1) & data.pm25.notna()].copy()
-    test_all = data.loc[data.date.dt.year.eq(year)].copy()
-    if train.date.max() >= cal.date.min() or cal.date.max() >= test_all.date.min():
-        raise ValueError('Temporal split overlap')
+    train, cal, test_all = chronological_split(data, year)
     print(f'Fold {year}: train={len(train)}, calibrate={len(cal)}, predict={len(test_all)}', flush=True)
     bundle = fit(train, columns)
     path = directory / f'model_{year}.joblib'
@@ -272,6 +268,7 @@ def run(directory=OUT):
     data = frame()
     write_json(directory / 'protocol.json', {'scope': SCOPE, 'contract': fingerprint(CONTRACT),
         'source_history': fingerprint(HISTORY), 'base_cache': fingerprint(CACHE), 'code': fingerprint(__file__),
+        'shared_sources': shared_sources(),
         'feature_columns': COLUMNS, 'development_years': [2023, 2024],
         'folds': 'train 2018..Y-2; calibrate Y-1; validate Y. No fitting on the calibration year',
         'methods': list(METHODS), 'quantiles': list(QUANTILES),

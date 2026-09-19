@@ -3,7 +3,6 @@ from copy import deepcopy
 from datetime import date
 from pathlib import Path
 import json
-import sys
 
 import numpy as np
 import pandas as pd
@@ -11,11 +10,10 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'clicomap'))
-from dashboard import planning_workspace as ui
-from dashboard.plan_document import (dumps, fingerprint, is_stale, make_document, new_draft,
+from clicomap.dashboard import planning_data as data, planning_calculation as calculation
+from clicomap.dashboard.plan_document import (dumps, fingerprint, is_stale, make_document, new_draft,
     parse_document, report_html, research_comparisons, snapshot, validate_draft)
-from scenarios.response_curve import RegionalResponseCurve
+from clicomap.scenarios.response_curve import RegionalResponseCurve
 
 
 @pytest.fixture
@@ -35,19 +33,22 @@ def curve():
 
 @pytest.fixture
 def app(monkeypatch, curve):
-    geo = ui.geography().iloc[:3].copy()
+    geo = data.load_geography().iloc[:3].copy()
     codes = geo.sgg_code.tolist()
     capss = pd.DataFrame({'sgg_code': codes, 'sector': ['도로이동오염원'] * 3,
                          'year': [2023] * 3, 'nox_tpy': [100., 200., 300.], 'sox_tpy': [10., 20., 30.]})
     capss = pd.concat([capss, capss.assign(sector='제조업 연소')], ignore_index=True)
     pairs = [(a, b) for a in codes for b in codes if a != b]
     edges = pd.DataFrame(pairs, columns=['source_sgg', 'receptor_sgg']).assign(distance_km=10., bearing_deg=90., adjacent=False)
-    monkeypatch.setattr(ui, 'geography', lambda: geo)
-    monkeypatch.setattr(ui, 'observed_context', lambda _: pd.DataFrame())
-    monkeypatch.setattr(ui, 'load_curve', lambda: curve)
-    monkeypatch.setattr(ui.regional, 'load_inputs', lambda: (geo, capss, edges, None))
-    ui.calculate_emissions.clear()
-    return AppTest.from_file(str(ROOT / 'clicomap' / 'app.py'), default_timeout=90).run()
+    monkeypatch.setattr(data, 'load_geography', lambda: geo)
+    monkeypatch.setattr(data, 'observed_context', lambda _: pd.DataFrame())
+    monkeypatch.setattr(data, 'load_curve', lambda: curve)
+    monkeypatch.setattr(data, 'load_inputs', lambda: (geo, capss, edges, None))
+    calculation.calculate_emissions.clear()
+    calculation.calculate_project.clear()
+    instance = AppTest.from_file(str(ROOT / 'clicomap' / 'app.py'), default_timeout=90)
+    instance.session_state['planning_active_mode'] = 'research'
+    return instance.run()
 
 
 def doc(app, mode='research'):
@@ -63,7 +64,13 @@ def value(app, plan='A', mode='research'):
 
 
 def emissions(app):
-    app.radio(key='pw_mode').set_value('emissions').run()
+    # Keep testing the original annual/custom editor via a loaded legacy plan.
+    if 'emissions' not in app.session_state['planning_documents']:
+        app.session_state['planning_documents']['emissions'] = make_document(new_draft('emissions', data.load_geography().sgg_code.iloc[0]))
+        app.session_state['planning_pending_import'] = 'emissions'
+        app.run()
+    else:
+        app.radio(key='pw_mode').set_value('emissions').run()
     assert not app.exception
     return app
 
@@ -167,7 +174,7 @@ def test_region_change_does_not_retarget_and_reference_change_requires_recompute
     emissions(app)
     add_policy(app)
     target = app.session_state['regional_policies'][0]['targets'][0]
-    new_region = ui.geography().sgg_code.iloc[1]
+    new_region = data.load_geography().sgg_code.iloc[1]
     app.selectbox(key='pw_region').set_value(new_region).run()
     assert app.session_state['regional_policies'][0]['targets'][0] == target
     app.button(key='pw_calculate').click().run()
@@ -184,7 +191,7 @@ def test_file_roundtrip_restores_draft_and_snapshot_in_new_session(app, curve):
     app.number_input(key='pw_rate_A').set_value(10.).run()
     app.button(key='pw_calculate').click().run()
     app.number_input(key='pw_rate_A').set_value(20.).run()
-    saved, legacy = parse_document(dumps(doc(app)), ui.geography().sgg_code.tolist(), curve.bundle['receptor_ids'])
+    saved, legacy = parse_document(dumps(doc(app)), data.load_geography().sgg_code.tolist(), curve.bundle['receptor_ids'])
     assert not legacy and saved['draft']['reductions']['A'] == 20
     assert saved['calculation']['input']['reductions']['A'] == 10
     fresh = AppTest.from_file(str(ROOT / 'clicomap' / 'app.py'), default_timeout=90)
@@ -232,7 +239,7 @@ def test_top_navigation_restores_active_workflow(app):
 
 
 def test_missing_curve_keeps_emission_route_available(app, monkeypatch):
-    monkeypatch.setattr(ui, 'load_curve', lambda: None)
+    monkeypatch.setattr(data, 'load_curve', lambda: None)
     app.run()
     assert not app.exception
     assert any('준비되지 않았습니다' in i.value for i in app.info)
@@ -292,22 +299,23 @@ def test_report_escapes_input_and_uses_only_calculated_snapshot(curve):
 
 
 def test_change_wording_keeps_small_changes_unknown_and_zero_separate():
-    from dashboard.policy_presentation import change_label
+    from clicomap.dashboard.policy_presentation import change_label
     assert change_label(np.nan) == '자료 부족'
     assert change_label(0) == '변화 없음'
     assert '0.001' in change_label(-.001)
     assert '감소' in change_label(-20) and '증가' in change_label(20)
 
 
+@pytest.mark.parametrize('with_b', [False, True])
 @pytest.mark.parametrize('start,end,with_weather', [
     ('2024-02-26', '2024-03-04', False),  # Leap day, temporary operation and a ramp.
     ('2024-12-28', '2025-01-04', False),  # Two different annual pathway factors.
     ('2024-02-26', '2024-03-04', True),   # Daily wind path remains the original engine.
 ])
-def test_period_grouping_matches_original_daily_engine(start, end, with_weather):
+def test_period_grouping_matches_original_daily_engine(start, end, with_weather, with_b):
     from dataclasses import asdict
-    from scenarios.assessment import ReferencePathway, simulate_period
-    from scenarios.regional import PolicyScenario
+    from clicomap.scenarios.assessment import ReferencePathway, simulate_period
+    from clicomap.scenarios.regional import PolicyScenario
     codes = ['11110', '11140']
     capss = pd.DataFrame({'sgg_code': codes * 2, 'sector': ['도로이동오염원'] * 2 + ['제조업 연소'] * 2,
                          'year': [2023] * 4, 'nox_tpy': [100., np.nan, 200., 300.]})
@@ -321,11 +329,15 @@ def test_period_grouping_matches_original_daily_engine(start, end, with_weather)
     d = new_draft('emissions', codes[0])
     d.update(period_mode='custom', start=start, end=end, activity=2., factor=-1., reference_mode='planned')
     d['plans'].update(A=[asdict(p) for p in policies], reference=[asdict(p) for p in references])
-    actual = pd.DataFrame(ui.calculate_emissions(dumps(d), dumps({'test_case': [start, end, with_weather]}), capss, edges, weather, codes)).set_index('region')
-    daily, _ = simulate_period(capss, edges, codes, policies, start, end, 2023, 'NOx', references,
-                               ReferencePathway(2., -1.), weather, background_case=d['background'])
+    d['b_enabled'] = with_b
+    d['plans']['B'] = [asdict(references[0])]
+    actual = pd.DataFrame(calculation.calculate_emissions(dumps(d), dumps({'test_case': [start, end, with_weather, with_b]}), capss, edges, weather, codes))
     fields = ['reference_emission_tpy', 'scenario_emission_tpy', 'delta_emission_tpy', 'neighbor_emission_exposure_tpy']
-    expected = daily.groupby('sgg_code')[fields].mean()
-    np.testing.assert_allclose(actual.loc[codes, fields].to_numpy(dtype=float), expected.loc[codes].to_numpy(), rtol=1e-12, atol=1e-12, equal_nan=True)
-    np.testing.assert_allclose(actual.weather_fallback_fraction, daily.groupby('sgg_code').weather_fallback.mean())
-    assert pd.isna(actual.loc['11140', 'reference_emission_tpy'])
+    for plan in ('A', 'B') if with_b else ('A',):
+        daily, _ = simulate_period(capss, edges, codes, policies if plan == 'A' else references, start, end, 2023, 'NOx', references,
+                                   ReferencePathway(2., -1.), weather, background_case=d['background'])
+        expected = daily.groupby('sgg_code')[fields].mean()
+        rows = actual.loc[actual.plan.eq(plan)].set_index('region')
+        np.testing.assert_allclose(rows.loc[codes, fields].to_numpy(dtype=float), expected.loc[codes].to_numpy(), rtol=1e-12, atol=1e-12, equal_nan=True)
+        np.testing.assert_allclose(rows.weather_fallback_fraction, daily.groupby('sgg_code').weather_fallback.mean())
+        assert pd.isna(rows.loc['11140', 'reference_emission_tpy'])

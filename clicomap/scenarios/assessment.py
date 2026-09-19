@@ -12,10 +12,7 @@ import pandas as pd
 
 from .regional import POLLUTANTS, simulate_regional
 
-try:
-    from clicomap.pipeline.spatial import weight_matrix
-except ModuleNotFoundError:
-    from pipeline.spatial import weight_matrix
+from clicomap.pipeline.spatial import weight_matrix
 
 
 MAX_PERIOD_DAYS = 366
@@ -79,9 +76,12 @@ def simulate_paired(emissions, edges, codes, policies, date, base_year, pollutan
         signatures = []
         for policy in package:
             record = asdict(policy)
+            record.pop('assumption_note', None)
             record['targets'] = sorted(record['targets'])
             if record['pollutants'] is not None:
                 record['pollutants'] = sorted(record['pollutants'])
+            if record['active_dates'] is not None:
+                record['active_dates'] = sorted(record['active_dates'])
             signatures.append(json.dumps(record, sort_keys=True))
         if len(set(signatures)) != len(signatures):
             raise ValueError('Duplicate identical measures in one package would double-count a policy')
@@ -102,23 +102,23 @@ def simulate_paired(emissions, edges, codes, policies, date, base_year, pollutan
     reference = simulate_regional(projected, edges, codes, reference_policies, when,
                                   base_year, pollutant, **kwargs)
     scenario = simulate_regional(projected, edges, codes, policies, when, base_year, pollutant, **kwargs)
-    out = scenario.copy()
+    out = {column: scenario[column] for column in scenario}
     col = POLLUTANTS[pollutant]
     inventory = emissions[emissions.year.eq(base_year) & emissions.sgg_code.isin(codes)]
     out['inventory_emission_tpy'] = _regional_totals(inventory, codes, col)
-    out['reference_emission_tpy'] = out.inventory_emission_tpy * factor + reference.delta_emission_tpy
-    out['scenario_emission_tpy'] = out.inventory_emission_tpy * factor + scenario.delta_emission_tpy
+    out['reference_emission_tpy'] = out['inventory_emission_tpy'] * factor + reference.delta_emission_tpy
+    out['scenario_emission_tpy'] = out['inventory_emission_tpy'] * factor + scenario.delta_emission_tpy
     out['delta_emission_tpy'] = scenario.delta_emission_tpy - reference.delta_emission_tpy
     out['neighbor_emission_exposure_tpy'] = scenario.neighbor_emission_exposure_tpy - reference.neighbor_emission_exposure_tpy
-    out['targeted'] = out.sgg_code.isin({code for policy in [*reference_policies, *policies] for code in policy.targets})
-    out['reference_inventory_complete'] = out.inventory_emission_tpy.notna()
+    out['targeted'] = scenario.sgg_code.isin({code for policy in [*reference_policies, *policies] for code in policy.targets})
+    out['reference_inventory_complete'] = pd.notna(out['inventory_emission_tpy'])
     if sensitivity is not None:
         if len(sensitivity) != 3 or not np.isfinite(sensitivity).all() or min(sensitivity) < 0 or list(sensitivity) != sorted(sensitivity):
             raise ValueError('Sensitivity must be ordered, nonnegative low/central/high')
         low, mid, high = sensitivity
-        out['direct_pm25'] = out.delta_emission_tpy * mid
-        out['spillover_pm25'] = out.neighbor_emission_exposure_tpy * spillover_ratio * mid
-        combined = out.delta_emission_tpy + out.neighbor_emission_exposure_tpy * spillover_ratio
+        out['direct_pm25'] = out['delta_emission_tpy'] * mid
+        out['spillover_pm25'] = out['neighbor_emission_exposure_tpy'] * spillover_ratio * mid
+        combined = out['delta_emission_tpy'] + out['neighbor_emission_exposure_tpy'] * spillover_ratio
         out['delta_pm25'] = combined * mid
         out['delta_pm25_low'] = np.minimum(combined * low, combined * high)
         out['delta_pm25_high'] = np.maximum(combined * low, combined * high)
@@ -133,7 +133,7 @@ def simulate_paired(emissions, edges, codes, policies, date, base_year, pollutan
     out['legacy_all_pollutant_assumption'] = any(p.pollutants is None for p in [*reference_policies, *policies])
     # A screening coefficient is intentionally not promoted to causal or CTM validation.
     out['policy_effect_validated'] = False
-    return out
+    return pd.DataFrame(out, index=scenario.index)
 
 
 def simulate_period(emissions, edges, codes, policies, start_date, end_date, base_year,

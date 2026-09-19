@@ -2,7 +2,6 @@
 from pathlib import Path
 import json
 from urllib.parse import unquote
-import sys
 
 import numpy as np
 import pandas as pd
@@ -10,10 +9,9 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'clicomap'))
-from dashboard import data_explorer as ui
-from mock.variable_values import generate_bau_prediction
-from utils.data_loader import aggregate_observed_annual, load_sgg_geojson
+from clicomap.dashboard import data_explorer as ui
+from clicomap.mock.variable_values import generate_bau_prediction
+from clicomap.utils.data_loader import aggregate_observed_annual, load_sgg_geojson
 
 
 @pytest.fixture
@@ -107,8 +105,8 @@ def app(monkeypatch, geo, hist):
     monkeypatch.setattr(ui, 'load_bau_prediction', lambda: generate_bau_prediction(baseline_2024=hist))
     return AppTest.from_string('''
 import streamlit as st
-from dashboard import header, data_explorer
-from dashboard.data_explorer import _persist_map_selection
+from clicomap.dashboard import header, data_explorer
+from clicomap.dashboard.data_explorer import _persist_map_selection
 if st.session_state.get('map_event'):
     _persist_map_selection('map_event')
     st.session_state.pop('map_event')

@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from dashboard import theme
+from clicomap.dashboard import theme
 
 
 

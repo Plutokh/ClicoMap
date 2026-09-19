@@ -1,0 +1,82 @@
+"""Session transitions for planning documents and editable policy packages."""
+from copy import deepcopy
+from datetime import date
+import streamlit as st
+from .plan_document import document_mode, evaluation_window, make_document, new_draft
+from clicomap.scenarios.policy_catalog import kinds_for
+from .planning_keys import editor_key, is_editor_key
+PACKAGES = {'reference': 'regional_reference_policies', 'A': 'regional_policies', 'B': 'regional_policies_b'}
+
+
+def _editor_defaults(draft):
+    start, end = evaluation_window(draft)
+    values = {'rp_province': '전체 지역', 'rp_targets': [draft['region']] if draft['workflow'] == 'emissions' else [],
+            'rp_kind': next(iter(kinds_for(draft.get('project_kind', 'legacy'))), '전기차 전환'),
+            'rp_reduction': 0., 'rp_coverage': 0., 'rp_efficiency': 100., 'rp_lag': 0, 'rp_ramp': 0,
+            'rp_start': date.fromisoformat(start), 'rp_end': date.fromisoformat(end), 'rp_species': ['NOx'],
+            'rp_excluded': 0., 'rp_compliance': 0., 'rp_activity_reduction': 0., 'rp_target_group': '',
+            'rp_assumption_note': '', 'rp_hours': (0, 24), 'rp_last_hours': (0, 24), 'rp_time_activity': 100.}
+    return {editor_key(key, document_mode(draft)): value for key, value in values.items()}
+
+
+def set_from_draft(draft):
+    # Run before widgets are instantiated; invalid imports never reach this mutation.
+    for key in list(st.session_state):
+        if (key.startswith('pw_') or is_editor_key(key)) and key not in ('pw_upload',):
+            del st.session_state[key]
+    for key, value in draft.items():
+        st.session_state[f'pw_{key}'] = deepcopy(value)
+    st.session_state['pw_mode'] = document_mode(draft)
+    st.session_state['pw_start_date'] = date.fromisoformat(draft['start'])
+    st.session_state['pw_end_date'] = date.fromisoformat(draft['end'])
+    for key, package in PACKAGES.items():
+        st.session_state[package] = deepcopy(draft['plans'][key])
+    for key, value in draft['reductions'].items():
+        st.session_state[f'pw_rate_{key}'] = float(value)
+    # Explicit values also reset browser widget state; deleting keys alone can
+    # resurrect the previous workspace's sliders/dates on the React client.
+    st.session_state.update(_editor_defaults(draft))
+    st.session_state.pop('regional_editing', None)
+    st.session_state.pop('_regional_pending_edit', None)
+
+
+def initialize(mode, geo, curve, base_year):
+    docs = st.session_state.setdefault('planning_documents', {})
+    if mode not in docs:
+        region = '44' if mode == 'research' and curve else geo.sgg_code.iloc[0]
+        workflow = 'research' if mode == 'research' else 'emissions'
+        docs[mode] = make_document(new_draft(workflow, region, base_year,
+                                  mode if mode in ('long_term', 'short_term') else None))
+    if st.session_state.get('planning_loaded_mode') != mode or 'pw_name' not in st.session_state:
+        old_mode = st.session_state.get('planning_loaded_mode')
+        editors = st.session_state.setdefault('planning_editors', {})
+        if old_mode:
+            editors[old_mode] = {key: deepcopy(value) for key, value in st.session_state.items()
+                                if (is_editor_key(key, old_mode) and not key.endswith(('rp_submit', 'rp_weekdays')))
+                                or key in ('regional_editing', '_regional_pending_edit')}
+        set_from_draft(docs[mode]['draft'])
+        st.session_state.update(deepcopy(editors.get(mode, {})))
+        st.session_state['planning_loaded_mode'] = mode
+    return docs[mode]
+
+
+def copy_plan(source, target):
+    if st.session_state.pw_mode == 'research':
+        st.session_state[f'pw_rate_{target}'] = st.session_state.get(f'pw_rate_{source}', 0.) if source != 'reference' or st.session_state.pw_reference_mode == 'planned' else 0.
+    else:
+        specs = st.session_state[PACKAGES[source]] if source != 'reference' or st.session_state.pw_reference_mode == 'planned' else []
+        st.session_state[PACKAGES[target]] = deepcopy(specs)
+    if target == 'B':
+        st.session_state['pw_b_enabled'] = True
+    st.session_state.pop('regional_editing', None)
+    st.session_state['regional_notice'] = f'{"기준" if source == "reference" else source + "안"}을 복사해 {target}안을 만들었습니다. 기존 조치를 유지한 상태에서 규모를 수정하세요.'
+
+
+def reset_editor(region):
+    for key in list(st.session_state):
+        if is_editor_key(key):
+            del st.session_state[key]
+    draft = deepcopy(st.session_state.planning_documents[st.session_state.pw_mode]['draft'])
+    draft['region'] = region
+    st.session_state.update(_editor_defaults(draft))
+    st.session_state.pop('regional_editing', None)

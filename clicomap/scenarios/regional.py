@@ -5,13 +5,12 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-try:
-    from clicomap.pipeline.spatial import weight_matrix
-except ModuleNotFoundError:
-    from pipeline.spatial import weight_matrix
+from clicomap.pipeline.spatial import weight_matrix
+from .policy_schedule import schedule_fraction, validate_schedule
 
 POLICY_SECTORS = {
     'ev_transition': ['도로이동오염원'],
+    'vehicle_restriction': ['도로이동오염원'],
     'industrial_control': ['에너지산업 연소', '제조업 연소', '생산공정'],
 }
 POLLUTANTS = {'NOx': 'nox_tpy', 'SOx': 'sox_tpy', 'PM2.5': 'pm25_tpy',
@@ -31,6 +30,15 @@ class PolicyScenario:
     effect_mode: str = 'persistent'
     implementation_lag_months: int = 0
     pollutants: tuple[str, ...] | None = None
+    active_dates: tuple[str, ...] | None = None
+    daily_start_hour: int = 0
+    daily_end_hour: int = 24
+    time_activity_fraction: float = 1.0
+    excluded_fraction: float = 0.0
+    compliance_fraction: float = 1.0
+    activity_reduction_fraction: float = 1.0
+    target_group: str = ''
+    assumption_note: str = ''
 
     def validate(self, codes):
         if self.policy_type not in POLICY_SECTORS:
@@ -59,23 +67,13 @@ class PolicyScenario:
             raise ValueError('Select unique known pollutants affected by this measure')
         if self.effective_start() > pd.Timestamp(self.end_date):
             raise ValueError('Implementation lag places commissioning after deployment/operating end')
+        validate_schedule(self)
 
     def effective_start(self):
         return pd.Timestamp(self.start_date) + pd.DateOffset(months=int(self.implementation_lag_months))
 
     def fraction(self, date):
-        date, start, end = pd.Timestamp(date), self.effective_start(), pd.Timestamp(self.end_date)
-        if date < start:
-            return 0.0
-        if date > end and self.effect_mode == 'temporary':
-            return 0.0
-        # Adoption/retrofit capacity remains after deployment. No fleet retirement
-        # or equipment degradation is inferred without cohort/activity evidence.
-        effective_date = min(date, end)
-        ramp_end = start + pd.DateOffset(months=int(self.ramp_months))
-        ramp_days = (ramp_end - start).days
-        ramp = 1.0 if ramp_days == 0 else min(1.0, ((effective_date - start).days + 1) / ramp_days)
-        return self.reduction_pct / 100 * self.eligible_fraction * self.efficiency * ramp
+        return self.reduction_pct / 100 * self.eligible_fraction * self.efficiency * schedule_fraction(self, date)
 
 
 def vehicle_share(vehicles, combustion_vehicle_count):
@@ -125,13 +123,15 @@ def simulate_regional(emissions, edges, codes, policies, date, base_year, pollut
     base.loc[base.remaining_fraction.eq(1), 'delta_emission_tpy'] = 0.0
     delta = base.groupby('sgg_code').delta_emission_tpy.sum().reindex(codes, fill_value=0).to_numpy()
     w, quality = weight_matrix(edges, codes, weather, max_km, decay_km) if transport is None else transport
-    out = quality.copy()
+    # Build result columns together: daily ramps otherwise repeatedly resize
+    # a DataFrame for the same metadata on every evaluation day.
+    out = {column: quality[column] for column in quality}
     out['date'] = pd.Timestamp(date)
     out['base_year'] = base_year
     out['pollutant'] = pollutant
     out['delta_emission_tpy'] = delta
     out['neighbor_emission_exposure_tpy'] = w.T @ delta
-    out['targeted'] = out.sgg_code.isin({c for p in policies for c in p.targets})
+    out['targeted'] = quality.sgg_code.isin({c for p in policies for c in p.targets})
     out['result_status'] = 'assumption_only'
     out['source'] = 'CAPSS + user scenario assumptions'
     out['range_type'] = 'assumption_range_not_confidence_interval'
@@ -147,4 +147,4 @@ def simulate_regional(emissions, edges, codes, policies, date, base_year, pollut
         out['delta_pm25'] = combined * mid
         out['delta_pm25_low'] = np.minimum(combined * low, combined * high)
         out['delta_pm25_high'] = np.maximum(combined * low, combined * high)
-    return out
+    return pd.DataFrame(out, index=quality.index)
