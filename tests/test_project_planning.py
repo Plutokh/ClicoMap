@@ -7,7 +7,7 @@ import json
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from test_app_policy import app, curve, ROOT, doc, data
+from planning_support import ROOT, doc, data
 from clicomap.dashboard.plan_document import dumps, make_document, new_draft, parse_document, validate_draft
 from clicomap.scenarios.regional import PolicyScenario
 

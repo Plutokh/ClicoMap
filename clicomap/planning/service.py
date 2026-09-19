@@ -1,0 +1,40 @@
+"""Evaluate one plan without Streamlit, global paths, or file writes."""
+from typing import Callable
+from .contracts import PlanningRequest, PlanningInputs, CalculationSnapshot, ComparisonResult, Progress
+from .comparison import (calculate_project, calculate_emissions, research_comparisons,
+                         EMISSION_CONDITIONS, PROJECT_CONDITIONS)
+from .documents import snapshot
+from .validation import validate_draft
+
+
+def compute_plan(request: PlanningRequest, inputs: PlanningInputs,
+                 progress: Progress | None = None) -> ComparisonResult:
+    """Calculate a validated request. The UI may cache this deterministic step."""
+    if request['workflow'] == 'research':
+        return ComparisonResult(research_comparisons(request, inputs.curve), list(inputs.curve.bundle['conditions']))
+    if request.get('project_kind') in ('long_term', 'short_term'):
+        records, series = calculate_project(request, inputs, progress)
+        return ComparisonResult(records, list(PROJECT_CONDITIONS), series)
+    return ComparisonResult(calculate_emissions(request, inputs), list(EMISSION_CONDITIONS))
+
+
+def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
+                  progress: Progress | None = None,
+                  compute: Callable[[PlanningRequest, PlanningInputs, Progress | None], ComparisonResult] = compute_plan
+                  ) -> CalculationSnapshot:
+    """Validate on every call and take a fresh snapshot, including on cache hits.
+
+    ``compute`` is a calculation-only hook for the UI cache. It must preserve
+    compute_plan's contract; validation and snapshot creation remain here.
+    """
+    receptors = inputs.curve.bundle['receptor_ids'] if inputs.curve is not None else []
+    draft = validate_draft(request, inputs.codes, receptors)
+    if not isinstance(inputs.versions.get('response_model'), str):
+        raise ValueError('계산에 사용할 자료·모델 버전이 필요합니다.')
+    if draft['workflow'] == 'research':
+        if inputs.curve is None:
+            raise ValueError('연구용 농도 반응 자료가 준비되지 않았습니다.')
+    elif inputs.capss is None or inputs.edges is None or inputs.capss.empty or inputs.edges.empty:
+        raise ValueError('지역 배출자료와 공간 연결 자료가 필요합니다.')
+    result = compute(draft, inputs, progress)
+    return snapshot(draft, inputs.versions, result.records, result.conditions, result.series)

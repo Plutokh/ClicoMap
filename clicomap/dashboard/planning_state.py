@@ -2,9 +2,11 @@
 from copy import deepcopy
 from datetime import date
 import streamlit as st
-from .plan_document import document_mode, evaluation_window, make_document, new_draft
+from clicomap.planning.drafts import document_mode, evaluation_window, new_draft
+from clicomap.planning.documents import make_document
 from clicomap.scenarios.policy_catalog import kinds_for
 from .planning_keys import editor_key, is_editor_key
+from clicomap.planning.state import copy_alternative
 PACKAGES = {'reference': 'regional_reference_policies', 'A': 'regional_policies', 'B': 'regional_policies_b'}
 
 
@@ -61,13 +63,17 @@ def initialize(mode, geo, curve, base_year):
 
 
 def copy_plan(source, target):
-    if st.session_state.pw_mode == 'research':
-        st.session_state[f'pw_rate_{target}'] = st.session_state.get(f'pw_rate_{source}', 0.) if source != 'reference' or st.session_state.pw_reference_mode == 'planned' else 0.
+    draft = deepcopy(st.session_state.planning_documents[st.session_state.pw_mode]['draft'])
+    draft['reference_mode'] = st.session_state.pw_reference_mode
+    draft['plans'] = {key: deepcopy(st.session_state[package]) for key, package in PACKAGES.items()}
+    draft['reductions'] = {key: st.session_state.get(f'pw_rate_{key}', 0.) for key in PACKAGES}
+    draft['b_enabled'] = st.session_state.pw_b_enabled
+    copied = copy_alternative(draft, source, target)
+    if draft['workflow'] == 'research':
+        st.session_state[f'pw_rate_{target}'] = copied['reductions'][target]
     else:
-        specs = st.session_state[PACKAGES[source]] if source != 'reference' or st.session_state.pw_reference_mode == 'planned' else []
-        st.session_state[PACKAGES[target]] = deepcopy(specs)
-    if target == 'B':
-        st.session_state['pw_b_enabled'] = True
+        st.session_state[PACKAGES[target]] = copied['plans'][target]
+    st.session_state['pw_b_enabled'] = copied['b_enabled']
     st.session_state.pop('regional_editing', None)
     st.session_state['regional_notice'] = f'{"기준" if source == "reference" else source + "안"}을 복사해 {target}안을 만들었습니다. 기존 조치를 유지한 상태에서 규모를 수정하세요.'
 

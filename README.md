@@ -47,6 +47,9 @@ CAPSS에 이미 포함된 정책을 추가 감축으로 중복 등록하지 않�
 | --- | --- |
 | `clicomap/app.py` | Streamlit 진입점과 모드 전환 |
 | `clicomap/dashboard/` | 계획 입력·파일·결과, 관측/예시 전망, 테마 |
+| `clicomap/planning/` | 계획 계약·검증·문서 호환·상태 전환·화면 없는 계산 서비스 |
+| `clicomap/reporting/` | 계산 스냅샷의 HTML·CSV 출력 |
+| `clicomap/data_access/` | 계획 자료 경로·읽기·버전·관측 집계 |
 | `clicomap/scenarios/` | 지역별 배출·짝지은 정책 비교·연구 반응곡선, 기존 mock 계산 |
 | `clicomap/pipeline/` | 원본 적재·공간 계산·예측 연구·품질 검증 |
 | `clicomap/utils/`, `clicomap/mock/` | 캐시·로더·초기 데이터 생성과 시연용 자료 |
@@ -56,6 +59,8 @@ CAPSS에 이미 포함된 정책을 추가 감축으로 중복 등록하지 않�
 `data/raw`, `data/processed`, `data/models`의 로컬 자료와 동결 연구 산출물은 보존합니다. 상세한 저장 범위는 [GitHub 인수인계](docs/GITHUB_HANDOFF.md)를 따릅니다.
 
 프로젝트 import는 `clicomap.*`로 통일합니다. 계획 화면은 조립·입력·상태·결과·계산·자료 모듈로 나누고, 예측 연구의 분할·구간 보정은 `pipeline/research_common.py`에서 공유합니다. [모듈별 책임과 검증 결과](docs/REFACTORING_2026-09-18.md)를 참고하세요.
+
+계획 기능의 새 진입점은 `planning.service.evaluate_plan()`입니다. [계획 모듈 구조와 호출 예시](docs/PLANNING_ARCHITECTURE.md)에서 화면 없는 계산, 별도 자료·출력 경로, 저장 호환과 테스트 위치를 확인할 수 있습니다.
 
 ## 검증과 개발 순서
 

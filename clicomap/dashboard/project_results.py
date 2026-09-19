@@ -5,13 +5,13 @@ import streamlit as st
 from clicomap.scenarios.regional import PolicyScenario
 from clicomap.scenarios.policy_schedule import deployment_fraction
 from . import theme
+from clicomap.reporting.project_export import local_project_series, project_series_csv
 
 
 def render(calculation, *, stale):
     draft = calculation['input']
     annual = draft['project_kind'] == 'long_term'
-    frame = pd.DataFrame(calculation['series'])
-    local = frame.loc[frame.region.eq(draft['region'])].copy()
+    local = local_project_series(calculation)
     st.subheader('연도별·누적 감축량' if annual else '시행일별 감축량')
     for row in calculation['records']:
         if row['region'] == draft['region']:
@@ -22,7 +22,6 @@ def render(calculation, *, stale):
     st.plotly_chart(theme.style_fig(chart), width='stretch')
     st.caption('감축량 = 기준 − 대안. 양수는 감소, 음수는 증가입니다. 연간 자료를 균등 배분한 추정이며 실제 실적이 아닙니다.')
     if annual:
-        local['cumulative_reduction_tonnes'] = local.groupby('plan').reduction_tonnes.transform(lambda v: v.cumsum(skipna=False))
         curve = px.line(local, x='period', y='cumulative_reduction_tonnes', color='plan', markers=True,
                         labels={'period': '연도', 'cumulative_reduction_tonnes': '누적 감축량 (t)', 'plan': '대안'})
         curve.update_xaxes(type='category')
@@ -44,5 +43,5 @@ def render(calculation, *, stale):
         'reduction_tonnes': '감축량 (t)', 'active_days': '효과 적용 일수'})
     cols = ['연도' if annual else '날짜', '대안', '기준 배출량 (t)', '대안 배출량 (t)', '감축량 (t)', '효과 적용 일수']
     st.dataframe(display[cols], hide_index=True, width='stretch')
-    st.download_button('시계열 CSV 내려받기', local.to_csv(index=False).encode('utf-8-sig'),
+    st.download_button('시계열 CSV 내려받기', project_series_csv(calculation),
                        'clicomap-project-timeseries.csv', 'text/csv', disabled=stale, key='pw_series_csv')

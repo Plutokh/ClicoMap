@@ -1,0 +1,3142 @@
+{
+  "capss": [
+    {
+      "nox_tpy": 3650.0,
+      "sector": "도로이동오염원",
+      "sgg_code": "11110",
+      "year": 2023
+    },
+    {
+      "nox_tpy": 7300.0,
+      "sector": "도로이동오염원",
+      "sgg_code": "11140",
+      "year": 2023
+    }
+  ],
+  "cases": [
+    {
+      "csv": "plan,region,delta_pm25,guard,interpolation_error,delta_emission_tpy,emission_status,result_status,policy_effect_validated,region_name,evaluation_period,calculated_at,input_hash,model_version,concentration_unit,emission_unit,exposure_index_unit\r\nA,11,-0.02,0.5,0.001,,물질별 배출량 환산 미지원,research_interpolation_checked,False,서울특별시,공개 모형 대표 4개월 평균,2026-09-19T00:00:00+00:00,96f26f46896162f9e6a1c2d323d973ab6305f467e5b986620d73a0a200bb3f07,test_curve,µg/m³,t/년 상당,t/년 상당 (물리적 감축 질량 아님)\r\nA,26,-0.005,0.5,0.001,,물질별 배출량 환산 미지원,research_interpolation_checked,False,부산광역시,공개 모형 대표 4개월 평균,2026-09-19T00:00:00+00:00,96f26f46896162f9e6a1c2d323d973ab6305f467e5b986620d73a0a200bb3f07,test_curve,µg/m³,t/년 상당,t/년 상당 (물리적 감축 질량 아님)\r\nA,44,-0.07,0.5,0.001,,물질별 배출량 환산 미지원,research_interpolation_checked,False,충청남도,공개 모형 대표 4개월 평균,2026-09-19T00:00:00+00:00,96f26f46896162f9e6a1c2d323d973ab6305f467e5b986620d73a0a200bb3f07,test_curve,µg/m³,t/년 상당,t/년 상당 (물리적 감축 질량 아님)\r\nB,11,-0.08750000000000001,0.5,0.001,,물질별 배출량 환산 미지원,research_interpolation_checked,False,서울특별시,공개 모형 대표 4개월 평균,2026-09-19T00:00:00+00:00,96f26f46896162f9e6a1c2d323d973ab6305f467e5b986620d73a0a200bb3f07,test_curve,µg/m³,t/년 상당,t/년 상당 (물리적 감축 질량 아님)\r\nB,26,-0.02,0.5,0.001,,물질별 배출량 환산 미지원,research_interpolation_checked,False,부산광역시,공개 모형 대표 4개월 평균,2026-09-19T00:00:00+00:00,96f26f46896162f9e6a1c2d323d973ab6305f467e5b986620d73a0a200bb3f07,test_curve,µg/m³,t/년 상당,t/년 상당 (물리적 감축 질량 아님)\r\nB,44,-0.32,0.5,0.001,,물질별 배출량 환산 미지원,research_interpolation_checked,False,충청남도,공개 모형 대표 4개월 평균,2026-09-19T00:00:00+00:00,96f26f46896162f9e6a1c2d323d973ab6305f467e5b986620d73a0a200bb3f07,test_curve,µg/m³,t/년 상당,t/년 상당 (물리적 감축 질량 아님)\r\n",
+      "document": {
+        "application": "ClicoMap",
+        "calculation": {
+          "calculated_at": "2026-09-19T00:00:00+00:00",
+          "concentration_unit": "µg/m³",
+          "conditions": [
+            "Test-only representative four months"
+          ],
+          "emission_unit": "t/년 상당",
+          "input": {
+            "activity": 0.0,
+            "b_enabled": true,
+            "background": "공통 외부 조건 · 국외 유입량 미추정",
+            "base_year": 2023,
+            "decay_km": 70.0,
+            "end": "2024-03-03",
+            "end_year": 2025,
+            "example": false,
+            "factor": 0.0,
+            "input_note": "A & B <조건>",
+            "max_km": 180.0,
+            "name": "기준 <script>alert(1)</script>",
+            "period_mode": "annual",
+            "plans": {
+              "A": [],
+              "B": [],
+              "reference": []
+            },
+            "pollutant": "NOx",
+            "project_kind": "research",
+            "reductions": {
+              "A": 10.0,
+              "B": 25.0,
+              "reference": 5.0
+            },
+            "reference_mode": "planned",
+            "region": "44",
+            "sensitivity": null,
+            "spill": 0.35,
+            "start": "2024-02-27",
+            "workflow": "research",
+            "year": 2024
+          },
+          "input_hash": "96f26f46896162f9e6a1c2d323d973ab6305f467e5b986620d73a0a200bb3f07",
+          "policy_effect_validated": false,
+          "records": [
+            {
+              "delta_emission_tpy": null,
+              "delta_pm25": -0.02,
+              "emission_status": "물질별 배출량 환산 미지원",
+              "guard": 0.5,
+              "interpolation_error": 0.001,
+              "plan": "A",
+              "policy_effect_validated": false,
+              "region": "11",
+              "result_status": "research_interpolation_checked"
+            },
+            {
+              "delta_emission_tpy": null,
+              "delta_pm25": -0.005,
+              "emission_status": "물질별 배출량 환산 미지원",
+              "guard": 0.5,
+              "interpolation_error": 0.001,
+              "plan": "A",
+              "policy_effect_validated": false,
+              "region": "26",
+              "result_status": "research_interpolation_checked"
+            },
+            {
+              "delta_emission_tpy": null,
+              "delta_pm25": -0.07,
+              "emission_status": "물질별 배출량 환산 미지원",
+              "guard": 0.5,
+              "interpolation_error": 0.001,
+              "plan": "A",
+              "policy_effect_validated": false,
+              "region": "44",
+              "result_status": "research_interpolation_checked"
+            },
+            {
+              "delta_emission_tpy": null,
+              "delta_pm25": -0.08750000000000001,
+              "emission_status": "물질별 배출량 환산 미지원",
+              "guard": 0.5,
+              "interpolation_error": 0.001,
+              "plan": "B",
+              "policy_effect_validated": false,
+              "region": "11",
+              "result_status": "research_interpolation_checked"
+            },
+            {
+              "delta_emission_tpy": null,
+              "delta_pm25": -0.02,
+              "emission_status": "물질별 배출량 환산 미지원",
+              "guard": 0.5,
+              "interpolation_error": 0.001,
+              "plan": "B",
+              "policy_effect_validated": false,
+              "region": "26",
+              "result_status": "research_interpolation_checked"
+            },
+            {
+              "delta_emission_tpy": null,
+              "delta_pm25": -0.32,
+              "emission_status": "물질별 배출량 환산 미지원",
+              "guard": 0.5,
+              "interpolation_error": 0.001,
+              "plan": "B",
+              "policy_effect_validated": false,
+              "region": "44",
+              "result_status": "research_interpolation_checked"
+            }
+          ],
+          "sign": "alternative_minus_reference",
+          "versions": {
+            "dataset": "baseline_v1",
+            "response_model": "test_curve"
+          }
+        },
+        "created_at": "2026-09-18T00:00:00+00:00",
+        "draft": {
+          "activity": 0.0,
+          "b_enabled": true,
+          "background": "공통 외부 조건 · 국외 유입량 미추정",
+          "base_year": 2023,
+          "decay_km": 70.0,
+          "end": "2024-03-03",
+          "end_year": 2025,
+          "example": false,
+          "factor": 0.0,
+          "input_note": "A & B <조건>",
+          "max_km": 180.0,
+          "name": "기준 <script>alert(1)</script>",
+          "period_mode": "annual",
+          "plans": {
+            "A": [],
+            "B": [],
+            "reference": []
+          },
+          "pollutant": "NOx",
+          "project_kind": "research",
+          "reductions": {
+            "A": 10.0,
+            "B": 25.0,
+            "reference": 5.0
+          },
+          "reference_mode": "planned",
+          "region": "44",
+          "sensitivity": null,
+          "spill": 0.35,
+          "start": "2024-02-27",
+          "workflow": "research",
+          "year": 2024
+        },
+        "saved_at": "2026-09-19T00:00:00+00:00",
+        "schema_version": 5
+      },
+      "draft": {
+        "activity": 0.0,
+        "b_enabled": true,
+        "background": "공통 외부 조건 · 국외 유입량 미추정",
+        "base_year": 2023,
+        "decay_km": 70.0,
+        "end": "2024-03-03",
+        "end_year": 2025,
+        "example": false,
+        "factor": 0.0,
+        "input_note": "A & B <조건>",
+        "max_km": 180.0,
+        "name": "기준 <script>alert(1)</script>",
+        "period_mode": "annual",
+        "plans": {
+          "A": [],
+          "B": [],
+          "reference": []
+        },
+        "pollutant": "NOx",
+        "project_kind": "research",
+        "reductions": {
+          "A": 10.0,
+          "B": 25.0,
+          "reference": 5.0
+        },
+        "reference_mode": "planned",
+        "region": "44",
+        "sensitivity": null,
+        "spill": 0.35,
+        "start": "2024-02-27",
+        "workflow": "research",
+        "year": 2024
+      },
+      "html": "<!doctype html><html lang=\"ko\"><meta charset=\"utf-8\"><title>기준 &lt;script&gt;alert(1)&lt;/script&gt;</title>\n<style>body{font:15px/1.6 system-ui,sans-serif;max-width:880px;margin:32px auto;padding:0 24px;color:#18333d}h1{line-height:1.3}h2{font-size:18px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #cbd5da;padding:10px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 system-ui}.muted{color:#536775;overflow-wrap:anywhere}@media print{body{margin:0;max-width:none;font-size:12px}details{display:none}}</style>\n<p class=\"muted\">ClicoMap · 연구용 조건부 농도 비교</p>\n<h1>기준 &lt;script&gt;alert(1)&lt;/script&gt;</h1><p>충청남도 · 공개 모형 대표 4개월 평균<br>\n비교 기준: 예정 계획 유지 · 계산 2026-09-19T00:00:00+00:00</p>\n<table><tr><th>대안</th><th>내 지역의 기준 대비 변화</th></tr><tr><th>A안</th><td>-0.07 µg/m³</td></tr><tr><th>B안</th><td>-0.32 µg/m³</td></tr></table>\n<p>충남 Industry 감축률(원모형 재고 대비): 기준 5% · A안 10% · B안 25%<br>B안 − A안: -0.25 µg/m³. 설계상 차이 구별 기준 0.5 µg/m³보다 작아 우열 판단이 어렵습니다.</p>\n<p>음수는 감소, 양수는 증가입니다. 실제 정책효과 검증 결과가 아닙니다.</p>\n<p>물질별 톤수·완전한 연평균·미래 절대농도는 제공하지 않습니다. 대안 차이가 설계 기준보다 작으면 우열 판단을 보류합니다.</p>\n<h2>주요 조건</h2><ul><li>Test-only representative four months</li></ul><p>A &amp; B &lt;조건&gt;</p>\n<p class=\"muted\">모델: test_curve<br>입력 기록: 96f26f46896162f9e6a1c2d323d973ab6305f467e5b986620d73a0a200bb3f07</p>\n<details><summary>입력과 자료 버전 전체 보기</summary><pre>{\n  &quot;activity&quot;: 0.0,\n  &quot;b_enabled&quot;: true,\n  &quot;background&quot;: &quot;공통 외부 조건 · 국외 유입량 미추정&quot;,\n  &quot;base_year&quot;: 2023,\n  &quot;decay_km&quot;: 70.0,\n  &quot;end&quot;: &quot;2024-03-03&quot;,\n  &quot;end_year&quot;: 2025,\n  &quot;example&quot;: false,\n  &quot;factor&quot;: 0.0,\n  &quot;input_note&quot;: &quot;A &amp; B &lt;조건&gt;&quot;,\n  &quot;max_km&quot;: 180.0,\n  &quot;name&quot;: &quot;기준 &lt;script&gt;alert(1)&lt;/script&gt;&quot;,\n  &quot;period_mode&quot;: &quot;annual&quot;,\n  &quot;plans&quot;: {\n    &quot;A&quot;: [],\n    &quot;B&quot;: [],\n    &quot;reference&quot;: []\n  },\n  &quot;pollutant&quot;: &quot;NOx&quot;,\n  &quot;project_kind&quot;: &quot;research&quot;,\n  &quot;reductions&quot;: {\n    &quot;A&quot;: 10.0,\n    &quot;B&quot;: 25.0,\n    &quot;reference&quot;: 5.0\n  },\n  &quot;reference_mode&quot;: &quot;planned&quot;,\n  &quot;region&quot;: &quot;44&quot;,\n  &quot;sensitivity&quot;: null,\n  &quot;spill&quot;: 0.35,\n  &quot;start&quot;: &quot;2024-02-27&quot;,\n  &quot;workflow&quot;: &quot;research&quot;,\n  &quot;year&quot;: 2024\n}\n{\n  &quot;dataset&quot;: &quot;baseline_v1&quot;,\n  &quot;response_model&quot;: &quot;test_curve&quot;\n}</pre></details></html>",
+      "kind": "research",
+      "snapshot": {
+        "calculated_at": "2026-09-19T00:00:00+00:00",
+        "concentration_unit": "µg/m³",
+        "conditions": [
+          "Test-only representative four months"
+        ],
+        "emission_unit": "t/년 상당",
+        "input": {
+          "activity": 0.0,
+          "b_enabled": true,
+          "background": "공통 외부 조건 · 국외 유입량 미추정",
+          "base_year": 2023,
+          "decay_km": 70.0,
+          "end": "2024-03-03",
+          "end_year": 2025,
+          "example": false,
+          "factor": 0.0,
+          "input_note": "A & B <조건>",
+          "max_km": 180.0,
+          "name": "기준 <script>alert(1)</script>",
+          "period_mode": "annual",
+          "plans": {
+            "A": [],
+            "B": [],
+            "reference": []
+          },
+          "pollutant": "NOx",
+          "project_kind": "research",
+          "reductions": {
+            "A": 10.0,
+            "B": 25.0,
+            "reference": 5.0
+          },
+          "reference_mode": "planned",
+          "region": "44",
+          "sensitivity": null,
+          "spill": 0.35,
+          "start": "2024-02-27",
+          "workflow": "research",
+          "year": 2024
+        },
+        "input_hash": "96f26f46896162f9e6a1c2d323d973ab6305f467e5b986620d73a0a200bb3f07",
+        "policy_effect_validated": false,
+        "records": [
+          {
+            "delta_emission_tpy": null,
+            "delta_pm25": -0.02,
+            "emission_status": "물질별 배출량 환산 미지원",
+            "guard": 0.5,
+            "interpolation_error": 0.001,
+            "plan": "A",
+            "policy_effect_validated": false,
+            "region": "11",
+            "result_status": "research_interpolation_checked"
+          },
+          {
+            "delta_emission_tpy": null,
+            "delta_pm25": -0.005,
+            "emission_status": "물질별 배출량 환산 미지원",
+            "guard": 0.5,
+            "interpolation_error": 0.001,
+            "plan": "A",
+            "policy_effect_validated": false,
+            "region": "26",
+            "result_status": "research_interpolation_checked"
+          },
+          {
+            "delta_emission_tpy": null,
+            "delta_pm25": -0.07,
+            "emission_status": "물질별 배출량 환산 미지원",
+            "guard": 0.5,
+            "interpolation_error": 0.001,
+            "plan": "A",
+            "policy_effect_validated": false,
+            "region": "44",
+            "result_status": "research_interpolation_checked"
+          },
+          {
+            "delta_emission_tpy": null,
+            "delta_pm25": -0.08750000000000001,
+            "emission_status": "물질별 배출량 환산 미지원",
+            "guard": 0.5,
+            "interpolation_error": 0.001,
+            "plan": "B",
+            "policy_effect_validated": false,
+            "region": "11",
+            "result_status": "research_interpolation_checked"
+          },
+          {
+            "delta_emission_tpy": null,
+            "delta_pm25": -0.02,
+            "emission_status": "물질별 배출량 환산 미지원",
+            "guard": 0.5,
+            "interpolation_error": 0.001,
+            "plan": "B",
+            "policy_effect_validated": false,
+            "region": "26",
+            "result_status": "research_interpolation_checked"
+          },
+          {
+            "delta_emission_tpy": null,
+            "delta_pm25": -0.32,
+            "emission_status": "물질별 배출량 환산 미지원",
+            "guard": 0.5,
+            "interpolation_error": 0.001,
+            "plan": "B",
+            "policy_effect_validated": false,
+            "region": "44",
+            "result_status": "research_interpolation_checked"
+          }
+        ],
+        "sign": "alternative_minus_reference",
+        "versions": {
+          "dataset": "baseline_v1",
+          "response_model": "test_curve"
+        }
+      }
+    },
+    {
+      "csv": "reference_emission_tpy,scenario_emission_tpy,delta_emission_tpy,neighbor_emission_exposure_tpy,weather_fallback_fraction,targeted,region,plan,delta_pm25,concentration_status,result_status,policy_effect_validated,region_name,evaluation_period,calculated_at,input_hash,model_version,concentration_unit,emission_unit,exposure_index_unit\r\n3467.5,2920.0,-547.4999999999998,0.0,1.0,True,11110,A,,이 지역·정책·기간의 농도 반응 모델 미지원,assumption_only,False,테스트 <지역>,2024-02-27 ~ 2024-03-03 평균,2026-09-19T00:00:00+00:00,703be8f34e4e3188f59dcc83fa8c7463a7c8e3d3c189c6d1bfccb9842eb05db7,synthetic_baseline,µg/m³,t/년 상당,t/년 상당 (물리적 감축 질량 아님)\r\n7300.0,7300.0,0.0,-547.4999999999998,1.0,False,11140,A,,이 지역·정책·기간의 농도 반응 모델 미지원,assumption_only,False,두 번째 지역,2024-02-27 ~ 2024-03-03 평균,2026-09-19T00:00:00+00:00,703be8f34e4e3188f59dcc83fa8c7463a7c8e3d3c189c6d1bfccb9842eb05db7,synthetic_baseline,µg/m³,t/년 상당,t/년 상당 (물리적 감축 질량 아님)\r\n3467.5,2555.0,-912.5,0.0,1.0,True,11110,B,,이 지역·정책·기간의 농도 반응 모델 미지원,assumption_only,False,테스트 <지역>,2024-02-27 ~ 2024-03-03 평균,2026-09-19T00:00:00+00:00,703be8f34e4e3188f59dcc83fa8c7463a7c8e3d3c189c6d1bfccb9842eb05db7,synthetic_baseline,µg/m³,t/년 상당,t/년 상당 (물리적 감축 질량 아님)\r\n7300.0,7300.0,0.0,-912.5,1.0,False,11140,B,,이 지역·정책·기간의 농도 반응 모델 미지원,assumption_only,False,두 번째 지역,2024-02-27 ~ 2024-03-03 평균,2026-09-19T00:00:00+00:00,703be8f34e4e3188f59dcc83fa8c7463a7c8e3d3c189c6d1bfccb9842eb05db7,synthetic_baseline,µg/m³,t/년 상당,t/년 상당 (물리적 감축 질량 아님)\r\n",
+      "document": {
+        "application": "ClicoMap",
+        "calculation": {
+          "calculated_at": "2026-09-19T00:00:00+00:00",
+          "concentration_unit": "µg/m³",
+          "conditions": [
+            "CAPSS 재고에 이미 반영된 과거 정책은 추가 감축으로 등록하지 않습니다.",
+            "기준과 A/B는 같은 재고·활동량 경로·기상·외부 조건을 공유합니다.",
+            "배출률(t/년 상당)을 날짜별로 계산한 뒤 평가기간 평균을 표시합니다. 실제 감축 실적이 아닙니다.",
+            "날짜별 바람 자료가 없으면 거리 가중치를 사용합니다. 국외 유입량은 정량 추정하지 않습니다.",
+            "주변 영향지표는 다른 지역의 배출 변화와의 연결 정도이며 이동 질량이나 PM2.5 농도가 아닙니다.",
+            "물질·지역·기간에 맞는 농도 반응 모델이 없어 PM2.5 농도 변화는 미산출입니다."
+          ],
+          "emission_unit": "t/년 상당",
+          "input": {
+            "activity": 0.0,
+            "b_enabled": true,
+            "background": "공통 외부 조건 · 국외 유입량 미추정",
+            "base_year": 2023,
+            "decay_km": 70.0,
+            "end": "2024-03-03",
+            "end_year": 2025,
+            "example": false,
+            "factor": 0.0,
+            "input_note": "A & B <조건>",
+            "max_km": 180.0,
+            "name": "기준 <script>alert(1)</script>",
+            "period_mode": "custom",
+            "plans": {
+              "A": [
+                {
+                  "active_dates": null,
+                  "activity_reduction_fraction": 1.0,
+                  "assumption_note": "",
+                  "compliance_fraction": 1.0,
+                  "daily_end_hour": 24,
+                  "daily_start_hour": 0,
+                  "effect_mode": "persistent",
+                  "efficiency": 1.0,
+                  "eligible_fraction": 1.0,
+                  "end_date": "2024-12-31",
+                  "excluded_fraction": 0.0,
+                  "implementation_lag_months": 0,
+                  "policy_type": "ev_transition",
+                  "pollutants": null,
+                  "ramp_months": 0,
+                  "reduction_pct": 20.0,
+                  "start_date": "2024-02-27",
+                  "target_group": "",
+                  "targets": [
+                    "11110"
+                  ],
+                  "time_activity_fraction": 1.0
+                }
+              ],
+              "B": [
+                {
+                  "active_dates": null,
+                  "activity_reduction_fraction": 1.0,
+                  "assumption_note": "",
+                  "compliance_fraction": 1.0,
+                  "daily_end_hour": 24,
+                  "daily_start_hour": 0,
+                  "effect_mode": "persistent",
+                  "efficiency": 1.0,
+                  "eligible_fraction": 1.0,
+                  "end_date": "2024-12-31",
+                  "excluded_fraction": 0.0,
+                  "implementation_lag_months": 0,
+                  "policy_type": "ev_transition",
+                  "pollutants": null,
+                  "ramp_months": 0,
+                  "reduction_pct": 30.0,
+                  "start_date": "2024-02-27",
+                  "target_group": "",
+                  "targets": [
+                    "11110"
+                  ],
+                  "time_activity_fraction": 1.0
+                }
+              ],
+              "reference": [
+                {
+                  "active_dates": null,
+                  "activity_reduction_fraction": 1.0,
+                  "assumption_note": "",
+                  "compliance_fraction": 1.0,
+                  "daily_end_hour": 24,
+                  "daily_start_hour": 0,
+                  "effect_mode": "persistent",
+                  "efficiency": 1.0,
+                  "eligible_fraction": 1.0,
+                  "end_date": "2024-12-31",
+                  "excluded_fraction": 0.0,
+                  "implementation_lag_months": 0,
+                  "policy_type": "ev_transition",
+                  "pollutants": null,
+                  "ramp_months": 0,
+                  "reduction_pct": 5.0,
+                  "start_date": "2024-02-27",
+                  "target_group": "",
+                  "targets": [
+                    "11110"
+                  ],
+                  "time_activity_fraction": 1.0
+                }
+              ]
+            },
+            "pollutant": "NOx",
+            "project_kind": "legacy",
+            "reductions": {
+              "A": 0.0,
+              "B": 0.0,
+              "reference": 0.0
+            },
+            "reference_mode": "planned",
+            "region": "11110",
+            "sensitivity": null,
+            "spill": 0.35,
+            "start": "2024-02-27",
+            "workflow": "emissions",
+            "year": 2024
+          },
+          "input_hash": "703be8f34e4e3188f59dcc83fa8c7463a7c8e3d3c189c6d1bfccb9842eb05db7",
+          "policy_effect_validated": false,
+          "records": [
+            {
+              "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+              "delta_emission_tpy": -547.4999999999998,
+              "delta_pm25": null,
+              "neighbor_emission_exposure_tpy": 0.0,
+              "plan": "A",
+              "policy_effect_validated": false,
+              "reference_emission_tpy": 3467.5,
+              "region": "11110",
+              "result_status": "assumption_only",
+              "scenario_emission_tpy": 2920.0,
+              "targeted": true,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+              "delta_emission_tpy": 0.0,
+              "delta_pm25": null,
+              "neighbor_emission_exposure_tpy": -547.4999999999998,
+              "plan": "A",
+              "policy_effect_validated": false,
+              "reference_emission_tpy": 7300.0,
+              "region": "11140",
+              "result_status": "assumption_only",
+              "scenario_emission_tpy": 7300.0,
+              "targeted": false,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+              "delta_emission_tpy": -912.5,
+              "delta_pm25": null,
+              "neighbor_emission_exposure_tpy": 0.0,
+              "plan": "B",
+              "policy_effect_validated": false,
+              "reference_emission_tpy": 3467.5,
+              "region": "11110",
+              "result_status": "assumption_only",
+              "scenario_emission_tpy": 2555.0,
+              "targeted": true,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+              "delta_emission_tpy": 0.0,
+              "delta_pm25": null,
+              "neighbor_emission_exposure_tpy": -912.5,
+              "plan": "B",
+              "policy_effect_validated": false,
+              "reference_emission_tpy": 7300.0,
+              "region": "11140",
+              "result_status": "assumption_only",
+              "scenario_emission_tpy": 7300.0,
+              "targeted": false,
+              "weather_fallback_fraction": 1.0
+            }
+          ],
+          "sign": "alternative_minus_reference",
+          "versions": {
+            "dataset": "baseline_v1",
+            "response_model": "synthetic_baseline"
+          }
+        },
+        "created_at": "2026-09-18T00:00:00+00:00",
+        "draft": {
+          "activity": 0.0,
+          "b_enabled": true,
+          "background": "공통 외부 조건 · 국외 유입량 미추정",
+          "base_year": 2023,
+          "decay_km": 70.0,
+          "end": "2024-03-03",
+          "end_year": 2025,
+          "example": false,
+          "factor": 0.0,
+          "input_note": "A & B <조건>",
+          "max_km": 180.0,
+          "name": "기준 <script>alert(1)</script>",
+          "period_mode": "custom",
+          "plans": {
+            "A": [
+              {
+                "active_dates": null,
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "persistent",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-12-31",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "ev_transition",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 20.0,
+                "start_date": "2024-02-27",
+                "target_group": "",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ],
+            "B": [
+              {
+                "active_dates": null,
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "persistent",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-12-31",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "ev_transition",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 30.0,
+                "start_date": "2024-02-27",
+                "target_group": "",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ],
+            "reference": [
+              {
+                "active_dates": null,
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "persistent",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-12-31",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "ev_transition",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 5.0,
+                "start_date": "2024-02-27",
+                "target_group": "",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ]
+          },
+          "pollutant": "NOx",
+          "project_kind": "legacy",
+          "reductions": {
+            "A": 0.0,
+            "B": 0.0,
+            "reference": 0.0
+          },
+          "reference_mode": "planned",
+          "region": "11110",
+          "sensitivity": null,
+          "spill": 0.35,
+          "start": "2024-02-27",
+          "workflow": "emissions",
+          "year": 2024
+        },
+        "saved_at": "2026-09-19T00:00:00+00:00",
+        "schema_version": 5
+      },
+      "draft": {
+        "activity": 0.0,
+        "b_enabled": true,
+        "background": "공통 외부 조건 · 국외 유입량 미추정",
+        "base_year": 2023,
+        "decay_km": 70.0,
+        "end": "2024-03-03",
+        "end_year": 2025,
+        "example": false,
+        "factor": 0.0,
+        "input_note": "A & B <조건>",
+        "max_km": 180.0,
+        "name": "기준 <script>alert(1)</script>",
+        "period_mode": "custom",
+        "plans": {
+          "A": [
+            {
+              "active_dates": null,
+              "activity_reduction_fraction": 1.0,
+              "assumption_note": "",
+              "compliance_fraction": 1.0,
+              "daily_end_hour": 24,
+              "daily_start_hour": 0,
+              "effect_mode": "persistent",
+              "efficiency": 1.0,
+              "eligible_fraction": 1.0,
+              "end_date": "2024-12-31",
+              "excluded_fraction": 0.0,
+              "implementation_lag_months": 0,
+              "policy_type": "ev_transition",
+              "pollutants": null,
+              "ramp_months": 0,
+              "reduction_pct": 20.0,
+              "start_date": "2024-02-27",
+              "target_group": "",
+              "targets": [
+                "11110"
+              ],
+              "time_activity_fraction": 1.0
+            }
+          ],
+          "B": [
+            {
+              "active_dates": null,
+              "activity_reduction_fraction": 1.0,
+              "assumption_note": "",
+              "compliance_fraction": 1.0,
+              "daily_end_hour": 24,
+              "daily_start_hour": 0,
+              "effect_mode": "persistent",
+              "efficiency": 1.0,
+              "eligible_fraction": 1.0,
+              "end_date": "2024-12-31",
+              "excluded_fraction": 0.0,
+              "implementation_lag_months": 0,
+              "policy_type": "ev_transition",
+              "pollutants": null,
+              "ramp_months": 0,
+              "reduction_pct": 30.0,
+              "start_date": "2024-02-27",
+              "target_group": "",
+              "targets": [
+                "11110"
+              ],
+              "time_activity_fraction": 1.0
+            }
+          ],
+          "reference": [
+            {
+              "active_dates": null,
+              "activity_reduction_fraction": 1.0,
+              "assumption_note": "",
+              "compliance_fraction": 1.0,
+              "daily_end_hour": 24,
+              "daily_start_hour": 0,
+              "effect_mode": "persistent",
+              "efficiency": 1.0,
+              "eligible_fraction": 1.0,
+              "end_date": "2024-12-31",
+              "excluded_fraction": 0.0,
+              "implementation_lag_months": 0,
+              "policy_type": "ev_transition",
+              "pollutants": null,
+              "ramp_months": 0,
+              "reduction_pct": 5.0,
+              "start_date": "2024-02-27",
+              "target_group": "",
+              "targets": [
+                "11110"
+              ],
+              "time_activity_fraction": 1.0
+            }
+          ]
+        },
+        "pollutant": "NOx",
+        "project_kind": "legacy",
+        "reductions": {
+          "A": 0.0,
+          "B": 0.0,
+          "reference": 0.0
+        },
+        "reference_mode": "planned",
+        "region": "11110",
+        "sensitivity": null,
+        "spill": 0.35,
+        "start": "2024-02-27",
+        "workflow": "emissions",
+        "year": 2024
+      },
+      "html": "<!doctype html><html lang=\"ko\"><meta charset=\"utf-8\"><title>기준 &lt;script&gt;alert(1)&lt;/script&gt;</title>\n<style>body{font:15px/1.6 system-ui,sans-serif;max-width:880px;margin:32px auto;padding:0 24px;color:#18333d}h1{line-height:1.3}h2{font-size:18px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #cbd5da;padding:10px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 system-ui}.muted{color:#536775;overflow-wrap:anywhere}@media print{body{margin:0;max-width:none;font-size:12px}details{display:none}}</style>\n<p class=\"muted\">ClicoMap · 가정 기반 배출 비교</p>\n<h1>기준 &lt;script&gt;alert(1)&lt;/script&gt;</h1><p>테스트 &lt;지역&gt; · 2024-02-27 ~ 2024-03-03 평균<br>\n비교 기준: 예정 계획 유지 · 계산 2026-09-19T00:00:00+00:00</p>\n<table><tr><th>대안</th><th>내 지역의 기준 대비 변화</th></tr><tr><th>A안</th><td>-547.5 NOx t/년 상당</td></tr><tr><th>B안</th><td>-912.5 NOx t/년 상당</td></tr></table>\n<p>등록된 대책: 기준 1개 · A안 1개 · B안 1개<br>B안 − A안: -365 NOx t/년 상당.</p>\n<p>음수는 감소, 양수는 증가입니다. 실제 정책효과 검증 결과가 아닙니다.</p>\n<p>연간 배출률의 평가기간 평균입니다. 농도 미산출은 변화 0을 뜻하지 않습니다. 주변 영향지표는 이동 질량이나 농도가 아닙니다.</p>\n<h2>주요 조건</h2><ul><li>CAPSS 재고에 이미 반영된 과거 정책은 추가 감축으로 등록하지 않습니다.</li><li>기준과 A/B는 같은 재고·활동량 경로·기상·외부 조건을 공유합니다.</li><li>배출률(t/년 상당)을 날짜별로 계산한 뒤 평가기간 평균을 표시합니다. 실제 감축 실적이 아닙니다.</li><li>날짜별 바람 자료가 없으면 거리 가중치를 사용합니다. 국외 유입량은 정량 추정하지 않습니다.</li><li>주변 영향지표는 다른 지역의 배출 변화와의 연결 정도이며 이동 질량이나 PM2.5 농도가 아닙니다.</li><li>물질·지역·기간에 맞는 농도 반응 모델이 없어 PM2.5 농도 변화는 미산출입니다.</li></ul><p>A &amp; B &lt;조건&gt;</p>\n<p class=\"muted\">모델: synthetic_baseline<br>입력 기록: 703be8f34e4e3188f59dcc83fa8c7463a7c8e3d3c189c6d1bfccb9842eb05db7</p>\n<details><summary>입력과 자료 버전 전체 보기</summary><pre>{\n  &quot;activity&quot;: 0.0,\n  &quot;b_enabled&quot;: true,\n  &quot;background&quot;: &quot;공통 외부 조건 · 국외 유입량 미추정&quot;,\n  &quot;base_year&quot;: 2023,\n  &quot;decay_km&quot;: 70.0,\n  &quot;end&quot;: &quot;2024-03-03&quot;,\n  &quot;end_year&quot;: 2025,\n  &quot;example&quot;: false,\n  &quot;factor&quot;: 0.0,\n  &quot;input_note&quot;: &quot;A &amp; B &lt;조건&gt;&quot;,\n  &quot;max_km&quot;: 180.0,\n  &quot;name&quot;: &quot;기준 &lt;script&gt;alert(1)&lt;/script&gt;&quot;,\n  &quot;period_mode&quot;: &quot;custom&quot;,\n  &quot;plans&quot;: {\n    &quot;A&quot;: [\n      {\n        &quot;active_dates&quot;: null,\n        &quot;activity_reduction_fraction&quot;: 1.0,\n        &quot;assumption_note&quot;: &quot;&quot;,\n        &quot;compliance_fraction&quot;: 1.0,\n        &quot;daily_end_hour&quot;: 24,\n        &quot;daily_start_hour&quot;: 0,\n        &quot;effect_mode&quot;: &quot;persistent&quot;,\n        &quot;efficiency&quot;: 1.0,\n        &quot;eligible_fraction&quot;: 1.0,\n        &quot;end_date&quot;: &quot;2024-12-31&quot;,\n        &quot;excluded_fraction&quot;: 0.0,\n        &quot;implementation_lag_months&quot;: 0,\n        &quot;policy_type&quot;: &quot;ev_transition&quot;,\n        &quot;pollutants&quot;: null,\n        &quot;ramp_months&quot;: 0,\n        &quot;reduction_pct&quot;: 20.0,\n        &quot;start_date&quot;: &quot;2024-02-27&quot;,\n        &quot;target_group&quot;: &quot;&quot;,\n        &quot;targets&quot;: [\n          &quot;11110&quot;\n        ],\n        &quot;time_activity_fraction&quot;: 1.0\n      }\n    ],\n    &quot;B&quot;: [\n      {\n        &quot;active_dates&quot;: null,\n        &quot;activity_reduction_fraction&quot;: 1.0,\n        &quot;assumption_note&quot;: &quot;&quot;,\n        &quot;compliance_fraction&quot;: 1.0,\n        &quot;daily_end_hour&quot;: 24,\n        &quot;daily_start_hour&quot;: 0,\n        &quot;effect_mode&quot;: &quot;persistent&quot;,\n        &quot;efficiency&quot;: 1.0,\n        &quot;eligible_fraction&quot;: 1.0,\n        &quot;end_date&quot;: &quot;2024-12-31&quot;,\n        &quot;excluded_fraction&quot;: 0.0,\n        &quot;implementation_lag_months&quot;: 0,\n        &quot;policy_type&quot;: &quot;ev_transition&quot;,\n        &quot;pollutants&quot;: null,\n        &quot;ramp_months&quot;: 0,\n        &quot;reduction_pct&quot;: 30.0,\n        &quot;start_date&quot;: &quot;2024-02-27&quot;,\n        &quot;target_group&quot;: &quot;&quot;,\n        &quot;targets&quot;: [\n          &quot;11110&quot;\n        ],\n        &quot;time_activity_fraction&quot;: 1.0\n      }\n    ],\n    &quot;reference&quot;: [\n      {\n        &quot;active_dates&quot;: null,\n        &quot;activity_reduction_fraction&quot;: 1.0,\n        &quot;assumption_note&quot;: &quot;&quot;,\n        &quot;compliance_fraction&quot;: 1.0,\n        &quot;daily_end_hour&quot;: 24,\n        &quot;daily_start_hour&quot;: 0,\n        &quot;effect_mode&quot;: &quot;persistent&quot;,\n        &quot;efficiency&quot;: 1.0,\n        &quot;eligible_fraction&quot;: 1.0,\n        &quot;end_date&quot;: &quot;2024-12-31&quot;,\n        &quot;excluded_fraction&quot;: 0.0,\n        &quot;implementation_lag_months&quot;: 0,\n        &quot;policy_type&quot;: &quot;ev_transition&quot;,\n        &quot;pollutants&quot;: null,\n        &quot;ramp_months&quot;: 0,\n        &quot;reduction_pct&quot;: 5.0,\n        &quot;start_date&quot;: &quot;2024-02-27&quot;,\n        &quot;target_group&quot;: &quot;&quot;,\n        &quot;targets&quot;: [\n          &quot;11110&quot;\n        ],\n        &quot;time_activity_fraction&quot;: 1.0\n      }\n    ]\n  },\n  &quot;pollutant&quot;: &quot;NOx&quot;,\n  &quot;project_kind&quot;: &quot;legacy&quot;,\n  &quot;reductions&quot;: {\n    &quot;A&quot;: 0.0,\n    &quot;B&quot;: 0.0,\n    &quot;reference&quot;: 0.0\n  },\n  &quot;reference_mode&quot;: &quot;planned&quot;,\n  &quot;region&quot;: &quot;11110&quot;,\n  &quot;sensitivity&quot;: null,\n  &quot;spill&quot;: 0.35,\n  &quot;start&quot;: &quot;2024-02-27&quot;,\n  &quot;workflow&quot;: &quot;emissions&quot;,\n  &quot;year&quot;: 2024\n}\n{\n  &quot;dataset&quot;: &quot;baseline_v1&quot;,\n  &quot;response_model&quot;: &quot;synthetic_baseline&quot;\n}</pre></details></html>",
+      "kind": "legacy",
+      "snapshot": {
+        "calculated_at": "2026-09-19T00:00:00+00:00",
+        "concentration_unit": "µg/m³",
+        "conditions": [
+          "CAPSS 재고에 이미 반영된 과거 정책은 추가 감축으로 등록하지 않습니다.",
+          "기준과 A/B는 같은 재고·활동량 경로·기상·외부 조건을 공유합니다.",
+          "배출률(t/년 상당)을 날짜별로 계산한 뒤 평가기간 평균을 표시합니다. 실제 감축 실적이 아닙니다.",
+          "날짜별 바람 자료가 없으면 거리 가중치를 사용합니다. 국외 유입량은 정량 추정하지 않습니다.",
+          "주변 영향지표는 다른 지역의 배출 변화와의 연결 정도이며 이동 질량이나 PM2.5 농도가 아닙니다.",
+          "물질·지역·기간에 맞는 농도 반응 모델이 없어 PM2.5 농도 변화는 미산출입니다."
+        ],
+        "emission_unit": "t/년 상당",
+        "input": {
+          "activity": 0.0,
+          "b_enabled": true,
+          "background": "공통 외부 조건 · 국외 유입량 미추정",
+          "base_year": 2023,
+          "decay_km": 70.0,
+          "end": "2024-03-03",
+          "end_year": 2025,
+          "example": false,
+          "factor": 0.0,
+          "input_note": "A & B <조건>",
+          "max_km": 180.0,
+          "name": "기준 <script>alert(1)</script>",
+          "period_mode": "custom",
+          "plans": {
+            "A": [
+              {
+                "active_dates": null,
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "persistent",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-12-31",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "ev_transition",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 20.0,
+                "start_date": "2024-02-27",
+                "target_group": "",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ],
+            "B": [
+              {
+                "active_dates": null,
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "persistent",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-12-31",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "ev_transition",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 30.0,
+                "start_date": "2024-02-27",
+                "target_group": "",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ],
+            "reference": [
+              {
+                "active_dates": null,
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "persistent",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-12-31",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "ev_transition",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 5.0,
+                "start_date": "2024-02-27",
+                "target_group": "",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ]
+          },
+          "pollutant": "NOx",
+          "project_kind": "legacy",
+          "reductions": {
+            "A": 0.0,
+            "B": 0.0,
+            "reference": 0.0
+          },
+          "reference_mode": "planned",
+          "region": "11110",
+          "sensitivity": null,
+          "spill": 0.35,
+          "start": "2024-02-27",
+          "workflow": "emissions",
+          "year": 2024
+        },
+        "input_hash": "703be8f34e4e3188f59dcc83fa8c7463a7c8e3d3c189c6d1bfccb9842eb05db7",
+        "policy_effect_validated": false,
+        "records": [
+          {
+            "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+            "delta_emission_tpy": -547.4999999999998,
+            "delta_pm25": null,
+            "neighbor_emission_exposure_tpy": 0.0,
+            "plan": "A",
+            "policy_effect_validated": false,
+            "reference_emission_tpy": 3467.5,
+            "region": "11110",
+            "result_status": "assumption_only",
+            "scenario_emission_tpy": 2920.0,
+            "targeted": true,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+            "delta_emission_tpy": 0.0,
+            "delta_pm25": null,
+            "neighbor_emission_exposure_tpy": -547.4999999999998,
+            "plan": "A",
+            "policy_effect_validated": false,
+            "reference_emission_tpy": 7300.0,
+            "region": "11140",
+            "result_status": "assumption_only",
+            "scenario_emission_tpy": 7300.0,
+            "targeted": false,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+            "delta_emission_tpy": -912.5,
+            "delta_pm25": null,
+            "neighbor_emission_exposure_tpy": 0.0,
+            "plan": "B",
+            "policy_effect_validated": false,
+            "reference_emission_tpy": 3467.5,
+            "region": "11110",
+            "result_status": "assumption_only",
+            "scenario_emission_tpy": 2555.0,
+            "targeted": true,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+            "delta_emission_tpy": 0.0,
+            "delta_pm25": null,
+            "neighbor_emission_exposure_tpy": -912.5,
+            "plan": "B",
+            "policy_effect_validated": false,
+            "reference_emission_tpy": 7300.0,
+            "region": "11140",
+            "result_status": "assumption_only",
+            "scenario_emission_tpy": 7300.0,
+            "targeted": false,
+            "weather_fallback_fraction": 1.0
+          }
+        ],
+        "sign": "alternative_minus_reference",
+        "versions": {
+          "dataset": "baseline_v1",
+          "response_model": "synthetic_baseline"
+        }
+      }
+    },
+    {
+      "csv": "region,reference_emission_tonnes,scenario_emission_tonnes,delta_emission_tonnes,evaluated_days,active_days,scheduled_days,targeted,reference_emission_tpy,scenario_emission_tpy,delta_emission_tpy,neighbor_emission_exposure_tpy,weather_fallback_fraction,reduction_tonnes,plan,delta_pm25,concentration_status,result_status,policy_effect_validated,region_name,evaluation_period,calculated_at,input_hash,model_version,concentration_unit,emission_unit,exposure_index_unit\r\n11110,6963.42213114754,5953.688524590165,-1009.7336065573766,731,674,674,True,3481.730506155951,2976.922024623803,-504.80848153214765,0.0,1.0,1009.7336065573766,A,,이 지역·정책·기간의 농도 반응 모델 미지원,assumption_only,False,테스트 <지역>,2024-01-01 ~ 2025-12-31 누적,2026-09-19T00:00:00+00:00,bf166eda2066d4297f6a0ea7dfacf0e54210e71bfc044f860f3f22fa340a3550,synthetic_baseline,µg/m³,t over evaluation period,t/년 상당 (물리적 감축 질량 아님)\r\n11140,14599.999999999998,14599.999999999998,0.0,731,0,0,False,7300.0,7300.0,0.0,-504.80848153214765,1.0,0.0,A,,이 지역·정책·기간의 농도 반응 모델 미지원,assumption_only,False,두 번째 지역,2024-01-01 ~ 2025-12-31 누적,2026-09-19T00:00:00+00:00,bf166eda2066d4297f6a0ea7dfacf0e54210e71bfc044f860f3f22fa340a3550,synthetic_baseline,µg/m³,t over evaluation period,t/년 상당 (물리적 감축 질량 아님)\r\n11110,6963.42213114754,5280.5327868852455,-1682.8893442622948,731,674,674,True,3481.730506155951,2640.3830369357047,-841.3474692202462,0.0,1.0,1682.8893442622948,B,,이 지역·정책·기간의 농도 반응 모델 미지원,assumption_only,False,테스트 <지역>,2024-01-01 ~ 2025-12-31 누적,2026-09-19T00:00:00+00:00,bf166eda2066d4297f6a0ea7dfacf0e54210e71bfc044f860f3f22fa340a3550,synthetic_baseline,µg/m³,t over evaluation period,t/년 상당 (물리적 감축 질량 아님)\r\n11140,14599.999999999998,14599.999999999998,0.0,731,0,0,False,7300.0,7300.0,0.0,-841.3474692202462,1.0,0.0,B,,이 지역·정책·기간의 농도 반응 모델 미지원,assumption_only,False,두 번째 지역,2024-01-01 ~ 2025-12-31 누적,2026-09-19T00:00:00+00:00,bf166eda2066d4297f6a0ea7dfacf0e54210e71bfc044f860f3f22fa340a3550,synthetic_baseline,µg/m³,t over evaluation period,t/년 상당 (물리적 감축 질량 아님)\r\n",
+      "document": {
+        "application": "ClicoMap",
+        "calculation": {
+          "calculated_at": "2026-09-19T00:00:00+00:00",
+          "concentration_unit": "µg/m³",
+          "conditions": [
+            "CAPSS 재고에 이미 반영된 과거 정책은 추가 감축으로 등록하지 않습니다.",
+            "기준과 A/B는 같은 재고·활동량 경로·기상·외부 조건을 공유합니다.",
+            "기간 감축량은 일별 배출 질량의 합계입니다. CAPSS 연간 배출량을 365/366일로 균등 배분한 가정입니다.",
+            "차량 2부제는 대상·제외·제한 비중·준수율·주행 감소·운영 시간대 활동 비중을 각각 적용합니다.",
+            "공휴일 자동 판단은 하지 않습니다. 선택한 실제 시행일만 적용하며 운영시간 비중도 입력 가정입니다.",
+            "날짜별 바람 자료가 없으면 거리 가중치를 사용합니다. 국외 유입량은 정량 추정하지 않습니다.",
+            "주변 영향지표는 다른 지역의 배출 변화와의 연결 정도이며 이동 질량이나 PM2.5 농도가 아닙니다.",
+            "물질·지역·기간에 맞는 농도 반응 모델이 없어 PM2.5 농도 변화는 미산출입니다."
+          ],
+          "emission_unit": "t over evaluation period",
+          "input": {
+            "activity": 0.0,
+            "b_enabled": true,
+            "background": "공통 외부 조건 · 국외 유입량 미추정",
+            "base_year": 2023,
+            "decay_km": 70.0,
+            "end": "2024-03-03",
+            "end_year": 2025,
+            "example": false,
+            "factor": 0.0,
+            "input_note": "A & B <조건>",
+            "max_km": 180.0,
+            "name": "기준 <script>alert(1)</script>",
+            "period_mode": "multi_year",
+            "plans": {
+              "A": [
+                {
+                  "active_dates": null,
+                  "activity_reduction_fraction": 1.0,
+                  "assumption_note": "",
+                  "compliance_fraction": 1.0,
+                  "daily_end_hour": 24,
+                  "daily_start_hour": 0,
+                  "effect_mode": "persistent",
+                  "efficiency": 1.0,
+                  "eligible_fraction": 1.0,
+                  "end_date": "2024-12-31",
+                  "excluded_fraction": 0.0,
+                  "implementation_lag_months": 0,
+                  "policy_type": "ev_transition",
+                  "pollutants": null,
+                  "ramp_months": 0,
+                  "reduction_pct": 20.0,
+                  "start_date": "2024-02-27",
+                  "target_group": "",
+                  "targets": [
+                    "11110"
+                  ],
+                  "time_activity_fraction": 1.0
+                }
+              ],
+              "B": [
+                {
+                  "active_dates": null,
+                  "activity_reduction_fraction": 1.0,
+                  "assumption_note": "",
+                  "compliance_fraction": 1.0,
+                  "daily_end_hour": 24,
+                  "daily_start_hour": 0,
+                  "effect_mode": "persistent",
+                  "efficiency": 1.0,
+                  "eligible_fraction": 1.0,
+                  "end_date": "2024-12-31",
+                  "excluded_fraction": 0.0,
+                  "implementation_lag_months": 0,
+                  "policy_type": "ev_transition",
+                  "pollutants": null,
+                  "ramp_months": 0,
+                  "reduction_pct": 30.0,
+                  "start_date": "2024-02-27",
+                  "target_group": "",
+                  "targets": [
+                    "11110"
+                  ],
+                  "time_activity_fraction": 1.0
+                }
+              ],
+              "reference": [
+                {
+                  "active_dates": null,
+                  "activity_reduction_fraction": 1.0,
+                  "assumption_note": "",
+                  "compliance_fraction": 1.0,
+                  "daily_end_hour": 24,
+                  "daily_start_hour": 0,
+                  "effect_mode": "persistent",
+                  "efficiency": 1.0,
+                  "eligible_fraction": 1.0,
+                  "end_date": "2024-12-31",
+                  "excluded_fraction": 0.0,
+                  "implementation_lag_months": 0,
+                  "policy_type": "ev_transition",
+                  "pollutants": null,
+                  "ramp_months": 0,
+                  "reduction_pct": 5.0,
+                  "start_date": "2024-02-27",
+                  "target_group": "",
+                  "targets": [
+                    "11110"
+                  ],
+                  "time_activity_fraction": 1.0
+                }
+              ]
+            },
+            "pollutant": "NOx",
+            "project_kind": "long_term",
+            "reductions": {
+              "A": 0.0,
+              "B": 0.0,
+              "reference": 0.0
+            },
+            "reference_mode": "planned",
+            "region": "11110",
+            "sensitivity": null,
+            "spill": 0.35,
+            "start": "2024-02-27",
+            "workflow": "emissions",
+            "year": 2024
+          },
+          "input_hash": "bf166eda2066d4297f6a0ea7dfacf0e54210e71bfc044f860f3f22fa340a3550",
+          "policy_effect_validated": false,
+          "records": [
+            {
+              "active_days": 674,
+              "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+              "delta_emission_tonnes": -1009.7336065573766,
+              "delta_emission_tpy": -504.80848153214765,
+              "delta_pm25": null,
+              "evaluated_days": 731,
+              "neighbor_emission_exposure_tpy": 0.0,
+              "plan": "A",
+              "policy_effect_validated": false,
+              "reduction_tonnes": 1009.7336065573766,
+              "reference_emission_tonnes": 6963.42213114754,
+              "reference_emission_tpy": 3481.730506155951,
+              "region": "11110",
+              "result_status": "assumption_only",
+              "scenario_emission_tonnes": 5953.688524590165,
+              "scenario_emission_tpy": 2976.922024623803,
+              "scheduled_days": 674,
+              "targeted": true,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 0,
+              "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+              "delta_emission_tonnes": 0.0,
+              "delta_emission_tpy": 0.0,
+              "delta_pm25": null,
+              "evaluated_days": 731,
+              "neighbor_emission_exposure_tpy": -504.80848153214765,
+              "plan": "A",
+              "policy_effect_validated": false,
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 14599.999999999998,
+              "reference_emission_tpy": 7300.0,
+              "region": "11140",
+              "result_status": "assumption_only",
+              "scenario_emission_tonnes": 14599.999999999998,
+              "scenario_emission_tpy": 7300.0,
+              "scheduled_days": 0,
+              "targeted": false,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 674,
+              "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+              "delta_emission_tonnes": -1682.8893442622948,
+              "delta_emission_tpy": -841.3474692202462,
+              "delta_pm25": null,
+              "evaluated_days": 731,
+              "neighbor_emission_exposure_tpy": 0.0,
+              "plan": "B",
+              "policy_effect_validated": false,
+              "reduction_tonnes": 1682.8893442622948,
+              "reference_emission_tonnes": 6963.42213114754,
+              "reference_emission_tpy": 3481.730506155951,
+              "region": "11110",
+              "result_status": "assumption_only",
+              "scenario_emission_tonnes": 5280.5327868852455,
+              "scenario_emission_tpy": 2640.3830369357047,
+              "scheduled_days": 674,
+              "targeted": true,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 0,
+              "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+              "delta_emission_tonnes": 0.0,
+              "delta_emission_tpy": 0.0,
+              "delta_pm25": null,
+              "evaluated_days": 731,
+              "neighbor_emission_exposure_tpy": -841.3474692202462,
+              "plan": "B",
+              "policy_effect_validated": false,
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 14599.999999999998,
+              "reference_emission_tpy": 7300.0,
+              "region": "11140",
+              "result_status": "assumption_only",
+              "scenario_emission_tonnes": 14599.999999999998,
+              "scenario_emission_tpy": 7300.0,
+              "scheduled_days": 0,
+              "targeted": false,
+              "weather_fallback_fraction": 1.0
+            }
+          ],
+          "series": [
+            {
+              "active_days": 309,
+              "delta_emission_tonnes": -462.23360655737673,
+              "delta_emission_tpy": -462.23360655737696,
+              "evaluated_days": 366,
+              "neighbor_emission_exposure_tpy": 0.0,
+              "period": "2024",
+              "plan": "A",
+              "reduction_tonnes": 462.23360655737673,
+              "reference_emission_tonnes": 3495.9221311475403,
+              "reference_emission_tpy": 3495.9221311475408,
+              "region": "11110",
+              "scenario_emission_tonnes": 3033.6885245901644,
+              "scenario_emission_tpy": 3033.688524590164,
+              "scheduled_days": 309,
+              "targeted": true,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 0,
+              "delta_emission_tonnes": 0.0,
+              "delta_emission_tpy": 0.0,
+              "evaluated_days": 366,
+              "neighbor_emission_exposure_tpy": -462.23360655737696,
+              "period": "2024",
+              "plan": "A",
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 7299.999999999998,
+              "reference_emission_tpy": 7300.0,
+              "region": "11140",
+              "scenario_emission_tonnes": 7299.999999999998,
+              "scenario_emission_tpy": 7300.0,
+              "scheduled_days": 0,
+              "targeted": false,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 365,
+              "delta_emission_tonnes": -547.4999999999999,
+              "delta_emission_tpy": -547.4999999999999,
+              "evaluated_days": 365,
+              "neighbor_emission_exposure_tpy": 0.0,
+              "period": "2025",
+              "plan": "A",
+              "reduction_tonnes": 547.4999999999999,
+              "reference_emission_tonnes": 3467.5,
+              "reference_emission_tpy": 3467.5,
+              "region": "11110",
+              "scenario_emission_tonnes": 2920.0,
+              "scenario_emission_tpy": 2920.0,
+              "scheduled_days": 365,
+              "targeted": true,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 0,
+              "delta_emission_tonnes": 0.0,
+              "delta_emission_tpy": 0.0,
+              "evaluated_days": 365,
+              "neighbor_emission_exposure_tpy": -547.4999999999999,
+              "period": "2025",
+              "plan": "A",
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 7300.0,
+              "reference_emission_tpy": 7300.0,
+              "region": "11140",
+              "scenario_emission_tonnes": 7300.0,
+              "scenario_emission_tpy": 7300.0,
+              "scheduled_days": 0,
+              "targeted": false,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 309,
+              "delta_emission_tonnes": -770.3893442622949,
+              "delta_emission_tpy": -770.389344262295,
+              "evaluated_days": 366,
+              "neighbor_emission_exposure_tpy": 0.0,
+              "period": "2024",
+              "plan": "B",
+              "reduction_tonnes": 770.3893442622949,
+              "reference_emission_tonnes": 3495.9221311475403,
+              "reference_emission_tpy": 3495.9221311475408,
+              "region": "11110",
+              "scenario_emission_tonnes": 2725.5327868852455,
+              "scenario_emission_tpy": 2725.532786885246,
+              "scheduled_days": 309,
+              "targeted": true,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 0,
+              "delta_emission_tonnes": 0.0,
+              "delta_emission_tpy": 0.0,
+              "evaluated_days": 366,
+              "neighbor_emission_exposure_tpy": -770.389344262295,
+              "period": "2024",
+              "plan": "B",
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 7299.999999999998,
+              "reference_emission_tpy": 7300.0,
+              "region": "11140",
+              "scenario_emission_tonnes": 7299.999999999998,
+              "scenario_emission_tpy": 7300.0,
+              "scheduled_days": 0,
+              "targeted": false,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 365,
+              "delta_emission_tonnes": -912.5,
+              "delta_emission_tpy": -912.5,
+              "evaluated_days": 365,
+              "neighbor_emission_exposure_tpy": 0.0,
+              "period": "2025",
+              "plan": "B",
+              "reduction_tonnes": 912.5,
+              "reference_emission_tonnes": 3467.5,
+              "reference_emission_tpy": 3467.5,
+              "region": "11110",
+              "scenario_emission_tonnes": 2555.0,
+              "scenario_emission_tpy": 2555.0,
+              "scheduled_days": 365,
+              "targeted": true,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 0,
+              "delta_emission_tonnes": 0.0,
+              "delta_emission_tpy": 0.0,
+              "evaluated_days": 365,
+              "neighbor_emission_exposure_tpy": -912.5,
+              "period": "2025",
+              "plan": "B",
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 7300.0,
+              "reference_emission_tpy": 7300.0,
+              "region": "11140",
+              "scenario_emission_tonnes": 7300.0,
+              "scenario_emission_tpy": 7300.0,
+              "scheduled_days": 0,
+              "targeted": false,
+              "weather_fallback_fraction": 1.0
+            }
+          ],
+          "series_resolution": "annual",
+          "sign": "alternative_minus_reference",
+          "versions": {
+            "dataset": "baseline_v1",
+            "response_model": "synthetic_baseline"
+          }
+        },
+        "created_at": "2026-09-18T00:00:00+00:00",
+        "draft": {
+          "activity": 0.0,
+          "b_enabled": true,
+          "background": "공통 외부 조건 · 국외 유입량 미추정",
+          "base_year": 2023,
+          "decay_km": 70.0,
+          "end": "2024-03-03",
+          "end_year": 2025,
+          "example": false,
+          "factor": 0.0,
+          "input_note": "A & B <조건>",
+          "max_km": 180.0,
+          "name": "기준 <script>alert(1)</script>",
+          "period_mode": "multi_year",
+          "plans": {
+            "A": [
+              {
+                "active_dates": null,
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "persistent",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-12-31",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "ev_transition",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 20.0,
+                "start_date": "2024-02-27",
+                "target_group": "",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ],
+            "B": [
+              {
+                "active_dates": null,
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "persistent",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-12-31",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "ev_transition",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 30.0,
+                "start_date": "2024-02-27",
+                "target_group": "",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ],
+            "reference": [
+              {
+                "active_dates": null,
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "persistent",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-12-31",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "ev_transition",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 5.0,
+                "start_date": "2024-02-27",
+                "target_group": "",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ]
+          },
+          "pollutant": "NOx",
+          "project_kind": "long_term",
+          "reductions": {
+            "A": 0.0,
+            "B": 0.0,
+            "reference": 0.0
+          },
+          "reference_mode": "planned",
+          "region": "11110",
+          "sensitivity": null,
+          "spill": 0.35,
+          "start": "2024-02-27",
+          "workflow": "emissions",
+          "year": 2024
+        },
+        "saved_at": "2026-09-19T00:00:00+00:00",
+        "schema_version": 5
+      },
+      "draft": {
+        "activity": 0.0,
+        "b_enabled": true,
+        "background": "공통 외부 조건 · 국외 유입량 미추정",
+        "base_year": 2023,
+        "decay_km": 70.0,
+        "end": "2024-03-03",
+        "end_year": 2025,
+        "example": false,
+        "factor": 0.0,
+        "input_note": "A & B <조건>",
+        "max_km": 180.0,
+        "name": "기준 <script>alert(1)</script>",
+        "period_mode": "multi_year",
+        "plans": {
+          "A": [
+            {
+              "active_dates": null,
+              "activity_reduction_fraction": 1.0,
+              "assumption_note": "",
+              "compliance_fraction": 1.0,
+              "daily_end_hour": 24,
+              "daily_start_hour": 0,
+              "effect_mode": "persistent",
+              "efficiency": 1.0,
+              "eligible_fraction": 1.0,
+              "end_date": "2024-12-31",
+              "excluded_fraction": 0.0,
+              "implementation_lag_months": 0,
+              "policy_type": "ev_transition",
+              "pollutants": null,
+              "ramp_months": 0,
+              "reduction_pct": 20.0,
+              "start_date": "2024-02-27",
+              "target_group": "",
+              "targets": [
+                "11110"
+              ],
+              "time_activity_fraction": 1.0
+            }
+          ],
+          "B": [
+            {
+              "active_dates": null,
+              "activity_reduction_fraction": 1.0,
+              "assumption_note": "",
+              "compliance_fraction": 1.0,
+              "daily_end_hour": 24,
+              "daily_start_hour": 0,
+              "effect_mode": "persistent",
+              "efficiency": 1.0,
+              "eligible_fraction": 1.0,
+              "end_date": "2024-12-31",
+              "excluded_fraction": 0.0,
+              "implementation_lag_months": 0,
+              "policy_type": "ev_transition",
+              "pollutants": null,
+              "ramp_months": 0,
+              "reduction_pct": 30.0,
+              "start_date": "2024-02-27",
+              "target_group": "",
+              "targets": [
+                "11110"
+              ],
+              "time_activity_fraction": 1.0
+            }
+          ],
+          "reference": [
+            {
+              "active_dates": null,
+              "activity_reduction_fraction": 1.0,
+              "assumption_note": "",
+              "compliance_fraction": 1.0,
+              "daily_end_hour": 24,
+              "daily_start_hour": 0,
+              "effect_mode": "persistent",
+              "efficiency": 1.0,
+              "eligible_fraction": 1.0,
+              "end_date": "2024-12-31",
+              "excluded_fraction": 0.0,
+              "implementation_lag_months": 0,
+              "policy_type": "ev_transition",
+              "pollutants": null,
+              "ramp_months": 0,
+              "reduction_pct": 5.0,
+              "start_date": "2024-02-27",
+              "target_group": "",
+              "targets": [
+                "11110"
+              ],
+              "time_activity_fraction": 1.0
+            }
+          ]
+        },
+        "pollutant": "NOx",
+        "project_kind": "long_term",
+        "reductions": {
+          "A": 0.0,
+          "B": 0.0,
+          "reference": 0.0
+        },
+        "reference_mode": "planned",
+        "region": "11110",
+        "sensitivity": null,
+        "spill": 0.35,
+        "start": "2024-02-27",
+        "workflow": "emissions",
+        "year": 2024
+      },
+      "html": "<!doctype html><html lang=\"ko\"><meta charset=\"utf-8\"><title>기준 &lt;script&gt;alert(1)&lt;/script&gt;</title>\n<style>body{font:15px/1.6 system-ui,sans-serif;max-width:880px;margin:32px auto;padding:0 24px;color:#18333d}h1{line-height:1.3}h2{font-size:18px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #cbd5da;padding:10px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 system-ui}.muted{color:#536775;overflow-wrap:anywhere}@media print{body{margin:0;max-width:none;font-size:12px}details{display:none}}</style>\n<p class=\"muted\">ClicoMap · 가정 기반 배출 비교</p>\n<h1>기준 &lt;script&gt;alert(1)&lt;/script&gt;</h1><p>테스트 &lt;지역&gt; · 2024-01-01 ~ 2025-12-31 누적<br>\n비교 기준: 예정 계획 유지 · 계산 2026-09-19T00:00:00+00:00</p>\n<table><tr><th>대안</th><th>내 지역의 기준 대비 변화</th></tr><tr><th>A안</th><td>-1009.73 NOx t</td></tr><tr><th>B안</th><td>-1682.89 NOx t</td></tr></table>\n<p>등록된 대책: 기준 1개 · A안 1개 · B안 1개<br>B안 − A안: -673.156 NOx t.</p>\n<p>음수는 감소, 양수는 증가입니다. 실제 정책효과 검증 결과가 아닙니다.</p>\n<p>일별 배출 질량의 평가기간 합계입니다. 연간 자료를 균등 배분한 가정 기반 결과입니다. 농도 미산출은 변화 0을 뜻하지 않습니다. 주변 영향지표는 이동 질량이나 농도가 아닙니다.</p>\n<h2>주요 조건</h2><ul><li>CAPSS 재고에 이미 반영된 과거 정책은 추가 감축으로 등록하지 않습니다.</li><li>기준과 A/B는 같은 재고·활동량 경로·기상·외부 조건을 공유합니다.</li><li>기간 감축량은 일별 배출 질량의 합계입니다. CAPSS 연간 배출량을 365/366일로 균등 배분한 가정입니다.</li><li>차량 2부제는 대상·제외·제한 비중·준수율·주행 감소·운영 시간대 활동 비중을 각각 적용합니다.</li><li>공휴일 자동 판단은 하지 않습니다. 선택한 실제 시행일만 적용하며 운영시간 비중도 입력 가정입니다.</li><li>날짜별 바람 자료가 없으면 거리 가중치를 사용합니다. 국외 유입량은 정량 추정하지 않습니다.</li><li>주변 영향지표는 다른 지역의 배출 변화와의 연결 정도이며 이동 질량이나 PM2.5 농도가 아닙니다.</li><li>물질·지역·기간에 맞는 농도 반응 모델이 없어 PM2.5 농도 변화는 미산출입니다.</li></ul><p>A &amp; B &lt;조건&gt;</p>\n<p class=\"muted\">모델: synthetic_baseline<br>입력 기록: bf166eda2066d4297f6a0ea7dfacf0e54210e71bfc044f860f3f22fa340a3550</p>\n<details><summary>입력과 자료 버전 전체 보기</summary><pre>{\n  &quot;activity&quot;: 0.0,\n  &quot;b_enabled&quot;: true,\n  &quot;background&quot;: &quot;공통 외부 조건 · 국외 유입량 미추정&quot;,\n  &quot;base_year&quot;: 2023,\n  &quot;decay_km&quot;: 70.0,\n  &quot;end&quot;: &quot;2024-03-03&quot;,\n  &quot;end_year&quot;: 2025,\n  &quot;example&quot;: false,\n  &quot;factor&quot;: 0.0,\n  &quot;input_note&quot;: &quot;A &amp; B &lt;조건&gt;&quot;,\n  &quot;max_km&quot;: 180.0,\n  &quot;name&quot;: &quot;기준 &lt;script&gt;alert(1)&lt;/script&gt;&quot;,\n  &quot;period_mode&quot;: &quot;multi_year&quot;,\n  &quot;plans&quot;: {\n    &quot;A&quot;: [\n      {\n        &quot;active_dates&quot;: null,\n        &quot;activity_reduction_fraction&quot;: 1.0,\n        &quot;assumption_note&quot;: &quot;&quot;,\n        &quot;compliance_fraction&quot;: 1.0,\n        &quot;daily_end_hour&quot;: 24,\n        &quot;daily_start_hour&quot;: 0,\n        &quot;effect_mode&quot;: &quot;persistent&quot;,\n        &quot;efficiency&quot;: 1.0,\n        &quot;eligible_fraction&quot;: 1.0,\n        &quot;end_date&quot;: &quot;2024-12-31&quot;,\n        &quot;excluded_fraction&quot;: 0.0,\n        &quot;implementation_lag_months&quot;: 0,\n        &quot;policy_type&quot;: &quot;ev_transition&quot;,\n        &quot;pollutants&quot;: null,\n        &quot;ramp_months&quot;: 0,\n        &quot;reduction_pct&quot;: 20.0,\n        &quot;start_date&quot;: &quot;2024-02-27&quot;,\n        &quot;target_group&quot;: &quot;&quot;,\n        &quot;targets&quot;: [\n          &quot;11110&quot;\n        ],\n        &quot;time_activity_fraction&quot;: 1.0\n      }\n    ],\n    &quot;B&quot;: [\n      {\n        &quot;active_dates&quot;: null,\n        &quot;activity_reduction_fraction&quot;: 1.0,\n        &quot;assumption_note&quot;: &quot;&quot;,\n        &quot;compliance_fraction&quot;: 1.0,\n        &quot;daily_end_hour&quot;: 24,\n        &quot;daily_start_hour&quot;: 0,\n        &quot;effect_mode&quot;: &quot;persistent&quot;,\n        &quot;efficiency&quot;: 1.0,\n        &quot;eligible_fraction&quot;: 1.0,\n        &quot;end_date&quot;: &quot;2024-12-31&quot;,\n        &quot;excluded_fraction&quot;: 0.0,\n        &quot;implementation_lag_months&quot;: 0,\n        &quot;policy_type&quot;: &quot;ev_transition&quot;,\n        &quot;pollutants&quot;: null,\n        &quot;ramp_months&quot;: 0,\n        &quot;reduction_pct&quot;: 30.0,\n        &quot;start_date&quot;: &quot;2024-02-27&quot;,\n        &quot;target_group&quot;: &quot;&quot;,\n        &quot;targets&quot;: [\n          &quot;11110&quot;\n        ],\n        &quot;time_activity_fraction&quot;: 1.0\n      }\n    ],\n    &quot;reference&quot;: [\n      {\n        &quot;active_dates&quot;: null,\n        &quot;activity_reduction_fraction&quot;: 1.0,\n        &quot;assumption_note&quot;: &quot;&quot;,\n        &quot;compliance_fraction&quot;: 1.0,\n        &quot;daily_end_hour&quot;: 24,\n        &quot;daily_start_hour&quot;: 0,\n        &quot;effect_mode&quot;: &quot;persistent&quot;,\n        &quot;efficiency&quot;: 1.0,\n        &quot;eligible_fraction&quot;: 1.0,\n        &quot;end_date&quot;: &quot;2024-12-31&quot;,\n        &quot;excluded_fraction&quot;: 0.0,\n        &quot;implementation_lag_months&quot;: 0,\n        &quot;policy_type&quot;: &quot;ev_transition&quot;,\n        &quot;pollutants&quot;: null,\n        &quot;ramp_months&quot;: 0,\n        &quot;reduction_pct&quot;: 5.0,\n        &quot;start_date&quot;: &quot;2024-02-27&quot;,\n        &quot;target_group&quot;: &quot;&quot;,\n        &quot;targets&quot;: [\n          &quot;11110&quot;\n        ],\n        &quot;time_activity_fraction&quot;: 1.0\n      }\n    ]\n  },\n  &quot;pollutant&quot;: &quot;NOx&quot;,\n  &quot;project_kind&quot;: &quot;long_term&quot;,\n  &quot;reductions&quot;: {\n    &quot;A&quot;: 0.0,\n    &quot;B&quot;: 0.0,\n    &quot;reference&quot;: 0.0\n  },\n  &quot;reference_mode&quot;: &quot;planned&quot;,\n  &quot;region&quot;: &quot;11110&quot;,\n  &quot;sensitivity&quot;: null,\n  &quot;spill&quot;: 0.35,\n  &quot;start&quot;: &quot;2024-02-27&quot;,\n  &quot;workflow&quot;: &quot;emissions&quot;,\n  &quot;year&quot;: 2024\n}\n{\n  &quot;dataset&quot;: &quot;baseline_v1&quot;,\n  &quot;response_model&quot;: &quot;synthetic_baseline&quot;\n}</pre></details></html>",
+      "kind": "long_term",
+      "snapshot": {
+        "calculated_at": "2026-09-19T00:00:00+00:00",
+        "concentration_unit": "µg/m³",
+        "conditions": [
+          "CAPSS 재고에 이미 반영된 과거 정책은 추가 감축으로 등록하지 않습니다.",
+          "기준과 A/B는 같은 재고·활동량 경로·기상·외부 조건을 공유합니다.",
+          "기간 감축량은 일별 배출 질량의 합계입니다. CAPSS 연간 배출량을 365/366일로 균등 배분한 가정입니다.",
+          "차량 2부제는 대상·제외·제한 비중·준수율·주행 감소·운영 시간대 활동 비중을 각각 적용합니다.",
+          "공휴일 자동 판단은 하지 않습니다. 선택한 실제 시행일만 적용하며 운영시간 비중도 입력 가정입니다.",
+          "날짜별 바람 자료가 없으면 거리 가중치를 사용합니다. 국외 유입량은 정량 추정하지 않습니다.",
+          "주변 영향지표는 다른 지역의 배출 변화와의 연결 정도이며 이동 질량이나 PM2.5 농도가 아닙니다.",
+          "물질·지역·기간에 맞는 농도 반응 모델이 없어 PM2.5 농도 변화는 미산출입니다."
+        ],
+        "emission_unit": "t over evaluation period",
+        "input": {
+          "activity": 0.0,
+          "b_enabled": true,
+          "background": "공통 외부 조건 · 국외 유입량 미추정",
+          "base_year": 2023,
+          "decay_km": 70.0,
+          "end": "2024-03-03",
+          "end_year": 2025,
+          "example": false,
+          "factor": 0.0,
+          "input_note": "A & B <조건>",
+          "max_km": 180.0,
+          "name": "기준 <script>alert(1)</script>",
+          "period_mode": "multi_year",
+          "plans": {
+            "A": [
+              {
+                "active_dates": null,
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "persistent",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-12-31",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "ev_transition",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 20.0,
+                "start_date": "2024-02-27",
+                "target_group": "",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ],
+            "B": [
+              {
+                "active_dates": null,
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "persistent",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-12-31",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "ev_transition",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 30.0,
+                "start_date": "2024-02-27",
+                "target_group": "",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ],
+            "reference": [
+              {
+                "active_dates": null,
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "persistent",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-12-31",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "ev_transition",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 5.0,
+                "start_date": "2024-02-27",
+                "target_group": "",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ]
+          },
+          "pollutant": "NOx",
+          "project_kind": "long_term",
+          "reductions": {
+            "A": 0.0,
+            "B": 0.0,
+            "reference": 0.0
+          },
+          "reference_mode": "planned",
+          "region": "11110",
+          "sensitivity": null,
+          "spill": 0.35,
+          "start": "2024-02-27",
+          "workflow": "emissions",
+          "year": 2024
+        },
+        "input_hash": "bf166eda2066d4297f6a0ea7dfacf0e54210e71bfc044f860f3f22fa340a3550",
+        "policy_effect_validated": false,
+        "records": [
+          {
+            "active_days": 674,
+            "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+            "delta_emission_tonnes": -1009.7336065573766,
+            "delta_emission_tpy": -504.80848153214765,
+            "delta_pm25": null,
+            "evaluated_days": 731,
+            "neighbor_emission_exposure_tpy": 0.0,
+            "plan": "A",
+            "policy_effect_validated": false,
+            "reduction_tonnes": 1009.7336065573766,
+            "reference_emission_tonnes": 6963.42213114754,
+            "reference_emission_tpy": 3481.730506155951,
+            "region": "11110",
+            "result_status": "assumption_only",
+            "scenario_emission_tonnes": 5953.688524590165,
+            "scenario_emission_tpy": 2976.922024623803,
+            "scheduled_days": 674,
+            "targeted": true,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 0,
+            "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+            "delta_emission_tonnes": 0.0,
+            "delta_emission_tpy": 0.0,
+            "delta_pm25": null,
+            "evaluated_days": 731,
+            "neighbor_emission_exposure_tpy": -504.80848153214765,
+            "plan": "A",
+            "policy_effect_validated": false,
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 14599.999999999998,
+            "reference_emission_tpy": 7300.0,
+            "region": "11140",
+            "result_status": "assumption_only",
+            "scenario_emission_tonnes": 14599.999999999998,
+            "scenario_emission_tpy": 7300.0,
+            "scheduled_days": 0,
+            "targeted": false,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 674,
+            "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+            "delta_emission_tonnes": -1682.8893442622948,
+            "delta_emission_tpy": -841.3474692202462,
+            "delta_pm25": null,
+            "evaluated_days": 731,
+            "neighbor_emission_exposure_tpy": 0.0,
+            "plan": "B",
+            "policy_effect_validated": false,
+            "reduction_tonnes": 1682.8893442622948,
+            "reference_emission_tonnes": 6963.42213114754,
+            "reference_emission_tpy": 3481.730506155951,
+            "region": "11110",
+            "result_status": "assumption_only",
+            "scenario_emission_tonnes": 5280.5327868852455,
+            "scenario_emission_tpy": 2640.3830369357047,
+            "scheduled_days": 674,
+            "targeted": true,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 0,
+            "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+            "delta_emission_tonnes": 0.0,
+            "delta_emission_tpy": 0.0,
+            "delta_pm25": null,
+            "evaluated_days": 731,
+            "neighbor_emission_exposure_tpy": -841.3474692202462,
+            "plan": "B",
+            "policy_effect_validated": false,
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 14599.999999999998,
+            "reference_emission_tpy": 7300.0,
+            "region": "11140",
+            "result_status": "assumption_only",
+            "scenario_emission_tonnes": 14599.999999999998,
+            "scenario_emission_tpy": 7300.0,
+            "scheduled_days": 0,
+            "targeted": false,
+            "weather_fallback_fraction": 1.0
+          }
+        ],
+        "series": [
+          {
+            "active_days": 309,
+            "delta_emission_tonnes": -462.23360655737673,
+            "delta_emission_tpy": -462.23360655737696,
+            "evaluated_days": 366,
+            "neighbor_emission_exposure_tpy": 0.0,
+            "period": "2024",
+            "plan": "A",
+            "reduction_tonnes": 462.23360655737673,
+            "reference_emission_tonnes": 3495.9221311475403,
+            "reference_emission_tpy": 3495.9221311475408,
+            "region": "11110",
+            "scenario_emission_tonnes": 3033.6885245901644,
+            "scenario_emission_tpy": 3033.688524590164,
+            "scheduled_days": 309,
+            "targeted": true,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 0,
+            "delta_emission_tonnes": 0.0,
+            "delta_emission_tpy": 0.0,
+            "evaluated_days": 366,
+            "neighbor_emission_exposure_tpy": -462.23360655737696,
+            "period": "2024",
+            "plan": "A",
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 7299.999999999998,
+            "reference_emission_tpy": 7300.0,
+            "region": "11140",
+            "scenario_emission_tonnes": 7299.999999999998,
+            "scenario_emission_tpy": 7300.0,
+            "scheduled_days": 0,
+            "targeted": false,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 365,
+            "delta_emission_tonnes": -547.4999999999999,
+            "delta_emission_tpy": -547.4999999999999,
+            "evaluated_days": 365,
+            "neighbor_emission_exposure_tpy": 0.0,
+            "period": "2025",
+            "plan": "A",
+            "reduction_tonnes": 547.4999999999999,
+            "reference_emission_tonnes": 3467.5,
+            "reference_emission_tpy": 3467.5,
+            "region": "11110",
+            "scenario_emission_tonnes": 2920.0,
+            "scenario_emission_tpy": 2920.0,
+            "scheduled_days": 365,
+            "targeted": true,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 0,
+            "delta_emission_tonnes": 0.0,
+            "delta_emission_tpy": 0.0,
+            "evaluated_days": 365,
+            "neighbor_emission_exposure_tpy": -547.4999999999999,
+            "period": "2025",
+            "plan": "A",
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 7300.0,
+            "reference_emission_tpy": 7300.0,
+            "region": "11140",
+            "scenario_emission_tonnes": 7300.0,
+            "scenario_emission_tpy": 7300.0,
+            "scheduled_days": 0,
+            "targeted": false,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 309,
+            "delta_emission_tonnes": -770.3893442622949,
+            "delta_emission_tpy": -770.389344262295,
+            "evaluated_days": 366,
+            "neighbor_emission_exposure_tpy": 0.0,
+            "period": "2024",
+            "plan": "B",
+            "reduction_tonnes": 770.3893442622949,
+            "reference_emission_tonnes": 3495.9221311475403,
+            "reference_emission_tpy": 3495.9221311475408,
+            "region": "11110",
+            "scenario_emission_tonnes": 2725.5327868852455,
+            "scenario_emission_tpy": 2725.532786885246,
+            "scheduled_days": 309,
+            "targeted": true,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 0,
+            "delta_emission_tonnes": 0.0,
+            "delta_emission_tpy": 0.0,
+            "evaluated_days": 366,
+            "neighbor_emission_exposure_tpy": -770.389344262295,
+            "period": "2024",
+            "plan": "B",
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 7299.999999999998,
+            "reference_emission_tpy": 7300.0,
+            "region": "11140",
+            "scenario_emission_tonnes": 7299.999999999998,
+            "scenario_emission_tpy": 7300.0,
+            "scheduled_days": 0,
+            "targeted": false,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 365,
+            "delta_emission_tonnes": -912.5,
+            "delta_emission_tpy": -912.5,
+            "evaluated_days": 365,
+            "neighbor_emission_exposure_tpy": 0.0,
+            "period": "2025",
+            "plan": "B",
+            "reduction_tonnes": 912.5,
+            "reference_emission_tonnes": 3467.5,
+            "reference_emission_tpy": 3467.5,
+            "region": "11110",
+            "scenario_emission_tonnes": 2555.0,
+            "scenario_emission_tpy": 2555.0,
+            "scheduled_days": 365,
+            "targeted": true,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 0,
+            "delta_emission_tonnes": 0.0,
+            "delta_emission_tpy": 0.0,
+            "evaluated_days": 365,
+            "neighbor_emission_exposure_tpy": -912.5,
+            "period": "2025",
+            "plan": "B",
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 7300.0,
+            "reference_emission_tpy": 7300.0,
+            "region": "11140",
+            "scenario_emission_tonnes": 7300.0,
+            "scenario_emission_tpy": 7300.0,
+            "scheduled_days": 0,
+            "targeted": false,
+            "weather_fallback_fraction": 1.0
+          }
+        ],
+        "series_resolution": "annual",
+        "sign": "alternative_minus_reference",
+        "versions": {
+          "dataset": "baseline_v1",
+          "response_model": "synthetic_baseline"
+        }
+      }
+    },
+    {
+      "csv": "region,reference_emission_tonnes,scenario_emission_tonnes,delta_emission_tonnes,evaluated_days,active_days,scheduled_days,targeted,reference_emission_tpy,scenario_emission_tpy,delta_emission_tpy,neighbor_emission_exposure_tpy,weather_fallback_fraction,reduction_tonnes,plan,delta_pm25,concentration_status,result_status,policy_effect_validated,region_name,evaluation_period,calculated_at,input_hash,model_version,concentration_unit,emission_unit,exposure_index_unit\r\n11110,58.34016393442622,53.85245901639344,-4.487704918032785,6,3,3,True,3558.75,3285.0,-273.7499999999999,0.0,1.0,4.487704918032785,A,,이 지역·정책·기간의 농도 반응 모델 미지원,assumption_only,False,테스트 <지역>,2024-02-27 ~ 2024-03-03 시행기간,2026-09-19T00:00:00+00:00,7792d7b56f1dd7b14e7e821798c1d0a0248ae1555f57971a154fc46683a9b5bd,synthetic_baseline,µg/m³,t over evaluation period,t/년 상당 (물리적 감축 질량 아님)\r\n11140,119.67213114754097,119.67213114754097,0.0,6,0,0,False,7300.0,7300.0,0.0,-273.7499999999999,1.0,0.0,A,,이 지역·정책·기간의 농도 반응 모델 미지원,assumption_only,False,두 번째 지역,2024-02-27 ~ 2024-03-03 시행기간,2026-09-19T00:00:00+00:00,7792d7b56f1dd7b14e7e821798c1d0a0248ae1555f57971a154fc46683a9b5bd,synthetic_baseline,µg/m³,t over evaluation period,t/년 상당 (물리적 감축 질량 아님)\r\n11110,58.34016393442622,50.86065573770492,-7.479508196721311,6,3,3,True,3558.75,3102.5,-456.25,0.0,1.0,7.479508196721311,B,,이 지역·정책·기간의 농도 반응 모델 미지원,assumption_only,False,테스트 <지역>,2024-02-27 ~ 2024-03-03 시행기간,2026-09-19T00:00:00+00:00,7792d7b56f1dd7b14e7e821798c1d0a0248ae1555f57971a154fc46683a9b5bd,synthetic_baseline,µg/m³,t over evaluation period,t/년 상당 (물리적 감축 질량 아님)\r\n11140,119.67213114754097,119.67213114754097,0.0,6,0,0,False,7300.0,7300.0,0.0,-456.25,1.0,0.0,B,,이 지역·정책·기간의 농도 반응 모델 미지원,assumption_only,False,두 번째 지역,2024-02-27 ~ 2024-03-03 시행기간,2026-09-19T00:00:00+00:00,7792d7b56f1dd7b14e7e821798c1d0a0248ae1555f57971a154fc46683a9b5bd,synthetic_baseline,µg/m³,t over evaluation period,t/년 상당 (물리적 감축 질량 아님)\r\n",
+      "document": {
+        "application": "ClicoMap",
+        "calculation": {
+          "calculated_at": "2026-09-19T00:00:00+00:00",
+          "concentration_unit": "µg/m³",
+          "conditions": [
+            "CAPSS 재고에 이미 반영된 과거 정책은 추가 감축으로 등록하지 않습니다.",
+            "기준과 A/B는 같은 재고·활동량 경로·기상·외부 조건을 공유합니다.",
+            "기간 감축량은 일별 배출 질량의 합계입니다. CAPSS 연간 배출량을 365/366일로 균등 배분한 가정입니다.",
+            "차량 2부제는 대상·제외·제한 비중·준수율·주행 감소·운영 시간대 활동 비중을 각각 적용합니다.",
+            "공휴일 자동 판단은 하지 않습니다. 선택한 실제 시행일만 적용하며 운영시간 비중도 입력 가정입니다.",
+            "날짜별 바람 자료가 없으면 거리 가중치를 사용합니다. 국외 유입량은 정량 추정하지 않습니다.",
+            "주변 영향지표는 다른 지역의 배출 변화와의 연결 정도이며 이동 질량이나 PM2.5 농도가 아닙니다.",
+            "물질·지역·기간에 맞는 농도 반응 모델이 없어 PM2.5 농도 변화는 미산출입니다."
+          ],
+          "emission_unit": "t over evaluation period",
+          "input": {
+            "activity": 0.0,
+            "b_enabled": true,
+            "background": "공통 외부 조건 · 국외 유입량 미추정",
+            "base_year": 2023,
+            "decay_km": 70.0,
+            "end": "2024-03-03",
+            "end_year": 2025,
+            "example": false,
+            "factor": 0.0,
+            "input_note": "A & B <조건>",
+            "max_km": 180.0,
+            "name": "기준 <script>alert(1)</script>",
+            "period_mode": "custom",
+            "plans": {
+              "A": [
+                {
+                  "active_dates": [
+                    "2024-02-27",
+                    "2024-02-29",
+                    "2024-03-03"
+                  ],
+                  "activity_reduction_fraction": 1.0,
+                  "assumption_note": "",
+                  "compliance_fraction": 1.0,
+                  "daily_end_hour": 24,
+                  "daily_start_hour": 0,
+                  "effect_mode": "temporary",
+                  "efficiency": 1.0,
+                  "eligible_fraction": 1.0,
+                  "end_date": "2024-03-03",
+                  "excluded_fraction": 0.0,
+                  "implementation_lag_months": 0,
+                  "policy_type": "vehicle_restriction",
+                  "pollutants": null,
+                  "ramp_months": 0,
+                  "reduction_pct": 20.0,
+                  "start_date": "2024-02-27",
+                  "target_group": "test fleet",
+                  "targets": [
+                    "11110"
+                  ],
+                  "time_activity_fraction": 1.0
+                }
+              ],
+              "B": [
+                {
+                  "active_dates": [
+                    "2024-02-27",
+                    "2024-02-29",
+                    "2024-03-03"
+                  ],
+                  "activity_reduction_fraction": 1.0,
+                  "assumption_note": "",
+                  "compliance_fraction": 1.0,
+                  "daily_end_hour": 24,
+                  "daily_start_hour": 0,
+                  "effect_mode": "temporary",
+                  "efficiency": 1.0,
+                  "eligible_fraction": 1.0,
+                  "end_date": "2024-03-03",
+                  "excluded_fraction": 0.0,
+                  "implementation_lag_months": 0,
+                  "policy_type": "vehicle_restriction",
+                  "pollutants": null,
+                  "ramp_months": 0,
+                  "reduction_pct": 30.0,
+                  "start_date": "2024-02-27",
+                  "target_group": "test fleet",
+                  "targets": [
+                    "11110"
+                  ],
+                  "time_activity_fraction": 1.0
+                }
+              ],
+              "reference": [
+                {
+                  "active_dates": [
+                    "2024-02-27",
+                    "2024-02-29",
+                    "2024-03-03"
+                  ],
+                  "activity_reduction_fraction": 1.0,
+                  "assumption_note": "",
+                  "compliance_fraction": 1.0,
+                  "daily_end_hour": 24,
+                  "daily_start_hour": 0,
+                  "effect_mode": "temporary",
+                  "efficiency": 1.0,
+                  "eligible_fraction": 1.0,
+                  "end_date": "2024-03-03",
+                  "excluded_fraction": 0.0,
+                  "implementation_lag_months": 0,
+                  "policy_type": "vehicle_restriction",
+                  "pollutants": null,
+                  "ramp_months": 0,
+                  "reduction_pct": 5.0,
+                  "start_date": "2024-02-27",
+                  "target_group": "test fleet",
+                  "targets": [
+                    "11110"
+                  ],
+                  "time_activity_fraction": 1.0
+                }
+              ]
+            },
+            "pollutant": "NOx",
+            "project_kind": "short_term",
+            "reductions": {
+              "A": 0.0,
+              "B": 0.0,
+              "reference": 0.0
+            },
+            "reference_mode": "planned",
+            "region": "11110",
+            "sensitivity": null,
+            "spill": 0.35,
+            "start": "2024-02-27",
+            "workflow": "emissions",
+            "year": 2024
+          },
+          "input_hash": "7792d7b56f1dd7b14e7e821798c1d0a0248ae1555f57971a154fc46683a9b5bd",
+          "policy_effect_validated": false,
+          "records": [
+            {
+              "active_days": 3,
+              "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+              "delta_emission_tonnes": -4.487704918032785,
+              "delta_emission_tpy": -273.7499999999999,
+              "delta_pm25": null,
+              "evaluated_days": 6,
+              "neighbor_emission_exposure_tpy": 0.0,
+              "plan": "A",
+              "policy_effect_validated": false,
+              "reduction_tonnes": 4.487704918032785,
+              "reference_emission_tonnes": 58.34016393442622,
+              "reference_emission_tpy": 3558.75,
+              "region": "11110",
+              "result_status": "assumption_only",
+              "scenario_emission_tonnes": 53.85245901639344,
+              "scenario_emission_tpy": 3285.0,
+              "scheduled_days": 3,
+              "targeted": true,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 0,
+              "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+              "delta_emission_tonnes": 0.0,
+              "delta_emission_tpy": 0.0,
+              "delta_pm25": null,
+              "evaluated_days": 6,
+              "neighbor_emission_exposure_tpy": -273.7499999999999,
+              "plan": "A",
+              "policy_effect_validated": false,
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 119.67213114754097,
+              "reference_emission_tpy": 7300.0,
+              "region": "11140",
+              "result_status": "assumption_only",
+              "scenario_emission_tonnes": 119.67213114754097,
+              "scenario_emission_tpy": 7300.0,
+              "scheduled_days": 0,
+              "targeted": false,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 3,
+              "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+              "delta_emission_tonnes": -7.479508196721311,
+              "delta_emission_tpy": -456.25,
+              "delta_pm25": null,
+              "evaluated_days": 6,
+              "neighbor_emission_exposure_tpy": 0.0,
+              "plan": "B",
+              "policy_effect_validated": false,
+              "reduction_tonnes": 7.479508196721311,
+              "reference_emission_tonnes": 58.34016393442622,
+              "reference_emission_tpy": 3558.75,
+              "region": "11110",
+              "result_status": "assumption_only",
+              "scenario_emission_tonnes": 50.86065573770492,
+              "scenario_emission_tpy": 3102.5,
+              "scheduled_days": 3,
+              "targeted": true,
+              "weather_fallback_fraction": 1.0
+            },
+            {
+              "active_days": 0,
+              "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+              "delta_emission_tonnes": 0.0,
+              "delta_emission_tpy": 0.0,
+              "delta_pm25": null,
+              "evaluated_days": 6,
+              "neighbor_emission_exposure_tpy": -456.25,
+              "plan": "B",
+              "policy_effect_validated": false,
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 119.67213114754097,
+              "reference_emission_tpy": 7300.0,
+              "region": "11140",
+              "result_status": "assumption_only",
+              "scenario_emission_tonnes": 119.67213114754097,
+              "scenario_emission_tpy": 7300.0,
+              "scheduled_days": 0,
+              "targeted": false,
+              "weather_fallback_fraction": 1.0
+            }
+          ],
+          "series": [
+            {
+              "active_days": 1,
+              "delta_emission_tonnes": -1.495901639344262,
+              "evaluated_days": 1,
+              "period": "2024-02-27",
+              "plan": "A",
+              "reduction_tonnes": 1.495901639344262,
+              "reference_emission_tonnes": 9.474043715846994,
+              "region": "11110",
+              "scenario_emission_tonnes": 7.978142076502732,
+              "scheduled_days": 1
+            },
+            {
+              "active_days": 0,
+              "delta_emission_tonnes": 0.0,
+              "evaluated_days": 1,
+              "period": "2024-02-28",
+              "plan": "A",
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 9.972677595628415,
+              "region": "11110",
+              "scenario_emission_tonnes": 9.972677595628415,
+              "scheduled_days": 0
+            },
+            {
+              "active_days": 1,
+              "delta_emission_tonnes": -1.495901639344262,
+              "evaluated_days": 1,
+              "period": "2024-02-29",
+              "plan": "A",
+              "reduction_tonnes": 1.495901639344262,
+              "reference_emission_tonnes": 9.474043715846994,
+              "region": "11110",
+              "scenario_emission_tonnes": 7.978142076502732,
+              "scheduled_days": 1
+            },
+            {
+              "active_days": 0,
+              "delta_emission_tonnes": 0.0,
+              "evaluated_days": 1,
+              "period": "2024-03-01",
+              "plan": "A",
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 9.972677595628415,
+              "region": "11110",
+              "scenario_emission_tonnes": 9.972677595628415,
+              "scheduled_days": 0
+            },
+            {
+              "active_days": 0,
+              "delta_emission_tonnes": 0.0,
+              "evaluated_days": 1,
+              "period": "2024-03-02",
+              "plan": "A",
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 9.972677595628415,
+              "region": "11110",
+              "scenario_emission_tonnes": 9.972677595628415,
+              "scheduled_days": 0
+            },
+            {
+              "active_days": 1,
+              "delta_emission_tonnes": -1.495901639344262,
+              "evaluated_days": 1,
+              "period": "2024-03-03",
+              "plan": "A",
+              "reduction_tonnes": 1.495901639344262,
+              "reference_emission_tonnes": 9.474043715846994,
+              "region": "11110",
+              "scenario_emission_tonnes": 7.978142076502732,
+              "scheduled_days": 1
+            },
+            {
+              "active_days": 1,
+              "delta_emission_tonnes": -2.493169398907104,
+              "evaluated_days": 1,
+              "period": "2024-02-27",
+              "plan": "B",
+              "reduction_tonnes": 2.493169398907104,
+              "reference_emission_tonnes": 9.474043715846994,
+              "region": "11110",
+              "scenario_emission_tonnes": 6.98087431693989,
+              "scheduled_days": 1
+            },
+            {
+              "active_days": 0,
+              "delta_emission_tonnes": 0.0,
+              "evaluated_days": 1,
+              "period": "2024-02-28",
+              "plan": "B",
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 9.972677595628415,
+              "region": "11110",
+              "scenario_emission_tonnes": 9.972677595628415,
+              "scheduled_days": 0
+            },
+            {
+              "active_days": 1,
+              "delta_emission_tonnes": -2.493169398907104,
+              "evaluated_days": 1,
+              "period": "2024-02-29",
+              "plan": "B",
+              "reduction_tonnes": 2.493169398907104,
+              "reference_emission_tonnes": 9.474043715846994,
+              "region": "11110",
+              "scenario_emission_tonnes": 6.98087431693989,
+              "scheduled_days": 1
+            },
+            {
+              "active_days": 0,
+              "delta_emission_tonnes": 0.0,
+              "evaluated_days": 1,
+              "period": "2024-03-01",
+              "plan": "B",
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 9.972677595628415,
+              "region": "11110",
+              "scenario_emission_tonnes": 9.972677595628415,
+              "scheduled_days": 0
+            },
+            {
+              "active_days": 0,
+              "delta_emission_tonnes": 0.0,
+              "evaluated_days": 1,
+              "period": "2024-03-02",
+              "plan": "B",
+              "reduction_tonnes": 0.0,
+              "reference_emission_tonnes": 9.972677595628415,
+              "region": "11110",
+              "scenario_emission_tonnes": 9.972677595628415,
+              "scheduled_days": 0
+            },
+            {
+              "active_days": 1,
+              "delta_emission_tonnes": -2.493169398907104,
+              "evaluated_days": 1,
+              "period": "2024-03-03",
+              "plan": "B",
+              "reduction_tonnes": 2.493169398907104,
+              "reference_emission_tonnes": 9.474043715846994,
+              "region": "11110",
+              "scenario_emission_tonnes": 6.98087431693989,
+              "scheduled_days": 1
+            }
+          ],
+          "series_resolution": "daily",
+          "sign": "alternative_minus_reference",
+          "versions": {
+            "dataset": "baseline_v1",
+            "response_model": "synthetic_baseline"
+          }
+        },
+        "created_at": "2026-09-18T00:00:00+00:00",
+        "draft": {
+          "activity": 0.0,
+          "b_enabled": true,
+          "background": "공통 외부 조건 · 국외 유입량 미추정",
+          "base_year": 2023,
+          "decay_km": 70.0,
+          "end": "2024-03-03",
+          "end_year": 2025,
+          "example": false,
+          "factor": 0.0,
+          "input_note": "A & B <조건>",
+          "max_km": 180.0,
+          "name": "기준 <script>alert(1)</script>",
+          "period_mode": "custom",
+          "plans": {
+            "A": [
+              {
+                "active_dates": [
+                  "2024-02-27",
+                  "2024-02-29",
+                  "2024-03-03"
+                ],
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "temporary",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-03-03",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "vehicle_restriction",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 20.0,
+                "start_date": "2024-02-27",
+                "target_group": "test fleet",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ],
+            "B": [
+              {
+                "active_dates": [
+                  "2024-02-27",
+                  "2024-02-29",
+                  "2024-03-03"
+                ],
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "temporary",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-03-03",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "vehicle_restriction",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 30.0,
+                "start_date": "2024-02-27",
+                "target_group": "test fleet",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ],
+            "reference": [
+              {
+                "active_dates": [
+                  "2024-02-27",
+                  "2024-02-29",
+                  "2024-03-03"
+                ],
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "temporary",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-03-03",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "vehicle_restriction",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 5.0,
+                "start_date": "2024-02-27",
+                "target_group": "test fleet",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ]
+          },
+          "pollutant": "NOx",
+          "project_kind": "short_term",
+          "reductions": {
+            "A": 0.0,
+            "B": 0.0,
+            "reference": 0.0
+          },
+          "reference_mode": "planned",
+          "region": "11110",
+          "sensitivity": null,
+          "spill": 0.35,
+          "start": "2024-02-27",
+          "workflow": "emissions",
+          "year": 2024
+        },
+        "saved_at": "2026-09-19T00:00:00+00:00",
+        "schema_version": 5
+      },
+      "draft": {
+        "activity": 0.0,
+        "b_enabled": true,
+        "background": "공통 외부 조건 · 국외 유입량 미추정",
+        "base_year": 2023,
+        "decay_km": 70.0,
+        "end": "2024-03-03",
+        "end_year": 2025,
+        "example": false,
+        "factor": 0.0,
+        "input_note": "A & B <조건>",
+        "max_km": 180.0,
+        "name": "기준 <script>alert(1)</script>",
+        "period_mode": "custom",
+        "plans": {
+          "A": [
+            {
+              "active_dates": [
+                "2024-02-27",
+                "2024-02-29",
+                "2024-03-03"
+              ],
+              "activity_reduction_fraction": 1.0,
+              "assumption_note": "",
+              "compliance_fraction": 1.0,
+              "daily_end_hour": 24,
+              "daily_start_hour": 0,
+              "effect_mode": "temporary",
+              "efficiency": 1.0,
+              "eligible_fraction": 1.0,
+              "end_date": "2024-03-03",
+              "excluded_fraction": 0.0,
+              "implementation_lag_months": 0,
+              "policy_type": "vehicle_restriction",
+              "pollutants": null,
+              "ramp_months": 0,
+              "reduction_pct": 20.0,
+              "start_date": "2024-02-27",
+              "target_group": "test fleet",
+              "targets": [
+                "11110"
+              ],
+              "time_activity_fraction": 1.0
+            }
+          ],
+          "B": [
+            {
+              "active_dates": [
+                "2024-02-27",
+                "2024-02-29",
+                "2024-03-03"
+              ],
+              "activity_reduction_fraction": 1.0,
+              "assumption_note": "",
+              "compliance_fraction": 1.0,
+              "daily_end_hour": 24,
+              "daily_start_hour": 0,
+              "effect_mode": "temporary",
+              "efficiency": 1.0,
+              "eligible_fraction": 1.0,
+              "end_date": "2024-03-03",
+              "excluded_fraction": 0.0,
+              "implementation_lag_months": 0,
+              "policy_type": "vehicle_restriction",
+              "pollutants": null,
+              "ramp_months": 0,
+              "reduction_pct": 30.0,
+              "start_date": "2024-02-27",
+              "target_group": "test fleet",
+              "targets": [
+                "11110"
+              ],
+              "time_activity_fraction": 1.0
+            }
+          ],
+          "reference": [
+            {
+              "active_dates": [
+                "2024-02-27",
+                "2024-02-29",
+                "2024-03-03"
+              ],
+              "activity_reduction_fraction": 1.0,
+              "assumption_note": "",
+              "compliance_fraction": 1.0,
+              "daily_end_hour": 24,
+              "daily_start_hour": 0,
+              "effect_mode": "temporary",
+              "efficiency": 1.0,
+              "eligible_fraction": 1.0,
+              "end_date": "2024-03-03",
+              "excluded_fraction": 0.0,
+              "implementation_lag_months": 0,
+              "policy_type": "vehicle_restriction",
+              "pollutants": null,
+              "ramp_months": 0,
+              "reduction_pct": 5.0,
+              "start_date": "2024-02-27",
+              "target_group": "test fleet",
+              "targets": [
+                "11110"
+              ],
+              "time_activity_fraction": 1.0
+            }
+          ]
+        },
+        "pollutant": "NOx",
+        "project_kind": "short_term",
+        "reductions": {
+          "A": 0.0,
+          "B": 0.0,
+          "reference": 0.0
+        },
+        "reference_mode": "planned",
+        "region": "11110",
+        "sensitivity": null,
+        "spill": 0.35,
+        "start": "2024-02-27",
+        "workflow": "emissions",
+        "year": 2024
+      },
+      "html": "<!doctype html><html lang=\"ko\"><meta charset=\"utf-8\"><title>기준 &lt;script&gt;alert(1)&lt;/script&gt;</title>\n<style>body{font:15px/1.6 system-ui,sans-serif;max-width:880px;margin:32px auto;padding:0 24px;color:#18333d}h1{line-height:1.3}h2{font-size:18px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #cbd5da;padding:10px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 system-ui}.muted{color:#536775;overflow-wrap:anywhere}@media print{body{margin:0;max-width:none;font-size:12px}details{display:none}}</style>\n<p class=\"muted\">ClicoMap · 가정 기반 배출 비교</p>\n<h1>기준 &lt;script&gt;alert(1)&lt;/script&gt;</h1><p>테스트 &lt;지역&gt; · 2024-02-27 ~ 2024-03-03 시행기간<br>\n비교 기준: 예정 계획 유지 · 계산 2026-09-19T00:00:00+00:00</p>\n<table><tr><th>대안</th><th>내 지역의 기준 대비 변화</th></tr><tr><th>A안</th><td>-4.4877 NOx t</td></tr><tr><th>B안</th><td>-7.47951 NOx t</td></tr></table>\n<p>등록된 대책: 기준 1개 · A안 1개 · B안 1개<br>B안 − A안: -2.9918 NOx t.</p>\n<p>음수는 감소, 양수는 증가입니다. 실제 정책효과 검증 결과가 아닙니다.</p>\n<p>일별 배출 질량의 평가기간 합계입니다. 연간 자료를 균등 배분한 가정 기반 결과입니다. 농도 미산출은 변화 0을 뜻하지 않습니다. 주변 영향지표는 이동 질량이나 농도가 아닙니다.</p>\n<h2>주요 조건</h2><ul><li>CAPSS 재고에 이미 반영된 과거 정책은 추가 감축으로 등록하지 않습니다.</li><li>기준과 A/B는 같은 재고·활동량 경로·기상·외부 조건을 공유합니다.</li><li>기간 감축량은 일별 배출 질량의 합계입니다. CAPSS 연간 배출량을 365/366일로 균등 배분한 가정입니다.</li><li>차량 2부제는 대상·제외·제한 비중·준수율·주행 감소·운영 시간대 활동 비중을 각각 적용합니다.</li><li>공휴일 자동 판단은 하지 않습니다. 선택한 실제 시행일만 적용하며 운영시간 비중도 입력 가정입니다.</li><li>날짜별 바람 자료가 없으면 거리 가중치를 사용합니다. 국외 유입량은 정량 추정하지 않습니다.</li><li>주변 영향지표는 다른 지역의 배출 변화와의 연결 정도이며 이동 질량이나 PM2.5 농도가 아닙니다.</li><li>물질·지역·기간에 맞는 농도 반응 모델이 없어 PM2.5 농도 변화는 미산출입니다.</li></ul><p>A &amp; B &lt;조건&gt;</p>\n<p class=\"muted\">모델: synthetic_baseline<br>입력 기록: 7792d7b56f1dd7b14e7e821798c1d0a0248ae1555f57971a154fc46683a9b5bd</p>\n<details><summary>입력과 자료 버전 전체 보기</summary><pre>{\n  &quot;activity&quot;: 0.0,\n  &quot;b_enabled&quot;: true,\n  &quot;background&quot;: &quot;공통 외부 조건 · 국외 유입량 미추정&quot;,\n  &quot;base_year&quot;: 2023,\n  &quot;decay_km&quot;: 70.0,\n  &quot;end&quot;: &quot;2024-03-03&quot;,\n  &quot;end_year&quot;: 2025,\n  &quot;example&quot;: false,\n  &quot;factor&quot;: 0.0,\n  &quot;input_note&quot;: &quot;A &amp; B &lt;조건&gt;&quot;,\n  &quot;max_km&quot;: 180.0,\n  &quot;name&quot;: &quot;기준 &lt;script&gt;alert(1)&lt;/script&gt;&quot;,\n  &quot;period_mode&quot;: &quot;custom&quot;,\n  &quot;plans&quot;: {\n    &quot;A&quot;: [\n      {\n        &quot;active_dates&quot;: [\n          &quot;2024-02-27&quot;,\n          &quot;2024-02-29&quot;,\n          &quot;2024-03-03&quot;\n        ],\n        &quot;activity_reduction_fraction&quot;: 1.0,\n        &quot;assumption_note&quot;: &quot;&quot;,\n        &quot;compliance_fraction&quot;: 1.0,\n        &quot;daily_end_hour&quot;: 24,\n        &quot;daily_start_hour&quot;: 0,\n        &quot;effect_mode&quot;: &quot;temporary&quot;,\n        &quot;efficiency&quot;: 1.0,\n        &quot;eligible_fraction&quot;: 1.0,\n        &quot;end_date&quot;: &quot;2024-03-03&quot;,\n        &quot;excluded_fraction&quot;: 0.0,\n        &quot;implementation_lag_months&quot;: 0,\n        &quot;policy_type&quot;: &quot;vehicle_restriction&quot;,\n        &quot;pollutants&quot;: null,\n        &quot;ramp_months&quot;: 0,\n        &quot;reduction_pct&quot;: 20.0,\n        &quot;start_date&quot;: &quot;2024-02-27&quot;,\n        &quot;target_group&quot;: &quot;test fleet&quot;,\n        &quot;targets&quot;: [\n          &quot;11110&quot;\n        ],\n        &quot;time_activity_fraction&quot;: 1.0\n      }\n    ],\n    &quot;B&quot;: [\n      {\n        &quot;active_dates&quot;: [\n          &quot;2024-02-27&quot;,\n          &quot;2024-02-29&quot;,\n          &quot;2024-03-03&quot;\n        ],\n        &quot;activity_reduction_fraction&quot;: 1.0,\n        &quot;assumption_note&quot;: &quot;&quot;,\n        &quot;compliance_fraction&quot;: 1.0,\n        &quot;daily_end_hour&quot;: 24,\n        &quot;daily_start_hour&quot;: 0,\n        &quot;effect_mode&quot;: &quot;temporary&quot;,\n        &quot;efficiency&quot;: 1.0,\n        &quot;eligible_fraction&quot;: 1.0,\n        &quot;end_date&quot;: &quot;2024-03-03&quot;,\n        &quot;excluded_fraction&quot;: 0.0,\n        &quot;implementation_lag_months&quot;: 0,\n        &quot;policy_type&quot;: &quot;vehicle_restriction&quot;,\n        &quot;pollutants&quot;: null,\n        &quot;ramp_months&quot;: 0,\n        &quot;reduction_pct&quot;: 30.0,\n        &quot;start_date&quot;: &quot;2024-02-27&quot;,\n        &quot;target_group&quot;: &quot;test fleet&quot;,\n        &quot;targets&quot;: [\n          &quot;11110&quot;\n        ],\n        &quot;time_activity_fraction&quot;: 1.0\n      }\n    ],\n    &quot;reference&quot;: [\n      {\n        &quot;active_dates&quot;: [\n          &quot;2024-02-27&quot;,\n          &quot;2024-02-29&quot;,\n          &quot;2024-03-03&quot;\n        ],\n        &quot;activity_reduction_fraction&quot;: 1.0,\n        &quot;assumption_note&quot;: &quot;&quot;,\n        &quot;compliance_fraction&quot;: 1.0,\n        &quot;daily_end_hour&quot;: 24,\n        &quot;daily_start_hour&quot;: 0,\n        &quot;effect_mode&quot;: &quot;temporary&quot;,\n        &quot;efficiency&quot;: 1.0,\n        &quot;eligible_fraction&quot;: 1.0,\n        &quot;end_date&quot;: &quot;2024-03-03&quot;,\n        &quot;excluded_fraction&quot;: 0.0,\n        &quot;implementation_lag_months&quot;: 0,\n        &quot;policy_type&quot;: &quot;vehicle_restriction&quot;,\n        &quot;pollutants&quot;: null,\n        &quot;ramp_months&quot;: 0,\n        &quot;reduction_pct&quot;: 5.0,\n        &quot;start_date&quot;: &quot;2024-02-27&quot;,\n        &quot;target_group&quot;: &quot;test fleet&quot;,\n        &quot;targets&quot;: [\n          &quot;11110&quot;\n        ],\n        &quot;time_activity_fraction&quot;: 1.0\n      }\n    ]\n  },\n  &quot;pollutant&quot;: &quot;NOx&quot;,\n  &quot;project_kind&quot;: &quot;short_term&quot;,\n  &quot;reductions&quot;: {\n    &quot;A&quot;: 0.0,\n    &quot;B&quot;: 0.0,\n    &quot;reference&quot;: 0.0\n  },\n  &quot;reference_mode&quot;: &quot;planned&quot;,\n  &quot;region&quot;: &quot;11110&quot;,\n  &quot;sensitivity&quot;: null,\n  &quot;spill&quot;: 0.35,\n  &quot;start&quot;: &quot;2024-02-27&quot;,\n  &quot;workflow&quot;: &quot;emissions&quot;,\n  &quot;year&quot;: 2024\n}\n{\n  &quot;dataset&quot;: &quot;baseline_v1&quot;,\n  &quot;response_model&quot;: &quot;synthetic_baseline&quot;\n}</pre></details></html>",
+      "kind": "short_term",
+      "snapshot": {
+        "calculated_at": "2026-09-19T00:00:00+00:00",
+        "concentration_unit": "µg/m³",
+        "conditions": [
+          "CAPSS 재고에 이미 반영된 과거 정책은 추가 감축으로 등록하지 않습니다.",
+          "기준과 A/B는 같은 재고·활동량 경로·기상·외부 조건을 공유합니다.",
+          "기간 감축량은 일별 배출 질량의 합계입니다. CAPSS 연간 배출량을 365/366일로 균등 배분한 가정입니다.",
+          "차량 2부제는 대상·제외·제한 비중·준수율·주행 감소·운영 시간대 활동 비중을 각각 적용합니다.",
+          "공휴일 자동 판단은 하지 않습니다. 선택한 실제 시행일만 적용하며 운영시간 비중도 입력 가정입니다.",
+          "날짜별 바람 자료가 없으면 거리 가중치를 사용합니다. 국외 유입량은 정량 추정하지 않습니다.",
+          "주변 영향지표는 다른 지역의 배출 변화와의 연결 정도이며 이동 질량이나 PM2.5 농도가 아닙니다.",
+          "물질·지역·기간에 맞는 농도 반응 모델이 없어 PM2.5 농도 변화는 미산출입니다."
+        ],
+        "emission_unit": "t over evaluation period",
+        "input": {
+          "activity": 0.0,
+          "b_enabled": true,
+          "background": "공통 외부 조건 · 국외 유입량 미추정",
+          "base_year": 2023,
+          "decay_km": 70.0,
+          "end": "2024-03-03",
+          "end_year": 2025,
+          "example": false,
+          "factor": 0.0,
+          "input_note": "A & B <조건>",
+          "max_km": 180.0,
+          "name": "기준 <script>alert(1)</script>",
+          "period_mode": "custom",
+          "plans": {
+            "A": [
+              {
+                "active_dates": [
+                  "2024-02-27",
+                  "2024-02-29",
+                  "2024-03-03"
+                ],
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "temporary",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-03-03",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "vehicle_restriction",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 20.0,
+                "start_date": "2024-02-27",
+                "target_group": "test fleet",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ],
+            "B": [
+              {
+                "active_dates": [
+                  "2024-02-27",
+                  "2024-02-29",
+                  "2024-03-03"
+                ],
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "temporary",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-03-03",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "vehicle_restriction",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 30.0,
+                "start_date": "2024-02-27",
+                "target_group": "test fleet",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ],
+            "reference": [
+              {
+                "active_dates": [
+                  "2024-02-27",
+                  "2024-02-29",
+                  "2024-03-03"
+                ],
+                "activity_reduction_fraction": 1.0,
+                "assumption_note": "",
+                "compliance_fraction": 1.0,
+                "daily_end_hour": 24,
+                "daily_start_hour": 0,
+                "effect_mode": "temporary",
+                "efficiency": 1.0,
+                "eligible_fraction": 1.0,
+                "end_date": "2024-03-03",
+                "excluded_fraction": 0.0,
+                "implementation_lag_months": 0,
+                "policy_type": "vehicle_restriction",
+                "pollutants": null,
+                "ramp_months": 0,
+                "reduction_pct": 5.0,
+                "start_date": "2024-02-27",
+                "target_group": "test fleet",
+                "targets": [
+                  "11110"
+                ],
+                "time_activity_fraction": 1.0
+              }
+            ]
+          },
+          "pollutant": "NOx",
+          "project_kind": "short_term",
+          "reductions": {
+            "A": 0.0,
+            "B": 0.0,
+            "reference": 0.0
+          },
+          "reference_mode": "planned",
+          "region": "11110",
+          "sensitivity": null,
+          "spill": 0.35,
+          "start": "2024-02-27",
+          "workflow": "emissions",
+          "year": 2024
+        },
+        "input_hash": "7792d7b56f1dd7b14e7e821798c1d0a0248ae1555f57971a154fc46683a9b5bd",
+        "policy_effect_validated": false,
+        "records": [
+          {
+            "active_days": 3,
+            "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+            "delta_emission_tonnes": -4.487704918032785,
+            "delta_emission_tpy": -273.7499999999999,
+            "delta_pm25": null,
+            "evaluated_days": 6,
+            "neighbor_emission_exposure_tpy": 0.0,
+            "plan": "A",
+            "policy_effect_validated": false,
+            "reduction_tonnes": 4.487704918032785,
+            "reference_emission_tonnes": 58.34016393442622,
+            "reference_emission_tpy": 3558.75,
+            "region": "11110",
+            "result_status": "assumption_only",
+            "scenario_emission_tonnes": 53.85245901639344,
+            "scenario_emission_tpy": 3285.0,
+            "scheduled_days": 3,
+            "targeted": true,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 0,
+            "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+            "delta_emission_tonnes": 0.0,
+            "delta_emission_tpy": 0.0,
+            "delta_pm25": null,
+            "evaluated_days": 6,
+            "neighbor_emission_exposure_tpy": -273.7499999999999,
+            "plan": "A",
+            "policy_effect_validated": false,
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 119.67213114754097,
+            "reference_emission_tpy": 7300.0,
+            "region": "11140",
+            "result_status": "assumption_only",
+            "scenario_emission_tonnes": 119.67213114754097,
+            "scenario_emission_tpy": 7300.0,
+            "scheduled_days": 0,
+            "targeted": false,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 3,
+            "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+            "delta_emission_tonnes": -7.479508196721311,
+            "delta_emission_tpy": -456.25,
+            "delta_pm25": null,
+            "evaluated_days": 6,
+            "neighbor_emission_exposure_tpy": 0.0,
+            "plan": "B",
+            "policy_effect_validated": false,
+            "reduction_tonnes": 7.479508196721311,
+            "reference_emission_tonnes": 58.34016393442622,
+            "reference_emission_tpy": 3558.75,
+            "region": "11110",
+            "result_status": "assumption_only",
+            "scenario_emission_tonnes": 50.86065573770492,
+            "scenario_emission_tpy": 3102.5,
+            "scheduled_days": 3,
+            "targeted": true,
+            "weather_fallback_fraction": 1.0
+          },
+          {
+            "active_days": 0,
+            "concentration_status": "이 지역·정책·기간의 농도 반응 모델 미지원",
+            "delta_emission_tonnes": 0.0,
+            "delta_emission_tpy": 0.0,
+            "delta_pm25": null,
+            "evaluated_days": 6,
+            "neighbor_emission_exposure_tpy": -456.25,
+            "plan": "B",
+            "policy_effect_validated": false,
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 119.67213114754097,
+            "reference_emission_tpy": 7300.0,
+            "region": "11140",
+            "result_status": "assumption_only",
+            "scenario_emission_tonnes": 119.67213114754097,
+            "scenario_emission_tpy": 7300.0,
+            "scheduled_days": 0,
+            "targeted": false,
+            "weather_fallback_fraction": 1.0
+          }
+        ],
+        "series": [
+          {
+            "active_days": 1,
+            "delta_emission_tonnes": -1.495901639344262,
+            "evaluated_days": 1,
+            "period": "2024-02-27",
+            "plan": "A",
+            "reduction_tonnes": 1.495901639344262,
+            "reference_emission_tonnes": 9.474043715846994,
+            "region": "11110",
+            "scenario_emission_tonnes": 7.978142076502732,
+            "scheduled_days": 1
+          },
+          {
+            "active_days": 0,
+            "delta_emission_tonnes": 0.0,
+            "evaluated_days": 1,
+            "period": "2024-02-28",
+            "plan": "A",
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 9.972677595628415,
+            "region": "11110",
+            "scenario_emission_tonnes": 9.972677595628415,
+            "scheduled_days": 0
+          },
+          {
+            "active_days": 1,
+            "delta_emission_tonnes": -1.495901639344262,
+            "evaluated_days": 1,
+            "period": "2024-02-29",
+            "plan": "A",
+            "reduction_tonnes": 1.495901639344262,
+            "reference_emission_tonnes": 9.474043715846994,
+            "region": "11110",
+            "scenario_emission_tonnes": 7.978142076502732,
+            "scheduled_days": 1
+          },
+          {
+            "active_days": 0,
+            "delta_emission_tonnes": 0.0,
+            "evaluated_days": 1,
+            "period": "2024-03-01",
+            "plan": "A",
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 9.972677595628415,
+            "region": "11110",
+            "scenario_emission_tonnes": 9.972677595628415,
+            "scheduled_days": 0
+          },
+          {
+            "active_days": 0,
+            "delta_emission_tonnes": 0.0,
+            "evaluated_days": 1,
+            "period": "2024-03-02",
+            "plan": "A",
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 9.972677595628415,
+            "region": "11110",
+            "scenario_emission_tonnes": 9.972677595628415,
+            "scheduled_days": 0
+          },
+          {
+            "active_days": 1,
+            "delta_emission_tonnes": -1.495901639344262,
+            "evaluated_days": 1,
+            "period": "2024-03-03",
+            "plan": "A",
+            "reduction_tonnes": 1.495901639344262,
+            "reference_emission_tonnes": 9.474043715846994,
+            "region": "11110",
+            "scenario_emission_tonnes": 7.978142076502732,
+            "scheduled_days": 1
+          },
+          {
+            "active_days": 1,
+            "delta_emission_tonnes": -2.493169398907104,
+            "evaluated_days": 1,
+            "period": "2024-02-27",
+            "plan": "B",
+            "reduction_tonnes": 2.493169398907104,
+            "reference_emission_tonnes": 9.474043715846994,
+            "region": "11110",
+            "scenario_emission_tonnes": 6.98087431693989,
+            "scheduled_days": 1
+          },
+          {
+            "active_days": 0,
+            "delta_emission_tonnes": 0.0,
+            "evaluated_days": 1,
+            "period": "2024-02-28",
+            "plan": "B",
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 9.972677595628415,
+            "region": "11110",
+            "scenario_emission_tonnes": 9.972677595628415,
+            "scheduled_days": 0
+          },
+          {
+            "active_days": 1,
+            "delta_emission_tonnes": -2.493169398907104,
+            "evaluated_days": 1,
+            "period": "2024-02-29",
+            "plan": "B",
+            "reduction_tonnes": 2.493169398907104,
+            "reference_emission_tonnes": 9.474043715846994,
+            "region": "11110",
+            "scenario_emission_tonnes": 6.98087431693989,
+            "scheduled_days": 1
+          },
+          {
+            "active_days": 0,
+            "delta_emission_tonnes": 0.0,
+            "evaluated_days": 1,
+            "period": "2024-03-01",
+            "plan": "B",
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 9.972677595628415,
+            "region": "11110",
+            "scenario_emission_tonnes": 9.972677595628415,
+            "scheduled_days": 0
+          },
+          {
+            "active_days": 0,
+            "delta_emission_tonnes": 0.0,
+            "evaluated_days": 1,
+            "period": "2024-03-02",
+            "plan": "B",
+            "reduction_tonnes": 0.0,
+            "reference_emission_tonnes": 9.972677595628415,
+            "region": "11110",
+            "scenario_emission_tonnes": 9.972677595628415,
+            "scheduled_days": 0
+          },
+          {
+            "active_days": 1,
+            "delta_emission_tonnes": -2.493169398907104,
+            "evaluated_days": 1,
+            "period": "2024-03-03",
+            "plan": "B",
+            "reduction_tonnes": 2.493169398907104,
+            "reference_emission_tonnes": 9.474043715846994,
+            "region": "11110",
+            "scenario_emission_tonnes": 6.98087431693989,
+            "scheduled_days": 1
+          }
+        ],
+        "series_resolution": "daily",
+        "sign": "alternative_minus_reference",
+        "versions": {
+          "dataset": "baseline_v1",
+          "response_model": "synthetic_baseline"
+        }
+      }
+    }
+  ],
+  "codes": [
+    "11110",
+    "11140"
+  ],
+  "curve": {
+    "bundle_id": "test_curve",
+    "conditions": [
+      "Test-only representative four months"
+    ],
+    "construction_reductions": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "coverage_fraction_by_receptor": {
+      "11": 1.0,
+      "26": 1.0,
+      "44": 1.0
+    },
+    "decision_difference_ug_m3": 0.5,
+    "delta_ug_m3": [
+      [
+        0,
+        -0.04,
+        -0.085,
+        -0.13
+      ],
+      [
+        0,
+        -0.01,
+        -0.02,
+        -0.03
+      ],
+      [
+        0,
+        -0.14,
+        -0.3,
+        -0.48
+      ]
+    ],
+    "geography": {
+      "boundary_sha256": "test_boundary"
+    },
+    "period": "source_model_representative_four_months",
+    "pollutant_mode": "source_model_sector_bundle",
+    "production_enabled": false,
+    "receptor_ids": [
+      "11",
+      "26",
+      "44"
+    ],
+    "receptor_names": [
+      "서울특별시",
+      "부산광역시",
+      "충청남도"
+    ],
+    "schema_version": "regional_response_curve_research_v1",
+    "source_region_id": "44",
+    "source_sector": "Industry",
+    "validation": {
+      "interpolation_targets_passed": true,
+      "max_abs_error_by_receptor_ug_m3": {
+        "11": 0.001,
+        "26": 0.001,
+        "44": 0.001
+      }
+    }
+  },
+  "edges": [
+    {
+      "adjacent": false,
+      "bearing_deg": 90.0,
+      "distance_km": 10.0,
+      "receptor_sgg": "11140",
+      "source_sgg": "11110"
+    },
+    {
+      "adjacent": false,
+      "bearing_deg": 270.0,
+      "distance_km": 10.0,
+      "receptor_sgg": "11110",
+      "source_sgg": "11140"
+    }
+  ],
+  "names": {
+    "11": "서울특별시",
+    "11110": "테스트 <지역>",
+    "11140": "두 번째 지역",
+    "26": "부산광역시",
+    "44": "충청남도"
+  },
+  "source_commit": "52ed9a2",
+  "v4": {
+    "application": "ClicoMap",
+    "calculation": {
+      "calculated_at": "2026-09-19T00:00:00+00:00",
+      "concentration_unit": "µg/m³",
+      "conditions": [
+        "Test-only representative four months"
+      ],
+      "emission_unit": "t/년 상당",
+      "input": {
+        "activity": 0.0,
+        "b_enabled": true,
+        "background": "공통 외부 조건 · 국외 유입량 미추정",
+        "base_year": 2023,
+        "decay_km": 70.0,
+        "end": "2024-03-03",
+        "example": false,
+        "factor": 0.0,
+        "input_note": "A & B <조건>",
+        "max_km": 180.0,
+        "name": "기준 <script>alert(1)</script>",
+        "period_mode": "annual",
+        "plans": {
+          "A": [],
+          "B": [],
+          "reference": []
+        },
+        "pollutant": "NOx",
+        "reductions": {
+          "A": 10.0,
+          "B": 25.0,
+          "reference": 5.0
+        },
+        "reference_mode": "planned",
+        "region": "44",
+        "sensitivity": null,
+        "spill": 0.35,
+        "start": "2024-02-27",
+        "workflow": "research",
+        "year": 2024
+      },
+      "input_hash": "86c8ea62eb02bec1f1bfa4392a0b7b8a2f47da6082fe2a8891de95e0dfcfda29",
+      "policy_effect_validated": false,
+      "records": [
+        {
+          "delta_emission_tpy": null,
+          "delta_pm25": -0.02,
+          "emission_status": "물질별 배출량 환산 미지원",
+          "guard": 0.5,
+          "interpolation_error": 0.001,
+          "plan": "A",
+          "policy_effect_validated": false,
+          "region": "11",
+          "result_status": "research_interpolation_checked"
+        },
+        {
+          "delta_emission_tpy": null,
+          "delta_pm25": -0.005,
+          "emission_status": "물질별 배출량 환산 미지원",
+          "guard": 0.5,
+          "interpolation_error": 0.001,
+          "plan": "A",
+          "policy_effect_validated": false,
+          "region": "26",
+          "result_status": "research_interpolation_checked"
+        },
+        {
+          "delta_emission_tpy": null,
+          "delta_pm25": -0.07,
+          "emission_status": "물질별 배출량 환산 미지원",
+          "guard": 0.5,
+          "interpolation_error": 0.001,
+          "plan": "A",
+          "policy_effect_validated": false,
+          "region": "44",
+          "result_status": "research_interpolation_checked"
+        },
+        {
+          "delta_emission_tpy": null,
+          "delta_pm25": -0.08750000000000001,
+          "emission_status": "물질별 배출량 환산 미지원",
+          "guard": 0.5,
+          "interpolation_error": 0.001,
+          "plan": "B",
+          "policy_effect_validated": false,
+          "region": "11",
+          "result_status": "research_interpolation_checked"
+        },
+        {
+          "delta_emission_tpy": null,
+          "delta_pm25": -0.02,
+          "emission_status": "물질별 배출량 환산 미지원",
+          "guard": 0.5,
+          "interpolation_error": 0.001,
+          "plan": "B",
+          "policy_effect_validated": false,
+          "region": "26",
+          "result_status": "research_interpolation_checked"
+        },
+        {
+          "delta_emission_tpy": null,
+          "delta_pm25": -0.32,
+          "emission_status": "물질별 배출량 환산 미지원",
+          "guard": 0.5,
+          "interpolation_error": 0.001,
+          "plan": "B",
+          "policy_effect_validated": false,
+          "region": "44",
+          "result_status": "research_interpolation_checked"
+        }
+      ],
+      "sign": "alternative_minus_reference",
+      "versions": {
+        "dataset": "baseline_v1",
+        "response_model": "test_curve"
+      }
+    },
+    "created_at": "2026-09-18T00:00:00+00:00",
+    "draft": {
+      "activity": 0.0,
+      "b_enabled": true,
+      "background": "공통 외부 조건 · 국외 유입량 미추정",
+      "base_year": 2023,
+      "decay_km": 70.0,
+      "end": "2024-03-03",
+      "example": false,
+      "factor": 0.0,
+      "input_note": "A & B <조건>",
+      "max_km": 180.0,
+      "name": "기준 <script>alert(1)</script>",
+      "period_mode": "annual",
+      "plans": {
+        "A": [],
+        "B": [],
+        "reference": []
+      },
+      "pollutant": "NOx",
+      "reductions": {
+        "A": 10.0,
+        "B": 25.0,
+        "reference": 5.0
+      },
+      "reference_mode": "planned",
+      "region": "44",
+      "sensitivity": null,
+      "spill": 0.35,
+      "start": "2024-02-27",
+      "workflow": "research",
+      "year": 2024
+    },
+    "saved_at": "2026-09-19T00:00:00+00:00",
+    "schema_version": 4
+  }
+}

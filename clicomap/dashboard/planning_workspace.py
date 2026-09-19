@@ -7,14 +7,18 @@ from clicomap.scenarios.regional import POLLUTANTS
 from . import (planning_data as data, planning_inputs as inputs_ui, planning_results as results,
                planning_state as state, policy_editor as editor)
 from .planning_state import PACKAGES
-from .plan_document import dumps, evaluation_window, make_document, validate_draft
+from clicomap.planning.documents import dumps, make_document
+from clicomap.planning.drafts import evaluation_window
+from clicomap.planning.validation import validate_draft
 from .policy_presentation import SPECIES_LABELS
+from clicomap.planning.state import update_draft
 
 MODES = {'long_term': '장기 저감 계획', 'short_term': '단기 저감 실행',
          'research': '농도 변화 비교 · 연구용', 'emissions': '기존 배출 계획'}
 
 
 def render():
+    revisions = data.input_revision()
     geo = data.load_geography()
     try:
         curve = data.load_curve()
@@ -129,11 +133,15 @@ def render():
     draft['plans'] = {key: deepcopy(st.session_state[package]) for key, package in PACKAGES.items()}
     draft['reductions'] = {key: st.session_state.get(f'pw_rate_{key}', 0.) for key in PACKAGES}
     draft['b_enabled'] = st.session_state.pw_b_enabled
-    document['draft'] = deepcopy(draft)
+    document = update_draft(document, draft)
+    st.session_state.planning_documents[mode] = document
     versions = data.data_versions(mode, curve)
+    if revisions != data.input_revision():
+        st.warning('자료를 읽는 중 파일이 변경되었습니다. 화면을 새로고침해 주세요.')
+        return
     with right:
         with st.container(border=True, key='policy_result_card'):
-            results.render(draft, document, versions, names, geo, curve, inputs, editor_pending)
+            results.render(draft, document, versions, names, geo, curve, inputs, editor_pending, revisions)
     with save_slot.container():
         invalid = None
         try:

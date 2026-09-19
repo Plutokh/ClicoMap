@@ -5,9 +5,12 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 from . import policy_editor as editor, policy_map, theme, project_results
-from .planning_calculation import calculate_emissions, calculate_project, EMISSION_CONDITIONS, PROJECT_CONDITIONS
-from .plan_document import (document_mode, dumps, is_stale, period_label, report_html, research_comparisons,
-                            snapshot, validate_draft)
+from .planning_calculation import evaluate_plan
+from clicomap.planning.contracts import PlanningInputs
+from clicomap.planning.drafts import document_mode, period_label
+from clicomap.planning.documents import is_stale
+from clicomap.reporting.project_report import report_html
+from clicomap.reporting.project_export import regional_results_csv
 from .policy_presentation import change_label
 
 
@@ -101,7 +104,7 @@ def _result_details(calculation, names, geo):
         st.json({'입력': d, '자료·모델 버전': calculation['versions']}, expanded=False)
 
 
-def render(draft, document, versions, names, geo, curve, inputs, editor_pending=False):
+def render(draft, document, versions, names, geo, curve, inputs, editor_pending=False, revisions=()):
     st.subheader('3. 결과 비교 · 저장')
     calculation = document.get('calculation')
     imported = st.session_state.get('planning_imported_mode') == document_mode(draft)
@@ -116,22 +119,14 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     if st.button('다시 계산' if calculation else '기준과 대안 비교하기', type='primary', width='stretch', key='pw_calculate',
                  disabled=editor_pending or bool(st.session_state.get('regional_editing'))):
         try:
-            validate_draft(draft, geo.sgg_code.tolist(), curve.bundle['receptor_ids'] if curve else [])
+            evaluation_inputs = PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions)
             with st.spinner('같은 조건에서 기준과 대안을 계산하고 있습니다…'):
-                series = None
-                if draft.get('project_kind') in ('long_term', 'short_term'):
-                    status = st.empty()
-                    try:
-                        records, series = calculate_project(dumps(draft), dumps(versions), *inputs, geo.sgg_code.tolist(),
-                            _progress=lambda year, end: status.caption(f'{year}년 계산 중 · 평가 종료 {end}년'))
-                    finally:
-                        status.empty()
-                    conditions = PROJECT_CONDITIONS
-                else:
-                    records = research_comparisons(draft, curve) if draft['workflow'] == 'research' else calculate_emissions(
-                        dumps(draft), dumps(versions), *inputs, geo.sgg_code.tolist())
-                    conditions = curve.bundle['conditions'] if draft['workflow'] == 'research' else EMISSION_CONDITIONS
-                calculation = snapshot(draft, versions, records, conditions, series)
+                status = st.empty()
+                try:
+                    calculation = evaluate_plan(draft, evaluation_inputs,
+                        progress=lambda year, end: status.caption(f'{year}년 계산 중 · 평가 종료 {end}년'))
+                finally:
+                    status.empty()
             document['calculation'] = calculation
             st.session_state.pop('planning_imported_mode', None)
             stale = False
@@ -151,16 +146,7 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     a, b = st.columns(2)
     a.download_button('요약 보고서 내려받기', report_html(calculation, names), 'clicomap-summary.html', 'text/html',
                       disabled=stale, width='stretch', key='pw_report')
-    export = pd.DataFrame(calculation['records'])
-    export['region_name'] = export.region.map(names)
-    export['evaluation_period'] = period_label(calculation['input'])
-    export['calculated_at'] = calculation['calculated_at']
-    export['input_hash'] = calculation['input_hash']
-    export['model_version'] = calculation['versions']['response_model']
-    export['concentration_unit'] = 'µg/m³'
-    export['emission_unit'] = calculation['emission_unit']
-    export['exposure_index_unit'] = 't/년 상당 (물리적 감축 질량 아님)'
-    b.download_button('지역별 결과 CSV', export.to_csv(index=False).encode('utf-8-sig'), 'clicomap-results.csv', 'text/csv',
+    b.download_button('지역별 결과 CSV', regional_results_csv(calculation, names), 'clicomap-results.csv', 'text/csv',
                       disabled=stale, width='stretch', key='pw_csv')
     st.caption('요약은 브라우저에서 열어 인쇄할 수 있습니다. 계획 JSON에는 입력·계산 결과·자료 버전을 함께 저장합니다.')
     _result_details(calculation, names, geo)

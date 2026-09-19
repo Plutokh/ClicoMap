@@ -1,40 +1,38 @@
-"""Revision-aware cached inputs shared by the planning screens."""
+"""Revision-aware UI caches over explicit, read-only product data paths."""
 import pandas as pd
 import streamlit as st
-from clicomap.pipeline.common import DATA, PROCESSED, boundaries
+from clicomap.data_access.paths import DataPaths
+from clicomap.data_access import planning_inputs as inputs
+from clicomap.data_access.observations import aggregate_observed_annual
 from clicomap.scenarios.response_curve import RegionalResponseCurve
 from clicomap.utils.file_revision import file_revision
-from .plan_document import fingerprint
-from clicomap.scenarios.policy_catalog import CATALOG_VERSION
 
-CURVE_PATH = PROCESSED / 'lassocmaq_pilot_v2' / 'response_bundle.json'
-INPUT_COLUMNS = {'capss_sector_yearly.parquet': None, 'spatial_edges.parquet': None,
-                 'weather_sgg_daily.parquet': ['sgg_code', 'date', 'u10_ms', 'v10_ms']}
+
+def input_revision():
+    paths = DataPaths.from_environment()
+    return (*inputs.input_revisions(paths), file_revision(paths.curve))
 
 
 def load_geography():
-    return _load_geography(file_revision(DATA / 'static' / 'sgg.geojson'))
+    return _load_geography(file_revision(DataPaths.from_environment().boundary))
 
 
 @st.cache_data(max_entries=2, show_spinner=False)
 def _load_geography(revision):
-    return boundaries()
+    return inputs.read_geography(revision[0])
 
 
 def load_inputs():
-    paths = [DATA / 'static' / 'sgg.geojson', *(PROCESSED / name for name in INPUT_COLUMNS)]
-    return _load_inputs(tuple(file_revision(path) for path in paths))
+    return _load_inputs(inputs.input_revisions(DataPaths.from_environment()))
 
 
 @st.cache_data(max_entries=2, show_spinner=False)
 def _load_inputs(revisions):
-    # Shared across sessions; a changed or newly created file gets a new cache key.
-    return (load_geography(), *(pd.read_parquet(revision[0], columns=columns) if revision[1] is not None else None
-                               for revision, columns in zip(revisions[1:], INPUT_COLUMNS.values())))
+    return (_load_geography(revisions[0]), *inputs.read_tables(revisions[1:]))
 
 
 def load_curve():
-    return _load_curve(file_revision(CURVE_PATH))
+    return _load_curve(file_revision(DataPaths.from_environment().curve))
 
 
 @st.cache_data(show_spinner=False, max_entries=2)
@@ -43,24 +41,19 @@ def _load_curve(revision):
 
 
 def data_versions(workflow, curve):
-    if workflow == 'research':
-        return {'response_model': curve.bundle['bundle_id'], 'bundle_sha256': fingerprint(curve.bundle),
-                'boundary_sha256': curve.bundle['geography']['boundary_sha256'],
-                'validation': 'same_emulator_interpolation_only', 'production_enabled': False}
-    result = {'response_model': 'uncalibrated_distance_wind_screening', 'ui_calculation_contract': 2,
-              'policy_templates': CATALOG_VERSION, 'temporal_profile': 'uniform_calendar_year_v1',
-              'calendar': 'explicit_user_dates_no_holiday_inference'}
-    # Cached reads and the snapshot use the same file revision, never merely a year label.
-    for path in [DATA / 'static' / 'sgg.geojson', *(PROCESSED / p for p in
-                 ('capss_sector_yearly.parquet', 'spatial_edges.parquet', 'weather_sgg_daily.parquet'))]:
-        result[path.name] = f'{path.stat().st_size}:{path.stat().st_mtime_ns}' if path.exists() else 'missing'
-    return result
+    return inputs.data_versions(workflow, curve, DataPaths.from_environment())
 
 
-def observed_context(revision):
-    path = PROCESSED / 'pm25_sgg_daily.parquet'
-    if not path.exists():
+def observed_context(revision=None):
+    # Both actual source revisions key the cache; argument kept for old callers.
+    paths = DataPaths.from_environment()
+    daily = file_revision(paths.processed / 'pm25_sgg_daily.parquet')
+    if daily[1] is None:
         return pd.DataFrame()
-    # Reuse the map's cached observations so reference values follow the same display rule.
-    from clicomap.utils.data_loader import load_pm25_historical
-    return load_pm25_historical().rename(columns={'valid_days': 'days'})
+    return _observed_annual(daily, file_revision(paths.boundary))
+
+
+@st.cache_data(show_spinner=False, max_entries=2)
+def _observed_annual(daily, boundary):
+    frame = pd.read_parquet(daily[0], columns=['sgg_code', 'date', 'pm25'])
+    return aggregate_observed_annual(frame, _load_geography(boundary)).rename(columns={'valid_days': 'days'})

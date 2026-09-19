@@ -1,17 +1,17 @@
 """Planning input sections and import controls."""
 import streamlit as st
-from clicomap.pipeline.common import PROCESSED
 from clicomap.scenarios.regional import POLLUTANTS
 from . import planning_data as data, planning_state as state, policy_editor as editor
 from .planning_state import PACKAGES
-from .plan_document import document_mode, parse_document
+from clicomap.planning.drafts import document_mode
+from clicomap.planning.documents import parse_document
 from .policy_presentation import SPECIES_LABELS, policy_description
+from clicomap.planning.state import replace_document
 
 
 def render_context(draft, geo, capss=None):
     with st.expander('관측 현황 · 자료 기준 확인'):
-        path = PROCESSED / 'pm25_sgg_daily.parquet'
-        annual = data.observed_context(path.stat().st_mtime_ns if path.exists() else None)
+        annual = data.observed_context(None)
         if annual.empty:
             st.caption('현황을 보여줄 실측 자료가 없습니다. 정책 입력과 비교는 계속할 수 있습니다.')
         else:
@@ -51,7 +51,8 @@ def render_import_panel(geo, curve):
                 document, legacy = parse_document(uploaded.getvalue(), geo.sgg_code.tolist(), receptors)
                 mode = document_mode(document['draft'])
                 st.session_state.setdefault('planning_editors', {}).pop(mode, None)
-                st.session_state.setdefault('planning_documents', {})[mode] = document
+                st.session_state['planning_documents'] = replace_document(
+                    st.session_state.get('planning_documents', {}), document)
                 st.session_state['planning_pending_import'] = mode
                 st.session_state['planning_import_notice'] = ('이전 v3 설정을 변환했습니다. ' if legacy else '계획을 불러왔습니다. ') + '입력과 자료 버전을 확인하고 다시 계산해 주세요. 저장된 결과는 이전 기록으로 보존합니다.'
                 st.rerun()
