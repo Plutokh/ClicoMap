@@ -1,10 +1,12 @@
 """Planning input sections and import controls."""
+from hashlib import sha256
 import streamlit as st
 from clicomap.scenarios.regional import POLLUTANTS
 from . import planning_data as data, planning_state as state, policy_editor as editor
 from .planning_state import PACKAGES
 from clicomap.planning.drafts import document_mode
-from clicomap.planning.documents import parse_document
+from clicomap.planning.documents import migration_source_bytes
+from clicomap.planning.project_migration import preview_migration, migrate_project
 from .policy_presentation import SPECIES_LABELS, policy_description
 from clicomap.planning.state import replace_document
 
@@ -45,16 +47,49 @@ def render_import_panel(geo, curve):
         uploaded = st.file_uploader('계획 JSON 파일', type=['json'], key='pw_upload',
                                     help='v5/v4 계획 또는 이전 v3 설정 파일. 파일 선택만으로 현재 계획을 바꾸지 않습니다.')
         st.caption('불러오면 이 비교 유형의 현재 입력을 대체합니다. 필요한 계획은 먼저 상단의 계획 파일 저장으로 내려받으세요.')
-        if st.button('파일 확인 후 불러오기', disabled=uploaded is None, key='pw_import'):
+        current = st.session_state.get('planning_documents', {}).get(st.session_state.get('planning_active_mode'), {})
+        original = migration_source_bytes(current)
+        if original is not None:
+            st.download_button('이관 전 원본 파일 내려받기', original, 'clicomap-original.json',
+                               'application/json', key='pw_original')
+            st.caption('이관 전 원문과 이전 계산은 계획 파일 안에 보존됩니다. 새 목적의 결과는 다시 계산해야 합니다.')
+        preview, raw = None, None
+        receptors = curve.bundle['receptor_ids'] if curve else geo.sgg_code.str[:2].unique().tolist()
+        codes = geo.sgg_code.tolist()
+        action = 'compatibility'
+        if uploaded is not None:
             try:
-                receptors = curve.bundle['receptor_ids'] if curve else geo.sgg_code.str[:2].unique().tolist()
-                document, legacy = parse_document(uploaded.getvalue(), geo.sgg_code.tolist(), receptors)
+                raw = uploaded.getvalue()
+                preview = preview_migration(raw, codes, receptors)
+                identity = sha256(raw).hexdigest()
+                if st.session_state.get('planning_import_file') != identity:
+                    st.session_state['pw_import_action'] = 'compatibility'
+                    st.session_state['planning_import_file'] = identity
+                labels = {'compatibility': '저장된 유형으로 열기', 'long_term': '장기 저감 계획으로 이관',
+                          'short_term': '단기 저감 실행으로 이관'}
+                choices = ['compatibility'] + [kind for kind, option in preview['options'].items() if option['available']]
+                if st.session_state.get('pw_import_action') not in choices:
+                    st.session_state['pw_import_action'] = 'compatibility'
+                if preview['source_schema'] in (3, 4):
+                    action = st.radio('불러오는 방법', choices, format_func=labels.get, key='pw_import_action')
+                    for kind, option in preview['options'].items():
+                        if not option['available']:
+                            st.caption(f'{labels[kind]} 불가: {option["reason"]}')
+                    if action != 'compatibility':
+                        st.info('정책·가정·평가기간을 유지해 새 목적의 입력을 만듭니다. 원본은 보존하고 새 계산은 비워 둡니다.')
+            except (ValueError, UnicodeError) as exc:
+                st.error(f'{exc} 현재 계획은 유지했습니다.')
+        if st.button('파일 확인 후 불러오기', disabled=preview is None, key='pw_import'):
+            try:
+                document = (preview['document'] if action == 'compatibility'
+                            else migrate_project(raw, action, codes, receptors))
                 mode = document_mode(document['draft'])
                 st.session_state.setdefault('planning_editors', {}).pop(mode, None)
                 st.session_state['planning_documents'] = replace_document(
                     st.session_state.get('planning_documents', {}), document)
                 st.session_state['planning_pending_import'] = mode
-                st.session_state['planning_import_notice'] = ('이전 v3 설정을 변환했습니다. ' if legacy else '계획을 불러왔습니다. ') + '입력과 자료 버전을 확인하고 다시 계산해 주세요. 저장된 결과는 이전 기록으로 보존합니다.'
+                st.session_state['planning_import_notice'] = ('원본을 보존하고 새 목적의 계획으로 이관했습니다. ' if action != 'compatibility'
+                    else '계획을 불러왔습니다. ') + '입력과 자료 버전을 확인하고 다시 계산해 주세요. 저장된 결과는 이전 기록으로 보존합니다.'
                 st.rerun()
             except (ValueError, UnicodeError) as exc:
                 st.error(f'{exc} 현재 계획은 유지했습니다.')

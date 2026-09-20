@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from . import policy_editor as editor, policy_map, theme, project_results
+from . import policy_editor as editor, policy_map, theme, project_results, planning_exports
 from .planning_calculation import evaluate_plan
 from clicomap.planning.contracts import PlanningInputs
 from clicomap.planning.drafts import document_mode, period_label
@@ -134,6 +134,7 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
         except (ValueError, KeyError) as exc:
             editor.render_error(exc)
     if calculation is None:
+        st.session_state.pop('planning_daily_export', None)
         st.markdown('### 첫 비교를 준비하고 있어요')
         st.write('기준을 확인하고 A안의 규모를 입력한 뒤 비교하세요. A안을 복사하면 B안도 함께 볼 수 있습니다.')
         st.caption('아직 계산하지 않았습니다. 0인 결과나 임의의 예측값을 미리 표시하지 않습니다.')
@@ -149,4 +150,6 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     b.download_button('지역별 결과 CSV', regional_results_csv(calculation, names), 'clicomap-results.csv', 'text/csv',
                       disabled=stale, width='stretch', key='pw_csv')
     st.caption('요약은 브라우저에서 열어 인쇄할 수 있습니다. 계획 JSON에는 입력·계산 결과·자료 버전을 함께 저장합니다.')
+    planning_exports.render(calculation, PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions),
+                            names, stale=stale, editing=editor_pending or bool(st.session_state.get('regional_editing')))
     _result_details(calculation, names, geo)

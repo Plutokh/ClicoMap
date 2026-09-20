@@ -7,7 +7,7 @@ from clicomap.scenarios.regional import POLLUTANTS
 from . import (planning_data as data, planning_inputs as inputs_ui, planning_results as results,
                planning_state as state, policy_editor as editor)
 from .planning_state import PACKAGES
-from clicomap.planning.documents import dumps, make_document
+from clicomap.planning.documents import dumps, document_for_save
 from clicomap.planning.drafts import evaluation_window
 from clicomap.planning.validation import validate_draft
 from .policy_presentation import SPECIES_LABELS
@@ -144,11 +144,13 @@ def render():
             results.render(draft, document, versions, names, geo, curve, inputs, editor_pending, revisions)
     with save_slot.container():
         invalid = None
+        saved = ''
         try:
             validate_draft(draft, geo.sgg_code.tolist(), curve.bundle['receptor_ids'] if curve else [])
+            saved = dumps(document_for_save(document))
         except (ValueError, TypeError, KeyError) as exc:
             invalid = str(exc)
-        st.download_button('계획 파일 저장', dumps(make_document(draft, document.get('calculation'), document['created_at'])),
+        st.download_button('계획 파일 저장', saved,
                            'clicomap-plan.json', 'application/json', key='pw_save', width='stretch', disabled=bool(invalid))
         if invalid:
             st.caption(f'저장 전 확인: {invalid}')

@@ -14,20 +14,20 @@ import json
 from .documents import dumps, parse_document
 from .drafts import evaluation_window
 from .validation import validate_draft
+from clicomap.scenarios.regional import PolicyScenario
+from clicomap.scenarios.policy_catalog import validate_project_policy
 
-_LONG_TYPES = {"ev_transition", "industrial_control"}
-_SHORT_TYPES = {"vehicle_restriction", "industrial_control"}
-_LONG_EFFECT = "persistent"
-_SHORT_EFFECT = "temporary"
 _MAX_DOCUMENT_BYTES = 8_000_000
 
 
 def _load(raw):
     if not isinstance(raw, (bytes, bytearray)):
         raise ValueError("계획 파일은 원본 바이트여야 합니다.")
+    if len(raw) > _MAX_DOCUMENT_BYTES:
+        raise ValueError("계획 파일은 8MB 이하로 선택해 주세요.")
     try:
         source = json.loads(bytes(raw))
-    except (UnicodeDecodeError, json.JSONDecodeError, TypeError) as exc:
+    except (UnicodeDecodeError, json.JSONDecodeError, TypeError, RecursionError) as exc:
         raise ValueError("계획 파일 형식을 읽을 수 없습니다. 원래 JSON 파일을 선택해 주세요.") from exc
     if not isinstance(source, dict):
         raise ValueError("계획 JSON의 최상위 항목은 객체여야 합니다.")
@@ -57,22 +57,14 @@ def _window(draft):
 
 def _compatibility(document, kind):
     draft = document["draft"]
+    if draft['workflow'] != 'emissions' or draft.get('project_kind', 'legacy') != 'legacy':
+        return False, '연구 문서 또는 이미 프로젝트인 문서는 원래 유형으로 열어 주세요.'
     window = _window(draft)
-    policies = list(_policy_records(draft))
-    if not policies:
-        # An empty package is compatible with either mode; no policy can be
-        # silently rewritten by the conversion.
-        policy_ok = True
-    elif kind == "long_term":
-        policy_ok = all(
-            p.get("policy_type") in _LONG_TYPES and p.get("effect_mode") == _LONG_EFFECT
-            for _, p in policies
-        )
-    else:
-        policy_ok = all(
-            p.get("policy_type") in _SHORT_TYPES and p.get("effect_mode") == _SHORT_EFFECT
-            for _, p in policies
-        )
+    for package, record in _policy_records(draft):
+        try:
+            validate_project_policy(kind, PolicyScenario(**record))
+        except ValueError:
+            return False, f'{package}에 이 목적과 맞지 않는 정책이 있습니다. 숨긴 기준·B안도 보존하므로 혼합 계획은 기존 유형으로 열어 주세요.'
     if window is None:
         return False, "평가기간의 시작일과 종료일을 확인할 수 없습니다."
     first, last = window
@@ -84,13 +76,9 @@ def _compatibility(document, kind):
             return False, "장기 전환은 완전한 달력연도 기간만 지원합니다."
         if days > 366 * 5:
             return False, "장기 전환 기간은 최대 5개 달력연도입니다."
-        if not policy_ok:
-            return False, "장기 전환에는 지속형 호환 정책만 필요합니다."
     else:
         if days > 30:
             return False, "단기 전환은 원본의 30일 이하 기간만 지원합니다."
-        if not policy_ok:
-            return False, "단기 전환에는 단기형 임시 정책만 필요합니다."
     return True, "호환되는 정책과 원본 평가기간입니다."
 
 
@@ -113,6 +101,8 @@ def _candidate(document, kind):
         draft["end_year"] = last.year
     else:
         draft["period_mode"] = "custom"
+        draft['year'] = first.year
+        draft['end_year'] = last.year
     result["schema_version"] = 5
     result["application"] = "ClicoMap"
     result["calculation"] = None
@@ -145,15 +135,12 @@ def _option(document, kind, codes, receptor_ids, raw, source_schema):
 
 def preview_migration(raw: bytes, codes, receptor_ids) -> dict:
     """Return the normal parsed document and explicit conversion availability."""
-    source, schema = _load(raw)
-    if schema not in (3, 4):
-        # This intentionally rejects v5 project documents and unknown JSON;
-        # project files do not have a legacy migration path.
-        raise ValueError("연구 문서 또는 이미 프로젝트인 문서는 변환할 수 없습니다.")
+    _, schema = _load(raw)
     document, _ = parse_document(bytes(raw), codes, receptor_ids)
     options = {
-        "long_term": _option(document, "long_term", codes, receptor_ids, raw, schema),
-        "short_term": _option(document, "short_term", codes, receptor_ids, raw, schema),
+        kind: (_option(document, kind, codes, receptor_ids, raw, schema) if schema in (3, 4)
+               else {'available': False, 'reason': 'v5 계획은 저장된 유형으로 열어 주세요.'})
+        for kind in ('long_term', 'short_term')
     }
     return {"document": document, "source_schema": schema, "options": options}
 

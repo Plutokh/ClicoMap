@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import csv
 import json
-import math
 import os
 import tempfile
 from pathlib import Path
@@ -38,8 +37,6 @@ _FIELDS = (
 def _same(a, b):
     if pd.isna(a) and pd.isna(b):
         return True
-    if isinstance(a, (float, np.floating)) and math.isnan(a):
-        return isinstance(b, (float, np.floating)) and math.isnan(b)
     return a == b
 
 
@@ -60,11 +57,6 @@ def _check_total(got, expected, field):
             if (pd.isna(got) and pd.isna(expected)) or np.isclose(got, expected, rtol=1e-9, atol=1e-10, equal_nan=True):
                 return
         raise ValueError(f"calculation summary mismatch for {field}")
-
-
-def _strict_sum(values):
-    values = pd.Series(values, dtype="float64")
-    return values.sum() if values.notna().all() else np.nan
 
 
 def _revision_state(cache_key):
@@ -88,6 +80,8 @@ def export_daily_csv(calculation, inputs: PlanningInputs, destination: Path, nam
         raise ValueError("daily export requires a long_term or short_term calculation")
     request = calculation["input"]
     start_key = _revision_state(inputs.cache_key)
+    if start_key != tuple(tuple(r) for r in inputs.cache_key or ()):
+        raise ValueError('planning input revisions changed before export; reload and recalculate')
     input_paths = {str(Path(r[0]).resolve()) for r in inputs.cache_key or () if isinstance(r, (tuple, list)) and r}
     if calculation.get("input_hash") != fingerprint(request):
         raise ValueError("calculation input hash mismatch")
@@ -135,7 +129,7 @@ def export_daily_csv(calculation, inputs: PlanningInputs, destination: Path, nam
                     years_seen.add((plan, year))
                     expected_grid = {(code, day) for code in inputs.codes for day in pd.date_range(f"{year}-01-01", f"{year}-12-31") if pd.Timestamp(start) <= day <= pd.Timestamp(end)}
                     actual_grid = {(str(code), pd.Timestamp(day)) for code, day in zip(chunk.sgg_code, chunk.date)}
-                    if actual_grid != expected_grid:
+                    if actual_grid != expected_grid or len(chunk) != len(expected_grid):
                         raise ValueError("daily export chunk has missing, duplicate, or out-of-window rows")
                     for row in chunk.itertuples(index=False):
                         values = row._asdict()
@@ -183,7 +177,8 @@ def export_daily_csv(calculation, inputs: PlanningInputs, destination: Path, nam
                 _check_total(got, expected.get(field), field)
             for field in ("evaluated_days", "active_days", "scheduled_days"):
                 _check_total(vals[field], expected.get(field), field)
-            weather = np.nan if not vals["weather_count"] else vals["weather_sum"] / vals["weather_count"]
+            weather = (np.nan if vals['weather_count'] != vals['evaluated_days']
+                       else vals["weather_sum"] / vals["weather_count"])
             _check_total(weather, expected.get("weather_fallback_fraction"), "weather_fallback_fraction")
             _check_total(vals["targeted"], expected.get("targeted"), "targeted")
         os.replace(temp_name, destination)
