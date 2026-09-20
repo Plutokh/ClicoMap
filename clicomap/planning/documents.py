@@ -2,6 +2,8 @@
 from copy import deepcopy
 from datetime import datetime, timezone
 from hashlib import sha256
+import base64
+import binascii
 import json
 import math
 from .contracts import SCHEMA_VERSION, PlanningRequest, CalculationSnapshot
@@ -26,8 +28,38 @@ def make_document(draft, calculation=None, created_at=None):
                 draft=deepcopy(draft), calculation=deepcopy(calculation))
 
 
+def migration_source_bytes(document):
+    """Recover the original file without changing its bytes or old calculations."""
+    source = document.get('migration_source')
+    if source is None:
+        return None
+    try:
+        if not isinstance(source, dict) or set(source) != {'raw_base64', 'sha256', 'schema_version'}:
+            raise ValueError
+        raw = base64.b64decode(source['raw_base64'], validate=True)
+        if len(raw) > 8_000_000 or sha256(raw).hexdigest() != source['sha256']:
+            raise ValueError
+        original = json.loads(raw)
+        if (type(source['schema_version']) is not int or source['schema_version'] not in (3, 4, 5)
+                or not isinstance(original, dict) or original.get('schema_version') != source['schema_version']):
+            raise ValueError
+        return raw
+    except (ValueError, TypeError, KeyError, UnicodeError, binascii.Error, RecursionError) as exc:
+        raise ValueError('이관 원본 기록의 형식 또는 무결성을 확인해 주세요.') from exc
+
+
+def document_for_save(document):
+    """Refresh the saved timestamp while retaining an optional migration archive."""
+    result = make_document(document['draft'], document.get('calculation'), document['created_at'])
+    if migration_source_bytes(document) is not None:
+        result['migration_source'] = deepcopy(document['migration_source'])
+    if len(dumps(result).encode('utf-8')) > 8_000_000:
+        raise ValueError('원본 기록과 결과를 포함한 계획 파일은 8MB 이하여야 합니다.')
+    return result
+
+
 def parse_document(raw, codes, receptor_ids):
-    if len(raw) > 8_000_000:
+    if len(raw.encode('utf-8') if isinstance(raw, str) else raw) > 8_000_000:
         raise ValueError('계획 파일은 8MB 이하로 선택해 주세요.')
     try:
         document = json.loads(raw)
@@ -80,6 +112,7 @@ def parse_document(raw, codes, receptor_ids):
             if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
                 from .validation import validate_project_results
                 validate_project_results(calculation, evaluation_window(calculation['input']))
+        migration_source_bytes(document)
         dumps(document)  # Reject NaN and Infinity, including inside imported metadata.
         return document, legacy
     except (KeyError, TypeError, OverflowError, RecursionError, json.JSONDecodeError) as exc:
