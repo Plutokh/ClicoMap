@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from clicomap.scenarios.regional import PolicyScenario
-from clicomap.scenarios.assessment import ReferencePathway, simulate_period
+from clicomap.scenarios.assessment import ReferencePathway, simulate_paired
 from clicomap.scenarios.project_assessment import simulate_project, summarize_project
 
 
@@ -60,7 +60,9 @@ def test_grouped_mass_matches_original_daily_engine(inventory, weather):
     wind = pd.DataFrame({'sgg_code': inventory[2], 'date': [pd.Timestamp('2024-03-01')] * 2,
                          'u10_ms': [2., 2.], 'v10_ms': [0., 0.]}) if weather else None
     daily = pd.concat(simulate_project(*inventory, policies, '2024-02-26', '2024-03-04', 2023, weather=wind))
-    expected, _ = simulate_period(*inventory, policies, '2024-02-26', '2024-03-04', 2023, weather=wind)
+    expected = pd.concat([simulate_paired(*inventory, policies, day, 2023,
+        weather=None if wind is None or not wind.date.eq(day).any() else wind.loc[wind.date.eq(day)])
+        for day in pd.date_range('2024-02-26', '2024-03-04')], ignore_index=True)
     keys = ['date', 'sgg_code']
     columns = ['reference_emission_tpy', 'delta_emission_tpy', 'neighbor_emission_exposure_tpy']
     np.testing.assert_allclose(daily.set_index(keys)[columns], expected.set_index(keys).sort_index()[columns], equal_nan=True)

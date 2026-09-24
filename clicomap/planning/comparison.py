@@ -2,10 +2,9 @@
 import json
 import numpy as np
 import pandas as pd
-from clicomap.pipeline.spatial import weight_matrix
-from clicomap.scenarios.assessment import ReferencePathway, simulate_paired, simulate_period
+from clicomap.scenarios.assessment import _PreparedAssessment, ReferencePathway, simulate_paired, simulate_period
 from clicomap.scenarios.regional import PolicyScenario
-from clicomap.scenarios.project_assessment import simulate_project, summarize_project
+from clicomap.scenarios.project_assessment import _ProjectSummary, _simulate_projects
 from .contracts import PlanningRequest, PlanningInputs
 from .drafts import active_reference, evaluation_window
 
@@ -30,12 +29,16 @@ def calculate_project(d: PlanningRequest, inputs: PlanningInputs, progress=None)
     start, end = evaluation_window(d)
     reference = [PolicyScenario(**s) for s in active_reference(d)]
     records, series = [], []
-    for plan in ('A', 'B') if d['b_enabled'] else ('A',):
-        chunks = simulate_project(capss, edges, codes, [PolicyScenario(**s) for s in d['plans'][plan]],
+    plans = ('A', 'B') if d['b_enabled'] else ('A',)
+    packages = [[PolicyScenario(**s) for s in d['plans'][plan]] for plan in plans]
+    summaries = [_ProjectSummary('annual' if d['project_kind'] == 'long_term' else 'daily', d['region']) for _ in plans]
+    for chunks in _simulate_projects(capss, edges, codes, packages,
             start, end, d['base_year'], d['pollutant'], reference, ReferencePathway(d['activity'], d['factor']),
-            weather, d['max_km'], d['decay_km'], d['spill'], d['background'], progress=progress)
-        totals, detail = summarize_project(chunks, resolution='annual' if d['project_kind'] == 'long_term' else 'daily',
-                                          region=d['region'])
+            weather, d['max_km'], d['decay_km'], d['spill'], d['background'], progress=progress):
+        for summary, chunk in zip(summaries, chunks):
+            summary.add(chunk)
+    for plan, summary in zip(plans, summaries):
+        totals, detail = summary.finish()
         totals = totals.rename(columns={'sgg_code': 'region'}).assign(plan=plan, delta_pm25=np.nan,
             concentration_status='이 지역·정책·기간의 농도 반응 모델 미지원', result_status='assumption_only',
             policy_effect_validated=False)
@@ -51,8 +54,9 @@ def calculate_emissions(d: PlanningRequest, inputs: PlanningInputs):
     references = [PolicyScenario(**s) for s in active_reference(d)]
     pathway = ReferencePathway(d['activity'], d['factor'])
     has_weather = weather is not None and pd.to_datetime(weather.date).between(start, end).any()
+    prepared = _PreparedAssessment(capss, edges, codes, d['base_year'], d['pollutant'], d['max_km'], d['decay_km'])
     # All dates and both plans share the same distance-only transport when wind is absent.
-    transport = None if has_weather else weight_matrix(edges, codes, None, d['max_km'], d['decay_km'])
+    transport = None if has_weather else prepared.distance
     records = []
     for plan in ('A', 'B') if d['b_enabled'] else ('A',):
         policies = [PolicyScenario(**s) for s in d['plans'][plan]]
@@ -70,13 +74,13 @@ def calculate_emissions(d: PlanningRequest, inputs: PlanningInputs):
             for day, days in groups.values():
                 block = simulate_paired(capss, edges, codes, policies, day, d['base_year'],
                     d['pollutant'], references, pathway, None, None, d['spill'], d['max_km'],
-                    d['decay_km'], d['background'], transport=transport)
+                    d['decay_km'], d['background'], transport=transport, prepared=prepared)
                 blocks.append(block.assign(evaluated_days=days))
             daily = pd.concat(blocks, ignore_index=True)
         else:
             daily, _ = simulate_period(capss, edges, codes, policies, start, end, d['base_year'],
                 d['pollutant'], references, pathway, weather,
-                None, d['spill'], d['max_km'], d['decay_km'], d['background'])
+                None, d['spill'], d['max_km'], d['decay_km'], d['background'], prepared=prepared)
             daily['evaluated_days'] = 1
         columns = ['reference_emission_tpy', 'scenario_emission_tpy', 'delta_emission_tpy', 'neighbor_emission_exposure_tpy']
         totals = daily.groupby('sgg_code').evaluated_days.sum()

@@ -84,9 +84,66 @@ def vehicle_share(vehicles, combustion_vehicle_count):
     return 100 * vehicles / combustion_vehicle_count
 
 
+def _policy_key(policy):
+    # JSON-backed callers supply lists for the dataclass's tuple-typed fields.
+    return tuple(tuple(value) if isinstance(value, list) else value for value in vars(policy).values())
+
+
+class _PreparedInventory:
+    """One selected inventory and policy masks for a single assessment call."""
+
+    def __init__(self, emissions, codes, base_year, pollutant):
+        self.codes = list(map(str, codes))
+        if len(set(self.codes)) != len(self.codes):
+            raise ValueError('Unique region codes and a valid evaluation date are required')
+        if pollutant not in POLLUTANTS:
+            raise ValueError('Unknown pollutant')
+        self.pollutant = pollutant
+        col = POLLUTANTS[pollutant]
+        self.base = emissions.loc[emissions.year.eq(base_year) & emissions.sgg_code.isin(self.codes),
+                                  ['sgg_code', 'sector', col]].copy().reset_index(drop=True)
+        if self.base.empty:
+            raise ValueError('No observed CAPSS data for the chosen base year')
+        if self.base.duplicated(['sgg_code', 'sector']).any():
+            raise ValueError('Duplicate regional sector totals')
+        self.values = self.base[col].to_numpy()
+        if (self.values < 0).any() or np.isinf(self.values).any():
+            raise ValueError('Baseline emissions must be nonnegative finite values or missing')
+        self.masks = {}
+        # Only the most recent fraction state per package, never daily matrices.
+        self.deltas = {}
+
+    def delta(self, policies, date, factor):
+        package_key = tuple(_policy_key(p) for p in policies)
+        fractions = tuple(p.fraction(date) if p.pollutants is None or self.pollutant in p.pollutants
+                          else 0. for p in policies)
+        state = (factor, fractions)
+        cached = self.deltas.get(package_key)
+        if cached is not None and cached[0] == state:
+            return cached[1]
+        remaining = np.ones(len(self.base))
+        for policy, fraction in zip(policies, fractions):
+            policy_key = _policy_key(policy)
+            if policy_key not in self.masks:
+                selected = (self.base.sgg_code.isin(policy.targets)
+                            & self.base.sector.isin(POLICY_SECTORS[policy.policy_type])).to_numpy()
+                complete = (set(self.base.loc[selected, 'sgg_code']) == set(policy.targets)
+                            and not pd.isna(self.values[selected]).any())
+                self.masks[policy_key] = selected, complete
+            selected, complete = self.masks[policy_key]
+            if fraction > 0 and not complete:
+                raise ValueError('Selected target/sector lacks this pollutant baseline; no zero filling')
+            remaining[selected] *= 1 - fraction
+        values = self.values * factor * (remaining - 1)
+        values[remaining == 1] = 0.
+        delta = pd.Series(values).groupby(self.base.sgg_code).sum().reindex(self.codes, fill_value=0).to_numpy()
+        self.deltas[package_key] = state, delta
+        return delta
+
+
 def simulate_regional(emissions, edges, codes, policies, date, base_year, pollutant='NOx',
                       weather=None, sensitivity=None, spillover_ratio=0.35,
-                      max_km=180.0, decay_km=70.0, transport=None):
+                      max_km=180.0, decay_km=70.0, transport=None, *, prepared=None, factor=1.):
     """sensitivity=(low,central,high) in µg/m³ per tonne/year, explicitly assumed.
 
     Missing calibration returns emission changes and NULL PM changes. The range
@@ -97,31 +154,34 @@ def simulate_regional(emissions, edges, codes, policies, date, base_year, pollut
         raise ValueError('Unique region codes and a valid evaluation date are required')
     if pollutant not in POLLUTANTS or not np.isfinite(spillover_ratio) or not 0 <= spillover_ratio <= 1:
         raise ValueError('Invalid pollutant or spillover ratio')
-    for policy in policies:
-        policy.validate(codes)
-    col = POLLUTANTS[pollutant]
-    base = emissions[emissions.year.eq(base_year) & emissions.sgg_code.isin(codes)].copy()
-    if base.empty:
-        raise ValueError('No observed CAPSS data for the chosen base year')
-    if base.duplicated(['sgg_code', 'sector']).any():
-        raise ValueError('Duplicate regional sector totals')
-    if (base[col] < 0).any() or np.isinf(base[col]).any():
-        raise ValueError('Baseline emissions must be nonnegative finite values or missing')
-    base['remaining_fraction'] = 1.0
-    for policy in policies:
-        if policy.pollutants is not None and pollutant not in policy.pollutants:
-            continue
-        fraction = policy.fraction(date)
-        selected = base.sgg_code.isin(policy.targets) & base.sector.isin(POLICY_SECTORS[policy.policy_type])
-        if fraction > 0:
-            available = base[selected]
-            if set(available.sgg_code) != set(policy.targets) or available[col].isna().any():
-                raise ValueError('Selected target/sector lacks this pollutant baseline; no zero filling')
-        base.loc[selected, 'remaining_fraction'] *= 1 - fraction
-    base['delta_emission_tpy'] = base[col] * (base.remaining_fraction - 1)
-    # Unchanged sectors with missing species are irrelevant to the intervention.
-    base.loc[base.remaining_fraction.eq(1), 'delta_emission_tpy'] = 0.0
-    delta = base.groupby('sgg_code').delta_emission_tpy.sum().reindex(codes, fill_value=0).to_numpy()
+    if prepared is not None:
+        delta = prepared.delta(policies, date, factor)
+    else:
+        for policy in policies:
+            policy.validate(codes)
+        col = POLLUTANTS[pollutant]
+        base = emissions[emissions.year.eq(base_year) & emissions.sgg_code.isin(codes)].copy()
+        if base.empty:
+            raise ValueError('No observed CAPSS data for the chosen base year')
+        if base.duplicated(['sgg_code', 'sector']).any():
+            raise ValueError('Duplicate regional sector totals')
+        if (base[col] < 0).any() or np.isinf(base[col]).any():
+            raise ValueError('Baseline emissions must be nonnegative finite values or missing')
+        base['remaining_fraction'] = 1.0
+        for policy in policies:
+            if policy.pollutants is not None and pollutant not in policy.pollutants:
+                continue
+            fraction = policy.fraction(date)
+            selected = base.sgg_code.isin(policy.targets) & base.sector.isin(POLICY_SECTORS[policy.policy_type])
+            if fraction > 0:
+                available = base[selected]
+                if set(available.sgg_code) != set(policy.targets) or available[col].isna().any():
+                    raise ValueError('Selected target/sector lacks this pollutant baseline; no zero filling')
+            base.loc[selected, 'remaining_fraction'] *= 1 - fraction
+        base['delta_emission_tpy'] = base[col] * (base.remaining_fraction - 1)
+        # Unchanged sectors with missing species are irrelevant to the intervention.
+        base.loc[base.remaining_fraction.eq(1), 'delta_emission_tpy'] = 0.0
+        delta = base.groupby('sgg_code').delta_emission_tpy.sum().reindex(codes, fill_value=0).to_numpy()
     w, quality = weight_matrix(edges, codes, weather, max_km, decay_km) if transport is None else transport
     # Build result columns together: daily ramps otherwise repeatedly resize
     # a DataFrame for the same metadata on every evaluation day.
