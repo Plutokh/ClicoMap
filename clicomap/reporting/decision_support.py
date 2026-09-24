@@ -11,7 +11,7 @@ def support_html(draft):
     baseline = support.get('baseline')
     if baseline:
         value = baseline['pm25']
-        parts.append('<p>사용자 입력 PM2.5: ' + ('미입력' if value is None else f'{value:g} µg/m³')
+        parts.append('<p>계획에 기록한 PM2.5: ' + ('미입력' if value is None else f'{value:g} µg/m³')
                      + ' · 기준일: ' + escape(baseline['date']) + ' · 지역: ' + escape(baseline['region'])
                      + ' · 출처: ' + escape(baseline['source']) + '</p>')
         parts.append('<p>관측 참고값이며 A/B 정책 적용 후 농도 예측이 아닙니다. 수일~수주 정책 농도 예측은 미산출입니다.</p>')

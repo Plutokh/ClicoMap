@@ -14,7 +14,6 @@ API 키 설정 방법:
        set AIRKOREA_API_KEY=발급받은_인코딩키
 """
 
-import functools
 import os
 import urllib.parse
 from datetime import datetime
@@ -23,7 +22,7 @@ import pandas as pd
 import requests
 import streamlit as st
 
-BASE_URL = "http://apis.data.go.kr/B552584/ArpltnInforInqireSvc"
+BASE_URL = "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc"
 
 SIDO_LIST = [
     "서울", "부산", "대구", "인천", "광주", "대전", "울산",
@@ -44,17 +43,18 @@ SIDO_SHORT = {
 }
 
 
-@functools.lru_cache(maxsize=None)
 def get_api_key() -> str:
-    """API 키 반환 (Streamlit secrets → 환경변수). URL 디코딩 처리. 결과 캐시."""
+    """API 키 반환 (현재 세션 → Streamlit secrets → 환경변수). URL 디코딩 처리."""
     key = ""
     try:
-        key = st.secrets.get("AIRKOREA_API_KEY", "")
+        key = st.session_state.get("airkorea_api_key", "")
+        if not key:
+            key = st.secrets.get("AIRKOREA_API_KEY", "")
     except Exception:
         pass
     if not key:
         key = os.environ.get("AIRKOREA_API_KEY", "")
-    return urllib.parse.unquote(key) if key else ""
+    return urllib.parse.unquote(key.strip()) if isinstance(key, str) else ""
 
 
 def is_api_configured() -> bool:

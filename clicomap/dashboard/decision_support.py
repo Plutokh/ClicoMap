@@ -37,6 +37,9 @@ def render_context(draft, geo, capss=None):
     annual = draft['project_kind'] == 'long_term'
     title = '과거 농도 추세와 계절 패턴' if annual else '대응 시작 시점의 농도와 예보'
     with st.expander(title, expanded=not annual):
+        if not annual:
+            from .current_air import render_current_conditions
+            render_current_conditions(draft, geo)
         paths = DataPaths.from_environment()
         try:
             patterns, factors = _load_observed(file_revision(paths.processed / 'pm25_sgg_daily.parquet'),
@@ -64,8 +67,7 @@ def render_context(draft, geo, capss=None):
                 st.caption('월별 유효일 75% 이상인 달을 연도별로 동일 가중해 평균합니다. 각 달에 3개 연도 이상이 필요합니다. '
                            '계절 패턴은 관측 요약이며, 수년 주기의 반복이나 미래 농도·정책 효과를 입증하지 않습니다.')
             else:
-                st.metric('보유 자료의 마지막 유효 일평균', f'{latest.pm25:.1f} µg/m³', help=f'{latest.date:%Y-%m-%d} 관측입니다.')
-                st.caption('과거의 마지막 관측값을 오늘 값으로 자동 입력하지 않습니다.')
+                st.caption(f'과거 자료 참고: {latest.date:%Y-%m-%d} 일평균 {latest.pm25:.1f} µg/m³. 위의 최신 관측과 별개입니다.')
         if annual:
             if not factors.empty:
                 st.write('**농도와 함께 살펴볼 기상 요인**')
@@ -74,7 +76,9 @@ def render_context(draft, geo, capss=None):
             st.caption('배출원 변화, 기상에 따른 이동·확산, 대기 중 2차 생성이 함께 작용합니다. '
                        '자료 근거: [EPA 미세먼지 형성과 패턴](https://www.epa.gov/pmcourse/what-particle-pollution).')
             return
-        _baseline_inputs(draft)
+        with st.expander('직접 입력·저장된 기준 농도 (선택)', expanded=False):
+            st.caption('자동 조회를 사용할 때는 직접 입력할 필요가 없습니다. 특정 상황을 가정하거나 기록한 값을 수정할 때 사용하세요.')
+            _baseline_inputs(draft)
         st.info('이 계획의 수일~수주 농도 예측은 아직 미산출입니다. 현재 농도만으로 미래 농도를 계산하거나 배출 감축률을 농도 감축률로 환산하지 않습니다.')
         st.caption('예측 연결에 필요한 자료: 발표 시각이 확인된 기상·대기질 예보, 최신 관측, 지역별 배출–농도 반응 검증. '
                    '단기 대책 결과는 현재 배출량·시행일·직접비용으로 비교합니다.')
@@ -105,7 +109,7 @@ def _baseline_inputs(draft):
     baseline = saved if saved.get('region') == region else {}
     a, b = st.columns(2)
     initial = baseline.get('pm25')
-    value = a.number_input('확인한 현재 PM2.5 (µg/m³)', min_value=0., max_value=5000., value=float(initial) if initial is not None else None,
+    value = a.number_input('계획의 기준 PM2.5 (µg/m³)', min_value=0., max_value=5000., value=float(initial) if initial is not None else None,
                            step=1., placeholder='미입력', key=f'pw_ds_pm25_{region}')
     day = b.date_input('농도 기준일', value=date.fromisoformat(baseline['date']) if baseline else datetime.now(KST).date(), key=f'pw_ds_date_{region}')
     source = st.text_input('농도 출처 · 측정 지점 · 평균 시간', value=baseline.get('source', ''), max_chars=500,
@@ -117,7 +121,7 @@ def _baseline_inputs(draft):
         support['baseline'] = {'pm25': value, 'date': day.isoformat(), 'source': source, 'region': region}
         _put(draft, support)
         if not source.strip():
-            st.warning('농도의 출처와 평균 시간을 적어 주세요. 현재 값은 사용자가 입력한 참고값입니다.')
+            st.warning('농도의 출처와 평균 시간을 적어 주세요. 기록한 값의 출처를 확인할 수 없습니다.')
         if day != datetime.now(KST).date():
             st.caption(f'{day} 기준 입력입니다. 오늘의 실시간 농도로 표시하지 않습니다.')
     elif saved.get('region') == region:
