@@ -1,0 +1,274 @@
+{
+  "input_sha256": {
+    "data/plant_replay/namjeju_bio_2014/annual_panel.csv": "0871e25b2e5f9b13f1644da5bd0a46e7bd6eea8bd1edf68580eb881cb3d419a4",
+    "data/plant_replay/namjeju_bio_2014/emissions_unit_month.csv": "35868515c616afea5a90576cc851e6fc6d46bdcb38035a8b8d0099342874f6b5",
+    "data/plant_replay/namjeju_bio_2014/sources.json": "670c6904c1bf0200aacc88cef534554d593c7269948482a410424d4340559203",
+    "data/plant_replay/namjeju_bio_2014/intervention.json": "ff1b1f621f0ff75999aaf44f7696608e624ccd72ead89cd0ee1df6620699e1f2",
+    "data/policy_evidence/2026-09-24/catalog.json": "05a2de9e598225ee26b139e4e3a49b1321140e6494d3ed3231800b939bfc45ec",
+    "clicomap/data/processed/lassocmaq_pilot_v2/response_bundle.json": "559f75ddd37f07b49c83898c642cd26fbdbcde74bd5c485e0bfe72d02f5fdc62",
+    "clicomap/data/processed/lassocmaq_pilot_v2/heldout_validation.csv": "975288b0e40ad26d9461387f64d792165482635a077e6834bbb4b4761cee58a8",
+    "clicomap/data/models/continuous_anchor_blend_v1/additive_50_2025.parquet": "d81cb1e7385eeaf8f2bae660934f7e34f141ec5baa6d24c65717a219524ffcdb",
+    "clicomap/data/models/continuous_anchor_blend_v1/additive_50_2025.joblib": "ebd65b4ed760a88fd32df2887fed7029cfb00f5d72ca53ec23010565e9078cc1",
+    "clicomap/data/models/continuous_anchor_blend_v1/freeze.json": "5426a99142fd4c22ce603ac9477adaf92365e797769a7100a754b80018aa12ce",
+    "clicomap/data/models/continuous_anchor_blend_v1/verification/inference_example_2025.parquet": "23b651bc07b575e8191538129d877e113d66b4326f696546696f96092727c631",
+    "clicomap/data/raw/model_case_audit_2026-09-24/coal_shutdown_2020.html": "92b1eacba8a39bc5fc4680127518a25eecd7a74386ee7fa610f1630629eb844f",
+    "clicomap/data/raw/plant_replay_2026-09-24/kospo_bio_2014.html": "141f50a309bf0bb6ddd310f67b803ab98d526e68ab6a86aed5ace1d1f522c9d1",
+    "clicomap/scenarios/regional.py": "f08a7f234cbbe45b9c2775f59ea714c9c6e58eadbf0fef2e8ff8740ea33d6ec8",
+    "clicomap/scenarios/assessment.py": "3401770a8ea8c57a2db26fb39e9f40d40020528a33592c79db4a29da33df4512",
+    "clicomap/scenarios/policy_schedule.py": "6ceadcccdb608c7d3e6518fdf29a19c2c8c6115aa556d8da5ea5411e4aa9c704",
+    "clicomap/scenarios/response_curve.py": "439d8d3010efb1d6cd2de5245fd8a044b8ac72048ae9554a0fa87976c2770766",
+    "clicomap/pipeline/continuous_anchor.py": "56030391dafbbd126929d725942f684fdded58caa5834cfdc5c1532523afccb7",
+    "clicomap/pipeline/continuous_anchor_blend.py": "d9ffdd20b599ae70565ab71e2a45b618ff6e791be76ebb00a9c99af83f9297e7"
+  },
+  "namjeju_sources": [
+    {
+      "id": "emissions",
+      "url": "https://www.data.go.kr/data/15099713/fileData.do",
+      "title": "한국남부발전 월별 대기오염물질 배출량; 기존 고정 원본",
+      "sha256": "8f43fa3b2144d39bb022030d0b768733ea8901275ed9558aa9834c0de854ef8d",
+      "filename": "kospo_emissions_2010_2025.csv",
+      "encoding": "cp949"
+    },
+    {
+      "id": "kospo_2016_q3",
+      "url": "https://kind.krx.co.kr/external/2016/11/14/001399/20161114002931/11013.htm",
+      "title": "한국남부발전 2016년 3분기보고서",
+      "filename": "kospo_2016_q3.html",
+      "encoding": "utf-8",
+      "sha256": "8e809642d54d5830512109caf32369a070866860d56d0dfb3e97cc0a3836f456",
+      "locator": "II. 사업의 내용 / 나. 생산실적 및 가동률 / (1) 생산실적 / 남제주화력 행"
+    },
+    {
+      "id": "kepco_2014_q3",
+      "url": "https://kind.krx.co.kr/external/2014/11/14/001327/20141114002792/11013.htm",
+      "title": "한국전력공사 2014년 3분기보고서",
+      "filename": "kepco_2014_q3.html",
+      "encoding": "utf-8",
+      "sha256": "875500cf371c89d540cc0c72d999f51729a8f829e846320492fece5612cb7a97",
+      "locator": "4. 한국남부발전(주) / 가. 생산실적 / 남제주화력 행"
+    },
+    {
+      "id": "kospo_bio_2014",
+      "url": "https://www.kospo.co.kr/bbs/kospo/95/100646/artclView.do",
+      "title": "남부발전, 청정제주에 세계 최대 바이오발전소 운영 (2014-07-10)",
+      "filename": "kospo_bio_2014.html",
+      "encoding": "utf-8",
+      "sha256": "141f50a309bf0bb6ddd310f67b803ab98d526e68ab6a86aed5ace1d1f522c9d1",
+      "locator": "시험연소(~14.6.27), 사용전 검사(~14.7.1), 100MW 도입"
+    }
+  ],
+  "catalog_sources": [
+    {
+      "source_id": "S01",
+      "title": "제6차 미세먼지 계절관리제 시행계획",
+      "issuer": "관계부처 합동",
+      "published_date": "2024-11-27",
+      "url": "https://www.cleanair.go.kr/dust/information/policy.do?articleNo=1336&attachNo=1393&mode=download",
+      "source_type": "government_report",
+      "access_level": "full_text",
+      "accessed_on": "2026-09-24",
+      "notes": "본문 1~2쪽(파일 4~5쪽)의 1~5차 실적만 채택. 6차 목표는 성과에서 제외."
+    },
+    {
+      "source_id": "S02",
+      "title": "계절관리제 추진 결과: 제3차",
+      "issuer": "환경부 미세먼지 종합포털",
+      "published_date": null,
+      "url": "https://www.airkorea.or.kr/portal/web/contents/contentView/?pMENU_NO=143",
+      "source_type": "government_report",
+      "access_level": "full_text",
+      "accessed_on": "2026-09-24",
+      "notes": "2016 배출목록 기준의 당시 발표. S01의 2018.12~2019.3 기준 시계열과 합치지 않음. 농도 본문·이미지 설명의 불일치 때문에 이 페이지의 단순 평균농도는 미채택."
+    },
+    {
+      "source_id": "S03",
+      "title": "노후 석탄발전 가동 중단에 따른 PM2.5 및 성분농도 개선 효과 분석",
+      "issuer": "한국대기환경학회",
+      "published_date": "2020",
+      "url": "https://jekosae.or.kr/_PR/view/?aidx=23155&bidx=2018",
+      "source_type": "journal_article",
+      "access_level": "full_text",
+      "accessed_on": "2026-09-24",
+      "notes": "2017년 6월 실제 중단과 3~9월 확장 모사 기간을 구별. 기존 연도 배출목록 및 NH3 가정 민감."
+    },
+    {
+      "source_id": "S04",
+      "title": "인천시, 제5차 계절관리제 기간 초미세먼지 23% 감소",
+      "issuer": "인천광역시",
+      "published_date": "2024-05-17",
+      "url": "https://www.incheon.go.kr/IC010205/view?curPage=449&repSeq=DOM_0000000009950417",
+      "source_type": "government_press_release",
+      "access_level": "full_text_local_download",
+      "accessed_on": "2026-09-24",
+      "notes": "38개 사업장 전기 대비 감소만 채택. 10개사의 할당량 대비 감축은 실제 배출 기준과 달라 미채택."
+    },
+    {
+      "source_id": "S05",
+      "title": "서울이 맑아졌다: 20년간 초미세먼지 40% 감소",
+      "issuer": "서울특별시",
+      "published_date": "2026",
+      "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=457451&srchCtgry=471",
+      "source_type": "government_press_release",
+      "access_level": "full_text",
+      "accessed_on": "2026-09-24",
+      "notes": "도시 전체 장기 관측 추세. 개별 버스 전환 또는 전기차 정책의 인과효과가 아님."
+    },
+    {
+      "source_id": "S06",
+      "title": "London-wide ULEZ One Year Report",
+      "issuer": "Greater London Authority / Transport for London",
+      "published_date": "2025-03-07",
+      "url": "https://www.london.gov.uk/sites/default/files/2025-03/London-wide%20ULEZ%20One%20Year%20Report_Mar2025.pdf",
+      "source_type": "government_report",
+      "access_level": "full_text_local_download",
+      "accessed_on": "2026-09-24",
+      "notes": "전체 ULEZ 단계의 농도 효과와 2023년 외곽 확대의 차량 배출 효과를 구분."
+    },
+    {
+      "source_id": "S07",
+      "title": "Low-Emission Zone",
+      "issuer": "Berlin Senate / Verkehrsinformationszentrale",
+      "published_date": null,
+      "url": "https://viz.berlin.de/en/umwelt/low-emission-zone/",
+      "source_type": "government_webpage",
+      "access_level": "full_text",
+      "accessed_on": "2026-09-24",
+      "notes": "1단계의 디젤 그을음·NOx 실적만 채택. 2단계 추가 40%는 이 페이지에서 목표 표현이므로 제외."
+    },
+    {
+      "source_id": "S08",
+      "title": "Assessing the Impacts of Birmingham's Clean Air Zone on Air Quality",
+      "issuer": "Liu et al., Environmental and Resource Economics",
+      "published_date": "2023-08-08",
+      "url": "https://research.birmingham.ac.uk/en/publications/assessing-the-impacts-of-birminghams-clean-air-zone-on-air-qualit/",
+      "source_type": "journal_article",
+      "access_level": "author_repository_abstract",
+      "accessed_on": "2026-09-24",
+      "notes": "DOI 10.1007/s10640-023-00794-2. 최대 측정소 효과(up to)를 도시 평균으로 해석하지 않음."
+    },
+    {
+      "source_id": "S09",
+      "title": "The effects of congestions tax on air quality and health",
+      "issuer": "Johansson, Burman, Forsberg; Atmospheric Environment",
+      "published_date": "2009",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1352231008008091",
+      "source_type": "journal_article",
+      "access_level": "publisher_indexed_abstract",
+      "accessed_on": "2026-09-24",
+      "notes": "DOI 10.1016/j.atmosenv.2008.09.015. 초록 확인; 원시 교통자료 미수집."
+    },
+    {
+      "source_id": "S10",
+      "title": "Effect of air-pollution control on death rates in Dublin, Ireland: an intervention study",
+      "issuer": "Clancy et al., Lancet",
+      "published_date": "2002-10-19",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12401247/",
+      "source_type": "journal_article",
+      "access_level": "indexed_abstract",
+      "accessed_on": "2026-09-24",
+      "notes": "DOI 10.1016/S0140-6736(02)11281-5. Black smoke는 PM2.5가 아님. 초록의 절대농도 단위 표기에 문제 있어 70%만 채택; 건강효과 미추출."
+    },
+    {
+      "source_id": "S11",
+      "title": "Cardiorespiratory and all-cause mortality after restrictions on sulphur content of fuel in Hong Kong",
+      "issuer": "Hedley et al., Lancet",
+      "published_date": "2002",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0140673602116126",
+      "source_type": "journal_article",
+      "access_level": "publisher_indexed_results",
+      "accessed_on": "2026-09-24",
+      "notes": "DOI 10.1016/S0140-6736(02)11612-6. 첫해 53%, 5년 평균 45%를 별도 기간으로 기록."
+    },
+    {
+      "source_id": "S12",
+      "title": "Drivers of improved PM2.5 air quality in China from 2013 to 2017: research team summary",
+      "issuer": "Tsinghua University research team",
+      "published_date": "2019",
+      "url": "https://www.dess.tsinghua.edu.cn/info/1080/1028.htm",
+      "source_type": "author_institution_summary",
+      "access_level": "full_text",
+      "accessed_on": "2026-09-24",
+      "notes": "원논문 DOI 10.1073/pnas.1907956116. 연구팀 공식 요약; 모사 분해 결과만 채택. 배출량 시간분모 추가 확인 전 톤 수치는 미채택."
+    },
+    {
+      "source_id": "S13",
+      "title": "Dominant role of emission reduction in PM2.5 air quality improvement in Beijing during 2013–2017",
+      "issuer": "Cheng et al., Atmospheric Chemistry and Physics",
+      "published_date": "2019-05-09",
+      "url": "https://acp.copernicus.org/articles/19/6125/2019/",
+      "source_type": "journal_article",
+      "access_level": "full_text",
+      "accessed_on": "2026-09-24",
+      "notes": "DOI 10.5194/acp-19-6125-2019. 분해기여량을 다른 연구 또는 전체 패키지 효과에 다시 더하지 않음."
+    },
+    {
+      "source_id": "S14",
+      "title": "Substantial emission reductions from Chinese power plants after the introduction of ultra-low emissions standards",
+      "issuer": "Tang et al., Nature Energy",
+      "published_date": "2019",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10084916/1/Substantial%20emission%20reductions%20from%20Chinese%20power%20plants%20after%20the%20introduction%20of%20ultra-low%20emissions%20standards.pdf",
+      "source_type": "journal_article",
+      "access_level": "full_text",
+      "accessed_on": "2026-09-24",
+      "notes": "DOI 10.1038/s41560-019-0468-1. CEMS 기반 전체 화력발전 배출 추정. PM은 총먼지이며 PM2.5가 아님."
+    },
+    {
+      "source_id": "S15",
+      "title": "Effectiveness of short-term air quality emission controls: Beijing during APEC",
+      "issuer": "Ansari et al., Atmospheric Chemistry and Physics",
+      "published_date": "2019-07-09",
+      "url": "https://acp.copernicus.org/articles/19/8651/2019/",
+      "source_type": "journal_article",
+      "access_level": "full_text",
+      "accessed_on": "2026-09-24",
+      "notes": "DOI 10.5194/acp-19-8651-2019. 최종 출판본 사용. 가상의 10월 동일 통제 실험은 실제 성과표에서 제외."
+    },
+    {
+      "source_id": "S16",
+      "title": "Clearing the air on Delhi's odd-even program",
+      "issuer": "Greenstone, Harish, Pande, Sudarshan / EPIC",
+      "published_date": "2017",
+      "url": "https://epic.uchicago.in/wp-content/uploads/2017/07/Odd-Even-EPW-draft-02072017.pdf",
+      "source_type": "author_working_paper",
+      "access_level": "full_text_local_download",
+      "accessed_on": "2026-09-24",
+      "notes": "공개 draft 버전. Table 2의 model (3)을 두 회차 모두 동일하게 추출. 1월·4월 독립 연구가 아님."
+    },
+    {
+      "source_id": "S17",
+      "title": "The Effect of Driving Restrictions on Air Quality in Mexico City",
+      "issuer": "Davis, Journal of Political Economy",
+      "published_date": "2008-02",
+      "url": "https://www.journals.uchicago.edu/doi/10.1086/529398",
+      "source_type": "journal_article",
+      "access_level": "publisher_abstract",
+      "accessed_on": "2026-09-24",
+      "notes": "1989년 평일 5부제. 초록 결론만 보존하고 통합 숫자 0을 만들지 않음."
+    },
+    {
+      "source_id": "S18",
+      "title": "Saturday Driving Restrictions Fail to Improve Air Quality in Mexico City",
+      "issuer": "Davis, Scientific Reports",
+      "published_date": "2017",
+      "url": "https://faculty.haas.berkeley.edu/ldavis/Davis%20SR%202017.pdf",
+      "source_type": "journal_article",
+      "access_level": "full_text_local_download",
+      "accessed_on": "2026-09-24",
+      "notes": "DOI 10.1038/srep41652. Table 2 A 평균농도 log 계수 및 표준오차."
+    },
+    {
+      "source_id": "S19",
+      "title": "California's early transition to electric vehicles: observed health and air quality co-benefits",
+      "issuer": "Garcia et al., Science of the Total Environment",
+      "published_date": "2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10465173/",
+      "source_type": "journal_article",
+      "access_level": "indexed_full_text_table",
+      "accessed_on": "2026-09-24",
+      "notes": "Table 2 주모형. ZEV는 BEV·PHEV·수소차를 포함. 특정 보조금 정책의 인과 추정이 아닌 생태학적 관찰 연구."
+    }
+  ],
+  "engine_adapter": "isolated source cohort; mass only; not CAPSS/real geography",
+  "tested_model_commit": "2930045",
+  "script_sha256": "342f14bd09a65ccbb4930b2852675c3e9cab102b305668b3a0751c35c54d346c"
+}
