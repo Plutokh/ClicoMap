@@ -1,0 +1,24 @@
+{
+  "source_hashes_verified": 4,
+  "original_emissions_rows": 6508,
+  "selected_unit_months": 96,
+  "selected_pollutant_rows": 288,
+  "expected_months": 48,
+  "observed_months": 48,
+  "reported_units": [
+    "1",
+    "2"
+  ],
+  "missing_unit_months": 0,
+  "duplicate_unit_months": 0,
+  "unresolved_zero_cells": 0,
+  "generation_years": 4,
+  "annual_join_rows": 12,
+  "cross_filing_2013_generation_gwh": 1312,
+  "transition_year_excluded_from_comparison": true,
+  "decomposition_residual_max_kg": 2.1827872842550278e-11,
+  "descriptive_replay_complete": true,
+  "causal_policy_effect_identified": false,
+  "intervention_day_resolution": "completion milestones only; no unit-level operating log",
+  "approved_for_model": false
+}
