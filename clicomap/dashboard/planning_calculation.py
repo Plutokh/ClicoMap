@@ -9,8 +9,10 @@ from clicomap.scenarios.assessment import simulate_period
 
 
 @st.cache_data(show_spinner=False, max_entries=8)
-def _compute_cached(calculation_json, versions_json, codes, revisions, _inputs, _request, _progress):
-    return service.compute_plan(_request, _inputs, _progress)
+def _compute_cached(calculation_json, versions_json, codes, revisions, _inputs, _request):
+    # Keep this cache pure: replaying a progress callback that closes over an
+    # external Streamlit placeholder fails when a later run hits the cache.
+    return service.compute_plan(_request, _inputs, None)
 
 
 def _compute(request, inputs, progress):
@@ -22,7 +24,7 @@ def _compute(request, inputs, progress):
     calculation = {key: value for key, value in request.items()
                    if key not in ('name', 'input_note', 'example', 'decision_support')}
     return _compute_cached(dumps(calculation), dumps(inputs.versions), inputs.codes,
-                           inputs.cache_key, inputs, request, progress)
+                           inputs.cache_key, inputs, request)
 
 
 def evaluate_plan(request, inputs, *, progress=None):

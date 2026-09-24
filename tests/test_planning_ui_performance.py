@@ -95,3 +95,28 @@ def test_closed_details_skip_map_and_open_close_preserves_calculation(app, monke
     app.run()
     assert app.radio(key='pw_detail_plan').value == 'B'
     assert app.session_state['planning_documents']['research']['calculation'] == saved
+
+
+def test_file_backed_ui_recalculation_does_not_replay_old_progress_placeholder(app, monkeypatch):
+    from clicomap.dashboard import planning_data
+
+    monkeypatch.setattr(planning_data, 'input_revision', lambda: (('ui-cache-replay', 1, 1),))
+    calls = []
+    original = calculation.service.compute_plan
+
+    def counted(*args):
+        calls.append(True)
+        return original(*args)
+
+    monkeypatch.setattr(calculation.service, 'compute_plan', counted)
+    app.radio(key='pw_mode').set_value('long_term').run()
+    app.button(key='pw_calculate').click().run()
+    assert not app.exception
+    before = deepcopy(app.session_state['planning_documents']['long_term']['calculation'])
+    app.text_input(key='pw_name').set_value('Renamed cached investment').run()
+    app.button(key='pw_calculate').click().run()
+    assert not app.exception and len(calls) == 1
+    after = app.session_state['planning_documents']['long_term']['calculation']
+    assert after['records'] == before['records']
+    assert after['input']['name'] == 'Renamed cached investment'
+    assert after['input_hash'] != before['input_hash']

@@ -140,12 +140,7 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
         try:
             evaluation_inputs = PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions)
             with st.spinner('같은 조건에서 기준과 대안을 계산하고 있습니다…'):
-                status = st.empty()
-                try:
-                    calculation = evaluate_plan(draft, evaluation_inputs,
-                        progress=lambda year, end: status.caption(f'{year}년 계산 중 · 평가 종료 {end}년'))
-                finally:
-                    status.empty()
+                calculation = evaluate_plan(draft, evaluation_inputs)
             document['calculation'] = calculation
             st.session_state.pop('planning_imported_mode', None)
             stale = False
