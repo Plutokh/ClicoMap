@@ -5,6 +5,15 @@ from .planning_keys import editor_key
 
 
 def render(start, end, *, vehicle):
+    if start is None or end is None or end < start:
+        # An incomplete date edit is not a new schedule. Preserve the hidden
+        # widgets through Streamlit cleanup so correcting dates restores them.
+        for name in ('active_dates', 'hours', 'last_hours', 'time_activity',
+                     'target_group', 'excluded', 'compliance', 'activity_reduction'):
+            key = editor_key(f'rp_{name}')
+            if key in st.session_state:
+                st.session_state[key] = st.session_state[key]
+        return {}
     span = (end - start).days + 1
     options = [str(start + timedelta(days=i)) for i in range(span)] if 0 < span <= 366 else []
     if editor_key('rp_active_dates') not in st.session_state:

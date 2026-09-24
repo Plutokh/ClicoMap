@@ -40,6 +40,7 @@ def set_from_draft(draft):
     st.session_state.update(_editor_defaults(draft))
     st.session_state.pop('regional_editing', None)
     st.session_state.pop('_regional_pending_edit', None)
+    st.session_state.pop('_regional_cancel_edit', None)
 
 
 def initialize(mode, geo, curve, base_year):
@@ -54,7 +55,7 @@ def initialize(mode, geo, curve, base_year):
         editors = st.session_state.setdefault('planning_editors', {})
         if old_mode:
             editors[old_mode] = {key: deepcopy(value) for key, value in st.session_state.items()
-                                if (is_editor_key(key, old_mode) and not key.endswith(('rp_submit', 'rp_weekdays')))
+                                if (is_editor_key(key, old_mode) and not key.endswith(('rp_submit', 'rp_weekdays', 'rp_reset', 'rp_cancel')))
                                 or key in ('regional_editing', '_regional_pending_edit')}
         set_from_draft(docs[mode]['draft'])
         st.session_state.update(deepcopy(editors.get(mode, {})))
@@ -73,6 +74,10 @@ def copy_plan(source, target):
         st.session_state[f'pw_rate_{target}'] = copied['reductions'][target]
     else:
         st.session_state[PACKAGES[target]] = copied['plans'][target]
+        # A copy commits saved policies only. An unsaved form must not survive
+        # as a new policy or keep comparison disabled after that operation.
+        reset_editor(st.session_state.pw_region)
+        st.session_state[editor_key('rp_package')] = PACKAGES[target]
     st.session_state['pw_b_enabled'] = copied['b_enabled']
     st.session_state.pop('regional_editing', None)
     st.session_state['regional_notice'] = f'{"기준" if source == "reference" else source + "안"}을 복사해 {target}안을 만들었습니다. 기존 조치를 유지한 상태에서 규모를 수정하세요.'
@@ -86,3 +91,5 @@ def reset_editor(region):
     draft['region'] = region
     st.session_state.update(_editor_defaults(draft))
     st.session_state.pop('regional_editing', None)
+    st.session_state.pop('_regional_pending_edit', None)
+    st.session_state.pop('_regional_cancel_edit', None)
