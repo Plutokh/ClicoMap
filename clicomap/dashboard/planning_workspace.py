@@ -5,7 +5,7 @@ import streamlit as st
 from .planning_keys import editor_key
 from clicomap.scenarios.regional import POLLUTANTS
 from . import (planning_data as data, planning_inputs as inputs_ui, planning_results as results,
-               planning_state as state, policy_editor as editor)
+               planning_state as state, policy_editor as editor, planning_navigation as navigation)
 from .planning_state import PACKAGES
 from clicomap.planning.documents import dumps, document_for_save
 from clicomap.planning.drafts import evaluation_window
@@ -13,8 +13,7 @@ from clicomap.planning.validation import validate_draft
 from .policy_presentation import SPECIES_LABELS
 from clicomap.planning.state import update_draft
 
-MODES = {'long_term': '장기 저감 계획', 'short_term': '단기 저감 실행',
-         'research': '농도 변화 비교 · 연구용', 'emissions': '기존 배출 계획'}
+MODES = navigation.MODES
 
 
 def render():
@@ -32,7 +31,7 @@ def render():
         st.session_state['planning_imported_mode'] = pending
     st.markdown('<div class="policy-eyebrow">대책 검토 → 같은 조건의 비교 → 계획 저장</div>', unsafe_allow_html=True)
     st.title('우리 지역의 저감대책 비교')
-    st.write('기준 계획에서 대안을 만들고, 우리 지역과 주변 지역의 변화를 확인하세요.')
+    st.write('장기 투자와 단기 비상 대응 중 검토 목적을 선택하세요. 각 화면의 계획과 계산 기록은 따로 보존됩니다.')
     # Initialize state before the radio is created, including when switching workflow.
     mode = st.session_state.get('pw_mode', st.session_state.get('planning_active_mode', 'long_term'))
     document = state.initialize(mode, geo, curve, 2023)
@@ -41,6 +40,8 @@ def render():
     if mode != st.session_state.planning_loaded_mode:
         st.rerun()
     st.session_state['planning_active_mode'] = mode
+    navigation.render_mode_guide(mode)
+    guide = navigation.journey(mode)
     # Hidden reference/B widgets must not erase their saved inputs on later reruns.
     for key in PACKAGES:
         widget = f'pw_rate_{key}'
@@ -49,7 +50,7 @@ def render():
     if note:
         st.success(note)
     if mode == 'research' and curve is None:
-        st.info('연구용 농도 반응 자료가 준비되지 않았습니다. 위의 지역별 배출 계획에서 대책을 구성하고 저장할 수 있습니다.')
+        st.info('연구용 농도 반응 자료가 준비되지 않았습니다. 위의 장기 투자 계획 또는 단기 비상 대응에서 대책을 구성하고 저장할 수 있습니다.')
         if curve_error:
             with st.expander('자료 확인'):
                 st.text(curve_error)
@@ -69,13 +70,10 @@ def render():
             st.session_state.pw_base_year = years[-1]
     names = dict(zip(curve.bundle['receptor_ids'], curve.bundle['receptor_names'])) if mode == 'research' else dict(zip(geo.sgg_code, geo.sido_name + ' ' + geo.sgg_short_name))
     draft = deepcopy(document['draft'])
-    name_col, save_col = st.columns([3, 1], vertical_alignment='bottom')
-    with name_col:
-        st.text_input('계획 이름', max_chars=120, key='pw_name')
-    save_slot = save_col.empty()
+    st.text_input('계획 이름', max_chars=120, key='pw_name')
     inputs_ui.render_import_panel(geo, curve)
     with st.container(border=True, key='planning_context'):
-        st.subheader('1. 내 지역과 비교 기준')
+        st.subheader(guide['context'])
         a, b = st.columns(2)
         a.selectbox('결과를 볼 지역', list(names), format_func=names.get, key='pw_region',
                     help='결과를 확인할 지역입니다. 이미 등록한 정책의 적용 지역은 바뀌지 않습니다.')
@@ -108,41 +106,55 @@ def render():
         for key in draft:
             if key not in ('plans', 'reductions'):
                 draft[key] = deepcopy(st.session_state.get(f'pw_{key}', draft[key]))
+        # Observed-context integration: decision_support.render_context belongs here,
+        # after the selected region/period is reflected in draft and before policies.
         inputs_ui.render_context(draft, geo, capss if mode != 'research' else None)
-    left, right = st.columns([1, 1.45], gap='large')
     editor_pending = False
-    with left:
-        with st.container(border=True, key='policy_editor_card'):
-            if mode == 'research':
-                inputs_ui.render_research_inputs(draft)
-            else:
-                st.subheader('2. 대책과 적용 규모')
-                editor.load_editor()
-                if not st.session_state.get(editor_key('rp_targets')):
-                    st.session_state[editor_key('rp_targets')] = [draft['region']]
-                st.button('내 지역에 새 정책 작성', on_click=state.reset_editor, args=(draft['region'],), key='pw_use_region')
-                editor_pending = editor.render_editor(geo, geo.sgg_code.tolist(), names, date(draft['year'], 1, 1),
-                    draft['base_year'], draft.get('project_kind', 'legacy'), *evaluation_window(draft))
-            inputs_ui.render_copy_controls(draft)
+    plans_slot = None
+    with st.container(border=True, key='policy_editor_card'):
+        st.subheader(guide['policies'])
+        st.caption(guide['policy_help'])
+        # Enable B before the editor computes its selectable packages.
+        inputs_ui.render_copy_controls(draft)
+        draft['b_enabled'] = st.session_state.pw_b_enabled
+        if mode == 'research':
+            inputs_ui.render_research_inputs(draft)
+        else:
+            # Fill after calculation so counts and change status describe the
+            # latest snapshot even on the run that the calculate button fires.
+            plans_slot = st.empty()
+            st.markdown('#### 정책 추가·수정')
+            editor.load_editor()
+            if not st.session_state.get(editor_key('rp_targets')):
+                st.session_state[editor_key('rp_targets')] = [draft['region']]
+            st.button('내 지역에 새 정책 작성', on_click=state.reset_editor, args=(draft['region'],), key='pw_use_region')
+            editor_pending = editor.render_editor(geo, geo.sgg_code.tolist(), names, date(draft['year'], 1, 1),
+                draft['base_year'], draft.get('project_kind', 'legacy'), *evaluation_window(draft))
+            editor_pending = bool(editor_pending or st.session_state.get('regional_editing'))
+        with st.expander('계획 전체의 근거·가정'):
             st.text_area('입력 근거 · 주요 가정', max_chars=4000, key='pw_input_note',
                          placeholder='예: 대상 비중의 출처, 아직 확인하지 못한 효율, 비교 목적')
             st.caption('빈 기본값은 권장 목표가 아닙니다. 실제 근거가 없으면 가정임을 남겨 주세요.')
-        if mode != 'research':
-            inputs_ui.render_plans(draft, names)
     draft['input_note'] = st.session_state.pw_input_note
     draft['plans'] = {key: deepcopy(st.session_state[package]) for key, package in PACKAGES.items()}
     draft['reductions'] = {key: st.session_state.get(f'pw_rate_{key}', 0.) for key in PACKAGES}
     draft['b_enabled'] = st.session_state.pw_b_enabled
+    # Direct-cost input integration: decision_support.render_economics(draft)
+    # belongs here, after current A/B policies and before update_draft.
     document = update_draft(document, draft)
     st.session_state.planning_documents[mode] = document
     versions = data.data_versions(mode, curve)
     if revisions != data.input_revision():
         st.warning('자료를 읽는 중 파일이 변경되었습니다. 화면을 새로고침해 주세요.')
         return
-    with right:
-        with st.container(border=True, key='policy_result_card'):
-            results.render(draft, document, versions, names, geo, curve, inputs, editor_pending, revisions)
-    with save_slot.container():
+    with st.container(border=True, key='policy_result_card'):
+        results.render(draft, document, versions, names, geo, curve, inputs, editor_pending, revisions)
+    if plans_slot is not None:
+        with plans_slot.container():
+            inputs_ui.render_plans(draft, names, document.get('calculation'))
+    with st.container(border=True, key='planning_save'):
+        st.subheader('4. 저장·공유')
+        st.caption('계획 파일은 다음 작업을 이어갈 때, 보고서·CSV는 계산 결과를 공유할 때 사용하세요.')
         invalid = None
         saved = ''
         try:
@@ -151,7 +163,11 @@ def render():
         except (ValueError, TypeError, KeyError) as exc:
             invalid = str(exc)
         st.download_button('계획 파일 저장', saved,
-                           'clicomap-plan.json', 'application/json', key='pw_save', width='stretch', disabled=bool(invalid))
+                           'clicomap-plan.json', 'application/json', key='pw_save', width='stretch',
+                           disabled=bool(invalid) or bool(editor_pending))
         if invalid:
             st.caption(f'저장 전 확인: {invalid}')
+        if editor_pending:
+            st.caption('저장 전 정책 입력을 먼저 추가·수정 저장하거나 취소하세요. 편집 중인 입력은 계획 파일에 포함되지 않습니다.')
+        results.render_downloads(draft, document, versions, names, geo, curve, inputs, editor_pending, revisions)
     st.caption('입력은 현재 세션에만 보존됩니다. 다음에 이어서 작업하려면 계획 파일을 저장하세요.')

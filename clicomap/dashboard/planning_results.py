@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from . import policy_editor as editor, policy_map, theme, project_results, planning_exports
+from . import policy_editor as editor, policy_map, theme, project_results, planning_exports, planning_navigation as navigation
 from .planning_calculation import evaluate_plan
 from clicomap.planning.contracts import PlanningInputs
 from clicomap.planning.drafts import document_mode, period_label
@@ -105,17 +105,21 @@ def _result_details(calculation, names, geo):
 
 
 def render(draft, document, versions, names, geo, curve, inputs, editor_pending=False, revisions=()):
-    st.subheader('3. 결과 비교 · 저장')
+    guide = navigation.journey(document_mode(draft))
+    st.subheader(guide['results'])
     calculation = document.get('calculation')
     imported = st.session_state.get('planning_imported_mode') == document_mode(draft)
     stale = is_stale(calculation, draft, versions) or imported
     calculation_status = st.empty()
     if stale and calculation:
         calculation_status.warning('설정이 변경되었거나 불러온 기록입니다. 아래는 이전 계산 결과입니다. 다시 계산해 현재 계획에 반영하세요.')
+    elif calculation and not editor_pending:
+        calculation_status.success('현재 등록한 계획의 계산 결과입니다. 입력을 바꾸면 다시 계산해 주세요.')
     else:
         st.caption('기준과 대안을 같은 조건에서 계산합니다. 정책 편집 중이면 먼저 수정 저장해 주세요.')
-    if editor_pending:
-        st.info('저장하지 않은 정책 입력이 있습니다. 정책 입력에서 추가·수정 저장한 뒤 계산하세요.')
+    navigation.render_pending_recovery(draft, editor_pending)
+    comparison = '기준 · A안 · B안' if draft['b_enabled'] else '기준 · A안'
+    st.caption(f'이번 계산: {comparison} · 같은 지역·기간·공통 조건으로 비교합니다.')
     if st.button('다시 계산' if calculation else '기준과 대안 비교하기', type='primary', width='stretch', key='pw_calculate',
                  disabled=editor_pending or bool(st.session_state.get('regional_editing'))):
         try:
@@ -136,20 +140,37 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     if calculation is None:
         st.session_state.pop('planning_daily_export', None)
         st.markdown('### 첫 비교를 준비하고 있어요')
-        st.write('기준을 확인하고 A안의 규모를 입력한 뒤 비교하세요. A안을 복사하면 B안도 함께 볼 수 있습니다.')
+        st.write(guide['empty'])
         st.caption('아직 계산하지 않았습니다. 0인 결과나 임의의 예측값을 미리 표시하지 않습니다.')
         return
     if stale:
         st.caption('이전 결과의 지역·기간·입력은 아래 계산 기록을 따릅니다. 현재 편집 내용으로 해석하지 마세요.')
+    elif editor_pending:
+        st.caption('아래는 편집 전 등록 정책의 계산 결과입니다. 저장 전 입력은 반영되지 않았습니다.')
     _local_results(calculation, names)
     if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
         project_results.render(calculation, stale=stale)
+    # Direct-cost result integration belongs here, alongside the calculated
+    # alternatives and before detailed results and the separate save/share step.
+    _result_details(calculation, names, geo)
+
+
+def render_downloads(draft, document, versions, names, geo, curve, inputs, editor_pending=False, revisions=()):
+    """Share only the displayed snapshot; keep project exports explicitly requested."""
+    calculation = document.get('calculation')
+    if calculation is None:
+        st.caption('계획 입력은 지금 저장할 수 있습니다. 보고서·CSV는 3단계에서 계산한 뒤 내려받으세요.')
+        return
+    imported = st.session_state.get('planning_imported_mode') == document_mode(draft)
+    stale = is_stale(calculation, draft, versions) or imported
+    editing = editor_pending or bool(st.session_state.get('regional_editing'))
+    if stale:
+        st.caption('계획 파일에는 현재 등록 입력과 이전 계산 기록을 보존합니다. 현재 결과를 공유하려면 다시 계산하세요.')
     a, b = st.columns(2)
     a.download_button('요약 보고서 내려받기', report_html(calculation, names), 'clicomap-summary.html', 'text/html',
-                      disabled=stale, width='stretch', key='pw_report')
+                      disabled=stale or editing, width='stretch', key='pw_report')
     b.download_button('지역별 결과 CSV', regional_results_csv(calculation, names), 'clicomap-results.csv', 'text/csv',
-                      disabled=stale, width='stretch', key='pw_csv')
+                      disabled=stale or editing, width='stretch', key='pw_csv')
     st.caption('요약은 브라우저에서 열어 인쇄할 수 있습니다. 계획 JSON에는 입력·계산 결과·자료 버전을 함께 저장합니다.')
     planning_exports.render(calculation, PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions),
-                            names, stale=stale, editing=editor_pending or bool(st.session_state.get('regional_editing')))
-    _result_details(calculation, names, geo)
+                            names, stale=stale, editing=editing)

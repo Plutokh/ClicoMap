@@ -46,7 +46,7 @@ def render_import_panel(geo, curve):
     with st.expander('저장한 계획 불러오기'):
         uploaded = st.file_uploader('계획 JSON 파일', type=['json'], key='pw_upload',
                                     help='v5/v4 계획 또는 이전 v3 설정 파일. 파일 선택만으로 현재 계획을 바꾸지 않습니다.')
-        st.caption('불러오면 이 비교 유형의 현재 입력을 대체합니다. 필요한 계획은 먼저 상단의 계획 파일 저장으로 내려받으세요.')
+        st.caption('불러오면 이 비교 유형의 현재 입력을 대체합니다. 필요한 계획은 먼저 4단계의 계획 파일 저장으로 내려받으세요.')
         current = st.session_state.get('planning_documents', {}).get(st.session_state.get('planning_active_mode'), {})
         original = migration_source_bytes(current)
         if original is not None:
@@ -96,7 +96,6 @@ def render_import_panel(geo, curve):
 
 
 def render_research_inputs(draft):
-    st.subheader('2. 비교할 대안 구성')
     st.caption('감축 대상은 충청남도 전체 Industry 배출 묶음입니다. 결과 지역을 바꿔도 감축 대상은 이동하지 않습니다.')
     if draft['reference_mode'] == 'planned':
         st.number_input('기준 계획 감축률 (%)', 0., 30., step=1., key='pw_rate_reference')
@@ -110,6 +109,9 @@ def render_research_inputs(draft):
 
 
 def render_copy_controls(draft):
+    st.toggle('B안도 함께 비교', key='pw_b_enabled',
+              help='켜면 A/B를 함께 구성하고 계산합니다. 꺼도 등록한 B안은 보존됩니다.')
+    st.caption('A/B는 각각 독립적인 전체 계획입니다. B안을 켠 뒤 아래에서 편집할 계획을 선택하세요.')
     a, b = st.columns(2)
     with a:
         has_a = bool(st.session_state.get('pw_rate_A', 0)) if draft['workflow'] == 'research' else bool(st.session_state.regional_policies)
@@ -129,25 +131,48 @@ def render_copy_controls(draft):
             st.button('A안 복사해 B안 만들기', on_click=state.copy_plan, args=('A', 'B'), width='stretch', key='pw_copy_b')
 
 
-def render_plans(draft, names):
-    for key in ('reference', 'A', 'B'):
-        if key == 'B' and not draft['b_enabled']:
-            continue
-        if key == 'reference' and draft['reference_mode'] == 'none':
-            continue
-        package = PACKAGES[key]
-        records = st.session_state[package]
-        with st.expander(f'{"기준 계획" if key == "reference" else key + "안"} · 저장된 정책 {len(records)}개', expanded=bool(records)):
+def _render_policy_records(key, names):
+    package = PACKAGES[key]
+    for index, spec in enumerate(st.session_state[package]):
+        st.write(f'**{index + 1}. {policy_description(spec, names)}**')
+        st.caption(f'{spec["start_date"]} ~ {spec["end_date"]} · 대상 {spec.get("eligible_fraction", 1):.0%} · 실현율 {spec.get("efficiency", 1):.0%} · {", ".join(spec.get("pollutants") or SPECIES_LABELS)}')
+        if spec.get('pollutants') is None:
+            st.warning('이전 파일에 적용 물질이 지정되지 않아 모든 물질 감축으로 가정합니다. 수정에서 실제 대상 물질을 선택해 주세요.')
+        a, b = st.columns(2)
+        a.button('수정', key=f'edit_{package}_{index}', on_click=editor.queue_edit, args=(package, index), width='stretch')
+        b.button('삭제', key=f'delete_{package}_{index}', on_click=editor.remove_policy, args=(package, index), width='stretch')
+
+
+def render_plans(draft, names, calculation=None):
+    st.markdown('#### 등록한 대안 한눈에 보기')
+    for col, key in zip(st.columns(2), ('A', 'B')):
+        records = st.session_state[PACKAGES[key]]
+        enabled = key == 'A' or st.session_state.pw_b_enabled
+        with col, st.container(border=True):
+            st.markdown(f'**{key}안 · 등록 정책 {len(records)}개**')
+            if not enabled:
+                st.caption('비교 제외 · 등록한 정책은 보존됩니다. 위의 «B안도 함께 비교»를 켜면 다시 사용할 수 있습니다.')
+                continue
+            if calculation is None:
+                st.caption('미계산 · 등록한 정책으로 비교를 시작하세요.')
+            elif records != calculation['input']['plans'][key]:
+                st.caption('정책 변경 · 다시 계산 필요')
+            else:
+                st.caption('마지막 계산과 등록 정책 동일 · 지역·기간 등 공통 조건도 확인하세요.')
             if not records:
-                st.caption('추가 조치 없음 · 기준 재고에 포함된 과거 정책은 유지합니다.')
-            for index, spec in enumerate(records):
-                st.write(f'**{policy_description(spec, names)}**')
-                st.caption(f'{spec["start_date"]} ~ {spec["end_date"]} · 대상 {spec.get("eligible_fraction", 1):.0%} · 실현율 {spec.get("efficiency", 1):.0%} · {", ".join(spec.get("pollutants") or SPECIES_LABELS)}')
-                if spec.get('pollutants') is None:
-                    st.warning('이전 파일에 적용 물질이 지정되지 않아 모든 물질 감축으로 가정합니다. 수정에서 실제 대상 물질을 선택해 주세요.')
-                a, b = st.columns(2)
-                a.button('수정', key=f'edit_{package}_{index}', on_click=editor.queue_edit, args=(package, index), width='stretch')
-                b.button('삭제', key=f'delete_{package}_{index}', on_click=editor.remove_policy, args=(package, index), width='stretch')
+                st.caption('추가 조치 없음 · 기준 재고의 과거 정책은 유지합니다.')
+                if key == 'B':
+                    st.info('B안이 비어 있습니다. A안을 복사하거나 편집할 계획에서 B안을 골라 정책을 추가하세요. 빈 B안은 추가 조치 없음으로 비교됩니다.')
+            else:
+                with st.expander(f'{key}안 정책 목록 · 수정·삭제', expanded=True):
+                    _render_policy_records(key, names)
+    if draft['reference_mode'] == 'planned':
+        records = st.session_state[PACKAGES['reference']]
+        with st.expander(f'기준 계획 · 등록 정책 {len(records)}개'):
+            if records:
+                _render_policy_records('reference', names)
+            else:
+                st.caption('추가 조치 없음 · 기준 재고의 과거 정책은 유지합니다.')
     if draft['reference_mode'] == 'planned':
         st.caption('A/B는 독립적인 전체 계획입니다. 기준 변경이 A/B에 자동 적용되지는 않습니다. 유지할 조치는 기준에서 다시 복사하거나 해당 안에서 수정하세요.')
 
@@ -178,12 +203,15 @@ def render_project_period(draft, capss):
         if st.session_state.pw_end_year not in range(st.session_state.pw_year, base + 6):
             st.session_state.pw_end_year = st.session_state.pw_year
         b.selectbox('평가 종료연도', list(range(st.session_state.pw_year, base + 6)), key='pw_end_year')
+        st.caption(f'투자 평가기간 · {st.session_state.pw_year}~{st.session_state.pw_end_year}년 · 연도별·누적 감축량을 비교합니다.')
         st.caption('도입 일정은 아래 대책별로 정합니다. 도입 종료 후에도 차량·설비의 효과는 유지됩니다.')
     else:
         start = a.date_input('평가 시작일', date.fromisoformat(st.session_state.pw_start), key='pw_start_date')
         end = b.date_input('평가 종료일', date.fromisoformat(st.session_state.pw_end), key='pw_end_date')
         st.session_state.pw_start, st.session_state.pw_end = str(start), str(end)
         st.session_state.pw_year = start.year
+        if end >= start:
+            st.caption(f'비상 대응 평가기간 · {start:%Y.%m.%d}~{end:%Y.%m.%d} · {(end - start).days + 1}일')
         st.caption('같은 평가기간에서 A/B를 비교합니다. 최대 30일 · 실제 시행일은 아래 대책별로 선택하세요.')
     species = [p for p, column in POLLUTANTS.items() if column in capss]
     if st.session_state.pw_pollutant not in species:
