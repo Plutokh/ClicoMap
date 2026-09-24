@@ -1,6 +1,8 @@
 """Explicit net-emission goals for early policy screening, never inferred efficacy."""
 from dataclasses import asdict
 from itertools import combinations
+from datetime import date
+from clicomap.scenarios.industrial_shutdown import is_shutdown
 
 from clicomap.scenarios.regional import PolicyScenario, POLICY_SECTORS, POLLUTANTS
 
@@ -24,7 +26,8 @@ def comparison_basis(draft, plan=None):
     plans = ['reference'] if draft.get('reference_mode') == 'planned' else []
     plans += [plan] if plan else (['A', 'B'] if draft.get('b_enabled') else ['A'])
     goals = any(is_goal(spec) for key in plans for spec in draft['plans'][key])
-    return '목표 달성 가정 포함' if goals else '세부 가정 기반'
+    shutdown = any(is_shutdown(spec) for key in plans for spec in draft['plans'][key])
+    return '목표 달성 가정 포함' if goals else '전면중단 자료 산정 포함' if shutdown else '세부 가정 기반'
 
 
 def validate_goal_overlap(records):
@@ -34,7 +37,7 @@ def validate_goal_overlap(records):
     remain active after deployment ends, so end_date is not their overlap bound.
     """
     for a, b in combinations(records, 2):
-        if not (is_goal(a) or is_goal(b)):
+        if not (is_goal(a) or is_goal(b) or is_shutdown(a) or is_shutdown(b)):
             continue
         if not set(a['targets']) & set(b['targets']):
             continue
@@ -44,5 +47,7 @@ def validate_goal_overlap(records):
             continue
         end_a = a['end_date'] if a.get('effect_mode', 'persistent') == 'temporary' else '9999-12-31'
         end_b = b['end_date'] if b.get('effect_mode', 'persistent') == 'temporary' else '9999-12-31'
-        if max(a['start_date'], b['start_date']) <= min(end_a, end_b):
+        if max(date.fromisoformat(a['start_date']), date.fromisoformat(b['start_date'])) <= min(date.fromisoformat(end_a), date.fromisoformat(end_b)):
+            if is_shutdown(a) or is_shutdown(b):
+                raise ValueError('전면중단 대상과 같은 지역·물질·기간의 사업장 대책이 겹칩니다. 중복 대상을 구별할 자료가 없어 합산할 수 없습니다. A/B로 나누어 비교해 주세요.')
             raise ValueError('같은 지역·물질·기간의 같은 부문 목표가 겹칩니다. 하나의 합산 목표로 수정하거나 A/B로 나누어 비교해 주세요.')

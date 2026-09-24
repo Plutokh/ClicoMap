@@ -21,6 +21,7 @@ from .documents import fingerprint
 from .drafts import active_reference, evaluation_window
 from .validation import validate_draft
 from .policy_goals import comparison_basis
+from .industrial_shutdown import active_shutdowns
 
 
 _PLANS = ("A", "B")
@@ -42,7 +43,8 @@ _CSV_BATCH_ROWS = 10_000
 
 def _export_fields(calculation):
     # Preserve the exact existing CSV contract for plans without goal inputs.
-    return (*_FIELDS, 'comparison_basis') if comparison_basis(calculation['input']) == '목표 달성 가정 포함' else _FIELDS
+    fields = (*_FIELDS, 'comparison_basis') if comparison_basis(calculation['input']) != '세부 가정 기반' else _FIELDS
+    return (*fields, 'shutdown_sources') if active_shutdowns(calculation['input']) else fields
 
 
 def _validate_chunk(chunk, codes, start, end):
@@ -87,6 +89,9 @@ def _export_frame(chunk, regions, names, plan, calculation, versions_json):
     fields = _export_fields(calculation)
     if 'comparison_basis' in fields:
         frame["comparison_basis"] = comparison_basis(calculation['input'], plan)
+    if 'shutdown_sources' in fields:
+        from .industrial_shutdown import sources_json
+        frame['shutdown_sources'] = sources_json(calculation['input'], plan)
     return frame.loc[:, list(fields)]
 
 

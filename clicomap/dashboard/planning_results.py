@@ -13,6 +13,8 @@ from clicomap.reporting.project_report import report_html
 from clicomap.reporting.project_export import regional_results_csv
 from .policy_presentation import change_label
 from clicomap.planning.policy_goals import comparison_basis, GOAL_CONDITION
+from clicomap.reporting.industrial_shutdown import cards_html
+from clicomap.planning.industrial_shutdown import result_cards
 
 
 def _local_results(calculation, names):
@@ -25,15 +27,22 @@ def _local_results(calculation, names):
         if basis == '목표 달성 가정 포함':
             st.info(GOAL_CONDITION)
             st.caption('다음 확인: 이 목표를 달성할 수 있는 시행 규모와 예산을 검토하세요. 자료가 준비되면 세부 산정으로 보완할 수 있습니다.')
+        elif basis == '전면중단 자료 산정 포함':
+            st.caption('대상 설비의 배출자료와 중단 기간으로 산정합니다. 자료 출처와 추가 확인사항은 카드에서 볼 수 있습니다.')
         else:
             st.caption('입력한 시행 규모와 가정을 적용한 비교입니다. 실사례로 확인된 정책 효과와는 구분하세요.')
     local = [r for r in calculation['records'] if r['region'] == d['region']]
     st.markdown(f'### {names.get(d["region"], d["region"])}의 변화')
     calculated_at = datetime.fromisoformat(calculation['calculated_at']).astimezone(timezone(timedelta(hours=9)))
     st.caption(f'{period_label(d)} · 각 대안 − 기준 계획 · 마지막 계산 {calculated_at:%Y-%m-%d %H:%M} KST')
-    columns = st.columns(max(len(local), 1))
+    cards = cards_html(calculation)
+    if cards:
+        st.html(cards)
+    card_plans = {card['plan'] for card in result_cards(calculation)}
+    other_rows = [row for row in local if row['plan'] not in card_plans]
+    columns = st.columns(len(other_rows)) if other_rows else []
     key, unit = ('delta_pm25', 'µg/m³') if research else ('delta_emission_tonnes', 't') if project else ('delta_emission_tpy', 't/년 상당')
-    for col, row in zip(columns, local):
+    for col, row in zip(columns, other_rows):
         col.metric(f'{row["plan"]}안 · {"PM2.5 농도" if research else d["pollutant"] + (" 기간 총배출" if project else " 배출")}',
                    change_label(np.nan if row[key] is None else row[key], unit))
     if len(local) == 2:

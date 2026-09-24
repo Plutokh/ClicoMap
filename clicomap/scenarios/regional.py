@@ -7,6 +7,7 @@ import pandas as pd
 
 from clicomap.pipeline.spatial import weight_matrix
 from .policy_schedule import schedule_fraction, validate_schedule
+from .industrial_shutdown import BASIS as SHUTDOWN, SECTORS as SHUTDOWN_SECTORS, validate_shutdown, inventory_fraction, validate_overlap
 
 POLICY_SECTORS = {
     'ev_transition': ['도로이동오염원'],
@@ -40,6 +41,9 @@ class PolicyScenario:
     target_group: str = ''
     assumption_note: str = ''
     input_basis: str = 'detailed'
+    shutdown_baseline_tpy: float | None = None
+    shutdown_baseline_year: int | None = None
+    shutdown_source: str = ''
 
     def validate(self, codes):
         if self.policy_type not in POLICY_SECTORS:
@@ -69,8 +73,9 @@ class PolicyScenario:
         if self.effective_start() > pd.Timestamp(self.end_date):
             raise ValueError('Implementation lag places commissioning after deployment/operating end')
         validate_schedule(self)
-        if self.input_basis not in ('detailed', 'emission_goal'):
+        if self.input_basis not in ('detailed', 'emission_goal', SHUTDOWN):
             raise ValueError('지원하지 않는 정책 입력 방식입니다.')
+        validate_shutdown(self)
         if self.input_basis == 'emission_goal':
             # A net sector goal already includes coverage, adoption and compliance.
             # It must not silently acquire a second set of reduction multipliers.
@@ -112,6 +117,7 @@ class _PreparedInventory:
         if pollutant not in POLLUTANTS:
             raise ValueError('Unknown pollutant')
         self.pollutant = pollutant
+        self.base_year = base_year
         col = POLLUTANTS[pollutant]
         self.base = emissions.loc[emissions.year.eq(base_year) & emissions.sgg_code.isin(self.codes),
                                   ['sgg_code', 'sector', col]].copy().reset_index(drop=True)
@@ -139,13 +145,15 @@ class _PreparedInventory:
             policy_key = _policy_key(policy)
             if policy_key not in self.masks:
                 selected = (self.base.sgg_code.isin(policy.targets)
-                            & self.base.sector.isin(POLICY_SECTORS[policy.policy_type])).to_numpy()
+                            & self.base.sector.isin(SHUTDOWN_SECTORS if policy.input_basis == SHUTDOWN else POLICY_SECTORS[policy.policy_type])).to_numpy()
                 complete = (set(self.base.loc[selected, 'sgg_code']) == set(policy.targets)
                             and not pd.isna(self.values[selected]).any())
                 self.masks[policy_key] = selected, complete
             selected, complete = self.masks[policy_key]
             if fraction > 0 and not complete:
                 raise ValueError('Selected target/sector lacks this pollutant baseline; no zero filling')
+            if policy.input_basis == SHUTDOWN and self.pollutant in policy.pollutants:
+                fraction *= inventory_fraction(policy, self.values[selected], self.base_year)
             remaining[selected] *= 1 - fraction
         values = self.values * factor * (remaining - 1)
         values[remaining == 1] = 0.
@@ -170,6 +178,7 @@ def simulate_regional(emissions, edges, codes, policies, date, base_year, pollut
     if prepared is not None:
         delta = prepared.delta(policies, date, factor)
     else:
+        validate_overlap(policies)
         for policy in policies:
             policy.validate(codes)
         col = POLLUTANTS[pollutant]
@@ -185,11 +194,16 @@ def simulate_regional(emissions, edges, codes, policies, date, base_year, pollut
             if policy.pollutants is not None and pollutant not in policy.pollutants:
                 continue
             fraction = policy.fraction(date)
-            selected = base.sgg_code.isin(policy.targets) & base.sector.isin(POLICY_SECTORS[policy.policy_type])
+            selected = base.sgg_code.isin(policy.targets) & base.sector.isin(
+                SHUTDOWN_SECTORS if policy.input_basis == SHUTDOWN else POLICY_SECTORS[policy.policy_type])
             if fraction > 0:
                 available = base[selected]
                 if set(available.sgg_code) != set(policy.targets) or available[col].isna().any():
                     raise ValueError('Selected target/sector lacks this pollutant baseline; no zero filling')
+            if policy.input_basis == SHUTDOWN:
+                # The scalar paired caller supplies projected inventory; the
+                # cohort source is in the base year, like the prepared path.
+                fraction *= inventory_fraction(policy, base.loc[selected, col].to_numpy() / factor, base_year)
             base.loc[selected, 'remaining_fraction'] *= 1 - fraction
         base['delta_emission_tpy'] = base[col] * (base.remaining_fraction - 1)
         # Unchanged sectors with missing species are irrelevant to the intervention.

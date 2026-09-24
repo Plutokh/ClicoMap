@@ -5,6 +5,7 @@ import streamlit as st
 from .planning_keys import editor_key, is_editor_key
 from clicomap.scenarios.regional import PolicyScenario, vehicle_share
 from clicomap.planning.policy_goals import validate_goal_overlap, is_goal
+from clicomap.scenarios.industrial_shutdown import BASIS as SHUTDOWN, is_shutdown
 from clicomap.scenarios.policy_catalog import kinds_for, validate_project_policy
 from . import policy_schedule_inputs
 from .planning_state import reset_editor
@@ -24,6 +25,9 @@ def queue_edit(package, index):
 
 
 def load_editor():
+    if st.session_state.pop('_regional_shutdown_saved', False):
+        st.session_state[editor_key('rp_shutdown_amount')] = 0.
+        st.session_state[editor_key('rp_shutdown_source')] = ''
     if st.session_state.pop('_regional_goal_saved', False):
         st.session_state[editor_key('rp_goal_reduction')] = 0.
         st.session_state[editor_key('rp_goal_note')] = ''
@@ -36,6 +40,17 @@ def load_editor():
     st.session_state[editor_key('rp_goal_reduction')] = float(spec['reduction_pct']) if is_goal(spec) else 0.
     st.session_state[editor_key('rp_goal_note')] = spec.get('assumption_note', '') if is_goal(spec) else ''
     kind = next(label for label, pair in KINDS.items() if pair == (spec['policy_type'], spec['effect_mode']))
+    if is_shutdown(spec):
+        for field, value in {'amount': float(spec['shutdown_baseline_tpy']), 'source': spec['shutdown_source'],
+                             'start': date.fromisoformat(spec['start_date']), 'end': date.fromisoformat(spec['end_date'])}.items():
+            st.session_state[editor_key('rp_shutdown_' + field)] = value
+        st.session_state[editor_key('rp_package')] = package
+        st.session_state['regional_editing'] = (package, index)
+        if st.session_state.pop('_regional_cancel_edit', False):
+            st.session_state.pop('regional_editing', None)
+            st.session_state[editor_key('rp_shutdown_amount')] = 0.
+            st.session_state[editor_key('rp_shutdown_source')] = ''
+        return
     if is_goal(spec):
         # Net emission goals are not vehicle adoption/activity percentages.
         # Never copy them into the detailed form's physically different inputs.
@@ -79,7 +94,7 @@ def remove_policy(package, index):
     st.session_state['regional_notice'] = '정책을 삭제했습니다. 결과 비교에서 다시 계산해 주세요.'
 
 
-def render_editor(geo, codes, names, when, base_year, project_kind='legacy', evaluation_start=None, evaluation_end=None):
+def render_editor(geo, codes, names, when, base_year, project_kind='legacy', evaluation_start=None, evaluation_end=None, *, capss=None):
     editing = st.session_state.get('regional_editing')
     packages = ['regional_policies']
     if st.session_state.get('pw_b_enabled'):
@@ -98,10 +113,15 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
             st.session_state[key] = st.session_state[key]
     if project_kind in ('long_term', 'short_term'):
         labels = {'emission_goal': '목표로 빠르게 비교', 'detailed': '세부 자료로 산정'}
+        if project_kind == 'short_term':
+            labels = {'emission_goal': labels['emission_goal'], SHUTDOWN: '가동중단 자료로 산정', 'detailed': labels['detailed']}
         mode = st.radio('대책 입력 방식', list(labels), format_func=labels.get,
                         horizontal=True, key=editor_key('rp_input_mode'),
                         disabled=bool(st.session_state.get('regional_editing')))
         st.session_state['planning_input_preference'] = mode
+        if mode == SHUTDOWN:
+            from .industrial_shutdown_editor import render
+            return render(codes, names, base_year, evaluation_start, evaluation_end, capss, save_policy)
         if mode == 'emission_goal':
             from .policy_goal_editor import render
             return render(codes, names, base_year, project_kind, evaluation_start, evaluation_end,
@@ -137,6 +157,8 @@ def save_policy(draft, package, codes, base_year, project_kind):
     st.session_state.pop('regional_editing', None)
     if draft.input_basis == 'emission_goal':
         st.session_state['_regional_goal_saved'] = True
+    if draft.input_basis == SHUTDOWN:
+        st.session_state['_regional_shutdown_saved'] = True
     st.session_state['regional_notice'] = '정책을 계획에 저장했습니다. 결과 비교에서 계산해 주세요.'
     st.rerun()
 

@@ -129,7 +129,7 @@ def render():
                 st.session_state[editor_key('rp_targets')] = [draft['region']]
             st.button('내 지역에 새 정책 작성', on_click=state.reset_editor, args=(draft['region'],), key='pw_use_region')
             editor_pending = editor.render_editor(geo, geo.sgg_code.tolist(), names, date(draft['year'], 1, 1),
-                draft['base_year'], draft.get('project_kind', 'legacy'), *evaluation_window(draft))
+                draft['base_year'], draft.get('project_kind', 'legacy'), *evaluation_window(draft), capss=capss)
             editor_pending = bool(editor_pending or st.session_state.get('regional_editing'))
         with st.expander('계획 전체의 근거·가정'):
             st.text_area('입력 근거 · 주요 가정', max_chars=4000, key='pw_input_note',

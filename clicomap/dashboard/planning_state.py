@@ -12,8 +12,13 @@ PACKAGES = {'reference': 'regional_reference_policies', 'A': 'regional_policies'
 
 def _editor_defaults(draft):
     start, end = evaluation_window(draft)
+    preference = st.session_state.get('planning_input_preference', 'emission_goal')
+    if preference == 'shutdown_annual_v1' and draft.get('project_kind') != 'short_term':
+        preference = 'emission_goal'
     values = {'rp_province': '전체 지역', 'rp_targets': [draft['region']] if draft['workflow'] == 'emissions' else [],
-            'rp_input_mode': st.session_state.get('planning_input_preference', 'emission_goal'),
+            'rp_input_mode': preference,
+            'rp_shutdown_amount': 0., 'rp_shutdown_source': '',
+            'rp_shutdown_start': date.fromisoformat(start), 'rp_shutdown_end': date.fromisoformat(end),
             'rp_goal_reduction': 0., 'rp_goal_note': '',
             'rp_kind': next(iter(kinds_for(draft.get('project_kind', 'legacy'))), '전기차 전환'),
             'rp_reduction': 0., 'rp_coverage': 0., 'rp_efficiency': 100., 'rp_lag': 0, 'rp_ramp': 0,

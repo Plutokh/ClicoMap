@@ -3,6 +3,8 @@ import pandas as pd
 from clicomap.planning.contracts import CalculationSnapshot
 from clicomap.planning.drafts import period_label
 from clicomap.planning.policy_goals import comparison_basis
+from clicomap.planning.industrial_shutdown import active_shutdowns
+from clicomap.planning.industrial_shutdown import sources_json
 
 
 def regional_results_csv(calculation: CalculationSnapshot, names) -> bytes:
@@ -16,8 +18,10 @@ def regional_results_csv(calculation: CalculationSnapshot, names) -> bytes:
     export['emission_unit'] = calculation['emission_unit']
     export['exposure_index_unit'] = 't/년 상당 (물리적 감축 질량 아님)'
     if (calculation['input']['workflow'] == 'emissions'
-            and comparison_basis(calculation['input']) == '목표 달성 가정 포함'):
+            and comparison_basis(calculation['input']) != '세부 가정 기반'):
         export['comparison_basis'] = export.plan.map(lambda plan: comparison_basis(calculation['input'], plan))
+    if active_shutdowns(calculation['input']):
+        export['shutdown_sources'] = export.plan.map(lambda plan: sources_json(calculation['input'], plan))
     return export.to_csv(index=False).encode('utf-8-sig')
 
 
@@ -34,6 +38,8 @@ def local_project_series(calculation: CalculationSnapshot) -> pd.DataFrame:
 
 def project_series_csv(calculation: CalculationSnapshot) -> bytes:
     frame = local_project_series(calculation)
-    if comparison_basis(calculation['input']) == '목표 달성 가정 포함':
+    if comparison_basis(calculation['input']) != '세부 가정 기반':
         frame['comparison_basis'] = frame.plan.map(lambda plan: comparison_basis(calculation['input'], plan))
+    if active_shutdowns(calculation['input']):
+        frame['shutdown_sources'] = frame.plan.map(lambda plan: sources_json(calculation['input'], plan))
     return frame.to_csv(index=False).encode('utf-8-sig')

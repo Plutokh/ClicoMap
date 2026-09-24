@@ -55,6 +55,8 @@ def _regional_totals(frame, codes, column):
 
 
 def _validate_package(policies, codes, base_year):
+    from .industrial_shutdown import validate_overlap, BASIS
+    validate_overlap(policies)
     signatures = []
     for policy in policies:
         record = asdict(policy)
@@ -69,6 +71,8 @@ def _validate_package(policies, codes, base_year):
         raise ValueError('Duplicate identical measures in one package would double-count a policy')
     for policy in policies:
         policy.validate(codes)
+        if policy.input_basis == BASIS and policy.shutdown_baseline_year != base_year:
+            raise ValueError('전면중단 대상 배출량과 지역 자료의 기준연도가 다릅니다.')
         if policy.effective_start().year <= base_year:
             raise ValueError('Policy commissioning is already in/before the inventory year; avoid double-counting historical controls')
 
@@ -144,7 +148,7 @@ def simulate_paired(emissions, edges, codes, policies, date, base_year, pollutan
                 projected[col] = projected[col] * factor
     # The same transport is used for both counterfactual packages on this day.
     transport = weight_matrix(edges, codes, weather, max_km, decay_km) if transport is None else transport
-    kwargs = dict(weather=weather, spillover_ratio=spillover_ratio, max_km=max_km,
+    kwargs = dict(weather=weather, spillover_ratio=spillover_ratio, max_km=max_km, factor=factor,
                   decay_km=decay_km, transport=transport)
     if prepared is not None:
         kwargs.update(prepared=prepared.inventory, factor=factor)

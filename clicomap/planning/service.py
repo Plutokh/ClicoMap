@@ -38,6 +38,9 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
             raise ValueError('연구용 농도 반응 자료가 준비되지 않았습니다.')
     elif inputs.capss is None or inputs.edges is None or inputs.capss.empty or inputs.edges.empty:
         raise ValueError('지역 배출자료와 공간 연결 자료가 필요합니다.')
+    from .industrial_shutdown import active_shutdowns, check_inventory
+    for _, policy in active_shutdowns(draft):
+        check_inventory(policy, inputs.capss, draft['base_year'])
     if decision_evidence is not None:
         from .decision_evidence import validate_evidence
         decision_evidence = validate_evidence(decision_evidence, draft)
@@ -45,5 +48,8 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
     conditions = list(result.conditions)
     if draft['workflow'] == 'emissions' and comparison_basis(draft) == '목표 달성 가정 포함':
         conditions.append(GOAL_CONDITION)
+    if active_shutdowns(draft):
+        from clicomap.scenarios.industrial_shutdown import CONDITION
+        conditions.append(CONDITION)
     return snapshot(draft, inputs.versions, result.records, conditions, result.series,
                     decision_evidence=decision_evidence)

@@ -138,6 +138,9 @@ def _render_policy_records(key, names):
         from clicomap.planning.policy_goals import is_goal
         basis = ('목표 달성 가정 · 시행 규모 미확인' if is_goal(spec) else
                  f'세부 가정 · 대상 {spec.get("eligible_fraction", 1):.0%} · 실현율 {spec.get("efficiency", 1):.0%}')
+        from clicomap.scenarios.industrial_shutdown import is_shutdown
+        if is_shutdown(spec):
+            basis = f'입력 배출자료 기반 · {spec["shutdown_baseline_year"]}년 · 전면중단 가정'
         st.caption(f'{spec["start_date"]} ~ {spec["end_date"]} · {basis} · {", ".join(spec.get("pollutants") or SPECIES_LABELS)}')
         if spec.get('pollutants') is None:
             st.warning('이전 파일에 적용 물질이 지정되지 않아 모든 물질 감축으로 가정합니다. 수정에서 실제 대상 물질을 선택해 주세요.')
