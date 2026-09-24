@@ -143,6 +143,8 @@ def test_file_roundtrip_restores_draft_and_snapshot_in_new_session(app, curve):
 def test_hide_b_then_show_does_not_crash_result_selector(app):
     app.button(key='pw_copy_b').click().run()
     app.button(key='pw_calculate').click().run()
+    app.session_state['pw_result_details'] = True
+    app.run()
     app.radio(key='pw_detail_plan').set_value('B').run()
     app.button(key='pw_hide_b').click().run()
     app.button(key='pw_calculate').click().run()

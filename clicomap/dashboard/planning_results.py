@@ -50,52 +50,65 @@ def _local_results(calculation, names):
         st.caption('다른 지역의 정책을 선택해도 내 지역 결과를 먼저 보여줍니다. 직접 배출 변화 0과 주변 영향은 서로 다릅니다.')
 
 
-def _result_details(calculation, names, geo):
+def _regional_details(calculation, names, geo):
     d = calculation['input']
     research = d['workflow'] == 'research'
     project = d.get('project_kind') in ('long_term', 'short_term')
     frame = pd.DataFrame(calculation['records'])
     frame['지역'] = frame.region.map(names)
-    with st.expander('다른 지역의 변화 · 지도 · 상세 표'):
-        if st.session_state.get('pw_detail_plan') not in frame.plan.unique():
-            st.session_state['pw_detail_plan'] = 'A'
-        plan = st.radio('자세히 볼 대안', list(frame.plan.unique()), format_func=lambda v: v + '안', horizontal=True, key='pw_detail_plan')
-        part = frame[frame.plan.eq(plan)].copy()
-        if research:
-            chart = px.bar(part, x='delta_pm25', y='지역', orientation='h',
-                           labels={'delta_pm25': '기준 대비 PM2.5 변화 (µg/m³)'}, height=500,
-                           color_discrete_sequence=[theme.palette()['accent']])
-            chart.update_layout(margin=dict(l=0, r=0, t=0, b=0), yaxis=dict(autorange='reversed'))
-            st.plotly_chart(theme.style_fig(chart), width='stretch')
-            display = part[['지역', 'delta_pm25', 'guard']].rename(columns={'delta_pm25': '농도 변화 (µg/m³)', 'guard': '설계상 차이 구별 기준 (µg/m³)'})
-            st.caption('17개 시도 경계의 면적 가중 평균입니다. 인구 가중 노출이나 시군구별 결과가 아닙니다.')
-        else:
-            emission = 'delta_emission_tonnes' if project else 'delta_emission_tpy'
-            unit = 't' if project else 't/년 상당'
-            layers = {'직접 배출 변화': (emission, f'배출 변화 ({unit})'),
-                      '주변 영향지표': ('neighbor_emission_exposure_tpy', '주변 영향지표 (t/년 상당)')}
-            layer = st.radio('지도에서 볼 결과', list(layers), horizontal=True, key='pw_map_layer')
-            field, label = layers[layer]
-            part['sgg_code'] = part.region
-            part['sgg_name'] = part['지역']
-            policy_map.render(geo, part, field, label)
-            st.caption('파랑: 감소 · 주황: 증가 · 옅은 색: 작은 변화 · 점: 정책 적용 지역')
-            if st.session_state.get('rp_detail_region') not in part.region.tolist():
-                st.session_state['rp_detail_region'] = d['region']
-            selected = st.selectbox('지역별 결과 찾아보기', part.region.tolist(), format_func=names.get, key='rp_detail_region')
-            row = part.set_index('region').loc[selected]
-            st.write(f'**{names[selected]} · {change_label(row[emission], unit)}**')
-            st.caption(f'이 지역에 연결된 주변 영향지표: {change_label(row.neighbor_emission_exposure_tpy, "t/년 상당")}')
-            display = part[['지역', 'reference_emission_tpy', 'scenario_emission_tpy', 'delta_emission_tpy', 'neighbor_emission_exposure_tpy']].rename(columns={
-                'reference_emission_tpy': '기준 (t/년 상당)', 'scenario_emission_tpy': f'{plan}안 (t/년 상당)',
-                'delta_emission_tpy': '배출 변화 (t/년 상당)', 'neighbor_emission_exposure_tpy': '주변 영향지표 (t/년 상당)'})
-            if project:
-                display = part[['지역', 'reference_emission_tonnes', 'scenario_emission_tonnes', 'reduction_tonnes']].rename(columns={
-                    'reference_emission_tonnes': '기준 기간 배출량 (t)', 'scenario_emission_tonnes': '대안 기간 배출량 (t)',
-                    'reduction_tonnes': '감축량 (t, 양수는 감소)'})
-        st.dataframe(display, hide_index=True, width='stretch')
-        st.caption('빈칸은 미산출 또는 자료 부족입니다. 감축량 열은 양수가 감소이며, 변화량 지도는 음수가 감소입니다.' if project else
-                   '빈칸은 미산출 또는 자료 부족입니다. 감소는 음수, 증가는 양수입니다.')
+    if st.session_state.get('pw_detail_plan') not in frame.plan.unique():
+        st.session_state['pw_detail_plan'] = 'A'
+    plan = st.radio('자세히 볼 대안', list(frame.plan.unique()), format_func=lambda v: v + '안', horizontal=True, key='pw_detail_plan')
+    part = frame[frame.plan.eq(plan)].copy()
+    if research:
+        chart = px.bar(part, x='delta_pm25', y='지역', orientation='h',
+                       labels={'delta_pm25': '기준 대비 PM2.5 변화 (µg/m³)'}, height=500,
+                       color_discrete_sequence=[theme.palette()['accent']])
+        chart.update_layout(margin=dict(l=0, r=0, t=0, b=0), yaxis=dict(autorange='reversed'))
+        st.plotly_chart(theme.style_fig(chart), width='stretch')
+        display = part[['지역', 'delta_pm25', 'guard']].rename(columns={'delta_pm25': '농도 변화 (µg/m³)', 'guard': '설계상 차이 구별 기준 (µg/m³)'})
+        st.caption('17개 시도 경계의 면적 가중 평균입니다. 인구 가중 노출이나 시군구별 결과가 아닙니다.')
+    else:
+        emission = 'delta_emission_tonnes' if project else 'delta_emission_tpy'
+        unit = 't' if project else 't/년 상당'
+        layers = {'직접 배출 변화': (emission, f'배출 변화 ({unit})'),
+                  '주변 영향지표': ('neighbor_emission_exposure_tpy', '주변 영향지표 (t/년 상당)')}
+        layer = st.radio('지도에서 볼 결과', list(layers), horizontal=True, key='pw_map_layer')
+        field, label = layers[layer]
+        part['sgg_code'] = part.region
+        part['sgg_name'] = part['지역']
+        policy_map.render(geo, part, field, label)
+        st.caption('파랑: 감소 · 주황: 증가 · 옅은 색: 작은 변화 · 점: 정책 적용 지역')
+        if st.session_state.get('rp_detail_region') not in part.region.tolist():
+            st.session_state['rp_detail_region'] = d['region']
+        selected = st.selectbox('지역별 결과 찾아보기', part.region.tolist(), format_func=names.get, key='rp_detail_region')
+        row = part.set_index('region').loc[selected]
+        st.write(f'**{names[selected]} · {change_label(row[emission], unit)}**')
+        st.caption(f'이 지역에 연결된 주변 영향지표: {change_label(row.neighbor_emission_exposure_tpy, "t/년 상당")}')
+        display = part[['지역', 'reference_emission_tpy', 'scenario_emission_tpy', 'delta_emission_tpy', 'neighbor_emission_exposure_tpy']].rename(columns={
+            'reference_emission_tpy': '기준 (t/년 상당)', 'scenario_emission_tpy': f'{plan}안 (t/년 상당)',
+            'delta_emission_tpy': '배출 변화 (t/년 상당)', 'neighbor_emission_exposure_tpy': '주변 영향지표 (t/년 상당)'})
+        if project:
+            display = part[['지역', 'reference_emission_tonnes', 'scenario_emission_tonnes', 'reduction_tonnes']].rename(columns={
+                'reference_emission_tonnes': '기준 기간 배출량 (t)', 'scenario_emission_tonnes': '대안 기간 배출량 (t)',
+                'reduction_tonnes': '감축량 (t, 양수는 감소)'})
+    st.dataframe(display, hide_index=True, width='stretch')
+    st.caption('빈칸은 미산출 또는 자료 부족입니다. 감축량 열은 양수가 감소이며, 변화량 지도는 음수가 감소입니다.' if project else
+               '빈칸은 미산출 또는 자료 부족입니다. 감소는 음수, 증가는 양수입니다.')
+
+
+def _result_details(calculation, names, geo):
+    d = calculation['input']
+    research = d['workflow'] == 'research'
+    # Retain selections when lazy content is absent from a closed expander.
+    for key in ('pw_detail_plan', 'pw_map_layer', 'rp_detail_region'):
+        if key in st.session_state:
+            st.session_state[key] = st.session_state[key]
+    details = st.expander('다른 지역의 변화 · 지도 · 상세 표',
+                         key='pw_result_details', on_change='rerun')
+    if details.open:
+        with details:
+            _regional_details(calculation, names, geo)
     with st.expander('계산에 사용한 입력 · 적용 조건'):
         for condition in calculation['conditions']:
             st.write('• ' + condition)

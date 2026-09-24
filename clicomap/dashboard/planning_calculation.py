@@ -9,16 +9,20 @@ from clicomap.scenarios.assessment import simulate_period
 
 
 @st.cache_data(show_spinner=False, max_entries=8)
-def _compute_cached(draft_json, versions_json, codes, revisions, _inputs, _progress):
-    return service.compute_plan(json.loads(draft_json), _inputs, _progress)
+def _compute_cached(calculation_json, versions_json, codes, revisions, _inputs, _request, _progress):
+    return service.compute_plan(_request, _inputs, _progress)
 
 
 def _compute(request, inputs, progress):
     # In-memory callers without file identities must not share file-backed caches.
     if not inputs.cache_key:
         return service.compute_plan(request, inputs, progress)
-    return _compute_cached(dumps(request), dumps(inputs.versions), inputs.codes,
-                           inputs.cache_key, inputs, progress)
+    # These fields describe the document or costs, not the physical comparison.
+    # Validation, stale detection and the fresh snapshot still use the full request.
+    calculation = {key: value for key, value in request.items()
+                   if key not in ('name', 'input_note', 'example', 'decision_support')}
+    return _compute_cached(dumps(calculation), dumps(inputs.versions), inputs.codes,
+                           inputs.cache_key, inputs, request, progress)
 
 
 def evaluate_plan(request, inputs, *, progress=None):

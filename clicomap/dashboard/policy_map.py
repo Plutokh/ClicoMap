@@ -13,9 +13,21 @@ def _map_selection(key):
         st.session_state['rp_detail_region'] = code
 
 
+def _geometry(geo):
+    # Small WKB keys preserve geometry/order/CRS changes without re-encoding
+    # coordinates as JSON on every result selection or theme change.
+    identity = (tuple(geo.sgg_code.astype(str)), tuple(geo.geometry.to_wkb()), str(geo.crs))
+    return _geometry_cached(identity, geo)
+
+
+@st.cache_data(max_entries=2, show_spinner=False)
+def _geometry_cached(identity, _geo):
+    return json.loads(_geo[['sgg_code', 'geometry']].to_json())
+
+
 def render(geo, frame, column, label, empty=False):
     limit = max(float(frame[column].abs().max()), 1e-6) if not empty else 1
-    fig = px.choropleth_map(frame, geojson=json.loads(geo.to_json()), locations='sgg_code',
+    fig = px.choropleth_map(frame, geojson=_geometry(geo), locations='sgg_code',
                             featureidkey='properties.sgg_code', color=column, hover_name='sgg_name',
                             custom_data=['sgg_code'], map_style='white-bg',
                             center={'lat': 36.2, 'lon': 127.8}, zoom=5.35, height=440,
