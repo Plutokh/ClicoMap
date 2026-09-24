@@ -32,6 +32,65 @@ _FIELDS = (
     "scheduled_days", "weather_fallback_fraction", "targeted", "mass_unit",
     "rate_unit", "sign", "input_hash", "data_versions",
 )
+_MASS_FIELDS = _FIELDS[5:9]
+_RATE_FIELDS = _FIELDS[9:13]
+_SUM_FIELDS = (*_MASS_FIELDS, *_RATE_FIELDS, "weather_fallback_fraction")
+_DAY_FIELDS = ("evaluated_days", "active_days", "scheduled_days")
+_CSV_BATCH_ROWS = 10_000
+
+
+def _validate_chunk(chunk, codes, start, end):
+    if not {"date", "sgg_code"} <= set(chunk.columns):
+        raise ValueError("daily export chunk requires region and date columns")
+    if (chunk.empty or not pd.api.types.is_datetime64_any_dtype(chunk.date)
+            or chunk.date.dt.tz is not None or chunk.date.dt.year.nunique() != 1):
+        raise ValueError("daily export chunk must contain exactly one year")
+    year = int(chunk.date.dt.year.dropna().iloc[0])
+    dates = pd.date_range(max(start, pd.Timestamp(year, 1, 1)),
+                          min(end, pd.Timestamp(year, 12, 31)))
+    regions = chunk.sgg_code.astype(str)
+    # Membership, cardinality and uniqueness prove the complete Cartesian grid
+    # without constructing hundreds of thousands of Python (region, day) pairs.
+    identities = pd.DataFrame({"region": regions, "date": chunk.date})
+    if (len(chunk) != len(codes) * len(dates) or not regions.isin(codes).all()
+            or not chunk.date.isin(dates).all() or identities.duplicated().any()):
+        raise ValueError("daily export chunk has missing, duplicate, or out-of-window rows")
+    return year, regions
+
+
+def _export_frame(chunk, regions, names, plan, calculation, versions_json):
+    # Select only exported values; the engine also carries bulky, unused metadata.
+    frame = chunk.reindex(columns=(*_MASS_FIELDS, *_RATE_FIELDS)).copy()
+    frame["targeted"] = chunk.get("targeted", None)
+    frame["region"] = regions
+    labels = {code: names.get(str(code), names.get(code, "")) for code in chunk.sgg_code.unique()}
+    frame["region_name"] = chunk.sgg_code.map(labels)
+    frame["plan"] = plan
+    frame["pollutant"] = calculation["input"]["pollutant"]
+    date_labels = {day: day.strftime("%Y-%m-%d") for day in chunk.date.unique()}
+    frame["date"] = chunk.date.map(date_labels)
+    frame["evaluated_days"] = 1
+    frame["active_days"] = chunk.get("policy_active", pd.Series(False, index=chunk.index)).astype(bool).astype(int)
+    frame["scheduled_days"] = chunk.get("policy_scheduled", pd.Series(False, index=chunk.index)).astype(bool).astype(int)
+    frame["weather_fallback_fraction"] = chunk.get("weather_fallback", np.nan)
+    frame["mass_unit"] = "t"
+    frame["rate_unit"] = "t/year equivalent"
+    frame["sign"] = "alternative_minus_reference"
+    frame["input_hash"] = calculation["input_hash"]
+    frame["data_versions"] = versions_json
+    return frame.loc[:, list(_FIELDS)]
+
+
+def _chunk_totals(frame):
+    numeric = frame[list(_SUM_FIELDS)]
+    numeric = numeric.where(numeric.notna(), np.nan).astype(float)
+    grouped = numeric.groupby(frame.region, sort=False)
+    counts = grouped.size()
+    # One missing day must invalidate the whole period, including across years.
+    totals = grouped.sum(min_count=1).where(grouped.count().eq(counts, axis=0))
+    totals[list(_DAY_FIELDS)] = frame.groupby("region", sort=False)[list(_DAY_FIELDS)].sum()
+    totals["targeted"] = frame.targeted.astype(bool).groupby(frame.region, sort=False).any()
+    return totals
 
 
 def _same(a, b):
@@ -91,7 +150,8 @@ def export_daily_csv(calculation, inputs: PlanningInputs, destination: Path, nam
         raise ValueError("daily export requires complete planning inputs")
     validate_draft(request, list(inputs.codes), [])
     start, end = evaluation_window(request)
-    days = (pd.Timestamp(end) - pd.Timestamp(start)).days + 1
+    start, end = pd.Timestamp(start), pd.Timestamp(end)
+    days = (end - start).days + 1
     if days <= 0 or days > 5 * 366:
         raise ValueError("daily export supports at most five years")
     if request["project_kind"] == "short_term" and days > 30:
@@ -112,8 +172,8 @@ def export_daily_csv(calculation, inputs: PlanningInputs, destination: Path, nam
     fd_num, temp_name = tempfile.mkstemp(prefix=f".{destination.name}.", suffix=".tmp", dir=destination.parent)
     try:
         with os.fdopen(fd_num, "w", encoding="utf-8-sig", newline="") as fd:
-            writer = csv.DictWriter(fd, fieldnames=_FIELDS, extrasaction="raise")
-            writer.writeheader()
+            writer = csv.writer(fd)
+            writer.writerow(_FIELDS)
             for plan in plans:
                 policies = [PolicyScenario(**s) for s in request["plans"][plan]]
                 chunks = simulate_project(inputs.capss, inputs.edges, inputs.codes, policies,
@@ -121,64 +181,46 @@ def export_daily_csv(calculation, inputs: PlanningInputs, destination: Path, nam
                     inputs.weather, request["max_km"], request["decay_km"], request["spill"],
                     request["background"], progress=progress)
                 for chunk in chunks:
-                    if chunk.empty or chunk.date.dt.year.nunique() != 1:
-                        raise ValueError("daily export chunk must contain exactly one year")
-                    year = int(chunk.date.dt.year.iloc[0])
+                    year, regions = _validate_chunk(chunk, inputs.codes, start, end)
                     if (plan, year) in years_seen:
                         raise ValueError("duplicate annual export chunk")
                     years_seen.add((plan, year))
-                    expected_grid = {(code, day) for code in inputs.codes for day in pd.date_range(f"{year}-01-01", f"{year}-12-31") if pd.Timestamp(start) <= day <= pd.Timestamp(end)}
-                    actual_grid = {(str(code), pd.Timestamp(day)) for code, day in zip(chunk.sgg_code, chunk.date)}
-                    if actual_grid != expected_grid or len(chunk) != len(expected_grid):
-                        raise ValueError("daily export chunk has missing, duplicate, or out-of-window rows")
-                    for row in chunk.itertuples(index=False):
-                        values = row._asdict()
-                        code = str(values["sgg_code"])
-                        key = (code, plan)
-                        acc = totals.setdefault(key, {"mass": {}, "rate": {}, "evaluated_days": 0, "active_days": 0, "scheduled_days": 0, "weather_sum": 0., "weather_count": 0, "targeted": False})
-                        for field in ("reference_emission_tonnes", "scenario_emission_tonnes", "delta_emission_tonnes", "reduction_tonnes"):
-                            value = values.get(field)
-                            stat = acc["mass"].setdefault(field, [0., False])
-                            if pd.isna(value): stat[1] = True
-                            elif not stat[1]: stat[0] += float(value)
-                        for field in ("reference_emission_tpy", "scenario_emission_tpy", "delta_emission_tpy", "neighbor_emission_exposure_tpy"):
-                            value = values.get(field); stat = acc["rate"].setdefault(field, [0., 0, False])
-                            if pd.isna(value): stat[2] = True
-                            elif not stat[2]: stat[0] += float(value); stat[1] += 1
-                        acc["evaluated_days"] += 1
-                        acc["active_days"] += int(bool(values.get("policy_active")))
-                        acc["scheduled_days"] += int(bool(values.get("policy_scheduled")))
-                        weather = values.get("weather_fallback")
-                        if not pd.isna(weather): acc["weather_sum"] += float(weather); acc["weather_count"] += 1
-                        acc["targeted"] = bool(acc["targeted"] or values.get("targeted"))
-                        output_row = {
-                            "region": code, "region_name": names.get(code, names.get(values["sgg_code"], "")), "plan": plan, "pollutant": request["pollutant"], "date": pd.Timestamp(values["date"]).strftime("%Y-%m-%d"),
-                            **{f: values.get(f) for f in ("reference_emission_tonnes", "scenario_emission_tonnes", "delta_emission_tonnes", "reduction_tonnes", "reference_emission_tpy", "scenario_emission_tpy", "delta_emission_tpy", "neighbor_emission_exposure_tpy")},
-                            "evaluated_days": 1, "active_days": int(bool(values.get("policy_active"))), "scheduled_days": int(bool(values.get("policy_scheduled"))), "weather_fallback_fraction": values.get("weather_fallback", np.nan), "targeted": values.get("targeted"),
-                            "mass_unit": "t", "rate_unit": "t/year equivalent", "sign": "alternative_minus_reference",
-                            "input_hash": calculation["input_hash"], "data_versions": versions_json,
-                        }
-                        writer.writerow({k: (None if pd.isna(v) else v) for k, v in output_row.items()})
-                        row_count += 1
+                    frame = _export_frame(chunk, regions, names, plan, calculation, versions_json)
+                    partial = _chunk_totals(frame)
+                    if plan in totals:
+                        previous = totals[plan]
+                        combined = previous + partial
+                        combined["targeted"] = previous.targeted | partial.targeted
+                        totals[plan] = combined
+                    else:
+                        totals[plan] = partial
+                    # Keep csv's scalar formatting, quoting and CRLF exactly as
+                    # before. Bound boxed scalar buffers independently of region
+                    # count rather than boxing the entire annual frame at once.
+                    for first in range(0, len(frame), _CSV_BATCH_ROWS):
+                        batch = frame.iloc[first:first + _CSV_BATCH_ROWS]
+                        output = batch.astype(object).where(batch.notna(), None)
+                        writer.writerows(output.itertuples(index=False, name=None))
+                        del batch, output
+                    row_count += len(frame)
+                    del frame, chunk
         if _revision_state(inputs.cache_key) != start_key:
             raise ValueError("planning input revisions changed during export")
         expected_years = {(plan, year) for plan in plans for year in set(pd.date_range(start, end).year)}
         if years_seen != expected_years:
             raise ValueError("daily export has missing annual chunks")
         for key, expected in summary.items():
-            vals = totals.get(key)
-            if vals is None:
+            code, plan = key
+            if plan not in totals or code not in totals[plan].index:
                 raise ValueError("daily export has missing region/plan rows")
-            for field in ("reference_emission_tonnes", "scenario_emission_tonnes", "delta_emission_tonnes", "reduction_tonnes"):
-                stat = vals["mass"][field]; got = np.nan if stat[1] else stat[0]
-                _check_total(got, expected.get(field), field)
-            for field in ("reference_emission_tpy", "scenario_emission_tpy", "delta_emission_tpy", "neighbor_emission_exposure_tpy"):
-                stat = vals["rate"][field]; got = np.nan if stat[2] else stat[0] / stat[1]
-                _check_total(got, expected.get(field), field)
-            for field in ("evaluated_days", "active_days", "scheduled_days"):
+            vals = totals[plan].loc[code]
+            for field in _MASS_FIELDS:
                 _check_total(vals[field], expected.get(field), field)
-            weather = (np.nan if vals['weather_count'] != vals['evaluated_days']
-                       else vals["weather_sum"] / vals["weather_count"])
+            for field in _RATE_FIELDS:
+                _check_total(vals[field] / vals["evaluated_days"], expected.get(field), field)
+            for field in _DAY_FIELDS:
+                _check_total(vals[field], expected.get(field), field)
+            weather = vals["weather_fallback_fraction"] / vals["evaluated_days"]
             _check_total(weather, expected.get("weather_fallback_fraction"), "weather_fallback_fraction")
             _check_total(vals["targeted"], expected.get("targeted"), "targeted")
         os.replace(temp_name, destination)
