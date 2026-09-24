@@ -10,9 +10,9 @@ import json
 import numpy as np
 import pandas as pd
 
-from .regional import POLLUTANTS, simulate_regional
+from .regional import POLLUTANTS, _PreparedInventory, _policy_key, simulate_regional
 
-from clicomap.pipeline.spatial import weight_matrix
+from clicomap.pipeline.spatial import PreparedSpatial, weight_matrix
 
 
 MAX_PERIOD_DAYS = 366
@@ -54,10 +54,67 @@ def _regional_totals(frame, codes, column):
     return totals.reindex(codes).to_numpy()
 
 
+def _validate_package(policies, codes, base_year):
+    signatures = []
+    for policy in policies:
+        record = asdict(policy)
+        record.pop('assumption_note', None)
+        record['targets'] = sorted(record['targets'])
+        if record['pollutants'] is not None:
+            record['pollutants'] = sorted(record['pollutants'])
+        if record['active_dates'] is not None:
+            record['active_dates'] = sorted(record['active_dates'])
+        signatures.append(json.dumps(record, sort_keys=True))
+    if len(set(signatures)) != len(signatures):
+        raise ValueError('Duplicate identical measures in one package would double-count a policy')
+    for policy in policies:
+        policy.validate(codes)
+        if policy.effective_start().year <= base_year:
+            raise ValueError('Policy commissioning is already in/before the inventory year; avoid double-counting historical controls')
+
+
+class _PreparedAssessment:
+    """Call-local static inputs and at most one day's reference/transport."""
+
+    def __init__(self, emissions, edges, codes, base_year, pollutant, max_km, decay_km):
+        self.inventory = _PreparedInventory(emissions, codes, base_year, pollutant)
+        self.totals = _regional_totals(self.inventory.base, self.inventory.codes, POLLUTANTS[pollutant])
+        self.spatial = PreparedSpatial(edges, codes, max_km, decay_km)
+        self.distance = self.spatial.weights()
+        self.base_year = base_year
+        self.packages = set()
+        self.reference_key = None
+        self.reference = None
+        self.reference_transport = None
+
+    def validate_package(self, policies):
+        key = tuple(_policy_key(p) for p in policies)
+        if key not in self.packages:
+            _validate_package(policies, self.inventory.codes, self.base_year)
+            self.packages.add(key)
+
+
+def _daily_weather(weather, start, end, *, allow_empty=False):
+    if weather is None or (allow_empty and weather.empty):
+        return {}
+    if not {'sgg_code', 'date', 'u10_ms', 'v10_ms'} <= set(weather):
+        raise ValueError('Daily meteorology needs region, date and U/V columns')
+    dates = pd.to_datetime(weather.date)
+    if dates.isna().any() or dates.dt.tz is not None or not dates.eq(dates.dt.normalize()).all():
+        raise ValueError('Meteorology must use KST calendar days')
+    # Validate the complete input, even when duplicates lie outside the window.
+    if pd.DataFrame({'sgg_code': weather.sgg_code, 'date': dates}).duplicated().any():
+        raise ValueError('Duplicate daily regional meteorology')
+    within = dates.between(start, end)
+    selected = weather.loc[within, ['sgg_code', 'u10_ms', 'v10_ms']].copy()
+    selected['date'] = dates.loc[within].to_numpy()
+    return dict(tuple(selected.groupby('date')))
+
+
 def simulate_paired(emissions, edges, codes, policies, date, base_year, pollutant='NOx',
                     reference_policies=(), pathway=None, weather=None, sensitivity=None,
                     spillover_ratio=0.35, max_km=180.0, decay_km=70.0,
-                    background_case='shared_East_Asia_boundary_unquantified', transport=None):
+                    background_case='shared_East_Asia_boundary_unquantified', transport=None, *, prepared=None):
     """Compare two complete packages, not observed before/after concentrations.
 
     `policies` is the complete comparison package, not an increment implicitly
@@ -73,39 +130,42 @@ def simulate_paired(emissions, edges, codes, policies, date, base_year, pollutan
     if pollutant not in POLLUTANTS:
         raise ValueError('Unknown pollutant')
     for package in (reference_policies, policies):
-        signatures = []
-        for policy in package:
-            record = asdict(policy)
-            record.pop('assumption_note', None)
-            record['targets'] = sorted(record['targets'])
-            if record['pollutants'] is not None:
-                record['pollutants'] = sorted(record['pollutants'])
-            if record['active_dates'] is not None:
-                record['active_dates'] = sorted(record['active_dates'])
-            signatures.append(json.dumps(record, sort_keys=True))
-        if len(set(signatures)) != len(signatures):
-            raise ValueError('Duplicate identical measures in one package would double-count a policy')
-    for policy in [*reference_policies, *policies]:
-        policy.validate(codes)
-        if policy.effective_start().year <= base_year:
-            raise ValueError('Policy commissioning is already in/before the inventory year; avoid double-counting historical controls')
+        if prepared is None:
+            _validate_package(package, codes, base_year)
+        else:
+            prepared.validate_package(package)
     pathway = pathway or ReferencePathway()
     factor = pathway.multiplier(base_year, when.year)
-    projected = emissions.copy()
-    for col in POLLUTANTS.values():
-        if col in projected:
-            projected[col] = projected[col] * factor
+    projected = emissions
+    if prepared is None:
+        projected = emissions.copy()
+        for col in POLLUTANTS.values():
+            if col in projected:
+                projected[col] = projected[col] * factor
     # The same transport is used for both counterfactual packages on this day.
     transport = weight_matrix(edges, codes, weather, max_km, decay_km) if transport is None else transport
     kwargs = dict(weather=weather, spillover_ratio=spillover_ratio, max_km=max_km,
                   decay_km=decay_km, transport=transport)
-    reference = simulate_regional(projected, edges, codes, reference_policies, when,
-                                  base_year, pollutant, **kwargs)
+    if prepared is not None:
+        kwargs.update(prepared=prepared.inventory, factor=factor)
+    reference_key = (when, tuple(_policy_key(p) for p in reference_policies), factor)
+    if (prepared is not None and prepared.reference_key == reference_key
+            and prepared.reference_transport is transport):
+        reference = prepared.reference
+    else:
+        reference = simulate_regional(projected, edges, codes, reference_policies, when,
+                                      base_year, pollutant, **kwargs)
+        if prepared is not None:
+            prepared.reference_key, prepared.reference = reference_key, reference
+            prepared.reference_transport = transport
     scenario = simulate_regional(projected, edges, codes, policies, when, base_year, pollutant, **kwargs)
     out = {column: scenario[column] for column in scenario}
     col = POLLUTANTS[pollutant]
-    inventory = emissions[emissions.year.eq(base_year) & emissions.sgg_code.isin(codes)]
-    out['inventory_emission_tpy'] = _regional_totals(inventory, codes, col)
+    if prepared is None:
+        inventory = emissions[emissions.year.eq(base_year) & emissions.sgg_code.isin(codes)]
+        out['inventory_emission_tpy'] = _regional_totals(inventory, codes, col)
+    else:
+        out['inventory_emission_tpy'] = prepared.totals
     out['reference_emission_tpy'] = out['inventory_emission_tpy'] * factor + reference.delta_emission_tpy
     out['scenario_emission_tpy'] = out['inventory_emission_tpy'] * factor + scenario.delta_emission_tpy
     out['delta_emission_tpy'] = scenario.delta_emission_tpy - reference.delta_emission_tpy
@@ -139,7 +199,7 @@ def simulate_paired(emissions, edges, codes, policies, date, base_year, pollutan
 def simulate_period(emissions, edges, codes, policies, start_date, end_date, base_year,
                     pollutant='NOx', reference_policies=(), pathway=None, weather=None,
                     sensitivity=None, spillover_ratio=0.35, max_km=180.0, decay_km=70.0,
-                    background_case='shared_East_Asia_boundary_unquantified'):
+                    background_case='shared_East_Asia_boundary_unquantified', *, prepared=None):
     """Daily paired calculations, then true means over the requested days.
 
     Annualized emissions are allocated uniformly within each calendar year only
@@ -150,26 +210,16 @@ def simulate_period(emissions, edges, codes, policies, start_date, end_date, bas
     if start > end or (end - start).days + 1 > MAX_PERIOD_DAYS:
         raise ValueError(f'Choose an ordered evaluation window of at most {MAX_PERIOD_DAYS} days')
     dates = pd.date_range(start, end)
-    by_date = {}
-    if weather is not None:
-        needed = {'sgg_code', 'date', 'u10_ms', 'v10_ms'}
-        if not needed <= set(weather):
-            raise ValueError('Daily meteorology needs region, date and U/V columns')
-        weather = weather.copy()
-        weather['date'] = pd.to_datetime(weather.date)
-        if weather.date.isna().any() or weather.date.dt.tz is not None or not weather.date.eq(weather.date.dt.normalize()).all():
-            raise ValueError('Meteorology must use KST calendar days')
-        if weather.duplicated(['sgg_code', 'date']).any():
-            raise ValueError('Duplicate daily regional meteorology')
-        by_date = dict(tuple(weather.groupby('date')))
-    distance_transport = weight_matrix(edges, codes, None, max_km, decay_km)
+    by_date = _daily_weather(weather, start, end)
+    if prepared is None:
+        prepared = _PreparedAssessment(emissions, edges, codes, base_year, pollutant, max_km, decay_km)
     rows = []
     for day in dates:
         wind = by_date.get(day)
-        transport = distance_transport if wind is None else weight_matrix(edges, codes, wind, max_km, decay_km)
+        transport = prepared.distance if wind is None else prepared.spatial.weights(wind)
         result = simulate_paired(emissions, edges, codes, policies, day, base_year, pollutant,
                                  reference_policies, pathway, wind, sensitivity, spillover_ratio,
-                                 max_km, decay_km, background_case, transport)
+                                 max_km, decay_km, background_case, transport, prepared=prepared)
         result['period_emission_delta_tonnes'] = result.delta_emission_tpy / (366 if day.is_leap_year else 365)
         rows.append(result)
     daily = pd.concat(rows, ignore_index=True)

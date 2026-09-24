@@ -13,9 +13,9 @@ from clicomap.utils.file_revision import file_revision
 
 @pytest.fixture
 def local_inputs(tmp_path, monkeypatch):
-    monkeypatch.setattr(data, 'DATA', tmp_path)
-    monkeypatch.setattr(data, 'PROCESSED', tmp_path)
-    monkeypatch.setattr(data, 'boundaries', lambda: pd.DataFrame({'sgg_code': ['11110']}))
+    monkeypatch.setenv('CLICOMAP_DATA_ROOT', str(tmp_path))
+    (tmp_path / 'processed').mkdir()
+    monkeypatch.setattr(data.inputs, 'read_geography', lambda path: pd.DataFrame({'sgg_code': ['11110']}))
     data._load_inputs.clear()
     data._load_geography.clear()
     yield tmp_path
@@ -24,7 +24,7 @@ def local_inputs(tmp_path, monkeypatch):
 
 
 def test_input_cache_reuses_reads_and_refreshes_created_replaced_deleted_files(local_inputs, monkeypatch):
-    path = local_inputs / 'capss_sector_yearly.parquet'
+    path = local_inputs / 'processed' / 'capss_sector_yearly.parquet'
     read = pd.read_parquet
     calls = []
 
@@ -52,7 +52,7 @@ def test_input_cache_reuses_reads_and_refreshes_created_replaced_deleted_files(l
 def test_policy_weather_loads_only_transport_columns(local_inputs):
     weather = pd.DataFrame({'sgg_code': ['11110'], 'date': [pd.Timestamp('2024-01-01')],
                             'u10_ms': [2.], 'v10_ms': [0.], 'raw_source_files': ['unused provenance']})
-    weather.to_parquet(local_inputs / 'weather_sgg_daily.parquet')
+    weather.to_parquet(local_inputs / 'processed' / 'weather_sgg_daily.parquet')
     actual = data.load_inputs()[3]
     pd.testing.assert_frame_equal(actual, weather[['sgg_code', 'date', 'u10_ms', 'v10_ms']])
 
@@ -61,15 +61,16 @@ def test_geography_refreshes_on_file_revision(local_inputs, monkeypatch):
     path = local_inputs / 'static' / 'sgg.geojson'
     path.parent.mkdir()
     path.write_text('old', encoding='utf-8')
-    monkeypatch.setattr(data, 'boundaries', lambda: pd.DataFrame({'label': [path.read_text()]}))
+    monkeypatch.setattr(data.inputs, 'read_geography', lambda source: pd.DataFrame({'label': [path.read_text()]}))
     assert data.load_geography().label.iloc[0] == 'old'
     path.write_text('updated', encoding='utf-8')
     assert data.load_geography().label.iloc[0] == 'updated'
 
 
 def test_curve_cache_refreshes_new_bundle(tmp_path, monkeypatch):
-    path = tmp_path / 'response_bundle.json'
-    monkeypatch.setattr(data, 'CURVE_PATH', path)
+    monkeypatch.setenv('CLICOMAP_DATA_ROOT', str(tmp_path))
+    path = tmp_path / 'processed' / 'lassocmaq_pilot_v2' / 'response_bundle.json'
+    path.parent.mkdir(parents=True)
     calls = []
 
     def read_curve(path):

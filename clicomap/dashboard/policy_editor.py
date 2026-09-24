@@ -6,6 +6,7 @@ from .planning_keys import editor_key
 from clicomap.scenarios.regional import PolicyScenario, vehicle_share
 from clicomap.scenarios.policy_catalog import kinds_for, validate_project_policy
 from . import policy_schedule_inputs
+from .planning_state import reset_editor
 from .policy_presentation import PLAN_LABELS, SPECIES_LABELS, policy_identity, user_error
 
 KINDS = kinds_for('legacy')
@@ -55,7 +56,8 @@ def load_editor():
 
 def remove_policy(package, index):
     st.session_state[package].pop(index)
-    st.session_state.pop('regional_editing', None)  # indices shift after deletion
+    # Indices shift, and the deleted policy must not remain as a pending add.
+    reset_editor(st.session_state.pw_region)
     st.session_state['regional_notice'] = '정책을 삭제했습니다. 결과 비교에서 다시 계산해 주세요.'
 
 
@@ -66,6 +68,11 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
         packages.append('regional_policies_b')
     if st.session_state.get('pw_reference_mode') == 'planned':
         packages.append('regional_reference_policies')
+    if ((editing and editing[0] not in packages) or
+            st.session_state.get(editor_key('rp_package'), packages[0]) not in packages):
+        reset_editor(st.session_state.pw_region)
+        editing = None
+        st.info('비교에서 제외한 계획의 정책 입력을 초기화했습니다. 저장된 정책은 유지됩니다.')
     if st.session_state.get(editor_key('rp_package')) not in packages:
         st.session_state[editor_key('rp_package')] = packages[0]
     package = st.selectbox('편집할 계획', packages, format_func=PLAN_LABELS.get, key=editor_key('rp_package'))
@@ -100,6 +107,11 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
         start = st.date_input('정책 시작일', date.fromisoformat(evaluation_start) if evaluation_start else date(when.year, 1, 1), key=editor_key('rp_start'))
         end = st.date_input('신규 도입 종료일' if effect == 'persistent' else '운영 종료일',
                             date.fromisoformat(evaluation_end) if evaluation_end else date(when.year, 12, 31), key=editor_key('rp_end'))
+        valid_dates = isinstance(start, date) and isinstance(end, date) and start <= end
+        if start is None or end is None:
+            st.error('정책 시작일과 종료일의 날짜를 모두 입력해 주세요.')
+        elif not valid_dates:
+            st.error('종료일은 시작일과 같거나 그 이후 날짜로 입력해 주세요.')
         if effect == 'persistent':
             st.caption('신규 도입이 끝나도 도입된 차량·시설의 효과는 남습니다. 퇴출·노후화는 아직 계산하지 않습니다.')
         lag = ramp = 0
@@ -128,16 +140,18 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
     draft = PolicyScenario(policy_type, tuple(selected), str(start), str(end), reduction,
                             coverage / 100, efficiency / 100, int(ramp), effect, int(lag), tuple(affected),
                             assumption_note=note, **extras)
-    st.caption(f'{start:%Y.%m.%d} 시작 · {len(selected)}개 지역 · {PLAN_LABELS[package]}에 {"수정" if editing else "추가"}')
+    start_label = f'{start:%Y.%m.%d} 시작' if start is not None else '시작 날짜 미입력'
+    st.caption(f'{start_label} · {len(selected)}개 지역 · {PLAN_LABELS[package]}에 {"수정" if editing else "추가"}')
     if editing:
         st.info('정책 수정 중 · 저장 후 결과 비교에서 다시 계산해 주세요.')
-    if st.button('정책 수정 저장' if editing else '계획에 정책 추가', width='stretch', key=editor_key('rp_submit')):
+        if editing[0] != package:
+            st.caption(f'저장하면 {PLAN_LABELS[editing[0]]}의 {editing[1] + 1}번째 정책을 {PLAN_LABELS[package]}으로 이동합니다.')
+    if st.button('정책 수정 저장' if editing else '계획에 정책 추가', width='stretch', key=editor_key('rp_submit'), disabled=not valid_dates):
         try:
             draft.validate(codes)
             validate_project_policy(project_kind, draft)
             if reduction <= 0 or coverage <= 0:
-                st.error('감축 비율과 정책 대상 비중을 0보다 크게 입력해 주세요. 추가 대책이 없으면 빈 계획으로 비교할 수 있습니다.')
-                return
+                raise ValueError('감축 비율과 정책 대상 비중을 0보다 크게 입력해 주세요. 추가 대책이 없으면 빈 계획으로 비교할 수 있습니다.')
             if draft.effective_start().year <= base_year:
                 raise ValueError('Policy commissioning would double-counting historical controls')
             candidate = asdict(draft)
@@ -158,14 +172,20 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
             st.session_state['regional_notice'] = '정책을 계획에 저장했습니다. 결과 비교에서 계산해 주세요.'
             st.rerun()
         except ValueError as exc:
-            render_error(exc)
-    if editing and st.button('수정 취소', width='stretch'):
+            if reduction <= 0 or coverage <= 0:
+                st.error('감축 비율과 정책 대상 비중을 0보다 크게 입력해 주세요. 추가 대책이 없으면 빈 계획으로 비교할 수 있습니다.')
+            else:
+                render_error(exc)
+    if editing and st.button('수정 취소', width='stretch', key=editor_key('rp_cancel')):
         st.session_state['_regional_pending_edit'] = editing
         st.session_state['_regional_cancel_edit'] = True
         st.session_state.pop('regional_editing', None)
         st.rerun()
+    if not editing:
+        st.button('새 정책 입력 초기화', on_click=reset_editor, args=(st.session_state.pw_region,),
+                  width='stretch', key=editor_key('rp_reset'))
     st.caption('정책을 추가하거나 수정 저장한 뒤, 결과 비교에서 계산하세요. 저장 전 입력은 계획 파일에 포함되지 않습니다.')
-    pending = editing is not None or (reduction > 0 and coverage > 0 and
+    pending = editing is not None or not valid_dates or (reduction > 0 and coverage > 0 and
         policy_identity(asdict(draft)) not in {policy_identity(s) for s in st.session_state[package]})
     if pending:
         st.caption('아직 저장하지 않은 정책 입력입니다. 계획에 추가하거나 수정 저장해 주세요.')

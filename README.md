@@ -39,7 +39,7 @@ CAPSS에 이미 포함된 정책을 추가 감축으로 중복 등록하지 않�
 
 차량 비율·시설 적용 비중·실현율은 근거 또는 명시적 가정이 필요합니다. 정책 비교, 관측 기반 예측 연구, 사후 인과효과 진단은 서로 구분합니다. 자세한 설명은 [화면 사용법](docs/UI_GUIDE.md)과 [계산 단위·범위](docs/IAM_POLICY_ADAPTATION.md)에 있습니다.
 
-장기·단기는 별도 계획으로 유지하며 혼합 계획은 후속입니다. 신규 계획은 JSON v5로 저장하고 기존 v3/v4 배출 계획은 호환 화면에서 엽니다. [3단계 구현·검증 기록](docs/LONG_SHORT_TERM_IMPLEMENTATION_2026-09-18.md)을 참고하세요.
+장기·단기는 별도 계획으로 유지하며 혼합 계획은 후속입니다. 신규 계획은 JSON v5로 저장합니다. 기존 v3/v4는 호환 화면에서 열거나, 정책·기간이 맞으면 사용자가 장기·단기 이관을 선택할 수 있습니다. 이관 전 파일은 원문 그대로 보존합니다. 최신 계산에서 상세 HTML과 전체 지역 일별 CSV·계산 조건 ZIP을 받을 수 있습니다. [사용법](docs/UI_GUIDE.md)과 [P4 구현·검증 기록](docs/P4_IMPLEMENTATION_2026-09-20.md)을 참고하세요.
 
 ## 코드 구조
 
@@ -47,6 +47,9 @@ CAPSS에 이미 포함된 정책을 추가 감축으로 중복 등록하지 않�
 | --- | --- |
 | `clicomap/app.py` | Streamlit 진입점과 모드 전환 |
 | `clicomap/dashboard/` | 계획 입력·파일·결과, 관측/예시 전망, 테마 |
+| `clicomap/planning/` | 계획 계약·검증·문서 호환·상태 전환·화면 없는 계산 서비스 |
+| `clicomap/reporting/` | 계산 스냅샷의 HTML·CSV 출력 |
+| `clicomap/data_access/` | 계획 자료 경로·읽기·버전·관측 집계 |
 | `clicomap/scenarios/` | 지역별 배출·짝지은 정책 비교·연구 반응곡선, 기존 mock 계산 |
 | `clicomap/pipeline/` | 원본 적재·공간 계산·예측 연구·품질 검증 |
 | `clicomap/utils/`, `clicomap/mock/` | 캐시·로더·초기 데이터 생성과 시연용 자료 |
@@ -56,6 +59,8 @@ CAPSS에 이미 포함된 정책을 추가 감축으로 중복 등록하지 않�
 `data/raw`, `data/processed`, `data/models`의 로컬 자료와 동결 연구 산출물은 보존합니다. 상세한 저장 범위는 [GitHub 인수인계](docs/GITHUB_HANDOFF.md)를 따릅니다.
 
 프로젝트 import는 `clicomap.*`로 통일합니다. 계획 화면은 조립·입력·상태·결과·계산·자료 모듈로 나누고, 예측 연구의 분할·구간 보정은 `pipeline/research_common.py`에서 공유합니다. [모듈별 책임과 검증 결과](docs/REFACTORING_2026-09-18.md)를 참고하세요.
+
+계획 기능의 새 진입점은 `planning.service.evaluate_plan()`입니다. [계획 모듈 구조와 호출 예시](docs/PLANNING_ARCHITECTURE.md)에서 화면 없는 계산, 별도 자료·출력 경로, 저장 호환과 테스트 위치를 확인할 수 있습니다.
 
 ## 검증과 개발 순서
 

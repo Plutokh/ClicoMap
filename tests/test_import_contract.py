@@ -13,6 +13,18 @@ from clicomap.scenarios.regional import PolicyScenario
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_planning_boundaries_do_not_depend_on_ui_or_reporting():
+    for package in ('planning', 'reporting', 'data_access'):
+        for path in (ROOT / 'clicomap' / package).glob('*.py'):
+            for node in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+                modules = ([node.module] if isinstance(node, ast.ImportFrom) and node.module
+                           else [item.name for item in node.names] if isinstance(node, ast.Import) else [])
+                for module in modules:
+                    assert not module.startswith(('streamlit', 'clicomap.dashboard')), path
+                    if package == 'planning':
+                        assert not module.startswith(('clicomap.reporting', 'clicomap.data_access')), path
+
+
 def test_no_legacy_top_level_imports_in_application():
     legacy = {'dashboard', 'pipeline', 'scenarios', 'mock', 'utils'}
     for path in (ROOT / 'clicomap').rglob('*.py'):

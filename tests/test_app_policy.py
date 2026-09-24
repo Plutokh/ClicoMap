@@ -8,78 +8,13 @@ import numpy as np
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
+from planning_support import doc, value, emissions, add_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 from clicomap.dashboard import planning_data as data, planning_calculation as calculation
 from clicomap.dashboard.plan_document import (dumps, fingerprint, is_stale, make_document, new_draft,
     parse_document, report_html, research_comparisons, snapshot, validate_draft)
 from clicomap.scenarios.response_curve import RegionalResponseCurve
-
-
-@pytest.fixture
-def curve():
-    return RegionalResponseCurve(dict(
-        schema_version='regional_response_curve_research_v1', bundle_id='test_curve',
-        source_region_id='44', source_sector='Industry', pollutant_mode='source_model_sector_bundle',
-        period='source_model_representative_four_months', construction_reductions=[0., .1, .2, .3],
-        receptor_ids=['11', '26', '44'], receptor_names=['서울특별시', '부산광역시', '충청남도'],
-        delta_ug_m3=[[0, -.04, -.085, -.13], [0, -.01, -.02, -.03], [0, -.14, -.30, -.48]],
-        production_enabled=False, validation={'interpolation_targets_passed': True,
-        'max_abs_error_by_receptor_ug_m3': {'11': .001, '26': .001, '44': .001}},
-        coverage_fraction_by_receptor={'11': 1., '26': 1., '44': 1.}, decision_difference_ug_m3=.5,
-        geography={'boundary_sha256': 'test_boundary'}, conditions=['Test-only representative four months']
-    ))
-
-
-@pytest.fixture
-def app(monkeypatch, curve):
-    geo = data.load_geography().iloc[:3].copy()
-    codes = geo.sgg_code.tolist()
-    capss = pd.DataFrame({'sgg_code': codes, 'sector': ['도로이동오염원'] * 3,
-                         'year': [2023] * 3, 'nox_tpy': [100., 200., 300.], 'sox_tpy': [10., 20., 30.]})
-    capss = pd.concat([capss, capss.assign(sector='제조업 연소')], ignore_index=True)
-    pairs = [(a, b) for a in codes for b in codes if a != b]
-    edges = pd.DataFrame(pairs, columns=['source_sgg', 'receptor_sgg']).assign(distance_km=10., bearing_deg=90., adjacent=False)
-    monkeypatch.setattr(data, 'load_geography', lambda: geo)
-    monkeypatch.setattr(data, 'observed_context', lambda _: pd.DataFrame())
-    monkeypatch.setattr(data, 'load_curve', lambda: curve)
-    monkeypatch.setattr(data, 'load_inputs', lambda: (geo, capss, edges, None))
-    calculation.calculate_emissions.clear()
-    calculation.calculate_project.clear()
-    instance = AppTest.from_file(str(ROOT / 'clicomap' / 'app.py'), default_timeout=90)
-    instance.session_state['planning_active_mode'] = 'research'
-    return instance.run()
-
-
-def doc(app, mode='research'):
-    assert not app.exception
-    return app.session_state['planning_documents'][mode]
-
-
-def value(app, plan='A', mode='research'):
-    d = doc(app, mode)
-    region = d['calculation']['input']['region']
-    row = next(r for r in d['calculation']['records'] if r['region'] == region and r['plan'] == plan)
-    return row['delta_pm25' if mode == 'research' else 'delta_emission_tpy']
-
-
-def emissions(app):
-    # Keep testing the original annual/custom editor via a loaded legacy plan.
-    if 'emissions' not in app.session_state['planning_documents']:
-        app.session_state['planning_documents']['emissions'] = make_document(new_draft('emissions', data.load_geography().sgg_code.iloc[0]))
-        app.session_state['planning_pending_import'] = 'emissions'
-        app.run()
-    else:
-        app.radio(key='pw_mode').set_value('emissions').run()
-    assert not app.exception
-    return app
-
-
-def add_policy(app):
-    app.slider(key='rp_reduction').set_value(20.).run()
-    app.slider(key='rp_coverage').set_value(100.).run()
-    app.button(key='rp_submit').click().run()
-    assert not app.exception
 
 
 def test_research_first_comparison_b_copy_and_stale_results(app):
@@ -208,6 +143,8 @@ def test_file_roundtrip_restores_draft_and_snapshot_in_new_session(app, curve):
 def test_hide_b_then_show_does_not_crash_result_selector(app):
     app.button(key='pw_copy_b').click().run()
     app.button(key='pw_calculate').click().run()
+    app.session_state['pw_result_details'] = True
+    app.run()
     app.radio(key='pw_detail_plan').set_value('B').run()
     app.button(key='pw_hide_b').click().run()
     app.button(key='pw_calculate').click().run()
