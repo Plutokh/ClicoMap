@@ -52,7 +52,7 @@ def main():
              'long': (2026, 'long_term', 2028), 'export': (2026, 'long_term', 2028)}
     for case in specs if args.case == 'all' else [args.case]:
         draft = request(inputs, *specs[case])
-        times = []
+        times, cpu_times = [], []
         details = {}
         with tempfile.TemporaryDirectory(prefix='clicomap-benchmark-') as temporary:
             if case == 'export':
@@ -63,15 +63,19 @@ def main():
                 target = Path(temporary) / 'daily.csv'
             for _ in range(args.runs):
                 started = time.perf_counter()
+                cpu_started = time.process_time()
                 if case == 'export':
                     exported = export_daily_csv(calculation, inputs, target, names)
                 else:
                     evaluate_plan(draft, inputs)
                 times.append(time.perf_counter() - started)
+                cpu_times.append(time.process_time() - cpu_started)
             if case == 'export':
                 details = {'rows': exported['row_count'], 'bytes': target.stat().st_size}
         result['cases'][case] = {'median_seconds': statistics.median(times),
-                                 'runs_seconds': times, **details}
+                                 'runs_seconds': times,
+                                 'median_cpu_seconds': statistics.median(cpu_times),
+                                 'runs_cpu_seconds': cpu_times, **details}
     print(json.dumps(result, indent=2))
 
 

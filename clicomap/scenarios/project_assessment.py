@@ -125,8 +125,19 @@ def _simulate_projects(emissions, edges, codes, packages, start_date, end_date, 
                 block['temporal_allocation'] = ('uniform_annual_rate_no_activity_profile' if annual_weights is None
                                                 else 'explicit_full_year_activity_weights')
                 plan_blocks.append(block)
-        yield tuple(pd.concat(plan_blocks, ignore_index=True).sort_values(['date', 'sgg_code']).reset_index(drop=True)
-                    for plan_blocks in blocks)
+        # Release construction blocks before sorting/yielding the annual frames.
+        # Otherwise the suspended generator retains both representations of A/B
+        # while the caller summarizes or serializes them.
+        del block
+        chunks = []
+        for plan_blocks in blocks:
+            annual = pd.concat(plan_blocks, ignore_index=True)
+            plan_blocks.clear()
+            annual.sort_values(['date', 'sgg_code'], ignore_index=True, inplace=True)
+            chunks.append(annual)
+        del annual
+        yield tuple(chunks)
+        del chunks
 
 
 def summarize_project(chunks, *, resolution, region):
