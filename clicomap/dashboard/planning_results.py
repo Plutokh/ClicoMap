@@ -139,8 +139,11 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
                  disabled=not period_valid or editor_pending or bool(st.session_state.get('regional_editing'))) and period_valid and not editor_pending and not st.session_state.get('regional_editing'):
         try:
             evaluation_inputs = PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions)
+            from clicomap.planning.decision_evidence import capture_evidence
+            evidence = capture_evidence(draft, st.session_state.get('airkorea_live_observation'),
+                                        st.session_state.get('airkorea_live_forecast'))
             with st.spinner('같은 조건에서 기준과 대안을 계산하고 있습니다…'):
-                calculation = evaluate_plan(draft, evaluation_inputs)
+                calculation = evaluate_plan(draft, evaluation_inputs, decision_evidence=evidence)
             document['calculation'] = calculation
             st.session_state.pop('planning_imported_mode', None)
             stale = False
@@ -158,6 +161,19 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     elif editor_pending:
         st.caption('아래는 편집 전 등록 정책의 계산 결과입니다. 저장 전 입력은 반영되지 않았습니다.')
     _local_results(calculation, names)
+    if calculation.get('decision_evidence'):
+        from clicomap.reporting.decision_evidence import evidence_html
+        with st.expander('계산 당시 관측·공식 예보', expanded=False):
+            st.caption('계산 당시의 기록입니다. 위의 최신 조회가 바뀌어도 유지되며, 다시 계산할 때 갱신합니다.')
+            st.html(evidence_html(calculation, names))
+            if stale:
+                from clicomap.reporting.detailed_report import detailed_report_html
+                st.download_button('이전 계산 기록 보고서 저장',
+                    detailed_report_html(calculation, names, stale=True),
+                    'clicomap-saved-calculation.html', 'text/html', key='pw_saved_evidence_report',
+                    help='현재 편집 내용과 최신 조회를 반영하지 않은, 보존된 계산 기록입니다.')
+    elif calculation['input'].get('project_kind') == 'short_term':
+        st.caption('이전 계산에는 관측·공식 예보 기록이 없습니다. 다시 계산하면 현재 조회 상태를 함께 기록합니다.')
     if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
         project_results.render(calculation, stale=stale or editor_pending or not period_valid)
     # Direct-cost result integration belongs here, alongside the calculated

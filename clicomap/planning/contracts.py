@@ -59,6 +59,8 @@ class CalculationSnapshot(TypedDict):
     policy_effect_validated: bool
     series: NotRequired[list[dict]]
     series_resolution: NotRequired[Literal['annual', 'daily']]
+    decision_evidence: NotRequired[dict]  # Frozen reference context, never a model input.
+    decision_evidence_hash: NotRequired[str]
 
 
 @dataclass(frozen=True)

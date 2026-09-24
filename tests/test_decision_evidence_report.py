@@ -39,8 +39,9 @@ def calculation():
                  "grades": {"경기남부": "좋음", "경기북부": None}, "overall": "일부 권역 자료 없음", "cause": ""},
             ],
         },
-        "coverage": [{"date": f"2026-09-{day}", "available": day == 24} for day in range(24, 28)],
     }
+    calc['decision_evidence']['forecast']['coverage'] = [
+        {"date": f"2026-09-{day}", "available": day == 24} for day in range(24, 28)]
     return calc
 
 
@@ -68,7 +69,7 @@ def test_render_is_frozen_offline_and_does_not_mutate_inputs(calculation, monkey
     calculation["input"]["region"] = "99999"
     calculation["decision_evidence"]["observation"]["pm25"] = 999
     calculation["decision_evidence"]["forecast"]["items"][0]["grades"]["경기남부"] = "매우나쁨"
-    calculation["decision_evidence"]["coverage"].clear()
+    calculation["decision_evidence"]["forecast"]["coverage"].clear()
     assert render(frozen, names) == expected
     assert frozen == before
     assert names == {"41111": "수원시 장안구"}
@@ -113,7 +114,7 @@ def test_partial_areas_and_all_dates_remain_visible(calculation):
 
 
 def test_missing_coverage_is_not_inferred_from_forecast_items(calculation):
-    calculation["decision_evidence"]["coverage"].pop(0)
+    calculation["decision_evidence"]["forecast"]["coverage"].pop(0)
     html = evidence_html(calculation)
     assert "공식 예보 확인 0/4일" in html
     assert '2026-09-24</th><td>미확인 · 기록 없음' in html
@@ -141,7 +142,7 @@ def test_observation_missing_and_error_statuses(calculation, status, label):
 def test_forecast_errors_keep_period_coverage_and_missing_labels(calculation, status):
     evidence = calculation["decision_evidence"]
     evidence["forecast"].update(status=status, items=[], checked_at=None)
-    for day in evidence["coverage"]:
+    for day in evidence["forecast"]["coverage"]:
         day["available"] = False
     html = evidence_html(calculation)
     assert f"({status})" in html

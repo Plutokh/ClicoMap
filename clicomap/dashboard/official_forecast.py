@@ -23,13 +23,17 @@ def _fetch(day, credential_id, _api_key):
 
 
 @st.fragment(run_every=300)
-def _forecast_card(sido, city, start, end):
+def _forecast_card(sido, city, start, end, region=None):
     st.markdown('#### 공식 PM2.5 예보와 대응기간')
     st.caption(f'{sido} {city} 선택 · 예보 권역: {" · ".join(forecast_areas(sido))} · 발표 시각은 한국시간(KST)')
     if len(forecast_areas(sido)) > 1:
         st.caption('이 시도는 공식 예보 권역이 나뉩니다. 두 권역을 함께 표시하므로 해당 지역의 권역을 확인해 주세요.')
     st.link_button('에어코리아 공식 예보 원문', 'https://www.airkorea.or.kr/web/dustForecast?pMENU_NO=113')
     key = get_api_key()
+    context = dict(region=region, start=start, end=end, sido=sido,
+                   areas=list(forecast_areas(sido)), checked_at=datetime.now(KST).isoformat(),
+                   status='missing_key', items=[])
+    st.session_state['airkorea_live_forecast'] = context
     if not key:
         st.info(ERRORS['missing_key'])
         return
@@ -40,10 +44,12 @@ def _forecast_card(sido, city, start, end):
         _fetch.clear(today, identity, _api_key=key)
     with st.spinner('선택 지역의 공식 예보를 확인하고 있습니다…'):
         result = _fetch(today, identity, _api_key=key)
+    context.update(status=result['status'], checked_at=datetime.now(KST).isoformat())
     if result['status'] != 'ok':
         st.warning(ERRORS.get(result['status'], ERRORS['response']))
         return
     forecasts = select_forecasts(result['items'], sido, now)
+    context['items'] = forecasts
     by_day = {item['date']: item for item in forecasts}
     statuses = {'no_grade': '지역 등급 미제공', 'invalid_time': '발표 시각 확인 필요',
                 'conflict': '동일 발표 자료 불일치', 'stale': '이전 예보 · 24시간 이상 경과'}
@@ -82,7 +88,7 @@ def _forecast_card(sido, city, start, end):
             st.text(item['cause'] or '예보 요인 미제공')
         st.caption('발표문 원문은 전국 상황을 포함합니다. 선택 지역만의 원인 기여도 분석은 아닙니다.')
     st.caption('출처: 한국환경공단 에어코리아 · 30분간 재사용하며 열린 화면에서 자동 확인합니다. '
-               '예보는 현재 화면의 참고자료이며 저장한 계획·보고서에 고정되지 않습니다.')
+               '비교하기·다시 계산을 누르면 이 관측·예보를 계산 기록에 고정하고 계획 파일과 보고서에 함께 저장합니다.')
     st.info('공식 예보는 A/B 대책을 반영해 다시 계산한 농도가 아닙니다. 아래에서 같은 기간의 배출 저감량과 직접비용을 비교하세요.')
 
 
@@ -96,4 +102,4 @@ def render_official_forecast(draft, geo):
         st.info('선택 지역의 공식 예보 권역을 확인할 수 없습니다.')
         return
     start, end = evaluation_window(draft)
-    _forecast_card(sido, row.sgg_short_name, start, end)
+    _forecast_card(sido, row.sgg_short_name, start, end, draft['region'])

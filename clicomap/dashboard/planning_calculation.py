@@ -27,8 +27,9 @@ def _compute(request, inputs, progress):
                            inputs.cache_key, inputs, request)
 
 
-def evaluate_plan(request, inputs, *, progress=None):
-    return service.evaluate_plan(request, inputs, progress=progress, compute=_compute)
+def evaluate_plan(request, inputs, *, progress=None, decision_evidence=None):
+    return service.evaluate_plan(request, inputs, progress=progress, compute=_compute,
+                                 decision_evidence=decision_evidence)
 
 
 # Compatibility for existing callers. New code uses evaluate_plan above.

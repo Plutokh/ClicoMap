@@ -15,6 +15,8 @@ API 키 설정 방법:
 """
 
 import os
+from pathlib import Path
+import tomllib
 import urllib.parse
 from datetime import datetime
 
@@ -43,15 +45,33 @@ SIDO_SHORT = {
 }
 
 
+LOCAL_SECRETS = Path(__file__).resolve().parents[2] / '.streamlit' / 'secrets.toml'
+
+
+def _local_api_key():
+    # New Streamlit versions also load script-directory secrets. Explicitly
+    # prefer the documented project-root file over an obsolete nested file.
+    try:
+        value = tomllib.loads(LOCAL_SECRETS.read_text(encoding='utf-8-sig')).get('AIRKOREA_API_KEY', '')
+        return value.strip() if isinstance(value, str) else ''
+    except (OSError, ValueError):
+        return ''
+
+
 def get_api_key() -> str:
-    """API 키 반환 (현재 세션 → Streamlit secrets → 환경변수). URL 디코딩 처리."""
+    """현재 세션 → 프로젝트 루트 파일 → Streamlit secrets → 환경변수."""
     key = ""
     try:
         key = st.session_state.get("airkorea_api_key", "")
-        if not key:
-            key = st.secrets.get("AIRKOREA_API_KEY", "")
     except Exception:
         pass
+    if not key:
+        key = _local_api_key()
+    if not key:
+        try:
+            key = st.secrets.get("AIRKOREA_API_KEY", "")
+        except Exception:
+            pass
     if not key:
         key = os.environ.get("AIRKOREA_API_KEY", "")
     return urllib.parse.unquote(key.strip()) if isinstance(key, str) else ""

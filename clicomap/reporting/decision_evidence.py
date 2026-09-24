@@ -43,7 +43,7 @@ def _time(value):
 
 
 def _coverage_html(evidence):
-    coverage = {row["date"]: row["available"] for row in evidence.get("coverage", [])}
+    coverage = {row["date"]: row["available"] for row in evidence.get("forecast", {}).get("coverage", [])}
     try:
         start, end = date.fromisoformat(evidence["start"]), date.fromisoformat(evidence["end"])
         days = [(start + timedelta(days=i)).isoformat() for i in range((end - start).days + 1)]
