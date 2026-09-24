@@ -31,13 +31,18 @@ _FIELDS = (
     "reference_emission_tpy", "scenario_emission_tpy", "delta_emission_tpy",
     "neighbor_emission_exposure_tpy", "evaluated_days", "active_days",
     "scheduled_days", "weather_fallback_fraction", "targeted", "mass_unit",
-    "rate_unit", "sign", "input_hash", "data_versions", "comparison_basis",
+    "rate_unit", "sign", "input_hash", "data_versions",
 )
 _MASS_FIELDS = _FIELDS[5:9]
 _RATE_FIELDS = _FIELDS[9:13]
 _SUM_FIELDS = (*_MASS_FIELDS, *_RATE_FIELDS, "weather_fallback_fraction")
 _DAY_FIELDS = ("evaluated_days", "active_days", "scheduled_days")
 _CSV_BATCH_ROWS = 10_000
+
+
+def _export_fields(calculation):
+    # Preserve the exact existing CSV contract for plans without goal inputs.
+    return (*_FIELDS, 'comparison_basis') if comparison_basis(calculation['input']) == '목표 달성 가정 포함' else _FIELDS
 
 
 def _validate_chunk(chunk, codes, start, end):
@@ -79,8 +84,10 @@ def _export_frame(chunk, regions, names, plan, calculation, versions_json):
     frame["sign"] = "alternative_minus_reference"
     frame["input_hash"] = calculation["input_hash"]
     frame["data_versions"] = versions_json
-    frame["comparison_basis"] = comparison_basis(calculation['input'], plan)
-    return frame.loc[:, list(_FIELDS)]
+    fields = _export_fields(calculation)
+    if 'comparison_basis' in fields:
+        frame["comparison_basis"] = comparison_basis(calculation['input'], plan)
+    return frame.loc[:, list(fields)]
 
 
 def _chunk_totals(frame):
@@ -175,7 +182,7 @@ def export_daily_csv(calculation, inputs: PlanningInputs, destination: Path, nam
     try:
         with os.fdopen(fd_num, "w", encoding="utf-8-sig", newline="") as fd:
             writer = csv.writer(fd)
-            writer.writerow(_FIELDS)
+            writer.writerow(_export_fields(calculation))
             for plan in plans:
                 policies = [PolicyScenario(**s) for s in request["plans"][plan]]
                 chunks = simulate_project(inputs.capss, inputs.edges, inputs.codes, policies,
