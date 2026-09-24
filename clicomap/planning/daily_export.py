@@ -20,6 +20,7 @@ from .contracts import PlanningInputs
 from .documents import fingerprint
 from .drafts import active_reference, evaluation_window
 from .validation import validate_draft
+from .policy_goals import comparison_basis
 
 
 _PLANS = ("A", "B")
@@ -30,7 +31,7 @@ _FIELDS = (
     "reference_emission_tpy", "scenario_emission_tpy", "delta_emission_tpy",
     "neighbor_emission_exposure_tpy", "evaluated_days", "active_days",
     "scheduled_days", "weather_fallback_fraction", "targeted", "mass_unit",
-    "rate_unit", "sign", "input_hash", "data_versions",
+    "rate_unit", "sign", "input_hash", "data_versions", "comparison_basis",
 )
 _MASS_FIELDS = _FIELDS[5:9]
 _RATE_FIELDS = _FIELDS[9:13]
@@ -78,6 +79,7 @@ def _export_frame(chunk, regions, names, plan, calculation, versions_json):
     frame["sign"] = "alternative_minus_reference"
     frame["input_hash"] = calculation["input_hash"]
     frame["data_versions"] = versions_json
+    frame["comparison_basis"] = comparison_basis(calculation['input'], plan)
     return frame.loc[:, list(_FIELDS)]
 
 

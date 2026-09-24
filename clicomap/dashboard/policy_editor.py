@@ -2,8 +2,9 @@
 from dataclasses import asdict
 from datetime import date
 import streamlit as st
-from .planning_keys import editor_key
+from .planning_keys import editor_key, is_editor_key
 from clicomap.scenarios.regional import PolicyScenario, vehicle_share
+from clicomap.planning.policy_goals import validate_goal_overlap, is_goal
 from clicomap.scenarios.policy_catalog import kinds_for, validate_project_policy
 from . import policy_schedule_inputs
 from .planning_state import reset_editor
@@ -23,12 +24,29 @@ def queue_edit(package, index):
 
 
 def load_editor():
+    if st.session_state.pop('_regional_goal_saved', False):
+        st.session_state[editor_key('rp_goal_reduction')] = 0.
+        st.session_state[editor_key('rp_goal_note')] = ''
     pending = st.session_state.pop('_regional_pending_edit', None)
     if pending is None:
         return
     package, index = pending
     spec = st.session_state[package][index]
+    st.session_state[editor_key('rp_input_mode')] = spec.get('input_basis', 'detailed')
+    st.session_state[editor_key('rp_goal_reduction')] = float(spec['reduction_pct']) if is_goal(spec) else 0.
+    st.session_state[editor_key('rp_goal_note')] = spec.get('assumption_note', '') if is_goal(spec) else ''
     kind = next(label for label, pair in KINDS.items() if pair == (spec['policy_type'], spec['effect_mode']))
+    if is_goal(spec):
+        # Net emission goals are not vehicle adoption/activity percentages.
+        # Never copy them into the detailed form's physically different inputs.
+        st.session_state[editor_key('rp_kind')] = kind
+        st.session_state[editor_key('rp_package')] = package
+        st.session_state['regional_editing'] = (package, index)
+        if st.session_state.pop('_regional_cancel_edit', False):
+            st.session_state.pop('regional_editing', None)
+            st.session_state[editor_key('rp_goal_reduction')] = 0.
+            st.session_state[editor_key('rp_goal_note')] = ''
+        return
     values = {'province': '전체 지역', 'targets': list(spec['targets']), 'kind': kind,
               'reduction': float(spec['reduction_pct']), 'start': date.fromisoformat(spec['start_date']),
               'end': date.fromisoformat(spec['end_date']), 'ramp': int(spec.get('ramp_months', 0)),
@@ -70,9 +88,66 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
         packages.append('regional_reference_policies')
     if ((editing and editing[0] not in packages) or
             st.session_state.get(editor_key('rp_package'), packages[0]) not in packages):
+        # Reset before mounting the mode widget; clearing it afterwards loses
+        # Streamlit's widget identity on the next mode switch.
         reset_editor(st.session_state.pw_region)
-        editing = None
         st.info('비교에서 제외한 계획의 정책 입력을 초기화했습니다. 저장된 정책은 유지됩니다.')
+    # Preserve each form's unfinished input when it is not mounted by Streamlit.
+    for key in list(st.session_state):
+        if is_editor_key(key) and not key.endswith(('rp_submit', 'rp_weekdays', 'rp_cancel', 'rp_reset')):
+            st.session_state[key] = st.session_state[key]
+    if project_kind in ('long_term', 'short_term'):
+        labels = {'emission_goal': '목표로 빠르게 비교', 'detailed': '세부 자료로 산정'}
+        mode = st.radio('대책 입력 방식', list(labels), format_func=labels.get,
+                        horizontal=True, key=editor_key('rp_input_mode'),
+                        disabled=bool(st.session_state.get('regional_editing')))
+        st.session_state['planning_input_preference'] = mode
+        if mode == 'emission_goal':
+            from .policy_goal_editor import render
+            return render(codes, names, base_year, project_kind, evaluation_start, evaluation_end,
+                          save_policy, render_error)
+        st.caption('대상 비중·실현율 등의 자료가 있을 때 사용합니다. 입력을 자세히 해도 실제 효과가 검증되는 것은 아닙니다.')
+    return _render_detailed_editor(geo, codes, names, when, base_year, project_kind, evaluation_start, evaluation_end)
+
+
+def save_policy(draft, package, codes, base_year, project_kind):
+    """Validate the complete destination before changing any saved policy."""
+    editing = st.session_state.get('regional_editing')
+    draft.validate(codes)
+    validate_project_policy(project_kind, draft)
+    if draft.reduction_pct <= 0 or draft.eligible_fraction <= 0:
+        raise ValueError('감축 비율과 정책 대상 비중을 0보다 크게 입력해 주세요.')
+    if draft.effective_start().year <= base_year:
+        raise ValueError('Policy commissioning would double-counting historical controls')
+    candidate = asdict(draft)
+    destination = st.session_state[package]
+    others = [s for i, s in enumerate(destination) if not editing or (package, i) != tuple(editing)]
+    if policy_identity(candidate) in {policy_identity(s) for s in others}:
+        raise ValueError('Duplicate identical measure')
+    validate_goal_overlap([*others, candidate])
+    if editing:
+        old_package, index = editing
+        if old_package == package:
+            destination[index] = candidate
+        else:
+            st.session_state[old_package].pop(index)
+            destination.append(candidate)
+    else:
+        destination.append(candidate)
+    st.session_state.pop('regional_editing', None)
+    if draft.input_basis == 'emission_goal':
+        st.session_state['_regional_goal_saved'] = True
+    st.session_state['regional_notice'] = '정책을 계획에 저장했습니다. 결과 비교에서 계산해 주세요.'
+    st.rerun()
+
+
+def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='legacy', evaluation_start=None, evaluation_end=None):
+    editing = st.session_state.get('regional_editing')
+    packages = ['regional_policies']
+    if st.session_state.get('pw_b_enabled'):
+        packages.append('regional_policies_b')
+    if st.session_state.get('pw_reference_mode') == 'planned':
+        packages.append('regional_reference_policies')
     if st.session_state.get(editor_key('rp_package')) not in packages:
         st.session_state[editor_key('rp_package')] = packages[0]
     package = st.selectbox('편집할 계획', packages, format_func=PLAN_LABELS.get, key=editor_key('rp_package'))
@@ -148,29 +223,7 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
             st.caption(f'저장하면 {PLAN_LABELS[editing[0]]}의 {editing[1] + 1}번째 정책을 {PLAN_LABELS[package]}으로 이동합니다.')
     if st.button('정책 수정 저장' if editing else '계획에 정책 추가', width='stretch', key=editor_key('rp_submit'), disabled=not valid_dates):
         try:
-            draft.validate(codes)
-            validate_project_policy(project_kind, draft)
-            if reduction <= 0 or coverage <= 0:
-                raise ValueError('감축 비율과 정책 대상 비중을 0보다 크게 입력해 주세요. 추가 대책이 없으면 빈 계획으로 비교할 수 있습니다.')
-            if draft.effective_start().year <= base_year:
-                raise ValueError('Policy commissioning would double-counting historical controls')
-            candidate = asdict(draft)
-            destination = st.session_state[package]
-            duplicates = [s for i, s in enumerate(destination) if not editing or (package, i) != tuple(editing)]
-            if policy_identity(candidate) in {policy_identity(s) for s in duplicates}:
-                raise ValueError('Duplicate identical measure')
-            if editing:
-                old_package, index = editing
-                if old_package == package:
-                    destination[index] = candidate
-                else:
-                    st.session_state[old_package].pop(index)
-                    destination.append(candidate)
-            else:
-                destination.append(candidate)
-            st.session_state.pop('regional_editing', None)
-            st.session_state['regional_notice'] = '정책을 계획에 저장했습니다. 결과 비교에서 계산해 주세요.'
-            st.rerun()
+            save_policy(draft, package, codes, base_year, project_kind)
         except ValueError as exc:
             if reduction <= 0 or coverage <= 0:
                 st.error('감축 비율과 정책 대상 비중을 0보다 크게 입력해 주세요. 추가 대책이 없으면 빈 계획으로 비교할 수 있습니다.')

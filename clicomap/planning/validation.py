@@ -6,6 +6,7 @@ from clicomap.scenarios.regional import PolicyScenario, POLLUTANTS
 from clicomap.scenarios.policy_catalog import validate_project_policy
 from .contracts import PLAN_KEYS, PlanningRequest
 from .drafts import new_draft, evaluation_window
+from .policy_goals import validate_goal_overlap
 
 def _number(value, low, high, label):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not low <= value <= high:
@@ -54,6 +55,7 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
             policy = PolicyScenario(**record)
             policy.validate(codes)
             validate_project_policy(kind, policy)
+        validate_goal_overlap(records)
     for key in ('year', 'base_year'):
         if type(draft[key]) is not int or not 2000 <= draft[key] <= 2100:
             raise ValueError('평가연도 또는 기준연도를 확인해 주세요.')

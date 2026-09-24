@@ -4,6 +4,7 @@ from clicomap.planning.contracts import CalculationSnapshot
 from clicomap.planning.documents import dumps
 from clicomap.planning.drafts import active_reference, period_label
 from .decision_evidence import evidence_html
+from clicomap.planning.policy_goals import comparison_basis, GOAL_CONDITION
 
 def report_html(calculation: CalculationSnapshot, names) -> str:
     """Escape all user/file text; report exactly the last calculated inputs and results."""
@@ -25,6 +26,9 @@ def report_html(calculation: CalculationSnapshot, names) -> str:
         if d['b_enabled']:
             inputs += f' · B안 {len(d["plans"]["B"])}개'
     interpretation = ''
+    basis = '' if research else comparison_basis(d)
+    basis_html = (f'<p><strong>{escape(basis)}</strong> {escape(GOAL_CONDITION)}</p>\n'
+                  if basis == '목표 달성 가정 포함' else '')
     if len(local) == 2 and all(r[key] is not None for r in local):
         difference = local[1][key] - local[0][key]
         interpretation = f'B안 − A안: {difference:+.6g} {unit}.'
@@ -38,7 +42,7 @@ def report_html(calculation: CalculationSnapshot, names) -> str:
 <h1>{escape(d['name'])}</h1><p>{escape(names.get(d['region'], d['region']))} · {escape(period_label(d))}<br>
 비교 기준: {'추가 대책 없음' if d['reference_mode']=='none' else '예정 계획 유지'} · 계산 {escape(calculation['calculated_at'])}</p>
 <table><tr><th>대안</th><th>내 지역의 기준 대비 변화</th></tr>{rows}</table>
-<p>{escape(inputs)}<br>{escape(interpretation)}</p>
+{basis_html}<p>{escape(inputs)}<br>{escape(interpretation)}</p>
 <p>음수는 감소, 양수는 증가입니다. 실제 정책효과 검증 결과가 아닙니다.</p>
 <p>{'물질별 톤수·완전한 연평균·미래 절대농도는 제공하지 않습니다. 대안 차이가 설계 기준보다 작으면 우열 판단을 보류합니다.' if research else ('일별 배출 질량의 평가기간 합계입니다. 연간 자료를 균등 배분한 가정 기반 결과입니다.' if project else '연간 배출률의 평가기간 평균입니다.') + ' 농도 미산출은 변화 0을 뜻하지 않습니다. 주변 영향지표는 이동 질량이나 농도가 아닙니다.'}</p>
 {evidence_html(calculation, names)}<h2>주요 조건</h2><ul>{conditions}</ul><p>{escape(d['input_note'])}</p>

@@ -12,12 +12,21 @@ from clicomap.planning.documents import is_stale
 from clicomap.reporting.project_report import report_html
 from clicomap.reporting.project_export import regional_results_csv
 from .policy_presentation import change_label
+from clicomap.planning.policy_goals import comparison_basis, GOAL_CONDITION
 
 
 def _local_results(calculation, names):
     d = calculation['input']
     research = d['workflow'] == 'research'
     project = d.get('project_kind') in ('long_term', 'short_term')
+    if project:
+        basis = comparison_basis(d)
+        st.markdown(f'**검토 수준 · {basis}**')
+        if basis == '목표 달성 가정 포함':
+            st.info(GOAL_CONDITION)
+            st.caption('다음 확인: 이 목표를 달성할 수 있는 시행 규모와 예산을 검토하세요. 자료가 준비되면 세부 산정으로 보완할 수 있습니다.')
+        else:
+            st.caption('입력한 시행 규모와 가정을 적용한 비교입니다. 실사례로 확인된 정책 효과와는 구분하세요.')
     local = [r for r in calculation['records'] if r['region'] == d['region']]
     st.markdown(f'### {names.get(d["region"], d["region"])}의 변화')
     calculated_at = datetime.fromisoformat(calculation['calculated_at']).astimezone(timezone(timedelta(hours=9)))
@@ -45,9 +54,10 @@ def _local_results(calculation, names):
         st.caption('물질별 배출 변화: 미산출 · 이 곡선은 산업 배출 묶음의 비율만 지원합니다. 절대 기준농도와 완전한 연평균도 제공하지 않습니다.')
     else:
         st.info('이 조건의 PM2.5 농도 변화는 아직 산출할 수 없습니다. 배출 변화·주변 영향지표·계획 저장을 이용할 수 있습니다.')
-        for row in local:
-            st.caption(f'{row["plan"]}안 · 내 지역의 주변 영향지표: {change_label(row["neighbor_emission_exposure_tpy"], "t/년 상당")} · 거리 가중치 대체일 비율 {row["weather_fallback_fraction"]:.0%}')
-        st.caption('다른 지역의 정책을 선택해도 내 지역 결과를 먼저 보여줍니다. 직접 배출 변화 0과 주변 영향은 서로 다릅니다.')
+        with st.expander('주변 지역의 영향 · 기술 참고'):
+            for row in local:
+                st.caption(f'{row["plan"]}안 · 내 지역의 주변 영향지표: {change_label(row["neighbor_emission_exposure_tpy"], "t/년 상당")} · 거리 가중치 대체일 비율 {row["weather_fallback_fraction"]:.0%}')
+            st.caption('다른 지역의 정책을 선택해도 내 지역 결과를 먼저 보여줍니다. 직접 배출 변화 0과 주변 영향은 서로 다릅니다.')
 
 
 def _regional_details(calculation, names, geo):

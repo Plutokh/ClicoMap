@@ -11,6 +11,7 @@ from clicomap.planning.drafts import evaluation_window, period_label
 from clicomap.scenarios.regional import PolicyScenario
 from .decision_support import support_html
 from .decision_evidence import evidence_html
+from clicomap.planning.policy_goals import is_goal, GOAL_CONDITION
 
 MISSING = "미산출"
 POLICY_NAMES = {"ev_transition": "전기차 전환", "industrial_control": "산업 배출 관리", "vehicle_restriction": "차량 운행 제한"}
@@ -66,6 +67,8 @@ def _policy_rows(draft: dict) -> str:
             scenario = _policy_object(raw)
             policy_name = POLICY_NAMES.get(raw.get("policy_type"), raw.get("policy_type", "정책"))
             detail = [f"{escape(policy_name)} ({escape(str(raw.get('effect_mode', 'persistent')))})", status]
+            if is_goal(raw):
+                detail.append(escape(GOAL_CONDITION))
             for field in ("target_group", "targets", "reduction_pct", "eligible_fraction", "excluded_fraction", "compliance_fraction", "time_activity_fraction", "efficiency", "activity_reduction_fraction", "start_date", "end_date", "active_dates", "implementation_lag_months", "ramp_months", "pollutants", "assumption_note"):
                 value = getattr(scenario, field) if scenario is not None else raw.get(field)
                 if value not in (None, "", []):

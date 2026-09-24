@@ -135,7 +135,10 @@ def _render_policy_records(key, names):
     package = PACKAGES[key]
     for index, spec in enumerate(st.session_state[package]):
         st.write(f'**{index + 1}. {policy_description(spec, names)}**')
-        st.caption(f'{spec["start_date"]} ~ {spec["end_date"]} · 대상 {spec.get("eligible_fraction", 1):.0%} · 실현율 {spec.get("efficiency", 1):.0%} · {", ".join(spec.get("pollutants") or SPECIES_LABELS)}')
+        from clicomap.planning.policy_goals import is_goal
+        basis = ('목표 달성 가정 · 시행 규모 미확인' if is_goal(spec) else
+                 f'세부 가정 · 대상 {spec.get("eligible_fraction", 1):.0%} · 실현율 {spec.get("efficiency", 1):.0%}')
+        st.caption(f'{spec["start_date"]} ~ {spec["end_date"]} · {basis} · {", ".join(spec.get("pollutants") or SPECIES_LABELS)}')
         if spec.get('pollutants') is None:
             st.warning('이전 파일에 적용 물질이 지정되지 않아 모든 물질 감축으로 가정합니다. 수정에서 실제 대상 물질을 선택해 주세요.')
         a, b = st.columns(2)
@@ -205,7 +208,7 @@ def render_project_period(draft, capss):
             st.session_state.pw_end_year = st.session_state.pw_year
         b.selectbox('평가 종료연도', list(range(st.session_state.pw_year, base + 6)), key='pw_end_year')
         st.caption(f'투자 평가기간 · {st.session_state.pw_year}~{st.session_state.pw_end_year}년 · 연도별·누적 감축량을 비교합니다.')
-        st.caption('도입 일정은 아래 대책별로 정합니다. 도입 종료 후에도 차량·설비의 효과는 유지됩니다.')
+        st.caption('목표 비교는 선택한 기간 전체에 적용합니다. 대책별 도입 일정과 점진적 확대는 세부 산정에서 설정하세요.')
     else:
         start = a.date_input('평가 시작일', date.fromisoformat(st.session_state.pw_start), key='pw_start_date')
         end = b.date_input('평가 종료일', date.fromisoformat(st.session_state.pw_end), key='pw_end_date')
@@ -224,7 +227,7 @@ def render_project_period(draft, capss):
             st.caption(f'비상 대응 평가기간 · {start:%Y.%m.%d}~{end:%Y.%m.%d} · {(end - start).days + 1}일')
         else:
             st.caption('아래 입력과 이전 결과는 마지막 유효 기간을 유지합니다. 날짜를 고치면 계산·저장을 계속할 수 있습니다.')
-        st.caption('같은 평가기간에서 A/B를 비교합니다. 최대 30일 · 실제 시행일은 아래 대책별로 선택하세요.')
+        st.caption('같은 평가기간에서 A/B를 비교합니다. 목표는 기간 전체에 적용하며 특정 시행일·시간대는 세부 산정에서 선택하세요.')
     species = [p for p, column in POLLUTANTS.items() if column in capss]
     if st.session_state.pw_pollutant not in species:
         st.session_state.pw_pollutant = species[0]

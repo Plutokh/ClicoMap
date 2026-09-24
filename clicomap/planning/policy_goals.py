@@ -1,0 +1,48 @@
+"""Explicit net-emission goals for early policy screening, never inferred efficacy."""
+from dataclasses import asdict
+from itertools import combinations
+
+from clicomap.scenarios.regional import PolicyScenario, POLICY_SECTORS, POLLUTANTS
+
+GOAL_CONDITION = ('목표 달성 가정: 입력한 비율만큼 해당 지역·부문의 배출이 줄어드는 경우를 비교합니다. '
+                  '필요한 차량·시설 수나 실제 달성 가능성·정책 효과를 예측한 결과가 아닙니다.')
+BASIS_LABELS = {'detailed': '세부 가정 기반', 'emission_goal': '목표 달성 가정'}
+
+
+def is_goal(record):
+    return record.get('input_basis', 'detailed') == 'emission_goal'
+
+
+def make_goal(policy_type, effect_mode, targets, start, end, pollutant, reduction, note=''):
+    return asdict(PolicyScenario(policy_type, tuple(targets), start, end, reduction,
+        effect_mode=effect_mode, pollutants=(pollutant,), input_basis='emission_goal',
+        target_group='도로 부문 전체의 배출 감축 목표 · 시행 규모 미산정' if policy_type == 'vehicle_restriction' else '',
+        assumption_note=note))
+
+
+def comparison_basis(draft, plan=None):
+    plans = ['reference'] if draft.get('reference_mode') == 'planned' else []
+    plans += [plan] if plan else (['A', 'B'] if draft.get('b_enabled') else ['A'])
+    goals = any(is_goal(spec) for key in plans for spec in draft['plans'][key])
+    return '목표 달성 가정 포함' if goals else '세부 가정 기반'
+
+
+def validate_goal_overlap(records):
+    """A whole-sector goal cannot be added to another measure on the same inventory.
+
+    Existing detailed-policy overlap semantics are unchanged. Persistent measures
+    remain active after deployment ends, so end_date is not their overlap bound.
+    """
+    for a, b in combinations(records, 2):
+        if not (is_goal(a) or is_goal(b)):
+            continue
+        if not set(a['targets']) & set(b['targets']):
+            continue
+        if not set(POLICY_SECTORS[a['policy_type']]) & set(POLICY_SECTORS[b['policy_type']]):
+            continue
+        if not set(a.get('pollutants') or POLLUTANTS) & set(b.get('pollutants') or POLLUTANTS):
+            continue
+        end_a = a['end_date'] if a.get('effect_mode', 'persistent') == 'temporary' else '9999-12-31'
+        end_b = b['end_date'] if b.get('effect_mode', 'persistent') == 'temporary' else '9999-12-31'
+        if max(a['start_date'], b['start_date']) <= min(end_a, end_b):
+            raise ValueError('같은 지역·물질·기간의 같은 부문 목표가 겹칩니다. 하나의 합산 목표로 수정하거나 A/B로 나누어 비교해 주세요.')

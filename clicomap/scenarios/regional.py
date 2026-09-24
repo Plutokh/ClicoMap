@@ -39,6 +39,7 @@ class PolicyScenario:
     activity_reduction_fraction: float = 1.0
     target_group: str = ''
     assumption_note: str = ''
+    input_basis: str = 'detailed'
 
     def validate(self, codes):
         if self.policy_type not in POLICY_SECTORS:
@@ -68,6 +69,18 @@ class PolicyScenario:
         if self.effective_start() > pd.Timestamp(self.end_date):
             raise ValueError('Implementation lag places commissioning after deployment/operating end')
         validate_schedule(self)
+        if self.input_basis not in ('detailed', 'emission_goal'):
+            raise ValueError('지원하지 않는 정책 입력 방식입니다.')
+        if self.input_basis == 'emission_goal':
+            # A net sector goal already includes coverage, adoption and compliance.
+            # It must not silently acquire a second set of reduction multipliers.
+            if (self.eligible_fraction != 1 or self.efficiency != 1 or self.ramp_months
+                    or self.implementation_lag_months or self.excluded_fraction
+                    or self.compliance_fraction != 1 or self.activity_reduction_fraction != 1
+                    or self.time_activity_fraction != 1 or self.daily_start_hour != 0
+                    or self.daily_end_hour != 24 or self.active_dates is not None
+                    or self.pollutants is None or len(self.pollutants) != 1):
+                raise ValueError('목표 비교는 한 물질의 부문 전체 순감축 목표입니다. 세부 계수를 함께 적용할 수 없습니다.')
 
     def effective_start(self):
         return pd.Timestamp(self.start_date) + pd.DateOffset(months=int(self.implementation_lag_months))

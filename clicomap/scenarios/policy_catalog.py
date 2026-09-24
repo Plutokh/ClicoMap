@@ -1,6 +1,6 @@
 """Policy templates shared by input screens and document validation."""
 
-CATALOG_VERSION = 'long_short_v1'
+CATALOG_VERSION = 'long_short_v2_explicit_goals'
 PROJECT_LABELS = {'long_term': '장기 저감 계획', 'short_term': '단기 저감 실행'}
 POLICY_CATALOG = {
     '전기차 전환': ('ev_transition', 'persistent', 'long_term'),

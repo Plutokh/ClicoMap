@@ -5,6 +5,7 @@ from .comparison import (calculate_project, calculate_emissions, research_compar
                          EMISSION_CONDITIONS, PROJECT_CONDITIONS)
 from .documents import snapshot
 from .validation import validate_draft
+from .policy_goals import comparison_basis, GOAL_CONDITION
 
 
 def compute_plan(request: PlanningRequest, inputs: PlanningInputs,
@@ -41,5 +42,8 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
         from .decision_evidence import validate_evidence
         decision_evidence = validate_evidence(decision_evidence, draft)
     result = compute(draft, inputs, progress)
-    return snapshot(draft, inputs.versions, result.records, result.conditions, result.series,
+    conditions = list(result.conditions)
+    if draft['workflow'] == 'emissions' and comparison_basis(draft) == '목표 달성 가정 포함':
+        conditions.append(GOAL_CONDITION)
+    return snapshot(draft, inputs.versions, result.records, conditions, result.series,
                     decision_evidence=decision_evidence)

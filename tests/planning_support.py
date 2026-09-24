@@ -45,6 +45,9 @@ def app(monkeypatch, curve):
     monkeypatch.setattr(data, 'input_revision', lambda: ())
     calculation.clear_calculation_cache()
     instance = AppTest.from_file(str(ROOT / 'clicomap' / 'app.py'), default_timeout=90)
+    # Existing journeys exercise the retained detailed-input mode. Goal-mode
+    # journeys explicitly select the new default, including a fresh session.
+    instance.session_state['planning_input_preference'] = 'detailed'
     instance.session_state['planning_active_mode'] = 'research'
     return instance.run()
 

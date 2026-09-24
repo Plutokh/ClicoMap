@@ -13,6 +13,8 @@ PACKAGES = {'reference': 'regional_reference_policies', 'A': 'regional_policies'
 def _editor_defaults(draft):
     start, end = evaluation_window(draft)
     values = {'rp_province': '전체 지역', 'rp_targets': [draft['region']] if draft['workflow'] == 'emissions' else [],
+            'rp_input_mode': st.session_state.get('planning_input_preference', 'emission_goal'),
+            'rp_goal_reduction': 0., 'rp_goal_note': '',
             'rp_kind': next(iter(kinds_for(draft.get('project_kind', 'legacy'))), '전기차 전환'),
             'rp_reduction': 0., 'rp_coverage': 0., 'rp_efficiency': 100., 'rp_lag': 0, 'rp_ramp': 0,
             'rp_start': date.fromisoformat(start), 'rp_end': date.fromisoformat(end), 'rp_species': ['NOx'],

@@ -29,7 +29,8 @@ def render(calculation, *, stale):
         deployment = []
         for plan in ('A', 'B') if draft['b_enabled'] else ('A',):
             for i, spec in enumerate(draft['plans'][plan], 1):
-                if draft['region'] not in spec['targets'] or spec['policy_type'] != 'ev_transition':
+                if (draft['region'] not in spec['targets'] or spec['policy_type'] != 'ev_transition'
+                        or spec.get('input_basis') == 'emission_goal'):
                     continue
                 policy = PolicyScenario(**spec)
                 for year in range(draft['year'], draft['end_year'] + 1):

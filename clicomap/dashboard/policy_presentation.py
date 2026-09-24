@@ -12,6 +12,7 @@ def policy_identity(spec):
     from clicomap.scenarios.regional import PolicyScenario
     record = asdict(PolicyScenario(**spec))
     record.pop('assumption_note', None)
+    record.pop('input_basis', None)
     record['targets'] = sorted(record['targets'])
     if record['pollutants'] is not None:
         record['pollutants'] = sorted(record['pollutants'])
@@ -39,7 +40,8 @@ def policy_description(spec, names):
     places = [names.get(code, code) for code in spec['targets']]
     place = places[0] + (f' 외 {len(places)-1}곳' if len(places) > 1 else '')
     title = '사업장 일시 가동제한' if spec['policy_type'] == 'industrial_control' and spec.get('effect_mode') == 'temporary' else POLICY_LABELS[spec['policy_type']]
-    return f'{title} {spec["reduction_pct"]:g}% · {place}'
+    goal = '배출 목표 ' if spec.get('input_basis') == 'emission_goal' else ''
+    return f'{title} {goal}{spec["reduction_pct"]:g}% · {place}'
 
 def user_error(exc):
     translations = {
