@@ -28,6 +28,11 @@ def _connect():
         st.session_state['airkorea_key_entry'] = ''
 
 
+def _use_saved_key():
+    st.session_state.pop('airkorea_api_key', None)
+    st.session_state['airkorea_key_entry'] = ''
+
+
 def render_setup():
     configured = bool(get_api_key())
     with st.expander('에어코리아 API 연결·인증키 발급 안내', expanded=not configured):
@@ -41,6 +46,9 @@ def render_setup():
             st.form_submit_button('이 세션에 연결', on_click=_connect)
         st.caption('키는 현재 브라우저 세션에서만 사용하며 계획 JSON·보고서·Git에 저장하지 않습니다. '
                    '브라우저 세션이 끝나면 다시 연결하세요.')
+        if st.session_state.get('airkorea_api_key'):
+            st.button('세션 키 해제 · 저장된 인증키 사용', key='airkorea_use_saved', on_click=_use_saved_key,
+                      help='이 세션에서 입력한 키를 해제하고 secrets.toml 또는 환경변수의 키로 돌아갑니다.')
         if configured:
             st.caption('인증키가 등록되어 있습니다. 실제 승인 여부는 아래 조회 결과에서 확인합니다.')
         st.markdown('**계속 연결해 두려면** 프로젝트 루트의 `.streamlit/secrets.toml`에 아래 한 줄을 넣고 앱을 재시작하세요.')

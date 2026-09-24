@@ -79,27 +79,8 @@ def render_context(draft, geo, capss=None):
         with st.expander('직접 입력·저장된 기준 농도 (선택)', expanded=False):
             st.caption('자동 조회를 사용할 때는 직접 입력할 필요가 없습니다. 특정 상황을 가정하거나 기록한 값을 수정할 때 사용하세요.')
             _baseline_inputs(draft)
-        st.info('이 계획의 수일~수주 농도 예측은 아직 미산출입니다. 현재 농도만으로 미래 농도를 계산하거나 배출 감축률을 농도 감축률로 환산하지 않습니다.')
-        st.caption('예측 연결에 필요한 자료: 발표 시각이 확인된 기상·대기질 예보, 최신 관측, 지역별 배출–농도 반응 검증. '
-                   '단기 대책 결과는 현재 배출량·시행일·직접비용으로 비교합니다.')
-        st.link_button('에어코리아에서 최신 예보 확인', 'https://www.airkorea.or.kr/web/dustForecast?pMENU_NO=113')
-        if st.button('연결된 에어코리아 예보 불러오기', key='pw_ds_forecast'):
-            from clicomap.utils.airkorea_api import is_api_configured, fetch_pm25_daily_forecast
-            if not is_api_configured():
-                st.info('에어코리아 API 연결이 없습니다. 위 링크에서 발표 시각과 대상 지역을 확인해 주세요.')
-            else:
-                today = datetime.now(KST).date().isoformat()
-                frame = fetch_pm25_daily_forecast(today=today)
-                st.session_state['decision_official_forecast'] = {'retrieved_date': today, 'frame': frame}
-        forecast = st.session_state.get('decision_official_forecast')
-        if forecast and forecast['retrieved_date'] == datetime.now(KST).date().isoformat():
-            frame = forecast['frame']
-            fields = {'dataTime': '발표 시각', 'informData': '예보 대상일', 'informGrade': '지역별 등급', 'informCause': '예보 요인'}
-            if frame.empty or not {'informData', 'informGrade'} <= set(frame):
-                st.caption('사용 가능한 예보가 반환되지 않았습니다. 빈 응답은 좋음이나 0이 아닙니다.')
-            else:
-                st.dataframe(frame[[key for key in fields if key in frame]].rename(columns=fields), hide_index=True, width='stretch')
-                st.caption('에어코리아 제공 원문 · 지역별 등급 예보이며 입력한 A/B 정책의 효과 예측이 아닙니다. 예보 대상일이 평가기간과 겹치는지 확인하세요.')
+        from .official_forecast import render_official_forecast
+        render_official_forecast(draft, geo)
 
 
 def _baseline_inputs(draft):
