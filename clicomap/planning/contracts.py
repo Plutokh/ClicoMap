@@ -24,6 +24,7 @@ class PlanningRequest(TypedDict):
     region: str  # SGG code for emissions; source-bundle receptor ID for research.
     project_kind: NotRequired[ProjectKind]  # Absent in original v3/v4 inputs.
     end_year: NotRequired[int]
+    decision_support: NotRequired[dict]  # Optional v5 direct costs / observed baseline; no policy forecast.
     reference_mode: Literal['none', 'planned']
     plans: dict[PlanKey, list[dict]]
     reductions: dict[PlanKey, float]

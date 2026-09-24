@@ -1,5 +1,5 @@
 """Planning defaults and period semantics, independent of UI and file storage."""
-from datetime import date
+from datetime import date, timedelta
 from .contracts import PLAN_KEYS
 
 def new_draft(workflow, region, base_year=2023, project_kind=None):
@@ -18,7 +18,10 @@ def new_draft(workflow, region, base_year=2023, project_kind=None):
     if kind == 'long_term':
         draft.update(name='우리 지역 장기 저감 계획', period_mode='multi_year', end_year=min(year + 2, base_year + 5))
     elif kind == 'short_term':
-        draft.update(name='우리 지역 단기 저감 실행', period_mode='custom', start=f'{year}-01-01', end=f'{year}-01-07')
+        last = date(base_year + 5, 12, 31)
+        start = min(max(date.today(), date(base_year + 1, 1, 1)), last - timedelta(days=6))
+        draft.update(name='우리 지역 단기 저감 실행', period_mode='custom', year=start.year,
+                     start=start.isoformat(), end=(start + timedelta(days=6)).isoformat())
     return draft
 
 

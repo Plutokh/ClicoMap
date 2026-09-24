@@ -58,6 +58,17 @@ def journey(mode):
 
 
 def render_mode_guide(mode):
+    st.markdown('''<style>
+    .st-key-pw_mode [role="radiogroup"] {gap: .6rem; flex-wrap: wrap;}
+    .st-key-pw_mode [data-testid="stRadioOption"] {
+        border: 1px solid #879da566; border-radius: 10px; padding: .7rem 1rem;
+        transition: background .15s; min-height: 46px;
+    }
+    .st-key-pw_mode [data-testid="stRadioOption"][data-selected="true"] {
+        background: #167f9920; border-color: #167f99; box-shadow: inset 0 -3px #167f99;
+    }
+    .st-key-pw_mode [data-testid="stRadioOption"]:focus-within {outline: 2px solid #167f99; outline-offset: 2px;}
+    </style>''', unsafe_allow_html=True)
     guide = journey(mode)
     with st.container(border=True, key='planning_journey'):
         st.subheader(guide['title'])

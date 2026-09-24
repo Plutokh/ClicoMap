@@ -104,14 +104,16 @@ def _result_details(calculation, names, geo):
         st.json({'입력': d, '자료·모델 버전': calculation['versions']}, expanded=False)
 
 
-def render(draft, document, versions, names, geo, curve, inputs, editor_pending=False, revisions=()):
+def render(draft, document, versions, names, geo, curve, inputs, editor_pending=False, revisions=(), *, period_valid=True):
     guide = navigation.journey(document_mode(draft))
     st.subheader(guide['results'])
     calculation = document.get('calculation')
     imported = st.session_state.get('planning_imported_mode') == document_mode(draft)
     stale = is_stale(calculation, draft, versions) or imported
     calculation_status = st.empty()
-    if stale and calculation:
+    if not period_valid:
+        calculation_status.warning('평가기간을 먼저 확인해 주세요. 아래에는 마지막 계산 기록을 유지합니다.')
+    elif stale and calculation:
         calculation_status.warning('설정이 변경되었거나 불러온 기록입니다. 아래는 이전 계산 결과입니다. 다시 계산해 현재 계획에 반영하세요.')
     elif calculation and not editor_pending:
         calculation_status.success('현재 등록한 계획의 계산 결과입니다. 입력을 바꾸면 다시 계산해 주세요.')
@@ -121,7 +123,7 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     comparison = '기준 · A안 · B안' if draft['b_enabled'] else '기준 · A안'
     st.caption(f'이번 계산: {comparison} · 같은 지역·기간·공통 조건으로 비교합니다.')
     if st.button('다시 계산' if calculation else '기준과 대안 비교하기', type='primary', width='stretch', key='pw_calculate',
-                 disabled=editor_pending or bool(st.session_state.get('regional_editing'))):
+                 disabled=not period_valid or editor_pending or bool(st.session_state.get('regional_editing'))) and period_valid and not editor_pending and not st.session_state.get('regional_editing'):
         try:
             evaluation_inputs = PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions)
             with st.spinner('같은 조건에서 기준과 대안을 계산하고 있습니다…'):
@@ -149,7 +151,7 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
         st.caption('아래는 편집 전 등록 정책의 계산 결과입니다. 저장 전 입력은 반영되지 않았습니다.')
     _local_results(calculation, names)
     if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
-        project_results.render(calculation, stale=stale)
+        project_results.render(calculation, stale=stale or editor_pending or not period_valid)
     # Direct-cost result integration belongs here, alongside the calculated
     # alternatives and before detailed results and the separate save/share step.
     _result_details(calculation, names, geo)

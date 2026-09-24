@@ -5,7 +5,7 @@ import streamlit as st
 from .planning_keys import editor_key
 from clicomap.scenarios.regional import POLLUTANTS
 from . import (planning_data as data, planning_inputs as inputs_ui, planning_results as results,
-               planning_state as state, policy_editor as editor, planning_navigation as navigation)
+               planning_state as state, policy_editor as editor, planning_navigation as navigation, decision_support)
 from .planning_state import PACKAGES
 from clicomap.planning.documents import dumps, document_for_save
 from clicomap.planning.drafts import evaluation_window
@@ -70,6 +70,7 @@ def render():
             st.session_state.pw_base_year = years[-1]
     names = dict(zip(curve.bundle['receptor_ids'], curve.bundle['receptor_names'])) if mode == 'research' else dict(zip(geo.sgg_code, geo.sido_name + ' ' + geo.sgg_short_name))
     draft = deepcopy(document['draft'])
+    period_valid = True
     st.text_input('계획 이름', max_chars=120, key='pw_name')
     inputs_ui.render_import_panel(geo, curve)
     with st.container(border=True, key='planning_context'):
@@ -83,7 +84,7 @@ def render():
             st.info('지원 범위 · 충남 Industry 배출 묶음 0~30% 감축 → 17개 시도 농도 변화 · 대표 4개월 평균')
             st.caption('공개 모형의 고정 조건입니다. 시군구·개별 시설·NOx 단독 감축, 완전한 연평균과 미래 농도 예보는 지원하지 않습니다.')
         elif mode in ('long_term', 'short_term'):
-            inputs_ui.render_project_period(draft, capss)
+            period_valid = inputs_ui.render_project_period(draft, capss)
         else:
             a, b, c = st.columns([1, 1, 1.3])
             a.selectbox('평가 단위', ['annual', 'custom'], format_func=lambda v: '연평균' if v == 'annual' else '직접 기간 선택', key='pw_period_mode')
@@ -106,9 +107,8 @@ def render():
         for key in draft:
             if key not in ('plans', 'reductions'):
                 draft[key] = deepcopy(st.session_state.get(f'pw_{key}', draft[key]))
-        # Observed-context integration: decision_support.render_context belongs here,
-        # after the selected region/period is reflected in draft and before policies.
         inputs_ui.render_context(draft, geo, capss if mode != 'research' else None)
+        decision_support.render_context(draft, geo, capss if mode != 'research' else None)
     editor_pending = False
     plans_slot = None
     with st.container(border=True, key='policy_editor_card'):
@@ -139,8 +139,7 @@ def render():
     draft['plans'] = {key: deepcopy(st.session_state[package]) for key, package in PACKAGES.items()}
     draft['reductions'] = {key: st.session_state.get(f'pw_rate_{key}', 0.) for key in PACKAGES}
     draft['b_enabled'] = st.session_state.pw_b_enabled
-    # Direct-cost input integration: decision_support.render_economics(draft)
-    # belongs here, after current A/B policies and before update_draft.
+    decision_support.render_economics(draft, blocked=not period_valid)
     document = update_draft(document, draft)
     st.session_state.planning_documents[mode] = document
     versions = data.data_versions(mode, curve)
@@ -148,7 +147,7 @@ def render():
         st.warning('자료를 읽는 중 파일이 변경되었습니다. 화면을 새로고침해 주세요.')
         return
     with st.container(border=True, key='policy_result_card'):
-        results.render(draft, document, versions, names, geo, curve, inputs, editor_pending, revisions)
+        results.render(draft, document, versions, names, geo, curve, inputs, editor_pending, revisions, period_valid=period_valid)
     if plans_slot is not None:
         with plans_slot.container():
             inputs_ui.render_plans(draft, names, document.get('calculation'))
@@ -164,10 +163,10 @@ def render():
             invalid = str(exc)
         st.download_button('계획 파일 저장', saved,
                            'clicomap-plan.json', 'application/json', key='pw_save', width='stretch',
-                           disabled=bool(invalid) or bool(editor_pending))
+                           disabled=bool(invalid) or bool(editor_pending) or not period_valid)
         if invalid:
             st.caption(f'저장 전 확인: {invalid}')
         if editor_pending:
             st.caption('저장 전 정책 입력을 먼저 추가·수정 저장하거나 취소하세요. 편집 중인 입력은 계획 파일에 포함되지 않습니다.')
-        results.render_downloads(draft, document, versions, names, geo, curve, inputs, editor_pending, revisions)
+        results.render_downloads(draft, document, versions, names, geo, curve, inputs, editor_pending or not period_valid, revisions)
     st.caption('입력은 현재 세션에만 보존됩니다. 다음에 이어서 작업하려면 계획 파일을 저장하세요.')

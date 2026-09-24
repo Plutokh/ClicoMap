@@ -134,7 +134,7 @@ def test_short_industry_and_invalid_period_preserve_snapshot(app):
     app.button(key='pw_calculate').click().run()
     before = deepcopy(doc(app, 'short_term')['calculation'])
     app.date_input(key='pw_end_date').set_value(date(2026, 3, 1)).run()
-    app.button(key='pw_calculate').click().run()
+    assert app.button(key='pw_calculate').disabled
     assert app.error and doc(app, 'short_term')['calculation'] == before
 
 

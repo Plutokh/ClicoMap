@@ -192,6 +192,7 @@ def render_emission_settings(draft, capss):
 
 def render_project_period(draft, capss):
     from datetime import date
+    valid = True
     render_emission_settings(draft, capss)
     base = st.session_state.pw_base_year
     years = list(range(base + 1, base + 6))
@@ -208,13 +209,25 @@ def render_project_period(draft, capss):
     else:
         start = a.date_input('평가 시작일', date.fromisoformat(st.session_state.pw_start), key='pw_start_date')
         end = b.date_input('평가 종료일', date.fromisoformat(st.session_state.pw_end), key='pw_end_date')
-        st.session_state.pw_start, st.session_state.pw_end = str(start), str(end)
-        st.session_state.pw_year = start.year
-        if end >= start:
+        if start is None or end is None:
+            st.error('평가 시작일과 종료일을 모두 입력해 주세요. 저장된 계획은 유지됩니다.')
+            valid = False
+        elif start > end or (end - start).days >= 30:
+            st.error('평가 종료일은 시작일 이후, 전체 기간은 최대 30일로 선택해 주세요.')
+            valid = False
+        elif not base < start.year <= end.year <= base + 5:
+            st.error(f'평가기간은 {base + 1}~{base + 5}년 안에서 선택해 주세요.')
+            valid = False
+        if valid:
+            st.session_state.pw_start, st.session_state.pw_end = str(start), str(end)
+            st.session_state.pw_year = start.year
             st.caption(f'비상 대응 평가기간 · {start:%Y.%m.%d}~{end:%Y.%m.%d} · {(end - start).days + 1}일')
+        else:
+            st.caption('아래 입력과 이전 결과는 마지막 유효 기간을 유지합니다. 날짜를 고치면 계산·저장을 계속할 수 있습니다.')
         st.caption('같은 평가기간에서 A/B를 비교합니다. 최대 30일 · 실제 시행일은 아래 대책별로 선택하세요.')
     species = [p for p, column in POLLUTANTS.items() if column in capss]
     if st.session_state.pw_pollutant not in species:
         st.session_state.pw_pollutant = species[0]
     st.selectbox('비교할 배출물질', species, format_func=SPECIES_LABELS.get, key='pw_pollutant')
     st.caption(f'CAPSS {base}년 기준 · 지원 평가연도 {base + 1}~{base + 5}년 · 연간 배출량의 일별 균등 배분 가정')
+    return valid
