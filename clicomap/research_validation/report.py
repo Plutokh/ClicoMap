@@ -3,6 +3,8 @@ from html import escape
 
 import pandas as pd
 
+from .accuracy_report import accuracy_sections
+
 
 NAMES = {'annual_uniform': '현재 연간 균등배분', 'previous_year_month': '전년도 같은 달',
          'recent_three_months': '직전 3개월 배출률', 'forecast_activity_intensity': '과거 발전량·배출원단위',
@@ -67,7 +69,8 @@ def render_report(summary: dict, tables: dict) -> tuple[str, str]:
         '`manifest.json`: 입력·코드·결과 해시와 실행환경.', '',
         '새 자료를 반영할 때는 출처·단위·식별자·시행일을 검토해 registry를 갱신한 뒤 재실행합니다. '
         '원격 파일이 바뀌면 별도 원본으로 보관하고 검토 전에는 학습·검증 입력으로 채택하지 않습니다.', '']
-    markdown = '\n'.join(lines)
+    accuracy_md, accuracy_html = accuracy_sections(summary, tables)
+    markdown = '\n'.join(lines) + '\n' + accuracy_md
     # No external scripts/CDNs; all source strings are HTML-escaped.
     title = 'ClicoMap 실사례 자동 검증'
     html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + title + '</title>'
@@ -83,7 +86,7 @@ def render_report(summary: dict, tables: dict) -> tuple[str, str]:
     html += '<p>실행 상태: ' + escape(summary['status']) + '</p>'
     if summary['failures']:
         html += '<p>' + escape('; '.join(summary['failures'])) + '</p>'
-    html += '</section><section><h2>마지막 연도에서 후보가 더 정확했나요?</h2>'
+    html += '</section>' + accuracy_html + '<section><h2>마지막 연도에서 후보가 더 정확했나요?</h2>'
     decision_rows = []
     for d in summary['decisions']:
         status = {'no_holdout_improvement': '개선 없음', 'improvement_limited_to_one_plant': '개선 범위가 1곳에 한정',

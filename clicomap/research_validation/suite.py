@@ -11,6 +11,8 @@ import uuid
 import pandas as pd
 
 from .benchmark import activity_diagnostics, benchmark, select_candidates, summarize_scores
+from .accuracy import original_accuracy, rolling_accuracy, rolling_decisions
+from .activity import normalize_daily, reconcile_daily, rolling_benchmark, validate_protocol
 from .engine import replay_engine
 from .evidence import load_cases, screen_cases
 from .normalize import normalize_source, coverage_table
@@ -41,6 +43,16 @@ def run_suite(root: Path, registry_path: Path, output_root: Path, cache: Path, *
     registry_bytes = registry_path.read_bytes()
     registry = read_registry(registry_path, body=registry_bytes)
     registry_hash = digest(registry_bytes)
+    protocol_path, protocol, protocol_hash = None, None, None
+    if registry.get('activity_datasets'):
+        if len(registry['activity_datasets']) != 1:
+            raise ValueError('Activity protocol currently requires one reviewed daily dataset')
+        protocol_path = (root / registry['activity_protocol_path']).resolve()
+        if not protocol_path.is_relative_to(root / 'data/case_validation'):
+            raise ValueError('Protocol must stay under data/case_validation')
+        protocol_bytes = protocol_path.read_bytes()
+        protocol, protocol_hash = json.loads(protocol_bytes), digest(protocol_bytes)
+        validate_protocol(protocol)
     start_code = code_hashes(root)
     now = datetime.now(timezone.utc)
     run_id = now.strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:8]
@@ -71,10 +83,34 @@ def run_suite(root: Path, registry_path: Path, output_root: Path, cache: Path, *
         eligible = screen_cases(cases, panel)
         engine = replay_engine(panel, metrics)
         coverage = coverage_table(panel) if not panel.empty else pd.DataFrame()
+        accuracy = original_accuracy(predictions)
+        daily, reconciliation, rolling, rolling_excluded, rolling_scores = [pd.DataFrame() for _ in range(5)]
+        for spec in registry.get('activity_datasets', []):
+            body, receipt = resolve_source(spec, root, cache, offline=offline, refresh=refresh)
+            receipts.append(receipt)
+            if receipt['remote_status'] not in ('not_requested', 'unchanged'):
+                failures.append(spec['id'] + ': remote change or refresh failure; pinned snapshot only')
+            if body is None:
+                failures.append(spec['id'] + ': activity source unavailable')
+                continue
+            if panel.empty or not panel.dataset_id.eq(spec['emissions_dataset_id']).any():
+                failures.append(spec['id'] + ': matching emissions dataset unavailable')
+                continue
+            try:
+                daily = normalize_daily(body, spec)
+                reconciliation = reconcile_daily(daily, panel, spec)
+            except (ValueError, KeyError, UnicodeError) as exc:
+                receipt.update(status='schema_or_measurement_rejected', error=str(exc))
+                failures.append(spec['id'] + ': activity normalization or join rejected')
+                continue
+            rolling, rolling_excluded = rolling_benchmark(panel, daily, reconciliation, protocol, spec)
+            rolling_scores = rolling_accuracy(rolling)
+            if rolling.empty:
+                failures.append(spec['id'] + ': no eligible rolling comparisons')
         primary = metrics[(metrics.model == 'annual_uniform') & (metrics.cohort == 'emissions_only')] if not metrics.empty else metrics
         if primary.empty:
             failures.append('no eligible benchmark folds')
-        summary = {'schema_version': 1, 'run_id': run_id, 'created_at_utc': now.isoformat(),
+        summary = {'schema_version': 2, 'run_id': run_id, 'created_at_utc': now.isoformat(),
             'status': 'complete' if not failures else 'partial', 'failures': failures,
             'policy_effect_validated': False, 'auto_promote': False,
             'holdout_years': {dataset: (int(x.month.max()[:4]) if x.month.max().endswith('-12')
@@ -89,14 +125,29 @@ def run_suite(root: Path, registry_path: Path, output_root: Path, cache: Path, *
                 'holdout_folds': int(primary.phase.eq('final_holdout').sum()) if not primary.empty else 0,
                 'engine_replays': len(engine), 'excluded_series_years': len(exclusions)},
             'decisions': select_candidates(scores), 'activity_diagnostics': activity_diagnostics(scores),
+            'current_accuracy': accuracy.to_dict('records'),
+            'activity_evaluation': {'enabled': protocol is not None, 'protocol': protocol,
+                'daily_rows': len(daily), 'unit_month_audits': len(reconciliation),
+                'reconciliation_status_counts': {str(k): int(v) for k, v in reconciliation.status.value_counts().items()}
+                    if not reconciliation.empty else {},
+                'missing_daily_records': int(reconciliation.missing_days.sum()) if not reconciliation.empty else 0,
+                'reported_zero_days': int(reconciliation.reported_zero_days.sum()) if not reconciliation.empty else 0,
+                'paired_month_scenarios': int(rolling.model.eq('available_annual_uniform').sum()) if not rolling.empty else 0,
+                'excluded_month_scenarios': len(rolling_excluded),
+                'decisions': rolling_decisions(rolling_scores, protocol) if protocol else []},
             'source_receipts': receipts,
             'catalog_receipts': catalog_receipts, 'screened_sources': registry.get('screened_sources', []),
             'limitations': ['monthly_positive_reported_emissions_only', 'current_revision_not_historical_vintage',
                 'no_independent_causal_effect_validation', 'no_policy_coefficients_promoted']}
         tables = dict(predictions=predictions, fold_metrics=metrics, scores=scores, exclusions=exclusions,
-            coverage=coverage, case_eligibility=eligible, engine_replay=engine)
-        if code_hashes(root) != start_code or digest(registry_path.read_bytes()) != registry_hash:
-            raise RuntimeError('Code or registry changed during validation; rerun before using this result')
+            coverage=coverage, case_eligibility=eligible, engine_replay=engine, current_accuracy=accuracy,
+            daily_activity=daily, activity_reconciliation=reconciliation, rolling_predictions=rolling,
+            rolling_exclusions=rolling_excluded, rolling_scores=rolling_scores)
+        def unchanged():
+            return (code_hashes(root) == start_code and digest(registry_path.read_bytes()) == registry_hash
+                    and (protocol_path is None or digest(protocol_path.read_bytes()) == protocol_hash))
+        if not unchanged():
+            raise RuntimeError('Code, registry or protocol changed during validation; rerun before using this result')
         for name, table in tables.items():
             table.to_csv(destination / f'{name}.csv', index=False, encoding='utf-8-sig', lineterminator='\n')
         markdown, html = render_report(summary, tables)
@@ -104,9 +155,12 @@ def run_suite(root: Path, registry_path: Path, output_root: Path, cache: Path, *
         (destination / 'report.html').write_text(html, encoding='utf-8')
         write_json(destination / 'summary.json', summary)
         write_json(destination / 'registry_snapshot.json', registry)
-        if code_hashes(root) != start_code or digest(registry_path.read_bytes()) != registry_hash:
-            raise RuntimeError('Code or registry changed during validation; rerun before using this result')
+        if protocol is not None:
+            write_json(destination / 'activity_protocol_snapshot.json', protocol)
+        if not unchanged():
+            raise RuntimeError('Code, registry or protocol changed during validation; rerun before using this result')
         manifest = {'registry_sha256': registry_hash,
+            'activity_protocol_sha256': protocol_hash,
             'code_sha256': start_code, 'source_receipts': receipts, 'catalog_receipts': catalog_receipts,
             'environment': {'python': platform.python_version(),
                 **{p: importlib.metadata.version(p) for p in ['numpy', 'pandas']}},

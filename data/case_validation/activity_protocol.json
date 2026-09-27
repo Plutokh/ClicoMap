@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "protocol_id": "taean-activity-v1",
+  "specified_before_new_candidate_scores": true,
+  "source_quality_revision_after_initial_replay": "정수 일별 발전량 합계의 2~4 MWh 차이를 검토한 후, 원문 자릿수에 따른 반올림 오차 합계 범위를 추가. 최초 1 MWh 판정도 보존. 모델·선택·지연 조건은 변경하지 않음. 따라서 전체 설계가 결과 확인 전 고정됐다고 주장하지 않음.",
+  "target_period": "2020-01/2023-12",
+  "test_year": 2023,
+  "mass_delay_months": [0, 1, 3],
+  "activity_delay_days": [1, 8, 31],
+  "main_mass_delay_months": 3,
+  "main_activity_delay_days": 1,
+  "candidate_models": ["available_annual_uniform", "available_recent_three", "recent_daily_activity"],
+  "selection_metric": "development_macro_plant_mae_t",
+  "target": "monthly_reported_positive_NOx_SOx_mass",
+  "daily_activity_window_days": 30,
+  "mass_and_intensity_window_months": 12,
+  "availability": "assumed_delay_scenarios_not_verified_vintages",
+  "test_role": "reused_historical_data_not_fresh_independent_test",
+  "daily_emissions_available": false,
+  "policy_effect_validated": false,
+  "auto_promote": false
+}

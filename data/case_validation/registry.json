@@ -32,6 +32,26 @@
       "note": "기존 원본 유지. 3물질 19524셀. LNG SOx/먼지 미측정, 남제주 복합 과거 연료 이력 미확인 및 0 원인 미확인 분류를 기존 감사 v2에서 재사용. 회사별 발전량을 호기별 발전량으로 대체하지 않음."
     }
   ],
+  "activity_protocol_path": "data/case_validation/activity_protocol.json",
+  "activity_datasets": [
+    {
+      "id": "west_taean_daily",
+      "title": "한국서부발전 태안 호기별 일별 발전실적",
+      "adapter": "west_taean_daily_mwh",
+      "source_page": "https://www.data.go.kr/data/15106338/fileData.do",
+      "download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003006620&fileDetailSn=1&insertDataPrcus=N",
+      "sha256": "6c82075438576e4369266e0af2afadfb91975345564845683ddebac3e5ac7caf",
+      "encoding": "cp949",
+      "expected_rows": 14789,
+      "unit": "MWh/day",
+      "actual_period": "2019-01-01/2023-12-31",
+      "emissions_dataset_id": "west",
+      "unit_mapping": {"1": "1호기", "2": "2호기", "3": "3호기", "4": "4호기", "5": "5호기", "6": "6호기", "7": "7호기", "8": "8호기", "9": "9호기", "10": "10호기"},
+      "rounding_tolerance_mwh": 1.0,
+      "monthly_generation_quantum_mwh": 1.0,
+      "note": "2026-09-27 공식 CSV 다운로드. 태안 유연탄 10개 보고호기만 명시 대응; 일별 배출량 없음. 누락 날짜를 가동중단/0으로 추정하지 않음. 완전한 월만 대조: 1 MWh 엄격 판정과 원문 표시정밀도의 반올림 오차 합계 내 양립 판정을 함께 보존. 태안 월별 값은 모두 정수 MWh. 반올림 정의는 추정 가정이며 측정 동등성 증명 아님. 과거 게시 시점 미확인, 일별 가용성은 지연 시나리오 가정. 현재 안내상 1회성 파일이며 실시간 갱신 보장 없음."
+    }
+  ],
   "screened_sources": [
     {
       "id": "ewp_unresolved_unit",

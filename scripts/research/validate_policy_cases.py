@@ -21,6 +21,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     path, summary = run_suite(ROOT, args.registry, args.output, args.cache, offline=args.offline, refresh=args.refresh)
     print(json.dumps({'status': summary['status'], 'counts': summary['counts'],
+                      'activity': {k: summary['activity_evaluation'][k] for k in
+                                   ['daily_rows', 'paired_month_scenarios', 'excluded_month_scenarios']},
                       'report': str(path / 'report.html'), 'failures': summary['failures']}, ensure_ascii=False))
     return 0 if summary['status'] == 'complete' else 2
 
