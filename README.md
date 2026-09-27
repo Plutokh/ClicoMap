@@ -64,6 +64,8 @@ CAPSS에 이미 포함된 정책을 추가 감축으로 중복 등록하지 않�
 
 ## 검증과 개발 순서
 
+실사례 기준모델 비교는 `.\scripts\run_case_validation.ps1` 한 번으로 공개 원본 확보·자료 점검·시간 분할 검증·로컬 보고서 생성을 실행합니다. 기존 자료만 쓸 때는 `-Offline`, 등록된 원격 파일 변경을 확인할 때는 `-Refresh`를 붙입니다. 결과는 `tmp/case-validation/`에 저장하며 정책 계수를 자동 승인하지 않습니다. [실사례 자동 검증 사용법](docs/CASE_VALIDATION.md)을 참고하세요.
+
 ```powershell
 .\.venv-policy\Scripts\python.exe -m pytest -q
 .\.venv-policy\Scripts\python.exe clicomap/smoke_test.py
