@@ -68,6 +68,8 @@ CAPSS에 이미 포함된 정책을 추가 감축으로 중복 등록하지 않�
 
 같은 명령에 태안 일별 발전량 연결, 자료 공개 지연을 가정한 월별 예측 후보 비교, MAE·WAPE·오차 범위별 비율 보고를 포함했습니다. [현재 정확도와 가동량 개선 실험 결과](docs/ACCURACY_ASSESSMENT_2026-09-27.md)에서 측정된 오차와 정책 효과 검증의 한계를 확인할 수 있습니다.
 
+공개 연료·열효율·이용률 자료의 연간/월별 대조와 운전조건별 배출 모델 비교도 자동 실행합니다. [운전자료 수집과 모델 보완 결과](docs/OPERATING_MODEL_ASSESSMENT_2026-09-27.md)에서 입력으로 채택한 자료, 제외 사유와 사전 예측/조건부 재현의 차이를 확인하세요.
+
 ```powershell
 .\.venv-policy\Scripts\python.exe -m pytest -q
 .\.venv-policy\Scripts\python.exe clicomap/smoke_test.py

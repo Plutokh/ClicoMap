@@ -18,6 +18,8 @@ from .evidence import load_cases, screen_cases
 from .normalize import normalize_source, coverage_table
 from .report import render_report
 from .sources import digest, read_registry, resolve_source
+from .operation_models import validate_operation_protocol
+from .operation_suite import run_operations
 
 
 def write_json(path, value):
@@ -54,12 +56,20 @@ def run_suite(root: Path, registry_path: Path, output_root: Path, cache: Path, *
         protocol, protocol_hash = json.loads(protocol_bytes), digest(protocol_bytes)
         validate_protocol(protocol)
     start_code = code_hashes(root)
+    operation_path, operation_protocol, operation_hash = None, None, None
+    if registry.get('operation_datasets'):
+        operation_path = (root / registry['operation_protocol_path']).resolve()
+        if not operation_path.is_relative_to(root / 'data/case_validation'):
+            raise ValueError('Operation protocol must stay under data/case_validation')
+        operation_bytes = operation_path.read_bytes()
+        operation_protocol, operation_hash = json.loads(operation_bytes), digest(operation_bytes)
+        validate_operation_protocol(operation_protocol)
     now = datetime.now(timezone.utc)
     run_id = now.strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:8]
     destination = output_root / run_id
     destination.mkdir(parents=True, exist_ok=False)
     try:
-        panels, receipts, failures = [], [], []
+        panels, receipts, failures, bodies = [], [], [], {}
         for spec in registry['datasets']:
             body, receipt = resolve_source(spec, root, cache, offline=offline, refresh=refresh)
             receipts.append(receipt)
@@ -68,6 +78,7 @@ def run_suite(root: Path, registry_path: Path, output_root: Path, cache: Path, *
                 continue
             try:
                 panels.append(normalize_source(body, spec))
+                bodies[spec['id']] = body
             except (ValueError, KeyError, UnicodeError) as exc:
                 receipt['status'] = 'schema_or_measurement_rejected'
                 receipt['error'] = str(exc)
@@ -107,6 +118,12 @@ def run_suite(root: Path, registry_path: Path, output_root: Path, cache: Path, *
             rolling_scores = rolling_accuracy(rolling)
             if rolling.empty:
                 failures.append(spec['id'] + ': no eligible rolling comparisons')
+        operation_summary, operation_tables = None, {}
+        if operation_protocol is not None:
+            operation_summary, operation_tables, operation_receipts, operation_failures = run_operations(
+                registry, bodies, root, cache, operation_protocol, offline=offline, refresh=refresh)
+            receipts.extend(operation_receipts)
+            failures.extend(operation_failures)
         primary = metrics[(metrics.model == 'annual_uniform') & (metrics.cohort == 'emissions_only')] if not metrics.empty else metrics
         if primary.empty:
             failures.append('no eligible benchmark folds')
@@ -126,6 +143,7 @@ def run_suite(root: Path, registry_path: Path, output_root: Path, cache: Path, *
                 'engine_replays': len(engine), 'excluded_series_years': len(exclusions)},
             'decisions': select_candidates(scores), 'activity_diagnostics': activity_diagnostics(scores),
             'current_accuracy': accuracy.to_dict('records'),
+            'operation_evaluation': operation_summary,
             'activity_evaluation': {'enabled': protocol is not None, 'protocol': protocol,
                 'daily_rows': len(daily), 'unit_month_audits': len(reconciliation),
                 'reconciliation_status_counts': {str(k): int(v) for k, v in reconciliation.status.value_counts().items()}
@@ -143,9 +161,11 @@ def run_suite(root: Path, registry_path: Path, output_root: Path, cache: Path, *
             coverage=coverage, case_eligibility=eligible, engine_replay=engine, current_accuracy=accuracy,
             daily_activity=daily, activity_reconciliation=reconciliation, rolling_predictions=rolling,
             rolling_exclusions=rolling_excluded, rolling_scores=rolling_scores)
+        tables.update(operation_tables)
         def unchanged():
             return (code_hashes(root) == start_code and digest(registry_path.read_bytes()) == registry_hash
-                    and (protocol_path is None or digest(protocol_path.read_bytes()) == protocol_hash))
+                    and (protocol_path is None or digest(protocol_path.read_bytes()) == protocol_hash)
+                    and (operation_path is None or digest(operation_path.read_bytes()) == operation_hash))
         if not unchanged():
             raise RuntimeError('Code, registry or protocol changed during validation; rerun before using this result')
         for name, table in tables.items():
@@ -157,13 +177,16 @@ def run_suite(root: Path, registry_path: Path, output_root: Path, cache: Path, *
         write_json(destination / 'registry_snapshot.json', registry)
         if protocol is not None:
             write_json(destination / 'activity_protocol_snapshot.json', protocol)
+        if operation_protocol is not None:
+            write_json(destination / 'operation_protocol_snapshot.json', operation_protocol)
         if not unchanged():
             raise RuntimeError('Code, registry or protocol changed during validation; rerun before using this result')
         manifest = {'registry_sha256': registry_hash,
             'activity_protocol_sha256': protocol_hash,
+            'operation_protocol_sha256': operation_hash,
             'code_sha256': start_code, 'source_receipts': receipts, 'catalog_receipts': catalog_receipts,
             'environment': {'python': platform.python_version(),
-                **{p: importlib.metadata.version(p) for p in ['numpy', 'pandas']}},
+                **{p: importlib.metadata.version(p) for p in ['numpy', 'pandas', 'scikit-learn', 'threadpoolctl']}},
             'artifacts': {p.name: digest(p.read_bytes()) for p in sorted(destination.iterdir()) if p.is_file()}}
         write_json(destination / 'manifest.json', manifest)
         pointer = {'run_id': run_id, 'status': summary['status'], 'report': f'{run_id}/report.html',

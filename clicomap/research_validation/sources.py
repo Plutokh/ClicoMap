@@ -115,7 +115,7 @@ def read_registry(path: Path, *, body: bytes | None = None) -> dict:
     value = json.loads(body if body is not None else path.read_bytes())
     if value.get('schema_version') != 1 or not value.get('datasets'):
         raise ValueError('Unsupported or empty validation registry')
-    sources = value['datasets'] + value.get('activity_datasets', [])
+    sources = value['datasets'] + value.get('activity_datasets', []) + value.get('operation_datasets', [])
     ids = [s['id'] for s in sources]
     if len(set(ids)) != len(ids):
         raise ValueError('Duplicate dataset ID')

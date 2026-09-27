@@ -23,6 +23,9 @@ def main(argv=None):
     print(json.dumps({'status': summary['status'], 'counts': summary['counts'],
                       'activity': {k: summary['activity_evaluation'][k] for k in
                                    ['daily_rows', 'paired_month_scenarios', 'excluded_month_scenarios']},
+                      'operations': {k: summary['operation_evaluation'][k] for k in
+                                     ['source_rows', 'annual_unit_years', 'eligible_annual_unit_years', 'paired_months']}
+                          if summary.get('operation_evaluation') else None,
                       'report': str(path / 'report.html'), 'failures': summary['failures']}, ensure_ascii=False))
     return 0 if summary['status'] == 'complete' else 2
 
