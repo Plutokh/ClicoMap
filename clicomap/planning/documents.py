@@ -117,6 +117,8 @@ def parse_document(raw, codes, receptor_ids):
             if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
                 from .validation import validate_project_results
                 validate_project_results(calculation, evaluation_window(calculation['input']))
+            from .impact import validate_saved_impact
+            validate_saved_impact(calculation)
         migration_source_bytes(document)
         dumps(document)  # Reject NaN and Infinity, including inside imported metadata.
         return document, legacy

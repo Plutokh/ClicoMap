@@ -140,6 +140,8 @@ def render():
     draft['reductions'] = {key: st.session_state.get(f'pw_rate_{key}', 0.) for key in PACKAGES}
     draft['b_enabled'] = st.session_state.pw_b_enabled
     decision_support.render_economics(draft, blocked=not period_valid)
+    from .impact import render_inputs as render_impact_inputs
+    render_impact_inputs(draft, document.get('calculation'))
     document = update_draft(document, draft)
     st.session_state.planning_documents[mode] = document
     versions = data.data_versions(mode, curve)

@@ -25,6 +25,10 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
         from .economics import validate_support
         validate_support(draft['decision_support'])
         expected.add('decision_support')
+    if 'assessment' in draft:
+        from .impact_contract import validate_assessment
+        validate_assessment(draft['assessment'])
+        expected.add('assessment')
     if set(draft) != expected:
         raise ValueError('계획의 필수 항목이 없거나 알 수 없는 항목이 있습니다.')
     kind = draft.get('project_kind', 'legacy')

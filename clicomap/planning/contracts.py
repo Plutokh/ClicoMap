@@ -25,6 +25,7 @@ class PlanningRequest(TypedDict):
     project_kind: NotRequired[ProjectKind]  # Absent in original v3/v4 inputs.
     end_year: NotRequired[int]
     decision_support: NotRequired[dict]  # Optional v5 direct costs / observed baseline; no policy forecast.
+    assessment: NotRequired[dict]  # Optional v5 scoped impact evidence; no default coefficients.
     reference_mode: Literal['none', 'planned']
     plans: dict[PlanKey, list[dict]]
     reductions: dict[PlanKey, float]
@@ -61,6 +62,8 @@ class CalculationSnapshot(TypedDict):
     series_resolution: NotRequired[Literal['annual', 'daily']]
     decision_evidence: NotRequired[dict]  # Frozen reference context, never a model input.
     decision_evidence_hash: NotRequired[str]
+    impact: NotRequired[dict]
+    impact_hash: NotRequired[str]
 
 
 @dataclass(frozen=True)

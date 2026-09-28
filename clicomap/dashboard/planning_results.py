@@ -62,7 +62,10 @@ def _local_results(calculation, names):
     if research:
         st.caption('물질별 배출 변화: 미산출 · 이 곡선은 산업 배출 묶음의 비율만 지원합니다. 절대 기준농도와 완전한 연평균도 제공하지 않습니다.')
     else:
-        st.info('이 조건의 PM2.5 농도 변화는 아직 산출할 수 없습니다. 배출 변화·주변 영향지표·계획 저장을 이용할 수 있습니다.')
+        if calculation.get('impact', {}).get('concentration'):
+            st.info('연결한 모형의 농도 변화와 적용 범위는 아래 정책 통합평가 결과에서 확인하세요.')
+        else:
+            st.info('이 조건의 PM2.5 농도 변화는 아직 산출할 수 없습니다. 배출 변화·주변 영향지표·계획 저장을 이용할 수 있습니다.')
         with st.expander('주변 지역의 영향 · 기술 참고'):
             for row in local:
                 st.caption(f'{row["plan"]}안 · 내 지역의 주변 영향지표: {change_label(row["neighbor_emission_exposure_tpy"], "t/년 상당")} · 거리 가중치 대체일 비율 {row["weather_fallback_fraction"]:.0%}')
@@ -180,6 +183,8 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     elif editor_pending:
         st.caption('아래는 편집 전 등록 정책의 계산 결과입니다. 저장 전 입력은 반영되지 않았습니다.')
     _local_results(calculation, names)
+    from .impact import render_results as render_impact_results
+    render_impact_results(calculation, stale=stale or editor_pending or not period_valid)
     if calculation.get('decision_evidence'):
         from clicomap.reporting.decision_evidence import evidence_html
         with st.expander('계산 당시 관측·공식 예보', expanded=False):

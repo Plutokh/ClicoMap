@@ -51,5 +51,15 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
     if active_shutdowns(draft):
         from clicomap.scenarios.industrial_shutdown import CONDITION
         conditions.append(CONDITION)
-    return snapshot(draft, inputs.versions, result.records, conditions, result.series,
-                    decision_evidence=decision_evidence)
+    calculation = snapshot(draft, inputs.versions, result.records, conditions, result.series,
+                           decision_evidence=decision_evidence)
+    if 'assessment' in draft:
+        from .impact import evaluate_impact
+        from .documents import fingerprint
+        calculation['impact'] = evaluate_impact(calculation)
+        calculation['impact_hash'] = fingerprint(calculation['impact'])
+        if draft['workflow'] == 'emissions' and calculation['impact']['concentration']:
+            calculation['conditions'] = [
+                '기본 배출 엔진의 농도 열은 미산출입니다. 연결한 외부 모형의 농도 결과·기간·범위는 통합평가 결과를 따릅니다.'
+                if condition == EMISSION_CONDITIONS[-1] else condition for condition in calculation['conditions']]
+    return calculation
