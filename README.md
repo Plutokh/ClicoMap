@@ -16,6 +16,8 @@ python -m venv .venv-policy
 
 원자료·가공 패널·학습 모델은 Git에 모두 포함되지 않습니다. 자료가 없는 기능에는 준비 안내가 표시됩니다. [새 환경 복원](docs/GITHUB_HANDOFF.md)과 [로컬 파이프라인](docs/LOCAL_PIPELINE.md)을 확인하세요.
 
+2026-09-30 점검에서 기존 2020년 CAPSS 본문이 2019년과 동일한 오류를 확인했습니다. 공식 자료로 별도 보정본과 산업 정책 자료 연결표를 만들었습니다. 앱 기본 입력의 2020년 값은 아직 교정 전입니다. [산업 자료 보완 결과·재현 명령](docs/INDUSTRIAL_DATA_READINESS_2026-09-30.md)을 먼저 확인하세요.
+
 CAPSS 원본을 준비한 뒤 배출 계획용 입력을 생성합니다.
 
 ```powershell
