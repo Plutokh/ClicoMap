@@ -96,7 +96,7 @@ MAE는 각 호기에서 월별 절대오차를 평균한 뒤 호기를 동일 �
 - 구현: [`extension.py`](../clicomap/research_validation/extension.py), [`validate_model_extension.py`](../scripts/research/validate_model_extension.py).
 - 실제 실행 결과: `tmp/model-validation/2026-09-30-extension-v1/`의 `summary.json`, `comparisons.csv`, `extension_coverage.csv`, `paired_predictions.csv`, `sensitivity.csv`, `scores_by_*.csv`.
 - 출처·설정·코드·산출물 해시: `manifest.json`; 평가 전 선택: `selection_lock.json`. Git에는 재현 코드·설정·문서만 저장하며 원자료와 실행 결과는 로컬에 유지한다.
-- 새 검사 12개와 기존 운전 모델 검사 10개, **22개 통과**. 분리 기간, 동률 선택, 중복·표본 차이·미래 입력, 가중치·분모와 제외 수를 검사한다.
+- 새 검사 11개와 기존 운전 모델 검사 11개, **22개 통과**. 분리 기간, 동률 선택, 중복·표본 차이·미래 입력, 가중치·분모와 제외 수를 검사한다.
 - 별도 계산: 프로젝트의 지표 함수를 사용하지 않고 `csv`·`statistics`로 MAE·bias·WAPE **24개 값을 다시 계산해 일치**했다. `independent_arithmetic_check.json`은 본 실행 뒤 추가한 보조 기록이며 원 실행 manifest의 산출물 목록에는 포함되지 않는다.
 - 기존 `20260927T115126Z-c566458d` 실행과 2020~2024년 예측을 행별 대조해 **4,800행 모두 일치**했다. 기존 계산의 재현을 확인한 것이며 2025년 성능을 검증하는 별도 정답은 아니다.
 
