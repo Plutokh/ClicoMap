@@ -281,10 +281,17 @@ def evaluate_impact(calculation):
         from .representative import NOTICE
         result['limitations'].insert(0, NOTICE)
         result['limitations'].insert(1, '평가 인구는 수정 가능한 65세 이상 인구 가정입니다. 실제 지역의 총 건강피해로 해석하지 마세요.')
-    cases, reason = _concentration(calculation, config, request)
+    if representative:
+        # Built only from the validated delta ledger. Absolute CAPSS totals may
+        # be missing in unaffected sectors; they are not needed by this stated
+        # difference-only assumption and must never be imputed to zero.
+        cases = deepcopy(config['response']['cases']) if config['response'] else None
+        reason = '참고 배출규모에 대한 선형 반응 가정'
+    else:
+        cases, reason = _concentration(calculation, config, request)
     _stage(result, 'concentration', 'calculated' if cases else 'missing', reason)
     if representative:
-        result['stages'][-1]['reason'] = ('선형 참고 반응 × 선택 지역의 상대 배출변화 · 실증 정책모형 아님' if cases else '유효한 양의 기준 배출량이 필요합니다.')
+        result['stages'][-1]['reason'] = ('선택 지역의 평균 배출률 변화 × 참고 반응계수 · 실증 정책모형 아님' if cases else '감축량이 결측이거나 농도 가정 범위를 벗어났습니다. 입력값을 확인해 주세요.')
     if cases:
         result['concentration'] = [dict(case=case, **row) for case, rows in cases.items() for row in rows]
     if not cases or config['population'] is None:

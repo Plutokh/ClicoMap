@@ -31,9 +31,9 @@ def test_reference_arithmetic_scope_replay_and_export(monkeypatch):
     assert [s['status'] for s in impact['stages']] == ['calculated'] * 4
     assert {r['region'] for r in impact['concentration']} == {'11110'}
     a = next(r for r in impact['concentration'] if r['plan'] == 'A')
-    assert a['delta_pm25'] == pytest.approx(-.2)
+    assert a['delta_pm25'] == pytest.approx(-.02)
     beta = math.log(1.023) / 10
-    avoided = 211.5 * (1 - math.exp(-beta * .2))
+    avoided = 211.5 * (1 - math.exp(-beta * .02))
     assert next(r for r in impact['health_totals'] if r['plan'] == 'A')['avoided_cases'] == pytest.approx(avoided)
     costs = compare_costs(draft, result)[0]
     assert costs['amounts'] == pytest.approx(dict(investment=200., operating=20., savings=0., disruption=0.))
@@ -59,6 +59,20 @@ def test_partial_manual_cost_override_zero_and_price_year():
     result = evaluate_plan(draft, inputs)
     assert not result['impact']['welfare']
     assert '가격' in result['impact']['stages'][-1]['reason']
+
+
+def test_missing_unaffected_inventory_does_not_hide_known_delta():
+    import pandas as pd
+    draft, inputs = reference_case()
+    missing = inputs.capss.iloc[:1].assign(sector='유기용제 사용', nox_tpy=float('nan'))
+    from dataclasses import replace
+    inputs = replace(inputs, capss=pd.concat([inputs.capss, missing], ignore_index=True))
+    result = evaluate_plan(draft, inputs)
+    local = next(r for r in result['records'] if r['region'] == draft['region'])
+    assert local['reference_emission_tonnes'] is None
+    assert local['reduction_tonnes'] > 0
+    assert result['impact']['welfare']
+    assert result['impact']['concentration'][0]['delta_pm25'] == pytest.approx(-.02)
 
 
 @pytest.mark.parametrize('field,value', [('population', float('nan')), ('beta', True), ('full_reduction_pm25', 21.)])

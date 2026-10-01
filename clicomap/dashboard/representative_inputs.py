@@ -15,7 +15,8 @@ def impact_inputs(profile):
     st.info(NOTICE)
     st.caption('시나리오의 계산된 배출 변화로 농도·노출을 산정합니다. 연간 건강·편익은 장기 계획에서만 계산합니다.')
     labels = [('reference_pm25', '기준 PM2.5 가정 (µg/m³)', 0., 500., .1),
-              ('full_reduction_pm25', '선택 물질 전량 감축 시 PM2.5 감소 가정 (µg/m³)', 0., 100., .1),
+              ('emission_scale_tpy', '농도 반응의 참고 배출규모 (t/년)', 1., 1e8, 100.),
+              ('full_reduction_pm25', '참고 배출규모 감축 시 PM2.5 감소 가정 (µg/m³)', 0., 100., .1),
               ('population', '평가 인구 · 65세 이상 (명)', 0., 1e8, 1000.),
               ('beta', '건강 반응계수 β (1/µg/m³)', 0., 1., .0001),
               ('baseline_rate', '65세 이상 뇌졸중 사망률 (10만명당/년)', 0., 100000., .1),
@@ -26,7 +27,7 @@ def impact_inputs(profile):
     p['price_year'] = st.number_input('건강편익 가격 기준연도', 2000, 2100, value=p['price_year'], key='pw_rep_price_year')
     st.caption('인구 10만명은 표준 비교용 가정이며 실제 선택 지역의 인구가 아닙니다. 농도 반응 1 µg/m³와 기준 20 µg/m³도 초기 참고 가정입니다.')
     with st.expander('기본값 출처·계산식'):
-        st.write('농도 변화 = (대안 배출량 ÷ 기준 배출량 − 1) × 전량 감축 농도 반응 가정. 선택 지역의 직접 배출만 적용합니다.')
+        st.write('농도 변화 = 평균 배출률 변화(t/년) ÷ 참고 배출규모 × 농도 반응 가정. 기본은 1000t/년 감소당 1 µg/m³ 감소입니다. 선택 지역의 직접 배출만 적용합니다.')
         st.write('건강효과 = 평가 인구 × 기저 사망률 ÷ 100,000 × (1 − exp(β × 농도 변화)). 65세 이상 뇌졸중 사망 한 항목만 평가합니다.')
         st.markdown('[국내 역학연구](https://doi.org/10.4178/epih.e2025028) · [국내 VSL 참고연구](https://doi.org/10.5620/eht.e2017020)')
         st.caption(p['baseline_source'])

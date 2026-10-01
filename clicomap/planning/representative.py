@@ -11,6 +11,7 @@ from pathlib import Path
 NOTICE = ('대표 가정 기반 예비평가 · 농도 반응·인구·비용은 참고 가정이며 '
           '학습된 정책 효과·실제 지역 인구·사업 견적이 아닙니다.')
 FIELDS = {'reference_pm25': (0., 500.), 'full_reduction_pm25': (0., 100.),
+          'emission_scale_tpy': (1., 1e8),
           'population': (0., 1e8), 'beta': (0., 1.), 'baseline_rate': (0., 100000.),
           'vsl': (0., 1e9)}
 
@@ -21,14 +22,14 @@ def default_profile():
     catalog = json.loads((root / 'catalog.json').read_text(encoding='utf-8'))
     derived = json.loads((root / 'derived.json').read_text(encoding='utf-8'))
     stroke = next(r for r in derived['coefficients'] if r['endpoint'] == 'stroke')
-    return dict(version=1, reference_pm25=20., full_reduction_pm25=1., population=100000.,
+    return dict(version=1, reference_pm25=20., full_reduction_pm25=1., emission_scale_tpy=1000., population=100000.,
                 beta=stroke['beta_central_per_ug_m3'], baseline_rate=catalog['baseline']['per_100000_year'],
                 vsl=derived['valuation']['million_krw_per_statistical_death']['central'],
                 price_year=derived['valuation']['price_year'],
                 health_source='Oh et al. 2025, Table 3 Model 4; 65+ stroke I60-I69; https://doi.org/10.4178/epih.e2025028',
                 baseline_source='통계청 2025 고령자 통계: 2024 전국 65+ 뇌혈관질환 사망률, 211.5/10만명/년; 지역에 이전하는 가정',
                 value_source='Shin 2017 Table 6, 2015년 VSL 700백만원 × 2024 CPI 114.18 / 2015 CPI 94.861; https://doi.org/10.5620/eht.e2017020',
-                assumption_source='앱 참고 가정 v1: 기준 20 µg/m³, 선택 지역·물질 전량 감축 시 1 µg/m³ 선형 반응, 65+ 표준인구 10만명. 실증 추정값 아님.')
+                assumption_source='앱 참고 가정 v1: 기준 20 µg/m³, 선택 지역·물질 배출률 1000t/년 감소 시 1 µg/m³ 선형 반응, 65+ 표준인구 10만명. 실증 추정값 아님.')
 
 
 def validate_profile(value):
@@ -59,21 +60,23 @@ def resolve_assessment(calculation):
     if request['period_kind'] == 'representative_months':
         raise ValueError('대표 가정은 장기·단기 배출 계획에서 사용하세요.')
     region = calculation['input']['region']
-    rows = [r for r in request['emissions'] if r['region'] == region]
+    annual = calculation['input']['project_kind'] == 'long_term'
+    ledger = calculation.get('series', []) if annual else calculation['records']
+    rows = [r for r in ledger if r['region'] == region]
     config = empty_assessment()
-    if not rows or any(r['reference'] is None or r['alternative'] is None for r in rows):
+    if not rows or any(r['delta_emission_tpy'] is None for r in rows):
         return config
-    if any(r['reference'] <= 0 and r['alternative'] != r['reference'] for r in rows):
-        return config
-    concentration = [dict(plan=r['plan'], period=r['period'], region=region,
+    concentration = [dict(plan=r['plan'], period=r['period'] if annual else request['periods'][0], region=region,
         reference_pm25=p['reference_pm25'],
-        delta_pm25=(r['alternative'] / r['reference'] - 1) * p['full_reduction_pm25'] if r['reference'] else 0.) for r in rows]
-    applied = f'적용값: 기준 {p["reference_pm25"]:g} µg/m³, 전량 감축 반응 {p["full_reduction_pm25"]:g} µg/m³. '
+        delta_pm25=r['delta_emission_tpy'] / p['emission_scale_tpy'] * p['full_reduction_pm25']) for r in rows]
+    if any(r['reference_pm25'] + r['delta_pm25'] < 0 for r in concentration):
+        return config
+    applied = f'적용값: 기준 {p["reference_pm25"]:g} µg/m³, {p["emission_scale_tpy"]:g}t/년 감축 시 {p["full_reduction_pm25"]:g} µg/m³. '
     config['response'] = dict(request_hash=request['request_hash'], source=applied + '초기값 근거: ' + p['assumption_source'],
         model_id='illustrative_local_linear_v1', meteorology='고정 참고 조건; 기상 예측 미사용',
         boundary='선택 시군구 내부 동일 반응; 다른 지역 배출 변화의 이동 미반영',
         validation_note=NOTICE, concentration_unit='ug_m3', period_kind=request['period_kind'],
-        scope_note='선택 지역·선택 배출물질의 상대 배출변화 × 전량 감축 반응 가정. 다른 물질·부문의 효과는 별도.',
+        scope_note='선택 지역·선택 물질의 평균 배출률 변화 ÷ 참고 배출규모 × 농도 반응 가정. 절대 총배출 결측은 그대로 보존하며 확인 가능한 변화량만 사용. 다른 지역 이동은 제외.',
         cases={'central': concentration})
     periods = request['periods']
     config['population'] = dict(source=f'65세 이상 평가 인구 가정: {p["population"]:g}명; 실제 지역 인구가 아님',
