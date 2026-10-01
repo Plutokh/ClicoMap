@@ -127,7 +127,6 @@ def render_copy_controls(draft):
         has_b = bool(st.session_state[PACKAGES['B']])
         copy.button('A안으로 B안 교체' if has_b else 'A안을 복사해 B안 만들기', key='pw_copy_b',
                     on_click=state.copy_plan, args=('A', 'B'), width='stretch',
-                    disabled=bool(st.session_state.get('regional_editing')) or not st.session_state[PACKAGES['A']],
                     help='등록된 A안 정책을 복사하고 B안 편집으로 이동합니다. 기존 B안 정책과 작성 중 입력은 교체됩니다. 직접 입력한 비용은 유지되므로 세부 설정에서 확인하세요.')
         with manage.popover('비교 대상 관리', width='stretch'):
             _render_copy_controls(draft, include_copy_b=False)

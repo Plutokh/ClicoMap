@@ -36,9 +36,12 @@ def render():
     # Initialize state before the radio is created, including when switching workflow.
     mode = st.session_state.get('pw_mode', st.session_state.get('planning_active_mode', 'long_term'))
     document = state.initialize(mode, geo, curve, 2023)
-    # The name is shown at the end. Policy save reruns must not clean up its
-    # not-yet-mounted widget and make initialize reload the previous document.
-    st.session_state['pw_name'] = st.session_state.pw_name
+    # Recording an observation can rerun before the collapsed settings mount.
+    # Keep their common fields (and the name at the end) through widget cleanup.
+    for field, value in document['draft'].items():
+        if field not in ('plans', 'reductions'):
+            widget = f'pw_{field}'
+            st.session_state[widget] = st.session_state.get(widget, deepcopy(value))
     modes = [key for key in MODES if key != 'emissions' or key in st.session_state.planning_documents]
     mode = st.radio('비교할 내용', modes, format_func=MODES.get, horizontal=True, key='pw_mode', label_visibility='collapsed')
     if mode != st.session_state.planning_loaded_mode:
