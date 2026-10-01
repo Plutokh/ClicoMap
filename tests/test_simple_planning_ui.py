@@ -24,7 +24,7 @@ def test_first_visit_hides_details_and_uses_engine_defaults(app):
         assert fresh.slider(key=f'pw_{field}').value == defaults[field]
     assert fresh.button(key='pw_reset_defaults').disabled
     assert not any('등록 정책 0개' in item.value for item in fresh.markdown)
-    assert fresh.number_input(key='long_term_rp_goal_reduction').value == 0.
+    assert fresh.number_input(key='long_term_rp_action_amount').value == 0.
 
 
 def test_custom_values_survive_policy_save_mode_switch_import_and_reset(app):

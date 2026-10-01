@@ -78,7 +78,8 @@ def render():
     names = dict(zip(curve.bundle['receptor_ids'], curve.bundle['receptor_names'])) if mode == 'research' else dict(zip(geo.sgg_code, geo.sido_name + ' ' + geo.sgg_short_name))
     draft = deepcopy(document['draft'])
     period_valid = True
-    scenario_tab, result_tab, save_tab = st.tabs(['시나리오 설정', '결과 보기', '저장·공유'], key='planning_view')
+    scenario_tab, result_tab, save_tab = st.tabs(['시나리오 설정', '결과 보기', '저장·공유'],
+                                               key='planning_view', on_change='rerun')
     with scenario_tab:
         region_column, policy_column = st.columns([.9, 1.35], gap='large')
     with save_tab:

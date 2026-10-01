@@ -150,6 +150,7 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     guide = navigation.journey(document_mode(draft))
     st.subheader(guide['results'])
     calculation = document.get('calculation')
+    run_requested = st.session_state.pop('planning_run_requested', False)
     imported = st.session_state.get('planning_imported_mode') == document_mode(draft)
     stale = is_stale(calculation, draft, versions) or imported
     calculation_status = st.empty()
@@ -158,14 +159,14 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     elif stale and calculation:
         calculation_status.warning('설정이 변경되었거나 불러온 기록입니다. 아래는 이전 계산 결과입니다. 다시 계산해 현재 계획에 반영하세요.')
     elif calculation and not editor_pending:
-        calculation_status.success('현재 등록한 계획의 계산 결과입니다. 입력을 바꾸면 다시 계산해 주세요.')
-    else:
+        calculation_status.caption('현재 등록한 계획의 계산 결과입니다. 입력을 바꾸면 다시 계산해 주세요.')
+    elif not run_requested:
         st.caption('기준과 대안을 같은 조건에서 계산합니다. 정책 편집 중이면 먼저 수정 저장해 주세요.')
     navigation.render_pending_recovery(draft, editor_pending)
     comparison = '기준 · A안 · B안' if draft['b_enabled'] else '기준 · A안'
-    st.caption(f'이번 계산: {comparison} · 같은 지역·기간·공통 조건으로 비교합니다.')
-    run_requested = st.session_state.pop('planning_run_requested', False)
-    clicked = st.button('다시 계산' if calculation else '기준과 대안 비교하기', type='primary', width='stretch', key='pw_calculate',
+    if calculation is None and not run_requested:
+        st.caption(f'이번 계산: {comparison} · 같은 지역·기간·공통 조건으로 비교합니다.')
+    clicked = st.button('다시 계산' if calculation or run_requested else '기준과 대안 비교하기', type='primary', key='pw_calculate',
                  disabled=not period_valid or editor_pending or bool(st.session_state.get('regional_editing')))
     if (clicked or run_requested) and period_valid and not editor_pending and not st.session_state.get('regional_editing'):
         try:
@@ -178,7 +179,7 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
             document['calculation'] = calculation
             st.session_state.pop('planning_imported_mode', None)
             stale = False
-            calculation_status.success('계산을 완료했습니다. 현재 입력의 결과를 확인하고 저장하세요.')
+            calculation_status.caption('계산 완료 · 현재 입력의 결과입니다. 저장·공유 탭에서 내려받을 수 있습니다.')
         except (ValueError, KeyError) as exc:
             editor.render_error(exc)
     if calculation is None:
