@@ -21,11 +21,11 @@ def render(codes, names, base_year, project_kind, start, end, save, render_error
         st.rerun()
     if st.session_state.get(editor_key('rp_package')) not in packages:
         st.session_state[editor_key('rp_package')] = packages[0]
-    if len(packages) > 1:
+    if len(packages) > 1 and editing:
         with st.expander('등록 위치 변경', expanded=False):
             package = st.selectbox('편집할 계획', packages, format_func=PLAN_LABELS.get, key=editor_key('rp_package'))
     else:
-        package = packages[0]
+        package = st.session_state.get(editor_key('rp_package'), packages[0])
     kinds = kinds_for(project_kind)
     if st.session_state.get(editor_key('rp_kind')) not in kinds:
         st.session_state[editor_key('rp_kind')] = next(iter(kinds))
@@ -41,10 +41,11 @@ def render(codes, names, base_year, project_kind, start, end, save, render_error
     sector = '사업장 부문' if policy_type == 'industrial_control' else '도로교통 부문'
     st.write(f'**{region_label} · {start} ~ {end}**')
     st.caption(f'{sector}의 {SPECIES_LABELS[pollutant]} 배출을 비교합니다. 지역 전체의 모든 배출을 뜻하지 않습니다.')
-    reduction = st.number_input('검토할 배출 감축 목표 (%)', 0., 100., step=1.,
+    reduction = st.number_input(f'{sector} {pollutant} 배출이 몇 % 줄어든다고 가정할까요?', 0., 100., step=1.,
         key=editor_key('rp_goal_reduction'), help='목표가 달성되는 경우의 배출량입니다. 정책 시행 규모에서 달성률을 예측하는 입력이 아닙니다.')
-    st.caption('목표 달성 시의 배출량을 계산합니다. 검증된 권장 목표가 없어 직접 입력해 주세요.' if reduction <= 0
-               else '목표 달성 가정 · 실제 시행 효과의 예측값은 아닙니다.')
+    st.caption('예: 10을 입력하면 이 부문의 배출량이 10% 감소한 경우를 비교합니다. 예시 숫자이며 권장 목표는 아닙니다.')
+    if policy_type in ('ev_transition', 'vehicle_restriction'):
+        st.caption('차량 전환·운행제한 비율을 알고 있다면 위 입력 방식 메뉴에서 시행 규모로 산정할 수 있습니다.')
     with st.expander('적용 범위와 검토 메모 (선택)'):
         st.write('입력한 목표는 권장 감축률이나 실사례에서 검증된 효과가 아닙니다. 시행 규모와 달성 가능성은 별도 확인이 필요합니다.')
         if policy_type in ('ev_transition', 'vehicle_restriction'):
@@ -59,7 +60,7 @@ def render(codes, names, base_year, project_kind, start, end, save, render_error
     record = make_goal(policy_type, effect, targets, start, end, pollutant, reduction, note)
     pending = editing is not None or (reduction > 0 and
         policy_identity(record) not in {policy_identity(s) for s in st.session_state[package]})
-    if st.button('목표 수정 저장' if editing else '계획에 목표 추가', type='primary', width='stretch',
+    if st.button(f'{PLAN_LABELS[package]} 수정 반영' if editing else f'{PLAN_LABELS[package]}에 목표 추가', type='primary', width='stretch',
                  key=editor_key('rp_submit'), disabled=reduction <= 0):
         try:
             save(PolicyScenario(**record), package, codes, base_year, project_kind)
@@ -77,5 +78,5 @@ def render(codes, names, base_year, project_kind, start, end, save, render_error
         st.button('새 정책 입력 초기화', on_click=reset_editor, args=(st.session_state.pw_region,),
                   width='stretch', key=editor_key('rp_reset'))
     if pending:
-        st.caption('아직 저장하지 않은 목표입니다. 계획에 추가하거나 수정 저장한 뒤 결과를 비교하세요.')
+        st.caption('아직 대안에 반영하지 않은 목표입니다. 위 추가·수정 버튼을 누른 뒤 결과를 비교하세요.')
     return pending

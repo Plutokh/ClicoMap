@@ -1,0 +1,69 @@
+"""Compact source summaries and explicit file download state."""
+from hashlib import sha256
+import json
+import streamlit as st
+from clicomap.planning.drafts import new_draft
+from clicomap.planning.representative import default_cost_profile
+from .representative_inputs import defaults
+from .planning_inputs import ASSUMPTION_FIELDS
+
+
+def changed_count(draft):
+    base = new_draft('emissions', draft['region'], draft['base_year'])
+    count = sum(draft[field] != base[field] for field in ASSUMPTION_FIELDS)
+    profile = draft.get('assessment', {}).get('representative')
+    if profile:
+        count += sum(profile[k] != v for k, v in defaults().items() if isinstance(v, (int, float)) and k != 'version')
+    costs = draft.get('decision_support', {}).get('economics', {})
+    if costs.get('enabled'):
+        count += costs['discount_pct'] != 0
+        count += sum(v is not None for plan in costs['plans'].values() for v in plan.values())
+        if 'representative' in costs:
+            count += sum(costs['representative'][k] != v for k, v in default_cost_profile().items() if isinstance(v, (int, float)) and k != 'version')
+    return count
+
+
+def render_summary(draft):
+    if draft['workflow'] == 'research':
+        return
+    profile = draft.get('assessment', {}).get('representative')
+    costs = draft.get('decision_support', {}).get('economics', {})
+    lines = [f'**배출자료** CAPSS {draft["base_year"]}년 · {draft["pollutant"]}']
+    if profile:
+        lines += [f'**인구 가정** 65세 이상 {profile["population"]:,.0f}명',
+                  f'**농도 가정** {profile["emission_scale_tpy"]:g} t/년 감축당 {profile["full_reduction_pm25"]:g} µg/m³ 감소']
+    else:
+        lines.append('**농도·인구 자료** 외부 입력 사용' if 'assessment' in draft else '**농도·건강 평가** 사용 안 함')
+    cost_label = '직접 입력액'
+    if 'representative' in costs:
+        cost_label = '참고 단가 + 직접 입력액' if any(v is not None for plan in costs.get('plans', {}).values() for v in plan.values()) else '참고 단가'
+    lines.append('**비용** ' + (cost_label if costs.get('enabled') else '사용 안 함'))
+    st.markdown(' · '.join(lines))
+    if profile or 'representative' in costs:
+        st.caption('인구·농도 반응·단가는 지역 실측이나 사업 견적이 아닌 참고 가정입니다. 세부 설정에서 출처와 값을 확인·수정할 수 있습니다.')
+    count = changed_count(draft)
+    if count:
+        st.caption(f'기본값에서 조정하거나 직접 입력한 수치 {count}개')
+
+
+def mark_download(mode, signature):
+    st.session_state.setdefault('planning_download_requests', {})[mode] = signature
+
+
+def download_signature(payload):
+    content = json.loads(payload) if payload else {}
+    # Saving refreshes this metadata on every rerun, even with unchanged content.
+    content.pop('saved_at', None)
+    return sha256(json.dumps(content, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()
+
+
+def render_save_status(mode, payload):
+    signature = download_signature(payload)
+    previous = st.session_state.get('planning_download_requests', {}).get(mode)
+    if previous == signature:
+        st.caption('현재 계획 파일의 내려받기를 요청했습니다. 다운로드 폴더에서 파일을 확인하세요.')
+    elif previous:
+        st.caption('마지막 내려받기 이후 내용이 바뀌었습니다. 현재 계획 파일을 다시 내려받으세요.')
+    else:
+        st.caption('이 세션에서 현재 계획 파일을 아직 내려받지 않았습니다.')
+    return signature

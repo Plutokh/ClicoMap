@@ -15,6 +15,7 @@ from .policy_presentation import change_label
 from clicomap.planning.policy_goals import comparison_basis, GOAL_CONDITION
 from clicomap.reporting.industrial_shutdown import cards_html
 from clicomap.planning.industrial_shutdown import result_cards
+from .planning_guidance import scope_notices, incremental_values, money_label
 
 
 def _local_results(calculation, names):
@@ -35,6 +36,9 @@ def _local_results(calculation, names):
     st.markdown(f'### {names.get(d["region"], d["region"])}의 변화')
     calculated_at = datetime.fromisoformat(calculation['calculated_at']).astimezone(timezone(timedelta(hours=9)))
     st.caption(f'{period_label(d)} · 각 대안 − 기준 계획 · 마지막 계산 {calculated_at:%Y-%m-%d %H:%M} KST')
+    notices = scope_notices(d, names)
+    for message in notices:
+        st.warning(message)
     cards = cards_html(calculation)
     if cards:
         st.html(cards)
@@ -50,14 +54,15 @@ def _local_results(calculation, names):
         if delta is None:
             st.info('자료가 부족해 두 안의 차이를 산출할 수 없습니다.')
         elif abs(delta) < 1e-9:
-            st.info('A안과 B안의 결과가 같습니다. 서로 다른 규모나 대책으로 수정한 뒤 다시 계산해 보세요.')
+            if not notices:
+                st.info('A안과 B안의 계산 결과가 같습니다. 등록한 대책·목표·적용 조건을 확인하세요.')
         elif research and abs(delta) < max(r['guard'] for r in local):
             st.info(f'우열 판단 어려움 · B안 − A안은 {change_label(delta, unit)}입니다. 설계상 차이 구별 기준 {max(r["guard"] for r in local):g} µg/m³보다 작습니다.')
         else:
             st.write(f'B안은 A안보다 {change_label(delta, unit)}입니다.')
             if research:
                 st.caption('설계상 차이 기준을 넘는 모형 결과입니다. 실제 정책 우열의 검증을 뜻하지 않습니다.')
-    elif local and local[0][key] == 0:
+    elif local and local[0][key] == 0 and not notices:
         st.info('기준 대비 변화가 없습니다. 같은 계획인지, 정책 시행 전·종료 후인지 확인해 보세요.' if not research else '기준과 A안의 감축률이 같아 추가 변화가 0입니다.')
     if research:
         st.caption('물질별 배출 변화: 미산출 · 이 곡선은 산업 배출 묶음의 비율만 지원합니다. 절대 기준농도와 완전한 연평균도 제공하지 않습니다.')
@@ -185,6 +190,21 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     elif editor_pending:
         st.caption('아래는 편집 전 등록 정책의 계산 결과입니다. 저장 전 입력은 반영되지 않았습니다.')
     _local_results(calculation, names)
+    difference = incremental_values(calculation)
+    if difference is not None:
+        with st.container(border=True):
+            st.markdown('#### B안을 선택하면 A안보다')
+            a, b, c = st.columns(3)
+            amount = difference['reduction']
+            a.metric('추가 배출 감축', '미산출' if amount is None else f'{amount:+,.1f} t' if amount else '0 t')
+            b.metric('추가 순비용', money_label(difference['cost'], signed=True))
+            c.metric('추가 건강편익', money_label(difference['health'], signed=True))
+            st.caption('B안 − A안 · +는 해당 항목의 증가, −는 감소입니다. 순비용은 비용에서 절감액을 뺀 금액이며, 금액은 평가기간 합계 현재가치입니다.')
+            st.caption('건강편익은 평가에 포함한 건강 항목만 반영합니다. 단기 대응에서는 연간 건강편익을 산출하지 않습니다.'
+                       if calculation['input']['project_kind'] == 'short_term' else
+                       '건강편익은 평가에 포함한 건강 항목만 반영합니다. 농도·인구·단가의 가정과 함께 비교하세요.')
+            if stale or editor_pending or not period_valid:
+                st.warning('이 차이는 이전 계산 기록입니다. 현재 입력으로 다시 계산하세요.')
     from .impact import render_results as render_impact_results
     render_impact_results(calculation, stale=stale or editor_pending or not period_valid)
     from clicomap.reporting.decision_support import support_html

@@ -112,7 +112,7 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
         if is_editor_key(key) and not key.endswith(('rp_submit', 'rp_weekdays', 'rp_cancel', 'rp_reset')):
             st.session_state[key] = st.session_state[key]
     if project_kind in ('long_term', 'short_term'):
-        labels = {'emission_goal': '목표로 빠르게 비교', 'detailed': '세부 자료로 산정'}
+        labels = {'emission_goal': '배출 감축률을 가정해 비교', 'detailed': '차량·시설 시행 규모로 산정'}
         if project_kind == 'short_term':
             labels = {'emission_goal': labels['emission_goal'], SHUTDOWN: '가동중단 자료로 산정', 'detailed': labels['detailed']}
         with st.expander('입력 방식 변경 · 시행 자료로 세부 산정', expanded=False):
@@ -164,7 +164,7 @@ def save_policy(draft, package, codes, base_year, project_kind):
         st.session_state['_regional_goal_saved'] = True
     if draft.input_basis == SHUTDOWN:
         st.session_state['_regional_shutdown_saved'] = True
-    st.session_state['regional_notice'] = '정책을 계획에 저장했습니다. 결과 비교에서 계산해 주세요.'
+    st.session_state['regional_notice'] = f'{PLAN_LABELS[package]}에 정책을 {"수정 반영" if editing else "추가"}했습니다. 결과 비교에서 계산한 뒤 계획 파일을 내려받으세요.'
     st.rerun()
 
 

@@ -46,7 +46,7 @@ def render_import_panel(geo, curve):
     with st.expander('저장한 계획 불러오기'):
         uploaded = st.file_uploader('계획 JSON 파일', type=['json'], key='pw_upload',
                                     help='v5/v4 계획 또는 이전 v3 설정 파일. 파일 선택만으로 현재 계획을 바꾸지 않습니다.')
-        st.caption('불러오면 이 비교 유형의 현재 입력을 대체합니다. 필요한 계획은 먼저 4단계의 계획 파일 저장으로 내려받으세요.')
+        st.caption('불러오면 이 비교 유형의 현재 입력을 대체합니다. 필요한 계획은 먼저 4단계의 계획 파일 내려받기로 보관하세요.')
         current = st.session_state.get('planning_documents', {}).get(st.session_state.get('planning_active_mode'), {})
         original = migration_source_bytes(current)
         if original is not None:
@@ -123,15 +123,25 @@ def render_copy_controls(draft):
         label = '기준 계획' if selected == PACKAGES['reference'] else ('B안' if selected == PACKAGES['B'] else 'A안')
         st.caption(f'현재 {label} 작성 중 · 입력한 내용은 아래 추가 버튼을 눌러 등록하세요.' if not (st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit'))
                    else '정책 수정 중 · 수정 저장 또는 취소 후 다른 안을 선택할 수 있습니다.')
-    with st.expander('다른 안과 비교하기 · B안 및 기준 관리', expanded=False):
-        _render_copy_controls(draft)
+        copy, manage = st.columns([1, 1])
+        has_b = bool(st.session_state[PACKAGES['B']])
+        copy.button('A안으로 B안 교체' if has_b else 'A안을 복사해 B안 만들기', key='pw_copy_b',
+                    on_click=state.copy_plan, args=('A', 'B'), width='stretch',
+                    disabled=bool(st.session_state.get('regional_editing')) or not st.session_state[PACKAGES['A']],
+                    help='등록된 A안 정책을 복사하고 B안 편집으로 이동합니다. 기존 B안 정책과 작성 중 입력은 교체됩니다. 직접 입력한 비용은 유지되므로 세부 설정에서 확인하세요.')
+        with manage.popover('비교 대상 관리', width='stretch'):
+            _render_copy_controls(draft, include_copy_b=False)
+    else:
+        with st.expander('다른 안과 비교하기 · B안 및 기준 관리', expanded=False):
+            _render_copy_controls(draft)
 
 
-def _render_copy_controls(draft):
+def _render_copy_controls(draft, *, include_copy_b=True):
     st.toggle('B안도 함께 비교', key='pw_b_enabled',
               help='켜면 A/B를 함께 구성하고 계산합니다. 꺼도 등록한 B안은 보존됩니다.')
-    st.caption('A/B는 각각 독립적인 전체 계획입니다. B안을 켠 뒤 아래에서 편집할 계획을 선택하세요.')
-    a, b = st.columns(2)
+    st.caption('A/B는 각각 독립적인 전체 계획입니다. 위 A안·B안 버튼으로 작성할 대안을 고르세요.' if not include_copy_b else
+               'A/B는 각각 독립적인 전체 계획입니다. B안을 켜면 두 안의 감축률을 입력할 수 있습니다.')
+    a, b = st.columns(2) if include_copy_b else (st.container(), None)
     with a:
         has_a = bool(st.session_state.get('pw_rate_A', 0)) if draft['workflow'] == 'research' else bool(st.session_state.regional_policies)
         if has_a:
@@ -140,6 +150,8 @@ def _render_copy_controls(draft):
                 st.button('A안을 기준으로 교체', on_click=state.copy_plan, args=('reference', 'A'), key='pw_copy_reference')
         else:
             st.button('기준에서 A안 만들기', on_click=state.copy_plan, args=('reference', 'A'), width='stretch', key='pw_copy_reference')
+    if not include_copy_b:
+        return
     with b:
         if st.session_state.pw_b_enabled:
             with st.expander('B안 관리'):
@@ -215,7 +227,7 @@ def reset_calculation_defaults():
 
 
 def render_emission_settings(draft, capss, *, include_pollutant=False):
-    with st.expander('계산 기본값 · 세부 조정', expanded=False):
+    with st.expander('배출 계산', expanded=False):
         st.caption('현재 계산 엔진의 기본 설정을 채워 두었습니다. 수정한 값과 불러온 계획의 값은 그대로 유지합니다.')
         st.caption('활동량·배출계수 0%는 재고 유지 가정입니다. 정책별 실증 효과나 학습된 미래 전망은 아닙니다.')
         st.selectbox('배출재고 기준연도', sorted(map(int, capss.year.unique()), reverse=True), key='pw_base_year')
@@ -272,6 +284,5 @@ def render_project_period(draft, capss):
             st.caption(f'비상 대응 평가기간 · {start:%Y.%m.%d}~{end:%Y.%m.%d} · {(end - start).days + 1}일')
         else:
             st.caption('아래 입력과 이전 결과는 마지막 유효 기간을 유지합니다. 날짜를 고치면 계산·저장을 계속할 수 있습니다.')
-    render_emission_settings(draft, capss, include_pollutant=True)
-    st.caption(f'{SPECIES_LABELS[st.session_state.pw_pollutant]} 배출 비교 · CAPSS {st.session_state.pw_base_year}년 자료 · 기본값은 위 메뉴에서 조절할 수 있습니다.')
+    st.caption(f'{SPECIES_LABELS[st.session_state.pw_pollutant]} 배출 비교 · CAPSS {st.session_state.pw_base_year}년 자료')
     return valid

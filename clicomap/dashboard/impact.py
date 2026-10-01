@@ -6,6 +6,7 @@ from clicomap.planning.documents import dumps
 from clicomap.planning.impact import model_request, template_for
 from clicomap.planning.impact_contract import empty_assessment, parse_assessment
 from clicomap.reporting.impact import impact_html, impact_csv
+from .planning_guidance import money_label
 
 
 def render_inputs(draft, calculation):
@@ -87,12 +88,13 @@ def render_results(calculation, *, stale=False):
                     change = ('미산출' if not values else f'{min(values):+.4f}' if abs(max(values)-min(values)) < 1e-9
                               else f'{min(values):+.4f} ~ {max(values):+.4f}')
                     st.metric('PM2.5 변화 (µg/m³)', change, help='음수는 감소입니다. 연도별 값이 다르면 최솟값과 최댓값을 표시합니다. 신뢰구간은 아닙니다.')
-                    welfare = next((r for r in result['welfare'] if r['plan'] == plan), None)
+                    welfare = next((r for r in result['welfare'] if r['plan'] == plan and r['case'] == 'central'), None)
                     if calculation['input']['project_kind'] == 'long_term':
-                        st.metric('건강편익 (백만원)', f'{welfare["health_benefit_pv_million_krw"]:,.2f}' if welfare else '미산출')
-                        st.metric('순편익 (백만원)', f'{welfare["net_benefit_pv_million_krw"]:,.2f}' if welfare else '미산출')
+                        st.metric('건강편익', money_label(welfare['health_benefit_pv_million_krw']) if welfare else '미산출')
+                        st.metric('순편익', money_label(welfare['net_benefit_pv_million_krw']) if welfare else '미산출')
             st.caption(f'평가 인구 가정: 65세 이상 {representative["population"]:,.0f}명 · '
                        '장기 건강편익은 뇌졸중 사망 한 항목의 평가기간 합계 현재가치입니다. 순편익 = 건강편익 + 절감액 − 비용.')
+            st.caption('순편익이 음수이면 이번 평가에 포함한 편익보다 비용이 큽니다. 포함하지 않은 건강·사회적 효과는 이 금액에 반영되지 않습니다.')
             if calculation['input']['project_kind'] == 'short_term':
                 st.caption('단기는 농도·인구 노출·직접 비용을 계산합니다. 연간 건강편익은 적용하지 않습니다.')
             for stage in result['stages']:
