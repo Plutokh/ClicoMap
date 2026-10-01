@@ -43,10 +43,15 @@ def impact_html(calculation):
         parts.extend(['<h3>건강효과</h3><p>양수는 회피 건수, 음수는 추가 피해입니다. 연간 정상상태·발현 지연 미반영 가정입니다.</p>',
                       _table(impact['health_totals'], columns + [('endpoint', '건강 결과'), ('avoided_cases', '회피 건수')])])
     if impact['welfare']:
-        parts.extend(['<h3>평가 범위 내 편익·비용</h3><p>단위: 백만원 현재가치. 편익/비용(B/C)은 건강편익과 비건강 절감액의 합계를 총비용으로 나눕니다. 총비용 0은 미산출입니다.</p>',
+        from clicomap.planning.ev_subsidies import GAP_FIELD, COMPARISON_NOTE
+        fiscal = any(GAP_FIELD in r for r in impact['welfare'])
+        note = COMPARISON_NOTE if fiscal else '편익/비용(B/C)은 건강편익과 비건강 절감액의 합계를 총비용으로 나눕니다. 총비용 0은 미산출입니다.'
+        final_columns = ([(GAP_FIELD, '편익 − 선택 비용 (참고)')] if fiscal else
+                         [('net_benefit_pv_million_krw', '순편익'), ('benefit_cost_ratio', 'B/C')])
+        parts.extend(['<h3>평가 범위 내 편익·비용</h3><p>단위: 백만원 현재가치. ' + note + '</p>',
                       _table(impact['welfare'], [('case', '가정 조합'), ('plan', '대안'), ('price_year', '가격연도'),
                        ('health_benefit_pv_million_krw', '건강편익'), ('savings_pv_million_krw', '절감액'),
-                       ('gross_cost_pv_million_krw', '총비용'), ('net_benefit_pv_million_krw', '순편익'), ('benefit_cost_ratio', 'B/C')])])
+                       ('gross_cost_pv_million_krw', '선택 비용' if fiscal else '총비용')] + final_columns)])
     if impact['sensitivity']:
         ranking = {'not_assessed': 'A/B 순위 안정성 미평가', 'not_robust': '가정에 따라 순위가 바뀌거나 동률이 있습니다.',
                    'A_higher_in_all_cases': '제공한 모든 가정 조합에서 A안 순편익이 큽니다.',

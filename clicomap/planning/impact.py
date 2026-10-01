@@ -228,6 +228,8 @@ def _welfare(calculation, config, cases, health_totals):
             return [], '대표 비용과 건강편익의 가격 기준연도를 맞춰 주세요.'
         settings = resolve_costs(draft, calculation)
     rate = settings['discount_pct'] / 100
+    from .ev_subsidies import has_fiscal_cost, GAP_FIELD, COMPARISON_NOTE
+    fiscal = has_fiscal_cost(costs.values())
     results = []
     for case in cases:
         for plan in plans:
@@ -246,6 +248,13 @@ def _welfare(calculation, config, cases, health_totals):
                 net_benefit_pv_million_krw=pv_health + savings - gross,
                 benefit_cost_ratio=(pv_health + savings) / gross if gross > 0 else None,
                 price_year=value['price_year'], endpoint=health['endpoint']))
+            if fiscal:
+                results[-1].update({GAP_FIELD: pv_health + savings - gross,
+                    'comparison_basis': 'benefit_minus_selected_cost_with_subsidy',
+                    'cost_perspective': costs[plan].get('cost_perspective', 'resource'),
+                    'net_benefit_pv_million_krw': None, 'benefit_cost_ratio': None})
+    if fiscal:
+        return results, COMPARISON_NOTE
     return results, '제공한 건강 결과·수용 지역과 직접 비용 범위의 순편익 · 비용 0이면 B/C 미산출'
 
 
@@ -265,7 +274,8 @@ def _sensitivity(result):
     result['sensitivity'] = envelopes
     paired = defaultdict(dict)
     for row in result['welfare']:
-        paired[row['case']][row['plan']] = row['net_benefit_pv_million_krw']
+        if row['net_benefit_pv_million_krw'] is not None:
+            paired[row['case']][row['plan']] = row['net_benefit_pv_million_krw']
     differences = [p['B'] - p['A'] for p in paired.values() if set(p) == {'A', 'B'}]
     result['ranking'] = ('not_assessed' if len(differences) < 2 else
                          'B_higher_in_all_cases' if min(differences) > 0 else

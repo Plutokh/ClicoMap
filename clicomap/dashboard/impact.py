@@ -7,6 +7,7 @@ from clicomap.planning.impact import model_request, template_for
 from clicomap.planning.impact_contract import empty_assessment, parse_assessment
 from clicomap.reporting.impact import impact_html, impact_csv
 from .planning_guidance import money_label
+from clicomap.planning.ev_subsidies import GAP_FIELD, COMPARISON_NOTE
 
 
 def render_inputs(draft, calculation):
@@ -84,6 +85,7 @@ def render_results(calculation, *, stale=False):
             from clicomap.planning.representative import NOTICE
             st.caption(NOTICE)
             result = calculation['impact']
+            fiscal = any(GAP_FIELD in r for r in result['welfare'])
             plans = ('A', 'B') if calculation['input']['b_enabled'] else ('A',)
             for column, plan in zip(st.columns(len(plans)), plans):
                 with column, st.container(border=True):
@@ -95,10 +97,11 @@ def render_results(calculation, *, stale=False):
                     welfare = next((r for r in result['welfare'] if r['plan'] == plan and r['case'] == 'central'), None)
                     if calculation['input']['project_kind'] == 'long_term':
                         st.metric('건강편익', money_label(welfare['health_benefit_pv_million_krw']) if welfare else '미산출')
-                        st.metric('순편익', money_label(welfare['net_benefit_pv_million_krw']) if welfare else '미산출')
+                        st.metric('편익 − 선택 비용 (참고)' if fiscal else '순편익',
+                            money_label(welfare[GAP_FIELD if fiscal else 'net_benefit_pv_million_krw']) if welfare else '미산출')
             st.caption(f'평가 인구: 65세 이상 {representative["population"]:,.0f}명 · '
-                       '장기 건강편익은 뇌졸중 사망 한 항목의 평가기간 합계 현재가치입니다. 순편익 = 건강편익 + 절감액 − 비용.')
-            st.caption('순편익이 음수이면 이번 평가에 포함한 편익보다 비용이 큽니다. 포함하지 않은 건강·사회적 효과는 이 금액에 반영되지 않습니다.')
+                       '장기 건강편익은 뇌졸중 사망 한 항목의 평가기간 합계 현재가치입니다.')
+            st.caption(COMPARISON_NOTE if fiscal else '순편익 = 건강편익 + 절감액 − 비용. 순편익이 음수이면 이번 평가에 포함한 편익보다 비용이 큽니다. 포함하지 않은 건강·사회적 효과는 이 금액에 반영되지 않습니다.')
             if calculation['input']['project_kind'] == 'short_term':
                 st.caption('단기는 농도·인구 노출·직접 비용을 계산합니다. 연간 건강편익은 적용하지 않습니다.')
             for stage in result['stages']:

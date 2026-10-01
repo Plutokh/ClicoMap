@@ -11,6 +11,7 @@ import pandas as pd
 
 from clicomap.scenarios.regional import PolicyScenario
 from .drafts import evaluation_window
+from .ev_subsidies import uses_subsidy
 
 PRICE_SOURCE = ('2024 코나 가솔린 2.0 모던 플러스 25.10백만원과 코나 일렉트릭 롱레인지 모던 플러스 '
                 '45.66백만원의 공개 판매가 차액 20.56백만원. 승용차 한 차종의 예시이며 세금·사양 차이·잔존가치 미조정. '
@@ -45,8 +46,20 @@ def region_defaults(population):
 
 def validate_profile(p):
     from .impact_contract import number, text
-    if not isinstance(p, dict) or set(p) != set(default_profile()) or type(p['version']) is not int or p['version'] != 1:
+    if not isinstance(p, dict) or type(p.get('version')) is not int or p['version'] not in (1, 2):
         raise ValueError('실행량 비용 가정의 형식을 확인해 주세요.')
+    expected = set(default_profile()) | ({'ev_subsidy'} if p['version'] == 2 else set())
+    if set(p) != expected:
+        raise ValueError('실행량 비용 가정의 형식을 확인해 주세요.')
+    if p['version'] == 2:
+        from .ev_subsidies import defaults
+        subsidy = p['ev_subsidy']
+        if (not isinstance(subsidy, dict) or set(subsidy) != set(defaults())
+                or subsidy['basis'] not in ('subsidy', 'purchase_increment')):
+            raise ValueError('전기차 지원금 산정 기준을 확인해 주세요.')
+        for key in ('national', 'local'):
+            number(subsidy[key], key, 0, 1e8)
+        text(subsidy['source'], '지원금 출처')
     if type(p['price_year']) is not int or not 2000 <= p['price_year'] <= 2100:
         raise ValueError('실행량 비용의 가격연도를 확인해 주세요.')
     if not isinstance(p['regions'], dict) or len(p['regions']) > 250:
@@ -103,11 +116,14 @@ def _package(draft, policies, profile):
             missing.append('선택 지역의 비용 대상 차량·사업장 수가 없습니다.')
             continue
         is_ev = p.policy_type == 'ev_transition'
+        subsidy = is_ev and uses_subsidy(profile)
         total = stock['vehicles' if is_ev else 'sites'] * p.reduction_pct / 100 * p.eligible_fraction
         v = profile['ev' if is_ev else 'industry']
         factor = 1. if is_ev else v['units_per_site']
         quantity = total * factor
         unit_capital = v['incremental_price'] if is_ev else v['capacity_per_unit'] * v['price_per_capacity'] * (1 + v['installation_pct']/100)
+        if subsidy:
+            unit_capital = profile['ev_subsidy']['national'] + profile['ev_subsidy']['local']
         # Match deployment_fraction using cached dates instead of constructing
         # pandas timestamps for every day of every cashflow calculation.
         effective = p.effective_start().date()
@@ -119,7 +135,7 @@ def _package(draft, policies, profile):
             share = min(1., ((min(day, finish)-effective).days+1)/ramp_days) if ramp_days else 1.
             return quantity * share
         def capital(count):
-            return count * unit_capital + (_ceil(count / v['vehicles_per_charger']) * v['charger_price'] if is_ev else 0.)
+            return count * unit_capital + (_ceil(count / v['vehicles_per_charger']) * v['charger_price'] if is_ev and not subsidy else 0.)
         previous = installed(start - timedelta(days=1))
         initial = previous
         annual_rows = []
@@ -135,6 +151,8 @@ def _package(draft, policies, profile):
             investment = max(0., capital(count) - capital(previous))
             operating = average * (v['annual_operating'] if is_ev else unit_capital * v['annual_om_pct']/100)
             savings = average * v['annual_savings' if is_ev else 'annual_savings_per_unit']
+            if subsidy:
+                operating = savings = 0.  # Private running costs are not subsidy spending.
             flows[year]['investment'] += investment
             flows[year]['operating'] += operating
             flows[year]['savings'] += savings
@@ -145,9 +163,9 @@ def _package(draft, policies, profile):
                           region=draft['region'], quantity=previous, added=previous-initial,
                           unit='대', capacity=None if is_ev else previous*v['capacity_per_unit'],
                           capacity_unit='' if is_ev else v['capacity_unit'],
-                          chargers=_ceil(previous/v['vehicles_per_charger']) if is_ev else None,
+                          chargers=_ceil(previous/v['vehicles_per_charger']) if is_ev and not subsidy else None,
                           stock_source=stock['vehicle_source' if is_ev else 'site_source'],
-                          unit_source=v['source'], annual=annual_rows))
+                          unit_source=profile['ev_subsidy']['source'] if subsidy else v['source'], annual=annual_rows))
     return flows, items, missing
 
 
@@ -192,4 +210,7 @@ def compare_activity_costs(draft, config):
             gross_cost_pv=gross_pv, savings_pv=savings_pv, cashflows=cashflows, unit='백만원',
             basis='incremental_to_reference', activity=True, items=items, reference_items=ref_items,
             overrides=[k for k,v in manual.items() if v is not None]))
+        if uses_subsidy(p):
+            kinds = {item['policy_type'] for item in items + ref_items}
+            results[-1]['cost_perspective'] = ('mixed' if len(kinds) > 1 else 'fiscal') if 'ev_transition' in kinds else 'resource'
     return results

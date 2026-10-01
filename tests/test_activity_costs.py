@@ -191,6 +191,7 @@ def test_report_escapes_custom_equipment_and_source():
 def test_ui_quantity_price_region_and_method_survive(app):
     app.radio(key='pw_mode').set_value('long_term').run()
     assert app.radio(key='pw_cost_method').value == 'activity'
+    app.radio(key='pw_activity_ev_basis').set_value('purchase_increment').run()
     app.number_input(key='pw_activity_11110_vehicles').set_value(1000.).run()
     app.number_input(key='pw_activity_ev_incremental_price').set_value(12.).run()
     app.selectbox(key='pw_region').set_value('11140').run()

@@ -6,6 +6,7 @@ from clicomap.planning.economics import compare_costs
 from clicomap.planning.drafts import period_label, evaluation_window
 from .planning_guidance import money_label
 from .theme import palette
+from clicomap.planning.ev_subsidies import GAP_FIELD, COMPARISON_NOTE, has_fiscal_cost, cost_label, notice
 
 
 def card_values(calculation, plan):
@@ -16,7 +17,7 @@ def card_values(calculation, plan):
         return dict(cost=welfare['gross_cost_pv_million_krw'], health=welfare['health_benefit_pv_million_krw'],
                     savings=welfare['savings_pv_million_krw'],
                     benefit=welfare['health_benefit_pv_million_krw'] + welfare['savings_pv_million_krw'],
-                    net=welfare['net_benefit_pv_million_krw'])
+                    net=welfare.get(GAP_FIELD, welfare['net_benefit_pv_million_krw']))
     cost = next((r for r in compare_costs(draft, calculation) if r['plan'] == plan and r['complete']), None)
     if cost is None:
         return dict(cost=None, health=None, savings=None, benefit=None, net=None)
@@ -39,9 +40,9 @@ def render(calculation, names, *, stale=False):
     st.caption(f'{"이전 계산" if stale else "계산 완료"} {timestamp:%Y-%m-%d %H:%M} · 금액은 평가기간 합계 현재가치')
     activity = 'activity' in d.get('decision_support', {}).get('economics', {})
     cost_rows = compare_costs(d, calculation) if activity else []
+    fiscal = has_fiscal_cost(cost_rows)
     if activity:
-        from clicomap.planning.activity_costs import NOTICE
-        st.caption(NOTICE)
+        st.caption(notice(d['decision_support']['economics']['activity']))
     st.html(f'''<style>
     .cm-money-grid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 16px}}
     .cm-money-card{{background:{p['surface']};border:1px solid {p['border']};border-radius:16px;padding:22px;min-height:164px}}
@@ -57,6 +58,15 @@ def render(calculation, names, *, stale=False):
         cards = [('정책 집행 비용', values['cost'], '초기 투자 + 운영비 + 중단손실', ''),
                  ('사회적 편익', values['benefit'], '건강편익 + 비건강 절감액', ''),
                  ('순편익', values['net'], '사회적 편익 − 정책 집행 비용', 'cm-net')]
+        row = next((r for r in cost_rows if r['plan'] == plan), None)
+        if fiscal:
+            cost_note = ('전환 대수 × (국비 + 지방비)' if (row or {}).get('cost_perspective') == 'fiscal'
+                         else '전기차 지원금 + 산업시설 비용' if (row or {}).get('cost_perspective') == 'mixed'
+                         else '초기 투자 + 운영비 + 중단손실')
+            if (row or {}).get('overrides'):
+                cost_note += ' · 직접 입력액 반영'
+            cards[0] = (cost_label(row), values['cost'], cost_note, '')
+            cards[2] = ('편익 − 선택 비용', values['net'], '예산 검토용 참고 차액', 'cm-net')
         st.html('<div class="cm-money-grid">' + ''.join(
             f'<section class="cm-money-card {css}" aria-label="{plan}안 {label}"><div class="cm-money-label">{label}</div>'
             f'<div class="cm-money-value">{escape(money_label(amount))}</div><div class="cm-money-note">{note}</div></section>'
@@ -72,7 +82,7 @@ def render(calculation, names, *, stale=False):
             row = next((r for r in cost_rows if r['plan'] == plan), None)
             with st.expander(f'{plan}안 비용 계산 근거 · 수량·단가·연도별 지출'):
                 st.html(breakdown_html(d, [row] if row else []))
-    st.caption('사회적 편익은 현재 계산에 포함한 건강·절감 항목의 합계입니다. 순편익이 음수이면 포함된 편익보다 비용이 큽니다.')
+    st.caption(COMPARISON_NOTE if fiscal else '사회적 편익은 현재 계산에 포함한 건강·절감 항목의 합계입니다. 순편익이 음수이면 포함된 편익보다 비용이 큽니다.')
     if d['project_kind'] == 'short_term':
         st.info('단기는 집행 비용과 절감액을 비교합니다. 연간 건강편익을 적용할 수 없어 사회적 편익·순편익은 미산출로 표시합니다.')
     else:

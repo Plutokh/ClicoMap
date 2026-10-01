@@ -130,6 +130,12 @@ def render_economics(draft, *, blocked=False, calculation=None):
                 from .activity_cost_inputs import inputs
                 config.pop('representative', None)
                 config['activity'] = inputs(config, draft)
+                from clicomap.planning.activity_costs import NOTICE as purchase_notice
+                from clicomap.planning.ev_subsidies import NOTICE as subsidy_notice, notice as cost_notice
+                if config['note'] in (purchase_notice, subsidy_notice):
+                    config['note'] = cost_notice(config['activity'])
+                    if st.session_state.get('pw_ds_cost_note') in (purchase_notice, subsidy_notice):
+                        st.session_state['pw_ds_cost_note'] = config['note']
                 st.session_state['pw_activity_saved'] = deepcopy(config['activity'])
                 automatic = False
             else:
@@ -203,8 +209,8 @@ def render_economics(draft, *, blocked=False, calculation=None):
                     exported[LABELS[field] + (' (매년 백만원)' if annual and field != 'investment' else ' (합계 백만원)')] = [resolved[row['대안']][field] for row in rows]
             if 'activity' in config:
                 import json
-                from clicomap.planning.activity_costs import NOTICE
-                exported['산정조건'] = NOTICE
+                from clicomap.planning.ev_subsidies import notice
+                exported['산정조건'] = notice(config['activity'])
                 exported['수량·단가가정'] = json.dumps(config['activity'], ensure_ascii=False)
                 details = {r['plan']: r for r in results if r['complete']}
                 exported['수량·연도별비용'] = [json.dumps(details[row['대안']], ensure_ascii=False) for row in rows]

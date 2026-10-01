@@ -27,6 +27,9 @@ def changed_count(draft):
             from clicomap.data_access.population import population_context
             default = default_profile()
             p = costs['activity']
+            if p['version'] == 2:
+                from clicomap.planning.ev_subsidies import defaults as subsidy_defaults
+                count += sum(p['ev_subsidy'][k] != v for k, v in subsidy_defaults().items())
             count += p['price_year'] != default['price_year']
             for group in ('ev', 'industry'):
                 count += sum(p[group][k] != v for k, v in default[group].items())
@@ -59,6 +62,9 @@ def render_summary(draft):
     cost_label = '직접 입력액'
     if 'activity' in costs:
         cost_label = '차량 대수·설비 규모 × 단가'
+        from clicomap.planning.ev_subsidies import uses_subsidy
+        if uses_subsidy(costs['activity']):
+            cost_label = '전기차: 국비 + 지방비 지원금 · 산업: 설비 규모 × 단가'
     if 'representative' in costs:
         cost_label = '참고 단가 + 직접 입력액' if any(v is not None for plan in costs.get('plans', {}).values() for v in plan.values()) else '참고 단가'
     lines.append('**비용** ' + (cost_label if costs.get('enabled') else '사용 안 함'))

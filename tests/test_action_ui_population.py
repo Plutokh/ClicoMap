@@ -79,11 +79,10 @@ def test_action_add_copy_edit_and_calculate_with_region_population(app):
     c = doc(app, 'long_term')['calculation']
     assert c['input']['plans']['A'][0]['input_basis'] == 'policy_action_v1'
     a, b = card_values(c, 'A'), card_values(c, 'B')
-    import math
     p = c['input']['decision_support']['economics']['activity']
     vehicles = p['regions'][c['input']['region']]['vehicles']
     for value, share in ((a, .1), (b, .2)):
-        assert value['cost'] == pytest.approx(vehicles * share * 20.56 + math.ceil(vehicles * share / 10) * 2)
+        assert value['cost'] == pytest.approx(vehicles * share * (6.9 + 1.5))
     assert a['net'] == pytest.approx(a['benefit'] - a['cost'])
     assert c['input']['assessment']['representative']['population'] == 29574
     from clicomap.planning.documents import dumps, parse_document

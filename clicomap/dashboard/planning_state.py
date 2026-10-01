@@ -67,7 +67,7 @@ def initialize(mode, geo, curve, base_year):
             draft['assessment']['representative'] = with_regional_population(draft['assessment']['representative'], region)
             costs = empty_economics()
             if mode == 'long_term':
-                from clicomap.planning.activity_costs import default_profile as activity_profile, NOTICE
+                from clicomap.planning.ev_subsidies import default_profile as activity_profile, NOTICE
                 from .activity_cost_inputs import with_region
                 costs.update(enabled=True, activity=with_region(activity_profile(), region), note=NOTICE)
             else:
