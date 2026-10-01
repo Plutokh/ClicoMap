@@ -24,9 +24,13 @@ def impact_html(calculation):
     impact = calculation.get('impact')
     if impact is None:
         return ''
+    representative = 'representative' in calculation['input']['assessment']
     stages = [dict(row, status=STATUS[row['status']]) for row in impact['stages']]
     parts = ['<section><h2>정책 통합평가</h2><p>배출 → 농도 → 인구 노출 → 건강 → 편익·비용</p>',
              _table(stages, [('label', '단계'), ('status', '상태'), ('reason', '적용 범위·다음 자료')])]
+    if representative:
+        from clicomap.planning.representative import NOTICE
+        parts.insert(1, '<p><strong>' + escape(NOTICE) + '</strong></p>')
     columns = [('case', '가정 조합'), ('plan', '대안'), ('period', '기간')]
     if impact['concentration']:
         parts.extend(['<h3>PM2.5 농도 변화</h3>', _table(impact['concentration'], columns +
@@ -51,7 +55,8 @@ def impact_html(calculation):
                       _table(impact['sensitivity'], [('metric', '지표'), ('plan', '대안'), ('period', '기간'),
                        ('group', '집단'), ('minimum', '최솟값'), ('maximum', '최댓값'), ('case_count', '가정 수')])])
     parts.append('<ul>' + ''.join(f'<li>{escape(s)}</li>' for s in impact['limitations']) + '</ul>')
-    config = calculation['input']['assessment']
+    from clicomap.planning.representative import resolve_assessment
+    config = resolve_assessment(calculation)
     for key, label in [('response', '농도'), ('population', '인구'), ('health', '역학'), ('valuation', '가치평가')]:
         if config[key]:
             parts.append(f'<p>{label} 출처: {_cell(config[key]["source"])}</p>')
@@ -78,6 +83,9 @@ def impact_csv(calculation):
                    concentration_unit='ug_m3', money_unit='million_KRW_present_value',
                    concentration_sign='alternative_minus_reference',
                    effect_status='conditional_not_causally_validated', uncertainty='scenario_range_not_confidence_interval')
+        if 'representative' in calculation['input']['assessment']:
+            from clicomap.planning.representative import NOTICE
+            row['assessment_basis'] = NOTICE
     keys = list(dict.fromkeys(k for row in records for k in row)) or ['section']
     writer = csv.DictWriter(output, fieldnames=keys)
     writer.writeheader()

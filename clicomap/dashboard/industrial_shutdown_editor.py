@@ -17,7 +17,8 @@ def render(codes, names, base_year, start, end, capss, save):
         packages.append('regional_policies_b')
     if st.session_state.get('pw_reference_mode') == 'planned':
         packages.append('regional_reference_policies')
-    package = st.selectbox('편집할 계획', packages, format_func=PLAN_LABELS.get, key=editor_key('rp_package'))
+    with st.expander('등록 위치 변경', expanded=False):
+        package = st.selectbox('편집할 계획', packages, format_func=PLAN_LABELS.get, key=editor_key('rp_package'))
     region, pollutant, source_year = st.session_state.pw_region, st.session_state.pw_pollutant, base_year
     if editing:
         original = st.session_state[editing[0]][editing[1]]

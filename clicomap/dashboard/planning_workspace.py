@@ -141,10 +141,12 @@ def render():
     draft['plans'] = {key: deepcopy(st.session_state[package]) for key, package in PACKAGES.items()}
     draft['reductions'] = {key: st.session_state.get(f'pw_rate_{key}', 0.) for key in PACKAGES}
     draft['b_enabled'] = st.session_state.pw_b_enabled
-    with st.expander('추가 분석 · 비용과 농도 영향 (선택)', expanded=False):
-        decision_support.render_economics(draft, blocked=not period_valid)
+    with st.expander('평가 기본값 · 세부 조정', expanded=False):
+        decision_support.render_economics(draft, blocked=not period_valid, calculation=document.get('calculation'))
         from .impact import render_inputs as render_impact_inputs
         render_impact_inputs(draft, document.get('calculation'))
+    if 'representative' in draft.get('assessment', {}):
+        st.caption('대표값 자동 적용 중 · 농도 반응·인구·비용은 참고 가정입니다. 세부 메뉴에서 출처와 값을 확인·수정할 수 있습니다.')
     # Widget events update state before this run; include the latest saved name.
     draft['name'] = st.session_state.pw_name
     document = update_draft(document, draft)

@@ -1,6 +1,6 @@
 """Versioned, bounded inputs for an optional policy impact assessment.
 
-No built-in epidemiological, monetary or tonne-to-concentration coefficients.
+Optional scalar reference assumptions are stored with their declared sources.
 Imported facts remain declarations, never automatic causal certification.
 """
 from copy import deepcopy
@@ -35,7 +35,13 @@ def empty_assessment():
 
 
 def validate_assessment(value):
-    fields(value, 'schema_version response population health valuation', '통합평가 자료')
+    representative = isinstance(value, dict) and 'representative' in value
+    fields(value, 'schema_version response population health valuation' + (' representative' if representative else ''), '통합평가 자료')
+    if representative:
+        from .representative import validate_profile
+        validate_profile(value['representative'])
+        if any(value[key] is not None for key in ('response', 'population', 'health', 'valuation')):
+            raise ValueError('대표 가정과 외부 평가자료를 동시에 적용할 수 없습니다.')
     if type(value['schema_version']) is not int or value['schema_version'] != 1:
         raise ValueError('지원하지 않는 통합평가 자료 버전입니다.')
     if len(json.dumps(value, ensure_ascii=False, allow_nan=False)) > 3_000_000:

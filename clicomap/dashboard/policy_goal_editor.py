@@ -22,7 +22,8 @@ def render(codes, names, base_year, project_kind, start, end, save, render_error
     if st.session_state.get(editor_key('rp_package')) not in packages:
         st.session_state[editor_key('rp_package')] = packages[0]
     if len(packages) > 1:
-        package = st.selectbox('편집할 계획', packages, format_func=PLAN_LABELS.get, key=editor_key('rp_package'))
+        with st.expander('등록 위치 변경', expanded=False):
+            package = st.selectbox('편집할 계획', packages, format_func=PLAN_LABELS.get, key=editor_key('rp_package'))
     else:
         package = packages[0]
     kinds = kinds_for(project_kind)

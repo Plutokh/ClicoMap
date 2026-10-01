@@ -57,6 +57,15 @@ def initialize(mode, geo, curve, base_year):
         workflow = 'research' if mode == 'research' else 'emissions'
         docs[mode] = make_document(new_draft(workflow, region, base_year,
                                   mode if mode in ('long_term', 'short_term') else None))
+        if mode in ('long_term', 'short_term'):
+            from clicomap.planning.impact_contract import empty_assessment
+            from clicomap.planning.economics import empty_economics
+            from clicomap.planning.representative import default_profile, default_cost_profile
+            draft = docs[mode]['draft']
+            draft['assessment'] = {**empty_assessment(), 'representative': default_profile()}
+            costs = empty_economics()
+            costs.update(enabled=True, representative=default_cost_profile(), note=default_cost_profile()['source'])
+            draft['decision_support'] = dict(version=1, economics=costs)
     if st.session_state.get('planning_loaded_mode') != mode or 'pw_name' not in st.session_state:
         old_mode = st.session_state.get('planning_loaded_mode')
         editors = st.session_state.setdefault('planning_editors', {})
@@ -88,6 +97,15 @@ def copy_plan(source, target):
     st.session_state['pw_b_enabled'] = copied['b_enabled']
     st.session_state.pop('regional_editing', None)
     st.session_state['regional_notice'] = f'{"기준" if source == "reference" else source + "안"}을 복사해 {target}안을 만들었습니다. 기존 조치를 유지한 상태에서 규모를 수정하세요.'
+
+
+def activate_plan(plan):
+    """Select the destination before widgets mount; never move a saved policy."""
+    if st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit'):
+        return
+    if plan == 'B':
+        st.session_state['pw_b_enabled'] = True
+    st.session_state[editor_key('rp_package')] = PACKAGES[plan]
 
 
 def reset_editor(region):

@@ -1,4 +1,5 @@
 """Optional evidence import and readable assessment results in the planning flow."""
+from copy import deepcopy
 import streamlit as st
 
 from clicomap.planning.documents import dumps
@@ -9,11 +10,33 @@ from clicomap.reporting.impact import impact_html, impact_csv
 
 def render_inputs(draft, calculation):
     with st.expander('농도·인구·건강·편익 평가 자료', expanded=False):
+        project = draft.get('project_kind') in ('long_term', 'short_term')
         enabled = st.checkbox('통합평가 사용', value='assessment' in draft, key='pw_impact_enabled')
         if not enabled:
+            if 'assessment' in draft:
+                st.session_state['pw_impact_last'] = deepcopy(draft['assessment'])
             draft.pop('assessment', None)
             st.session_state.pop('pw_assessment', None)
             return
+        if project:
+            from .representative_inputs import impact_inputs, defaults
+            existing = draft.get('assessment', st.session_state.get('pw_impact_last'))
+            method = st.radio('평가자료 입력 방식', ['representative', 'external'],
+                index=0 if existing is None or 'representative' in existing else 1,
+                format_func=lambda v: '대표값 자동 적용 · 예비평가' if v == 'representative' else '외부 평가자료 JSON 사용',
+                horizontal=True, key='pw_impact_method')
+            if method == 'representative':
+                if existing and 'representative' not in existing:
+                    st.session_state['pw_impact_external'] = deepcopy(existing)
+                p = (existing or {}).get('representative', st.session_state.get('pw_impact_reference', defaults()))
+                draft['assessment'] = {**empty_assessment(), 'representative': impact_inputs(p)}
+                st.session_state['pw_impact_reference'] = deepcopy(draft['assessment']['representative'])
+                st.session_state['pw_assessment'] = deepcopy(draft['assessment'])
+                return
+            if existing and 'representative' in existing:
+                draft['assessment'] = deepcopy(st.session_state.get('pw_impact_external', empty_assessment()))
+            elif existing:
+                draft['assessment'] = deepcopy(existing)
         draft.setdefault('assessment', empty_assessment())
         st.caption('자료가 없는 단계는 필요한 자료를 표시합니다. 계수나 인구를 임의로 채우지 않습니다.')
         st.markdown('1. 대책을 등록하고 계산합니다.\n2. 농도모형 입력을 내려받아 같은 조건의 모형 결과를 준비합니다.\n3. 인구·역학·가치평가 자료를 JSON으로 불러오고 다시 계산합니다.')
@@ -38,6 +61,7 @@ def render_inputs(draft, calculation):
             draft['assessment']['response'] = None
             st.info('인구·건강·가치 자료는 유지했습니다. 재계산 후 새 농도모형 입력을 내려받으세요.')
         st.session_state['pw_assessment'] = draft['assessment']
+        st.session_state['pw_impact_external'] = deepcopy(draft['assessment'])
         available = [label for key, label in [('response', '농도'), ('population', '인구'), ('health', '건강'), ('valuation', '가치평가')]
                      if draft['assessment'][key] is not None]
         st.caption('등록 자료: ' + (', '.join(available) if available else '없음'))

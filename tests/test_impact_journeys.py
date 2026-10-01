@@ -32,7 +32,7 @@ def test_research_import_calculate_reopen_clear_and_mode_isolation(app, monkeypa
     saved = document_for_save(doc(app))
     assert parse_document(dumps(saved), [], curve.bundle['receptor_ids'])[0] == saved
     app.radio(key='pw_mode').set_value('long_term').run()
-    assert not app.checkbox(key='pw_impact_enabled').value
+    assert app.checkbox(key='pw_impact_enabled').value
     app.radio(key='pw_mode').set_value('research').run()
     assert app.checkbox(key='pw_impact_enabled').value
     assert doc(app)['draft']['assessment'] == config

@@ -7,6 +7,7 @@ from .decision_evidence import evidence_html
 from clicomap.planning.policy_goals import comparison_basis, GOAL_CONDITION
 from .industrial_shutdown import cards_html
 from .impact import impact_html
+from .decision_support import support_html
 
 def report_html(calculation: CalculationSnapshot, names) -> str:
     """Escape all user/file text; report exactly the last calculated inputs and results."""
@@ -47,6 +48,6 @@ def report_html(calculation: CalculationSnapshot, names) -> str:
 {basis_html}<p>{escape(inputs)}<br>{escape(interpretation)}</p>
 <p>음수는 감소, 양수는 증가입니다. 실제 정책효과 검증 결과가 아닙니다.</p>
 <p>{'물질별 톤수·완전한 연평균·미래 절대농도는 제공하지 않습니다. 대안 차이가 설계 기준보다 작으면 우열 판단을 보류합니다.' if research else ('일별 배출 질량의 평가기간 합계입니다. 연간 자료를 균등 배분한 가정 기반 결과입니다.' if project else '연간 배출률의 평가기간 평균입니다.') + ' 농도 미산출은 변화 0을 뜻하지 않습니다. 주변 영향지표는 이동 질량이나 농도가 아닙니다.'}</p>
-{cards_html(calculation)}{evidence_html(calculation, names)}{impact_html(calculation)}<h2>주요 조건</h2><ul>{conditions}</ul><p>{escape(d['input_note'])}</p>
+{support_html(d, calculation)}{cards_html(calculation)}{evidence_html(calculation, names)}{impact_html(calculation)}<h2>주요 조건</h2><ul>{conditions}</ul><p>{escape(d['input_note'])}</p>
 <p class="muted">모델: {escape(calculation['versions']['response_model'])}<br>입력 기록: {escape(calculation['input_hash'])}</p>
 <details><summary>입력과 자료 버전 전체 보기</summary><pre>{escape(dumps(d))}\n{escape(dumps(calculation['versions']))}</pre></details></html>'''

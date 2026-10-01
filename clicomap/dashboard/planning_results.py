@@ -63,7 +63,9 @@ def _local_results(calculation, names):
         st.caption('물질별 배출 변화: 미산출 · 이 곡선은 산업 배출 묶음의 비율만 지원합니다. 절대 기준농도와 완전한 연평균도 제공하지 않습니다.')
     else:
         if calculation.get('impact', {}).get('concentration'):
-            st.info('연결한 모형의 농도 변화와 적용 범위는 아래 정책 통합평가 결과에서 확인하세요.')
+            st.info('대표 가정으로 산정한 예비평가입니다. 농도·건강·비용의 적용 범위는 아래 결과에서 확인하세요.'
+                    if 'representative' in calculation['input'].get('assessment', {}) else
+                    '연결한 모형의 농도 변화와 적용 범위는 아래 정책 통합평가 결과에서 확인하세요.')
         else:
             st.info('이 조건의 PM2.5 농도 변화는 아직 산출할 수 없습니다. 배출 변화·주변 영향지표·계획 저장을 이용할 수 있습니다.')
         with st.expander('주변 지역의 영향 · 기술 참고'):
@@ -185,6 +187,12 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     _local_results(calculation, names)
     from .impact import render_results as render_impact_results
     render_impact_results(calculation, stale=stale or editor_pending or not period_valid)
+    from clicomap.reporting.decision_support import support_html
+    if calculation['input'].get('decision_support', {}).get('economics', {}).get('enabled'):
+        with st.expander('계산된 직접 비용과 절감액', expanded=True):
+            if stale or editor_pending or not period_valid:
+                st.warning('이전 계산의 비용입니다. 현재 입력을 반영하려면 다시 계산하세요.')
+            st.html(support_html(calculation['input'], calculation))
     if calculation.get('decision_evidence'):
         from clicomap.reporting.decision_evidence import evidence_html
         with st.expander('계산 당시 관측·공식 예보', expanded=False):

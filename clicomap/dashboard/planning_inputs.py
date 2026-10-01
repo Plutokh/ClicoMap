@@ -109,6 +109,20 @@ def render_research_inputs(draft):
 
 
 def render_copy_controls(draft):
+    if draft['workflow'] != 'research':
+        from .planning_keys import editor_key
+        selected = st.session_state.get(editor_key('rp_package'), PACKAGES['A'])
+        labels = ('A', 'B', 'reference') if draft['reference_mode'] == 'planned' else ('A', 'B')
+        for column, plan in zip(st.columns(len(labels)), labels):
+            label = '기준 계획' if plan == 'reference' else plan + '안'
+            count = len(st.session_state[PACKAGES[plan]])
+            column.button(f'{label} · 정책 {count}개', key=f'pw_select_{plan}', width='stretch',
+                          type='primary' if selected == PACKAGES[plan] else 'secondary',
+                          disabled=bool(st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit')),
+                          on_click=state.activate_plan, args=(plan,))
+        label = '기준 계획' if selected == PACKAGES['reference'] else ('B안' if selected == PACKAGES['B'] else 'A안')
+        st.caption(f'현재 {label} 작성 중 · 입력한 내용은 아래 추가 버튼을 눌러 등록하세요.' if not (st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit'))
+                   else '정책 수정 중 · 수정 저장 또는 취소 후 다른 안을 선택할 수 있습니다.')
     with st.expander('다른 안과 비교하기 · B안 및 기준 관리', expanded=False):
         _render_copy_controls(draft)
 

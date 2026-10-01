@@ -13,7 +13,7 @@ def test_first_visit_hides_details_and_uses_engine_defaults(app):
     assert not fresh.exception
     labels = {'계산 기본값 · 세부 조정', '비교 기준 변경', '지역 현황과 자료 출처',
               '다른 안과 비교하기 · B안 및 기준 관리', '입력 방식 변경 · 시행 자료로 세부 산정',
-              '추가 분석 · 비용과 농도 영향 (선택)', '계획 이름 변경'}
+              '평가 기본값 · 세부 조정', '계획 이름 변경'}
     sections = {e.label: e for e in fresh.expander}
     assert labels <= sections.keys()
     assert all(not sections[label].proto.expanded for label in labels)

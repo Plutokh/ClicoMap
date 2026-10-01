@@ -35,7 +35,7 @@ def result_cards(calculation):
     draft = calculation['input']
     if draft.get('project_kind') != 'short_term':
         return []
-    costs = {item['plan']: item for item in compare_costs(draft)}
+    costs = {item['plan']: item for item in compare_costs(draft, calculation)}
     cards = []
     for plan in ('A', 'B') if draft['b_enabled'] else ('A',):
         sources = [(key, spec) for key, spec in active_shutdowns(draft, plan)

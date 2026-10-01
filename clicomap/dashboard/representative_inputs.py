@@ -1,0 +1,50 @@
+"""Small editable scalar panels for clearly labelled reference assumptions."""
+from copy import deepcopy
+import streamlit as st
+
+from clicomap.planning.representative import default_profile, default_cost_profile, NOTICE
+
+
+@st.cache_data(show_spinner=False)
+def defaults():
+    return default_profile()
+
+
+def impact_inputs(profile):
+    p = deepcopy(profile)
+    st.info(NOTICE)
+    st.caption('시나리오의 계산된 배출 변화로 농도·노출을 산정합니다. 연간 건강·편익은 장기 계획에서만 계산합니다.')
+    labels = [('reference_pm25', '기준 PM2.5 가정 (µg/m³)', 0., 500., .1),
+              ('full_reduction_pm25', '선택 물질 전량 감축 시 PM2.5 감소 가정 (µg/m³)', 0., 100., .1),
+              ('population', '평가 인구 · 65세 이상 (명)', 0., 1e8, 1000.),
+              ('beta', '건강 반응계수 β (1/µg/m³)', 0., 1., .0001),
+              ('baseline_rate', '65세 이상 뇌졸중 사망률 (10만명당/년)', 0., 100000., .1),
+              ('vsl', '통계적 사망 1건의 가치 (백만원)', 0., 1e9, 1.)]
+    for field, label, low, high, step in labels:
+        p[field] = st.number_input(label, low, high, value=float(p[field]), step=step,
+                                   format='%.6f' if field == 'beta' else '%.2f', key=f'pw_rep_{field}')
+    p['price_year'] = st.number_input('건강편익 가격 기준연도', 2000, 2100, value=p['price_year'], key='pw_rep_price_year')
+    st.caption('인구 10만명은 표준 비교용 가정이며 실제 선택 지역의 인구가 아닙니다. 농도 반응 1 µg/m³와 기준 20 µg/m³도 초기 참고 가정입니다.')
+    with st.expander('기본값 출처·계산식'):
+        st.write('농도 변화 = (대안 배출량 ÷ 기준 배출량 − 1) × 전량 감축 농도 반응 가정. 선택 지역의 직접 배출만 적용합니다.')
+        st.write('건강효과 = 평가 인구 × 기저 사망률 ÷ 100,000 × (1 − exp(β × 농도 변화)). 65세 이상 뇌졸중 사망 한 항목만 평가합니다.')
+        st.markdown('[국내 역학연구](https://doi.org/10.4178/epih.e2025028) · [국내 VSL 참고연구](https://doi.org/10.5620/eht.e2017020)')
+        st.caption(p['baseline_source'])
+        st.caption(p['value_source'])
+    if p['full_reduction_pm25'] > p['reference_pm25']:
+        st.error('전량 감축 농도 반응은 기준농도 이하로 설정해 주세요.')
+    return p
+
+
+def cost_inputs(config):
+    p = deepcopy(config.get('representative', st.session_state.get('pw_cost_reference', default_cost_profile())))
+    st.caption('시나리오 계산 후 선택 지역의 감축량에 참고 단가를 곱합니다. 사업별 견적이나 학습한 단가가 아닙니다.')
+    for field, label in [('investment_per_tpy', '연간 감축능력 1t당 초기 투자비 (백만원)'),
+                          ('operating_per_tonne', '감축 1t당 운영비 (백만원)'),
+                          ('savings_per_tonne', '감축 1t당 비건강 절감액 (백만원)'),
+                          ('disruption_per_tonne', '감축 1t당 중단손실 (백만원)')]:
+        p[field] = st.number_input(label, 0., 1e8, value=float(p[field]), step=.1, key='pw_rep_cost_' + field)
+    p['price_year'] = st.number_input('비용 가격 기준연도', 2000, 2100, value=p['price_year'], key='pw_rep_cost_year')
+    st.caption('장기: 최대 연간 감축량으로 투자비, 평균 연간 감축량으로 반복비용 산정. 단기: 기간 감축량으로 반복비용만 산정하며 신규 설비투자는 제외합니다.')
+    st.caption('절감액·손실의 기본 0은 해당 항목을 제외하는 가정입니다. 부분 입력한 대안 총액은 우선 적용하며 비어 있는 항목만 자동 산정합니다.')
+    return p

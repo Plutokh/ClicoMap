@@ -112,15 +112,22 @@ def _baseline_inputs(draft):
         st.caption('이전에 입력한 농도는 다른 지역의 값입니다. 선택 지역의 기준 농도를 새로 입력해 주세요.')
 
 
-def render_economics(draft, *, blocked=False):
+def render_economics(draft, *, blocked=False, calculation=None):
     if draft.get('project_kind') not in ('long_term', 'short_term'):
         return
     support = deepcopy(draft.get('decision_support', {'version': 1}))
     config = deepcopy(support.get('economics', empty_economics()))
     annual = draft['project_kind'] == 'long_term'
-    with st.expander('직접 비용과 절감액 비교', expanded=config['enabled']):
+    with st.expander('직접 비용과 절감액 비교', expanded=False):
         config['enabled'] = st.checkbox('비용 비교 사용', value=config['enabled'], key='pw_ds_cost_enabled')
         if config['enabled']:
+            automatic = st.checkbox('감축량과 대표 단가로 자동 산정', value='representative' in config, key='pw_cost_auto')
+            if automatic:
+                from .representative_inputs import cost_inputs
+                config['representative'] = cost_inputs(config)
+                st.session_state['pw_cost_reference'] = deepcopy(config['representative'])
+            else:
+                config.pop('representative', None)
             st.caption('단위: 백만원(1 = 100만원). 선택한 기준계획보다 추가로 발생하는 금액을 대안 전체에 대해 입력합니다. '
                        '건강 편익·사회적 비용은 포함하지 않습니다. 정책 복사는 비용을 복사하지 않습니다.')
             st.caption('초기 투자비는 시작 시점에 한 번, 나머지는 평가기간의 매년 같은 금액으로 계산합니다.' if annual
@@ -146,14 +153,16 @@ def render_economics(draft, *, blocked=False):
             st.caption('비용을 모르는 상태에서 0원으로 계산하지 않습니다. 입력하면 대안별 합계를 바로 비교할 수 있습니다.')
             return
         try:
-            results = compare_costs(draft)
+            current_calculation = calculation if calculation and calculation['input'] == draft else None
+            results = compare_costs(draft, current_calculation)
         except ValueError as exc:
             st.warning(str(exc))
             return
         rows = []
         for result in results:
             if not result['complete']:
-                st.info(f'{result["plan"]}안 미산출: ' + ', '.join(LABELS[key] for key in result['missing']) + '을 입력해 주세요. 해당 비용이 없으면 0을 입력하세요.')
+                st.caption(f'{result["plan"]}안: 시나리오를 계산하면 대표 단가로 비용을 채웁니다.' if 'representative' in config
+                           else f'{result["plan"]}안 미산출: ' + ', '.join(LABELS[key] for key in result['missing']) + '을 입력해 주세요. 해당 비용이 없으면 0을 입력하세요.')
             else:
                 rows.append({'대안': result['plan'], '총비용 (백만원)': result['total_cost'], '총절감액 (백만원)': result['total_savings'],
                              '순비용 (백만원)': result['net_cost'], '현재가치 순비용 (백만원)': result['present_cost']})
@@ -167,5 +176,11 @@ def render_economics(draft, *, blocked=False):
             exported = frame.assign(평가시작=start, 평가종료=end, 할인율=config['discount_pct'] if annual else 0.,
                                     비용기준='기준계획 대비 대안 전체 증분비용')
             for field in FIELDS:
-                exported[LABELS[field] + (' (매년 백만원)' if annual and field != 'investment' else ' (합계 백만원)')] = [config['plans'][row['대안']][field] for row in rows]
+                resolved = {r['plan']: r.get('amounts', config['plans'][r['plan']]) for r in results if r['complete']}
+                exported[LABELS[field] + (' (매년 백만원)' if annual and field != 'investment' else ' (합계 백만원)')] = [resolved[row['대안']][field] for row in rows]
+            if 'representative' in config:
+                from clicomap.planning.representative import NOTICE
+                exported['산정조건'] = NOTICE
+                exported['비용기준'] = '선택 지역 감축량 × 참고 단가; 직접 입력액 우선; 절감·손실 기본 0은 제외 가정'
+                exported['단가가정'] = str(config['representative'])
             st.download_button('비용 비교 CSV 저장', exported.to_csv(index=False).encode('utf-8-sig'), 'clicomap-cost-comparison.csv', 'text/csv', key='pw_ds_cost_csv', disabled=blocked)

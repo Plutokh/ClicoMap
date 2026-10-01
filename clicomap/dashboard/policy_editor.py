@@ -177,7 +177,8 @@ def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='le
         packages.append('regional_reference_policies')
     if st.session_state.get(editor_key('rp_package')) not in packages:
         st.session_state[editor_key('rp_package')] = packages[0]
-    package = st.selectbox('편집할 계획', packages, format_func=PLAN_LABELS.get, key=editor_key('rp_package'))
+    with st.expander('등록 위치 변경', expanded=False):
+        package = st.selectbox('편집할 계획', packages, format_func=PLAN_LABELS.get, key=editor_key('rp_package'))
     st.markdown('**정책을 적용할 지역**')
     province = st.selectbox('시·도', ['전체 지역', *geo.sido_name.drop_duplicates().tolist()], key=editor_key('rp_province'))
     available = codes if province == '전체 지역' else geo.loc[geo.sido_name.eq(province), 'sgg_code'].tolist()

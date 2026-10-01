@@ -215,11 +215,16 @@ def _welfare(calculation, config, cases, health_totals):
         raise ValueError('사망 결과는 VSL, 질병 결과는 COI 또는 WTP를 사용하세요.')
     if set(value['million_krw_per_case']) != set(cases):
         raise ValueError('가치평가와 농도 반응의 가정 조합 이름을 맞춰 주세요.')
-    costs = {r['plan']: r for r in compare_costs(draft)}
+    costs = {r['plan']: r for r in compare_costs(draft, calculation)}
     plans = ('A', 'B') if draft['b_enabled'] else ('A',)
     if any(p not in costs or not costs[p]['complete'] for p in plans):
         return [], '모든 활성 대안의 투자비·운영비·손실·절감액을 입력해야 합니다.'
     settings = draft['decision_support']['economics']
+    if 'representative' in settings:
+        from .representative import resolve_costs
+        if settings['representative']['price_year'] != value['price_year']:
+            return [], '대표 비용과 건강편익의 가격 기준연도를 맞춰 주세요.'
+        settings = resolve_costs(draft, calculation)
     rate = settings['discount_pct'] / 100
     results = []
     for case in cases:
@@ -264,12 +269,22 @@ def _sensitivity(result):
 
 def evaluate_impact(calculation):
     config = validate_assessment(calculation['input']['assessment'])
+    representative = 'representative' in config
+    if representative:
+        from .representative import resolve_assessment
+        config = resolve_assessment(calculation)
     request = model_request(calculation)
     result = dict(schema_version=1, request_hash=request['request_hash'], stages=[], concentration=[],
                   exposure=[], exposure_totals=[], health=[], health_totals=[], welfare=[], sensitivity=[],
                   ranking='not_assessed', policy_effect_validated=False, limitations=list(LIMITATIONS))
+    if representative:
+        from .representative import NOTICE
+        result['limitations'].insert(0, NOTICE)
+        result['limitations'].insert(1, '평가 인구는 수정 가능한 65세 이상 인구 가정입니다. 실제 지역의 총 건강피해로 해석하지 마세요.')
     cases, reason = _concentration(calculation, config, request)
     _stage(result, 'concentration', 'calculated' if cases else 'missing', reason)
+    if representative:
+        result['stages'][-1]['reason'] = ('선형 참고 반응 × 선택 지역의 상대 배출변화 · 실증 정책모형 아님' if cases else '유효한 양의 기준 배출량이 필요합니다.')
     if cases:
         result['concentration'] = [dict(case=case, **row) for case, rows in cases.items() for row in rows]
     if not cases or config['population'] is None:

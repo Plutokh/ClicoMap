@@ -59,7 +59,9 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
         calculation['impact'] = evaluate_impact(calculation)
         calculation['impact_hash'] = fingerprint(calculation['impact'])
         if draft['workflow'] == 'emissions' and calculation['impact']['concentration']:
+            representative = 'representative' in draft['assessment']
             calculation['conditions'] = [
-                '기본 배출 엔진의 농도 열은 미산출입니다. 연결한 외부 모형의 농도 결과·기간·범위는 통합평가 결과를 따릅니다.'
+                ('대표 가정으로 산정한 조건부 농도·건강·비용 결과입니다. 선택 지역의 가정 인구에만 적용하며 실제 정책 효과 검증이 아닙니다.'
+                 if representative else '기본 배출 엔진의 농도 열은 미산출입니다. 연결한 외부 모형의 농도 결과·기간·범위는 통합평가 결과를 따릅니다.')
                 if condition == EMISSION_CONDITIONS[-1] else condition for condition in calculation['conditions']]
     return calculation

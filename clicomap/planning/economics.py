@@ -18,7 +18,12 @@ def validate_support(support):
         raise ValueError('판단 보조 입력의 버전을 확인해 주세요.')
     if 'economics' in support:
         value = support['economics']
-        if not isinstance(value, dict) or set(value) != {'enabled', 'discount_pct', 'note', 'plans'}:
+        expected = {'enabled', 'discount_pct', 'note', 'plans'}
+        if isinstance(value, dict) and 'representative' in value:
+            from .representative import validate_cost_profile
+            validate_cost_profile(value['representative'])
+            expected.add('representative')
+        if not isinstance(value, dict) or set(value) != expected:
             raise ValueError('비용 비교 입력의 형식을 확인해 주세요.')
         if type(value['enabled']) is not bool or not isinstance(value['note'], str) or len(value['note']) > 4000:
             raise ValueError('비용 비교 상태와 입력 근거를 확인해 주세요.')
@@ -51,7 +56,7 @@ def _number(value, maximum, label):
         raise ValueError(f'{label}: 0~{maximum:g} 사이의 유한한 숫자가 필요합니다.')
 
 
-def compare_costs(draft):
+def compare_costs(draft, calculation=None):
     """Return only complete alternatives; None is missing, zero is an explicit zero.
 
     Amounts are millions of KRW, incremental to the selected reference, for the
@@ -62,6 +67,9 @@ def compare_costs(draft):
     config = support.get('economics', empty_economics())
     if not config['enabled'] or draft.get('project_kind') not in ('long_term', 'short_term'):
         return []
+    if 'representative' in config:
+        from .representative import resolve_costs
+        config = resolve_costs(draft, calculation)
     start, end = map(date.fromisoformat, evaluation_window(draft))
     annual = draft['project_kind'] == 'long_term'
     years = end.year - start.year + 1 if annual else 1
@@ -85,5 +93,6 @@ def compare_costs(draft):
                         'total_savings': years * costs['savings'],
                         'net_cost': sum(row['net_cost'] for row in cashflows),
                         'present_cost': sum(row['present_cost'] for row in cashflows),
-                        'cashflows': cashflows, 'unit': '백만원', 'basis': 'incremental_to_reference'})
+                        'cashflows': cashflows, 'unit': '백만원', 'basis': 'incremental_to_reference',
+                        **({'representative': True, 'amounts': deepcopy(costs)} if 'representative' in config else {})})
     return results

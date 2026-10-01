@@ -36,7 +36,7 @@ def test_costs_copy_hide_switch_calculate_save_import_are_independent(app, monke
     app.toggle(key='pw_b_enabled').set_value(True).run()
     assert app.number_input(key='pw_ds_cost_B_investment').value == 50.
     app.radio(key='pw_mode').set_value('short_term').run()
-    assert not app.checkbox(key='pw_ds_cost_enabled').value
+    assert app.checkbox(key='pw_ds_cost_enabled').value
     code = doc(app, 'short_term')['draft']['region']
     app.number_input(key=f'pw_ds_pm25_{code}').set_value(45.).run()
     app.text_input(key=f'pw_ds_source_{code}').set_value('관측 지점 / 일평균').run()
