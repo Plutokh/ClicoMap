@@ -74,6 +74,40 @@ def render_results(calculation, *, stale=False):
     with st.expander('정책 통합평가 결과', expanded=True):
         if stale:
             st.warning('이전 계산의 통합평가 결과입니다. 현재 입력을 반영하려면 다시 계산하세요.')
-        st.html(impact_html(calculation))
+        representative = calculation['input'].get('assessment', {}).get('representative')
+        if representative:
+            from clicomap.planning.representative import NOTICE
+            st.caption(NOTICE)
+            result = calculation['impact']
+            plans = ('A', 'B') if calculation['input']['b_enabled'] else ('A',)
+            for column, plan in zip(st.columns(len(plans)), plans):
+                with column, st.container(border=True):
+                    st.markdown(f'**{plan}안 예비평가**')
+                    values = [r['delta_pm25'] for r in result['concentration'] if r['plan'] == plan]
+                    change = ('미산출' if not values else f'{min(values):+.4f}' if abs(max(values)-min(values)) < 1e-9
+                              else f'{min(values):+.4f} ~ {max(values):+.4f}')
+                    st.metric('PM2.5 변화 (µg/m³)', change, help='음수는 감소입니다. 연도별 값이 다르면 최솟값과 최댓값을 표시합니다. 신뢰구간은 아닙니다.')
+                    welfare = next((r for r in result['welfare'] if r['plan'] == plan), None)
+                    if calculation['input']['project_kind'] == 'long_term':
+                        st.metric('건강편익 (백만원)', f'{welfare["health_benefit_pv_million_krw"]:,.2f}' if welfare else '미산출')
+                        st.metric('순편익 (백만원)', f'{welfare["net_benefit_pv_million_krw"]:,.2f}' if welfare else '미산출')
+            st.caption(f'평가 인구 가정: 65세 이상 {representative["population"]:,.0f}명 · '
+                       '장기 건강편익은 뇌졸중 사망 한 항목의 평가기간 합계 현재가치입니다. 순편익 = 건강편익 + 절감액 − 비용.')
+            if calculation['input']['project_kind'] == 'short_term':
+                st.caption('단기는 농도·인구 노출·직접 비용을 계산합니다. 연간 건강편익은 적용하지 않습니다.')
+            for stage in result['stages']:
+                if stage['status'] == 'missing' and calculation['input']['project_kind'] == 'long_term':
+                    st.info(stage['reason'])
+            with st.expander('계산 세부내역 · 출처와 적용 범위', expanded=False):
+                _html(impact_html(calculation))
+        else:
+            _html(impact_html(calculation))
         st.download_button('통합평가 CSV 내려받기', impact_csv(calculation), 'clicomap-impact.csv',
                            'text/csv', disabled=stale, key='pw_impact_csv')
+
+
+def _html(body):
+    st.html('<style>.cm-evaluation table{width:100%;border-collapse:collapse;font-size:14px}'
+            '.cm-evaluation th,.cm-evaluation td{padding:8px 10px;text-align:left;border-bottom:1px solid #cbd5da;overflow-wrap:anywhere}'
+            '.cm-evaluation th{background:#f2f6f7;color:#18333d}.cm-evaluation h3{margin-top:24px}'
+            '</style><div class="cm-evaluation">' + body + '</div>')

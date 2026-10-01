@@ -192,7 +192,8 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
         with st.expander('계산된 직접 비용과 절감액', expanded=True):
             if stale or editor_pending or not period_valid:
                 st.warning('이전 계산의 비용입니다. 현재 입력을 반영하려면 다시 계산하세요.')
-            st.html(support_html(calculation['input'], calculation))
+            from .impact import _html
+            _html(support_html(calculation['input'], calculation))
     if calculation.get('decision_evidence'):
         from clicomap.reporting.decision_evidence import evidence_html
         with st.expander('계산 당시 관측·공식 예보', expanded=False):
