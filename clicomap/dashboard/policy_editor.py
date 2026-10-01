@@ -115,9 +115,14 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
         labels = {'emission_goal': '목표로 빠르게 비교', 'detailed': '세부 자료로 산정'}
         if project_kind == 'short_term':
             labels = {'emission_goal': labels['emission_goal'], SHUTDOWN: '가동중단 자료로 산정', 'detailed': labels['detailed']}
-        mode = st.radio('대책 입력 방식', list(labels), format_func=labels.get,
-                        horizontal=True, key=editor_key('rp_input_mode'),
-                        disabled=bool(st.session_state.get('regional_editing')))
+        with st.expander('입력 방식 변경 · 시행 자료로 세부 산정', expanded=False):
+            mode = st.radio('대책 입력 방식', list(labels), format_func=labels.get,
+                            horizontal=True, key=editor_key('rp_input_mode'),
+                            disabled=bool(st.session_state.get('regional_editing')))
+            st.caption('기본은 배출 감축 목표를 달성하는 경우의 비교입니다. 차량·시설 규모와 적용 비율이 있으면 세부 산정을 선택하세요.')
+            st.button('내 지역에 새 정책 작성', on_click=reset_editor, args=(st.session_state.pw_region,), key='pw_use_region')
+        if mode != 'emission_goal':
+            st.caption(f'현재 입력 방식 · {labels[mode]}')
         st.session_state['planning_input_preference'] = mode
         if mode == SHUTDOWN:
             from .industrial_shutdown_editor import render
@@ -200,7 +205,7 @@ def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='le
     coverage = st.slider('부문 배출량 중 정책 대상 비중 (%)', 0.0, 100.0, 0.0, key=editor_key('rp_coverage'))
     st.caption('대상 비중은 감축률과 다릅니다. 확인한 대상의 배출 비중을 입력하거나 가정임을 아래에 기록하세요.')
     extras = {}
-    with st.expander('기간 · 물질 · 실현율', expanded=editing is not None or project_kind == 'short_term'):
+    with st.expander('기간 · 물질 · 실현율', expanded=False):
         start = st.date_input('정책 시작일', date.fromisoformat(evaluation_start) if evaluation_start else date(when.year, 1, 1), key=editor_key('rp_start'))
         end = st.date_input('신규 도입 종료일' if effect == 'persistent' else '운영 종료일',
                             date.fromisoformat(evaluation_end) if evaluation_end else date(when.year, 12, 31), key=editor_key('rp_end'))

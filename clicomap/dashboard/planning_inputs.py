@@ -4,7 +4,7 @@ import streamlit as st
 from clicomap.scenarios.regional import POLLUTANTS
 from . import planning_data as data, planning_state as state, policy_editor as editor
 from .planning_state import PACKAGES
-from clicomap.planning.drafts import document_mode
+from clicomap.planning.drafts import document_mode, new_draft
 from clicomap.planning.documents import migration_source_bytes
 from clicomap.planning.project_migration import preview_migration, migrate_project
 from .policy_presentation import SPECIES_LABELS, policy_description
@@ -109,6 +109,11 @@ def render_research_inputs(draft):
 
 
 def render_copy_controls(draft):
+    with st.expander('다른 안과 비교하기 · B안 및 기준 관리', expanded=False):
+        _render_copy_controls(draft)
+
+
+def _render_copy_controls(draft):
     st.toggle('B안도 함께 비교', key='pw_b_enabled',
               help='켜면 A/B를 함께 구성하고 계산합니다. 꺼도 등록한 B안은 보존됩니다.')
     st.caption('A/B는 각각 독립적인 전체 계획입니다. B안을 켠 뒤 아래에서 편집할 계획을 선택하세요.')
@@ -150,8 +155,11 @@ def _render_policy_records(key, names):
 
 
 def render_plans(draft, names, calculation=None):
-    st.markdown('#### 등록한 대안 한눈에 보기')
-    for col, key in zip(st.columns(2), ('A', 'B')):
+    keys = ['A', 'B'] if st.session_state.pw_b_enabled else ['A']
+    if not any(st.session_state[PACKAGES[key]] for key in keys) and not st.session_state.pw_b_enabled and draft['reference_mode'] != 'planned':
+        return
+    st.markdown('#### 등록한 계획')
+    for col, key in zip(st.columns(len(keys)), keys):
         records = st.session_state[PACKAGES[key]]
         enabled = key == 'A' or st.session_state.pw_b_enabled
         with col, st.container(border=True):
@@ -183,15 +191,38 @@ def render_plans(draft, names, calculation=None):
         st.caption('A/B는 독립적인 전체 계획입니다. 기준 변경이 A/B에 자동 적용되지는 않습니다. 유지할 조치는 기준에서 다시 복사하거나 해당 안에서 수정하세요.')
 
 
-def render_emission_settings(draft, capss):
-    with st.expander('배출자료 · 공통 조건 · 전문가 설정'):
+ASSUMPTION_FIELDS = ('activity', 'factor', 'background', 'max_km', 'decay_km', 'spill')
+
+
+def reset_calculation_defaults():
+    defaults = new_draft('emissions', st.session_state.pw_region, st.session_state.pw_base_year)
+    for field in ASSUMPTION_FIELDS:
+        st.session_state[f'pw_{field}'] = defaults[field]
+
+
+def render_emission_settings(draft, capss, *, include_pollutant=False):
+    with st.expander('계산 기본값 · 세부 조정', expanded=False):
+        st.caption('현재 계산 엔진의 기본 설정을 채워 두었습니다. 수정한 값과 불러온 계획의 값은 그대로 유지합니다.')
+        st.caption('활동량·배출계수 0%는 재고 유지 가정입니다. 정책별 실증 효과나 학습된 미래 전망은 아닙니다.')
         st.selectbox('배출재고 기준연도', sorted(map(int, capss.year.unique()), reverse=True), key='pw_base_year')
+        if include_pollutant:
+            species = [p for p, column in POLLUTANTS.items() if column in capss]
+            if st.session_state.pw_pollutant not in species:
+                st.session_state.pw_pollutant = species[0]
+            st.selectbox('비교할 배출물질', species, format_func=SPECIES_LABELS.get, key='pw_pollutant')
         st.number_input('공통 활동량 연 증감률 (%)', -30., 30., key='pw_activity')
         st.number_input('공통 잔여 배출계수 연 증감률 (%)', -30., 30., key='pw_factor')
-        st.caption('0%는 재고 유지 가정입니다. 검증된 미래 전망이 아닙니다.')
         st.text_input('공통 외부 조건 이름', key='pw_background')
         st.slider('영향 최대 거리 (km)', 10., 500., key='pw_max_km')
         st.slider('거리 감쇠 길이 (km)', 10., 200., key='pw_decay_km')
+        st.caption('거리 설정은 주변 영향지표에 사용합니다. 지역 자체의 배출 감축량을 바꾸는 계수는 아닙니다.')
+        st.slider('주변 전달 비율 · 호환 설정', 0., 1., step=.01, key='pw_spill',
+                  help='기본값 0.35. 이전 수동 농도식의 보존용 설정이며 현재 배출 비교 결과에는 적용하지 않습니다.')
+        defaults = new_draft('emissions', st.session_state.pw_region, st.session_state.pw_base_year)
+        changed = [field for field in ASSUMPTION_FIELDS if st.session_state[f'pw_{field}'] != defaults[field]]
+        st.caption(f'계산 가정 {len(changed)}개 수정됨' if changed else '계산 가정은 모두 기본값입니다.')
+        st.button('계산 가정만 기본값으로 복원', key='pw_reset_defaults', on_click=reset_calculation_defaults,
+                  disabled=not changed, help='위의 증감률·외부 조건 이름·거리·전달 비율만 복원합니다. 지역·기간·물질·등록 정책은 유지합니다.')
         if draft['sensitivity'] is not None:
             st.caption('이전 파일의 수동 농도계수는 입력 기록에 보존했습니다. 이 화면은 검증되지 않은 수동 농도를 보고 결과로 제공하지 않습니다.')
 
@@ -199,7 +230,6 @@ def render_emission_settings(draft, capss):
 def render_project_period(draft, capss):
     from datetime import date
     valid = True
-    render_emission_settings(draft, capss)
     base = st.session_state.pw_base_year
     years = list(range(base + 1, base + 6))
     if st.session_state.pw_year not in years:
@@ -210,8 +240,6 @@ def render_project_period(draft, capss):
         if st.session_state.pw_end_year not in range(st.session_state.pw_year, base + 6):
             st.session_state.pw_end_year = st.session_state.pw_year
         b.selectbox('평가 종료연도', list(range(st.session_state.pw_year, base + 6)), key='pw_end_year')
-        st.caption(f'투자 평가기간 · {st.session_state.pw_year}~{st.session_state.pw_end_year}년 · 연도별·누적 감축량을 비교합니다.')
-        st.caption('목표 비교는 선택한 기간 전체에 적용합니다. 대책별 도입 일정과 점진적 확대는 세부 산정에서 설정하세요.')
     else:
         start = a.date_input('평가 시작일', date.fromisoformat(st.session_state.pw_start), key='pw_start_date')
         end = b.date_input('평가 종료일', date.fromisoformat(st.session_state.pw_end), key='pw_end_date')
@@ -230,10 +258,6 @@ def render_project_period(draft, capss):
             st.caption(f'비상 대응 평가기간 · {start:%Y.%m.%d}~{end:%Y.%m.%d} · {(end - start).days + 1}일')
         else:
             st.caption('아래 입력과 이전 결과는 마지막 유효 기간을 유지합니다. 날짜를 고치면 계산·저장을 계속할 수 있습니다.')
-        st.caption('같은 평가기간에서 A/B를 비교합니다. 목표는 기간 전체에 적용하며 특정 시행일·시간대는 세부 산정에서 선택하세요.')
-    species = [p for p, column in POLLUTANTS.items() if column in capss]
-    if st.session_state.pw_pollutant not in species:
-        st.session_state.pw_pollutant = species[0]
-    st.selectbox('비교할 배출물질', species, format_func=SPECIES_LABELS.get, key='pw_pollutant')
-    st.caption(f'CAPSS {base}년 기준 · 지원 평가연도 {base + 1}~{base + 5}년 · 연간 배출량의 일별 균등 배분 가정')
+    render_emission_settings(draft, capss, include_pollutant=True)
+    st.caption(f'{SPECIES_LABELS[st.session_state.pw_pollutant]} 배출 비교 · CAPSS {st.session_state.pw_base_year}년 자료 · 기본값은 위 메뉴에서 조절할 수 있습니다.')
     return valid

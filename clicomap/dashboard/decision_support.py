@@ -36,7 +36,7 @@ def render_context(draft, geo, capss=None):
         return
     annual = draft['project_kind'] == 'long_term'
     title = '과거 농도 추세와 계절 패턴' if annual else '대응 시작 시점의 농도와 예보'
-    with st.expander(title, expanded=not annual):
+    with st.expander(title, expanded=False):
         if not annual:
             from .current_air import render_current_conditions
             render_current_conditions(draft, geo)

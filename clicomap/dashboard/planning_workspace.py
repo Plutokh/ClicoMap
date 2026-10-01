@@ -29,12 +29,14 @@ def render():
         state.set_from_draft(st.session_state.planning_documents[pending]['draft'])
         st.session_state['planning_loaded_mode'] = pending
         st.session_state['planning_imported_mode'] = pending
-    st.markdown('<div class="policy-eyebrow">대책 검토 → 같은 조건의 비교 → 계획 저장</div>', unsafe_allow_html=True)
     st.title('우리 지역의 저감대책 비교')
-    st.write('장기 투자와 단기 비상 대응 중 검토 목적을 선택하세요. 각 화면의 계획과 계산 기록은 따로 보존됩니다.')
+    st.write('지역과 기간을 고르고, 검토할 대책을 추가해 배출량이 얼마나 줄어드는지 비교하세요.')
     # Initialize state before the radio is created, including when switching workflow.
     mode = st.session_state.get('pw_mode', st.session_state.get('planning_active_mode', 'long_term'))
     document = state.initialize(mode, geo, curve, 2023)
+    # The name is shown at the end. Policy save reruns must not clean up its
+    # not-yet-mounted widget and make initialize reload the previous document.
+    st.session_state['pw_name'] = st.session_state.pw_name
     modes = [key for key in MODES if key != 'emissions' or key in st.session_state.planning_documents]
     mode = st.radio('비교할 내용', modes, format_func=MODES.get, horizontal=True, key='pw_mode', label_visibility='collapsed')
     if mode != st.session_state.planning_loaded_mode:
@@ -71,15 +73,14 @@ def render():
     names = dict(zip(curve.bundle['receptor_ids'], curve.bundle['receptor_names'])) if mode == 'research' else dict(zip(geo.sgg_code, geo.sido_name + ' ' + geo.sgg_short_name))
     draft = deepcopy(document['draft'])
     period_valid = True
-    st.text_input('계획 이름', max_chars=120, key='pw_name')
     inputs_ui.render_import_panel(geo, curve)
     with st.container(border=True, key='planning_context'):
         st.subheader(guide['context'])
-        a, b = st.columns(2)
-        a.selectbox('결과를 볼 지역', list(names), format_func=names.get, key='pw_region',
+        st.selectbox('결과를 볼 지역', list(names), format_func=names.get, key='pw_region',
                     help='결과를 확인할 지역입니다. 이미 등록한 정책의 적용 지역은 바뀌지 않습니다.')
-        b.selectbox('비교 기준', ['none', 'planned'], format_func=lambda v: '추가 대책 없음' if v == 'none' else '예정 계획 유지', key='pw_reference_mode')
-        st.caption('추가 대책 없음 = 기준 재고의 과거 정책은 유지. 예정 계획 유지 = 직접 입력한 예정 조치를 기준에 포함.')
+        with st.expander('비교 기준 변경', expanded=False):
+            st.selectbox('비교 기준', ['none', 'planned'], format_func=lambda v: '추가 대책 없음' if v == 'none' else '예정 계획 유지', key='pw_reference_mode')
+            st.caption('기본은 추가 대책이 없는 경우와 비교합니다. 이미 예정된 조치가 있다면 기준 계획에 등록하세요.')
         if mode == 'research':
             st.info('지원 범위 · 충남 Industry 배출 묶음 0~30% 감축 → 17개 시도 농도 변화 · 대표 4개월 평균')
             st.caption('공개 모형의 고정 조건입니다. 시군구·개별 시설·NOx 단독 감축, 완전한 연평균과 미래 농도 예보는 지원하지 않습니다.')
@@ -107,13 +108,13 @@ def render():
         for key in draft:
             if key not in ('plans', 'reductions'):
                 draft[key] = deepcopy(st.session_state.get(f'pw_{key}', draft[key]))
-        inputs_ui.render_context(draft, geo, capss if mode != 'research' else None)
-        decision_support.render_context(draft, geo, capss if mode != 'research' else None)
+        with st.expander('지역 현황과 자료 출처', expanded=False):
+            inputs_ui.render_context(draft, geo, capss if mode != 'research' else None)
+            decision_support.render_context(draft, geo, capss if mode != 'research' else None)
     editor_pending = False
     plans_slot = None
     with st.container(border=True, key='policy_editor_card'):
         st.subheader(guide['policies'])
-        st.caption(guide['policy_help'])
         # Enable B before the editor computes its selectable packages.
         inputs_ui.render_copy_controls(draft)
         draft['b_enabled'] = st.session_state.pw_b_enabled
@@ -123,11 +124,12 @@ def render():
             # Fill after calculation so counts and change status describe the
             # latest snapshot even on the run that the calculate button fires.
             plans_slot = st.empty()
-            st.markdown('#### 정책 추가·수정')
             editor.load_editor()
             if not st.session_state.get(editor_key('rp_targets')):
                 st.session_state[editor_key('rp_targets')] = [draft['region']]
-            st.button('내 지역에 새 정책 작성', on_click=state.reset_editor, args=(draft['region'],), key='pw_use_region')
+            if mode == 'emissions':
+                with st.expander('새 정책 작성 · 입력 초기화', expanded=False):
+                    st.button('내 지역에 새 정책 작성', on_click=state.reset_editor, args=(draft['region'],), key='pw_use_region')
             editor_pending = editor.render_editor(geo, geo.sgg_code.tolist(), names, date(draft['year'], 1, 1),
                 draft['base_year'], draft.get('project_kind', 'legacy'), *evaluation_window(draft), capss=capss)
             editor_pending = bool(editor_pending or st.session_state.get('regional_editing'))
@@ -139,9 +141,12 @@ def render():
     draft['plans'] = {key: deepcopy(st.session_state[package]) for key, package in PACKAGES.items()}
     draft['reductions'] = {key: st.session_state.get(f'pw_rate_{key}', 0.) for key in PACKAGES}
     draft['b_enabled'] = st.session_state.pw_b_enabled
-    decision_support.render_economics(draft, blocked=not period_valid)
-    from .impact import render_inputs as render_impact_inputs
-    render_impact_inputs(draft, document.get('calculation'))
+    with st.expander('추가 분석 · 비용과 농도 영향 (선택)', expanded=False):
+        decision_support.render_economics(draft, blocked=not period_valid)
+        from .impact import render_inputs as render_impact_inputs
+        render_impact_inputs(draft, document.get('calculation'))
+    # Widget events update state before this run; include the latest saved name.
+    draft['name'] = st.session_state.pw_name
     document = update_draft(document, draft)
     st.session_state.planning_documents[mode] = document
     versions = data.data_versions(mode, curve)
@@ -156,6 +161,8 @@ def render():
     with st.container(border=True, key='planning_save'):
         st.subheader('4. 저장·공유')
         st.caption('계획 파일은 다음 작업을 이어갈 때, 보고서·CSV는 계산 결과를 공유할 때 사용하세요.')
+        with st.expander('계획 이름 변경', expanded=False):
+            st.text_input('계획 이름', max_chars=120, key='pw_name')
         invalid = None
         saved = ''
         try:

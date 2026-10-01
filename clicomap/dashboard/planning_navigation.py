@@ -70,15 +70,11 @@ def render_mode_guide(mode):
     .st-key-pw_mode [data-testid="stRadioOption"]:focus-within {outline: 2px solid #167f99; outline-offset: 2px;}
     </style>''', unsafe_allow_html=True)
     guide = journey(mode)
-    with st.container(border=True, key='planning_journey'):
-        st.subheader(guide['title'])
-        st.write(guide['goal'])
-        st.caption(guide['timeline'])
-        st.markdown('**진행 순서** · 지역·기간과 현황 → A/B 대안 구성 → 결과 비교 → 저장·공유')
-        if mode == 'research':
-            st.caption('실무 투자·비상 대응은 장기 또는 단기 화면에서 검토하세요. 연구 결과는 실제 정책효과 검증이나 미래 농도 예보가 아닙니다.')
-        else:
-            st.caption('배출 감축량은 농도 예측값이 아닙니다. 관측 농도와 정책의 배출 변화는 구분해 확인하세요.')
+    st.markdown('**① 지역·기간 → ② 대책 추가 → ③ 결과 비교 → ④ 저장**')
+    if mode == 'research':
+        st.caption(guide['timeline'] + ' · 고정 조건의 연구 모형이며 미래 농도 예보가 아닙니다.')
+    else:
+        st.caption(guide['timeline'] + ' · PM2.5 농도 예측과는 다릅니다.')
 
 
 def render_pending_recovery(draft, pending):
