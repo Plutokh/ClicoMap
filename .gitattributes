@@ -1,3 +1,6 @@
 # Preserve the exact producing-code bytes and replay evidence used in hash checks.
 # The preserved artifacts may use CRLF; validate whitespace without changing bytes.
 docs/refactors/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Keep downloaded population evidence byte-identical and derived CSV hashes stable.
+data/municipal_population/mois_2024_12.csv -text
+data/municipal_population/population.csv text eol=lf
