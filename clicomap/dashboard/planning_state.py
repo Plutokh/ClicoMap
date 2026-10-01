@@ -66,7 +66,12 @@ def initialize(mode, geo, curve, base_year):
             from clicomap.data_access.population import with_regional_population
             draft['assessment']['representative'] = with_regional_population(draft['assessment']['representative'], region)
             costs = empty_economics()
-            costs.update(enabled=True, representative=default_cost_profile(), note=default_cost_profile()['source'])
+            if mode == 'long_term':
+                from clicomap.planning.activity_costs import default_profile as activity_profile, NOTICE
+                from .activity_cost_inputs import with_region
+                costs.update(enabled=True, activity=with_region(activity_profile(), region), note=NOTICE)
+            else:
+                costs.update(enabled=True, representative=default_cost_profile(), note=default_cost_profile()['source'])
             draft['decision_support'] = dict(version=1, economics=costs)
     if st.session_state.get('planning_loaded_mode') != mode or 'pw_name' not in st.session_state:
         old_mode = st.session_state.get('planning_loaded_mode')

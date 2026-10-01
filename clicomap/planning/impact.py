@@ -220,6 +220,8 @@ def _welfare(calculation, config, cases, health_totals):
     if any(p not in costs or not costs[p]['complete'] for p in plans):
         return [], '모든 활성 대안의 투자비·운영비·손실·절감액을 입력해야 합니다.'
     settings = draft['decision_support']['economics']
+    if 'activity' in settings and settings['activity']['price_year'] != value['price_year']:
+        return [], '실행량 비용과 건강편익의 가격 기준연도를 맞춰 주세요.'
     if 'representative' in settings:
         from .representative import resolve_costs
         if settings['representative']['price_year'] != value['price_year']:
@@ -234,8 +236,11 @@ def _welfare(calculation, config, cases, health_totals):
                             (1 + rate) ** (int(r['period']) - draft['year'] + 1) for r in rows)
             amounts = settings['plans'][plan]
             factor = sum(1 / (1 + rate) ** y for y in range(1, draft['end_year'] - draft['year'] + 2))
-            gross = amounts['investment'] + (amounts['operating'] + amounts['disruption']) * factor
-            savings = amounts['savings'] * factor
+            if 'activity' in settings:
+                gross, savings = costs[plan]['gross_cost_pv'], costs[plan]['savings_pv']
+            else:
+                gross = amounts['investment'] + (amounts['operating'] + amounts['disruption']) * factor
+                savings = amounts['savings'] * factor
             results.append(dict(case=case, plan=plan, health_benefit_pv_million_krw=pv_health,
                 gross_cost_pv_million_krw=gross, savings_pv_million_krw=savings,
                 net_benefit_pv_million_krw=pv_health + savings - gross,

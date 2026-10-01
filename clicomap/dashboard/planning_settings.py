@@ -22,6 +22,18 @@ def changed_count(draft):
         count += sum(v is not None for plan in costs['plans'].values() for v in plan.values())
         if 'representative' in costs:
             count += sum(costs['representative'][k] != v for k, v in default_cost_profile().items() if isinstance(v, (int, float)) and k != 'version')
+        if 'activity' in costs:
+            from clicomap.planning.activity_costs import default_profile, region_defaults
+            from clicomap.data_access.population import population_context
+            default = default_profile()
+            p = costs['activity']
+            count += p['price_year'] != default['price_year']
+            for group in ('ev', 'industry'):
+                count += sum(p[group][k] != v for k, v in default[group].items())
+            context = population_context(draft['region'])
+            if context and draft['region'] in p['regions']:
+                row, base_row = p['regions'][draft['region']], region_defaults(context['total'])
+                count += sum(row[k] != base_row[k] for k in ('vehicles', 'sites'))
     return count
 
 
@@ -45,10 +57,14 @@ def render_summary(draft):
     else:
         lines.append('**농도·인구 자료** 외부 입력 사용' if 'assessment' in draft else '**농도·건강 평가** 사용 안 함')
     cost_label = '직접 입력액'
+    if 'activity' in costs:
+        cost_label = '차량 대수·설비 규모 × 단가'
     if 'representative' in costs:
         cost_label = '참고 단가 + 직접 입력액' if any(v is not None for plan in costs.get('plans', {}).values() for v in plan.values()) else '참고 단가'
     lines.append('**비용** ' + (cost_label if costs.get('enabled') else '사용 안 함'))
     st.markdown(' · '.join(lines))
+    if costs.get('enabled') and 'activity' in costs:
+        st.caption('비용 대상 차량 수는 인구비례 추정입니다. 산업 사업장 수·설비 단가는 예시이므로 세부 설정에서 실제 수량과 견적으로 수정할 수 있습니다.')
     if profile or 'representative' in costs:
         st.caption('농도 반응·비용은 참고 가정입니다. 세부 설정에서 출처와 값을 확인·수정할 수 있습니다.')
     if draft['base_year'] == 2020:

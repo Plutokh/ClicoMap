@@ -19,6 +19,12 @@ def validate_support(support):
     if 'economics' in support:
         value = support['economics']
         expected = {'enabled', 'discount_pct', 'note', 'plans'}
+        if isinstance(value, dict) and 'activity' in value:
+            from .activity_costs import validate_profile
+            validate_profile(value['activity'])
+            expected.add('activity')
+            if 'representative' in value:
+                raise ValueError('실행량과 감축량 비용 방식 중 하나만 선택해 주세요.')
         if isinstance(value, dict) and 'representative' in value:
             from .representative import validate_cost_profile
             validate_cost_profile(value['representative'])
@@ -67,6 +73,9 @@ def compare_costs(draft, calculation=None):
     config = support.get('economics', empty_economics())
     if not config['enabled'] or draft.get('project_kind') not in ('long_term', 'short_term'):
         return []
+    if 'activity' in config:
+        from .activity_costs import compare_activity_costs
+        return compare_activity_costs(draft, config)
     if 'representative' in config:
         from .representative import resolve_costs
         config = resolve_costs(draft, calculation)

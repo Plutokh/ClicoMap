@@ -98,6 +98,9 @@ def test_identical_scenarios_have_identical_results_and_zero_has_no_effect():
 @pytest.mark.parametrize('mode', ['long_term', 'short_term'])
 def test_scenarios_only_direct_ab_and_editable_defaults(app, mode):
     app.radio(key='pw_mode').set_value(mode).run()
+    if mode == 'long_term':
+        app.radio(key='pw_cost_method').set_value('legacy').run()
+        app.checkbox(key='pw_cost_auto').check().run()
     app.radio(key=f'{mode}_rp_input_mode').set_value('emission_goal').run()
     app.number_input(key=f'{mode}_rp_goal_reduction').set_value(10.).run()
     # Changing destination preserves the typed new scenario and enables B.
@@ -141,6 +144,8 @@ def test_external_evidence_survives_switch_to_reference(app):
 
 def test_opt_out_survives_mode_switch_and_cost_unit_edits_survive_toggle(app):
     app.radio(key='pw_mode').set_value('long_term').run()
+    app.radio(key='pw_cost_method').set_value('legacy').run()
+    app.checkbox(key='pw_cost_auto').check().run()
     app.number_input(key='pw_rep_cost_operating_per_tonne').set_value(3.).run()
     app.checkbox(key='pw_cost_auto').uncheck().run()
     app.run()

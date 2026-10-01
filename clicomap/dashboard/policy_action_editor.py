@@ -46,6 +46,20 @@ def render(codes, names, base_year, project_kind, start, end, capss, save, rende
     if base_year == 2020:
         st.warning('2020년 배출자료는 보정본 연결 전입니다. 다른 기준연도를 선택해 주세요.')
     record = make_action(policy_type, effect, targets, start, end, pollutant, amount, profile)
+    costs = st.session_state.get('pw_decision_support', {}).get('economics', {})
+    activity = costs.get('activity') if costs.get('enabled') else None
+    if effect == 'persistent' and activity and st.session_state.pw_region in targets:
+        stock = activity['regions'].get(st.session_state.pw_region)
+        if stock:
+            share = amount / 100 * profile['coverage'] / 100
+            if policy_type == 'ev_transition':
+                st.caption(f'선택 지역 전환 예정 약 {stock["vehicles"] * share:,.1f}대 · 대상 차량 {stock["vehicles"]:,.0f}대 기준. '
+                           '수량·단가는 세부 설정에서 수정합니다.')
+            elif policy_type == 'industrial_control':
+                v = activity['industry']
+                quantity = stock['sites'] * share * v['units_per_site']
+                st.caption(f'선택 지역 도입 예정 약 {quantity:,.1f}대 · 총 처리용량 {quantity * v["capacity_per_unit"]:,.1f}{v["capacity_unit"]}. '
+                           '대상 사업장·대표 설비는 세부 설정의 가정을 따릅니다.')
     pending = bool(editing or amount > 0)
     if st.button(f'{PLAN_LABELS[package]} 수정 반영' if editing else f'{PLAN_LABELS[package]}에 정책 추가',
                  key=editor_key('rp_submit'), type='primary', width='stretch',

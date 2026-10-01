@@ -20,6 +20,8 @@ def card_values(calculation, plan):
     cost = next((r for r in compare_costs(draft, calculation) if r['plan'] == plan and r['complete']), None)
     if cost is None:
         return dict(cost=None, health=None, savings=None, benefit=None, net=None)
+    if cost.get('activity'):
+        return dict(cost=cost['gross_cost_pv'], health=None, savings=cost['savings_pv'], benefit=None, net=None)
     start, end = evaluation_window(draft)
     years = int(end[:4]) - int(start[:4]) + 1 if draft['project_kind'] == 'long_term' else 1
     discount = draft.get('decision_support', {}).get('economics', {}).get('discount_pct', 0) / 100
@@ -35,6 +37,11 @@ def render(calculation, names, *, stale=False):
     st.markdown(f'### {names.get(d["region"], d["region"])} · 정책 비교')
     st.caption(f'{period_label(d)} · 추가 대책 없는 기준 대비' if d['reference_mode'] == 'none' else f'{period_label(d)} · 예정 계획 대비')
     st.caption(f'{"이전 계산" if stale else "계산 완료"} {timestamp:%Y-%m-%d %H:%M} · 금액은 평가기간 합계 현재가치')
+    activity = 'activity' in d.get('decision_support', {}).get('economics', {})
+    cost_rows = compare_costs(d, calculation) if activity else []
+    if activity:
+        from clicomap.planning.activity_costs import NOTICE
+        st.caption(NOTICE)
     st.html(f'''<style>
     .cm-money-grid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 16px}}
     .cm-money-card{{background:{p['surface']};border:1px solid {p['border']};border-radius:16px;padding:22px;min-height:164px}}
@@ -60,6 +67,11 @@ def render(calculation, names, *, stale=False):
         a.metric(f'{d["pollutant"]} 배출 감축', '미산출' if reduction is None else f'{reduction:,.1f} t')
         b.metric('건강편익', money_label(values['health']))
         c.metric('비건강 절감액', money_label(values['savings']))
+        if activity:
+            from clicomap.reporting.activity_costs import breakdown_html
+            row = next((r for r in cost_rows if r['plan'] == plan), None)
+            with st.expander(f'{plan}안 비용 계산 근거 · 수량·단가·연도별 지출'):
+                st.html(breakdown_html(d, [row] if row else []))
     st.caption('사회적 편익은 현재 계산에 포함한 건강·절감 항목의 합계입니다. 순편익이 음수이면 포함된 편익보다 비용이 큽니다.')
     if d['project_kind'] == 'short_term':
         st.info('단기는 집행 비용과 절감액을 비교합니다. 연간 건강편익을 적용할 수 없어 사회적 편익·순편익은 미산출로 표시합니다.')

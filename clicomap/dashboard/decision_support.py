@@ -121,7 +121,20 @@ def render_economics(draft, *, blocked=False, calculation=None):
     with st.expander('직접 비용과 절감액 비교', expanded=False):
         config['enabled'] = st.checkbox('비용 비교 사용', value=config['enabled'], key='pw_ds_cost_enabled')
         if config['enabled']:
-            automatic = st.checkbox('감축량과 대표 단가로 자동 산정', value='representative' in config, key='pw_cost_auto')
+            method = 'legacy'
+            if annual:
+                method = st.radio('비용 산정 방식', ['activity', 'legacy'],
+                    index=0 if 'activity' in config else 1, horizontal=True, key='pw_cost_method',
+                    format_func=lambda v: '차량·설비 실행량 기준' if v == 'activity' else '기존 감축량 기준 / 직접 총액')
+            if method == 'activity':
+                from .activity_cost_inputs import inputs
+                config.pop('representative', None)
+                config['activity'] = inputs(config, draft)
+                st.session_state['pw_activity_saved'] = deepcopy(config['activity'])
+                automatic = False
+            else:
+                config.pop('activity', None)
+                automatic = st.checkbox('감축량과 대표 단가로 자동 산정', value='representative' in config, key='pw_cost_auto')
             if automatic:
                 from .representative_inputs import cost_inputs
                 config['representative'] = cost_inputs(config)
@@ -130,7 +143,10 @@ def render_economics(draft, *, blocked=False, calculation=None):
                 config.pop('representative', None)
             st.caption('단위: 백만원(1 = 100만원). 선택한 기준계획보다 추가로 발생하는 금액을 대안 전체에 대해 입력합니다. '
                        '건강 편익·사회적 비용은 포함하지 않습니다. 정책 복사는 비용을 복사하지 않습니다.')
-            st.caption('초기 투자비는 시작 시점에 한 번, 나머지는 평가기간의 매년 같은 금액으로 계산합니다.' if annual
+            if method == 'activity':
+                st.caption('자동 비용은 실제 도입 연도별로 투자비를 계산하고 설치 수량의 연평균으로 운영비·절감액을 계산합니다. '
+                           '기준계획의 비용을 차감합니다. 아래 직접 입력액은 해당 항목의 자동 비용을 대체합니다.')
+            st.caption('직접 총액 입력: 초기 투자비는 시작 시점에 한 번, 나머지는 평가기간의 매년 같은 금액으로 계산합니다.' if annual
                        else '모든 금액은 선택한 단기 평가기간 전체의 합계입니다. 일별 금액을 넣지 마세요.')
             if annual:
                 config['discount_pct'] = st.number_input('연 할인율 (%)', 0., 100., value=float(config['discount_pct']), step=.5, key='pw_ds_discount',
@@ -161,7 +177,10 @@ def render_economics(draft, *, blocked=False, calculation=None):
         rows = []
         for result in results:
             if not result['complete']:
-                st.caption(f'{result["plan"]}안: 시나리오를 계산하면 대표 단가로 비용을 채웁니다.' if 'representative' in config
+                if result.get('reasons'):
+                    st.warning(f'{result["plan"]}안: ' + ' / '.join(result['reasons']))
+                else:
+                    st.caption(f'{result["plan"]}안: 시나리오를 계산하면 대표 단가로 비용을 채웁니다.' if 'representative' in config
                            else f'{result["plan"]}안 미산출: ' + ', '.join(LABELS[key] for key in result['missing']) + '을 입력해 주세요. 해당 비용이 없으면 0을 입력하세요.')
             else:
                 rows.append({'대안': result['plan'], '총비용 (백만원)': result['total_cost'], '총절감액 (백만원)': result['total_savings'],
@@ -177,7 +196,18 @@ def render_economics(draft, *, blocked=False, calculation=None):
                                     비용기준='기준계획 대비 대안 전체 증분비용')
             for field in FIELDS:
                 resolved = {r['plan']: r.get('amounts', config['plans'][r['plan']]) for r in results if r['complete']}
-                exported[LABELS[field] + (' (매년 백만원)' if annual and field != 'investment' else ' (합계 백만원)')] = [resolved[row['대안']][field] for row in rows]
+                if 'activity' in config:
+                    totals = {r['plan']: sum(f[field] for f in r['cashflows']) for r in results if r['complete']}
+                    exported[LABELS[field] + ' (기간 합계 백만원)'] = [totals[row['대안']] for row in rows]
+                else:
+                    exported[LABELS[field] + (' (매년 백만원)' if annual and field != 'investment' else ' (합계 백만원)')] = [resolved[row['대안']][field] for row in rows]
+            if 'activity' in config:
+                import json
+                from clicomap.planning.activity_costs import NOTICE
+                exported['산정조건'] = NOTICE
+                exported['수량·단가가정'] = json.dumps(config['activity'], ensure_ascii=False)
+                details = {r['plan']: r for r in results if r['complete']}
+                exported['수량·연도별비용'] = [json.dumps(details[row['대안']], ensure_ascii=False) for row in rows]
             if 'representative' in config:
                 from clicomap.planning.representative import NOTICE
                 exported['산정조건'] = NOTICE

@@ -26,7 +26,11 @@ def support_html(draft, calculation=None):
             p = config['representative']
             parts.append(f'<p>적용 단가 ({p["price_year"]}년 백만원): 투자 {p["investment_per_tpy"]:g}/연간 감축능력 t, '
                          f'운영 {p["operating_per_tonne"]:g}/t, 절감 {p["savings_per_tonne"]:g}/t, 손실 {p["disruption_per_tonne"]:g}/t.</p>')
-        if draft['project_kind'] == 'long_term':
+        if 'activity' in config:
+            from .activity_costs import breakdown_html
+            parts.append(f'<p>연 할인율: {config["discount_pct"]:g}%.</p>')
+            parts.append(breakdown_html(draft, results))
+        elif draft['project_kind'] == 'long_term':
             parts.append(f'<p>초기 투자비는 시작 시점, 반복 금액은 매년 말 동일하게 발생한다고 가정합니다. 연 할인율: {config["discount_pct"]:g}%.</p>')
         else:
             parts.append('<p>금액은 단기 평가기간 전체의 합계이며 일수 곱셈·할인은 적용하지 않습니다.</p>')
