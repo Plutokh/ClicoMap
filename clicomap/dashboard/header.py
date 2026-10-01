@@ -10,6 +10,7 @@ MODE_LABELS = {
     "Historical": "관측 자료",
     "BAU": "예시 전망",
     "Scenario": "정책 비교",
+    "EmissionForecast": "배출량 연구",
 }
 
 # 라벨을 한국어로 변경한 뒤에도 기존 브라우저 세션의 radio 값을 안전하게 복구한다.
@@ -27,7 +28,7 @@ def render(default_mode: str = "Historical") -> str:
     Render header. Returns selected mode string.
 
     Returns:
-        "Historical" | "BAU" | "Scenario"
+        "Historical" | "BAU" | "Scenario" | "EmissionForecast"
     """
     if default_mode not in MODE_LABELS:
         default_mode = _LEGACY_MODE_VALUES.get(default_mode, "Historical")
@@ -49,11 +50,11 @@ def render(default_mode: str = "Historical") -> str:
     with col_mode:
         mode = st.radio(
             "보기 방식",
-            options=["Scenario", "Historical", "BAU"],
+            options=["Scenario", "Historical", "BAU", "EmissionForecast"],
             format_func=lambda mode: MODE_LABELS[mode],
             horizontal=True,
             label_visibility="collapsed",
-            index=["Scenario", "Historical", "BAU"].index(default_mode),
+            index=["Scenario", "Historical", "BAU", "EmissionForecast"].index(default_mode),
             key="view_mode",
         )
 
