@@ -30,7 +30,11 @@ def render_inputs(draft, calculation):
                 if existing and 'representative' not in existing:
                     st.session_state['pw_impact_external'] = deepcopy(existing)
                 p = (existing or {}).get('representative', st.session_state.get('pw_impact_reference', defaults()))
-                draft['assessment'] = {**empty_assessment(), 'representative': impact_inputs(p)}
+                pending_population = st.session_state.pop('pw_population_pending', None)
+                if pending_population:
+                    p = pending_population
+                    st.session_state['pw_rep_population'] = float(p['population'])
+                draft['assessment'] = {**empty_assessment(), 'representative': impact_inputs(p, draft['region'])}
                 st.session_state['pw_impact_reference'] = deepcopy(draft['assessment']['representative'])
                 st.session_state['pw_assessment'] = deepcopy(draft['assessment'])
                 return
@@ -72,7 +76,7 @@ def render_inputs(draft, calculation):
 def render_results(calculation, *, stale=False):
     if 'impact' not in calculation:
         return
-    with st.expander('정책 통합평가 결과', expanded=True):
+    with st.expander('건강·편익 산정 근거', expanded=False):
         if stale:
             st.warning('이전 계산의 통합평가 결과입니다. 현재 입력을 반영하려면 다시 계산하세요.')
         representative = calculation['input'].get('assessment', {}).get('representative')
@@ -92,7 +96,7 @@ def render_results(calculation, *, stale=False):
                     if calculation['input']['project_kind'] == 'long_term':
                         st.metric('건강편익', money_label(welfare['health_benefit_pv_million_krw']) if welfare else '미산출')
                         st.metric('순편익', money_label(welfare['net_benefit_pv_million_krw']) if welfare else '미산출')
-            st.caption(f'평가 인구 가정: 65세 이상 {representative["population"]:,.0f}명 · '
+            st.caption(f'평가 인구: 65세 이상 {representative["population"]:,.0f}명 · '
                        '장기 건강편익은 뇌졸중 사망 한 항목의 평가기간 합계 현재가치입니다. 순편익 = 건강편익 + 절감액 − 비용.')
             st.caption('순편익이 음수이면 이번 평가에 포함한 편익보다 비용이 큽니다. 포함하지 않은 건강·사회적 효과는 이 금액에 반영되지 않습니다.')
             if calculation['input']['project_kind'] == 'short_term':

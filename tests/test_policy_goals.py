@@ -45,11 +45,11 @@ def select_goal(app, mode):
     app.radio(key=f'{mode}_rp_input_mode').set_value('emission_goal').run()
 
 
-def test_first_visit_uses_small_goal_form(app):
+def test_first_visit_uses_small_action_form(app):
     fresh = AppTest.from_file(str(ROOT / 'clicomap/app.py'), default_timeout=90).run()
     assert not fresh.exception
-    assert fresh.radio(key='long_term_rp_input_mode').value == 'emission_goal'
-    assert fresh.number_input(key='long_term_rp_goal_reduction').value == 0.
+    assert fresh.radio(key='long_term_rp_input_mode').value == 'policy_action_v1'
+    assert fresh.number_input(key='long_term_rp_action_amount').value == 0.
     assert not any(s.key == 'long_term_rp_coverage' for s in fresh.slider)
     assert fresh.button(key='long_term_rp_submit').disabled
 

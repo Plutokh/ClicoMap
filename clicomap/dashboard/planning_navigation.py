@@ -17,7 +17,7 @@ JOURNEYS = {
         'context': '1. 투자 지역·평가연도와 현황',
         'policies': '2. A/B 투자 대안 구성',
         'results': '3. 연도별·누적 결과 비교',
-        'policy_help': '먼저 감축 목표로 A안을 만드세요. B안에 복사해 목표와 비용을 바꾸면 투자 대안을 비교할 수 있습니다. 시행 자료가 있으면 세부 산정을 선택하세요.',
+        'policy_help': '정책과 실행 비율로 A안을 만드세요. B안에 복사해 규모를 바꾸면 비용과 편익을 비교할 수 있습니다.',
         'empty': '투자 대안을 등록한 뒤 연도별·누적 배출 감축량을 비교하세요. 빈 대안은 추가 투자 없음으로 계산합니다.',
     },
     'short_term': {
@@ -70,7 +70,7 @@ def render_mode_guide(mode):
     .st-key-pw_mode [data-testid="stRadioOption"]:focus-within {outline: 2px solid #167f99; outline-offset: 2px;}
     </style>''', unsafe_allow_html=True)
     guide = journey(mode)
-    st.markdown('**① 지역·기간 → ② 대책 추가 → ③ 결과 비교 → ④ 저장**')
+    st.markdown('**① 지역·기간 선택 → ② 정책·실행 비율 입력 → ③ 비용·편익 비교**')
     if mode == 'research':
         st.caption(guide['timeline'] + ' · 고정 조건의 연구 모형이며 미래 농도 예보가 아닙니다.')
     else:

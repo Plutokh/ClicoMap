@@ -13,7 +13,9 @@ def changed_count(draft):
     count = sum(draft[field] != base[field] for field in ASSUMPTION_FIELDS)
     profile = draft.get('assessment', {}).get('representative')
     if profile:
-        count += sum(profile[k] != v for k, v in defaults().items() if isinstance(v, (int, float)) and k != 'version')
+        regional = profile.get('population_context', {}).get('mode') == 'regional'
+        count += sum(profile[k] != v for k, v in defaults().items() if isinstance(v, (int, float))
+                     and k != 'version' and not (regional and k == 'population'))
     costs = draft.get('decision_support', {}).get('economics', {})
     if costs.get('enabled'):
         count += costs['discount_pct'] != 0
@@ -30,8 +32,16 @@ def render_summary(draft):
     costs = draft.get('decision_support', {}).get('economics', {})
     lines = [f'**배출자료** CAPSS {draft["base_year"]}년 · {draft["pollutant"]}']
     if profile:
-        lines += [f'**인구 가정** 65세 이상 {profile["population"]:,.0f}명',
-                  f'**농도 가정** {profile["emission_scale_tpy"]:g} t/년 감축당 {profile["full_reduction_pm25"]:g} µg/m³ 감소']
+        applied = profile.get('population_context', {})
+        from clicomap.data_access.population import population_context
+        context = population_context(draft['region'])
+        lines += [f'**평가 인구** 65세 이상 {profile["population"]:,.0f}명' + (' · 지역 통계' if applied.get('mode') == 'regional' else ' · 직접 입력/가정')]
+        if context:
+            with st.expander('지역 인구·밀도 확인', expanded=False):
+                st.metric('지역 총인구', f'{context["total"]:,}명')
+                st.metric('인구 밀도', f'{context["density_per_km2"]:,.0f}명/km²')
+                st.metric('65세 이상 인구', f'{context["age65"]:,}명')
+                st.caption(f'{context["reference_date"]} 주민등록 인구 · 밀도는 앱 경계 면적 기준 근사치')
     else:
         lines.append('**농도·인구 자료** 외부 입력 사용' if 'assessment' in draft else '**농도·건강 평가** 사용 안 함')
     cost_label = '직접 입력액'
@@ -40,7 +50,9 @@ def render_summary(draft):
     lines.append('**비용** ' + (cost_label if costs.get('enabled') else '사용 안 함'))
     st.markdown(' · '.join(lines))
     if profile or 'representative' in costs:
-        st.caption('인구·농도 반응·단가는 지역 실측이나 사업 견적이 아닌 참고 가정입니다. 세부 설정에서 출처와 값을 확인·수정할 수 있습니다.')
+        st.caption('농도 반응·비용은 참고 가정입니다. 세부 설정에서 출처와 값을 확인·수정할 수 있습니다.')
+    if draft['base_year'] == 2020:
+        st.warning('2020년 CAPSS 보정본이 아직 연결되지 않았습니다. 계산 전 다른 기준연도를 선택해 주세요.')
     count = changed_count(draft)
     if count:
         st.caption(f'기본값에서 조정하거나 직접 입력한 수치 {count}개')

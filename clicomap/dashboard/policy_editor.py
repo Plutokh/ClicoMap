@@ -25,6 +25,8 @@ def queue_edit(package, index):
 
 
 def load_editor():
+    if st.session_state.pop('_regional_action_saved', False):
+        st.session_state[editor_key('rp_action_amount')] = 0.
     if st.session_state.pop('_regional_shutdown_saved', False):
         st.session_state[editor_key('rp_shutdown_amount')] = 0.
         st.session_state[editor_key('rp_shutdown_source')] = ''
@@ -40,6 +42,15 @@ def load_editor():
     st.session_state[editor_key('rp_goal_reduction')] = float(spec['reduction_pct']) if is_goal(spec) else 0.
     st.session_state[editor_key('rp_goal_note')] = spec.get('assumption_note', '') if is_goal(spec) else ''
     kind = next(label for label, pair in KINDS.items() if pair == (spec['policy_type'], spec['effect_mode']))
+    if spec.get('input_basis') == 'policy_action_v1':
+        st.session_state[editor_key('rp_kind')] = kind
+        st.session_state[editor_key('rp_package')] = package
+        st.session_state[editor_key('rp_action_amount')] = float(spec['reduction_pct'])
+        for field, source in [('coverage', 'eligible_fraction'), ('efficiency', 'efficiency'),
+                              ('compliance', 'compliance_fraction'), ('activity', 'activity_reduction_fraction')]:
+            st.session_state[editor_key(f'rp_action_{spec["policy_type"]}_{spec["effect_mode"]}_{field}')] = float(spec[source]) * 100
+        st.session_state['regional_editing'] = (package, index)
+        return
     if is_shutdown(spec):
         for field, value in {'amount': float(spec['shutdown_baseline_tpy']), 'source': spec['shutdown_source'],
                              'start': date.fromisoformat(spec['start_date']), 'end': date.fromisoformat(spec['end_date'])}.items():
@@ -112,18 +123,21 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
         if is_editor_key(key) and not key.endswith(('rp_submit', 'rp_weekdays', 'rp_cancel', 'rp_reset')):
             st.session_state[key] = st.session_state[key]
     if project_kind in ('long_term', 'short_term'):
-        labels = {'emission_goal': '배출 감축률을 가정해 비교', 'detailed': '차량·시설 시행 규모로 산정'}
+        labels = {'policy_action_v1': '정책과 실행 비율 입력', 'emission_goal': '배출 감축률 직접 입력', 'detailed': '차량·시설 시행 규모로 산정'}
         if project_kind == 'short_term':
-            labels = {'emission_goal': labels['emission_goal'], SHUTDOWN: '가동중단 자료로 산정', 'detailed': labels['detailed']}
+            labels[SHUTDOWN] = '가동중단 자료로 산정'
         with st.expander('입력 방식 변경 · 시행 자료로 세부 산정', expanded=False):
             mode = st.radio('대책 입력 방식', list(labels), format_func=labels.get,
                             horizontal=True, key=editor_key('rp_input_mode'),
                             disabled=bool(st.session_state.get('regional_editing')))
-            st.caption('기본은 배출 감축 목표를 달성하는 경우의 비교입니다. 차량·시설 규모와 적용 비율이 있으면 세부 산정을 선택하세요.')
+            st.caption('정책과 실행 비율만 입력하면 배출량을 자동 산정합니다. 세부 시행 자료나 직접 감축률 입력도 사용할 수 있습니다.')
             st.button('내 지역에 새 정책 작성', on_click=reset_editor, args=(st.session_state.pw_region,), key='pw_use_region')
-        if mode != 'emission_goal':
+        if mode != 'policy_action_v1':
             st.caption(f'현재 입력 방식 · {labels[mode]}')
         st.session_state['planning_input_preference'] = mode
+        if mode == 'policy_action_v1':
+            from .policy_action_editor import render
+            return render(codes, names, base_year, project_kind, evaluation_start, evaluation_end, capss, save_policy, render_error)
         if mode == SHUTDOWN:
             from .industrial_shutdown_editor import render
             return render(codes, names, base_year, evaluation_start, evaluation_end, capss, save_policy)
@@ -162,6 +176,8 @@ def save_policy(draft, package, codes, base_year, project_kind):
     st.session_state.pop('regional_editing', None)
     if draft.input_basis == 'emission_goal':
         st.session_state['_regional_goal_saved'] = True
+    if draft.input_basis == 'policy_action_v1':
+        st.session_state['_regional_action_saved'] = True
     if draft.input_basis == SHUTDOWN:
         st.session_state['_regional_shutdown_saved'] = True
     st.session_state['regional_notice'] = f'{PLAN_LABELS[package]}에 정책을 {"수정 반영" if editing else "추가"}했습니다. 결과 비교에서 계산한 뒤 계획 파일을 내려받으세요.'

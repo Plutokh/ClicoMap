@@ -10,8 +10,14 @@ def defaults():
     return default_profile()
 
 
-def impact_inputs(profile):
+def impact_inputs(profile, region=None):
     p = deepcopy(profile)
+    from clicomap.data_access.population import with_regional_population
+    context = p.get('population_context', {})
+    if context.get('mode') == 'regional' and context.get('region') != region:
+        p = with_regional_population(p, region)
+        st.session_state['pw_rep_population'] = float(p['population'])
+        context = p.get('population_context', {})
     st.info(NOTICE)
     st.caption('시나리오의 계산된 배출 변화로 농도·노출을 산정합니다. 연간 건강·편익은 장기 계획에서만 계산합니다.')
     labels = [('reference_pm25', '기준 PM2.5 가정 (µg/m³)', 0., 500., .1),
@@ -25,7 +31,17 @@ def impact_inputs(profile):
         p[field] = st.number_input(label, low, high, value=float(p[field]), step=step,
                                    format='%.6f' if field == 'beta' else '%.2f', key=f'pw_rep_{field}')
     p['price_year'] = st.number_input('건강편익 가격 기준연도', 2000, 2100, value=p['price_year'], key='pw_rep_price_year')
-    st.caption('인구 10만명은 표준 비교용 가정이며 실제 선택 지역의 인구가 아닙니다. 농도 반응 1 µg/m³와 기준 20 µg/m³도 초기 참고 가정입니다.')
+    if context and p['population'] != context['age65']:
+        p['population_context']['mode'] = 'manual'
+    if context:
+        st.caption(f'인구 출처: {context["source"]} · {context["reference_date"]}. 직접 수정한 인구는 자동으로 덮어쓰지 않습니다.')
+    else:
+        st.caption('이 계획의 인구는 직접 입력 또는 표준인구 가정입니다.')
+    if st.button('선택 지역 인구 다시 적용', key='pw_population_restore'):
+        updated = with_regional_population(p, region)
+        st.session_state['pw_population_pending'] = updated
+        st.rerun()
+    st.caption('농도 반응과 기준농도는 초기 참고 가정입니다. 인구 밀도는 총인구÷경계 면적으로 표시하며 건강편익에 다시 곱하지 않습니다.')
     with st.expander('기본값 출처·계산식'):
         st.write('농도 변화 = 평균 배출률 변화(t/년) ÷ 참고 배출규모 × 농도 반응 가정. 기본은 1000t/년 감소당 1 µg/m³ 감소입니다. 선택 지역의 직접 배출만 적용합니다.')
         st.write('건강효과 = 평가 인구 × 기저 사망률 ÷ 100,000 × (1 − exp(β × 농도 변화)). 65세 이상 뇌졸중 사망 한 항목만 평가합니다.')

@@ -1,0 +1,32 @@
+{
+  "source": "행정안전부 주민등록 인구통계 · 전체 시군구 · 2024년 12월",
+  "source_url": "https://jumin.mois.go.kr/ageStatMonth.do",
+  "download_url": "https://jumin.mois.go.kr/downloadCsvAge.do?searchYearMonth=month&xlsStats=2",
+  "parameters": {
+    "sltOrgType": "1",
+    "sltOrgLvl1": "A",
+    "sltOrgLvl2": "",
+    "sum": "sum",
+    "sltUndefType": "",
+    "searchYearStart": "2024",
+    "searchMonthStart": "12",
+    "searchYearEnd": "2024",
+    "searchMonthEnd": "12",
+    "sltOrderType": "1",
+    "sltOrderValue": "ASC",
+    "sltArgTypes": "5",
+    "sltArgTypeA": "0",
+    "sltArgTypeB": "100",
+    "category": "month",
+    "state": "2"
+  },
+  "raw_sha256": "83ee23141a8ef2abddaed8e0c2922751e9cbb1848887159ced9a3eaa4c829a1f",
+  "raw_rows": 294,
+  "matched_regions": 250,
+  "national_total": 51217221,
+  "national_age65": 10256782,
+  "population_scope": "주민등록 인구; 외국인 제외; 합계; 평가기간 내 인구 고정",
+  "mapping": "앱 고정 경계 코드: 강원 42→51, 전북 45→52, 군위 47720→27720; 면적은 앱 경계 EPSG:5179 근사 면적",
+  "geography_sha256": "df84141e62adadcb8281a74fa7a1d3727606742dd8c2183aa194ad31b3a41df1",
+  "density_method": "총 주민등록인구 / 앱 경계 면적(km²); 밀도는 표시용이며 건강편익에 중복 곱하지 않음"
+}

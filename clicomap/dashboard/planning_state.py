@@ -12,14 +12,14 @@ PACKAGES = {'reference': 'regional_reference_policies', 'A': 'regional_policies'
 
 def _editor_defaults(draft):
     start, end = evaluation_window(draft)
-    preference = st.session_state.get('planning_input_preference', 'emission_goal')
+    preference = st.session_state.get('planning_input_preference', 'policy_action_v1')
     if preference == 'shutdown_annual_v1' and draft.get('project_kind') != 'short_term':
-        preference = 'emission_goal'
+        preference = 'policy_action_v1'
     values = {'rp_province': '전체 지역', 'rp_targets': [draft['region']] if draft['workflow'] == 'emissions' else [],
             'rp_input_mode': preference,
             'rp_shutdown_amount': 0., 'rp_shutdown_source': '',
             'rp_shutdown_start': date.fromisoformat(start), 'rp_shutdown_end': date.fromisoformat(end),
-            'rp_goal_reduction': 0., 'rp_goal_note': '',
+            'rp_goal_reduction': 0., 'rp_goal_note': '', 'rp_action_amount': 0.,
             'rp_kind': next(iter(kinds_for(draft.get('project_kind', 'legacy'))), '전기차 전환'),
             'rp_reduction': 0., 'rp_coverage': 0., 'rp_efficiency': 100., 'rp_lag': 0, 'rp_ramp': 0,
             'rp_start': date.fromisoformat(start), 'rp_end': date.fromisoformat(end), 'rp_species': ['NOx'],
@@ -63,6 +63,8 @@ def initialize(mode, geo, curve, base_year):
             from clicomap.planning.representative import default_profile, default_cost_profile
             draft = docs[mode]['draft']
             draft['assessment'] = {**empty_assessment(), 'representative': default_profile()}
+            from clicomap.data_access.population import with_regional_population
+            draft['assessment']['representative'] = with_regional_population(draft['assessment']['representative'], region)
             costs = empty_economics()
             costs.update(enabled=True, representative=default_cost_profile(), note=default_cost_profile()['source'])
             draft['decision_support'] = dict(version=1, economics=costs)

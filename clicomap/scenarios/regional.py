@@ -73,7 +73,7 @@ class PolicyScenario:
         if self.effective_start() > pd.Timestamp(self.end_date):
             raise ValueError('Implementation lag places commissioning after deployment/operating end')
         validate_schedule(self)
-        if self.input_basis not in ('detailed', 'emission_goal', SHUTDOWN):
+        if self.input_basis not in ('detailed', 'emission_goal', 'policy_action_v1', SHUTDOWN):
             raise ValueError('지원하지 않는 정책 입력 방식입니다.')
         validate_shutdown(self)
         if self.input_basis == 'emission_goal':

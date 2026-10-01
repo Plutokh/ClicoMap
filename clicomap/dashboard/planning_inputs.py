@@ -168,6 +168,8 @@ def _render_policy_records(key, names):
         from clicomap.planning.policy_goals import is_goal
         basis = ('목표 달성 가정 · 시행 규모 미확인' if is_goal(spec) else
                  f'세부 가정 · 대상 {spec.get("eligible_fraction", 1):.0%} · 실현율 {spec.get("efficiency", 1):.0%}')
+        if spec.get('input_basis') == 'policy_action_v1':
+            basis = '정책 실행량 입력 · 배출량 자동 산정'
         from clicomap.scenarios.industrial_shutdown import is_shutdown
         if is_shutdown(spec):
             basis = f'입력 배출자료 기반 · {spec["shutdown_baseline_year"]}년 · 전면중단 가정'

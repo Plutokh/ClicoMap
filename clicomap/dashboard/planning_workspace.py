@@ -32,7 +32,7 @@ def render():
         st.session_state['planning_loaded_mode'] = pending
         st.session_state['planning_imported_mode'] = pending
     st.title('우리 지역의 저감대책 비교')
-    st.write('지역과 기간을 고르고, 검토할 대책을 추가해 배출량이 얼마나 줄어드는지 비교하세요.')
+    st.write('어떤 정책을 얼마나 실행할지 선택하고, 비용과 사회적 편익을 비교하세요.')
     # Initialize state before the radio is created, including when switching workflow.
     mode = st.session_state.get('pw_mode', st.session_state.get('planning_active_mode', 'long_term'))
     document = state.initialize(mode, geo, curve, 2023)
@@ -78,8 +78,12 @@ def render():
     names = dict(zip(curve.bundle['receptor_ids'], curve.bundle['receptor_names'])) if mode == 'research' else dict(zip(geo.sgg_code, geo.sido_name + ' ' + geo.sgg_short_name))
     draft = deepcopy(document['draft'])
     period_valid = True
-    inputs_ui.render_import_panel(geo, curve)
-    with st.container(border=True, key='planning_context'):
+    scenario_tab, result_tab, save_tab = st.tabs(['시나리오 설정', '결과 보기', '저장·공유'], key='planning_view')
+    with scenario_tab:
+        region_column, policy_column = st.columns([.9, 1.35], gap='large')
+    with save_tab:
+        inputs_ui.render_import_panel(geo, curve)
+    with region_column, st.container(border=True, key='planning_context'):
         st.subheader(guide['context'])
         st.selectbox('결과를 볼 지역', list(names), format_func=names.get, key='pw_region',
                     help='결과를 확인할 지역입니다. 이미 등록한 정책의 적용 지역은 바뀌지 않습니다.')
@@ -116,7 +120,7 @@ def render():
             inputs_ui.render_context(draft, geo, capss if mode != 'research' else None)
             decision_support.render_context(draft, geo, capss if mode != 'research' else None)
         source_summary = st.empty()
-    with st.expander('세부 설정 · 배출·농도·건강·비용', expanded=False):
+    with region_column, st.expander('세부 설정 · 배출·농도·건강·비용', expanded=False):
         if mode != 'research':
             inputs_ui.render_emission_settings(draft, capss, include_pollutant=mode in ('long_term', 'short_term'))
         for key in draft:
@@ -131,11 +135,12 @@ def render():
     with source_summary.container():
         planning_settings.render_summary(draft)
     current_scope = dict(draft, plans={key: st.session_state[package] for key, package in PACKAGES.items()})
-    for message in scope_notices(current_scope, names):
-        st.warning(message)
+    with scenario_tab:
+        for message in scope_notices(current_scope, names):
+            st.warning(message)
     editor_pending = False
     plans_slot = None
-    with st.container(border=True, key='policy_editor_card'):
+    with policy_column, st.container(border=True, key='policy_editor_card'):
         st.subheader(guide['policies'])
         if mode != 'research':
             editor.load_editor()
@@ -167,12 +172,15 @@ def render():
     if revisions != data.input_revision():
         st.warning('자료를 읽는 중 파일이 변경되었습니다. 화면을 새로고침해 주세요.')
         return
-    with st.container(border=True, key='policy_result_card'):
+    with policy_column:
+        st.button('결과 계산하기', key='pw_run_scenario', type='primary', width='stretch',
+                  disabled=editor_pending or not period_valid, on_click=_show_results)
+    with result_tab, st.container(border=True, key='policy_result_card'):
         results.render(draft, document, versions, names, geo, curve, inputs, editor_pending, revisions, period_valid=period_valid)
     if plans_slot is not None:
         with plans_slot.container():
             inputs_ui.render_plans(draft, names, document.get('calculation'))
-    with st.container(border=True, key='planning_save'):
+    with save_tab, st.container(border=True, key='planning_save'):
         st.subheader('4. 저장·공유')
         st.caption('계획 파일은 다음 작업을 이어갈 때, 보고서·CSV는 계산 결과를 공유할 때 사용하세요.')
         with st.expander('계획 이름 변경', expanded=False):
@@ -194,4 +202,10 @@ def render():
         if editor_pending:
             st.caption('저장 전 정책 입력을 먼저 추가·수정 저장하거나 취소하세요. 편집 중인 입력은 계획 파일에 포함되지 않습니다.')
         results.render_downloads(draft, document, versions, names, geo, curve, inputs, editor_pending or not period_valid, revisions)
-    st.caption('대안에 추가한 입력은 현재 세션에 보존됩니다. 다음 작업을 위해 계획 파일을 내려받아 보관하세요.')
+    with save_tab:
+        st.caption('대안에 추가한 입력은 현재 세션에 보존됩니다. 다음 작업을 위해 계획 파일을 내려받아 보관하세요.')
+
+
+def _show_results():
+    st.session_state['planning_view'] = '결과 보기'
+    st.session_state['planning_run_requested'] = True

@@ -8,8 +8,8 @@ from copy import deepcopy
 import json
 from pathlib import Path
 
-NOTICE = ('대표 가정 기반 예비평가 · 농도 반응·인구·비용은 참고 가정이며 '
-          '학습된 정책 효과·실제 지역 인구·사업 견적이 아닙니다.')
+NOTICE = ('예비평가 · 지역 인구 또는 직접 입력 인구를 반영합니다. 농도 반응·정책 효율·비용 단가는 '
+          '참고 가정이며 실제 정책효과나 사업 견적은 추가 확인이 필요합니다.')
 FIELDS = {'reference_pm25': (0., 500.), 'full_reduction_pm25': (0., 100.),
           'emission_scale_tpy': (1., 1e8),
           'population': (0., 1e8), 'beta': (0., 1.), 'baseline_rate': (0., 100000.),
@@ -35,6 +35,22 @@ def default_profile():
 def validate_profile(value):
     from .impact_contract import number, text
     keys = set(FIELDS) | {'version', 'price_year', 'health_source', 'baseline_source', 'value_source', 'assumption_source'}
+    if isinstance(value, dict) and 'population_context' in value:
+        keys.add('population_context')
+        context = value['population_context']
+        expected = {'mode', 'region', 'reference_date', 'total', 'age65', 'area_km2', 'density_per_km2', 'source', 'source_url', 'source_hash'}
+        if not isinstance(context, dict) or set(context) != expected or context['mode'] not in ('regional', 'manual'):
+            raise ValueError('지역 인구 출처 형식을 확인해 주세요.')
+        from datetime import date
+        date.fromisoformat(context['reference_date'])
+        for key in ('region', 'source', 'source_url', 'source_hash'):
+            text(context[key], key)
+        for key in ('total', 'age65', 'area_km2', 'density_per_km2'):
+            number(context[key], key, 0, 1e9)
+        if context['age65'] > context['total'] or context['area_km2'] <= 0:
+            raise ValueError('지역 인구·면적을 확인해 주세요.')
+        if context['mode'] == 'regional' and value['population'] != context['age65']:
+            raise ValueError('지역 인구와 적용 인구가 다릅니다. 직접 입력 여부를 확인해 주세요.')
     if not isinstance(value, dict) or set(value) != keys or type(value['version']) is not int or value['version'] != 1:
         raise ValueError('대표 가정의 버전을 확인해 주세요.')
     for field, (low, high) in FIELDS.items():
@@ -79,7 +95,12 @@ def resolve_assessment(calculation):
         scope_note='선택 지역·선택 물질의 평균 배출률 변화 ÷ 참고 배출규모 × 농도 반응 가정. 절대 총배출 결측은 그대로 보존하며 확인 가능한 변화량만 사용. 다른 지역 이동은 제외.',
         cases={'central': concentration})
     periods = request['periods']
-    config['population'] = dict(source=f'65세 이상 평가 인구 가정: {p["population"]:g}명; 실제 지역 인구가 아님',
+    context = p.get('population_context', {})
+    if context.get('mode') == 'regional' and context['region'] != region:
+        raise ValueError('인구 자료와 선택 지역이 다릅니다. 지역 인구를 다시 적용해 주세요.')
+    population_source = (f'{context["source"]}; {context["reference_date"]}; {context["source_url"]}; SHA256 {context["source_hash"]}'
+                         if context.get('mode') == 'regional' else f'65세 이상 평가 인구 직접 입력·가정: {p["population"]:g}명')
+    config['population'] = dict(source=population_source,
         spatial_assumption='선택 지역 내부 동일 노출; 평가기간 내 인구 고정',
         rows=[dict(period=t, region=region, group='65+', age_min=65, age_max=130, population=p['population']) for t in periods])
     config['health'] = dict(source=f'적용 β={p["beta"]:g}; 초기값 근거: ' + p['health_source'], endpoint='stroke', endpoint_type='mortality', age_min=65, age_max=130,
