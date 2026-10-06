@@ -1,0 +1,33 @@
+{
+  "primary_comparison": "Namjeju 2013 -> 2015; 2012 baseline and 2014 timing sensitivities",
+  "treatment_rate_source": "KOSPO 2014-07-10 operator announcement; NOx 16%, SOx 70%; comparison conditions unverified",
+  "treatment_rates_pct": {
+    "NOx": 16.0,
+    "SOx": 70.0
+  },
+  "assumed_emission_shares": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "half_share_interpretation": "illustration motivated by 100/200 MW, NOT a measured emission share",
+  "annual_activity_modes": [
+    "frozen_activity",
+    "observed_generation_conditioned_ex_post"
+  ],
+  "actual_unit_operation_date": null,
+  "milestone_date_sensitivity": [
+    "2014-06-27",
+    "2014-07-01",
+    "2014-07-10"
+  ],
+  "invalid_species_mapping_rejected": "total_dust -> PM2.5",
+  "calibration_policy": "outcome-fitted shares are diagnostic only; never reported as validation",
+  "coal_source": "https://doi.org/10.5572/KOSAE.2020.36.1.048",
+  "coal_inventory_meaning": "reconstructed annualized emissions; uniform June allocation is a new assumption, not observed reduction",
+  "forecast_scope": "existing internal research model; not an audit of AirKorea official forecast accuracy",
+  "heldout_status": "2025 reused diagnostic; no new independent observational or causal test set",
+  "approved_for_model": false
+}

@@ -26,11 +26,15 @@ def _connect():
     if key:
         st.session_state['airkorea_api_key'] = key
         st.session_state['airkorea_key_entry'] = ''
+        st.session_state.pop('airkorea_live_observation', None)
+        st.session_state.pop('airkorea_live_forecast', None)
 
 
 def _use_saved_key():
     st.session_state.pop('airkorea_api_key', None)
     st.session_state['airkorea_key_entry'] = ''
+    st.session_state.pop('airkorea_live_observation', None)
+    st.session_state.pop('airkorea_live_forecast', None)
 
 
 def render_setup():
@@ -62,6 +66,9 @@ def render_setup():
 def _observation_card(region, sido, city):
     st.markdown('#### 최신 관측 농도')
     key = get_api_key()
+    st.session_state['airkorea_live_observation'] = dict(
+        region=region, sido=sido, city=city, status='missing_key',
+        checked_at=datetime.now(KST).isoformat())
     if not key:
         st.info(ERRORS['missing_key'])
         return
@@ -73,6 +80,10 @@ def _observation_card(region, sido, city):
     now = datetime.now(KST)
     observation = (select_city_observation(result['items'], sido, city, now)
                    if result['status'] == 'ok' else {'status': result['status']})
+    # Persist only the current attempt. A displayed last-success fallback must
+    # never become a successful current observation in a new calculation.
+    st.session_state['airkorea_live_observation'] = dict(
+        observation, region=region, city=city, sido=sido, checked_at=now.isoformat())
     cache_id = (region, sido, city, identity)
     last = st.session_state.setdefault('airkorea_last_observations', {})
     fresh_result = observation['status'] == 'ok'

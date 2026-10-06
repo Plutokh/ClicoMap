@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "capss_2020_rows": 47152,
+  "sources": [
+    {
+      "id": "capss_2020_page",
+      "source_url": "https://air.go.kr/article/view.do?articleId=294&boardId=10&menuId=32",
+      "local_path": "clicomap/data/raw/industrial_readiness_2026-09-30/capss_2020_page.html",
+      "sha256": "ca426f6d7d06e6d230f88cb22bb355477736bf72d021a4b13f17f5d6ebe23b88",
+      "retrieved_date": "2026-09-30"
+    },
+    {
+      "id": "capss_2020_official",
+      "source_url": "https://air.go.kr/file/download.do?fileId=289",
+      "local_path": "clicomap/data/raw/industrial_readiness_2026-09-30/capss_2020_official.xlsx",
+      "sha256": "14f61a4b2c308a7fc7fb410cd04735e2b300060e377d4b38e605697790187f4d",
+      "retrieved_date": "2026-09-30"
+    },
+    {
+      "id": "capss_sector_2023",
+      "source_url": "https://air.go.kr/capss/emission/sector.do?menuId=30",
+      "local_path": "clicomap/data/raw/industrial_readiness_2026-09-30/capss_sector_2023.html",
+      "sha256": "ca5c4cd5110992f62ae7eb5f3c47821778dbe6c3efab2dc0ac866b2145704415",
+      "retrieved_date": "2026-09-30"
+    },
+    {
+      "id": "capss_year",
+      "source_url": "https://www.air.go.kr/capss/emission/year.do?menuId=29",
+      "local_path": "clicomap/data/raw/industrial_readiness_2026-09-30/capss_year.html",
+      "sha256": "afd25acfee9e80a267f0b590d8bac0dbe26afadb3e6fba8653af8c07484590f0",
+      "retrieved_date": "2026-09-30"
+    },
+    {
+      "id": "capss_methods",
+      "source_url": "https://air.go.kr/contents/view.do?contentsId=4&menuId=27",
+      "local_path": "clicomap/data/raw/industrial_readiness_2026-09-30/capss_methods.html",
+      "sha256": "cf2ee5fef82646e0bc6eaa899566f27662343b27c9f277d0b76b1a002a922664",
+      "retrieved_date": "2026-09-30"
+    },
+    {
+      "id": "industrial_order_2019-12-11",
+      "source_url": "https://www.mcee.go.kr/home/web/board/read.do?boardCategoryId=&boardId=1134960&boardMasterId=1&decorator=&maxIndexPages=10&maxPageItems=10&menuId=&orgCd=&pagerOffset=6320&searchKey=&searchValue=",
+      "local_path": "clicomap/data/raw/industrial_readiness_2026-09-30/industrial_order_2019-12-11.html",
+      "sha256": "34665154e1f12f95fbb22c8840a0178cb82eb84ef1e1f357a40a0a3a7768b746",
+      "retrieved_date": "2026-09-30"
+    }
+  ],
+  "event": {
+    "id": "taean_cap_order_2019-12-11",
+    "date": "2019-12-11",
+    "published_date": "2019-12-10",
+    "plant_id": "taean",
+    "context_sgg_code": "44825",
+    "units": [
+      "1호기",
+      "2호기",
+      "3호기",
+      "4호기",
+      "7호기",
+      "8호기",
+      "9호기",
+      "10호기"
+    ],
+    "planned_cap_fraction": 0.8,
+    "source_url": "https://www.mcee.go.kr/home/web/board/read.do?boardCategoryId=&boardId=1134960&boardMasterId=1&decorator=&maxIndexPages=10&maxPageItems=10&menuId=&orgCd=&pagerOffset=6320&searchKey=&searchValue=",
+    "source_sha256": "34665154e1f12f95fbb22c8840a0178cb82eb84ef1e1f357a40a0a3a7768b746",
+    "source_locator": "상한제약 시행 대상 발전기(42기) 표의 충남 행 및 본문 80% 출력 제한",
+    "status": "announced_order_not_verified_hourly_operation",
+    "regional_emergency_start_kst": "2019-12-11T06:00:00+09:00",
+    "regional_emergency_end_kst": "2019-12-11T21:00:00+09:00",
+    "plant_hourly_schedule_verified": false,
+    "concurrent_interventions": [
+      "seasonal_coal_restrictions",
+      "vehicle_restrictions",
+      "industrial_and_construction_controls"
+    ]
+  }
+}

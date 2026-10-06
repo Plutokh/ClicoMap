@@ -12,22 +12,22 @@ MODES = {
 JOURNEYS = {
     'long_term': {
         'title': '장기 투자 계획',
-        'goal': '전기차 전환과 사업장 저감시설의 도입 규모·일정을 비교해 중장기 투자 대안을 검토합니다.',
+        'goal': '전기차 전환과 사업장 저감시설의 감축 목표를 비교하고 중장기 투자 대안을 검토합니다.',
         'timeline': '연 단위 · 배출재고 다음 해부터 5개 연도 이내 · 연도별·누적 배출 감축량 비교',
         'context': '1. 투자 지역·평가연도와 현황',
         'policies': '2. A/B 투자 대안 구성',
         'results': '3. 연도별·누적 결과 비교',
-        'policy_help': 'A안과 B안에 전기차·저감시설을 여러 개 등록할 수 있습니다. 각 정책의 도입 일정과 대상 비중을 정하세요.',
+        'policy_help': '정책과 실행 비율로 A안을 만드세요. B안에 복사해 규모를 바꾸면 비용과 편익을 비교할 수 있습니다.',
         'empty': '투자 대안을 등록한 뒤 연도별·누적 배출 감축량을 비교하세요. 빈 대안은 추가 투자 없음으로 계산합니다.',
     },
     'short_term': {
         'title': '단기 비상 대응',
         'goal': '고농도 상황에 대응할 차량 2부제와 사업장 일시 가동제한의 시행안을 검토합니다.',
-        'timeline': '일·주 단위 · 최대 30일 · 실제 시행일과 준수율을 반영한 일별·기간 총배출 감축량 비교',
+        'timeline': '일·주 단위 · 최대 30일 · 일별·기간 총배출 감축량 비교',
         'context': '1. 대응 지역·기간과 현황',
         'policies': '2. A/B 대응 대안 구성',
         'results': '3. 시행일별·기간 결과 비교',
-        'policy_help': 'A안과 B안에 차량 2부제·일시 가동제한을 조합하세요. 시행일·시간, 제외 대상과 준수율을 확인하세요.',
+        'policy_help': '감축 목표로 검토를 시작하거나, 사업장 배출자료가 있으면 «가동중단 자료로 산정»을 선택하세요. A안을 B안에 복사해 규모·기간·비용을 비교할 수 있습니다.',
         'empty': '대응 대안을 등록한 뒤 시행일별·기간 배출 감축량을 비교하세요. 빈 대안은 추가 조치 없음으로 계산합니다.',
     },
     'research': {
@@ -70,24 +70,20 @@ def render_mode_guide(mode):
     .st-key-pw_mode [data-testid="stRadioOption"]:focus-within {outline: 2px solid #167f99; outline-offset: 2px;}
     </style>''', unsafe_allow_html=True)
     guide = journey(mode)
-    with st.container(border=True, key='planning_journey'):
-        st.subheader(guide['title'])
-        st.write(guide['goal'])
-        st.caption(guide['timeline'])
-        st.markdown('**진행 순서** · 지역·기간과 현황 → A/B 대안 구성 → 결과 비교 → 저장·공유')
-        if mode == 'research':
-            st.caption('실무 투자·비상 대응은 장기 또는 단기 화면에서 검토하세요. 연구 결과는 실제 정책효과 검증이나 미래 농도 예보가 아닙니다.')
-        else:
-            st.caption('배출 감축량은 농도 예측값이 아닙니다. 관측 농도와 정책의 배출 변화는 구분해 확인하세요.')
+    st.markdown('**① 지역·기간 선택 → ② 정책·실행 비율 입력 → ③ 비용·편익 비교**')
+    if mode == 'research':
+        st.caption(guide['timeline'] + ' · 고정 조건의 연구 모형이며 미래 농도 예보가 아닙니다.')
+    else:
+        st.caption(guide['timeline'] + ' · PM2.5 농도 예측과는 다릅니다.')
 
 
 def render_pending_recovery(draft, pending):
     if not pending and not st.session_state.get('regional_editing'):
         return
     if st.session_state.get('regional_editing'):
-        st.info('수정 중인 정책이 있습니다. 위 편집기에서 «정책 수정 저장» 또는 «수정 취소»를 선택하면 계산을 계속할 수 있습니다.')
+        st.info('수정 중인 정책이 있습니다. 위 편집기에서 수정 저장 또는 «수정 취소»를 선택하면 계산을 계속할 수 있습니다.')
     else:
         from . import planning_state as state
-        st.info('아직 등록하지 않은 정책 입력이 있습니다. 위의 «계획에 정책 추가»로 등록하거나 입력을 비운 뒤 계산하세요.')
+        st.info('아직 등록하지 않은 정책 입력이 있습니다. 위 편집기에서 계획에 추가하거나 입력을 비운 뒤 계산하세요.')
         st.button('저장 전 입력 비우기', key='pw_clear_pending', on_click=state.reset_editor,
                   args=(draft['region'],), help='등록한 A/B 정책은 유지하고 현재 편집기의 입력만 비웁니다.')

@@ -1,0 +1,3 @@
+# Hashes refer to exact export bytes.
+*.csv -text
+*.json -text

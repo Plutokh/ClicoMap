@@ -1,0 +1,98 @@
+"""Comparable economic cards, using the displayed calculation snapshot only."""
+from html import escape
+from datetime import datetime, timedelta, timezone
+import streamlit as st
+from clicomap.planning.economics import compare_costs
+from clicomap.planning.drafts import period_label, evaluation_window
+from .planning_guidance import money_label
+from .theme import palette
+from clicomap.planning.ev_subsidies import GAP_FIELD, COMPARISON_NOTE, has_fiscal_cost, cost_label, notice
+
+
+def card_values(calculation, plan):
+    draft = calculation['input']
+    welfare = next((r for r in calculation.get('impact', {}).get('welfare', [])
+                    if r['plan'] == plan and r['case'] == 'central'), None)
+    if welfare:
+        return dict(cost=welfare['gross_cost_pv_million_krw'], health=welfare['health_benefit_pv_million_krw'],
+                    savings=welfare['savings_pv_million_krw'],
+                    benefit=welfare['health_benefit_pv_million_krw'] + welfare['savings_pv_million_krw'],
+                    net=welfare.get(GAP_FIELD, welfare['net_benefit_pv_million_krw']))
+    cost = next((r for r in compare_costs(draft, calculation) if r['plan'] == plan and r['complete']), None)
+    if cost is None:
+        return dict(cost=None, health=None, savings=None, benefit=None, net=None)
+    if cost.get('activity'):
+        return dict(cost=cost['gross_cost_pv'], health=None, savings=cost['savings_pv'], benefit=None, net=None)
+    start, end = evaluation_window(draft)
+    years = int(end[:4]) - int(start[:4]) + 1 if draft['project_kind'] == 'long_term' else 1
+    discount = draft.get('decision_support', {}).get('economics', {}).get('discount_pct', 0) / 100
+    factor = sum((1 + discount) ** -year for year in range(1, years + 1)) if draft['project_kind'] == 'long_term' else 1
+    savings = cost['total_savings'] / years * factor
+    return dict(cost=cost['present_cost'] + savings, health=None, savings=savings, benefit=None, net=None)
+
+
+def render(calculation, names, *, stale=False):
+    d = calculation['input']
+    p = palette()
+    timestamp = datetime.fromisoformat(calculation['calculated_at']).astimezone(timezone(timedelta(hours=9)))
+    st.markdown(f'### {names.get(d["region"], d["region"])} · 정책 비교')
+    st.caption(f'{period_label(d)} · 추가 대책 없는 기준 대비' if d['reference_mode'] == 'none' else f'{period_label(d)} · 예정 계획 대비')
+    st.caption(f'{"이전 계산" if stale else "계산 완료"} {timestamp:%Y-%m-%d %H:%M} · 금액은 평가기간 합계 현재가치')
+    activity = 'activity' in d.get('decision_support', {}).get('economics', {})
+    cost_rows = compare_costs(d, calculation) if activity else []
+    fiscal = has_fiscal_cost(cost_rows)
+    if activity:
+        st.caption(notice(d['decision_support']['economics']['activity']))
+    st.html(f'''<style>
+    .cm-money-grid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 16px}}
+    .cm-money-card{{background:{p['surface']};border:1px solid {p['border']};border-radius:16px;padding:22px;min-height:164px}}
+    .cm-money-card.cm-net{{background:{p['badge_bg']};border-color:{p['badge_border']}}}
+    .cm-money-label{{font-size:15px;font-weight:650;color:{p['text_muted']}}}
+    .cm-money-value{{font-size:clamp(23px,2.6vw,36px);font-weight:750;line-height:1.35;margin:14px 0;color:{p['text']};overflow-wrap:anywhere}}
+    .cm-money-note{{font-size:13px;color:{p['text_muted']};line-height:1.5}}
+    @media(max-width:700px){{.cm-money-grid{{grid-template-columns:1fr}}.cm-money-card{{min-height:0;padding:18px}}}}
+    </style>''')
+    for plan in ('A', 'B') if d['b_enabled'] else ('A',):
+        values = card_values(calculation, plan)
+        st.markdown(f'#### {plan}안')
+        cards = [('정책 집행 비용', values['cost'], '초기 투자 + 운영비 + 중단손실', ''),
+                 ('사회적 편익', values['benefit'], '건강편익 + 비건강 절감액', ''),
+                 ('순편익', values['net'], '사회적 편익 − 정책 집행 비용', 'cm-net')]
+        row = next((r for r in cost_rows if r['plan'] == plan), None)
+        if fiscal:
+            cost_note = ('전환 대수 × (국비 + 지방비)' if (row or {}).get('cost_perspective') == 'fiscal'
+                         else '전기차 지원금 + 산업시설 비용' if (row or {}).get('cost_perspective') == 'mixed'
+                         else '초기 투자 + 운영비 + 중단손실')
+            if (row or {}).get('overrides'):
+                cost_note += ' · 직접 입력액 반영'
+            cards[0] = (cost_label(row), values['cost'], cost_note, '')
+            cards[2] = ('편익 − 선택 비용', values['net'], '예산 검토용 참고 차액', 'cm-net')
+        st.html('<div class="cm-money-grid">' + ''.join(
+            f'<section class="cm-money-card {css}" aria-label="{plan}안 {label}"><div class="cm-money-label">{label}</div>'
+            f'<div class="cm-money-value">{escape(money_label(amount))}</div><div class="cm-money-note">{note}</div></section>'
+            for label, amount, note, css in cards) + '</div>')
+        local = next((r for r in calculation['records'] if r['region'] == d['region'] and r['plan'] == plan), {})
+        reduction = local.get('reduction_tonnes')
+        a, b, c = st.columns(3)
+        a.metric(f'{d["pollutant"]} 배출 감축', '미산출' if reduction is None else f'{reduction:,.1f} t')
+        b.metric('건강편익', money_label(values['health']))
+        c.metric('비건강 절감액', money_label(values['savings']))
+        if activity:
+            from clicomap.reporting.activity_costs import breakdown_html
+            row = next((r for r in cost_rows if r['plan'] == plan), None)
+            with st.expander(f'{plan}안 비용 계산 근거 · 수량·단가·연도별 지출'):
+                st.html(breakdown_html(d, [row] if row else []))
+    st.caption(COMPARISON_NOTE if fiscal else '사회적 편익은 현재 계산에 포함한 건강·절감 항목의 합계입니다. 순편익이 음수이면 포함된 편익보다 비용이 큽니다.')
+    if d['project_kind'] == 'short_term':
+        st.info('단기는 집행 비용과 절감액을 비교합니다. 연간 건강편익을 적용할 수 없어 사회적 편익·순편익은 미산출로 표시합니다.')
+    else:
+        st.caption('건강편익 범위: 65세 이상 뇌졸중 사망 감소. 농도 반응·시설 효율·비용 단가에는 참고 가정이 포함됩니다.')
+        profile = d.get('assessment', {}).get('representative', {})
+        if profile:
+            source = profile.get('population_context', {})
+            st.caption(f'반영 인구: 65세 이상 {profile["population"]:,.0f}명 · '
+                       + (f'{source["reference_date"]} 주민등록 통계' if source.get('mode') == 'regional' else '직접 입력·가정')
+                       + f' · {profile["price_year"]}년 가격')
+        missing = [s['reason'] for s in calculation.get('impact', {}).get('stages', []) if s['status'] == 'missing']
+        if missing:
+            st.info('일부 편익 미산출 · ' + missing[-1])

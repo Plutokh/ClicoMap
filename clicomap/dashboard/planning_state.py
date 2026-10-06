@@ -12,7 +12,14 @@ PACKAGES = {'reference': 'regional_reference_policies', 'A': 'regional_policies'
 
 def _editor_defaults(draft):
     start, end = evaluation_window(draft)
+    preference = st.session_state.get('planning_input_preference', 'policy_action_v1')
+    if preference == 'shutdown_annual_v1' and draft.get('project_kind') != 'short_term':
+        preference = 'policy_action_v1'
     values = {'rp_province': '전체 지역', 'rp_targets': [draft['region']] if draft['workflow'] == 'emissions' else [],
+            'rp_input_mode': preference,
+            'rp_shutdown_amount': 0., 'rp_shutdown_source': '',
+            'rp_shutdown_start': date.fromisoformat(start), 'rp_shutdown_end': date.fromisoformat(end),
+            'rp_goal_reduction': 0., 'rp_goal_note': '', 'rp_action_amount': 0.,
             'rp_kind': next(iter(kinds_for(draft.get('project_kind', 'legacy'))), '전기차 전환'),
             'rp_reduction': 0., 'rp_coverage': 0., 'rp_efficiency': 100., 'rp_lag': 0, 'rp_ramp': 0,
             'rp_start': date.fromisoformat(start), 'rp_end': date.fromisoformat(end), 'rp_species': ['NOx'],
@@ -50,6 +57,22 @@ def initialize(mode, geo, curve, base_year):
         workflow = 'research' if mode == 'research' else 'emissions'
         docs[mode] = make_document(new_draft(workflow, region, base_year,
                                   mode if mode in ('long_term', 'short_term') else None))
+        if mode in ('long_term', 'short_term'):
+            from clicomap.planning.impact_contract import empty_assessment
+            from clicomap.planning.economics import empty_economics
+            from clicomap.planning.representative import default_profile, default_cost_profile
+            draft = docs[mode]['draft']
+            draft['assessment'] = {**empty_assessment(), 'representative': default_profile()}
+            from clicomap.data_access.population import with_regional_population
+            draft['assessment']['representative'] = with_regional_population(draft['assessment']['representative'], region)
+            costs = empty_economics()
+            if mode == 'long_term':
+                from clicomap.planning.ev_subsidies import default_profile as activity_profile, NOTICE
+                from .activity_cost_inputs import with_region
+                costs.update(enabled=True, activity=with_region(activity_profile(), region), note=NOTICE)
+            else:
+                costs.update(enabled=True, representative=default_cost_profile(), note=default_cost_profile()['source'])
+            draft['decision_support'] = dict(version=1, economics=costs)
     if st.session_state.get('planning_loaded_mode') != mode or 'pw_name' not in st.session_state:
         old_mode = st.session_state.get('planning_loaded_mode')
         editors = st.session_state.setdefault('planning_editors', {})
@@ -81,6 +104,15 @@ def copy_plan(source, target):
     st.session_state['pw_b_enabled'] = copied['b_enabled']
     st.session_state.pop('regional_editing', None)
     st.session_state['regional_notice'] = f'{"기준" if source == "reference" else source + "안"}을 복사해 {target}안을 만들었습니다. 기존 조치를 유지한 상태에서 규모를 수정하세요.'
+
+
+def activate_plan(plan):
+    """Select the destination before widgets mount; never move a saved policy."""
+    if st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit'):
+        return
+    if plan == 'B':
+        st.session_state['pw_b_enabled'] = True
+    st.session_state[editor_key('rp_package')] = PACKAGES[plan]
 
 
 def reset_editor(region):

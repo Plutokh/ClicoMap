@@ -12,19 +12,41 @@ from clicomap.planning.documents import is_stale
 from clicomap.reporting.project_report import report_html
 from clicomap.reporting.project_export import regional_results_csv
 from .policy_presentation import change_label
+from clicomap.planning.policy_goals import comparison_basis, GOAL_CONDITION
+from clicomap.reporting.industrial_shutdown import cards_html
+from clicomap.planning.industrial_shutdown import result_cards
+from .planning_guidance import scope_notices, incremental_values, money_label
 
 
 def _local_results(calculation, names):
     d = calculation['input']
     research = d['workflow'] == 'research'
     project = d.get('project_kind') in ('long_term', 'short_term')
+    if project:
+        basis = comparison_basis(d)
+        st.markdown(f'**검토 수준 · {basis}**')
+        if basis == '목표 달성 가정 포함':
+            st.info(GOAL_CONDITION)
+            st.caption('다음 확인: 이 목표를 달성할 수 있는 시행 규모와 예산을 검토하세요. 자료가 준비되면 세부 산정으로 보완할 수 있습니다.')
+        elif basis == '전면중단 자료 산정 포함':
+            st.caption('대상 설비의 배출자료와 중단 기간으로 산정합니다. 자료 출처와 추가 확인사항은 카드에서 볼 수 있습니다.')
+        else:
+            st.caption('입력한 시행 규모와 가정을 적용한 비교입니다. 실사례로 확인된 정책 효과와는 구분하세요.')
     local = [r for r in calculation['records'] if r['region'] == d['region']]
     st.markdown(f'### {names.get(d["region"], d["region"])}의 변화')
     calculated_at = datetime.fromisoformat(calculation['calculated_at']).astimezone(timezone(timedelta(hours=9)))
     st.caption(f'{period_label(d)} · 각 대안 − 기준 계획 · 마지막 계산 {calculated_at:%Y-%m-%d %H:%M} KST')
-    columns = st.columns(max(len(local), 1))
+    notices = scope_notices(d, names)
+    for message in notices:
+        st.warning(message)
+    cards = cards_html(calculation)
+    if cards:
+        st.html(cards)
+    card_plans = {card['plan'] for card in result_cards(calculation)}
+    other_rows = [row for row in local if row['plan'] not in card_plans]
+    columns = st.columns(len(other_rows)) if other_rows else []
     key, unit = ('delta_pm25', 'µg/m³') if research else ('delta_emission_tonnes', 't') if project else ('delta_emission_tpy', 't/년 상당')
-    for col, row in zip(columns, local):
+    for col, row in zip(columns, other_rows):
         col.metric(f'{row["plan"]}안 · {"PM2.5 농도" if research else d["pollutant"] + (" 기간 총배출" if project else " 배출")}',
                    change_label(np.nan if row[key] is None else row[key], unit))
     if len(local) == 2:
@@ -32,22 +54,29 @@ def _local_results(calculation, names):
         if delta is None:
             st.info('자료가 부족해 두 안의 차이를 산출할 수 없습니다.')
         elif abs(delta) < 1e-9:
-            st.info('A안과 B안의 결과가 같습니다. 서로 다른 규모나 대책으로 수정한 뒤 다시 계산해 보세요.')
+            if not notices:
+                st.info('A안과 B안의 계산 결과가 같습니다. 등록한 대책·목표·적용 조건을 확인하세요.')
         elif research and abs(delta) < max(r['guard'] for r in local):
             st.info(f'우열 판단 어려움 · B안 − A안은 {change_label(delta, unit)}입니다. 설계상 차이 구별 기준 {max(r["guard"] for r in local):g} µg/m³보다 작습니다.')
         else:
             st.write(f'B안은 A안보다 {change_label(delta, unit)}입니다.')
             if research:
                 st.caption('설계상 차이 기준을 넘는 모형 결과입니다. 실제 정책 우열의 검증을 뜻하지 않습니다.')
-    elif local and local[0][key] == 0:
+    elif local and local[0][key] == 0 and not notices:
         st.info('기준 대비 변화가 없습니다. 같은 계획인지, 정책 시행 전·종료 후인지 확인해 보세요.' if not research else '기준과 A안의 감축률이 같아 추가 변화가 0입니다.')
     if research:
         st.caption('물질별 배출 변화: 미산출 · 이 곡선은 산업 배출 묶음의 비율만 지원합니다. 절대 기준농도와 완전한 연평균도 제공하지 않습니다.')
     else:
-        st.info('이 조건의 PM2.5 농도 변화는 아직 산출할 수 없습니다. 배출 변화·주변 영향지표·계획 저장을 이용할 수 있습니다.')
-        for row in local:
-            st.caption(f'{row["plan"]}안 · 내 지역의 주변 영향지표: {change_label(row["neighbor_emission_exposure_tpy"], "t/년 상당")} · 거리 가중치 대체일 비율 {row["weather_fallback_fraction"]:.0%}')
-        st.caption('다른 지역의 정책을 선택해도 내 지역 결과를 먼저 보여줍니다. 직접 배출 변화 0과 주변 영향은 서로 다릅니다.')
+        if calculation.get('impact', {}).get('concentration'):
+            st.info('대표 가정으로 산정한 예비평가입니다. 농도·건강·비용의 적용 범위는 아래 결과에서 확인하세요.'
+                    if 'representative' in calculation['input'].get('assessment', {}) else
+                    '연결한 모형의 농도 변화와 적용 범위는 아래 정책 통합평가 결과에서 확인하세요.')
+        else:
+            st.info('이 조건의 PM2.5 농도 변화는 아직 산출할 수 없습니다. 배출 변화·주변 영향지표·계획 저장을 이용할 수 있습니다.')
+        with st.expander('주변 지역의 영향 · 기술 참고'):
+            for row in local:
+                st.caption(f'{row["plan"]}안 · 내 지역의 주변 영향지표: {change_label(row["neighbor_emission_exposure_tpy"], "t/년 상당")} · 거리 가중치 대체일 비율 {row["weather_fallback_fraction"]:.0%}')
+            st.caption('다른 지역의 정책을 선택해도 내 지역 결과를 먼저 보여줍니다. 직접 배출 변화 0과 주변 영향은 서로 다릅니다.')
 
 
 def _regional_details(calculation, names, geo):
@@ -121,6 +150,7 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     guide = navigation.journey(document_mode(draft))
     st.subheader(guide['results'])
     calculation = document.get('calculation')
+    run_requested = st.session_state.pop('planning_run_requested', False)
     imported = st.session_state.get('planning_imported_mode') == document_mode(draft)
     stale = is_stale(calculation, draft, versions) or imported
     calculation_status = st.empty()
@@ -129,22 +159,27 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     elif stale and calculation:
         calculation_status.warning('설정이 변경되었거나 불러온 기록입니다. 아래는 이전 계산 결과입니다. 다시 계산해 현재 계획에 반영하세요.')
     elif calculation and not editor_pending:
-        calculation_status.success('현재 등록한 계획의 계산 결과입니다. 입력을 바꾸면 다시 계산해 주세요.')
-    else:
+        calculation_status.caption('현재 등록한 계획의 계산 결과입니다. 입력을 바꾸면 다시 계산해 주세요.')
+    elif not run_requested:
         st.caption('기준과 대안을 같은 조건에서 계산합니다. 정책 편집 중이면 먼저 수정 저장해 주세요.')
     navigation.render_pending_recovery(draft, editor_pending)
     comparison = '기준 · A안 · B안' if draft['b_enabled'] else '기준 · A안'
-    st.caption(f'이번 계산: {comparison} · 같은 지역·기간·공통 조건으로 비교합니다.')
-    if st.button('다시 계산' if calculation else '기준과 대안 비교하기', type='primary', width='stretch', key='pw_calculate',
-                 disabled=not period_valid or editor_pending or bool(st.session_state.get('regional_editing'))) and period_valid and not editor_pending and not st.session_state.get('regional_editing'):
+    if calculation is None and not run_requested:
+        st.caption(f'이번 계산: {comparison} · 같은 지역·기간·공통 조건으로 비교합니다.')
+    clicked = st.button('다시 계산' if calculation or run_requested else '기준과 대안 비교하기', type='primary', key='pw_calculate',
+                 disabled=not period_valid or editor_pending or bool(st.session_state.get('regional_editing')))
+    if (clicked or run_requested) and period_valid and not editor_pending and not st.session_state.get('regional_editing'):
         try:
             evaluation_inputs = PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions)
+            from clicomap.planning.decision_evidence import capture_evidence
+            evidence = capture_evidence(draft, st.session_state.get('airkorea_live_observation'),
+                                        st.session_state.get('airkorea_live_forecast'))
             with st.spinner('같은 조건에서 기준과 대안을 계산하고 있습니다…'):
-                calculation = evaluate_plan(draft, evaluation_inputs)
+                calculation = evaluate_plan(draft, evaluation_inputs, decision_evidence=evidence)
             document['calculation'] = calculation
             st.session_state.pop('planning_imported_mode', None)
             stale = False
-            calculation_status.success('계산을 완료했습니다. 현재 입력의 결과를 확인하고 저장하세요.')
+            calculation_status.caption('계산 완료 · 현재 입력의 결과입니다. 저장·공유 탭에서 내려받을 수 있습니다.')
         except (ValueError, KeyError) as exc:
             editor.render_error(exc)
     if calculation is None:
@@ -157,9 +192,52 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
         st.caption('이전 결과의 지역·기간·입력은 아래 계산 기록을 따릅니다. 현재 편집 내용으로 해석하지 마세요.')
     elif editor_pending:
         st.caption('아래는 편집 전 등록 정책의 계산 결과입니다. 저장 전 입력은 반영되지 않았습니다.')
-    _local_results(calculation, names)
     if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
-        project_results.render(calculation, stale=stale or editor_pending or not period_valid)
+        from .result_cards import render as render_cards
+        render_cards(calculation, names, stale=stale or editor_pending)
+        with st.expander('배출·농도 변화와 적용 범위', expanded=False):
+            _local_results(calculation, names)
+    else:
+        _local_results(calculation, names)
+    difference = incremental_values(calculation)
+    if difference is not None:
+        with st.expander('B안을 선택하면 A안보다', expanded=False):
+            a, b, c = st.columns(3)
+            amount = difference['reduction']
+            a.metric('추가 배출 감축', '미산출' if amount is None else f'{amount:+,.1f} t' if amount else '0 t')
+            b.metric('추가 순비용', money_label(difference['cost'], signed=True))
+            c.metric('추가 건강편익', money_label(difference['health'], signed=True))
+            st.caption('B안 − A안 · +는 해당 항목의 증가, −는 감소입니다. 순비용은 비용에서 절감액을 뺀 금액이며, 금액은 평가기간 합계 현재가치입니다.')
+            st.caption('건강편익은 평가에 포함한 건강 항목만 반영합니다. 단기 대응에서는 연간 건강편익을 산출하지 않습니다.'
+                       if calculation['input']['project_kind'] == 'short_term' else
+                       '건강편익은 평가에 포함한 건강 항목만 반영합니다. 농도·인구·단가의 가정과 함께 비교하세요.')
+            if stale or editor_pending or not period_valid:
+                st.warning('이 차이는 이전 계산 기록입니다. 현재 입력으로 다시 계산하세요.')
+    from .impact import render_results as render_impact_results
+    render_impact_results(calculation, stale=stale or editor_pending or not period_valid)
+    from clicomap.reporting.decision_support import support_html
+    if calculation['input'].get('decision_support', {}).get('economics', {}).get('enabled'):
+        with st.expander('비용 산정 근거 · 단가·절감액', expanded=False):
+            if stale or editor_pending or not period_valid:
+                st.warning('이전 계산의 비용입니다. 현재 입력을 반영하려면 다시 계산하세요.')
+            from .impact import _html
+            _html(support_html(calculation['input'], calculation))
+    if calculation.get('decision_evidence'):
+        from clicomap.reporting.decision_evidence import evidence_html
+        with st.expander('계산 당시 관측·공식 예보', expanded=False):
+            st.caption('계산 당시의 기록입니다. 위의 최신 조회가 바뀌어도 유지되며, 다시 계산할 때 갱신합니다.')
+            st.html(evidence_html(calculation, names))
+            if stale:
+                from clicomap.reporting.detailed_report import detailed_report_html
+                st.download_button('이전 계산 기록 보고서 저장',
+                    detailed_report_html(calculation, names, stale=True),
+                    'clicomap-saved-calculation.html', 'text/html', key='pw_saved_evidence_report',
+                    help='현재 편집 내용과 최신 조회를 반영하지 않은, 보존된 계산 기록입니다.')
+    elif calculation['input'].get('project_kind') == 'short_term':
+        st.caption('이전 계산에는 관측·공식 예보 기록이 없습니다. 다시 계산하면 현재 조회 상태를 함께 기록합니다.')
+    if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
+        with st.expander('연도별·시행일별 상세 추이', expanded=False):
+            project_results.render(calculation, stale=stale or editor_pending or not period_valid)
     # Direct-cost result integration belongs here, alongside the calculated
     # alternatives and before detailed results and the separate save/share step.
     _result_details(calculation, names, geo)

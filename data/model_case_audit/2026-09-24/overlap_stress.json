@@ -1,0 +1,8 @@
+{
+  "role": "hypothetical_overlap_stress_on_real_inventory",
+  "current_engine_reduction_pct": 15.359999999999996,
+  "disjoint_equal_emission_cohorts_reduction_pct": 16.0,
+  "same_half_same_control_deduplicated_reduction_pct": 8.0,
+  "source_partition_known": false,
+  "approved_for_model": false
+}

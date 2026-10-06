@@ -38,6 +38,11 @@ def main() -> None:
         render_regional_policy()
         return
 
+    if mode == "EmissionForecast":
+        from clicomap.dashboard.emission_forecast import render as render_emission_forecast
+        render_emission_forecast()
+        return
+
     from clicomap.dashboard.data_explorer import render as render_data_explorer
     render_data_explorer(mode)
 

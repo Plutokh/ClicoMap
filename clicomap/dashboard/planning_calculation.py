@@ -22,13 +22,14 @@ def _compute(request, inputs, progress):
     # These fields describe the document or costs, not the physical comparison.
     # Validation, stale detection and the fresh snapshot still use the full request.
     calculation = {key: value for key, value in request.items()
-                   if key not in ('name', 'input_note', 'example', 'decision_support')}
+                   if key not in ('name', 'input_note', 'example', 'decision_support', 'assessment')}
     return _compute_cached(dumps(calculation), dumps(inputs.versions), inputs.codes,
                            inputs.cache_key, inputs, request)
 
 
-def evaluate_plan(request, inputs, *, progress=None):
-    return service.evaluate_plan(request, inputs, progress=progress, compute=_compute)
+def evaluate_plan(request, inputs, *, progress=None, decision_evidence=None):
+    return service.evaluate_plan(request, inputs, progress=progress, compute=_compute,
+                                 decision_evidence=decision_evidence)
 
 
 # Compatibility for existing callers. New code uses evaluate_plan above.

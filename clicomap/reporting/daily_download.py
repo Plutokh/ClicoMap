@@ -18,6 +18,9 @@ def daily_download(calculation, inputs, names, paths, progress=None):
         archive = job / 'clicomap-daily.zip'
         metadata = {key: calculation[key] for key in
                     ('input', 'input_hash', 'versions', 'calculated_at', 'conditions', 'sign')}
+        for key in ('decision_evidence', 'decision_evidence_hash'):
+            if key in calculation:
+                metadata[key] = calculation[key]
         metadata.update(row_count=result['row_count'], mass_unit='t', rate_unit='t/year equivalent',
                         csv='clicomap-daily.csv', missing='empty cells; not zero')
         with ZipFile(archive, 'w', compression=ZIP_DEFLATED, compresslevel=6) as bundle:

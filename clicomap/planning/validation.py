@@ -6,6 +6,8 @@ from clicomap.scenarios.regional import PolicyScenario, POLLUTANTS
 from clicomap.scenarios.policy_catalog import validate_project_policy
 from .contracts import PLAN_KEYS, PlanningRequest
 from .drafts import new_draft, evaluation_window
+from .policy_goals import validate_goal_overlap
+from clicomap.scenarios.industrial_shutdown import is_shutdown
 
 def _number(value, low, high, label):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not low <= value <= high:
@@ -23,6 +25,10 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
         from .economics import validate_support
         validate_support(draft['decision_support'])
         expected.add('decision_support')
+    if 'assessment' in draft:
+        from .impact_contract import validate_assessment
+        validate_assessment(draft['assessment'])
+        expected.add('assessment')
     if set(draft) != expected:
         raise ValueError('계획의 필수 항목이 없거나 알 수 없는 항목이 있습니다.')
     kind = draft.get('project_kind', 'legacy')
@@ -54,6 +60,9 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
             policy = PolicyScenario(**record)
             policy.validate(codes)
             validate_project_policy(kind, policy)
+            if is_shutdown(record) and (kind != 'short_term' or policy.shutdown_baseline_year != draft['base_year']):
+                raise ValueError('전면중단 산정은 단기 대응에서 같은 배출 기준연도의 자료로 사용하세요.')
+        validate_goal_overlap(records)
     for key in ('year', 'base_year'):
         if type(draft[key]) is not int or not 2000 <= draft[key] <= 2100:
             raise ValueError('평가연도 또는 기준연도를 확인해 주세요.')

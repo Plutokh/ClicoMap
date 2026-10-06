@@ -1,0 +1,30 @@
+{
+  "case_id": "KR-NAMJEJU-BIO-2014",
+  "plant_id": "namjeju_thermal",
+  "policy": "B-C heavy oil to bio-heavy-oil pilot adoption",
+  "intervention_capacity_mw": 100,
+  "analysis_scope": "whole 200 MW thermal plant; reported units 1 and 2 pooled",
+  "physical_treated_unit_id": null,
+  "actual_unit_operation_date": null,
+  "milestones": [
+    {
+      "date": "2014-06-27",
+      "type": "test_combustion_completed_by"
+    },
+    {
+      "date": "2014-07-01",
+      "type": "pre_use_inspection_completed_by"
+    },
+    {
+      "date": "2014-07-10",
+      "type": "operator_announcement"
+    }
+  ],
+  "source_id": "kospo_bio_2014",
+  "primary_pre_year": 2013,
+  "transition_year_excluded": 2014,
+  "post_year": 2015,
+  "fuel_share_by_unit_month": null,
+  "policy_effect_validated": false,
+  "approved_for_model": false
+}

@@ -1,0 +1,5 @@
+﻿baseline_year,pollutant,fitted_effective_share,role,approved_for_model
+2012,NOx,1.3654538671540892,outcome_fitted_diagnostic_never_validation,False
+2012,SOx,0.3816235711009145,outcome_fitted_diagnostic_never_validation,False
+2013,NOx,0.43786408737600185,outcome_fitted_diagnostic_never_validation,False
+2013,SOx,0.2761488567265591,outcome_fitted_diagnostic_never_validation,False

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "emissions",
+    "url": "https://www.data.go.kr/data/15099713/fileData.do",
+    "title": "한국남부발전 월별 대기오염물질 배출량; 기존 고정 원본",
+    "sha256": "8f43fa3b2144d39bb022030d0b768733ea8901275ed9558aa9834c0de854ef8d",
+    "filename": "kospo_emissions_2010_2025.csv",
+    "encoding": "cp949"
+  },
+  {
+    "id": "kospo_2016_q3",
+    "url": "https://kind.krx.co.kr/external/2016/11/14/001399/20161114002931/11013.htm",
+    "title": "한국남부발전 2016년 3분기보고서",
+    "filename": "kospo_2016_q3.html",
+    "encoding": "utf-8",
+    "sha256": "8e809642d54d5830512109caf32369a070866860d56d0dfb3e97cc0a3836f456",
+    "locator": "II. 사업의 내용 / 나. 생산실적 및 가동률 / (1) 생산실적 / 남제주화력 행"
+  },
+  {
+    "id": "kepco_2014_q3",
+    "url": "https://kind.krx.co.kr/external/2014/11/14/001327/20141114002792/11013.htm",
+    "title": "한국전력공사 2014년 3분기보고서",
+    "filename": "kepco_2014_q3.html",
+    "encoding": "utf-8",
+    "sha256": "875500cf371c89d540cc0c72d999f51729a8f829e846320492fece5612cb7a97",
+    "locator": "4. 한국남부발전(주) / 가. 생산실적 / 남제주화력 행"
+  },
+  {
+    "id": "kospo_bio_2014",
+    "url": "https://www.kospo.co.kr/bbs/kospo/95/100646/artclView.do",
+    "title": "남부발전, 청정제주에 세계 최대 바이오발전소 운영 (2014-07-10)",
+    "filename": "kospo_bio_2014.html",
+    "encoding": "utf-8",
+    "sha256": "141f50a309bf0bb6ddd310f67b803ab98d526e68ab6a86aed5ace1d1f522c9d1",
+    "locator": "시험연소(~14.6.27), 사용전 검사(~14.7.1), 100MW 도입"
+  }
+]

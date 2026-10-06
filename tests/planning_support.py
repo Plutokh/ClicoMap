@@ -28,8 +28,9 @@ def curve():
 @pytest.fixture
 def app(monkeypatch, curve):
     # App journeys must not spend live API quota or depend on local credentials.
-    from clicomap.dashboard import official_forecast
+    from clicomap.dashboard import official_forecast, current_air
     monkeypatch.setattr(official_forecast, 'get_api_key', lambda: '')
+    monkeypatch.setattr(current_air, 'get_api_key', lambda: current_air.st.session_state.get('airkorea_api_key', ''))
     geo = data.load_geography().iloc[:3].copy()
     codes = geo.sgg_code.tolist()
     capss = pd.DataFrame({'sgg_code': codes, 'sector': ['도로이동오염원'] * 3,
@@ -44,6 +45,9 @@ def app(monkeypatch, curve):
     monkeypatch.setattr(data, 'input_revision', lambda: ())
     calculation.clear_calculation_cache()
     instance = AppTest.from_file(str(ROOT / 'clicomap' / 'app.py'), default_timeout=90)
+    # Existing journeys exercise the retained detailed-input mode. Goal-mode
+    # journeys explicitly select the new default, including a fresh session.
+    instance.session_state['planning_input_preference'] = 'detailed'
     instance.session_state['planning_active_mode'] = 'research'
     return instance.run()
 

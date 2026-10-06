@@ -12,6 +12,7 @@ from clicomap.planning import documents
 from clicomap.planning.contracts import ComparisonResult, PlanningInputs
 from clicomap.planning.drafts import new_draft
 from clicomap.planning.economics import empty_economics
+from clicomap.planning.decision_evidence import capture_evidence
 
 
 def test_metadata_edits_reuse_physical_comparison_but_refresh_signed_snapshot(monkeypatch):
@@ -47,6 +48,31 @@ def test_metadata_edits_reuse_physical_comparison_but_refresh_signed_snapshot(mo
     calculation.evaluate_plan(dict(changed, region='11140'), inputs)
     calculation.evaluate_plan(changed, replace(inputs, cache_key=(('unique-ui-performance-input', 1, 2),)))
     assert len(calls) == 4
+    calculation.clear_calculation_cache()
+
+
+def test_fresh_evidence_on_cache_hit_keeps_physical_inputs_and_results(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    calculation.clear_calculation_cache()
+    calls = []
+    def compute(request, inputs, progress):
+        calls.append(True)
+        return ComparisonResult([{'region': request['region'], 'amount': 1}], [])
+    monkeypatch.setattr(calculation.service, 'compute_plan', compute)
+    request = new_draft('emissions', '11110', project_kind='short_term')
+    inputs = PlanningInputs(('11110',), {'response_model': 'test'},
+                            pd.DataFrame({'a': [1]}), pd.DataFrame({'a': [1]}),
+                            cache_key=(('evidence-cache-hit', 1, 1),))
+    now = datetime.now(timezone.utc)
+    first_evidence = capture_evidence(request, now=now)
+    second_evidence = capture_evidence(request, now=now + timedelta(seconds=1))
+    first = calculation.evaluate_plan(request, inputs, decision_evidence=first_evidence)
+    second = calculation.evaluate_plan(request, inputs, decision_evidence=second_evidence)
+    assert len(calls) == 1
+    assert first['records'] == second['records'] and first['input_hash'] == second['input_hash']
+    assert first['decision_evidence_hash'] != second['decision_evidence_hash']
+    assert first['decision_evidence'] == first_evidence
+    assert second['decision_evidence'] == second_evidence
     calculation.clear_calculation_cache()
 
 

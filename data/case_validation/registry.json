@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-09-27",
+  "purpose": "국내 발전 배출량의 시간 분할 검증 및 국내외 정책 근거 적합성 자동 점검",
+  "datasets": [
+    {
+      "id": "west",
+      "title": "한국서부발전 호기별 월별 배출량 및 발전량",
+      "adapter": "west_monthly_t",
+      "source_page": "https://www.data.go.kr/data/15099592/fileData.do",
+      "download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003211071&fileDetailSn=1&insertDataPrcus=N",
+      "sha256": "e639d836608b1686b76b86b180ba0534823be77885c1a4fe998aeddac39f98f6",
+      "encoding": "utf-8-sig",
+      "expected_rows": 7291,
+      "unit": "t/month",
+      "generation_unit": "MWh/month",
+      "actual_period": "2002-01/2025-06",
+      "note": "2026-09-27 실제 다운로드는 7291행, 2025-06까지. 소개 페이지의 6422행/2022-07과 불일치하므로 다운로드 해시와 실제 범위를 우선 기록. 빈칸은 결측, 0의 원인은 미확인. 폐지 후 빈칸을 0으로 채우지 않음."
+    },
+    {
+      "id": "kospo",
+      "title": "한국남부발전 보고호기별 월별 대기오염물질 배출량",
+      "adapter": "kospo_monthly_kg",
+      "source_page": "https://www.data.go.kr/data/15099713/fileData.do",
+      "download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003620608&fileDetailSn=1&insertDataPrcus=N",
+      "local_path": "clicomap/data/raw/public_collection_2026-09-09/industry/kospo_emissions_2010_2025.csv",
+      "sha256": "8f43fa3b2144d39bb022030d0b768733ea8901275ed9558aa9834c0de854ef8d",
+      "encoding": "cp949",
+      "expected_rows": 6508,
+      "unit": "kg/month",
+      "actual_period": "2010-01/2025-12",
+      "note": "기존 원본 유지. 3물질 19524셀. LNG SOx/먼지 미측정, 남제주 복합 과거 연료 이력 미확인 및 0 원인 미확인 분류를 기존 감사 v2에서 재사용. 회사별 발전량을 호기별 발전량으로 대체하지 않음."
+    }
+  ],
+  "activity_protocol_path": "data/case_validation/activity_protocol.json",
+  "activity_datasets": [
+    {
+      "id": "west_taean_daily",
+      "title": "한국서부발전 태안 호기별 일별 발전실적",
+      "adapter": "west_taean_daily_mwh",
+      "source_page": "https://www.data.go.kr/data/15106338/fileData.do",
+      "download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003006620&fileDetailSn=1&insertDataPrcus=N",
+      "sha256": "6c82075438576e4369266e0af2afadfb91975345564845683ddebac3e5ac7caf",
+      "encoding": "cp949",
+      "expected_rows": 14789,
+      "unit": "MWh/day",
+      "actual_period": "2019-01-01/2023-12-31",
+      "emissions_dataset_id": "west",
+      "unit_mapping": {
+        "1": "1호기",
+        "2": "2호기",
+        "3": "3호기",
+        "4": "4호기",
+        "5": "5호기",
+        "6": "6호기",
+        "7": "7호기",
+        "8": "8호기",
+        "9": "9호기",
+        "10": "10호기"
+      },
+      "rounding_tolerance_mwh": 1.0,
+      "monthly_generation_quantum_mwh": 1.0,
+      "note": "2026-09-27 공식 CSV 다운로드. 태안 유연탄 10개 보고호기만 명시 대응; 일별 배출량 없음. 누락 날짜를 가동중단/0으로 추정하지 않음. 완전한 월만 대조: 1 MWh 엄격 판정과 원문 표시정밀도의 반올림 오차 합계 내 양립 판정을 함께 보존. 태안 월별 값은 모두 정수 MWh. 반올림 정의는 추정 가정이며 측정 동등성 증명 아님. 과거 게시 시점 미확인, 일별 가용성은 지연 시나리오 가정. 현재 안내상 1회성 파일이며 실시간 갱신 보장 없음."
+    }
+  ],
+  "screened_sources": [
+    {
+      "id": "ewp_unresolved_unit",
+      "source_page": "https://www.data.go.kr/data/15083317/fileData.do",
+      "status": "excluded_until_mass_unit_confirmed",
+      "note": "기존 1804행 파일에는 허용기준과 실적이 함께 있고 공식 컬럼 정의의 물리 단위가 비어 있음. 값 크기로 톤 또는 농도를 추정하지 않음. 원본 해시 bd1e7568aa127f7183b770bdc98a035eca7f1daa1b75da89df33869a02243131."
+    },
+    {
+      "id": "koen_daily_concentration",
+      "source_page": "https://www.data.go.kr/data/15119615/openapi.do",
+      "status": "excluded_concentration_not_emission_mass",
+      "note": "공식 설명은 굴뚝 배출 농도. 유량·가동시간 없이 일별 질량으로 변환하지 않음. 인증키를 추가해도 이 정의 차이는 해소되지 않음."
+    },
+    {
+      "id": "kospo_company_generation",
+      "source_page": "https://www.data.go.kr/data/15119363/fileData.do",
+      "status": "excluded_company_fuel_grain_not_unit",
+      "note": "기존 66개월 회사·전원별 발전량은 개별 호기 배출량과 직접 결합하지 않음."
+    }
+  ],
+  "legacy_catalogs": [
+    {
+      "path": "data/policy_evidence/2026-09-24/catalog.json",
+      "sha256": "05a2de9e598225ee26b139e4e3a49b1321140e6494d3ed3231800b939bfc45ec"
+    }
+  ],
+  "dependency_overrides": {
+    "KR-COAL17": "KR-OLD-COAL"
+  },
+  "method_sources": [
+    {
+      "title": "CleanSYS 실시간 배출량을 이용한 발전부문 시간 분배계수 작성",
+      "url": "https://jekosae.or.kr/_PR/view/?aidx=28925&bidx=2537",
+      "use": "실제 배출 시계열과 사업장·굴뚝 식별자 대응의 필요성. 논문 계수를 앱 기본값으로 전용하지 않음."
+    },
+    {
+      "title": "국내 대기오염 배출자료의 평가와 발전 방향",
+      "url": "https://jekosae.or.kr/_PR/view/?aidx=38159&bidx=3446",
+      "use": "산정방법·개정 이력에 따른 변화와 정책 효과를 구분. 현재 판본의 과거값 검증은 실시간 당시 정보 검증과 다름."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "KR-COAL18",
+      "name": "2018년 봄철 노후 석탄발전 5기 가동중단",
+      "policy_family": "full_shutdown",
+      "dependency_group": "KR-OLD-COAL",
+      "period": "2018-03/2018-06",
+      "start": "2018-03-01",
+      "end": "2018-06-30",
+      "sources": [
+        "https://mcee.go.kr/home/web/board/read.do?boardId=920740&boardMasterId=939&menuId=10598"
+      ],
+      "source_link": {},
+      "gaps": [
+        "treated_stack_mass_and_generation_not_acquired",
+        "reported_air_quality_model_result_not_emission_ground_truth"
+      ],
+      "limitations": "충남 2기·경남 2기·강원 1기. 정부 사후 발표를 후보 근거로 기록했으며 개별 호기 가동 로그와 직접 연결하지 못함."
+    },
+    {
+      "case_id": "KR-CAP-20181117",
+      "name": "2018년 11월 화력발전 출력 상한제약",
+      "policy_family": "partial_load_limit",
+      "dependency_group": "KR-POWER-CAP-2018",
+      "period": "2018-11-17",
+      "start": "2018-11-17",
+      "end": "2018-11-17",
+      "sources": [
+        "https://kesis.keei.re.kr/board.es?act=view&bid=0060&list_no=1465&mid=a10306000000&tag="
+      ],
+      "source_link": {},
+      "gaps": [
+        "treated_unit_list_unmatched",
+        "daily_mass_and_counterfactual_dispatch_missing"
+      ],
+      "limitations": "에너지경제연구원 2018년 에너지 소비 분석에 시행일 기록. 80% 출력 제한을 배출량 20% 감축으로 바꾸지 않음."
+    },
+    {
+      "case_id": "KR-CAP-20181221",
+      "name": "2018년 12월 화력발전 출력 상한제약",
+      "policy_family": "partial_load_limit",
+      "dependency_group": "KR-POWER-CAP-2018",
+      "period": "2018-12-21/2018-12-22",
+      "start": "2018-12-21",
+      "end": "2018-12-22",
+      "sources": [
+        "https://kesis.keei.re.kr/board.es?act=view&bid=0060&list_no=1465&mid=a10306000000&tag="
+      ],
+      "source_link": {},
+      "gaps": [
+        "treated_unit_list_unmatched",
+        "daily_mass_and_counterfactual_dispatch_missing"
+      ],
+      "limitations": "11월 사례와 같은 제도·자료 계열로 묶음. 월별 배출량으로 이틀의 조치 효과를 검증하지 않음."
+    },
+    {
+      "case_id": "KR-PYEONGTAEK18",
+      "name": "평택 복합 1CC 폐지",
+      "policy_family": "plant_retirement",
+      "dependency_group": "KR-PYEONGTAEK-RETIREMENT",
+      "period": "2018-01",
+      "start": "2018-01-01",
+      "end": "2018-01-31",
+      "sources": [
+        "https://www.data.go.kr/data/15099592/fileData.do"
+      ],
+      "source_link": {
+        "dataset_id": "west",
+        "plant_id": "pyeongtaek",
+        "unit_id": "복합 1CC",
+        "pollutant": "NOx"
+      },
+      "gaps": [
+        "retirement_not_temporary_shutdown",
+        "post_retirement_blanks_not_zero"
+      ],
+      "limitations": "실제 파일 비고에 2018-01-01 폐지. 이후 발전량·배출량이 빈칸이므로 배출 0 또는 정책 저감 실측으로 대체하지 않음."
+    },
+    {
+      "case_id": "KR-BORYEONG20",
+      "name": "보령 1·2호기 폐지",
+      "policy_family": "plant_retirement",
+      "dependency_group": "KR-OLD-COAL",
+      "period": "2020-12",
+      "sources": [
+        "https://cleanair.go.kr/dust/information/press.do?articleNo=803&attachNo=802&mode=download"
+      ],
+      "source_link": {},
+      "gaps": [
+        "matched_unit_mass_generation_and_exact_action_day_missing",
+        "retirement_not_temporary_shutdown"
+      ],
+      "limitations": "2021년 산업부 계절관리 실적 발표에 보령 폐지 기록. 향후 예정 폐지와 이미 완료된 폐지를 구분."
+    },
+    {
+      "case_id": "KR-SAMCHEONPO21",
+      "name": "삼천포 1·2호기 폐지",
+      "policy_family": "plant_retirement",
+      "dependency_group": "KR-OLD-COAL",
+      "period": "2021-04",
+      "sources": [
+        "https://ebook.incheon.go.kr/e-book/access/ecatalogt.jsp?Dir=734&callmode=normal&catimage=&eclang=ko&start=48&um=s",
+        "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148902373"
+      ],
+      "source_link": {},
+      "gaps": [
+        "matched_unit_mass_generation_and_exact_action_day_missing",
+        "retirement_not_temporary_shutdown"
+      ],
+      "limitations": "지자체 연구의 사후 폐쇄 서술 및 환경부 2021 배출량 발표 확인. 초기 계획연도를 실제 폐지일로 쓰지 않음."
+    },
+    {
+      "case_id": "KR-HONAM21",
+      "name": "호남 1·2호기 폐지",
+      "policy_family": "plant_retirement",
+      "dependency_group": "KR-OLD-COAL",
+      "period": "2021-12",
+      "sources": [
+        "https://ebook.incheon.go.kr/e-book/access/ecatalogt.jsp?Dir=734&callmode=normal&catimage=&eclang=ko&start=48&um=s",
+        "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148902373"
+      ],
+      "source_link": {},
+      "gaps": [
+        "ewp_source_mass_unit_unresolved",
+        "matched_generation_missing",
+        "retirement_not_temporary_shutdown"
+      ],
+      "limitations": "동서발전 공개 CSV의 단위부터 확인해야 하므로 수치를 톤으로 간주하여 적용하지 않음."
+    },
+    {
+      "case_id": "KR-NAMJEJU-BIO-2014",
+      "name": "남제주 기력 바이오중유 전환",
+      "policy_family": "fuel_switch",
+      "dependency_group": "KR-NAMJEJU-BIO",
+      "period": "2014/2015",
+      "sources": [
+        "https://www.kospo.co.kr/bbs/kospo/95/100646/artclView.do",
+        "https://www.data.go.kr/data/15099713/fileData.do"
+      ],
+      "source_link": {
+        "dataset_id": "kospo",
+        "plant_id": "namjeju_thermal"
+      },
+      "gaps": [
+        "physical_treated_unit_and_exact_action_day_unverified",
+        "generation_only_plant_annual",
+        "fuel_switch_not_shutdown"
+      ],
+      "limitations": "기존 2012~2015 재현 유지. 운영자 주장 감소율과 관측 결과를 독립 검증으로 혼동하지 않음."
+    },
+    {
+      "case_id": "KR-NAMJEJU-CC-LNG",
+      "name": "남제주 복합 경유에서 LNG로 전환",
+      "policy_family": "fuel_switch",
+      "dependency_group": "KR-NAMJEJU-CC",
+      "period": "정확한 전환일 미확인; 2023·2024 보고서",
+      "sources": [
+        "https://ksaesg.or.kr/pop_file_download.php?img_type=img_list&no=1721&target=display"
+      ],
+      "source_link": {
+        "dataset_id": "kospo",
+        "plant_id": "namjeju_cc"
+      },
+      "gaps": [
+        "historical_fuel_and_measurement_scope_unresolved",
+        "exact_action_date_and_unit_generation_missing"
+      ],
+      "limitations": "남부발전 작성 2024 보고서 PDF36쪽, 기존 보존 사본 근거. 0이 시작된 달을 연료 전환일로 추정하지 않음."
+    },
+    {
+      "case_id": "KR-HADONG-RETROFIT",
+      "name": "하동 1·4·6·7호기 환경설비 개선",
+      "policy_family": "control_equipment_upgrade",
+      "dependency_group": "KR-KOSPO-RETROFIT",
+      "period": "2023 보고서의 연간 활동; 정확한 가동일 미확인",
+      "sources": [
+        "https://ksaesg.or.kr/pop_file_download.php?img_type=img_list&no=1230&target=display"
+      ],
+      "source_link": {
+        "dataset_id": "kospo",
+        "plant_id": "hadong"
+      },
+      "gaps": [
+        "unit_mapping_and_commissioning_dates_unverified",
+        "simultaneous_fuel_reagent_operation_changes",
+        "unit_generation_missing"
+      ],
+      "limitations": "남부발전 작성 2023 보고서 PDF28쪽, 기존 보존 사본 근거. 여러 개선조치를 단일 설비 계수로 환산하지 않음."
+    }
+  ],
+  "operation_protocol_path": "data/case_validation/operation_protocol.json",
+  "operation_datasets": [
+    {
+      "id": "west_annual_fuel",
+      "title": "한국서부발전(주)_발전연료소비실적_20251231",
+      "source_page": "https://www.data.go.kr/data/15054783/fileData.do",
+      "download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007630680&fileDetailSn=1&insertDataPrcus=N",
+      "sha256": "f2a91218cb54911aa71a991b603e1157bcc580b872e05497e717f08f45945da8",
+      "page_sha256": "26289f39cadc7b2c06c66c61335375c48e8cc9b533ccc0d8a5bcff12d8fb45ca",
+      "local_path": "clicomap/data/raw/operation_collection_2026-09-27/f2a91218cb54911aa71a991b603e1157bcc580b872e05497e717f08f45945da8.blob",
+      "encoding": "cp949",
+      "expected_rows": 290,
+      "columns": [
+        "년도",
+        "발전기명",
+        "주연료원",
+        "연료사용량",
+        "단위"
+      ],
+      "adapter": "fuel",
+      "unit": "per_row_Ton_Kg_KL",
+      "company": "west",
+      "role": "features_after_reconciliation"
+    },
+    {
+      "id": "west_annual_utilization",
+      "title": "한국서부발전(주)_발전설비이용률_20260821",
+      "source_page": "https://www.data.go.kr/data/15083345/fileData.do",
+      "download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007630556&fileDetailSn=1&insertDataPrcus=N",
+      "sha256": "23cf5b9829b0fd1184bb223142c4b17cd498bc412c5352f6bc69e4c5370e18c4",
+      "page_sha256": "5b2438bea666c287d622819b2f9c091824d10eda1faa7cf4a288fdfea7d8e3ac",
+      "local_path": "clicomap/data/raw/operation_collection_2026-09-27/23cf5b9829b0fd1184bb223142c4b17cd498bc412c5352f6bc69e4c5370e18c4.blob",
+      "encoding": "cp949",
+      "expected_rows": 307,
+      "columns": [
+        "년도",
+        "발전기명",
+        "발전원",
+        "역일이용률(퍼센트)"
+      ],
+      "adapter": "utilization",
+      "unit": "percent",
+      "company": "west",
+      "role": "features_after_reconciliation"
+    },
+    {
+      "id": "west_annual_performance",
+      "title": "한국서부발전(주)_발전실적정보_20260821",
+      "source_page": "https://www.data.go.kr/data/15083346/fileData.do",
+      "download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007630540&fileDetailSn=1&insertDataPrcus=N",
+      "sha256": "ffacf67bd0d11bd56ad2e05cdc884fa57341984442c357142f875eddaaaad1d3",
+      "page_sha256": "c0543aa6582bb75c247ff419b259a3c0db92e128b538fa835288c86147f8efe1",
+      "local_path": "clicomap/data/raw/operation_collection_2026-09-27/ffacf67bd0d11bd56ad2e05cdc884fa57341984442c357142f875eddaaaad1d3.blob",
+      "encoding": "cp949",
+      "expected_rows": 307,
+      "columns": [
+        "연도",
+        "발전기명",
+        "발전원",
+        "설비용량(MW)",
+        "발전량(MWh)",
+        "발전열효율(퍼센트)",
+        "이용률(퍼센트)"
+      ],
+      "adapter": "performance",
+      "unit": "MW_MWh_percent",
+      "company": "west",
+      "role": "features_after_reconciliation"
+    },
+    {
+      "id": "koen_equipment_design",
+      "title": "한국남동발전㈜_설비 운영 현황_20151231",
+      "source_page": "https://www.data.go.kr/data/15129424/fileData.do",
+      "download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003004624&fileDetailSn=1&insertDataPrcus=N",
+      "sha256": "f9da2f7050aab974408b846a74bde85e73b067949f02c692553108e57c1dd40b",
+      "page_sha256": "63ed38b4631ae27ac734dc76176575d1034083605cf1d651741698e9d9e35dd9",
+      "local_path": "clicomap/data/raw/operation_collection_2026-09-27/f9da2f7050aab974408b846a74bde85e73b067949f02c692553108e57c1dd40b.blob",
+      "encoding": "cp949",
+      "expected_rows": 61,
+      "columns": [
+        "설비명",
+        "사업소",
+        "호기",
+        "설비용량",
+        "설계기준_내부(In)",
+        "설계기준_외부(Out)",
+        "제거효율",
+        "설비형식",
+        "설치연도"
+      ],
+      "adapter": "catalog",
+      "unit": "mixed_design_units",
+      "company": "koen",
+      "role": "screened_reference_not_model_input"
+    },
+    {
+      "id": "koen_maintenance_template",
+      "title": "한국남동발전㈜_발전정비 현황_20241231",
+      "source_page": "https://www.data.go.kr/data/15155898/fileData.do",
+      "download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003555058&fileDetailSn=1&insertDataPrcus=N",
+      "sha256": "31f5dbb1f9630ba3433cc47e161bca08ab670a50234e9f7355ec33b1d413d48d",
+      "page_sha256": "0ee75c9a0b6a24b645c3446066460d672f6091c1dc0656fa118502b87df409ab",
+      "local_path": "clicomap/data/raw/operation_collection_2026-09-27/31f5dbb1f9630ba3433cc47e161bca08ab670a50234e9f7355ec33b1d413d48d.blob",
+      "encoding": "cp949",
+      "expected_rows": 744,
+      "columns": [
+        "발생일",
+        "시간",
+        "계통한계가격",
+        "변동비",
+        "감발",
+        "마진",
+        "용량정산금",
+        "계수",
+        "에너지 정산금 수익감소",
+        "용량정산금 수익감소",
+        "수익감소",
+        "에너지정산금 한계이익",
+        "용량정산금 한계이익",
+        "한계이익"
+      ],
+      "adapter": "catalog",
+      "unit": "economic_not_emissions",
+      "company": "koen",
+      "role": "screened_reference_not_model_input"
+    },
+    {
+      "id": "west_daily_units_unconfirmed",
+      "title": "한국서부발전 일일 발전량",
+      "source_page": "https://www.data.go.kr/data/15123066/fileData.do",
+      "download_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003005106&fileDetailSn=1&insertDataPrcus=N",
+      "sha256": "d1f892e31ab4fbfd3e5198f58e629effe0e5b8885e43d0b0fb4f0f3d5964370a",
+      "local_path": "clicomap/data/raw/operation_collection_2026-09-27/d1f892e31ab4fbfd3e5198f58e629effe0e5b8885e43d0b0fb4f0f3d5964370a.blob",
+      "encoding": "cp949",
+      "expected_rows": 2817,
+      "columns": [
+        "운전일",
+        "사업소명",
+        "호기",
+        "용량",
+        "최대 발전량",
+        "최소 발전량",
+        "총발전량"
+      ],
+      "adapter": "catalog",
+      "unit": "unconfirmed",
+      "company": "west",
+      "role": "screened_reference_not_model_input"
+    }
+  ]
+}

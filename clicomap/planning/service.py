@@ -5,6 +5,7 @@ from .comparison import (calculate_project, calculate_emissions, research_compar
                          EMISSION_CONDITIONS, PROJECT_CONDITIONS)
 from .documents import snapshot
 from .validation import validate_draft
+from .policy_goals import comparison_basis, GOAL_CONDITION
 
 
 def compute_plan(request: PlanningRequest, inputs: PlanningInputs,
@@ -20,6 +21,7 @@ def compute_plan(request: PlanningRequest, inputs: PlanningInputs,
 
 def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
                   progress: Progress | None = None,
+                  decision_evidence: dict | None = None,
                   compute: Callable[[PlanningRequest, PlanningInputs, Progress | None], ComparisonResult] = compute_plan
                   ) -> CalculationSnapshot:
     """Validate on every call and take a fresh snapshot, including on cache hits.
@@ -36,5 +38,30 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
             raise ValueError('연구용 농도 반응 자료가 준비되지 않았습니다.')
     elif inputs.capss is None or inputs.edges is None or inputs.capss.empty or inputs.edges.empty:
         raise ValueError('지역 배출자료와 공간 연결 자료가 필요합니다.')
+    from .industrial_shutdown import active_shutdowns, check_inventory
+    for _, policy in active_shutdowns(draft):
+        check_inventory(policy, inputs.capss, draft['base_year'])
+    if decision_evidence is not None:
+        from .decision_evidence import validate_evidence
+        decision_evidence = validate_evidence(decision_evidence, draft)
     result = compute(draft, inputs, progress)
-    return snapshot(draft, inputs.versions, result.records, result.conditions, result.series)
+    conditions = list(result.conditions)
+    if draft['workflow'] == 'emissions' and comparison_basis(draft) == '목표 달성 가정 포함':
+        conditions.append(GOAL_CONDITION)
+    if active_shutdowns(draft):
+        from clicomap.scenarios.industrial_shutdown import CONDITION
+        conditions.append(CONDITION)
+    calculation = snapshot(draft, inputs.versions, result.records, conditions, result.series,
+                           decision_evidence=decision_evidence)
+    if 'assessment' in draft:
+        from .impact import evaluate_impact
+        from .documents import fingerprint
+        calculation['impact'] = evaluate_impact(calculation)
+        calculation['impact_hash'] = fingerprint(calculation['impact'])
+        if draft['workflow'] == 'emissions' and calculation['impact']['concentration']:
+            representative = 'representative' in draft['assessment']
+            calculation['conditions'] = [
+                ('대표 가정으로 산정한 조건부 농도·건강·비용 결과입니다. 선택 지역의 가정 인구에만 적용하며 실제 정책 효과 검증이 아닙니다.'
+                 if representative else '기본 배출 엔진의 농도 열은 미산출입니다. 연결한 외부 모형의 농도 결과·기간·범위는 통합평가 결과를 따릅니다.')
+                if condition == EMISSION_CONDITIONS[-1] else condition for condition in calculation['conditions']]
+    return calculation

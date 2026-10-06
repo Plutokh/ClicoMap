@@ -1,0 +1,7 @@
+endpoint,icd10,age_min,age_max,source_id,exposure,status,beta_central_per_ug_m3,beta_lower_per_ug_m3,beta_upper_per_ug_m3
+ischemic_heart_disease,I20-I25,65,,oh2025,12_month_moving_average_pm25,candidate_requires_matching_baseline,0.006578774053800316,0.003922071315328133,0.009257918129309317
+stroke,I60-I69,65,,oh2025,12_month_moving_average_pm25,candidate_requires_matching_baseline,0.002273948696948934,0.00029955089797983707,0.004210117601863532
+acute_lower_respiratory_infection,J12-J18;J20-J22,65,,oh2025,12_month_moving_average_pm25,candidate_requires_matching_baseline,0.004879016416943204,0.002566774674857781,0.007325046173959274
+copd,J40-J44,65,,oh2025,12_month_moving_average_pm25,candidate_requires_matching_baseline,0.010795714150509237,0.006952606264861031,0.014583044821153954
+type2_diabetes,E11,65,,oh2025,12_month_moving_average_pm25,candidate_requires_matching_baseline,0.00449733656427312,0.0006975613736425138,0.008250122151174377
+lung_cancer,C33-C34,65,,oh2025,12_month_moving_average_pm25,excluded_from_nonnegative_beta_assessment,-0.0028399474521698,-0.005340077672711529,-0.0004008021397538822

@@ -142,7 +142,7 @@ def test_hide_b_during_edit_does_not_move_policy_into_a(app):
     before = deepcopy(doc(app, 'long_term')['draft']['plans'])
     app.button(key='edit_regional_policies_b_1').click().run()
     app.slider(key=key(app, 'reduction')).set_value(65.).run()
-    app.button(key='pw_hide_b').click().run()
+    app.toggle(key='pw_b_enabled').set_value(False).run()
     assert not app.exception
     assert 'regional_editing' not in app.session_state
     assert not app.button(key='pw_calculate').disabled

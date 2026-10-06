@@ -1,0 +1,13 @@
+﻿plant_id,year,pollutant,period_role,reported_emissions_kg,generation_mwh,intensity_kg_per_mwh,source_unit_month_count,milestone_date,milestone_type,actual_unit_operation_date,policy_effect_validated,approved_for_model
+namjeju_thermal,2012,NOx,pre_reference,434502.0,1310000.0,0.33168091603053435,24,2014-07-01,pre_use_inspection_completed_by,,False,False
+namjeju_thermal,2012,SOx,pre_reference,218633.0,1310000.0,0.16689541984732825,24,2014-07-01,pre_use_inspection_completed_by,,False,False
+namjeju_thermal,2012,total_dust,pre_reference,13389.0,1310000.0,0.0102206106870229,24,2014-07-01,pre_use_inspection_completed_by,,False,False
+namjeju_thermal,2013,NOx,pre_primary,365715.0,1312000.0,0.27874618902439025,24,2014-07-01,pre_use_inspection_completed_by,,False,False
+namjeju_thermal,2013,SOx,pre_primary,198926.0,1312000.0,0.1516204268292683,24,2014-07-01,pre_use_inspection_completed_by,,False,False
+namjeju_thermal,2013,total_dust,pre_primary,10181.0,1312000.0,0.007759908536585366,24,2014-07-01,pre_use_inspection_completed_by,,False,False
+namjeju_thermal,2014,NOx,transition_excluded,369222.0,1321000.0,0.27950189250567753,24,2014-07-01,pre_use_inspection_completed_by,,False,False
+namjeju_thermal,2014,SOx,transition_excluded,176341.0,1321000.0,0.1334905374716124,24,2014-07-01,pre_use_inspection_completed_by,,False,False
+namjeju_thermal,2014,total_dust,transition_excluded,10351.0,1321000.0,0.007835730507191522,24,2014-07-01,pre_use_inspection_completed_by,,False,False
+namjeju_thermal,2015,NOx,post,345278.0,1332000.0,0.25921771771771773,24,2014-07-01,pre_use_inspection_completed_by,,False,False
+namjeju_thermal,2015,SOx,post,162919.0,1332000.0,0.12231156156156156,24,2014-07-01,pre_use_inspection_completed_by,,False,False
+namjeju_thermal,2015,total_dust,post,10212.0,1332000.0,0.007666666666666666,24,2014-07-01,pre_use_inspection_completed_by,,False,False

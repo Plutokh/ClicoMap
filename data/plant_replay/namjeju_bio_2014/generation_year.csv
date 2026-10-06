@@ -1,0 +1,5 @@
+﻿plant_id,year,generation_gwh,generation_mwh,reporting_resolution_gwh,source_id,source_row_label,scope
+namjeju_thermal,2012,1310.0,1310000.0,1,kepco_2014_q3,남제주화력,thermal_plant_excludes_internal_combustion
+namjeju_thermal,2013,1312.0,1312000.0,1,kospo_2016_q3,남제주화력,thermal_plant_excludes_internal_combustion
+namjeju_thermal,2014,1321.0,1321000.0,1,kospo_2016_q3,남제주화력,thermal_plant_excludes_internal_combustion
+namjeju_thermal,2015,1332.0,1332000.0,1,kospo_2016_q3,남제주화력,thermal_plant_excludes_internal_combustion

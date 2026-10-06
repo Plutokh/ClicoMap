@@ -109,9 +109,16 @@ def parse_document(raw, codes, receptor_ids):
                 raise ValueError('저장된 결과에 대안·지역이 중복되거나 계획과 다릅니다.')
             if calculation['input_hash'] != fingerprint(calculation['input']):
                 raise ValueError('계산 입력과 저장된 기록이 일치하지 않습니다.')
+            if 'decision_evidence' in calculation or 'decision_evidence_hash' in calculation:
+                from .decision_evidence import validate_evidence
+                evidence = validate_evidence(calculation['decision_evidence'], calculation['input'])
+                if calculation.get('decision_evidence_hash') != fingerprint(evidence):
+                    raise ValueError('계산 당시 판단 근거와 저장된 기록이 일치하지 않습니다.')
             if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
                 from .validation import validate_project_results
                 validate_project_results(calculation, evaluation_window(calculation['input']))
+            from .impact import validate_saved_impact
+            validate_saved_impact(calculation)
         migration_source_bytes(document)
         dumps(document)  # Reject NaN and Infinity, including inside imported metadata.
         return document, legacy
@@ -119,7 +126,7 @@ def parse_document(raw, codes, receptor_ids):
         raise ValueError('계획 파일 형식을 읽을 수 없습니다. 원래 JSON 파일을 선택해 주세요.') from exc
 
 
-def snapshot(draft: PlanningRequest, versions, records, conditions, series=None) -> CalculationSnapshot:
+def snapshot(draft: PlanningRequest, versions, records, conditions, series=None, *, decision_evidence=None) -> CalculationSnapshot:
     result = dict(input=deepcopy(draft), input_hash=fingerprint(draft), versions=deepcopy(versions),
                 calculated_at=now(), records=deepcopy(records), conditions=list(conditions),
                 concentration_unit='µg/m³', emission_unit='t/년 상당',
@@ -127,6 +134,10 @@ def snapshot(draft: PlanningRequest, versions, records, conditions, series=None)
     if series is not None:
         result.update(series=deepcopy(series), emission_unit='t over evaluation period',
                       series_resolution='annual' if draft['project_kind'] == 'long_term' else 'daily')
+    if decision_evidence is not None:
+        from .decision_evidence import validate_evidence
+        result['decision_evidence'] = validate_evidence(decision_evidence, draft)
+        result['decision_evidence_hash'] = fingerprint(result['decision_evidence'])
     return result
 
 

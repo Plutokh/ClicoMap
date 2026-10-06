@@ -1,0 +1,4 @@
+﻿baseline_year,post_year,pollutant,emissions_change_pct,generation_change_pct,intensity_change_pct,observed_change_kg,activity_component_kg,intensity_component_kg,same_post_generation_baseline_intensity_kg,attribution,approved_for_model
+2012,2015,NOx,-20.534773142586225,1.6793893129771087,-21.847261874465428,-89224.0,7296.980152671756,-96520.98015267173,441798.98015267175,descriptive_accounting_not_causal,False
+2012,2015,SOx,-25.48288684690784,1.6793893129771087,-26.713649977064012,-55714.0,3671.6992366412214,-59385.69923664123,222304.69923664123,descriptive_accounting_not_causal,False
+2012,2015,total_dust,-23.728433788931213,1.6793893129771087,-24.98817437199691,-3177.0,224.8534351145038,-3401.8534351145036,13613.853435114503,descriptive_accounting_not_causal,False

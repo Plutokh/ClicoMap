@@ -20,6 +20,8 @@ from .contracts import PlanningInputs
 from .documents import fingerprint
 from .drafts import active_reference, evaluation_window
 from .validation import validate_draft
+from .policy_goals import comparison_basis
+from .industrial_shutdown import active_shutdowns
 
 
 _PLANS = ("A", "B")
@@ -37,6 +39,12 @@ _RATE_FIELDS = _FIELDS[9:13]
 _SUM_FIELDS = (*_MASS_FIELDS, *_RATE_FIELDS, "weather_fallback_fraction")
 _DAY_FIELDS = ("evaluated_days", "active_days", "scheduled_days")
 _CSV_BATCH_ROWS = 10_000
+
+
+def _export_fields(calculation):
+    # Preserve the exact existing CSV contract for plans without goal inputs.
+    fields = (*_FIELDS, 'comparison_basis') if comparison_basis(calculation['input']) != '세부 가정 기반' else _FIELDS
+    return (*fields, 'shutdown_sources') if active_shutdowns(calculation['input']) else fields
 
 
 def _validate_chunk(chunk, codes, start, end):
@@ -78,7 +86,13 @@ def _export_frame(chunk, regions, names, plan, calculation, versions_json):
     frame["sign"] = "alternative_minus_reference"
     frame["input_hash"] = calculation["input_hash"]
     frame["data_versions"] = versions_json
-    return frame.loc[:, list(_FIELDS)]
+    fields = _export_fields(calculation)
+    if 'comparison_basis' in fields:
+        frame["comparison_basis"] = comparison_basis(calculation['input'], plan)
+    if 'shutdown_sources' in fields:
+        from .industrial_shutdown import sources_json
+        frame['shutdown_sources'] = sources_json(calculation['input'], plan)
+    return frame.loc[:, list(fields)]
 
 
 def _chunk_totals(frame):
@@ -173,7 +187,7 @@ def export_daily_csv(calculation, inputs: PlanningInputs, destination: Path, nam
     try:
         with os.fdopen(fd_num, "w", encoding="utf-8-sig", newline="") as fd:
             writer = csv.writer(fd)
-            writer.writerow(_FIELDS)
+            writer.writerow(_export_fields(calculation))
             for plan in plans:
                 policies = [PolicyScenario(**s) for s in request["plans"][plan]]
                 chunks = simulate_project(inputs.capss, inputs.edges, inputs.codes, policies,

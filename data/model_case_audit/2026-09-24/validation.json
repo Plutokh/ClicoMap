@@ -1,0 +1,26 @@
+{
+  "annual_sensitivity_rows": 40,
+  "monthly_sensitivity_rows": 96,
+  "observed_before_after_cases_compared": 1,
+  "literature_input_schedule_cases": 1,
+  "independent_causal_policy_cases": 0,
+  "case_contracts_screened": 24,
+  "supported_real_case_concentration_contracts": 0,
+  "interpolation_rows": 51,
+  "interpolation_heldout_scenarios": 3,
+  "interpolation_mae": 0.00019928918711294635,
+  "interpolation_max_abs_error": 0.0012005201104017538,
+  "forecast": {
+    "requested_rows": 91250,
+    "scored_rows": 89533,
+    "missing_observation_rows": 1717,
+    "saved_model_replay_rows": 7,
+    "saved_model_replay_max_abs_difference": 0.0,
+    "no_refit": true,
+    "independent_test": false,
+    "policy_effect_validated": false
+  },
+  "model_refit": false,
+  "default_coefficients_changed": false,
+  "approved_for_model": false
+}

@@ -1,0 +1,4 @@
+﻿case_id,pollutant,source_inventory_tpy,model_june_delta_t,observed_june_delta_t,model_delta_pm25,study_chungnam_june_delta_pm25,source_species,role,source_url,source_locator,approved_for_model
+KR-COAL17,NOx,19598.0,-1610.7945205479448,,,-0.25,NOx,literature_inventory_schedule_replay_no_emission_truth_no_concentration_calibration,https://doi.org/10.5572/KOSAE.2020.36.1.048,Sections 2.3 and 4,False
+KR-COAL17,SOx,8471.0,-696.246575342466,,,-0.25,SO2,literature_inventory_schedule_replay_no_emission_truth_no_concentration_calibration,https://doi.org/10.5572/KOSAE.2020.36.1.048,Sections 2.3 and 4,False
+KR-COAL17,NH3,1696.0,-139.3972602739726,,,-0.25,NH3,literature_inventory_schedule_replay_no_emission_truth_no_concentration_calibration,https://doi.org/10.5572/KOSAE.2020.36.1.048,Sections 2.3 and 4,False

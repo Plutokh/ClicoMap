@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "protocol_id": "taean-2025-monthly-extension-v1",
+  "selection_period": "2020-01/2023-12",
+  "previous_diagnostic_period": "2024-01/2024-12",
+  "extension_period": "2025-01/2025-06",
+  "base_protocol_path": "data/case_validation/operation_protocol.json",
+  "baseline": "operation_uniform",
+  "selection_metric": "development_macro_plant_mae_t",
+  "tie_break": "baseline_then_model_name",
+  "selection_locked_before_extension_evaluation": true,
+  "refit": "monthly_rolling_origin_with_original_delay_and_hyperparameters",
+  "test_role": "retrospective_extension_current_source_revision_not_prospective_test",
+  "uncertainty": "leave_one_calendar_month_or_unit_out_sensitivity_not_confidence_interval",
+  "scope": "west_taean_reported_units_1_to_10_positive_monthly_NOx_SOx",
+  "auto_promote": false,
+  "policy_effect_validated": false
+}

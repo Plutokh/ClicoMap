@@ -1,0 +1,3 @@
+# Preserve exact export bytes used by manifest.json across checkouts.
+*.csv -text
+*.json -text
