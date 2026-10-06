@@ -20,7 +20,12 @@ def render(calculation, *, stale):
                    labels={'period': '연도' if annual else '날짜', 'reduction_tonnes': f'{draft["pollutant"]} 감축량 (t)', 'plan': '대안'})
     chart.update_xaxes(type='category')
     st.plotly_chart(theme.style_fig(chart), width='stretch')
-    st.caption('감축량 = 기준 − 대안. 양수는 감소, 음수는 증가입니다. 연간 자료를 균등 배분한 추정이며 실제 실적이 아닙니다.')
+    st.caption('감축량 = 기준 − 대안. 양수는 감소, 음수는 증가입니다. 전체 연도에서 정규화한 도로이동 활동 패턴의 가정 비교입니다.'
+               if 'road_analysis' in calculation else
+               '감축량 = 기준 − 대안. 양수는 감소, 음수는 증가입니다. 연간 자료를 균등 배분한 추정이며 실제 실적이 아닙니다.')
+    if 'road_analysis' in calculation:
+        from .road_comparison import render_results
+        render_results(calculation, stale=stale)
     if annual:
         curve = px.line(local, x='period', y='cumulative_reduction_tonnes', color='plan', markers=True,
                         labels={'period': '연도', 'cumulative_reduction_tonnes': '누적 감축량 (t)', 'plan': '대안'})

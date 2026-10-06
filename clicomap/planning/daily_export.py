@@ -44,7 +44,10 @@ _CSV_BATCH_ROWS = 10_000
 def _export_fields(calculation):
     # Preserve the exact existing CSV contract for plans without goal inputs.
     fields = (*_FIELDS, 'comparison_basis') if comparison_basis(calculation['input']) != '세부 가정 기반' else _FIELDS
-    return (*fields, 'shutdown_sources') if active_shutdowns(calculation['input']) else fields
+    fields = (*fields, 'shutdown_sources') if active_shutdowns(calculation['input']) else fields
+    if 'road_comparison' in calculation['input']:
+        fields = (*fields, 'source_sector', 'activity_annual_fraction', 'activity_profile_mode', 'activity_profile_source')
+    return fields
 
 
 def _validate_chunk(chunk, codes, start, end):
@@ -92,6 +95,13 @@ def _export_frame(chunk, regions, names, plan, calculation, versions_json):
     if 'shutdown_sources' in fields:
         from .industrial_shutdown import sources_json
         frame['shutdown_sources'] = sources_json(calculation['input'], plan)
+    if 'road_comparison' in calculation['input']:
+        from .road_comparison import activity_weights, SECTOR
+        profile = calculation['input']['road_comparison']['profile']
+        frame['source_sector'] = SECTOR
+        frame['activity_annual_fraction'] = chunk.date.map(activity_weights(calculation['input']))
+        frame['activity_profile_mode'] = profile['mode']
+        frame['activity_profile_source'] = profile['source']
     return frame.loc[:, list(fields)]
 
 
@@ -163,6 +173,11 @@ def export_daily_csv(calculation, inputs: PlanningInputs, destination: Path, nam
     if not inputs.codes or len(set(inputs.codes)) != len(inputs.codes) or inputs.capss is None or inputs.edges is None:
         raise ValueError("daily export requires complete planning inputs")
     validate_draft(request, list(inputs.codes), [])
+    emissions, annual_weights = inputs.capss, None
+    if 'road_comparison' in request:
+        from .road_comparison import road_inventory, activity_weights, validate_saved_analysis
+        validate_saved_analysis(calculation)
+        emissions, annual_weights = road_inventory(request, emissions), activity_weights(request)
     start, end = evaluation_window(request)
     start, end = pd.Timestamp(start), pd.Timestamp(end)
     days = (end - start).days + 1
@@ -190,10 +205,10 @@ def export_daily_csv(calculation, inputs: PlanningInputs, destination: Path, nam
             writer.writerow(_export_fields(calculation))
             for plan in plans:
                 policies = [PolicyScenario(**s) for s in request["plans"][plan]]
-                chunks = simulate_project(inputs.capss, inputs.edges, inputs.codes, policies,
+                chunks = simulate_project(emissions, inputs.edges, inputs.codes, policies,
                     start, end, request["base_year"], request["pollutant"], policies_ref, pathway,
                     inputs.weather, request["max_km"], request["decay_km"], request["spill"],
-                    request["background"], progress=progress)
+                    request["background"], annual_weights=annual_weights, progress=progress)
                 for chunk in chunks:
                     year, regions = _validate_chunk(chunk, inputs.codes, start, end)
                     if (plan, year) in years_seen:

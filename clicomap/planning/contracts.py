@@ -26,6 +26,7 @@ class PlanningRequest(TypedDict):
     end_year: NotRequired[int]
     decision_support: NotRequired[dict]  # Optional v5 direct costs / observed baseline; no policy forecast.
     assessment: NotRequired[dict]  # Optional v5 scoped impact evidence; no default coefficients.
+    road_comparison: NotRequired[dict]  # Optional v5 one-region road NOx activity/sensitivity.
     reference_mode: Literal['none', 'planned']
     plans: dict[PlanKey, list[dict]]
     reductions: dict[PlanKey, float]
@@ -64,6 +65,8 @@ class CalculationSnapshot(TypedDict):
     decision_evidence_hash: NotRequired[str]
     impact: NotRequired[dict]
     impact_hash: NotRequired[str]
+    road_analysis: NotRequired[dict]
+    road_analysis_hash: NotRequired[str]
 
 
 @dataclass(frozen=True)
@@ -83,3 +86,4 @@ class ComparisonResult:
     records: list[dict]
     conditions: list[str]
     series: list[dict] | None = None
+    road_analysis: dict | None = None

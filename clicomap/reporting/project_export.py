@@ -22,6 +22,7 @@ def regional_results_csv(calculation: CalculationSnapshot, names) -> bytes:
         export['comparison_basis'] = export.plan.map(lambda plan: comparison_basis(calculation['input'], plan))
     if active_shutdowns(calculation['input']):
         export['shutdown_sources'] = export.plan.map(lambda plan: sources_json(calculation['input'], plan))
+    _road_metadata(export, calculation)
     return export.to_csv(index=False).encode('utf-8-sig')
 
 
@@ -42,4 +43,17 @@ def project_series_csv(calculation: CalculationSnapshot) -> bytes:
         frame['comparison_basis'] = frame.plan.map(lambda plan: comparison_basis(calculation['input'], plan))
     if active_shutdowns(calculation['input']):
         frame['shutdown_sources'] = frame.plan.map(lambda plan: sources_json(calculation['input'], plan))
+    _road_metadata(frame, calculation)
+    if 'road_analysis' in calculation:
+        weights = {r['date']: r['annual_fraction'] for r in calculation['road_analysis']['daily_weights']}
+        frame['activity_annual_fraction'] = frame.period.map(weights)
     return frame.to_csv(index=False).encode('utf-8-sig')
+
+
+def _road_metadata(frame, calculation):
+    if 'road_comparison' in calculation['input']:
+        from clicomap.planning.road_comparison import SECTOR
+        profile = calculation['input']['road_comparison']['profile']
+        frame['source_sector'] = SECTOR
+        frame['activity_profile_mode'] = profile['mode']
+        frame['activity_profile_source'] = profile['source']

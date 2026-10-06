@@ -26,6 +26,10 @@ PROJECT_CONDITIONS = [EMISSION_CONDITIONS[0], EMISSION_CONDITIONS[1],
 
 def calculate_project(d: PlanningRequest, inputs: PlanningInputs, progress=None):
     capss, edges, weather, codes = inputs.capss, inputs.edges, inputs.weather, inputs.codes
+    annual_weights = None
+    if 'road_comparison' in d:
+        from .road_comparison import road_inventory, activity_weights
+        capss, annual_weights = road_inventory(d, capss), activity_weights(d)
     start, end = evaluation_window(d)
     reference = [PolicyScenario(**s) for s in active_reference(d)]
     records, series = [], []
@@ -34,7 +38,8 @@ def calculate_project(d: PlanningRequest, inputs: PlanningInputs, progress=None)
     summaries = [_ProjectSummary('annual' if d['project_kind'] == 'long_term' else 'daily', d['region']) for _ in plans]
     for chunks in _simulate_projects(capss, edges, codes, packages,
             start, end, d['base_year'], d['pollutant'], reference, ReferencePathway(d['activity'], d['factor']),
-            weather, d['max_km'], d['decay_km'], d['spill'], d['background'], progress=progress):
+            weather, d['max_km'], d['decay_km'], d['spill'], d['background'],
+            annual_weights=annual_weights, progress=progress):
         for summary, chunk in zip(summaries, chunks):
             summary.add(chunk)
     for plan, summary in zip(plans, summaries):

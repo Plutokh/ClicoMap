@@ -236,7 +236,9 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     elif calculation['input'].get('project_kind') == 'short_term':
         st.caption('이전 계산에는 관측·공식 예보 기록이 없습니다. 다시 계산하면 현재 조회 상태를 함께 기록합니다.')
     if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
-        with st.expander('연도별·시행일별 상세 추이', expanded=False):
+        road_analysis = 'road_analysis' in calculation
+        with st.expander('도로이동 NOx A/B 분석 · 일별 추이와 준수율' if road_analysis
+                         else '연도별·시행일별 상세 추이', expanded=road_analysis):
             project_results.render(calculation, stale=stale or editor_pending or not period_valid)
     # Direct-cost result integration belongs here, alongside the calculated
     # alternatives and before detailed results and the separate save/share step.

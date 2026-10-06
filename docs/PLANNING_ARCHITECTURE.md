@@ -21,6 +21,19 @@
 
 의존 흐름은 `dashboard → planning / reporting / data_access`, `reporting / data_access → planning`, `planning → scenarios / pipeline`이다. `planning`, `reporting`, `data_access`는 Streamlit과 dashboard를 import하지 않는다. 일반 계획 서비스는 자료 로딩·파일 쓰기·캐시를 관리하지 않는다. `daily_export`만 호출자가 지정한 출력 파일에 검증된 원장을 쓴다.
 
+## 도로이동 NOx A/B 선택 분석
+
+`planning/road_comparison.py`는 한 시군구·단기·NOx·차량 운행제한 A/B 각각 1개에 한정한
+입력 검증, 전체 연도 활동량 정규화, 준수율 민감도와 동률 전환점을 담당한다.
+`comparison.py`와 `daily_export.py`는 선택 필드가 있을 때 도로이동 재고만 기존 질량 엔진에 전달한다.
+다른 부문의 재고가 일별 가중치에 섞이지 않으며 기존 일반 계획 경로는 유지한다.
+
+선택적인 v5 입력 `road_comparison`과 결과 `road_analysis`/`road_analysis_hash`를 저장한다.
+기준 민감도 행은 실제 계산 요약과 대조하고 저장 재열기에는 해시·입력 범위·분석 수식을 검증한다.
+`dashboard/road_comparison.py`가 입력과 그래프, `reporting/road_comparison.py`가 저장 결과의
+HTML/SVG와 민감도 CSV를 제공한다. 일별 ZIP에도 분석 기록을 포함한다.
+검사는 `test_road_comparison.py`, `test_road_comparison_ui.py`를 사용한다.
+
 ## 화면 없는 호출
 
 ```python

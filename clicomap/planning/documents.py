@@ -119,6 +119,8 @@ def parse_document(raw, codes, receptor_ids):
                 validate_project_results(calculation, evaluation_window(calculation['input']))
             from .impact import validate_saved_impact
             validate_saved_impact(calculation)
+            from .road_comparison import validate_saved_analysis
+            validate_saved_analysis(calculation)
         migration_source_bytes(document)
         dumps(document)  # Reject NaN and Infinity, including inside imported metadata.
         return document, legacy

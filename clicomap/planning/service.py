@@ -15,6 +15,10 @@ def compute_plan(request: PlanningRequest, inputs: PlanningInputs,
         return ComparisonResult(research_comparisons(request, inputs.curve), list(inputs.curve.bundle['conditions']))
     if request.get('project_kind') in ('long_term', 'short_term'):
         records, series = calculate_project(request, inputs, progress)
+        if 'road_comparison' in request:
+            from .road_comparison import analyze_road_comparison, CONDITIONS
+            conditions = [*PROJECT_CONDITIONS[:2], *PROJECT_CONDITIONS[3:], *CONDITIONS]
+            return ComparisonResult(records, conditions, series, analyze_road_comparison(request, inputs.capss))
         return ComparisonResult(records, list(PROJECT_CONDITIONS), series)
     return ComparisonResult(calculate_emissions(request, inputs), list(EMISSION_CONDITIONS))
 
@@ -53,6 +57,13 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
         conditions.append(CONDITION)
     calculation = snapshot(draft, inputs.versions, result.records, conditions, result.series,
                            decision_evidence=decision_evidence)
+    if result.road_analysis is not None:
+        from copy import deepcopy
+        from .documents import fingerprint
+        from .road_comparison import validate_saved_analysis
+        calculation['road_analysis'] = deepcopy(result.road_analysis)
+        calculation['road_analysis_hash'] = fingerprint(calculation['road_analysis'])
+        validate_saved_analysis(calculation)
     if 'assessment' in draft:
         from .impact import evaluate_impact
         from .documents import fingerprint

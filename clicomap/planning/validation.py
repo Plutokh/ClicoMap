@@ -29,6 +29,8 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
         from .impact_contract import validate_assessment
         validate_assessment(draft['assessment'])
         expected.add('assessment')
+    if 'road_comparison' in draft:
+        expected.add('road_comparison')
     if set(draft) != expected:
         raise ValueError('계획의 필수 항목이 없거나 알 수 없는 항목이 있습니다.')
     kind = draft.get('project_kind', 'legacy')
@@ -95,6 +97,9 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
             raise ValueError(f'평가기간은 시작일 이후 최대 {limit}일까지 선택해 주세요.')
         if not draft['base_year'] < start.year <= end.year <= draft['base_year'] + 5:
             raise ValueError('평가기간은 배출 기준연도 다음 해부터 5년 이내여야 합니다.')
+    if 'road_comparison' in draft:
+        from .road_comparison import validate_road_comparison
+        validate_road_comparison(draft)
     return deepcopy(draft)
 
 

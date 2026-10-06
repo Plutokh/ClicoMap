@@ -167,6 +167,9 @@ def render():
     draft['b_enabled'] = st.session_state.pw_b_enabled
     # Widget events update state before this run; include the latest saved name.
     draft['name'] = st.session_state.pw_name
+    with scenario_tab:
+        from .road_comparison import render_inputs as render_road_inputs
+        render_road_inputs(draft)
     document = update_draft(document, draft)
     st.session_state.planning_documents[mode] = document
     versions = data.data_versions(mode, curve)
