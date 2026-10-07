@@ -36,8 +36,11 @@ def add_restriction(app):
     app.slider(key=ekey(app, 'rp_excluded')).set_value(10.).run()
     app.slider(key=ekey(app, 'rp_compliance')).set_value(80.).run()
     app.slider(key=ekey(app, 'rp_activity_reduction')).set_value(100.).run()
-    options = app.multiselect(key=ekey(app, 'rp_active_dates')).options
-    app.multiselect(key=ekey(app, 'rp_active_dates')).set_value([options[i].split(' ')[0] for i in (0, 2, 5)]).run()
+    calendar_key = ekey(app, 'rp_active_dates')
+    options = list(app.session_state[calendar_key])
+    app.button(key='calendar:' + calendar_key + '_none').click().run()
+    for index in (0, 2, 5):
+        app.button(key='calendar:' + calendar_key + '_day_' + options[index]).click().run()
     app.button(key=ekey(app, 'rp_submit')).click().run()
     assert not app.exception
 

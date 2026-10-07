@@ -81,7 +81,7 @@ def render():
     scenario_tab, result_tab, save_tab = st.tabs(['시나리오 설정', '결과 보기', '저장·공유'],
                                                key='planning_view', on_change='rerun')
     with scenario_tab:
-        region_column, policy_column = st.columns([.9, 1.35], gap='large')
+        region_column, policy_column = st.container(), st.container()
     with save_tab:
         inputs_ui.render_import_panel(geo, curve)
     with region_column, st.container(border=True, key='planning_context'):
@@ -151,16 +151,19 @@ def render():
         if mode == 'research':
             inputs_ui.render_research_inputs(draft)
         else:
+            # Registered packages come first and use the full workspace width.
+            # The slot is filled after calculation with the latest saved snapshot.
+            plans_slot = st.empty()
             if not st.session_state.get(editor_key('rp_targets')):
                 st.session_state[editor_key('rp_targets')] = [draft['region']]
             if mode == 'emissions':
                 with st.expander('새 정책 작성 · 입력 초기화', expanded=False):
                     st.button('내 지역에 새 정책 작성', on_click=state.reset_editor, args=(draft['region'],), key='pw_use_region')
-            editor_pending = editor.render_editor(geo, geo.sgg_code.tolist(), names, date(draft['year'], 1, 1),
-                draft['base_year'], draft.get('project_kind', 'legacy'), *evaluation_window(draft), capss=capss)
+            with st.expander('정책 한 개 추가·수정', expanded=True):
+                st.caption('등록한 여러 정책은 같은 안에서 함께 계산됩니다. 각 정책의 비율과 시행일을 따로 지정하세요.')
+                editor_pending = editor.render_editor(geo, geo.sgg_code.tolist(), names, date(draft['year'], 1, 1),
+                    draft['base_year'], draft.get('project_kind', 'legacy'), *evaluation_window(draft), capss=capss)
             editor_pending = bool(editor_pending or st.session_state.get('regional_editing'))
-            # Fill after calculation so the registered cards match the latest snapshot.
-            plans_slot = st.empty()
     draft['input_note'] = st.session_state.pw_input_note
     draft['plans'] = {key: deepcopy(st.session_state[package]) for key, package in PACKAGES.items()}
     draft['reductions'] = {key: st.session_state.get(f'pw_rate_{key}', 0.) for key in PACKAGES}

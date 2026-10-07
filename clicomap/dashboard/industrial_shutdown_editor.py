@@ -8,6 +8,7 @@ from clicomap.scenarios.industrial_shutdown import CONDITION, SOURCE_URL
 from .planning_keys import editor_key
 from .planning_state import reset_editor
 from .policy_presentation import PLAN_LABELS, SPECIES_LABELS
+from .schedule_picker import date_range
 
 
 def render(codes, names, base_year, start, end, capss, save):
@@ -44,10 +45,10 @@ def render(codes, names, base_year, start, end, capss, save):
                               key=editor_key('rp_shutdown_amount'))
     source = st.text_input('배출자료 출처·대상 설비', max_chars=1000, key=editor_key('rp_shutdown_source'),
                           placeholder=f'예: {source_year}년 배출실적 집계 / ○○사업장 보일러 1·2호기 / NOx')
-    a, b = st.columns(2)
-    a.date_input('중단 시작일', key=editor_key('rp_shutdown_start'))
-    b.date_input('중단 종료일', key=editor_key('rp_shutdown_end'))
-    begin, finish = (str(st.session_state[editor_key('rp_shutdown_' + name)]) for name in ('start', 'end'))
+    begin, finish = date_range('중단 운영 기간', editor_key('rp_shutdown_range'),
+        editor_key('rp_shutdown_start'), editor_key('rp_shutdown_end'),
+        start=date.fromisoformat(start), end=date.fromisoformat(end))
+    begin, finish = str(begin), str(finish)
     st.caption('선택 기간의 매일 24시간, 해당 연소설비가 완전히 중단되는 경우입니다. 입력 배출량은 해당 설비·물질·연도에 한정하세요.')
     with st.expander('산정 근거와 적용 조건'):
         st.write('계산식: 대상 연간 배출량 × 중단일수 ÷ 평가연도 일수. 연간 변화 가정이 있으면 함께 반영합니다.')

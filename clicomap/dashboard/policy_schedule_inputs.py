@@ -1,7 +1,7 @@
 """Explicit operating dates and activity assumptions for temporary measures."""
-from datetime import date, timedelta
 import streamlit as st
 from .planning_keys import editor_key
+from .schedule_picker import date_options, day_calendar
 
 
 def render(start, end, *, vehicle):
@@ -14,15 +14,9 @@ def render(start, end, *, vehicle):
             if key in st.session_state:
                 st.session_state[key] = st.session_state[key]
         return {}
-    span = (end - start).days + 1
-    options = [str(start + timedelta(days=i)) for i in range(span)] if 0 < span <= 366 else []
-    if editor_key('rp_active_dates') not in st.session_state:
-        st.session_state[editor_key('rp_active_dates')] = options.copy()
-    st.session_state[editor_key('rp_active_dates')] = [day for day in st.session_state[editor_key('rp_active_dates')] if day in options]
-    if options and st.button('평일로 시행일 채우기', key=editor_key('rp_weekdays')):
-        st.session_state[editor_key('rp_active_dates')] = [day for day in options if date.fromisoformat(day).weekday() < 5]
-    selected = st.multiselect('실제 시행일', options, key=editor_key('rp_active_dates'),
-        format_func=lambda value: f'{value} ({"월화수목금토일"[date.fromisoformat(value).weekday()]})')
+    options = date_options(start, end)
+    selected = day_calendar('실제 시행일 · 날짜를 눌러 선택·해제', options, editor_key('rp_active_dates'),
+        weekdays_key=editor_key('rp_weekdays'))
     st.caption('공휴일 자료는 아직 연결하지 않았습니다. 달력에서 공휴일·제외일을 직접 빼 주세요.')
     hours = st.slider('일별 운영 시간 (시)', 0, 24, (0, 24), key=editor_key('rp_hours'))
     old_hours = st.session_state.get(editor_key('rp_last_hours'), hours)

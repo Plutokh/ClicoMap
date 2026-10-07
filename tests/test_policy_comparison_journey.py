@@ -179,7 +179,9 @@ def test_short_term_schedule_changes_invalid_dates_and_kind_switch(app):
     app.slider(key=key(app, 'compliance')).set_value(80.)
     app.slider(key=key(app, 'activity_reduction')).set_value(100.).run()
     start = app.date_input(key=key(app, 'start')).value
-    app.multiselect(key=key(app, 'active_dates')).set_value([str(start)]).run()
+    calendar_key = key(app, 'active_dates')
+    app.button(key='calendar:' + calendar_key + '_none').click().run()
+    app.button(key='calendar:' + calendar_key + '_day_' + str(start)).click().run()
     app.slider(key=key(app, 'hours')).set_value((6, 21)).run()
     app.slider(key=key(app, 'time_activity')).set_value(70.).run()
     app.button(key=key(app, 'submit')).click().run()
@@ -193,7 +195,7 @@ def test_short_term_schedule_changes_invalid_dates_and_kind_switch(app):
     assert app.slider(key=key(app, 'compliance')).value == 60.
     assert app.slider(key=key(app, 'hours')).value == (6, 21)
     assert app.slider(key=key(app, 'time_activity')).value == 70.
-    assert app.multiselect(key=key(app, 'active_dates')).value == [str(start)]
+    assert app.session_state[calendar_key] == [str(start)]
     assert app.button(key='pw_calculate').disabled
     app.selectbox(key=key(app, 'kind')).set_value('사업장 일시 가동제한').run()
     app.date_input(key=key(app, 'end')).set_value(date(start.year - 1, 1, 1)).run()
@@ -202,11 +204,12 @@ def test_short_term_schedule_changes_invalid_dates_and_kind_switch(app):
     assert any('종료일' in error.value for error in app.error)
     assert doc(app, 'short_term')['draft']['plans']['A'] == original
     app.date_input(key=key(app, 'end')).set_value(start).run()
-    assert app.multiselect(key=key(app, 'active_dates')).value == [str(start)]
+    assert app.session_state[calendar_key] == [str(start)]
     assert app.slider(key=key(app, 'hours')).value == (6, 21)
     assert app.slider(key=key(app, 'time_activity')).value == 70.
     app.button(key=key(app, 'weekdays')).click().run()
-    app.multiselect(key=key(app, 'active_dates')).set_value([str(start)]).run()
+    app.button(key='calendar:' + calendar_key + '_none').click().run()
+    app.button(key='calendar:' + calendar_key + '_day_' + str(start)).click().run()
     app.button(key=key(app, 'submit')).click().run()
     assert not app.exception and not app.error
     plans = doc(app, 'short_term')['draft']['plans']

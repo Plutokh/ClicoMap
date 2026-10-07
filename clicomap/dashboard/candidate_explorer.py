@@ -11,6 +11,7 @@ from clicomap.planning.documents import fingerprint, dumps
 from clicomap.planning.state import update_draft
 from . import theme, planning_state
 from . import candidate_decision
+from .schedule_picker import day_calendar
 
 
 STATUS = {'pass': '설정한 조건 충족', 'fail': '조건 미충족', 'unknown': '비용 자료 필요'}
@@ -88,7 +89,7 @@ def render(draft, capss, versions, *, blocked=False):
                        f"운영 {policy['daily_start_hour']}~{policy['daily_end_hour']}시. 차량 등록대수 비중이 배출 비중과 같다는 검증은 없습니다.")
             dates = [d.date().isoformat() for d in pd.date_range(draft['start'], draft['end'])]
             st.session_state.setdefault('cx_dates', config['eligible_dates'])
-            config['eligible_dates'] = st.multiselect('시행 가능한 날짜', dates, key='cx_dates')
+            config['eligible_dates'] = day_calendar('시행 가능한 날짜', dates, 'cx_dates')
             st.session_state.setdefault('cx_rates', [v * 100 for v in config['compliance_grid']])
             options = sorted(set(range(0, 101, 5)) | set(st.session_state.cx_rates))
             config['compliance_grid'] = [v / 100 for v in sorted(st.multiselect('예상 준수율 후보 (%)', options, key='cx_rates', format_func=lambda v: f'{v:g}'))]

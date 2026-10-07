@@ -1,4 +1,5 @@
 """Two-question policy editor with advanced assumptions kept collapsed."""
+from datetime import date
 import streamlit as st
 from clicomap.planning.policy_actions import ACTION_LABELS, action_defaults, make_action, missing_baseline
 from clicomap.scenarios.policy_catalog import kinds_for
@@ -6,6 +7,7 @@ from clicomap.scenarios.regional import PolicyScenario
 from .planning_keys import editor_key
 from .policy_presentation import PLAN_LABELS
 from .planning_state import reset_editor
+from .schedule_picker import date_range, date_options, day_calendar
 
 
 def render(codes, names, base_year, project_kind, start, end, capss, save, render_error):
@@ -24,6 +26,24 @@ def render(codes, names, base_year, project_kind, start, end, capss, save, rende
     amount = st.number_input(label, 0., 100., step=5., key=editor_key('rp_action_amount'))
     st.caption(hint)
     st.caption(f'{", ".join(names.get(code, code) for code in targets)} · {start[:4] if effect == "persistent" else start}부터 적용')
+    with st.expander('정책 시행 기간·날짜', expanded=effect == 'temporary'):
+        begin, finish = date_range('정책 운영 기간' if effect == 'temporary' else '신규 도입 기간',
+            editor_key('rp_action_range'), editor_key('rp_action_start'), editor_key('rp_action_end'),
+            start=date.fromisoformat(start), end=date.fromisoformat(end))
+        valid_dates = isinstance(begin, date) and isinstance(finish, date) and begin <= finish
+        if not valid_dates:
+            st.error('정책 시작일과 종료일을 모두 입력하고 종료일을 시작일 이후로 선택하세요.')
+        selected = None
+        options = []
+        if effect == 'temporary' and valid_dates:
+            options = date_options(begin, finish)
+            selected = day_calendar('이 정책을 시행할 날짜', options, editor_key('rp_action_dates'))
+            if not selected:
+                st.error('시행할 날짜를 한 개 이상 선택하세요.')
+        if valid_dates:
+            start, end = begin.isoformat(), finish.isoformat()
+        if effect == 'persistent':
+            st.caption('도입 종료 뒤에도 도입된 차량·시설의 효과가 유지됩니다.')
     defaults = action_defaults(policy_type, effect)
     profile = {}
     with st.expander('계산 가정 조정', expanded=False):
@@ -46,6 +66,14 @@ def render(codes, names, base_year, project_kind, start, end, capss, save, rende
     if base_year == 2020:
         st.warning('2020년 배출자료는 보정본 연결 전입니다. 다른 기준연도를 선택해 주세요.')
     record = make_action(policy_type, effect, targets, start, end, pollutant, amount, profile)
+    if selected is not None:
+        old_dates = old.get('active_dates') if editing else None
+        record['active_dates'] = None if selected == options and old_dates is None else tuple(selected)
+    if editing:
+        # Simple ratio editing must not erase imported hours, exclusions or notes.
+        for field in ('daily_start_hour', 'daily_end_hour', 'time_activity_fraction', 'excluded_fraction',
+                      'target_group', 'assumption_note', 'ramp_months', 'implementation_lag_months'):
+            record[field] = old[field]
     costs = st.session_state.get('pw_decision_support', {}).get('economics', {})
     activity = costs.get('activity') if costs.get('enabled') else None
     if effect == 'persistent' and activity and st.session_state.pw_region in targets:
@@ -63,7 +91,8 @@ def render(codes, names, base_year, project_kind, start, end, capss, save, rende
     pending = bool(editing or amount > 0)
     if st.button(f'{PLAN_LABELS[package]} 수정 반영' if editing else f'{PLAN_LABELS[package]}에 정책 추가',
                  key=editor_key('rp_submit'), type='primary', width='stretch',
-                 disabled=amount <= 0 or profile['coverage'] <= 0 or missing or base_year == 2020):
+                 disabled=amount <= 0 or profile['coverage'] <= 0 or missing or base_year == 2020 or not valid_dates
+                    or selected is not None and not selected):
         try:
             save(PolicyScenario(**record), package, codes, base_year, project_kind)
         except ValueError as exc:

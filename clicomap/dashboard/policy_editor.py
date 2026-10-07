@@ -27,6 +27,8 @@ def queue_edit(package, index):
 def load_editor():
     if st.session_state.pop('_regional_action_saved', False):
         st.session_state[editor_key('rp_action_amount')] = 0.
+        for name in ('rp_action_range', 'rp_action_start', 'rp_action_end', 'rp_action_dates', 'rp_action_dates_options'):
+            st.session_state.pop(editor_key(name), None)
     if st.session_state.pop('_regional_shutdown_saved', False):
         st.session_state[editor_key('rp_shutdown_amount')] = 0.
         st.session_state[editor_key('rp_shutdown_source')] = ''
@@ -49,12 +51,21 @@ def load_editor():
         for field, source in [('coverage', 'eligible_fraction'), ('efficiency', 'efficiency'),
                               ('compliance', 'compliance_fraction'), ('activity', 'activity_reduction_fraction')]:
             st.session_state[editor_key(f'rp_action_{spec["policy_type"]}_{spec["effect_mode"]}_{field}')] = float(spec[source]) * 100
+        begin, finish = date.fromisoformat(spec['start_date']), date.fromisoformat(spec['end_date'])
+        st.session_state[editor_key('rp_action_range')] = (begin, finish)
+        st.session_state[editor_key('rp_action_start')] = begin
+        st.session_state[editor_key('rp_action_end')] = finish
+        from .schedule_picker import date_options
+        options = date_options(begin, finish)
+        st.session_state[editor_key('rp_action_dates')] = list(spec['active_dates']) if spec.get('active_dates') is not None else options
+        st.session_state[editor_key('rp_action_dates_options')] = options
         st.session_state['regional_editing'] = (package, index)
         return
     if is_shutdown(spec):
         for field, value in {'amount': float(spec['shutdown_baseline_tpy']), 'source': spec['shutdown_source'],
                              'start': date.fromisoformat(spec['start_date']), 'end': date.fromisoformat(spec['end_date'])}.items():
             st.session_state[editor_key('rp_shutdown_' + field)] = value
+        st.session_state[editor_key('rp_shutdown_range')] = (date.fromisoformat(spec['start_date']), date.fromisoformat(spec['end_date']))
         st.session_state[editor_key('rp_package')] = package
         st.session_state['regional_editing'] = (package, index)
         if st.session_state.pop('_regional_cancel_edit', False):
@@ -82,6 +93,7 @@ def load_editor():
               'species': list(spec.get('pollutants') or SPECIES_LABELS), 'package': package}
     for name, value in values.items():
         st.session_state[editor_key(f'rp_{name}')] = value
+    st.session_state[editor_key('rp_range')] = (values['start'], values['end'])
     for name, field, default in [('excluded', 'excluded_fraction', 0.), ('compliance', 'compliance_fraction', 1.),
                                   ('activity_reduction', 'activity_reduction_fraction', 1.), ('time_activity', 'time_activity_fraction', 1.)]:
         st.session_state[editor_key(f'rp_{name}')] = float(spec.get(field, default)) * 100
@@ -93,6 +105,8 @@ def load_editor():
         st.session_state[editor_key('rp_active_dates')] = list(spec['active_dates'])
     else:
         st.session_state.pop(editor_key('rp_active_dates'), None)
+    from .schedule_picker import date_options
+    st.session_state[editor_key('rp_active_dates_options')] = date_options(values['start'], values['end'])
     st.session_state['regional_editing'] = (package, index)
     if st.session_state.pop('_regional_cancel_edit', False):
         st.session_state.pop('regional_editing', None)
@@ -161,6 +175,8 @@ def save_policy(draft, package, codes, base_year, project_kind):
     candidate = asdict(draft)
     destination = st.session_state[package]
     others = [s for i, s in enumerate(destination) if not editing or (package, i) != tuple(editing)]
+    if len(others) >= 100:
+        raise ValueError('한 계획에는 최대 100개 정책을 담을 수 있습니다.')
     if policy_identity(candidate) in {policy_identity(s) for s in others}:
         raise ValueError('Duplicate identical measure')
     validate_goal_overlap([*others, candidate])
@@ -223,9 +239,14 @@ def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='le
     st.caption('대상 비중은 감축률과 다릅니다. 확인한 대상의 배출 비중을 입력하거나 가정임을 아래에 기록하세요.')
     extras = {}
     with st.expander('기간 · 물질 · 실현율', expanded=False):
-        start = st.date_input('정책 시작일', date.fromisoformat(evaluation_start) if evaluation_start else date(when.year, 1, 1), key=editor_key('rp_start'))
-        end = st.date_input('신규 도입 종료일' if effect == 'persistent' else '운영 종료일',
-                            date.fromisoformat(evaluation_end) if evaluation_end else date(when.year, 12, 31), key=editor_key('rp_end'))
+        if project_kind == 'short_term':
+            from .schedule_picker import date_range
+            start, end = date_range('정책 운영 기간', editor_key('rp_range'), editor_key('rp_start'), editor_key('rp_end'),
+                start=date.fromisoformat(evaluation_start), end=date.fromisoformat(evaluation_end))
+        else:
+            start = st.date_input('정책 시작일', date.fromisoformat(evaluation_start) if evaluation_start else date(when.year, 1, 1), key=editor_key('rp_start'), format='YYYY-MM-DD')
+            end = st.date_input('신규 도입 종료일' if effect == 'persistent' else '운영 종료일',
+                                date.fromisoformat(evaluation_end) if evaluation_end else date(when.year, 12, 31), key=editor_key('rp_end'), format='YYYY-MM-DD')
         valid_dates = isinstance(start, date) and isinstance(end, date) and start <= end
         if start is None or end is None:
             st.error('정책 시작일과 종료일의 날짜를 모두 입력해 주세요.')

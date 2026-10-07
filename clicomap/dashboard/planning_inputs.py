@@ -121,7 +121,7 @@ def render_copy_controls(draft):
                           disabled=bool(st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit')),
                           on_click=state.activate_plan, args=(plan,))
         label = '기준 계획' if selected == PACKAGES['reference'] else ('B안' if selected == PACKAGES['B'] else 'A안')
-        st.caption(f'현재 {label} 작성 중 · 입력한 내용은 아래 추가 버튼을 눌러 등록하세요.' if not (st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit'))
+        st.caption(f'현재 {label} 작성 중 · 한 안에 여러 정책을 추가하면 함께 적용됩니다. A/B는 서로 다른 정책 묶음입니다.' if not (st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit'))
                    else '정책 수정 중 · 수정 저장 또는 취소 후 다른 안을 선택할 수 있습니다.')
         copy, manage = st.columns([1, 1])
         has_b = bool(st.session_state[PACKAGES['B']])
@@ -161,7 +161,7 @@ def _render_copy_controls(draft, *, include_copy_b=True):
             st.button('A안 복사해 B안 만들기', on_click=state.copy_plan, args=('A', 'B'), width='stretch', key='pw_copy_b')
 
 
-def _render_policy_records(key, names):
+def _render_policy_records(key, names, *, disabled=False):
     package = PACKAGES[key]
     for index, spec in enumerate(st.session_state[package]):
         st.write(f'**{index + 1}. {policy_description(spec, names)}**')
@@ -174,39 +174,56 @@ def _render_policy_records(key, names):
         if is_shutdown(spec):
             basis = f'입력 배출자료 기반 · {spec["shutdown_baseline_year"]}년 · 전면중단 가정'
         st.caption(f'{spec["start_date"]} ~ {spec["end_date"]} · {basis} · {", ".join(spec.get("pollutants") or SPECIES_LABELS)}')
+        if spec.get('effect_mode', 'persistent') == 'persistent':
+            st.caption('도입 기간 · 도입 종료 후에도 효과 유지')
+        elif spec.get('active_dates') is not None:
+            dates = spec['active_dates']
+            st.caption(f'선택 시행 {len(dates)}일 · ' + ', '.join(d[5:] for d in dates[:8]) + (' 외' if len(dates) > 8 else ''))
+        else:
+            st.caption('운영 기간의 매일 시행')
         if spec.get('pollutants') is None:
             st.warning('이전 파일에 적용 물질이 지정되지 않아 모든 물질 감축으로 가정합니다. 수정에서 실제 대상 물질을 선택해 주세요.')
-        a, b = st.columns(2)
-        a.button('수정', key=f'edit_{package}_{index}', on_click=editor.queue_edit, args=(package, index), width='stretch')
-        b.button('삭제', key=f'delete_{package}_{index}', on_click=editor.remove_policy, args=(package, index), width='stretch')
+        a, b, c = st.columns(3) if key in ('A', 'B') else (*st.columns(2), None)
+        a.button('수정', key=f'edit_{package}_{index}', on_click=editor.queue_edit, args=(package, index), width='stretch', disabled=disabled)
+        b.button('삭제', key=f'delete_{package}_{index}', on_click=editor.remove_policy, args=(package, index), width='stretch', disabled=disabled)
+        if c is not None:
+            from .policy_packages import copy_policy
+            target = 'B' if key == 'A' else 'A'
+            c.button(f'{target}안에 복사', key=f'copy_{package}_{index}', on_click=copy_policy,
+                args=(key, index, target), width='stretch', disabled=disabled or bool(st.session_state.get('regional_editing')),
+                help='정책 한 개를 추가합니다. 같은 정책이나 중복 대상은 추가하지 않습니다. 대상 안의 기존 정책은 유지됩니다.')
+        st.divider()
 
 
 def render_plans(draft, names, calculation=None):
-    keys = ['A', 'B'] if st.session_state.pw_b_enabled else ['A']
-    if not any(st.session_state[PACKAGES[key]] for key in keys) and not st.session_state.pw_b_enabled and draft['reference_mode'] != 'planned':
-        return
-    st.markdown('#### 등록한 계획')
+    keys = ['A', 'B']
+    st.markdown('#### 정책 묶음 구성')
+    problem = st.session_state.pop('policy_package_error', None)
+    if problem:
+        st.warning(problem)
     for col, key in zip(st.columns(len(keys)), keys):
         records = st.session_state[PACKAGES[key]]
         enabled = key == 'A' or st.session_state.pw_b_enabled
         with col, st.container(border=True):
             st.markdown(f'**{key}안 · 등록 정책 {len(records)}개**')
             if not enabled:
-                st.caption('비교 제외 · 등록한 정책은 보존됩니다. 위의 «B안도 함께 비교»를 켜면 다시 사용할 수 있습니다.')
-                continue
-            if calculation is None:
+                st.caption('비교 제외 · 등록한 정책은 보존됩니다. «비교 대상 관리»에서 B안을 켜거나 B안 작성 버튼을 누르세요.')
+            elif calculation is None:
                 st.caption('미계산 · 등록한 정책으로 비교를 시작하세요.')
             elif records != calculation['input']['plans'][key]:
                 st.caption('정책 변경 · 다시 계산 필요')
             else:
                 st.caption('마지막 계산과 등록 정책 동일 · 지역·기간 등 공통 조건도 확인하세요.')
             if not records:
-                st.caption('추가 조치 없음 · 기준 재고의 과거 정책은 유지합니다.')
+                st.info('정책을 하나씩 추가해 복합 계획을 만드세요. 예: 차량 2부제 + 사업장 일시 가동제한' if draft.get('project_kind') == 'short_term' else '정책을 하나씩 추가해 복합 계획을 만드세요. 예: 전기차 전환 + 사업장 저감시설 도입')
                 if key == 'B':
-                    st.info('B안이 비어 있습니다. A안을 복사하거나 편집할 계획에서 B안을 골라 정책을 추가하세요. 빈 B안은 추가 조치 없음으로 비교됩니다.')
+                    st.info('B안이 비어 있습니다. A안을 복사하거나 편집할 계획에서 B안을 골라 정책을 추가하세요. 비교를 켠 상태의 빈 B안은 추가 조치 없음입니다.')
             else:
-                with st.expander(f'{key}안 정책 목록 · 수정·삭제', expanded=True):
-                    _render_policy_records(key, names)
+                _render_policy_records(key, names, disabled=not enabled)
+            from .policy_packages import start_policy
+            st.button(f'{key}안에 새 대책 작성', key=f'pw_new_{key}', on_click=start_policy, args=(key,),
+                width='stretch', disabled=bool(st.session_state.get('regional_editing')),
+                help='아래 작성 입력을 초기화합니다. 등록된 정책은 유지됩니다.')
     if draft['reference_mode'] == 'planned':
         records = st.session_state[PACKAGES['reference']]
         with st.expander(f'기준 계획 · 등록 정책 {len(records)}개'):
@@ -216,6 +233,9 @@ def render_plans(draft, names, calculation=None):
                 st.caption('추가 조치 없음 · 기준 재고의 과거 정책은 유지합니다.')
     if draft['reference_mode'] == 'planned':
         st.caption('A/B는 독립적인 전체 계획입니다. 기준 변경이 A/B에 자동 적용되지는 않습니다. 유지할 조치는 기준에서 다시 복사하거나 해당 안에서 수정하세요.')
+    from .policy_packages import render_schedule
+    render_schedule(draft, names)
+    st.caption('서로 다른 부문의 정책을 함께 구성할 수 있습니다. 같은 대상의 실행량·전체 부문 목표가 겹치면 등록을 막습니다. 복합 농도 효과는 별도 검증이 필요합니다.')
 
 
 ASSUMPTION_FIELDS = ('activity', 'factor', 'background', 'max_km', 'decay_km', 'spill')
@@ -268,8 +288,16 @@ def render_project_period(draft, capss):
             st.session_state.pw_end_year = st.session_state.pw_year
         b.selectbox('평가 종료연도', list(range(st.session_state.pw_year, base + 6)), key='pw_end_year')
     else:
-        start = a.date_input('평가 시작일', date.fromisoformat(st.session_state.pw_start), key='pw_start_date')
-        end = b.date_input('평가 종료일', date.fromisoformat(st.session_state.pw_end), key='pw_end_date')
+        from .schedule_picker import date_range, choose_duration
+        from datetime import timedelta
+        first = st.session_state.get('pw_start_date') or date.fromisoformat(st.session_state.pw_start)
+        for col, days in zip(st.columns(3), (7, 14, 30)):
+            col.button(f'{days}일 평가', key=f'pw_period_{days}', on_click=choose_duration,
+                args=('pw_period_range', 'pw_start_date', 'pw_end_date', days, first), width='stretch',
+                disabled=(first + timedelta(days=days-1)).year > base + 5)
+        start, end = date_range('평가기간 · 달력에서 시작일과 종료일 선택', 'pw_period_range', 'pw_start_date', 'pw_end_date',
+            start=date.fromisoformat(st.session_state.pw_start), end=date.fromisoformat(st.session_state.pw_end),
+            help='시작 날짜와 종료 날짜를 순서대로 클릭하세요. 기간 버튼으로 7·14·30일을 빠르게 맞출 수 있습니다.')
         if start is None or end is None:
             st.error('평가 시작일과 종료일을 모두 입력해 주세요. 저장된 계획은 유지됩니다.')
             valid = False
