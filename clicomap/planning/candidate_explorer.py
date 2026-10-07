@@ -49,8 +49,14 @@ def _number(value, high, label):
 def validate_config(draft, config):
     if draft.get('project_kind') != 'short_term' or draft['workflow'] != 'emissions' or draft['pollutant'] != 'NOx':
         raise ValueError('후보 탐색은 한 시군구의 단기 도로이동 NOx에서 사용하세요.')
-    if not isinstance(config, dict) or set(config) != set(defaults(draft)) or config['version'] != VERSION:
+    expected = set(defaults(draft))
+    if isinstance(config, dict) and 'decision_cases' in config:
+        expected.add('decision_cases')
+    if not isinstance(config, dict) or set(config) != expected or config['version'] != VERSION:
         raise ValueError('후보 탐색 입력의 형식과 버전을 확인하세요.')
+    if 'decision_cases' in config:
+        from .candidate_decision import validate_cases
+        validate_cases(config['decision_cases'])
     start, end = map(date.fromisoformat, evaluation_window(draft))
     if start > end or (end - start).days >= 30:
         raise ValueError('탐색 평가기간은 최대 30일입니다.')
@@ -108,6 +114,8 @@ def validate_config(draft, config):
         ref.validate([draft['region']])
         if ref.policy_type != 'vehicle_restriction' or (ref.pollutants is not None and 'NOx' not in ref.pollutants):
             raise ValueError('예정 기준도 선택 지역의 NOx 차량 운행제한이어야 합니다.')
+        if 'decision_cases' in config and ref.input_basis not in ('detailed', 'policy_action_v1'):
+            raise ValueError('공통 가정 비교의 예정 기준은 준수율·주행 감소를 적용할 수 있는 세부 차량 운행제한이어야 합니다.')
 
 
 def context(draft):
@@ -152,7 +160,9 @@ def explore(draft, capss, config, versions=None):
     rows = []
     complete = all(v is not None for v in config['costs'].values())
     costs = config['costs']
-    for count in range(1, min(config['max_restriction_days'], len(dates)) + 1):
+    # Also evaluate longer prefixes for explicit day-limit relaxation guidance.
+    # They stay outside the selectable grid until the user changes that limit.
+    for count in range(1, len(dates) + 1):
         active = sorted(dates[:count])
         for rate in config['compliance_grid']:
             policy = replace(PolicyScenario(**config['template']), active_dates=tuple(active), compliance_fraction=rate)
@@ -178,6 +188,8 @@ def explore(draft, capss, config, versions=None):
                 unit_cost_million_krw_per_tonne=outlay / reduction if outlay is not None and reduction > 0 else None,
                 checks=checks, status=status, policy=asdict(policy))
             rows.append(row)
+    all_rows = rows
+    rows = [r for r in all_rows if r['scheduled_days'] <= config['max_restriction_days']]
     feasible = [r for r in rows if r['status'] == 'pass']
     least = min((r for r in feasible if r['budget_outlay'] is not None),
         key=lambda r: (r['budget_outlay'], r['scheduled_days'], -r['reduction_tonnes'], r['candidate_id']), default=None)
@@ -188,6 +200,8 @@ def explore(draft, capss, config, versions=None):
         feasible_count=len(feasible), cheapest_id=least['candidate_id'] if least else None,
         maximum_reduction_id=best['candidate_id'] if best else None, policy_effect_validated=False,
         interpretation='declared_grid_and_cost_assumptions_not_global_optimum')
+    from .candidate_decision import build_decision
+    result['decision'] = build_decision(draft, config, rows, all_rows, weights, inventory, versions or {})
     result['result_hash'] = fingerprint(result)
     return result
 

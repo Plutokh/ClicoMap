@@ -10,6 +10,7 @@ from clicomap.planning.candidate_explorer import defaults, context, explore, sou
 from clicomap.planning.documents import fingerprint, dumps
 from clicomap.planning.state import update_draft
 from . import theme, planning_state
+from . import candidate_decision
 
 
 STATUS = {'pass': '설정한 조건 충족', 'fail': '조건 미충족', 'unknown': '비용 자료 필요'}
@@ -95,6 +96,7 @@ def render(draft, capss, versions, *, blocked=False):
             config['schedule_order'] = st.selectbox('제한일을 늘릴 때 날짜 선택 순서', ['earliest', 'activity'], key='cx_order',
                 format_func=lambda v: '빠른 날짜부터' if v == 'earliest' else '가정한 도로 활동량이 큰 날짜부터')
             st.caption('도로 활동량 순서는 입력한 연간 활동 패턴에 따른 순서입니다. 고농도 예보 순위나 원인 분석이 아닙니다.')
+        candidate_decision.case_inputs(config)
         st.session_state['cx_config'] = deepcopy(config)
         if st.button('조건에 맞는 후보 탐색', key='cx_search', type='primary', disabled=blocked):
             try:
@@ -110,9 +112,15 @@ def render(draft, capss, versions, *, blocked=False):
             stale = True
         if stale:
             st.warning('탐색 조건·지역·기간·자료가 변경되었습니다. 다시 탐색해야 A/B에 넣을 수 있습니다.')
+        # Older in-memory results have no explanation; they require a fresh search.
+        if 'decision' not in result:
+            st.info('조건과 근거 안내를 보려면 후보를 다시 탐색하세요.')
+            return
+        candidate_decision.decision_overview(result, capss, versions, disabled=stale or blocked)
         rows = result['candidates']
         if not rows:
             st.info('탐색할 시행일이 없습니다. 최대 제한일과 시행 가능한 날짜를 확인하세요.')
+            candidate_decision.selected_pair(result, disabled=stale or blocked)
             return
         frame = pd.DataFrame([{k: r[k] for k in ('candidate_id', 'scheduled_days', 'compliance', 'reduction_tonnes', 'budget_outlay', 'status')} for r in rows])
         frame['판정'] = frame.status.map(STATUS)
@@ -128,6 +136,7 @@ def render(draft, capss, versions, *, blocked=False):
         st.plotly_chart(theme.style_fig(chart), width='stretch')
         st.dataframe(frame.drop(columns=['status']).rename(columns={'candidate_id': '후보', 'scheduled_days': '제한일',
             'compliance': '준수율 (%)', 'reduction_tonnes': 'NOx 감축량 (t)', 'budget_outlay': '공공 지출 (백만원)'}), hide_index=True, width='stretch')
+        candidate_decision.candidate_details(result, disabled=stale or blocked)
         feasible = [r for r in rows if r['status'] == 'pass']
         if result['input']['budget_million_krw'] is None:
             st.info('예산 한도가 미설정입니다. 설정한 감축 목표와 제한일 조건만 평가했습니다.')
@@ -146,8 +155,10 @@ def render(draft, capss, versions, *, blocked=False):
                     format_func=lambda v: f"{v} · {lookup[v]['scheduled_days']}일 / 준수율 {lookup[v]['compliance']:.0%} / {lookup[v]['reduction_tonnes']:.3f} t")
             st.caption('선택 후보가 기존 A/B 정책 전체를 교체합니다. 기준계획은 유지합니다. 전체 비용 가정은 해제하고, 기존 비금전 메모에는 재검토 표시를 붙입니다. 공공 지출은 판단 조건에 기록합니다.')
             st.button('선택 후보로 A/B 교체', key='cx_apply', on_click=_apply, args=(deepcopy(result), capss, deepcopy(versions)), disabled=stale or blocked)
+            candidate_decision.selected_pair(result, st.session_state.cx_A, st.session_state.cx_B, disabled=stale or blocked)
         else:
             st.info('조건을 모두 충족한 후보가 없습니다. 예산·최소 목표·시행일 또는 비용 근거를 확인하세요.')
+            candidate_decision.selected_pair(result, disabled=stale or blocked)
         exported = frame.copy()
         exported['active_dates'] = [json.dumps(r['active_dates'], ensure_ascii=False) for r in rows]
         exported['input_json'] = dumps(result['input'])
