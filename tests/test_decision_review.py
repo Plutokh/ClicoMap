@@ -214,3 +214,14 @@ def test_orphan_review_result_rejected(decision_case):
     document['calculation'] = plain
     with pytest.raises(ValueError, match='대응하는 입력'):
         parse_document(dumps(document), inputs.codes, [])
+
+
+def test_rehashed_boolean_result_cannot_impersonate_a_numeric_one(decision_case):
+    draft, inputs = decision_case
+    draft['decision_review']['budget_outlay']['A'] = 1.
+    calc = evaluate_plan(draft, inputs)
+    # Python compares True == 1.0, but the displayed/stored JSON must stay numeric.
+    calc['decision_review_result']['plans'][0]['budget_outlay_million_krw'] = True
+    calc['decision_review_hash'] = fingerprint(calc['decision_review_result'])
+    with pytest.raises(ValueError, match='판단 조건'):
+        parse_document(dumps(make_document(draft, calc)), inputs.codes, [])

@@ -113,5 +113,5 @@ def validate_saved_review(calculation):
         return
     result = calculation.get('decision_review_result')
     if (not isinstance(result, dict) or calculation.get('decision_review_hash') != fingerprint(result)
-            or result != evaluate_review(calculation)):
+            or fingerprint(result) != fingerprint(evaluate_review(calculation))):
         raise ValueError('저장된 판단 조건·결과가 계산 기록과 다릅니다.')
