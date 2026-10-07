@@ -75,7 +75,11 @@ def render_context(draft, geo, capss=None):
                 st.caption('동일 날짜 관측의 순위상관(−1~1), 최소 30쌍. 계절·배출 변화가 섞인 연관성이며 원인 기여도나 정책 효과가 아닙니다.')
             st.caption('배출원 변화, 기상에 따른 이동·확산, 대기 중 2차 생성이 함께 작용합니다. '
                        '자료 근거: [EPA 미세먼지 형성과 패턴](https://www.epa.gov/pmcourse/what-particle-pollution).')
+            from .history_replay import render as render_replay
+            render_replay(draft['region'])
             return
+        from .history_replay import render as render_replay
+        render_replay(draft['region'])
         with st.expander('직접 입력·저장된 기준 농도 (선택)', expanded=False):
             st.caption('자동 조회를 사용할 때는 직접 입력할 필요가 없습니다. 특정 상황을 가정하거나 기록한 값을 수정할 때 사용하세요.')
             _baseline_inputs(draft)
@@ -154,6 +158,10 @@ def render_economics(draft, *, blocked=False, calculation=None):
                            '기준계획의 비용을 차감합니다. 아래 직접 입력액은 해당 항목의 자동 비용을 대체합니다.')
             st.caption('직접 총액 입력: 초기 투자비는 시작 시점에 한 번, 나머지는 평가기간의 매년 같은 금액으로 계산합니다.' if annual
                        else '모든 금액은 선택한 단기 평가기간 전체의 합계입니다. 일별 금액을 넣지 마세요.')
+            from clicomap.reporting.calculation_explanation import ECONOMIC_NOTES
+            with st.expander('할인·감가상각·비건강 절감액은 어떻게 다룰까요?'):
+                for note in ECONOMIC_NOTES:
+                    st.write(note)
             if annual:
                 config['discount_pct'] = st.number_input('연 할인율 (%)', 0., 100., value=float(config['discount_pct']), step=.5, key='pw_ds_discount',
                     help='사용자 가정입니다. 0%는 할인하지 않는다는 뜻입니다. 반복 금액은 매년 말 발생하는 것으로 계산합니다.')

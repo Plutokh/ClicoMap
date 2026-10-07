@@ -215,6 +215,14 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
                 st.warning('이 차이는 이전 계산 기록입니다. 현재 입력으로 다시 계산하세요.')
     from .impact import render_results as render_impact_results
     render_impact_results(calculation, stale=stale or editor_pending or not period_valid)
+    from .decision_review import render_results as render_review_results
+    render_review_results(calculation, stale or editor_pending or not period_valid)
+    if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
+        from clicomap.reporting.calculation_explanation import explanation_html
+        with st.expander('이 결과가 나온 과정 · 재료와 계산 가정', expanded=False):
+            if stale or editor_pending or not period_valid:
+                st.caption('이전 계산 당시의 입력·자료·가정입니다.')
+            st.html(explanation_html(calculation))
     from clicomap.reporting.decision_support import support_html
     if calculation['input'].get('decision_support', {}).get('economics', {}).get('enabled'):
         with st.expander('비용 산정 근거 · 단가·절감액', expanded=False):

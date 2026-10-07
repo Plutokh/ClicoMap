@@ -38,6 +38,8 @@ def render(calculation, names, *, stale=False):
     st.markdown(f'### {names.get(d["region"], d["region"])} · 정책 비교')
     st.caption(f'{period_label(d)} · 추가 대책 없는 기준 대비' if d['reference_mode'] == 'none' else f'{period_label(d)} · 예정 계획 대비')
     st.caption(f'{"이전 계산" if stale else "계산 완료"} {timestamp:%Y-%m-%d %H:%M} · 금액은 평가기간 합계 현재가치')
+    outcome_view = st.radio('결과 표시 단위', ['금액과 물리 단위', '물리 단위 중심'],
+                            horizontal=True, key='pw_outcome_view')
     activity = 'activity' in d.get('decision_support', {}).get('economics', {})
     cost_rows = compare_costs(d, calculation) if activity else []
     fiscal = has_fiscal_cost(cost_rows)
@@ -67,16 +69,23 @@ def render(calculation, names, *, stale=False):
                 cost_note += ' · 직접 입력액 반영'
             cards[0] = (cost_label(row), values['cost'], cost_note, '')
             cards[2] = ('편익 − 선택 비용', values['net'], '예산 검토용 참고 차액', 'cm-net')
-        st.html('<div class="cm-money-grid">' + ''.join(
+        money_html = '<div class="cm-money-grid">' + ''.join(
             f'<section class="cm-money-card {css}" aria-label="{plan}안 {label}"><div class="cm-money-label">{label}</div>'
             f'<div class="cm-money-value">{escape(money_label(amount))}</div><div class="cm-money-note">{note}</div></section>'
-            for label, amount, note, css in cards) + '</div>')
+            for label, amount, note, css in cards) + '</div>'
+        if outcome_view == '금액과 물리 단위':
+            st.html(money_html)
         local = next((r for r in calculation['records'] if r['region'] == d['region'] and r['plan'] == plan), {})
         reduction = local.get('reduction_tonnes')
         a, b, c = st.columns(3)
         a.metric(f'{d["pollutant"]} 배출 감축', '미산출' if reduction is None else f'{reduction:,.1f} t')
-        b.metric('건강편익', money_label(values['health']))
-        c.metric('비건강 절감액', money_label(values['savings']))
+        health = [r['avoided_cases'] for r in calculation.get('impact', {}).get('health_totals', [])
+                  if r['case'] == 'central' and r['plan'] == plan]
+        b.metric('건강효과 · 회피건수', '미산출' if not health else f'{sum(health):,.3g} 건')
+        if outcome_view == '금액과 물리 단위':
+            c.metric('비건강 절감액', money_label(values['savings']))
+        else:
+            c.caption('건강효과는 연결된 평가 인구·건강 결과의 기준 가정 합계입니다. 미산출은 효과 0을 뜻하지 않습니다.')
         if activity:
             from clicomap.reporting.activity_costs import breakdown_html
             row = next((r for r in cost_rows if r['plan'] == plan), None)

@@ -31,6 +31,8 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
         expected.add('assessment')
     if 'road_comparison' in draft:
         expected.add('road_comparison')
+    if 'decision_review' in draft:
+        expected.add('decision_review')
     if set(draft) != expected:
         raise ValueError('계획의 필수 항목이 없거나 알 수 없는 항목이 있습니다.')
     kind = draft.get('project_kind', 'legacy')
@@ -100,6 +102,9 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
     if 'road_comparison' in draft:
         from .road_comparison import validate_road_comparison
         validate_road_comparison(draft)
+    if 'decision_review' in draft:
+        from .decision_review import validate_review
+        validate_review(draft)
     return deepcopy(draft)
 
 

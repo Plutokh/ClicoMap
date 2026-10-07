@@ -170,6 +170,8 @@ def render():
     with scenario_tab:
         from .road_comparison import render_inputs as render_road_inputs
         render_road_inputs(draft)
+        from .decision_review import render_inputs as render_review_inputs
+        render_review_inputs(draft)
     document = update_draft(document, draft)
     st.session_state.planning_documents[mode] = document
     versions = data.data_versions(mode, curve)
