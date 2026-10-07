@@ -172,6 +172,9 @@ def render():
         render_road_inputs(draft)
         from .decision_review import render_inputs as render_review_inputs
         render_review_inputs(draft)
+        from .candidate_explorer import render as render_candidates
+        render_candidates(draft, capss if mode != 'research' else None,
+            data.data_versions(mode, curve), blocked=editor_pending or not period_valid)
     document = update_draft(document, draft)
     st.session_state.planning_documents[mode] = document
     versions = data.data_versions(mode, curve)

@@ -34,6 +34,15 @@
 HTML/SVG와 민감도 CSV를 제공한다. 일별 ZIP에도 분석 기록을 포함한다.
 검사는 `test_road_comparison.py`, `test_road_comparison_ui.py`를 사용한다.
 
+`planning/candidate_explorer.py`는 단기 NOx의 제한일수·준수율 격자를 순수 함수로 탐색한다.
+선택적인 v5 입력 `candidate_explorer`를 검증·저장하고, 전체 후보 기록은 별도 JSON/CSV로 내보낸다.
+적용 전 자료/조건 해시 대조와 전체 재계산을 수행하며 A/B 정책·도로 준수율·판단 조건을 함께 교체한다.
+후보 비용 메타데이터는 외부 물리모형 요청 해시에 영향을 주지 않는다.
+`dashboard/candidate_explorer.py`가 입력·산점도·선택·이전 기록 무효화를 담당하고
+`planning_state.set_from_draft`가 가져오기·모드 전환·적용 때 후보 위젯도 복원한다.
+검사는 `test_candidate_explorer.py`, `test_candidate_explorer_ui.py`다.
+범위와 비용 식은 [후보 탐색 안내](ROAD_CANDIDATE_EXPLORER.md)를 따른다.
+
 ## 화면 없는 호출
 
 ```python

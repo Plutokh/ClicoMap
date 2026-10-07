@@ -33,6 +33,8 @@ def set_from_draft(draft):
     for key in list(st.session_state):
         if (key.startswith('pw_') or is_editor_key(key)) and key not in ('pw_upload',):
             del st.session_state[key]
+        if key.startswith('cx_') and key != 'cx_result':
+            del st.session_state[key]
     for key, value in draft.items():
         st.session_state[f'pw_{key}'] = deepcopy(value)
     st.session_state['pw_mode'] = document_mode(draft)

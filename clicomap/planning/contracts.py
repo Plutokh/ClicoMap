@@ -28,6 +28,7 @@ class PlanningRequest(TypedDict):
     assessment: NotRequired[dict]  # Optional v5 scoped impact evidence; no default coefficients.
     road_comparison: NotRequired[dict]  # Optional v5 one-region road NOx activity/sensitivity.
     decision_review: NotRequired[dict]  # Declared constraints and nonmonetary notes.
+    candidate_explorer: NotRequired[dict]  # Saved finite road candidate search assumptions.
     reference_mode: Literal['none', 'planned']
     plans: dict[PlanKey, list[dict]]
     reductions: dict[PlanKey, float]
