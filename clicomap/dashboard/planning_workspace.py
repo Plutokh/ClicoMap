@@ -81,10 +81,20 @@ def render():
     names = dict(zip(curve.bundle['receptor_ids'], curve.bundle['receptor_names'])) if mode == 'research' else dict(zip(geo.sgg_code, geo.sido_name + ' ' + geo.sgg_short_name))
     draft = deepcopy(document['draft'])
     period_valid = True
-    scenario_tab, result_tab, save_tab = st.tabs(['시나리오 설정', '결과 보기', '저장·공유'],
-                                               key='planning_view', on_change='rerun')
+    # Region and period are shared by the policy editor and budget search.
+    region_column = st.container()
+    budget_tab = None
+    if mode == 'short_term':
+        scenario_tab, budget_tab, result_tab, save_tab = st.tabs(
+            ['시나리오 설정', '예산 안에서 정책 찾기', '결과 보기', '저장·공유'],
+            key='planning_view', on_change='rerun')
+    else:
+        if st.session_state.get('planning_view') == '예산 안에서 정책 찾기':
+            st.session_state['planning_view'] = '시나리오 설정'
+        scenario_tab, result_tab, save_tab = st.tabs(['시나리오 설정', '결과 보기', '저장·공유'],
+                                                   key='planning_view', on_change='rerun')
     with scenario_tab:
-        region_column, policy_column = st.container(), st.container()
+        policy_column = st.container()
     with save_tab:
         inputs_ui.render_import_panel(geo, curve)
     with region_column, st.container(border=True, key='planning_context'):
@@ -191,9 +201,21 @@ def render():
         render_multi_inputs(draft)
         from .decision_review import render_inputs as render_review_inputs
         render_review_inputs(draft)
-        from .candidate_explorer import render as render_candidates
-        render_candidates(draft, capss if mode != 'research' else None,
-            data.data_versions(mode, curve), blocked=editor_pending or not period_valid)
+        if budget_tab is None:
+            from .candidate_explorer import render as render_candidates
+            render_candidates(draft, capss if mode != 'research' else None,
+                data.data_versions(mode, curve), blocked=editor_pending or not period_valid)
+    if budget_tab is not None:
+        with budget_tab:
+            st.subheader('예산 안에서 정책 찾기')
+            st.caption('예산·최대 제한일·최소 감축 목표를 입력하고 후보를 확인하세요. A/B 대안을 먼저 구성할 필요는 없습니다.')
+            st.caption('현재 탐색 범위: 차량 운행제한 · 한 시군구 · 단기 도로이동 NOx. 차량＋사업장 조합의 예산 탐색은 지원하지 않습니다.')
+            if draft['pollutant'] != 'NOx':
+                st.info('이 메뉴는 NOx 후보 탐색을 지원합니다. 위 세부 설정에서 비교할 배출물질을 NOx로 선택하세요.')
+            else:
+                from .candidate_explorer import render as render_candidates
+                render_candidates(draft, capss, data.data_versions(mode, curve),
+                    blocked=editor_pending or not period_valid, standalone=True)
     if mode == 'short_term':
         from .acute_health import render_inputs as render_acute_inputs
         with scenario_tab:
