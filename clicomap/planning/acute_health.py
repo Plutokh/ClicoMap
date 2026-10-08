@@ -57,7 +57,9 @@ def evaluate(dates, pm25_reductions, profile):
                   followup_end=followup.isoformat(), lag='mean_same_and_previous_day',
                   uncertainty='epidemiological_coefficient_only', policy_effect_validated=False,
                   outcome='all_age_non_accidental_mortality_expected',
-                  baseline_note='2024 전국 외인 제외 조사망률 근사값 702.6−58.3=644.3/10만명/년. A00–R99와의 코드 차이·지역·계절 차이는 미보정.',
+                  baseline_note=(f'적용 기준 사망률 {p["annual_deaths_per_100k"]:g}/10만명/년. '
+                      '기본 참고값은 2024 전국 외인 제외 조사망률 근사값 702.6−58.3=644.3입니다. '
+                      'A00–R99와의 코드 차이·지역·계절 차이는 자동 보정하지 않습니다.'),
                   note=NOTE, sources=[RISK_SOURCE, BASELINE_SOURCE, VSL_SOURCE], plans=[])
     for plan, changes in pm25_reductions.items():
         if not isinstance(changes, list) or len(changes) != len(days):

@@ -22,4 +22,8 @@ def acute_html(calculation):
             f'<p>{escape(result["baseline_note"])}</p><p>{escape(result["profile"]["note"])}</p>'
             f'<p>전 연령 {result["profile"]["population"]:,.0f}명 · {result["profile"]["price_year"]}년 가격 · '
             f'종료 다음 날 {escape(result["followup_end"])}까지 당일·전일 평균 노출 반영.</p>'
+            f'<p>적용 위험비 {result["profile"]["rr_per_10"]:g}/PM2.5 10 µg/m³ '
+            f'(계수 범위 {result["profile"]["rr_low"]:g}~{result["profile"]["rr_high"]:g}) · '
+            f'농도 환산 가정 {result["profile"]["pm25_per_1000_tpy"]:g} µg/m³/배출 1,000 t/년 상당 · '
+            f'가치 대표값 {result["profile"]["vsl_million_krw"]:,.3f} 백만원/통계적 사망.</p>'
             f'<p>{escape(result["note"])}</p><p>{links}</p>')

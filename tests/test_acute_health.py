@@ -38,6 +38,19 @@ def test_population_and_seven_day_arithmetic_not_annual_risk():
     assert a['avoided_cases']['central'] > b['avoided_cases']['central']
 
 
+def test_user_overrides_are_applied_and_reported_instead_of_default_values():
+    from clicomap.reporting.acute_health import acute_html
+    p = default_profile(50000.)
+    p.update(annual_deaths_per_100k=500., vsl_million_krw=600., pm25_per_1000_tpy=2.)
+    r = evaluate(['2026-10-08'], {'A': [2.]}, p)
+    expected = 2 * .5 * 500 / 365 * (1 - 1.0033 ** (-1 / 10))
+    assert r['plans'][0]['benefit_million_krw']['central'] == pytest.approx(expected * 600)
+    html = acute_html({'acute_health_result': r})
+    assert '적용 기준 사망률 500/' in html
+    assert '농도 환산 가정 2 µg/m³' in html
+    assert '가치 대표값 600.000' in html
+
+
 @pytest.mark.parametrize('key,value', [('population', True), ('rr_high', float('nan')), ('pm25_per_1000_tpy', -1), ('rr_low', 1.01), ('note', '')])
 def test_invalid_profile_rejected(key, value):
     p = default_profile()
