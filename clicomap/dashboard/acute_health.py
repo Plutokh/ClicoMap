@@ -60,10 +60,13 @@ def render_results(calculation):
             if row['status'] != 'complete':
                 st.info(row['reason'])
                 continue
-            st.metric('사망위험 감소의 금전 환산', money_label(row['benefit_million_krw']['central']))
-            st.write(f'회피 사망 기대값 **{row["avoided_cases"]["central"]:.4f}건**')
-            st.caption(f'PM2.5 일평균 감소 가정 {row["mean_pm25_reduction"]:.3f} µg/m³ · '
-                       f'연구 계수만 바꾼 범위 {money_label(row["benefit_million_krw"]["low"])}~{money_label(row["benefit_million_krw"]["high"])}')
+            money = st.session_state.get('pw_outcome_view', '금액과 물리 단위') == '금액과 물리 단위'
+            if money:
+                st.metric('사망위험 감소의 금전 환산', money_label(row['benefit_million_krw']['central']))
+            st.metric('회피 사망 기대값', f'{row["avoided_cases"]["central"]:.4f} 건')
+            bounds = (f'{money_label(row["benefit_million_krw"]["low"])}~{money_label(row["benefit_million_krw"]["high"])}'
+                      if money else f'{row["avoided_cases"]["low"]:.5f}~{row["avoided_cases"]["high"]:.5f} 건')
+            st.caption(f'PM2.5 일평균 감소 가정 {row["mean_pm25_reduction"]:.3f} µg/m³ · 연구 계수만 바꾼 범위 {bounds}')
     st.caption('소수점 건수는 인구 전체의 통계적 기대값입니다. 실제로 특정 인원을 구했다는 뜻이 아닙니다.')
     with st.expander('단기 편익의 계산식·연구·한계'):
         st.write('일별 배출 감축 → 가정한 PM2.5 감소 → 당일·전일 평균 → 일별 기준 사망 기대값 × 위험 감소율 → 금전 환산')

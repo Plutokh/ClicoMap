@@ -52,7 +52,9 @@ def render(draft, names):
                 st.caption(catalog['coverage_note'])
                 return
             key = f'pw_history_event_{region}'
-            selected = st.selectbox('살펴볼 실제 발령 사례', [e['id'] for e in events],
+            options = [e['id'] for e in events]
+            index = options.index(st.session_state[key]) if st.session_state.get(key) in options else 0
+            selected = st.selectbox('살펴볼 실제 발령 사례', options, index=index,
                 format_func=lambda x: next(e['title'] for e in events if e['id'] == x), key=key)
             event = next(e for e in events if e['id'] == selected)
             st.caption(f'{event["date"]} {event["start_hour"]:02}:00~{event["end_hour"]:02}:00 · 발령 공고')

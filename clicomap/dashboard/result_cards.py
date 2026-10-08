@@ -41,7 +41,10 @@ def render(calculation, names, *, stale=False):
     amount_note = '금액은 평가기간 합계 · 단기 할인 미적용' if compound else '금액은 평가기간 합계 현재가치'
     st.caption(f'{"이전 계산" if stale else "계산 완료"} {timestamp:%Y-%m-%d %H:%M} · {amount_note}')
     if d['project_kind'] == 'short_term':
-        _render_short(calculation)
+        with st.popover('표시 단위 선택'):
+            outcome_view = st.radio('결과 표시 단위', ['금액과 물리 단위', '물리 단위 중심'],
+                                    horizontal=True, key='pw_outcome_view')
+        _render_short(calculation, money=outcome_view == '금액과 물리 단위')
         return
     outcome_view = st.radio('결과 표시 단위', ['금액과 물리 단위', '물리 단위 중심'],
                             horizontal=True, key='pw_outcome_view')
@@ -124,7 +127,7 @@ def render(calculation, names, *, stale=False):
             st.info('일부 편익 미산출 · ' + missing[-1])
 
 
-def _render_short(calculation):
+def _render_short(calculation, *, money=True):
     d = calculation['input']
     plans = ('A', 'B') if d['b_enabled'] else ('A',)
     for column, plan in zip(st.columns(len(plans)), plans):
@@ -133,7 +136,12 @@ def _render_short(calculation):
             local = next((r for r in calculation['records'] if r['region'] == d['region'] and r['plan'] == plan), {})
             reduction = local.get('reduction_tonnes')
             st.metric(f'{d["pollutant"]} 배출 감축 · 기간 합계', '미산출' if reduction is None else f'{reduction:,.3f} t')
-            st.metric('정책 집행 비용', money_label(card_values(calculation, plan)['cost']))
+            if money:
+                cost = card_values(calculation, plan)['cost']
+                st.metric('정책 집행 비용', money_label(cost))
+                if 'compound_comparison' in d:
+                    ratio = cost / reduction if cost is not None and reduction is not None and reduction > 0 else None
+                    st.metric('NOx 1t당 집행비', '미산출' if ratio is None else f'{ratio:,.2f} 백만원/t')
     st.caption('배출 감축량과 지역 PM2.5 농도 감소는 서로 다른 결과입니다. 비용과 감축량은 등록한 시행 규모·가정에 따른 비교값입니다.')
     if not calculation.get('acute_health_result'):
         st.info('단기 건강편익은 설정 화면의 «단기 건강편익 · 대표 가정 조정»에서 켤 수 있습니다.')

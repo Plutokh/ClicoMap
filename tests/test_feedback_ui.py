@@ -23,7 +23,11 @@ def test_review_optional_inputs_calculate_stale_roundtrip_and_mode_preservation(
     assert calc['decision_review_result']['plans'][0]['status'] == 'pass'
     app.radio(key='pw_outcome_view').set_value('물리 단위 중심').run()
     assert app.radio(key='pw_outcome_view').value == '물리 단위 중심'
-    assert not app.exception and any('회피건수' in m.label and m.value == '미산출' for m in app.metric)
+    # A new emergency plan uses acute reference values; no policy gives zero
+    # expected cases, while chronic annual effects remain absent.
+    assert not app.exception and any(m.label == '회피 사망 기대값' and m.value == '0.0000 건' for m in app.metric)
+    assert not any(m.label == '사망위험 감소의 금전 환산' for m in app.metric)
+    assert not calc['impact']['health_totals']
     restored, _ = parse_document(dumps(doc(app, 'short_term')), data.load_geography().sgg_code.tolist(), [])
     assert restored['calculation']['decision_review_result'] == calc['decision_review_result']
     app.number_input(key='pw_review_outlay_A').set_value(101.).run()

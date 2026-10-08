@@ -201,6 +201,9 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
         st.markdown('### 첫 비교를 준비하고 있어요')
         st.write(guide['empty'])
         st.caption('아직 계산하지 않았습니다. 0인 결과나 임의의 예측값을 미리 표시하지 않습니다.')
+        if draft.get('project_kind') == 'short_term':
+            from .policy_history_pip import render as render_history
+            render_history(draft, names)
         return
     if stale:
         st.caption('이전 결과의 지역·기간·입력은 아래 계산 기록을 따릅니다. 현재 편집 내용으로 해석하지 마세요.')
@@ -213,7 +216,7 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
         render_acute_results(calculation)
         if calculation['input']['project_kind'] == 'short_term':
             from .policy_history_pip import render as render_history
-            render_history(calculation['input'], names)
+            render_history(draft, names)
         with st.expander('배출·농도 변화와 적용 범위', expanded=False):
             _local_results(calculation, names)
     else:
