@@ -14,6 +14,10 @@ def render(calculation, inputs, names, *, stale=False, editing=False):
                        'clicomap-detailed.html', 'text/html', disabled=blocked,
                        key='pw_detailed_report', width='stretch')
     project = calculation['input'].get('project_kind') in ('long_term', 'short_term')
+    if 'emission_analysis' in calculation:
+        st.session_state.pop('planning_daily_export', None)
+        st.caption('이 계산은 선택 시군구의 다물질 원장입니다. 결과 화면의 다물질 CSV와 공동 모형 전달 자료를 사용하세요.')
+        return
     if not project:
         st.session_state.pop('planning_daily_export', None)
         return

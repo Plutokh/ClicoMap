@@ -11,6 +11,7 @@ from clicomap.scenarios.assessment import ReferencePathway
 from clicomap.scenarios.regional import PolicyScenario, POLICY_SECTORS
 from clicomap.scenarios.policy_schedule import is_operating
 from .drafts import active_reference, evaluation_window
+from clicomap.scenarios.emission_inventory import complete_inventory
 
 VERSION = 'compound_nox_ab_v1'
 VARIABLES = ('participation', 'compliance', 'efficiency', 'activity', 'cost')
@@ -95,8 +96,7 @@ def _inventory(draft, capss):
     rows = capss.loc[capss.sgg_code.eq(draft['region']) & capss.year.eq(draft['base_year'])]
     sectors = [*POLICY_SECTORS['vehicle_restriction'], *POLICY_SECTORS['industrial_control']]
     selected = rows.loc[rows.sector.isin(sectors)]
-    if (set(selected.sector) != set(sectors) or selected.sector.duplicated().any()
-            or selected.nox_tpy.isna().any() or not np.isfinite(selected.nox_tpy).all() or selected.nox_tpy.lt(0).any()):
+    if not complete_inventory(rows, [draft['region']], sectors, 'nox_tpy'):
         raise ValueError('도로이동과 산업 3개 부문의 완전한 NOx 재고가 필요합니다. 누락 부문을 0으로 채우지 않습니다.')
     return [dict(sector=s, inventory_tpy=float(selected.set_index('sector').loc[s, 'nox_tpy'])) for s in sectors]
 

@@ -256,6 +256,9 @@ def test_period_grouping_matches_original_daily_engine(start, end, with_weather,
     codes = ['11110', '11140']
     capss = pd.DataFrame({'sgg_code': codes * 2, 'sector': ['도로이동오염원'] * 2 + ['제조업 연소'] * 2,
                          'year': [2023] * 4, 'nox_tpy': [100., np.nan, 200., 300.]})
+    # Explicitly known zeros in this synthetic case, not production imputation.
+    capss = pd.concat([capss, *[capss.iloc[2:].assign(sector=s, nox_tpy=0.)
+        for s in ('에너지산업 연소', '생산공정')]], ignore_index=True)
     edges = pd.DataFrame({'source_sgg': codes, 'receptor_sgg': codes[::-1],
                           'distance_km': [10., 10.], 'bearing_deg': [90., 270.], 'adjacent': [False, False]})
     policies = [PolicyScenario('ev_transition', ('11110',), '2024-02-28', '2024-12-31', 20., ramp_months=1, pollutants=('NOx',)),

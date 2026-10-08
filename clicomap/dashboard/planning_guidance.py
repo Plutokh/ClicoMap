@@ -8,6 +8,10 @@ from clicomap.scenarios.regional import PolicyScenario
 def scope_notices(draft, names):
     if draft['workflow'] == 'research':
         return []
+    if 'multi_species' in draft:
+        # The species evidence replaces legacy coverage and pollutant masks;
+        # multi_species validation/result tables explain that scope directly.
+        return []
     region = draft['region']
     region_name = names.get(region, region)
     start, end = evaluation_window(draft)

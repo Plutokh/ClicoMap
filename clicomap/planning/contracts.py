@@ -30,6 +30,7 @@ class PlanningRequest(TypedDict):
     compound_comparison: NotRequired[dict]  # Short-term vehicle + industry NOx fiscal evidence/sensitivity.
     decision_review: NotRequired[dict]  # Declared constraints and nonmonetary notes.
     candidate_explorer: NotRequired[dict]  # Saved finite road candidate search assumptions.
+    multi_species: NotRequired[dict]  # Bounded joint species evidence and daily sector ledger.
     reference_mode: Literal['none', 'planned']
     plans: dict[PlanKey, list[dict]]
     reductions: dict[PlanKey, float]
@@ -74,6 +75,8 @@ class CalculationSnapshot(TypedDict):
     compound_analysis_hash: NotRequired[str]
     decision_review_result: NotRequired[dict]
     decision_review_hash: NotRequired[str]
+    emission_analysis: NotRequired[dict]
+    emission_analysis_hash: NotRequired[str]
 
 
 @dataclass(frozen=True)
@@ -95,3 +98,4 @@ class ComparisonResult:
     series: list[dict] | None = None
     road_analysis: dict | None = None
     compound_analysis: dict | None = None
+    emission_analysis: dict | None = None

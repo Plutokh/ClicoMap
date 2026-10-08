@@ -8,6 +8,7 @@ import pandas as pd
 from clicomap.pipeline.spatial import weight_matrix
 from .policy_schedule import schedule_fraction, validate_schedule
 from .industrial_shutdown import BASIS as SHUTDOWN, SECTORS as SHUTDOWN_SECTORS, validate_shutdown, inventory_fraction, validate_overlap
+from clicomap.scenarios.emission_inventory import complete_inventory
 
 POLICY_SECTORS = {
     'ev_transition': ['도로이동오염원'],
@@ -146,8 +147,9 @@ class _PreparedInventory:
             if policy_key not in self.masks:
                 selected = (self.base.sgg_code.isin(policy.targets)
                             & self.base.sector.isin(SHUTDOWN_SECTORS if policy.input_basis == SHUTDOWN else POLICY_SECTORS[policy.policy_type])).to_numpy()
-                complete = (set(self.base.loc[selected, 'sgg_code']) == set(policy.targets)
-                            and not pd.isna(self.values[selected]).any())
+                complete = complete_inventory(self.base, policy.targets,
+                    SHUTDOWN_SECTORS if policy.input_basis == SHUTDOWN else POLICY_SECTORS[policy.policy_type],
+                    POLLUTANTS[self.pollutant])
                 self.masks[policy_key] = selected, complete
             selected, complete = self.masks[policy_key]
             if fraction > 0 and not complete:
@@ -197,8 +199,8 @@ def simulate_regional(emissions, edges, codes, policies, date, base_year, pollut
             selected = base.sgg_code.isin(policy.targets) & base.sector.isin(
                 SHUTDOWN_SECTORS if policy.input_basis == SHUTDOWN else POLICY_SECTORS[policy.policy_type])
             if fraction > 0:
-                available = base[selected]
-                if set(available.sgg_code) != set(policy.targets) or available[col].isna().any():
+                if not complete_inventory(base, policy.targets,
+                        SHUTDOWN_SECTORS if policy.input_basis == SHUTDOWN else POLICY_SECTORS[policy.policy_type], col):
                     raise ValueError('Selected target/sector lacks this pollutant baseline; no zero filling')
             if policy.input_basis == SHUTDOWN:
                 # The scalar paired caller supplies projected inventory; the

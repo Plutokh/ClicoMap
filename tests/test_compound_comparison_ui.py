@@ -13,7 +13,8 @@ from clicomap.scenarios.regional import PolicyScenario
 def test_compound_ui_cost_edit_snapshot_modes_and_opt_out(app, monkeypatch):
     geo, capss, edges, weather = data.load_inputs()
     road = capss.loc[capss.sector.eq('도로이동오염원')]
-    complete = pd.concat([capss, road.assign(sector='에너지산업 연소'), road.assign(sector='생산공정')], ignore_index=True)
+    base = capss.loc[~capss.sector.isin(['에너지산업 연소', '생산공정'])]
+    complete = pd.concat([base, road.assign(sector='에너지산업 연소'), road.assign(sector='생산공정')], ignore_index=True)
     monkeypatch.setattr(data, 'load_inputs', lambda: (geo, complete, edges, weather))
     from clicomap.dashboard.planning_calculation import clear_calculation_cache
     clear_calculation_cache()

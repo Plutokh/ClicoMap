@@ -37,6 +37,8 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
         expected.add('decision_review')
     if 'candidate_explorer' in draft:
         expected.add('candidate_explorer')
+    if 'multi_species' in draft:
+        expected.add('multi_species')
     if set(draft) != expected:
         raise ValueError('계획의 필수 항목이 없거나 알 수 없는 항목이 있습니다.')
     kind = draft.get('project_kind', 'legacy')
@@ -115,6 +117,9 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
     if 'candidate_explorer' in draft:
         from .candidate_explorer import validate_config
         validate_config(draft, draft['candidate_explorer'])
+    if 'multi_species' in draft:
+        from .multi_species import validate_config
+        validate_config(draft)
     return deepcopy(draft)
 
 

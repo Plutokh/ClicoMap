@@ -73,6 +73,9 @@ def _local_results(calculation, names):
                     '연결한 모형의 농도 변화와 적용 범위는 아래 정책 통합평가 결과에서 확인하세요.')
         else:
             st.info('이 조건의 PM2.5 농도 변화는 아직 산출할 수 없습니다. 배출 변화·주변 영향지표·계획 저장을 이용할 수 있습니다.')
+        if 'emission_analysis' in calculation:
+            st.caption('이 계산은 선택 시군구 내부 배출 원장입니다. 주변 영향과 농도는 미산출입니다.')
+            return
         with st.expander('주변 지역의 영향 · 기술 참고'):
             for row in local:
                 st.caption(f'{row["plan"]}안 · 내 지역의 주변 영향지표: {change_label(row["neighbor_emission_exposure_tpy"], "t/년 상당")} · 거리 가중치 대체일 비율 {row["weather_fallback_fraction"]:.0%}')
@@ -81,6 +84,17 @@ def _local_results(calculation, names):
 
 def _regional_details(calculation, names, geo):
     d = calculation['input']
+    if 'emission_analysis' in calculation:
+        # This local ledger has no transport calculation or other-region rows.
+        # Keep missing spatial effects out of legacy map/number formatting.
+        frame = pd.DataFrame(calculation['records'])
+        st.dataframe(frame[['plan', 'reference_emission_tonnes', 'scenario_emission_tonnes',
+                            'delta_emission_tonnes', 'reduction_tonnes']].rename(columns={
+            'plan': '대안', 'reference_emission_tonnes': '기준 배출(t)', 'scenario_emission_tonnes': '대안 배출(t)',
+            'delta_emission_tonnes': '기준 대비 변화(t)', 'reduction_tonnes': '감축(t)'}),
+            hide_index=True, width='stretch')
+        st.caption('선택 시군구 내부의 기간 질량입니다. 주변 영향·다른 지역의 변화는 미산출입니다. 빈칸은 자료 부족 또는 미평가입니다.')
+        return
     research = d['workflow'] == 'research'
     project = d.get('project_kind') in ('long_term', 'short_term')
     frame = pd.DataFrame(calculation['records'])
@@ -133,7 +147,7 @@ def _result_details(calculation, names, geo):
     for key in ('pw_detail_plan', 'pw_map_layer', 'rp_detail_region'):
         if key in st.session_state:
             st.session_state[key] = st.session_state[key]
-    details = st.expander('다른 지역의 변화 · 지도 · 상세 표',
+    details = st.expander('선택 지역 배출량 · 상세 표' if 'emission_analysis' in calculation else '다른 지역의 변화 · 지도 · 상세 표',
                          key='pw_result_details', on_change='rerun')
     if details.open:
         with details:
@@ -214,6 +228,8 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
             if stale or editor_pending or not period_valid:
                 st.warning('이 차이는 이전 계산 기록입니다. 현재 입력으로 다시 계산하세요.')
     from .impact import render_results as render_impact_results
+    from .multi_species import render_results as render_multi_results
+    render_multi_results(calculation, stale=stale or editor_pending or not period_valid)
     render_impact_results(calculation, stale=stale or editor_pending or not period_valid)
     from .decision_review import render_results as render_review_results
     from .compound_comparison import render_results as render_compound_results

@@ -32,7 +32,8 @@ def select_days(app, indices):
 def test_two_sectors_independent_days_copy_edit_and_saved_calculation(app, monkeypatch):
     geo, capss, edges, weather = data.load_inputs()
     road = capss[capss.sector.eq('도로이동오염원')]
-    complete = pd.concat([capss, road.assign(sector='에너지산업 연소'),
+    base = capss.loc[~capss.sector.isin(['에너지산업 연소', '생산공정'])]
+    complete = pd.concat([base, road.assign(sector='에너지산업 연소'),
                           road.assign(sector='생산공정')], ignore_index=True)
     monkeypatch.setattr(data, 'load_inputs', lambda: (geo, complete, edges, weather))
     short_action(app)

@@ -181,6 +181,8 @@ def render():
         render_road_inputs(draft)
         from .compound_comparison import render_inputs as render_compound_inputs
         render_compound_inputs(draft)
+        from .multi_species import render_inputs as render_multi_inputs
+        render_multi_inputs(draft)
         from .decision_review import render_inputs as render_review_inputs
         render_review_inputs(draft)
         from .candidate_explorer import render as render_candidates

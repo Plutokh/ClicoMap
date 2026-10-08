@@ -24,6 +24,8 @@ def case():
         for code in codes[:-1] for sector in ['도로이동오염원', '제조업 연소', 'other']],
         columns=['sgg_code', 'sector', 'year', 'nox_tpy'])
     emissions.loc[(emissions.sgg_code == 'd') & (emissions.sector == 'other'), 'nox_tpy'] = np.nan
+    emissions = pd.concat([emissions, *[emissions.loc[emissions.sector.eq('제조업 연소')].assign(sector=s, nox_tpy=0.)
+        for s in ('에너지산업 연소', '생산공정')]], ignore_index=True)
     # Irrelevant years/regions and repeated DataFrame indices must not affect selection.
     emissions = pd.concat([emissions, emissions.assign(year=2022),
                           emissions.iloc[:1].assign(sgg_code='outside')])

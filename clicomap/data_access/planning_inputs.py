@@ -35,7 +35,7 @@ def data_versions(workflow, curve, paths: DataPaths, *, revisions=None):
         return {'response_model': curve.bundle['bundle_id'], 'bundle_sha256': fingerprint(curve.bundle),
                 'boundary_sha256': curve.bundle['geography']['boundary_sha256'],
                 'validation': 'same_emulator_interpolation_only', 'production_enabled': False}
-    result = {'response_model': 'uncalibrated_distance_wind_screening', 'ui_calculation_contract': 2,
+    result = {'response_model': 'uncalibrated_distance_wind_screening', 'ui_calculation_contract': 3,
               'policy_templates': CATALOG_VERSION, 'temporal_profile': 'uniform_calendar_year_v1',
               'calendar': 'explicit_user_dates_no_holiday_inference'}
     for name, revision in zip(['sgg.geojson', *INPUT_COLUMNS], revisions or input_revisions(paths)):

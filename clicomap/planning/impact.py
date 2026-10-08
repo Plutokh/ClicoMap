@@ -25,6 +25,9 @@ LIMITATIONS = [
 
 def model_request(calculation):
     """Export the exact policy, inventory identity and emission ledger for a model run."""
+    if 'multi_species' in calculation['input']:
+        from .multi_species import joint_model_request
+        return joint_model_request(calculation)
     from .documents import fingerprint
     draft = calculation['input']
     physical = {k: deepcopy(v) for k, v in draft.items()

@@ -27,8 +27,11 @@ def replay_engine(panel: pd.DataFrame, metrics: pd.DataFrame) -> pd.DataFrame:
         history = lookup[key]
         annual = float(history[history.month.str.startswith(str(year-1))].emissions_t.sum())
         source = 'isolated_reported_source_cohort'
-        inventory = pd.DataFrame([{'sgg_code': source, 'year': year-1, 'sector': '에너지산업 연소',
-                                   POLLUTANTS[species]: annual}])
+        # This source key denotes only the reported power-plant cohort. Other
+        # sectors are outside that cohort, not missing regional CAPSS estimates.
+        inventory = pd.DataFrame([{'sgg_code': source, 'year': year-1, 'sector': s,
+                                   POLLUTANTS[species]: annual if s == '에너지산업 연소' else 0.}
+                                  for s in ('에너지산업 연소', '제조업 연소', '생산공정')])
         policy = PolicyScenario('industrial_control', (source,), f'{year}-01-01', f'{year}-01-30',
             100., pollutants=(species,), effect_mode='temporary', input_basis=BASIS,
             shutdown_baseline_tpy=annual, shutdown_baseline_year=year-1,

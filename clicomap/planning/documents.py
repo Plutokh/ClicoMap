@@ -98,7 +98,7 @@ def parse_document(raw, codes, receptor_ids):
                         raise ValueError('저장된 결과에 필요한 숫자·단위가 없거나 올바르지 않습니다.')
                 if document['draft']['workflow'] == 'research' and (row['delta_pm25'] is None or row['guard'] is None or row['guard'] <= 0):
                     raise ValueError('농도 결과와 설계상 차이 기준을 확인해 주세요.')
-                if document['draft']['workflow'] == 'emissions' and (type(row.get('targeted')) is not bool or row['weather_fallback_fraction'] is None or not 0 <= row['weather_fallback_fraction'] <= 1 or row['neighbor_emission_exposure_tpy'] is None):
+                if document['draft']['workflow'] == 'emissions' and (type(row.get('targeted')) is not bool or row['weather_fallback_fraction'] is None or not 0 <= row['weather_fallback_fraction'] <= 1 or (row['neighbor_emission_exposure_tpy'] is None and 'multi_species' not in calculation['input'])):
                     raise ValueError('주변 영향 또는 기상 대체 기록을 확인해 주세요.')
             pairs = [(r['plan'], r['region']) for r in calculation['records']]
             expected_plans = ('A', 'B') if calculation['input']['b_enabled'] else ('A',)
@@ -125,6 +125,8 @@ def parse_document(raw, codes, receptor_ids):
             validate_compound_analysis(calculation)
             from .decision_review import validate_saved_review
             validate_saved_review(calculation)
+            from .multi_species import validate_saved
+            validate_saved(calculation)
         migration_source_bytes(document)
         dumps(document)  # Reject NaN and Infinity, including inside imported metadata.
         return document, legacy

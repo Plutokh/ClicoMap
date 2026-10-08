@@ -13,6 +13,9 @@ def compute_plan(request: PlanningRequest, inputs: PlanningInputs,
     """Calculate a validated request. The UI may cache this deterministic step."""
     if request['workflow'] == 'research':
         return ComparisonResult(research_comparisons(request, inputs.curve), list(inputs.curve.bundle['conditions']))
+    if 'multi_species' in request:
+        from .multi_species import compute as compute_multi
+        return compute_multi(request, inputs)
     if request.get('project_kind') in ('long_term', 'short_term'):
         records, series = calculate_project(request, inputs, progress)
         if 'road_comparison' in request:
@@ -47,6 +50,9 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
             raise ValueError('연구용 농도 반응 자료가 준비되지 않았습니다.')
     elif inputs.capss is None or inputs.edges is None or inputs.capss.empty or inputs.edges.empty:
         raise ValueError('지역 배출자료와 공간 연결 자료가 필요합니다.')
+    if draft.get('project_kind') in ('short_term', 'long_term'):
+        from .multi_species import check_policy_inventory
+        check_policy_inventory(draft, inputs.capss)
     from .industrial_shutdown import active_shutdowns, check_inventory
     for _, policy in active_shutdowns(draft):
         check_inventory(policy, inputs.capss, draft['base_year'])
@@ -62,6 +68,13 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
         conditions.append(CONDITION)
     calculation = snapshot(draft, inputs.versions, result.records, conditions, result.series,
                            decision_evidence=decision_evidence)
+    if result.emission_analysis is not None:
+        from copy import deepcopy
+        from .documents import fingerprint
+        from .multi_species import validate_saved
+        calculation['emission_analysis'] = deepcopy(result.emission_analysis)
+        calculation['emission_analysis_hash'] = fingerprint(calculation['emission_analysis'])
+        validate_saved(calculation)
     if result.compound_analysis is not None:
         from copy import deepcopy
         from .documents import fingerprint

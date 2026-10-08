@@ -19,7 +19,9 @@ def explanation_rows(calculation):
     road = calculation.get('road_analysis')
     assessment = d.get('assessment', {})
     scope = '선택 시군구의 도로이동 NOx' if road else f'등록한 정책의 배출부문 · {d["pollutant"]}'
-    timing = '전체 연도 정규화 활동 가중치 · 평일/주말/공휴일/월별 입력' if road else '연간 배출량을 365/366일로 균등 배분'
+    if 'emission_analysis' in calculation:
+        scope = '선택 시군구의 CAPSS 9종 배출 원장 · 대표 물질 ' + d['pollutant']
+    timing = '부문별 전체 연도 정규화 활동 가중치 · 평일/주말/공휴일/월별 입력' if 'emission_analysis' in calculation else '전체 연도 정규화 활동 가중치 · 평일/주말/공휴일/월별 입력' if road else '연간 배출량을 365/366일로 균등 배분'
     response = ('대표 농도 반응 계수 가정' if 'representative' in assessment else
                 '현재 정책 입력에 연결한 외부 농도 모형' if assessment.get('response') else '지원하는 농도 반응 자료 없음')
     return [
@@ -39,8 +41,11 @@ def explanation_html(calculation):
     d = calculation['input']
     rate = d.get('decision_support', {}).get('economics', {}).get('discount_pct', 0)
     policies = []
+    multi = 'emission_analysis' in calculation
     labels = {(kind, effect): label for label, (kind, effect, _) in POLICY_CATALOG.items()}
     for plan in ('A', 'B') if d['b_enabled'] else ('A',):
+        if multi:
+            continue  # Original scalar coverage is replaced by species evidence.
         for i, p in enumerate(d['plans'][plan], 1):
             label = labels.get((p['policy_type'], p.get('effect_mode', 'persistent')), p['policy_type'])
             policies.append(f'<tr><td>{plan} #{i}</td><td>{escape(label)}</td><td>{p["reduction_pct"]:g}%</td>'
@@ -56,6 +61,7 @@ def explanation_html(calculation):
         '<section class="cm-explanation"><h2>이 결과가 나온 과정</h2><table><tr><th>단계</th><th>재료·처리·해석</th></tr>'
         + ''.join(f'<tr><th>{escape(r["stage"])}</th><td>{escape(r["detail"])}</td></tr>' for r in rows) + '</table>'
         + ('<div class="cm-table-scroll"><table><tr><th>안·대책</th><th>정책</th><th>입력 비율</th><th>대상 비중</th><th>준수율</th><th>활동 감소</th><th>시행기간</th></tr>' + ''.join(policies) + '</table></div>' if policies else '')
+        + ('<p>대상 배출 비중·추가 제어 효율은 위의 정책별 물질 근거표를 사용합니다. 기존 조치 카드의 대상 비율·효율은 대체하며 다시 곱하지 않습니다.</p>' if multi else '')
         + f'<p>등록 할인율 {rate:g}% · PV = Σ 금액ₜ / (1 + 할인율)ᵗ. 단기는 할인 미적용입니다.</p>'
         + '<ul>' + ''.join(f'<li>{escape(v)}</li>' for v in ECONOMIC_NOTES) + '</ul>'
         + '<p>관측 기록은 과거 상황의 근거입니다. 정책 적용 후 결과의 독립 검증과는 다릅니다. 실제 오차는 지역·계절·물질·평가 목적에 맞는 보류 자료가 필요합니다.</p>'

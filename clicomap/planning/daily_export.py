@@ -162,6 +162,8 @@ def export_daily_csv(calculation, inputs: PlanningInputs, destination: Path, nam
     if not isinstance(calculation, dict) or calculation.get("input", {}).get("project_kind") not in ("long_term", "short_term"):
         raise ValueError("daily export requires a long_term or short_term calculation")
     request = calculation["input"]
+    if 'multi_species' in request:
+        raise ValueError('다물질 계산은 저장된 물질별 원장 CSV를 사용하세요. 기존 전체 지역 엔진으로 재계산하지 않습니다.')
     start_key = _revision_state(inputs.cache_key)
     if start_key != tuple(tuple(r) for r in inputs.cache_key or ()):
         raise ValueError('planning input revisions changed before export; reload and recalculate')

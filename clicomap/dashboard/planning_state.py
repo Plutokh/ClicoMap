@@ -38,6 +38,13 @@ def set_from_draft(draft):
     for key, value in draft.items():
         st.session_state[f'pw_{key}'] = deepcopy(value)
     st.session_state['pw_mode'] = document_mode(draft)
+    # Seed optional toggles explicitly: deleting a key alone can let a previous
+    # React checkbox value resurrect a removed assessment after JSON import.
+    for field, widget in [('assessment', 'pw_impact_enabled'), ('road_comparison', 'pw_road_enabled'),
+                          ('compound_comparison', 'pw_compound_enabled'), ('multi_species', 'pw_multi_enabled')]:
+        st.session_state[widget] = field in draft
+    if 'multi_species' in draft:
+        st.session_state['pw_multi_overlap'] = draft['multi_species']['overlap']
     st.session_state['pw_start_date'] = date.fromisoformat(draft['start'])
     st.session_state['pw_end_date'] = date.fromisoformat(draft['end'])
     for key, package in PACKAGES.items():
@@ -95,6 +102,12 @@ def copy_plan(source, target):
     draft['reductions'] = {key: st.session_state.get(f'pw_rate_{key}', 0.) for key in PACKAGES}
     draft['b_enabled'] = st.session_state.pw_b_enabled
     copied = copy_alternative(draft, source, target)
+    if 'multi_species' in copied:
+        st.session_state['pw_multi_species'] = deepcopy(copied['multi_species'])
+        st.session_state.planning_documents[st.session_state.pw_mode]['draft']['multi_species'] = deepcopy(copied['multi_species'])
+        for key in list(st.session_state):
+            if key.startswith(f'pw_multi_{target}_'):
+                del st.session_state[key]
     if draft['workflow'] == 'research':
         st.session_state[f'pw_rate_{target}'] = copied['reductions'][target]
     else:
