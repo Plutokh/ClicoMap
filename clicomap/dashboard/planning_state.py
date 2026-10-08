@@ -41,7 +41,8 @@ def set_from_draft(draft):
     # Seed optional toggles explicitly: deleting a key alone can let a previous
     # React checkbox value resurrect a removed assessment after JSON import.
     for field, widget in [('assessment', 'pw_impact_enabled'), ('road_comparison', 'pw_road_enabled'),
-                          ('compound_comparison', 'pw_compound_enabled'), ('multi_species', 'pw_multi_enabled')]:
+                          ('compound_comparison', 'pw_compound_enabled'), ('multi_species', 'pw_multi_enabled'),
+                          ('acute_health', 'pw_acute_enabled')]:
         st.session_state[widget] = field in draft
     if 'multi_species' in draft:
         st.session_state['pw_multi_overlap'] = draft['multi_species']['overlap']
@@ -74,6 +75,10 @@ def initialize(mode, geo, curve, base_year):
             draft['assessment'] = {**empty_assessment(), 'representative': default_profile()}
             from clicomap.data_access.population import with_regional_population
             draft['assessment']['representative'] = with_regional_population(draft['assessment']['representative'], region)
+            if mode == 'short_term':
+                from clicomap.planning.acute_health import default_profile as acute_profile
+                context = draft['assessment']['representative'].get('population_context', {})
+                draft['acute_health'] = acute_profile(context.get('total', 100000.))
             costs = empty_economics()
             if mode == 'long_term':
                 from clicomap.planning.ev_subsidies import default_profile as activity_profile, NOTICE

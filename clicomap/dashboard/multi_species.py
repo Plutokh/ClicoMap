@@ -30,7 +30,7 @@ def render_inputs(draft):
             draft.pop('multi_species', None)
             return
         st.caption('한 시군구의 단기 대응 · 한 조치의 NOx·SOx·PM2.5·VOC·NH3·CO·PM10·TSP·BC를 함께 확인합니다. 비용은 기존처럼 조치 단위로 한 번만 계산합니다.')
-        st.info('이 모드에서는 물질별 배출량을 비교합니다. 기존 NOx 전용 민감도와 통합평가는 끄고 사용하세요. 농도·건강 효과는 공동 반응 자료가 준비될 때 연결합니다.')
+        st.info('물질별 배출량을 비교합니다. 기존 NOx 전용 민감도와 통합평가는 끄고 사용하세요. 별도 단기 건강편익은 선택 물질의 배출→PM2.5 환산 가정에 따른 참고값이며 공동 화학 반응을 반영하지 않습니다.')
         previous = st.session_state.get('pw_multi_species', draft.get('multi_species', defaults(draft)))
         config = sync_profiles(draft, previous)
         st.session_state.setdefault('pw_multi_overlap', config['overlap'])
@@ -43,8 +43,10 @@ def render_inputs(draft):
         st.caption('현재는 이 비중·효율을 해당 조치의 각 부문에 공통 적용합니다. 차종·연료·연식·주행거리 또는 시설별 배출자료를 결합한 자동 산정은 아직 제공하지 않습니다.')
         enabled_plans = ['reference'] if draft['reference_mode'] == 'planned' else []
         enabled_plans += ['A', *(['B'] if draft['b_enabled'] else [])]
-        for tab, plan in zip(st.tabs(['기준' if p == 'reference' else p + '안' for p in enabled_plans]), enabled_plans):
+        for plan in enabled_plans:
+            tab = st.container(border=True)
             with tab:
+                st.markdown('**' + ('기준 계획' if plan == 'reference' else plan + '안') + '**')
                 if not draft['plans'][plan]:
                     st.caption('이 안에 등록한 조치가 없습니다.')
                 for i, (record, profile) in enumerate(zip(draft['plans'][plan], config['profiles'][plan])):
@@ -96,7 +98,7 @@ def render_inputs(draft):
 def render_results(calculation, stale=False):
     if 'emission_analysis' not in calculation:
         return
-    with st.expander('함께 변하는 배출물질 · 감축량과 빠진 근거', expanded=True):
+    with st.expander('함께 변하는 배출물질 · 감축량과 빠진 근거', expanded=False):
         if stale:
             st.warning('이전 계산의 물질별 결과입니다. 입력을 바꿨다면 재계산하세요.')
         st.dataframe(summary_frame(calculation), hide_index=True, width='stretch')

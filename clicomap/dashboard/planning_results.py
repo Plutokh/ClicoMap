@@ -209,6 +209,11 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
         from .result_cards import render as render_cards
         render_cards(calculation, names, stale=stale or editor_pending)
+        from .acute_health import render_results as render_acute_results
+        render_acute_results(calculation)
+        if calculation['input']['project_kind'] == 'short_term':
+            from .policy_history_pip import render as render_history
+            render_history(calculation['input'], names)
         with st.expander('배출·농도 변화와 적용 범위', expanded=False):
             _local_results(calculation, names)
     else:
@@ -222,7 +227,7 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
             b.metric('추가 순비용', money_label(difference['cost'], signed=True))
             c.metric('추가 건강편익', money_label(difference['health'], signed=True))
             st.caption('B안 − A안 · +는 해당 항목의 증가, −는 감소입니다. 순비용은 비용에서 절감액을 뺀 금액이며, 금액은 평가기간 합계 현재가치입니다.')
-            st.caption('건강편익은 평가에 포함한 건강 항목만 반영합니다. 단기 대응에서는 연간 건강편익을 산출하지 않습니다.'
+            st.caption('단기 건강편익은 국내 단기 연구와 농도 환산 대표 가정에 따른 금전 환산액입니다. 연간 건강편익과 합산하지 않습니다.'
                        if calculation['input']['project_kind'] == 'short_term' else
                        '건강편익은 평가에 포함한 건강 항목만 반영합니다. 농도·인구·단가의 가정과 함께 비교하세요.')
             if stale or editor_pending or not period_valid:

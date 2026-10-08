@@ -57,14 +57,14 @@ def schedule_cells(draft, records):
     return daily, points, cells
 
 
-def render_schedule(draft, names):
+def render_schedule(draft, names, *, expanded=None):
     plans = ['A'] + (['B'] if st.session_state.pw_b_enabled else [])
     if draft['reference_mode'] == 'planned':
         plans.append('reference')
     count = sum(len(st.session_state[PACKAGES[plan]]) for plan in plans)
     if not count:
         return
-    with st.expander('등록 정책을 한 일정표에서 보기', expanded=draft.get('project_kind') == 'short_term'):
+    with st.expander('등록 정책을 한 일정표에서 보기', expanded=draft.get('project_kind') == 'short_term' if expanded is None else expanded):
         all_records = [raw for plan in plans for raw in st.session_state[PACKAGES[plan]]]
         daily, points, cells = schedule_cells(draft, all_records)
         headings = [f'{day.month}/{day.day}<br>{"월화수목금토일"[day.weekday()]}' for day in points] if daily else [f'{year}년' for year in points]

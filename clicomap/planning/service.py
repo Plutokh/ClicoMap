@@ -106,4 +106,10 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
         calculation['decision_review_result'] = evaluate_review(calculation)
         calculation['decision_review_hash'] = fingerprint(calculation['decision_review_result'])
         validate_saved_review(calculation)
+    if 'acute_health' in draft:
+        from .acute_health import from_calculation, validate_saved
+        from .documents import fingerprint
+        calculation['acute_health_result'] = from_calculation(calculation)
+        calculation['acute_health_hash'] = fingerprint(calculation['acute_health_result'])
+        validate_saved(calculation)
     return calculation

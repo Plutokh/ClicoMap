@@ -52,7 +52,7 @@ def render_inputs(draft):
 def render_results(calculation, stale):
     if 'decision_review_result' not in calculation:
         return
-    with st.expander('예산·운영 제약 충족 여부와 비금전 결과', expanded=True):
+    with st.expander('예산·운영 제약 충족 여부와 비금전 결과', expanded=False):
         if stale:
             st.warning('이전 계산의 판단 조건입니다. 현재 입력으로 다시 계산하세요.')
         st.html(review_html(calculation))

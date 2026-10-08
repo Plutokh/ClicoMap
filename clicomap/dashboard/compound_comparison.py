@@ -24,8 +24,9 @@ def render_inputs(draft):
         st.caption('비용 카드와 예산 판정에는 여기 입력한 공공 집행비를 사용합니다. 미입력은 미산출이며 0원으로 바뀌지 않습니다.')
         st.session_state.setdefault('pw_compound_price_year', config['price_year'])
         config['price_year'] = st.number_input('집행비 가격 기준연도', 2000, 2100, key='pw_compound_price_year')
-        for tab, plan in zip(st.tabs(['A안 집행비', 'B안 집행비']), ('A', 'B')):
+        for tab, plan in zip(st.columns(2), ('A', 'B')):
             with tab:
+                st.markdown(f'**{plan}안 집행비**')
                 for key in KEYS:
                     st.markdown(f'**{POLICY_LABELS[key]}**')
                     a, b = st.columns(2)
@@ -66,7 +67,7 @@ def render_results(calculation, stale=False):
     a = calculation.get('compound_analysis')
     if a is None:
         return
-    with st.expander('복합 NOx · 비용·감축 근거와 선택 조건', expanded=True):
+    with st.expander('복합 NOx · 비용·감축 근거와 선택 조건', expanded=False):
         if stale:
             st.warning('이전 계산의 복합 비교입니다. 현재 입력으로 다시 계산하세요.')
         st.caption(f'{a["start"]}~{a["end"]} · {a["price_year"]}년 가격 · 공공 집행비만 포함')

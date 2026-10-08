@@ -26,6 +26,7 @@ class PlanningRequest(TypedDict):
     end_year: NotRequired[int]
     decision_support: NotRequired[dict]  # Optional v5 direct costs / observed baseline; no policy forecast.
     assessment: NotRequired[dict]  # Optional v5 scoped impact evidence; no default coefficients.
+    acute_health: NotRequired[dict]  # Explicit short-term epidemiology and illustrative PM transfer.
     road_comparison: NotRequired[dict]  # Optional v5 one-region road NOx activity/sensitivity.
     compound_comparison: NotRequired[dict]  # Short-term vehicle + industry NOx fiscal evidence/sensitivity.
     decision_review: NotRequired[dict]  # Declared constraints and nonmonetary notes.
@@ -69,6 +70,8 @@ class CalculationSnapshot(TypedDict):
     decision_evidence_hash: NotRequired[str]
     impact: NotRequired[dict]
     impact_hash: NotRequired[str]
+    acute_health_result: NotRequired[dict]
+    acute_health_hash: NotRequired[str]
     road_analysis: NotRequired[dict]
     road_analysis_hash: NotRequired[str]
     compound_analysis: NotRequired[dict]

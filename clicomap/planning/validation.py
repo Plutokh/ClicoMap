@@ -39,9 +39,15 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
         expected.add('candidate_explorer')
     if 'multi_species' in draft:
         expected.add('multi_species')
+    if 'acute_health' in draft:
+        from .acute_health import validate_profile
+        validate_profile(draft['acute_health'])
+        expected.add('acute_health')
     if set(draft) != expected:
         raise ValueError('계획의 필수 항목이 없거나 알 수 없는 항목이 있습니다.')
     kind = draft.get('project_kind', 'legacy')
+    if 'acute_health' in draft and kind != 'short_term':
+        raise ValueError('단기 건강편익은 단기 비상 대응에서만 적용할 수 있습니다.')
     if kind not in ('research', 'legacy', 'long_term', 'short_term') or (kind in ('long_term', 'short_term') and draft['workflow'] != 'emissions'):
         raise ValueError('프로젝트 유형을 확인해 주세요.')
     if not isinstance(draft['name'], str) or not 1 <= len(draft['name'].strip()) <= 120:

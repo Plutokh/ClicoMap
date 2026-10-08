@@ -127,6 +127,8 @@ def parse_document(raw, codes, receptor_ids):
             validate_saved_review(calculation)
             from .multi_species import validate_saved
             validate_saved(calculation)
+            from .acute_health import validate_saved as validate_acute
+            validate_acute(calculation)
         migration_source_bytes(document)
         dumps(document)  # Reject NaN and Infinity, including inside imported metadata.
         return document, legacy

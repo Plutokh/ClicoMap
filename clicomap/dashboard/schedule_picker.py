@@ -87,16 +87,24 @@ def day_calendar(label, options, key, *, weekdays_key=None):
         month = months[0]
     year, number = map(int, month.split('-'))
     st.caption(f'{year}년 {number}월 · 색이 채워진 날짜가 선택일입니다.')
-    for col, weekday in zip(st.columns(7), '월화수목금토일'):
-        col.caption(weekday)
+    grid_key = 'calendar_grid_' + key
+    st.html(f'''<style>
+    .st-key-{grid_key} [data-testid="stHorizontalBlock"] {{flex-wrap:nowrap!important;gap:4px!important}}
+    .st-key-{grid_key} [data-testid="stColumn"] {{flex:1 1 0!important;width:calc(100% / 7)!important;min-width:0!important}}
+    .st-key-{grid_key} button {{padding:0!important;min-height:40px!important;white-space:nowrap}}
+    .st-key-{grid_key} [data-testid="stCaptionContainer"] {{text-align:center}}
+    </style>''')
     available, selected = set(options), set(st.session_state[key])
-    for week in calendar.Calendar().monthdatescalendar(year, number):
-        for col, day in zip(st.columns(7, gap='small'), week):
-            iso = day.isoformat()
-            col.button(str(day.day) if day.month == number else '·', key='calendar:' + key + '_day_' + iso,
-                width='stretch', type='primary' if iso in selected else 'secondary',
-                disabled=iso not in available or day.month != number,
-                help=f'{iso} ({"월화수목금토일"[day.weekday()]}) · ' + ('선택됨' if iso in selected else '선택 안 됨'),
-                on_click=_toggle, args=(key, iso))
+    with st.container(key=grid_key):
+        for col, weekday in zip(st.columns(7), '월화수목금토일'):
+            col.caption(weekday)
+        for week in calendar.Calendar().monthdatescalendar(year, number):
+            for col, day in zip(st.columns(7, gap='small'), week):
+                iso = day.isoformat()
+                col.button(str(day.day) if day.month == number else '·', key='calendar:' + key + '_day_' + iso,
+                    width='stretch', type='primary' if iso in selected else 'secondary',
+                    disabled=iso not in available or day.month != number,
+                    help=f'{iso} ({"월화수목금토일"[day.weekday()]}) · ' + ('선택됨' if iso in selected else '선택 안 됨'),
+                    on_click=_toggle, args=(key, iso))
     st.caption(f'선택 {len(selected)}일 / 기간 {len(options)}일 · 월~금은 공휴일을 자동 제외하지 않습니다.')
     return list(st.session_state[key])

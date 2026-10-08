@@ -31,6 +31,7 @@ def _close():
 def render(draft, names):
     if draft.get('project_kind') != 'short_term':
         return
+    _render_summary(draft['region'], names)
     if st.button('과거 저감조치·관측을 작은 창으로 보기', key='pw_policy_history_open'):
         st.session_state['history_pip_open'] = True
     if not st.session_state.get('history_pip_open'):
@@ -87,3 +88,37 @@ def render(draft, names):
                 st.caption(f'관측 파일 기록: {obs[1:]} · 기상 파일 기록: {weather[1:]}')
         except (OSError, ValueError, KeyError) as exc:
             st.info(f'과거 근거 자료를 확인할 수 없습니다: {exc}')
+
+
+def _render_summary(region, names):
+    st.markdown('#### 과거에는 관측 농도가 어떻게 달라졌을까요?')
+    try:
+        events = events_for_region(load_catalog(), region)
+        if not events:
+            st.caption('이 지역에 연결한 검수 공고가 없습니다. 미시행을 뜻하지 않습니다.')
+            return
+        paths = DataPaths.from_environment()
+        history = _load(file_revision(paths.processed / 'pm25_sgg_daily.parquet'),
+                        file_revision(paths.processed / 'weather_sgg_daily.parquet'), region)
+        if history is None or history['daily'].empty:
+            st.caption('연결한 과거 관측 자료가 부족해 전후 차이를 표시할 수 없습니다.')
+            return
+        event_key = f'pw_history_event_{region}'
+        selected = st.session_state.get(event_key)
+        candidates = [event_window(history, e) for e in sorted(events, key=lambda e: e['date'], reverse=True)]
+        result = next((r for r in candidates if r['event']['id'] == selected), None)
+        if result is None:
+            result = next((r for r in candidates if r['difference_after_minus_before'] is not None), candidates[0])
+            st.session_state[event_key] = result['event']['id']
+        event = result['event']
+        summary = result['summary']
+        st.caption(f'{names.get(region, region)} · {event["date"]} 실제 발령 사례 · 직전/직후 관측 일평균')
+        before, after, diff = st.columns(3)
+        first, last = summary[0]['pm25_mean'], summary[-1]['pm25_mean']
+        before.metric('직전 3일 평균', '자료 부족' if first is None else f'{first:.1f} µg/m³')
+        after.metric('직후 3일 평균', '자료 부족' if last is None else f'{last:.1f} µg/m³')
+        difference = result['difference_after_minus_before']
+        diff.metric('직후 − 직전', '자료 부족' if difference is None else f'{difference:+.1f} µg/m³')
+        st.caption('기상·외부 유입 등도 함께 변했습니다. 이 관측 차이를 정책 효과로 해석할 수 없습니다. 작은 창에서 날짜별 변화와 공고를 확인하세요.')
+    except (OSError, ValueError, KeyError):
+        st.caption('과거 관측 근거를 불러올 수 없습니다. 정책 비교는 계속할 수 있습니다.')

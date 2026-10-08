@@ -73,6 +73,9 @@ def incremental_values(calculation):
     from clicomap.planning.economics import compare_costs
     costs = {r['plan']: r for r in compare_costs(d, calculation) if r['complete']}
     health = {r['plan']: r for r in calculation.get('impact', {}).get('welfare', []) if r['case'] == 'central'}
+    acute = {r['plan']: r['benefit_million_krw']['central']
+             for r in calculation.get('acute_health_result', {}).get('plans', []) if r['status'] == 'complete'}
     return dict(reduction=None if a is None or b is None else b - a,
                 cost=costs['B']['present_cost'] - costs['A']['present_cost'] if {'A', 'B'} <= costs.keys() else None,
-                health=health['B']['health_benefit_pv_million_krw'] - health['A']['health_benefit_pv_million_krw'] if {'A', 'B'} <= health.keys() else None)
+                health=(acute['B'] - acute['A'] if {'A', 'B'} <= acute.keys() else
+                        health['B']['health_benefit_pv_million_krw'] - health['A']['health_benefit_pv_million_krw'] if {'A', 'B'} <= health.keys() else None))

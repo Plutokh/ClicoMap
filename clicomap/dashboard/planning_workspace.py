@@ -81,7 +81,6 @@ def render():
     names = dict(zip(curve.bundle['receptor_ids'], curve.bundle['receptor_names'])) if mode == 'research' else dict(zip(geo.sgg_code, geo.sido_name + ' ' + geo.sgg_short_name))
     draft = deepcopy(document['draft'])
     period_valid = True
-    history_slot = st.container() if mode == 'short_term' else None
     scenario_tab, result_tab, save_tab = st.tabs(['시나리오 설정', '결과 보기', '저장·공유'],
                                                key='planning_view', on_change='rerun')
     with scenario_tab:
@@ -134,17 +133,12 @@ def render():
         decision_support.render_economics(draft, blocked=not period_valid, calculation=document.get('calculation'))
         from .impact import render_inputs as render_impact_inputs
         render_impact_inputs(draft, document.get('calculation'))
-        with st.expander('계획 전체의 근거·가정'):
-            st.text_area('입력 근거 · 주요 가정', max_chars=4000, key='pw_input_note',
-                         placeholder='예: 대상 비중의 출처, 아직 확인하지 못한 효율, 비교 목적')
+        st.text_area('입력 근거 · 주요 가정', max_chars=4000, key='pw_input_note',
+                     placeholder='예: 대상 비중의 출처, 아직 확인하지 못한 효율, 비교 목적')
     current_scope = dict(draft, plans={key: st.session_state[package] for key, package in PACKAGES.items()})
     with scenario_tab:
         for message in scope_notices(current_scope, names):
             st.warning(message)
-    if mode == 'short_term':
-        from .policy_history_pip import render as render_policy_history
-        with history_slot:
-            render_policy_history(draft, names)
     editor_pending = False
     plans_slot = None
     with policy_column, st.container(border=True, key='policy_editor_card'):
@@ -152,21 +146,32 @@ def render():
         if mode != 'research':
             editor.load_editor()
         # Enable B before the editor computes its selectable packages.
-        inputs_ui.render_copy_controls(draft)
-        draft['b_enabled'] = st.session_state.pw_b_enabled
         if mode == 'research':
+            inputs_ui.render_copy_controls(draft)
+            draft['b_enabled'] = st.session_state.pw_b_enabled
             inputs_ui.render_research_inputs(draft)
         else:
-            # Registered packages come first and use the full workspace width.
-            # The slot is filled after calculation with the latest saved snapshot.
-            plans_slot = st.empty()
+            from .planning_layout import inject_composer_style
+            inject_composer_style()
+            with st.container(key='policy_composer'):
+                overview, form = st.columns([1, 1.35], gap='large')
+                with overview, st.container(key='policy_overview'):
+                    st.markdown('#### 현재 계획')
+                    inputs_ui.render_copy_controls(draft)
+                    draft['b_enabled'] = st.session_state.pw_b_enabled
+                    plans_slot = st.empty()
+                with form:
+                    form_slot = st.container(key='policy_form')
             if not st.session_state.get(editor_key('rp_targets')):
                 st.session_state[editor_key('rp_targets')] = [draft['region']]
             if mode == 'emissions':
                 with st.expander('새 정책 작성 · 입력 초기화', expanded=False):
                     st.button('내 지역에 새 정책 작성', on_click=state.reset_editor, args=(draft['region'],), key='pw_use_region')
-            with st.expander('정책 한 개 추가·수정', expanded=True):
-                st.caption('등록한 여러 정책은 같은 안에서 함께 계산됩니다. 각 정책의 비율과 시행일을 따로 지정하세요.')
+            with form_slot:
+                selected = st.session_state.get(editor_key('rp_package'), PACKAGES['A'])
+                label = next(k for k, value in PACKAGES.items() if value == selected)
+                st.markdown('#### ' + ('기준 계획' if label == 'reference' else label + '안') + ' · 정책 입력')
+                st.caption('정책을 저장하면 왼쪽 목록에 추가됩니다. 한 안의 정책은 함께 적용됩니다.')
                 editor_pending = editor.render_editor(geo, geo.sgg_code.tolist(), names, date(draft['year'], 1, 1),
                     draft['base_year'], draft.get('project_kind', 'legacy'), *evaluation_window(draft), capss=capss)
             editor_pending = bool(editor_pending or st.session_state.get('regional_editing'))
@@ -176,7 +181,8 @@ def render():
     draft['b_enabled'] = st.session_state.pw_b_enabled
     # Widget events update state before this run; include the latest saved name.
     draft['name'] = st.session_state.pw_name
-    with scenario_tab:
+    with scenario_tab, st.popover('추가 분석·예산 탐색', width='stretch'):
+        st.caption('필요한 분석만 켜세요. 기본 정책 구성과 계산은 위 화면에서 할 수 있습니다.')
         from .road_comparison import render_inputs as render_road_inputs
         render_road_inputs(draft)
         from .compound_comparison import render_inputs as render_compound_inputs
@@ -188,6 +194,10 @@ def render():
         from .candidate_explorer import render as render_candidates
         render_candidates(draft, capss if mode != 'research' else None,
             data.data_versions(mode, curve), blocked=editor_pending or not period_valid)
+    if mode == 'short_term':
+        from .acute_health import render_inputs as render_acute_inputs
+        with scenario_tab:
+            render_acute_inputs(draft)
     with source_summary.container():
         planning_settings.render_summary(draft)
     document = update_draft(document, draft)
@@ -203,7 +213,7 @@ def render():
         results.render(draft, document, versions, names, geo, curve, inputs, editor_pending, revisions, period_valid=period_valid)
     if plans_slot is not None:
         with plans_slot.container():
-            inputs_ui.render_plans(draft, names, document.get('calculation'))
+            inputs_ui.render_plans(draft, names, document.get('calculation'), compact=True)
     with save_tab, st.container(border=True, key='planning_save'):
         st.subheader('4. 저장·공유')
         st.caption('계획 파일은 다음 작업을 이어갈 때, 보고서·CSV는 계산 결과를 공유할 때 사용하세요.')

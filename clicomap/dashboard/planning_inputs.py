@@ -121,7 +121,7 @@ def render_copy_controls(draft):
                           disabled=bool(st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit')),
                           on_click=state.activate_plan, args=(plan,))
         label = '기준 계획' if selected == PACKAGES['reference'] else ('B안' if selected == PACKAGES['B'] else 'A안')
-        st.caption(f'현재 {label} 작성 중 · 한 안에 여러 정책을 추가하면 함께 적용됩니다. A/B는 서로 다른 정책 묶음입니다.' if not (st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit'))
+        st.caption(f'{label} 작성 중 · 안을 고른 뒤 정책을 추가하세요.' if not (st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit'))
                    else '정책 수정 중 · 수정 저장 또는 취소 후 다른 안을 선택할 수 있습니다.')
         copy, manage = st.columns([1, 1])
         has_b = bool(st.session_state[PACKAGES['B']])
@@ -195,16 +195,21 @@ def _render_policy_records(key, names, *, disabled=False):
         st.divider()
 
 
-def render_plans(draft, names, calculation=None):
+def render_plans(draft, names, calculation=None, *, compact=False):
     keys = ['A', 'B']
-    st.markdown('#### 정책 묶음 구성')
+    if not compact:
+        st.markdown('#### 정책 묶음 구성')
     problem = st.session_state.pop('policy_package_error', None)
     if problem:
         st.warning(problem)
-    for col, key in zip(st.columns(len(keys)), keys):
+    from .planning_keys import editor_key
+    selected = st.session_state.get(editor_key('rp_package'), PACKAGES['A'])
+    columns = [st.container() for _ in keys] if compact else st.columns(len(keys))
+    for col, key in zip(columns, keys):
         records = st.session_state[PACKAGES[key]]
         enabled = key == 'A' or st.session_state.pw_b_enabled
-        with col, st.container(border=True):
+        panel = col.container(border=True) if not compact or selected == PACKAGES[key] else col.expander(f'{key}안 · 정책 {len(records)}개 확인')
+        with panel:
             st.markdown(f'**{key}안 · 등록 정책 {len(records)}개**')
             if not enabled:
                 st.caption('비교 제외 · 등록한 정책은 보존됩니다. «비교 대상 관리»에서 B안을 켜거나 B안 작성 버튼을 누르세요.')
@@ -215,7 +220,7 @@ def render_plans(draft, names, calculation=None):
             else:
                 st.caption('마지막 계산과 등록 정책 동일 · 지역·기간 등 공통 조건도 확인하세요.')
             if not records:
-                st.info('정책을 하나씩 추가해 복합 계획을 만드세요. 예: 차량 2부제 + 사업장 일시 가동제한' if draft.get('project_kind') == 'short_term' else '정책을 하나씩 추가해 복합 계획을 만드세요. 예: 전기차 전환 + 사업장 저감시설 도입')
+                st.caption('등록된 정책이 없습니다. 정책 입력에서 추가하세요.')
                 if key == 'B':
                     st.info('B안이 비어 있습니다. A안을 복사하거나 편집할 계획에서 B안을 골라 정책을 추가하세요. 비교를 켠 상태의 빈 B안은 추가 조치 없음입니다.')
             else:
@@ -223,7 +228,7 @@ def render_plans(draft, names, calculation=None):
             from .policy_packages import start_policy
             st.button(f'{key}안에 새 대책 작성', key=f'pw_new_{key}', on_click=start_policy, args=(key,),
                 width='stretch', disabled=bool(st.session_state.get('regional_editing')),
-                help='아래 작성 입력을 초기화합니다. 등록된 정책은 유지됩니다.')
+                help='정책 입력을 초기화합니다. 등록된 정책은 유지됩니다.')
     if draft['reference_mode'] == 'planned':
         records = st.session_state[PACKAGES['reference']]
         with st.expander(f'기준 계획 · 등록 정책 {len(records)}개'):
@@ -234,8 +239,9 @@ def render_plans(draft, names, calculation=None):
     if draft['reference_mode'] == 'planned':
         st.caption('A/B는 독립적인 전체 계획입니다. 기준 변경이 A/B에 자동 적용되지는 않습니다. 유지할 조치는 기준에서 다시 복사하거나 해당 안에서 수정하세요.')
     from .policy_packages import render_schedule
-    render_schedule(draft, names)
-    st.caption('서로 다른 부문의 정책을 함께 구성할 수 있습니다. 같은 대상의 실행량·전체 부문 목표가 겹치면 등록을 막습니다. 복합 농도 효과는 별도 검증이 필요합니다.')
+    render_schedule(draft, names, expanded=False if compact else None)
+    if not compact:
+        st.caption('서로 다른 부문의 정책을 함께 구성할 수 있습니다. 같은 대상의 실행량·전체 부문 목표가 겹치면 등록을 막습니다. 복합 농도 효과는 별도 검증이 필요합니다.')
 
 
 ASSUMPTION_FIELDS = ('activity', 'factor', 'background', 'max_km', 'decay_km', 'spill')
