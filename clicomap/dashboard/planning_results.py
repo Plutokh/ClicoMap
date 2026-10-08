@@ -216,6 +216,8 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
     from .impact import render_results as render_impact_results
     render_impact_results(calculation, stale=stale or editor_pending or not period_valid)
     from .decision_review import render_results as render_review_results
+    from .compound_comparison import render_results as render_compound_results
+    render_compound_results(calculation, stale or editor_pending or not period_valid)
     render_review_results(calculation, stale or editor_pending or not period_valid)
     if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
         from clicomap.reporting.calculation_explanation import explanation_html

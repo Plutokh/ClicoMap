@@ -19,6 +19,11 @@ def compute_plan(request: PlanningRequest, inputs: PlanningInputs,
             from .road_comparison import analyze_road_comparison, CONDITIONS
             conditions = [*PROJECT_CONDITIONS[:2], *PROJECT_CONDITIONS[3:], *CONDITIONS]
             return ComparisonResult(records, conditions, series, analyze_road_comparison(request, inputs.capss))
+        if 'compound_comparison' in request:
+            from .compound_comparison import analyze_compound_comparison
+            analysis = analyze_compound_comparison(request, inputs.capss)
+            return ComparisonResult(records, [*PROJECT_CONDITIONS, *analysis['conditions']], series,
+                                    compound_analysis=analysis)
         return ComparisonResult(records, list(PROJECT_CONDITIONS), series)
     return ComparisonResult(calculate_emissions(request, inputs), list(EMISSION_CONDITIONS))
 
@@ -57,6 +62,13 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
         conditions.append(CONDITION)
     calculation = snapshot(draft, inputs.versions, result.records, conditions, result.series,
                            decision_evidence=decision_evidence)
+    if result.compound_analysis is not None:
+        from copy import deepcopy
+        from .documents import fingerprint
+        from .compound_comparison import validate_saved_analysis as validate_compound_analysis
+        calculation['compound_analysis'] = deepcopy(result.compound_analysis)
+        calculation['compound_analysis_hash'] = fingerprint(calculation['compound_analysis'])
+        validate_compound_analysis(calculation)
     if result.road_analysis is not None:
         from copy import deepcopy
         from .documents import fingerprint

@@ -27,6 +27,7 @@ class PlanningRequest(TypedDict):
     decision_support: NotRequired[dict]  # Optional v5 direct costs / observed baseline; no policy forecast.
     assessment: NotRequired[dict]  # Optional v5 scoped impact evidence; no default coefficients.
     road_comparison: NotRequired[dict]  # Optional v5 one-region road NOx activity/sensitivity.
+    compound_comparison: NotRequired[dict]  # Short-term vehicle + industry NOx fiscal evidence/sensitivity.
     decision_review: NotRequired[dict]  # Declared constraints and nonmonetary notes.
     candidate_explorer: NotRequired[dict]  # Saved finite road candidate search assumptions.
     reference_mode: Literal['none', 'planned']
@@ -69,6 +70,8 @@ class CalculationSnapshot(TypedDict):
     impact_hash: NotRequired[str]
     road_analysis: NotRequired[dict]
     road_analysis_hash: NotRequired[str]
+    compound_analysis: NotRequired[dict]
+    compound_analysis_hash: NotRequired[str]
     decision_review_result: NotRequired[dict]
     decision_review_hash: NotRequired[str]
 
@@ -91,3 +94,4 @@ class ComparisonResult:
     conditions: list[str]
     series: list[dict] | None = None
     road_analysis: dict | None = None
+    compound_analysis: dict | None = None

@@ -1,0 +1,26 @@
+{
+  "retrieved_on": "2026-10-08",
+  "sources": [
+    {
+      "id": "airkorea_755",
+      "url": "https://www.airkorea.or.kr/eng/board/1/755/?pMENU_NO=143",
+      "local_path": "data/policy_history/2026-10-08/raw/airkorea_755.html",
+      "sha256": "00fe2a81ae6a029d8dec9bf6ee3d018bb2777b3e994d3d87d965c1202849dbcf",
+      "bytes": 14696
+    },
+    {
+      "id": "airkorea_762",
+      "url": "https://www.airkorea.or.kr/eng/board/1/762/?pMENU_NO=143",
+      "local_path": "data/policy_history/2026-10-08/raw/airkorea_762.html",
+      "sha256": "06430882515690aed08e28a25fd4e4a31a111256b3d9d94bf2bf38ca63ef9025",
+      "bytes": 15106
+    },
+    {
+      "id": "airkorea_1026",
+      "url": "https://www.airkorea.or.kr/eng/board/1/1026/?pMENU_NO=143",
+      "local_path": "data/policy_history/2026-10-08/raw/airkorea_1026.html",
+      "sha256": "1ab590b8f37aed45bcb8af1745d03329e90c12686dd2c844b138a64abe7d72ae",
+      "bytes": 15769
+    }
+  ]
+}

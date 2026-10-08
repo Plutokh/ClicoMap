@@ -119,6 +119,9 @@ def _baseline_inputs(draft):
 def render_economics(draft, *, blocked=False, calculation=None):
     if draft.get('project_kind') not in ('long_term', 'short_term'):
         return
+    if 'compound_comparison' in draft:
+        st.caption('비용 카드와 예산 판정에는 복합 비교의 공공 집행비를 사용합니다. 아래 복합 비용·근거에서 금액을 수정하세요. 기존 비용 설정은 보관됩니다.')
+        return
     support = deepcopy(draft.get('decision_support', {'version': 1}))
     config = deepcopy(support.get('economics', empty_economics()))
     annual = draft['project_kind'] == 'long_term'

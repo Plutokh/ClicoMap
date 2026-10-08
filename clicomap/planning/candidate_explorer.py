@@ -141,6 +141,8 @@ def source_hash(draft, capss, config, versions):
 
 def explore(draft, capss, config, versions=None):
     """Each prefix is one declared schedule strategy, not all calendar subsets."""
+    if 'compound_comparison' in draft:
+        raise ValueError('차량 단독 후보 탐색은 복합 비교를 끈 뒤 사용하세요.')
     from .documents import fingerprint
     from .validation import validate_draft
     validate_config(draft, config)
@@ -208,6 +210,8 @@ def explore(draft, capss, config, versions=None):
 
 def apply_pair(draft, result, a_id, b_id, capss, versions=None):
     """Recompute before mutation; stale or modified search results cannot transfer."""
+    if 'compound_comparison' in draft:
+        raise ValueError('차량 단독 후보로 복합 A/B를 교체할 수 없습니다. 복합 비교를 먼저 끄세요.')
     from .documents import fingerprint
     from .validation import validate_draft
     if result.get('source_hash') != source_hash(draft, capss, result['input'], versions or {}):

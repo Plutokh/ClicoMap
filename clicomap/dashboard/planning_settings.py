@@ -67,11 +67,12 @@ def render_summary(draft):
             cost_label = '전기차: 국비 + 지방비 지원금 · 산업: 설비 규모 × 단가'
     if 'representative' in costs:
         cost_label = '참고 단가 + 직접 입력액' if any(v is not None for plan in costs.get('plans', {}).values() for v in plan.values()) else '참고 단가'
-    lines.append('**비용** ' + (cost_label if costs.get('enabled') else '사용 안 함'))
+    compound = 'compound_comparison' in draft
+    lines.append('**비용** ' + ('복합 공공 집행비 · 고정비＋일 운영비' if compound else cost_label if costs.get('enabled') else '사용 안 함'))
     st.markdown(' · '.join(lines))
-    if costs.get('enabled') and 'activity' in costs:
+    if costs.get('enabled') and 'activity' in costs and not compound:
         st.caption('비용 대상 차량 수는 인구비례 추정입니다. 산업 사업장 수·설비 단가는 예시이므로 세부 설정에서 실제 수량과 견적으로 수정할 수 있습니다.')
-    if profile or 'representative' in costs:
+    if not compound and (profile or 'representative' in costs):
         st.caption('농도 반응·비용은 참고 가정입니다. 세부 설정에서 출처와 값을 확인·수정할 수 있습니다.')
     if draft['base_year'] == 2020:
         st.warning('2020년 CAPSS 보정본이 아직 연결되지 않았습니다. 계산 전 다른 기준연도를 선택해 주세요.')

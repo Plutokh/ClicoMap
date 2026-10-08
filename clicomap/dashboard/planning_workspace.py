@@ -32,7 +32,10 @@ def render():
         st.session_state['planning_loaded_mode'] = pending
         st.session_state['planning_imported_mode'] = pending
     st.title('우리 지역의 저감대책 비교')
-    st.write('어떤 정책을 얼마나 실행할지 선택하고, 비용과 사회적 편익을 비교하세요.')
+    if st.session_state.get('pw_mode', st.session_state.get('planning_active_mode')) == 'short_term':
+        st.write('비상저감조치의 시행일과 강도를 정하고, 예산·NOx 감축량·근거를 함께 비교하세요.')
+    else:
+        st.write('어떤 정책을 얼마나 실행할지 선택하고, 비용과 사회적 편익을 비교하세요.')
     # Initialize state before the radio is created, including when switching workflow.
     mode = st.session_state.get('pw_mode', st.session_state.get('planning_active_mode', 'long_term'))
     document = state.initialize(mode, geo, curve, 2023)
@@ -78,6 +81,7 @@ def render():
     names = dict(zip(curve.bundle['receptor_ids'], curve.bundle['receptor_names'])) if mode == 'research' else dict(zip(geo.sgg_code, geo.sido_name + ' ' + geo.sgg_short_name))
     draft = deepcopy(document['draft'])
     period_valid = True
+    history_slot = st.container() if mode == 'short_term' else None
     scenario_tab, result_tab, save_tab = st.tabs(['시나리오 설정', '결과 보기', '저장·공유'],
                                                key='planning_view', on_change='rerun')
     with scenario_tab:
@@ -133,12 +137,14 @@ def render():
         with st.expander('계획 전체의 근거·가정'):
             st.text_area('입력 근거 · 주요 가정', max_chars=4000, key='pw_input_note',
                          placeholder='예: 대상 비중의 출처, 아직 확인하지 못한 효율, 비교 목적')
-    with source_summary.container():
-        planning_settings.render_summary(draft)
     current_scope = dict(draft, plans={key: st.session_state[package] for key, package in PACKAGES.items()})
     with scenario_tab:
         for message in scope_notices(current_scope, names):
             st.warning(message)
+    if mode == 'short_term':
+        from .policy_history_pip import render as render_policy_history
+        with history_slot:
+            render_policy_history(draft, names)
     editor_pending = False
     plans_slot = None
     with policy_column, st.container(border=True, key='policy_editor_card'):
@@ -173,11 +179,15 @@ def render():
     with scenario_tab:
         from .road_comparison import render_inputs as render_road_inputs
         render_road_inputs(draft)
+        from .compound_comparison import render_inputs as render_compound_inputs
+        render_compound_inputs(draft)
         from .decision_review import render_inputs as render_review_inputs
         render_review_inputs(draft)
         from .candidate_explorer import render as render_candidates
         render_candidates(draft, capss if mode != 'research' else None,
             data.data_versions(mode, curve), blocked=editor_pending or not period_valid)
+    with source_summary.container():
+        planning_settings.render_summary(draft)
     document = update_draft(document, draft)
     st.session_state.planning_documents[mode] = document
     versions = data.data_versions(mode, curve)

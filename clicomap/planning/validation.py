@@ -31,6 +31,8 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
         expected.add('assessment')
     if 'road_comparison' in draft:
         expected.add('road_comparison')
+    if 'compound_comparison' in draft:
+        expected.add('compound_comparison')
     if 'decision_review' in draft:
         expected.add('decision_review')
     if 'candidate_explorer' in draft:
@@ -104,6 +106,9 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
     if 'road_comparison' in draft:
         from .road_comparison import validate_road_comparison
         validate_road_comparison(draft)
+    if 'compound_comparison' in draft:
+        from .compound_comparison import validate_compound_comparison
+        validate_compound_comparison(draft)
     if 'decision_review' in draft:
         from .decision_review import validate_review
         validate_review(draft)

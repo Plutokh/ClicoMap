@@ -36,6 +36,10 @@ def render(draft, capss, versions, *, blocked=False):
         draft.pop('candidate_explorer', None)
         return
     with st.expander('예산 안에서 가능한 정책 후보 탐색', expanded=False):
+        if 'compound_comparison' in draft:
+            st.info('현재는 차량＋사업장으로 등록한 A/B를 비교합니다. 이 후보 탐색은 차량 단독이므로 복합 비교를 끈 뒤 사용할 수 있습니다.')
+            st.caption('탐색 조건은 보존됩니다. 복합 조합의 자동 추천은 아직 지원하지 않습니다.')
+            return
         st.caption('한 시군구·같은 평가기간의 도로이동 NOx. 예상 준수율과 시행일 조합을 계산합니다. '
                    '선택한 날짜 순서와 준수율 격자 안에서 비교하며 모든 가능한 정책의 최적해는 아닙니다.')
         scope = fingerprint(context(draft))
