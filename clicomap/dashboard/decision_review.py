@@ -3,7 +3,7 @@ from copy import deepcopy
 import streamlit as st
 
 from clicomap.planning.decision_review import defaults
-from clicomap.reporting.decision_review import review_html, review_csv
+from clicomap.reporting.decision_review import review_html
 
 
 def render_inputs(draft):

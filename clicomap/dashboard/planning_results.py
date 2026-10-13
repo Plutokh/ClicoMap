@@ -4,13 +4,11 @@ import numpy as np
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from . import policy_editor as editor, policy_map, theme, project_results, planning_exports, planning_navigation as navigation
+from . import policy_editor as editor, policy_map, theme, project_results, planning_navigation as navigation
 from .planning_calculation import evaluate_plan
 from clicomap.planning.contracts import PlanningInputs
 from clicomap.planning.drafts import document_mode, period_label
 from clicomap.planning.documents import is_stale
-from clicomap.reporting.project_report import report_html
-from clicomap.reporting.project_export import regional_results_csv
 from .policy_presentation import change_label
 from clicomap.planning.policy_goals import comparison_basis, GOAL_CONDITION
 from clicomap.reporting.industrial_shutdown import cards_html

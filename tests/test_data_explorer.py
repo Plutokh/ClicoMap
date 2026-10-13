@@ -10,7 +10,6 @@ from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parents[1]
 from clicomap.dashboard import data_explorer as ui
-from clicomap.mock.variable_values import generate_bau_prediction
 from clicomap.utils.data_loader import aggregate_observed_annual, load_sgg_geojson
 
 
@@ -87,22 +86,12 @@ def test_annual_coverage_counts_calendar_days_and_keeps_absent_regions(geo):
         aggregate_observed_annual(pd.concat([daily, daily.iloc[:1]]), geo)
 
 
-def test_example_preserves_missing_baseline_and_uses_actual_horizon(hist):
-    full = generate_bau_prediction(baseline_2024=hist)
-    subset = generate_bau_prediction(years=[2030], baseline_2024=hist)
-    pd.testing.assert_frame_equal(subset.reset_index(drop=True), full.loc[full.year == 2030].reset_index(drop=True))
-    assert subset.pm25_bau.iloc[0] == round(20 * .98 ** 6, 2)
-    assert pd.isna(subset.pm25_bau.iloc[1])
-    assert subset.pm25_bau.iloc[2] == 0
-    assert subset.baseline_status.iloc[1] == '관측값 없음'
-    assert subset.data_source.eq('illustrative_projection').all()
 
 
 @pytest.fixture
 def app(monkeypatch, geo, hist):
     monkeypatch.setattr(ui, 'load_sgg_geojson', lambda: geo)
     monkeypatch.setattr(ui, 'load_pm25_historical', lambda: hist)
-    monkeypatch.setattr(ui, 'load_bau_prediction', lambda: generate_bau_prediction(baseline_2024=hist))
     return AppTest.from_string('''
 import streamlit as st
 from clicomap.dashboard import header, data_explorer
@@ -126,7 +115,7 @@ def test_retired_view_recovers_and_research_requires_explicit_entry():
 import streamlit as st
 from clicomap.dashboard import header
 st.write(header.render(st.session_state.get('view_mode', 'Scenario')))
-''')
+''', default_timeout=30)
     app.session_state['view_mode'] = 'BAU'
     app.run()
     assert not app.exception
@@ -139,7 +128,7 @@ st.write(header.render(st.session_state.get('view_mode', 'Scenario')))
     assert app.radio(key='view_mode').options == ['정책 비교', '관측 자료']
 
 
-def test_sparse_observations_are_averaged_shown_and_used_as_example_baseline(app, monkeypatch, geo):
+def test_sparse_observations_are_averaged_and_shown(app, monkeypatch, geo):
     # Missing days must neither erase available measurements nor enter the divisor as zeros.
     daily = pd.DataFrame({'sgg_code': [geo.sgg_code.iloc[0]] * 4 + [geo.sgg_code.iloc[1]],
         'date': pd.to_datetime(['2024-01-01', '2024-06-01', '2024-06-02', '2024-12-31', '2024-01-01']),
@@ -161,10 +150,6 @@ def test_sparse_observations_are_averaged_shown_and_used_as_example_baseline(app
     features = json.loads(ui.build_map(geo, frame, 'Historical').to_json())['layers'][0]['data']['features']
     assert features[0]['properties']['available'] is True
     assert features[0]['properties']['fill_color'] != ui._rgb(ui.MISSING_COLOR)
-    example = generate_bau_prediction(years=[2025], baseline_2024=annual)
-    assert example.pm25_bau.iloc[0] == 19.6
-    assert '75% 미만' in example.baseline_status.iloc[0]
-    assert pd.isna(example.pm25_bau.iloc[2])
 
 
 def test_year_region_and_mode_changes_stay_in_sync(app, geo):
@@ -213,10 +198,6 @@ def test_single_year_all_missing_and_empty_source_have_clear_states(app, monkeyp
     assert any('표시할 연도 자료가 없습니다' in i.value for i in app.info)
 
 
-def test_no_baseline_does_not_generate_mock_fallback(geo, hist):
-    result = generate_bau_prediction(baseline_2024=hist.loc[hist.year == 2025])
-    assert result.empty
-    assert 'pm25_bau' in result.columns
 
 
 def test_download_has_missing_reason_and_trend_does_not_bridge_gap(geo, hist):

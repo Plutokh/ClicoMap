@@ -1,6 +1,6 @@
 # 계획 계산의 모듈 경계
 
-2026-09-20 기준. 기존 계산식과 호환 형식을 유지하며, 화면 밖에서도 계획을 검증·계산·이관·보고할 수 있도록 책임을 나눴다.
+2026-10-13 기준. 기존 계산식과 호환 형식을 유지하며, 화면 밖에서도 계획을 검증·계산·이관·보고할 수 있도록 책임을 나눴다.
 
 | 위치 | 책임 | 주요 검증 |
 | --- | --- | --- |
@@ -80,7 +80,9 @@ paths.output_path('regions.csv').write_bytes(regional_results_csv(calculation, {
 
 ## 호환과 상태
 
-`dashboard/plan_document.py`, `project_document.py`는 기존 import를 위한 연결부다. 신규 코드는 실제 책임 모듈을 직접 import한다. 이전 계산 API도 남겨 두었지만 신규 호출은 검증과 스냅샷을 함께 처리하는 `evaluate_plan()`을 사용한다.
+호출자가 없어진 `dashboard/plan_document.py`, `project_document.py`와 계산 캐시의 옛 별칭 API는 제거했다. 문서·보고 호출은 `planning.documents`, `reporting`을 직접 사용하며 계산 진입점은 검증과 스냅샷을 함께 처리하는 `evaluate_plan()`이다. JSON v3/v4/v5 읽기와 이관 원문 보존은 그대로 유지한다.
+
+`dashboard/planning_analysis.py`는 분석 선택과 같은 세션의 설정 복원을, `planning_downloads.py`는 계산 스냅샷 다운로드를 조립한다. 비활성 분석 설정은 세션에만 보관하며 다른 문서 불러오기 시 복원하지 않는다. `history_replay.py`의 단일 대화창은 관측·기상과 `policy_history_pip.render_events()`의 실제 공고 탐색을 함께 제공한다.
 
 JSON 키·버전·해시 방식과 기존 저장 기록의 입력 형태를 보존한다. 초안을 수정해도 이전 계산은 남고 stale로 표시한다. 대안 복사·문서 불러오기는 새 문서를 반환하며, 위젯 초기화 순서와 화면별 편집 상태 복원은 dashboard에서 담당한다. 전체 세션 저장소를 새로 설계하지 않았다.
 

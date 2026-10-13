@@ -5,7 +5,7 @@ import streamlit as st
 from clicomap.planning.documents import dumps
 from clicomap.planning.impact import model_request, template_for
 from clicomap.planning.impact_contract import empty_assessment, parse_assessment
-from clicomap.reporting.impact import impact_html, impact_csv
+from clicomap.reporting.impact import impact_html
 from .planning_guidance import money_label
 from clicomap.planning.ev_subsidies import GAP_FIELD, COMPARISON_NOTE
 

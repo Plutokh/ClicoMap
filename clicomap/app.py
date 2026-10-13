@@ -24,12 +24,6 @@ theme.inject_css()
 
 
 def main() -> None:
-    # 지도 클릭 후 다음 rerun에서 대상 selectbox가 생성되기 전에 값을 반영한다.
-    pending_target = st.session_state.pop("_pending_scenario_target", None)
-    if pending_target:
-        st.session_state["scenario_target_sgg"] = pending_target
-        st.session_state["selected_sgg"] = pending_target
-
     # Section A — 헤더
     mode = header.render(default_mode=st.session_state.get("view_mode", "Scenario"))
 

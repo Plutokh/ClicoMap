@@ -11,10 +11,12 @@ from streamlit.testing.v1 import AppTest
 from planning_support import doc, value, emissions, add_policy
 
 ROOT = Path(__file__).resolve().parents[1]
-from clicomap.dashboard import planning_data as data, planning_calculation as calculation
-from clicomap.dashboard.plan_document import (dumps, fingerprint, is_stale, make_document, new_draft,
-    parse_document, report_html, research_comparisons, snapshot, validate_draft)
-from clicomap.scenarios.response_curve import RegionalResponseCurve
+from clicomap.dashboard import planning_data as data
+from clicomap.planning.documents import dumps, is_stale, make_document, parse_document, snapshot
+from clicomap.planning.drafts import new_draft
+from clicomap.planning.comparison import research_comparisons, calculate_emissions
+from clicomap.planning.contracts import PlanningInputs
+from clicomap.reporting.project_report import report_html
 
 
 def test_research_first_comparison_b_copy_and_stale_results(app):
@@ -272,7 +274,7 @@ def test_period_grouping_matches_original_daily_engine(start, end, with_weather,
     d['plans'].update(A=[asdict(p) for p in policies], reference=[asdict(p) for p in references])
     d['b_enabled'] = with_b
     d['plans']['B'] = [asdict(references[0])]
-    actual = pd.DataFrame(calculation.calculate_emissions(dumps(d), dumps({'test_case': [start, end, with_weather, with_b]}), capss, edges, weather, codes))
+    actual = pd.DataFrame(calculate_emissions(d, PlanningInputs(tuple(codes), {}, capss, edges, weather)))
     fields = ['reference_emission_tpy', 'scenario_emission_tpy', 'delta_emission_tpy', 'neighbor_emission_exposure_tpy']
     for plan in ('A', 'B') if with_b else ('A',):
         daily, _ = simulate_period(capss, edges, codes, policies if plan == 'A' else references, start, end, 2023, 'NOx', references,

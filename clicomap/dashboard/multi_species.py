@@ -2,10 +2,9 @@
 from copy import deepcopy
 import pandas as pd
 import streamlit as st
-from clicomap.data_access.emission_inventory import SPECIES
 from clicomap.planning.multi_species import defaults, sync_profiles, validate_config, joint_model_request
-from clicomap.planning.documents import dumps, fingerprint
-from clicomap.reporting.multi_species import summary_frame, ledger_csv
+from clicomap.planning.documents import fingerprint
+from clicomap.reporting.multi_species import summary_frame
 
 STATUS = {'estimated': '계수 입력', 'unaffected': '영향 없음', 'unassessed': '미평가'}
 NAMES = {'vehicle_restriction': '차량 운행 제한', 'industrial_control': '사업장 제한', 'ev_transition': '전기차 전환'}

@@ -6,7 +6,7 @@ import plotly.express as px
 import streamlit as st
 
 from clicomap.planning.road_comparison import defaults
-from clicomap.reporting.road_comparison import break_even_text, sensitivity_csv, PREFERRED, CASES
+from clicomap.reporting.road_comparison import break_even_text, PREFERRED, CASES
 from . import theme
 
 

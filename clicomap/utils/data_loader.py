@@ -5,16 +5,13 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 import streamlit as st
-import yaml
 from .file_revision import file_revision as _file_revision
 from clicomap.data_access.observations import aggregate_observed_annual
 
 PROJECT_ROOT = Path(__file__).parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
-CONFIG_DIR = PROJECT_ROOT / "config"
 
 _HISTORICAL_PARQUET = DATA_DIR / "historical" / "pm25_sgg_2015_2024.parquet"
-_CAPSS_PARQUET = DATA_DIR / "capss" / "emissions_sgg_2023.parquet"
 _DAILY_OBSERVED = DATA_DIR / "processed" / "pm25_sgg_daily.parquet"
 _ANNUAL_METHOD = 'available_observation_days_v1'
 
@@ -55,126 +52,3 @@ def _load_pm25_historical(daily_revision, legacy_revision, boundary_revision, an
     from clicomap.mock.variable_values import generate_pm25_historical
     return generate_pm25_historical()
 
-
-def load_bau_prediction() -> pd.DataFrame:
-    """BAU 예측 (2025–2030). 항상 Mock (실모델 미확보)."""
-    hist = load_pm25_historical()
-    baseline_2024 = hist[hist["year"] == 2024].copy()
-    return _bau_from_baseline(baseline_2024)
-
-
-@st.cache_data(ttl=24 * 3600, show_spinner=False)
-def _bau_from_baseline(baseline):
-    from clicomap.mock.variable_values import generate_bau_prediction
-    return generate_bau_prediction(baseline_2024=baseline)
-
-
-@st.cache_data(ttl=24 * 3600)
-def load_capss_emissions() -> pd.DataFrame | None:
-    """시군구별 CAPSS 2023 실측 배출량 (NOx·SOx·NH3·PM2.5). 없으면 None.
-
-    Columns: sgg_code, sgg_name, nox_emission, sox_emission, nh3_emission, pm25_emission
-    빌드: python utils/build_capss.py
-    """
-    if _CAPSS_PARQUET.exists():
-        return pd.read_parquet(_CAPSS_PARQUET)
-    return None
-
-
-@st.cache_data(ttl=24 * 3600)
-def load_variable_values() -> pd.DataFrame:
-    """시군구별 변수 현재값 (11개 변수). 배출 3종은 CAPSS 실측, 나머지는 Mock."""
-    from clicomap.mock.variable_values import generate_variable_values
-    return generate_variable_values()
-
-
-@st.cache_data(ttl=24 * 3600)
-def load_thresholds() -> dict:
-    """PM2.5 기준선 (WHO, 한국)."""
-    with open(CONFIG_DIR / "thresholds.yaml", "r", encoding="utf-8") as f:
-        return yaml.safe_load(f)
-
-
-@st.cache_data(ttl=24 * 3600)
-def load_shap_values() -> pd.DataFrame:
-    """SHAP 값 (Mock)."""
-    from clicomap.mock.model_outputs import generate_shap_values
-    return generate_shap_values()
-
-
-@st.cache_data(ttl=24 * 3600)
-def load_meta_weights() -> pd.DataFrame:
-    """메타가중치 (Mock)."""
-    from clicomap.mock.model_outputs import generate_meta_weights
-    return generate_meta_weights()
-
-
-@st.cache_data(ttl=24 * 3600)
-def load_model_metrics() -> pd.DataFrame:
-    """5개 모델 성능 메트릭 (Mock)."""
-    from clicomap.mock.model_outputs import generate_model_metrics
-    return generate_model_metrics()
-
-
-@st.cache_data(ttl=24 * 3600)
-def load_validation_results() -> dict:
-    """검증 가설 1·2·3 결과 (Mock)."""
-    from clicomap.mock.model_outputs import get_validation_results
-    return get_validation_results()
-
-
-@st.cache_data(ttl=24 * 3600)
-def load_vif_results() -> pd.DataFrame:
-    """VIF 다중공선성 진단 (Mock)."""
-    from clicomap.mock.model_outputs import get_vif_results
-    return get_vif_results()
-
-
-# ─── 실시간 API 데이터 ──────────────────────────────────────────────
-
-def load_realtime_pm25() -> pd.DataFrame | None:
-    """전국 실시간 PM2.5. API 미설정·오류 시 None. (캐시는 airkorea_api 레이어에 있음)"""
-    from clicomap.utils.airkorea_api import fetch_national_realtime
-    df = fetch_national_realtime()
-    return df if not df.empty else None
-
-
-def load_sido_realtime_avg() -> dict[str, float]:
-    """시도별 실시간 평균 PM2.5 dict. API 미설정 시 {}."""
-    from clicomap.utils.airkorea_api import get_sido_avg_pm25
-    return get_sido_avg_pm25()
-
-
-def load_pm25_forecast() -> pd.DataFrame | None:
-    """PM2.5 예보. API 미설정·오류 시 None. (캐시는 airkorea_api 레이어에 있음)"""
-    from clicomap.utils.airkorea_api import fetch_pm25_daily_forecast
-    df = fetch_pm25_daily_forecast()
-    return df if not df.empty else None
-
-
-def load_pm25_weekly_forecast() -> pd.DataFrame | None:
-    """초미세먼지 주간예보. API 미설정·오류 시 None."""
-    from clicomap.utils.airkorea_api import fetch_pm25_weekly_forecast
-    df = fetch_pm25_weekly_forecast()
-    return df if not df.empty else None
-
-
-# ─── 상태 확인 ──────────────────────────────────────────────────────
-
-def is_using_real_data() -> bool:
-    """True only for the new observed-only daily pipeline, not the hybrid mock file."""
-    return _DAILY_OBSERVED.exists()
-
-
-def get_data_status() -> dict:
-    """
-    데이터 소스 현황 요약.
-    Returns: {"historical_real": bool, "api_configured": bool}
-    """
-    from clicomap.utils.airkorea_api import is_api_configured
-    return {
-        "historical_real": _DAILY_OBSERVED.exists(),
-        "historical_mixed": _HISTORICAL_PARQUET.exists() and not _DAILY_OBSERVED.exists(),
-        "forecast_mock": True,
-        "api_configured": is_api_configured(),
-    }

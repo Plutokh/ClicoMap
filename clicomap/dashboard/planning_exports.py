@@ -4,7 +4,6 @@ import streamlit as st
 from clicomap.data_access.paths import DataPaths
 from clicomap.planning.documents import fingerprint
 from clicomap.reporting.daily_download import daily_download
-from clicomap.reporting.detailed_report import detailed_report_html
 from . import planning_data as data
 
 

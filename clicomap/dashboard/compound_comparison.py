@@ -5,8 +5,7 @@ import plotly.express as px
 import streamlit as st
 
 from clicomap.planning.compound_comparison import defaults, validate_compound_comparison, VARIABLES, KEYS
-from clicomap.reporting.compound_comparison import (VARIABLE_LABELS, POLICY_LABELS, evidence_frame,
-    costs_frame, cases_frame, threshold_text, export_csv)
+from clicomap.reporting.compound_comparison import VARIABLE_LABELS, POLICY_LABELS, evidence_frame, costs_frame, cases_frame, threshold_text
 from . import theme
 
 

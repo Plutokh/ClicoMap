@@ -111,10 +111,7 @@ def render(calculation, names, *, stale=False):
                 st.html(breakdown_html(d, [row] if row else []))
     st.caption('공공 집행비만 비교합니다. 민간 중단손실·절감액·건강편익은 별도 자료가 필요합니다.' if compound
                else COMPARISON_NOTE if fiscal else '사회적 편익은 현재 계산에 포함한 건강·절감 항목의 합계입니다. 순편익이 음수이면 포함된 편익보다 비용이 큽니다.')
-    if d['project_kind'] == 'short_term':
-        st.info('이번 복합 비교는 공공 집행비와 NOx 감축 질량을 함께 봅니다. 지역 PM2.5 농도 저감 효과는 검증되지 않았습니다.' if compound
-                else '단기는 집행 비용과 절감액을 비교합니다. 연간 건강편익을 적용할 수 없어 사회적 편익·순편익은 미산출로 표시합니다.')
-    else:
+    if d['project_kind'] == 'long_term':
         st.caption('건강편익 범위: 65세 이상 뇌졸중 사망 감소. 농도 반응·시설 효율·비용 단가에는 참고 가정이 포함됩니다.')
         profile = d.get('assessment', {}).get('representative', {})
         if profile:

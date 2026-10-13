@@ -8,7 +8,9 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from planning_support import ROOT, doc, data
-from clicomap.dashboard.plan_document import dumps, make_document, new_draft, parse_document, validate_draft
+from clicomap.planning.documents import dumps, parse_document
+from clicomap.planning.drafts import new_draft
+from clicomap.planning.validation import validate_draft
 from clicomap.scenarios.regional import PolicyScenario
 
 
@@ -160,7 +162,7 @@ def test_v4_keeps_original_inputs_and_calculation_hash(app):
     app.button(key='pw_calculate').click().run()
     document = deepcopy(doc(app))
     document['schema_version'] = 4
-    from clicomap.dashboard.plan_document import fingerprint
+    from clicomap.planning.documents import fingerprint
     for draft in [document['draft'], document['calculation']['input']]:
         draft.pop('project_kind')
         draft.pop('end_year')

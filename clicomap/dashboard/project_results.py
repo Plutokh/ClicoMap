@@ -5,7 +5,7 @@ import streamlit as st
 from clicomap.scenarios.regional import PolicyScenario
 from clicomap.scenarios.policy_schedule import deployment_fraction
 from . import theme
-from clicomap.reporting.project_export import local_project_series, project_series_csv
+from clicomap.reporting.project_export import local_project_series
 
 
 def render(calculation, *, stale):
