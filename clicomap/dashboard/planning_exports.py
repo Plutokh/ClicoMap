@@ -10,16 +10,14 @@ from . import planning_data as data
 
 def render(calculation, inputs, names, *, stale=False, editing=False):
     blocked = stale or editing
-    st.download_button('상세 보고서 내려받기', detailed_report_html(calculation, names, stale=stale),
-                       'clicomap-detailed.html', 'text/html', disabled=blocked,
-                       key='pw_detailed_report', width='stretch')
     project = calculation['input'].get('project_kind') in ('long_term', 'short_term')
     if 'emission_analysis' in calculation:
         st.session_state.pop('planning_daily_export', None)
-        st.caption('이 계산은 선택 시군구의 다물질 원장입니다. 결과 화면의 다물질 CSV와 공동 모형 전달 자료를 사용하세요.')
+        st.caption('이 계산은 선택 시군구의 다물질 원장입니다. «결과 CSV·모형 입력»의 다물질 CSV와 공동 모형 전달 자료를 사용하세요.')
         return
     if not project:
         st.session_state.pop('planning_daily_export', None)
+        st.caption('전체 지역 일별 원장은 장기·단기 배출 계획에서 제공합니다.')
         return
     identity = fingerprint(calculation)
     prepared = st.session_state.get('planning_daily_export')

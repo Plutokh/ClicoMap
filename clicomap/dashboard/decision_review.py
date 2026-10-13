@@ -56,5 +56,3 @@ def render_results(calculation, stale):
         if stale:
             st.warning('이전 계산의 판단 조건입니다. 현재 입력으로 다시 계산하세요.')
         st.html(review_html(calculation))
-        st.download_button('판단 조건 검토 CSV 저장', review_csv(calculation),
-            'clicomap-decision-review.csv', 'text/csv', key='pw_review_csv', disabled=stale)

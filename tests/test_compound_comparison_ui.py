@@ -30,7 +30,7 @@ def test_compound_ui_cost_edit_snapshot_modes_and_opt_out(app, monkeypatch):
     app.session_state['planning_documents']['short_term'] = make_document(d)
     app.session_state['planning_pending_import'] = 'short_term'
     app.run()
-    app.checkbox(key='pw_compound_enabled').check().run()
+    app.radio(key='pw_analysis_type').set_value('compound').run()
     assert not app.exception
     assert any('복합 공공 집행비' in item.value for item in app.markdown)
     assert any('이 후보 탐색은 차량 단독' in item.value for item in app.info)
@@ -63,7 +63,7 @@ def test_compound_ui_cost_edit_snapshot_modes_and_opt_out(app, monkeypatch):
     assert not app.exception
     assert doc(app, 'short_term')['draft']['compound_comparison'] == saved
     assert app.number_input(key='pw_compound_A_vehicle_daily').value == 3.
-    app.checkbox(key='pw_compound_enabled').uncheck().run()
+    app.radio(key='pw_analysis_type').set_value('standard').run()
     assert 'compound_comparison' not in doc(app, 'short_term')['draft']
     app.button(key='pw_calculate').click().run()
     assert not app.exception

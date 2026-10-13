@@ -14,12 +14,12 @@ def _seed(key, value):
     st.session_state.setdefault(key, deepcopy(value))
 
 
-def render_inputs(draft):
+def render_inputs(draft, *, managed=False):
     if draft.get('project_kind') != 'short_term':
         return
     with st.expander('도로이동 NOx A/B 분석 · 활동 패턴과 준수율', expanded=False):
         _seed('pw_road_enabled', 'road_comparison' in draft)
-        enabled = st.checkbox('도로이동 NOx A/B 분석 사용', key='pw_road_enabled')
+        enabled = managed or st.checkbox('도로이동 NOx A/B 분석 사용', key='pw_road_enabled')
         if not enabled:
             draft.pop('road_comparison', None)
             st.session_state.pop('pw_road_comparison', None)
@@ -107,5 +107,3 @@ def render_results(calculation, *, stale):
     st.plotly_chart(theme.style_fig(sensitivity), width='stretch')
     st.write(break_even_text(analysis))
     st.caption('시행일·대상 비중·활동 감소 등 다른 입력은 고정합니다. 비용 우열·농도 예측·실제 정책효과 검증과 구분하세요.')
-    st.download_button('준수율 민감도 CSV 내려받기', sensitivity_csv(calculation),
-        'clicomap-road-nox-sensitivity.csv', 'text/csv', key='pw_road_sensitivity_csv', disabled=stale)

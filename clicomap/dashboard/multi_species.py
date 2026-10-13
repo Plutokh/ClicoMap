@@ -21,12 +21,12 @@ def _optional(value):
     return None if value is None or pd.isna(value) else float(value) / 100
 
 
-def render_inputs(draft):
+def render_inputs(draft, *, managed=False):
     if draft.get('project_kind') != 'short_term':
         return
     with st.expander('함께 변하는 배출물질 · 정책별 근거와 일별 활동', expanded='multi_species' in draft):
         st.session_state.setdefault('pw_multi_enabled', 'multi_species' in draft)
-        if not st.checkbox('물질별 배출 원장 사용', key='pw_multi_enabled', on_change=_enable):
+        if not (managed or st.checkbox('물질별 배출 원장 사용', key='pw_multi_enabled', on_change=_enable)):
             draft.pop('multi_species', None)
             return
         st.caption('한 시군구의 단기 대응 · 한 조치의 NOx·SOx·PM2.5·VOC·NH3·CO·PM10·TSP·BC를 함께 확인합니다. 비용은 기존처럼 조치 단위로 한 번만 계산합니다.')
@@ -108,8 +108,3 @@ def render_results(calculation, stale=False):
             st.dataframe(pd.DataFrame(calculation['emission_analysis']['ledger']), hide_index=True, width='stretch')
         request = joint_model_request(calculation)
         st.write('농도모형 연결에 필요한 자료: ' + ' / '.join(request['blockers']))
-        a, b = st.columns(2)
-        a.download_button('다물질 일별 원장 CSV', ledger_csv(calculation), 'clicomap-multi-species.csv', 'text/csv',
-                          disabled=stale, key='pw_multi_csv')
-        b.download_button('공동 농도모형 전달 자료 JSON', dumps(request), 'clicomap-joint-model-request.json', 'application/json',
-                          disabled=stale, key='pw_multi_request')

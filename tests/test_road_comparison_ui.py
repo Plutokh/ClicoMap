@@ -20,7 +20,7 @@ def test_road_profile_sensitivity_edit_replay_and_opt_out(app):
     app.session_state['planning_documents']['short_term'] = make_document(draft)
     app.session_state['planning_pending_import'] = 'short_term'
     app.run()
-    app.checkbox(key='pw_road_enabled').check().run()
+    app.radio(key='pw_analysis_type').set_value('road').run()
     assert not app.exception
     app.selectbox(key='pw_road_profile_mode').set_value('calendar').run()
     app.number_input(key='pw_road_weekend').set_value(.5).run()
@@ -47,7 +47,7 @@ def test_road_profile_sensitivity_edit_replay_and_opt_out(app):
     assert not app.exception
     assert doc(app, 'short_term')['draft']['road_comparison'] == saved
     assert app.number_input(key='pw_road_weekend').value == .2
-    app.checkbox(key='pw_road_enabled').uncheck().run()
+    app.radio(key='pw_analysis_type').set_value('standard').run()
     assert 'road_comparison' not in doc(app, 'short_term')['draft']
     app.button(key='pw_calculate').click().run()
     assert not app.exception and 'road_analysis' not in doc(app, 'short_term')['calculation']

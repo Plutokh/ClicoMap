@@ -111,8 +111,7 @@ def render_results(calculation, *, stale=False):
                 _html(impact_html(calculation))
         else:
             _html(impact_html(calculation))
-        st.download_button('통합평가 CSV 내려받기', impact_csv(calculation), 'clicomap-impact.csv',
-                           'text/csv', disabled=stale, key='pw_impact_csv')
+
 
 
 def _html(body):

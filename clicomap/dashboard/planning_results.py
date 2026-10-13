@@ -152,10 +152,14 @@ def _result_details(calculation, names, geo):
     if details.open:
         with details:
             _regional_details(calculation, names, geo)
+
+
+def _conditions(calculation):
+    d = calculation['input']
     with st.expander('계산에 사용한 입력 · 적용 조건'):
         for condition in calculation['conditions']:
             st.write('• ' + condition)
-        if research:
+        if d['workflow'] == 'research':
             st.caption('같은 공개 축약모형의 보류 시나리오로 보간을 검수했습니다. 실측 정책효과·원 CMAQ 독립 검증·신뢰구간은 아닙니다.')
         st.json({'입력': d, '자료·모델 버전': calculation['versions']}, expanded=False)
 
@@ -201,29 +205,22 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
         st.markdown('### 첫 비교를 준비하고 있어요')
         st.write(guide['empty'])
         st.caption('아직 계산하지 않았습니다. 0인 결과나 임의의 예측값을 미리 표시하지 않습니다.')
-        if draft.get('project_kind') == 'short_term':
-            from .policy_history_pip import render as render_history
-            render_history(draft, names)
         return
     if stale:
         st.caption('이전 결과의 지역·기간·입력은 아래 계산 기록을 따릅니다. 현재 편집 내용으로 해석하지 마세요.')
     elif editor_pending:
         st.caption('아래는 편집 전 등록 정책의 계산 결과입니다. 저장 전 입력은 반영되지 않았습니다.')
-    if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
+    project = calculation['input'].get('project_kind') in ('long_term', 'short_term')
+    if project:
         from .result_cards import render as render_cards
         render_cards(calculation, names, stale=stale or editor_pending)
-        from .acute_health import render_results as render_acute_results
-        render_acute_results(calculation)
-        if calculation['input']['project_kind'] == 'short_term':
-            from .policy_history_pip import render as render_history
-            render_history(draft, names)
-        with st.expander('배출·농도 변화와 적용 범위', expanded=False):
-            _local_results(calculation, names)
     else:
         _local_results(calculation, names)
+    st.caption('근거 수준 · 입력 가정에 따른 비교입니다. 실측 정책효과 검증과 구분하며, 가정별 범위는 예측 신뢰구간이 아닙니다.')
+    effect_tab, evidence_tab, value_tab = st.tabs(['효과 비교', '근거·신뢰성', '비용·건강 평가'])
     difference = incremental_values(calculation)
     if difference is not None:
-        with st.expander('B안을 선택하면 A안보다', expanded=False):
+        with effect_tab, st.expander('B안을 선택하면 A안보다', expanded=False):
             a, b, c = st.columns(3)
             amount = difference['reduction']
             a.metric('추가 배출 감축', '미산출' if amount is None else f'{amount:+,.1f} t' if amount else '0 t')
@@ -237,28 +234,36 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
                 st.warning('이 차이는 이전 계산 기록입니다. 현재 입력으로 다시 계산하세요.')
     from .impact import render_results as render_impact_results
     from .multi_species import render_results as render_multi_results
-    render_multi_results(calculation, stale=stale or editor_pending or not period_valid)
-    render_impact_results(calculation, stale=stale or editor_pending or not period_valid)
     from .decision_review import render_results as render_review_results
     from .compound_comparison import render_results as render_compound_results
-    render_compound_results(calculation, stale or editor_pending or not period_valid)
-    render_review_results(calculation, stale or editor_pending or not period_valid)
+    with evidence_tab:
+        if project:
+            with st.expander('배출·농도 변화와 적용 범위', expanded=False):
+                _local_results(calculation, names)
+        render_multi_results(calculation, stale=stale or editor_pending or not period_valid)
+        render_compound_results(calculation, stale or editor_pending or not period_valid)
+        render_review_results(calculation, stale or editor_pending or not period_valid)
+        _conditions(calculation)
+    with value_tab:
+        from .acute_health import render_results as render_acute_results
+        render_acute_results(calculation)
+        render_impact_results(calculation, stale=stale or editor_pending or not period_valid)
     if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
         from clicomap.reporting.calculation_explanation import explanation_html
-        with st.expander('이 결과가 나온 과정 · 재료와 계산 가정', expanded=False):
+        with evidence_tab, st.expander('이 결과가 나온 과정 · 재료와 계산 가정', expanded=False):
             if stale or editor_pending or not period_valid:
                 st.caption('이전 계산 당시의 입력·자료·가정입니다.')
             st.html(explanation_html(calculation))
     from clicomap.reporting.decision_support import support_html
     if calculation['input'].get('decision_support', {}).get('economics', {}).get('enabled'):
-        with st.expander('비용 산정 근거 · 단가·절감액', expanded=False):
+        with value_tab, st.expander('비용 산정 근거 · 단가·절감액', expanded=False):
             if stale or editor_pending or not period_valid:
                 st.warning('이전 계산의 비용입니다. 현재 입력을 반영하려면 다시 계산하세요.')
             from .impact import _html
             _html(support_html(calculation['input'], calculation))
     if calculation.get('decision_evidence'):
         from clicomap.reporting.decision_evidence import evidence_html
-        with st.expander('계산 당시 관측·공식 예보', expanded=False):
+        with evidence_tab, st.expander('계산 당시 관측·공식 예보', expanded=False):
             st.caption('계산 당시의 기록입니다. 위의 최신 조회가 바뀌어도 유지되며, 다시 계산할 때 갱신합니다.')
             st.html(evidence_html(calculation, names))
             if stale:
@@ -268,15 +273,17 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
                     'clicomap-saved-calculation.html', 'text/html', key='pw_saved_evidence_report',
                     help='현재 편집 내용과 최신 조회를 반영하지 않은, 보존된 계산 기록입니다.')
     elif calculation['input'].get('project_kind') == 'short_term':
-        st.caption('이전 계산에는 관측·공식 예보 기록이 없습니다. 다시 계산하면 현재 조회 상태를 함께 기록합니다.')
+        with evidence_tab:
+            st.caption('이전 계산에는 관측·공식 예보 기록이 없습니다. 다시 계산하면 현재 조회 상태를 함께 기록합니다.')
     if calculation['input'].get('project_kind') in ('long_term', 'short_term'):
         road_analysis = 'road_analysis' in calculation
-        with st.expander('도로이동 NOx A/B 분석 · 일별 추이와 준수율' if road_analysis
+        with effect_tab, st.expander('도로이동 NOx A/B 분석 · 일별 추이와 준수율' if road_analysis
                          else '연도별·시행일별 상세 추이', expanded=road_analysis):
             project_results.render(calculation, stale=stale or editor_pending or not period_valid)
     # Direct-cost result integration belongs here, alongside the calculated
     # alternatives and before detailed results and the separate save/share step.
-    _result_details(calculation, names, geo)
+    with effect_tab:
+        _result_details(calculation, names, geo)
 
 
 def render_downloads(draft, document, versions, names, geo, curve, inputs, editor_pending=False, revisions=()):
@@ -290,11 +297,7 @@ def render_downloads(draft, document, versions, names, geo, curve, inputs, edito
     editing = editor_pending or bool(st.session_state.get('regional_editing'))
     if stale:
         st.caption('계획 파일에는 현재 등록 입력과 이전 계산 기록을 보존합니다. 현재 결과를 공유하려면 다시 계산하세요.')
-    a, b = st.columns(2)
-    a.download_button('요약 보고서 내려받기', report_html(calculation, names), 'clicomap-summary.html', 'text/html',
-                      disabled=stale or editing, width='stretch', key='pw_report')
-    b.download_button('지역별 결과 CSV', regional_results_csv(calculation, names), 'clicomap-results.csv', 'text/csv',
-                      disabled=stale or editing, width='stretch', key='pw_csv')
     st.caption('요약은 브라우저에서 열어 인쇄할 수 있습니다. 계획 JSON에는 입력·계산 결과·자료 버전을 함께 저장합니다.')
-    planning_exports.render(calculation, PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions),
-                            names, stale=stale, editing=editing)
+    from .planning_downloads import render as render_downloads_panel
+    render_downloads_panel(calculation, PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions),
+                           names, stale=stale, editing=editing)

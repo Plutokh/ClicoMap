@@ -28,6 +28,7 @@ def render():
         curve, curve_error = None, str(exc)
     pending = st.session_state.pop('planning_pending_import', None)
     if pending:
+        st.session_state.setdefault('_planning_analysis_archive', {}).pop(pending, None)
         state.set_from_draft(st.session_state.planning_documents[pending]['draft'])
         st.session_state['planning_loaded_mode'] = pending
         st.session_state['planning_imported_mode'] = pending
@@ -192,20 +193,11 @@ def render():
     draft['b_enabled'] = st.session_state.pw_b_enabled
     # Widget events update state before this run; include the latest saved name.
     draft['name'] = st.session_state.pw_name
-    with scenario_tab, st.popover('추가 분석·예산 탐색', width='stretch'):
-        st.caption('필요한 분석만 켜세요. 기본 정책 구성과 계산은 위 화면에서 할 수 있습니다.')
-        from .road_comparison import render_inputs as render_road_inputs
-        render_road_inputs(draft)
-        from .compound_comparison import render_inputs as render_compound_inputs
-        render_compound_inputs(draft)
-        from .multi_species import render_inputs as render_multi_inputs
-        render_multi_inputs(draft)
+    with scenario_tab, st.popover('분석 범위·판단 조건', width='stretch'):
+        from .planning_analysis import render_inputs as render_analysis_inputs
+        render_analysis_inputs(draft)
         from .decision_review import render_inputs as render_review_inputs
         render_review_inputs(draft)
-        if budget_tab is None:
-            from .candidate_explorer import render as render_candidates
-            render_candidates(draft, capss if mode != 'research' else None,
-                data.data_versions(mode, curve), blocked=editor_pending or not period_valid)
     if budget_tab is not None:
         with budget_tab:
             st.subheader('예산 안에서 정책 찾기')

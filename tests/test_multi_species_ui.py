@@ -14,7 +14,7 @@ def test_enable_calculate_edit_copy_restore_and_exports(app):
         effect_mode='temporary', target_group='synthetic fleet', pollutants=('NOx',))
     app.session_state['regional_policies'] = [asdict(p)]
     app.run()
-    app.checkbox(key='pw_multi_enabled').set_value(True).run()
+    app.radio(key='pw_analysis_type').set_value('multi').run()
     assert not app.exception
     d = app.session_state['planning_documents']['short_term']['draft']
     assert 'multi_species' in d and 'assessment' not in d
@@ -30,10 +30,10 @@ def test_enable_calculate_edit_copy_restore_and_exports(app):
     assert not app.exception
     reopened, _ = parse_document(dumps(document), data.load_geography().sgg_code.tolist(), [])
     assert dumps(reopened) == dumps(document)
-    app.checkbox(key='pw_multi_enabled').set_value(False).run()
+    app.radio(key='pw_analysis_type').set_value('standard').run()
     changed = app.session_state['planning_documents']['short_term']['draft']
     assert 'multi_species' not in changed and is_stale(c, changed, c['versions'])
-    app.checkbox(key='pw_multi_enabled').set_value(True).run()
+    app.radio(key='pw_analysis_type').set_value('multi').run()
     restored = app.session_state['planning_documents']['short_term']['draft']
     assert restored['multi_species']['profiles'] == document['draft']['multi_species']['profiles']
     assert not app.exception

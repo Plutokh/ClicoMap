@@ -38,6 +38,8 @@ def set_from_draft(draft):
     for key, value in draft.items():
         st.session_state[f'pw_{key}'] = deepcopy(value)
     st.session_state['pw_mode'] = document_mode(draft)
+    from .planning_analysis import selected_analysis
+    st.session_state['pw_analysis_type'] = selected_analysis(draft)
     # Seed optional toggles explicitly: deleting a key alone can let a previous
     # React checkbox value resurrect a removed assessment after JSON import.
     for field, widget in [('assessment', 'pw_impact_enabled'), ('road_comparison', 'pw_road_enabled'),

@@ -56,7 +56,7 @@ def test_quality_flags_exclude_synthetic_or_unqualified_values_without_mutation(
         quality_checked_observations(original.drop(columns='quality_flag'))
 
 
-def test_pip_keeps_same_region_context_across_result_and_closes(app, monkeypatch):
+def test_past_evidence_keeps_same_region_context_across_result_and_closes(app, monkeypatch):
     from clicomap.dashboard import policy_history_pip
     from planning_support import doc, data
     received=[]
@@ -67,17 +67,17 @@ def test_pip_keeps_same_region_context_across_result_and_closes(app, monkeypatch
     monkeypatch.setattr(policy_history_pip,'_load',load)
     app.radio(key='pw_mode').set_value('short_term').run()
     region=doc(app,'short_term')['draft']['region']
-    app.button(key='pw_policy_history_open').click().run()
+    app.button(key='pw_history_replay_open').click().run()
     assert not app.exception
-    assert app.session_state['history_pip_open'] and received[-1]==region
+    assert app.session_state['_past_evidence_open'] and received[-1]==region
     assert app.selectbox(key=f'pw_history_event_{region}').value=='airkorea_755'
     assert any('정책 감축 효과로 해석할 수 없습니다' in item.value for item in app.caption)
     app.button(key='pw_calculate').click().run()
-    assert not app.exception and app.session_state['history_pip_open']
+    assert not app.exception and app.session_state['_past_evidence_open']
     second=data.load_geography().sgg_code.iloc[1]
     app.selectbox(key='pw_region').set_value(second).run()
     assert received[-1]==doc(app,'short_term')['draft']['region']
     assert received[-1]!=region
-    app.button(key='pw_policy_history_close').click().run()
-    assert not app.exception and not app.session_state['history_pip_open']
-    assert not any(item.key=='pw_policy_history_close' for item in app.button)
+    app.button(key='pw_past_evidence_close').click().run()
+    assert not app.exception and not app.session_state['_past_evidence_open']
+    assert not any(item.key=='pw_past_evidence_close' for item in app.button)

@@ -49,5 +49,3 @@ def render(calculation, *, stale):
         'reduction_tonnes': '감축량 (t)', 'active_days': '효과 적용 일수'})
     cols = ['연도' if annual else '날짜', '대안', '기준 배출량 (t)', '대안 배출량 (t)', '감축량 (t)', '효과 적용 일수']
     st.dataframe(display[cols], hide_index=True, width='stretch')
-    st.download_button('시계열 CSV 내려받기', project_series_csv(calculation),
-                       'clicomap-project-timeseries.csv', 'text/csv', disabled=stale, key='pw_series_csv')

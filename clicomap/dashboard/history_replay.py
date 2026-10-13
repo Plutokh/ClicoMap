@@ -23,8 +23,7 @@ def _load(observation_revision, weather_revision, region):
     return prepare_history(daily, weather, region)
 
 
-@st.dialog('과거 X/Y 리플레이 · 관측 농도와 기상', width='large')
-def _dialog(region):
+def _observations(region):
     paths = DataPaths.from_environment()
     observation_revision = file_revision(paths.processed / 'pm25_sgg_daily.parquet')
     weather_revision = file_revision(paths.processed / 'weather_sgg_daily.parquet')
@@ -79,6 +78,24 @@ def _dialog(region):
     st.caption(f'관측 파일 기록: {observation_revision[1:]} · 기상 파일 기록: {weather_revision[1:]}')
 
 
-def render(region):
-    if st.button('과거 X/Y 리플레이 열기', key='pw_history_replay_open'):
-        _dialog(region)
+def _close():
+    st.session_state['_past_evidence_open'] = False
+
+
+@st.dialog('과거 근거 살펴보기', width='large', on_dismiss=_close)
+def _dialog(region, names=None):
+    st.caption((names or {}).get(region, region))
+    observations, policies = st.tabs(['관측·기상 탐색', '실제 저감조치 공고'])
+    with observations:
+        _observations(region)
+    with policies:
+        from .policy_history_pip import render_events
+        render_events(region, names)
+    st.button('과거 근거 닫기', key='pw_past_evidence_close', on_click=_close)
+
+
+def render(region, names=None):
+    if st.button('과거 근거 살펴보기', key='pw_history_replay_open'):
+        st.session_state['_past_evidence_open'] = True
+    if st.session_state.get('_past_evidence_open'):
+        _dialog(region, names)

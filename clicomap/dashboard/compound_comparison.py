@@ -10,12 +10,12 @@ from clicomap.reporting.compound_comparison import (VARIABLE_LABELS, POLICY_LABE
 from . import theme
 
 
-def render_inputs(draft):
+def render_inputs(draft, *, managed=False):
     if draft.get('project_kind') != 'short_term':
         return
     with st.expander('차량＋사업장 · 복합 비용·감축 근거와 민감도', expanded=False):
         st.session_state.setdefault('pw_compound_enabled', 'compound_comparison' in draft)
-        if not st.checkbox('복합 NOx 근거·민감도 비교 사용', key='pw_compound_enabled'):
+        if not (managed or st.checkbox('복합 NOx 근거·민감도 비교 사용', key='pw_compound_enabled')):
             draft.pop('compound_comparison', None)
             st.session_state.pop('pw_compound_comparison', None)
             return
@@ -111,6 +111,3 @@ def render_results(calculation, stale=False):
             for condition in a['conditions']:
                 st.write(condition)
             st.write(calculation['input']['compound_comparison']['source'])
-        for kind, label in [('evidence', '감축 근거 CSV'), ('costs', '집행비 근거 CSV'), ('sensitivity', '복합 민감도 CSV')]:
-            st.download_button(label + ' 내려받기', export_csv(calculation, kind), f'clicomap-compound-{kind}.csv',
-                               'text/csv', key='pw_compound_csv_' + kind, disabled=stale)
