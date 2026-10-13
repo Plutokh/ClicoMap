@@ -1,0 +1,149 @@
+{
+  "version": "policy_reliability_research_v1",
+  "reviewed_on": "2026-10-13",
+  "quality": {
+    "observed_rows": 730500,
+    "weather_rows": 730500,
+    "valid_pm_days": 683730,
+    "weather_qualified_rows": 730500,
+    "weather_unmatched_rows": 0,
+    "region_count": 250,
+    "duplicate_keys": 0
+  },
+  "modeled_regions": 250,
+  "failures": [
+    {
+      "region": "28720",
+      "stage": "weather_attribution",
+      "year": 2022,
+      "reason": "Insufficient weather attribution history"
+    },
+    {
+      "region": "47280",
+      "stage": "weather_attribution",
+      "year": 2022,
+      "reason": "Insufficient weather attribution history"
+    },
+    {
+      "region": "47720",
+      "stage": "weather_attribution",
+      "year": 2022,
+      "reason": "Insufficient weather attribution history"
+    },
+    {
+      "region": "47730",
+      "stage": "weather_attribution",
+      "year": 2022,
+      "reason": "Insufficient weather attribution history"
+    },
+    {
+      "region": "47750",
+      "stage": "weather_attribution",
+      "year": 2022,
+      "reason": "Insufficient weather attribution history"
+    },
+    {
+      "region": "47760",
+      "stage": "weather_attribution",
+      "year": 2022,
+      "reason": "Insufficient weather attribution history"
+    },
+    {
+      "region": "47820",
+      "stage": "weather_attribution",
+      "year": 2022,
+      "reason": "Insufficient weather attribution history"
+    },
+    {
+      "region": "47840",
+      "stage": "weather_attribution",
+      "year": 2022,
+      "reason": "Insufficient weather attribution history"
+    },
+    {
+      "region": "47900",
+      "stage": "weather_attribution",
+      "year": 2022,
+      "reason": "Insufficient weather attribution history"
+    }
+  ],
+  "region_equal_weight_mae": {
+    "persistence": 5.620823415062074,
+    "ridge_augmented": 4.9500573166889845,
+    "ridge_original_features": 5.089902437236499,
+    "selected_pretest": 4.976947179163782
+  },
+  "selected_beats_persistence_count": 233,
+  "median_test_interval_coverage": 0.8328728965543557,
+  "regions_below_90pct_interval_coverage": 249,
+  "median_high_pm_bias": -7.9395112869228175,
+  "production_enabled": false,
+  "policy_effect_validated": false,
+  "causal_policy_effect_estimate": null,
+  "sources": {
+    "clicomap\\data\\processed\\pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+    "clicomap\\data\\processed\\weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+    "clicomap\\data\\static\\sgg.geojson": "df84141e62adadcb8281a74fa7a1d3727606742dd8c2183aa194ad31b3a41df1",
+    "data\\policy_reliability\\2026-10-13\\events.json": "77ade38d6e27e86b60d370cfc70c534e73225aac2f71e4917863a276d21115cc",
+    "data\\policy_reliability\\2026-10-13\\implementation_records.json": "f9044c9e365d06d9d47e6ff1585051e231341c163ee38e8e4c5273ee92b0c9f2",
+    "data\\policy_reliability\\2026-10-13\\public_cost_evidence.json": "0d8667aca3c117ea7283665e7cd8d9ed79bde095554073f8c040334f363901a6",
+    "data\\policy_reliability\\2026-10-13\\social_cost_rates.json": "19ef6826576d96d626fc42f1e07cb61a1c21861335b3997c08620e199f27519e"
+  },
+  "code_sha256": {
+    "scripts\\research\\audit_policy_reliability.py": "5592199126047dd47ab635104571585444382b13b92cf926025c98821bc96b0f",
+    "clicomap\\research_validation\\policy_reliability.py": "b38ff24abda8cd53c6ba062e677c32d3ba1e54c66d2a943a9052bd60f4185f6f",
+    "clicomap\\research_validation\\normal_context.py": "99680ff8a61a28de8ccf4d234a16f1c6afe899055164e511f6a1c276b18864b2",
+    "clicomap\\data_access\\policy_history.py": "533ab6114f8b7bddcd184c4c85811a4de84f329f7c02c52fec399829130850ac",
+    "clicomap\\planning\\evidence_costs.py": "ee0967f50d9eb06e42a48b25b693d58943382fcc9fc184687833050bd2c4dc53"
+  },
+  "code_unchanged_during_run": true,
+  "outputs": {
+    "forecast_metrics.csv": {
+      "rows": 6000,
+      "sha256": "5354ba31d42527d13643dbe75ed8c1bdc64002d3ea33047aaad141b6297eb521"
+    },
+    "forecast_daily_2025.csv": {
+      "rows": 88914,
+      "sha256": "3e512e2e926f970beef51d26c078aa4b7da044750ad8896fadbafbfae4229d3c"
+    },
+    "weather_factor_importance.csv": {
+      "rows": 3964,
+      "sha256": "c3c1c7c5953460d14c010a69d9e4b71e94d4dca1da3a35b4bdb7349b63012d6b"
+    },
+    "weather_model_metrics.csv": {
+      "rows": 991,
+      "sha256": "d163eb6b57a17fa8ff15551929893507fecda61764fcafb9cddb6bf78eb06c57"
+    },
+    "weather_daily_2022_2025.csv": {
+      "rows": 354138,
+      "sha256": "2981d883e1ec4b28b76bc6edfd9efe79a4022bc3785255b5109dab8273ff126f"
+    },
+    "event_changes.csv": {
+      "rows": 1250,
+      "sha256": "362dcc477c98a4152f02d14e16e49b5aa6c62d6d6b88b64ae0ec9e7ba50fa895"
+    },
+    "neighbor_changes.csv": {
+      "rows": 1250,
+      "sha256": "4d1f2a7a9958d9bf273bdff7f426a1997fd2dba9b6861400b8d6c6f620a0a02b"
+    },
+    "neighbor_definitions.csv": {
+      "rows": 1234,
+      "sha256": "9a98039dff0b3f3cb79b0d889d2a0f501eaefbbe72c4ae17ad22bef09d7ea830"
+    },
+    "seasonal_changes.csv": {
+      "rows": 56,
+      "sha256": "0b69590837f4d321171a23e62f37f99d80e54d210b65c9d078525bedb76bd412"
+    }
+  },
+  "limitations": [
+    "Forecast selection uses prior-year H1, calibration prior-year H2, test 2025; inputs are finalized observations and reanalysis with historical release time unverified.",
+    "90% empirical residual interval has no exchangeability guarantee for autocorrelated and drifting series; test seasonal coverage is measured, not guaranteed.",
+    "Weather model uses same-day reanalysis for retrospective conditional association. Additive contributions and permutation importance are not physical source shares or causal factors.",
+    "Policy is triggered by high pollution; regression to mean, foreign transport, unmeasured activity and simultaneous interventions remain in residuals.",
+    "Five listed dates are not a complete policy log. January 21/22 windows overlap; missing announcements cannot identify untreated controls.",
+    "Neighbors are geometric context, not validated atmospheric transport. Simultaneous policy scopes and contamination prevent causal spillover estimation.",
+    "No facility/day dose, traffic exposure denominators or validated multi-species response matrix; never promote background MAE to policy response accuracy.",
+    "Native retrieval failed for two additional dates; official ministry article was reviewed through indexed full text. No operating hours or implementation intensity imputed.",
+    "Seasonal observations are from city/district aggregates and may differ from official station-weighted metropolitan means; incomplete seasons remain missing."
+  ]
+}

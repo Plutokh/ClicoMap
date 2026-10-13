@@ -1,0 +1,9 @@
+﻿id,area,value_krw,unit,mode,price_year,source_id,locator,note,purpose
+time-5-18,전국 지역간,25214,vehicle_hour,passenger_car,2023,ktdb_time_2023,"표 5-18, PDF 174~175쪽 / 본문 124~125쪽","업무/비업무·재차인원 가중 차량시간 가치. 추가 차량시간 필요, 운행제한 차량 수에 바로 곱하지 않음",
+time-5-19,수도권,23528,vehicle_hour,passenger_car,2023,ktdb_time_2023,"표 5-19, PDF 174~175쪽 / 본문 124~125쪽","업무/비업무·재차인원 가중 차량시간 가치. 추가 차량시간 필요, 운행제한 차량 수에 바로 곱하지 않음",
+time-5-20,부산울산권,23182,vehicle_hour,passenger_car,2023,ktdb_time_2023,"표 5-20, PDF 174~175쪽 / 본문 124~125쪽","업무/비업무·재차인원 가중 차량시간 가치. 추가 차량시간 필요, 운행제한 차량 수에 바로 곱하지 않음",
+time-5-21,대구광역권,22878,vehicle_hour,passenger_car,2023,ktdb_time_2023,"표 5-21, PDF 174~175쪽 / 본문 124~125쪽","업무/비업무·재차인원 가중 차량시간 가치. 추가 차량시간 필요, 운행제한 차량 수에 바로 곱하지 않음",
+time-5-22,광주광역권,23051,vehicle_hour,passenger_car,2023,ktdb_time_2023,"표 5-22, PDF 174~175쪽 / 본문 124~125쪽","업무/비업무·재차인원 가중 차량시간 가치. 추가 차량시간 필요, 운행제한 차량 수에 바로 곱하지 않음",
+time-5-23,대전광역권,23203,vehicle_hour,passenger_car,2023,ktdb_time_2023,"표 5-23, PDF 174~175쪽 / 본문 124~125쪽","업무/비업무·재차인원 가중 차량시간 가치. 추가 차량시간 필요, 운행제한 차량 수에 바로 곱하지 않음",
+person-time-business,통행목적별,32490,person_hour,,2023,ktdb_time_2023,"표 5-13~14, PDF 172쪽 / 본문 122쪽",차량시간 가치와 중복 적용하지 않음. 정책으로 늘어난 사람시간과 목적 분포 필요,business
+person-time-nonbusiness,통행목적별,15205,person_hour,,2023,ktdb_time_2023,"표 5-13~14, PDF 172쪽 / 본문 122쪽",차량시간 가치와 중복 적용하지 않음. 정책으로 늘어난 사람시간과 목적 분포 필요,nonbusiness

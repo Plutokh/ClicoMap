@@ -1,0 +1,90 @@
+[
+  {
+    "id": "time-5-18",
+    "area": "전국 지역간",
+    "value_krw": 25214,
+    "unit": "vehicle_hour",
+    "mode": "passenger_car",
+    "price_year": 2023,
+    "source_id": "ktdb_time_2023",
+    "locator": "표 5-18, PDF 174~175쪽 / 본문 124~125쪽",
+    "note": "업무/비업무·재차인원 가중 차량시간 가치. 추가 차량시간 필요, 운행제한 차량 수에 바로 곱하지 않음"
+  },
+  {
+    "id": "time-5-19",
+    "area": "수도권",
+    "value_krw": 23528,
+    "unit": "vehicle_hour",
+    "mode": "passenger_car",
+    "price_year": 2023,
+    "source_id": "ktdb_time_2023",
+    "locator": "표 5-19, PDF 174~175쪽 / 본문 124~125쪽",
+    "note": "업무/비업무·재차인원 가중 차량시간 가치. 추가 차량시간 필요, 운행제한 차량 수에 바로 곱하지 않음"
+  },
+  {
+    "id": "time-5-20",
+    "area": "부산울산권",
+    "value_krw": 23182,
+    "unit": "vehicle_hour",
+    "mode": "passenger_car",
+    "price_year": 2023,
+    "source_id": "ktdb_time_2023",
+    "locator": "표 5-20, PDF 174~175쪽 / 본문 124~125쪽",
+    "note": "업무/비업무·재차인원 가중 차량시간 가치. 추가 차량시간 필요, 운행제한 차량 수에 바로 곱하지 않음"
+  },
+  {
+    "id": "time-5-21",
+    "area": "대구광역권",
+    "value_krw": 22878,
+    "unit": "vehicle_hour",
+    "mode": "passenger_car",
+    "price_year": 2023,
+    "source_id": "ktdb_time_2023",
+    "locator": "표 5-21, PDF 174~175쪽 / 본문 124~125쪽",
+    "note": "업무/비업무·재차인원 가중 차량시간 가치. 추가 차량시간 필요, 운행제한 차량 수에 바로 곱하지 않음"
+  },
+  {
+    "id": "time-5-22",
+    "area": "광주광역권",
+    "value_krw": 23051,
+    "unit": "vehicle_hour",
+    "mode": "passenger_car",
+    "price_year": 2023,
+    "source_id": "ktdb_time_2023",
+    "locator": "표 5-22, PDF 174~175쪽 / 본문 124~125쪽",
+    "note": "업무/비업무·재차인원 가중 차량시간 가치. 추가 차량시간 필요, 운행제한 차량 수에 바로 곱하지 않음"
+  },
+  {
+    "id": "time-5-23",
+    "area": "대전광역권",
+    "value_krw": 23203,
+    "unit": "vehicle_hour",
+    "mode": "passenger_car",
+    "price_year": 2023,
+    "source_id": "ktdb_time_2023",
+    "locator": "표 5-23, PDF 174~175쪽 / 본문 124~125쪽",
+    "note": "업무/비업무·재차인원 가중 차량시간 가치. 추가 차량시간 필요, 운행제한 차량 수에 바로 곱하지 않음"
+  },
+  {
+    "id": "person-time-business",
+    "area": "통행목적별",
+    "value_krw": 32490,
+    "unit": "person_hour",
+    "purpose": "business",
+    "price_year": 2023,
+    "source_id": "ktdb_time_2023",
+    "locator": "표 5-13~14, PDF 172쪽 / 본문 122쪽",
+    "note": "차량시간 가치와 중복 적용하지 않음. 정책으로 늘어난 사람시간과 목적 분포 필요"
+  },
+  {
+    "id": "person-time-nonbusiness",
+    "area": "통행목적별",
+    "value_krw": 15205,
+    "unit": "person_hour",
+    "purpose": "nonbusiness",
+    "price_year": 2023,
+    "source_id": "ktdb_time_2023",
+    "locator": "표 5-13~14, PDF 172쪽 / 본문 122쪽",
+    "note": "차량시간 가치와 중복 적용하지 않음. 정책으로 늘어난 사람시간과 목적 분포 필요"
+  }
+]

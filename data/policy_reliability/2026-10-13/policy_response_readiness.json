@@ -1,0 +1,15 @@
+{
+  "production_enabled": false,
+  "policy_effect_validated": false,
+  "time_separated_background_audit": true,
+  "background_model_regions": 250,
+  "interval_coverage_regions_passing_90pct": 1,
+  "daily_facility_or_vehicle_dose_records": 0,
+  "complete_policy_log": false,
+  "untreated_comparison_verified": false,
+  "independent_multi_species_response_validated": false,
+  "spatial_transport_validated": false,
+  "exact_emergency_incremental_cost_available": false,
+  "observed_social_cost_quantities_available": false,
+  "reason": "Collect daily implemented intensity/exposure, concurrent measures, independent emissions/concentration scenarios, actual incremental spending and resource quantities before estimating policy-response coefficients or replacing app defaults."
+}
