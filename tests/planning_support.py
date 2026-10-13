@@ -78,7 +78,7 @@ def emissions(app):
         app.session_state['planning_pending_import'] = 'emissions'
         app.run()
     else:
-        app.radio(key='pw_mode').set_value('emissions').run()
+        app.button(key='pw_open_legacy').click().run()
     assert not app.exception
     return app
 

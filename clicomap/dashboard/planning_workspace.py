@@ -45,11 +45,12 @@ def render():
         if field not in ('plans', 'reductions'):
             widget = f'pw_{field}'
             st.session_state[widget] = st.session_state.get(widget, deepcopy(value))
-    modes = [key for key in MODES if key != 'emissions' or key in st.session_state.planning_documents]
+    modes = [key for key in MODES if key != 'emissions' or key == mode]
     mode = st.radio('비교할 내용', modes, format_func=MODES.get, horizontal=True, key='pw_mode', label_visibility='collapsed')
     if mode != st.session_state.planning_loaded_mode:
         st.rerun()
     st.session_state['planning_active_mode'] = mode
+    navigation.render_compatibility_tools(mode, 'emissions' in st.session_state.planning_documents)
     navigation.render_mode_guide(mode)
     guide = navigation.journey(mode)
     # Hidden reference/B widgets must not erase their saved inputs on later reruns.

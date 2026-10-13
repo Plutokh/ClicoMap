@@ -63,7 +63,8 @@ def test_workflow_switch_preserves_each_plan_and_calculation(app):
     assert len(doc(app, 'emissions')['draft']['plans']['A']) == 1
     app.radio(key='pw_mode').set_value('research').run()
     assert doc(app) == before
-    app.radio(key='pw_mode').set_value('emissions').run()
+    assert 'emissions' not in app.radio(key='pw_mode').options
+    app.button(key='pw_open_legacy').click().run()
     assert len(doc(app, 'emissions')['draft']['plans']['A']) == 1
 
 

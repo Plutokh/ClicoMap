@@ -57,6 +57,21 @@ def journey(mode):
     return JOURNEYS[mode]
 
 
+def _open_legacy():
+    st.session_state['pw_mode'] = 'emissions'
+
+
+def render_compatibility_tools(mode, available):
+    if not available:
+        return
+    with st.popover('구버전 계획'):
+        st.caption('이관할 수 없는 기간·정책도 원래 방식으로 검토할 수 있습니다. 새 작업은 장기·단기 계획에서 시작하세요.')
+        st.button('보관된 기존 계획 열기', key='pw_open_legacy', on_click=_open_legacy,
+                  disabled=mode == 'emissions')
+    if mode == 'emissions':
+        st.caption('불러온 구버전 계획을 원래 기간·계산 방식으로 검토 중입니다. 원문과 이전 계산은 저장 파일에 보존됩니다.')
+
+
 def render_mode_guide(mode):
     st.markdown('''<style>
     .st-key-pw_mode [role="radiogroup"] {gap: .6rem; flex-wrap: wrap;}

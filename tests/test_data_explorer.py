@@ -121,6 +121,24 @@ def metrics(app):
     return {m.label: m.value for m in app.metric}
 
 
+def test_retired_view_recovers_and_research_requires_explicit_entry():
+    app = AppTest.from_string('''
+import streamlit as st
+from clicomap.dashboard import header
+st.write(header.render(st.session_state.get('view_mode', 'Scenario')))
+''')
+    app.session_state['view_mode'] = 'BAU'
+    app.run()
+    assert not app.exception
+    assert app.radio(key='view_mode').value == 'Historical'
+    assert app.radio(key='view_mode').options == ['정책 비교', '관측 자료']
+    app.button(key='open_emission_research').click().run()
+    assert not app.exception
+    assert app.radio(key='view_mode').value == 'EmissionForecast'
+    app.radio(key='view_mode').set_value('Scenario').run()
+    assert app.radio(key='view_mode').options == ['정책 비교', '관측 자료']
+
+
 def test_sparse_observations_are_averaged_shown_and_used_as_example_baseline(app, monkeypatch, geo):
     # Missing days must neither erase available measurements nor enter the divisor as zeros.
     daily = pd.DataFrame({'sgg_code': [geo.sgg_code.iloc[0]] * 4 + [geo.sgg_code.iloc[1]],
