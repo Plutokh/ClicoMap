@@ -6,6 +6,8 @@ import streamlit as st
 
 from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.history_replay import prepare_history
+from clicomap.data_access.policy_history import quality_checked_observations
+from clicomap.data_access.event_replay import quality_checked_weather
 from clicomap.data_access.decision_context import WEATHER_FACTORS
 from clicomap.utils.file_revision import file_revision
 from . import theme
@@ -17,9 +19,10 @@ UNITS = {'wind_speed_mean_ms': 'm/s', 'pblh_m': 'm', 'precipitation_mm': 'mm', '
 def _load(observation_revision, weather_revision, region):
     if observation_revision[1] is None:
         return None
-    daily = pd.read_parquet(observation_revision[0], columns=['sgg_code', 'date', 'pm25'], filters=[('sgg_code', '==', region)])
-    weather = (pd.read_parquet(weather_revision[0], columns=['sgg_code', 'date', *WEATHER_FACTORS],
+    daily = quality_checked_observations(pd.read_parquet(observation_revision[0], filters=[('sgg_code', '==', region)]))
+    weather = (pd.read_parquet(weather_revision[0],
         filters=[('sgg_code', '==', region)]) if weather_revision[1] is not None else pd.DataFrame())
+    weather = quality_checked_weather(weather)
     return prepare_history(daily, weather, region)
 
 
@@ -85,12 +88,15 @@ def _close():
 @st.dialog('과거 근거 살펴보기', width='large', on_dismiss=_close)
 def _dialog(region, names=None):
     st.caption((names or {}).get(region, region))
-    observations, policies = st.tabs(['관측·기상 탐색', '실제 저감조치 공고'])
+    policies, observations, dynamics = st.tabs(['시행 전후 함께 재생', '전체 관측·기상 탐색', '변수 관계·시차'])
     with observations:
         _observations(region)
     with policies:
         from .policy_history_pip import render_events
         render_events(region, names)
+    with dynamics:
+        from .input_dynamics import render as render_dynamics
+        render_dynamics(region)
     st.button('과거 근거 닫기', key='pw_past_evidence_close', on_click=_close)
 
 

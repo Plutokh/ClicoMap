@@ -12,6 +12,15 @@ def defaults():
 
 def impact_inputs(profile, region=None):
     p = deepcopy(profile)
+    from .observed_reference import with_observed_reference
+    reference = p.get('reference_pm25_context', {})
+    if reference.get('mode') == 'observed' and reference.get('region') != region:
+        updated = with_observed_reference(p, region)
+        if updated.get('reference_pm25_context', {}).get('region') == region:
+            p = updated
+        else:
+            p.pop('reference_pm25_context', None)
+        st.session_state['pw_rep_reference_pm25'] = float(p['reference_pm25'])
     from clicomap.data_access.population import with_regional_population
     context = p.get('population_context', {})
     if context.get('mode') == 'regional' and context.get('region') != region:
@@ -31,6 +40,21 @@ def impact_inputs(profile, region=None):
         p[field] = st.number_input(label, low, high, value=float(p[field]), step=step,
                                    format='%.6f' if field == 'beta' else '%.2f', key=f'pw_rep_{field}')
     p['price_year'] = st.number_input('건강편익 가격 기준연도', 2000, 2100, value=p['price_year'], key='pw_rep_price_year')
+    reference = p.get('reference_pm25_context', {})
+    if reference and p['reference_pm25'] != reference['mean']:
+        reference['mode'] = 'manual'
+    if reference:
+        st.caption(f'기준농도 출처: {reference["year"]}년 {reference["region"]} 유효 실측 '
+                   f'{reference["valid_days"]}/{reference["expected_days"]}일. '
+                   + ('직접 수정값을 사용합니다.' if reference['mode']=='manual' else '과거 관측 참고값이며 미래 예측·정책 미시행 반사실이 아닙니다.'))
+    if st.button('선택 지역의 최근 유효 연평균 관측 적용', key='pw_reference_restore'):
+        updated = with_observed_reference(p, region)
+        if updated.get('reference_pm25_context', {}).get('region') == region:
+            updated['reference_pm25_context']['mode'] = 'observed'
+            st.session_state['pw_population_pending'] = updated
+            st.rerun()
+        else:
+            st.info('관측률 75% 이상인 연도가 없어 값을 바꾸지 않았습니다.')
     if context and p['population'] != context['age65']:
         p['population_context']['mode'] = 'manual'
     if context:
@@ -41,7 +65,7 @@ def impact_inputs(profile, region=None):
         updated = with_regional_population(p, region)
         st.session_state['pw_population_pending'] = updated
         st.rerun()
-    st.caption('농도 반응과 기준농도는 초기 참고 가정입니다. 인구 밀도는 총인구÷경계 면적으로 표시하며 건강편익에 다시 곱하지 않습니다.')
+    st.caption('농도 반응은 검증되지 않은 참고 가정입니다. 기준농도는 출처에 따라 과거 실측 또는 직접 입력값입니다. 인구 밀도는 총인구÷경계 면적으로 표시하며 건강편익에 다시 곱하지 않습니다.')
     with st.expander('기본값 출처·계산식'):
         st.write('농도 변화 = 평균 배출률 변화(t/년) ÷ 참고 배출규모 × 농도 반응 가정. 기본은 1000t/년 감소당 1 µg/m³ 감소입니다. 선택 지역의 직접 배출만 적용합니다.')
         st.write('건강효과 = 평가 인구 × 기저 사망률 ÷ 100,000 × (1 − exp(β × 농도 변화)). 65세 이상 뇌졸중 사망 한 항목만 평가합니다.')

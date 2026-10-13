@@ -1,13 +1,12 @@
 """Official event evidence within the shared past-observation dialog."""
 import pandas as pd
-import plotly.graph_objects as go
 import streamlit as st
 
 from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.policy_history import load_catalog, events_for_region, event_window, quality_checked_observations
 from clicomap.data_access.history_replay import prepare_history
+from clicomap.data_access.event_replay import quality_checked_weather
 from clicomap.utils.file_revision import file_revision
-from . import theme
 
 
 @st.cache_data(max_entries=6, show_spinner=False)
@@ -18,9 +17,7 @@ def _load(observation_revision, weather_revision, region):
     daily = quality_checked_observations(daily)
     weather = (pd.read_parquet(weather_revision[0], filters=[('sgg_code', '==', region)])
                if weather_revision[1] is not None else pd.DataFrame())
-    if not weather.empty and 'quality_flag' in weather:
-        fields = [f for f in ('wind_speed_mean_ms','pblh_m','precipitation_mm','temperature_2m_c') if f in weather]
-        weather.loc[~weather.quality_flag.isin(['reanalysis','asos_idw']), fields] = None
+    weather = quality_checked_weather(weather)
     return prepare_history(daily, weather, region)
 
 
@@ -55,11 +52,8 @@ def render_events(region, names=None):
         else:
             result = event_window(history, event)
             frame = result['window']
-            fig = go.Figure(go.Scatter(x=frame.date, y=frame.pm25, name='관측 PM2.5', mode='lines+markers', connectgaps=False))
-            day = pd.Timestamp(event['date'])
-            fig.add_vrect(x0=day, x1=day+pd.Timedelta(days=1), fillcolor='#d97706', opacity=.18, line_width=0)
-            fig.update_layout(height=230, margin=dict(l=8,r=8,t=12,b=8), yaxis_title='관측 PM2.5 (µg/m³)', showlegend=False)
-            st.plotly_chart(theme.style_fig(fig), width='stretch', key='pw_history_pip_chart')
+            from .history_playback import render as render_playback
+            render_playback(region,event)
             st.dataframe(pd.DataFrame(result['summary']).rename(columns={'period':'기간','valid_days':'유효일','expected_days':'필요일','pm25_mean':'관측 평균 (µg/m³)'}), hide_index=True, width='stretch')
             diff = result['difference_after_minus_before']
             st.caption('직후−직전 관측 차이: ' + ('자료 부족' if diff is None else f'{diff:+.2f} µg/m³'))

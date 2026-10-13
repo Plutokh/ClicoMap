@@ -14,8 +14,9 @@ def changed_count(draft):
     profile = draft.get('assessment', {}).get('representative')
     if profile:
         regional = profile.get('population_context', {}).get('mode') == 'regional'
+        observed = profile.get('reference_pm25_context', {}).get('mode') == 'observed'
         count += sum(profile[k] != v for k, v in defaults().items() if isinstance(v, (int, float))
-                     and k != 'version' and not (regional and k == 'population'))
+                     and k != 'version' and not (regional and k == 'population') and not (observed and k == 'reference_pm25'))
     costs = draft.get('decision_support', {}).get('economics', {})
     if costs.get('enabled'):
         count += costs['discount_pct'] != 0
@@ -51,6 +52,9 @@ def render_summary(draft):
         from clicomap.data_access.population import population_context
         context = population_context(draft['region'])
         lines += [f'**평가 인구** 65세 이상 {profile["population"]:,.0f}명' + (' · 지역 통계' if applied.get('mode') == 'regional' else ' · 직접 입력/가정')]
+        reference=profile.get('reference_pm25_context',{})
+        if reference.get('mode')=='observed':
+            lines += [f'**기준농도** {reference["year"]}년 실측 {profile["reference_pm25"]:.1f} µg/m³']
         if context:
             with st.expander('지역 인구·밀도 확인', expanded=False):
                 st.metric('지역 총인구', f'{context["total"]:,}명')
@@ -79,6 +83,16 @@ def render_summary(draft):
     count = changed_count(draft)
     if count:
         st.caption(f'기본값에서 조정하거나 직접 입력한 수치 {count}개')
+    with st.expander('현재 입력값의 근거·임의 가정 점검', expanded=False):
+        import pandas as pd
+        from clicomap.planning.parameter_audit import parameter_rows
+        rows = parameter_rows(draft)
+        frame = pd.DataFrame(rows)
+        st.caption('연구 수치라도 지역·물질·기간·설비 조건이 맞아야 적용할 수 있습니다. 실증 근거가 없는 값은 그대로 표시하고 정책효과 정확도의 근거로 사용하지 않습니다.')
+        st.dataframe(frame.rename(columns={'parameter':'입력','value':'현재값','unit':'단위',
+            'evidence':'근거 구분','reference':'출처','applicability':'적용 조건·미확인 사항'}), hide_index=True, width='stretch')
+        st.download_button('현재 입력 근거 목록 CSV',frame.to_csv(index=False).encode('utf-8-sig'),
+            file_name='clicomap-parameter-evidence.csv',mime='text/csv',key='pw_parameter_audit_csv')
 
 
 def mark_download(mode, signature):

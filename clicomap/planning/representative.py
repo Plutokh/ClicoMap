@@ -35,6 +35,21 @@ def default_profile():
 def validate_profile(value):
     from .impact_contract import number, text
     keys = set(FIELDS) | {'version', 'price_year', 'health_source', 'baseline_source', 'value_source', 'assumption_source'}
+    if isinstance(value, dict) and 'reference_pm25_context' in value:
+        keys.add('reference_pm25_context')
+        c = value['reference_pm25_context']
+        required = {'mode','region','year','mean','valid_days','expected_days','source_hash','source','source_url','interpretation'}
+        if (not isinstance(c, dict) or set(c) != required or c['mode'] not in ('observed','manual')
+                or type(c['year']) is not int or not 2000 <= c['year'] <= 2100
+                or type(c['valid_days']) is not int or type(c['expected_days']) is not int
+                or c['expected_days'] not in (365,366) or not 0 <= c['valid_days'] <= c['expected_days']
+                or c['valid_days']/c['expected_days'] < .75):
+            raise ValueError('기준농도 관측 출처·관측률을 확인해 주세요.')
+        for field in ('region','source_hash','source','source_url','interpretation'):
+            text(c[field], field)
+        number(c['mean'], 'observed reference mean', 0, 500)
+        if c['mode'] == 'observed' and value['reference_pm25'] != c['mean']:
+            raise ValueError('기준농도와 관측 출처가 다릅니다. 직접 입력 여부를 확인해 주세요.')
     if isinstance(value, dict) and 'population_context' in value:
         keys.add('population_context')
         context = value['population_context']
@@ -87,7 +102,14 @@ def resolve_assessment(calculation):
         delta_pm25=r['delta_emission_tpy'] / p['emission_scale_tpy'] * p['full_reduction_pm25']) for r in rows]
     if any(r['reference_pm25'] + r['delta_pm25'] < 0 for r in concentration):
         return config
-    applied = f'적용값: 기준 {p["reference_pm25"]:g} µg/m³, {p["emission_scale_tpy"]:g}t/년 감축 시 {p["full_reduction_pm25"]:g} µg/m³. '
+    reference = p.get('reference_pm25_context', {})
+    if reference.get('mode') == 'observed' and reference['region'] != region:
+        raise ValueError('기준농도 관측과 선택 지역이 다릅니다. 관측 기준을 다시 적용해 주세요.')
+    reference_note = (f'기준농도: {reference["year"]}년 지역 실측 {reference["mean"]:g} µg/m³, '
+                      f'{reference["valid_days"]}/{reference["expected_days"]}일, SHA256 {reference["source_hash"]}. '
+                      '과거 참고농도이며 정책 미시행 반사실이나 평가연도 예측이 아닙니다. '
+                      if reference.get('mode') == 'observed' else '')
+    applied = reference_note + f'적용값: 기준 {p["reference_pm25"]:g} µg/m³, {p["emission_scale_tpy"]:g}t/년 감축 시 {p["full_reduction_pm25"]:g} µg/m³. '
     config['response'] = dict(request_hash=request['request_hash'], source=applied + '초기값 근거: ' + p['assumption_source'],
         model_id='illustrative_local_linear_v1', meteorology='고정 참고 조건; 기상 예측 미사용',
         boundary='선택 시군구 내부 동일 반응; 다른 지역 배출 변화의 이동 미반영',

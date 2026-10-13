@@ -77,6 +77,8 @@ def initialize(mode, geo, curve, base_year):
             draft['assessment'] = {**empty_assessment(), 'representative': default_profile()}
             from clicomap.data_access.population import with_regional_population
             draft['assessment']['representative'] = with_regional_population(draft['assessment']['representative'], region)
+            from .observed_reference import with_observed_reference
+            draft['assessment']['representative'] = with_observed_reference(draft['assessment']['representative'], region)
             if mode == 'short_term':
                 from clicomap.planning.acute_health import default_profile as acute_profile
                 context = draft['assessment']['representative'].get('population_context', {})

@@ -35,6 +35,7 @@ def render_inputs(draft, calculation):
                 if pending_population:
                     p = pending_population
                     st.session_state['pw_rep_population'] = float(p['population'])
+                    st.session_state['pw_rep_reference_pm25'] = float(p['reference_pm25'])
                 draft['assessment'] = {**empty_assessment(), 'representative': impact_inputs(p, draft['region'])}
                 st.session_state['pw_impact_reference'] = deepcopy(draft['assessment']['representative'])
                 st.session_state['pw_assessment'] = deepcopy(draft['assessment'])
