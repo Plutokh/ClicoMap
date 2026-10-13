@@ -1,4 +1,4 @@
-"""ClicoMap — 정책 비교, 관측 자료와 시연용 예시 전망의 독립된 사용자 흐름."""
+"""ClicoMap — 저감대책의 효과와 판단 근거를 비교하는 정책 검토 도구."""
 
 import sys
 from pathlib import Path
@@ -13,7 +13,7 @@ from clicomap.dashboard import header, theme
 
 # ─── Streamlit 페이지 설정 ────────
 st.set_page_config(
-    page_title="ClicoMap — PM2.5 변화 시뮬레이터",
+    page_title="ClicoMap — 저감대책 효과·근거 비교",
     page_icon="🌫️",
     layout="wide",
     initial_sidebar_state="collapsed",

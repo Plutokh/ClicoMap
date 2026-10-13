@@ -70,7 +70,7 @@ def render_mode_guide(mode):
     .st-key-pw_mode [data-testid="stRadioOption"]:focus-within {outline: 2px solid #167f99; outline-offset: 2px;}
     </style>''', unsafe_allow_html=True)
     guide = journey(mode)
-    st.markdown('**① 지역·기간 선택 → ② 정책·실행 비율 입력 → ③ 비용·편익 비교**')
+    st.markdown('**① 지역·기간 선택 → ② 정책·실행 비율 입력 → ③ 효과·근거 비교**')
     if mode == 'research':
         st.caption(guide['timeline'] + ' · 고정 조건의 연구 모형이며 미래 농도 예보가 아닙니다.')
     else:

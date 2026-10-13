@@ -160,16 +160,12 @@ def test_year_region_and_mode_changes_stay_in_sync(app, geo):
     app.button(key='explorer_recent').click().run()
     assert app.selectbox(key='explorer_year_Historical').value == 2025
     assert metrics(app)['2025년 관측 연평균'] == '30.00 μg/m³'
-    app.radio(key='view_mode').set_value('BAU').run()
-    assert metrics(app)['2030년 예시 전망'] == '자료 부족'
-    assert any('2024년 기준' in i.value for i in app.info)
-    app.selectbox(key='explorer_year_BAU').set_value(2027).run()
-    app.button(key='explorer_observed').click().run()
+    assert 'BAU' not in app.radio(key='view_mode').options
+    app.radio(key='view_mode').set_value('Scenario').run()
+    app.radio(key='view_mode').set_value('Historical').run()
     assert app.radio(key='view_mode').value == 'Historical'
     assert app.selectbox(key='explorer_region').value == missing_code
     assert metrics(app)['2025년 관측 연평균'] == '30.00 μg/m³'
-    app.radio(key='view_mode').set_value('BAU').run()
-    assert app.selectbox(key='explorer_year_BAU').value == 2027
     app.selectbox(key='explorer_region').set_value('').run()
     assert app.session_state['selected_sgg'] is None
     assert len(metrics(app)) == 3

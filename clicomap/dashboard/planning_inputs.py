@@ -244,7 +244,7 @@ def render_plans(draft, names, calculation=None, *, compact=False):
         st.caption('서로 다른 부문의 정책을 함께 구성할 수 있습니다. 같은 대상의 실행량·전체 부문 목표가 겹치면 등록을 막습니다. 복합 농도 효과는 별도 검증이 필요합니다.')
 
 
-ASSUMPTION_FIELDS = ('activity', 'factor', 'background', 'max_km', 'decay_km', 'spill')
+ASSUMPTION_FIELDS = ('activity', 'factor', 'background', 'max_km', 'decay_km')
 
 
 def reset_calculation_defaults():
@@ -269,13 +269,11 @@ def render_emission_settings(draft, capss, *, include_pollutant=False):
         st.slider('영향 최대 거리 (km)', 10., 500., key='pw_max_km')
         st.slider('거리 감쇠 길이 (km)', 10., 200., key='pw_decay_km')
         st.caption('거리 설정은 주변 영향지표에 사용합니다. 지역 자체의 배출 감축량을 바꾸는 계수는 아닙니다.')
-        st.slider('주변 전달 비율 · 호환 설정', 0., 1., step=.01, key='pw_spill',
-                  help='기본값 0.35. 이전 수동 농도식의 보존용 설정이며 현재 배출 비교 결과에는 적용하지 않습니다.')
         defaults = new_draft('emissions', st.session_state.pw_region, st.session_state.pw_base_year)
         changed = [field for field in ASSUMPTION_FIELDS if st.session_state[f'pw_{field}'] != defaults[field]]
         st.caption(f'계산 가정 {len(changed)}개 수정됨' if changed else '계산 가정은 모두 기본값입니다.')
         st.button('계산 가정만 기본값으로 복원', key='pw_reset_defaults', on_click=reset_calculation_defaults,
-                  disabled=not changed, help='위의 증감률·외부 조건 이름·거리·전달 비율만 복원합니다. 지역·기간·물질·등록 정책은 유지합니다.')
+                   disabled=not changed, help='위의 증감률·외부 조건 이름·거리만 복원합니다. 지역·기간·물질·등록 정책은 유지합니다.')
         if draft['sensitivity'] is not None:
             st.caption('이전 파일의 수동 농도계수는 입력 기록에 보존했습니다. 이 화면은 검증되지 않은 수동 농도를 보고 결과로 제공하지 않습니다.')
 

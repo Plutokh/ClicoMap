@@ -35,7 +35,7 @@ def render():
     if st.session_state.get('pw_mode', st.session_state.get('planning_active_mode')) == 'short_term':
         st.write('비상저감조치의 시행일과 강도를 정하고, 예산·NOx 감축량·근거를 함께 비교하세요.')
     else:
-        st.write('어떤 정책을 얼마나 실행할지 선택하고, 비용과 사회적 편익을 비교하세요.')
+        st.write('대책과 시행 규모를 정하고, 감축 효과와 적용 가정·근거를 함께 비교하세요.')
     # Initialize state before the radio is created, including when switching workflow.
     mode = st.session_state.get('pw_mode', st.session_state.get('planning_active_mode', 'long_term'))
     document = state.initialize(mode, geo, curve, 2023)
