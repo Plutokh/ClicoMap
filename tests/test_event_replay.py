@@ -95,3 +95,39 @@ def test_html_is_self_contained_and_source_text_cannot_end_script(inputs):
     assert '<script src=' not in html and '__PAYLOAD__' not in html
     assert 'setInterval' in html and 'document.hidden' in html
     assert '값을 보간하지 않습니다' in html
+
+
+def test_forecast_join_uses_same_target_and_keeps_factor_selection_independent(inputs):
+    geo,obs,weather,event=inputs
+    predictions=obs[['sgg_code','date','pm25']].rename(columns={'pm25':'prediction_observed_ref'})
+    predictions=predictions.assign(pm25_prediction=2.,pm25_prediction_lower=0.,pm25_prediction_upper=5.,
+        prediction_input_date=predictions.date-pd.Timedelta(days=1),prediction_train_end='2024-06-30',
+        prediction_calibration_end='2024-12-31',prediction_test_year=2025,
+        prediction_model='persistence',prediction_status='evaluated',prediction_inputs_imputed=False)
+    before=predictions.copy(deep=True)
+    p,daily=prepare_event_replay(obs,weather,geo,'11110',event,predictions=predictions)
+    local=p['frames'][7]['values']['11110']
+    assert local['pm25']==7. and local['pm25_prediction']==2. and local['prediction_error']==5.
+    assert p['frames'][7]['prediction']['prediction_input_date']=='2025-01-21'
+    assert p['prediction_summary']['matched_days']==15
+    assert len(p['fields'])==8 and 'pm25_prediction' not in [f['key'] for f in p['fields']]
+    assert len(daily)==30 and 'prediction_error' in daily
+    html=playback_html(p)
+    assert '실측 − 모델' in html and '표시 변수 선택은 모델 입력을 바꾸지 않습니다' in html
+    pd.testing.assert_frame_equal(predictions,before)
+
+
+@pytest.mark.parametrize('with_source',[False,True])
+def test_streamlit_render_exports_replay_with_and_without_prediction_source(inputs,monkeypatch,with_source):
+    from streamlit.testing.v1 import AppTest
+    from clicomap.dashboard import history_playback
+    geo,obs,weather,event=inputs
+    payload,daily=prepare_event_replay(obs,weather,geo,'11110',event)
+    payload.update(prediction_source=dict(ledger_sha256='reviewed',input_availability_verified=False) if with_source else None,
+        prediction_status='모델 자료 없음',copollutant_source=None,copollutant_status='가스 자료 없음',source_files=[])
+    monkeypatch.setattr(history_playback,'_load',lambda *args:(payload,daily))
+    app=AppTest.from_string("from clicomap.dashboard.history_playback import render\nrender('11110',{'date':'2025-01-22'})",default_timeout=30).run()
+    assert not app.exception
+    assert len(app.get('iframe'))==1
+    labels=[button.proto.label for button in app.get('download_button')]
+    assert labels==['실측·모델 비교 재생 (HTML)','날짜별 관측·변수·모델 비교 (CSV)']
