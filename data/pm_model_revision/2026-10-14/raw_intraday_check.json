@@ -1,0 +1,42 @@
+{
+  "region_days": 270,
+  "regions": [
+    "11110",
+    "11290",
+    "11410",
+    "11140",
+    "11380",
+    "11305"
+  ],
+  "source_books": [
+    {
+      "path": "airkorea\\2022\\2022년 12월.xlsx",
+      "sha256": "fef1b2d6d7b6969a27e5a15b1c126aa5c8379935451706830f1f1090aee654e0"
+    },
+    {
+      "path": "airkorea\\2023\\2023년 1월.xlsx",
+      "sha256": "2c7cd0d2fee3e7dfdc2535d9dee1d7a3c2b4a5dc331620563c55aef0ce81dd8e"
+    },
+    {
+      "path": "airkorea\\2023\\2023년 2월.xlsx",
+      "sha256": "bc5e806607afc4f5fc8739bc2fd32c4ad2f19f0e2083bd3b1799d0031cbc8e5c"
+    },
+    {
+      "path": "airkorea\\2025\\2025년 1월.xlsx",
+      "sha256": "c07e984b5be51f65c1d86b6b8846faf9efc717c6ddc4235f1a027234986b03e1"
+    }
+  ],
+  "max_abs_difference": {
+    "state_pm_early6_lag1": 0.0,
+    "state_pm_late6_lag1": 0.0,
+    "state_pm_max_hour_lag1": 0.0,
+    "state_pm_late_minus_early_lag1": 0.0
+  },
+  "ledger_sha256": "48b9eb5d1f701fb50bab5f0f8e9ca4aed328ff7b4f9032f421e1ff78165b926c",
+  "station_crosswalk_sha256": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+  "source_code_sha256": {
+    "scripts/research/check_revision_intraday_sources.py": "75ca1104a40a2590b8cbfdfa21620296fc6cea8e1eacf2635a7315218f3d98c7"
+  },
+  "scope": "Independent arithmetic on source hours; station geography reuses the frozen RegionMapper.",
+  "hour_convention": "Printed AirKorea KST 01-06 / 19-24; >=18 valid PM hours per station day, >=4 per segment."
+}

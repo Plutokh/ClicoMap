@@ -5,6 +5,7 @@ import pandas as pd
 from .policy_history import quality_checked_observations
 from .replay_copollutants import FIELDS as COPOLLUTANTS
 from .replay_predictions import attach_predictions, comparison_summary, PLOT_NUMBERS
+from .replay_revision import attach_revision, revision_summary, PLOT_FIELDS as REVISION_FIELDS, SIGNALS as REVISION_SIGNALS
 
 FIELDS = {
     'pm25': ('PM2.5 관측', 'µg/m³'),
@@ -69,7 +70,7 @@ def quality_checked_weather(weather):
     return met
 
 
-def prepare_event_replay(observed, weather, geo, region, event, other_events=(), *, copollutants=None, predictions=None):
+def prepare_event_replay(observed, weather, geo, region, event, other_events=(), *, copollutants=None, predictions=None, revisions=None):
     """15 real daily frames with fixed geographic membership and complete baselines."""
     area = nearby_regions(geo, region)
     codes = area.sgg_code.tolist()
@@ -100,6 +101,7 @@ def prepare_event_replay(observed, weather, geo, region, event, other_events=(),
             mean=_number(prior[field].mean()) if prior[field].notna().sum()==3 else None) for field in fields}
     daily = pd.concat(daily,ignore_index=True)
     daily = attach_predictions(daily, predictions)
+    daily = attach_revision(daily, revisions)
     shapes = area.to_crs(3857)
     minx,miny,maxx,maxy = shapes.total_bounds
     span = max(maxx-minx, (maxy-miny)*1.65, 100.)
@@ -121,16 +123,19 @@ def prepare_event_replay(observed, weather, geo, region, event, other_events=(),
     frames=[]
     for day in dates:
         rows=daily.loc[daily.date.eq(day)]
-        values={row.region:{field:_number(getattr(row,field)) for field in (*fields,'wind_from_deg',*PLOT_NUMBERS)} for row in rows.itertuples()}
+        values={row.region:{field:_number(getattr(row,field)) for field in (*fields,'wind_from_deg',*PLOT_NUMBERS,*REVISION_FIELDS,*REVISION_SIGNALS.values())} for row in rows.itertuples()}
         selected = rows.loc[rows.region.eq(region)].iloc[0]
         prediction = {key:(selected[key].date().isoformat() if pd.notna(selected[key]) else None)
                       for key in ('prediction_input_date','prediction_train_end','prediction_calibration_end')}
         prediction.update(model=selected.prediction_model if pd.notna(selected.prediction_model) else None,
             status=selected.prediction_status,
             inputs_imputed=bool(selected.prediction_inputs_imputed) if pd.notna(selected.prediction_inputs_imputed) else None)
+        revision={key:(pd.Timestamp(selected[key]).date().isoformat() if pd.notna(selected[key]) else None)
+                  for key in ('revision_input_date','revision_train_end','revision_calibration_end')}
+        revision.update(model=selected.revision_model if pd.notna(selected.revision_model) else None,status=selected.revision_status)
         neighbors=[values[c]['pm25'] for c in codes[1:]]
         neighbor_mean=float(np.mean(neighbors)) if neighbors and all(v is not None for v in neighbors) else None
-        frames.append(dict(date=day.date().isoformat(),relative_day=int((day-when).days),values=values,prediction=prediction,
+        frames.append(dict(date=day.date().isoformat(),relative_day=int((day-when).days),values=values,prediction=prediction,revision=revision,
             neighbor_pm25=neighbor_mean,neighbor_valid=sum(v is not None for v in neighbors),
             other_announcements=[dict(date=e['date'],label=e.get('title',e['date']+' 비상저감조치'),stage=e.get('evidence_stage','announcement'))
                 for e in other_events if e['id']!=event['id'] and e['date']==day.date().isoformat() and region[:2] in e['sido_prefixes']]))
@@ -141,6 +146,7 @@ def prepare_event_replay(observed, weather, geo, region, event, other_events=(),
                      group='다른 오염물질' if k in COPOLLUTANTS else '기상' if k in WEATHER else '기준 농도') for k,v in fields.items()],
         initial_index=7,color_max=max(75,int(math.ceil(finite.max()/10)*10)) if len(finite) else 75,
         prediction_summary=comparison_summary(daily.loc[daily.region.eq(region)]),
+        revision_summary=revision_summary(daily.loc[daily.region.eq(region)]),
         weather_sources=sources,quality=dict(observed_valid_days=int(daily.pm25.notna().sum()),
             expected_region_days=len(dates)*len(codes),weather_valid_days=int(daily[list(WEATHER)].notna().all(axis=1).sum())),
         interpretation='observed_context_not_causal_policy_effect',resolution='KST_daily_no_interpolation'),daily

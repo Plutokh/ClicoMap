@@ -9,6 +9,7 @@ from clicomap.data_access.event_replay import nearby_regions, prepare_event_repl
 from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.replay_copollutants import load_copollutants, MANIFEST
 from clicomap.data_access.replay_predictions import load_prediction_replay, DATA as PREDICTIONS, MANIFEST as PREDICTION_MANIFEST, REPOSITORY
+from clicomap.data_access.replay_revision import load_event_revision, revisions as revision_dependencies
 from clicomap.utils.file_revision import file_revision
 from . import theme
 
@@ -17,7 +18,7 @@ EXTRA_EVENTS = Path(__file__).resolve().parents[2]/'data/policy_reliability/2026
 
 
 @st.cache_data(max_entries=8, show_spinner=False)
-def _load(obs_revision, weather_revision, boundary_revision, context_revision, gas_revisions, prediction_revisions, region, event_json):
+def _load(obs_revision, weather_revision, boundary_revision, context_revision, gas_revisions, prediction_revisions, revision_revisions, region, event_json):
     if obs_revision[1] is None or boundary_revision[1] is None:
         return None
     event=json.loads(event_json)
@@ -44,7 +45,16 @@ def _load(obs_revision, weather_revision, boundary_revision, context_revision, g
         prediction_status = '모델 추정 원장·출처 기록이 없어 실측만 표시합니다.'
     except (ValueError, KeyError):
         prediction_status = '모델 추정의 출처·시간 분리 기록을 확인하지 못해 실측만 표시합니다.'
-    payload,daily=prepare_event_replay(observed,weather,geo,region,event,context,copollutants=copollutants,predictions=predictions)
+    revisions, revision_source, revision_status = None, None, ''
+    try:
+        revisions, revision_source = load_event_revision(Path(obs_revision[0]).parents[1],codes,
+            day-pd.Timedelta(days=7),day+pd.Timedelta(days=7))
+    except OSError:
+        revision_status = '보완 분석 원장이 없어 기존 모형과 실측을 표시합니다.'
+    except (ValueError,KeyError):
+        revision_status = '보완 분석의 출처·시간 분리 기록을 확인하지 못해 기존 모형과 실측을 표시합니다.'
+    payload,daily=prepare_event_replay(observed,weather,geo,region,event,context,copollutants=copollutants,predictions=predictions,revisions=revisions)
+    payload['revision_source'],payload['revision_status'] = revision_source,revision_status
     payload['prediction_source'], payload['prediction_status'] = prediction_source, prediction_status
     payload['copollutant_source'], payload['copollutant_status'] = gas_source, gas_status
     payload['source_files']=[dict(name=Path(r[0]).name,bytes=r[1],modified_ns=r[2] if len(r)>2 else None)
@@ -75,6 +85,7 @@ def render(region,event):
                 REPOSITORY/'clicomap/research_validation/policy_reliability.py',
                 REPOSITORY/'clicomap/research_validation/normal_context.py',
                 REPOSITORY/'clicomap/data/static/emergency_events.json')),
+            revision_dependencies(paths.data_root),
             region,json.dumps(event,ensure_ascii=False,sort_keys=True))
         if result is None:
             st.info('관측·지역 경계 자료가 없어 동기 재생을 준비하지 못했습니다.')
@@ -109,6 +120,11 @@ def render(region,event):
                     st.json(prediction_source, expanded=False)
             else:
                 st.caption(prediction_status)
+            if payload.get('revision_source'):
+                st.caption('보완 모형은 전날 시간대별 농도·가스·고정 주변 관측·시차 기상을 추가한 후보입니다. 지역별 평가연도 이전 상반기 오차로 기존 모형을 포함해 선택하고, 이후 하반기로 범위를 보정했습니다.')
+                st.caption('개선 전후는 같은 날짜로 비교합니다. 이미 검토한 과거 자료의 재평가이며, 미사용 미래자료 검증·정책 인과효과 검증은 아닙니다.')
+            else:
+                st.caption(payload.get('revision_status','보완 분석 원장 미연결'))
             st.caption('풍향은 일평균 u/v 벡터로 계산합니다. 평균벡터가 0.1m/s 미만이면 방향을 표시하지 않으며, 무풍 판정은 아닙니다.')
             st.markdown('[풍향 계산 기준 · ECMWF](https://confluence.ecmwf.int/pages/viewpage.action?pageId=133262398)')
             st.caption('추가 회고 보도의 날짜는 별도 표시하며, 목록에 없다는 이유로 미시행이라고 판단하지 않습니다. 정책 인과효과·실시간 예보는 제공하지 않습니다.')
@@ -121,5 +137,8 @@ def render(region,event):
             # requirements still permit Streamlit versions before st.iframe.
             from streamlit.components.v1 import html as embedded_html
             embedded_html(html,height=625,scrolling=True,tab_index=0)
+        if payload.get('revision_source'):
+            from .pm_revision import render_analysis
+            render_analysis(region,payload['revision_source'],event['date'])
     except (OSError,ValueError,KeyError) as exc:
         st.info(f'관측·기상 동기 재생 자료를 확인할 수 없습니다: {exc}')

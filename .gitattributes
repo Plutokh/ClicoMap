@@ -6,3 +6,5 @@ data/municipal_population/mois_2024_12.csv -text
 data/municipal_population/population.csv text eol=lf
 # The replay receipt hashes the exact evaluated ledger bytes, including line ends.
 data/event_replay/2026-10-14/predictions.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Reviewed model-revision outputs are verified by exact binary SHA256 receipts.
+data/pm_model_revision/2026-10-14/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
