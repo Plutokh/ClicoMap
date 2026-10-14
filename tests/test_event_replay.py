@@ -69,6 +69,21 @@ def test_wind_from_direction_and_vector_cancellation_are_not_confused():
     assert wind_direction(None,1) is None
 
 
+def test_copollutant_replay_join_preserves_date_zero_gaps_and_strict_means(inputs):
+    geo,obs,weather,event=inputs
+    gases=obs[['sgg_code','date']].assign(no2_ppb=40.,co_ppm=.75,o3_ppb=20.)
+    gases.loc[(gases.sgg_code=='11110') & (gases.date=='2025-01-20'),'no2_ppb']=np.nan
+    gases.loc[gases.date=='2025-01-22','co_ppm']=0.
+    p,daily=prepare_event_replay(obs,weather,geo,'11110',event,copollutants=gases)
+    assert p['frames'][7]['values']['11110']['co_ppm']==0.
+    assert p['baseline']['11110']['no2_ppb']==dict(valid_days=2,mean=None)
+    assert p['baseline']['11110']['o3_ppb']==dict(valid_days=3,mean=20.)
+    assert next(f for f in p['fields'] if f['key']=='co_ppm')['digits']==2
+    assert all(c in daily for c in ['no2_ppb','co_ppm','o3_ppb'])
+    missing,_=prepare_event_replay(obs,weather,geo,'11110',event)
+    assert all(f['values']['11110']['no2_ppb'] is None for f in missing['frames'])
+
+
 def test_html_is_self_contained_and_source_text_cannot_end_script(inputs):
     geo,obs,weather,event=inputs
     p,_=prepare_event_replay(obs,weather,geo,'11110',event)

@@ -3,6 +3,7 @@ import math
 import numpy as np
 import pandas as pd
 from .policy_history import quality_checked_observations
+from .replay_copollutants import FIELDS as COPOLLUTANTS
 
 FIELDS = {
     'pm25': ('PM2.5 관측', 'µg/m³'),
@@ -67,7 +68,7 @@ def quality_checked_weather(weather):
     return met
 
 
-def prepare_event_replay(observed, weather, geo, region, event, other_events=()):
+def prepare_event_replay(observed, weather, geo, region, event, other_events=(), *, copollutants=None):
     """15 real daily frames with fixed geographic membership and complete baselines."""
     area = nearby_regions(geo, region)
     codes = area.sgg_code.tolist()
@@ -77,6 +78,11 @@ def prepare_event_replay(observed, weather, geo, region, event, other_events=())
     obs = quality_checked_observations(obs)
     obs['pm25'] = pd.to_numeric(obs.pm25, errors='coerce').where(lambda x: np.isfinite(x) & x.ge(0))
     met = quality_checked_weather(weather)
+    fields = {**FIELDS, **COPOLLUTANTS}
+    gases = _unique_dates(copollutants, '오염물질') if copollutants is not None and not copollutants.empty else pd.DataFrame(columns=['sgg_code','date',*COPOLLUTANTS])
+    for field in COPOLLUTANTS:
+        values = pd.to_numeric(gases[field], errors='coerce')
+        gases[field] = values.where(np.isfinite(values) & values.ge(0))
     daily = []
     baseline = {}
     for code in codes:
@@ -84,12 +90,13 @@ def prepare_event_replay(observed, weather, geo, region, event, other_events=())
         local_obs = obs.loc[obs.sgg_code.eq(code), ['date','pm25']]
         local_met = met.loc[met.sgg_code.eq(code), ['date',*WEATHER,*COMPONENTS]]
         frame = frame.merge(local_obs,on='date',how='left',validate='one_to_one').merge(local_met,on='date',how='left',validate='one_to_one')
+        frame = frame.merge(gases.loc[gases.sgg_code.eq(code), ['date',*COPOLLUTANTS]],on='date',how='left',validate='one_to_one')
         frame['region'] = code
         frame['wind_from_deg'] = [wind_direction(_number(u),_number(v)) for u,v in zip(frame.u10_ms,frame.v10_ms)]
         daily.append(frame)
         prior = frame.loc[frame.date.between(when-pd.Timedelta(days=3),when-pd.Timedelta(days=1))]
         baseline[code] = {field:dict(valid_days=int(prior[field].notna().sum()),
-            mean=_number(prior[field].mean()) if prior[field].notna().sum()==3 else None) for field in FIELDS}
+            mean=_number(prior[field].mean()) if prior[field].notna().sum()==3 else None) for field in fields}
     daily = pd.concat(daily,ignore_index=True)
     shapes = area.to_crs(3857)
     minx,miny,maxx,maxy = shapes.total_bounds
@@ -112,7 +119,7 @@ def prepare_event_replay(observed, weather, geo, region, event, other_events=())
     frames=[]
     for day in dates:
         rows=daily.loc[daily.date.eq(day)]
-        values={row.region:{field:_number(getattr(row,field)) for field in (*FIELDS,'wind_from_deg')} for row in rows.itertuples()}
+        values={row.region:{field:_number(getattr(row,field)) for field in (*fields,'wind_from_deg')} for row in rows.itertuples()}
         neighbors=[values[c]['pm25'] for c in codes[1:]]
         neighbor_mean=float(np.mean(neighbors)) if neighbors and all(v is not None for v in neighbors) else None
         frames.append(dict(date=day.date().isoformat(),relative_day=int((day-when).days),values=values,
@@ -122,7 +129,8 @@ def prepare_event_replay(observed, weather, geo, region, event, other_events=())
     finite=daily.pm25.dropna()
     sources=sorted(weather.source.dropna().astype(str).unique()) if 'source' in weather else []
     return dict(version=1,region=region,regions=regions,event=event,frames=frames,baseline=baseline,
-        fields=[dict(key=k,label=v[0],unit=v[1]) for k,v in FIELDS.items()],
+        fields=[dict(key=k,label=v[0],unit=v[1],digits=2 if k=='co_ppm' else 1,
+                     group='다른 오염물질' if k in COPOLLUTANTS else '기상' if k in WEATHER else '기준 농도') for k,v in fields.items()],
         initial_index=7,color_max=max(75,int(math.ceil(finite.max()/10)*10)) if len(finite) else 75,
         weather_sources=sources,quality=dict(observed_valid_days=int(daily.pm25.notna().sum()),
             expected_region_days=len(dates)*len(codes),weather_valid_days=int(daily[list(WEATHER)].notna().all(axis=1).sum())),
