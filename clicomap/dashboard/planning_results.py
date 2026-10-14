@@ -21,9 +21,6 @@ def _local_results(calculation, names):
     research = d['workflow'] == 'research'
     project = d.get('project_kind') in ('long_term', 'short_term')
     if project:
-        from .history_replay import open_panel
-        st.button('과거 근거 살펴보기', key='pw_history_result_open', on_click=open_panel,
-                  help='현재 선택 지역의 실제 시행 사례와 관측 근거를 확인합니다.')
         basis = comparison_basis(d)
         st.markdown(f'**검토 수준 · {basis}**')
         if basis == '목표 달성 가정 포함':
@@ -213,6 +210,9 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
         st.caption('아래는 편집 전 등록 정책의 계산 결과입니다. 저장 전 입력은 반영되지 않았습니다.')
     project = calculation['input'].get('project_kind') in ('long_term', 'short_term')
     if project:
+        from .history_replay import open_panel
+        st.button('과거 근거 살펴보기', key='pw_history_result_open', on_click=open_panel,
+                  help='현재 선택 지역의 실제 시행 사례와 관측 근거를 확인합니다.')
         from .result_cards import render as render_cards
         render_cards(calculation, names, stale=stale or editor_pending)
     else:

@@ -81,6 +81,11 @@ def test_past_evidence_keeps_same_region_context_across_result_and_closes(app, m
     app.button(key='pw_past_evidence_close').click().run()
     assert not app.exception and not app.session_state['_past_evidence_open']
     assert not any(item.key=='pw_past_evidence_close' for item in app.button)
+    app.button(key='pw_history_result_open').click().run()
+    assert not app.exception and app.session_state['_past_evidence_open']
+    assert received[-1]==second
+    app.button(key='pw_past_evidence_close').click().run()
+    assert not app.exception and not app.session_state['_past_evidence_open']
 
 
 def test_case_change_resets_observation_date_but_free_exploration_survives_reruns(monkeypatch):
