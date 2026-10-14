@@ -26,7 +26,7 @@ def _load(observation_revision, weather_revision, region):
     return prepare_history(daily, weather, region)
 
 
-def _observations(region):
+def _observations(region, event=None):
     paths = DataPaths.from_environment()
     observation_revision = file_revision(paths.processed / 'pm25_sgg_daily.parquet')
     weather_revision = file_revision(paths.processed / 'weather_sgg_daily.parquet')
@@ -40,10 +40,28 @@ def _observations(region):
         return
     daily = history['daily']
     valid = daily.loc[daily.pm25.notna()]
-    st.caption(f'지역 {region} · {daily.date.min():%Y-%m-%d}~{daily.date.max():%Y-%m-%d} · '
-               'Y: AirKorea 관측 일평균 PM2.5 · X: 같은 날짜의 기상 자료. 정책 시뮬레이션 결과와 구분합니다.')
-    dates = [d.date() for d in daily.date]
-    selected = st.select_slider('살펴볼 과거 날짜', options=dates, value=valid.date.iloc[-1].date(), key=f'pw_replay_day_{region}')
+    st.caption(f'보유 관측 {daily.date.min():%Y-%m-%d}~{daily.date.max():%Y-%m-%d} · '
+               'AirKorea 관측 일평균 PM2.5와 같은 날짜의 기상 자료')
+    minimum, maximum = daily.date.min().date(), daily.date.max().date()
+    event_day = pd.Timestamp(event['date']).date() if event else None
+    key, context_key = f'pw_replay_day_{region}', f'_pw_replay_case_{region}'
+    context = event['id'] if event else None
+    if key not in st.session_state or st.session_state.get(context_key) != context:
+        st.session_state[key] = min(max(event_day, minimum), maximum) if event_day else valid.date.iloc[-1].date()
+    elif st.session_state[key] is not None and not minimum <= st.session_state[key] <= maximum:
+        st.session_state[key] = min(max(st.session_state[key], minimum), maximum)
+    st.session_state[context_key] = context
+    day_input, back = st.columns([3, 1])
+    if event_day:
+        st.caption(f'선택한 사례의 시행일: {event_day:%Y-%m-%d} · 자유롭게 다른 날짜도 살펴볼 수 있습니다.')
+        with back:
+            if st.button('시행일로 돌아가기', key=f'pw_replay_event_day_{region}', disabled=not minimum <= event_day <= maximum):
+                st.session_state[key] = event_day
+    with day_input:
+        selected = st.date_input('살펴볼 과거 날짜', min_value=minimum, max_value=maximum, key=key)
+    if selected is None:
+        st.info('살펴볼 날짜를 입력해 주세요. 보유 관측 범위 안에서 선택할 수 있습니다.')
+        return
     field_options = [f for f in WEATHER_FACTORS if f in daily and daily[f].notna().any()]
     field = st.selectbox('농도와 함께 볼 기상 변수', field_options,
         format_func=lambda f: f'{WEATHER_FACTORS[f]} ({UNITS[f]})', key=f'pw_replay_weather_{region}') if field_options else None
@@ -78,7 +96,8 @@ def _observations(region):
         st.dataframe(weekday.rename(columns={'weekday': '요일', 'pm25': '관측 평균 (µg/m³)', 'valid_days': '유효일', 'expected_days': '달력 일수'}), hide_index=True)
         st.caption('보유기간의 기술 통계입니다. 장기 추세·계절·요일의 원인 효과를 분리하지 않았으며 자료량 차이를 함께 확인하세요.')
     st.caption('예측 모델을 이 관측에 피팅하거나 독립 평가하지 않았습니다. 같은 날의 X/Y를 나란히 보여주는 탐색 화면이며 원인 기여도·정책 효과·모델 우수성의 증거로 사용하지 않습니다.')
-    st.caption(f'관측 파일 기록: {observation_revision[1:]} · 기상 파일 기록: {weather_revision[1:]}')
+    with st.expander('관측·기상 자료의 원본 기록'):
+        st.caption(f'관측 파일 기록: {observation_revision[1:]} · 기상 파일 기록: {weather_revision[1:]}')
 
 
 def _close():
@@ -88,20 +107,24 @@ def _close():
 @st.dialog('과거 근거 살펴보기', width='large', on_dismiss=_close)
 def _dialog(region, names=None):
     st.caption((names or {}).get(region, region))
-    policies, observations, dynamics = st.tabs(['시행 전후 함께 재생', '전체 관측·기상 탐색', '변수 관계·시차'])
-    with observations:
-        _observations(region)
+    policies, observations, dynamics = st.tabs(['시행 전후', '전체 관측', '관계·검증'])
     with policies:
         from .policy_history_pip import render_events
-        render_events(region, names)
+        event = render_events(region, names)
+    with observations:
+        _observations(region, event)
     with dynamics:
         from .input_dynamics import render as render_dynamics
         render_dynamics(region)
     st.button('과거 근거 닫기', key='pw_past_evidence_close', on_click=_close)
 
 
+def open_panel():
+    st.session_state['_past_evidence_open'] = True
+
+
 def render(region, names=None):
-    if st.button('과거 근거 살펴보기', key='pw_history_replay_open'):
+    if st.button('과거 근거 살펴보기', key='pw_history_replay_open', help='실제 시행 사례의 농도·기상·주변 관측과 분석 근거를 함께 확인합니다.'):
         st.session_state['_past_evidence_open'] = True
     if st.session_state.get('_past_evidence_open'):
         _dialog(region, names)

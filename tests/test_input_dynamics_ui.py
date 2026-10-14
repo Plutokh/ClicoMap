@@ -42,3 +42,11 @@ def test_reviewed_regional_ui_shows_negative_prior_comparison_and_keeps_selector
     assert not app.exception
     assert app.selectbox(key='pw_dynamics_x').value=='temperature_2m_c'
     assert app.selectbox(key='pw_dynamics_y').value=='dewpoint_temperature_2m_c'
+    assert any('이 표의 결과 대상은 PM2.5로 고정' in c.value for c in app.caption)
+    assert any('위의 선택은 상관행렬에만 적용' in c.value for c in app.caption)
+    assert app.selectbox(key='pw_dynamics_method').label == '상관행렬의 비교 기준'
+    assert any('기온과 PM2.5의 다변량 연관' in item.value for item in app.markdown)
+    scores = next(frame.value for frame in app.dataframe if '90% 구간 실제 포함률' in frame.value)
+    assert scores['90% 구간 실제 포함률'].dropna().between(0, 100).all()
+    assert scores['90% 구간 실제 포함률'].isna().any()  # Models without intervals stay missing.
+    assert scores['90% 구간 실제 포함률'].max() > 1

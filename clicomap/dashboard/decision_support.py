@@ -75,11 +75,7 @@ def render_context(draft, geo, capss=None):
                 st.caption('동일 날짜 관측의 순위상관(−1~1), 최소 30쌍. 계절·배출 변화가 섞인 연관성이며 원인 기여도나 정책 효과가 아닙니다.')
             st.caption('배출원 변화, 기상에 따른 이동·확산, 대기 중 2차 생성이 함께 작용합니다. '
                        '자료 근거: [EPA 미세먼지 형성과 패턴](https://www.epa.gov/pmcourse/what-particle-pollution).')
-            from .history_replay import render as render_replay
-            render_replay(draft['region'], dict(zip(geo.sgg_code, geo.sido_name + ' ' + geo.sgg_short_name)))
             return
-        from .history_replay import render as render_replay
-        render_replay(draft['region'], dict(zip(geo.sgg_code, geo.sido_name + ' ' + geo.sgg_short_name)))
         with st.expander('직접 입력·저장된 기준 농도 (선택)', expanded=False):
             st.caption('자동 조회를 사용할 때는 직접 입력할 필요가 없습니다. 특정 상황을 가정하거나 기록한 값을 수정할 때 사용하세요.')
             _baseline_inputs(draft)

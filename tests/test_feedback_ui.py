@@ -53,10 +53,23 @@ def test_replay_dialog_paired_weather_and_date_selection(app, monkeypatch):
     monkeypatch.setattr(history_replay, '_load', lambda *_: prepare_history(daily, weather, region))
     app.radio(key='pw_mode').set_value('short_term').run()
     app.button(key='pw_history_replay_open').click().run()
-    assert not app.exception and any('100.00' in m.value for m in app.markdown)
+    assert not app.exception
+    event_key = app.selectbox(key=f'pw_history_event_{region}').value
+    from clicomap.data_access.policy_history import load_catalog
+    event_day = next(e['date'] for e in load_catalog()['events'] if e['id'] == event_key)
+    assert app.date_input(key=f'pw_replay_day_{region}').value == pd.Timestamp(event_day).date()
     # AppTest reruns the whole script for a dialog widget, whereas a real browser
     # reruns the dialog fragment. Reopen in the same run to inspect the new date.
-    app.select_slider(key=f'pw_replay_day_{region}').set_value(daily.date.iloc[0].date())
+    app.date_input(key=f'pw_replay_day_{region}').set_value(daily.date.iloc[-1].date())
+    app.button(key='pw_history_replay_open').click().run()
+    assert not app.exception and any('100.00' in m.value for m in app.markdown)
+    app.date_input(key=f'pw_replay_day_{region}').set_value(daily.date.iloc[0].date())
     app.button(key='pw_history_replay_open').click().run()
     assert not app.exception and any('10.00' in m.value for m in app.markdown)
     assert any('같은 날의 X/Y' in c.value for c in app.caption)
+    app.button(key=f'pw_replay_event_day_{region}').click().run()
+    assert not app.exception and app.date_input(key=f'pw_replay_day_{region}').value == pd.Timestamp(event_day).date()
+    app.date_input(key=f'pw_replay_day_{region}').set_value(None).run()
+    assert not app.exception and any('날짜를 입력' in item.value for item in app.info)
+    app.button(key=f'pw_replay_event_day_{region}').click().run()
+    assert not app.exception and app.date_input(key=f'pw_replay_day_{region}').value == pd.Timestamp(event_day).date()

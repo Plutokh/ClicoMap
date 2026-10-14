@@ -81,3 +81,52 @@ def test_past_evidence_keeps_same_region_context_across_result_and_closes(app, m
     app.button(key='pw_past_evidence_close').click().run()
     assert not app.exception and not app.session_state['_past_evidence_open']
     assert not any(item.key=='pw_past_evidence_close' for item in app.button)
+
+
+def test_case_change_resets_observation_date_but_free_exploration_survives_reruns(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    from clicomap.dashboard import history_replay, policy_history_pip, history_playback, input_dynamics
+    window = {'end':'2025-12-31'}
+    def history(*args):
+        region = args[-1]
+        dates = pd.date_range('2023-01-01', window['end'])
+        return prepare_history(pd.DataFrame(dict(sgg_code=region, date=dates, pm25=10.)), pd.DataFrame(), region)
+    monkeypatch.setattr(history_replay, '_load', history)
+    monkeypatch.setattr(policy_history_pip, '_load', history)
+    monkeypatch.setattr(history_playback, 'render', lambda *args: None)
+    monkeypatch.setattr(input_dynamics, 'render', lambda *args: None)
+    app = AppTest.from_string("from clicomap.dashboard.history_replay import render\nrender('11110')").run()
+    app.button(key='pw_history_replay_open').click().run()
+    assert not app.exception
+    assert app.date_input(key='pw_replay_day_11110').value == pd.Timestamp('2025-01-22').date()
+    app.date_input(key='pw_replay_day_11110').set_value(pd.Timestamp('2024-07-10').date()).run()
+    app.run()
+    assert app.date_input(key='pw_replay_day_11110').value == pd.Timestamp('2024-07-10').date()
+    app.selectbox(key='pw_history_event_11110').set_value('airkorea_762').run()
+    assert not app.exception
+    assert app.date_input(key='pw_replay_day_11110').value == pd.Timestamp('2023-02-06').date()
+    window['end'] = '2023-01-15'
+    app.run()
+    assert not app.exception
+    assert app.date_input(key='pw_replay_day_11110').value == pd.Timestamp(window['end']).date()
+    assert app.button(key='pw_replay_event_day_11110').disabled
+
+
+@pytest.mark.parametrize('region', ['11110', '51110'])
+def test_case_outside_observed_period_and_unmapped_region_remain_explorable(monkeypatch, region):
+    from streamlit.testing.v1 import AppTest
+    from clicomap.dashboard import history_replay, policy_history_pip, history_playback, input_dynamics
+    dates = pd.date_range('2025-01-01', '2025-01-15')
+    daily = prepare_history(pd.DataFrame(dict(sgg_code=region, date=dates, pm25=10.)), pd.DataFrame(), region)
+    monkeypatch.setattr(history_replay, '_load', lambda *args: daily)
+    monkeypatch.setattr(policy_history_pip, '_load', lambda *args: daily)
+    monkeypatch.setattr(history_playback, 'render', lambda *args: None)
+    monkeypatch.setattr(input_dynamics, 'render', lambda *args: None)
+    app = AppTest.from_string(f"from clicomap.dashboard.history_replay import render\nrender('{region}')").run()
+    app.button(key='pw_history_replay_open').click().run()
+    assert not app.exception
+    assert app.date_input(key=f'pw_replay_day_{region}').value == dates[-1].date()
+    if region == '11110':
+        assert app.button(key=f'pw_replay_event_day_{region}').disabled
+    else:
+        assert any('미시행을 뜻하지 않습니다' in item.value for item in app.info)

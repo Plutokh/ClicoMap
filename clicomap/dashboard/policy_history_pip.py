@@ -1,4 +1,4 @@
-"""Official event evidence within the shared past-observation dialog."""
+"""Official cases and observational context in the shared evidence dialog."""
 import pandas as pd
 import streamlit as st
 
@@ -13,92 +13,69 @@ from clicomap.utils.file_revision import file_revision
 def _load(observation_revision, weather_revision, region):
     if observation_revision[1] is None:
         return None
-    daily = pd.read_parquet(observation_revision[0], filters=[('sgg_code', '==', region)])
-    daily = quality_checked_observations(daily)
+    daily = quality_checked_observations(pd.read_parquet(observation_revision[0], filters=[('sgg_code', '==', region)]))
     weather = (pd.read_parquet(weather_revision[0], filters=[('sgg_code', '==', region)])
                if weather_revision[1] is not None else pd.DataFrame())
-    weather = quality_checked_weather(weather)
-    return prepare_history(daily, weather, region)
+    return prepare_history(daily, quality_checked_weather(weather), region)
 
 
 def render_events(region, names=None):
-    names = names or {}
-    _render_summary(region, names)
-    st.caption(names.get(region, region) + ' · 현재 계획 지역의 과거 관측')
+    """Return the selected case so observation exploration starts on the same date."""
     try:
         catalog = load_catalog()
-        events = events_for_region(catalog, region)
+        events = sorted(events_for_region(catalog, region), key=lambda e: e['date'], reverse=True)
         if not events:
             st.info('이 지역에 연결한 검수 공고가 없습니다. 미시행을 뜻하지 않습니다.')
-            st.caption(catalog['coverage_note'])
-            return
-        key = f'pw_history_event_{region}'
-        options = [e['id'] for e in events]
-        index = options.index(st.session_state[key]) if st.session_state.get(key) in options else 0
-        selected = st.selectbox('살펴볼 실제 발령 사례', options, index=index,
-            format_func=lambda x: next(e['title'] for e in events if e['id'] == x), key=key)
-        event = next(e for e in events if e['id'] == selected)
-        st.caption(f'{event["date"]} {event["start_hour"]:02}:00~{event["end_hour"]:02}:00 · 발령 공고')
-        with st.expander('실제 공고의 차량·사업장 시행 차이'):
-            st.write(event['vehicle_note'])
-            st.write(event['industry_note'])
-            st.caption(event['scope_note'])
+            st.caption('전체 관측 탭에서 농도와 기상을 살펴볼 수 있습니다.')
+            with st.expander('공고 자료의 범위'):
+                st.caption(catalog['coverage_note'])
+            return None
         paths = DataPaths.from_environment()
         obs = file_revision(paths.processed / 'pm25_sgg_daily.parquet')
         weather = file_revision(paths.processed / 'weather_sgg_daily.parquet')
         history = _load(obs, weather, region)
-        if history is None or history['daily'].empty:
-            st.info('관측 자료가 없어 농도 변화는 미산출입니다.')
-        else:
-            result = event_window(history, event)
-            frame = result['window']
-            from .history_playback import render as render_playback
-            render_playback(region,event)
-            st.dataframe(pd.DataFrame(result['summary']).rename(columns={'period':'기간','valid_days':'유효일','expected_days':'필요일','pm25_mean':'관측 평균 (µg/m³)'}), hide_index=True, width='stretch')
-            diff = result['difference_after_minus_before']
-            st.caption('직후−직전 관측 차이: ' + ('자료 부족' if diff is None else f'{diff:+.2f} µg/m³'))
-            with st.expander('함께 변한 기상·결측 확인'):
+        key = f'pw_history_event_{region}'
+        options = [e['id'] for e in events]
+        if st.session_state.get(key) not in options:
+            usable = [e for e in events if history is not None and
+                      event_window(history, e)['difference_after_minus_before'] is not None]
+            st.session_state[key] = (usable or events)[0]['id']
+        choice, source = st.columns([4, 1], vertical_alignment='bottom')
+        with choice:
+            selected = st.selectbox('살펴볼 실제 발령 사례', options,
+                format_func=lambda x: next(e['title'] for e in events if e['id'] == x), key=key)
+        event = next(e for e in events if e['id'] == selected)
+        with source:
+            st.link_button('공식 공고', event['source_url'])
+        st.caption(f'{event["date"]} {event["start_hour"]:02}:00~{event["end_hour"]:02}:00 시행 공고 · '
+                   '아래는 24시간 관측 일평균 · 정책 인과효과 미산출')
+        from .history_playback import render as render_playback
+        render_playback(region, event)
+        with st.expander('전후 3일 관측 요약·기상·자료 공백'):
+            if history is None or history['daily'].empty:
+                st.info('관측 자료가 없어 농도 변화는 미산출입니다.')
+            else:
+                result = event_window(history, event)
+                summary = pd.DataFrame(result['summary']).rename(columns={
+                    'period':'기간', 'valid_days':'유효일', 'expected_days':'필요일', 'pm25_mean':'관측 평균 (µg/m³)'})
+                st.dataframe(summary, hide_index=True, width='stretch',
+                    column_config={'관측 평균 (µg/m³)':st.column_config.NumberColumn(format='%.1f')})
+                difference = result['difference_after_minus_before']
+                st.caption('직후−직전 관측 차이: ' + ('자료 부족' if difference is None else f'{difference:+.1f} µg/m³'))
+                frame = result['window']
                 fields = [f for f in ('wind_speed_mean_ms','pblh_m','precipitation_mm','temperature_2m_c') if f in frame]
-                st.dataframe(frame[['date','pm25',*fields]], hide_index=True, width='stretch')
-        st.caption('유효한 실제 관측만 표시하며 보간값은 제외합니다. 일평균 관측의 변화입니다. 기상·외부 유입·조치 선정의 영향을 분리하지 않아 정책 감축 효과로 해석할 수 없습니다. 공고의 6~21시 관측 평균도 아닙니다.')
-        st.link_button('공식 시행 공고 확인', event['source_url'])
-        with st.expander('자료 범위와 출처 기록'):
+                st.dataframe(frame[['date','pm25',*fields]].rename(columns={
+                    'date':'날짜', 'pm25':'PM2.5 (µg/m³)', 'wind_speed_mean_ms':'풍속 (m/s)',
+                    'pblh_m':'대기 혼합 높이 (m)', 'precipitation_mm':'강수량 (mm/일)',
+                    'temperature_2m_c':'기온 (°C)'}), hide_index=True, width='stretch')
+            st.caption('기상·외부 유입·조치 선정의 영향을 분리하지 않아 정책 감축 효과로 해석할 수 없습니다. 공고의 6~21시 관측 평균도 아닙니다.')
+        with st.expander('공고 시행 범위·이행 정보·원본 기록'):
+            st.write(event['vehicle_note'])
+            st.write(event['industry_note'])
+            st.caption(event['scope_note'])
             st.caption(catalog['coverage_note'])
             st.caption('공고 원본 SHA256: ' + event['source_sha256'])
-            st.caption(f'관측 파일 기록: {obs[1:]} · 기상 파일 기록: {weather[1:]}')
+        return event
     except (OSError, ValueError, KeyError) as exc:
         st.info(f'과거 근거 자료를 확인할 수 없습니다: {exc}')
-
-
-def _render_summary(region, names):
-    st.markdown('#### 과거에는 관측 농도가 어떻게 달라졌을까요?')
-    try:
-        events = events_for_region(load_catalog(), region)
-        if not events:
-            st.caption('이 지역에 연결한 검수 공고가 없습니다. 미시행을 뜻하지 않습니다.')
-            return
-        paths = DataPaths.from_environment()
-        history = _load(file_revision(paths.processed / 'pm25_sgg_daily.parquet'),
-                        file_revision(paths.processed / 'weather_sgg_daily.parquet'), region)
-        if history is None or history['daily'].empty:
-            st.caption('연결한 과거 관측 자료가 부족해 전후 차이를 표시할 수 없습니다.')
-            return
-        event_key = f'pw_history_event_{region}'
-        selected = st.session_state.get(event_key)
-        candidates = [event_window(history, e) for e in sorted(events, key=lambda e: e['date'], reverse=True)]
-        result = next((r for r in candidates if r['event']['id'] == selected), None)
-        if result is None:
-            result = next((r for r in candidates if r['difference_after_minus_before'] is not None), candidates[0])
-            st.session_state[event_key] = result['event']['id']
-        event = result['event']
-        summary = result['summary']
-        st.caption(f'{names.get(region, region)} · {event["date"]} 실제 발령 사례 · 직전/직후 관측 일평균')
-        before, after, diff = st.columns(3)
-        first, last = summary[0]['pm25_mean'], summary[-1]['pm25_mean']
-        before.metric('직전 3일 평균', '자료 부족' if first is None else f'{first:.1f} µg/m³')
-        after.metric('직후 3일 평균', '자료 부족' if last is None else f'{last:.1f} µg/m³')
-        difference = result['difference_after_minus_before']
-        diff.metric('직후 − 직전', '자료 부족' if difference is None else f'{difference:+.1f} µg/m³')
-        st.caption('기상·외부 유입 등도 함께 변했습니다. 이 관측 차이를 정책 효과로 해석할 수 없습니다. 아래에서 날짜별 변화와 공고를 확인하세요.')
-    except (OSError, ValueError, KeyError):
-        st.caption('과거 관측 근거를 불러올 수 없습니다. 정책 비교는 계속할 수 있습니다.')
+        return None

@@ -132,6 +132,9 @@ def render():
         for key in draft:
             if key not in ('plans', 'reductions'):
                 draft[key] = deepcopy(st.session_state.get(f'pw_{key}', draft[key]))
+        if mode != 'research':
+            from .history_replay import render as render_replay
+            render_replay(draft['region'], dict(zip(geo.sgg_code, geo.sido_name + ' ' + geo.sgg_short_name)))
         with st.expander('지역 현황과 자료 출처', expanded=False):
             inputs_ui.render_context(draft, geo, capss if mode != 'research' else None)
             decision_support.render_context(draft, geo, capss if mode != 'research' else None)
