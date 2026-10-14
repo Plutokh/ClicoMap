@@ -134,12 +134,29 @@ def activate_plan(plan):
     """Select the destination before widgets mount; never move a saved policy."""
     if st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit'):
         return
+    mode=st.session_state.pw_mode
+    buffers=preserve_active_editor()
+    reset_editor(st.session_state.pw_region,preserve_buffer=True)
+    st.session_state.update(deepcopy(buffers.get(PACKAGES[plan],{})))
     if plan == 'B':
         st.session_state['pw_b_enabled'] = True
     st.session_state[editor_key('rp_package')] = PACKAGES[plan]
 
 
-def reset_editor(region):
+def preserve_active_editor():
+    mode=st.session_state.pw_mode
+    buffers=st.session_state.setdefault('_planning_plan_editors',{}).setdefault(mode,{})
+    previous=st.session_state.get(editor_key('rp_package'),PACKAGES['A'])
+    buffers[previous]={key:deepcopy(st.session_state[key]) for key in st.session_state
+        if is_editor_key(key,mode) and not key.endswith(('rp_submit','rp_weekdays','rp_reset','rp_cancel'))}
+    return buffers
+
+
+def reset_editor(region, *, preserve_buffer=False):
+    if not preserve_buffer:
+        mode=st.session_state.get('pw_mode','emissions')
+        package=st.session_state.get(editor_key('rp_package'),PACKAGES['A'])
+        st.session_state.get('_planning_plan_editors',{}).get(mode,{}).pop(package,None)
     for key in list(st.session_state):
         if is_editor_key(key):
             del st.session_state[key]

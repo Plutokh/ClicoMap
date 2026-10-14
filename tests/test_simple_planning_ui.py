@@ -11,12 +11,14 @@ from clicomap.planning.documents import dumps, parse_document, is_stale
 def test_first_visit_hides_details_and_uses_engine_defaults(app):
     fresh = AppTest.from_file(str(ROOT / 'clicomap/app.py'), default_timeout=90).run()
     assert not fresh.exception
-    labels = {'배출 계산', '비교 기준 변경', '지역 현황과 자료 출처',
+    labels = {'배출 계산', '지역 현황과 자료 출처',
               '입력 방식 변경 · 시행 자료로 세부 산정',
-              '세부 설정 · 배출·농도·건강·비용', '계획 이름 변경'}
+              '세부 설정 · 배출·농도·건강·비용'}
     sections = {e.label: e for e in fresh.expander}
     assert labels <= sections.keys()
     assert all(not sections[label].proto.expanded for label in labels)
+    assert fresh.selectbox(key='pw_reference_mode')
+    assert fresh.text_input(key='pw_name')
     defaults = new_draft('emissions', fresh.selectbox(key='pw_region').value)
     for field in ('activity', 'factor'):
         assert fresh.number_input(key=f'pw_{field}').value == defaults[field]

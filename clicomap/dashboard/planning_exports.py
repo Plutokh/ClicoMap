@@ -1,4 +1,5 @@
 """Explicit, session-scoped exports from the displayed calculation snapshot."""
+from .evidence_notes import caption as evidence_caption
 import streamlit as st
 
 from clicomap.data_access.paths import DataPaths
@@ -12,18 +13,18 @@ def render(calculation, inputs, names, *, stale=False, editing=False):
     project = calculation['input'].get('project_kind') in ('long_term', 'short_term')
     if 'emission_analysis' in calculation:
         st.session_state.pop('planning_daily_export', None)
-        st.caption('이 계산은 선택 시군구의 다물질 원장입니다. «결과 CSV·모형 입력»의 다물질 CSV와 공동 모형 전달 자료를 사용하세요.')
+        evidence_caption('이 계산은 선택 시군구의 다물질 원장입니다. «결과 CSV·모형 입력»의 다물질 CSV와 공동 모형 전달 자료를 사용하세요.')
         return
     if not project:
         st.session_state.pop('planning_daily_export', None)
-        st.caption('전체 지역 일별 원장은 장기·단기 배출 계획에서 제공합니다.')
+        evidence_caption('전체 지역 일별 원장은 장기·단기 배출 계획에서 제공합니다.')
         return
     identity = fingerprint(calculation)
     prepared = st.session_state.get('planning_daily_export')
     if blocked or (prepared and prepared['identity'] != identity):
         st.session_state.pop('planning_daily_export', None)
         prepared = None
-    st.caption('전체 지역 일별 자료는 현재 계산과 같은 자료 버전으로 생성합니다. CSV와 계산 조건을 ZIP으로 묶어 내려받습니다.')
+    evidence_caption('전체 지역 일별 자료는 현재 계산과 같은 자료 버전으로 생성합니다. CSV와 계산 조건을 ZIP으로 묶어 내려받습니다.')
     if st.button('전체 지역 일별 CSV 준비', key='pw_prepare_daily', disabled=blocked):
         st.session_state.pop('planning_daily_export', None)
         prepared = None
@@ -48,4 +49,4 @@ def render(calculation, inputs, names, *, stale=False, editing=False):
         st.download_button('전체 지역 일별 CSV 내려받기 (ZIP)', prepared['data'],
                            'clicomap-daily.zip', 'application/zip', key='pw_daily_csv',
                            disabled=blocked, width='stretch')
-        st.caption(f'{prepared["row_count"]:,}행 · 빈칸은 자료 부족 또는 미산출이며 0이 아닙니다.')
+        evidence_caption(f'{prepared["row_count"]:,}행 · 빈칸은 자료 부족 또는 미산출이며 0이 아닙니다.')

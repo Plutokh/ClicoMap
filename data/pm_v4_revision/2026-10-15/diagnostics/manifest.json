@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "classification": "post_hoc_diagnostic_not_candidate_selection",
+  "prediction_ledger_sha256": "8182702ae3f92b4b0c12a65c97d1a754964308a31bcda9e62a006a5ac7d5279e",
+  "source_code_sha256": {
+    "scripts/research/diagnose_v4_revision.py": "eba1a64963a046cbbafc598e40f1b5af0ef0bec4d87efc3d97f4860d58fdce42"
+  },
+  "input_hashes": {
+    "v4_freeze": {
+      "path": "models/improvement_v4/freeze.json",
+      "sha256": "cbcd6c8720c74446ad4f3f282c5e98694e752fca586694d81d6dd45e285f2f63"
+    },
+    "v4_model_2025": {
+      "path": "models/improvement_v4/benchmark_model_2025.joblib",
+      "sha256": "4180b3d7b670ee550b26a9b23788204d15adc9aab0caf86e8d12f349344c5d75"
+    },
+    "features": {
+      "path": "processed/model_improvement/historic_features.parquet",
+      "sha256": "12a66e3ddc53a4f675755718494a267ea809e11409c2c76292873e1009bd457e"
+    },
+    "feature_receipt": {
+      "path": "processed/model_improvement/historic_features.json",
+      "sha256": "3f339361c85a0b35f0301fcdb71a308f0b3a2f70e6263db43717ce1afc5c41b5"
+    },
+    "intraday": {
+      "path": "processed/model_improvement/intraday_historic_lagged.parquet",
+      "sha256": "48b9eb5d1f701fb50bab5f0f8e9ca4aed328ff7b4f9032f421e1ff78165b926c"
+    },
+    "fire": {
+      "path": "processed/model_improvement/firms_harmonized_sgg_lagged.parquet",
+      "sha256": "593e7c9dc224754f41d10bafa2180455f80d5bc3279988d8804ae7655d069f26"
+    },
+    "v4_2023": {
+      "path": "models/improvement_v4/evening_pm_gases_fire_2023_predictions.parquet",
+      "sha256": "a18720236f8f5dc0cd465822f9999417d09235e13c3118c48eee2bd72f0a57a8"
+    },
+    "v4_2024": {
+      "path": "models/improvement_v4/evening_pm_gases_fire_2024_predictions.parquet",
+      "sha256": "8d16733cab12da3d9234ab5655549f6d1e4833b4896ee666dfdedfe4f61adc20"
+    },
+    "v4_2025": {
+      "path": "models/improvement_v4/benchmark_2025_predictions.parquet",
+      "sha256": "1c16fa6ae9dde60299914871de636a603cbeb48638fe0d079affcae7df1d5083"
+    }
+  },
+  "outputs": {
+    "error_signals.csv": "1a092c7f112eecfd1ac51917ef2b17fd1a7959b7a2db6fc4c0104cbe29712562",
+    "paired_uncertainty.csv": "cec80c1fb2567ad98016c84da56ce72d45f71bdeb7482e1bfc52dc0069f0e18f"
+  },
+  "limitations": [
+    "同날짜 전체 지역을 함께 재표본화한 원형 날짜 블록 부트스트랩입니다. 학습모형·후보 선택·관측 수정의 불확실성은 포함하지 않습니다.",
+    "상위·하위 경계 초과 빈도는 오차와 신호의 동반 관계입니다. 누락 원인·물리적 기여율·정책효과를 확정하지 않습니다.",
+    "시차 입력·가스·상류 농도는 기존 v4에도 일부 포함됩니다. 새로운 변수 발견으로 부르지 않습니다."
+  ]
+}

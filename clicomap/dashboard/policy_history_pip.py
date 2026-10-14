@@ -1,4 +1,5 @@
 """Official cases and observational context in the shared evidence dialog."""
+from .evidence_notes import caption as evidence_caption
 import pandas as pd
 import streamlit as st
 
@@ -26,9 +27,9 @@ def render_events(region, names=None):
         events = sorted(events_for_region(catalog, region), key=lambda e: e['date'], reverse=True)
         if not events:
             st.info('이 지역에 연결한 검수 공고가 없습니다. 미시행을 뜻하지 않습니다.')
-            st.caption('전체 관측 탭에서 농도와 기상을 살펴볼 수 있습니다.')
+            evidence_caption('전체 관측 탭에서 농도와 기상을 살펴볼 수 있습니다.')
             with st.expander('공고 자료의 범위'):
-                st.caption(catalog['coverage_note'])
+                evidence_caption(catalog['coverage_note'])
             return None
         paths = DataPaths.from_environment()
         obs = file_revision(paths.processed / 'pm25_sgg_daily.parquet')
@@ -47,7 +48,7 @@ def render_events(region, names=None):
         event = next(e for e in events if e['id'] == selected)
         with source:
             st.link_button('공식 공고', event['source_url'])
-        st.caption(f'{event["date"]} {event["start_hour"]:02}:00~{event["end_hour"]:02}:00 시행 공고 · '
+        evidence_caption(f'{event["date"]} {event["start_hour"]:02}:00~{event["end_hour"]:02}:00 시행 공고 · '
                    '아래는 24시간 관측 일평균 · 정책 인과효과 미산출')
         from .history_playback import render as render_playback
         render_playback(region, event)
@@ -61,20 +62,20 @@ def render_events(region, names=None):
                 st.dataframe(summary, hide_index=True, width='stretch',
                     column_config={'관측 평균 (µg/m³)':st.column_config.NumberColumn(format='%.1f')})
                 difference = result['difference_after_minus_before']
-                st.caption('직후−직전 관측 차이: ' + ('자료 부족' if difference is None else f'{difference:+.1f} µg/m³'))
+                evidence_caption('직후−직전 관측 차이: ' + ('자료 부족' if difference is None else f'{difference:+.1f} µg/m³'))
                 frame = result['window']
                 fields = [f for f in ('wind_speed_mean_ms','pblh_m','precipitation_mm','temperature_2m_c') if f in frame]
                 st.dataframe(frame[['date','pm25',*fields]].rename(columns={
                     'date':'날짜', 'pm25':'PM2.5 (µg/m³)', 'wind_speed_mean_ms':'풍속 (m/s)',
                     'pblh_m':'대기 혼합 높이 (m)', 'precipitation_mm':'강수량 (mm/일)',
                     'temperature_2m_c':'기온 (°C)'}), hide_index=True, width='stretch')
-            st.caption('기상·외부 유입·조치 선정의 영향을 분리하지 않아 정책 감축 효과로 해석할 수 없습니다. 공고의 6~21시 관측 평균도 아닙니다.')
+            evidence_caption('기상·외부 유입·조치 선정의 영향을 분리하지 않아 정책 감축 효과로 해석할 수 없습니다. 공고의 6~21시 관측 평균도 아닙니다.')
         with st.expander('공고 시행 범위·이행 정보·원본 기록'):
             st.write(event['vehicle_note'])
             st.write(event['industry_note'])
-            st.caption(event['scope_note'])
-            st.caption(catalog['coverage_note'])
-            st.caption('공고 원본 SHA256: ' + event['source_sha256'])
+            evidence_caption(event['scope_note'])
+            evidence_caption(catalog['coverage_note'])
+            evidence_caption('공고 원본 SHA256: ' + event['source_sha256'])
         return event
     except (OSError, ValueError, KeyError) as exc:
         st.info(f'과거 근거 자료를 확인할 수 없습니다: {exc}')

@@ -123,7 +123,7 @@ def test_ui_defaults_custom_amounts_basis_switch_and_recalculation(app):
     app.number_input(key='pw_activity_subsidy_local').set_value(100.).run()
     app.number_input(key='long_term_rp_action_amount').set_value(10.).run()
     app.button(key='long_term_rp_submit').click().run()
-    app.button(key='pw_run_scenario').click().run()
+    app.button(key='pw_calculate').click().run()
     assert not app.exception and not app.error
     from clicomap.dashboard.result_cards import card_values
     assert card_values(doc(app, 'long_term')['calculation'], 'A')['cost'] == 600.
@@ -132,6 +132,6 @@ def test_ui_defaults_custom_amounts_basis_switch_and_recalculation(app):
     app.radio(key='pw_activity_ev_basis').set_value('subsidy').run()
     assert app.number_input(key='pw_activity_subsidy_national').value == 500.
     assert app.number_input(key='pw_activity_subsidy_local').value == 100.
-    app.button(key='pw_run_scenario').click().run()
+    app.button(key='pw_calculate').click().run()
     assert card_values(doc(app, 'long_term')['calculation'], 'A')['cost'] == 600.
     assert not app.exception and not app.error

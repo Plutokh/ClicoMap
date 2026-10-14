@@ -1,4 +1,5 @@
 """Plain-language policy effect matrix and daily activity inputs."""
+from .evidence_notes import caption as evidence_caption
 from copy import deepcopy
 import pandas as pd
 import streamlit as st
@@ -28,7 +29,7 @@ def render_inputs(draft, *, managed=False):
         if not (managed or st.checkbox('물질별 배출 원장 사용', key='pw_multi_enabled', on_change=_enable)):
             draft.pop('multi_species', None)
             return
-        st.caption('한 시군구의 단기 대응 · 한 조치의 NOx·SOx·PM2.5·VOC·NH3·CO·PM10·TSP·BC를 함께 확인합니다. 비용은 기존처럼 조치 단위로 한 번만 계산합니다.')
+        evidence_caption('한 시군구의 단기 대응 · 한 조치의 NOx·SOx·PM2.5·VOC·NH3·CO·PM10·TSP·BC를 함께 확인합니다. 비용은 기존처럼 조치 단위로 한 번만 계산합니다.')
         st.info('물질별 배출량을 비교합니다. 기존 NOx 전용 민감도와 통합평가는 끄고 사용하세요. 별도 단기 건강편익은 선택 물질의 배출→PM2.5 환산 가정에 따른 참고값이며 공동 화학 반응을 반영하지 않습니다.')
         previous = st.session_state.get('pw_multi_species', draft.get('multi_species', defaults(draft)))
         config = sync_profiles(draft, previous)
@@ -38,8 +39,8 @@ def render_inputs(draft, *, managed=False):
             key='pw_multi_overlap')
         if config['overlap'] == 'sequential_assumption':
             st.warning('대상 차량·시설이 서로 겹치는지 검증한 계산이 아닙니다. 예: 20% 조치 두 개는 잔여량에 적용해 36%라는 가정이 됩니다.')
-        st.caption('정책 강도는 위의 조치 카드에 입력한 값입니다. 아래 비중은 차량·시설 수가 아니라 그 대상이 차지하는 배출 비중이고, 효율은 현재 재고에서 추가로 제거되는 비율입니다. 기존 대상 비율·효율을 대체합니다.')
-        st.caption('현재는 이 비중·효율을 해당 조치의 각 부문에 공통 적용합니다. 차종·연료·연식·주행거리 또는 시설별 배출자료를 결합한 자동 산정은 아직 제공하지 않습니다.')
+        evidence_caption('정책 강도는 위의 조치 카드에 입력한 값입니다. 아래 비중은 차량·시설 수가 아니라 그 대상이 차지하는 배출 비중이고, 효율은 현재 재고에서 추가로 제거되는 비율입니다. 기존 대상 비율·효율을 대체합니다.')
+        evidence_caption('현재는 이 비중·효율을 해당 조치의 각 부문에 공통 적용합니다. 차종·연료·연식·주행거리 또는 시설별 배출자료를 결합한 자동 산정은 아직 제공하지 않습니다.')
         enabled_plans = ['reference'] if draft['reference_mode'] == 'planned' else []
         enabled_plans += ['A', *(['B'] if draft['b_enabled'] else [])]
         for plan in enabled_plans:
@@ -47,7 +48,7 @@ def render_inputs(draft, *, managed=False):
             with tab:
                 st.markdown('**' + ('기준 계획' if plan == 'reference' else plan + '안') + '**')
                 if not draft['plans'][plan]:
-                    st.caption('이 안에 등록한 조치가 없습니다.')
+                    evidence_caption('이 안에 등록한 조치가 없습니다.')
                 for i, (record, profile) in enumerate(zip(draft['plans'][plan], config['profiles'][plan])):
                     st.markdown(f'**조치 {i + 1} · {NAMES[record["policy_type"]]}**')
                     rows = [dict(물질=s, 판단=STATUS[e['status']],
@@ -67,9 +68,9 @@ def render_inputs(draft, *, managed=False):
                             emission_share=_optional(row['대상_배출_비중']) if status == 'estimated' else None,
                             control_efficiency=_optional(row['추가_제어_효율']) if status == 'estimated' else None,
                             source='' if pd.isna(row['근거']) else str(row['근거']))
-        st.caption('입력하지 않은 물질은 미평가로 유지합니다. 영향 없음을 선택할 때도 근거를 적으세요. 현재 배출자료에 없는 CO·PM10·TSP·BC는 자료 누락으로 표시될 수 있습니다.')
+        evidence_caption('입력하지 않은 물질은 미평가로 유지합니다. 영향 없음을 선택할 때도 근거를 적으세요. 현재 배출자료에 없는 CO·PM10·TSP·BC는 자료 누락으로 표시될 수 있습니다.')
         with st.expander('부문별 평일·주말·공휴일·월별 활동', expanded=False):
-            st.caption('가중치 1은 균등 가정입니다. 공식 공휴일을 자동 판정하지 않습니다. 입력한 공휴일은 주말보다 우선하며, 전체 연도 합계가 1이 되도록 계산합니다.')
+            evidence_caption('가중치 1은 균등 가정입니다. 공식 공휴일을 자동 판정하지 않습니다. 입력한 공휴일은 주말보다 우선하며, 전체 연도 합계가 1이 되도록 계산합니다.')
             for sector, p in config['activity'].items():
                 st.markdown('**' + sector + '**')
                 prefix = 'pw_multi_activity_' + fingerprint(sector)[:12]
@@ -101,8 +102,8 @@ def render_results(calculation, stale=False):
         if stale:
             st.warning('이전 계산의 물질별 결과입니다. 입력을 바꿨다면 재계산하세요.')
         st.dataframe(summary_frame(calculation), hide_index=True, width='stretch')
-        st.caption('기간 합계 t · +변화는 배출 증가, +감축은 배출 감소입니다. 미산출은 0이 아닙니다. 서로 다른 물질이나 입경 분류를 합산하지 않습니다.')
-        st.caption('농도·건강 효과와 지역 간 이동은 미산출입니다. 이 원장과 소프트웨어 검사는 실제 정책효과를 검증하지 않습니다.')
+        evidence_caption('기간 합계 t · +변화는 배출 증가, +감축은 배출 감소입니다. 미산출은 0이 아닙니다. 서로 다른 물질이나 입경 분류를 합산하지 않습니다.')
+        evidence_caption('농도·건강 효과와 지역 간 이동은 미산출입니다. 이 원장과 소프트웨어 검사는 실제 정책효과를 검증하지 않습니다.')
         with st.expander('날짜·부문·물질별 계산 원장'):
             st.dataframe(pd.DataFrame(calculation['emission_analysis']['ledger']), hide_index=True, width='stretch')
         request = joint_model_request(calculation)

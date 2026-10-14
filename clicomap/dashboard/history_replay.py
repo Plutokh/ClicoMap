@@ -1,4 +1,5 @@
 """A floating observed-history panel for inspecting periodicity and high days."""
+from .evidence_notes import caption as evidence_caption
 import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
@@ -40,7 +41,7 @@ def _observations(region, event=None):
         return
     daily = history['daily']
     valid = daily.loc[daily.pm25.notna()]
-    st.caption(f'보유 관측 {daily.date.min():%Y-%m-%d}~{daily.date.max():%Y-%m-%d} · '
+    evidence_caption(f'보유 관측 {daily.date.min():%Y-%m-%d}~{daily.date.max():%Y-%m-%d} · '
                'AirKorea 관측 일평균 PM2.5와 같은 날짜의 기상 자료')
     minimum, maximum = daily.date.min().date(), daily.date.max().date()
     event_day = pd.Timestamp(event['date']).date() if event else None
@@ -53,7 +54,7 @@ def _observations(region, event=None):
     st.session_state[context_key] = context
     day_input, back = st.columns([3, 1])
     if event_day:
-        st.caption(f'선택한 사례의 시행일: {event_day:%Y-%m-%d} · 자유롭게 다른 날짜도 살펴볼 수 있습니다.')
+        evidence_caption(f'선택한 사례의 시행일: {event_day:%Y-%m-%d} · 자유롭게 다른 날짜도 살펴볼 수 있습니다.')
         with back:
             if st.button('시행일로 돌아가기', key=f'pw_replay_event_day_{region}', disabled=not minimum <= event_day <= maximum):
                 st.session_state[key] = event_day
@@ -81,8 +82,8 @@ def _observations(region, event=None):
         st.info('같은 달의 관측 분포에서 상대적으로 높은 날입니다. 당시 기상·배출·외부 유입을 추가 확인하세요.' if row.high_day
                 else '같은 달의 관측 분포에서 높은 날 기준을 넘지 않았습니다.')
     else:
-        st.caption('선택일 결측 또는 같은 달의 유효일 30일 미만으로 높은 날 판단을 보류합니다.')
-    st.caption('높은 날 기준: 같은 달의 보유 관측 Q3 + 1.5×IQR. 탐색용 기준이며 측정 오류나 발생 원인을 뜻하지 않습니다.')
+        evidence_caption('선택일 결측 또는 같은 달의 유효일 30일 미만으로 높은 날 판단을 보류합니다.')
+    evidence_caption('높은 날 기준: 같은 달의 보유 관측 Q3 + 1.5×IQR. 탐색용 기준이며 측정 오류나 발생 원인을 뜻하지 않습니다.')
     if field_options:
         comparisons = []
         for f in field_options:
@@ -94,10 +95,10 @@ def _observations(region, event=None):
         weekday = history['weekday'].copy()
         weekday['weekday'] = weekday.weekday.map(dict(enumerate(['월','화','수','목','금','토','일'])))
         st.dataframe(weekday.rename(columns={'weekday': '요일', 'pm25': '관측 평균 (µg/m³)', 'valid_days': '유효일', 'expected_days': '달력 일수'}), hide_index=True)
-        st.caption('보유기간의 기술 통계입니다. 장기 추세·계절·요일의 원인 효과를 분리하지 않았으며 자료량 차이를 함께 확인하세요.')
-    st.caption('예측 모델을 이 관측에 피팅하거나 독립 평가하지 않았습니다. 같은 날의 X/Y를 나란히 보여주는 탐색 화면이며 원인 기여도·정책 효과·모델 우수성의 증거로 사용하지 않습니다.')
+        evidence_caption('보유기간의 기술 통계입니다. 장기 추세·계절·요일의 원인 효과를 분리하지 않았으며 자료량 차이를 함께 확인하세요.')
+    evidence_caption('예측 모델을 이 관측에 피팅하거나 독립 평가하지 않았습니다. 같은 날의 X/Y를 나란히 보여주는 탐색 화면이며 원인 기여도·정책 효과·모델 우수성의 증거로 사용하지 않습니다.')
     with st.expander('관측·기상 자료의 원본 기록'):
-        st.caption(f'관측 파일 기록: {observation_revision[1:]} · 기상 파일 기록: {weather_revision[1:]}')
+        evidence_caption(f'관측 파일 기록: {observation_revision[1:]} · 기상 파일 기록: {weather_revision[1:]}')
 
 
 def _close():
@@ -105,17 +106,25 @@ def _close():
 
 
 @st.dialog('과거 근거 살펴보기', width='large', on_dismiss=_close)
-def _dialog(region, names=None):
-    st.caption((names or {}).get(region, region))
-    policies, observations, dynamics = st.tabs(['시행 전후', '전체 관측', '관계·검증'])
-    with policies:
-        from .policy_history_pip import render_events
-        event = render_events(region, names)
-    with observations:
-        _observations(region, event)
-    with dynamics:
-        from .input_dynamics import render as render_dynamics
-        render_dynamics(region)
+def _dialog(region, names=None, project_kind='short_term'):
+    if project_kind=='long_term':
+        from .long_term_history import render as render_long_history
+        render_long_history(region,names)
+    else:
+        evidence_caption((names or {}).get(region, region))
+        policies, observations, dynamics = st.tabs(['시행 전후', '전체 관측', '관계·검증'],
+            key='pw_short_history_tab',on_change='rerun')
+        event=st.session_state.get('_pw_short_history_event_'+region)
+        with policies:
+            from .policy_history_pip import render_events
+            event = render_events(region, names)
+            if event:st.session_state['_pw_short_history_event_'+region]=event
+        with observations:
+            _observations(region, event)
+        if dynamics.open:
+            with dynamics:
+                from .input_dynamics import render as render_dynamics
+                render_dynamics(region)
     st.button('과거 근거 닫기', key='pw_past_evidence_close', on_click=_close)
 
 
@@ -123,8 +132,10 @@ def open_panel():
     st.session_state['_past_evidence_open'] = True
 
 
-def render(region, names=None):
-    if st.button('과거 근거 살펴보기', key='pw_history_replay_open', help='실제 시행 사례의 농도·기상·주변 관측과 분석 근거를 함께 확인합니다.'):
+def render(region, names=None, project_kind='short_term'):
+    help_text=('연도별 보급·시설 지원 실적과 실제 지출, 농도·기상 맥락을 확인합니다.' if project_kind=='long_term'
+        else '실제 시행 사례의 농도·기상·주변 관측과 분석 근거를 함께 확인합니다.')
+    if st.button('과거 근거 살펴보기', key='pw_history_replay_open', help=help_text):
         st.session_state['_past_evidence_open'] = True
     if st.session_state.get('_past_evidence_open'):
-        _dialog(region, names)
+        _dialog(region, names,project_kind)

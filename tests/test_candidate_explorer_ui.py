@@ -6,6 +6,7 @@ from planning_support import doc
 
 def test_fresh_short_term_search_transfer_and_stale_edit(app):
     app.radio(key='pw_mode').set_value('short_term').run()
+    app.session_state['planning_purpose_short_term']='예산 내 정책 찾기';app.run()
     app.number_input(key='cx_budget').set_value(100.).run()
     app.number_input(key='cx_target').set_value(.1).run()
     app.number_input(key='cx_days').set_value(3).run()
@@ -27,6 +28,7 @@ def test_fresh_short_term_search_transfer_and_stale_edit(app):
     calc = doc(app, 'short_term')['calculation']
     chosen = {r['candidate_id']: r for r in result['candidates']}
     assert calc['records'][0]['reduction_tonnes'] == pytest.approx(chosen[result['cheapest_id']]['reduction_tonnes'])
+    app.session_state['planning_purpose_short_term']='예산 내 정책 찾기';app.run()
     app.number_input(key='cx_budget').set_value(1.).run()
     assert app.button(key='cx_apply').disabled
     assert doc(app, 'short_term')['calculation'] == calc
@@ -40,6 +42,7 @@ def test_same_scope_import_and_mode_restore_exact_grid(app):
     from clicomap.planning.candidate_explorer import defaults
     from clicomap.planning.documents import make_document
     app.radio(key='pw_mode').set_value('short_term').run()
+    app.session_state['planning_purpose_short_term']='예산 내 정책 찾기';app.run()
     app.text_area(key='cx_source').set_value('원래 탐색 가정').run()
     app.button(key='cx_search').click().run()
     assert not app.exception and app.session_state['cx_result']['feasible_count'] > 0
@@ -56,12 +59,14 @@ def test_same_scope_import_and_mode_restore_exact_grid(app):
     assert app.button(key='cx_apply').disabled
     app.radio(key='pw_mode').set_value('long_term').run()
     app.radio(key='pw_mode').set_value('short_term').run()
+    app.session_state['planning_purpose_short_term']='예산 내 정책 찾기';app.run()
     assert not app.exception
     assert app.multiselect(key='cx_rates').value == [37.5, 62.5]
 
 
 def test_condition_relaxation_is_explicit_and_requires_fresh_search(app):
     app.radio(key='pw_mode').set_value('short_term').run()
+    app.session_state['planning_purpose_short_term']='예산 내 정책 찾기';app.run()
     app.number_input(key='cx_budget').set_value(1.).run()
     app.number_input(key='cx_target').set_value(100.).run()
     app.number_input(key='cx_days').set_value(1).run()
@@ -85,6 +90,7 @@ def test_condition_relaxation_is_explicit_and_requires_fresh_search(app):
 
 def test_common_case_inputs_restore_and_invalidate_previous_result(app):
     app.radio(key='pw_mode').set_value('short_term').run()
+    app.session_state['planning_purpose_short_term']='예산 내 정책 찾기';app.run()
     app.text_area(key='cx_source').set_value('합성 탐색 가정').run()
     app.checkbox(key='cx_cases_enabled').check().run()
     app.number_input(key='cx_case_low_compliance').set_value(.5).run()
@@ -100,6 +106,7 @@ def test_common_case_inputs_restore_and_invalidate_previous_result(app):
     assert spec['cases'][0]['compliance'] == .5
     app.radio(key='pw_mode').set_value('long_term').run()
     app.radio(key='pw_mode').set_value('short_term').run()
+    app.session_state['planning_purpose_short_term']='예산 내 정책 찾기';app.run()
     assert app.checkbox(key='cx_cases_enabled').value
     assert app.number_input(key='cx_case_low_compliance').value == .5
     assert app.number_input(key='cx_case_high_cost').value == .8

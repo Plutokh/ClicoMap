@@ -15,7 +15,7 @@ def test_analysis_switch_restores_settings_and_keeps_previous_calculation(app):
     app.radio(key='pw_analysis_type').set_value('multi').run()
     draft = doc(app, 'short_term')['draft']
     assert 'multi_species' in draft and 'road_comparison' not in draft and 'assessment' not in draft
-    assert any('다물질 원장을 검토 중' in item.value for item in app.info)
+    assert not any(item.key=='cx_search' for item in app.button)
     assert doc(app, 'short_term')['calculation'] == original['calculation']
     app.radio(key='pw_analysis_type').set_value('road').run()
     draft = doc(app, 'short_term')['draft']

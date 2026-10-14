@@ -1,4 +1,5 @@
 """Optional declared decision conditions and snapshot-only result panels."""
+from .evidence_notes import caption as evidence_caption
 from copy import deepcopy
 import streamlit as st
 
@@ -16,7 +17,7 @@ def render_inputs(draft):
             st.session_state.pop('pw_decision_review', None)
             return
         config = deepcopy(draft.get('decision_review', defaults()))
-        st.caption('사용자가 바꾸는 조건: 공공 지출 한도 · 최소 감축량 · 운행제한 예정일 · A/B 최소 구별 차이. 법령을 자동 조회하지 않습니다.')
+        evidence_caption('사용자가 바꾸는 조건: 공공 지출 한도 · 최소 감축량 · 운행제한 예정일 · A/B 최소 구별 차이. 법령을 자동 조회하지 않습니다.')
         for field, label, step in [('budget_million_krw', '평가기간 추가 공공 지출 한도 (백만원)', 1.),
             ('minimum_reduction_tonnes', f'최소 {draft["pollutant"]} 감축 목표 (t)', .1),
             ('decision_difference_tonnes', 'A/B 최소 구별 차이 (t)', .1)]:
@@ -27,8 +28,8 @@ def render_inputs(draft):
         st.session_state.setdefault('pw_review_days', config['max_restriction_days'])
         config['max_restriction_days'] = st.number_input('운행제한 예정일 상한 (일)', min_value=0, max_value=36600,
             step=1, key='pw_review_days', placeholder='조건 미설정')
-        st.caption('예정일은 선택 지역의 등록한 운행제한 날짜를 중복 없이 셉니다. 실제 준수 일수와 다릅니다.')
-        st.caption('예산 비교에는 할인 전 공공 지출이 필요합니다. 구매가격 차액·사회적 비용을 공공예산으로 간주하지 않습니다. '
+        evidence_caption('예정일은 선택 지역의 등록한 운행제한 날짜를 중복 없이 셉니다. 실제 준수 일수와 다릅니다.')
+        evidence_caption('예산 비교에는 할인 전 공공 지출이 필요합니다. 구매가격 차액·사회적 비용을 공공예산으로 간주하지 않습니다. '
                    '아래 미입력은 명시적인 재정 지출 방식의 비용만 자동 사용하며, 없으면 판단 보류합니다.')
         for plan, column in zip(('A', 'B') if draft['b_enabled'] else ('A',), st.columns(2 if draft['b_enabled'] else 1)):
             key = f'pw_review_outlay_{plan}'

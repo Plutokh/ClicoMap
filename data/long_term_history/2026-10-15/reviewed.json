@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-10-15",
+  "sources": {
+    "seoul_vehicles": {
+      "title": "서울시 자동차 등록현황 2021~2025",
+      "url": "https://news.seoul.go.kr/traffic/archives/516115",
+      "locator": "표 2: 전기·경유·전체 등록차량; 연말 등록 잔량",
+      "retrieved_on": "2026-10-15",
+      "raw_sha256": "c8d65135dbd5af8c6a795bfaaf884cc12eed7ad70b244b8c287c4557197a1f54"
+    },
+    "seoul_accounts": {
+      "title": "2023회계연도 기후환경본부 결산 검토보고서",
+      "url": "https://ms.smc.seoul.kr/record/appendixDownload.do?download=Y&key=a6df7cf843da9624ed88853d1156858767f3a0d81583ecc6f8afb8b52dae088561b399cdc478d909",
+      "locator": "PDF 27쪽: 본예산·전년이월 실적, 29쪽: 서울시 충전시설 실적과 지출",
+      "retrieved_on": "2026-10-15",
+      "raw_sha256": "c1958d00dbc0b194d890bfae3fab1afa122a791b48891388a6bd324e60d53511"
+    },
+    "national_facilities": {
+      "title": "환경부 2023년 성과관리 시행계획",
+      "url": "https://www.evaluation.go.kr/upload2/atch/eval/20240102155054552.pdf",
+      "locator": "PDF 115쪽/본문 111쪽: 2020~2022 실적과 2023 목표를 구분",
+      "retrieved_on": "2026-10-15",
+      "raw_sha256": "4c9c898c0d877794e5af0ff659162f3e099d3ce632df663e5368c14514557d83"
+    }
+  },
+  "fields": {
+    "ev_stock": [
+      "전기차 등록 잔량",
+      "대"
+    ],
+    "diesel_stock": [
+      "경유차 등록 잔량",
+      "대"
+    ],
+    "vehicle_stock": [
+      "전체 등록차량",
+      "대"
+    ],
+    "supported_current": [
+      "당해예산 지원 실적(이륜차 포함)",
+      "대"
+    ],
+    "supported_carried": [
+      "전년 이월예산 지원 실적(이륜차 포함)",
+      "대"
+    ],
+    "motorcycles_current": [
+      "당해예산 실적 중 이륜차",
+      "대"
+    ],
+    "motorcycles_carried": [
+      "이월예산 실적 중 이륜차",
+      "대"
+    ],
+    "subsidies_current_mkrw": [
+      "당해예산 보급 집행액(국비 포함)",
+      "백만원"
+    ],
+    "subsidies_carried_mkrw": [
+      "이월예산 보급 집행액(국비 포함)",
+      "백만원"
+    ],
+    "administration_mkrw": [
+      "사무관리·인건비 집행액",
+      "백만원"
+    ],
+    "city_chargers": [
+      "서울시 지원 충전기 실적",
+      "기"
+    ],
+    "other_chargers": [
+      "타 기관 충전기 실적",
+      "기"
+    ],
+    "charger_outlay_mkrw": [
+      "충전시설 실제 집행액(서울시 회계)",
+      "백만원"
+    ],
+    "supported_facilities": [
+      "방지시설 설치 지원 사업장",
+      "개소"
+    ],
+    "budget_mkrw": [
+      "지원사업 편성예산",
+      "백만원"
+    ]
+  },
+  "cases": [
+    {
+      "id": "seoul_ev",
+      "name": "서울 전기차 전환·충전시설 지원",
+      "region_prefixes": [
+        "11"
+      ],
+      "scope": "서울특별시 전체",
+      "policy_kind": "ev_transition",
+      "period": "2021~2025 등록 실적 · 2023 결산",
+      "default_fields": [
+        "ev_stock",
+        "diesel_stock"
+      ],
+      "limitations": [
+        "등록 잔량은 보조금 지급 대수와 다릅니다. 차량의 이전·말소·민간 구매도 반영됩니다.",
+        "결산 지원 실적은 이륜차와 전년 이월분을 구분합니다. 집행액에는 국비가 포함되며 서울시 자체 부담금으로 해석하지 않습니다.",
+        "도시 전체 정책 묶음과 경기·기상·역외 유입이 함께 변합니다. 전기차 한 대의 PM2.5 개선 효과를 산정한 자료는 아닙니다."
+      ]
+    },
+    {
+      "id": "national_industry",
+      "name": "전국 소규모 사업장 방지시설 설치 지원",
+      "region_prefixes": [],
+      "scope": "전국 지원사업",
+      "policy_kind": "industrial_control",
+      "period": "2020~2022 실제 지원 · 2023 계획 별도",
+      "default_fields": [
+        "supported_facilities"
+      ],
+      "limitations": [
+        "전국 지원 사업장 수입니다. 선택한 시군구의 설치 실적·배출 저감량으로 바꾸어 쓰지 않습니다.",
+        "2023년 1,900개소와 1,060억원은 목표·편성예산입니다. 실제 설치·집행 비용과 구분합니다.",
+        "생산량·시설 가동률·처리 전후 배출량이 없어 제거효율과 정책 인과효과는 확인하지 못했습니다."
+      ]
+    }
+  ],
+  "records": [
+    {
+      "case_id": "seoul_ev",
+      "year": 2021,
+      "field": "ev_stock",
+      "value": 40564,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2021,
+      "field": "diesel_stock",
+      "value": 1084741,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2021,
+      "field": "vehicle_stock",
+      "value": 3176743,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2022,
+      "field": "ev_stock",
+      "value": 59327,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2022,
+      "field": "diesel_stock",
+      "value": 1057305,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2022,
+      "field": "vehicle_stock",
+      "value": 3193351,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "ev_stock",
+      "value": 72937,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "diesel_stock",
+      "value": 1008457,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "vehicle_stock",
+      "value": 3191162,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2024,
+      "field": "ev_stock",
+      "value": 83868,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2024,
+      "field": "diesel_stock",
+      "value": 949200,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2024,
+      "field": "vehicle_stock",
+      "value": 3176933,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2025,
+      "field": "ev_stock",
+      "value": 101331,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2025,
+      "field": "diesel_stock",
+      "value": 887929,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2025,
+      "field": "vehicle_stock",
+      "value": 3158598,
+      "source_id": "seoul_vehicles",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "supported_current",
+      "value": 13541,
+      "source_id": "seoul_accounts",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "supported_carried",
+      "value": 1096,
+      "source_id": "seoul_accounts",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "motorcycles_current",
+      "value": 1953,
+      "source_id": "seoul_accounts",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "motorcycles_carried",
+      "value": 161,
+      "source_id": "seoul_accounts",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "subsidies_current_mkrw",
+      "value": 126839,
+      "source_id": "seoul_accounts",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "subsidies_carried_mkrw",
+      "value": 32774,
+      "source_id": "seoul_accounts",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "administration_mkrw",
+      "value": 214,
+      "source_id": "seoul_accounts",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "city_chargers",
+      "value": 2511,
+      "source_id": "seoul_accounts",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "other_chargers",
+      "value": 16245,
+      "source_id": "seoul_accounts",
+      "status": "actual"
+    },
+    {
+      "case_id": "seoul_ev",
+      "year": 2023,
+      "field": "charger_outlay_mkrw",
+      "value": 14342,
+      "source_id": "seoul_accounts",
+      "status": "actual"
+    },
+    {
+      "case_id": "national_industry",
+      "year": 2020,
+      "field": "supported_facilities",
+      "value": 3994,
+      "source_id": "national_facilities",
+      "status": "actual"
+    },
+    {
+      "case_id": "national_industry",
+      "year": 2021,
+      "field": "supported_facilities",
+      "value": 3755,
+      "source_id": "national_facilities",
+      "status": "actual"
+    },
+    {
+      "case_id": "national_industry",
+      "year": 2022,
+      "field": "supported_facilities",
+      "value": 2263,
+      "source_id": "national_facilities",
+      "status": "actual"
+    },
+    {
+      "case_id": "national_industry",
+      "year": 2023,
+      "field": "supported_facilities",
+      "value": 1900,
+      "source_id": "national_facilities",
+      "status": "target"
+    },
+    {
+      "case_id": "national_industry",
+      "year": 2023,
+      "field": "budget_mkrw",
+      "value": 106000,
+      "source_id": "national_facilities",
+      "status": "budget"
+    }
+  ],
+  "policy_effect_validated": false,
+  "missing": [
+    "지자체 자체 부담금의 연도별 분리",
+    "사회적 자원 비용·기회비용",
+    "시설별 생산량·가동률 및 처리 전후 배출량"
+  ]
+}

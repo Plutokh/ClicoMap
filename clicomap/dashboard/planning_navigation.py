@@ -1,4 +1,5 @@
 """Presentation-only guidance for the selected planning journey."""
+from .evidence_notes import caption as evidence_caption
 import streamlit as st
 
 
@@ -65,11 +66,11 @@ def render_compatibility_tools(mode, available):
     if not available:
         return
     with st.popover('구버전 계획'):
-        st.caption('이관할 수 없는 기간·정책도 원래 방식으로 검토할 수 있습니다. 새 작업은 장기·단기 계획에서 시작하세요.')
+        evidence_caption('이관할 수 없는 기간·정책도 원래 방식으로 검토할 수 있습니다. 새 작업은 장기·단기 계획에서 시작하세요.')
         st.button('보관된 기존 계획 열기', key='pw_open_legacy', on_click=_open_legacy,
                   disabled=mode == 'emissions')
     if mode == 'emissions':
-        st.caption('불러온 구버전 계획을 원래 기간·계산 방식으로 검토 중입니다. 원문과 이전 계산은 저장 파일에 보존됩니다.')
+        evidence_caption('불러온 구버전 계획을 원래 기간·계산 방식으로 검토 중입니다. 원문과 이전 계산은 저장 파일에 보존됩니다.')
 
 
 def render_mode_guide(mode):
@@ -87,9 +88,9 @@ def render_mode_guide(mode):
     guide = journey(mode)
     st.markdown('**① 지역·기간 선택 → ② 정책·실행 비율 입력 → ③ 효과·근거 비교**')
     if mode == 'research':
-        st.caption(guide['timeline'] + ' · 고정 조건의 연구 모형이며 미래 농도 예보가 아닙니다.')
+        evidence_caption(guide['timeline'] + ' · 고정 조건의 연구 모형이며 미래 농도 예보가 아닙니다.')
     else:
-        st.caption(guide['timeline'] + ' · PM2.5 농도 예측과는 다릅니다.')
+        evidence_caption(guide['timeline'] + ' · PM2.5 농도 예측과는 다릅니다.')
 
 
 def render_pending_recovery(draft, pending):

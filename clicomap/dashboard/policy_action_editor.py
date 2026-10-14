@@ -1,4 +1,5 @@
 """Two-question policy editor with advanced assumptions kept collapsed."""
+from .evidence_notes import caption as evidence_caption
 from datetime import date
 import streamlit as st
 from clicomap.planning.policy_actions import ACTION_LABELS, action_defaults, make_action, missing_baseline
@@ -24,9 +25,9 @@ def render(codes, names, base_year, project_kind, start, end, capss, save, rende
         targets, start, end, pollutant = old['targets'], old['start_date'], old['end_date'], old['pollutants'][0]
     label, hint = ACTION_LABELS[(policy_type, effect)]
     amount = st.number_input(label, 0., 100., step=5., key=editor_key('rp_action_amount'))
-    st.caption(hint)
-    st.caption(f'{", ".join(names.get(code, code) for code in targets)} · {start[:4] if effect == "persistent" else start}부터 적용')
-    with st.expander('정책 시행 기간·날짜', expanded=effect == 'temporary'):
+    evidence_caption(hint)
+    evidence_caption(f'{", ".join(names.get(code, code) for code in targets)} · {start[:4] if effect == "persistent" else start}부터 적용')
+    with st.container():
         begin, finish = date_range('정책 운영 기간' if effect == 'temporary' else '신규 도입 기간',
             editor_key('rp_action_range'), editor_key('rp_action_start'), editor_key('rp_action_end'),
             start=date.fromisoformat(start), end=date.fromisoformat(end))
@@ -43,11 +44,11 @@ def render(codes, names, base_year, project_kind, start, end, capss, save, rende
         if valid_dates:
             start, end = begin.isoformat(), finish.isoformat()
         if effect == 'persistent':
-            st.caption('도입 종료 뒤에도 도입된 차량·시설의 효과가 유지됩니다.')
+            evidence_caption('도입 종료 뒤에도 도입된 차량·시설의 효과가 유지됩니다.')
     defaults = action_defaults(policy_type, effect)
     profile = {}
     with st.expander('계산 가정 조정', expanded=False):
-        st.caption('실행 비율을 배출량으로 자동 환산합니다. 차량·사업장별 배출 차이를 모르는 경우 동일 배출을 가정합니다.')
+        evidence_caption('실행 비율을 배출량으로 자동 환산합니다. 차량·사업장별 배출 차이를 모르는 경우 동일 배출을 가정합니다.')
         for field, title in [('coverage', '부문 배출 중 정책 대상 비중 (%)'), ('efficiency', '대상 1대·1곳의 배출 저감 효율 (%)'),
                              ('compliance', '시행 준수율 (%)'), ('activity', '참여 차량의 하루 운행 감소율 (%)')]:
             if (field in ('compliance', 'activity') and policy_type != 'vehicle_restriction') or (field == 'efficiency' and policy_type == 'vehicle_restriction'):
@@ -56,10 +57,10 @@ def render(codes, names, base_year, project_kind, start, end, capss, save, rende
             key = editor_key(f'rp_action_{policy_type}_{effect}_{field}')
             profile[field] = st.number_input(title, 0., 100., value=defaults[field], step=5., key=key)
         if policy_type == 'industrial_control' and effect == 'persistent':
-            st.caption('초기 저감 효율 70%는 참고 가정입니다. 실제 시설 사양이 있으면 바꿔 주세요.')
+            evidence_caption('초기 저감 효율 70%는 참고 가정입니다. 실제 시설 사양이 있으면 바꿔 주세요.')
         if policy_type == 'ev_transition':
-            st.caption('전기차의 배기배출 감소를 계산합니다. 타이어·도로 먼지와 추가 발전 배출은 별도입니다.')
-        st.caption('등록 시점의 지역·기간·계수는 계획 파일에 함께 저장됩니다.')
+            evidence_caption('전기차의 배기배출 감소를 계산합니다. 타이어·도로 먼지와 추가 발전 배출은 별도입니다.')
+        evidence_caption('등록 시점의 지역·기간·계수는 계획 파일에 함께 저장됩니다.')
     missing = missing_baseline(capss, targets, base_year, policy_type, pollutant)
     if missing:
         st.warning('이 지역·정책의 배출자료가 부족합니다. 지역 또는 정책을 바꾸면 계산 가능 여부를 다시 확인합니다.')
@@ -81,15 +82,15 @@ def render(codes, names, base_year, project_kind, start, end, capss, save, rende
         if stock:
             share = amount / 100 * profile['coverage'] / 100
             if policy_type == 'ev_transition':
-                st.caption(f'선택 지역 전환 예정 약 {stock["vehicles"] * share:,.1f}대 · 대상 차량 {stock["vehicles"]:,.0f}대 기준. '
+                evidence_caption(f'선택 지역 전환 예정 약 {stock["vehicles"] * share:,.1f}대 · 대상 차량 {stock["vehicles"]:,.0f}대 기준. '
                            '수량·단가는 세부 설정에서 수정합니다.')
             elif policy_type == 'industrial_control':
                 v = activity['industry']
                 quantity = stock['sites'] * share * v['units_per_site']
-                st.caption(f'선택 지역 도입 예정 약 {quantity:,.1f}대 · 총 처리용량 {quantity * v["capacity_per_unit"]:,.1f}{v["capacity_unit"]}. '
+                evidence_caption(f'선택 지역 도입 예정 약 {quantity:,.1f}대 · 총 처리용량 {quantity * v["capacity_per_unit"]:,.1f}{v["capacity_unit"]}. '
                            '대상 사업장·대표 설비는 세부 설정의 가정을 따릅니다.')
     pending = bool(editing or amount > 0)
-    if st.button(f'{PLAN_LABELS[package]} 수정 반영' if editing else f'{PLAN_LABELS[package]}에 정책 추가',
+    if st.button(f'{PLAN_LABELS[package]} 수정 저장' if editing else f'{PLAN_LABELS[package]}에 저장',
                  key=editor_key('rp_submit'), type='primary', width='stretch',
                  disabled=amount <= 0 or profile['coverage'] <= 0 or missing or base_year == 2020 or not valid_dates
                     or selected is not None and not selected):

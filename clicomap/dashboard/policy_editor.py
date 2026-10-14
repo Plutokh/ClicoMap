@@ -1,4 +1,5 @@
 """Policy editor and its explicit callbacks; shared by all planning alternatives."""
+from .evidence_notes import caption as evidence_caption
 from dataclasses import asdict
 from datetime import date
 import streamlit as st
@@ -144,10 +145,10 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
             mode = st.radio('대책 입력 방식', list(labels), format_func=labels.get,
                             horizontal=True, key=editor_key('rp_input_mode'),
                             disabled=bool(st.session_state.get('regional_editing')))
-            st.caption('정책과 실행 비율만 입력하면 배출량을 자동 산정합니다. 세부 시행 자료나 직접 감축률 입력도 사용할 수 있습니다.')
+            evidence_caption('정책과 실행 비율만 입력하면 배출량을 자동 산정합니다. 세부 시행 자료나 직접 감축률 입력도 사용할 수 있습니다.')
             st.button('내 지역에 새 정책 작성', on_click=reset_editor, args=(st.session_state.pw_region,), key='pw_use_region')
         if mode != 'policy_action_v1':
-            st.caption(f'현재 입력 방식 · {labels[mode]}')
+            evidence_caption(f'현재 입력 방식 · {labels[mode]}')
         st.session_state['planning_input_preference'] = mode
         if mode == 'policy_action_v1':
             from .policy_action_editor import render
@@ -159,7 +160,7 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
             from .policy_goal_editor import render
             return render(codes, names, base_year, project_kind, evaluation_start, evaluation_end,
                           save_policy, render_error)
-        st.caption('대상 비중·실현율 등의 자료가 있을 때 사용합니다. 입력을 자세히 해도 실제 효과가 검증되는 것은 아닙니다.')
+        evidence_caption('대상 비중·실현율 등의 자료가 있을 때 사용합니다. 입력을 자세히 해도 실제 효과가 검증되는 것은 아닙니다.')
     return _render_detailed_editor(geo, codes, names, when, base_year, project_kind, evaluation_start, evaluation_end)
 
 
@@ -219,7 +220,7 @@ def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='le
     selected = st.multiselect('정책을 적용할 시군구', available, format_func=names.get,
                               default=None if editor_key('rp_targets') in st.session_state else [available[0]],
                               key=editor_key('rp_targets'), placeholder='지역 이름으로 검색하세요')
-    st.caption('여러 지역을 함께 선택할 수 있습니다. 지역마다 다른 정책은 하나씩 추가하세요.')
+    evidence_caption('여러 지역을 함께 선택할 수 있습니다. 지역마다 다른 정책은 하나씩 추가하세요.')
     st.markdown('**대책과 규모**')
     kinds = kinds_for(project_kind)
     if st.session_state.get(editor_key('rp_kind')) not in kinds:
@@ -228,15 +229,15 @@ def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='le
     policy_type, effect = KINDS[kind]
     is_ev = policy_type == 'ev_transition'
     is_vehicle = policy_type == 'vehicle_restriction'
-    st.caption('선택한 차량군의 홀짝 운행제한을 가정합니다.' if is_vehicle else '내연기관 차량 일부를 전기차로 대체하는 상황입니다.' if is_ev else
+    evidence_caption('선택한 차량군의 홀짝 운행제한을 가정합니다.' if is_vehicle else '내연기관 차량 일부를 전기차로 대체하는 상황입니다.' if is_ev else
                ('저감시설 도입 뒤 효과가 유지되는 상황입니다.' if effect == 'persistent' else '지정한 기간 동안만 배출을 줄이는 상황입니다.'))
     reduction = st.slider('제한 차량군의 활동 비중 (%)' if is_vehicle else '전기차로 바꿀 비율 (%)' if is_ev else '대상 배출량을 줄일 비율 (%)',
                            0.0, 100.0, 0.0, key=editor_key('rp_reduction'))
-    st.caption('홀짝을 50%로 놓으려면 확인한 비중 또는 가정으로 입력하세요. 도시 전체의 50% 감축을 뜻하지 않습니다.' if is_vehicle else
+    evidence_caption('홀짝을 50%로 놓으려면 확인한 비중 또는 가정으로 입력하세요. 도시 전체의 50% 감축을 뜻하지 않습니다.' if is_vehicle else
                '같은 비율의 배기배출 감소를 가정합니다. 실제 보급률·권장 목표가 아닙니다.' if is_ev
                else '에너지산업 연소·제조업 연소·생산공정의 후보 부문 합계입니다. 특정 시설의 실제 감축률은 아닙니다.')
     coverage = st.slider('부문 배출량 중 정책 대상 비중 (%)', 0.0, 100.0, 0.0, key=editor_key('rp_coverage'))
-    st.caption('대상 비중은 감축률과 다릅니다. 확인한 대상의 배출 비중을 입력하거나 가정임을 아래에 기록하세요.')
+    evidence_caption('대상 비중은 감축률과 다릅니다. 확인한 대상의 배출 비중을 입력하거나 가정임을 아래에 기록하세요.')
     extras = {}
     with st.expander('기간 · 물질 · 실현율', expanded=False):
         if project_kind == 'short_term':
@@ -253,7 +254,7 @@ def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='le
         elif not valid_dates:
             st.error('종료일은 시작일과 같거나 그 이후 날짜로 입력해 주세요.')
         if effect == 'persistent':
-            st.caption('신규 도입이 끝나도 도입된 차량·시설의 효과는 남습니다. 퇴출·노후화는 아직 계산하지 않습니다.')
+            evidence_caption('신규 도입이 끝나도 도입된 차량·시설의 효과는 남습니다. 퇴출·노후화는 아직 계산하지 않습니다.')
         lag = ramp = 0
         if effect == 'persistent' or project_kind == 'legacy' and not is_vehicle:
             a, b = st.columns(2)
@@ -262,11 +263,11 @@ def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='le
         affected = st.multiselect('직접 줄이는 배출물질', list(SPECIES_LABELS), default=['NOx'], format_func=SPECIES_LABELS.get, key=editor_key('rp_species'))
         efficiency = 100. if is_vehicle else st.slider('감축 실현율 (%)', 0.0, 100.0, 100.0, key=editor_key('rp_efficiency'))
         if not is_vehicle:
-            st.caption('최종 감축 비율 = 설정 비율 × 대상 비중 × 실현율 × 확대 정도. 중첩 정책은 남은 배출량에 차례로 적용하는 가정입니다.')
+            evidence_caption('최종 감축 비율 = 설정 비율 × 대상 비중 × 실현율 × 확대 정도. 중첩 정책은 남은 배출량에 차례로 적용하는 가정입니다.')
         if effect == 'temporary' and (project_kind == 'short_term' or is_vehicle):
             extras = policy_schedule_inputs.render(start, end, vehicle=is_vehicle)
         if is_ev:
-            st.caption('타이어·도로 먼지와 추가 전력생산 배출은 별도입니다. 전기차가 모든 배출을 없애지는 않습니다.')
+            evidence_caption('타이어·도로 먼지와 추가 전력생산 배출은 별도입니다. 전기차가 모든 배출을 없애지는 않습니다.')
             with st.expander('차량 대수로 전환율 알아보기'):
                 count = st.number_input('대체할 차량 수', min_value=0, value=0)
                 total = st.number_input('같은 지역·차종의 내연기관 차량 수', min_value=0, value=0)
@@ -281,11 +282,11 @@ def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='le
                             coverage / 100, efficiency / 100, int(ramp), effect, int(lag), tuple(affected),
                             assumption_note=note, **extras)
     start_label = f'{start:%Y.%m.%d} 시작' if start is not None else '시작 날짜 미입력'
-    st.caption(f'{start_label} · {len(selected)}개 지역 · {PLAN_LABELS[package]}에 {"수정" if editing else "추가"}')
+    evidence_caption(f'{start_label} · {len(selected)}개 지역 · {PLAN_LABELS[package]}에 {"수정" if editing else "추가"}')
     if editing:
         st.info('정책 수정 중 · 저장 후 결과 비교에서 다시 계산해 주세요.')
         if editing[0] != package:
-            st.caption(f'저장하면 {PLAN_LABELS[editing[0]]}의 {editing[1] + 1}번째 정책을 {PLAN_LABELS[package]}으로 이동합니다.')
+            evidence_caption(f'저장하면 {PLAN_LABELS[editing[0]]}의 {editing[1] + 1}번째 정책을 {PLAN_LABELS[package]}으로 이동합니다.')
     if st.button('정책 수정 저장' if editing else '계획에 정책 추가', width='stretch', key=editor_key('rp_submit'), disabled=not valid_dates):
         try:
             save_policy(draft, package, codes, base_year, project_kind)
@@ -302,9 +303,9 @@ def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='le
     if not editing:
         st.button('새 정책 입력 초기화', on_click=reset_editor, args=(st.session_state.pw_region,),
                   width='stretch', key=editor_key('rp_reset'))
-    st.caption('정책을 추가하거나 수정 저장한 뒤, 결과 비교에서 계산하세요. 저장 전 입력은 계획 파일에 포함되지 않습니다.')
+    evidence_caption('정책을 추가하거나 수정 저장한 뒤, 결과 비교에서 계산하세요. 저장 전 입력은 계획 파일에 포함되지 않습니다.')
     pending = editing is not None or not valid_dates or (reduction > 0 and coverage > 0 and
         policy_identity(asdict(draft)) not in {policy_identity(s) for s in st.session_state[package]})
     if pending:
-        st.caption('아직 저장하지 않은 정책 입력입니다. 계획에 추가하거나 수정 저장해 주세요.')
+        evidence_caption('아직 저장하지 않은 정책 입력입니다. 계획에 추가하거나 수정 저장해 주세요.')
     return pending

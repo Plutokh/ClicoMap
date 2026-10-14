@@ -1,0 +1,322 @@
+{
+  "version": "pm_v4_revision_v1",
+  "declared_at": "2026-10-14T17:24:47.258809+00:00",
+  "point_stage": {
+    "version": "v4_refinement_v1",
+    "created_at": "2026-10-14T16:53:08.091277+00:00",
+    "input_hashes": {
+      "v4_freeze": {
+        "path": "models/improvement_v4/freeze.json",
+        "sha256": "cbcd6c8720c74446ad4f3f282c5e98694e752fca586694d81d6dd45e285f2f63"
+      },
+      "v4_model_2025": {
+        "path": "models/improvement_v4/benchmark_model_2025.joblib",
+        "sha256": "4180b3d7b670ee550b26a9b23788204d15adc9aab0caf86e8d12f349344c5d75"
+      },
+      "features": {
+        "path": "processed/model_improvement/historic_features.parquet",
+        "sha256": "12a66e3ddc53a4f675755718494a267ea809e11409c2c76292873e1009bd457e"
+      },
+      "feature_receipt": {
+        "path": "processed/model_improvement/historic_features.json",
+        "sha256": "3f339361c85a0b35f0301fcdb71a308f0b3a2f70e6263db43717ce1afc5c41b5"
+      },
+      "intraday": {
+        "path": "processed/model_improvement/intraday_historic_lagged.parquet",
+        "sha256": "48b9eb5d1f701fb50bab5f0f8e9ca4aed328ff7b4f9032f421e1ff78165b926c"
+      },
+      "fire": {
+        "path": "processed/model_improvement/firms_harmonized_sgg_lagged.parquet",
+        "sha256": "593e7c9dc224754f41d10bafa2180455f80d5bc3279988d8804ae7655d069f26"
+      },
+      "v4_2023": {
+        "path": "models/improvement_v4/evening_pm_gases_fire_2023_predictions.parquet",
+        "sha256": "a18720236f8f5dc0cd465822f9999417d09235e13c3118c48eee2bd72f0a57a8"
+      },
+      "v4_2024": {
+        "path": "models/improvement_v4/evening_pm_gases_fire_2024_predictions.parquet",
+        "sha256": "8d16733cab12da3d9234ab5655549f6d1e4833b4896ee666dfdedfe4f61adc20"
+      },
+      "v4_2025": {
+        "path": "models/improvement_v4/benchmark_2025_predictions.parquet",
+        "sha256": "1c16fa6ae9dde60299914871de636a603cbeb48638fe0d079affcae7df1d5083"
+      }
+    },
+    "source_code_sha256": {
+      "scripts/research/build_v4_revision.py": "d2d13802a638fa4b7fe65f8c976680676ee06a2184672147a9c26d6d7e42129e",
+      "clicomap/research_validation/v4_revision.py": "f0a41e08b21c88bc9d92afc74103640069c85d5909bfb117c0212046132fea62",
+      "scripts/research/refine_v4_revision.py": "44d3881cd30b272b8e3ea359696ce0ec299f7302b866334d74166028e5348490"
+    },
+    "selected_v4": {
+      "lags": true,
+      "years": 6,
+      "max_iter": 220,
+      "max_leaf_nodes": 31,
+      "name": "evening_pm_gases_fire",
+      "state": "all",
+      "fire": true
+    },
+    "baseline_columns": [
+      "temperature_2m_c",
+      "dewpoint_temperature_2m_c",
+      "surface_pressure_hpa",
+      "u10_ms",
+      "v10_ms",
+      "pblh_m",
+      "precipitation_mm",
+      "wind_speed_mean_ms",
+      "latitude",
+      "longitude",
+      "region_id",
+      "province_id",
+      "year",
+      "month",
+      "weekday",
+      "doy_sin",
+      "doy_cos",
+      "wind_vector_speed_ms",
+      "ventilation_proxy_m2s",
+      "rh_from_daily_means_pct",
+      "previous_temperature_2m_c",
+      "change_temperature_2m_c",
+      "previous_dewpoint_temperature_2m_c",
+      "change_dewpoint_temperature_2m_c",
+      "previous_surface_pressure_hpa",
+      "change_surface_pressure_hpa",
+      "previous_u10_ms",
+      "change_u10_ms",
+      "previous_v10_ms",
+      "change_v10_ms",
+      "previous_pblh_m",
+      "change_pblh_m",
+      "previous_precipitation_mm",
+      "change_precipitation_mm",
+      "pm_lag1",
+      "pm_lag2",
+      "pm_lag3",
+      "pm_lag7",
+      "pm_past7_mean",
+      "pm_past7_count",
+      "pm_past7_max",
+      "pm_national_lag1",
+      "pm_neighbor_lag1",
+      "pm_upwind_lag1",
+      "state_pm_late6_lag1",
+      "state_pm_early6_lag1",
+      "state_pm_max_hour_lag1",
+      "state_no2_day_lag1",
+      "state_co_day_lag1",
+      "state_o3_day_lag1",
+      "state_pm_late_minus_early_lag1",
+      "fire_catalog_available_lag1",
+      "fire_local_frp_lag1",
+      "fire_regional_frp_lag1",
+      "fire_regional_count_lag1"
+    ],
+    "extra_columns": [
+      "extra_state_no2_day_lag1@2",
+      "extra_state_no2_day_lag1@3_4",
+      "extra_state_no2_day_lag1@5_7",
+      "extra_state_co_day_lag1@2",
+      "extra_state_co_day_lag1@3_4",
+      "extra_state_co_day_lag1@5_7",
+      "extra_state_o3_day_lag1@2",
+      "extra_state_o3_day_lag1@3_4",
+      "extra_state_o3_day_lag1@5_7",
+      "extra_state_pm_late6_lag1@2",
+      "extra_state_pm_late6_lag1@3_4",
+      "extra_state_pm_late6_lag1@5_7",
+      "extra_pm_lag1@2",
+      "extra_pm_lag1@3_4",
+      "extra_pm_lag1@5_7",
+      "extra_pm_neighbor_lag1@2",
+      "extra_pm_neighbor_lag1@3_4",
+      "extra_pm_neighbor_lag1@5_7",
+      "extra_pm_upwind_lag1@2",
+      "extra_pm_upwind_lag1@3_4",
+      "extra_pm_upwind_lag1@5_7",
+      "extra_temperature_2m_c@2",
+      "extra_temperature_2m_c@3_4",
+      "extra_temperature_2m_c@5_7",
+      "extra_dewpoint_temperature_2m_c@2",
+      "extra_dewpoint_temperature_2m_c@3_4",
+      "extra_dewpoint_temperature_2m_c@5_7",
+      "extra_u10_ms@2",
+      "extra_u10_ms@3_4",
+      "extra_u10_ms@5_7",
+      "extra_v10_ms@2",
+      "extra_v10_ms@3_4",
+      "extra_v10_ms@5_7",
+      "extra_pblh_m@2",
+      "extra_pblh_m@3_4",
+      "extra_pblh_m@5_7",
+      "extra_precipitation_mm@2",
+      "extra_precipitation_mm@3_4",
+      "extra_precipitation_mm@5_7",
+      "extra_late_daily_gap",
+      "extra_neighbor_daily_gap",
+      "extra_upwind_daily_gap",
+      "extra_state_no2_day_lag1_change",
+      "extra_state_co_day_lag1_change",
+      "extra_state_o3_day_lag1_change",
+      "extra_state_pm_late6_lag1_change"
+    ],
+    "candidates": {
+      "focused_lags": {
+        "iterations": 220,
+        "leaves": 31,
+        "extra_inputs": true
+      },
+      "focused_lags_deeper": {
+        "iterations": 320,
+        "leaves": 63,
+        "extra_inputs": true
+      },
+      "v4_deeper_control": {
+        "iterations": 320,
+        "leaves": 63,
+        "extra_inputs": false
+      }
+    },
+    "development_years": [
+      2023,
+      2024
+    ],
+    "evaluation_year": 2025,
+    "selection": "Mean development score=.35 all MAE ratio+.35 PM>=35 MAE ratio+.30 rise>=10 MAE ratio, each year overall MAE/RMSE<=1.02 control; baseline retained as candidate.",
+    "learner": "Identical v4 Poisson HGB lr .07/220 iterations/31 leaves/min80/L2=5/no early stopping/seed1926. Peak candidate separately weights observed train PM>=35 or rise>=10 by1.5.",
+    "calibration": "365-calendar-day strictly past out-of-sample rolling residuals. Every region of a date predicted before labels appended. Static per-region absolute90th percentile vs signed 5/95 quantiles by prior-input regime, hierarchical minimum counts60/120/200.",
+    "interval_regimes": "max(v4 prediction,prior evening PM) split at35/75 and prior evening-minus-daily>=10; same regimes across point models. Thresholds/counts are declared analysis design, not physical coefficients.",
+    "information": "Target-day realized ERA5, as in v4; PM/gas/fire are past. Historical finalized sources, availability at issue time unverified.",
+    "production_enabled": false,
+    "policy_effect_validated": false,
+    "input_availability_verified": false,
+    "limitations": [
+      "Development2023/2024, previously reviewed2025, not untouched or issued forecasts.",
+      "v4 originally has no calibrated ranges; baseline ranges are newly constructed under the matched procedure.",
+      "Rolling residuals from past-year models and refitting may shift calibration; conditional or nominal coverage is not guaranteed.",
+      "Correlated predictors and residual associations are not causal/source contribution percentages."
+    ],
+    "v4_replay_max_abs_difference": 0.0,
+    "selected": "v4_deeper_control",
+    "development_selection": [
+      {
+        "model": "v4",
+        "eligible": true,
+        "development_score": 1.0
+      },
+      {
+        "model": "focused_lags",
+        "eligible": false,
+        "development_score": 0.996455198886346
+      },
+      {
+        "model": "focused_lags_deeper",
+        "eligible": true,
+        "development_score": 0.9955879105866797
+      },
+      {
+        "model": "v4_deeper_control",
+        "eligible": true,
+        "development_score": 0.9927006029288645
+      }
+    ],
+    "first_stage_selection_sha256": "91d5bf3f476e107130c4f4719fc30fa793cc78475e9077562f7a3bb9b02f52f0",
+    "focused_columns": [
+      "extra_state_no2_day_lag1@3_4",
+      "extra_state_no2_day_lag1@5_7",
+      "extra_state_co_day_lag1@3_4",
+      "extra_state_co_day_lag1@5_7",
+      "extra_state_o3_day_lag1@3_4",
+      "extra_state_o3_day_lag1@5_7",
+      "extra_state_pm_late6_lag1@3_4",
+      "extra_state_pm_late6_lag1@5_7",
+      "extra_pm_lag1@2",
+      "extra_pm_lag1@3_4",
+      "extra_pm_neighbor_lag1@2",
+      "extra_pm_neighbor_lag1@3_4",
+      "extra_pm_upwind_lag1@2",
+      "extra_pm_upwind_lag1@3_4",
+      "extra_pblh_m@3_4",
+      "extra_precipitation_mm@3_4",
+      "extra_late_daily_gap",
+      "extra_neighbor_daily_gap",
+      "extra_upwind_daily_gap",
+      "extra_state_no2_day_lag1_change",
+      "extra_state_co_day_lag1_change",
+      "extra_state_o3_day_lag1_change",
+      "extra_state_pm_late6_lag1_change"
+    ],
+    "refinement": "One declared refinement on2023/2024: focused101->fewer inputs and identical deep-capacity ablation with/without extra inputs. Guard and score unchanged;2025 not used for choice.",
+    "capacity_caveat": "focused_lags matches archived learner; deeper pair changes capacity but shares all other train/time/info settings. Do not attribute capacity gains to new inputs."
+  },
+  "point_ledger_sha256": "79b4976e1aaf71436b35d8e96452a38df092a1c401626e36129b5a17dd46f1a6",
+  "point_selection_sha256": "c54f55c6584e03460a424b0563093bcccb913bf5f33dea489d89e7fd29cecebb",
+  "source_code_sha256": {
+    "scripts/research/build_v4_revision.py": "d2d13802a638fa4b7fe65f8c976680676ee06a2184672147a9c26d6d7e42129e",
+    "clicomap/research_validation/v4_revision.py": "f0a41e08b21c88bc9d92afc74103640069c85d5909bfb117c0212046132fea62",
+    "scripts/research/refine_v4_revision.py": "44d3881cd30b272b8e3ea359696ce0ec299f7302b866334d74166028e5348490",
+    "clicomap/research_validation/v4_calibration.py": "4229085f71bb5223fcf7686a04e1b5ae397872f4f738b52a34479f54e62f6e73",
+    "scripts/research/analyze_v4_revision.py": "ac830770394f4aae791ade6aaa7e9c1b6be401f821126a1240368c9e5ac4e09a",
+    "scripts/research/package_v4_revision.py": "ec11ce9084e6e6790a936c95f64f9bdd8e3bf6a0b2e86700ca9fdc5d2f777148"
+  },
+  "recovery": "Point training/selection/ledger completed. Original range reporting failed on duplicate n key; sources retained unchanged. This separate analyzer resumes validated point outputs.",
+  "method": "365-day previous out-of-sample residual window; all regions of a date forecast before any same-date labels appended. Same v4-defined strata and fallback for both point models. Signed residual q05/q95 ranges and optional q50 point correction.",
+  "choice": "Raw vs median correction selected on 2024 development only, unchanged 2% pooled MAE/RMSE guard and 35/35/30 all/high35/rise10 MAE score. Freeze before computing 2025 correction metrics.",
+  "interpretation": "Retrospective hindcast uses realized same-day ERA5 as frozen v4. Empirical rolling 90% ranges; not issued forecasts, causal policy effects, conditional-coverage guarantees, or a fresh unseen 2025 test.",
+  "selected_point": "revision",
+  "correction_choices": [
+    {
+      "model": "revision",
+      "eligible": true,
+      "development_score": 0.9941246668545274
+    },
+    {
+      "model": "revision_adjusted",
+      "eligible": true,
+      "development_score": 1.0180476085071768
+    }
+  ],
+  "outputs": {
+    "development_metrics.csv": {
+      "sha256": "b4f6bfabd0a8657cd2a26bffa7e84efd2ad3664bf375c443919f3131cf612258",
+      "bytes": 6331
+    },
+    "metrics.csv": {
+      "sha256": "52ba4262594e6ea3078a5ac24262013fbf125e3e0f4ad7b50717c0ae4698c684",
+      "bytes": 24242
+    },
+    "predictions.parquet": {
+      "sha256": "8182702ae3f92b4b0c12a65c97d1a754964308a31bcda9e62a006a5ac7d5279e",
+      "bytes": 20275443
+    },
+    "regional_metrics.csv": {
+      "sha256": "701b421eb6eb663194a9dcd98ff6d024fd86bb75c7aa501e538938f8cfafe831",
+      "bytes": 1108252
+    }
+  },
+  "production_enabled": false,
+  "policy_effect_validated": false,
+  "references": [
+    {
+      "title": "원본 v4 사양·동일 조건",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html"
+    },
+    {
+      "title": "시간 순서를 지킨 검증",
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split"
+    }
+  ],
+  "limitations": [
+    "시차·누락 입력 후보는 개발자료에서 이득을 확인하지 못해 최종 입력에 채택하지 않았습니다. 최종 개선은 학습 구조 변경입니다.",
+    "당일 확정 기상·전일 확정 관측을 사용하는 회고 재현입니다. 당시 발행한 예보가 아닙니다.",
+    "고농도·급등일의 범위 포함률은 90% 목표에 크게 못 미칩니다. 실제 포함률·폭·범위 점수를 함께 확인하세요.",
+    "2023·2024는 후보 선택 자료입니다. 2025도 이전 작업에서 열람한 자료이므로 새 미사용 검증으로 부르지 않습니다.",
+    "입력의 시차 상관·조건부 계수와 정책 인과효과·물리적 기여율은 다릅니다. 황사·역외 유입·입자성분·실제 정책 이행은 미확인입니다."
+  ],
+  "producing_source_archives": {
+    "scripts/research/build_v4_revision.py": "clicomap/research_validation/v4_source_records/build_v4_revision.py.txt",
+    "scripts/research/refine_v4_revision.py": "clicomap/research_validation/v4_source_records/refine_v4_revision.py.txt"
+  },
+  "source_archive_note": "After validated point-stage output, duplicate n metric reporting in the two initial builders was repaired for future fresh runs. Exact producing script bytes and original hashes are preserved in producing_source_archives. No fitted models, candidate selection, prediction ledger, or scores were regenerated by this repair."
+}

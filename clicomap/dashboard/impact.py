@@ -1,4 +1,5 @@
 """Optional evidence import and readable assessment results in the planning flow."""
+from .evidence_notes import caption as evidence_caption
 from copy import deepcopy
 import streamlit as st
 
@@ -45,7 +46,7 @@ def render_inputs(draft, calculation):
             elif existing:
                 draft['assessment'] = deepcopy(existing)
         draft.setdefault('assessment', empty_assessment())
-        st.caption('자료가 없는 단계는 필요한 자료를 표시합니다. 계수나 인구를 임의로 채우지 않습니다.')
+        evidence_caption('자료가 없는 단계는 필요한 자료를 표시합니다. 계수나 인구를 임의로 채우지 않습니다.')
         st.markdown('1. 대책을 등록하고 계산합니다.\n2. 농도모형 입력을 내려받아 같은 조건의 모형 결과를 준비합니다.\n3. 인구·역학·가치평가 자료를 JSON으로 불러오고 다시 계산합니다.')
         if draft['workflow'] == 'research':
             st.info('연구용 농도는 기존 곡선을 사용합니다. 인구 노출까지 연결할 수 있으며 대표 4개월에 연간 건강 함수를 적용하지 않습니다.')
@@ -54,7 +55,7 @@ def render_inputs(draft, calculation):
                                'application/json', key='pw_impact_request')
             st.download_button('평가자료 양식 내려받기', dumps(template_for(calculation)), 'clicomap-impact-template.json',
                                'application/json', key='pw_impact_template')
-            st.caption('내려받는 입력은 마지막 계산 기록입니다. 정책·기간·자료가 바뀌면 먼저 재계산하고 새 입력으로 모형을 실행하세요.')
+            evidence_caption('내려받는 입력은 마지막 계산 기록입니다. 정책·기간·자료가 바뀌면 먼저 재계산하고 새 입력으로 모형을 실행하세요.')
         uploaded = st.file_uploader('평가자료 JSON', type=['json'], key='pw_impact_upload')
         if st.button('평가자료 적용', key='pw_impact_apply', disabled=uploaded is None):
             try:
@@ -71,8 +72,8 @@ def render_inputs(draft, calculation):
         st.session_state['pw_impact_external'] = deepcopy(draft['assessment'])
         available = [label for key, label in [('response', '농도'), ('population', '인구'), ('health', '건강'), ('valuation', '가치평가')]
                      if draft['assessment'][key] is not None]
-        st.caption('등록 자료: ' + (', '.join(available) if available else '없음'))
-        st.caption('자료 계약·완성 예시는 docs/POLICY_IMPACT_FRAMEWORK.md와 examples/impact_demo.py에서 확인할 수 있습니다.')
+        evidence_caption('등록 자료: ' + (', '.join(available) if available else '없음'))
+        evidence_caption('자료 계약·완성 예시는 docs/POLICY_IMPACT_FRAMEWORK.md와 examples/impact_demo.py에서 확인할 수 있습니다.')
 
 
 def render_results(calculation, *, stale=False):
@@ -84,7 +85,7 @@ def render_results(calculation, *, stale=False):
         representative = calculation['input'].get('assessment', {}).get('representative')
         if representative:
             from clicomap.planning.representative import NOTICE
-            st.caption(NOTICE)
+            evidence_caption(NOTICE)
             result = calculation['impact']
             fiscal = any(GAP_FIELD in r for r in result['welfare'])
             plans = ('A', 'B') if calculation['input']['b_enabled'] else ('A',)
@@ -100,11 +101,11 @@ def render_results(calculation, *, stale=False):
                         st.metric('건강편익', money_label(welfare['health_benefit_pv_million_krw']) if welfare else '미산출')
                         st.metric('편익 − 선택 비용 (참고)' if fiscal else '순편익',
                             money_label(welfare[GAP_FIELD if fiscal else 'net_benefit_pv_million_krw']) if welfare else '미산출')
-            st.caption(f'평가 인구: 65세 이상 {representative["population"]:,.0f}명 · '
+            evidence_caption(f'평가 인구: 65세 이상 {representative["population"]:,.0f}명 · '
                        '장기 건강편익은 뇌졸중 사망 한 항목의 평가기간 합계 현재가치입니다.')
-            st.caption(COMPARISON_NOTE if fiscal else '순편익 = 건강편익 + 절감액 − 비용. 순편익이 음수이면 이번 평가에 포함한 편익보다 비용이 큽니다. 포함하지 않은 건강·사회적 효과는 이 금액에 반영되지 않습니다.')
+            evidence_caption(COMPARISON_NOTE if fiscal else '순편익 = 건강편익 + 절감액 − 비용. 순편익이 음수이면 이번 평가에 포함한 편익보다 비용이 큽니다. 포함하지 않은 건강·사회적 효과는 이 금액에 반영되지 않습니다.')
             if calculation['input']['project_kind'] == 'short_term':
-                st.caption('단기는 농도·인구 노출·직접 비용을 계산합니다. 연간 건강편익은 적용하지 않습니다.')
+                evidence_caption('단기는 농도·인구 노출·직접 비용을 계산합니다. 연간 건강편익은 적용하지 않습니다.')
             for stage in result['stages']:
                 if stage['status'] == 'missing' and calculation['input']['project_kind'] == 'long_term':
                     st.info(stage['reason'])

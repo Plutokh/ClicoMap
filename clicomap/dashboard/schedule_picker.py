@@ -1,4 +1,5 @@
 """Native calendar controls; selection is explicit and separate from computation."""
+from .evidence_notes import caption as evidence_caption
 import calendar
 from datetime import date, timedelta
 
@@ -67,7 +68,7 @@ def day_calendar(label, options, key, *, weekdays_key=None):
     st.session_state[key] = [day for day in before if day in available]
     st.session_state[key + '_options'] = list(options)
     if set(before) - available:
-        st.caption('변경한 기간 밖의 선택일을 제외했습니다. 달력에서 시행일을 다시 확인하세요.')
+        evidence_caption('변경한 기간 밖의 선택일을 제외했습니다. 달력에서 시행일을 다시 확인하세요.')
     st.markdown('**' + label + '**')
     if not options:
         st.info('날짜를 올바르게 입력하면 시행일 달력이 표시됩니다.')
@@ -86,7 +87,7 @@ def day_calendar(label, options, key, *, weekdays_key=None):
     else:
         month = months[0]
     year, number = map(int, month.split('-'))
-    st.caption(f'{year}년 {number}월 · 색이 채워진 날짜가 선택일입니다.')
+    evidence_caption(f'{year}년 {number}월 · 색이 채워진 날짜가 선택일입니다.')
     grid_key = 'calendar_grid_' + key
     st.html(f'''<style>
     .st-key-{grid_key} [data-testid="stHorizontalBlock"] {{flex-wrap:nowrap!important;gap:4px!important}}
@@ -106,5 +107,5 @@ def day_calendar(label, options, key, *, weekdays_key=None):
                     disabled=iso not in available or day.month != number,
                     help=f'{iso} ({"월화수목금토일"[day.weekday()]}) · ' + ('선택됨' if iso in selected else '선택 안 됨'),
                     on_click=_toggle, args=(key, iso))
-    st.caption(f'선택 {len(selected)}일 / 기간 {len(options)}일 · 월~금은 공휴일을 자동 제외하지 않습니다.')
+    evidence_caption(f'선택 {len(selected)}일 / 기간 {len(options)}일 · 월~금은 공휴일을 자동 제외하지 않습니다.')
     return list(st.session_state[key])

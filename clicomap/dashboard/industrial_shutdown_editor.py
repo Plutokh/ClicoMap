@@ -1,4 +1,5 @@
 """Small source-and-schedule form; no efficiency slider or borrowed case rate."""
+from .evidence_notes import caption as evidence_caption
 from datetime import date
 import streamlit as st
 
@@ -25,7 +26,7 @@ def render(codes, names, base_year, start, end, capss, save):
         original = st.session_state[editing[0]][editing[1]]
         region, pollutant = original['targets'][0], original['pollutants'][0]
         source_year = original['shutdown_baseline_year']
-        st.caption('수정 중인 대책은 등록 당시 지역·물질·자료 연도를 유지합니다.')
+        evidence_caption('수정 중인 대책은 등록 당시 지역·물질·자료 연도를 유지합니다.')
     context = (region, pollutant, source_year)
     key = editor_key('rp_shutdown_context')
     previous = st.session_state.get(key)
@@ -35,7 +36,7 @@ def render(codes, names, base_year, start, end, capss, save):
         st.info('지역·물질·자료 연도가 바뀌어 새 대책의 배출자료 입력을 비웠습니다. 저장된 계획은 유지됩니다.')
     st.session_state[key] = context
     st.markdown('**사업장 연소설비 전면 가동중단**')
-    st.caption(f'{names.get(region, region)} · {SPECIES_LABELS[pollutant]} · {source_year}년 배출자료')
+    evidence_caption(f'{names.get(region, region)} · {SPECIES_LABELS[pollutant]} · {source_year}년 배출자료')
     if pollutant not in ('NOx', 'SOx'):
         st.info('첫 산정은 연소설비 NOx·SOx를 지원합니다. 위의 비교할 배출물질을 바꿔 주세요. 총먼지를 PM2.5로 대신 입력할 수 없습니다.')
         return bool(editing or st.session_state.get(editor_key('rp_shutdown_amount'), 0)
@@ -49,7 +50,7 @@ def render(codes, names, base_year, start, end, capss, save):
         editor_key('rp_shutdown_start'), editor_key('rp_shutdown_end'),
         start=date.fromisoformat(start), end=date.fromisoformat(end))
     begin, finish = str(begin), str(finish)
-    st.caption('선택 기간의 매일 24시간, 해당 연소설비가 완전히 중단되는 경우입니다. 입력 배출량은 해당 설비·물질·연도에 한정하세요.')
+    evidence_caption('선택 기간의 매일 24시간, 해당 연소설비가 완전히 중단되는 경우입니다. 입력 배출량은 해당 설비·물질·연도에 한정하세요.')
     with st.expander('산정 근거와 적용 조건'):
         st.write('계산식: 대상 연간 배출량 × 중단일수 ÷ 평가연도 일수. 연간 변화 가정이 있으면 함께 반영합니다.')
         st.write(CONDITION)
@@ -88,5 +89,5 @@ def render(codes, names, base_year, start, end, capss, save):
         st.button('새 정책 입력 초기화', on_click=reset_editor, args=(st.session_state.pw_region,),
                   key=editor_key('rp_reset'), width='stretch')
     if pending:
-        st.caption('대책을 계획에 추가하거나 수정 저장한 뒤 결과를 계산하세요.')
+        evidence_caption('대책을 계획에 추가하거나 수정 저장한 뒤 결과를 계산하세요.')
     return pending

@@ -1,4 +1,5 @@
 """Explore a bounded grid and transfer a chosen pair before widgets remount."""
+from .evidence_notes import caption as evidence_caption
 from copy import deepcopy
 from contextlib import nullcontext
 import json
@@ -27,7 +28,9 @@ def _apply(result, capss, versions):
         st.session_state['cx_notice_error'] = str(exc)
         return
     st.session_state.planning_documents[mode] = update_draft(document, changed)
+    st.session_state.setdefault('_planning_plan_editors',{}).pop(mode,None)
     planning_state.set_from_draft(changed)
+    st.session_state['planning_purpose_'+mode]='정책 비교'
     st.session_state['regional_notice'] = ('선택한 후보로 A/B를 교체했습니다. 시행일·예상 준수율·공공 지출·판단 조건을 함께 반영했습니다. '
         '기존 전체 비용 가정은 해제했으므로 필요하면 다시 입력하세요. 결과 계산하기를 눌러 비교를 확인하세요.')
 
@@ -48,12 +51,12 @@ def _quick_summary(result):
     cost.metric('추가 공공 지출', f"{best['budget_outlay']:g} 백만원")
     reduction.metric('예상 NOx 감축', f"{best['reduction_tonnes']:.3f} t")
     count.metric('조건을 충족한 후보', f"{result['feasible_count']}개")
-    st.caption('시행일: ' + ', '.join(best['active_dates']))
+    evidence_caption('시행일: ' + ', '.join(best['active_dates']))
     cheapest = lookup.get(result['cheapest_id'])
     if cheapest:
-        st.caption(f"최소 지출 후보: {cheapest['scheduled_days']}일 · 준수율 {cheapest['compliance']:.0%} · "
+        evidence_caption(f"최소 지출 후보: {cheapest['scheduled_days']}일 · 준수율 {cheapest['compliance']:.0%} · "
                    f"{cheapest['budget_outlay']:g} 백만원 · NOx {cheapest['reduction_tonnes']:.3f} t")
-    st.caption('입력한 날짜 순서·준수율 후보 안에서 계산한 결과입니다. 실제 미세먼지 농도 저감이나 모든 정책의 최적 조합을 뜻하지 않습니다.')
+    evidence_caption('입력한 날짜 순서·준수율 후보 안에서 계산한 결과입니다. 실제 미세먼지 농도 저감이나 모든 정책의 최적 조합을 뜻하지 않습니다.')
 
 
 def render(draft, capss, versions, *, blocked=False, standalone=False):
@@ -66,9 +69,9 @@ def render(draft, capss, versions, *, blocked=False, standalone=False):
             return
         if 'compound_comparison' in draft:
             st.info('현재는 차량＋사업장으로 등록한 A/B를 비교합니다. 이 후보 탐색은 차량 단독이므로 복합 비교를 끈 뒤 사용할 수 있습니다.')
-            st.caption('탐색 조건은 보존됩니다. 복합 조합의 자동 추천은 아직 지원하지 않습니다.')
+            evidence_caption('탐색 조건은 보존됩니다. 복합 조합의 자동 추천은 아직 지원하지 않습니다.')
             return
-        st.caption('한 시군구·같은 평가기간의 도로이동 NOx. 예상 준수율과 시행일 조합을 계산합니다. '
+        evidence_caption('한 시군구·같은 평가기간의 도로이동 NOx. 예상 준수율과 시행일 조합을 계산합니다. '
                    '선택한 날짜 순서와 준수율 격자 안에서 비교하며 모든 가능한 정책의 최적해는 아닙니다.')
         scope = fingerprint(context(draft))
         if st.session_state.get('cx_scope') != scope:
@@ -94,8 +97,8 @@ def render(draft, capss, versions, *, blocked=False, standalone=False):
             st.session_state.setdefault(key, float(initial) if field != 'max_restriction_days' and initial is not None else initial)
             config[field] = col.number_input(label, min_value=0 if field == 'max_restriction_days' else 0.,
                 max_value=high, step=step, key=key, placeholder='미설정' if field == 'budget_million_krw' else None)
-        with st.expander('비용·대상·시행일 가정 확인', expanded=not standalone):
-            st.caption('예산은 기준계획 대비 추가 공공 지출이며 할인·건강편익 차감 없이 계산합니다. '
+        with st.container() if standalone else st.expander('비용·대상·시행일 가정 확인', expanded=True):
+            evidence_caption('예산은 기준계획 대비 추가 공공 지출이며 할인·건강편익 차감 없이 계산합니다. '
                        '준비비 + 시행일수 × (일 기본비 + 예상 준수율 × 일 추가비). '
                        '세 항목 모두 입력해야 비용을 계산합니다. 비용이 없다고 확인한 항목에만 0을 입력하세요.')
             for col, field, label in zip(st.columns(3), ('setup', 'per_day', 'per_compliance_day'),
@@ -117,7 +120,7 @@ def render(draft, capss, versions, *, blocked=False, standalone=False):
             st.session_state.setdefault('cx_group', policy['target_group'])
             policy['target_group'] = st.text_input('탐색 대상 차량군', key='cx_group', max_chars=200)
             policy['pollutants'] = ['NOx']
-            st.caption(f"고정 조건: 대상 제외 {policy['excluded_fraction']:.0%}, 시간대 활동 비중 {policy['time_activity_fraction']:.0%}, "
+            evidence_caption(f"고정 조건: 대상 제외 {policy['excluded_fraction']:.0%}, 시간대 활동 비중 {policy['time_activity_fraction']:.0%}, "
                        f"운영 {policy['daily_start_hour']}~{policy['daily_end_hour']}시. 차량 등록대수 비중이 배출 비중과 같다는 검증은 없습니다.")
             dates = [d.date().isoformat() for d in pd.date_range(draft['start'], draft['end'])]
             st.session_state.setdefault('cx_dates', config['eligible_dates'])
@@ -128,7 +131,7 @@ def render(draft, capss, versions, *, blocked=False, standalone=False):
             st.session_state.setdefault('cx_order', config['schedule_order'])
             config['schedule_order'] = st.selectbox('제한일을 늘릴 때 날짜 선택 순서', ['earliest', 'activity'], key='cx_order',
                 format_func=lambda v: '빠른 날짜부터' if v == 'earliest' else '가정한 도로 활동량이 큰 날짜부터')
-            st.caption('도로 활동량 순서는 입력한 연간 활동 패턴에 따른 순서입니다. 고농도 예보 순위나 원인 분석이 아닙니다.')
+            evidence_caption('도로 활동량 순서는 입력한 연간 활동 패턴에 따른 순서입니다. 고농도 예보 순위나 원인 분석이 아닙니다.')
         candidate_decision.case_inputs(config)
         st.session_state['cx_config'] = deepcopy(config)
         if st.button('조건에 맞는 후보 탐색', key='cx_search', type='primary', disabled=blocked):
@@ -180,8 +183,8 @@ def render(draft, capss, versions, *, blocked=False, standalone=False):
             st.info('비용 단가가 부족합니다. 예산이 설정된 후보는 판단을 보류합니다.')
         if feasible:
             if result['cheapest_id']:
-                st.caption(f"설정한 조건을 충족하는 격자 안의 최소 공공 지출 후보: {result['cheapest_id']} · 최대 감축 후보: {result['maximum_reduction_id']}")
-            with st.expander('필요하면 A/B 비교로 보내기', expanded=False) if standalone else nullcontext():
+                evidence_caption(f"설정한 조건을 충족하는 격자 안의 최소 공공 지출 후보: {result['cheapest_id']} · 최대 감축 후보: {result['maximum_reduction_id']}")
+            with st.container() if standalone else nullcontext():
                 ids = [r['candidate_id'] for r in feasible]
                 lookup = {r['candidate_id']: r for r in feasible}
                 for col, plan, initial in zip(st.columns(2), ('A', 'B'), (result['cheapest_id'], result['maximum_reduction_id'])):
@@ -190,7 +193,7 @@ def render(draft, capss, versions, *, blocked=False, standalone=False):
                         st.session_state[key] = initial or ids[0]
                     col.selectbox(f'{plan}안에 넣을 후보', ids, key=key,
                         format_func=lambda v: f"{v} · {lookup[v]['scheduled_days']}일 / 준수율 {lookup[v]['compliance']:.0%} / {lookup[v]['reduction_tonnes']:.3f} t")
-                st.caption('선택 후보가 기존 A/B 정책 전체를 교체합니다. 기준계획은 유지합니다. 전체 비용 가정은 해제하고, 기존 비금전 메모에는 재검토 표시를 붙입니다. 공공 지출은 판단 조건에 기록합니다.')
+                evidence_caption('선택 후보가 기존 A/B 정책 전체를 교체합니다. 기준계획은 유지합니다. 전체 비용 가정은 해제하고, 기존 비금전 메모에는 재검토 표시를 붙입니다. 공공 지출은 판단 조건에 기록합니다.')
                 st.button('선택 후보로 A/B 교체', key='cx_apply', on_click=_apply, args=(deepcopy(result), capss, deepcopy(versions)), disabled=stale or blocked)
                 candidate_decision.selected_pair(result, st.session_state.cx_A, st.session_state.cx_B, disabled=stale or blocked)
         else:

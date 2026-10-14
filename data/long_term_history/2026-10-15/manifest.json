@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "outputs": {
+    "reviewed.json": "36f230b6845e1823d46e0d5ed3055a26707f9e4721cf958062b849cdec8c36b9"
+  },
+  "builder_sha256": "3e585c7e108dd403932827c18577874198ea92a14c93d70e120c002c8c9c8471",
+  "note": "Reviewed table cells; no daily interpolation, no causal coefficient, no automatic model/cost substitution."
+}

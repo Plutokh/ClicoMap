@@ -1,4 +1,5 @@
 """Comparable economic cards, using the displayed calculation snapshot only."""
+from .evidence_notes import caption as evidence_caption
 from html import escape
 from datetime import datetime, timedelta, timezone
 import streamlit as st
@@ -36,10 +37,10 @@ def render(calculation, names, *, stale=False):
     p = palette()
     timestamp = datetime.fromisoformat(calculation['calculated_at']).astimezone(timezone(timedelta(hours=9)))
     st.markdown(f'### {names.get(d["region"], d["region"])} · 정책 비교')
-    st.caption(f'{period_label(d)} · 추가 대책 없는 기준 대비' if d['reference_mode'] == 'none' else f'{period_label(d)} · 예정 계획 대비')
+    evidence_caption(f'{period_label(d)} · 추가 대책 없는 기준 대비' if d['reference_mode'] == 'none' else f'{period_label(d)} · 예정 계획 대비')
     compound = 'compound_comparison' in d
     amount_note = '금액은 평가기간 합계 · 단기 할인 미적용' if d['project_kind'] == 'short_term' else '금액은 평가기간 합계 현재가치'
-    st.caption(f'{"이전 계산" if stale else "계산 완료"} {timestamp:%Y-%m-%d %H:%M} · {amount_note}')
+    evidence_caption(f'{"이전 계산" if stale else "계산 완료"} {timestamp:%Y-%m-%d %H:%M} · {amount_note}')
     if d['project_kind'] == 'short_term':
         with st.popover('표시 단위 선택'):
             outcome_view = st.radio('결과 표시 단위', ['금액과 물리 단위', '물리 단위 중심'],
@@ -52,7 +53,7 @@ def render(calculation, names, *, stale=False):
     cost_rows = compare_costs(d, calculation) if activity or compound else []
     fiscal = has_fiscal_cost(cost_rows)
     if activity:
-        st.caption(notice(d['decision_support']['economics']['activity']))
+        evidence_caption(notice(d['decision_support']['economics']['activity']))
     card_columns = 1 if compound else 3
     st.html(f'''<style>
     .cm-money-grid{{display:grid;grid-template-columns:repeat({card_columns},minmax(0,1fr));gap:14px;margin:12px 0 16px}}
@@ -109,14 +110,14 @@ def render(calculation, names, *, stale=False):
             row = next((r for r in cost_rows if r['plan'] == plan), None)
             with st.expander(f'{plan}안 비용 계산 근거 · 수량·단가·연도별 지출'):
                 st.html(breakdown_html(d, [row] if row else []))
-    st.caption('공공 집행비만 비교합니다. 민간 중단손실·절감액·건강편익은 별도 자료가 필요합니다.' if compound
+    evidence_caption('공공 집행비만 비교합니다. 민간 중단손실·절감액·건강편익은 별도 자료가 필요합니다.' if compound
                else COMPARISON_NOTE if fiscal else '사회적 편익은 현재 계산에 포함한 건강·절감 항목의 합계입니다. 순편익이 음수이면 포함된 편익보다 비용이 큽니다.')
     if d['project_kind'] == 'long_term':
-        st.caption('건강편익 범위: 65세 이상 뇌졸중 사망 감소. 농도 반응·시설 효율·비용 단가에는 참고 가정이 포함됩니다.')
+        evidence_caption('건강편익 범위: 65세 이상 뇌졸중 사망 감소. 농도 반응·시설 효율·비용 단가에는 참고 가정이 포함됩니다.')
         profile = d.get('assessment', {}).get('representative', {})
         if profile:
             source = profile.get('population_context', {})
-            st.caption(f'반영 인구: 65세 이상 {profile["population"]:,.0f}명 · '
+            evidence_caption(f'반영 인구: 65세 이상 {profile["population"]:,.0f}명 · '
                        + (f'{source["reference_date"]} 주민등록 통계' if source.get('mode') == 'regional' else '직접 입력·가정')
                        + f' · {profile["price_year"]}년 가격')
         missing = [s['reason'] for s in calculation.get('impact', {}).get('stages', []) if s['status'] == 'missing']
@@ -139,6 +140,6 @@ def _render_short(calculation, *, money=True):
                 if 'compound_comparison' in d:
                     ratio = cost / reduction if cost is not None and reduction is not None and reduction > 0 else None
                     st.metric('NOx 1t당 집행비', '미산출' if ratio is None else f'{ratio:,.2f} 백만원/t')
-    st.caption('배출 감축량과 지역 PM2.5 농도 감소는 서로 다른 결과입니다. 비용과 감축량은 등록한 시행 규모·가정에 따른 비교값입니다.')
+    evidence_caption('배출 감축량과 지역 PM2.5 농도 감소는 서로 다른 결과입니다. 비용과 감축량은 등록한 시행 규모·가정에 따른 비교값입니다.')
     if not calculation.get('acute_health_result'):
         st.info('단기 건강편익은 설정 화면의 «단기 건강편익 · 대표 가정 조정»에서 켤 수 있습니다.')

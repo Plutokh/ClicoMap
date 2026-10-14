@@ -1,4 +1,5 @@
 """Choose one compatible calculation path without changing its saved contract."""
+from .evidence_notes import caption as evidence_caption
 from copy import deepcopy
 import streamlit as st
 
@@ -49,7 +50,7 @@ def render_inputs(draft):
     st.session_state.setdefault('pw_analysis_type', selected_analysis(draft))
     selected = st.radio('계산할 분석', list(ANALYSES), format_func=ANALYSES.get,
                         key='pw_analysis_type', on_change=_change_analysis)
-    st.caption('계산 범위가 다른 분석은 하나씩 선택합니다. 전환한 설정은 세션 안에서 보관하며 등록한 정책과 이전 계산은 유지합니다.')
+    evidence_caption('계산 범위가 다른 분석은 하나씩 선택합니다. 전환한 설정은 세션 안에서 보관하며 등록한 정책과 이전 계산은 유지합니다.')
     if selected == 'road':
         from .road_comparison import render_inputs as render
     elif selected == 'compound':

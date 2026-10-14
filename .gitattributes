@@ -8,3 +8,7 @@ data/municipal_population/population.csv text eol=lf
 data/event_replay/2026-10-14/predictions.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Reviewed model-revision outputs are verified by exact binary SHA256 receipts.
 data/pm_model_revision/2026-10-14/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve newly reviewed annual evidence and matched v4 artifact receipts.
+data/long_term_history/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/pm_v4_revision/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+clicomap/research_validation/v4_source_records/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -1,0 +1,8 @@
+{
+  "selected": "v4_deeper_control",
+  "train_years": "2019-2024",
+  "test_year": 2025,
+  "production_enabled": false,
+  "source_artifact": "refinement model_2025.joblib",
+  "sha256": "2478509f3fd9791aa619fd4d1db8f696c8cc3749c6110a2cca9a9f19ad8b81ca"
+}

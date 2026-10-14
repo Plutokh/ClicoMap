@@ -1,4 +1,5 @@
 """Package actions and registered-policy timelines, without changing effect rules."""
+from .evidence_notes import caption as evidence_caption
 from copy import deepcopy
 from datetime import date
 from html import escape
@@ -78,6 +79,6 @@ def render_schedule(draft, names, *, expanded=None):
         st.html('<style>.policy-schedule{overflow-x:auto}.policy-schedule table{border-collapse:collapse;width:100%;font-size:13px}.policy-schedule th,.policy-schedule td{border:1px solid #d9e3e8;padding:7px;text-align:center;white-space:nowrap}.policy-schedule th:first-child{text-align:left}.policy-schedule .on{background:#d9eee9;color:#186657}</style>'
             + '<div class="policy-schedule"><table aria-label="등록 정책 시행 일정"><thead><tr><th>계획·정책</th>'
             + ''.join('<th scope="col">' + value + '</th>' for value in headings) + '</tr></thead><tbody>' + ''.join(body) + '</tbody></table></div>')
-        st.caption('●는 등록된 시행 일정입니다. 감축량·효과 크기를 나타내지 않습니다. A/B는 각각 별도 계획이며 서로 합산하지 않습니다.'
+        evidence_caption('●는 등록된 시행 일정입니다. 감축량·효과 크기를 나타내지 않습니다. A/B는 각각 별도 계획이며 서로 합산하지 않습니다.'
             + ('' if daily else ' 연도 셀은 평가기간 중 시행일이 하루 이상 있는 연도입니다.'))
-        st.caption('지속형 대책은 도입 종료 뒤에도 운영됩니다. 각 정책의 적용 지역은 카드에서 확인하세요.')
+        evidence_caption('지속형 대책은 도입 종료 뒤에도 운영됩니다. 각 정책의 적용 지역은 카드에서 확인하세요.')

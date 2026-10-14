@@ -32,8 +32,8 @@ def test_compound_ui_cost_edit_snapshot_modes_and_opt_out(app, monkeypatch):
     app.run()
     app.radio(key='pw_analysis_type').set_value('compound').run()
     assert not app.exception
-    assert any('복합 공공 집행비' in item.value for item in app.markdown)
-    assert any('이 후보 탐색은 차량 단독' in item.value for item in app.info)
+    assert any('복합 공공 집행비' in item.value for item in app.caption)
+    assert not any(item.key=='cx_search' for item in app.button)
     # Missing costs still allow mass/sensitivity, while monetary ranking is held.
     app.button(key='pw_calculate').click().run()
     calc = doc(app, 'short_term')['calculation']

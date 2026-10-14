@@ -67,14 +67,14 @@ def test_action_add_copy_edit_and_calculate_with_region_population(app):
     assert not app.exception
     assert app.number_input(key='long_term_rp_action_amount').value == 0
     app.number_input(key='long_term_rp_action_amount').set_value(10.).run()
-    assert app.button(key='pw_run_scenario').disabled
+    assert app.button(key='pw_calculate').disabled
     app.button(key='long_term_rp_submit').click().run()
     assert not app.exception and not app.error
     app.button(key='pw_copy_b').click().run()
     app.button(key='edit_regional_policies_b_0').click().run()
     app.number_input(key='long_term_rp_action_amount').set_value(20.).run()
     app.button(key='long_term_rp_submit').click().run()
-    app.button(key='pw_run_scenario').click().run()
+    app.button(key='pw_calculate').click().run()
     assert not app.exception and not app.error
     c = doc(app, 'long_term')['calculation']
     assert c['input']['plans']['A'][0]['input_basis'] == 'policy_action_v1'

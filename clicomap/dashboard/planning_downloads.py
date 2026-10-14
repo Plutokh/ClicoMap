@@ -1,4 +1,5 @@
 """One sharing panel over the displayed snapshot, retaining each export scope."""
+from .evidence_notes import caption as evidence_caption
 import streamlit as st
 from clicomap.planning.documents import dumps
 from clicomap.reporting.project_report import report_html
@@ -12,7 +13,7 @@ def render(calculation, inputs, names, *, stale=False, editing=False):
     project = calculation['input'].get('project_kind') in ('long_term', 'short_term')
     reports, tables, daily = st.tabs(['보고서', '결과 CSV·모형 입력', '전체 지역 일별 원장'])
     with reports:
-        st.caption('요약은 선택 지역의 비교와 주요 근거, 상세는 정책·가정·지역별 결과와 시계열을 포함합니다.')
+        evidence_caption('요약은 선택 지역의 비교와 주요 근거, 상세는 정책·가정·지역별 결과와 시계열을 포함합니다.')
         a, b = st.columns(2)
         a.download_button('요약 보고서 내려받기', report_html(calculation, names), 'clicomap-summary.html',
                           'text/html', disabled=blocked, key='pw_report', width='stretch')
@@ -20,7 +21,7 @@ def render(calculation, inputs, names, *, stale=False, editing=False):
                           'clicomap-detailed.html', 'text/html', disabled=blocked,
                           key='pw_detailed_report', width='stretch')
     with tables:
-        st.caption('현재 계산 기록의 자료입니다. 지역 요약, 선택 지역 시계열, 분석별 근거의 범위를 구분해 받으세요.')
+        evidence_caption('현재 계산 기록의 자료입니다. 지역 요약, 선택 지역 시계열, 분석별 근거의 범위를 구분해 받으세요.')
         st.download_button('지역별 결과 CSV', regional_results_csv(calculation, names), 'clicomap-results.csv',
                            'text/csv', disabled=blocked, key='pw_csv')
         if project and 'emission_analysis' not in calculation:

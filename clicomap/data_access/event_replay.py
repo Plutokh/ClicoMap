@@ -70,7 +70,7 @@ def quality_checked_weather(weather):
     return met
 
 
-def prepare_event_replay(observed, weather, geo, region, event, other_events=(), *, copollutants=None, predictions=None, revisions=None):
+def prepare_event_replay(observed, weather, geo, region, event, other_events=(), *, copollutants=None, predictions=None, revisions=None,v4_replay=None):
     """15 real daily frames with fixed geographic membership and complete baselines."""
     area = nearby_regions(geo, region)
     codes = area.sgg_code.tolist()
@@ -102,6 +102,9 @@ def prepare_event_replay(observed, weather, geo, region, event, other_events=(),
     daily = pd.concat(daily,ignore_index=True)
     daily = attach_predictions(daily, predictions)
     daily = attach_revision(daily, revisions)
+    if v4_replay is not None:
+        from .v4_replay import attach
+        daily=attach(daily,*v4_replay)
     shapes = area.to_crs(3857)
     minx,miny,maxx,maxy = shapes.total_bounds
     span = max(maxx-minx, (maxy-miny)*1.65, 100.)

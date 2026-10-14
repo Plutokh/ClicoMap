@@ -94,6 +94,8 @@ def inject_css() -> None:
     st.markdown(
         f"""
         <style>
+            [data-testid="stCaptionContainer"] ul {{padding-left:1.15rem;margin:.15rem 0;}}
+            [data-testid="stCaptionContainer"] li, [data-testid="stCaptionContainer"] li p {{margin:0;}}
             /* ── 레이아웃 (스크롤 최소화 단일 화면) ── */
             .main .block-container {{
                 padding-top: 0.4rem;

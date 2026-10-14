@@ -1,4 +1,5 @@
 """Shared navigation; each workspace owns its selected-year summary and provenance."""
+from .evidence_notes import caption as evidence_caption
 
 import streamlit as st
 
@@ -65,7 +66,7 @@ def render(default_mode: str = "Historical") -> str:
             key="view_mode",
         )
         with st.popover('연구 도구'):
-            st.caption('모델 개발·검증을 위한 별도 작업입니다. 정책 비교의 계산 조건에는 자동 적용되지 않습니다.')
+            evidence_caption('모델 개발·검증을 위한 별도 작업입니다. 정책 비교의 계산 조건에는 자동 적용되지 않습니다.')
             st.button('월 배출량 연구 열기', key='open_emission_research', on_click=_open_emission_research)
 
     with col_theme:

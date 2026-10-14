@@ -1,4 +1,5 @@
 """Mass and deployment timelines for dedicated long/short planning screens."""
+from .evidence_notes import caption as evidence_caption
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -15,12 +16,12 @@ def render(calculation, *, stale):
     st.subheader('연도별·누적 감축량' if annual else '시행일별 감축량')
     for row in calculation['records']:
         if row['region'] == draft['region']:
-            st.caption(f'{row["plan"]}안 · 평가 {row["evaluated_days"]:,}일 / 선택 지역 시행 {row["scheduled_days"]:,}일 / 감축률 양수 {row["active_days"]:,}일')
+            evidence_caption(f'{row["plan"]}안 · 평가 {row["evaluated_days"]:,}일 / 선택 지역 시행 {row["scheduled_days"]:,}일 / 감축률 양수 {row["active_days"]:,}일')
     chart = px.bar(local, x='period', y='reduction_tonnes', color='plan', barmode='group',
                    labels={'period': '연도' if annual else '날짜', 'reduction_tonnes': f'{draft["pollutant"]} 감축량 (t)', 'plan': '대안'})
     chart.update_xaxes(type='category')
     st.plotly_chart(theme.style_fig(chart), width='stretch')
-    st.caption('감축량 = 기준 − 대안. 양수는 감소, 음수는 증가입니다. 전체 연도에서 정규화한 도로이동 활동 패턴의 가정 비교입니다.'
+    evidence_caption('감축량 = 기준 − 대안. 양수는 감소, 음수는 증가입니다. 전체 연도에서 정규화한 도로이동 활동 패턴의 가정 비교입니다.'
                if 'road_analysis' in calculation else
                '감축량 = 기준 − 대안. 양수는 감소, 음수는 증가입니다. 연간 자료를 균등 배분한 추정이며 실제 실적이 아닙니다.')
     if 'road_analysis' in calculation:
@@ -43,7 +44,7 @@ def render(calculation, *, stale):
                                        '연말 대체 비율 (%)': policy.reduction_pct * deployment_fraction(policy, f'{year}-12-31')})
         if deployment:
             st.dataframe(pd.DataFrame(deployment), hide_index=True, width='stretch')
-            st.caption('각 대책의 대상 차량군 안에서의 연말 대체 비율입니다. 여러 대책의 비율을 더하지 않습니다.')
+            evidence_caption('각 대책의 대상 차량군 안에서의 연말 대체 비율입니다. 여러 대책의 비율을 더하지 않습니다.')
     display = local.rename(columns={'period': '연도' if annual else '날짜', 'plan': '대안',
         'reference_emission_tonnes': '기준 배출량 (t)', 'scenario_emission_tonnes': '대안 배출량 (t)',
         'reduction_tonnes': '감축량 (t)', 'active_days': '효과 적용 일수'})

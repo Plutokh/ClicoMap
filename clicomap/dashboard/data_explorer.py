@@ -1,4 +1,5 @@
 """Observed regional context with explicit missing coverage."""
+from .evidence_notes import caption as evidence_caption
 
 import json
 from collections.abc import Mapping
@@ -159,7 +160,7 @@ def _detail(geo, frame, data, mode, year, selected, years):
         if pd.notna(row.get('coverage')):
             st.progress(float(np.clip(row.coverage, 0, 1)),
                         text=f'유효 관측 {int(row.valid_days)} / {int(row.expected_days)}일 · {row.coverage:.1%}')
-            st.caption('관측된 날의 농도만 평균합니다. 유효일이 75% 미만이어도 값을 표시하며, 관측하지 않은 날은 평균에서 제외합니다.')
+            evidence_caption('관측된 날의 농도만 평균합니다. 유효일이 75% 미만이어도 값을 표시하며, 관측하지 않은 날은 평균에서 제외합니다.')
         # Reindex to all offered years so absent rows break the line, too.
         history = pd.concat([complete_map_frame(geo, data, y, mode).query('sgg_code == @selected') for y in years])
         available = history.loc[history[value_col].notna(), 'year']
@@ -172,7 +173,7 @@ def _detail(geo, frame, data, mode, year, selected, years):
         st.markdown('지도에서 지역을 누르거나 **지역 찾기**에서 이름을 검색하면 연도별 값과 자료 상태를 확인할 수 있습니다.')
         history = pd.DataFrame([{'year': y, value_col: complete_map_frame(geo, data, y, mode)[value_col].mean()}
                                 for y in years])
-        st.caption('아래 추이는 각 연도에 값이 있는 시군구의 단순평균입니다. 관측 가능 지역이 연도마다 다를 수 있습니다.')
+        evidence_caption('아래 추이는 각 연도에 값이 있는 시군구의 단순평균입니다. 관측 가능 지역이 연도마다 다를 수 있습니다.')
     if history[value_col].notna().any():
         st.markdown('**관측 추이**')
         st.plotly_chart(trend_figure(history, mode, year), width='stretch', key=f'explorer_trend_{mode}',
@@ -192,7 +193,7 @@ def render(mode):
     value_col = VALUE_COLUMNS[mode]
     real = 'data_source' in data and data.data_source.eq('observed_daily').all()
     if real:
-        st.caption('AirKorea 도시대기 일별 관측 → 해당 연도에 관측된 날의 평균 · 관측일 비율과 관계없이 표시하며, 회색은 관측값이 없는 지역입니다.')
+        evidence_caption('AirKorea 도시대기 일별 관측 → 해당 연도에 관측된 날의 평균 · 관측일 비율과 관계없이 표시하며, 회색은 관측값이 없는 지역입니다.')
     else:
         st.warning('현재 자료에는 시연용 값이 포함되어 있습니다. 실제 관측만으로 구성된 자료가 아닙니다.')
     years = sorted(data.year.dropna().astype(int).unique())
@@ -221,7 +222,7 @@ def render(mode):
     c1.metric(f'{year}년 시군구 평균', f'{avg:.2f} μg/m³' if count else '미산출')
     c2.metric('값이 있는 지역', f'{count} / {len(frame)}곳')
     c3.metric('자료 부족 지역', f'{len(frame) - count}곳')
-    st.caption('평균은 값이 있는 시군구만 단순평균합니다. 인구 가중 평균이 아니며 자료 부족 지역은 0으로 계산하지 않습니다.')
+    evidence_caption('평균은 값이 있는 시군구만 단순평균합니다. 인구 가중 평균이 아니며 자료 부족 지역은 0으로 계산하지 않습니다.')
     col_map, col_detail = st.columns([1.4, 1], gap='large')
     with col_map:
         focus = st.toggle('선택 지역 확대', key='explorer_focus', disabled=selected is None)
@@ -231,7 +232,7 @@ def render(mode):
         st.pydeck_chart(fig, width='stretch', height=480, key=map_key,
             selection_mode='single-object', on_select=lambda: _persist_map_selection(map_key))
         _map_legend()
-        st.caption('회색 = 자료 부족 · 진한 테두리 = 선택 지역 · 지역을 누르면 상세 보기')
+        evidence_caption('회색 = 자료 부족 · 진한 테두리 = 선택 지역 · 지역을 누르면 상세 보기')
     with col_detail:
         _detail(geo, frame, data, mode, year, selected, years)
     missing = frame.loc[frame[value_col].isna()]
@@ -239,10 +240,10 @@ def render(mode):
         if missing.empty:
             st.success('모든 지역에 표시할 값이 있습니다.')
         else:
-            st.caption('유효한 관측값이 전혀 없는 지역입니다. 하루라도 유효 관측값이 있으면 그 관측일의 평균을 표시합니다.')
+            evidence_caption('유효한 관측값이 전혀 없는 지역입니다. 하루라도 유효 관측값이 있으면 그 관측일의 평균을 표시합니다.')
             st.dataframe(_table(missing, mode), hide_index=True, width='stretch')
     with st.expander(f'{year}년 전체 지역 자료 · CSV 저장'):
         st.dataframe(_table(frame, mode), hide_index=True, width='stretch')
         st.download_button('선택 연도 자료 CSV 저장', _table(frame, mode).to_csv(index=False).encode('utf-8-sig'),
             file_name=f'clicomap_{mode.lower()}_{year}.csv', mime='text/csv', key='explorer_csv')
-        st.caption('빈 농도 칸은 자료 부족을 뜻합니다. 자료 상태와 기준자료 정보를 함께 저장합니다.')
+        evidence_caption('빈 농도 칸은 자료 부족을 뜻합니다. 자료 상태와 기준자료 정보를 함께 저장합니다.')

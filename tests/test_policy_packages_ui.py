@@ -59,7 +59,7 @@ def test_two_sectors_independent_days_copy_edit_and_saved_calculation(app, monke
     assert list(app.session_state['short_term_rp_action_dates']) == vehicle_days
     app.number_input(key='short_term_rp_action_amount').set_value(40.).run()
     app.button(key='short_term_rp_submit').click().run()
-    app.button(key='pw_run_scenario').click().run()
+    app.button(key='pw_calculate').click().run()
     assert not app.exception and not app.error
     c = doc(app, 'short_term')['calculation']
     local = {r['plan']: r for r in c['records'] if r['region'] == c['input']['region']}
@@ -89,7 +89,7 @@ def test_empty_selection_is_not_all_and_unsaved_dates_survive_mode_switch(app):
     app.button(key='calendar:short_term_rp_action_dates_none').click().run()
     assert app.session_state['short_term_rp_action_dates'] == []
     assert app.button(key='short_term_rp_submit').disabled
-    assert app.button(key='pw_run_scenario').disabled
+    assert app.button(key='pw_calculate').disabled
     assert not doc(app, 'short_term')['draft']['plans']['A']
 
 
@@ -102,7 +102,7 @@ def test_period_presets_and_incomplete_range_preserve_last_valid_draft(app):
     before = deepcopy(doc(app, 'short_term')['draft'])
     app.date_input(key='pw_period_range').set_value((start,)).run()
     assert not app.exception
-    assert app.button(key='pw_run_scenario').disabled
+    assert app.button(key='pw_calculate').disabled
     assert doc(app, 'short_term')['draft']['end'] == before['end']
     app.date_input(key='pw_period_range').set_value((start, start + timedelta(days=5))).run()
     assert not app.exception

@@ -1,4 +1,5 @@
 """Compact source summaries and explicit file download state."""
+from .evidence_notes import caption as evidence_caption
 from hashlib import sha256
 import json
 import streamlit as st
@@ -60,7 +61,7 @@ def render_summary(draft):
                 st.metric('지역 총인구', f'{context["total"]:,}명')
                 st.metric('인구 밀도', f'{context["density_per_km2"]:,.0f}명/km²')
                 st.metric('65세 이상 인구', f'{context["age65"]:,}명')
-                st.caption(f'{context["reference_date"]} 주민등록 인구 · 밀도는 앱 경계 면적 기준 근사치')
+                evidence_caption(f'{context["reference_date"]} 주민등록 인구 · 밀도는 앱 경계 면적 기준 근사치')
     else:
         lines.append('**농도·인구 자료** 외부 입력 사용' if 'assessment' in draft else '**농도·건강 평가** 사용 안 함')
     cost_label = '직접 입력액'
@@ -73,22 +74,22 @@ def render_summary(draft):
         cost_label = '참고 단가 + 직접 입력액' if any(v is not None for plan in costs.get('plans', {}).values() for v in plan.values()) else '참고 단가'
     compound = 'compound_comparison' in draft
     lines.append('**비용** ' + ('복합 공공 집행비 · 고정비＋일 운영비' if compound else cost_label if costs.get('enabled') else '사용 안 함'))
-    st.markdown(' · '.join(lines))
+    evidence_caption('\n\n'.join('- '+line for line in lines))
     if costs.get('enabled') and 'activity' in costs and not compound:
-        st.caption('비용 대상 차량 수는 인구비례 추정입니다. 산업 사업장 수·설비 단가는 예시이므로 세부 설정에서 실제 수량과 견적으로 수정할 수 있습니다.')
+        evidence_caption('비용 대상 차량 수는 인구비례 추정입니다. 산업 사업장 수·설비 단가는 예시이므로 세부 설정에서 실제 수량과 견적으로 수정할 수 있습니다.')
     if not compound and (profile or 'representative' in costs):
-        st.caption('농도 반응·비용은 참고 가정입니다. 세부 설정에서 출처와 값을 확인·수정할 수 있습니다.')
+        evidence_caption('농도 반응·비용은 참고 가정입니다. 세부 설정에서 출처와 값을 확인·수정할 수 있습니다.')
     if draft['base_year'] == 2020:
         st.warning('2020년 CAPSS 보정본이 아직 연결되지 않았습니다. 계산 전 다른 기준연도를 선택해 주세요.')
     count = changed_count(draft)
     if count:
-        st.caption(f'기본값에서 조정하거나 직접 입력한 수치 {count}개')
+        evidence_caption(f'기본값에서 조정하거나 직접 입력한 수치 {count}개')
     with st.expander('현재 입력값의 근거·임의 가정 점검', expanded=False):
         import pandas as pd
         from clicomap.planning.parameter_audit import parameter_rows
         rows = parameter_rows(draft)
         frame = pd.DataFrame(rows)
-        st.caption('연구 수치라도 지역·물질·기간·설비 조건이 맞아야 적용할 수 있습니다. 실증 근거가 없는 값은 그대로 표시하고 정책효과 정확도의 근거로 사용하지 않습니다.')
+        evidence_caption('연구 수치라도 지역·물질·기간·설비 조건이 맞아야 적용할 수 있습니다. 실증 근거가 없는 값은 그대로 표시하고 정책효과 정확도의 근거로 사용하지 않습니다.')
         st.dataframe(frame.rename(columns={'parameter':'입력','value':'현재값','unit':'단위',
             'evidence':'근거 구분','reference':'출처','applicability':'적용 조건·미확인 사항'}), hide_index=True, width='stretch')
         st.download_button('현재 입력 근거 목록 CSV',frame.to_csv(index=False).encode('utf-8-sig'),
@@ -110,9 +111,9 @@ def render_save_status(mode, payload):
     signature = download_signature(payload)
     previous = st.session_state.get('planning_download_requests', {}).get(mode)
     if previous == signature:
-        st.caption('현재 계획 파일의 내려받기를 요청했습니다. 다운로드 폴더에서 파일을 확인하세요.')
+        evidence_caption('현재 계획 파일의 내려받기를 요청했습니다. 다운로드 폴더에서 파일을 확인하세요.')
     elif previous:
-        st.caption('마지막 내려받기 이후 내용이 바뀌었습니다. 현재 계획 파일을 다시 내려받으세요.')
+        evidence_caption('마지막 내려받기 이후 내용이 바뀌었습니다. 현재 계획 파일을 다시 내려받으세요.')
     else:
-        st.caption('이 세션에서 현재 계획 파일을 아직 내려받지 않았습니다.')
+        evidence_caption('이 세션에서 현재 계획 파일을 아직 내려받지 않았습니다.')
     return signature
