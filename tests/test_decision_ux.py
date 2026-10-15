@@ -35,8 +35,10 @@ def test_default_purpose_and_only_selected_workflow_widgets(app):
     assert fresh.radio(key='pw_mode').value == 'long_term'
     assert [h.value for h in fresh.subheader if h.value[:1] in '1234'] == [
         '1. 투자 지역·평가연도와 현황', '2. A/B 투자 대안 구성',
-        '3. 연도별·누적 결과 비교', '4. 저장·공유',
+        '3. 연도별·누적 결과 비교',
     ]
+    assert [tab.label for tab in fresh.tabs][:2]==['예산 내 정책 찾기','정책 비교']
+    assert download(fresh,'pw_save')
     assert any('5개 연도' in c.value for c in fresh.caption)
     assert set(fresh.selectbox(key=key(fresh, 'rp_kind')).options) == {'전기차 전환', '사업장 저감시설 도입'}
     assert not any(item.key == 'pw_start_date' for item in fresh.date_input)
@@ -54,7 +56,7 @@ def test_b_can_be_enabled_before_policy_selection_and_empty_b_is_explicit(app):
     app.toggle(key='pw_b_enabled').set_value(True).run()
     assert not app.exception
     assert 'B안' in app.selectbox(key=key(app, 'rp_package')).options
-    assert any('B안이 비어 있습니다' in item.value for item in app.info)
+    assert any('빈 B안은 추가 조치 없음' in item.value for item in app.caption)
     nodes = list(app)
     assert nodes.index(app.toggle(key='pw_b_enabled')) < nodes.index(app.selectbox(key=key(app, 'rp_package')))
     app.selectbox(key=key(app, 'rp_package')).set_value('regional_policies_b').run()

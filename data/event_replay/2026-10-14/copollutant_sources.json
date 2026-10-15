@@ -1,0 +1,19 @@
+{
+  "description": "Frozen AirKorea retrospective NO2/CO/O3 daily context, read-only; predictor dates restored to original KST days. No operational forecast or causal effect.",
+  "inputs": {
+    "daily": {
+      "path": "processed/model_improvement/intraday_historic_lagged.parquet",
+      "sha256": "48b9eb5d1f701fb50bab5f0f8e9ca4aed328ff7b4f9032f421e1ff78165b926c"
+    },
+    "quality": {
+      "path": "processed/model_improvement/intraday_quality.json",
+      "sha256": "86ae63523b50344ff4b8ec1a73c6db5bca16db172eb92e108085bf84affb6763"
+    }
+  },
+  "source_url": "https://www.airkorea.or.kr/web/last_amb_hour_data?pMENU_NO=123",
+  "units": {
+    "no2_ppb": "ppb (original ppm x1000)",
+    "co_ppm": "ppm",
+    "o3_ppb": "ppb (original ppm x1000)"
+  }
+}

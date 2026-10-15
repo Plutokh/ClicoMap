@@ -1,0 +1,17 @@
+{
+  "previous_source": "tmp\\planning\\policy-reliability-2026-10-13-reviewed\\forecast_daily_2025.csv",
+  "previous_sha256": "3e512e2e926f970beef51d26c078aa4b7da044750ad8896fadbafbfae4229d3c",
+  "prior_receipt_sha256": "7d919973fce434a85cbcd0d4eda410c49691cc50f07a63da6f9aea1fc215f460",
+  "current_sha256": "221d0ca558fc450ce176b0dc06464dfa1e3ca6155affdb5297e136d835ae96d1",
+  "comparison_code_sha256": "62831de1a4cf9a80ed1b75e78bb6e673378eab8dd1bac61a0dda6adb75825ae2",
+  "table_sha256": "4b2c894521166c270e3113fe232973eed163f46f91f50558e2b7cebc3ccf1c13",
+  "join": "one-to-one region/date, 2025 only, same observed target",
+  "paired_region_days": 85715,
+  "observed_roundtrip_max_difference": 2.842170943040401e-14,
+  "region_equal_weight_mae": {
+    "previous_mae": 4.978837913927401,
+    "multivariate_mae": 5.025472756910882
+  },
+  "new_better_regions": 112,
+  "interpretation": "Earlier selection uses 2024 H1, new selection uses 2023; different training/calibration protocols, not a controlled lag-only ablation. No test-based model promotion."
+}

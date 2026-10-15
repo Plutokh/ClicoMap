@@ -29,9 +29,25 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
         from .impact_contract import validate_assessment
         validate_assessment(draft['assessment'])
         expected.add('assessment')
+    if 'road_comparison' in draft:
+        expected.add('road_comparison')
+    if 'compound_comparison' in draft:
+        expected.add('compound_comparison')
+    if 'decision_review' in draft:
+        expected.add('decision_review')
+    if 'candidate_explorer' in draft:
+        expected.add('candidate_explorer')
+    if 'multi_species' in draft:
+        expected.add('multi_species')
+    if 'acute_health' in draft:
+        from .acute_health import validate_profile
+        validate_profile(draft['acute_health'])
+        expected.add('acute_health')
     if set(draft) != expected:
         raise ValueError('계획의 필수 항목이 없거나 알 수 없는 항목이 있습니다.')
     kind = draft.get('project_kind', 'legacy')
+    if 'acute_health' in draft and kind != 'short_term':
+        raise ValueError('단기 건강편익은 단기 비상 대응에서만 적용할 수 있습니다.')
     if kind not in ('research', 'legacy', 'long_term', 'short_term') or (kind in ('long_term', 'short_term') and draft['workflow'] != 'emissions'):
         raise ValueError('프로젝트 유형을 확인해 주세요.')
     if not isinstance(draft['name'], str) or not 1 <= len(draft['name'].strip()) <= 120:
@@ -95,6 +111,21 @@ def validate_draft(draft: PlanningRequest, codes, receptor_ids) -> PlanningReque
             raise ValueError(f'평가기간은 시작일 이후 최대 {limit}일까지 선택해 주세요.')
         if not draft['base_year'] < start.year <= end.year <= draft['base_year'] + 5:
             raise ValueError('평가기간은 배출 기준연도 다음 해부터 5년 이내여야 합니다.')
+    if 'road_comparison' in draft:
+        from .road_comparison import validate_road_comparison
+        validate_road_comparison(draft)
+    if 'compound_comparison' in draft:
+        from .compound_comparison import validate_compound_comparison
+        validate_compound_comparison(draft)
+    if 'decision_review' in draft:
+        from .decision_review import validate_review
+        validate_review(draft)
+    if 'candidate_explorer' in draft:
+        from .candidate_explorer import validate_config
+        validate_config(draft, draft['candidate_explorer'])
+    if 'multi_species' in draft:
+        from .multi_species import validate_config
+        validate_config(draft)
     return deepcopy(draft)
 
 

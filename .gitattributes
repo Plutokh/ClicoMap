@@ -4,3 +4,22 @@ docs/refactors/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr
 # Keep downloaded population evidence byte-identical and derived CSV hashes stable.
 data/municipal_population/mois_2024_12.csv -text
 data/municipal_population/population.csv text eol=lf
+# The replay receipt hashes the exact evaluated ledger bytes, including line ends.
+data/event_replay/2026-10-14/predictions.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Reviewed model-revision outputs are verified by exact binary SHA256 receipts.
+data/pm_model_revision/2026-10-14/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve newly reviewed annual evidence and matched v4 artifact receipts.
+data/long_term_history/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/pm_v4_revision/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+clicomap/research_validation/v4_source_records/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/regional_policy_evidence/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/pm_v4_spring_validation/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve producing-code bytes referenced by the new study receipts on checkout.
+scripts/research/build_regional_policy_evidence.py -text
+scripts/research/analyze_regional_policy_evidence.py -text
+scripts/research/validate_v4_spring.py -text
+clicomap/research_validation/regional_policy.py -text
+# Policy target context and audit are verified against exact byte hashes.
+data/policy_targets/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve exact CSV audit output bytes referenced by the inspection manifest.
+docs/audits/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

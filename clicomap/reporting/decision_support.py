@@ -15,6 +15,9 @@ def support_html(draft, calculation=None):
                      + ' · 기준일: ' + escape(baseline['date']) + ' · 지역: ' + escape(baseline['region'])
                      + ' · 출처: ' + escape(baseline['source']) + '</p>')
         parts.append('<p>관측 참고값이며 A/B 정책 적용 후 농도 예측이 아닙니다. 수일~수주 정책 농도 예측은 미산출입니다.</p>')
+    if 'compound_comparison' in draft:
+        parts.append('<p>비용 카드와 예산 판정은 복합 비용 근거표의 공공 집행비를 사용합니다. 기존 감축량 대표 단가는 적용하지 않습니다. 민간 손실·건강편익·절감액은 이 집행비 범위에 포함하지 않습니다.</p>')
+        return ''.join(parts)
     results = compare_costs(draft, calculation)
     if results:
         parts.append('<p>단위: 백만원. 기준계획 대비 대안 전체의 추가 비용입니다. 순비용 = 비용 − 절감액, 음수는 순절감. 건강·사회적 편익은 포함하지 않습니다.</p>')

@@ -52,8 +52,11 @@ def empty_edges():
 def inventory(tonnes, year, pollutant):
     if pollutant not in POLLUTANTS or not np.isfinite(tonnes) or tonnes < 0:
         raise ValueError('Unsupported species or invalid mass; total dust is never PM2.5')
-    return pd.DataFrame([dict(sgg_code=LOCAL_KEY,year=year,sector='에너지산업 연소',
-                             **{POLLUTANTS[pollutant]:tonnes})])
+    # LOCAL_KEY is the isolated source cohort, not a regional inventory. The
+    # manufacturing/process sectors are structurally outside this cohort.
+    return pd.DataFrame([dict(sgg_code=LOCAL_KEY,year=year,sector=s,
+                             **{POLLUTANTS[pollutant]:tonnes if s == '에너지산업 연소' else 0.})
+                         for s in ('에너지산업 연소', '제조업 연소', '생산공정')])
 
 
 def policy(pollutant, rate, share, start='2014-07-01', *, end=None, temporary=False):

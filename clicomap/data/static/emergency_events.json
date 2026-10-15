@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-10-08",
+  "coverage_note": "검수한 공식 공고 3건의 탐색용 목록입니다. 전체 발령 이력이 아니며 목록에 없다고 미시행을 뜻하지 않습니다. 강원은 영동·영서 경계 매핑을 확인할 때까지 연결하지 않습니다.",
+  "events": [
+    {
+      "id": "airkorea_755",
+      "title": "2023-01-07 비상저감조치 · 휴일 차량 제한 미시행",
+      "date": "2023-01-07",
+      "start_hour": 6,
+      "end_hour": 21,
+      "sido_prefixes": ["11", "26", "27", "28", "29", "30", "31", "36", "41", "43", "44", "45", "46", "47", "48", "50"],
+      "scope_note": "17개 시도(강원 영동 제외) 발령. 강원 경계는 이 탐색 목록에서 연결 보류.",
+      "vehicle_note": "휴일 시행으로 차량 운행제한·행정공공기관 2부제 미시행",
+      "industry_note": "공공·민간 참여 사업장 및 공사장 운영 단축·조정 공고. 실제 시설별 이행 강도 미확인",
+      "source_url": "https://www.airkorea.or.kr/eng/board/1/755/?pMENU_NO=143",
+      "source_sha256": "00fe2a81ae6a029d8dec9bf6ee3d018bb2777b3e994d3d87d965c1202849dbcf"
+    },
+    {
+      "id": "airkorea_762",
+      "title": "2023-02-06 비상저감조치 · 수도권·세종",
+      "date": "2023-02-06",
+      "start_hour": 6,
+      "end_hour": 21,
+      "sido_prefixes": ["11", "28", "41", "36"],
+      "scope_note": "서울·인천·경기·세종 발령",
+      "vehicle_note": "5등급 차량 운행 제한 공고. 행정공공기관 2부제는 코로나19 위기경보로 미시행",
+      "industry_note": "공공·민간 참여 사업장 및 공사장 운영 단축·조정 공고. 실제 시설별 이행 강도 미확인",
+      "source_url": "https://www.airkorea.or.kr/eng/board/1/762/?pMENU_NO=143",
+      "source_sha256": "06430882515690aed08e28a25fd4e4a31a111256b3d9d94bf2bf38ca63ef9025"
+    },
+    {
+      "id": "airkorea_1026",
+      "title": "2025-01-22 비상저감조치 · 차량＋사업장 공고",
+      "date": "2025-01-22",
+      "start_hour": 6,
+      "end_hour": 21,
+      "sido_prefixes": ["11", "28", "41", "36", "43", "44", "29", "45"],
+      "scope_note": "수도권·강원영서·세종·충북·충남·광주·전북 발령. 강원 경계는 연결 보류.",
+      "vehicle_note": "5등급 운행제한 및 행정공공기관 차량 2부제 공고. 민원인 출입차량은 자발적 참여",
+      "industry_note": "공공·민간 참여 사업장 및 공사장 운영 단축·조정 공고. 실제 시설별 이행 강도 미확인",
+      "source_url": "https://www.airkorea.or.kr/eng/board/1/1026/?pMENU_NO=143",
+      "source_sha256": "1ab590b8f37aed45bcb8af1745d03329e90c12686dd2c844b138a64abe7d72ae"
+    }
+  ]
+}

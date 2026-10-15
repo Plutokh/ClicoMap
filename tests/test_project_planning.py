@@ -8,7 +8,9 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from planning_support import ROOT, doc, data
-from clicomap.dashboard.plan_document import dumps, make_document, new_draft, parse_document, validate_draft
+from clicomap.planning.documents import dumps, parse_document
+from clicomap.planning.drafts import new_draft
+from clicomap.planning.validation import validate_draft
 from clicomap.scenarios.regional import PolicyScenario
 
 
@@ -36,8 +38,11 @@ def add_restriction(app):
     app.slider(key=ekey(app, 'rp_excluded')).set_value(10.).run()
     app.slider(key=ekey(app, 'rp_compliance')).set_value(80.).run()
     app.slider(key=ekey(app, 'rp_activity_reduction')).set_value(100.).run()
-    options = app.multiselect(key=ekey(app, 'rp_active_dates')).options
-    app.multiselect(key=ekey(app, 'rp_active_dates')).set_value([options[i].split(' ')[0] for i in (0, 2, 5)]).run()
+    calendar_key = ekey(app, 'rp_active_dates')
+    options = list(app.session_state[calendar_key])
+    app.button(key='calendar:' + calendar_key + '_none').click().run()
+    for index in (0, 2, 5):
+        app.button(key='calendar:' + calendar_key + '_day_' + options[index]).click().run()
     app.button(key=ekey(app, 'rp_submit')).click().run()
     assert not app.exception
 
@@ -157,7 +162,7 @@ def test_v4_keeps_original_inputs_and_calculation_hash(app):
     app.button(key='pw_calculate').click().run()
     document = deepcopy(doc(app))
     document['schema_version'] = 4
-    from clicomap.dashboard.plan_document import fingerprint
+    from clicomap.planning.documents import fingerprint
     for draft in [document['draft'], document['calculation']['input']]:
         draft.pop('project_kind')
         draft.pop('end_year')

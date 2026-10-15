@@ -1,0 +1,74 @@
+{
+  "region": "11110",
+  "mode": "short_term",
+  "before": {
+    "input_unit_cost": 10.0,
+    "results": [
+      {
+        "plan": "A",
+        "complete": true,
+        "total_cost": 1.795790763554795,
+        "total_savings": 0.0,
+        "net_cost": 1.795790763554795,
+        "present_cost": 1.795790763554795,
+        "cashflows": [
+          {
+            "period": "초기",
+            "net_cost": 0.0,
+            "present_cost": 0.0
+          },
+          {
+            "period": "2026-10-15 ~ 2026-10-21",
+            "net_cost": 1.795790763554795,
+            "present_cost": 1.795790763554795
+          }
+        ],
+        "unit": "백만원",
+        "basis": "incremental_to_reference",
+        "representative": true,
+        "amounts": {
+          "investment": 0.0,
+          "operating": 1.795790763554795,
+          "savings": 0.0,
+          "disruption": 0.0
+        }
+      }
+    ]
+  },
+  "after": {
+    "input_unit_cost": 1000.0,
+    "results": [
+      {
+        "plan": "A",
+        "complete": true,
+        "total_cost": 1.795790763554795,
+        "total_savings": 0.0,
+        "net_cost": 1.795790763554795,
+        "present_cost": 1.795790763554795,
+        "cashflows": [
+          {
+            "period": "초기",
+            "net_cost": 0.0,
+            "present_cost": 0.0
+          },
+          {
+            "period": "2026-10-15 ~ 2026-10-21",
+            "net_cost": 1.795790763554795,
+            "present_cost": 1.795790763554795
+          }
+        ],
+        "unit": "백만원",
+        "basis": "incremental_to_reference",
+        "representative": true,
+        "amounts": {
+          "investment": 0.0,
+          "operating": 1.795790763554795,
+          "savings": 0.0,
+          "disruption": 0.0
+        }
+      }
+    ]
+  },
+  "result": "Visible unit initial investment control changes saved input but not short-term costs; capacity is always zero in representative.resolve_costs.",
+  "scope": "Real production-input AppTest; live credential lookup disabled; no product files changed."
+}

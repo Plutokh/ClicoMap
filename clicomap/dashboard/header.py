@@ -1,4 +1,5 @@
 """Shared navigation; each workspace owns its selected-year summary and provenance."""
+from .evidence_notes import caption as evidence_caption
 
 import streamlit as st
 
@@ -8,7 +9,6 @@ from clicomap.dashboard import theme
 
 MODE_LABELS = {
     "Historical": "관측 자료",
-    "BAU": "예시 전망",
     "Scenario": "정책 비교",
     "EmissionForecast": "배출량 연구",
 }
@@ -16,11 +16,16 @@ MODE_LABELS = {
 # 라벨을 한국어로 변경한 뒤에도 기존 브라우저 세션의 radio 값을 안전하게 복구한다.
 _LEGACY_MODE_VALUES = {
     "관측": "Historical",
-    "기준 전망": "BAU",
-    "전망": "BAU",
+    "BAU": "Historical",
+    "기준 전망": "Historical",
+    "전망": "Historical",
     "정책 시나리오": "Scenario",
     "시나리오": "Scenario",
 }
+
+
+def _open_emission_research():
+    st.session_state['view_mode'] = 'EmissionForecast'
 
 
 def render(default_mode: str = "Historical") -> str:
@@ -28,7 +33,7 @@ def render(default_mode: str = "Historical") -> str:
     Render header. Returns selected mode string.
 
     Returns:
-        "Historical" | "BAU" | "Scenario" | "EmissionForecast"
+        "Historical" | "Scenario" | "EmissionForecast"
     """
     if default_mode not in MODE_LABELS:
         default_mode = _LEGACY_MODE_VALUES.get(default_mode, "Historical")
@@ -43,20 +48,26 @@ def render(default_mode: str = "Historical") -> str:
     with col_title:
         st.markdown(
             f'<div style="font-size:23px;font-weight:750;color:{p["text"]};letter-spacing:-.04em;">ClicoMap<span style="color:{p["accent"]};">.</span></div>'
-            f'<div style="font-size:12px;color:{p["text_muted"]};">지역 정책을 비교하는 대기질 지도</div>',
+            f'<div style="font-size:12px;color:{p["text_muted"]};">저감대책의 효과와 판단 근거</div>',
             unsafe_allow_html=True,
         )
 
     with col_mode:
+        options = ['Scenario', 'Historical']
+        if default_mode == 'EmissionForecast':
+            options.append('EmissionForecast')
         mode = st.radio(
             "보기 방식",
-            options=["Scenario", "Historical", "BAU", "EmissionForecast"],
+            options=options,
             format_func=lambda mode: MODE_LABELS[mode],
             horizontal=True,
             label_visibility="collapsed",
-            index=["Scenario", "Historical", "BAU", "EmissionForecast"].index(default_mode),
+            index=options.index(default_mode),
             key="view_mode",
         )
+        with st.popover('연구 도구'):
+            evidence_caption('모델 개발·검증을 위한 별도 작업입니다. 정책 비교의 계산 조건에는 자동 적용되지 않습니다.')
+            st.button('월 배출량 연구 열기', key='open_emission_research', on_click=_open_emission_research)
 
     with col_theme:
         theme.render_toggle()

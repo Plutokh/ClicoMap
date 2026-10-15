@@ -5,6 +5,7 @@ from datetime import date
 from clicomap.scenarios.industrial_shutdown import is_shutdown
 
 from clicomap.scenarios.regional import PolicyScenario, POLICY_SECTORS, POLLUTANTS
+from .policy_actions import no_industrial_target
 
 GOAL_CONDITION = ('목표 달성 가정: 입력한 비율만큼 해당 지역·부문의 배출이 줄어드는 경우를 비교합니다. '
                   '필요한 차량·시설 수나 실제 달성 가능성·정책 효과를 예측한 결과가 아닙니다.')
@@ -37,6 +38,8 @@ def validate_goal_overlap(records):
     remain active after deployment ends, so end_date is not their overlap bound.
     """
     for a, b in combinations(records, 2):
+        if no_industrial_target(a) or no_industrial_target(b):
+            continue
         action = a.get('input_basis') == 'policy_action_v1' or b.get('input_basis') == 'policy_action_v1'
         if not (is_goal(a) or is_goal(b) or is_shutdown(a) or is_shutdown(b) or action):
             continue

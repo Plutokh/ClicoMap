@@ -1,6 +1,6 @@
 # 계획 계산의 모듈 경계
 
-2026-09-20 기준. 기존 계산식과 호환 형식을 유지하며, 화면 밖에서도 계획을 검증·계산·이관·보고할 수 있도록 책임을 나눴다.
+2026-10-13 기준. 기존 계산식과 호환 형식을 유지하며, 화면 밖에서도 계획을 검증·계산·이관·보고할 수 있도록 책임을 나눴다.
 
 | 위치 | 책임 | 주요 검증 |
 | --- | --- | --- |
@@ -20,6 +20,28 @@
 | `scenarios/`, `pipeline/` | 기존 정책 엔진·연구 계산 | 각 엔진 및 출처 검증 테스트 |
 
 의존 흐름은 `dashboard → planning / reporting / data_access`, `reporting / data_access → planning`, `planning → scenarios / pipeline`이다. `planning`, `reporting`, `data_access`는 Streamlit과 dashboard를 import하지 않는다. 일반 계획 서비스는 자료 로딩·파일 쓰기·캐시를 관리하지 않는다. `daily_export`만 호출자가 지정한 출력 파일에 검증된 원장을 쓴다.
+
+## 도로이동 NOx A/B 선택 분석
+
+`planning/road_comparison.py`는 한 시군구·단기·NOx·차량 운행제한 A/B 각각 1개에 한정한
+입력 검증, 전체 연도 활동량 정규화, 준수율 민감도와 동률 전환점을 담당한다.
+`comparison.py`와 `daily_export.py`는 선택 필드가 있을 때 도로이동 재고만 기존 질량 엔진에 전달한다.
+다른 부문의 재고가 일별 가중치에 섞이지 않으며 기존 일반 계획 경로는 유지한다.
+
+선택적인 v5 입력 `road_comparison`과 결과 `road_analysis`/`road_analysis_hash`를 저장한다.
+기준 민감도 행은 실제 계산 요약과 대조하고 저장 재열기에는 해시·입력 범위·분석 수식을 검증한다.
+`dashboard/road_comparison.py`가 입력과 그래프, `reporting/road_comparison.py`가 저장 결과의
+HTML/SVG와 민감도 CSV를 제공한다. 일별 ZIP에도 분석 기록을 포함한다.
+검사는 `test_road_comparison.py`, `test_road_comparison_ui.py`를 사용한다.
+
+`planning/candidate_explorer.py`는 단기 NOx의 제한일수·준수율 격자를 순수 함수로 탐색한다.
+선택적인 v5 입력 `candidate_explorer`를 검증·저장하고, 전체 후보 기록은 별도 JSON/CSV로 내보낸다.
+적용 전 자료/조건 해시 대조와 전체 재계산을 수행하며 A/B 정책·도로 준수율·판단 조건을 함께 교체한다.
+후보 비용 메타데이터는 외부 물리모형 요청 해시에 영향을 주지 않는다.
+`dashboard/candidate_explorer.py`가 입력·산점도·선택·이전 기록 무효화를 담당하고
+`planning_state.set_from_draft`가 가져오기·모드 전환·적용 때 후보 위젯도 복원한다.
+검사는 `test_candidate_explorer.py`, `test_candidate_explorer_ui.py`다.
+범위와 비용 식은 [후보 탐색 안내](ROAD_CANDIDATE_EXPLORER.md)를 따른다.
 
 ## 화면 없는 호출
 
@@ -58,7 +80,9 @@ paths.output_path('regions.csv').write_bytes(regional_results_csv(calculation, {
 
 ## 호환과 상태
 
-`dashboard/plan_document.py`, `project_document.py`는 기존 import를 위한 연결부다. 신규 코드는 실제 책임 모듈을 직접 import한다. 이전 계산 API도 남겨 두었지만 신규 호출은 검증과 스냅샷을 함께 처리하는 `evaluate_plan()`을 사용한다.
+호출자가 없어진 `dashboard/plan_document.py`, `project_document.py`와 계산 캐시의 옛 별칭 API는 제거했다. 문서·보고 호출은 `planning.documents`, `reporting`을 직접 사용하며 계산 진입점은 검증과 스냅샷을 함께 처리하는 `evaluate_plan()`이다. JSON v3/v4/v5 읽기와 이관 원문 보존은 그대로 유지한다.
+
+`dashboard/planning_analysis.py`는 분석 선택과 같은 세션의 설정 복원을, `planning_downloads.py`는 계산 스냅샷 다운로드를 조립한다. 비활성 분석 설정은 세션에만 보관하며 다른 문서 불러오기 시 복원하지 않는다. `history_replay.py`의 단일 대화창은 관측·기상과 `policy_history_pip.render_events()`의 실제 공고 탐색을 함께 제공한다.
 
 JSON 키·버전·해시 방식과 기존 저장 기록의 입력 형태를 보존한다. 초안을 수정해도 이전 계산은 남고 stale로 표시한다. 대안 복사·문서 불러오기는 새 문서를 반환하며, 위젯 초기화 순서와 화면별 편집 상태 복원은 dashboard에서 담당한다. 전체 세션 저장소를 새로 설계하지 않았다.
 

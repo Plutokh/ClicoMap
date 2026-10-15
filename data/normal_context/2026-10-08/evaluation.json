@@ -1,0 +1,606 @@
+{
+  "reviewed_on": "2026-10-08",
+  "sources": {
+    "pm25_sgg_daily.parquet": {
+      "sha256": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+      "bytes": 2955644
+    },
+    "weather_sgg_daily.parquet": {
+      "sha256": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+      "bytes": 46890725
+    }
+  },
+  "code_sha256": {
+    "scripts/research/evaluate_normal_context.py": "90e49ddfb9284dd2ffb64ed45fd24418db9cb4c1a2d67d8961b09f8fbe3c9984",
+    "clicomap/research_validation/normal_context.py": "99680ff8a61a28de8ccf4d234a16f1c6afe899055164e511f6a1c276b18864b2",
+    "clicomap/data_access/policy_history.py": "533ab6114f8b7bddcd184c4c85811a4de84f329f7c02c52fec399829130850ac"
+  },
+  "regions": [
+    {
+      "version": "normal_context_hindcast_v1",
+      "selected_alpha": 0.1,
+      "validation_trials": [
+        {
+          "alpha": 0.1,
+          "count": 364,
+          "mae": 4.669297158874883,
+          "rmse": 6.597738622506486,
+          "bias": 1.0760289305103423
+        },
+        {
+          "alpha": 1.0,
+          "count": 364,
+          "mae": 4.670328657039745,
+          "rmse": 6.5988214510654135,
+          "bias": 1.0800964673421471
+        },
+        {
+          "alpha": 10.0,
+          "count": 364,
+          "mae": 4.680986530415073,
+          "rmse": 6.609498271984417,
+          "bias": 1.1181634808769745
+        },
+        {
+          "alpha": 100.0,
+          "count": 364,
+          "mae": 4.773417521048807,
+          "rmse": 6.7031700321362075,
+          "bias": 1.3647113619895195
+        }
+      ],
+      "fit_end": "2023-12-31",
+      "validation_end": "2024-12-31",
+      "test_end": "2025-12-31",
+      "fit_count": 2190,
+      "validation_count": 364,
+      "test_count": 365,
+      "feature_columns": [
+        "pm_lag_1",
+        "pm_lag_2",
+        "pm_lag_7",
+        "pm_prior_mean_7",
+        "pm_prior_mean_30",
+        "season_sin_1",
+        "season_cos_1",
+        "season_sin_2",
+        "season_cos_2",
+        "weekend",
+        "wind_speed_mean_ms_lag_1",
+        "pblh_m_lag_1",
+        "precipitation_mm_lag_1",
+        "temperature_2m_c_lag_1"
+      ],
+      "ordinary_cutoff_ug_m3": 29.587500000000002,
+      "metrics": [
+        {
+          "group": "all",
+          "model": "persistence",
+          "count": 365,
+          "mae": 5.290938941104454,
+          "rmse": 7.322060609263578,
+          "bias": 0.0025114155251141587
+        },
+        {
+          "group": "all",
+          "model": "ridge",
+          "count": 365,
+          "mae": 4.853686949654345,
+          "rmse": 6.353713066627185,
+          "bias": 0.8159943501440641
+        },
+        {
+          "group": "ordinary_training_p80",
+          "model": "persistence",
+          "count": 335,
+          "mae": 4.904776168194659,
+          "rmse": 6.83215622233274,
+          "bias": 0.6735610485123787
+        },
+        {
+          "group": "ordinary_training_p80",
+          "model": "ridge",
+          "count": 335,
+          "mae": 4.378463573754394,
+          "rmse": 5.630639371163676,
+          "bias": 1.782741228306137
+        },
+        {
+          "group": "above_training_p80",
+          "model": "persistence",
+          "count": 30,
+          "mae": 9.603089905263818,
+          "rmse": 11.447472028007768,
+          "bias": -7.490876152832675
+        },
+        {
+          "group": "above_training_p80",
+          "model": "ridge",
+          "count": 30,
+          "mae": 10.160347980537122,
+          "rmse": 11.710474006407829,
+          "bias": -9.979345789332415
+        },
+        {
+          "group": "winter",
+          "model": "persistence",
+          "count": 90,
+          "mae": 7.468412567706048,
+          "rmse": 9.92344786152041,
+          "bias": -0.139583333333333
+        },
+        {
+          "group": "winter",
+          "model": "ridge",
+          "count": 90,
+          "mae": 6.82639642405968,
+          "rmse": 8.390152826691908,
+          "bias": 1.279069693694717
+        },
+        {
+          "group": "spring",
+          "model": "persistence",
+          "count": 92,
+          "mae": 5.390192943477442,
+          "rmse": 7.334219215107542,
+          "bias": 0.06159420289855066
+        },
+        {
+          "group": "spring",
+          "model": "ridge",
+          "count": 92,
+          "mae": 5.186257200539711,
+          "rmse": 6.692031916506541,
+          "bias": 1.0726385046952258
+        },
+        {
+          "group": "summer",
+          "model": "persistence",
+          "count": 92,
+          "mae": 4.977679082889385,
+          "rmse": 6.400189937007751,
+          "bias": 0.0826638311279145
+        },
+        {
+          "group": "summer",
+          "model": "ridge",
+          "count": 92,
+          "mae": 4.364454194174181,
+          "rmse": 5.446878343782307,
+          "bias": 0.3237551785868841
+        },
+        {
+          "group": "autumn",
+          "model": "persistence",
+          "count": 91,
+          "mae": 3.353751164657506,
+          "rmse": 4.674645663671544,
+          "bias": 0.0022794234750757925
+        },
+        {
+          "group": "autumn",
+          "model": "ridge",
+          "count": 91,
+          "mae": 3.061039671920731,
+          "rmse": 4.126896985244723,
+          "bias": 0.596191719869283
+        }
+      ],
+      "interpretation": "retrospective_one_day_background_hindcast_not_policy_effect",
+      "production_enabled": false,
+      "input_availability_verified": false,
+      "limitations": [
+        "최종확정 관측·재분석 기상의 전일 값을 사용한 과거 재현 평가입니다. 당시 발표 시각·실제 예측 시점 가용성은 검증하지 않았습니다.",
+        "운영 예보에는 당시 발표된 잠정 관측과 기상 예보 원본이 추가로 필요합니다. 이 결과를 미래 농도 예측으로 표시하지 않습니다.",
+        "정책 변수·독립 CMAQ 감축 시나리오가 없으므로 차량·사업장 정책 적용 후 농도 반응을 검증하지 않습니다.",
+        "일상 구간은 학습기간 농도의 80백분위수 이하입니다. 건강·규제 기준이나 허용 오차 기준이 아닙니다.",
+        "평가 구간은 실제 관측 농도로 나눈 사후 성능 표입니다. 예측 시점에 일상·고농도 구간을 식별하는 능력을 검증한 것은 아닙니다.",
+        "기준 모델은 전일 농도 유지입니다. 기존 앱의 다른 모델보다 정확하다는 비교는 수행하지 않았습니다."
+      ],
+      "region": "26380",
+      "observed_source_labels": [
+        "AirKorea final hourly"
+      ],
+      "weather_source_labels": [
+        "CDS/reanalysis-era5-single-levels"
+      ],
+      "quality_filter": {
+        "pm": "observed, is_real=True, is_interpolated=False",
+        "weather": "reanalysis, is_interpolated=False, valid_hours=24; invalid fields kept missing",
+        "excluded_pm_days": 1,
+        "excluded_weather_days": 0
+      }
+    },
+    {
+      "version": "normal_context_hindcast_v1",
+      "selected_alpha": 0.1,
+      "validation_trials": [
+        {
+          "alpha": 0.1,
+          "count": 366,
+          "mae": 7.022088215447296,
+          "rmse": 9.403921067862614,
+          "bias": 1.5591524483365473
+        },
+        {
+          "alpha": 1.0,
+          "count": 366,
+          "mae": 7.02423083822435,
+          "rmse": 9.40549848538723,
+          "bias": 1.5694709054664584
+        },
+        {
+          "alpha": 10.0,
+          "count": 366,
+          "mae": 7.046405335196985,
+          "rmse": 9.420380010757844,
+          "bias": 1.6603890985127234
+        },
+        {
+          "alpha": 100.0,
+          "count": 366,
+          "mae": 7.191810505772799,
+          "rmse": 9.5134696630804,
+          "bias": 2.066674863954306
+        }
+      ],
+      "fit_end": "2023-12-31",
+      "validation_end": "2024-12-31",
+      "test_end": "2025-12-31",
+      "fit_count": 2190,
+      "validation_count": 366,
+      "test_count": 365,
+      "feature_columns": [
+        "pm_lag_1",
+        "pm_lag_2",
+        "pm_lag_7",
+        "pm_prior_mean_7",
+        "pm_prior_mean_30",
+        "season_sin_1",
+        "season_cos_1",
+        "season_sin_2",
+        "season_cos_2",
+        "weekend",
+        "wind_speed_mean_ms_lag_1",
+        "pblh_m_lag_1",
+        "precipitation_mm_lag_1",
+        "temperature_2m_c_lag_1"
+      ],
+      "ordinary_cutoff_ug_m3": 35.79206349206349,
+      "metrics": [
+        {
+          "group": "all",
+          "model": "persistence",
+          "count": 365,
+          "mae": 7.074156480029101,
+          "rmse": 9.826187234865431,
+          "bias": 0.031024750181986575
+        },
+        {
+          "group": "all",
+          "model": "ridge",
+          "count": 365,
+          "mae": 6.451638929461209,
+          "rmse": 8.60768245607202,
+          "bias": 1.1407619147276173
+        },
+        {
+          "group": "ordinary_training_p80",
+          "model": "persistence",
+          "count": 325,
+          "mae": 6.729305549395937,
+          "rmse": 9.340176375449218,
+          "bias": 0.8261616813138554
+        },
+        {
+          "group": "ordinary_training_p80",
+          "model": "ridge",
+          "count": 325,
+          "mae": 5.981416002337837,
+          "rmse": 7.872207136190089,
+          "bias": 2.499196877824109
+        },
+        {
+          "group": "above_training_p80",
+          "model": "persistence",
+          "count": 40,
+          "mae": 9.876070291423552,
+          "rmse": 13.123979007220342,
+          "bias": -6.429462815264446
+        },
+        {
+          "group": "above_training_p80",
+          "model": "ridge",
+          "count": 40,
+          "mae": 10.27220021233861,
+          "rmse": 13.13665417178815,
+          "bias": -9.896522160431378
+        },
+        {
+          "group": "winter",
+          "model": "persistence",
+          "count": 90,
+          "mae": 9.279538161114248,
+          "rmse": 13.130073032682112,
+          "bias": 0.058789769677450705
+        },
+        {
+          "group": "winter",
+          "model": "ridge",
+          "count": 90,
+          "mae": 8.628073433280823,
+          "rmse": 11.615287074238699,
+          "bias": 3.176873812666999
+        },
+        {
+          "group": "spring",
+          "model": "persistence",
+          "count": 92,
+          "mae": 6.725074327369808,
+          "rmse": 8.804376844754287,
+          "bias": -0.06108503513394805
+        },
+        {
+          "group": "spring",
+          "model": "ridge",
+          "count": 92,
+          "mae": 6.578046809653798,
+          "rmse": 8.072633679360472,
+          "bias": 0.9417076763355415
+        },
+        {
+          "group": "summer",
+          "model": "persistence",
+          "count": 92,
+          "mae": 5.648106423115129,
+          "rmse": 7.622229163843651,
+          "bias": 0.25905797101449285
+        },
+        {
+          "group": "summer",
+          "model": "ridge",
+          "count": 92,
+          "mae": 4.99869140501366,
+          "rmse": 6.668622408898879,
+          "bias": -0.17411079505843982
+        },
+        {
+          "group": "autumn",
+          "model": "persistence",
+          "count": 91,
+          "mae": 6.687648919403577,
+          "rmse": 8.925627201876084,
+          "bias": -0.13385225885225877
+        },
+        {
+          "group": "autumn",
+          "model": "ridge",
+          "count": 91,
+          "mae": 5.640238291303971,
+          "rmse": 7.273783375107981,
+          "bias": 0.6575883808577705
+        }
+      ],
+      "interpretation": "retrospective_one_day_background_hindcast_not_policy_effect",
+      "production_enabled": false,
+      "input_availability_verified": false,
+      "limitations": [
+        "최종확정 관측·재분석 기상의 전일 값을 사용한 과거 재현 평가입니다. 당시 발표 시각·실제 예측 시점 가용성은 검증하지 않았습니다.",
+        "운영 예보에는 당시 발표된 잠정 관측과 기상 예보 원본이 추가로 필요합니다. 이 결과를 미래 농도 예측으로 표시하지 않습니다.",
+        "정책 변수·독립 CMAQ 감축 시나리오가 없으므로 차량·사업장 정책 적용 후 농도 반응을 검증하지 않습니다.",
+        "일상 구간은 학습기간 농도의 80백분위수 이하입니다. 건강·규제 기준이나 허용 오차 기준이 아닙니다.",
+        "평가 구간은 실제 관측 농도로 나눈 사후 성능 표입니다. 예측 시점에 일상·고농도 구간을 식별하는 능력을 검증한 것은 아닙니다.",
+        "기준 모델은 전일 농도 유지입니다. 기존 앱의 다른 모델보다 정확하다는 비교는 수행하지 않았습니다."
+      ],
+      "region": "41220",
+      "observed_source_labels": [
+        "AirKorea final hourly"
+      ],
+      "weather_source_labels": [
+        "CDS/reanalysis-era5-single-levels"
+      ],
+      "quality_filter": {
+        "pm": "observed, is_real=True, is_interpolated=False",
+        "weather": "reanalysis, is_interpolated=False, valid_hours=24; invalid fields kept missing",
+        "excluded_pm_days": 0,
+        "excluded_weather_days": 0
+      }
+    },
+    {
+      "version": "normal_context_hindcast_v1",
+      "selected_alpha": 0.1,
+      "validation_trials": [
+        {
+          "alpha": 0.1,
+          "count": 366,
+          "mae": 6.153551404200651,
+          "rmse": 8.573902372920012,
+          "bias": 1.2648642629131925
+        },
+        {
+          "alpha": 1.0,
+          "count": 366,
+          "mae": 6.155102225514059,
+          "rmse": 8.575408193998664,
+          "bias": 1.275617062806244
+        },
+        {
+          "alpha": 10.0,
+          "count": 366,
+          "mae": 6.170606724856199,
+          "rmse": 8.588589208875938,
+          "bias": 1.3663804302779967
+        },
+        {
+          "alpha": 100.0,
+          "count": 366,
+          "mae": 6.245933867998448,
+          "rmse": 8.63893347208732,
+          "bias": 1.7064173310961694
+        }
+      ],
+      "fit_end": "2023-12-31",
+      "validation_end": "2024-12-31",
+      "test_end": "2025-12-31",
+      "fit_count": 2161,
+      "validation_count": 366,
+      "test_count": 365,
+      "feature_columns": [
+        "pm_lag_1",
+        "pm_lag_2",
+        "pm_lag_7",
+        "pm_prior_mean_7",
+        "pm_prior_mean_30",
+        "season_sin_1",
+        "season_cos_1",
+        "season_sin_2",
+        "season_cos_2",
+        "weekend",
+        "wind_speed_mean_ms_lag_1",
+        "pblh_m_lag_1",
+        "precipitation_mm_lag_1",
+        "temperature_2m_c_lag_1"
+      ],
+      "ordinary_cutoff_ug_m3": 35.333333333333336,
+      "metrics": [
+        {
+          "group": "all",
+          "model": "persistence",
+          "count": 365,
+          "mae": 6.328938159963048,
+          "rmse": 9.134988986754024,
+          "bias": 0.027929984779299945
+        },
+        {
+          "group": "all",
+          "model": "ridge",
+          "count": 365,
+          "mae": 5.845909073866774,
+          "rmse": 7.854742169130186,
+          "bias": 1.229393980593962
+        },
+        {
+          "group": "ordinary_training_p80",
+          "model": "persistence",
+          "count": 330,
+          "mae": 5.830116960315109,
+          "rmse": 8.412071520744524,
+          "bias": 0.7453453697524844
+        },
+        {
+          "group": "ordinary_training_p80",
+          "model": "ridge",
+          "count": 330,
+          "mae": 5.316681357066481,
+          "rmse": 6.9505219405353875,
+          "bias": 2.409591958982407
+        },
+        {
+          "group": "above_training_p80",
+          "model": "persistence",
+          "count": 35,
+          "mae": 11.032109470929347,
+          "rmse": 14.249567495715047,
+          "bias": -6.73627221639644
+        },
+        {
+          "group": "above_training_p80",
+          "model": "ridge",
+          "count": 35,
+          "mae": 10.835770403698099,
+          "rmse": 13.708367077129855,
+          "bias": -9.898186958497089
+        },
+        {
+          "group": "winter",
+          "model": "persistence",
+          "count": 90,
+          "mae": 8.660984683075961,
+          "rmse": 12.559114871998778,
+          "bias": -0.05545267489711908
+        },
+        {
+          "group": "winter",
+          "model": "ridge",
+          "count": 90,
+          "mae": 7.74249009548798,
+          "rmse": 10.507269457482465,
+          "bias": 2.8249903773325413
+        },
+        {
+          "group": "spring",
+          "model": "persistence",
+          "count": 92,
+          "mae": 6.245524706512419,
+          "rmse": 8.35837848523995,
+          "bias": -0.02194479451095695
+        },
+        {
+          "group": "spring",
+          "model": "ridge",
+          "count": 92,
+          "mae": 6.0359433691031645,
+          "rmse": 7.569944738149108,
+          "bias": 0.48419692568808237
+        },
+        {
+          "group": "summer",
+          "model": "persistence",
+          "count": 92,
+          "mae": 4.523911662534063,
+          "rmse": 5.832602156675104,
+          "bias": 0.3332873871035496
+        },
+        {
+          "group": "summer",
+          "model": "ridge",
+          "count": 92,
+          "mae": 4.301655024727322,
+          "rmse": 5.367043370330845,
+          "bias": 0.4865593103965132
+        },
+        {
+          "group": "autumn",
+          "model": "persistence",
+          "count": 91,
+          "mae": 5.931710559971428,
+          "rmse": 8.58415723080184,
+          "bias": -0.14789377289377273
+        },
+        {
+          "group": "autumn",
+          "model": "ridge",
+          "count": 91,
+          "mae": 5.3392708915939515,
+          "rmse": 7.156879141312888,
+          "bias": 1.1557153322756548
+        }
+      ],
+      "interpretation": "retrospective_one_day_background_hindcast_not_policy_effect",
+      "production_enabled": false,
+      "input_availability_verified": false,
+      "limitations": [
+        "최종확정 관측·재분석 기상의 전일 값을 사용한 과거 재현 평가입니다. 당시 발표 시각·실제 예측 시점 가용성은 검증하지 않았습니다.",
+        "운영 예보에는 당시 발표된 잠정 관측과 기상 예보 원본이 추가로 필요합니다. 이 결과를 미래 농도 예측으로 표시하지 않습니다.",
+        "정책 변수·독립 CMAQ 감축 시나리오가 없으므로 차량·사업장 정책 적용 후 농도 반응을 검증하지 않습니다.",
+        "일상 구간은 학습기간 농도의 80백분위수 이하입니다. 건강·규제 기준이나 허용 오차 기준이 아닙니다.",
+        "평가 구간은 실제 관측 농도로 나눈 사후 성능 표입니다. 예측 시점에 일상·고농도 구간을 식별하는 능력을 검증한 것은 아닙니다.",
+        "기준 모델은 전일 농도 유지입니다. 기존 앱의 다른 모델보다 정확하다는 비교는 수행하지 않았습니다."
+      ],
+      "region": "44270",
+      "observed_source_labels": [
+        "AirKorea final hourly"
+      ],
+      "weather_source_labels": [
+        "CDS/reanalysis-era5-single-levels"
+      ],
+      "quality_filter": {
+        "pm": "observed, is_real=True, is_interpolated=False",
+        "weather": "reanalysis, is_interpolated=False, valid_hours=24; invalid fields kept missing",
+        "excluded_pm_days": 19,
+        "excluded_weather_days": 0
+      }
+    }
+  ],
+  "failures": []
+}

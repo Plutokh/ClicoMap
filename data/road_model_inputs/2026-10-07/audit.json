@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "fleet": {
+    "rows": 5176,
+    "districts": 25,
+    "fuel_labels": 15,
+    "reference_month": "202608",
+    "vehicles": 3146765,
+    "duplicate_keys": 0,
+    "row_balance_failures": 0,
+    "group_headers_confirmed_by": "seoul_fleet_202608.xlsx rows 7-8",
+    "derived_rows": 3948,
+    "grain": "district x use x vehicle_type x fuel; administrative-dong rows aggregated",
+    "emissions_share_ready": false,
+    "missing": [
+      "vehicle age/model year",
+      "vehicle size",
+      "district-specific VKT",
+      "speed",
+      "emission factors"
+    ],
+    "limitation": "2026 stock cannot directly allocate CAPSS 2023 inventory; includes source-labelled 기타 dong records"
+  },
+  "vkt": [
+    {
+      "year": 2023,
+      "source_rows": 25,
+      "regions": 18,
+      "derived_rows": 450,
+      "zero_cells": 4,
+      "unit": "km/vehicle/day",
+      "district_resolution": false,
+      "age_resolution": false,
+      "zero_interpretation": "source-reported zero; insufficient metadata to distinguish structural zero or lack of sample",
+      "methodology": "weighted estimates through 2024; do not splice with unprocessed 2025+ measurements",
+      "aggregate_warning": "계 rows overlap detailed rows and must never be summed as independent fleet categories"
+    },
+    {
+      "year": 2024,
+      "source_rows": 25,
+      "regions": 18,
+      "derived_rows": 450,
+      "zero_cells": 1,
+      "unit": "km/vehicle/day",
+      "district_resolution": false,
+      "age_resolution": false,
+      "zero_interpretation": "source-reported zero; insufficient metadata to distinguish structural zero or lack of sample",
+      "methodology": "weighted estimates through 2024; do not splice with unprocessed 2025+ measurements",
+      "aggregate_warning": "계 rows overlap detailed rows and must never be summed as independent fleet categories"
+    }
+  ],
+  "model_updated": false,
+  "training_ready": false,
+  "manual": {
+    "edition": "VII, April 2025",
+    "pages": 412,
+    "road_chapter_start_pdf_page": 171,
+    "hot_start_method_pdf_page": 176,
+    "printed_page": 148,
+    "deterioration_tables_pdf_pages": [
+      177,
+      178
+    ],
+    "emission_factor_example_pdf_page": 179,
+    "road_factor_appendix_start_pdf_page": 347,
+    "appendix_inventory_reference_year": 2020,
+    "factors_verified_for_capss_2023": false,
+    "scope": "full manual including factor appendix acquired; applicable factors not extracted or promoted"
+  },
+  "outstanding": [
+    "same-year district fleet age/type/fuel cross-table",
+    "local activity and speed distribution",
+    "complete auditable NOx factors and category crosswalk",
+    "policy participation and enforceable cost evidence",
+    "independent Korean CMAQ NOx-only policy-response scenarios"
+  ],
+  "failed_attempts": [
+    {
+      "source": "https://www.data.go.kr/data/15088483/fileData.do",
+      "outcome": "connection timeout; not acquired"
+    },
+    {
+      "source": "https://www.codil.or.kr/filebank/original/EC/OTKCEC240468/OTKCEC240468.pdf?stream=T",
+      "outcome": "TLS handshake timeout; not acquired"
+    }
+  ]
+}

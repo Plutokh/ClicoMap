@@ -11,10 +11,12 @@ from streamlit.testing.v1 import AppTest
 from planning_support import doc, value, emissions, add_policy
 
 ROOT = Path(__file__).resolve().parents[1]
-from clicomap.dashboard import planning_data as data, planning_calculation as calculation
-from clicomap.dashboard.plan_document import (dumps, fingerprint, is_stale, make_document, new_draft,
-    parse_document, report_html, research_comparisons, snapshot, validate_draft)
-from clicomap.scenarios.response_curve import RegionalResponseCurve
+from clicomap.dashboard import planning_data as data
+from clicomap.planning.documents import dumps, is_stale, make_document, parse_document, snapshot
+from clicomap.planning.drafts import new_draft
+from clicomap.planning.comparison import research_comparisons, calculate_emissions
+from clicomap.planning.contracts import PlanningInputs
+from clicomap.reporting.project_report import report_html
 
 
 def test_research_first_comparison_b_copy_and_stale_results(app):
@@ -63,7 +65,8 @@ def test_workflow_switch_preserves_each_plan_and_calculation(app):
     assert len(doc(app, 'emissions')['draft']['plans']['A']) == 1
     app.radio(key='pw_mode').set_value('research').run()
     assert doc(app) == before
-    app.radio(key='pw_mode').set_value('emissions').run()
+    assert 'emissions' not in app.radio(key='pw_mode').options
+    app.button(key='pw_open_legacy').click().run()
     assert len(doc(app, 'emissions')['draft']['plans']['A']) == 1
 
 
@@ -256,6 +259,9 @@ def test_period_grouping_matches_original_daily_engine(start, end, with_weather,
     codes = ['11110', '11140']
     capss = pd.DataFrame({'sgg_code': codes * 2, 'sector': ['도로이동오염원'] * 2 + ['제조업 연소'] * 2,
                          'year': [2023] * 4, 'nox_tpy': [100., np.nan, 200., 300.]})
+    # Explicitly known zeros in this synthetic case, not production imputation.
+    capss = pd.concat([capss, *[capss.iloc[2:].assign(sector=s, nox_tpy=0.)
+        for s in ('에너지산업 연소', '생산공정')]], ignore_index=True)
     edges = pd.DataFrame({'source_sgg': codes, 'receptor_sgg': codes[::-1],
                           'distance_km': [10., 10.], 'bearing_deg': [90., 270.], 'adjacent': [False, False]})
     policies = [PolicyScenario('ev_transition', ('11110',), '2024-02-28', '2024-12-31', 20., ramp_months=1, pollutants=('NOx',)),
@@ -268,7 +274,7 @@ def test_period_grouping_matches_original_daily_engine(start, end, with_weather,
     d['plans'].update(A=[asdict(p) for p in policies], reference=[asdict(p) for p in references])
     d['b_enabled'] = with_b
     d['plans']['B'] = [asdict(references[0])]
-    actual = pd.DataFrame(calculation.calculate_emissions(dumps(d), dumps({'test_case': [start, end, with_weather, with_b]}), capss, edges, weather, codes))
+    actual = pd.DataFrame(calculate_emissions(d, PlanningInputs(tuple(codes), {}, capss, edges, weather)))
     fields = ['reference_emission_tpy', 'scenario_emission_tpy', 'delta_emission_tpy', 'neighbor_emission_exposure_tpy']
     for plan in ('A', 'B') if with_b else ('A',):
         daily, _ = simulate_period(capss, edges, codes, policies if plan == 'A' else references, start, end, 2023, 'NOx', references,

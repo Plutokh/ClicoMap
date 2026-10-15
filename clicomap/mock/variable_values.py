@@ -1,5 +1,5 @@
 """
-시군구별 변수값 + PM2.5 historical + BAU 예측 Mock 생성기
+초기 데이터 구축과 과거 관측 부재 시 사용되는 명시적 Mock 생성기
 
 설계 원칙:
 1. 시도별 평균적 특성을 반영 (서울·인천·경기 = 높은 PM, 강원·제주 = 낮은 PM)
@@ -15,8 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .sgg_list import SGG_LIST, get_sgg_df
-from .beta_coefficients import VARIABLE_META
+from .sgg_list import get_sgg_df
 
 # 재현성을 위한 seed
 RNG = np.random.default_rng(42)
@@ -219,74 +218,8 @@ def generate_pm25_historical(years: list[int] = None) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def generate_bau_prediction(
-    years: list[int] = None,
-    baseline_2024: pd.DataFrame | None = None,
-) -> pd.DataFrame:
-    """
-    BAU 예측 (2025~2030) Mock.
-    연 -2%의 화면 시연 가정. 음영은 예시 범위이며 신뢰구간이 아님.
-
-    Args:
-        baseline_2024: Historical 2024 기준값을 직접 전달하면,
-            BAU가 이미 생성된 historical 데이터와 일관되게 연결됩니다.
-    """
-    if years is None:
-        years = list(range(2025, 2031))
-
-    if baseline_2024 is None:
-        baseline_2024 = generate_pm25_historical(years=[2024])
-    else:
-        baseline_2024 = baseline_2024[baseline_2024["year"] == 2024].copy()
-
-    rows = []
-    for _, row in baseline_2024.iterrows():
-        pm_2024 = row["pm25"]
-        # 추세 지속: 매년 -2% 감소
-        for y in years:
-            steps = y - 2024
-            pm_y = pm_2024 * (0.98 ** steps)
-            # Illustrative band, not an estimated prediction/confidence interval.
-            ci_width = pm_y * 0.15 * (1 + (steps - 1) * 0.05)
-            rows.append({
-                "sgg_code": row["sgg_code"],
-                "sgg_name": row["sgg_name"],
-                "sido": row["sido"],
-                "year": y,
-                "pm25_bau": round(pm_y, 2),
-                "pm25_lower": round(pm_y - ci_width, 2),
-                "pm25_upper": round(pm_y + ci_width, 2),
-                "baseline_year": 2024,
-                "baseline_pm25": pm_2024,
-                "baseline_status": row.get('value_status', '기준자료 있음' if pd.notna(pm_2024) else '기준자료 없음'),
-                "data_source": 'illustrative_projection',
-                "value_status": '시연용 예시' if pd.notna(pm_2024) else '2024년 기준값 부족 · 예시 미산출',
-            })
-
-    return pd.DataFrame(rows, columns=['sgg_code', 'sgg_name', 'sido', 'year', 'pm25_bau',
-        'pm25_lower', 'pm25_upper', 'baseline_year', 'baseline_pm25', 'baseline_status', 'data_source', 'value_status'])
 
 
-def get_combined_timeseries(sgg_code: str) -> pd.DataFrame:
-    """
-    특정 시군구의 historical + BAU 합친 시계열.
-    UI 차트용.
-    """
-    hist = generate_pm25_historical()
-    bau = generate_bau_prediction()
-    
-    hist_sgg = hist[hist["sgg_code"] == sgg_code].copy()
-    hist_sgg["mode"] = "Historical"
-    hist_sgg["pm25_lower"] = np.nan
-    hist_sgg["pm25_upper"] = np.nan
-    hist_sgg.rename(columns={"pm25": "value"}, inplace=True)
-    
-    bau_sgg = bau[bau["sgg_code"] == sgg_code].copy()
-    bau_sgg["mode"] = "BAU"
-    bau_sgg.rename(columns={"pm25_bau": "value"}, inplace=True)
-    
-    cols = ["sgg_code", "sgg_name", "sido", "year", "value", "mode", "pm25_lower", "pm25_upper"]
-    return pd.concat([hist_sgg[cols], bau_sgg[cols]], ignore_index=True)
 
 
 if __name__ == "__main__":
@@ -300,9 +233,6 @@ if __name__ == "__main__":
     print(hist.head())
     print(f"전체 row: {len(hist)}")
     
-    print("\n=== BAU 예측 (샘플) ===")
-    bau = generate_bau_prediction()
-    print(bau.head())
     
     print("\n=== 시도별 2024년 평균 ===")
     print(hist[hist["year"] == 2024].groupby("sido")["pm25"].mean().round(2).sort_values(ascending=False))

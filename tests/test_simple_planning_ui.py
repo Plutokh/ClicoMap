@@ -11,19 +11,23 @@ from clicomap.planning.documents import dumps, parse_document, is_stale
 def test_first_visit_hides_details_and_uses_engine_defaults(app):
     fresh = AppTest.from_file(str(ROOT / 'clicomap/app.py'), default_timeout=90).run()
     assert not fresh.exception
-    labels = {'배출 계산', '비교 기준 변경', '지역 현황과 자료 출처',
+    labels = {'배출 계산', '지역 현황과 자료 출처',
               '입력 방식 변경 · 시행 자료로 세부 산정',
-              '세부 설정 · 배출·농도·건강·비용', '계획 이름 변경'}
+              '세부 설정 · 배출·농도·건강·비용'}
     sections = {e.label: e for e in fresh.expander}
     assert labels <= sections.keys()
     assert all(not sections[label].proto.expanded for label in labels)
+    assert fresh.selectbox(key='pw_reference_mode')
+    assert fresh.text_input(key='pw_name')
     defaults = new_draft('emissions', fresh.selectbox(key='pw_region').value)
     for field in ('activity', 'factor'):
         assert fresh.number_input(key=f'pw_{field}').value == defaults[field]
-    for field in ('max_km', 'decay_km', 'spill'):
+    for field in ('max_km', 'decay_km'):
         assert fresh.slider(key=f'pw_{field}').value == defaults[field]
+    assert not any(s.key == 'pw_spill' for s in fresh.slider)
     assert fresh.button(key='pw_reset_defaults').disabled
-    assert not any('등록 정책 0개' in item.value for item in fresh.markdown)
+    assert sum('등록 정책 0개' in item.value for item in fresh.markdown) == 2
+    assert fresh.button(key='pw_new_A') and fresh.button(key='pw_new_B')
     assert fresh.number_input(key='long_term_rp_action_amount').value == 0.
 
 
@@ -34,7 +38,10 @@ def test_custom_values_survive_policy_save_mode_switch_import_and_reset(app):
     app.number_input(key='pw_activity').set_value(7.)
     app.number_input(key='pw_factor').set_value(2.)
     app.slider(key='pw_decay_km').set_value(90.)
-    app.slider(key='pw_spill').set_value(.55).run()
+    # A compatibility value from a saved plan remains round-trippable, without
+    # exposing a control that does not affect the current calculation.
+    app.session_state['pw_spill'] = .55
+    app.run()
     app.number_input(key='long_term_rp_goal_reduction').set_value(10.).run()
     app.button(key='long_term_rp_submit').click().run()
     app.button(key='pw_copy_b').click().run()
@@ -49,19 +56,20 @@ def test_custom_values_survive_policy_save_mode_switch_import_and_reset(app):
     app.radio(key='pw_mode').set_value('long_term').run()
     assert app.number_input(key='pw_activity').value == 7.
     assert app.slider(key='pw_decay_km').value == 90.
-    assert app.slider(key='pw_spill').value == .55
+    assert doc(app, 'long_term')['draft']['spill'] == .55
 
     restored, _ = parse_document(dumps(before), data.load_geography().sgg_code.tolist(), [])
     app.session_state['planning_documents']['long_term'] = restored
     app.session_state['planning_pending_import'] = 'long_term'
     app.run()
-    assert app.slider(key='pw_spill').value == .55
+    assert doc(app, 'long_term')['draft']['spill'] == .55
     before = deepcopy(doc(app, 'long_term'))
     app.button(key='pw_reset_defaults').click().run()
     current = doc(app, 'long_term')
     defaults = new_draft('emissions', current['draft']['region'])
-    for field in ('activity', 'factor', 'background', 'max_km', 'decay_km', 'spill'):
+    for field in ('activity', 'factor', 'background', 'max_km', 'decay_km'):
         assert current['draft'][field] == defaults[field]
+    assert current['draft']['spill'] == .55
     for field in ('plans', 'region', 'year', 'end_year', 'pollutant', 'name', 'b_enabled'):
         assert current['draft'][field] == before['draft'][field]
     assert current['calculation'] == before['calculation']

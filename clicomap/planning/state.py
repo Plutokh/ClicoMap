@@ -13,6 +13,8 @@ def copy_alternative(draft: PlanningRequest, source: PlanKey, target: PlanKey) -
         result['reductions'][target] = draft['reductions'][source] if active else 0.
     else:
         result['plans'][target] = deepcopy(draft['plans'][source]) if active else []
+        if 'multi_species' in result:
+            result['multi_species']['profiles'][target] = deepcopy(draft['multi_species']['profiles'][source]) if active else []
     if target == 'B':
         result['b_enabled'] = True
     return result

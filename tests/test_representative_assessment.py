@@ -103,10 +103,11 @@ def test_scenarios_only_direct_ab_and_editable_defaults(app, mode):
         app.checkbox(key='pw_cost_auto').check().run()
     app.radio(key=f'{mode}_rp_input_mode').set_value('emission_goal').run()
     app.number_input(key=f'{mode}_rp_goal_reduction').set_value(10.).run()
-    # Changing destination preserves the typed new scenario and enables B.
+    # Each alternative has its own unsaved inputs; selecting B enables it.
     app.button(key='pw_select_B').click().run()
     assert app.toggle(key='pw_b_enabled').value
-    assert app.number_input(key=f'{mode}_rp_goal_reduction').value == 10.
+    assert app.number_input(key=f'{mode}_rp_goal_reduction').value == 0.
+    app.number_input(key=f'{mode}_rp_goal_reduction').set_value(10.).run()
     app.button(key=f'{mode}_rp_submit').click().run()
     app.button(key='pw_select_A').click().run()
     app.number_input(key=f'{mode}_rp_goal_reduction').set_value(20.).run()

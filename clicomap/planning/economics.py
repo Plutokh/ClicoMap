@@ -69,6 +69,9 @@ def compare_costs(draft, calculation=None):
     entire policy package. Long-term investment is at t=0 and recurring amounts
     at each year-end. Short-term amounts are whole-window totals, undiscounted.
     """
+    if 'compound_comparison' in draft:
+        from .compound_costs import compare_compound_costs
+        return compare_compound_costs(draft)
     support = validate_support(draft.get('decision_support', {'version': 1}))
     config = support.get('economics', empty_economics())
     if not config['enabled'] or draft.get('project_kind') not in ('long_term', 'short_term'):

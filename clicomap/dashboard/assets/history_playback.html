@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{__THEME__}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--text);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input{font:inherit}
+button,select{color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.player{border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.eyebrow{display:none}h2{font-size:18px;line-height:1.3;margin:0 0 3px}p{margin:5px 0}
+.muted{font-size:12px;color:var(--muted)}.intro{margin:0;font-size:11px;line-height:1.35}
+.transport{position:sticky;top:0;z-index:3;background:var(--surface);padding:4px 0;border-bottom:1px solid var(--border)}
+.transport-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.datebar,.controls{display:flex;align-items:center;flex-wrap:wrap}.datebar{gap:5px;justify-content:space-between}
+.date{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.pill{background:var(--alt);border-radius:6px;padding:3px 7px;font-size:12px}
+.controls{gap:4px}.controls button,.controls select{padding:4px 7px;min-height:30px;font-size:12px}
+#play{background:var(--accent);color:var(--onaccent);border-color:var(--accent);min-width:88px}
+.timeline{width:100%;accent-color:var(--accent);margin:2px 0 0;height:14px;cursor:pointer}.timeline-label{display:none}
+.axislabels{display:flex;justify-content:space-between;font-size:10px;line-height:1.2;color:var(--muted)}.axislabels span:nth-child(2){color:var(--text)}
+.live{font-size:10px;line-height:1.2;min-height:12px;margin:2px 0 0;color:var(--muted)}
+.notice{border-left:3px solid #d98d34;padding:3px 7px;background:var(--alt);font-size:11px;line-height:1.3;margin:4px 0}
+.metrics{display:grid;grid-template-columns:repeat(var(--metric-count,3),minmax(0,1fr));gap:5px;margin:4px 0}
+.fieldbar{position:relative;display:flex;align-items:center;gap:8px;margin:5px 0;font-size:11px}.fieldbar>button{padding:4px 8px;font-size:12px}
+.field-options{position:absolute;top:100%;left:0;z-index:6;width:min(500px,calc(100vw - 34px));max-height:65vh;overflow-y:auto;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 5px 20px #0002}
+.field-options fieldset{border:0;padding:0;margin:7px 0}.field-options legend{font-weight:700;margin-bottom:3px}.field-options label{display:flex;align-items:center;gap:6px;padding:4px;font-size:12px}.field-options input{accent-color:var(--accent)}.field-options button{padding:4px 10px}.field-options label:has(input:disabled){color:var(--muted)}
+.metric{background:var(--alt);border-radius:8px;padding:5px 7px;min-width:0}.metric .label{font-size:11px;line-height:1.2;color:var(--muted)}
+.metric .value{font-weight:700;font-size:18px;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}.metric .unit{font-size:9px;line-height:1.2}.metric .delta{font-size:10px;line-height:1.2;min-height:12px}
+.baseline-note{font-size:10px;line-height:1.3;margin:3px 0;color:var(--muted)}
+.period-key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10px;line-height:1.3;margin:3px 0}.period-key span{border-left:8px solid;padding-left:4px}
+.period-key .before{border-color:#6a9bc3}.period-key .event{border-color:#d98d34}.period-key .after{border-color:#ae83ba}
+.context{display:block}.panel{border:1px solid var(--border);border-radius:8px;min-width:0}.context .panel{padding:5px 7px}.panel h3{font-size:12px;margin:0 0 3px}
+.chart{display:block;width:100%;height:125px}.weather{display:grid;grid-template-columns:repeat(var(--field-count,2),minmax(0,1fr));gap:6px;margin-top:6px}.weather .chart{height:82px}.weather .panel{padding:5px 4px}.weather .panel[hidden],.weather[data-count="0"]{display:none}
+.pm-notes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:10px;line-height:1.3;color:var(--muted)}.pm-notes p{margin:1px 0}
+.legendline{display:inline-block;width:15px;height:2px;vertical-align:middle;margin:0 4px 3px 0}
+.model-controls{display:flex;align-items:center;gap:5px}.model-controls select{font-size:10px;padding:2px 3px;min-width:0}.revision-swatch{height:0;border-top:2px dashed #6b65b9}
+.pm-heading{display:flex;align-items:center;justify-content:space-between;gap:5px}.pm-heading label{font-size:11px;white-space:nowrap}.pm-heading input,.model-details input{accent-color:#bd7c30}.model-swatch{height:0;border-top:2px dashed #bd7c30}.prediction-readout{font-size:11px;line-height:1.35;margin:3px 0;display:flex;flex-wrap:wrap;gap:2px 12px}.prediction-readout strong{font-variant-numeric:tabular-nums}.model-details{font-size:11px;border-top:1px solid var(--border);margin-top:3px}.model-details summary{font-size:11px;padding:2px 0}.model-details p{margin:3px 0;overflow-wrap:anywhere}.model-details label{display:block}
+.details-panel{border-top:1px solid var(--border);margin-top:4px}.map{width:100%;max-height:300px;display:block}
+.legend{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}.gradient{height:7px;flex:1;background:linear-gradient(to right,#dcefe9,#a3d2be,#e6cd84,#d77356)}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--border)}th{font-weight:600}
+summary{cursor:pointer;font-size:12px;padding:4px 0}.help{font-size:11px;padding-top:4px;border-top:1px solid var(--border);margin-top:5px}.checks{margin:8px 0;padding-left:18px;font-size:12px}.checks li{margin:3px 0}
+@media(max-width:650px){
+ .player{padding:8px}.intro{display:none}h2{font-size:16px}.transport-row{display:block}.datebar{margin-bottom:3px}.date{font-size:16px}
+ .controls{gap:3px}.controls button,.controls select{font-size:11px;min-height:28px;padding:3px 6px}#play{min-width:0}
+ .metrics{gap:3px}.metric{padding:4px 3px}.metric .label{font-size:9px;min-height:23px}.metric .value{font-size:14px}.metric .delta{font-size:9px}.metric .unit{font-size:8px}
+ .weather{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.weather[data-count="1"]{grid-template-columns:1fr}.weather .chart{height:72px}.chart{height:115px}.panel h3{font-size:10px}.notice{font-size:10px}.fieldbar{gap:5px}.fieldbar>span{font-size:10px}
+ .period-key{font-size:9px;gap:3px 7px}.baseline-note{font-size:9px}.pm-notes{font-size:9px}.help>strong{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body>
+<section class="player" aria-label="정책 시행 전후 실측·모델·선택 변수 재생">
+<div class="eyebrow">과거 관측 재생 · 하루 1프레임</div><h2 id="heading"></h2>
+<p class="muted intro">하루 1프레임 · 농도·선택 변수·주변 관측을 같은 날짜로 비교합니다. 재생 사이에 값을 보간하지 않습니다.</p>
+<div class="transport"><div class="transport-row"><div class="datebar"><span class="date" id="date"></span><span class="pill" id="relative"></span></div>
+<div class="controls"><button id="play" type="button" aria-pressed="false">▶ 현재일부터 재생</button><button id="full-play" type="button">전체 15일 재생</button><button id="previous" aria-label="이전 날짜" type="button">←</button><button id="next" aria-label="다음 날짜" type="button">→</button><button id="event-day" type="button" aria-label="시행일로 이동">시행일</button><label for="speed" class="muted">속도</label><select id="speed" aria-label="재생 속도"><option value="1500">0.5배</option><option value="750" selected>1배</option><option value="375">2배</option></select></div></div>
+<label for="day" class="muted timeline-label">재생 날짜 · 좌우 방향키로 하루씩 이동</label><input class="timeline" id="day" type="range" min="0" max="14" step="1" value="7" aria-label="재생 날짜">
+<div class="axislabels"><span id="start"></span><span>공고 적용일</span><span id="end"></span></div>
+<p class="live" id="status" aria-live="polite"></p></div>
+<p id="notice" class="notice"></p>
+<div class="fieldbar" id="field-selector"><button id="choose-fields" type="button" aria-expanded="false" aria-controls="field-options">함께 볼 변수 선택</button><span id="selected-fields" class="muted"></span><div id="field-options" class="field-options" hidden><strong>함께 볼 변수 · 최대 3개</strong><p class="muted">PM2.5는 항상 표시합니다. 선택을 바꾸면 같은 날짜에서 정지합니다. 표시 변수 선택은 모델 입력을 바꾸지 않습니다.</p><div id="field-groups"></div><button id="close-fields" type="button">선택 완료</button></div></div>
+<div id="metrics" class="metrics"></div>
+<p class="baseline-note">카드 변화량: <strong>시행 직전 3일 평균 대비</strong> · <span id="wind"></span></p><div class="period-key" aria-label="비교 기간 색상"><span class="before">직전 3일 · 파랑 점선=평균</span><span class="event">시행일</span><span class="after">직후 3일 · 보라 점선=평균</span></div>
+<div class="context"><div class="panel"><div class="pm-heading"><h3>PM2.5 · 실측과 모델 비교</h3><span class="model-controls"><label><input id="show-model" type="checkbox" checked>모델선</label><select id="model-view" aria-label="모델 비교 보기"><option value="baseline">기존</option><option value="revision">보완</option><option value="both">개선 전후</option></select></span></div><svg id="pmchart" class="chart" role="img" aria-label="선택 지역 실측·주변 평균·기존과 보완 모델 PM2.5 시계열"></svg><div class="prediction-readout" id="prediction-readout" aria-live="off"></div><div class="pm-notes"><span><span class="legendline" style="background:var(--accent)"></span>지역 실측 <span class="legendline" style="background:#ba7795"></span>주변 평균 <span id="model-key"><span class="legendline model-swatch"></span>기존 추정</span> <span id="revision-key"><span class="legendline revision-swatch"></span>보완 추정</span></span><p id="neighbor"></p><span id="pm-periods"></span><span id="input-timing">차이=실측−추정 · 전일까지 입력 · 옅은 선=재생 전 날짜</span></div><details class="model-details"><summary>이 기간 오차·모델 입력·해석</summary><p id="model-metrics"></p><p id="model-inputs"></p><p id="revision-inputs"></p><p id="revision-signals"></p><label><input id="show-range" type="checkbox">과거 잔차 90% 범위 함께 보기</label><p class="muted">범위는 이전 기간 오차로 보정한 참고 구간입니다. 표시 기간의 실제 포함률은 위 수치로 확인하며, 90% 포함을 보장하지 않습니다.</p><p id="model-source" class="muted"></p><p class="muted" id="model-scope">하루 앞 모델의 과거 재현입니다. 차이=실측 − 모델. 양수는 모델이 낮게, 음수는 높게 추정한 날입니다. 모델 오차·외부 요인이 함께 남으므로 차이를 정책효과로 해석할 수 없습니다. 함께 볼 변수 선택은 모델 입력을 바꾸지 않습니다.</p></details></div></div>
+<div id="weather" class="weather"></div>
+<details class="details-panel"><summary>주변 지역 지도·공고 범위·날짜별 값</summary><svg id="map" class="map" viewBox="0 0 480 300" role="img" aria-label="선택 날짜의 지역별 관측 농도와 바람 방향 지도"></svg><div class="legend"><span>0</span><span class="gradient"></span><span id="colorMax"></span><span>µg/m³</span></div><p class="muted">회색=관측값 없음 · 진한 테두리=선택 지역 · 화살표=바람이 향하는 방향, 길이는 풍속과 무관</p><p class="muted">중심점 75km 이내의 가까운 최대 5곳을 고정해 비교합니다. 전부 유효한 날만 평균하며, 미시행 대조군이나 검증된 전달 경로를 뜻하지 않습니다.</p>
+<details><summary>선택 날짜의 지역별 값·자료 공백</summary><div class="tablewrap"><table><thead id="tablehead"></thead><tbody id="tablebody"></tbody></table></div></details>
+</details>
+<div class="help"><strong>관측 변화입니다. 정책 효과는 아직 분리하지 못했습니다.</strong><details><summary>선택일 공고 기록·자료 출처·해석 범위</summary><p id="notice-detail"></p><ul class="checks"><li>선택한 기상·다른 오염물질도 농도와 함께 바뀌었는지 확인하세요.</li><li>주변 지역도 비슷하게 움직이는지, 같은 공고 적용 범위인지 확인하세요.</li><li>국외 유입·황사·습도·시설 가동·실제 정책 준수는 이번 재생 자료만으로 분리하지 못합니다.</li></ul><p>함께 변한 값은 정책의 인과 효과나 요인별 물리적 기여율을 입증하지 않습니다. 공고는 실제 시설별 이행 강도를 보장하지 않습니다.</p><p class="muted">PM2.5: 유효한 AirKorea 관측 일평균 · 기상: 품질 조건을 통과한 일별 자료. 실시간 예보·정책 시뮬레이션과 구분합니다. 일평균은 공고의 06~21시 평균이 아닙니다. 풍향은 일평균 u/v 벡터의 참고 방향으로, 하루 안의 변화를 보여주지 못합니다.</p><p class="muted" id="gas-source"></p><p class="muted">카드·점선 기준은 공고 적용일 직전 3일 평균입니다. 3일 모두 유효해야 산출하며, 결측은 보간하지 않습니다. 그래프 축·지도 색상 범위는 재생 중 고정됩니다.</p><p class="muted" id="source"></p></details></div>
+</section><script id="replay-data" type="application/json">__PAYLOAD__</script>
+<script>
+'use strict';
+const P=JSON.parse(document.getElementById('replay-data').textContent), $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+let index=P.initial_index, timer=null;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const comparison=P.prediction_summary||{matched_days:0,expected_days:P.frames.length,mae:null,rmse:null,bias:null,interval_coverage:null,imputed_days:0};
+const revisionComparison=P.revision_summary||{matched_days:0,expected_days:P.frames.length,old_mae:null,new_mae:null,improvement_percent:null,new_rmse:null,new_bias:null,interval_coverage:null};
+$('model-view').value=revisionComparison.matched_days?'both':'baseline';for(const option of $('model-view').options)if(option.value!=='baseline')option.disabled=revisionComparison.matched_days===0;
+$('show-model').checked=comparison.matched_days>0;$('show-model').disabled=comparison.matched_days===0;$('show-range').disabled=comparison.matched_days===0;
+const optional=P.fields.filter(f=>f.key!=='pm25'), coverage=new Map(optional.map(f=>[f.key,P.frames.filter(day=>day.values[P.region][f.key]!==null).length]));
+let selected=['wind_speed_mean_ms','pblh_m'].filter(key=>coverage.get(key)>0);
+if(!selected.length)selected=optional.filter(f=>coverage.get(f.key)>0).slice(0,2).map(f=>f.key);
+const shownFields=()=>P.fields.filter(f=>f.key==='pm25'||selected.includes(f.key));
+const style=getComputedStyle(document.documentElement), accent=style.getPropertyValue('--accent').trim(), muted=style.getPropertyValue('--muted').trim(), border=style.getPropertyValue('--border').trim();
+function node(tag,attrs={},value=null){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==null)n.textContent=value;return n}
+function label(svg,x,y,value,attrs={}){svg.appendChild(node('text',{x,y,fill:muted,'font-size':11,...attrs},value))}
+function number(v,digits=1){return v===null?'자료 없음':v.toLocaleString('ko-KR',{maximumFractionDigits:digits,minimumFractionDigits:digits})}
+function delta(v,base,digits=1){if(v===null)return '선택일 자료 없음';if(base.mean===null)return `직전 ${base.valid_days}/3일 · 기준 미산출`;let d=v-base.mean;return `기준 대비 ${d>=0?'+':''}${number(d,digits)}`}
+function direction(v){if(v===null)return '풍향 미표시 · 결측/평균벡터 작음';const c=['북','북동','동','남동','남','남서','서','북서'][Math.round(v/45)%8];return `${c}풍 · ${Math.round(v)}°에서 불어옴`}
+function color(v){if(v===null)return '#9aa4ac';const stops=[[220,239,233],[163,210,190],[230,205,132],[215,115,86]],t=Math.max(0,Math.min(1,v/P.color_max))*3,a=Math.min(2,Math.floor(t)),f=t-a;return `rgb(${stops[a].map((c,j)=>Math.round(c+(stops[a+1][j]-c)*f)).join(',')})`}
+function path(values,x,y){let s='',open=false;values.forEach((v,i)=>{if(v===null){open=false;return}s+=(open?' L':' M')+x(i)+','+y(v);open=true});return s}
+function chart(svg,field,withNeighbor=false){
+ svg.replaceChildren();const h=svg.clientHeight||82,w=Math.max(120,Math.round(svg.clientWidth)||480),l=w<200?31:42,r=18,t=7,b=22;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const values=P.frames.map(f=>f.values[P.region][field]),neighbors=P.frames.map(f=>f.neighbor_pm25),model=P.frames.map(f=>f.values[P.region].pm25_prediction??null),lower=P.frames.map(f=>f.values[P.region].pm25_prediction_lower??null),upper=P.frames.map(f=>f.values[P.region].pm25_prediction_upper??null);
+ const show=withNeighbor&&$('show-model').checked,range=show&&$('show-range').checked,mode=$('model-view').value;
+ const showOld=show&&mode!=='revision',showNew=show&&mode!=='baseline';
+ const revised=P.frames.map(f=>f.values[P.region].pm25_revision??null),revisedLower=P.frames.map(f=>f.values[P.region].pm25_revision_lower??null),revisedUpper=P.frames.map(f=>f.values[P.region].pm25_revision_upper??null);
+ // The scale includes every displayed date and never changes while playing.
+ const valid=values.concat(withNeighbor?neighbors:[],showOld?model:[],showNew?revised:[],range&&showOld?upper:[],range&&showOld?lower:[],range&&showNew?revisedLower:[],range&&showNew?revisedUpper:[]).filter(v=>v!==null);
+ let min=field==='temperature_2m_c'?Math.min(0,...valid):0,max=Math.max(...valid,min+1);max+=(max-min)*.13;
+ const x=i=>l+i/(P.frames.length-1)*(w-l-r),y=v=>h-b-(v-min)/(max-min)*(h-t-b);
+ for(const [from,to,fill] of [[3.5,6.5,'#6a9bc3'],[6.5,7.5,'#d98d34'],[7.5,10.5,'#ae83ba']])svg.appendChild(node('rect',{x:x(from),y:t,width:x(to)-x(from),height:h-t-b,fill,opacity:.13}));
+ for(let j=0;j<3;j++){let v=min+(max-min)*j/2;svg.appendChild(node('line',{x1:l,x2:w-r,y1:y(v),y2:y(v),stroke:border}));label(svg,l-5,y(v)+4,number(v,field==='pblh_m'?0:(P.fields.find(f=>f.key===field).digits??1)),{'text-anchor':'end'})}
+ for(const i of [0,7,14])label(svg,x(i),h-10,P.frames[i].date.slice(5),{'text-anchor':'middle'});
+ const before=P.baseline[P.region][field].mean,post=values.slice(8,11),after=post.length===3&&post.every(v=>v!==null)?post.reduce((a,b)=>a+b,0)/3:null;
+ for(const [from,to,mean,stroke] of [[3.5,6.5,before,'#4b83af'],[7.5,10.5,after,'#965ba8']])if(mean!==null)svg.appendChild(node('line',{x1:x(from),x2:x(to),y1:y(mean),y2:y(mean),stroke,'stroke-width':1.5,'stroke-dasharray':'4 3'}));
+ const fieldInfo=P.fields.find(f=>f.key===field);svg.appendChild(node('desc',{},fieldInfo.label+' · 직전 3일 평균 '+number(before,fieldInfo.digits??1)+' · 직후 3일 평균 '+number(after,fieldInfo.digits??1)+' '+fieldInfo.unit+(showOld?' · 기존 추정 '+number(model[index]):'')+(showNew?' · 보완 추정 '+number(revised[index]):'')));
+ if(withNeighbor)$('pm-periods').textContent='직전 '+number(before)+' → 직후 '+number(after)+' µg/m³';
+ function drawBand(lo,hi,color,series){let run=[];function band(){if(run.length>1){const d='M'+run.map(i=>x(i)+','+y(hi[i])).join(' L')+' L'+run.slice().reverse().map(i=>x(i)+','+y(lo[i])).join(' L')+' Z';svg.appendChild(node('path',{d,fill:color,opacity:.12,'data-series':series}))}run=[]}for(let i=0;i<=index;i++){if(lo[i]===null||hi[i]===null)band();else run.push(i)}band()}
+ if(range&&showOld)drawBand(lower,upper,'#bd7c30','model-range');if(range&&showNew)drawBand(revisedLower,revisedUpper,'#6b65b9','revision-range');
+ function line(v,c,series,dash=null){const attrs={fill:'none',stroke:c,'data-series':series};if(dash)attrs['stroke-dasharray']=dash;svg.appendChild(node('path',{...attrs,d:path(v,x,y),'stroke-width':1.5,opacity:.22}));svg.appendChild(node('path',{...attrs,d:path(v.map((v,i)=>i<=index?v:null),x,y),'stroke-width':2.5}));if(v[index]!==null)svg.appendChild(node('circle',{cx:x(index),cy:y(v[index]),r:4,fill:c,'data-series':series}))}
+ if(withNeighbor)line(neighbors,'#ba7795','neighbors');if(showOld)line(model,'#bd7c30','model','6 4');if(showNew)line(revised,'#6b65b9','revision','2 3');line(values,accent,'observed');
+ for(const [visible,points,color,series] of [[showOld,model,'#bd7c30','current-error'],[showNew,revised,'#6b65b9','revision-error']])if(visible&&points[index]!==null&&values[index]!==null)svg.appendChild(node('line',{x1:x(index),x2:x(index),y1:y(points[index]),y2:y(values[index]),stroke:color,'stroke-width':2,opacity:.65,'data-series':series}));
+ svg.appendChild(node('line',{x1:x(index),x2:x(index),y1:t,y2:h-b,stroke:muted,'stroke-dasharray':'2 3'}));
+}
+function signed(v){return v===null?'자료 없음':(v>0?'+':'')+number(v)}
+function prediction(){
+ const frame=P.frames[index],local=frame.values[P.region],meta=frame.prediction||{},estimate=local.pm25_prediction??null,error=local.prediction_error??null;
+ const reasons={observed_reference_mismatch:'현재 관측과 재현 원장이 달라 비교 제외',target_or_previous_pm_missing:'대상일 또는 전일 농도 결측',insufficient_chronological_history:'시간 분리 평가 자료 부족',unavailable:'이 날짜의 모델 자료 없음'};
+ const revised=local.pm25_revision??null,revisionError=local.revision_error??null,mode=$('model-view').value;
+ const oldText=estimate===null?(reasons[meta.status]||'이 날짜의 기존 추정 없음'):`기존 ${number(estimate)} · 차이 ${signed(error)}`;
+ const newText=revised===null?'이 날짜의 보완 자료 없음':`보완 ${number(revised)} · 차이 ${signed(revisionError)}`;
+ const current=mode==='both'?oldText+' → '+newText+' µg/m³':mode==='revision'?newText+' µg/m³':oldText+' µg/m³';
+ const summary=mode==='baseline'?`이 ${comparison.expected_days}일 평균절대오차 ${number(comparison.mae)} µg/m³ · 비교 ${comparison.matched_days}/${comparison.expected_days}일`:`같은 날짜 MAE ${number(revisionComparison.old_mae)} → ${number(revisionComparison.new_mae)} µg/m³ · 비교 ${revisionComparison.matched_days}/${revisionComparison.expected_days}일`;
+ $('prediction-readout').replaceChildren();for(const text of [current,summary]){const span=document.createElement('strong');span.textContent=text;$('prediction-readout').appendChild(span)}
+ $('model-key').hidden=!$('show-model').checked||mode==='revision';$('revision-key').hidden=!$('show-model').checked||mode==='baseline';
+ $('model-metrics').textContent=`선택 지역·표시 기간만의 오차: MAE ${number(comparison.mae)} · RMSE ${number(comparison.rmse)} · 평균 실측 − 모델 ${signed(comparison.bias)} µg/m³. 과거 잔차 범위 실제 포함률 ${comparison.interval_coverage===null?'자료 없음':number(comparison.interval_coverage*100)+'%'} (${comparison.matched_days}일). 입력 중앙값 대체 ${comparison.imputed_days}일. 전체 연도 성능·정책효과의 검증 수치가 아닙니다.`;
+ const name={persistence:'전일 농도 유지',ridge_original_features:'농도 이력·기상 회귀',ridge_augmented:'농도 이력·확장 기상 회귀'}[meta.model]||'자료 없음';
+ const inputs=meta.model==='persistence'?'입력은 전일 PM2.5뿐이며 기상을 사용하지 않습니다.':meta.model?'입력은 1·2·7일 전 PM2.5와 이전 7·30일 평균, 전일 풍속·혼합 높이·강수·기온과 대상일 달력입니다.'+(meta.model==='ridge_augmented'?' 전일 바람 u/v·이슬점·로그 기상과 3일 전 농도·지수가중 이력도 사용합니다.':''):'';
+ $('model-inputs').textContent=`선택일 모형: ${name}. ${inputs} ${meta.prediction_input_date?'최근 관측 입력일 '+meta.prediction_input_date+' · 재적합 종료 '+meta.prediction_train_end+' · 잔차 보정 종료 '+meta.prediction_calibration_end+'.':''} ${meta.inputs_imputed===true?'이 날짜는 일부 입력을 학습기간 중앙값으로 대체했습니다.':''}`;
+ $('model-source').textContent=P.prediction_source?'하루 앞 모델 추정 · 기존 연구의 사전 선택 절차를 연도별로 재현했습니다. 최종확정 관측·재분석 자료이며 당시 발표 시점의 이용 가능성은 미검증입니다. 당시 실제 발행한 예보가 아닙니다. 원장 SHA256: '+P.prediction_source.ledger_sha256:(P.prediction_status||'모델 원장 미연결 · 실측 재생은 유지합니다.');
+ const revisionMeta=frame.revision||{},revisionName={baseline:'기존 모형 유지',daily_hgb:'일별 입력·비선형 회귀',momentum_hgb:'전날 시간대별 추세 추가',extended_hgb:'가스·주변·시차 정보 추가',extended_hgb_deeper:'가스·주변·시차 정보·확장 비선형 회귀',local_ridge:'지역별 규제 회귀',pooled_poisson:'v4 참고 구조·확장 입력',late_persistence:'전날 늦은 농도 유지 참고'}[revisionMeta.model]||'자료 없음';
+ $('revision-inputs').textContent=revisionComparison.matched_days?`보완 선택: ${revisionName}. 지역 회귀와 전국 공동 학습 후보 중 지역별 이전 상반기 오차로 선택했습니다. 같은 날짜 MAE ${number(revisionComparison.old_mae)} → ${number(revisionComparison.new_mae)}, 보완 RMSE ${number(revisionComparison.new_rmse)} µg/m³, 범위 실제 포함률 ${revisionComparison.interval_coverage===null?'자료 없음':number(revisionComparison.interval_coverage*100)+'%'}. 당시 발행 예보가 아닌 반복된 과거 자료 평가입니다.`:(P.revision_status||'보완 비교 자료 없음');
+ $('revision-signals').textContent=revised!==null?`입력에 추가한 신호의 예: 전날 초반 6시간 ${number(local.revision_early6??null)} → 늦은 6시간 ${number(local.revision_late6??null)} µg/m³ · 전날 일평균 ${number(local.revision_prior_daily??null)} · 전날 주변 평균 ${number(local.revision_prior_neighbor??null)}. 서로 다른 구간의 참여 측정소는 다를 수 있으며, 이 신호를 오차의 확정 원인·물리적 기여율로 해석하지 않습니다.`:'';
+ if(P.model_protocol==='v4_matched'){
+  $('input-timing').textContent='차이=실측−추정 · 당일 확정 기상 포함 · 옅은 선=재생 전 날짜';
+  $('model-scope').textContent='동결 v4와 보완 모형의 회고 재현입니다. 차이=실측−추정이며 정책효과가 아닙니다. 함께 볼 변수 선택은 모델 입력을 바꾸지 않습니다.';
+  $('model-inputs').textContent=`기준: 동결 v4 자체. 당일 확정 ERA5 기상과 전일 농도·가스·화재 이력을 이용하는 회고 재현입니다. 학습 종료 ${meta.prediction_train_end||'자료 없음'} · 이전 잔차 보정 종료 ${meta.prediction_calibration_end||'자료 없음'}.`;
+  $('model-source').textContent='당시 발행한 예보가 아닙니다. 기준 범위는 과거 절대잔차, 보완 범위는 과거 조건별 잔차입니다. 같은 보정법 대조는 앱의 v4 비교표를 확인하세요. 고농도·급등일의 포함률은 90% 목표에 미달합니다.';
+  $('revision-inputs').textContent=`보완: 기존 입력의 학습 구조 강화. 시차 추가 후보는 개발 결과가 더 나빠 채택하지 않았습니다. 같은 표시일 MAE ${number(revisionComparison.old_mae)} → ${number(revisionComparison.new_mae)} µg/m³. 전체 연도·고농도 결과는 별도 평가표를 확인하세요.`;
+  $('revision-signals').textContent='당일 실측은 해당 날짜의 모든 지역 예측 뒤에만 이후 날짜의 범위 보정에 이용합니다. 잔차를 정책 효과로 해석하지 않습니다.';
+ }
+}
+function map(){const svg=$('map');svg.replaceChildren();const frame=P.frames[index];const defs=node('defs'),marker=node('marker',{id:'arrow',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'});marker.appendChild(node('path',{d:'M0,0 L10,5 L0,10 z',fill:'#1d4e68'}));defs.appendChild(marker);svg.appendChild(defs);label(svg,453,19,'N ↑',{'text-anchor':'end'});P.regions.forEach(region=>{let values=frame.values[region.code],poly=node('path',{d:region.path,fill:color(values.pm25),stroke:region.code===P.region?accent:border,'stroke-width':region.code===P.region?2.8:1,'fill-rule':'evenodd'});poly.appendChild(node('title',{},`${region.name} · ${number(values.pm25)} µg/m³`));svg.appendChild(poly);let [cx,cy]=region.center;if(values.wind_from_deg!==null){let angle=((values.wind_from_deg+180)%360)*Math.PI/180,dx=Math.sin(angle)*22,dy=-Math.cos(angle)*22;svg.appendChild(node('line',{x1:cx-dx/2,y1:cy-dy/2,x2:cx+dx/2,y2:cy+dy/2,stroke:'#1d4e68','stroke-width':2.1,'marker-end':'url(#arrow)'}))}label(svg,cx,cy+21,region.name.split(' ').slice(-1)[0],{'text-anchor':'middle',fill:style.getPropertyValue('--text').trim(),'font-size':12,'font-weight':region.code===P.region?700:400})})}
+function table(){const frame=P.frames[index],head=document.createElement('tr');['지역','공고 범위',...shownFields().map(f=>f.label+' ('+f.unit+')'),'기존 추정 (µg/m³)','실측 − 기존 (µg/m³)','보완 추정 (µg/m³)','실측 − 보완 (µg/m³)','일평균 풍향'].forEach(value=>{const e=document.createElement('th');e.textContent=value;head.appendChild(e)});$('tablehead').replaceChildren(head);$('tablebody').replaceChildren();for(const region of P.regions){const tr=document.createElement('tr'),values=frame.values[region.code];[region.name,region.in_announced_scope?'공고에 포함':'이 공고 범위 밖·미시행 미확인',...shownFields().map(f=>number(values[f.key],f.digits??1)),number(values.pm25_prediction??null),signed(values.prediction_error??null),number(values.pm25_revision??null),signed(values.revision_error??null),direction(values.wind_from_deg)].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.appendChild(td)});$('tablebody').appendChild(tr)}}
+function draw(){const frame=P.frames[index],local=frame.values[P.region];$('date').textContent=frame.date+' · 일평균';$('relative').textContent=frame.relative_day===0?'공고 적용일':`공고일 ${frame.relative_day>0?'+':''}${frame.relative_day}일`;$('day').value=index;$('day').setAttribute('aria-valuetext',frame.date);$('previous').disabled=index===0;$('next').disabled=index===P.frames.length-1;let notice=frame.relative_day===0?'이 날은 선택한 공고의 적용일입니다. 실제 시설별 이행 강도는 미확인입니다.':'선택 공고의 적용일은 '+P.event.date+'입니다. 날짜가 다르다고 다른 조치가 없었다는 뜻은 아닙니다.';if(frame.other_announcements.length)notice+=' 다른 조치 기록도 있습니다: '+frame.other_announcements.map(e=>e.label+(e.stage==='official_report_search_index'?' (회고 보도·원문 다운로드 미검증)':'')).join(' / ');$('notice-detail').textContent=notice;$('notice').textContent=(frame.relative_day===0?'공고 적용일 · 시설별 이행 강도 미확인':'선택 공고 '+P.event.date+' · 다른 날의 조치 여부 미확인')+(frame.other_announcements.length?' · 다른 조치 기록 '+frame.other_announcements.length+'건(상세 확인)':'');
+$('metrics').replaceChildren();$('metrics').style.setProperty('--metric-count',shownFields().length);for(const f of shownFields()){const box=document.createElement('div');box.className='metric';for(const [cls,text] of [['label',f.label],['value',number(local[f.key],f.digits??1)],['unit',f.unit],['delta',delta(local[f.key],P.baseline[P.region][f.key],f.digits??1)]]){const e=document.createElement('div');e.className=cls;e.textContent=text;box.appendChild(e)}$('metrics').appendChild(box)}
+$('wind').textContent=direction(local.wind_from_deg);map();chart($('pmchart'),'pm25',true);prediction();optional.filter(f=>selected.includes(f.key)).forEach(f=>chart($('chart-'+f.key),f.key));$('neighbor').textContent=`주변 PM2.5: ${number(frame.neighbor_pm25)} µg/m³ · 유효 ${frame.neighbor_valid}/${P.regions.length-1}곳`;
+table();if(timer===null){$('play').textContent=index===P.frames.length-1?'▶ 처음부터 재생':'▶ 현재일부터 재생';$('status').textContent=`${index+1}/${P.frames.length}일 · 정지 상태. 선택한 변수의 원본 결측을 유지합니다.`;}}
+function pause(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent=index===P.frames.length-1?'▶ 처음부터 재생':'▶ 현재일부터 재생';$('play').setAttribute('aria-pressed','false')}
+function play(){if(index===P.frames.length-1)index=0;timer=setInterval(()=>{index++;draw();if(index===P.frames.length-1){pause();$('status').textContent='마지막 날짜입니다. 재생이 끝났습니다.'}},Number($('speed').value));$('play').textContent='Ⅱ 일시정지';$('play').setAttribute('aria-pressed','true');$('status').textContent='재생 중 · 하루 1프레임. 날짜 슬라이더를 움직이면 정지합니다.';draw()}
+$('play').onclick=()=>{if(timer===null)play();else{pause();draw()}};$('full-play').onclick=()=>{pause();index=0;play()};$('previous').onclick=()=>{pause();index=Math.max(0,index-1);draw()};$('next').onclick=()=>{pause();index=Math.min(P.frames.length-1,index+1);draw()};$('event-day').onclick=()=>{pause();index=P.initial_index;draw()};$('day').oninput=e=>{pause();index=Number(e.target.value);draw()};$('speed').onchange=()=>{if(timer!==null){pause();play()}};
+$('show-model').onchange=()=>{pause();draw()};$('show-range').onchange=()=>{pause();draw()};
+$('model-view').onchange=()=>{pause();draw()};
+function suspend(){if(timer!==null){pause();draw();$('status').textContent='화면을 떠나 재생을 멈췄습니다. 같은 날짜에서 이어 볼 수 있습니다.'}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});window.addEventListener('pagehide',pause);
+// A Streamlit tab hides the iframe without changing document.hidden.
+// Observe actual host visibility as well; downloaded standalone files have no host.
+if(window.frameElement){const host=window.frameElement;const visibility=new MutationObserver(()=>{if(!host.getClientRects().length||getComputedStyle(host).visibility==='hidden')suspend()});for(let el=host;el;el=el.parentElement)visibility.observe(el,{attributes:true,attributeFilter:['hidden','style','class','aria-hidden']});new host.ownerDocument.defaultView.IntersectionObserver(entries=>{if(!entries[0].isIntersecting)suspend()}).observe(host)}
+
+function setMenu(open){$('field-options').hidden=!open;$('choose-fields').setAttribute('aria-expanded',String(open))}
+function syncFields(){
+ $('selected-fields').textContent=selected.length?optional.filter(f=>selected.includes(f.key)).map(f=>f.label).join(' · '):'PM2.5만 표시';
+ $('choose-fields').textContent='함께 볼 변수 선택 · '+selected.length+'/3';
+ for(const input of $('field-groups').querySelectorAll('input')){input.checked=selected.includes(input.value);input.disabled=coverage.get(input.value)===0||(!input.checked&&selected.length>=3)}
+ $('weather').dataset.count=selected.length;$('weather').style.setProperty('--field-count',Math.max(1,selected.length));
+ for(const panel of $('weather').children)panel.hidden=!selected.includes(panel.dataset.field);
+}
+function setupFields(){
+ const groups=[...new Set(optional.map(f=>f.group||'기상'))];
+ for(const group of groups){const section=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent=group;section.appendChild(legend);
+  for(const field of optional.filter(f=>(f.group||'기상')===group)){const label=document.createElement('label'),input=document.createElement('input'),text=document.createElement('span');input.type='checkbox';input.value=field.key;input.setAttribute('aria-label',field.label+' 함께 보기');
+   const valid=coverage.get(field.key);text.textContent=field.label+' · '+field.unit+' · '+(valid?'유효 '+valid+'/'+P.frames.length+'일':'이 기간 자료 없음');label.append(input,text);section.appendChild(label);
+   input.onchange=()=>{pause();selected=input.checked?[...selected,field.key]:selected.filter(key=>key!==field.key);syncFields();draw()};
+  }$('field-groups').appendChild(section);
+ }
+ $('choose-fields').onclick=()=>setMenu($('field-options').hidden);$('close-fields').onclick=()=>{setMenu(false);$('choose-fields').focus()};
+ document.addEventListener('click',e=>{if(!$('field-selector').contains(e.target))setMenu(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('field-options').hidden){setMenu(false);$('choose-fields').focus()}});
+ $('gas-source').textContent=P.copollutant_source?'NO₂·CO·O₃: AirKorea 도시대기 일평균. 해당 물질이 18시간 이상 유효한 측정소를 시군구 등가 평균했습니다. 물질별 참여 측정소는 다를 수 있습니다. 원장의 날짜를 실제 관측일로 복원했으며 NO₂·O₃는 ppm에서 ppb로 환산했습니다. 당시 실시간 이용 가능성은 미검증입니다. 원장 SHA256: '+P.copollutant_source.inputs.daily.sha256:(P.copollutant_status||'다른 오염물질 자료 미연결');
+ syncFields();
+}
+
+$('heading').textContent=P.regions[0].name+' · 시행 전후 15일';$('start').textContent=P.frames[0].date;$('end').textContent=P.frames[P.frames.length-1].date;$('colorMax').textContent=P.color_max;
+const source=document.createElement('a');try{const url=new URL(P.event.source_url);if(url.protocol==='https:'){source.href=url.href;source.target='_blank';source.rel='noopener noreferrer';source.textContent='공식 시행 공고 원문';$('source').appendChild(source)}}catch{}
+for(const f of optional){const panel=document.createElement('div');panel.className='panel';panel.dataset.field=f.key;const title=document.createElement('h3');title.textContent=f.label+' · '+f.unit;panel.appendChild(title);panel.appendChild(node('svg',{id:'chart-'+f.key,class:'chart',role:'img','aria-label':f.label+'의 날짜별 변화'}));$('weather').appendChild(panel)}setupFields();if(reduced)$('speed').value='1500';draw();new ResizeObserver(()=>draw()).observe(document.querySelector('.player'));
+</script></body></html>

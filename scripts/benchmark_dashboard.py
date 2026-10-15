@@ -16,8 +16,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from clicomap.dashboard.plan_document import dumps, new_draft
-from clicomap.dashboard.planning_calculation import calculate_emissions
+from clicomap.planning.drafts import new_draft
+from clicomap.planning.contracts import PlanningInputs
+from clicomap.planning.comparison import calculate_emissions
 from clicomap.scenarios.regional import PolicyScenario
 from clicomap.utils.data_loader import aggregate_observed_annual
 
@@ -38,7 +39,7 @@ def fixtures():
                          'date': np.tile(dates, len(codes)), 'pm25': 20.})
     geo = pd.DataFrame({'sgg_code': codes, 'sido_name': '시도', 'sgg_short_name': codes})
     return {
-        'policy_250_regions_31_days_AB': lambda: calculate_emissions.__wrapped__(dumps(draft), '{}', capss, edges, None, codes),
+        'policy_250_regions_31_days_AB': lambda: calculate_emissions(draft, PlanningInputs(tuple(codes), {}, capss, edges, None)),
         'annual_730500_rows': lambda: aggregate_observed_annual(daily, geo),
     }
 

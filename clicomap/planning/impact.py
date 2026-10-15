@@ -25,10 +25,13 @@ LIMITATIONS = [
 
 def model_request(calculation):
     """Export the exact policy, inventory identity and emission ledger for a model run."""
+    if 'multi_species' in calculation['input']:
+        from .multi_species import joint_model_request
+        return joint_model_request(calculation)
     from .documents import fingerprint
     draft = calculation['input']
     physical = {k: deepcopy(v) for k, v in draft.items()
-                if k not in ('assessment', 'decision_support', 'name', 'input_note', 'example')}
+                if k not in ('assessment', 'acute_health', 'decision_support', 'decision_review', 'candidate_explorer', 'compound_comparison', 'name', 'input_note', 'example')}
     annual = draft.get('project_kind') == 'long_term'
     research = draft['workflow'] == 'research'
     period = 'representative_four_months' if research else '/'.join(evaluation_window(draft))

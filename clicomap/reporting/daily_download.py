@@ -18,7 +18,8 @@ def daily_download(calculation, inputs, names, paths, progress=None):
         archive = job / 'clicomap-daily.zip'
         metadata = {key: calculation[key] for key in
                     ('input', 'input_hash', 'versions', 'calculated_at', 'conditions', 'sign')}
-        for key in ('decision_evidence', 'decision_evidence_hash'):
+        for key in ('decision_evidence', 'decision_evidence_hash', 'road_analysis', 'road_analysis_hash',
+                    'decision_review_result', 'decision_review_hash'):
             if key in calculation:
                 metadata[key] = calculation[key]
         metadata.update(row_count=result['row_count'], mass_unit='t', rate_unit='t/year equivalent',

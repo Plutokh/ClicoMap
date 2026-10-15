@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "targets": [
+    "41250",
+    "28260",
+    "11110"
+  ],
+  "context_region_count": 18,
+  "quality": {
+    "observed_rows": 52596,
+    "weather_rows": 52596,
+    "valid_pm_days": 51570,
+    "weather_qualified_rows": 52596,
+    "weather_unmatched_rows": 0,
+    "region_count": 18,
+    "duplicate_keys": 0
+  },
+  "failures": [],
+  "relation_windows": {
+    "correlation_observation_start": "2018-01-01",
+    "correlation_observation_end": "2025-12-31",
+    "calendar_adjustment_fit_end": "2023-12-31",
+    "conditional_coefficient_fit_end": "2023-12-31"
+  },
+  "neighbors": [
+    {
+      "region": "41250",
+      "neighbor": "41630",
+      "distance_km": 13.882239209291965
+    },
+    {
+      "region": "41250",
+      "neighbor": "41650",
+      "distance_km": 16.20528252022325
+    },
+    {
+      "region": "41250",
+      "neighbor": "41150",
+      "distance_km": 20.06293595790307
+    },
+    {
+      "region": "41250",
+      "neighbor": "41800",
+      "distance_km": 20.692275307120468
+    },
+    {
+      "region": "41250",
+      "neighbor": "41480",
+      "distance_km": 24.537298588199775
+    },
+    {
+      "region": "28260",
+      "neighbor": "28245",
+      "distance_km": 7.363415699648922
+    },
+    {
+      "region": "28260",
+      "neighbor": "28140",
+      "distance_km": 8.613053698418309
+    },
+    {
+      "region": "28260",
+      "neighbor": "28237",
+      "distance_km": 9.420882898485516
+    },
+    {
+      "region": "28260",
+      "neighbor": "28177",
+      "distance_km": 12.172627248984996
+    },
+    {
+      "region": "28260",
+      "neighbor": "41570",
+      "distance_km": 13.221330586540503
+    },
+    {
+      "region": "11110",
+      "neighbor": "11290",
+      "distance_km": 3.8237412093800445
+    },
+    {
+      "region": "11110",
+      "neighbor": "11410",
+      "distance_km": 3.945425894795723
+    },
+    {
+      "region": "11110",
+      "neighbor": "11140",
+      "distance_km": 3.9626355560136464
+    },
+    {
+      "region": "11110",
+      "neighbor": "11380",
+      "distance_km": 5.213502537152497
+    },
+    {
+      "region": "11110",
+      "neighbor": "11305",
+      "distance_km": 6.355004726892087
+    }
+  ],
+  "policy_effect_validated": false,
+  "causal_estimate_ug_m3": null,
+  "gates": [
+    {
+      "stage": "regional_collection",
+      "status": "partial",
+      "reason": "서울 광역과 동두천·과거 인천 서구 공식 실적 연결. 동두천 실지출·모든 지역 시설별 준공일은 미확보."
+    },
+    {
+      "stage": "effect_attribution",
+      "status": "descriptive_only",
+      "reason": "정확한 가동 시작·집행 강도·미시행 비교집단이 없어 정책효과와 파급효과는 산정하지 않음. 기상 조건부 설명과 주변 연간 변화만 계산."
+    },
+    {
+      "stage": "v4_new_holdout",
+      "status": "new_period_evaluated_not_operational",
+      "reason": "새2026년3~4월61일·250지역 중 15083개 동일 유효 지역·일에서 동결 v4/보완을 비교. 고농도·급등 범위 90% 목표 미달, 누락 요인 추가·운영 검증은 남음."
+    },
+    {
+      "stage": "policy_cost",
+      "status": "partial",
+      "reason": "인천 서구 연도별 구비와 공공 집행은 계산. 동일 지급대상 분모·총자원비·시간/생산손실 미확보로 대당 단가와 전체 사회비용은 미산정."
+    }
+  ],
+  "limitations": [
+    "전년 변화 분해는 2018~2020 학습·2021 선택 후 2021까지 재학습한 고정 모형으로 2022~2025를 설명. 연도별 재학습·중심 기준 변화가 섞이지 않음. 인과 기여율이 아님.",
+    "별도 요인 중요도 표는 이전 연도까지 학습하는 연도별 진단이며 고정 모형 변화 분해와 다른 모형임.",
+    "전년 대비는 윤일을 제외한 동일 월일·동일 완전 사례를 사용. 유효 대응일 75% 미만이면 차이를 숨김. 공식 연평균 인증 기준이 아님.",
+    "주변은 75km 이내 가장 가까운 중심점 최대5곳. 미시행 대조군이나 검증된 풍하 수송망이 아님.",
+    "서울 시행은 도시 전체, 11110 농도·기상은 종로구 맥락. 서울 효과로 외삽하지 않음.",
+    "CAPSS는 2018~2023 배출 인벤토리. 2024·2025 결측은 외삽하지 않으며 지원사업 감축 실측치가 아님.",
+    "상관·시차 탐색은2018~2025관측 전체,달력 보정 적합과 다변량 계수 학습은2023년까지. 2024~2025도 포함한 기술 탐색이며 정책 반응계수나 독립 예측평가로 부르지 않음."
+  ]
+}

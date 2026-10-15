@@ -33,9 +33,21 @@ def set_from_draft(draft):
     for key in list(st.session_state):
         if (key.startswith('pw_') or is_editor_key(key)) and key not in ('pw_upload',):
             del st.session_state[key]
+        if key.startswith('cx_') and key != 'cx_result':
+            del st.session_state[key]
     for key, value in draft.items():
         st.session_state[f'pw_{key}'] = deepcopy(value)
     st.session_state['pw_mode'] = document_mode(draft)
+    from .planning_analysis import selected_analysis
+    st.session_state['pw_analysis_type'] = selected_analysis(draft)
+    # Seed optional toggles explicitly: deleting a key alone can let a previous
+    # React checkbox value resurrect a removed assessment after JSON import.
+    for field, widget in [('assessment', 'pw_impact_enabled'), ('road_comparison', 'pw_road_enabled'),
+                          ('compound_comparison', 'pw_compound_enabled'), ('multi_species', 'pw_multi_enabled'),
+                          ('acute_health', 'pw_acute_enabled')]:
+        st.session_state[widget] = field in draft
+    if 'multi_species' in draft:
+        st.session_state['pw_multi_overlap'] = draft['multi_species']['overlap']
     st.session_state['pw_start_date'] = date.fromisoformat(draft['start'])
     st.session_state['pw_end_date'] = date.fromisoformat(draft['end'])
     for key, package in PACKAGES.items():
@@ -65,6 +77,12 @@ def initialize(mode, geo, curve, base_year):
             draft['assessment'] = {**empty_assessment(), 'representative': default_profile()}
             from clicomap.data_access.population import with_regional_population
             draft['assessment']['representative'] = with_regional_population(draft['assessment']['representative'], region)
+            from .observed_reference import with_observed_reference
+            draft['assessment']['representative'] = with_observed_reference(draft['assessment']['representative'], region)
+            if mode == 'short_term':
+                from clicomap.planning.acute_health import default_profile as acute_profile
+                context = draft['assessment']['representative'].get('population_context', {})
+                draft['acute_health'] = acute_profile(context.get('total', 100000.))
             costs = empty_economics()
             if mode == 'long_term':
                 from clicomap.planning.ev_subsidies import default_profile as activity_profile, NOTICE
@@ -93,6 +111,12 @@ def copy_plan(source, target):
     draft['reductions'] = {key: st.session_state.get(f'pw_rate_{key}', 0.) for key in PACKAGES}
     draft['b_enabled'] = st.session_state.pw_b_enabled
     copied = copy_alternative(draft, source, target)
+    if 'multi_species' in copied:
+        st.session_state['pw_multi_species'] = deepcopy(copied['multi_species'])
+        st.session_state.planning_documents[st.session_state.pw_mode]['draft']['multi_species'] = deepcopy(copied['multi_species'])
+        for key in list(st.session_state):
+            if key.startswith(f'pw_multi_{target}_'):
+                del st.session_state[key]
     if draft['workflow'] == 'research':
         st.session_state[f'pw_rate_{target}'] = copied['reductions'][target]
     else:
@@ -110,12 +134,29 @@ def activate_plan(plan):
     """Select the destination before widgets mount; never move a saved policy."""
     if st.session_state.get('regional_editing') or st.session_state.get('_regional_pending_edit'):
         return
+    mode=st.session_state.pw_mode
+    buffers=preserve_active_editor()
+    reset_editor(st.session_state.pw_region,preserve_buffer=True)
+    st.session_state.update(deepcopy(buffers.get(PACKAGES[plan],{})))
     if plan == 'B':
         st.session_state['pw_b_enabled'] = True
     st.session_state[editor_key('rp_package')] = PACKAGES[plan]
 
 
-def reset_editor(region):
+def preserve_active_editor():
+    mode=st.session_state.pw_mode
+    buffers=st.session_state.setdefault('_planning_plan_editors',{}).setdefault(mode,{})
+    previous=st.session_state.get(editor_key('rp_package'),PACKAGES['A'])
+    buffers[previous]={key:deepcopy(st.session_state[key]) for key in st.session_state
+        if is_editor_key(key,mode) and not key.endswith(('rp_submit','rp_weekdays','rp_reset','rp_cancel'))}
+    return buffers
+
+
+def reset_editor(region, *, preserve_buffer=False):
+    if not preserve_buffer:
+        mode=st.session_state.get('pw_mode','emissions')
+        package=st.session_state.get(editor_key('rp_package'),PACKAGES['A'])
+        st.session_state.get('_planning_plan_editors',{}).get(mode,{}).pop(package,None)
     for key in list(st.session_state):
         if is_editor_key(key):
             del st.session_state[key]

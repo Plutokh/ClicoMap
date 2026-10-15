@@ -1,0 +1,85 @@
+{
+  "retrieved_on": "2026-10-13",
+  "sources": [
+    {
+      "id": "national_april_2025",
+      "url": "https://me.go.kr/home/web/board/read.do?boardId=1736970&boardMasterId=1&menuId=286",
+      "error": "404 Client Error: Not Found for url: https://mcee.go.kr/404.jsp;jsessionid=fI8jiKoFRPt7VZeRqhzeeKAxFYTQpGNrz78fdBuV.mehome1"
+    },
+    {
+      "id": "daejeon_2024",
+      "url": "https://www.daejeon.go.kr/its/ItsdjNormalboardView.do?boardGubun=itsdj01&boardSeq=3248",
+      "final_url": "https://www.daejeon.go.kr/its/ItsdjNormalboardView.do?boardGubun=itsdj01&boardSeq=3248",
+      "path": "tmp\\planning\\policy-research-2026-10-13\\sources\\daejeon_2024.html",
+      "bytes": 41522,
+      "sha256": "f997180ea795374a3c7914dd906231e9bbf277bc2c8814da1c58ce46431a650f"
+    },
+    {
+      "id": "seasonal_5_result",
+      "url": "https://cleanair.go.kr/dust/information/press.do?articleNo=1285&attachNo=1344&mode=download",
+      "error": "HTTPSConnectionPool(host='cleanair.go.kr', port=443): Max retries exceeded with url: /dust/information/press.do?articleNo=1285&attachNo=1344&mode=download (Caused by NameResolutionError(\"HTTPSConnection(host='cleanair.go.kr', port=443): Failed to resolve 'cleanair.go.kr' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "id": "seoul_2024",
+      "url": "https://news.seoul.go.kr/env/archives/561037",
+      "final_url": "https://news.seoul.go.kr/env/archives/561037",
+      "path": "tmp\\planning\\policy-research-2026-10-13\\sources\\seoul_2024.html",
+      "bytes": 134850,
+      "sha256": "b688fa629f963934b6c350115e3e75794aa40c6b7012e0a16f39f814f9da4295"
+    },
+    {
+      "id": "incheon_2024",
+      "url": "https://www.incheon.go.kr/IC010205/view?beginDt=&curPage=16&endDt=&repSeq=DOM_0000000009950417&srchMainManagerDeptNm=&srchRepContents=%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81&srchRepTitle=",
+      "final_url": "https://www.incheon.go.kr/IC010205/view?beginDt=&curPage=16&endDt=&repSeq=DOM_0000000009950417&srchMainManagerDeptNm=&srchRepContents=%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81&srchRepTitle=",
+      "path": "tmp\\planning\\policy-research-2026-10-13\\sources\\incheon_2024.html",
+      "bytes": 208018,
+      "sha256": "3ee00b2c935ed5efeee28fd8604353ff4b8699656796b162abbf579735fd572a"
+    },
+    {
+      "id": "busan_2023",
+      "url": "https://www.busan.go.kr/nbtnewsBU/1562961",
+      "final_url": "https://www.busan.go.kr/nbtnewsBU/1562961",
+      "path": "tmp\\planning\\policy-research-2026-10-13\\sources\\busan_2023.html",
+      "bytes": 62259,
+      "sha256": "1cb49047ac6df76ce03430b40f8aa00b0964c923eca0fad60291e546e365c6ed"
+    },
+    {
+      "id": "ktdb_time_2023",
+      "url": "https://www.ktdb.go.kr/DATA/pblcte/20250805092141083.pdf",
+      "final_url": "https://www.ktdb.go.kr/DATA/pblcte/20250805092141083.pdf",
+      "path": "tmp\\planning\\policy-research-2026-10-13\\sources\\ktdb_time_2023.pdf",
+      "bytes": 6687061,
+      "sha256": "b9a02fe60db772db69c90aa2de7830513676af1ca15f6b5a1be2c2d2ddb3d9e8"
+    },
+    {
+      "id": "epa_costs_2024",
+      "url": "https://www.epa.gov/system/files/documents/2024-12/guidelines-for-preparing-economic-analyses_final_508-compliant_compressed.pdf",
+      "final_url": "https://www.epa.gov/system/files/documents/2024-12/guidelines-for-preparing-economic-analyses_final_508-compliant_compressed.pdf",
+      "path": "tmp\\planning\\policy-research-2026-10-13\\sources\\epa_costs_2024.pdf",
+      "bytes": 5515087,
+      "sha256": "98851f03cf775bcbf27fd86384eaf786cdf3d1008e22e963ae9f0c0a7d0d5d49"
+    },
+    {
+      "id": "grange_2018",
+      "url": "https://acp.copernicus.org/articles/18/6223/2018/acp-18-6223-2018.pdf",
+      "final_url": "https://acp.copernicus.org/articles/18/6223/2018/acp-18-6223-2018.pdf",
+      "path": "tmp\\planning\\policy-research-2026-10-13\\sources\\grange_2018.pdf",
+      "bytes": 1318053,
+      "sha256": "444fddb853547c39f84a68332fe2e633a091949464bc5968067d0a26c78e0536"
+    },
+    {
+      "id": "national_2025",
+      "url": "https://www.opm.go.kr/opm/news/press-release.do?articleNo=160396&attachNo=150608&mode=download",
+      "final_url": "https://www.opm.go.kr/opm/news/press-release.do?articleNo=160396&attachNo=150608&mode=download",
+      "path": "tmp\\planning\\policy-research-2026-10-13\\sources\\national_2025.pdf",
+      "bytes": 528567,
+      "sha256": "cf413d85974fb09d52f1d0ee30458873c1c086693f72fcec7800fc07f55af16f"
+    }
+  ],
+  "note": "Downloaded originals remain local; page numbers are PDF one-based. Search-index-only sources are not native-download verified.",
+  "existing_cost_catalog": {
+    "path": "outputs/public-outlay-2026-10-08-01a111e0/public_outlay_evidence.json",
+    "sha256": "e229939a485efa229b577bb41fb3ded82b1cf524ed4144078c4f70975b10d11a",
+    "record_count": 21
+  }
+}

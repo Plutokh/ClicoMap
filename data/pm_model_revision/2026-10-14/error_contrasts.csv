@@ -1,0 +1,41 @@
+﻿test_year,signal,label,availability,old_large_error,valid_region_days,flagged_region_days,flag_rate
+2022,daily_pm_change_abs,전날까지의 일평균 급변(기존 입력에도 있음),prior_only,False,74225,3815,0.051397777029302795
+2022,daily_pm_change_abs,전날까지의 일평균 급변(기존 입력에도 있음),prior_only,True,10642,1244,0.11689532042849088
+2022,late_daily_gap_abs,전날 늦은 농도와 일평균의 차이,prior_only,False,74556,2516,0.033746445624765274
+2022,late_daily_gap_abs,전날 늦은 농도와 일평균의 차이,prior_only,True,10697,2359,0.22052912031410676
+2022,neighbor_daily_gap_abs,전날 주변 농도와 지역 농도의 차이,prior_only,False,60924,2257,0.03704615586632526
+2022,neighbor_daily_gap_abs,전날 주변 농도와 지역 농도의 차이,prior_only,True,8817,926,0.10502438471135307
+2022,realized_pblh_change_abs,당일 실제 혼합 높이 급변,retrospective_only,False,77350,6686,0.0864382676147382
+2022,realized_pblh_change_abs,당일 실제 혼합 높이 급변,retrospective_only,True,11026,1541,0.1397605659350626
+2022,realized_wind_change_abs,당일 실제 풍속 급변,retrospective_only,False,77350,7103,0.09182934712346477
+2022,realized_wind_change_abs,당일 실제 풍속 급변,retrospective_only,True,11026,1421,0.128877199346998
+2023,daily_pm_change_abs,전날까지의 일평균 급변(기존 입력에도 있음),prior_only,False,72193,4885,0.06766584017841065
+2023,daily_pm_change_abs,전날까지의 일평균 급변(기존 입력에도 있음),prior_only,True,14860,2482,0.1670255720053836
+2023,late_daily_gap_abs,전날 늦은 농도와 일평균의 차이,prior_only,False,72573,2882,0.039711738525346894
+2023,late_daily_gap_abs,전날 늦은 농도와 일평균의 차이,prior_only,True,14947,3680,0.24620325148859304
+2023,neighbor_daily_gap_abs,전날 주변 농도와 지역 농도의 차이,prior_only,False,65831,4206,0.06389087208154214
+2023,neighbor_daily_gap_abs,전날 주변 농도와 지역 농도의 차이,prior_only,True,13568,1854,0.13664504716981132
+2023,realized_pblh_change_abs,당일 실제 혼합 높이 급변,retrospective_only,False,72658,5599,0.07705964931597346
+2023,realized_pblh_change_abs,당일 실제 혼합 높이 급변,retrospective_only,True,14960,1929,0.12894385026737967
+2023,realized_wind_change_abs,당일 실제 풍속 급변,retrospective_only,False,72658,5999,0.08256489306064026
+2023,realized_wind_change_abs,당일 실제 풍속 급변,retrospective_only,True,14960,1964,0.13128342245989305
+2024,daily_pm_change_abs,전날까지의 일평균 급변(기존 입력에도 있음),prior_only,False,76386,3514,0.0460031943026209
+2024,daily_pm_change_abs,전날까지의 일평균 급변(기존 입력에도 있음),prior_only,True,10799,1159,0.10732475229187888
+2024,late_daily_gap_abs,전날 늦은 농도와 일평균의 차이,prior_only,False,76785,2756,0.0358924269062968
+2024,late_daily_gap_abs,전날 늦은 농도와 일평균의 차이,prior_only,True,10849,2218,0.20444280578855195
+2024,neighbor_daily_gap_abs,전날 주변 농도와 지역 농도의 차이,prior_only,False,69620,3808,0.05469692617064062
+2024,neighbor_daily_gap_abs,전날 주변 농도와 지역 농도의 차이,prior_only,True,10050,1103,0.10975124378109452
+2024,realized_pblh_change_abs,당일 실제 혼합 높이 급변,retrospective_only,False,76841,5398,0.07024895563566325
+2024,realized_pblh_change_abs,당일 실제 혼합 높이 급변,retrospective_only,True,10864,1168,0.10751104565537556
+2024,realized_wind_change_abs,당일 실제 풍속 급변,retrospective_only,False,76841,6527,0.0849416327221145
+2024,realized_wind_change_abs,당일 실제 풍속 급변,retrospective_only,True,10864,1485,0.13668998527245949
+2025,daily_pm_change_abs,전날까지의 일평균 급변(기존 입력에도 있음),prior_only,False,73323,3557,0.048511381149161925
+2025,daily_pm_change_abs,전날까지의 일평균 급변(기존 입력에도 있음),prior_only,True,15006,1587,0.1057576969212315
+2025,late_daily_gap_abs,전날 늦은 농도와 일평균의 차이,prior_only,False,73725,2421,0.0328382502543235
+2025,late_daily_gap_abs,전날 늦은 농도와 일평균의 차이,prior_only,True,15093,3070,0.20340555224276155
+2025,neighbor_daily_gap_abs,전날 주변 농도와 지역 농도의 차이,prior_only,False,67437,3491,0.051766834230466956
+2025,neighbor_daily_gap_abs,전날 주변 농도와 지역 농도의 차이,prior_only,True,14028,1795,0.12795836897633306
+2025,realized_pblh_change_abs,당일 실제 혼합 높이 급변,retrospective_only,False,73804,7086,0.09601105631131104
+2025,realized_pblh_change_abs,당일 실제 혼합 높이 급변,retrospective_only,True,15110,2559,0.16935804103242885
+2025,realized_wind_change_abs,당일 실제 풍속 급변,retrospective_only,False,73804,5772,0.0782071432442686
+2025,realized_wind_change_abs,당일 실제 풍속 급변,retrospective_only,True,15110,1790,0.1184645929847783

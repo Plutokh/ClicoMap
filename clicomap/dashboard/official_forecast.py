@@ -1,4 +1,5 @@
 """Selected-region official forecast context for short-term A/B planning."""
+from .evidence_notes import caption as evidence_caption
 from datetime import datetime, timedelta
 from hashlib import sha256
 
@@ -25,9 +26,9 @@ def _fetch(day, credential_id, _api_key):
 @st.fragment(run_every=300)
 def _forecast_card(sido, city, start, end, region=None):
     st.markdown('#### 공식 PM2.5 예보와 대응기간')
-    st.caption(f'{sido} {city} 선택 · 예보 권역: {" · ".join(forecast_areas(sido))} · 발표 시각은 한국시간(KST)')
+    evidence_caption(f'{sido} {city} 선택 · 예보 권역: {" · ".join(forecast_areas(sido))} · 발표 시각은 한국시간(KST)')
     if len(forecast_areas(sido)) > 1:
-        st.caption('이 시도는 공식 예보 권역이 나뉩니다. 두 권역을 함께 표시하므로 해당 지역의 권역을 확인해 주세요.')
+        evidence_caption('이 시도는 공식 예보 권역이 나뉩니다. 두 권역을 함께 표시하므로 해당 지역의 권역을 확인해 주세요.')
     st.link_button('에어코리아 공식 예보 원문', 'https://www.airkorea.or.kr/web/dustForecast?pMENU_NO=113')
     key = get_api_key()
     context = dict(region=region, start=start, end=end, sido=sido,
@@ -62,13 +63,13 @@ def _forecast_card(sido, city, start, end, region=None):
                 st.write('예보 미제공')
                 continue
             if item['status'] != 'ok':
-                st.caption(statuses[item['status']])
+                evidence_caption(statuses[item['status']])
             if item['status'] in ('ok', 'no_grade', 'stale'):
                 for area, grade in item['grades'].items():
                     st.metric(f'{area} · 일평균 등급', grade or '미제공')
             if item['issued_at']:
                 stamp = datetime.fromisoformat(item['issued_at'])
-                st.caption(f'{stamp:%m-%d %H:%M} 발표 (KST)')
+                evidence_caption(f'{stamp:%m-%d %H:%M} 발표 (KST)')
     coverage = period_coverage(forecasts, start, end)
     available = sum(row['available'] for row in coverage)
     st.write(f'**평가기간 {start} ~ {end} · 공식 예보 확인 {available}/{len(coverage)}일**')
@@ -86,8 +87,8 @@ def _forecast_card(sido, city, start, end, region=None):
             st.markdown(f'**{item["date"]} 대상 · {stamp:%m-%d %H:%M} 발표**')
             st.text(item['overall'] or '예보 개황 미제공')
             st.text(item['cause'] or '예보 요인 미제공')
-        st.caption('발표문 원문은 전국 상황을 포함합니다. 선택 지역만의 원인 기여도 분석은 아닙니다.')
-    st.caption('출처: 한국환경공단 에어코리아 · 30분간 재사용하며 열린 화면에서 자동 확인합니다. '
+        evidence_caption('발표문 원문은 전국 상황을 포함합니다. 선택 지역만의 원인 기여도 분석은 아닙니다.')
+    evidence_caption('출처: 한국환경공단 에어코리아 · 30분간 재사용하며 열린 화면에서 자동 확인합니다. '
                '비교하기·다시 계산을 누르면 이 관측·예보를 계산 기록에 고정하고 계획 파일과 보고서에 함께 저장합니다.')
     st.info('공식 예보는 A/B 대책을 반영해 다시 계산한 농도가 아닙니다. 아래에서 같은 기간의 배출 저감량과 직접비용을 비교하세요.')
 

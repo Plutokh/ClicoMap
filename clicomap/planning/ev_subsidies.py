@@ -44,5 +44,7 @@ def has_fiscal_cost(rows):
 
 
 def cost_label(row):
+    if (row or {}).get('basis') == 'compound_public_execution':
+        return '공공 집행비'
     return {'fiscal': '전기차 지원 예산', 'mixed': '선택 비용 합계'}.get(
         (row or {}).get('cost_perspective'), '정책 집행 비용')

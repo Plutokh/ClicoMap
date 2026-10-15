@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "outputs": {
+    "reviewed.json": "2f4f786df6981d84d8991fcdc4d262cff66bf1356514e382974abb9d675042f2"
+  },
+  "builder_sha256": "ae60108cd2319320a5a6ff067df4e84b5077e5a4cd1fdab52bec6753c0ba2513",
+  "note": "Annual vs cumulative, actual vs budget, exact historical region codes. No causal or unit-cost substitution."
+}

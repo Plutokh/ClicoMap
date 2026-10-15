@@ -1,0 +1,152 @@
+{
+  "version": "input_dynamics_v1",
+  "reviewed_on": "2026-10-14",
+  "quality": {
+    "observed_rows": 730500,
+    "weather_rows": 730500,
+    "valid_pm_days": 683730,
+    "weather_qualified_rows": 730500,
+    "weather_unmatched_rows": 0,
+    "region_count": 250,
+    "duplicate_keys": 0
+  },
+  "requested_regions": 250,
+  "successful_regions": 250,
+  "failures": [],
+  "summaries": [
+    {
+      "test_year": 2024,
+      "regions": 250,
+      "equal_region_mae": {
+        "distributed": 4.893874855026348,
+        "joint_1": 4.942627750818852,
+        "joint_3": 4.909985586938752,
+        "joint_7": 4.9313806173829144,
+        "own_history": 5.108618296482839,
+        "persistence": 5.472656901415691,
+        "selected_pretest": 4.91801237172524
+      },
+      "selected_beats_own_count": 195,
+      "distributed_beats_own_count": 210,
+      "selected_beats_persistence_count": 230,
+      "median_selected_coverage": 0.941529286766974
+    },
+    {
+      "test_year": 2025,
+      "regions": 250,
+      "equal_region_mae": {
+        "distributed": 4.9993966933469745,
+        "joint_1": 5.047408246365155,
+        "joint_3": 5.0062848947957965,
+        "joint_7": 5.034242770626206,
+        "own_history": 5.265674310587785,
+        "persistence": 5.6287103623558945,
+        "selected_pretest": 5.025472756910882
+      },
+      "selected_beats_own_count": 227,
+      "distributed_beats_own_count": 239,
+      "selected_beats_persistence_count": 240,
+      "median_selected_coverage": 0.8958904109589041
+    }
+  ],
+  "fields": [
+    "pm25",
+    "wind_speed_mean_ms",
+    "pblh_m",
+    "precipitation_mm",
+    "temperature_2m_c",
+    "dewpoint_temperature_2m_c",
+    "u10_ms",
+    "v10_ms"
+  ],
+  "lag_days": 7,
+  "lag_blocks": {
+    "1": [
+      1
+    ],
+    "2": [
+      2
+    ],
+    "3_4": [
+      3,
+      4
+    ],
+    "5_7": [
+      5,
+      6,
+      7
+    ]
+  },
+  "alpha_candidates": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "coefficient_fit_end": "2023-12-31",
+  "calendar_adjustment_fit_end": "2023-12-31",
+  "hac_bandwidth_days": [
+    7,
+    14,
+    28
+  ],
+  "source_code_sha256": {
+    "clicomap\\data\\processed\\pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+    "clicomap\\data\\processed\\weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+    "scripts\\research\\audit_input_dynamics.py": "732ddb61b2e8598accd51d5abe8fc5e7188f78a2974d017f864ad42c9bc797af",
+    "clicomap\\research_validation\\input_dynamics.py": "bc947f599bbafbd26756ecf9cc3cdac7a245b4d4891e6708c5eb414c69b064b5",
+    "clicomap\\research_validation\\policy_reliability.py": "b38ff24abda8cd53c6ba062e677c32d3ba1e54c66d2a943a9052bd60f4185f6f",
+    "clicomap\\research_validation\\normal_context.py": "99680ff8a61a28de8ccf4d234a16f1c6afe899055164e511f6a1c276b18864b2",
+    "clicomap\\data_access\\policy_history.py": "533ab6114f8b7bddcd184c4c85811a4de84f329f7c02c52fec399829130850ac"
+  },
+  "sources_and_code_unchanged": true,
+  "outputs": {
+    "associations.parquet": {
+      "rows": 288000,
+      "sha256": "cc2d113fea9abc9e1195cc561cd45d34cb1c1563fccdfca73e1970901ecfddaa"
+    },
+    "conditional_pm.parquet": {
+      "rows": 24000,
+      "sha256": "21589731c0c8909c73a0385510c0cf183b88643d2e376bc993b888e2e5076b6c"
+    },
+    "hindcast_metrics.parquet": {
+      "rows": 28000,
+      "sha256": "8438781abe872d794d3eab3d733d7460b87b1c050da94011d00c06d4ff66b514"
+    },
+    "selection.parquet": {
+      "rows": 4000,
+      "sha256": "c9fe33d2f6c67a5ae8a971d5f93a7d0c8b8df838e3413ad4d2946eb1287ede08"
+    },
+    "pm_predictions.parquet": {
+      "rows": 171494,
+      "sha256": "221d0ca558fc450ce176b0dc06464dfa1e3ca6155affdb5297e136d835ae96d1"
+    },
+    "joint_response.parquet": {
+      "rows": 32000,
+      "sha256": "13c5018aeb97c56bd697675064570f73837ecfb4c69af20e00f0fdde6f2b866b"
+    }
+  },
+  "production_enabled": false,
+  "causal_effect_validated": false,
+  "references": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2998707/",
+    "https://www.statsmodels.org/stable/vector_ar.html",
+    "https://www.statsmodels.org/dev/generated/statsmodels.stats.sandwich_covariance.cov_hac.html",
+    "https://sklearn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
+    "https://acp.copernicus.org/articles/18/15125/2018/acp-18-15125-2018.html"
+  ],
+  "limitations": [
+    "Correlations/conditional coefficients are predictive associations, not causal effects or physical source fractions.",
+    "Positive lag means predictor(t-lag) compared with target(t); all ordered input pairs are included, not only PM.",
+    "Raw correlations include seasonality; Fourier/trend/weekday residual and daily-difference diagnostics are also supplied. Neither adjustment guarantees stationarity or no confounding.",
+    "Pointwise normal HAC intervals (7/14/28 actual calendar days) are exploratory, not simultaneous intervals or multiple-testing-adjusted significance.",
+    "Lag blocks 1,2,3-4,5-7 and alpha grid are declared analysis choices, not published Korean physical constants. Block means require every day valid.",
+    "One input unit on every included past day, holding others fixed, may be physically implausible for correlated weather. Joint coefficients are not structural impulse responses.",
+    "For test year Y: fit through Y-3, choose on Y-2, refit through Y-2, calibrate on Y-1, test on Y. All candidates use identical complete seven-day samples.",
+    "Finalized observations and reanalysis availability at historical issue time is unverified: retrospective one-day hindcast, not deployable forecast.",
+    "2024/2025 were already explored by other project audits; these are chronological benchmark folds, not a newly untouched prospective test.",
+    "Median region MAE summaries are not station/population-weighted. Spatial dependence prevents interpreting 250 regions as independent replications.",
+    "No daily policy implementation intensity, foreign transport, dust, chemistry or humidity observations; dewpoint is not relative humidity. No PM-to-weather causal claim.",
+    "90% residual intervals have measured coverage only; serial dependence and drift prevent a coverage guarantee. Missing rows excluded, never zero-filled."
+  ]
+}

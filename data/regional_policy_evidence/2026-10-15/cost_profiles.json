@@ -1,0 +1,54 @@
+{
+  "profiles": [
+    {
+      "case_id": "incheon_seo_industry",
+      "region": "28260",
+      "source_id": "seo_2025",
+      "year": 2023,
+      "price_year": 2023,
+      "basis": "whole_program_annual_reported_execution",
+      "public_outlay_krw": 4264800000.0,
+      "district_own_outlay_krw": 947700000.0,
+      "national_outlay_krw": 2369400000.0,
+      "city_outlay_krw": 947700000.0,
+      "private_financing_krw": 1004600000.0,
+      "reported_total_minus_components_krw": -0.0,
+      "fiscal_ready": true,
+      "unit_cost_krw": null,
+      "social_resource_cost_krw": null,
+      "missing": [
+        "同一 지급 코호트의 시설별 총자원비·유지관리비",
+        "실제 중단시간·추가 시간손실·생산손실",
+        "보조금 이전지출과 자원 사용을 연결한 비용 명세"
+      ],
+      "interpretation": "Reported public execution, not final audited settlement or marginal policy rate; private financing is not gross private resource cost."
+    },
+    {
+      "case_id": "incheon_seo_industry",
+      "region": "28260",
+      "source_id": "seo_2025",
+      "year": 2024,
+      "price_year": 2024,
+      "basis": "whole_program_annual_reported_execution",
+      "public_outlay_krw": 1473900000.0,
+      "district_own_outlay_krw": 327500000.0,
+      "national_outlay_krw": 818900000.0,
+      "city_outlay_krw": 327500000.0,
+      "private_financing_krw": 234400000.0,
+      "reported_total_minus_components_krw": 200000.0,
+      "fiscal_ready": true,
+      "unit_cost_krw": null,
+      "social_resource_cost_krw": null,
+      "missing": [
+        "同一 지급 코호트의 시설별 총자원비·유지관리비",
+        "실제 중단시간·추가 시간손실·생산손실",
+        "보조금 이전지출과 자원 사용을 연결한 비용 명세"
+      ],
+      "interpretation": "Reported public execution, not final audited settlement or marginal policy rate; private financing is not gross private resource cost."
+    }
+  ],
+  "auto_apply": false,
+  "research_reference": "https://ppp.worldbank.org/public-private-partnership/sites/ppp.worldbank.org/files/2022-05/Handbook-Economic-Analysis-Investment-Operations.pdf",
+  "existing_social_time_rates": "data/policy_reliability/2026-10-13/social_cost_rates.json",
+  "rationale": "Annual whole-program public payments have no matched marginal unit denominator. Subsidies transfer purchasing power; financing shares do not identify gross resource costs."
+}

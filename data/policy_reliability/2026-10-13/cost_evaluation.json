@@ -1,0 +1,31 @@
+{
+  "basis": "program_total",
+  "covered_resource_cost_krw": null,
+  "health_benefit_krw": null,
+  "social_welfare_total_krw": null,
+  "missing": [
+    "private_resource",
+    "production_opportunity",
+    "resource_saving",
+    "time_loss",
+    "public_resource_vs_transfer_classification"
+  ],
+  "categories_krw": {
+    "time_loss": null,
+    "public_unclassified": 214000000.0,
+    "public_resource": null,
+    "production_opportunity": null,
+    "resource_saving": null,
+    "public_transfer": null,
+    "private_resource": null,
+    "health_benefit": null
+  },
+  "complete_declared_scope": false,
+  "actual_public_payment_only": true,
+  "scope": "two published annual program settlements; no incremental emergency attribution",
+  "transfers_excluded_from_resource_cost": true,
+  "incremental_intervention_cost_krw": null,
+  "annual_program_outlay_krw": 214000000.0,
+  "time_loss_cost_krw": null,
+  "note": "Price-year 2023 time values cannot be added to 2024 settlements without explicit price conversion; additional vehicle-hours and private costs unavailable."
+}

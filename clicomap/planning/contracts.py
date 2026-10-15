@@ -26,6 +26,12 @@ class PlanningRequest(TypedDict):
     end_year: NotRequired[int]
     decision_support: NotRequired[dict]  # Optional v5 direct costs / observed baseline; no policy forecast.
     assessment: NotRequired[dict]  # Optional v5 scoped impact evidence; no default coefficients.
+    acute_health: NotRequired[dict]  # Explicit short-term epidemiology and illustrative PM transfer.
+    road_comparison: NotRequired[dict]  # Optional v5 one-region road NOx activity/sensitivity.
+    compound_comparison: NotRequired[dict]  # Short-term vehicle + industry NOx fiscal evidence/sensitivity.
+    decision_review: NotRequired[dict]  # Declared constraints and nonmonetary notes.
+    candidate_explorer: NotRequired[dict]  # Saved finite road candidate search assumptions.
+    multi_species: NotRequired[dict]  # Bounded joint species evidence and daily sector ledger.
     reference_mode: Literal['none', 'planned']
     plans: dict[PlanKey, list[dict]]
     reductions: dict[PlanKey, float]
@@ -64,6 +70,16 @@ class CalculationSnapshot(TypedDict):
     decision_evidence_hash: NotRequired[str]
     impact: NotRequired[dict]
     impact_hash: NotRequired[str]
+    acute_health_result: NotRequired[dict]
+    acute_health_hash: NotRequired[str]
+    road_analysis: NotRequired[dict]
+    road_analysis_hash: NotRequired[str]
+    compound_analysis: NotRequired[dict]
+    compound_analysis_hash: NotRequired[str]
+    decision_review_result: NotRequired[dict]
+    decision_review_hash: NotRequired[str]
+    emission_analysis: NotRequired[dict]
+    emission_analysis_hash: NotRequired[str]
 
 
 @dataclass(frozen=True)
@@ -76,6 +92,7 @@ class PlanningInputs:
     curve: 'RegionalResponseCurve | None' = None
     # Includes source paths as well as revisions; not persisted into old JSON.
     cache_key: tuple = ()
+    target_context: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -83,3 +100,6 @@ class ComparisonResult:
     records: list[dict]
     conditions: list[str]
     series: list[dict] | None = None
+    road_analysis: dict | None = None
+    compound_analysis: dict | None = None
+    emission_analysis: dict | None = None
