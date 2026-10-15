@@ -37,7 +37,10 @@ def test_default_purpose_and_only_selected_workflow_widgets(app):
         '1. 투자 지역·평가연도와 현황', '2. A/B 투자 대안 구성',
         '3. 연도별·누적 결과 비교',
     ]
-    assert [tab.label for tab in fresh.tabs][:2]==['예산 내 정책 찾기','정책 비교']
+    assert [tab.label for tab in fresh.tabs if tab.label.startswith(('①', '②', '③'))] == [
+        '① 지역·기간 선택', '② 정책·실행 비율 입력', '③ 효과·근거 비교',
+    ]
+    assert [tab.label for tab in fresh.tabs[1].tabs[1:]] == ['예산 내 정책 찾기', '정책 비교']
     assert download(fresh,'pw_save')
     assert any('5개 연도' in c.value for c in fresh.caption)
     assert set(fresh.selectbox(key=key(fresh, 'rp_kind')).options) == {'전기차 전환', '사업장 저감시설 도입'}
