@@ -201,7 +201,13 @@ def inject_css() -> None:
         min-height: 42px; border-radius: 8px; font-size: 14px; padding: .4rem .7rem;
     }}
     button[kind="primary"], [data-testid="stBaseButton-primary"] {{ background: {p['accent']}; border-color: {p['accent']}; }}
-    button[kind="primary"] p {{ color: {'#0e1117' if is_dark() else '#fff'} !important; }}
+    button[kind="primary"]:not(:disabled) p {{ color: {'#0e1117' if is_dark() else '#fff'} !important; }}
+    button[kind="primary"]:disabled, [data-testid="stBaseButton-primary"]:disabled {{
+        background: {p['surface_alt']} !important; border-color: {p['border']} !important; opacity: 1;
+    }}
+    button[kind="primary"]:disabled p, [data-testid="stBaseButton-primary"]:disabled p {{
+        color: {p['text_muted']} !important;
+    }}
     button:focus-visible, input:focus-visible {{ outline: 3px solid {p['accent']} !important; outline-offset: 2px; }}
     .stTabs [data-baseweb="tab-list"] {{ gap: 12px; }}
     .stTabs [data-baseweb="tab"] {{ font-size: 14px; padding: 10px 2px; min-height: 44px; }}

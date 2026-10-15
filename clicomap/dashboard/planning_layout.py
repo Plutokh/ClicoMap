@@ -2,6 +2,30 @@
 import streamlit as st
 
 
+def inject_step_style():
+    st.html('''<style>
+    :is(.st-key-planning_step_long_term, .st-key-planning_step_short_term) > [data-baseweb="tab-list"],
+    :is(.st-key-planning_step_long_term, .st-key-planning_step_short_term) > div > [role="tablist"] {
+        gap: .5rem; width: 100%;
+    }
+    :is(.st-key-planning_step_long_term, .st-key-planning_step_short_term) > [data-baseweb="tab-list"] > button,
+    :is(.st-key-planning_step_long_term, .st-key-planning_step_short_term) > div > [role="tablist"] > [role="tab"] {
+        flex: 1; min-height: 48px; padding: .65rem .8rem;
+        border: 1px solid #879da566; border-radius: 8px;
+    }
+    :is(.st-key-planning_step_long_term, .st-key-planning_step_short_term) > [data-baseweb="tab-list"] > button[aria-selected="true"],
+    :is(.st-key-planning_step_long_term, .st-key-planning_step_short_term) > div > [role="tablist"] > [role="tab"][aria-selected="true"] {
+        background: #167f9920; border-color: #167f99;
+    }
+    @media(max-width:700px) {
+        :is(.st-key-planning_step_long_term, .st-key-planning_step_short_term) > [data-baseweb="tab-list"] > button,
+        :is(.st-key-planning_step_long_term, .st-key-planning_step_short_term) > div > [role="tablist"] > [role="tab"] {
+            padding: .45rem .3rem; white-space: normal;
+        }
+    }
+    </style>''')
+
+
 def inject_composer_style():
     st.html('''<style>
     .st-key-policy_composer [data-testid="stHorizontalBlock"]:first-child {

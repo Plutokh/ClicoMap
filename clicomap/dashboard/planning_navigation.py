@@ -10,6 +10,19 @@ MODES = {
     'emissions': '기존 배출 계획 · 호환',
 }
 
+STEPS = ('① 지역·기간 선택', '② 정책·실행 비율 입력', '③ 효과·근거 비교')
+
+
+def go_to_step(mode, index):
+    st.session_state['planning_step_' + mode] = STEPS[index]
+
+
+def render_steps(mode):
+    from .planning_layout import inject_step_style
+    inject_step_style()
+    return st.tabs(list(STEPS), default=STEPS[0], key='planning_step_' + mode,
+                   on_change='rerun')
+
 JOURNEYS = {
     'long_term': {
         'title': '장기 투자 계획',
@@ -86,7 +99,8 @@ def render_mode_guide(mode):
     .st-key-pw_mode [data-testid="stRadioOption"]:focus-within {outline: 2px solid #167f99; outline-offset: 2px;}
     </style>''', unsafe_allow_html=True)
     guide = journey(mode)
-    st.markdown('**① 지역·기간 선택 → ② 정책·실행 비율 입력 → ③ 효과·근거 비교**')
+    if mode not in ('long_term', 'short_term'):
+        st.markdown('**① 지역·기간 선택 → ② 정책·실행 비율 입력 → ③ 효과·근거 비교**')
     if mode == 'research':
         evidence_caption(guide['timeline'] + ' · 고정 조건의 연구 모형이며 미래 농도 예보가 아닙니다.')
     else:
@@ -96,10 +110,15 @@ def render_mode_guide(mode):
 def render_pending_recovery(draft, pending):
     if not pending and not st.session_state.get('regional_editing'):
         return
+    project = draft.get('project_kind') in ('long_term', 'short_term')
+    location = '② 정책·실행 비율 입력에서' if project else '위 편집기에서'
     if st.session_state.get('regional_editing'):
-        st.info('수정 중인 정책이 있습니다. 위 편집기에서 수정 저장 또는 «수정 취소»를 선택하면 계산을 계속할 수 있습니다.')
+        st.info(f'수정 중인 정책이 있습니다. {location} 수정 저장 또는 «수정 취소»를 선택하면 계산을 계속할 수 있습니다.')
     else:
         from . import planning_state as state
-        st.info('아직 등록하지 않은 정책 입력이 있습니다. 위 편집기에서 계획에 추가하거나 입력을 비운 뒤 계산하세요.')
+        st.info(f'아직 등록하지 않은 정책 입력이 있습니다. {location} 계획에 추가하거나 입력을 비운 뒤 계산하세요.')
         st.button('저장 전 입력 비우기', key='pw_clear_pending', on_click=state.reset_editor,
                   args=(draft['region'],), help='등록한 A/B 정책은 유지하고 현재 편집기의 입력만 비웁니다.')
+    if project:
+        st.button('② 정책 입력으로 돌아가기', key='pw_return_to_editor',
+                  on_click=go_to_step, args=(draft['project_kind'], 1))
