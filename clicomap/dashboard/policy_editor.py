@@ -6,7 +6,7 @@ import streamlit as st
 from .planning_keys import editor_key, is_editor_key
 from clicomap.scenarios.regional import PolicyScenario, vehicle_share
 from clicomap.planning.policy_goals import validate_goal_overlap, is_goal
-from clicomap.planning.policy_actions import no_industrial_target, action_defaults
+from clicomap.planning.policy_actions import no_industrial_target, action_defaults, automatic_absence
 from clicomap.scenarios.industrial_shutdown import BASIS as SHUTDOWN, is_shutdown
 from clicomap.scenarios.policy_catalog import kinds_for, validate_project_policy
 from . import policy_schedule_inputs
@@ -29,7 +29,6 @@ def queue_edit(package, index):
 def load_editor():
     if st.session_state.pop('_regional_action_saved', False):
         st.session_state[editor_key('rp_action_amount')] = 0.
-        st.session_state[editor_key('rp_action_no_target')] = False
         for name in ('rp_action_range', 'rp_action_start', 'rp_action_end', 'rp_action_dates', 'rp_action_dates_options'):
             st.session_state.pop(editor_key(name), None)
     if st.session_state.pop('_regional_shutdown_saved', False):
@@ -51,7 +50,6 @@ def load_editor():
         st.session_state[editor_key('rp_kind')] = kind
         st.session_state[editor_key('rp_package')] = package
         st.session_state[editor_key('rp_action_amount')] = float(spec['reduction_pct'])
-        st.session_state[editor_key('rp_action_no_target')] = no_industrial_target(spec)
         for field, source in [('coverage', 'eligible_fraction'), ('efficiency', 'efficiency'),
                               ('compliance', 'compliance_fraction'), ('activity', 'activity_reduction_fraction')]:
             st.session_state[editor_key(f'rp_action_{spec["policy_type"]}_{spec["effect_mode"]}_{field}')] = float(spec[source]) * 100
@@ -126,6 +124,11 @@ def remove_policy(package, index):
 
 
 def render_editor(geo, codes, names, when, base_year, project_kind='legacy', evaluation_start=None, evaluation_end=None, *, capss=None):
+    from .planning_data import load_target_context
+    context = load_target_context()
+    def save(policy, package, known_codes, inventory_year, kind):
+        return save_policy(policy, package, known_codes, inventory_year, kind,
+                           capss=capss, target_context=context)
     editing = st.session_state.get('regional_editing')
     packages = ['regional_policies']
     if st.session_state.get('pw_b_enabled'):
@@ -157,22 +160,29 @@ def render_editor(geo, codes, names, when, base_year, project_kind='legacy', eva
         st.session_state['planning_input_preference'] = mode
         if mode == 'policy_action_v1':
             from .policy_action_editor import render
-            return render(codes, names, base_year, project_kind, evaluation_start, evaluation_end, capss, save_policy, render_error)
+            return render(codes, names, base_year, project_kind, evaluation_start, evaluation_end, capss, save, render_error, context)
         if mode == SHUTDOWN:
             from .industrial_shutdown_editor import render
-            return render(codes, names, base_year, evaluation_start, evaluation_end, capss, save_policy)
+            return render(codes, names, base_year, evaluation_start, evaluation_end, capss, save)
         if mode == 'emission_goal':
             from .policy_goal_editor import render
             return render(codes, names, base_year, project_kind, evaluation_start, evaluation_end,
-                          save_policy, render_error)
+                          save, render_error, capss=capss, target_context=context)
         evidence_caption('대상 비중·실현율 등의 자료가 있을 때 사용합니다. 입력을 자세히 해도 실제 효과가 검증되는 것은 아닙니다.')
-    return _render_detailed_editor(geo, codes, names, when, base_year, project_kind, evaluation_start, evaluation_end)
+    return _render_detailed_editor(geo, codes, names, when, base_year, project_kind, evaluation_start, evaluation_end,
+                                   save=save, capss=capss, target_context=context)
 
 
-def save_policy(draft, package, codes, base_year, project_kind):
+def save_policy(draft, package, codes, base_year, project_kind, *, capss=None, target_context=None):
     """Validate the complete destination before changing any saved policy."""
     editing = st.session_state.get('regional_editing')
     draft.validate(codes)
+    from clicomap.planning.policy_readiness import assess_targets
+    if capss is not None and draft.policy_type == 'industrial_control' and not is_shutdown(asdict(draft)):
+        reports = [r for species in draft.pollutants or [st.session_state.pw_pollutant]
+                   for r in assess_targets(capss, draft.targets, base_year, draft.policy_type, species, target_context)]
+        draft = PolicyScenario(**automatic_absence(asdict(draft), reports))
+        draft.validate(codes)
     validate_project_policy(project_kind, draft)
     if (draft.reduction_pct <= 0 or draft.eligible_fraction <= 0) and not no_industrial_target(asdict(draft)):
         raise ValueError('감축 비율과 정책 대상 비중을 0보다 크게 입력해 주세요.')
@@ -206,7 +216,7 @@ def save_policy(draft, package, codes, base_year, project_kind):
     st.rerun()
 
 
-def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='legacy', evaluation_start=None, evaluation_end=None):
+def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='legacy', evaluation_start=None, evaluation_end=None, *, save=save_policy, capss=None, target_context=None):
     editing = st.session_state.get('regional_editing')
     packages = ['regional_policies']
     if st.session_state.get('pw_b_enabled'):
@@ -286,6 +296,11 @@ def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='le
     draft = PolicyScenario(policy_type, tuple(selected), str(start), str(end), reduction,
                             coverage / 100, efficiency / 100, int(ramp), effect, int(lag), tuple(affected),
                             assumption_note=note, **extras)
+    if selected and affected:
+        from clicomap.planning.policy_readiness import assess_targets
+        from .policy_target_status import render as render_target_status
+        render_target_status(assess_targets(capss, selected, base_year, policy_type, affected[0], target_context),
+                             base_year, affected[0], target_context)
     start_label = f'{start:%Y.%m.%d} 시작' if start is not None else '시작 날짜 미입력'
     evidence_caption(f'{start_label} · {len(selected)}개 지역 · {PLAN_LABELS[package]}에 {"수정" if editing else "추가"}')
     if editing:
@@ -294,7 +309,7 @@ def _render_detailed_editor(geo, codes, names, when, base_year, project_kind='le
             evidence_caption(f'저장하면 {PLAN_LABELS[editing[0]]}의 {editing[1] + 1}번째 정책을 {PLAN_LABELS[package]}으로 이동합니다.')
     if st.button('정책 수정 저장' if editing else '계획에 정책 추가', width='stretch', key=editor_key('rp_submit'), disabled=not valid_dates):
         try:
-            save_policy(draft, package, codes, base_year, project_kind)
+            save(draft, package, codes, base_year, project_kind)
         except ValueError as exc:
             if reduction <= 0 or coverage <= 0:
                 st.error('감축 비율과 정책 대상 비중을 0보다 크게 입력해 주세요. 추가 대책이 없으면 빈 계획으로 비교할 수 있습니다.')

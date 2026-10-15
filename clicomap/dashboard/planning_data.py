@@ -10,7 +10,19 @@ from clicomap.utils.file_revision import file_revision
 
 def input_revision():
     paths = DataPaths.from_environment()
-    return (*inputs.input_revisions(paths), file_revision(paths.curve))
+    return (*inputs.input_revisions(paths), file_revision(paths.curve), *target_revisions(paths))
+
+
+def target_revisions(paths):
+    return tuple(file_revision(p) for p in (paths.policy_targets, paths.policy_targets.with_name('manifest.json')))
+
+
+def load_target_context():
+    from clicomap.data_access.policy_targets import read_context
+    try:
+        return read_context(DataPaths.from_environment().policy_targets)
+    except (ValueError, OSError, KeyError) as exc:
+        return {'regions': [], 'absence_evidence': [], 'error': str(exc)}
 
 
 def load_geography():

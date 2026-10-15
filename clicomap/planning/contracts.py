@@ -92,6 +92,7 @@ class PlanningInputs:
     curve: 'RegionalResponseCurve | None' = None
     # Includes source paths as well as revisions; not persisted into old JSON.
     cache_key: tuple = ()
+    target_context: dict | None = None
 
 
 @dataclass(frozen=True)

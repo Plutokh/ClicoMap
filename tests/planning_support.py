@@ -9,6 +9,16 @@ from clicomap.planning.drafts import new_draft
 from clicomap.scenarios.response_curve import RegionalResponseCurve
 ROOT = Path(__file__).resolve().parents[1]
 
+
+def certified_absence_context(code='11110', year=2023):
+    """Synthetic reviewed coverage proof, never used by the production bundle."""
+    from clicomap.scenarios.regional import POLICY_SECTORS
+    return dict(regions=[], absence_evidence=[dict(region=code, year=year,
+        policy_type='industrial_control', population='all_policy_sources', coverage_complete=True,
+        sectors=POLICY_SECTORS['industrial_control'], count=0,
+        valid_from=f'{year}-01-01', valid_to=f'{year}-12-31',
+        source_url='https://example.go.kr/synthetic-test-fixture', source_sha256='0' * 64)])
+
 @pytest.fixture
 def curve():
     return RegionalResponseCurve(dict(

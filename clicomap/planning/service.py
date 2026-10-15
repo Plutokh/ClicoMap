@@ -50,6 +50,8 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
             raise ValueError('연구용 농도 반응 자료가 준비되지 않았습니다.')
     elif inputs.capss is None or inputs.edges is None or inputs.capss.empty or inputs.edges.empty:
         raise ValueError('지역 배출자료와 공간 연결 자료가 필요합니다.')
+    from .policy_readiness import validate_automatic_claims
+    validate_automatic_claims(draft, inputs.capss, inputs.target_context)
     if draft.get('project_kind') in ('short_term', 'long_term'):
         from .multi_species import check_policy_inventory
         check_policy_inventory(draft, inputs.capss)

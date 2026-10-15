@@ -19,3 +19,5 @@ scripts/research/build_regional_policy_evidence.py -text
 scripts/research/analyze_regional_policy_evidence.py -text
 scripts/research/validate_v4_spring.py -text
 clicomap/research_validation/regional_policy.py -text
+# Policy target context and audit are verified against exact byte hashes.
+data/policy_targets/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

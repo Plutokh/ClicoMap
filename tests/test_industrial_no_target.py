@@ -13,7 +13,7 @@ from clicomap.planning.documents import make_document, dumps, parse_document
 from clicomap.reporting.project_report import report_html
 from clicomap.reporting.project_export import regional_results_csv
 from clicomap.scenarios.regional import POLICY_SECTORS, PolicyScenario, simulate_regional
-from planning_support import doc
+from planning_support import doc, certified_absence_context
 
 
 def case(kind='short_term', no_target=True):
@@ -34,13 +34,13 @@ def test_declared_absence_succeeds_with_zero_local_and_neighbor_effect_and_round
     c = evaluate_plan(d, inputs)
     assert all(r['delta_emission_tonnes'] == 0 and r['neighbor_emission_exposure_tpy'] == 0 for r in c['records'])
     assert all(r['delta_pm25'] is None for r in c['records'])
-    assert any('사업장이 없어' in s and '사용자 확인' in s for s in c['conditions'])
+    assert any('사용자 확인으로 대상 비중 0%' in s for s in c['conditions'])
     assert c['policy_effect_validated'] is False
     assert d == original
     document = make_document(d, c)
     restored, legacy = parse_document(dumps(document), inputs.codes, [])
     assert not legacy and restored == json.loads(dumps(document))
-    assert '사업장이 없어' in report_html(c, {})
+    assert '현재 자료의 대상 없음 판정은 아닙니다' in report_html(c, {})
     assert '0.0' in regional_results_csv(c, {}).decode('utf-8-sig')
     # The direct scalar engine also succeeds, independently of service checks.
     frame = simulate_regional(inputs.capss, inputs.edges, inputs.codes,
@@ -135,19 +135,20 @@ def test_ui_save_edit_back_to_active(app, monkeypatch, kind, policy):
     app.radio(key=f'{kind}_rp_input_mode').set_value('policy_action_v1').run()
     app.selectbox(key=f'{kind}_rp_kind').set_value(policy).run()
     assert app.button(key=f'{kind}_rp_submit').disabled
-    app.checkbox(key=f'{kind}_rp_action_no_target').check().run()
+    monkeypatch.setattr(planning_data, 'load_target_context', certified_absence_context)
+    app.run()
+    assert not any(c.label == '정책 대상 사업장 없음' for c in app.checkbox)
     assert not app.button(key=f'{kind}_rp_submit').disabled
     app.button(key=f'{kind}_rp_submit').click().run()
     app.button(key='pw_calculate').click().run()
     c = doc(app, kind)['calculation']
     assert no_industrial_target(c['input']['plans']['A'][0])
     assert all(r['reduction_tonnes'] == 0 for r in c['records'])
-    assert any('사업장이 없어' in i.value for i in app.info)
+    assert any('자동 판별' in i.value for i in app.info)
     assert not app.exception and not app.error
     monkeypatch.setattr(planning_data, 'load_inputs', lambda: (geo, stock, edges, weather))
+    monkeypatch.setattr(planning_data, 'load_target_context', lambda: None)
     app.button(key='edit_regional_policies_0').click().run()
-    assert app.checkbox(key=f'{kind}_rp_action_no_target').value
-    app.checkbox(key=f'{kind}_rp_action_no_target').uncheck().run()
     app.number_input(key=f'{kind}_rp_action_amount').set_value(20.).run()
     app.button(key=f'{kind}_rp_submit').click().run()
     app.button(key='pw_calculate').click().run()

@@ -175,6 +175,8 @@ def export_daily_csv(calculation, inputs: PlanningInputs, destination: Path, nam
     if not inputs.codes or len(set(inputs.codes)) != len(inputs.codes) or inputs.capss is None or inputs.edges is None:
         raise ValueError("daily export requires complete planning inputs")
     validate_draft(request, list(inputs.codes), [])
+    from .policy_readiness import validate_automatic_claims
+    validate_automatic_claims(request, inputs.capss, inputs.target_context)
     emissions, annual_weights = inputs.capss, None
     if 'road_comparison' in request:
         from .road_comparison import road_inventory, activity_weights, validate_saved_analysis

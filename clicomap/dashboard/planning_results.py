@@ -177,6 +177,8 @@ def _conditions(calculation):
 
 
 def render(draft, document, versions, names, geo, curve, inputs, editor_pending=False, revisions=(), *, period_valid=True):
+    from .planning_data import load_target_context
+    target_context = load_target_context() if draft['workflow'] == 'emissions' else None
     guide = navigation.journey(document_mode(draft))
     st.subheader(guide['results'])
     calculation = document.get('calculation')
@@ -200,7 +202,7 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
                  disabled=not period_valid or editor_pending or bool(st.session_state.get('regional_editing')))
     if (clicked or run_requested) and period_valid and not editor_pending and not st.session_state.get('regional_editing'):
         try:
-            evaluation_inputs = PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions)
+            evaluation_inputs = PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions, target_context)
             from clicomap.planning.decision_evidence import capture_evidence
             evidence = capture_evidence(draft, st.session_state.get('airkorea_live_observation'),
                                         st.session_state.get('airkorea_live_forecast'))
@@ -315,5 +317,6 @@ def render_downloads(draft, document, versions, names, geo, curve, inputs, edito
         evidence_caption('계획 파일에는 현재 등록 입력과 이전 계산 기록을 보존합니다. 현재 결과를 공유하려면 다시 계산하세요.')
     evidence_caption('요약은 브라우저에서 열어 인쇄할 수 있습니다. 계획 JSON에는 입력·계산 결과·자료 버전을 함께 저장합니다.')
     from .planning_downloads import render as render_downloads_panel
-    render_downloads_panel(calculation, PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions),
+    from .planning_data import load_target_context
+    render_downloads_panel(calculation, PlanningInputs(tuple(geo.sgg_code), versions, *inputs, curve, revisions, load_target_context()),
                            names, stale=stale, editing=editing)

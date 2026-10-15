@@ -1,0 +1,3751 @@
+region,year,policy_type,pollutant,inventory_status,target_presence,missing_sectors
+11110,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11140,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11170,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11200,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11215,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11230,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11260,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11290,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11305,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11320,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11350,2023,industrial_control,NOx,missing,present,생산공정
+11380,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11410,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11440,2023,industrial_control,NOx,missing,present,생산공정
+11470,2023,industrial_control,NOx,missing,present,생산공정
+11500,2023,industrial_control,NOx,missing,present,생산공정
+11530,2023,industrial_control,NOx,missing,present,생산공정
+11545,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11560,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11590,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11620,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+11650,2023,industrial_control,NOx,missing,present,생산공정
+11680,2023,industrial_control,NOx,missing,present,생산공정
+11710,2023,industrial_control,NOx,missing,present,생산공정
+11740,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+26110,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+26140,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+26170,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+26200,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+26230,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+26260,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+26290,2023,industrial_control,NOx,missing,present,생산공정
+26320,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+26350,2023,industrial_control,NOx,missing,present,생산공정
+26380,2023,industrial_control,NOx,ready,present,
+26410,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+26440,2023,industrial_control,NOx,ready,present,
+26470,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+26500,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+26530,2023,industrial_control,NOx,missing,present,에너지산업 연소
+26710,2023,industrial_control,NOx,missing,present,생산공정
+27110,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+27140,2023,industrial_control,NOx,missing,present,생산공정
+27170,2023,industrial_control,NOx,missing,present,생산공정
+27200,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+27230,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+27260,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+27290,2023,industrial_control,NOx,missing,present,생산공정
+27710,2023,industrial_control,NOx,missing,present,생산공정
+28110,2023,industrial_control,NOx,missing,present,생산공정
+28140,2023,industrial_control,NOx,ready,present,
+28177,2023,industrial_control,NOx,missing,present,생산공정
+28185,2023,industrial_control,NOx,missing,present,생산공정
+28200,2023,industrial_control,NOx,missing,present,생산공정
+28237,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+28245,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+28260,2023,industrial_control,NOx,ready,present,
+28710,2023,industrial_control,NOx,missing,present,에너지산업 연소
+28720,2023,industrial_control,NOx,missing,present,생산공정
+29110,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+29140,2023,industrial_control,NOx,missing,present,생산공정
+29155,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+29170,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+29200,2023,industrial_control,NOx,missing,present,생산공정
+30110,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+30140,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+30170,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+30200,2023,industrial_control,NOx,missing,present,생산공정
+30230,2023,industrial_control,NOx,missing,present,생산공정
+31110,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+31140,2023,industrial_control,NOx,ready,present,
+31170,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+31200,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+31710,2023,industrial_control,NOx,ready,present,
+36110,2023,industrial_control,NOx,missing,present,생산공정
+41111,2023,industrial_control,NOx,missing,present,생산공정
+41113,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41115,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41117,2023,industrial_control,NOx,missing,present,생산공정
+41131,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41133,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41135,2023,industrial_control,NOx,missing,present,생산공정
+41150,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41171,2023,industrial_control,NOx,missing,present,에너지산업 연소
+41173,2023,industrial_control,NOx,missing,present,생산공정
+41190,2023,industrial_control,NOx,missing,present,생산공정
+41210,2023,industrial_control,NOx,missing,present,생산공정
+41220,2023,industrial_control,NOx,ready,present,
+41250,2023,industrial_control,NOx,missing,present,생산공정
+41271,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41273,2023,industrial_control,NOx,ready,present,
+41281,2023,industrial_control,NOx,missing,present,생산공정
+41285,2023,industrial_control,NOx,missing,present,생산공정
+41287,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41290,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41310,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41360,2023,industrial_control,NOx,missing,present,생산공정
+41370,2023,industrial_control,NOx,missing,present,생산공정
+41390,2023,industrial_control,NOx,missing,present,생산공정
+41410,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41430,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41450,2023,industrial_control,NOx,missing,present,생산공정
+41461,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41463,2023,industrial_control,NOx,missing,present,생산공정
+41465,2023,industrial_control,NOx,missing,present,생산공정
+41480,2023,industrial_control,NOx,ready,present,
+41500,2023,industrial_control,NOx,ready,present,
+41550,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41570,2023,industrial_control,NOx,missing,present,생산공정
+41590,2023,industrial_control,NOx,missing,present,생산공정
+41610,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41630,2023,industrial_control,NOx,missing,present,생산공정
+41650,2023,industrial_control,NOx,missing,present,생산공정
+41670,2023,industrial_control,NOx,ready,present,
+41800,2023,industrial_control,NOx,missing,present,생산공정
+41820,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+41830,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+42110,2023,industrial_control,NOx,missing,present,생산공정
+42130,2023,industrial_control,NOx,missing,present,생산공정
+42150,2023,industrial_control,NOx,missing,present,생산공정
+42170,2023,industrial_control,NOx,missing,present,생산공정
+42190,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+42210,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+42230,2023,industrial_control,NOx,missing,present,생산공정
+42720,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+42730,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+42750,2023,industrial_control,NOx,missing,present,생산공정
+42760,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+42770,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+42780,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+42790,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+42800,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+42810,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+42820,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+42830,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+43111,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+43112,2023,industrial_control,NOx,missing,present,생산공정
+43113,2023,industrial_control,NOx,ready,present,
+43114,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+43130,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+43150,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+43720,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+43730,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+43740,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+43745,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+43750,2023,industrial_control,NOx,missing,present,에너지산업 연소
+43760,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+43770,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+43800,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+44131,2023,industrial_control,NOx,missing,present,생산공정
+44133,2023,industrial_control,NOx,missing,present,에너지산업 연소
+44150,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+44180,2023,industrial_control,NOx,missing,present,생산공정
+44200,2023,industrial_control,NOx,ready,present,
+44210,2023,industrial_control,NOx,ready,present,
+44230,2023,industrial_control,NOx,missing,present,에너지산업 연소
+44250,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+44270,2023,industrial_control,NOx,ready,present,
+44710,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+44760,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+44770,2023,industrial_control,NOx,ready,present,
+44790,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+44800,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+44810,2023,industrial_control,NOx,missing,present,생산공정
+44825,2023,industrial_control,NOx,missing,present,생산공정
+45111,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+45113,2023,industrial_control,NOx,missing,present,생산공정
+45130,2023,industrial_control,NOx,ready,present,
+45140,2023,industrial_control,NOx,ready,present,
+45180,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+45190,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+45210,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+45710,2023,industrial_control,NOx,missing,present,생산공정
+45720,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+45730,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+45740,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+45750,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+45770,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+45790,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+45800,2023,industrial_control,NOx,missing,present,생산공정
+46110,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46130,2023,industrial_control,NOx,ready,present,
+46150,2023,industrial_control,NOx,missing,present,에너지산업 연소
+46170,2023,industrial_control,NOx,missing,present,생산공정
+46230,2023,industrial_control,NOx,ready,present,
+46710,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46720,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46730,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46770,2023,industrial_control,NOx,missing,present,생산공정
+46780,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46790,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46800,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46810,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46820,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46830,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46840,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46860,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46870,2023,industrial_control,NOx,missing,present,생산공정
+46880,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+46890,2023,industrial_control,NOx,missing,present,생산공정
+46900,2023,industrial_control,NOx,missing,present,생산공정
+46910,2023,industrial_control,NOx,missing,present,생산공정
+47111,2023,industrial_control,NOx,missing,present,에너지산업 연소
+47113,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47130,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47150,2023,industrial_control,NOx,missing,present,생산공정
+47170,2023,industrial_control,NOx,missing,present,생산공정
+47190,2023,industrial_control,NOx,missing,present,생산공정
+47210,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47230,2023,industrial_control,NOx,missing,present,생산공정
+47250,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47280,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47290,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47720,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47730,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47750,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47760,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47770,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47820,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47830,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47840,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47850,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47900,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47920,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47930,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+47940,2023,industrial_control,NOx,missing,present,생산공정
+48121,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48123,2023,industrial_control,NOx,missing,present,에너지산업 연소
+48125,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48127,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48129,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48170,2023,industrial_control,NOx,ready,present,
+48220,2023,industrial_control,NOx,missing,present,생산공정
+48240,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48250,2023,industrial_control,NOx,missing,present,생산공정
+48270,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48310,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48330,2023,industrial_control,NOx,missing,present,생산공정
+48720,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48730,2023,industrial_control,NOx,ready,present,
+48740,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48820,2023,industrial_control,NOx,missing,present,생산공정
+48840,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48850,2023,industrial_control,NOx,missing,present,생산공정
+48860,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48870,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48880,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+48890,2023,industrial_control,NOx,missing,present,에너지산업 연소;생산공정
+50110,2023,industrial_control,NOx,missing,present,생산공정
+50130,2023,industrial_control,NOx,missing,present,생산공정
+11110,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11140,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11170,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11200,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11215,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11230,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11260,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11290,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11305,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11320,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11350,2023,industrial_control,SOx,missing,present,생산공정
+11380,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11410,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11440,2023,industrial_control,SOx,missing,present,생산공정
+11470,2023,industrial_control,SOx,missing,present,생산공정
+11500,2023,industrial_control,SOx,missing,present,생산공정
+11530,2023,industrial_control,SOx,missing,present,생산공정
+11545,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11560,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11590,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11620,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+11650,2023,industrial_control,SOx,missing,present,생산공정
+11680,2023,industrial_control,SOx,missing,present,생산공정
+11710,2023,industrial_control,SOx,missing,present,생산공정
+11740,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+26110,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+26140,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+26170,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+26200,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+26230,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+26260,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+26290,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+26320,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+26350,2023,industrial_control,SOx,missing,present,생산공정
+26380,2023,industrial_control,SOx,ready,present,
+26410,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+26440,2023,industrial_control,SOx,ready,present,
+26470,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+26500,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+26530,2023,industrial_control,SOx,missing,present,에너지산업 연소
+26710,2023,industrial_control,SOx,missing,present,생산공정
+27110,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+27140,2023,industrial_control,SOx,missing,present,생산공정
+27170,2023,industrial_control,SOx,missing,present,생산공정
+27200,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+27230,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+27260,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+27290,2023,industrial_control,SOx,missing,present,생산공정
+27710,2023,industrial_control,SOx,missing,present,생산공정
+28110,2023,industrial_control,SOx,missing,present,생산공정
+28140,2023,industrial_control,SOx,ready,present,
+28177,2023,industrial_control,SOx,missing,present,생산공정
+28185,2023,industrial_control,SOx,missing,present,생산공정
+28200,2023,industrial_control,SOx,missing,present,생산공정
+28237,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+28245,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+28260,2023,industrial_control,SOx,ready,present,
+28710,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+28720,2023,industrial_control,SOx,missing,present,생산공정
+29110,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+29140,2023,industrial_control,SOx,missing,present,생산공정
+29155,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+29170,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+29200,2023,industrial_control,SOx,missing,present,생산공정
+30110,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+30140,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+30170,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+30200,2023,industrial_control,SOx,missing,present,생산공정
+30230,2023,industrial_control,SOx,missing,present,생산공정
+31110,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+31140,2023,industrial_control,SOx,ready,present,
+31170,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+31200,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+31710,2023,industrial_control,SOx,ready,present,
+36110,2023,industrial_control,SOx,missing,present,생산공정
+41111,2023,industrial_control,SOx,missing,present,생산공정
+41113,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41115,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41117,2023,industrial_control,SOx,missing,present,생산공정
+41131,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41133,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41135,2023,industrial_control,SOx,missing,present,생산공정
+41150,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41171,2023,industrial_control,SOx,missing,present,에너지산업 연소
+41173,2023,industrial_control,SOx,missing,present,생산공정
+41190,2023,industrial_control,SOx,missing,present,생산공정
+41210,2023,industrial_control,SOx,missing,present,생산공정
+41220,2023,industrial_control,SOx,missing,present,생산공정
+41250,2023,industrial_control,SOx,missing,present,생산공정
+41271,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41273,2023,industrial_control,SOx,ready,present,
+41281,2023,industrial_control,SOx,missing,present,생산공정
+41285,2023,industrial_control,SOx,missing,present,생산공정
+41287,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41290,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41310,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41360,2023,industrial_control,SOx,missing,present,생산공정
+41370,2023,industrial_control,SOx,missing,present,생산공정
+41390,2023,industrial_control,SOx,missing,present,생산공정
+41410,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41430,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41450,2023,industrial_control,SOx,missing,present,생산공정
+41461,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41463,2023,industrial_control,SOx,missing,present,생산공정
+41465,2023,industrial_control,SOx,missing,present,생산공정
+41480,2023,industrial_control,SOx,missing,present,생산공정
+41500,2023,industrial_control,SOx,ready,present,
+41550,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41570,2023,industrial_control,SOx,missing,present,생산공정
+41590,2023,industrial_control,SOx,missing,present,생산공정
+41610,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41630,2023,industrial_control,SOx,missing,present,생산공정
+41650,2023,industrial_control,SOx,missing,present,생산공정
+41670,2023,industrial_control,SOx,ready,present,
+41800,2023,industrial_control,SOx,missing,present,생산공정
+41820,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+41830,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+42110,2023,industrial_control,SOx,missing,present,생산공정
+42130,2023,industrial_control,SOx,ready,present,
+42150,2023,industrial_control,SOx,missing,present,생산공정
+42170,2023,industrial_control,SOx,missing,present,생산공정
+42190,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+42210,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+42230,2023,industrial_control,SOx,missing,present,생산공정
+42720,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+42730,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+42750,2023,industrial_control,SOx,ready,present,
+42760,2023,industrial_control,SOx,missing,present,에너지산업 연소
+42770,2023,industrial_control,SOx,missing,present,에너지산업 연소
+42780,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+42790,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+42800,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+42810,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+42820,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+42830,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+43111,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+43112,2023,industrial_control,SOx,missing,present,생산공정
+43113,2023,industrial_control,SOx,missing,present,생산공정
+43114,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+43130,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+43150,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+43720,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+43730,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+43740,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+43745,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+43750,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+43760,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+43770,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+43800,2023,industrial_control,SOx,missing,present,에너지산업 연소
+44131,2023,industrial_control,SOx,missing,present,생산공정
+44133,2023,industrial_control,SOx,missing,present,에너지산업 연소
+44150,2023,industrial_control,SOx,missing,present,에너지산업 연소
+44180,2023,industrial_control,SOx,missing,present,생산공정
+44200,2023,industrial_control,SOx,ready,present,
+44210,2023,industrial_control,SOx,ready,present,
+44230,2023,industrial_control,SOx,missing,present,에너지산업 연소
+44250,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+44270,2023,industrial_control,SOx,ready,present,
+44710,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+44760,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+44770,2023,industrial_control,SOx,ready,present,
+44790,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+44800,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+44810,2023,industrial_control,SOx,missing,present,생산공정
+44825,2023,industrial_control,SOx,missing,present,생산공정
+45111,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+45113,2023,industrial_control,SOx,missing,present,생산공정
+45130,2023,industrial_control,SOx,ready,present,
+45140,2023,industrial_control,SOx,missing,present,생산공정
+45180,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+45190,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+45210,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+45710,2023,industrial_control,SOx,missing,present,생산공정
+45720,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+45730,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+45740,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+45750,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+45770,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+45790,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+45800,2023,industrial_control,SOx,missing,present,생산공정
+46110,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46130,2023,industrial_control,SOx,ready,present,
+46150,2023,industrial_control,SOx,missing,present,에너지산업 연소
+46170,2023,industrial_control,SOx,missing,present,생산공정
+46230,2023,industrial_control,SOx,ready,present,
+46710,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46720,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46730,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46770,2023,industrial_control,SOx,missing,present,생산공정
+46780,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46790,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46800,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46810,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46820,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46830,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46840,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46860,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46870,2023,industrial_control,SOx,missing,present,생산공정
+46880,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+46890,2023,industrial_control,SOx,missing,present,생산공정
+46900,2023,industrial_control,SOx,missing,present,생산공정
+46910,2023,industrial_control,SOx,missing,present,생산공정
+47111,2023,industrial_control,SOx,missing,present,에너지산업 연소
+47113,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47130,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47150,2023,industrial_control,SOx,missing,present,생산공정
+47170,2023,industrial_control,SOx,missing,present,생산공정
+47190,2023,industrial_control,SOx,missing,present,생산공정
+47210,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47230,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47250,2023,industrial_control,SOx,missing,present,에너지산업 연소
+47280,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47290,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47720,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47730,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47750,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47760,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47770,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47820,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47830,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47840,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47850,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47900,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47920,2023,industrial_control,SOx,missing,present,에너지산업 연소
+47930,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+47940,2023,industrial_control,SOx,missing,present,생산공정
+48121,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48123,2023,industrial_control,SOx,missing,present,에너지산업 연소
+48125,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48127,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48129,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48170,2023,industrial_control,SOx,ready,present,
+48220,2023,industrial_control,SOx,missing,present,생산공정
+48240,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48250,2023,industrial_control,SOx,missing,present,생산공정
+48270,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48310,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48330,2023,industrial_control,SOx,missing,present,생산공정
+48720,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48730,2023,industrial_control,SOx,ready,present,
+48740,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48820,2023,industrial_control,SOx,missing,present,생산공정
+48840,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48850,2023,industrial_control,SOx,missing,present,생산공정
+48860,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48870,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48880,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+48890,2023,industrial_control,SOx,missing,present,에너지산업 연소;생산공정
+50110,2023,industrial_control,SOx,missing,present,생산공정
+50130,2023,industrial_control,SOx,missing,present,생산공정
+11110,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11140,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11170,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11200,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11215,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11230,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11260,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11290,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11305,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11320,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11350,2023,industrial_control,PM2.5,missing,present,생산공정
+11380,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11410,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11440,2023,industrial_control,PM2.5,missing,present,생산공정
+11470,2023,industrial_control,PM2.5,missing,present,생산공정
+11500,2023,industrial_control,PM2.5,missing,present,생산공정
+11530,2023,industrial_control,PM2.5,missing,present,생산공정
+11545,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11560,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11590,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11620,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+11650,2023,industrial_control,PM2.5,missing,present,생산공정
+11680,2023,industrial_control,PM2.5,missing,present,생산공정
+11710,2023,industrial_control,PM2.5,missing,present,생산공정
+11740,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+26110,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+26140,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+26170,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+26200,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+26230,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+26260,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+26290,2023,industrial_control,PM2.5,missing,present,생산공정
+26320,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+26350,2023,industrial_control,PM2.5,missing,present,생산공정
+26380,2023,industrial_control,PM2.5,ready,present,
+26410,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+26440,2023,industrial_control,PM2.5,ready,present,
+26470,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+26500,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+26530,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+26710,2023,industrial_control,PM2.5,ready,present,
+27110,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+27140,2023,industrial_control,PM2.5,ready,present,
+27170,2023,industrial_control,PM2.5,ready,present,
+27200,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+27230,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+27260,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+27290,2023,industrial_control,PM2.5,ready,present,
+27710,2023,industrial_control,PM2.5,ready,present,
+28110,2023,industrial_control,PM2.5,ready,present,
+28140,2023,industrial_control,PM2.5,ready,present,
+28177,2023,industrial_control,PM2.5,missing,present,생산공정
+28185,2023,industrial_control,PM2.5,ready,present,
+28200,2023,industrial_control,PM2.5,ready,present,
+28237,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+28245,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+28260,2023,industrial_control,PM2.5,ready,present,
+28710,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+28720,2023,industrial_control,PM2.5,missing,present,생산공정
+29110,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+29140,2023,industrial_control,PM2.5,ready,present,
+29155,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+29170,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+29200,2023,industrial_control,PM2.5,ready,present,
+30110,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+30140,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+30170,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+30200,2023,industrial_control,PM2.5,ready,present,
+30230,2023,industrial_control,PM2.5,ready,present,
+31110,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+31140,2023,industrial_control,PM2.5,ready,present,
+31170,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+31200,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+31710,2023,industrial_control,PM2.5,ready,present,
+36110,2023,industrial_control,PM2.5,ready,present,
+41111,2023,industrial_control,PM2.5,ready,present,
+41113,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+41115,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+41117,2023,industrial_control,PM2.5,ready,present,
+41131,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+41133,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+41135,2023,industrial_control,PM2.5,missing,present,생산공정
+41150,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+41171,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+41173,2023,industrial_control,PM2.5,missing,present,생산공정
+41190,2023,industrial_control,PM2.5,ready,present,
+41210,2023,industrial_control,PM2.5,missing,present,생산공정
+41220,2023,industrial_control,PM2.5,ready,present,
+41250,2023,industrial_control,PM2.5,missing,present,생산공정
+41271,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+41273,2023,industrial_control,PM2.5,ready,present,
+41281,2023,industrial_control,PM2.5,ready,present,
+41285,2023,industrial_control,PM2.5,ready,present,
+41287,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+41290,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+41310,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+41360,2023,industrial_control,PM2.5,ready,present,
+41370,2023,industrial_control,PM2.5,missing,present,생산공정
+41390,2023,industrial_control,PM2.5,ready,present,
+41410,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+41430,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+41450,2023,industrial_control,PM2.5,ready,present,
+41461,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+41463,2023,industrial_control,PM2.5,ready,present,
+41465,2023,industrial_control,PM2.5,ready,present,
+41480,2023,industrial_control,PM2.5,ready,present,
+41500,2023,industrial_control,PM2.5,ready,present,
+41550,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+41570,2023,industrial_control,PM2.5,ready,present,
+41590,2023,industrial_control,PM2.5,ready,present,
+41610,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+41630,2023,industrial_control,PM2.5,ready,present,
+41650,2023,industrial_control,PM2.5,ready,present,
+41670,2023,industrial_control,PM2.5,ready,present,
+41800,2023,industrial_control,PM2.5,missing,present,생산공정
+41820,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+41830,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+42110,2023,industrial_control,PM2.5,ready,present,
+42130,2023,industrial_control,PM2.5,ready,present,
+42150,2023,industrial_control,PM2.5,ready,present,
+42170,2023,industrial_control,PM2.5,ready,present,
+42190,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+42210,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+42230,2023,industrial_control,PM2.5,ready,present,
+42720,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+42730,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+42750,2023,industrial_control,PM2.5,ready,present,
+42760,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+42770,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+42780,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+42790,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+42800,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+42810,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+42820,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+42830,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+43111,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+43112,2023,industrial_control,PM2.5,ready,present,
+43113,2023,industrial_control,PM2.5,ready,present,
+43114,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+43130,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+43150,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+43720,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+43730,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+43740,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+43745,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+43750,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+43760,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+43770,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+43800,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+44131,2023,industrial_control,PM2.5,ready,present,
+44133,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+44150,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+44180,2023,industrial_control,PM2.5,missing,present,생산공정
+44200,2023,industrial_control,PM2.5,ready,present,
+44210,2023,industrial_control,PM2.5,ready,present,
+44230,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+44250,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+44270,2023,industrial_control,PM2.5,ready,present,
+44710,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+44760,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+44770,2023,industrial_control,PM2.5,ready,present,
+44790,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+44800,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+44810,2023,industrial_control,PM2.5,ready,present,
+44825,2023,industrial_control,PM2.5,missing,present,생산공정
+45111,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+45113,2023,industrial_control,PM2.5,missing,present,생산공정
+45130,2023,industrial_control,PM2.5,ready,present,
+45140,2023,industrial_control,PM2.5,ready,present,
+45180,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+45190,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+45210,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+45710,2023,industrial_control,PM2.5,ready,present,
+45720,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+45730,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+45740,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+45750,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+45770,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+45790,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+45800,2023,industrial_control,PM2.5,missing,present,생산공정
+46110,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+46130,2023,industrial_control,PM2.5,ready,present,
+46150,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+46170,2023,industrial_control,PM2.5,ready,present,
+46230,2023,industrial_control,PM2.5,ready,present,
+46710,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+46720,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+46730,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+46770,2023,industrial_control,PM2.5,missing,present,생산공정
+46780,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+46790,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+46800,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+46810,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+46820,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+46830,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+46840,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+46860,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+46870,2023,industrial_control,PM2.5,missing,present,생산공정
+46880,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+46890,2023,industrial_control,PM2.5,missing,present,생산공정
+46900,2023,industrial_control,PM2.5,missing,present,생산공정
+46910,2023,industrial_control,PM2.5,missing,present,생산공정
+47111,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+47113,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+47130,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+47150,2023,industrial_control,PM2.5,ready,present,
+47170,2023,industrial_control,PM2.5,ready,present,
+47190,2023,industrial_control,PM2.5,ready,present,
+47210,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+47230,2023,industrial_control,PM2.5,ready,present,
+47250,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+47280,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+47290,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+47720,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+47730,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+47750,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+47760,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+47770,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+47820,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+47830,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+47840,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+47850,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+47900,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+47920,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+47930,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+47940,2023,industrial_control,PM2.5,missing,present,생산공정
+48121,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+48123,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+48125,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+48127,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+48129,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+48170,2023,industrial_control,PM2.5,ready,present,
+48220,2023,industrial_control,PM2.5,missing,present,생산공정
+48240,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+48250,2023,industrial_control,PM2.5,ready,present,
+48270,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+48310,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+48330,2023,industrial_control,PM2.5,ready,present,
+48720,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+48730,2023,industrial_control,PM2.5,ready,present,
+48740,2023,industrial_control,PM2.5,missing,present,에너지산업 연소
+48820,2023,industrial_control,PM2.5,missing,present,생산공정
+48840,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+48850,2023,industrial_control,PM2.5,ready,present,
+48860,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+48870,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+48880,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+48890,2023,industrial_control,PM2.5,missing,present,에너지산업 연소;생산공정
+50110,2023,industrial_control,PM2.5,ready,present,
+50130,2023,industrial_control,PM2.5,missing,present,생산공정
+11110,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11140,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11170,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11200,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11215,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11230,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11260,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11290,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11305,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11320,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11350,2023,industrial_control,VOC,missing,present,생산공정
+11380,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11410,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11440,2023,industrial_control,VOC,missing,present,생산공정
+11470,2023,industrial_control,VOC,missing,present,생산공정
+11500,2023,industrial_control,VOC,missing,present,생산공정
+11530,2023,industrial_control,VOC,missing,present,생산공정
+11545,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11560,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11590,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11620,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+11650,2023,industrial_control,VOC,missing,present,생산공정
+11680,2023,industrial_control,VOC,missing,present,생산공정
+11710,2023,industrial_control,VOC,missing,present,생산공정
+11740,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+26110,2023,industrial_control,VOC,missing,present,에너지산업 연소
+26140,2023,industrial_control,VOC,missing,present,에너지산업 연소
+26170,2023,industrial_control,VOC,missing,present,에너지산업 연소
+26200,2023,industrial_control,VOC,missing,present,에너지산업 연소
+26230,2023,industrial_control,VOC,missing,present,에너지산업 연소
+26260,2023,industrial_control,VOC,missing,present,에너지산업 연소
+26290,2023,industrial_control,VOC,ready,present,
+26320,2023,industrial_control,VOC,missing,present,에너지산업 연소
+26350,2023,industrial_control,VOC,ready,present,
+26380,2023,industrial_control,VOC,ready,present,
+26410,2023,industrial_control,VOC,missing,present,에너지산업 연소
+26440,2023,industrial_control,VOC,ready,present,
+26470,2023,industrial_control,VOC,missing,present,에너지산업 연소
+26500,2023,industrial_control,VOC,missing,present,에너지산업 연소
+26530,2023,industrial_control,VOC,missing,present,에너지산업 연소
+26710,2023,industrial_control,VOC,ready,present,
+27110,2023,industrial_control,VOC,missing,present,에너지산업 연소
+27140,2023,industrial_control,VOC,ready,present,
+27170,2023,industrial_control,VOC,ready,present,
+27200,2023,industrial_control,VOC,missing,present,에너지산업 연소
+27230,2023,industrial_control,VOC,missing,present,에너지산업 연소
+27260,2023,industrial_control,VOC,missing,present,에너지산업 연소
+27290,2023,industrial_control,VOC,ready,present,
+27710,2023,industrial_control,VOC,ready,present,
+28110,2023,industrial_control,VOC,ready,present,
+28140,2023,industrial_control,VOC,ready,present,
+28177,2023,industrial_control,VOC,ready,present,
+28185,2023,industrial_control,VOC,ready,present,
+28200,2023,industrial_control,VOC,ready,present,
+28237,2023,industrial_control,VOC,missing,present,에너지산업 연소
+28245,2023,industrial_control,VOC,missing,present,에너지산업 연소
+28260,2023,industrial_control,VOC,ready,present,
+28710,2023,industrial_control,VOC,missing,present,에너지산업 연소
+28720,2023,industrial_control,VOC,missing,present,생산공정
+29110,2023,industrial_control,VOC,missing,present,에너지산업 연소
+29140,2023,industrial_control,VOC,ready,present,
+29155,2023,industrial_control,VOC,missing,present,에너지산업 연소
+29170,2023,industrial_control,VOC,missing,present,에너지산업 연소
+29200,2023,industrial_control,VOC,ready,present,
+30110,2023,industrial_control,VOC,missing,present,에너지산업 연소
+30140,2023,industrial_control,VOC,missing,present,에너지산업 연소
+30170,2023,industrial_control,VOC,missing,present,에너지산업 연소
+30200,2023,industrial_control,VOC,ready,present,
+30230,2023,industrial_control,VOC,ready,present,
+31110,2023,industrial_control,VOC,missing,present,에너지산업 연소
+31140,2023,industrial_control,VOC,ready,present,
+31170,2023,industrial_control,VOC,missing,present,에너지산업 연소
+31200,2023,industrial_control,VOC,missing,present,에너지산업 연소
+31710,2023,industrial_control,VOC,ready,present,
+36110,2023,industrial_control,VOC,ready,present,
+41111,2023,industrial_control,VOC,ready,present,
+41113,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41115,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41117,2023,industrial_control,VOC,ready,present,
+41131,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41133,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41135,2023,industrial_control,VOC,missing,present,생산공정
+41150,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41171,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41173,2023,industrial_control,VOC,ready,present,
+41190,2023,industrial_control,VOC,ready,present,
+41210,2023,industrial_control,VOC,ready,present,
+41220,2023,industrial_control,VOC,ready,present,
+41250,2023,industrial_control,VOC,ready,present,
+41271,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41273,2023,industrial_control,VOC,ready,present,
+41281,2023,industrial_control,VOC,ready,present,
+41285,2023,industrial_control,VOC,ready,present,
+41287,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41290,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+41310,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41360,2023,industrial_control,VOC,ready,present,
+41370,2023,industrial_control,VOC,ready,present,
+41390,2023,industrial_control,VOC,ready,present,
+41410,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41430,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41450,2023,industrial_control,VOC,ready,present,
+41461,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41463,2023,industrial_control,VOC,ready,present,
+41465,2023,industrial_control,VOC,ready,present,
+41480,2023,industrial_control,VOC,ready,present,
+41500,2023,industrial_control,VOC,ready,present,
+41550,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41570,2023,industrial_control,VOC,ready,present,
+41590,2023,industrial_control,VOC,ready,present,
+41610,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41630,2023,industrial_control,VOC,ready,present,
+41650,2023,industrial_control,VOC,ready,present,
+41670,2023,industrial_control,VOC,ready,present,
+41800,2023,industrial_control,VOC,ready,present,
+41820,2023,industrial_control,VOC,missing,present,에너지산업 연소
+41830,2023,industrial_control,VOC,missing,present,에너지산업 연소
+42110,2023,industrial_control,VOC,ready,present,
+42130,2023,industrial_control,VOC,ready,present,
+42150,2023,industrial_control,VOC,ready,present,
+42170,2023,industrial_control,VOC,ready,present,
+42190,2023,industrial_control,VOC,missing,present,에너지산업 연소
+42210,2023,industrial_control,VOC,missing,present,에너지산업 연소
+42230,2023,industrial_control,VOC,ready,present,
+42720,2023,industrial_control,VOC,missing,present,에너지산업 연소
+42730,2023,industrial_control,VOC,missing,present,에너지산업 연소
+42750,2023,industrial_control,VOC,ready,present,
+42760,2023,industrial_control,VOC,missing,present,에너지산업 연소
+42770,2023,industrial_control,VOC,missing,present,에너지산업 연소
+42780,2023,industrial_control,VOC,missing,present,에너지산업 연소
+42790,2023,industrial_control,VOC,missing,present,에너지산업 연소
+42800,2023,industrial_control,VOC,missing,present,에너지산업 연소
+42810,2023,industrial_control,VOC,missing,present,에너지산업 연소
+42820,2023,industrial_control,VOC,missing,present,에너지산업 연소
+42830,2023,industrial_control,VOC,missing,present,에너지산업 연소
+43111,2023,industrial_control,VOC,missing,present,에너지산업 연소
+43112,2023,industrial_control,VOC,ready,present,
+43113,2023,industrial_control,VOC,ready,present,
+43114,2023,industrial_control,VOC,missing,present,에너지산업 연소
+43130,2023,industrial_control,VOC,missing,present,에너지산업 연소
+43150,2023,industrial_control,VOC,missing,present,에너지산업 연소
+43720,2023,industrial_control,VOC,missing,present,에너지산업 연소
+43730,2023,industrial_control,VOC,missing,present,에너지산업 연소
+43740,2023,industrial_control,VOC,missing,present,에너지산업 연소
+43745,2023,industrial_control,VOC,missing,present,에너지산업 연소
+43750,2023,industrial_control,VOC,missing,present,에너지산업 연소
+43760,2023,industrial_control,VOC,missing,present,에너지산업 연소
+43770,2023,industrial_control,VOC,missing,present,에너지산업 연소
+43800,2023,industrial_control,VOC,missing,present,에너지산업 연소
+44131,2023,industrial_control,VOC,ready,present,
+44133,2023,industrial_control,VOC,missing,present,에너지산업 연소
+44150,2023,industrial_control,VOC,missing,present,에너지산업 연소
+44180,2023,industrial_control,VOC,ready,present,
+44200,2023,industrial_control,VOC,ready,present,
+44210,2023,industrial_control,VOC,ready,present,
+44230,2023,industrial_control,VOC,missing,present,에너지산업 연소
+44250,2023,industrial_control,VOC,missing,present,에너지산업 연소
+44270,2023,industrial_control,VOC,ready,present,
+44710,2023,industrial_control,VOC,missing,present,에너지산업 연소
+44760,2023,industrial_control,VOC,missing,present,에너지산업 연소
+44770,2023,industrial_control,VOC,ready,present,
+44790,2023,industrial_control,VOC,missing,present,에너지산업 연소
+44800,2023,industrial_control,VOC,missing,present,에너지산업 연소
+44810,2023,industrial_control,VOC,ready,present,
+44825,2023,industrial_control,VOC,ready,present,
+45111,2023,industrial_control,VOC,missing,present,에너지산업 연소
+45113,2023,industrial_control,VOC,ready,present,
+45130,2023,industrial_control,VOC,ready,present,
+45140,2023,industrial_control,VOC,ready,present,
+45180,2023,industrial_control,VOC,missing,present,에너지산업 연소
+45190,2023,industrial_control,VOC,missing,present,에너지산업 연소
+45210,2023,industrial_control,VOC,missing,present,에너지산업 연소
+45710,2023,industrial_control,VOC,ready,present,
+45720,2023,industrial_control,VOC,missing,present,에너지산업 연소
+45730,2023,industrial_control,VOC,missing,present,에너지산업 연소;생산공정
+45740,2023,industrial_control,VOC,missing,present,에너지산업 연소
+45750,2023,industrial_control,VOC,missing,present,에너지산업 연소
+45770,2023,industrial_control,VOC,missing,present,에너지산업 연소
+45790,2023,industrial_control,VOC,missing,present,에너지산업 연소
+45800,2023,industrial_control,VOC,ready,present,
+46110,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46130,2023,industrial_control,VOC,ready,present,
+46150,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46170,2023,industrial_control,VOC,ready,present,
+46230,2023,industrial_control,VOC,ready,present,
+46710,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46720,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46730,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46770,2023,industrial_control,VOC,ready,present,
+46780,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46790,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46800,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46810,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46820,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46830,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46840,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46860,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46870,2023,industrial_control,VOC,ready,present,
+46880,2023,industrial_control,VOC,missing,present,에너지산업 연소
+46890,2023,industrial_control,VOC,ready,present,
+46900,2023,industrial_control,VOC,ready,present,
+46910,2023,industrial_control,VOC,missing,present,생산공정
+47111,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47113,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47130,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47150,2023,industrial_control,VOC,ready,present,
+47170,2023,industrial_control,VOC,ready,present,
+47190,2023,industrial_control,VOC,ready,present,
+47210,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47230,2023,industrial_control,VOC,ready,present,
+47250,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47280,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47290,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47720,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47730,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47750,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47760,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47770,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47820,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47830,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47840,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47850,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47900,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47920,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47930,2023,industrial_control,VOC,missing,present,에너지산업 연소
+47940,2023,industrial_control,VOC,ready,present,
+48121,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48123,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48125,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48127,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48129,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48170,2023,industrial_control,VOC,ready,present,
+48220,2023,industrial_control,VOC,ready,present,
+48240,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48250,2023,industrial_control,VOC,ready,present,
+48270,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48310,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48330,2023,industrial_control,VOC,ready,present,
+48720,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48730,2023,industrial_control,VOC,ready,present,
+48740,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48820,2023,industrial_control,VOC,ready,present,
+48840,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48850,2023,industrial_control,VOC,ready,present,
+48860,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48870,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48880,2023,industrial_control,VOC,missing,present,에너지산업 연소
+48890,2023,industrial_control,VOC,missing,present,에너지산업 연소
+50110,2023,industrial_control,VOC,ready,present,
+50130,2023,industrial_control,VOC,ready,present,
+11110,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11140,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11170,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11200,2023,industrial_control,NH3,missing,present,에너지산업 연소
+11215,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11230,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11260,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11290,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11305,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11320,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11350,2023,industrial_control,NH3,ready,present,
+11380,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11410,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11440,2023,industrial_control,NH3,ready,present,
+11470,2023,industrial_control,NH3,ready,present,
+11500,2023,industrial_control,NH3,ready,present,
+11530,2023,industrial_control,NH3,ready,present,
+11545,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11560,2023,industrial_control,NH3,missing,present,에너지산업 연소
+11590,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11620,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+11650,2023,industrial_control,NH3,missing,present,생산공정
+11680,2023,industrial_control,NH3,missing,present,생산공정
+11710,2023,industrial_control,NH3,missing,present,생산공정
+11740,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+26110,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+26140,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+26170,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+26200,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+26230,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+26260,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+26290,2023,industrial_control,NH3,ready,present,
+26320,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+26350,2023,industrial_control,NH3,missing,present,생산공정
+26380,2023,industrial_control,NH3,ready,present,
+26410,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+26440,2023,industrial_control,NH3,ready,present,
+26470,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+26500,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+26530,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+26710,2023,industrial_control,NH3,ready,present,
+27110,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+27140,2023,industrial_control,NH3,ready,present,
+27170,2023,industrial_control,NH3,ready,present,
+27200,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+27230,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+27260,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+27290,2023,industrial_control,NH3,ready,present,
+27710,2023,industrial_control,NH3,ready,present,
+28110,2023,industrial_control,NH3,ready,present,
+28140,2023,industrial_control,NH3,ready,present,
+28177,2023,industrial_control,NH3,ready,present,
+28185,2023,industrial_control,NH3,ready,present,
+28200,2023,industrial_control,NH3,ready,present,
+28237,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+28245,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+28260,2023,industrial_control,NH3,ready,present,
+28710,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+28720,2023,industrial_control,NH3,ready,present,
+29110,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+29140,2023,industrial_control,NH3,missing,present,생산공정
+29155,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+29170,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+29200,2023,industrial_control,NH3,ready,present,
+30110,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+30140,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+30170,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+30200,2023,industrial_control,NH3,ready,present,
+30230,2023,industrial_control,NH3,ready,present,
+31110,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+31140,2023,industrial_control,NH3,ready,present,
+31170,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+31200,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+31710,2023,industrial_control,NH3,ready,present,
+36110,2023,industrial_control,NH3,ready,present,
+41111,2023,industrial_control,NH3,missing,present,생산공정
+41113,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41115,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41117,2023,industrial_control,NH3,ready,present,
+41131,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41133,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41135,2023,industrial_control,NH3,ready,present,
+41150,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41171,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41173,2023,industrial_control,NH3,ready,present,
+41190,2023,industrial_control,NH3,ready,present,
+41210,2023,industrial_control,NH3,ready,present,
+41220,2023,industrial_control,NH3,ready,present,
+41250,2023,industrial_control,NH3,ready,present,
+41271,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41273,2023,industrial_control,NH3,ready,present,
+41281,2023,industrial_control,NH3,ready,present,
+41285,2023,industrial_control,NH3,ready,present,
+41287,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41290,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41310,2023,industrial_control,NH3,missing,present,에너지산업 연소
+41360,2023,industrial_control,NH3,ready,present,
+41370,2023,industrial_control,NH3,ready,present,
+41390,2023,industrial_control,NH3,ready,present,
+41410,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41430,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41450,2023,industrial_control,NH3,ready,present,
+41461,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41463,2023,industrial_control,NH3,missing,present,생산공정
+41465,2023,industrial_control,NH3,missing,present,생산공정
+41480,2023,industrial_control,NH3,ready,present,
+41500,2023,industrial_control,NH3,ready,present,
+41550,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41570,2023,industrial_control,NH3,ready,present,
+41590,2023,industrial_control,NH3,ready,present,
+41610,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41630,2023,industrial_control,NH3,ready,present,
+41650,2023,industrial_control,NH3,ready,present,
+41670,2023,industrial_control,NH3,ready,present,
+41800,2023,industrial_control,NH3,ready,present,
+41820,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+41830,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+42110,2023,industrial_control,NH3,ready,present,
+42130,2023,industrial_control,NH3,ready,present,
+42150,2023,industrial_control,NH3,ready,present,
+42170,2023,industrial_control,NH3,ready,present,
+42190,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+42210,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+42230,2023,industrial_control,NH3,ready,present,
+42720,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+42730,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+42750,2023,industrial_control,NH3,ready,present,
+42760,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+42770,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+42780,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+42790,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+42800,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+42810,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+42820,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+42830,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+43111,2023,industrial_control,NH3,missing,present,에너지산업 연소
+43112,2023,industrial_control,NH3,ready,present,
+43113,2023,industrial_control,NH3,ready,present,
+43114,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+43130,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+43150,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+43720,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+43730,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+43740,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+43745,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+43750,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+43760,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+43770,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+43800,2023,industrial_control,NH3,missing,present,에너지산업 연소
+44131,2023,industrial_control,NH3,ready,present,
+44133,2023,industrial_control,NH3,missing,present,에너지산업 연소
+44150,2023,industrial_control,NH3,missing,present,에너지산업 연소
+44180,2023,industrial_control,NH3,ready,present,
+44200,2023,industrial_control,NH3,ready,present,
+44210,2023,industrial_control,NH3,ready,present,
+44230,2023,industrial_control,NH3,missing,present,에너지산업 연소
+44250,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+44270,2023,industrial_control,NH3,ready,present,
+44710,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+44760,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+44770,2023,industrial_control,NH3,ready,present,
+44790,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+44800,2023,industrial_control,NH3,missing,present,에너지산업 연소
+44810,2023,industrial_control,NH3,ready,present,
+44825,2023,industrial_control,NH3,ready,present,
+45111,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+45113,2023,industrial_control,NH3,ready,present,
+45130,2023,industrial_control,NH3,ready,present,
+45140,2023,industrial_control,NH3,ready,present,
+45180,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+45190,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+45210,2023,industrial_control,NH3,missing,present,에너지산업 연소
+45710,2023,industrial_control,NH3,ready,present,
+45720,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+45730,2023,industrial_control,NH3,missing,present,에너지산업 연소
+45740,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+45750,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+45770,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+45790,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+45800,2023,industrial_control,NH3,missing,present,생산공정
+46110,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+46130,2023,industrial_control,NH3,ready,present,
+46150,2023,industrial_control,NH3,missing,present,에너지산업 연소
+46170,2023,industrial_control,NH3,ready,present,
+46230,2023,industrial_control,NH3,ready,present,
+46710,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+46720,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+46730,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+46770,2023,industrial_control,NH3,missing,present,생산공정
+46780,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+46790,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+46800,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+46810,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+46820,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+46830,2023,industrial_control,NH3,missing,present,에너지산업 연소
+46840,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+46860,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+46870,2023,industrial_control,NH3,missing,present,생산공정
+46880,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+46890,2023,industrial_control,NH3,missing,present,생산공정
+46900,2023,industrial_control,NH3,missing,present,생산공정
+46910,2023,industrial_control,NH3,missing,present,생산공정
+47111,2023,industrial_control,NH3,missing,present,에너지산업 연소
+47113,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47130,2023,industrial_control,NH3,missing,present,에너지산업 연소
+47150,2023,industrial_control,NH3,ready,present,
+47170,2023,industrial_control,NH3,ready,present,
+47190,2023,industrial_control,NH3,ready,present,
+47210,2023,industrial_control,NH3,missing,present,에너지산업 연소
+47230,2023,industrial_control,NH3,ready,present,
+47250,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47280,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47290,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47720,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47730,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47750,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47760,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47770,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47820,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47830,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47840,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47850,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47900,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47920,2023,industrial_control,NH3,missing,present,에너지산업 연소
+47930,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+47940,2023,industrial_control,NH3,ready,present,
+48121,2023,industrial_control,NH3,missing,present,에너지산업 연소
+48123,2023,industrial_control,NH3,missing,present,에너지산업 연소
+48125,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+48127,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+48129,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+48170,2023,industrial_control,NH3,ready,present,
+48220,2023,industrial_control,NH3,missing,present,생산공정
+48240,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+48250,2023,industrial_control,NH3,missing,present,생산공정
+48270,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+48310,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+48330,2023,industrial_control,NH3,ready,present,
+48720,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+48730,2023,industrial_control,NH3,ready,present,
+48740,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+48820,2023,industrial_control,NH3,ready,present,
+48840,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+48850,2023,industrial_control,NH3,ready,present,
+48860,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+48870,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+48880,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+48890,2023,industrial_control,NH3,missing,present,에너지산업 연소;생산공정
+50110,2023,industrial_control,NH3,ready,present,
+50130,2023,industrial_control,NH3,ready,present,
+11110,2023,ev_transition,NOx,ready,present,
+11140,2023,ev_transition,NOx,ready,present,
+11170,2023,ev_transition,NOx,ready,present,
+11200,2023,ev_transition,NOx,ready,present,
+11215,2023,ev_transition,NOx,ready,present,
+11230,2023,ev_transition,NOx,ready,present,
+11260,2023,ev_transition,NOx,ready,present,
+11290,2023,ev_transition,NOx,ready,present,
+11305,2023,ev_transition,NOx,ready,present,
+11320,2023,ev_transition,NOx,ready,present,
+11350,2023,ev_transition,NOx,ready,present,
+11380,2023,ev_transition,NOx,ready,present,
+11410,2023,ev_transition,NOx,ready,present,
+11440,2023,ev_transition,NOx,ready,present,
+11470,2023,ev_transition,NOx,ready,present,
+11500,2023,ev_transition,NOx,ready,present,
+11530,2023,ev_transition,NOx,ready,present,
+11545,2023,ev_transition,NOx,ready,present,
+11560,2023,ev_transition,NOx,ready,present,
+11590,2023,ev_transition,NOx,ready,present,
+11620,2023,ev_transition,NOx,ready,present,
+11650,2023,ev_transition,NOx,ready,present,
+11680,2023,ev_transition,NOx,ready,present,
+11710,2023,ev_transition,NOx,ready,present,
+11740,2023,ev_transition,NOx,ready,present,
+26110,2023,ev_transition,NOx,ready,present,
+26140,2023,ev_transition,NOx,ready,present,
+26170,2023,ev_transition,NOx,ready,present,
+26200,2023,ev_transition,NOx,ready,present,
+26230,2023,ev_transition,NOx,ready,present,
+26260,2023,ev_transition,NOx,ready,present,
+26290,2023,ev_transition,NOx,ready,present,
+26320,2023,ev_transition,NOx,ready,present,
+26350,2023,ev_transition,NOx,ready,present,
+26380,2023,ev_transition,NOx,ready,present,
+26410,2023,ev_transition,NOx,ready,present,
+26440,2023,ev_transition,NOx,ready,present,
+26470,2023,ev_transition,NOx,ready,present,
+26500,2023,ev_transition,NOx,ready,present,
+26530,2023,ev_transition,NOx,ready,present,
+26710,2023,ev_transition,NOx,ready,present,
+27110,2023,ev_transition,NOx,ready,present,
+27140,2023,ev_transition,NOx,ready,present,
+27170,2023,ev_transition,NOx,ready,present,
+27200,2023,ev_transition,NOx,ready,present,
+27230,2023,ev_transition,NOx,ready,present,
+27260,2023,ev_transition,NOx,ready,present,
+27290,2023,ev_transition,NOx,ready,present,
+27710,2023,ev_transition,NOx,ready,present,
+28110,2023,ev_transition,NOx,ready,present,
+28140,2023,ev_transition,NOx,ready,present,
+28177,2023,ev_transition,NOx,ready,present,
+28185,2023,ev_transition,NOx,ready,present,
+28200,2023,ev_transition,NOx,ready,present,
+28237,2023,ev_transition,NOx,ready,present,
+28245,2023,ev_transition,NOx,ready,present,
+28260,2023,ev_transition,NOx,ready,present,
+28710,2023,ev_transition,NOx,ready,present,
+28720,2023,ev_transition,NOx,ready,present,
+29110,2023,ev_transition,NOx,ready,present,
+29140,2023,ev_transition,NOx,ready,present,
+29155,2023,ev_transition,NOx,ready,present,
+29170,2023,ev_transition,NOx,ready,present,
+29200,2023,ev_transition,NOx,ready,present,
+30110,2023,ev_transition,NOx,ready,present,
+30140,2023,ev_transition,NOx,ready,present,
+30170,2023,ev_transition,NOx,ready,present,
+30200,2023,ev_transition,NOx,ready,present,
+30230,2023,ev_transition,NOx,ready,present,
+31110,2023,ev_transition,NOx,ready,present,
+31140,2023,ev_transition,NOx,ready,present,
+31170,2023,ev_transition,NOx,ready,present,
+31200,2023,ev_transition,NOx,ready,present,
+31710,2023,ev_transition,NOx,ready,present,
+36110,2023,ev_transition,NOx,ready,present,
+41111,2023,ev_transition,NOx,ready,present,
+41113,2023,ev_transition,NOx,ready,present,
+41115,2023,ev_transition,NOx,ready,present,
+41117,2023,ev_transition,NOx,ready,present,
+41131,2023,ev_transition,NOx,ready,present,
+41133,2023,ev_transition,NOx,ready,present,
+41135,2023,ev_transition,NOx,ready,present,
+41150,2023,ev_transition,NOx,ready,present,
+41171,2023,ev_transition,NOx,ready,present,
+41173,2023,ev_transition,NOx,ready,present,
+41190,2023,ev_transition,NOx,ready,present,
+41210,2023,ev_transition,NOx,ready,present,
+41220,2023,ev_transition,NOx,ready,present,
+41250,2023,ev_transition,NOx,ready,present,
+41271,2023,ev_transition,NOx,ready,present,
+41273,2023,ev_transition,NOx,ready,present,
+41281,2023,ev_transition,NOx,ready,present,
+41285,2023,ev_transition,NOx,ready,present,
+41287,2023,ev_transition,NOx,ready,present,
+41290,2023,ev_transition,NOx,ready,present,
+41310,2023,ev_transition,NOx,ready,present,
+41360,2023,ev_transition,NOx,ready,present,
+41370,2023,ev_transition,NOx,ready,present,
+41390,2023,ev_transition,NOx,ready,present,
+41410,2023,ev_transition,NOx,ready,present,
+41430,2023,ev_transition,NOx,ready,present,
+41450,2023,ev_transition,NOx,ready,present,
+41461,2023,ev_transition,NOx,ready,present,
+41463,2023,ev_transition,NOx,ready,present,
+41465,2023,ev_transition,NOx,ready,present,
+41480,2023,ev_transition,NOx,ready,present,
+41500,2023,ev_transition,NOx,ready,present,
+41550,2023,ev_transition,NOx,ready,present,
+41570,2023,ev_transition,NOx,ready,present,
+41590,2023,ev_transition,NOx,ready,present,
+41610,2023,ev_transition,NOx,ready,present,
+41630,2023,ev_transition,NOx,ready,present,
+41650,2023,ev_transition,NOx,ready,present,
+41670,2023,ev_transition,NOx,ready,present,
+41800,2023,ev_transition,NOx,ready,present,
+41820,2023,ev_transition,NOx,ready,present,
+41830,2023,ev_transition,NOx,ready,present,
+42110,2023,ev_transition,NOx,ready,present,
+42130,2023,ev_transition,NOx,ready,present,
+42150,2023,ev_transition,NOx,ready,present,
+42170,2023,ev_transition,NOx,ready,present,
+42190,2023,ev_transition,NOx,ready,present,
+42210,2023,ev_transition,NOx,ready,present,
+42230,2023,ev_transition,NOx,ready,present,
+42720,2023,ev_transition,NOx,ready,present,
+42730,2023,ev_transition,NOx,ready,present,
+42750,2023,ev_transition,NOx,ready,present,
+42760,2023,ev_transition,NOx,ready,present,
+42770,2023,ev_transition,NOx,ready,present,
+42780,2023,ev_transition,NOx,ready,present,
+42790,2023,ev_transition,NOx,ready,present,
+42800,2023,ev_transition,NOx,ready,present,
+42810,2023,ev_transition,NOx,ready,present,
+42820,2023,ev_transition,NOx,ready,present,
+42830,2023,ev_transition,NOx,ready,present,
+43111,2023,ev_transition,NOx,ready,present,
+43112,2023,ev_transition,NOx,ready,present,
+43113,2023,ev_transition,NOx,ready,present,
+43114,2023,ev_transition,NOx,ready,present,
+43130,2023,ev_transition,NOx,ready,present,
+43150,2023,ev_transition,NOx,ready,present,
+43720,2023,ev_transition,NOx,ready,present,
+43730,2023,ev_transition,NOx,ready,present,
+43740,2023,ev_transition,NOx,ready,present,
+43745,2023,ev_transition,NOx,ready,present,
+43750,2023,ev_transition,NOx,ready,present,
+43760,2023,ev_transition,NOx,ready,present,
+43770,2023,ev_transition,NOx,ready,present,
+43800,2023,ev_transition,NOx,ready,present,
+44131,2023,ev_transition,NOx,ready,present,
+44133,2023,ev_transition,NOx,ready,present,
+44150,2023,ev_transition,NOx,ready,present,
+44180,2023,ev_transition,NOx,ready,present,
+44200,2023,ev_transition,NOx,ready,present,
+44210,2023,ev_transition,NOx,ready,present,
+44230,2023,ev_transition,NOx,ready,present,
+44250,2023,ev_transition,NOx,ready,present,
+44270,2023,ev_transition,NOx,ready,present,
+44710,2023,ev_transition,NOx,ready,present,
+44760,2023,ev_transition,NOx,ready,present,
+44770,2023,ev_transition,NOx,ready,present,
+44790,2023,ev_transition,NOx,ready,present,
+44800,2023,ev_transition,NOx,ready,present,
+44810,2023,ev_transition,NOx,ready,present,
+44825,2023,ev_transition,NOx,ready,present,
+45111,2023,ev_transition,NOx,ready,present,
+45113,2023,ev_transition,NOx,ready,present,
+45130,2023,ev_transition,NOx,ready,present,
+45140,2023,ev_transition,NOx,ready,present,
+45180,2023,ev_transition,NOx,ready,present,
+45190,2023,ev_transition,NOx,ready,present,
+45210,2023,ev_transition,NOx,ready,present,
+45710,2023,ev_transition,NOx,ready,present,
+45720,2023,ev_transition,NOx,ready,present,
+45730,2023,ev_transition,NOx,ready,present,
+45740,2023,ev_transition,NOx,ready,present,
+45750,2023,ev_transition,NOx,ready,present,
+45770,2023,ev_transition,NOx,ready,present,
+45790,2023,ev_transition,NOx,ready,present,
+45800,2023,ev_transition,NOx,ready,present,
+46110,2023,ev_transition,NOx,ready,present,
+46130,2023,ev_transition,NOx,ready,present,
+46150,2023,ev_transition,NOx,ready,present,
+46170,2023,ev_transition,NOx,ready,present,
+46230,2023,ev_transition,NOx,ready,present,
+46710,2023,ev_transition,NOx,ready,present,
+46720,2023,ev_transition,NOx,ready,present,
+46730,2023,ev_transition,NOx,ready,present,
+46770,2023,ev_transition,NOx,ready,present,
+46780,2023,ev_transition,NOx,ready,present,
+46790,2023,ev_transition,NOx,ready,present,
+46800,2023,ev_transition,NOx,ready,present,
+46810,2023,ev_transition,NOx,ready,present,
+46820,2023,ev_transition,NOx,ready,present,
+46830,2023,ev_transition,NOx,ready,present,
+46840,2023,ev_transition,NOx,ready,present,
+46860,2023,ev_transition,NOx,ready,present,
+46870,2023,ev_transition,NOx,ready,present,
+46880,2023,ev_transition,NOx,ready,present,
+46890,2023,ev_transition,NOx,ready,present,
+46900,2023,ev_transition,NOx,ready,present,
+46910,2023,ev_transition,NOx,ready,present,
+47111,2023,ev_transition,NOx,ready,present,
+47113,2023,ev_transition,NOx,ready,present,
+47130,2023,ev_transition,NOx,ready,present,
+47150,2023,ev_transition,NOx,ready,present,
+47170,2023,ev_transition,NOx,ready,present,
+47190,2023,ev_transition,NOx,ready,present,
+47210,2023,ev_transition,NOx,ready,present,
+47230,2023,ev_transition,NOx,ready,present,
+47250,2023,ev_transition,NOx,ready,present,
+47280,2023,ev_transition,NOx,ready,present,
+47290,2023,ev_transition,NOx,ready,present,
+47720,2023,ev_transition,NOx,ready,present,
+47730,2023,ev_transition,NOx,ready,present,
+47750,2023,ev_transition,NOx,ready,present,
+47760,2023,ev_transition,NOx,ready,present,
+47770,2023,ev_transition,NOx,ready,present,
+47820,2023,ev_transition,NOx,ready,present,
+47830,2023,ev_transition,NOx,ready,present,
+47840,2023,ev_transition,NOx,ready,present,
+47850,2023,ev_transition,NOx,ready,present,
+47900,2023,ev_transition,NOx,ready,present,
+47920,2023,ev_transition,NOx,ready,present,
+47930,2023,ev_transition,NOx,ready,present,
+47940,2023,ev_transition,NOx,ready,present,
+48121,2023,ev_transition,NOx,ready,present,
+48123,2023,ev_transition,NOx,ready,present,
+48125,2023,ev_transition,NOx,ready,present,
+48127,2023,ev_transition,NOx,ready,present,
+48129,2023,ev_transition,NOx,ready,present,
+48170,2023,ev_transition,NOx,ready,present,
+48220,2023,ev_transition,NOx,ready,present,
+48240,2023,ev_transition,NOx,ready,present,
+48250,2023,ev_transition,NOx,ready,present,
+48270,2023,ev_transition,NOx,ready,present,
+48310,2023,ev_transition,NOx,ready,present,
+48330,2023,ev_transition,NOx,ready,present,
+48720,2023,ev_transition,NOx,ready,present,
+48730,2023,ev_transition,NOx,ready,present,
+48740,2023,ev_transition,NOx,ready,present,
+48820,2023,ev_transition,NOx,ready,present,
+48840,2023,ev_transition,NOx,ready,present,
+48850,2023,ev_transition,NOx,ready,present,
+48860,2023,ev_transition,NOx,ready,present,
+48870,2023,ev_transition,NOx,ready,present,
+48880,2023,ev_transition,NOx,ready,present,
+48890,2023,ev_transition,NOx,ready,present,
+50110,2023,ev_transition,NOx,ready,present,
+50130,2023,ev_transition,NOx,ready,present,
+11110,2023,ev_transition,SOx,ready,present,
+11140,2023,ev_transition,SOx,ready,present,
+11170,2023,ev_transition,SOx,ready,present,
+11200,2023,ev_transition,SOx,ready,present,
+11215,2023,ev_transition,SOx,ready,present,
+11230,2023,ev_transition,SOx,ready,present,
+11260,2023,ev_transition,SOx,ready,present,
+11290,2023,ev_transition,SOx,ready,present,
+11305,2023,ev_transition,SOx,ready,present,
+11320,2023,ev_transition,SOx,ready,present,
+11350,2023,ev_transition,SOx,ready,present,
+11380,2023,ev_transition,SOx,ready,present,
+11410,2023,ev_transition,SOx,ready,present,
+11440,2023,ev_transition,SOx,ready,present,
+11470,2023,ev_transition,SOx,ready,present,
+11500,2023,ev_transition,SOx,ready,present,
+11530,2023,ev_transition,SOx,ready,present,
+11545,2023,ev_transition,SOx,ready,present,
+11560,2023,ev_transition,SOx,ready,present,
+11590,2023,ev_transition,SOx,ready,present,
+11620,2023,ev_transition,SOx,ready,present,
+11650,2023,ev_transition,SOx,ready,present,
+11680,2023,ev_transition,SOx,ready,present,
+11710,2023,ev_transition,SOx,ready,present,
+11740,2023,ev_transition,SOx,ready,present,
+26110,2023,ev_transition,SOx,ready,present,
+26140,2023,ev_transition,SOx,ready,present,
+26170,2023,ev_transition,SOx,ready,present,
+26200,2023,ev_transition,SOx,ready,present,
+26230,2023,ev_transition,SOx,ready,present,
+26260,2023,ev_transition,SOx,ready,present,
+26290,2023,ev_transition,SOx,ready,present,
+26320,2023,ev_transition,SOx,ready,present,
+26350,2023,ev_transition,SOx,ready,present,
+26380,2023,ev_transition,SOx,ready,present,
+26410,2023,ev_transition,SOx,ready,present,
+26440,2023,ev_transition,SOx,ready,present,
+26470,2023,ev_transition,SOx,ready,present,
+26500,2023,ev_transition,SOx,ready,present,
+26530,2023,ev_transition,SOx,ready,present,
+26710,2023,ev_transition,SOx,ready,present,
+27110,2023,ev_transition,SOx,ready,present,
+27140,2023,ev_transition,SOx,ready,present,
+27170,2023,ev_transition,SOx,ready,present,
+27200,2023,ev_transition,SOx,ready,present,
+27230,2023,ev_transition,SOx,ready,present,
+27260,2023,ev_transition,SOx,ready,present,
+27290,2023,ev_transition,SOx,ready,present,
+27710,2023,ev_transition,SOx,ready,present,
+28110,2023,ev_transition,SOx,ready,present,
+28140,2023,ev_transition,SOx,ready,present,
+28177,2023,ev_transition,SOx,ready,present,
+28185,2023,ev_transition,SOx,ready,present,
+28200,2023,ev_transition,SOx,ready,present,
+28237,2023,ev_transition,SOx,ready,present,
+28245,2023,ev_transition,SOx,ready,present,
+28260,2023,ev_transition,SOx,ready,present,
+28710,2023,ev_transition,SOx,ready,present,
+28720,2023,ev_transition,SOx,ready,present,
+29110,2023,ev_transition,SOx,ready,present,
+29140,2023,ev_transition,SOx,ready,present,
+29155,2023,ev_transition,SOx,ready,present,
+29170,2023,ev_transition,SOx,ready,present,
+29200,2023,ev_transition,SOx,ready,present,
+30110,2023,ev_transition,SOx,ready,present,
+30140,2023,ev_transition,SOx,ready,present,
+30170,2023,ev_transition,SOx,ready,present,
+30200,2023,ev_transition,SOx,ready,present,
+30230,2023,ev_transition,SOx,ready,present,
+31110,2023,ev_transition,SOx,ready,present,
+31140,2023,ev_transition,SOx,ready,present,
+31170,2023,ev_transition,SOx,ready,present,
+31200,2023,ev_transition,SOx,ready,present,
+31710,2023,ev_transition,SOx,ready,present,
+36110,2023,ev_transition,SOx,ready,present,
+41111,2023,ev_transition,SOx,ready,present,
+41113,2023,ev_transition,SOx,ready,present,
+41115,2023,ev_transition,SOx,ready,present,
+41117,2023,ev_transition,SOx,ready,present,
+41131,2023,ev_transition,SOx,ready,present,
+41133,2023,ev_transition,SOx,ready,present,
+41135,2023,ev_transition,SOx,ready,present,
+41150,2023,ev_transition,SOx,ready,present,
+41171,2023,ev_transition,SOx,ready,present,
+41173,2023,ev_transition,SOx,ready,present,
+41190,2023,ev_transition,SOx,ready,present,
+41210,2023,ev_transition,SOx,ready,present,
+41220,2023,ev_transition,SOx,ready,present,
+41250,2023,ev_transition,SOx,ready,present,
+41271,2023,ev_transition,SOx,ready,present,
+41273,2023,ev_transition,SOx,ready,present,
+41281,2023,ev_transition,SOx,ready,present,
+41285,2023,ev_transition,SOx,ready,present,
+41287,2023,ev_transition,SOx,ready,present,
+41290,2023,ev_transition,SOx,ready,present,
+41310,2023,ev_transition,SOx,ready,present,
+41360,2023,ev_transition,SOx,ready,present,
+41370,2023,ev_transition,SOx,ready,present,
+41390,2023,ev_transition,SOx,ready,present,
+41410,2023,ev_transition,SOx,ready,present,
+41430,2023,ev_transition,SOx,ready,present,
+41450,2023,ev_transition,SOx,ready,present,
+41461,2023,ev_transition,SOx,ready,present,
+41463,2023,ev_transition,SOx,ready,present,
+41465,2023,ev_transition,SOx,ready,present,
+41480,2023,ev_transition,SOx,ready,present,
+41500,2023,ev_transition,SOx,ready,present,
+41550,2023,ev_transition,SOx,ready,present,
+41570,2023,ev_transition,SOx,ready,present,
+41590,2023,ev_transition,SOx,ready,present,
+41610,2023,ev_transition,SOx,ready,present,
+41630,2023,ev_transition,SOx,ready,present,
+41650,2023,ev_transition,SOx,ready,present,
+41670,2023,ev_transition,SOx,ready,present,
+41800,2023,ev_transition,SOx,ready,present,
+41820,2023,ev_transition,SOx,ready,present,
+41830,2023,ev_transition,SOx,ready,present,
+42110,2023,ev_transition,SOx,ready,present,
+42130,2023,ev_transition,SOx,ready,present,
+42150,2023,ev_transition,SOx,ready,present,
+42170,2023,ev_transition,SOx,ready,present,
+42190,2023,ev_transition,SOx,ready,present,
+42210,2023,ev_transition,SOx,ready,present,
+42230,2023,ev_transition,SOx,ready,present,
+42720,2023,ev_transition,SOx,ready,present,
+42730,2023,ev_transition,SOx,ready,present,
+42750,2023,ev_transition,SOx,ready,present,
+42760,2023,ev_transition,SOx,ready,present,
+42770,2023,ev_transition,SOx,ready,present,
+42780,2023,ev_transition,SOx,ready,present,
+42790,2023,ev_transition,SOx,ready,present,
+42800,2023,ev_transition,SOx,ready,present,
+42810,2023,ev_transition,SOx,ready,present,
+42820,2023,ev_transition,SOx,ready,present,
+42830,2023,ev_transition,SOx,ready,present,
+43111,2023,ev_transition,SOx,ready,present,
+43112,2023,ev_transition,SOx,ready,present,
+43113,2023,ev_transition,SOx,ready,present,
+43114,2023,ev_transition,SOx,ready,present,
+43130,2023,ev_transition,SOx,ready,present,
+43150,2023,ev_transition,SOx,ready,present,
+43720,2023,ev_transition,SOx,ready,present,
+43730,2023,ev_transition,SOx,ready,present,
+43740,2023,ev_transition,SOx,ready,present,
+43745,2023,ev_transition,SOx,ready,present,
+43750,2023,ev_transition,SOx,ready,present,
+43760,2023,ev_transition,SOx,ready,present,
+43770,2023,ev_transition,SOx,ready,present,
+43800,2023,ev_transition,SOx,ready,present,
+44131,2023,ev_transition,SOx,ready,present,
+44133,2023,ev_transition,SOx,ready,present,
+44150,2023,ev_transition,SOx,ready,present,
+44180,2023,ev_transition,SOx,ready,present,
+44200,2023,ev_transition,SOx,ready,present,
+44210,2023,ev_transition,SOx,ready,present,
+44230,2023,ev_transition,SOx,ready,present,
+44250,2023,ev_transition,SOx,ready,present,
+44270,2023,ev_transition,SOx,ready,present,
+44710,2023,ev_transition,SOx,ready,present,
+44760,2023,ev_transition,SOx,ready,present,
+44770,2023,ev_transition,SOx,ready,present,
+44790,2023,ev_transition,SOx,ready,present,
+44800,2023,ev_transition,SOx,ready,present,
+44810,2023,ev_transition,SOx,ready,present,
+44825,2023,ev_transition,SOx,ready,present,
+45111,2023,ev_transition,SOx,ready,present,
+45113,2023,ev_transition,SOx,ready,present,
+45130,2023,ev_transition,SOx,ready,present,
+45140,2023,ev_transition,SOx,ready,present,
+45180,2023,ev_transition,SOx,ready,present,
+45190,2023,ev_transition,SOx,ready,present,
+45210,2023,ev_transition,SOx,ready,present,
+45710,2023,ev_transition,SOx,ready,present,
+45720,2023,ev_transition,SOx,ready,present,
+45730,2023,ev_transition,SOx,ready,present,
+45740,2023,ev_transition,SOx,ready,present,
+45750,2023,ev_transition,SOx,ready,present,
+45770,2023,ev_transition,SOx,ready,present,
+45790,2023,ev_transition,SOx,ready,present,
+45800,2023,ev_transition,SOx,ready,present,
+46110,2023,ev_transition,SOx,ready,present,
+46130,2023,ev_transition,SOx,ready,present,
+46150,2023,ev_transition,SOx,ready,present,
+46170,2023,ev_transition,SOx,ready,present,
+46230,2023,ev_transition,SOx,ready,present,
+46710,2023,ev_transition,SOx,ready,present,
+46720,2023,ev_transition,SOx,ready,present,
+46730,2023,ev_transition,SOx,ready,present,
+46770,2023,ev_transition,SOx,ready,present,
+46780,2023,ev_transition,SOx,ready,present,
+46790,2023,ev_transition,SOx,ready,present,
+46800,2023,ev_transition,SOx,ready,present,
+46810,2023,ev_transition,SOx,ready,present,
+46820,2023,ev_transition,SOx,ready,present,
+46830,2023,ev_transition,SOx,ready,present,
+46840,2023,ev_transition,SOx,ready,present,
+46860,2023,ev_transition,SOx,ready,present,
+46870,2023,ev_transition,SOx,ready,present,
+46880,2023,ev_transition,SOx,ready,present,
+46890,2023,ev_transition,SOx,ready,present,
+46900,2023,ev_transition,SOx,ready,present,
+46910,2023,ev_transition,SOx,ready,present,
+47111,2023,ev_transition,SOx,ready,present,
+47113,2023,ev_transition,SOx,ready,present,
+47130,2023,ev_transition,SOx,ready,present,
+47150,2023,ev_transition,SOx,ready,present,
+47170,2023,ev_transition,SOx,ready,present,
+47190,2023,ev_transition,SOx,ready,present,
+47210,2023,ev_transition,SOx,ready,present,
+47230,2023,ev_transition,SOx,ready,present,
+47250,2023,ev_transition,SOx,ready,present,
+47280,2023,ev_transition,SOx,ready,present,
+47290,2023,ev_transition,SOx,ready,present,
+47720,2023,ev_transition,SOx,ready,present,
+47730,2023,ev_transition,SOx,ready,present,
+47750,2023,ev_transition,SOx,ready,present,
+47760,2023,ev_transition,SOx,ready,present,
+47770,2023,ev_transition,SOx,ready,present,
+47820,2023,ev_transition,SOx,ready,present,
+47830,2023,ev_transition,SOx,ready,present,
+47840,2023,ev_transition,SOx,ready,present,
+47850,2023,ev_transition,SOx,ready,present,
+47900,2023,ev_transition,SOx,ready,present,
+47920,2023,ev_transition,SOx,ready,present,
+47930,2023,ev_transition,SOx,ready,present,
+47940,2023,ev_transition,SOx,ready,present,
+48121,2023,ev_transition,SOx,ready,present,
+48123,2023,ev_transition,SOx,ready,present,
+48125,2023,ev_transition,SOx,ready,present,
+48127,2023,ev_transition,SOx,ready,present,
+48129,2023,ev_transition,SOx,ready,present,
+48170,2023,ev_transition,SOx,ready,present,
+48220,2023,ev_transition,SOx,ready,present,
+48240,2023,ev_transition,SOx,ready,present,
+48250,2023,ev_transition,SOx,ready,present,
+48270,2023,ev_transition,SOx,ready,present,
+48310,2023,ev_transition,SOx,ready,present,
+48330,2023,ev_transition,SOx,ready,present,
+48720,2023,ev_transition,SOx,ready,present,
+48730,2023,ev_transition,SOx,ready,present,
+48740,2023,ev_transition,SOx,ready,present,
+48820,2023,ev_transition,SOx,ready,present,
+48840,2023,ev_transition,SOx,ready,present,
+48850,2023,ev_transition,SOx,ready,present,
+48860,2023,ev_transition,SOx,ready,present,
+48870,2023,ev_transition,SOx,ready,present,
+48880,2023,ev_transition,SOx,ready,present,
+48890,2023,ev_transition,SOx,ready,present,
+50110,2023,ev_transition,SOx,ready,present,
+50130,2023,ev_transition,SOx,ready,present,
+11110,2023,ev_transition,PM2.5,ready,present,
+11140,2023,ev_transition,PM2.5,ready,present,
+11170,2023,ev_transition,PM2.5,ready,present,
+11200,2023,ev_transition,PM2.5,ready,present,
+11215,2023,ev_transition,PM2.5,ready,present,
+11230,2023,ev_transition,PM2.5,ready,present,
+11260,2023,ev_transition,PM2.5,ready,present,
+11290,2023,ev_transition,PM2.5,ready,present,
+11305,2023,ev_transition,PM2.5,ready,present,
+11320,2023,ev_transition,PM2.5,ready,present,
+11350,2023,ev_transition,PM2.5,ready,present,
+11380,2023,ev_transition,PM2.5,ready,present,
+11410,2023,ev_transition,PM2.5,ready,present,
+11440,2023,ev_transition,PM2.5,ready,present,
+11470,2023,ev_transition,PM2.5,ready,present,
+11500,2023,ev_transition,PM2.5,ready,present,
+11530,2023,ev_transition,PM2.5,ready,present,
+11545,2023,ev_transition,PM2.5,ready,present,
+11560,2023,ev_transition,PM2.5,ready,present,
+11590,2023,ev_transition,PM2.5,ready,present,
+11620,2023,ev_transition,PM2.5,ready,present,
+11650,2023,ev_transition,PM2.5,ready,present,
+11680,2023,ev_transition,PM2.5,ready,present,
+11710,2023,ev_transition,PM2.5,ready,present,
+11740,2023,ev_transition,PM2.5,ready,present,
+26110,2023,ev_transition,PM2.5,ready,present,
+26140,2023,ev_transition,PM2.5,ready,present,
+26170,2023,ev_transition,PM2.5,ready,present,
+26200,2023,ev_transition,PM2.5,ready,present,
+26230,2023,ev_transition,PM2.5,ready,present,
+26260,2023,ev_transition,PM2.5,ready,present,
+26290,2023,ev_transition,PM2.5,ready,present,
+26320,2023,ev_transition,PM2.5,ready,present,
+26350,2023,ev_transition,PM2.5,ready,present,
+26380,2023,ev_transition,PM2.5,ready,present,
+26410,2023,ev_transition,PM2.5,ready,present,
+26440,2023,ev_transition,PM2.5,ready,present,
+26470,2023,ev_transition,PM2.5,ready,present,
+26500,2023,ev_transition,PM2.5,ready,present,
+26530,2023,ev_transition,PM2.5,ready,present,
+26710,2023,ev_transition,PM2.5,ready,present,
+27110,2023,ev_transition,PM2.5,ready,present,
+27140,2023,ev_transition,PM2.5,ready,present,
+27170,2023,ev_transition,PM2.5,ready,present,
+27200,2023,ev_transition,PM2.5,ready,present,
+27230,2023,ev_transition,PM2.5,ready,present,
+27260,2023,ev_transition,PM2.5,ready,present,
+27290,2023,ev_transition,PM2.5,ready,present,
+27710,2023,ev_transition,PM2.5,ready,present,
+28110,2023,ev_transition,PM2.5,ready,present,
+28140,2023,ev_transition,PM2.5,ready,present,
+28177,2023,ev_transition,PM2.5,ready,present,
+28185,2023,ev_transition,PM2.5,ready,present,
+28200,2023,ev_transition,PM2.5,ready,present,
+28237,2023,ev_transition,PM2.5,ready,present,
+28245,2023,ev_transition,PM2.5,ready,present,
+28260,2023,ev_transition,PM2.5,ready,present,
+28710,2023,ev_transition,PM2.5,ready,present,
+28720,2023,ev_transition,PM2.5,ready,present,
+29110,2023,ev_transition,PM2.5,ready,present,
+29140,2023,ev_transition,PM2.5,ready,present,
+29155,2023,ev_transition,PM2.5,ready,present,
+29170,2023,ev_transition,PM2.5,ready,present,
+29200,2023,ev_transition,PM2.5,ready,present,
+30110,2023,ev_transition,PM2.5,ready,present,
+30140,2023,ev_transition,PM2.5,ready,present,
+30170,2023,ev_transition,PM2.5,ready,present,
+30200,2023,ev_transition,PM2.5,ready,present,
+30230,2023,ev_transition,PM2.5,ready,present,
+31110,2023,ev_transition,PM2.5,ready,present,
+31140,2023,ev_transition,PM2.5,ready,present,
+31170,2023,ev_transition,PM2.5,ready,present,
+31200,2023,ev_transition,PM2.5,ready,present,
+31710,2023,ev_transition,PM2.5,ready,present,
+36110,2023,ev_transition,PM2.5,ready,present,
+41111,2023,ev_transition,PM2.5,ready,present,
+41113,2023,ev_transition,PM2.5,ready,present,
+41115,2023,ev_transition,PM2.5,ready,present,
+41117,2023,ev_transition,PM2.5,ready,present,
+41131,2023,ev_transition,PM2.5,ready,present,
+41133,2023,ev_transition,PM2.5,ready,present,
+41135,2023,ev_transition,PM2.5,ready,present,
+41150,2023,ev_transition,PM2.5,ready,present,
+41171,2023,ev_transition,PM2.5,ready,present,
+41173,2023,ev_transition,PM2.5,ready,present,
+41190,2023,ev_transition,PM2.5,ready,present,
+41210,2023,ev_transition,PM2.5,ready,present,
+41220,2023,ev_transition,PM2.5,ready,present,
+41250,2023,ev_transition,PM2.5,ready,present,
+41271,2023,ev_transition,PM2.5,ready,present,
+41273,2023,ev_transition,PM2.5,ready,present,
+41281,2023,ev_transition,PM2.5,ready,present,
+41285,2023,ev_transition,PM2.5,ready,present,
+41287,2023,ev_transition,PM2.5,ready,present,
+41290,2023,ev_transition,PM2.5,ready,present,
+41310,2023,ev_transition,PM2.5,ready,present,
+41360,2023,ev_transition,PM2.5,ready,present,
+41370,2023,ev_transition,PM2.5,ready,present,
+41390,2023,ev_transition,PM2.5,ready,present,
+41410,2023,ev_transition,PM2.5,ready,present,
+41430,2023,ev_transition,PM2.5,ready,present,
+41450,2023,ev_transition,PM2.5,ready,present,
+41461,2023,ev_transition,PM2.5,ready,present,
+41463,2023,ev_transition,PM2.5,ready,present,
+41465,2023,ev_transition,PM2.5,ready,present,
+41480,2023,ev_transition,PM2.5,ready,present,
+41500,2023,ev_transition,PM2.5,ready,present,
+41550,2023,ev_transition,PM2.5,ready,present,
+41570,2023,ev_transition,PM2.5,ready,present,
+41590,2023,ev_transition,PM2.5,ready,present,
+41610,2023,ev_transition,PM2.5,ready,present,
+41630,2023,ev_transition,PM2.5,ready,present,
+41650,2023,ev_transition,PM2.5,ready,present,
+41670,2023,ev_transition,PM2.5,ready,present,
+41800,2023,ev_transition,PM2.5,ready,present,
+41820,2023,ev_transition,PM2.5,ready,present,
+41830,2023,ev_transition,PM2.5,ready,present,
+42110,2023,ev_transition,PM2.5,ready,present,
+42130,2023,ev_transition,PM2.5,ready,present,
+42150,2023,ev_transition,PM2.5,ready,present,
+42170,2023,ev_transition,PM2.5,ready,present,
+42190,2023,ev_transition,PM2.5,ready,present,
+42210,2023,ev_transition,PM2.5,ready,present,
+42230,2023,ev_transition,PM2.5,ready,present,
+42720,2023,ev_transition,PM2.5,ready,present,
+42730,2023,ev_transition,PM2.5,ready,present,
+42750,2023,ev_transition,PM2.5,ready,present,
+42760,2023,ev_transition,PM2.5,ready,present,
+42770,2023,ev_transition,PM2.5,ready,present,
+42780,2023,ev_transition,PM2.5,ready,present,
+42790,2023,ev_transition,PM2.5,ready,present,
+42800,2023,ev_transition,PM2.5,ready,present,
+42810,2023,ev_transition,PM2.5,ready,present,
+42820,2023,ev_transition,PM2.5,ready,present,
+42830,2023,ev_transition,PM2.5,ready,present,
+43111,2023,ev_transition,PM2.5,ready,present,
+43112,2023,ev_transition,PM2.5,ready,present,
+43113,2023,ev_transition,PM2.5,ready,present,
+43114,2023,ev_transition,PM2.5,ready,present,
+43130,2023,ev_transition,PM2.5,ready,present,
+43150,2023,ev_transition,PM2.5,ready,present,
+43720,2023,ev_transition,PM2.5,ready,present,
+43730,2023,ev_transition,PM2.5,ready,present,
+43740,2023,ev_transition,PM2.5,ready,present,
+43745,2023,ev_transition,PM2.5,ready,present,
+43750,2023,ev_transition,PM2.5,ready,present,
+43760,2023,ev_transition,PM2.5,ready,present,
+43770,2023,ev_transition,PM2.5,ready,present,
+43800,2023,ev_transition,PM2.5,ready,present,
+44131,2023,ev_transition,PM2.5,ready,present,
+44133,2023,ev_transition,PM2.5,ready,present,
+44150,2023,ev_transition,PM2.5,ready,present,
+44180,2023,ev_transition,PM2.5,ready,present,
+44200,2023,ev_transition,PM2.5,ready,present,
+44210,2023,ev_transition,PM2.5,ready,present,
+44230,2023,ev_transition,PM2.5,ready,present,
+44250,2023,ev_transition,PM2.5,ready,present,
+44270,2023,ev_transition,PM2.5,ready,present,
+44710,2023,ev_transition,PM2.5,ready,present,
+44760,2023,ev_transition,PM2.5,ready,present,
+44770,2023,ev_transition,PM2.5,ready,present,
+44790,2023,ev_transition,PM2.5,ready,present,
+44800,2023,ev_transition,PM2.5,ready,present,
+44810,2023,ev_transition,PM2.5,ready,present,
+44825,2023,ev_transition,PM2.5,ready,present,
+45111,2023,ev_transition,PM2.5,ready,present,
+45113,2023,ev_transition,PM2.5,ready,present,
+45130,2023,ev_transition,PM2.5,ready,present,
+45140,2023,ev_transition,PM2.5,ready,present,
+45180,2023,ev_transition,PM2.5,ready,present,
+45190,2023,ev_transition,PM2.5,ready,present,
+45210,2023,ev_transition,PM2.5,ready,present,
+45710,2023,ev_transition,PM2.5,ready,present,
+45720,2023,ev_transition,PM2.5,ready,present,
+45730,2023,ev_transition,PM2.5,ready,present,
+45740,2023,ev_transition,PM2.5,ready,present,
+45750,2023,ev_transition,PM2.5,ready,present,
+45770,2023,ev_transition,PM2.5,ready,present,
+45790,2023,ev_transition,PM2.5,ready,present,
+45800,2023,ev_transition,PM2.5,ready,present,
+46110,2023,ev_transition,PM2.5,ready,present,
+46130,2023,ev_transition,PM2.5,ready,present,
+46150,2023,ev_transition,PM2.5,ready,present,
+46170,2023,ev_transition,PM2.5,ready,present,
+46230,2023,ev_transition,PM2.5,ready,present,
+46710,2023,ev_transition,PM2.5,ready,present,
+46720,2023,ev_transition,PM2.5,ready,present,
+46730,2023,ev_transition,PM2.5,ready,present,
+46770,2023,ev_transition,PM2.5,ready,present,
+46780,2023,ev_transition,PM2.5,ready,present,
+46790,2023,ev_transition,PM2.5,ready,present,
+46800,2023,ev_transition,PM2.5,ready,present,
+46810,2023,ev_transition,PM2.5,ready,present,
+46820,2023,ev_transition,PM2.5,ready,present,
+46830,2023,ev_transition,PM2.5,ready,present,
+46840,2023,ev_transition,PM2.5,ready,present,
+46860,2023,ev_transition,PM2.5,ready,present,
+46870,2023,ev_transition,PM2.5,ready,present,
+46880,2023,ev_transition,PM2.5,ready,present,
+46890,2023,ev_transition,PM2.5,ready,present,
+46900,2023,ev_transition,PM2.5,ready,present,
+46910,2023,ev_transition,PM2.5,ready,present,
+47111,2023,ev_transition,PM2.5,ready,present,
+47113,2023,ev_transition,PM2.5,ready,present,
+47130,2023,ev_transition,PM2.5,ready,present,
+47150,2023,ev_transition,PM2.5,ready,present,
+47170,2023,ev_transition,PM2.5,ready,present,
+47190,2023,ev_transition,PM2.5,ready,present,
+47210,2023,ev_transition,PM2.5,ready,present,
+47230,2023,ev_transition,PM2.5,ready,present,
+47250,2023,ev_transition,PM2.5,ready,present,
+47280,2023,ev_transition,PM2.5,ready,present,
+47290,2023,ev_transition,PM2.5,ready,present,
+47720,2023,ev_transition,PM2.5,ready,present,
+47730,2023,ev_transition,PM2.5,ready,present,
+47750,2023,ev_transition,PM2.5,ready,present,
+47760,2023,ev_transition,PM2.5,ready,present,
+47770,2023,ev_transition,PM2.5,ready,present,
+47820,2023,ev_transition,PM2.5,ready,present,
+47830,2023,ev_transition,PM2.5,ready,present,
+47840,2023,ev_transition,PM2.5,ready,present,
+47850,2023,ev_transition,PM2.5,ready,present,
+47900,2023,ev_transition,PM2.5,ready,present,
+47920,2023,ev_transition,PM2.5,ready,present,
+47930,2023,ev_transition,PM2.5,ready,present,
+47940,2023,ev_transition,PM2.5,ready,present,
+48121,2023,ev_transition,PM2.5,ready,present,
+48123,2023,ev_transition,PM2.5,ready,present,
+48125,2023,ev_transition,PM2.5,ready,present,
+48127,2023,ev_transition,PM2.5,ready,present,
+48129,2023,ev_transition,PM2.5,ready,present,
+48170,2023,ev_transition,PM2.5,ready,present,
+48220,2023,ev_transition,PM2.5,ready,present,
+48240,2023,ev_transition,PM2.5,ready,present,
+48250,2023,ev_transition,PM2.5,ready,present,
+48270,2023,ev_transition,PM2.5,ready,present,
+48310,2023,ev_transition,PM2.5,ready,present,
+48330,2023,ev_transition,PM2.5,ready,present,
+48720,2023,ev_transition,PM2.5,ready,present,
+48730,2023,ev_transition,PM2.5,ready,present,
+48740,2023,ev_transition,PM2.5,ready,present,
+48820,2023,ev_transition,PM2.5,ready,present,
+48840,2023,ev_transition,PM2.5,ready,present,
+48850,2023,ev_transition,PM2.5,ready,present,
+48860,2023,ev_transition,PM2.5,ready,present,
+48870,2023,ev_transition,PM2.5,ready,present,
+48880,2023,ev_transition,PM2.5,ready,present,
+48890,2023,ev_transition,PM2.5,ready,present,
+50110,2023,ev_transition,PM2.5,ready,present,
+50130,2023,ev_transition,PM2.5,ready,present,
+11110,2023,ev_transition,VOC,ready,present,
+11140,2023,ev_transition,VOC,ready,present,
+11170,2023,ev_transition,VOC,ready,present,
+11200,2023,ev_transition,VOC,ready,present,
+11215,2023,ev_transition,VOC,ready,present,
+11230,2023,ev_transition,VOC,ready,present,
+11260,2023,ev_transition,VOC,ready,present,
+11290,2023,ev_transition,VOC,ready,present,
+11305,2023,ev_transition,VOC,ready,present,
+11320,2023,ev_transition,VOC,ready,present,
+11350,2023,ev_transition,VOC,ready,present,
+11380,2023,ev_transition,VOC,ready,present,
+11410,2023,ev_transition,VOC,ready,present,
+11440,2023,ev_transition,VOC,ready,present,
+11470,2023,ev_transition,VOC,ready,present,
+11500,2023,ev_transition,VOC,ready,present,
+11530,2023,ev_transition,VOC,ready,present,
+11545,2023,ev_transition,VOC,ready,present,
+11560,2023,ev_transition,VOC,ready,present,
+11590,2023,ev_transition,VOC,ready,present,
+11620,2023,ev_transition,VOC,ready,present,
+11650,2023,ev_transition,VOC,ready,present,
+11680,2023,ev_transition,VOC,ready,present,
+11710,2023,ev_transition,VOC,ready,present,
+11740,2023,ev_transition,VOC,ready,present,
+26110,2023,ev_transition,VOC,ready,present,
+26140,2023,ev_transition,VOC,ready,present,
+26170,2023,ev_transition,VOC,ready,present,
+26200,2023,ev_transition,VOC,ready,present,
+26230,2023,ev_transition,VOC,ready,present,
+26260,2023,ev_transition,VOC,ready,present,
+26290,2023,ev_transition,VOC,ready,present,
+26320,2023,ev_transition,VOC,ready,present,
+26350,2023,ev_transition,VOC,ready,present,
+26380,2023,ev_transition,VOC,ready,present,
+26410,2023,ev_transition,VOC,ready,present,
+26440,2023,ev_transition,VOC,ready,present,
+26470,2023,ev_transition,VOC,ready,present,
+26500,2023,ev_transition,VOC,ready,present,
+26530,2023,ev_transition,VOC,ready,present,
+26710,2023,ev_transition,VOC,ready,present,
+27110,2023,ev_transition,VOC,ready,present,
+27140,2023,ev_transition,VOC,ready,present,
+27170,2023,ev_transition,VOC,ready,present,
+27200,2023,ev_transition,VOC,ready,present,
+27230,2023,ev_transition,VOC,ready,present,
+27260,2023,ev_transition,VOC,ready,present,
+27290,2023,ev_transition,VOC,ready,present,
+27710,2023,ev_transition,VOC,ready,present,
+28110,2023,ev_transition,VOC,ready,present,
+28140,2023,ev_transition,VOC,ready,present,
+28177,2023,ev_transition,VOC,ready,present,
+28185,2023,ev_transition,VOC,ready,present,
+28200,2023,ev_transition,VOC,ready,present,
+28237,2023,ev_transition,VOC,ready,present,
+28245,2023,ev_transition,VOC,ready,present,
+28260,2023,ev_transition,VOC,ready,present,
+28710,2023,ev_transition,VOC,ready,present,
+28720,2023,ev_transition,VOC,ready,present,
+29110,2023,ev_transition,VOC,ready,present,
+29140,2023,ev_transition,VOC,ready,present,
+29155,2023,ev_transition,VOC,ready,present,
+29170,2023,ev_transition,VOC,ready,present,
+29200,2023,ev_transition,VOC,ready,present,
+30110,2023,ev_transition,VOC,ready,present,
+30140,2023,ev_transition,VOC,ready,present,
+30170,2023,ev_transition,VOC,ready,present,
+30200,2023,ev_transition,VOC,ready,present,
+30230,2023,ev_transition,VOC,ready,present,
+31110,2023,ev_transition,VOC,ready,present,
+31140,2023,ev_transition,VOC,ready,present,
+31170,2023,ev_transition,VOC,ready,present,
+31200,2023,ev_transition,VOC,ready,present,
+31710,2023,ev_transition,VOC,ready,present,
+36110,2023,ev_transition,VOC,ready,present,
+41111,2023,ev_transition,VOC,ready,present,
+41113,2023,ev_transition,VOC,ready,present,
+41115,2023,ev_transition,VOC,ready,present,
+41117,2023,ev_transition,VOC,ready,present,
+41131,2023,ev_transition,VOC,ready,present,
+41133,2023,ev_transition,VOC,ready,present,
+41135,2023,ev_transition,VOC,ready,present,
+41150,2023,ev_transition,VOC,ready,present,
+41171,2023,ev_transition,VOC,ready,present,
+41173,2023,ev_transition,VOC,ready,present,
+41190,2023,ev_transition,VOC,ready,present,
+41210,2023,ev_transition,VOC,ready,present,
+41220,2023,ev_transition,VOC,ready,present,
+41250,2023,ev_transition,VOC,ready,present,
+41271,2023,ev_transition,VOC,ready,present,
+41273,2023,ev_transition,VOC,ready,present,
+41281,2023,ev_transition,VOC,ready,present,
+41285,2023,ev_transition,VOC,ready,present,
+41287,2023,ev_transition,VOC,ready,present,
+41290,2023,ev_transition,VOC,ready,present,
+41310,2023,ev_transition,VOC,ready,present,
+41360,2023,ev_transition,VOC,ready,present,
+41370,2023,ev_transition,VOC,ready,present,
+41390,2023,ev_transition,VOC,ready,present,
+41410,2023,ev_transition,VOC,ready,present,
+41430,2023,ev_transition,VOC,ready,present,
+41450,2023,ev_transition,VOC,ready,present,
+41461,2023,ev_transition,VOC,ready,present,
+41463,2023,ev_transition,VOC,ready,present,
+41465,2023,ev_transition,VOC,ready,present,
+41480,2023,ev_transition,VOC,ready,present,
+41500,2023,ev_transition,VOC,ready,present,
+41550,2023,ev_transition,VOC,ready,present,
+41570,2023,ev_transition,VOC,ready,present,
+41590,2023,ev_transition,VOC,ready,present,
+41610,2023,ev_transition,VOC,ready,present,
+41630,2023,ev_transition,VOC,ready,present,
+41650,2023,ev_transition,VOC,ready,present,
+41670,2023,ev_transition,VOC,ready,present,
+41800,2023,ev_transition,VOC,ready,present,
+41820,2023,ev_transition,VOC,ready,present,
+41830,2023,ev_transition,VOC,ready,present,
+42110,2023,ev_transition,VOC,ready,present,
+42130,2023,ev_transition,VOC,ready,present,
+42150,2023,ev_transition,VOC,ready,present,
+42170,2023,ev_transition,VOC,ready,present,
+42190,2023,ev_transition,VOC,ready,present,
+42210,2023,ev_transition,VOC,ready,present,
+42230,2023,ev_transition,VOC,ready,present,
+42720,2023,ev_transition,VOC,ready,present,
+42730,2023,ev_transition,VOC,ready,present,
+42750,2023,ev_transition,VOC,ready,present,
+42760,2023,ev_transition,VOC,ready,present,
+42770,2023,ev_transition,VOC,ready,present,
+42780,2023,ev_transition,VOC,ready,present,
+42790,2023,ev_transition,VOC,ready,present,
+42800,2023,ev_transition,VOC,ready,present,
+42810,2023,ev_transition,VOC,ready,present,
+42820,2023,ev_transition,VOC,ready,present,
+42830,2023,ev_transition,VOC,ready,present,
+43111,2023,ev_transition,VOC,ready,present,
+43112,2023,ev_transition,VOC,ready,present,
+43113,2023,ev_transition,VOC,ready,present,
+43114,2023,ev_transition,VOC,ready,present,
+43130,2023,ev_transition,VOC,ready,present,
+43150,2023,ev_transition,VOC,ready,present,
+43720,2023,ev_transition,VOC,ready,present,
+43730,2023,ev_transition,VOC,ready,present,
+43740,2023,ev_transition,VOC,ready,present,
+43745,2023,ev_transition,VOC,ready,present,
+43750,2023,ev_transition,VOC,ready,present,
+43760,2023,ev_transition,VOC,ready,present,
+43770,2023,ev_transition,VOC,ready,present,
+43800,2023,ev_transition,VOC,ready,present,
+44131,2023,ev_transition,VOC,ready,present,
+44133,2023,ev_transition,VOC,ready,present,
+44150,2023,ev_transition,VOC,ready,present,
+44180,2023,ev_transition,VOC,ready,present,
+44200,2023,ev_transition,VOC,ready,present,
+44210,2023,ev_transition,VOC,ready,present,
+44230,2023,ev_transition,VOC,ready,present,
+44250,2023,ev_transition,VOC,ready,present,
+44270,2023,ev_transition,VOC,ready,present,
+44710,2023,ev_transition,VOC,ready,present,
+44760,2023,ev_transition,VOC,ready,present,
+44770,2023,ev_transition,VOC,ready,present,
+44790,2023,ev_transition,VOC,ready,present,
+44800,2023,ev_transition,VOC,ready,present,
+44810,2023,ev_transition,VOC,ready,present,
+44825,2023,ev_transition,VOC,ready,present,
+45111,2023,ev_transition,VOC,ready,present,
+45113,2023,ev_transition,VOC,ready,present,
+45130,2023,ev_transition,VOC,ready,present,
+45140,2023,ev_transition,VOC,ready,present,
+45180,2023,ev_transition,VOC,ready,present,
+45190,2023,ev_transition,VOC,ready,present,
+45210,2023,ev_transition,VOC,ready,present,
+45710,2023,ev_transition,VOC,ready,present,
+45720,2023,ev_transition,VOC,ready,present,
+45730,2023,ev_transition,VOC,ready,present,
+45740,2023,ev_transition,VOC,ready,present,
+45750,2023,ev_transition,VOC,ready,present,
+45770,2023,ev_transition,VOC,ready,present,
+45790,2023,ev_transition,VOC,ready,present,
+45800,2023,ev_transition,VOC,ready,present,
+46110,2023,ev_transition,VOC,ready,present,
+46130,2023,ev_transition,VOC,ready,present,
+46150,2023,ev_transition,VOC,ready,present,
+46170,2023,ev_transition,VOC,ready,present,
+46230,2023,ev_transition,VOC,ready,present,
+46710,2023,ev_transition,VOC,ready,present,
+46720,2023,ev_transition,VOC,ready,present,
+46730,2023,ev_transition,VOC,ready,present,
+46770,2023,ev_transition,VOC,ready,present,
+46780,2023,ev_transition,VOC,ready,present,
+46790,2023,ev_transition,VOC,ready,present,
+46800,2023,ev_transition,VOC,ready,present,
+46810,2023,ev_transition,VOC,ready,present,
+46820,2023,ev_transition,VOC,ready,present,
+46830,2023,ev_transition,VOC,ready,present,
+46840,2023,ev_transition,VOC,ready,present,
+46860,2023,ev_transition,VOC,ready,present,
+46870,2023,ev_transition,VOC,ready,present,
+46880,2023,ev_transition,VOC,ready,present,
+46890,2023,ev_transition,VOC,ready,present,
+46900,2023,ev_transition,VOC,ready,present,
+46910,2023,ev_transition,VOC,ready,present,
+47111,2023,ev_transition,VOC,ready,present,
+47113,2023,ev_transition,VOC,ready,present,
+47130,2023,ev_transition,VOC,ready,present,
+47150,2023,ev_transition,VOC,ready,present,
+47170,2023,ev_transition,VOC,ready,present,
+47190,2023,ev_transition,VOC,ready,present,
+47210,2023,ev_transition,VOC,ready,present,
+47230,2023,ev_transition,VOC,ready,present,
+47250,2023,ev_transition,VOC,ready,present,
+47280,2023,ev_transition,VOC,ready,present,
+47290,2023,ev_transition,VOC,ready,present,
+47720,2023,ev_transition,VOC,ready,present,
+47730,2023,ev_transition,VOC,ready,present,
+47750,2023,ev_transition,VOC,ready,present,
+47760,2023,ev_transition,VOC,ready,present,
+47770,2023,ev_transition,VOC,ready,present,
+47820,2023,ev_transition,VOC,ready,present,
+47830,2023,ev_transition,VOC,ready,present,
+47840,2023,ev_transition,VOC,ready,present,
+47850,2023,ev_transition,VOC,ready,present,
+47900,2023,ev_transition,VOC,ready,present,
+47920,2023,ev_transition,VOC,ready,present,
+47930,2023,ev_transition,VOC,ready,present,
+47940,2023,ev_transition,VOC,ready,present,
+48121,2023,ev_transition,VOC,ready,present,
+48123,2023,ev_transition,VOC,ready,present,
+48125,2023,ev_transition,VOC,ready,present,
+48127,2023,ev_transition,VOC,ready,present,
+48129,2023,ev_transition,VOC,ready,present,
+48170,2023,ev_transition,VOC,ready,present,
+48220,2023,ev_transition,VOC,ready,present,
+48240,2023,ev_transition,VOC,ready,present,
+48250,2023,ev_transition,VOC,ready,present,
+48270,2023,ev_transition,VOC,ready,present,
+48310,2023,ev_transition,VOC,ready,present,
+48330,2023,ev_transition,VOC,ready,present,
+48720,2023,ev_transition,VOC,ready,present,
+48730,2023,ev_transition,VOC,ready,present,
+48740,2023,ev_transition,VOC,ready,present,
+48820,2023,ev_transition,VOC,ready,present,
+48840,2023,ev_transition,VOC,ready,present,
+48850,2023,ev_transition,VOC,ready,present,
+48860,2023,ev_transition,VOC,ready,present,
+48870,2023,ev_transition,VOC,ready,present,
+48880,2023,ev_transition,VOC,ready,present,
+48890,2023,ev_transition,VOC,ready,present,
+50110,2023,ev_transition,VOC,ready,present,
+50130,2023,ev_transition,VOC,ready,present,
+11110,2023,ev_transition,NH3,ready,present,
+11140,2023,ev_transition,NH3,ready,present,
+11170,2023,ev_transition,NH3,ready,present,
+11200,2023,ev_transition,NH3,ready,present,
+11215,2023,ev_transition,NH3,ready,present,
+11230,2023,ev_transition,NH3,ready,present,
+11260,2023,ev_transition,NH3,ready,present,
+11290,2023,ev_transition,NH3,ready,present,
+11305,2023,ev_transition,NH3,ready,present,
+11320,2023,ev_transition,NH3,ready,present,
+11350,2023,ev_transition,NH3,ready,present,
+11380,2023,ev_transition,NH3,ready,present,
+11410,2023,ev_transition,NH3,ready,present,
+11440,2023,ev_transition,NH3,ready,present,
+11470,2023,ev_transition,NH3,ready,present,
+11500,2023,ev_transition,NH3,ready,present,
+11530,2023,ev_transition,NH3,ready,present,
+11545,2023,ev_transition,NH3,ready,present,
+11560,2023,ev_transition,NH3,ready,present,
+11590,2023,ev_transition,NH3,ready,present,
+11620,2023,ev_transition,NH3,ready,present,
+11650,2023,ev_transition,NH3,ready,present,
+11680,2023,ev_transition,NH3,ready,present,
+11710,2023,ev_transition,NH3,ready,present,
+11740,2023,ev_transition,NH3,ready,present,
+26110,2023,ev_transition,NH3,ready,present,
+26140,2023,ev_transition,NH3,ready,present,
+26170,2023,ev_transition,NH3,ready,present,
+26200,2023,ev_transition,NH3,ready,present,
+26230,2023,ev_transition,NH3,ready,present,
+26260,2023,ev_transition,NH3,ready,present,
+26290,2023,ev_transition,NH3,ready,present,
+26320,2023,ev_transition,NH3,ready,present,
+26350,2023,ev_transition,NH3,ready,present,
+26380,2023,ev_transition,NH3,ready,present,
+26410,2023,ev_transition,NH3,ready,present,
+26440,2023,ev_transition,NH3,ready,present,
+26470,2023,ev_transition,NH3,ready,present,
+26500,2023,ev_transition,NH3,ready,present,
+26530,2023,ev_transition,NH3,ready,present,
+26710,2023,ev_transition,NH3,ready,present,
+27110,2023,ev_transition,NH3,ready,present,
+27140,2023,ev_transition,NH3,ready,present,
+27170,2023,ev_transition,NH3,ready,present,
+27200,2023,ev_transition,NH3,ready,present,
+27230,2023,ev_transition,NH3,ready,present,
+27260,2023,ev_transition,NH3,ready,present,
+27290,2023,ev_transition,NH3,ready,present,
+27710,2023,ev_transition,NH3,ready,present,
+28110,2023,ev_transition,NH3,ready,present,
+28140,2023,ev_transition,NH3,ready,present,
+28177,2023,ev_transition,NH3,ready,present,
+28185,2023,ev_transition,NH3,ready,present,
+28200,2023,ev_transition,NH3,ready,present,
+28237,2023,ev_transition,NH3,ready,present,
+28245,2023,ev_transition,NH3,ready,present,
+28260,2023,ev_transition,NH3,ready,present,
+28710,2023,ev_transition,NH3,ready,present,
+28720,2023,ev_transition,NH3,ready,present,
+29110,2023,ev_transition,NH3,ready,present,
+29140,2023,ev_transition,NH3,ready,present,
+29155,2023,ev_transition,NH3,ready,present,
+29170,2023,ev_transition,NH3,ready,present,
+29200,2023,ev_transition,NH3,ready,present,
+30110,2023,ev_transition,NH3,ready,present,
+30140,2023,ev_transition,NH3,ready,present,
+30170,2023,ev_transition,NH3,ready,present,
+30200,2023,ev_transition,NH3,ready,present,
+30230,2023,ev_transition,NH3,ready,present,
+31110,2023,ev_transition,NH3,ready,present,
+31140,2023,ev_transition,NH3,ready,present,
+31170,2023,ev_transition,NH3,ready,present,
+31200,2023,ev_transition,NH3,ready,present,
+31710,2023,ev_transition,NH3,ready,present,
+36110,2023,ev_transition,NH3,ready,present,
+41111,2023,ev_transition,NH3,ready,present,
+41113,2023,ev_transition,NH3,ready,present,
+41115,2023,ev_transition,NH3,ready,present,
+41117,2023,ev_transition,NH3,ready,present,
+41131,2023,ev_transition,NH3,ready,present,
+41133,2023,ev_transition,NH3,ready,present,
+41135,2023,ev_transition,NH3,ready,present,
+41150,2023,ev_transition,NH3,ready,present,
+41171,2023,ev_transition,NH3,ready,present,
+41173,2023,ev_transition,NH3,ready,present,
+41190,2023,ev_transition,NH3,ready,present,
+41210,2023,ev_transition,NH3,ready,present,
+41220,2023,ev_transition,NH3,ready,present,
+41250,2023,ev_transition,NH3,ready,present,
+41271,2023,ev_transition,NH3,ready,present,
+41273,2023,ev_transition,NH3,ready,present,
+41281,2023,ev_transition,NH3,ready,present,
+41285,2023,ev_transition,NH3,ready,present,
+41287,2023,ev_transition,NH3,ready,present,
+41290,2023,ev_transition,NH3,ready,present,
+41310,2023,ev_transition,NH3,ready,present,
+41360,2023,ev_transition,NH3,ready,present,
+41370,2023,ev_transition,NH3,ready,present,
+41390,2023,ev_transition,NH3,ready,present,
+41410,2023,ev_transition,NH3,ready,present,
+41430,2023,ev_transition,NH3,ready,present,
+41450,2023,ev_transition,NH3,ready,present,
+41461,2023,ev_transition,NH3,ready,present,
+41463,2023,ev_transition,NH3,ready,present,
+41465,2023,ev_transition,NH3,ready,present,
+41480,2023,ev_transition,NH3,ready,present,
+41500,2023,ev_transition,NH3,ready,present,
+41550,2023,ev_transition,NH3,ready,present,
+41570,2023,ev_transition,NH3,ready,present,
+41590,2023,ev_transition,NH3,ready,present,
+41610,2023,ev_transition,NH3,ready,present,
+41630,2023,ev_transition,NH3,ready,present,
+41650,2023,ev_transition,NH3,ready,present,
+41670,2023,ev_transition,NH3,ready,present,
+41800,2023,ev_transition,NH3,ready,present,
+41820,2023,ev_transition,NH3,ready,present,
+41830,2023,ev_transition,NH3,ready,present,
+42110,2023,ev_transition,NH3,ready,present,
+42130,2023,ev_transition,NH3,ready,present,
+42150,2023,ev_transition,NH3,ready,present,
+42170,2023,ev_transition,NH3,ready,present,
+42190,2023,ev_transition,NH3,ready,present,
+42210,2023,ev_transition,NH3,ready,present,
+42230,2023,ev_transition,NH3,ready,present,
+42720,2023,ev_transition,NH3,ready,present,
+42730,2023,ev_transition,NH3,ready,present,
+42750,2023,ev_transition,NH3,ready,present,
+42760,2023,ev_transition,NH3,ready,present,
+42770,2023,ev_transition,NH3,ready,present,
+42780,2023,ev_transition,NH3,ready,present,
+42790,2023,ev_transition,NH3,ready,present,
+42800,2023,ev_transition,NH3,ready,present,
+42810,2023,ev_transition,NH3,ready,present,
+42820,2023,ev_transition,NH3,ready,present,
+42830,2023,ev_transition,NH3,ready,present,
+43111,2023,ev_transition,NH3,ready,present,
+43112,2023,ev_transition,NH3,ready,present,
+43113,2023,ev_transition,NH3,ready,present,
+43114,2023,ev_transition,NH3,ready,present,
+43130,2023,ev_transition,NH3,ready,present,
+43150,2023,ev_transition,NH3,ready,present,
+43720,2023,ev_transition,NH3,ready,present,
+43730,2023,ev_transition,NH3,ready,present,
+43740,2023,ev_transition,NH3,ready,present,
+43745,2023,ev_transition,NH3,ready,present,
+43750,2023,ev_transition,NH3,ready,present,
+43760,2023,ev_transition,NH3,ready,present,
+43770,2023,ev_transition,NH3,ready,present,
+43800,2023,ev_transition,NH3,ready,present,
+44131,2023,ev_transition,NH3,ready,present,
+44133,2023,ev_transition,NH3,ready,present,
+44150,2023,ev_transition,NH3,ready,present,
+44180,2023,ev_transition,NH3,ready,present,
+44200,2023,ev_transition,NH3,ready,present,
+44210,2023,ev_transition,NH3,ready,present,
+44230,2023,ev_transition,NH3,ready,present,
+44250,2023,ev_transition,NH3,ready,present,
+44270,2023,ev_transition,NH3,ready,present,
+44710,2023,ev_transition,NH3,ready,present,
+44760,2023,ev_transition,NH3,ready,present,
+44770,2023,ev_transition,NH3,ready,present,
+44790,2023,ev_transition,NH3,ready,present,
+44800,2023,ev_transition,NH3,ready,present,
+44810,2023,ev_transition,NH3,ready,present,
+44825,2023,ev_transition,NH3,ready,present,
+45111,2023,ev_transition,NH3,ready,present,
+45113,2023,ev_transition,NH3,ready,present,
+45130,2023,ev_transition,NH3,ready,present,
+45140,2023,ev_transition,NH3,ready,present,
+45180,2023,ev_transition,NH3,ready,present,
+45190,2023,ev_transition,NH3,ready,present,
+45210,2023,ev_transition,NH3,ready,present,
+45710,2023,ev_transition,NH3,ready,present,
+45720,2023,ev_transition,NH3,ready,present,
+45730,2023,ev_transition,NH3,ready,present,
+45740,2023,ev_transition,NH3,ready,present,
+45750,2023,ev_transition,NH3,ready,present,
+45770,2023,ev_transition,NH3,ready,present,
+45790,2023,ev_transition,NH3,ready,present,
+45800,2023,ev_transition,NH3,ready,present,
+46110,2023,ev_transition,NH3,ready,present,
+46130,2023,ev_transition,NH3,ready,present,
+46150,2023,ev_transition,NH3,ready,present,
+46170,2023,ev_transition,NH3,ready,present,
+46230,2023,ev_transition,NH3,ready,present,
+46710,2023,ev_transition,NH3,ready,present,
+46720,2023,ev_transition,NH3,ready,present,
+46730,2023,ev_transition,NH3,ready,present,
+46770,2023,ev_transition,NH3,ready,present,
+46780,2023,ev_transition,NH3,ready,present,
+46790,2023,ev_transition,NH3,ready,present,
+46800,2023,ev_transition,NH3,ready,present,
+46810,2023,ev_transition,NH3,ready,present,
+46820,2023,ev_transition,NH3,ready,present,
+46830,2023,ev_transition,NH3,ready,present,
+46840,2023,ev_transition,NH3,ready,present,
+46860,2023,ev_transition,NH3,ready,present,
+46870,2023,ev_transition,NH3,ready,present,
+46880,2023,ev_transition,NH3,ready,present,
+46890,2023,ev_transition,NH3,ready,present,
+46900,2023,ev_transition,NH3,ready,present,
+46910,2023,ev_transition,NH3,ready,present,
+47111,2023,ev_transition,NH3,ready,present,
+47113,2023,ev_transition,NH3,ready,present,
+47130,2023,ev_transition,NH3,ready,present,
+47150,2023,ev_transition,NH3,ready,present,
+47170,2023,ev_transition,NH3,ready,present,
+47190,2023,ev_transition,NH3,ready,present,
+47210,2023,ev_transition,NH3,ready,present,
+47230,2023,ev_transition,NH3,ready,present,
+47250,2023,ev_transition,NH3,ready,present,
+47280,2023,ev_transition,NH3,ready,present,
+47290,2023,ev_transition,NH3,ready,present,
+47720,2023,ev_transition,NH3,ready,present,
+47730,2023,ev_transition,NH3,ready,present,
+47750,2023,ev_transition,NH3,ready,present,
+47760,2023,ev_transition,NH3,ready,present,
+47770,2023,ev_transition,NH3,ready,present,
+47820,2023,ev_transition,NH3,ready,present,
+47830,2023,ev_transition,NH3,ready,present,
+47840,2023,ev_transition,NH3,ready,present,
+47850,2023,ev_transition,NH3,ready,present,
+47900,2023,ev_transition,NH3,ready,present,
+47920,2023,ev_transition,NH3,ready,present,
+47930,2023,ev_transition,NH3,ready,present,
+47940,2023,ev_transition,NH3,ready,present,
+48121,2023,ev_transition,NH3,ready,present,
+48123,2023,ev_transition,NH3,ready,present,
+48125,2023,ev_transition,NH3,ready,present,
+48127,2023,ev_transition,NH3,ready,present,
+48129,2023,ev_transition,NH3,ready,present,
+48170,2023,ev_transition,NH3,ready,present,
+48220,2023,ev_transition,NH3,ready,present,
+48240,2023,ev_transition,NH3,ready,present,
+48250,2023,ev_transition,NH3,ready,present,
+48270,2023,ev_transition,NH3,ready,present,
+48310,2023,ev_transition,NH3,ready,present,
+48330,2023,ev_transition,NH3,ready,present,
+48720,2023,ev_transition,NH3,ready,present,
+48730,2023,ev_transition,NH3,ready,present,
+48740,2023,ev_transition,NH3,ready,present,
+48820,2023,ev_transition,NH3,ready,present,
+48840,2023,ev_transition,NH3,ready,present,
+48850,2023,ev_transition,NH3,ready,present,
+48860,2023,ev_transition,NH3,ready,present,
+48870,2023,ev_transition,NH3,ready,present,
+48880,2023,ev_transition,NH3,ready,present,
+48890,2023,ev_transition,NH3,ready,present,
+50110,2023,ev_transition,NH3,ready,present,
+50130,2023,ev_transition,NH3,ready,present,
+11110,2023,vehicle_restriction,NOx,ready,present,
+11140,2023,vehicle_restriction,NOx,ready,present,
+11170,2023,vehicle_restriction,NOx,ready,present,
+11200,2023,vehicle_restriction,NOx,ready,present,
+11215,2023,vehicle_restriction,NOx,ready,present,
+11230,2023,vehicle_restriction,NOx,ready,present,
+11260,2023,vehicle_restriction,NOx,ready,present,
+11290,2023,vehicle_restriction,NOx,ready,present,
+11305,2023,vehicle_restriction,NOx,ready,present,
+11320,2023,vehicle_restriction,NOx,ready,present,
+11350,2023,vehicle_restriction,NOx,ready,present,
+11380,2023,vehicle_restriction,NOx,ready,present,
+11410,2023,vehicle_restriction,NOx,ready,present,
+11440,2023,vehicle_restriction,NOx,ready,present,
+11470,2023,vehicle_restriction,NOx,ready,present,
+11500,2023,vehicle_restriction,NOx,ready,present,
+11530,2023,vehicle_restriction,NOx,ready,present,
+11545,2023,vehicle_restriction,NOx,ready,present,
+11560,2023,vehicle_restriction,NOx,ready,present,
+11590,2023,vehicle_restriction,NOx,ready,present,
+11620,2023,vehicle_restriction,NOx,ready,present,
+11650,2023,vehicle_restriction,NOx,ready,present,
+11680,2023,vehicle_restriction,NOx,ready,present,
+11710,2023,vehicle_restriction,NOx,ready,present,
+11740,2023,vehicle_restriction,NOx,ready,present,
+26110,2023,vehicle_restriction,NOx,ready,present,
+26140,2023,vehicle_restriction,NOx,ready,present,
+26170,2023,vehicle_restriction,NOx,ready,present,
+26200,2023,vehicle_restriction,NOx,ready,present,
+26230,2023,vehicle_restriction,NOx,ready,present,
+26260,2023,vehicle_restriction,NOx,ready,present,
+26290,2023,vehicle_restriction,NOx,ready,present,
+26320,2023,vehicle_restriction,NOx,ready,present,
+26350,2023,vehicle_restriction,NOx,ready,present,
+26380,2023,vehicle_restriction,NOx,ready,present,
+26410,2023,vehicle_restriction,NOx,ready,present,
+26440,2023,vehicle_restriction,NOx,ready,present,
+26470,2023,vehicle_restriction,NOx,ready,present,
+26500,2023,vehicle_restriction,NOx,ready,present,
+26530,2023,vehicle_restriction,NOx,ready,present,
+26710,2023,vehicle_restriction,NOx,ready,present,
+27110,2023,vehicle_restriction,NOx,ready,present,
+27140,2023,vehicle_restriction,NOx,ready,present,
+27170,2023,vehicle_restriction,NOx,ready,present,
+27200,2023,vehicle_restriction,NOx,ready,present,
+27230,2023,vehicle_restriction,NOx,ready,present,
+27260,2023,vehicle_restriction,NOx,ready,present,
+27290,2023,vehicle_restriction,NOx,ready,present,
+27710,2023,vehicle_restriction,NOx,ready,present,
+28110,2023,vehicle_restriction,NOx,ready,present,
+28140,2023,vehicle_restriction,NOx,ready,present,
+28177,2023,vehicle_restriction,NOx,ready,present,
+28185,2023,vehicle_restriction,NOx,ready,present,
+28200,2023,vehicle_restriction,NOx,ready,present,
+28237,2023,vehicle_restriction,NOx,ready,present,
+28245,2023,vehicle_restriction,NOx,ready,present,
+28260,2023,vehicle_restriction,NOx,ready,present,
+28710,2023,vehicle_restriction,NOx,ready,present,
+28720,2023,vehicle_restriction,NOx,ready,present,
+29110,2023,vehicle_restriction,NOx,ready,present,
+29140,2023,vehicle_restriction,NOx,ready,present,
+29155,2023,vehicle_restriction,NOx,ready,present,
+29170,2023,vehicle_restriction,NOx,ready,present,
+29200,2023,vehicle_restriction,NOx,ready,present,
+30110,2023,vehicle_restriction,NOx,ready,present,
+30140,2023,vehicle_restriction,NOx,ready,present,
+30170,2023,vehicle_restriction,NOx,ready,present,
+30200,2023,vehicle_restriction,NOx,ready,present,
+30230,2023,vehicle_restriction,NOx,ready,present,
+31110,2023,vehicle_restriction,NOx,ready,present,
+31140,2023,vehicle_restriction,NOx,ready,present,
+31170,2023,vehicle_restriction,NOx,ready,present,
+31200,2023,vehicle_restriction,NOx,ready,present,
+31710,2023,vehicle_restriction,NOx,ready,present,
+36110,2023,vehicle_restriction,NOx,ready,present,
+41111,2023,vehicle_restriction,NOx,ready,present,
+41113,2023,vehicle_restriction,NOx,ready,present,
+41115,2023,vehicle_restriction,NOx,ready,present,
+41117,2023,vehicle_restriction,NOx,ready,present,
+41131,2023,vehicle_restriction,NOx,ready,present,
+41133,2023,vehicle_restriction,NOx,ready,present,
+41135,2023,vehicle_restriction,NOx,ready,present,
+41150,2023,vehicle_restriction,NOx,ready,present,
+41171,2023,vehicle_restriction,NOx,ready,present,
+41173,2023,vehicle_restriction,NOx,ready,present,
+41190,2023,vehicle_restriction,NOx,ready,present,
+41210,2023,vehicle_restriction,NOx,ready,present,
+41220,2023,vehicle_restriction,NOx,ready,present,
+41250,2023,vehicle_restriction,NOx,ready,present,
+41271,2023,vehicle_restriction,NOx,ready,present,
+41273,2023,vehicle_restriction,NOx,ready,present,
+41281,2023,vehicle_restriction,NOx,ready,present,
+41285,2023,vehicle_restriction,NOx,ready,present,
+41287,2023,vehicle_restriction,NOx,ready,present,
+41290,2023,vehicle_restriction,NOx,ready,present,
+41310,2023,vehicle_restriction,NOx,ready,present,
+41360,2023,vehicle_restriction,NOx,ready,present,
+41370,2023,vehicle_restriction,NOx,ready,present,
+41390,2023,vehicle_restriction,NOx,ready,present,
+41410,2023,vehicle_restriction,NOx,ready,present,
+41430,2023,vehicle_restriction,NOx,ready,present,
+41450,2023,vehicle_restriction,NOx,ready,present,
+41461,2023,vehicle_restriction,NOx,ready,present,
+41463,2023,vehicle_restriction,NOx,ready,present,
+41465,2023,vehicle_restriction,NOx,ready,present,
+41480,2023,vehicle_restriction,NOx,ready,present,
+41500,2023,vehicle_restriction,NOx,ready,present,
+41550,2023,vehicle_restriction,NOx,ready,present,
+41570,2023,vehicle_restriction,NOx,ready,present,
+41590,2023,vehicle_restriction,NOx,ready,present,
+41610,2023,vehicle_restriction,NOx,ready,present,
+41630,2023,vehicle_restriction,NOx,ready,present,
+41650,2023,vehicle_restriction,NOx,ready,present,
+41670,2023,vehicle_restriction,NOx,ready,present,
+41800,2023,vehicle_restriction,NOx,ready,present,
+41820,2023,vehicle_restriction,NOx,ready,present,
+41830,2023,vehicle_restriction,NOx,ready,present,
+42110,2023,vehicle_restriction,NOx,ready,present,
+42130,2023,vehicle_restriction,NOx,ready,present,
+42150,2023,vehicle_restriction,NOx,ready,present,
+42170,2023,vehicle_restriction,NOx,ready,present,
+42190,2023,vehicle_restriction,NOx,ready,present,
+42210,2023,vehicle_restriction,NOx,ready,present,
+42230,2023,vehicle_restriction,NOx,ready,present,
+42720,2023,vehicle_restriction,NOx,ready,present,
+42730,2023,vehicle_restriction,NOx,ready,present,
+42750,2023,vehicle_restriction,NOx,ready,present,
+42760,2023,vehicle_restriction,NOx,ready,present,
+42770,2023,vehicle_restriction,NOx,ready,present,
+42780,2023,vehicle_restriction,NOx,ready,present,
+42790,2023,vehicle_restriction,NOx,ready,present,
+42800,2023,vehicle_restriction,NOx,ready,present,
+42810,2023,vehicle_restriction,NOx,ready,present,
+42820,2023,vehicle_restriction,NOx,ready,present,
+42830,2023,vehicle_restriction,NOx,ready,present,
+43111,2023,vehicle_restriction,NOx,ready,present,
+43112,2023,vehicle_restriction,NOx,ready,present,
+43113,2023,vehicle_restriction,NOx,ready,present,
+43114,2023,vehicle_restriction,NOx,ready,present,
+43130,2023,vehicle_restriction,NOx,ready,present,
+43150,2023,vehicle_restriction,NOx,ready,present,
+43720,2023,vehicle_restriction,NOx,ready,present,
+43730,2023,vehicle_restriction,NOx,ready,present,
+43740,2023,vehicle_restriction,NOx,ready,present,
+43745,2023,vehicle_restriction,NOx,ready,present,
+43750,2023,vehicle_restriction,NOx,ready,present,
+43760,2023,vehicle_restriction,NOx,ready,present,
+43770,2023,vehicle_restriction,NOx,ready,present,
+43800,2023,vehicle_restriction,NOx,ready,present,
+44131,2023,vehicle_restriction,NOx,ready,present,
+44133,2023,vehicle_restriction,NOx,ready,present,
+44150,2023,vehicle_restriction,NOx,ready,present,
+44180,2023,vehicle_restriction,NOx,ready,present,
+44200,2023,vehicle_restriction,NOx,ready,present,
+44210,2023,vehicle_restriction,NOx,ready,present,
+44230,2023,vehicle_restriction,NOx,ready,present,
+44250,2023,vehicle_restriction,NOx,ready,present,
+44270,2023,vehicle_restriction,NOx,ready,present,
+44710,2023,vehicle_restriction,NOx,ready,present,
+44760,2023,vehicle_restriction,NOx,ready,present,
+44770,2023,vehicle_restriction,NOx,ready,present,
+44790,2023,vehicle_restriction,NOx,ready,present,
+44800,2023,vehicle_restriction,NOx,ready,present,
+44810,2023,vehicle_restriction,NOx,ready,present,
+44825,2023,vehicle_restriction,NOx,ready,present,
+45111,2023,vehicle_restriction,NOx,ready,present,
+45113,2023,vehicle_restriction,NOx,ready,present,
+45130,2023,vehicle_restriction,NOx,ready,present,
+45140,2023,vehicle_restriction,NOx,ready,present,
+45180,2023,vehicle_restriction,NOx,ready,present,
+45190,2023,vehicle_restriction,NOx,ready,present,
+45210,2023,vehicle_restriction,NOx,ready,present,
+45710,2023,vehicle_restriction,NOx,ready,present,
+45720,2023,vehicle_restriction,NOx,ready,present,
+45730,2023,vehicle_restriction,NOx,ready,present,
+45740,2023,vehicle_restriction,NOx,ready,present,
+45750,2023,vehicle_restriction,NOx,ready,present,
+45770,2023,vehicle_restriction,NOx,ready,present,
+45790,2023,vehicle_restriction,NOx,ready,present,
+45800,2023,vehicle_restriction,NOx,ready,present,
+46110,2023,vehicle_restriction,NOx,ready,present,
+46130,2023,vehicle_restriction,NOx,ready,present,
+46150,2023,vehicle_restriction,NOx,ready,present,
+46170,2023,vehicle_restriction,NOx,ready,present,
+46230,2023,vehicle_restriction,NOx,ready,present,
+46710,2023,vehicle_restriction,NOx,ready,present,
+46720,2023,vehicle_restriction,NOx,ready,present,
+46730,2023,vehicle_restriction,NOx,ready,present,
+46770,2023,vehicle_restriction,NOx,ready,present,
+46780,2023,vehicle_restriction,NOx,ready,present,
+46790,2023,vehicle_restriction,NOx,ready,present,
+46800,2023,vehicle_restriction,NOx,ready,present,
+46810,2023,vehicle_restriction,NOx,ready,present,
+46820,2023,vehicle_restriction,NOx,ready,present,
+46830,2023,vehicle_restriction,NOx,ready,present,
+46840,2023,vehicle_restriction,NOx,ready,present,
+46860,2023,vehicle_restriction,NOx,ready,present,
+46870,2023,vehicle_restriction,NOx,ready,present,
+46880,2023,vehicle_restriction,NOx,ready,present,
+46890,2023,vehicle_restriction,NOx,ready,present,
+46900,2023,vehicle_restriction,NOx,ready,present,
+46910,2023,vehicle_restriction,NOx,ready,present,
+47111,2023,vehicle_restriction,NOx,ready,present,
+47113,2023,vehicle_restriction,NOx,ready,present,
+47130,2023,vehicle_restriction,NOx,ready,present,
+47150,2023,vehicle_restriction,NOx,ready,present,
+47170,2023,vehicle_restriction,NOx,ready,present,
+47190,2023,vehicle_restriction,NOx,ready,present,
+47210,2023,vehicle_restriction,NOx,ready,present,
+47230,2023,vehicle_restriction,NOx,ready,present,
+47250,2023,vehicle_restriction,NOx,ready,present,
+47280,2023,vehicle_restriction,NOx,ready,present,
+47290,2023,vehicle_restriction,NOx,ready,present,
+47720,2023,vehicle_restriction,NOx,ready,present,
+47730,2023,vehicle_restriction,NOx,ready,present,
+47750,2023,vehicle_restriction,NOx,ready,present,
+47760,2023,vehicle_restriction,NOx,ready,present,
+47770,2023,vehicle_restriction,NOx,ready,present,
+47820,2023,vehicle_restriction,NOx,ready,present,
+47830,2023,vehicle_restriction,NOx,ready,present,
+47840,2023,vehicle_restriction,NOx,ready,present,
+47850,2023,vehicle_restriction,NOx,ready,present,
+47900,2023,vehicle_restriction,NOx,ready,present,
+47920,2023,vehicle_restriction,NOx,ready,present,
+47930,2023,vehicle_restriction,NOx,ready,present,
+47940,2023,vehicle_restriction,NOx,ready,present,
+48121,2023,vehicle_restriction,NOx,ready,present,
+48123,2023,vehicle_restriction,NOx,ready,present,
+48125,2023,vehicle_restriction,NOx,ready,present,
+48127,2023,vehicle_restriction,NOx,ready,present,
+48129,2023,vehicle_restriction,NOx,ready,present,
+48170,2023,vehicle_restriction,NOx,ready,present,
+48220,2023,vehicle_restriction,NOx,ready,present,
+48240,2023,vehicle_restriction,NOx,ready,present,
+48250,2023,vehicle_restriction,NOx,ready,present,
+48270,2023,vehicle_restriction,NOx,ready,present,
+48310,2023,vehicle_restriction,NOx,ready,present,
+48330,2023,vehicle_restriction,NOx,ready,present,
+48720,2023,vehicle_restriction,NOx,ready,present,
+48730,2023,vehicle_restriction,NOx,ready,present,
+48740,2023,vehicle_restriction,NOx,ready,present,
+48820,2023,vehicle_restriction,NOx,ready,present,
+48840,2023,vehicle_restriction,NOx,ready,present,
+48850,2023,vehicle_restriction,NOx,ready,present,
+48860,2023,vehicle_restriction,NOx,ready,present,
+48870,2023,vehicle_restriction,NOx,ready,present,
+48880,2023,vehicle_restriction,NOx,ready,present,
+48890,2023,vehicle_restriction,NOx,ready,present,
+50110,2023,vehicle_restriction,NOx,ready,present,
+50130,2023,vehicle_restriction,NOx,ready,present,
+11110,2023,vehicle_restriction,SOx,ready,present,
+11140,2023,vehicle_restriction,SOx,ready,present,
+11170,2023,vehicle_restriction,SOx,ready,present,
+11200,2023,vehicle_restriction,SOx,ready,present,
+11215,2023,vehicle_restriction,SOx,ready,present,
+11230,2023,vehicle_restriction,SOx,ready,present,
+11260,2023,vehicle_restriction,SOx,ready,present,
+11290,2023,vehicle_restriction,SOx,ready,present,
+11305,2023,vehicle_restriction,SOx,ready,present,
+11320,2023,vehicle_restriction,SOx,ready,present,
+11350,2023,vehicle_restriction,SOx,ready,present,
+11380,2023,vehicle_restriction,SOx,ready,present,
+11410,2023,vehicle_restriction,SOx,ready,present,
+11440,2023,vehicle_restriction,SOx,ready,present,
+11470,2023,vehicle_restriction,SOx,ready,present,
+11500,2023,vehicle_restriction,SOx,ready,present,
+11530,2023,vehicle_restriction,SOx,ready,present,
+11545,2023,vehicle_restriction,SOx,ready,present,
+11560,2023,vehicle_restriction,SOx,ready,present,
+11590,2023,vehicle_restriction,SOx,ready,present,
+11620,2023,vehicle_restriction,SOx,ready,present,
+11650,2023,vehicle_restriction,SOx,ready,present,
+11680,2023,vehicle_restriction,SOx,ready,present,
+11710,2023,vehicle_restriction,SOx,ready,present,
+11740,2023,vehicle_restriction,SOx,ready,present,
+26110,2023,vehicle_restriction,SOx,ready,present,
+26140,2023,vehicle_restriction,SOx,ready,present,
+26170,2023,vehicle_restriction,SOx,ready,present,
+26200,2023,vehicle_restriction,SOx,ready,present,
+26230,2023,vehicle_restriction,SOx,ready,present,
+26260,2023,vehicle_restriction,SOx,ready,present,
+26290,2023,vehicle_restriction,SOx,ready,present,
+26320,2023,vehicle_restriction,SOx,ready,present,
+26350,2023,vehicle_restriction,SOx,ready,present,
+26380,2023,vehicle_restriction,SOx,ready,present,
+26410,2023,vehicle_restriction,SOx,ready,present,
+26440,2023,vehicle_restriction,SOx,ready,present,
+26470,2023,vehicle_restriction,SOx,ready,present,
+26500,2023,vehicle_restriction,SOx,ready,present,
+26530,2023,vehicle_restriction,SOx,ready,present,
+26710,2023,vehicle_restriction,SOx,ready,present,
+27110,2023,vehicle_restriction,SOx,ready,present,
+27140,2023,vehicle_restriction,SOx,ready,present,
+27170,2023,vehicle_restriction,SOx,ready,present,
+27200,2023,vehicle_restriction,SOx,ready,present,
+27230,2023,vehicle_restriction,SOx,ready,present,
+27260,2023,vehicle_restriction,SOx,ready,present,
+27290,2023,vehicle_restriction,SOx,ready,present,
+27710,2023,vehicle_restriction,SOx,ready,present,
+28110,2023,vehicle_restriction,SOx,ready,present,
+28140,2023,vehicle_restriction,SOx,ready,present,
+28177,2023,vehicle_restriction,SOx,ready,present,
+28185,2023,vehicle_restriction,SOx,ready,present,
+28200,2023,vehicle_restriction,SOx,ready,present,
+28237,2023,vehicle_restriction,SOx,ready,present,
+28245,2023,vehicle_restriction,SOx,ready,present,
+28260,2023,vehicle_restriction,SOx,ready,present,
+28710,2023,vehicle_restriction,SOx,ready,present,
+28720,2023,vehicle_restriction,SOx,ready,present,
+29110,2023,vehicle_restriction,SOx,ready,present,
+29140,2023,vehicle_restriction,SOx,ready,present,
+29155,2023,vehicle_restriction,SOx,ready,present,
+29170,2023,vehicle_restriction,SOx,ready,present,
+29200,2023,vehicle_restriction,SOx,ready,present,
+30110,2023,vehicle_restriction,SOx,ready,present,
+30140,2023,vehicle_restriction,SOx,ready,present,
+30170,2023,vehicle_restriction,SOx,ready,present,
+30200,2023,vehicle_restriction,SOx,ready,present,
+30230,2023,vehicle_restriction,SOx,ready,present,
+31110,2023,vehicle_restriction,SOx,ready,present,
+31140,2023,vehicle_restriction,SOx,ready,present,
+31170,2023,vehicle_restriction,SOx,ready,present,
+31200,2023,vehicle_restriction,SOx,ready,present,
+31710,2023,vehicle_restriction,SOx,ready,present,
+36110,2023,vehicle_restriction,SOx,ready,present,
+41111,2023,vehicle_restriction,SOx,ready,present,
+41113,2023,vehicle_restriction,SOx,ready,present,
+41115,2023,vehicle_restriction,SOx,ready,present,
+41117,2023,vehicle_restriction,SOx,ready,present,
+41131,2023,vehicle_restriction,SOx,ready,present,
+41133,2023,vehicle_restriction,SOx,ready,present,
+41135,2023,vehicle_restriction,SOx,ready,present,
+41150,2023,vehicle_restriction,SOx,ready,present,
+41171,2023,vehicle_restriction,SOx,ready,present,
+41173,2023,vehicle_restriction,SOx,ready,present,
+41190,2023,vehicle_restriction,SOx,ready,present,
+41210,2023,vehicle_restriction,SOx,ready,present,
+41220,2023,vehicle_restriction,SOx,ready,present,
+41250,2023,vehicle_restriction,SOx,ready,present,
+41271,2023,vehicle_restriction,SOx,ready,present,
+41273,2023,vehicle_restriction,SOx,ready,present,
+41281,2023,vehicle_restriction,SOx,ready,present,
+41285,2023,vehicle_restriction,SOx,ready,present,
+41287,2023,vehicle_restriction,SOx,ready,present,
+41290,2023,vehicle_restriction,SOx,ready,present,
+41310,2023,vehicle_restriction,SOx,ready,present,
+41360,2023,vehicle_restriction,SOx,ready,present,
+41370,2023,vehicle_restriction,SOx,ready,present,
+41390,2023,vehicle_restriction,SOx,ready,present,
+41410,2023,vehicle_restriction,SOx,ready,present,
+41430,2023,vehicle_restriction,SOx,ready,present,
+41450,2023,vehicle_restriction,SOx,ready,present,
+41461,2023,vehicle_restriction,SOx,ready,present,
+41463,2023,vehicle_restriction,SOx,ready,present,
+41465,2023,vehicle_restriction,SOx,ready,present,
+41480,2023,vehicle_restriction,SOx,ready,present,
+41500,2023,vehicle_restriction,SOx,ready,present,
+41550,2023,vehicle_restriction,SOx,ready,present,
+41570,2023,vehicle_restriction,SOx,ready,present,
+41590,2023,vehicle_restriction,SOx,ready,present,
+41610,2023,vehicle_restriction,SOx,ready,present,
+41630,2023,vehicle_restriction,SOx,ready,present,
+41650,2023,vehicle_restriction,SOx,ready,present,
+41670,2023,vehicle_restriction,SOx,ready,present,
+41800,2023,vehicle_restriction,SOx,ready,present,
+41820,2023,vehicle_restriction,SOx,ready,present,
+41830,2023,vehicle_restriction,SOx,ready,present,
+42110,2023,vehicle_restriction,SOx,ready,present,
+42130,2023,vehicle_restriction,SOx,ready,present,
+42150,2023,vehicle_restriction,SOx,ready,present,
+42170,2023,vehicle_restriction,SOx,ready,present,
+42190,2023,vehicle_restriction,SOx,ready,present,
+42210,2023,vehicle_restriction,SOx,ready,present,
+42230,2023,vehicle_restriction,SOx,ready,present,
+42720,2023,vehicle_restriction,SOx,ready,present,
+42730,2023,vehicle_restriction,SOx,ready,present,
+42750,2023,vehicle_restriction,SOx,ready,present,
+42760,2023,vehicle_restriction,SOx,ready,present,
+42770,2023,vehicle_restriction,SOx,ready,present,
+42780,2023,vehicle_restriction,SOx,ready,present,
+42790,2023,vehicle_restriction,SOx,ready,present,
+42800,2023,vehicle_restriction,SOx,ready,present,
+42810,2023,vehicle_restriction,SOx,ready,present,
+42820,2023,vehicle_restriction,SOx,ready,present,
+42830,2023,vehicle_restriction,SOx,ready,present,
+43111,2023,vehicle_restriction,SOx,ready,present,
+43112,2023,vehicle_restriction,SOx,ready,present,
+43113,2023,vehicle_restriction,SOx,ready,present,
+43114,2023,vehicle_restriction,SOx,ready,present,
+43130,2023,vehicle_restriction,SOx,ready,present,
+43150,2023,vehicle_restriction,SOx,ready,present,
+43720,2023,vehicle_restriction,SOx,ready,present,
+43730,2023,vehicle_restriction,SOx,ready,present,
+43740,2023,vehicle_restriction,SOx,ready,present,
+43745,2023,vehicle_restriction,SOx,ready,present,
+43750,2023,vehicle_restriction,SOx,ready,present,
+43760,2023,vehicle_restriction,SOx,ready,present,
+43770,2023,vehicle_restriction,SOx,ready,present,
+43800,2023,vehicle_restriction,SOx,ready,present,
+44131,2023,vehicle_restriction,SOx,ready,present,
+44133,2023,vehicle_restriction,SOx,ready,present,
+44150,2023,vehicle_restriction,SOx,ready,present,
+44180,2023,vehicle_restriction,SOx,ready,present,
+44200,2023,vehicle_restriction,SOx,ready,present,
+44210,2023,vehicle_restriction,SOx,ready,present,
+44230,2023,vehicle_restriction,SOx,ready,present,
+44250,2023,vehicle_restriction,SOx,ready,present,
+44270,2023,vehicle_restriction,SOx,ready,present,
+44710,2023,vehicle_restriction,SOx,ready,present,
+44760,2023,vehicle_restriction,SOx,ready,present,
+44770,2023,vehicle_restriction,SOx,ready,present,
+44790,2023,vehicle_restriction,SOx,ready,present,
+44800,2023,vehicle_restriction,SOx,ready,present,
+44810,2023,vehicle_restriction,SOx,ready,present,
+44825,2023,vehicle_restriction,SOx,ready,present,
+45111,2023,vehicle_restriction,SOx,ready,present,
+45113,2023,vehicle_restriction,SOx,ready,present,
+45130,2023,vehicle_restriction,SOx,ready,present,
+45140,2023,vehicle_restriction,SOx,ready,present,
+45180,2023,vehicle_restriction,SOx,ready,present,
+45190,2023,vehicle_restriction,SOx,ready,present,
+45210,2023,vehicle_restriction,SOx,ready,present,
+45710,2023,vehicle_restriction,SOx,ready,present,
+45720,2023,vehicle_restriction,SOx,ready,present,
+45730,2023,vehicle_restriction,SOx,ready,present,
+45740,2023,vehicle_restriction,SOx,ready,present,
+45750,2023,vehicle_restriction,SOx,ready,present,
+45770,2023,vehicle_restriction,SOx,ready,present,
+45790,2023,vehicle_restriction,SOx,ready,present,
+45800,2023,vehicle_restriction,SOx,ready,present,
+46110,2023,vehicle_restriction,SOx,ready,present,
+46130,2023,vehicle_restriction,SOx,ready,present,
+46150,2023,vehicle_restriction,SOx,ready,present,
+46170,2023,vehicle_restriction,SOx,ready,present,
+46230,2023,vehicle_restriction,SOx,ready,present,
+46710,2023,vehicle_restriction,SOx,ready,present,
+46720,2023,vehicle_restriction,SOx,ready,present,
+46730,2023,vehicle_restriction,SOx,ready,present,
+46770,2023,vehicle_restriction,SOx,ready,present,
+46780,2023,vehicle_restriction,SOx,ready,present,
+46790,2023,vehicle_restriction,SOx,ready,present,
+46800,2023,vehicle_restriction,SOx,ready,present,
+46810,2023,vehicle_restriction,SOx,ready,present,
+46820,2023,vehicle_restriction,SOx,ready,present,
+46830,2023,vehicle_restriction,SOx,ready,present,
+46840,2023,vehicle_restriction,SOx,ready,present,
+46860,2023,vehicle_restriction,SOx,ready,present,
+46870,2023,vehicle_restriction,SOx,ready,present,
+46880,2023,vehicle_restriction,SOx,ready,present,
+46890,2023,vehicle_restriction,SOx,ready,present,
+46900,2023,vehicle_restriction,SOx,ready,present,
+46910,2023,vehicle_restriction,SOx,ready,present,
+47111,2023,vehicle_restriction,SOx,ready,present,
+47113,2023,vehicle_restriction,SOx,ready,present,
+47130,2023,vehicle_restriction,SOx,ready,present,
+47150,2023,vehicle_restriction,SOx,ready,present,
+47170,2023,vehicle_restriction,SOx,ready,present,
+47190,2023,vehicle_restriction,SOx,ready,present,
+47210,2023,vehicle_restriction,SOx,ready,present,
+47230,2023,vehicle_restriction,SOx,ready,present,
+47250,2023,vehicle_restriction,SOx,ready,present,
+47280,2023,vehicle_restriction,SOx,ready,present,
+47290,2023,vehicle_restriction,SOx,ready,present,
+47720,2023,vehicle_restriction,SOx,ready,present,
+47730,2023,vehicle_restriction,SOx,ready,present,
+47750,2023,vehicle_restriction,SOx,ready,present,
+47760,2023,vehicle_restriction,SOx,ready,present,
+47770,2023,vehicle_restriction,SOx,ready,present,
+47820,2023,vehicle_restriction,SOx,ready,present,
+47830,2023,vehicle_restriction,SOx,ready,present,
+47840,2023,vehicle_restriction,SOx,ready,present,
+47850,2023,vehicle_restriction,SOx,ready,present,
+47900,2023,vehicle_restriction,SOx,ready,present,
+47920,2023,vehicle_restriction,SOx,ready,present,
+47930,2023,vehicle_restriction,SOx,ready,present,
+47940,2023,vehicle_restriction,SOx,ready,present,
+48121,2023,vehicle_restriction,SOx,ready,present,
+48123,2023,vehicle_restriction,SOx,ready,present,
+48125,2023,vehicle_restriction,SOx,ready,present,
+48127,2023,vehicle_restriction,SOx,ready,present,
+48129,2023,vehicle_restriction,SOx,ready,present,
+48170,2023,vehicle_restriction,SOx,ready,present,
+48220,2023,vehicle_restriction,SOx,ready,present,
+48240,2023,vehicle_restriction,SOx,ready,present,
+48250,2023,vehicle_restriction,SOx,ready,present,
+48270,2023,vehicle_restriction,SOx,ready,present,
+48310,2023,vehicle_restriction,SOx,ready,present,
+48330,2023,vehicle_restriction,SOx,ready,present,
+48720,2023,vehicle_restriction,SOx,ready,present,
+48730,2023,vehicle_restriction,SOx,ready,present,
+48740,2023,vehicle_restriction,SOx,ready,present,
+48820,2023,vehicle_restriction,SOx,ready,present,
+48840,2023,vehicle_restriction,SOx,ready,present,
+48850,2023,vehicle_restriction,SOx,ready,present,
+48860,2023,vehicle_restriction,SOx,ready,present,
+48870,2023,vehicle_restriction,SOx,ready,present,
+48880,2023,vehicle_restriction,SOx,ready,present,
+48890,2023,vehicle_restriction,SOx,ready,present,
+50110,2023,vehicle_restriction,SOx,ready,present,
+50130,2023,vehicle_restriction,SOx,ready,present,
+11110,2023,vehicle_restriction,PM2.5,ready,present,
+11140,2023,vehicle_restriction,PM2.5,ready,present,
+11170,2023,vehicle_restriction,PM2.5,ready,present,
+11200,2023,vehicle_restriction,PM2.5,ready,present,
+11215,2023,vehicle_restriction,PM2.5,ready,present,
+11230,2023,vehicle_restriction,PM2.5,ready,present,
+11260,2023,vehicle_restriction,PM2.5,ready,present,
+11290,2023,vehicle_restriction,PM2.5,ready,present,
+11305,2023,vehicle_restriction,PM2.5,ready,present,
+11320,2023,vehicle_restriction,PM2.5,ready,present,
+11350,2023,vehicle_restriction,PM2.5,ready,present,
+11380,2023,vehicle_restriction,PM2.5,ready,present,
+11410,2023,vehicle_restriction,PM2.5,ready,present,
+11440,2023,vehicle_restriction,PM2.5,ready,present,
+11470,2023,vehicle_restriction,PM2.5,ready,present,
+11500,2023,vehicle_restriction,PM2.5,ready,present,
+11530,2023,vehicle_restriction,PM2.5,ready,present,
+11545,2023,vehicle_restriction,PM2.5,ready,present,
+11560,2023,vehicle_restriction,PM2.5,ready,present,
+11590,2023,vehicle_restriction,PM2.5,ready,present,
+11620,2023,vehicle_restriction,PM2.5,ready,present,
+11650,2023,vehicle_restriction,PM2.5,ready,present,
+11680,2023,vehicle_restriction,PM2.5,ready,present,
+11710,2023,vehicle_restriction,PM2.5,ready,present,
+11740,2023,vehicle_restriction,PM2.5,ready,present,
+26110,2023,vehicle_restriction,PM2.5,ready,present,
+26140,2023,vehicle_restriction,PM2.5,ready,present,
+26170,2023,vehicle_restriction,PM2.5,ready,present,
+26200,2023,vehicle_restriction,PM2.5,ready,present,
+26230,2023,vehicle_restriction,PM2.5,ready,present,
+26260,2023,vehicle_restriction,PM2.5,ready,present,
+26290,2023,vehicle_restriction,PM2.5,ready,present,
+26320,2023,vehicle_restriction,PM2.5,ready,present,
+26350,2023,vehicle_restriction,PM2.5,ready,present,
+26380,2023,vehicle_restriction,PM2.5,ready,present,
+26410,2023,vehicle_restriction,PM2.5,ready,present,
+26440,2023,vehicle_restriction,PM2.5,ready,present,
+26470,2023,vehicle_restriction,PM2.5,ready,present,
+26500,2023,vehicle_restriction,PM2.5,ready,present,
+26530,2023,vehicle_restriction,PM2.5,ready,present,
+26710,2023,vehicle_restriction,PM2.5,ready,present,
+27110,2023,vehicle_restriction,PM2.5,ready,present,
+27140,2023,vehicle_restriction,PM2.5,ready,present,
+27170,2023,vehicle_restriction,PM2.5,ready,present,
+27200,2023,vehicle_restriction,PM2.5,ready,present,
+27230,2023,vehicle_restriction,PM2.5,ready,present,
+27260,2023,vehicle_restriction,PM2.5,ready,present,
+27290,2023,vehicle_restriction,PM2.5,ready,present,
+27710,2023,vehicle_restriction,PM2.5,ready,present,
+28110,2023,vehicle_restriction,PM2.5,ready,present,
+28140,2023,vehicle_restriction,PM2.5,ready,present,
+28177,2023,vehicle_restriction,PM2.5,ready,present,
+28185,2023,vehicle_restriction,PM2.5,ready,present,
+28200,2023,vehicle_restriction,PM2.5,ready,present,
+28237,2023,vehicle_restriction,PM2.5,ready,present,
+28245,2023,vehicle_restriction,PM2.5,ready,present,
+28260,2023,vehicle_restriction,PM2.5,ready,present,
+28710,2023,vehicle_restriction,PM2.5,ready,present,
+28720,2023,vehicle_restriction,PM2.5,ready,present,
+29110,2023,vehicle_restriction,PM2.5,ready,present,
+29140,2023,vehicle_restriction,PM2.5,ready,present,
+29155,2023,vehicle_restriction,PM2.5,ready,present,
+29170,2023,vehicle_restriction,PM2.5,ready,present,
+29200,2023,vehicle_restriction,PM2.5,ready,present,
+30110,2023,vehicle_restriction,PM2.5,ready,present,
+30140,2023,vehicle_restriction,PM2.5,ready,present,
+30170,2023,vehicle_restriction,PM2.5,ready,present,
+30200,2023,vehicle_restriction,PM2.5,ready,present,
+30230,2023,vehicle_restriction,PM2.5,ready,present,
+31110,2023,vehicle_restriction,PM2.5,ready,present,
+31140,2023,vehicle_restriction,PM2.5,ready,present,
+31170,2023,vehicle_restriction,PM2.5,ready,present,
+31200,2023,vehicle_restriction,PM2.5,ready,present,
+31710,2023,vehicle_restriction,PM2.5,ready,present,
+36110,2023,vehicle_restriction,PM2.5,ready,present,
+41111,2023,vehicle_restriction,PM2.5,ready,present,
+41113,2023,vehicle_restriction,PM2.5,ready,present,
+41115,2023,vehicle_restriction,PM2.5,ready,present,
+41117,2023,vehicle_restriction,PM2.5,ready,present,
+41131,2023,vehicle_restriction,PM2.5,ready,present,
+41133,2023,vehicle_restriction,PM2.5,ready,present,
+41135,2023,vehicle_restriction,PM2.5,ready,present,
+41150,2023,vehicle_restriction,PM2.5,ready,present,
+41171,2023,vehicle_restriction,PM2.5,ready,present,
+41173,2023,vehicle_restriction,PM2.5,ready,present,
+41190,2023,vehicle_restriction,PM2.5,ready,present,
+41210,2023,vehicle_restriction,PM2.5,ready,present,
+41220,2023,vehicle_restriction,PM2.5,ready,present,
+41250,2023,vehicle_restriction,PM2.5,ready,present,
+41271,2023,vehicle_restriction,PM2.5,ready,present,
+41273,2023,vehicle_restriction,PM2.5,ready,present,
+41281,2023,vehicle_restriction,PM2.5,ready,present,
+41285,2023,vehicle_restriction,PM2.5,ready,present,
+41287,2023,vehicle_restriction,PM2.5,ready,present,
+41290,2023,vehicle_restriction,PM2.5,ready,present,
+41310,2023,vehicle_restriction,PM2.5,ready,present,
+41360,2023,vehicle_restriction,PM2.5,ready,present,
+41370,2023,vehicle_restriction,PM2.5,ready,present,
+41390,2023,vehicle_restriction,PM2.5,ready,present,
+41410,2023,vehicle_restriction,PM2.5,ready,present,
+41430,2023,vehicle_restriction,PM2.5,ready,present,
+41450,2023,vehicle_restriction,PM2.5,ready,present,
+41461,2023,vehicle_restriction,PM2.5,ready,present,
+41463,2023,vehicle_restriction,PM2.5,ready,present,
+41465,2023,vehicle_restriction,PM2.5,ready,present,
+41480,2023,vehicle_restriction,PM2.5,ready,present,
+41500,2023,vehicle_restriction,PM2.5,ready,present,
+41550,2023,vehicle_restriction,PM2.5,ready,present,
+41570,2023,vehicle_restriction,PM2.5,ready,present,
+41590,2023,vehicle_restriction,PM2.5,ready,present,
+41610,2023,vehicle_restriction,PM2.5,ready,present,
+41630,2023,vehicle_restriction,PM2.5,ready,present,
+41650,2023,vehicle_restriction,PM2.5,ready,present,
+41670,2023,vehicle_restriction,PM2.5,ready,present,
+41800,2023,vehicle_restriction,PM2.5,ready,present,
+41820,2023,vehicle_restriction,PM2.5,ready,present,
+41830,2023,vehicle_restriction,PM2.5,ready,present,
+42110,2023,vehicle_restriction,PM2.5,ready,present,
+42130,2023,vehicle_restriction,PM2.5,ready,present,
+42150,2023,vehicle_restriction,PM2.5,ready,present,
+42170,2023,vehicle_restriction,PM2.5,ready,present,
+42190,2023,vehicle_restriction,PM2.5,ready,present,
+42210,2023,vehicle_restriction,PM2.5,ready,present,
+42230,2023,vehicle_restriction,PM2.5,ready,present,
+42720,2023,vehicle_restriction,PM2.5,ready,present,
+42730,2023,vehicle_restriction,PM2.5,ready,present,
+42750,2023,vehicle_restriction,PM2.5,ready,present,
+42760,2023,vehicle_restriction,PM2.5,ready,present,
+42770,2023,vehicle_restriction,PM2.5,ready,present,
+42780,2023,vehicle_restriction,PM2.5,ready,present,
+42790,2023,vehicle_restriction,PM2.5,ready,present,
+42800,2023,vehicle_restriction,PM2.5,ready,present,
+42810,2023,vehicle_restriction,PM2.5,ready,present,
+42820,2023,vehicle_restriction,PM2.5,ready,present,
+42830,2023,vehicle_restriction,PM2.5,ready,present,
+43111,2023,vehicle_restriction,PM2.5,ready,present,
+43112,2023,vehicle_restriction,PM2.5,ready,present,
+43113,2023,vehicle_restriction,PM2.5,ready,present,
+43114,2023,vehicle_restriction,PM2.5,ready,present,
+43130,2023,vehicle_restriction,PM2.5,ready,present,
+43150,2023,vehicle_restriction,PM2.5,ready,present,
+43720,2023,vehicle_restriction,PM2.5,ready,present,
+43730,2023,vehicle_restriction,PM2.5,ready,present,
+43740,2023,vehicle_restriction,PM2.5,ready,present,
+43745,2023,vehicle_restriction,PM2.5,ready,present,
+43750,2023,vehicle_restriction,PM2.5,ready,present,
+43760,2023,vehicle_restriction,PM2.5,ready,present,
+43770,2023,vehicle_restriction,PM2.5,ready,present,
+43800,2023,vehicle_restriction,PM2.5,ready,present,
+44131,2023,vehicle_restriction,PM2.5,ready,present,
+44133,2023,vehicle_restriction,PM2.5,ready,present,
+44150,2023,vehicle_restriction,PM2.5,ready,present,
+44180,2023,vehicle_restriction,PM2.5,ready,present,
+44200,2023,vehicle_restriction,PM2.5,ready,present,
+44210,2023,vehicle_restriction,PM2.5,ready,present,
+44230,2023,vehicle_restriction,PM2.5,ready,present,
+44250,2023,vehicle_restriction,PM2.5,ready,present,
+44270,2023,vehicle_restriction,PM2.5,ready,present,
+44710,2023,vehicle_restriction,PM2.5,ready,present,
+44760,2023,vehicle_restriction,PM2.5,ready,present,
+44770,2023,vehicle_restriction,PM2.5,ready,present,
+44790,2023,vehicle_restriction,PM2.5,ready,present,
+44800,2023,vehicle_restriction,PM2.5,ready,present,
+44810,2023,vehicle_restriction,PM2.5,ready,present,
+44825,2023,vehicle_restriction,PM2.5,ready,present,
+45111,2023,vehicle_restriction,PM2.5,ready,present,
+45113,2023,vehicle_restriction,PM2.5,ready,present,
+45130,2023,vehicle_restriction,PM2.5,ready,present,
+45140,2023,vehicle_restriction,PM2.5,ready,present,
+45180,2023,vehicle_restriction,PM2.5,ready,present,
+45190,2023,vehicle_restriction,PM2.5,ready,present,
+45210,2023,vehicle_restriction,PM2.5,ready,present,
+45710,2023,vehicle_restriction,PM2.5,ready,present,
+45720,2023,vehicle_restriction,PM2.5,ready,present,
+45730,2023,vehicle_restriction,PM2.5,ready,present,
+45740,2023,vehicle_restriction,PM2.5,ready,present,
+45750,2023,vehicle_restriction,PM2.5,ready,present,
+45770,2023,vehicle_restriction,PM2.5,ready,present,
+45790,2023,vehicle_restriction,PM2.5,ready,present,
+45800,2023,vehicle_restriction,PM2.5,ready,present,
+46110,2023,vehicle_restriction,PM2.5,ready,present,
+46130,2023,vehicle_restriction,PM2.5,ready,present,
+46150,2023,vehicle_restriction,PM2.5,ready,present,
+46170,2023,vehicle_restriction,PM2.5,ready,present,
+46230,2023,vehicle_restriction,PM2.5,ready,present,
+46710,2023,vehicle_restriction,PM2.5,ready,present,
+46720,2023,vehicle_restriction,PM2.5,ready,present,
+46730,2023,vehicle_restriction,PM2.5,ready,present,
+46770,2023,vehicle_restriction,PM2.5,ready,present,
+46780,2023,vehicle_restriction,PM2.5,ready,present,
+46790,2023,vehicle_restriction,PM2.5,ready,present,
+46800,2023,vehicle_restriction,PM2.5,ready,present,
+46810,2023,vehicle_restriction,PM2.5,ready,present,
+46820,2023,vehicle_restriction,PM2.5,ready,present,
+46830,2023,vehicle_restriction,PM2.5,ready,present,
+46840,2023,vehicle_restriction,PM2.5,ready,present,
+46860,2023,vehicle_restriction,PM2.5,ready,present,
+46870,2023,vehicle_restriction,PM2.5,ready,present,
+46880,2023,vehicle_restriction,PM2.5,ready,present,
+46890,2023,vehicle_restriction,PM2.5,ready,present,
+46900,2023,vehicle_restriction,PM2.5,ready,present,
+46910,2023,vehicle_restriction,PM2.5,ready,present,
+47111,2023,vehicle_restriction,PM2.5,ready,present,
+47113,2023,vehicle_restriction,PM2.5,ready,present,
+47130,2023,vehicle_restriction,PM2.5,ready,present,
+47150,2023,vehicle_restriction,PM2.5,ready,present,
+47170,2023,vehicle_restriction,PM2.5,ready,present,
+47190,2023,vehicle_restriction,PM2.5,ready,present,
+47210,2023,vehicle_restriction,PM2.5,ready,present,
+47230,2023,vehicle_restriction,PM2.5,ready,present,
+47250,2023,vehicle_restriction,PM2.5,ready,present,
+47280,2023,vehicle_restriction,PM2.5,ready,present,
+47290,2023,vehicle_restriction,PM2.5,ready,present,
+47720,2023,vehicle_restriction,PM2.5,ready,present,
+47730,2023,vehicle_restriction,PM2.5,ready,present,
+47750,2023,vehicle_restriction,PM2.5,ready,present,
+47760,2023,vehicle_restriction,PM2.5,ready,present,
+47770,2023,vehicle_restriction,PM2.5,ready,present,
+47820,2023,vehicle_restriction,PM2.5,ready,present,
+47830,2023,vehicle_restriction,PM2.5,ready,present,
+47840,2023,vehicle_restriction,PM2.5,ready,present,
+47850,2023,vehicle_restriction,PM2.5,ready,present,
+47900,2023,vehicle_restriction,PM2.5,ready,present,
+47920,2023,vehicle_restriction,PM2.5,ready,present,
+47930,2023,vehicle_restriction,PM2.5,ready,present,
+47940,2023,vehicle_restriction,PM2.5,ready,present,
+48121,2023,vehicle_restriction,PM2.5,ready,present,
+48123,2023,vehicle_restriction,PM2.5,ready,present,
+48125,2023,vehicle_restriction,PM2.5,ready,present,
+48127,2023,vehicle_restriction,PM2.5,ready,present,
+48129,2023,vehicle_restriction,PM2.5,ready,present,
+48170,2023,vehicle_restriction,PM2.5,ready,present,
+48220,2023,vehicle_restriction,PM2.5,ready,present,
+48240,2023,vehicle_restriction,PM2.5,ready,present,
+48250,2023,vehicle_restriction,PM2.5,ready,present,
+48270,2023,vehicle_restriction,PM2.5,ready,present,
+48310,2023,vehicle_restriction,PM2.5,ready,present,
+48330,2023,vehicle_restriction,PM2.5,ready,present,
+48720,2023,vehicle_restriction,PM2.5,ready,present,
+48730,2023,vehicle_restriction,PM2.5,ready,present,
+48740,2023,vehicle_restriction,PM2.5,ready,present,
+48820,2023,vehicle_restriction,PM2.5,ready,present,
+48840,2023,vehicle_restriction,PM2.5,ready,present,
+48850,2023,vehicle_restriction,PM2.5,ready,present,
+48860,2023,vehicle_restriction,PM2.5,ready,present,
+48870,2023,vehicle_restriction,PM2.5,ready,present,
+48880,2023,vehicle_restriction,PM2.5,ready,present,
+48890,2023,vehicle_restriction,PM2.5,ready,present,
+50110,2023,vehicle_restriction,PM2.5,ready,present,
+50130,2023,vehicle_restriction,PM2.5,ready,present,
+11110,2023,vehicle_restriction,VOC,ready,present,
+11140,2023,vehicle_restriction,VOC,ready,present,
+11170,2023,vehicle_restriction,VOC,ready,present,
+11200,2023,vehicle_restriction,VOC,ready,present,
+11215,2023,vehicle_restriction,VOC,ready,present,
+11230,2023,vehicle_restriction,VOC,ready,present,
+11260,2023,vehicle_restriction,VOC,ready,present,
+11290,2023,vehicle_restriction,VOC,ready,present,
+11305,2023,vehicle_restriction,VOC,ready,present,
+11320,2023,vehicle_restriction,VOC,ready,present,
+11350,2023,vehicle_restriction,VOC,ready,present,
+11380,2023,vehicle_restriction,VOC,ready,present,
+11410,2023,vehicle_restriction,VOC,ready,present,
+11440,2023,vehicle_restriction,VOC,ready,present,
+11470,2023,vehicle_restriction,VOC,ready,present,
+11500,2023,vehicle_restriction,VOC,ready,present,
+11530,2023,vehicle_restriction,VOC,ready,present,
+11545,2023,vehicle_restriction,VOC,ready,present,
+11560,2023,vehicle_restriction,VOC,ready,present,
+11590,2023,vehicle_restriction,VOC,ready,present,
+11620,2023,vehicle_restriction,VOC,ready,present,
+11650,2023,vehicle_restriction,VOC,ready,present,
+11680,2023,vehicle_restriction,VOC,ready,present,
+11710,2023,vehicle_restriction,VOC,ready,present,
+11740,2023,vehicle_restriction,VOC,ready,present,
+26110,2023,vehicle_restriction,VOC,ready,present,
+26140,2023,vehicle_restriction,VOC,ready,present,
+26170,2023,vehicle_restriction,VOC,ready,present,
+26200,2023,vehicle_restriction,VOC,ready,present,
+26230,2023,vehicle_restriction,VOC,ready,present,
+26260,2023,vehicle_restriction,VOC,ready,present,
+26290,2023,vehicle_restriction,VOC,ready,present,
+26320,2023,vehicle_restriction,VOC,ready,present,
+26350,2023,vehicle_restriction,VOC,ready,present,
+26380,2023,vehicle_restriction,VOC,ready,present,
+26410,2023,vehicle_restriction,VOC,ready,present,
+26440,2023,vehicle_restriction,VOC,ready,present,
+26470,2023,vehicle_restriction,VOC,ready,present,
+26500,2023,vehicle_restriction,VOC,ready,present,
+26530,2023,vehicle_restriction,VOC,ready,present,
+26710,2023,vehicle_restriction,VOC,ready,present,
+27110,2023,vehicle_restriction,VOC,ready,present,
+27140,2023,vehicle_restriction,VOC,ready,present,
+27170,2023,vehicle_restriction,VOC,ready,present,
+27200,2023,vehicle_restriction,VOC,ready,present,
+27230,2023,vehicle_restriction,VOC,ready,present,
+27260,2023,vehicle_restriction,VOC,ready,present,
+27290,2023,vehicle_restriction,VOC,ready,present,
+27710,2023,vehicle_restriction,VOC,ready,present,
+28110,2023,vehicle_restriction,VOC,ready,present,
+28140,2023,vehicle_restriction,VOC,ready,present,
+28177,2023,vehicle_restriction,VOC,ready,present,
+28185,2023,vehicle_restriction,VOC,ready,present,
+28200,2023,vehicle_restriction,VOC,ready,present,
+28237,2023,vehicle_restriction,VOC,ready,present,
+28245,2023,vehicle_restriction,VOC,ready,present,
+28260,2023,vehicle_restriction,VOC,ready,present,
+28710,2023,vehicle_restriction,VOC,ready,present,
+28720,2023,vehicle_restriction,VOC,ready,present,
+29110,2023,vehicle_restriction,VOC,ready,present,
+29140,2023,vehicle_restriction,VOC,ready,present,
+29155,2023,vehicle_restriction,VOC,ready,present,
+29170,2023,vehicle_restriction,VOC,ready,present,
+29200,2023,vehicle_restriction,VOC,ready,present,
+30110,2023,vehicle_restriction,VOC,ready,present,
+30140,2023,vehicle_restriction,VOC,ready,present,
+30170,2023,vehicle_restriction,VOC,ready,present,
+30200,2023,vehicle_restriction,VOC,ready,present,
+30230,2023,vehicle_restriction,VOC,ready,present,
+31110,2023,vehicle_restriction,VOC,ready,present,
+31140,2023,vehicle_restriction,VOC,ready,present,
+31170,2023,vehicle_restriction,VOC,ready,present,
+31200,2023,vehicle_restriction,VOC,ready,present,
+31710,2023,vehicle_restriction,VOC,ready,present,
+36110,2023,vehicle_restriction,VOC,ready,present,
+41111,2023,vehicle_restriction,VOC,ready,present,
+41113,2023,vehicle_restriction,VOC,ready,present,
+41115,2023,vehicle_restriction,VOC,ready,present,
+41117,2023,vehicle_restriction,VOC,ready,present,
+41131,2023,vehicle_restriction,VOC,ready,present,
+41133,2023,vehicle_restriction,VOC,ready,present,
+41135,2023,vehicle_restriction,VOC,ready,present,
+41150,2023,vehicle_restriction,VOC,ready,present,
+41171,2023,vehicle_restriction,VOC,ready,present,
+41173,2023,vehicle_restriction,VOC,ready,present,
+41190,2023,vehicle_restriction,VOC,ready,present,
+41210,2023,vehicle_restriction,VOC,ready,present,
+41220,2023,vehicle_restriction,VOC,ready,present,
+41250,2023,vehicle_restriction,VOC,ready,present,
+41271,2023,vehicle_restriction,VOC,ready,present,
+41273,2023,vehicle_restriction,VOC,ready,present,
+41281,2023,vehicle_restriction,VOC,ready,present,
+41285,2023,vehicle_restriction,VOC,ready,present,
+41287,2023,vehicle_restriction,VOC,ready,present,
+41290,2023,vehicle_restriction,VOC,ready,present,
+41310,2023,vehicle_restriction,VOC,ready,present,
+41360,2023,vehicle_restriction,VOC,ready,present,
+41370,2023,vehicle_restriction,VOC,ready,present,
+41390,2023,vehicle_restriction,VOC,ready,present,
+41410,2023,vehicle_restriction,VOC,ready,present,
+41430,2023,vehicle_restriction,VOC,ready,present,
+41450,2023,vehicle_restriction,VOC,ready,present,
+41461,2023,vehicle_restriction,VOC,ready,present,
+41463,2023,vehicle_restriction,VOC,ready,present,
+41465,2023,vehicle_restriction,VOC,ready,present,
+41480,2023,vehicle_restriction,VOC,ready,present,
+41500,2023,vehicle_restriction,VOC,ready,present,
+41550,2023,vehicle_restriction,VOC,ready,present,
+41570,2023,vehicle_restriction,VOC,ready,present,
+41590,2023,vehicle_restriction,VOC,ready,present,
+41610,2023,vehicle_restriction,VOC,ready,present,
+41630,2023,vehicle_restriction,VOC,ready,present,
+41650,2023,vehicle_restriction,VOC,ready,present,
+41670,2023,vehicle_restriction,VOC,ready,present,
+41800,2023,vehicle_restriction,VOC,ready,present,
+41820,2023,vehicle_restriction,VOC,ready,present,
+41830,2023,vehicle_restriction,VOC,ready,present,
+42110,2023,vehicle_restriction,VOC,ready,present,
+42130,2023,vehicle_restriction,VOC,ready,present,
+42150,2023,vehicle_restriction,VOC,ready,present,
+42170,2023,vehicle_restriction,VOC,ready,present,
+42190,2023,vehicle_restriction,VOC,ready,present,
+42210,2023,vehicle_restriction,VOC,ready,present,
+42230,2023,vehicle_restriction,VOC,ready,present,
+42720,2023,vehicle_restriction,VOC,ready,present,
+42730,2023,vehicle_restriction,VOC,ready,present,
+42750,2023,vehicle_restriction,VOC,ready,present,
+42760,2023,vehicle_restriction,VOC,ready,present,
+42770,2023,vehicle_restriction,VOC,ready,present,
+42780,2023,vehicle_restriction,VOC,ready,present,
+42790,2023,vehicle_restriction,VOC,ready,present,
+42800,2023,vehicle_restriction,VOC,ready,present,
+42810,2023,vehicle_restriction,VOC,ready,present,
+42820,2023,vehicle_restriction,VOC,ready,present,
+42830,2023,vehicle_restriction,VOC,ready,present,
+43111,2023,vehicle_restriction,VOC,ready,present,
+43112,2023,vehicle_restriction,VOC,ready,present,
+43113,2023,vehicle_restriction,VOC,ready,present,
+43114,2023,vehicle_restriction,VOC,ready,present,
+43130,2023,vehicle_restriction,VOC,ready,present,
+43150,2023,vehicle_restriction,VOC,ready,present,
+43720,2023,vehicle_restriction,VOC,ready,present,
+43730,2023,vehicle_restriction,VOC,ready,present,
+43740,2023,vehicle_restriction,VOC,ready,present,
+43745,2023,vehicle_restriction,VOC,ready,present,
+43750,2023,vehicle_restriction,VOC,ready,present,
+43760,2023,vehicle_restriction,VOC,ready,present,
+43770,2023,vehicle_restriction,VOC,ready,present,
+43800,2023,vehicle_restriction,VOC,ready,present,
+44131,2023,vehicle_restriction,VOC,ready,present,
+44133,2023,vehicle_restriction,VOC,ready,present,
+44150,2023,vehicle_restriction,VOC,ready,present,
+44180,2023,vehicle_restriction,VOC,ready,present,
+44200,2023,vehicle_restriction,VOC,ready,present,
+44210,2023,vehicle_restriction,VOC,ready,present,
+44230,2023,vehicle_restriction,VOC,ready,present,
+44250,2023,vehicle_restriction,VOC,ready,present,
+44270,2023,vehicle_restriction,VOC,ready,present,
+44710,2023,vehicle_restriction,VOC,ready,present,
+44760,2023,vehicle_restriction,VOC,ready,present,
+44770,2023,vehicle_restriction,VOC,ready,present,
+44790,2023,vehicle_restriction,VOC,ready,present,
+44800,2023,vehicle_restriction,VOC,ready,present,
+44810,2023,vehicle_restriction,VOC,ready,present,
+44825,2023,vehicle_restriction,VOC,ready,present,
+45111,2023,vehicle_restriction,VOC,ready,present,
+45113,2023,vehicle_restriction,VOC,ready,present,
+45130,2023,vehicle_restriction,VOC,ready,present,
+45140,2023,vehicle_restriction,VOC,ready,present,
+45180,2023,vehicle_restriction,VOC,ready,present,
+45190,2023,vehicle_restriction,VOC,ready,present,
+45210,2023,vehicle_restriction,VOC,ready,present,
+45710,2023,vehicle_restriction,VOC,ready,present,
+45720,2023,vehicle_restriction,VOC,ready,present,
+45730,2023,vehicle_restriction,VOC,ready,present,
+45740,2023,vehicle_restriction,VOC,ready,present,
+45750,2023,vehicle_restriction,VOC,ready,present,
+45770,2023,vehicle_restriction,VOC,ready,present,
+45790,2023,vehicle_restriction,VOC,ready,present,
+45800,2023,vehicle_restriction,VOC,ready,present,
+46110,2023,vehicle_restriction,VOC,ready,present,
+46130,2023,vehicle_restriction,VOC,ready,present,
+46150,2023,vehicle_restriction,VOC,ready,present,
+46170,2023,vehicle_restriction,VOC,ready,present,
+46230,2023,vehicle_restriction,VOC,ready,present,
+46710,2023,vehicle_restriction,VOC,ready,present,
+46720,2023,vehicle_restriction,VOC,ready,present,
+46730,2023,vehicle_restriction,VOC,ready,present,
+46770,2023,vehicle_restriction,VOC,ready,present,
+46780,2023,vehicle_restriction,VOC,ready,present,
+46790,2023,vehicle_restriction,VOC,ready,present,
+46800,2023,vehicle_restriction,VOC,ready,present,
+46810,2023,vehicle_restriction,VOC,ready,present,
+46820,2023,vehicle_restriction,VOC,ready,present,
+46830,2023,vehicle_restriction,VOC,ready,present,
+46840,2023,vehicle_restriction,VOC,ready,present,
+46860,2023,vehicle_restriction,VOC,ready,present,
+46870,2023,vehicle_restriction,VOC,ready,present,
+46880,2023,vehicle_restriction,VOC,ready,present,
+46890,2023,vehicle_restriction,VOC,ready,present,
+46900,2023,vehicle_restriction,VOC,ready,present,
+46910,2023,vehicle_restriction,VOC,ready,present,
+47111,2023,vehicle_restriction,VOC,ready,present,
+47113,2023,vehicle_restriction,VOC,ready,present,
+47130,2023,vehicle_restriction,VOC,ready,present,
+47150,2023,vehicle_restriction,VOC,ready,present,
+47170,2023,vehicle_restriction,VOC,ready,present,
+47190,2023,vehicle_restriction,VOC,ready,present,
+47210,2023,vehicle_restriction,VOC,ready,present,
+47230,2023,vehicle_restriction,VOC,ready,present,
+47250,2023,vehicle_restriction,VOC,ready,present,
+47280,2023,vehicle_restriction,VOC,ready,present,
+47290,2023,vehicle_restriction,VOC,ready,present,
+47720,2023,vehicle_restriction,VOC,ready,present,
+47730,2023,vehicle_restriction,VOC,ready,present,
+47750,2023,vehicle_restriction,VOC,ready,present,
+47760,2023,vehicle_restriction,VOC,ready,present,
+47770,2023,vehicle_restriction,VOC,ready,present,
+47820,2023,vehicle_restriction,VOC,ready,present,
+47830,2023,vehicle_restriction,VOC,ready,present,
+47840,2023,vehicle_restriction,VOC,ready,present,
+47850,2023,vehicle_restriction,VOC,ready,present,
+47900,2023,vehicle_restriction,VOC,ready,present,
+47920,2023,vehicle_restriction,VOC,ready,present,
+47930,2023,vehicle_restriction,VOC,ready,present,
+47940,2023,vehicle_restriction,VOC,ready,present,
+48121,2023,vehicle_restriction,VOC,ready,present,
+48123,2023,vehicle_restriction,VOC,ready,present,
+48125,2023,vehicle_restriction,VOC,ready,present,
+48127,2023,vehicle_restriction,VOC,ready,present,
+48129,2023,vehicle_restriction,VOC,ready,present,
+48170,2023,vehicle_restriction,VOC,ready,present,
+48220,2023,vehicle_restriction,VOC,ready,present,
+48240,2023,vehicle_restriction,VOC,ready,present,
+48250,2023,vehicle_restriction,VOC,ready,present,
+48270,2023,vehicle_restriction,VOC,ready,present,
+48310,2023,vehicle_restriction,VOC,ready,present,
+48330,2023,vehicle_restriction,VOC,ready,present,
+48720,2023,vehicle_restriction,VOC,ready,present,
+48730,2023,vehicle_restriction,VOC,ready,present,
+48740,2023,vehicle_restriction,VOC,ready,present,
+48820,2023,vehicle_restriction,VOC,ready,present,
+48840,2023,vehicle_restriction,VOC,ready,present,
+48850,2023,vehicle_restriction,VOC,ready,present,
+48860,2023,vehicle_restriction,VOC,ready,present,
+48870,2023,vehicle_restriction,VOC,ready,present,
+48880,2023,vehicle_restriction,VOC,ready,present,
+48890,2023,vehicle_restriction,VOC,ready,present,
+50110,2023,vehicle_restriction,VOC,ready,present,
+50130,2023,vehicle_restriction,VOC,ready,present,
+11110,2023,vehicle_restriction,NH3,ready,present,
+11140,2023,vehicle_restriction,NH3,ready,present,
+11170,2023,vehicle_restriction,NH3,ready,present,
+11200,2023,vehicle_restriction,NH3,ready,present,
+11215,2023,vehicle_restriction,NH3,ready,present,
+11230,2023,vehicle_restriction,NH3,ready,present,
+11260,2023,vehicle_restriction,NH3,ready,present,
+11290,2023,vehicle_restriction,NH3,ready,present,
+11305,2023,vehicle_restriction,NH3,ready,present,
+11320,2023,vehicle_restriction,NH3,ready,present,
+11350,2023,vehicle_restriction,NH3,ready,present,
+11380,2023,vehicle_restriction,NH3,ready,present,
+11410,2023,vehicle_restriction,NH3,ready,present,
+11440,2023,vehicle_restriction,NH3,ready,present,
+11470,2023,vehicle_restriction,NH3,ready,present,
+11500,2023,vehicle_restriction,NH3,ready,present,
+11530,2023,vehicle_restriction,NH3,ready,present,
+11545,2023,vehicle_restriction,NH3,ready,present,
+11560,2023,vehicle_restriction,NH3,ready,present,
+11590,2023,vehicle_restriction,NH3,ready,present,
+11620,2023,vehicle_restriction,NH3,ready,present,
+11650,2023,vehicle_restriction,NH3,ready,present,
+11680,2023,vehicle_restriction,NH3,ready,present,
+11710,2023,vehicle_restriction,NH3,ready,present,
+11740,2023,vehicle_restriction,NH3,ready,present,
+26110,2023,vehicle_restriction,NH3,ready,present,
+26140,2023,vehicle_restriction,NH3,ready,present,
+26170,2023,vehicle_restriction,NH3,ready,present,
+26200,2023,vehicle_restriction,NH3,ready,present,
+26230,2023,vehicle_restriction,NH3,ready,present,
+26260,2023,vehicle_restriction,NH3,ready,present,
+26290,2023,vehicle_restriction,NH3,ready,present,
+26320,2023,vehicle_restriction,NH3,ready,present,
+26350,2023,vehicle_restriction,NH3,ready,present,
+26380,2023,vehicle_restriction,NH3,ready,present,
+26410,2023,vehicle_restriction,NH3,ready,present,
+26440,2023,vehicle_restriction,NH3,ready,present,
+26470,2023,vehicle_restriction,NH3,ready,present,
+26500,2023,vehicle_restriction,NH3,ready,present,
+26530,2023,vehicle_restriction,NH3,ready,present,
+26710,2023,vehicle_restriction,NH3,ready,present,
+27110,2023,vehicle_restriction,NH3,ready,present,
+27140,2023,vehicle_restriction,NH3,ready,present,
+27170,2023,vehicle_restriction,NH3,ready,present,
+27200,2023,vehicle_restriction,NH3,ready,present,
+27230,2023,vehicle_restriction,NH3,ready,present,
+27260,2023,vehicle_restriction,NH3,ready,present,
+27290,2023,vehicle_restriction,NH3,ready,present,
+27710,2023,vehicle_restriction,NH3,ready,present,
+28110,2023,vehicle_restriction,NH3,ready,present,
+28140,2023,vehicle_restriction,NH3,ready,present,
+28177,2023,vehicle_restriction,NH3,ready,present,
+28185,2023,vehicle_restriction,NH3,ready,present,
+28200,2023,vehicle_restriction,NH3,ready,present,
+28237,2023,vehicle_restriction,NH3,ready,present,
+28245,2023,vehicle_restriction,NH3,ready,present,
+28260,2023,vehicle_restriction,NH3,ready,present,
+28710,2023,vehicle_restriction,NH3,ready,present,
+28720,2023,vehicle_restriction,NH3,ready,present,
+29110,2023,vehicle_restriction,NH3,ready,present,
+29140,2023,vehicle_restriction,NH3,ready,present,
+29155,2023,vehicle_restriction,NH3,ready,present,
+29170,2023,vehicle_restriction,NH3,ready,present,
+29200,2023,vehicle_restriction,NH3,ready,present,
+30110,2023,vehicle_restriction,NH3,ready,present,
+30140,2023,vehicle_restriction,NH3,ready,present,
+30170,2023,vehicle_restriction,NH3,ready,present,
+30200,2023,vehicle_restriction,NH3,ready,present,
+30230,2023,vehicle_restriction,NH3,ready,present,
+31110,2023,vehicle_restriction,NH3,ready,present,
+31140,2023,vehicle_restriction,NH3,ready,present,
+31170,2023,vehicle_restriction,NH3,ready,present,
+31200,2023,vehicle_restriction,NH3,ready,present,
+31710,2023,vehicle_restriction,NH3,ready,present,
+36110,2023,vehicle_restriction,NH3,ready,present,
+41111,2023,vehicle_restriction,NH3,ready,present,
+41113,2023,vehicle_restriction,NH3,ready,present,
+41115,2023,vehicle_restriction,NH3,ready,present,
+41117,2023,vehicle_restriction,NH3,ready,present,
+41131,2023,vehicle_restriction,NH3,ready,present,
+41133,2023,vehicle_restriction,NH3,ready,present,
+41135,2023,vehicle_restriction,NH3,ready,present,
+41150,2023,vehicle_restriction,NH3,ready,present,
+41171,2023,vehicle_restriction,NH3,ready,present,
+41173,2023,vehicle_restriction,NH3,ready,present,
+41190,2023,vehicle_restriction,NH3,ready,present,
+41210,2023,vehicle_restriction,NH3,ready,present,
+41220,2023,vehicle_restriction,NH3,ready,present,
+41250,2023,vehicle_restriction,NH3,ready,present,
+41271,2023,vehicle_restriction,NH3,ready,present,
+41273,2023,vehicle_restriction,NH3,ready,present,
+41281,2023,vehicle_restriction,NH3,ready,present,
+41285,2023,vehicle_restriction,NH3,ready,present,
+41287,2023,vehicle_restriction,NH3,ready,present,
+41290,2023,vehicle_restriction,NH3,ready,present,
+41310,2023,vehicle_restriction,NH3,ready,present,
+41360,2023,vehicle_restriction,NH3,ready,present,
+41370,2023,vehicle_restriction,NH3,ready,present,
+41390,2023,vehicle_restriction,NH3,ready,present,
+41410,2023,vehicle_restriction,NH3,ready,present,
+41430,2023,vehicle_restriction,NH3,ready,present,
+41450,2023,vehicle_restriction,NH3,ready,present,
+41461,2023,vehicle_restriction,NH3,ready,present,
+41463,2023,vehicle_restriction,NH3,ready,present,
+41465,2023,vehicle_restriction,NH3,ready,present,
+41480,2023,vehicle_restriction,NH3,ready,present,
+41500,2023,vehicle_restriction,NH3,ready,present,
+41550,2023,vehicle_restriction,NH3,ready,present,
+41570,2023,vehicle_restriction,NH3,ready,present,
+41590,2023,vehicle_restriction,NH3,ready,present,
+41610,2023,vehicle_restriction,NH3,ready,present,
+41630,2023,vehicle_restriction,NH3,ready,present,
+41650,2023,vehicle_restriction,NH3,ready,present,
+41670,2023,vehicle_restriction,NH3,ready,present,
+41800,2023,vehicle_restriction,NH3,ready,present,
+41820,2023,vehicle_restriction,NH3,ready,present,
+41830,2023,vehicle_restriction,NH3,ready,present,
+42110,2023,vehicle_restriction,NH3,ready,present,
+42130,2023,vehicle_restriction,NH3,ready,present,
+42150,2023,vehicle_restriction,NH3,ready,present,
+42170,2023,vehicle_restriction,NH3,ready,present,
+42190,2023,vehicle_restriction,NH3,ready,present,
+42210,2023,vehicle_restriction,NH3,ready,present,
+42230,2023,vehicle_restriction,NH3,ready,present,
+42720,2023,vehicle_restriction,NH3,ready,present,
+42730,2023,vehicle_restriction,NH3,ready,present,
+42750,2023,vehicle_restriction,NH3,ready,present,
+42760,2023,vehicle_restriction,NH3,ready,present,
+42770,2023,vehicle_restriction,NH3,ready,present,
+42780,2023,vehicle_restriction,NH3,ready,present,
+42790,2023,vehicle_restriction,NH3,ready,present,
+42800,2023,vehicle_restriction,NH3,ready,present,
+42810,2023,vehicle_restriction,NH3,ready,present,
+42820,2023,vehicle_restriction,NH3,ready,present,
+42830,2023,vehicle_restriction,NH3,ready,present,
+43111,2023,vehicle_restriction,NH3,ready,present,
+43112,2023,vehicle_restriction,NH3,ready,present,
+43113,2023,vehicle_restriction,NH3,ready,present,
+43114,2023,vehicle_restriction,NH3,ready,present,
+43130,2023,vehicle_restriction,NH3,ready,present,
+43150,2023,vehicle_restriction,NH3,ready,present,
+43720,2023,vehicle_restriction,NH3,ready,present,
+43730,2023,vehicle_restriction,NH3,ready,present,
+43740,2023,vehicle_restriction,NH3,ready,present,
+43745,2023,vehicle_restriction,NH3,ready,present,
+43750,2023,vehicle_restriction,NH3,ready,present,
+43760,2023,vehicle_restriction,NH3,ready,present,
+43770,2023,vehicle_restriction,NH3,ready,present,
+43800,2023,vehicle_restriction,NH3,ready,present,
+44131,2023,vehicle_restriction,NH3,ready,present,
+44133,2023,vehicle_restriction,NH3,ready,present,
+44150,2023,vehicle_restriction,NH3,ready,present,
+44180,2023,vehicle_restriction,NH3,ready,present,
+44200,2023,vehicle_restriction,NH3,ready,present,
+44210,2023,vehicle_restriction,NH3,ready,present,
+44230,2023,vehicle_restriction,NH3,ready,present,
+44250,2023,vehicle_restriction,NH3,ready,present,
+44270,2023,vehicle_restriction,NH3,ready,present,
+44710,2023,vehicle_restriction,NH3,ready,present,
+44760,2023,vehicle_restriction,NH3,ready,present,
+44770,2023,vehicle_restriction,NH3,ready,present,
+44790,2023,vehicle_restriction,NH3,ready,present,
+44800,2023,vehicle_restriction,NH3,ready,present,
+44810,2023,vehicle_restriction,NH3,ready,present,
+44825,2023,vehicle_restriction,NH3,ready,present,
+45111,2023,vehicle_restriction,NH3,ready,present,
+45113,2023,vehicle_restriction,NH3,ready,present,
+45130,2023,vehicle_restriction,NH3,ready,present,
+45140,2023,vehicle_restriction,NH3,ready,present,
+45180,2023,vehicle_restriction,NH3,ready,present,
+45190,2023,vehicle_restriction,NH3,ready,present,
+45210,2023,vehicle_restriction,NH3,ready,present,
+45710,2023,vehicle_restriction,NH3,ready,present,
+45720,2023,vehicle_restriction,NH3,ready,present,
+45730,2023,vehicle_restriction,NH3,ready,present,
+45740,2023,vehicle_restriction,NH3,ready,present,
+45750,2023,vehicle_restriction,NH3,ready,present,
+45770,2023,vehicle_restriction,NH3,ready,present,
+45790,2023,vehicle_restriction,NH3,ready,present,
+45800,2023,vehicle_restriction,NH3,ready,present,
+46110,2023,vehicle_restriction,NH3,ready,present,
+46130,2023,vehicle_restriction,NH3,ready,present,
+46150,2023,vehicle_restriction,NH3,ready,present,
+46170,2023,vehicle_restriction,NH3,ready,present,
+46230,2023,vehicle_restriction,NH3,ready,present,
+46710,2023,vehicle_restriction,NH3,ready,present,
+46720,2023,vehicle_restriction,NH3,ready,present,
+46730,2023,vehicle_restriction,NH3,ready,present,
+46770,2023,vehicle_restriction,NH3,ready,present,
+46780,2023,vehicle_restriction,NH3,ready,present,
+46790,2023,vehicle_restriction,NH3,ready,present,
+46800,2023,vehicle_restriction,NH3,ready,present,
+46810,2023,vehicle_restriction,NH3,ready,present,
+46820,2023,vehicle_restriction,NH3,ready,present,
+46830,2023,vehicle_restriction,NH3,ready,present,
+46840,2023,vehicle_restriction,NH3,ready,present,
+46860,2023,vehicle_restriction,NH3,ready,present,
+46870,2023,vehicle_restriction,NH3,ready,present,
+46880,2023,vehicle_restriction,NH3,ready,present,
+46890,2023,vehicle_restriction,NH3,ready,present,
+46900,2023,vehicle_restriction,NH3,ready,present,
+46910,2023,vehicle_restriction,NH3,ready,present,
+47111,2023,vehicle_restriction,NH3,ready,present,
+47113,2023,vehicle_restriction,NH3,ready,present,
+47130,2023,vehicle_restriction,NH3,ready,present,
+47150,2023,vehicle_restriction,NH3,ready,present,
+47170,2023,vehicle_restriction,NH3,ready,present,
+47190,2023,vehicle_restriction,NH3,ready,present,
+47210,2023,vehicle_restriction,NH3,ready,present,
+47230,2023,vehicle_restriction,NH3,ready,present,
+47250,2023,vehicle_restriction,NH3,ready,present,
+47280,2023,vehicle_restriction,NH3,ready,present,
+47290,2023,vehicle_restriction,NH3,ready,present,
+47720,2023,vehicle_restriction,NH3,ready,present,
+47730,2023,vehicle_restriction,NH3,ready,present,
+47750,2023,vehicle_restriction,NH3,ready,present,
+47760,2023,vehicle_restriction,NH3,ready,present,
+47770,2023,vehicle_restriction,NH3,ready,present,
+47820,2023,vehicle_restriction,NH3,ready,present,
+47830,2023,vehicle_restriction,NH3,ready,present,
+47840,2023,vehicle_restriction,NH3,ready,present,
+47850,2023,vehicle_restriction,NH3,ready,present,
+47900,2023,vehicle_restriction,NH3,ready,present,
+47920,2023,vehicle_restriction,NH3,ready,present,
+47930,2023,vehicle_restriction,NH3,ready,present,
+47940,2023,vehicle_restriction,NH3,ready,present,
+48121,2023,vehicle_restriction,NH3,ready,present,
+48123,2023,vehicle_restriction,NH3,ready,present,
+48125,2023,vehicle_restriction,NH3,ready,present,
+48127,2023,vehicle_restriction,NH3,ready,present,
+48129,2023,vehicle_restriction,NH3,ready,present,
+48170,2023,vehicle_restriction,NH3,ready,present,
+48220,2023,vehicle_restriction,NH3,ready,present,
+48240,2023,vehicle_restriction,NH3,ready,present,
+48250,2023,vehicle_restriction,NH3,ready,present,
+48270,2023,vehicle_restriction,NH3,ready,present,
+48310,2023,vehicle_restriction,NH3,ready,present,
+48330,2023,vehicle_restriction,NH3,ready,present,
+48720,2023,vehicle_restriction,NH3,ready,present,
+48730,2023,vehicle_restriction,NH3,ready,present,
+48740,2023,vehicle_restriction,NH3,ready,present,
+48820,2023,vehicle_restriction,NH3,ready,present,
+48840,2023,vehicle_restriction,NH3,ready,present,
+48850,2023,vehicle_restriction,NH3,ready,present,
+48860,2023,vehicle_restriction,NH3,ready,present,
+48870,2023,vehicle_restriction,NH3,ready,present,
+48880,2023,vehicle_restriction,NH3,ready,present,
+48890,2023,vehicle_restriction,NH3,ready,present,
+50110,2023,vehicle_restriction,NH3,ready,present,
+50130,2023,vehicle_restriction,NH3,ready,present,

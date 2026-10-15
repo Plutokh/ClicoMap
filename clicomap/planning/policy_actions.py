@@ -6,14 +6,35 @@ from clicomap.scenarios.regional import PolicyScenario, POLICY_SECTORS, POLLUTAN
 
 BASIS = 'policy_action_v1'
 NO_TARGET = '정책 대상 사업장 없음 · 사용자 확인.'
+AUTO_NO_TARGET = '공식 자료의 정책 대상 없음 · 자동 판별.'
 NOTICE_PREFIX = '산업 정책 안내 · '
 
 
 def no_industrial_target(record):
     """Explicit declaration, stored using the existing zero coverage contract."""
-    return (record.get('policy_type') == 'industrial_control'
-            and record.get('input_basis') == BASIS and record.get('eligible_fraction') == 0
-            and record.get('assumption_note', '').startswith(NO_TARGET))
+    if record.get('policy_type') != 'industrial_control' or is_shutdown(record):
+        return False
+    note = record.get('assumption_note', '')
+    zero = record.get('reduction_pct') == 0 if record.get('input_basis') == 'emission_goal' else record.get('eligible_fraction') == 0
+    return zero and (note.startswith(AUTO_NO_TARGET) or record.get('input_basis') == BASIS and note.startswith(NO_TARGET))
+
+
+def automatic_absence(record, reports):
+    from copy import deepcopy
+    from .policy_readiness import all_absent, absence_signature
+    result = deepcopy(record)
+    if result['policy_type'] == 'industrial_control' and not is_shutdown(result) and all_absent(reports):
+        if result.get('input_basis') == 'emission_goal':
+            result['reduction_pct'] = 0.
+        else:
+            result['eligible_fraction'] = 0.
+        evidence = reports[0]['evidence']
+        note = result.get('assumption_note', '').removeprefix(NO_TARGET).lstrip()
+        if note.startswith(AUTO_NO_TARGET):
+            note = note.partition('\n')[2]
+        result['assumption_note'] = (f'{AUTO_NO_TARGET} {evidence["year"]}년 대상 범위 · '
+            f'{evidence["source_url"]} · 근거 묶음 SHA256 {absence_signature(reports)}\n' + note)
+    return result
 
 
 def zero_industrial_baseline(capss, targets, year, pollutant):
@@ -43,7 +64,9 @@ def industrial_target_notices(draft, capss):
                 continue
             for code in record['targets']:
                 if declared:
-                    reason = '정책 대상 사업장이 없어 배출 저감효과가 없습니다 (0 t, 사용자 확인).'
+                    reason = ('공식 자료에서 정책 대상 없음이 확인되어 배출 저감효과가 없습니다 (0 t, 자동 판별).'
+                        if record.get('assumption_note', '').startswith(AUTO_NO_TARGET) else
+                        '이전 계획의 사용자 확인으로 대상 비중 0%를 적용했습니다. 현재 자료의 대상 없음 판정은 아닙니다.')
                 elif not is_shutdown(record) and zero_industrial_baseline(capss, [code], draft['base_year'], draft['pollutant']):
                     reason = f'{draft["base_year"]}년 {draft["pollutant"]} 대상 산업 부문 배출량이 0이므로 배출 저감효과가 없습니다 (0 t).'
                 else:

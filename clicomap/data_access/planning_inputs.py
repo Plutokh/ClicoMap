@@ -40,6 +40,9 @@ def data_versions(workflow, curve, paths: DataPaths, *, revisions=None):
               'calendar': 'explicit_user_dates_no_holiday_inference'}
     for name, revision in zip(['sgg.geojson', *INPUT_COLUMNS], revisions or input_revisions(paths)):
         result[name] = f'{revision[1]}:{revision[2]}' if revision[1] is not None else 'missing'
+    if paths.policy_targets.exists():
+        import hashlib
+        result['policy_target_context_sha256'] = hashlib.sha256(paths.policy_targets.read_bytes()).hexdigest()
     return result
 
 
@@ -50,14 +53,18 @@ def load_planning_inputs(paths: DataPaths, *, workflow='emissions') -> PlanningI
     defaults generate mock data, collect sources, or write to these locations.
     """
     before = input_revisions(paths)
+    target_before = tuple(file_revision(p) for p in (paths.policy_targets, paths.policy_targets.with_name('manifest.json')))
     curve_revision = file_revision(paths.curve)
     geo = read_geography(paths.boundary)
     curve = RegionalResponseCurve.load(paths.curve) if workflow == 'research' and paths.curve.exists() else None
     capss, edges, weather = read_tables(before[1:]) if workflow != 'research' else (None, None, None)
-    if before != input_revisions(paths) or curve_revision != file_revision(paths.curve):
+    from .policy_targets import read_context
+    context = read_context(paths.policy_targets) if workflow != 'research' else None
+    if before != input_revisions(paths) or curve_revision != file_revision(paths.curve) or target_before != tuple(
+            file_revision(p) for p in (paths.policy_targets, paths.policy_targets.with_name('manifest.json'))):
         raise ValueError('자료를 읽는 중 파일이 변경되었습니다. 다시 불러와 주세요.')
     if workflow == 'research' and curve is None:
         raise ValueError('연구용 농도 반응 자료가 준비되지 않았습니다.')
     versions = data_versions(workflow, curve, paths, revisions=before)
     return PlanningInputs(tuple(geo.sgg_code), versions, capss, edges, weather, curve,
-                          (*before, curve_revision))
+                          (*before, curve_revision, *target_before), context)

@@ -41,6 +41,9 @@ def policy_description(spec, names):
     place = places[0] + (f' 외 {len(places)-1}곳' if len(places) > 1 else '')
     from clicomap.planning.policy_actions import no_industrial_target
     if no_industrial_target(spec):
+        from clicomap.planning.policy_actions import AUTO_NO_TARGET
+        if not spec.get('assumption_note', '').startswith(AUTO_NO_TARGET):
+            return f'사업장 배출저감 · 이전 계획의 대상 비중 0% · {place}'
         return f'사업장 배출저감 · 대상 사업장 없음 · 효과 0 · {place}'
     from clicomap.scenarios.industrial_shutdown import is_shutdown
     if is_shutdown(spec):
@@ -50,6 +53,8 @@ def policy_description(spec, names):
     return f'{title} {goal}{spec["reduction_pct"]:g}% · {place}'
 
 def user_error(exc):
+    if str(exc).startswith(('공식 대상 없음', '선택 대상의 모든 해당 부문')):
+        return str(exc)
     translations = {
         'five years': '확인 날짜를 기준연도 다음 해부터 5년 이내로 선택해 주세요.',
         'double-counting historical': '이미 기준 배출자료에 포함된 정책일 수 있습니다. 더 이른 기준연도를 고르거나 정책 시작일을 확인해 주세요.',

@@ -35,6 +35,12 @@ class DataPaths:
     def curve(self):
         return self.processed / 'lassocmaq_pilot_v2/response_bundle.json'
 
+    @property
+    def policy_targets(self):
+        if self.data_root == (REPOSITORY / 'clicomap/data').resolve():
+            return REPOSITORY / 'data/policy_targets/2026-10-15/regional_context.json'
+        return self.processed / 'policy_targets/regional_context.json'
+
     def output_path(self, relative):
         """Resolve an output inside this job's root without creating or writing it."""
         relative = Path(relative)
