@@ -20,6 +20,7 @@ def render_analysis(region,source,event_date=None):
     panel=st.expander('v4 동일 조건 비교·고농도 오차·예측 범위',expanded=False,key='pw_v4_analysis_open',on_change='rerun')
     if not panel.open:return
     with panel:
+        _render_new_holdout(region)
         national,local,development=_tables(revisions(DataPaths.from_environment().data_root),region)
         years=sorted(local.test_year.unique(),reverse=True)
         year=st.selectbox('v4 비교연도',years,key='pw_v4_year')
@@ -61,3 +62,37 @@ def render_analysis(region,source,event_date=None):
             caption('아래 탐색은 이전 관측 관계 분석을 재사용합니다. v4 보완의 효과 기여율과 구분합니다.')
             from .pm_revision import render_analysis as render_relationships
             render_relationships(region,load_relationships(DataPaths.from_environment().data_root),event_date)
+
+
+@st.cache_data(max_entries=4,show_spinner=False)
+def _spring_tables(receipt_revision):
+    from clicomap.data_access.v4_spring import load_tables
+    return load_tables()
+
+
+def _render_new_holdout(region):
+    from clicomap.data_access.v4_spring import ROOT as SPRING_ROOT
+    from clicomap.utils.file_revision import file_revision
+    try:
+        national,regional,uncertainty,meta=_spring_tables(file_revision(SPRING_ROOT/'evaluation.json'))
+    except (OSError,ValueError,KeyError):return
+    st.markdown('**새로 확보한 기간: 2026년 3~4월**')
+    all_rows=national.loc[national.group.eq('all')].set_index('model')
+    before,after=all_rows.loc['v4'],all_rows.loc['revision']
+    st.markdown(f'전체 MAE **{before.mae:.3f} → {after.mae:.3f} µg/m³** · '
+        f'동일 {meta["eligible_region_days"]:,}개 지역·일 비교')
+    caption('- 봄 농도 값을 열람하기 전에 고정한 기존 v4·보완 모형을 그대로 비교했습니다. 두 모형의 학습기간은 2019~2024년입니다.\n\n'
+        '- 61일·250지역 중 관측이 유효한 같은 날만 평가했습니다. 실제 같은 날 ERA5를 쓴 과거 재현이며 운영 예보·정책효과 검증은 아닙니다.\n\n'
+        '- 전체 오차 차이의 14일 블록 95% 범위는 0 아래입니다. 고농도·급등 집단은 0을 포함하며 두 달 결과를 모든 계절로 일반화하지 않습니다.')
+    rows=national.copy();rows['구간']=rows.group.map(GROUPS);rows['모형']=rows.model.map({'v4':'동결 v4','revision':'보완'})
+    rows['실제 포함률 (%)']=rows.coverage*100
+    st.dataframe(rows[['구간','모형','n','mae','실제 포함률 (%)','mean_width','interval_score']].rename(columns={
+        'n':'지역·일','mae':'MAE','mean_width':'평균 범위 폭','interval_score':'범위 점수'}).round(3),hide_index=True,width='stretch')
+    caption('- 보완 모형의 전체 범위 포함률은 83.6%, 고농도·급등 동시 구간은 53.8%입니다. 90% 목표를 충족하지 못했습니다.\n\n'
+        '- 이번 비교는 이전에 선택한 학습 구조 보강을 새 기간에서 확인한 것입니다. 황사·역외 배출·실제 시설 가동 변수를 추가한 모형으로 부르지 않습니다.')
+    local=regional.loc[regional.sgg_code.eq(region)]
+    if len(local):
+        st.dataframe(local[['model','n','mae','coverage','mean_width']].rename(columns={
+            'model':'선택 지역 모형','n':'평가일','mae':'MAE','coverage':'범위 포함률','mean_width':'평균 범위 폭'}).round(3),hide_index=True,width='stretch')
+    st.download_button('새 봄 기간 모형 비교 CSV',(SPRING_ROOT/'metrics.csv').read_bytes(),
+        file_name='clicomap-v4-new-spring-comparison.csv',key='pw_v4_spring_csv')

@@ -1,0 +1,41 @@
+{
+  "frozen_at": "2026-10-15T01:51:42.842864+00:00",
+  "target_start": "2026-03-01",
+  "target_end": "2026-04-30",
+  "target_values_accessed": false,
+  "purpose": "Newly available temporal holdout. Compare already selected archived v4 vs selected deeper control without model/parameter retuning; train 2019-2024 both. Realized same-day weather hindcast. No new policy coefficient.",
+  "point_selection": "Fixed prior study before first spring target access; no candidate selection on spring labels.",
+  "metrics": [
+    "pooled/equal-region MAE",
+    "RMSE",
+    "bias",
+    "actual>=35",
+    "daily rise>=10",
+    "range coverage",
+    "range width",
+    "interval score",
+    "paired 14-day date-block bootstrap"
+  ],
+  "interval": "Past-only 365-day residuals, same prior-v4 risk strata and fallback. March targets are appended only after all same-day predictions. No calibration on current/future target.",
+  "gate": "Do not open spring target values until all 55 required input types and exact stored model contracts are verified. Otherwise report incomplete input gate, never fabricated performance.",
+  "inputs": {
+    "official_zip_sha256": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb"
+  },
+  "models": {
+    "v4": {
+      "path": "clicomap/data/models/improvement_v4/benchmark_model_2025.joblib",
+      "sha256": "4180b3d7b670ee550b26a9b23788204d15adc9aab0caf86e8d12f349344c5d75",
+      "train_end": "2024-12-31"
+    },
+    "revision": {
+      "path": "data/pm_v4_revision/2026-10-15/trained_model/model_2025.joblib",
+      "sha256": "2478509f3fd9791aa619fd4d1db8f696c8cc3749c6110a2cca9a9f19ad8b81ca",
+      "train_end": "2024-12-31"
+    }
+  },
+  "source_code_sha256": {
+    "scripts/research/validate_v4_spring.py": "9edca37640ef7abb059308177889f4e650d6f0839e1bf0aea5179abfc78227c2"
+  },
+  "day_convention": "AirKorea01-24 KST; ERA5 previousUTC16:00..currentUTC15:00; April30KST does not require May1source.",
+  "weather_model_contract": "Same realized ERA5 seven fields and mean wind speed, same fixed250 boundaries and aggregation; 55 inputs in stored order."
+}

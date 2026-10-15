@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "protocol_sha256": "9fd3b6950c83c0facee63ccdc5fc70aae9c569e7f381b1cdd5f8863ee37c2ce0",
+  "input_hashes": {
+    "tmp\\planning\\regional-evidence\\sources\\airkorea-2026-reviewed.zip": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+    "clicomap\\data\\processed\\era5_validation_2026\\era5_sgg_daily_kst_2026-01_2026-02.csv": "a1cc88e61cd02bed8db85ccd57a0b9814a06e19f408797cf1ae878da506bf75d",
+    "tmp\\planning\\regional-evidence\\spring-weather\\era5_sgg_daily_kst_2026-03_2026-04.csv": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780",
+    "clicomap\\data\\processed\\model_improvement\\historic_features.parquet": "12a66e3ddc53a4f675755718494a267ea809e11409c2c76292873e1009bd457e",
+    "clicomap\\data\\processed\\model_improvement\\intraday_historic_lagged.parquet": "48b9eb5d1f701fb50bab5f0f8e9ca4aed328ff7b4f9032f421e1ff78165b926c",
+    "clicomap\\data\\processed\\model_improvement\\firms_harmonized_sgg_lagged.parquet": "593e7c9dc224754f41d10bafa2180455f80d5bc3279988d8804ae7655d069f26",
+    "clicomap\\data\\processed\\station_boundary_crosswalk.parquet": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+    "data\\pm_v4_revision\\2026-10-15\\predictions.parquet": "8182702ae3f92b4b0c12a65c97d1a754964308a31bcda9e62a006a5ac7d5279e",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-02-27_2026-03-03.csv": "5e1ff397e030d9c8b62b8277bb86a8a1281643b0493a9db665c859e5e2ed3293",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-03-04_2026-03-08.csv": "675ea21ad3695ed52c7490466c794398b2dfce869318b5bab62d2124a9e502cc",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-03-09_2026-03-13.csv": "4633f6591a3044529055e0bcd7a365856118aeddecb6237bb8a7f0b084599d2d",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-03-14_2026-03-18.csv": "939d4d6114965f7232169a6bf85f3a467cb0e7d61bd87c832555027ee4f07750",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-03-19_2026-03-23.csv": "5269c3d2789e8a6c9d39ace3ada5069bc6d84c14b5b4ba3d11a9aa56b0fd8943",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-03-24_2026-03-28.csv": "890122c2c6d28211bfb11a21abfc69a5623f2c3519299d52a92a85a385c31e1c",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-03-29_2026-04-02.csv": "f22a8b405cc8585c3d7e95b49e17dbd968cd77b01b6da0fbf55c4eb5f73b504d",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-04-03_2026-04-07.csv": "e905639d7230586ed7a14669a6b5783844e58a7b6991984fc380640ebf79c443",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-04-08_2026-04-12.csv": "7785203027ba9b0e981a4d7239bee514314c91dbaae74de7c6eaa59f6895a9cf",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-04-13_2026-04-17.csv": "f7e4720126d7d9de77d79dc9d83c5f1a7463fa777d39b4ddcbddbad3492c382c",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-04-18_2026-04-22.csv": "ef710a71d4e348dc4dfaf251cc3d9e8795cf7256aa4173d448510508c4781f81",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-04-23_2026-04-27.csv": "e7243d097a32bd38491c8e5a6c8861024a90d711a5530f7fa83659e75466c5e0",
+    "tmp\\planning\\regional-evidence\\sources\\firms\\VIIRS_SNPP_SP_2026-04-28_2026-04-30.csv": "3505bc30679b4672e35048d886860827f74a34968ca654b30a18b6ab231990fd",
+    "clicomap\\data\\raw\\model_improvement_2026-09-12\\boundaries\\ne_10m_admin_0_countries.zip": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6"
+  },
+  "quality": [
+    {
+      "member": "2026년 1월.xlsx",
+      "raw_rows": 503688,
+      "unmatched_locations": 0,
+      "unmatched_state_locations": 0
+    },
+    {
+      "member": "2026년 2월.xlsx",
+      "raw_rows": 454944,
+      "unmatched_locations": 0,
+      "unmatched_state_locations": 0
+    },
+    {
+      "member": "2026년 3월.xlsx",
+      "raw_rows": 502944,
+      "unmatched_locations": 0,
+      "unmatched_state_locations": 0
+    },
+    {
+      "member": "2026년 4월.xlsx",
+      "raw_rows": 487440,
+      "unmatched_locations": 0,
+      "unmatched_state_locations": 0
+    }
+  ],
+  "requested_region_days": 15250,
+  "eligible_region_days": 15083,
+  "point_models_retrained": false,
+  "policy_effect_validated": false,
+  "producing_code": {
+    "scripts\\research\\validate_v4_spring.py": "5e095dae234c16ec997dafdef94f0ab864f62de7185c201fbc2ecead868dc257"
+  },
+  "outputs": {
+    "first_target_access.json": "ae9cc7e837dc13661c81ddb29be03dad90edede021f19d19c898a6a193af217d",
+    "metrics.csv": "adf0af919956fb1548a0a4529a2d096df7557a3a8406d8c102ef3056153a74da",
+    "paired_uncertainty.csv": "89eda287072d8e7feeb7bf5a6e1fd609effee007db05555923e3669acabd169e",
+    "predictions.parquet": "58163c1784293922aac30964af4471c2e34976d16410c46af2c5657406c2266b",
+    "pre_target_io_amendment.json": "f9f9dd961fa42e66c459affedc17d6f54dc78e119786a96bd9fde265ac0e1438",
+    "protocol.json": "9fd3b6950c83c0facee63ccdc5fc70aae9c569e7f381b1cdd5f8863ee37c2ce0",
+    "regional_metrics.csv": "52f642614864a19c5ef828c7fb867cb5dc7bdb681d9eb178110696a994336a79",
+    "validate_v4_spring_before_io_fix.py.txt": "9edca37640ef7abb059308177889f4e650d6f0839e1bf0aea5179abfc78227c2"
+  },
+  "limitations": [
+    "Fresh temporal targets acquired after selection; two spring months only, no all-season or operational forecast validation.",
+    "Both fixed point models trained2019-2024; existing2025 residuals and now availableJan-Feb2026 warmup calibrate ranges. No refit or spring model selection.",
+    "Finalized/provisional gas and actual same-day ERA5 release vintages are unverified. Satellite catalogs are retrospectively collected.",
+    "No added dust/import/facility variable: this validates the previously selected deeper-control improvement rather than claiming a new causal feature repair.",
+    "Whole-date circular14-day bootstrap includes cross-region dependence, not training/selection uncertainty; short61-day window limits confidence.",
+    "FIRMS catalog zero detections do not establish no fire; cloud/overpass/outage missingness remains.",
+    "Missing targets are excluded from both models together; target count and regional denominators are reported."
+  ]
+}

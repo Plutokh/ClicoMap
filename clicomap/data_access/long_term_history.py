@@ -28,7 +28,11 @@ def load_bundle(root=ROOT):
 
 def cases_for_region(bundle,region):
     """Regional evidence first; unsupported scopes are explicit reference cases."""
-    return sorted(bundle['cases'],key=lambda row:(str(region)[:2] not in row['region_prefixes'],row['id']))
+    return sorted(bundle['cases'],key=lambda row:(not case_matches_region(row,region),row['id']))
+
+
+def case_matches_region(case,region):
+    return str(region) in case.get('region_codes',[]) or str(region)[:2] in case['region_prefixes']
 
 
 def annual_context(observed,weather,region,years):

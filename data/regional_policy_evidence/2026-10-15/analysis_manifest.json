@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "inputs": {
+    "observations": {
+      "path": "clicomap\\data\\processed\\pm25_sgg_daily.parquet",
+      "sha256": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71"
+    },
+    "weather": {
+      "path": "clicomap\\data\\processed\\weather_sgg_daily.parquet",
+      "sha256": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc"
+    },
+    "boundary": {
+      "path": "clicomap\\data\\static\\sgg.geojson",
+      "sha256": "df84141e62adadcb8281a74fa7a1d3727606742dd8c2183aa194ad31b3a41df1"
+    },
+    "capss": {
+      "path": "clicomap\\data\\processed\\capss_sector_yearly.parquet",
+      "sha256": "c39de4e7efaea8a60ba170d137bd7e4ba51644f5574a521cc899427321db2473"
+    },
+    "input_associations": {
+      "path": "data\\input_dynamics\\2026-10-14\\associations.parquet",
+      "sha256": "cc2d113fea9abc9e1195cc561cd45d34cb1c1563fccdfca73e1970901ecfddaa"
+    },
+    "conditional_lags": {
+      "path": "data\\input_dynamics\\2026-10-14\\conditional_pm.parquet",
+      "sha256": "21589731c0c8909c73a0385510c0cf183b88643d2e376bc993b888e2e5076b6c"
+    },
+    "reviewed": {
+      "path": "data\\regional_policy_evidence\\2026-10-15\\reviewed.json",
+      "sha256": "2f4f786df6981d84d8991fcdc4d262cff66bf1356514e382974abb9d675042f2"
+    },
+    "legacy_reviewed": {
+      "path": "data\\long_term_history\\2026-10-15\\reviewed.json",
+      "sha256": "36f230b6845e1823d46e0d5ed3055a26707f9e4721cf958062b849cdec8c36b9"
+    },
+    "spring_evaluation": {
+      "path": "data\\pm_v4_spring_validation\\2026-10-15\\evaluation.json",
+      "sha256": "aebaa3bc2c8d8a76fe046a4418166f7c8b9aaf6b231533ba390f49e56b60249f"
+    }
+  },
+  "outputs": {
+    "annual_context.csv": "bacc27bdbdc6842a49fe1dde455478269187c00e381d025be509be57f600e809",
+    "annual_changes.csv": "3a3171f347645f759a32fffbcee93a7457703248888b4894e2df0f6ef79e6d26",
+    "weather_associations.csv": "78f54e203a76b39718eca943bd693a1b793b30e8e2cc8a38d11ccdfd37fd5b39",
+    "neighbor_context.csv": "a2faa3f59acf322f0be5d2f664600cb3403b392028e3bc3a905ec04b5c8b6e80",
+    "emissions_context.csv": "241bb4c389f4edd2ae06f9803bf191288c8d88c1d9c571fb3eec7e27de617492",
+    "input_associations.csv": "9e33fae6d735d37e618dcb4dc2c5625cee20acd2825c474dbd7c85de34535f33",
+    "conditional_lags.csv": "c2abc93a8cf611691cf13fd0cb76ae6af5e46fc73fc0380156dbb465a65cc396",
+    "cost_profiles.json": "4df583570ba78c763315d76c292ce7c690069db79e57fe14075c460d7d9bbbf2",
+    "readiness.json": "daaed6bc390b094810f44d1127c1896c8551765993cb5f211110a244e5641fbd",
+    "fixed_weather_models.json": "25b2dc7b6c8e9ab4dd204271f08a83fd23681a2164399d113e2c4cf73598a8a5"
+  },
+  "producing_code": {
+    "scripts\\research\\analyze_regional_policy_evidence.py": "2847aa0d15c7b90071fff28cae775ae926093704d47910befd4110b2b725c3a6",
+    "clicomap\\research_validation\\regional_policy.py": "fa892d8f9b4bd06f39d355680f80007250c498bbb3a71b0168782b514a180bf1",
+    "clicomap\\research_validation\\policy_reliability.py": "b38ff24abda8cd53c6ba062e677c32d3ba1e54c66d2a943a9052bd60f4185f6f"
+  }
+}

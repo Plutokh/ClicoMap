@@ -125,7 +125,11 @@ def _dialog(region, names=None, project_kind='short_term'):
             with dynamics:
                 from .input_dynamics import render as render_dynamics
                 render_dynamics(region)
-    st.button('과거 근거 닫기', key='pw_past_evidence_close', on_click=_close)
+    if st.button('과거 근거 닫기', key='pw_past_evidence_close'):
+        _close()
+        # Dialog widgets rerun only their fragment. Closing needs the whole app
+        # to stop invoking this dialog; changing the flag alone leaves it visible.
+        st.rerun(scope='app')
 
 
 def open_panel():

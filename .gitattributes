@@ -12,3 +12,10 @@ data/pm_model_revision/2026-10-14/** -text whitespace=blank-at-eol,blank-at-eof,
 data/long_term_history/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 data/pm_v4_revision/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 clicomap/research_validation/v4_source_records/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/regional_policy_evidence/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/pm_v4_spring_validation/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve producing-code bytes referenced by the new study receipts on checkout.
+scripts/research/build_regional_policy_evidence.py -text
+scripts/research/analyze_regional_policy_evidence.py -text
+scripts/research/validate_v4_spring.py -text
+clicomap/research_validation/regional_policy.py -text

@@ -42,6 +42,11 @@ def test_long_and_short_history_route_to_distinct_evidence(app):
     assert not app.exception
     assert app.selectbox(key='pw_long_history_case_11110')
     assert app.multiselect(key='pw_long_history_factors_seoul_ev')
+    app.multiselect(key='pw_long_history_factors_seoul_ev').set_value(['wind_speed_mean_ms']).run()
+    app.button(key='pw_past_evidence_close').click().run()
+    assert not any(s.key=='pw_long_history_case_11110' for s in app.selectbox)
+    app.button(key='pw_history_replay_open').click().run()
+    assert app.multiselect(key='pw_long_history_factors_seoul_ev').value==['wind_speed_mean_ms']
     app.button(key='pw_past_evidence_close').click().run()
     app.radio(key='pw_mode').set_value('short_term').run()
     app.button(key='pw_history_replay_open').click().run()

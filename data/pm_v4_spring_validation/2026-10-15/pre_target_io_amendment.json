@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-15T02:09:21.549835+00:00",
+  "before_first_target_access": true,
+  "original_code_archive": "validate_v4_spring_before_io_fix.py.txt",
+  "old_sha256": "9edca37640ef7abb059308177889f4e650d6f0839e1bf0aea5179abfc78227c2",
+  "new_sha256": "5e095dae234c16ec997dafdef94f0ab864f62de7185c201fbc2ecead868dc257",
+  "changes": [
+    "Resolve CLI work/output paths before relative provenance paths",
+    "Accept schema-qualified header-only FIRMS catalog while preserving source coverage/zero-detection caveat"
+  ],
+  "model_parameters_changed": false,
+  "statistical_method_changed": false,
+  "protocol_sha256": "9fd3b6950c83c0facee63ccdc5fc70aae9c569e7f381b1cdd5f8863ee37c2ce0"
+}
