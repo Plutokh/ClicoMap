@@ -1,8 +1,57 @@
 """Translate implementation percentages into explicit, replayable assumptions."""
 from dataclasses import asdict
+from clicomap.scenarios.emission_inventory import complete_inventory
+from clicomap.scenarios.industrial_shutdown import is_shutdown
 from clicomap.scenarios.regional import PolicyScenario, POLICY_SECTORS, POLLUTANTS
 
 BASIS = 'policy_action_v1'
+NO_TARGET = '정책 대상 사업장 없음 · 사용자 확인.'
+NOTICE_PREFIX = '산업 정책 안내 · '
+
+
+def no_industrial_target(record):
+    """Explicit declaration, stored using the existing zero coverage contract."""
+    return (record.get('policy_type') == 'industrial_control'
+            and record.get('input_basis') == BASIS and record.get('eligible_fraction') == 0
+            and record.get('assumption_note', '').startswith(NO_TARGET))
+
+
+def zero_industrial_baseline(capss, targets, year, pollutant):
+    if capss is None or 'year' not in capss:
+        return False
+    rows = capss.loc[capss.year.eq(year)]
+    sectors, col = POLICY_SECTORS['industrial_control'], POLLUTANTS[pollutant]
+    return (complete_inventory(rows, targets, sectors, col)
+            and rows.loc[rows.sgg_code.isin(targets) & rows.sector.isin(sectors), col].eq(0).all())
+
+
+def industrial_target_notices(draft, capss):
+    if draft['workflow'] != 'emissions':
+        return []
+    from .drafts import active_reference
+    packages = {'reference': active_reference(draft), 'A': draft['plans']['A']}
+    if draft['b_enabled']:
+        packages['B'] = draft['plans']['B']
+    notices = []
+    for plan, records in packages.items():
+        label = '기준 계획' if plan == 'reference' else plan + '안'
+        for record in records:
+            if record['policy_type'] != 'industrial_control':
+                continue
+            declared = no_industrial_target(record)
+            if not declared and record.get('pollutants') is not None and draft['pollutant'] not in record['pollutants']:
+                continue
+            for code in record['targets']:
+                if declared:
+                    reason = '정책 대상 사업장이 없어 배출 저감효과가 없습니다 (0 t, 사용자 확인).'
+                elif not is_shutdown(record) and zero_industrial_baseline(capss, [code], draft['base_year'], draft['pollutant']):
+                    reason = f'{draft["base_year"]}년 {draft["pollutant"]} 대상 산업 부문 배출량이 0이므로 배출 저감효과가 없습니다 (0 t).'
+                else:
+                    continue
+                notices.append(f'{NOTICE_PREFIX}{label} · {code}: {reason}')
+    return list(dict.fromkeys(notices))
+
+
 ACTION_LABELS = {
     ('ev_transition', 'persistent'): ('전기차로 전환할 내연기관 차량 비율 (%)', '대상 차량 100대 중 몇 대를 전기차로 바꿀까요?'),
     ('industrial_control', 'persistent'): ('저감시설을 도입할 사업장 비율 (%)', '대상 사업장 100곳 중 몇 곳에 저감시설을 설치할까요?'),
@@ -17,11 +66,16 @@ def action_defaults(policy_type, effect_mode):
                 compliance=100., activity=50. if policy_type == 'vehicle_restriction' else 100.)
 
 
-def make_action(policy_type, effect_mode, targets, start, end, pollutant, amount, assumptions=None):
+def make_action(policy_type, effect_mode, targets, start, end, pollutant, amount, assumptions=None, *, no_target=False):
     p = action_defaults(policy_type, effect_mode) | (assumptions or {})
     note = ('실행량 환산 v1: 차량·사업장별 배출이 같고 시행 대상이 부문 배출을 대표한다고 가정. '
             '저감시설 효율 초기값 70%는 예비비교용 가정. 전기차는 배기배출만 대체하며 전력생산·비배기 배출은 제외. '
             '차량 2부제는 참여 차량 중 하루 50% 제한. 실제 정책 효과는 추가 검증 필요.')
+    if no_target:
+        if policy_type != 'industrial_control':
+            raise ValueError('대상 사업장 없음은 산업 정책에서만 선택하세요.')
+        p['coverage'] = 0.
+        note = NO_TARGET + ' ' + note
     return asdict(PolicyScenario(policy_type, tuple(targets), start, end, amount,
         eligible_fraction=p['coverage']/100, efficiency=p['efficiency']/100,
         compliance_fraction=p['compliance']/100, activity_reduction_fraction=p['activity']/100,
@@ -31,12 +85,7 @@ def make_action(policy_type, effect_mode, targets, start, end, pollutant, amount
 
 def missing_baseline(capss, targets, year, policy_type, pollutant):
     """Require all requested sector rows and finite values before accepting a policy."""
-    if capss is None:
+    if capss is None or 'year' not in capss:
         return True
-    col = POLLUTANTS[pollutant]
-    for code in targets:
-        rows = capss[capss.year.eq(year) & capss.sgg_code.eq(code)]
-        rows = rows[rows.sector.isin(POLICY_SECTORS[policy_type])]
-        if set(rows.sector) != set(POLICY_SECTORS[policy_type]) or col not in rows or rows[col].isna().any():
-            return True
-    return False
+    return not complete_inventory(capss.loc[capss.year.eq(year)], targets,
+                                  POLICY_SECTORS[policy_type], POLLUTANTS[pollutant])

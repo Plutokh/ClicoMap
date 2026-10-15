@@ -39,6 +39,9 @@ def amount_label(value):
 def policy_description(spec, names):
     places = [names.get(code, code) for code in spec['targets']]
     place = places[0] + (f' 외 {len(places)-1}곳' if len(places) > 1 else '')
+    from clicomap.planning.policy_actions import no_industrial_target
+    if no_industrial_target(spec):
+        return f'사업장 배출저감 · 대상 사업장 없음 · 효과 0 · {place}'
     from clicomap.scenarios.industrial_shutdown import is_shutdown
     if is_shutdown(spec):
         return f'연소설비 전면중단 · 대상 배출 {spec["shutdown_baseline_tpy"]:g} t/년 · {place}'

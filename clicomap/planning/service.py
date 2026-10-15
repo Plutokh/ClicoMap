@@ -61,6 +61,8 @@ def evaluate_plan(request: PlanningRequest, inputs: PlanningInputs, *,
         decision_evidence = validate_evidence(decision_evidence, draft)
     result = compute(draft, inputs, progress)
     conditions = list(result.conditions)
+    from .policy_actions import industrial_target_notices
+    conditions.extend(industrial_target_notices(draft, inputs.capss))
     if draft['workflow'] == 'emissions' and comparison_basis(draft) == '목표 달성 가정 포함':
         conditions.append(GOAL_CONDITION)
     if active_shutdowns(draft):

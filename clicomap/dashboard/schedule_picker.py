@@ -13,12 +13,18 @@ def date_options(start, end):
 
 
 def _from_range(key, start_key, end_key):
+    # Saving/resetting or switching plans can remove widgets before a delayed
+    # browser event is delivered. It must not recreate the previous editor.
+    if key not in st.session_state:
+        return
     values = st.session_state[key] or ()
     st.session_state[start_key] = values[0] if values else None
     st.session_state[end_key] = values[1] if len(values) == 2 else None
 
 
 def _from_pair(key, start_key, end_key):
+    if start_key not in st.session_state or end_key not in st.session_state:
+        return
     start, end = st.session_state[start_key], st.session_state[end_key]
     st.session_state[key] = (start, end) if start and end and start <= end else ()
 

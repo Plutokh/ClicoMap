@@ -6,6 +6,7 @@ import streamlit as st
 from .planning_keys import editor_key, is_editor_key
 from clicomap.scenarios.regional import PolicyScenario, vehicle_share
 from clicomap.planning.policy_goals import validate_goal_overlap, is_goal
+from clicomap.planning.policy_actions import no_industrial_target, action_defaults
 from clicomap.scenarios.industrial_shutdown import BASIS as SHUTDOWN, is_shutdown
 from clicomap.scenarios.policy_catalog import kinds_for, validate_project_policy
 from . import policy_schedule_inputs
@@ -28,6 +29,7 @@ def queue_edit(package, index):
 def load_editor():
     if st.session_state.pop('_regional_action_saved', False):
         st.session_state[editor_key('rp_action_amount')] = 0.
+        st.session_state[editor_key('rp_action_no_target')] = False
         for name in ('rp_action_range', 'rp_action_start', 'rp_action_end', 'rp_action_dates', 'rp_action_dates_options'):
             st.session_state.pop(editor_key(name), None)
     if st.session_state.pop('_regional_shutdown_saved', False):
@@ -49,9 +51,12 @@ def load_editor():
         st.session_state[editor_key('rp_kind')] = kind
         st.session_state[editor_key('rp_package')] = package
         st.session_state[editor_key('rp_action_amount')] = float(spec['reduction_pct'])
+        st.session_state[editor_key('rp_action_no_target')] = no_industrial_target(spec)
         for field, source in [('coverage', 'eligible_fraction'), ('efficiency', 'efficiency'),
                               ('compliance', 'compliance_fraction'), ('activity', 'activity_reduction_fraction')]:
             st.session_state[editor_key(f'rp_action_{spec["policy_type"]}_{spec["effect_mode"]}_{field}')] = float(spec[source]) * 100
+        if no_industrial_target(spec):
+            st.session_state[editor_key(f'rp_action_{spec["policy_type"]}_{spec["effect_mode"]}_coverage')] = action_defaults(spec['policy_type'], spec['effect_mode'])['coverage']
         begin, finish = date.fromisoformat(spec['start_date']), date.fromisoformat(spec['end_date'])
         st.session_state[editor_key('rp_action_range')] = (begin, finish)
         st.session_state[editor_key('rp_action_start')] = begin
@@ -169,7 +174,7 @@ def save_policy(draft, package, codes, base_year, project_kind):
     editing = st.session_state.get('regional_editing')
     draft.validate(codes)
     validate_project_policy(project_kind, draft)
-    if draft.reduction_pct <= 0 or draft.eligible_fraction <= 0:
+    if (draft.reduction_pct <= 0 or draft.eligible_fraction <= 0) and not no_industrial_target(asdict(draft)):
         raise ValueError('감축 비율과 정책 대상 비중을 0보다 크게 입력해 주세요.')
     if draft.effective_start().year <= base_year:
         raise ValueError('Policy commissioning would double-counting historical controls')

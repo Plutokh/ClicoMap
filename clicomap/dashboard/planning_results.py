@@ -15,6 +15,18 @@ from clicomap.planning.policy_goals import comparison_basis, GOAL_CONDITION
 from clicomap.reporting.industrial_shutdown import cards_html
 from clicomap.planning.industrial_shutdown import result_cards
 from .planning_guidance import scope_notices, incremental_values, money_label
+from clicomap.planning.policy_actions import NOTICE_PREFIX
+
+
+def _target_notices(calculation, names):
+    notices = [c for c in calculation['conditions'] if c.startswith(NOTICE_PREFIX)]
+    for message in notices:
+        for records in calculation['input']['plans'].values():
+            for record in records:
+                for code in record['targets']:
+                    message = message.replace(f'· {code}:', f'· {names.get(code, code)}:')
+        st.info(message.removeprefix(NOTICE_PREFIX))
+    return notices
 
 
 def _local_results(calculation, names):
@@ -38,6 +50,7 @@ def _local_results(calculation, names):
     notices = scope_notices(d, names)
     for message in notices:
         st.warning(message)
+    target_notices = _target_notices(calculation, names)
     cards = cards_html(calculation)
     if cards:
         st.html(cards)
@@ -53,7 +66,7 @@ def _local_results(calculation, names):
         if delta is None:
             st.info('자료가 부족해 두 안의 차이를 산출할 수 없습니다.')
         elif abs(delta) < 1e-9:
-            if not notices:
+            if not notices and not target_notices:
                 st.info('A안과 B안의 계산 결과가 같습니다. 등록한 대책·목표·적용 조건을 확인하세요.')
         elif research and abs(delta) < max(r['guard'] for r in local):
             st.info(f'우열 판단 어려움 · B안 − A안은 {change_label(delta, unit)}입니다. 설계상 차이 구별 기준 {max(r["guard"] for r in local):g} µg/m³보다 작습니다.')
@@ -61,7 +74,7 @@ def _local_results(calculation, names):
             st.write(f'B안은 A안보다 {change_label(delta, unit)}입니다.')
             if research:
                 evidence_caption('설계상 차이 기준을 넘는 모형 결과입니다. 실제 정책 우열의 검증을 뜻하지 않습니다.')
-    elif local and local[0][key] == 0 and not notices:
+    elif local and local[0][key] == 0 and not notices and not target_notices:
         st.info('기준 대비 변화가 없습니다. 같은 계획인지, 정책 시행 전·종료 후인지 확인해 보세요.' if not research else '기준과 A안의 감축률이 같아 추가 변화가 0입니다.')
     if research:
         evidence_caption('물질별 배출 변화: 미산출 · 이 곡선은 산업 배출 묶음의 비율만 지원합니다. 절대 기준농도와 완전한 연평균도 제공하지 않습니다.')
@@ -216,6 +229,7 @@ def render(draft, document, versions, names, geo, curve, inputs, editor_pending=
                   help='현재 선택 지역의 실제 시행 사례와 관측 근거를 확인합니다.')
         from .result_cards import render as render_cards
         render_cards(calculation, names, stale=stale or editor_pending)
+        _target_notices(calculation, names)
     else:
         _local_results(calculation, names)
     evidence_caption('근거 수준 · 입력 가정에 따른 비교입니다. 실측 정책효과 검증과 구분하며, 가정별 범위는 예측 신뢰구간이 아닙니다.')

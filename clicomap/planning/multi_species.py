@@ -15,6 +15,7 @@ from clicomap.scenarios.assessment import ReferencePathway, _validate_package
 from clicomap.scenarios.policy_schedule import schedule_fraction, is_operating
 from .drafts import active_reference, evaluation_window
 from .documents import fingerprint
+from .policy_actions import no_industrial_target
 
 VERSION = 'multi_species_daily_mass_v1'
 CONDITIONS = [
@@ -155,6 +156,8 @@ def check_policy_inventory(draft, capss):
         if (plan == 'reference' and not active_reference(draft)) or (plan == 'B' and not draft['b_enabled']):
             continue
         for i, record in enumerate(draft['plans'][plan]):
+            if no_industrial_target(record):
+                continue
             p = PolicyScenario(**record)
             if p.input_basis not in ('detailed', 'policy_action_v1'):
                 continue  # Cohort shutdowns have their own inventory validator.
@@ -217,6 +220,8 @@ def analyze(draft, inventory, versions):
         for i, p in enumerate(package):
             for j in range(i):
                 q = package[j]
+                if no_industrial_target(vars(p)) or no_industrial_target(vars(q)):
+                    continue
                 if set(POLICY_SECTORS[p.policy_type]) & set(POLICY_SECTORS[q.policy_type]) and any(is_operating(p, d) and is_operating(q, d) for d in days):
                     overlaps.append(dict(plan=plan, first=j + 1, second=i + 1))
     if overlaps and draft['multi_species']['overlap'] == 'reject':
@@ -236,6 +241,8 @@ def analyze(draft, inventory, versions):
                 for plan, package in policies.items():
                     remaining, unresolved = 1., False
                     for i, p in enumerate(package):
+                        if no_industrial_target(vars(p)):
+                            continue
                         if sector not in POLICY_SECTORS[p.policy_type] or not is_operating(p, day) or not p.reduction_pct:
                             continue
                         entry = draft['multi_species']['profiles'][plan][i]['species'][species]
@@ -287,7 +294,7 @@ def _project_rows(draft, analysis):
         for day in days:
             selected = [r for r in local if r['date'] == str(day.date())]
             masses = {k: _strict_sum([r[k] for r in selected]) for k in ('reference_emission_tonnes', 'scenario_emission_tonnes', 'delta_emission_tonnes', 'reduction_tonnes')}
-            active = any(is_operating(p, day) and draft['multi_species']['profiles'][plan][i]['species'][draft['pollutant']]['status'] == 'estimated'
+            active = any(not no_industrial_target(vars(p)) and is_operating(p, day) and draft['multi_species']['profiles'][plan][i]['species'][draft['pollutant']]['status'] == 'estimated'
                          and p.reduction_pct * schedule_fraction(p, day) * draft['multi_species']['profiles'][plan][i]['species'][draft['pollutant']]['emission_share']
                          * draft['multi_species']['profiles'][plan][i]['species'][draft['pollutant']]['control_efficiency'] > 0 for i, p in enumerate(policies))
             series.append(dict(plan=plan, region=draft['region'], period=str(day.date()), **masses,
