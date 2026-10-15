@@ -29,7 +29,10 @@ def test_fiscal_components_keep_local_share_and_unknown_social_cost():
     assert cost['unit_cost_krw'] is None
     assert not fiscal_profile(rows,2025)['fiscal_ready']
     assert fiscal_profile(rows,2025)['public_outlay_krw'] is None
-    assert load_analysis()['policy_effect_validated'] is False
+    analysis=load_analysis()
+    assert analysis['policy_effect_validated'] is False
+    assert analysis['relation_windows']['correlation_observation_end']=='2025-12-31'
+    assert analysis['relation_windows']['conditional_coefficient_fit_end']=='2023-12-31'
 
 
 def test_annual_comparison_uses_same_days_for_decomposition():

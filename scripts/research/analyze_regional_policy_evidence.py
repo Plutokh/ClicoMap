@@ -84,6 +84,8 @@ def main(output):
         rationale='Annual whole-program public payments have no matched marginal unit denominator. Subsidies transfer purchasing power; financing shares do not identify gross resource costs.'))
     save(output/'fixed_weather_models.json',fixed_models)
     readiness=dict(version=1,targets=targets,context_region_count=len(codes),quality=quality,failures=failures,
+        relation_windows=dict(correlation_observation_start='2018-01-01',correlation_observation_end='2025-12-31',
+            calendar_adjustment_fit_end='2023-12-31',conditional_coefficient_fit_end='2023-12-31'),
         neighbors=neighbors,policy_effect_validated=False,causal_estimate_ug_m3=None,
         gates=[dict(stage='regional_collection',status='partial',reason='서울 광역과 동두천·과거 인천 서구 공식 실적 연결. 동두천 실지출·모든 지역 시설별 준공일은 미확보.'),
             dict(stage='effect_attribution',status='descriptive_only',reason='정확한 가동 시작·집행 강도·미시행 비교집단이 없어 정책효과와 파급효과는 산정하지 않음. 기상 조건부 설명과 주변 연간 변화만 계산.'),
@@ -95,7 +97,7 @@ def main(output):
             '주변은 75km 이내 가장 가까운 중심점 최대5곳. 미시행 대조군이나 검증된 풍하 수송망이 아님.',
             '서울 시행은 도시 전체, 11110 농도·기상은 종로구 맥락. 서울 효과로 외삽하지 않음.',
             'CAPSS는 2018~2023 배출 인벤토리. 2024·2025 결측은 외삽하지 않으며 지원사업 감축 실측치가 아님.',
-            '시차·다변량 표는 기존2018~2023 관측 관계를 재사용하며 정책 반응계수로 학습하지 않음.'])
+            '상관·시차 탐색은2018~2025관측 전체,달력 보정 적합과 다변량 계수 학습은2023년까지. 2024~2025도 포함한 기술 탐색이며 정책 반응계수나 독립 예측평가로 부르지 않음.'])
     spring=ROOT/'data/pm_v4_spring_validation/2026-10-15/evaluation.json'
     if spring.exists():
         spring_meta=json.loads(spring.read_text(encoding='utf-8'))
