@@ -21,3 +21,5 @@ scripts/research/validate_v4_spring.py -text
 clicomap/research_validation/regional_policy.py -text
 # Policy target context and audit are verified against exact byte hashes.
 data/policy_targets/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve exact CSV audit output bytes referenced by the inspection manifest.
+docs/audits/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
