@@ -1,0 +1,24 @@
+﻿id,case_id,field,value,unit,status,source_id,locator,period,scope
+restriction_start,seoul_grade5_season5,시행 시작일,2023-12-01,date,announced_rule,seoul_season5_notice,본문 차량 운행제한 시간·대상·제외 및 과태료 문단,2023-12-01/2024-03-31,서울특별시 전체
+restriction_end,seoul_grade5_season5,시행 종료일,2024-03-31,date,announced_rule,seoul_season5_notice,본문 차량 운행제한 시간·대상·제외 및 과태료 문단,2023-12-01/2024-03-31,서울특별시 전체
+restriction_start_hour,seoul_grade5_season5,단속 시작 시각,6,hour_KST,announced_rule,seoul_season5_notice,본문 차량 운행제한 시간·대상·제외 및 과태료 문단,2023-12-01/2024-03-31,서울특별시 전체
+restriction_end_hour,seoul_grade5_season5,단속 종료 시각,21,hour_KST,announced_rule,seoul_season5_notice,본문 차량 운행제한 시간·대상·제외 및 과태료 문단,2023-12-01/2024-03-31,서울특별시 전체
+restriction_fine,seoul_grade5_season5,위반 시 일당 과태료,100000,KRW/vehicle/day,announced_rule,seoul_season5_notice,본문 차량 운행제한 시간·대상·제외 및 과태료 문단,2023-12-01/2024-03-31,서울특별시 전체
+restriction_weekdays,seoul_grade5_season5,단속 요일·휴일 제외,"평일, 토·일요일 및 공휴일 제외",rule,announced_rule,seoul_season5_notice,본문 차량 운행제한 시간·대상·제외 및 과태료 문단,2023-12-01/2024-03-31,서울특별시 전체
+restriction_target,seoul_grade5_season5,정책 대상,전국 저공해 미조치 배출가스 5등급 차량,rule,announced_rule,seoul_season5_notice,본문 차량 운행제한 시간·대상·제외 및 과태료 문단,2023-12-01/2024-03-31,서울특별시 전체
+restriction_exemptions,seoul_grade5_season5,단속 제외,"긴급차량·장애인차량 등, DPF 부착 불가 차량 중 기초생활수급자·차상위계층·소상공인 소유 차량 등. 전체 법정 예외는 원문과 당시 규정 확인 필요",rule,announced_rule,seoul_season5_notice,본문 차량 운행제한 시간·대상·제외 및 과태료 문단,2023-12-01/2024-03-31,서울특별시 전체
+detections_season5,seoul_grade5_season5,제5차 일평균 단속 차량,46,reported_vehicle/day,reported_actual,seoul_season5_result,본문 제5차 추진 결과: 94→46대/일,2023-12-01/2024-03-31,서울특별시 전체
+detections_season4,seoul_grade5_season5,제4차 일평균 단속 차량,94,reported_vehicle/day,reported_actual,seoul_season5_result,본문 제5차 추진 결과의 제4차 비교값,2022-12-01/2023-03-31,서울특별시 전체
+bus_target_current,seoul_ebus_2023,당해예산 보급 목표,527,vehicle,target,seoul_2023_accounts,"PDF 27쪽, 2023년 전기차 보급 사업 추진 현황, 버스 행 > 목표 > 본예산 > 대",2023-01-01/2023-12-31,서울특별시 전체
+bus_target_carried,seoul_ebus_2023,이월예산 보급 목표,198,vehicle,target,seoul_2023_accounts,"PDF 27쪽, 2023년 전기차 보급 사업 추진 현황, 버스 행 > 목표 > 이월 > 대",2023-01-01/2023-12-31,서울특별시 전체
+bus_current_count,seoul_ebus_2023,당해예산 지원 실적,153,vehicle,reported_actual,seoul_2023_accounts,"PDF 27쪽, 2023년 전기차 보급 사업 추진 현황, 버스 행 > 실적 > 본예산 > 대",2023-01-01/2023-12-31,서울특별시 전체
+bus_carried_count,seoul_ebus_2023,이월예산 지원 실적,194,vehicle,reported_actual,seoul_2023_accounts,"PDF 27쪽, 2023년 전기차 보급 사업 추진 현황, 버스 행 > 실적 > 이월 > 대",2023-01-01/2023-12-31,서울특별시 전체
+bus_current_subsidy,seoul_ebus_2023,당해예산 보조금 집행,13097,million_KRW,reported_actual,seoul_2023_accounts,"PDF 27쪽, 2023년 전기차 보급 사업 추진 현황, 버스 행 > 실적 > 본예산 > 백만원",2023-01-01/2023-12-31,서울특별시 전체
+bus_carried_subsidy,seoul_ebus_2023,이월예산 보조금 집행,25858,million_KRW,reported_actual,seoul_2023_accounts,"PDF 27쪽, 2023년 전기차 보급 사업 추진 현황, 버스 행 > 실적 > 이월 > 백만원",2023-01-01/2023-12-31,서울특별시 전체
+bus_current_budget,seoul_ebus_2023,당해예산 목표 금액,52700,million_KRW,budget,seoul_2023_accounts,"PDF 27쪽, 2023년 전기차 보급 사업 추진 현황, 버스 행 > 목표 > 본예산 > 백만원",2023-01-01/2023-12-31,서울특별시 전체
+bus_carried_budget,seoul_ebus_2023,이월예산 목표 금액,26407,million_KRW,budget,seoul_2023_accounts,"PDF 27쪽, 2023년 전기차 보급 사업 추진 현황, 버스 행 > 목표 > 이월 > 백만원",2023-01-01/2023-12-31,서울특별시 전체
+bus_allocated_city,seoul_ebus_2023,전기 시내버스 배정,317,vehicle,administrative_allocation,seoul_bus_2023_workplan,"PDF 21쪽, 2-4 친환경 저상버스 도입 > 친환경 저상버스 587대 배정 표 > 시내버스 > 전기",2023 업무보고,서울특별시 전체
+bus_allocated_town,seoul_ebus_2023,전기 마을버스 배정,131,vehicle,administrative_allocation,seoul_bus_2023_workplan,"PDF 21쪽, 2-4 친환경 저상버스 도입 > 친환경 저상버스 587대 배정 표 > 마을버스 > 전기",2023 업무보고,서울특별시 전체
+bus_electric_ceiling,seoul_ebus_2023,전기보조금 대당 최대,100,million_KRW/vehicle,ceiling,seoul_bus_2023_workplan,"PDF 21쪽, 2-4 친환경 저상버스 도입 > 지원내용 > 전기보조금",2023 업무보고,서울특별시 전체
+bus_lowfloor_ceiling,seoul_ebus_2023,저상버스 도입 지원 최대,92,million_KRW/vehicle,ceiling,seoul_bus_2023_workplan,"PDF 21쪽, 2-4 친환경 저상버스 도입 > 지원내용 > 저상버스 (국비40:시비60)",2023 업무보고,서울특별시 전체
+bus_start_plan,seoul_ebus_2023,운행 개시·보조금 지급 예정 시점,2023-10 이후,planned_schedule,plan,seoul_bus_2023_workplan,"PDF 21쪽, 2-4 친환경 저상버스 도입 > 추진일정",2023 업무보고,서울특별시 전체
