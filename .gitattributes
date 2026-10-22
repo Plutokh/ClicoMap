@@ -26,3 +26,5 @@ docs/audits/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-befor
 # New policy review documents fingerprint these exact executable bytes.
 clicomap/planning/policy_workspace.py text eol=lf
 clicomap/reporting/policy_workspace.py text eol=lf
+clicomap/planning/domestic_cases.py text eol=lf
+clicomap/reporting/domestic_cases.py text eol=lf

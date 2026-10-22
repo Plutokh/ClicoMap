@@ -1,0 +1,134 @@
+[
+  {
+    "name": "heat_house_article.html",
+    "url": "https://www.mdpi.com/1996-1073/19/1/155",
+    "status": "unavailable",
+    "error": "403 Client Error: Forbidden for url: https://www.mdpi.com/1996-1073/19/1/155"
+  },
+  {
+    "name": "indoor_testbed_article.html",
+    "url": "https://www.mdpi.com/1660-4601/19/23/15666",
+    "status": "unavailable",
+    "error": "403 Client Error: Forbidden for url: https://www.mdpi.com/1660-4601/19/23/15666"
+  },
+  {
+    "name": "indoor_kict.html",
+    "url": "https://www.kict.re.kr/board.es?act=view&bid=pressrls&list_no=17054&mid=a10501050000&tag=",
+    "source_page": "https://www.kict.re.kr/board.es?act=view&bid=pressrls&list_no=17054&mid=a10501050000&tag=",
+    "method": "GET",
+    "form": null,
+    "retrieved_at_utc": "2026-10-22T17:52:04.618945+00:00",
+    "status_code": 200,
+    "content_type": "text/html;charset=UTF-8",
+    "bytes": 57352,
+    "sha256": "825e1d3210548aafce1aceac45957d3b8b30c8253c16a9b0b03d3319be8c0e3b"
+  },
+  {
+    "name": "amp_cni_2020.pdf",
+    "url": "https://www.cni.re.kr/main/contents/report/down?gcd=AC0000073230&seq=1",
+    "source_page": "https://www.cni.re.kr/main/contents/report/down?gcd=AC0000073230&seq=1",
+    "method": "GET",
+    "form": null,
+    "retrieved_at_utc": "2026-10-22T17:52:04.706017+00:00",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "bytes": 840808,
+    "sha256": "714bd6fc86aba617c8cc45cf1de7f518be78bead9f080b256bb2137c2994556d"
+  },
+  {
+    "name": "heat_government_2021.pdf",
+    "url": "https://www.evaluation.go.kr/upload2/atch/eval/20220314170151228.pdf",
+    "source_page": "https://www.evaluation.go.kr/upload2/atch/eval/20220314170151228.pdf",
+    "method": "GET",
+    "form": null,
+    "retrieved_at_utc": "2026-10-22T17:52:04.715532+00:00",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "bytes": 5727071,
+    "sha256": "ebb2a034ca1bd0db2dfdd32f820bc22766883dbf333896d7a75b8e5c14c246b9"
+  },
+  {
+    "name": "indoor_ulsan_contract.html",
+    "url": "https://www.ulsan.go.kr/contract/contract_info/private_contract/all?idx=202600210240&mode=view",
+    "source_page": "https://www.ulsan.go.kr/contract/contract_info/private_contract/all?idx=202600210240&mode=view",
+    "method": "GET",
+    "form": null,
+    "retrieved_at_utc": "2026-10-22T17:52:06.166388+00:00",
+    "status_code": 200,
+    "content_type": "text/html;charset=utf-8",
+    "bytes": 39768,
+    "sha256": "6652c756eed8a95f0f68edd073388dd906c8baf28d6c131c285b1729fa067597"
+  },
+  {
+    "name": "indoor_testbed.xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9740050/fullTextXML",
+    "source_page": "https://doi.org/10.3390/ijerph192315666",
+    "method": "GET",
+    "form": null,
+    "retrieved_at_utc": "2026-10-22T17:54:18.874906+00:00",
+    "status_code": 200,
+    "content_type": "application/xml",
+    "bytes": 98252,
+    "sha256": "256e45bd3b59010941180b2be9f3c3bd53bce04b38ab0531c18853dfb31736c6"
+  },
+  {
+    "name": "heat_house_article.pdf",
+    "url": "https://mdpi-res.com/d_attachment/energies/energies-19-00155/article_deploy/energies-19-00155.pdf",
+    "source_page": "https://doi.org/10.3390/en19010155",
+    "method": "GET",
+    "form": null,
+    "retrieved_at_utc": "2026-10-22T17:54:18.264354+00:00",
+    "status_code": 200,
+    "content_type": "application/pdf",
+    "bytes": 3385965,
+    "sha256": "e2212cedf457cbeb76aeca5981ca1c06f6ee09a772d65113ad78339f153e9c74"
+  },
+  {
+    "name": "amp_bpa_investment.html",
+    "url": "https://www.busanpa.com/board/view.do?boardId=BBS_0000001&dataSid=27879&menuCd=DOM_000000101002003000&paging=ok&startPage=4",
+    "source_page": "https://www.busanpa.com/board/view.do?boardId=BBS_0000001&dataSid=27879&menuCd=DOM_000000101002003000&paging=ok&startPage=4",
+    "method": "GET",
+    "form": null,
+    "retrieved_at_utc": "2026-10-22T17:54:16.930824+00:00",
+    "status_code": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "bytes": 289235,
+    "sha256": "30e29891d8abff8dabd7a11f318e99fd3e667511de17756624f2075d43268e1d"
+  },
+  {
+    "name": "heat_geumcheon_contract.html",
+    "url": "https://www.geumcheon.go.kr/portal/tcmSummaryAllList.do?key=276&pageIndex=458&pageUnit=10&rep=1&searchCltNm=&searchCtrtKndCd=&searchCtrtTrgtNm=&searchGofNm=",
+    "source_page": "https://www.geumcheon.go.kr/portal/tcmSummaryAllList.do?key=276&pageIndex=458&pageUnit=10&rep=1&searchCltNm=&searchCtrtKndCd=&searchCtrtTrgtNm=&searchGofNm=",
+    "method": "GET",
+    "form": null,
+    "retrieved_at_utc": "2026-10-22T18:00:14.621132+00:00",
+    "status_code": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "bytes": 319802,
+    "sha256": "efc0177371fec6ad4ba30dc355d9150174e0999f55462ee28ce788a4b1a9f566"
+  },
+  {
+    "name": "heat_jangseong_support.html",
+    "url": "https://www.jangseong.go.kr/home/www/news/jangseong/announcement/show/29567?page=3",
+    "source_page": "https://www.jangseong.go.kr/home/www/news/jangseong/announcement/show/29567?page=3",
+    "method": "GET",
+    "form": null,
+    "retrieved_at_utc": "2026-10-22T18:00:14.774845+00:00",
+    "status_code": 200,
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 67685,
+    "sha256": "0223a5cef57979a7687bf04f6325367e72a47e0a6c28ad4ad657aca7dbac7123"
+  },
+  {
+    "name": "indoor_kindergarten.xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10674382/fullTextXML",
+    "source_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10674382/",
+    "method": "GET",
+    "form": null,
+    "retrieved_at_utc": "2026-10-22T18:06:50.435234+00:00",
+    "status_code": 200,
+    "content_type": "application/xml",
+    "bytes": 148122,
+    "sha256": "794f170b605d115e8ed1bbff9fee88c7b6b2760ab08db996cf4b7a0fd3c248bb"
+  }
+]

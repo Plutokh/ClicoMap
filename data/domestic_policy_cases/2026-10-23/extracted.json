@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "heat_months": [
+    {
+      "month": 12,
+      "outdoor_c": -5.6,
+      "sh_kwh": 1405.32,
+      "dhw_kwh": 358.76,
+      "sh_cop": 1.92,
+      "dhw_cop": 1.72,
+      "power_kwh": 1024,
+      "pdf_page": 11
+    },
+    {
+      "month": 1,
+      "outdoor_c": -4.5,
+      "sh_kwh": 1373.08,
+      "dhw_kwh": 289.9,
+      "sh_cop": 2.03,
+      "dhw_cop": 1.86,
+      "power_kwh": 909,
+      "pdf_page": 11
+    },
+    {
+      "month": 2,
+      "outdoor_c": -1.4,
+      "sh_kwh": 1054.06,
+      "dhw_kwh": 160.97,
+      "sh_cop": 2.46,
+      "dhw_cop": 2.03,
+      "power_kwh": 571,
+      "pdf_page": 11
+    },
+    {
+      "month": 3,
+      "outdoor_c": 5.7,
+      "sh_kwh": 521.41,
+      "dhw_kwh": 155.33,
+      "sh_cop": 2.66,
+      "dhw_cop": 2.32,
+      "power_kwh": 321,
+      "pdf_page": 11
+    },
+    {
+      "month": 4,
+      "outdoor_c": 10.0,
+      "sh_kwh": 351.75,
+      "dhw_kwh": 103.43,
+      "sh_cop": 3.5,
+      "dhw_cop": 2.93,
+      "power_kwh": 176,
+      "pdf_page": 11
+    },
+    {
+      "month": 5,
+      "outdoor_c": 15.3,
+      "sh_kwh": 80.72,
+      "dhw_kwh": 47.46,
+      "sh_cop": 4.12,
+      "dhw_cop": 3.27,
+      "power_kwh": 86,
+      "pdf_page": 11
+    },
+    {
+      "month": 6,
+      "outdoor_c": 20.8,
+      "sh_kwh": 0.0,
+      "dhw_kwh": 0.0,
+      "sh_cop": null,
+      "dhw_cop": null,
+      "power_kwh": 61,
+      "pdf_page": 11
+    },
+    {
+      "month": 7,
+      "outdoor_c": 22.9,
+      "sh_kwh": 0.0,
+      "dhw_kwh": 0.0,
+      "sh_cop": null,
+      "dhw_cop": null,
+      "power_kwh": 70,
+      "pdf_page": 12
+    },
+    {
+      "month": 8,
+      "outdoor_c": 23.9,
+      "sh_kwh": 0.0,
+      "dhw_kwh": 72.6,
+      "sh_cop": null,
+      "dhw_cop": 3.47,
+      "power_kwh": 68,
+      "pdf_page": 12
+    },
+    {
+      "month": 9,
+      "outdoor_c": 19.5,
+      "sh_kwh": 0.0,
+      "dhw_kwh": 95.1,
+      "sh_cop": null,
+      "dhw_cop": 3.16,
+      "power_kwh": 76,
+      "pdf_page": 12
+    },
+    {
+      "month": 10,
+      "outdoor_c": 11.2,
+      "sh_kwh": 86.76,
+      "dhw_kwh": 105.34,
+      "sh_cop": 3.67,
+      "dhw_cop": 2.58,
+      "power_kwh": 105,
+      "pdf_page": 12
+    },
+    {
+      "month": 11,
+      "outdoor_c": 2.9,
+      "sh_kwh": 624.94,
+      "dhw_kwh": 232.72,
+      "sh_cop": 2.51,
+      "dhw_cop": 1.95,
+      "power_kwh": 413,
+      "pdf_page": 12
+    }
+  ],
+  "indoor_dimensions_m": [
+    8.4,
+    7.2,
+    2.6
+  ],
+  "indoor_three_filter_flow_m3h": 92.3,
+  "indoor_single_pass_fraction": 0.415,
+  "kindergarten": {
+    "area_m2": 57.42,
+    "closed_infiltration_m3h": 16,
+    "open_infiltration_m3h": 207,
+    "ventilation_m3h": 254,
+    "stated_cadr_m3h": 324,
+    "mixing_factor": 0.5,
+    "vent_filter_efficiency": 0.35
+  },
+  "amp_berth_mwh": {
+    "관공서 부두": 232,
+    "해경 부두": 653
+  },
+  "indoor_contract": {
+    "total_krw": 1004400,
+    "paid_krw": 753300,
+    "remaining_krw": 251100,
+    "payment_dates": [
+      "2026-01-29",
+      "2026-02-25",
+      "2026-03-23",
+      "2026-04-29",
+      "2026-05-26",
+      "2026-06-23",
+      "2026-07-21",
+      "2026-08-25",
+      "2026-09-22"
+    ]
+  },
+  "bpa_reported_investment_krw": 21000000000,
+  "bpa_sites": 20,
+  "kwater_reported_project_cost_krw": 900000000,
+  "kwater_capacity_rt": 100,
+  "support_cap_krw": 14000000,
+  "support_grant_cap_krw": 9800000,
+  "rejected_extractions": [
+    {
+      "source": "heat_geumcheon_contract.html",
+      "reason": "수집된 동적 목록 페이지에서 검색 색인의 83,495,000원 계약을 재확인하지 못함; 숫자 사용 제외"
+    }
+  ]
+}
