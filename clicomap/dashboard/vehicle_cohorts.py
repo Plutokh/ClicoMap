@@ -8,6 +8,8 @@ from clicomap.data_access.road_activity import load_bundle, province_proxy, PROF
 from clicomap.planning.documents import dumps, fingerprint
 from clicomap.planning.vehicle_cohorts import evaluate_cohorts
 from clicomap.reporting import vehicle_cohort_report as report
+from clicomap.planning.road_observations import road_reference
+from clicomap.dashboard import regional_road_inputs
 
 
 def render(intake, geo):
@@ -22,17 +24,26 @@ def render(intake, geo):
         for text in source['application_limits']: st.write('• '+text)
         st.write('주행 통계: 전국·17시도 2023/2024 사업용·비사업용, 규모·연료 차원을 별도 보존했습니다. 연식별 실제 운행량은 미확보입니다.')
         st.write('TOPIS 교통량 2023-11~2024-03, 링크 속도 2023-12를 보존했습니다. 지점 통과 대수와 속도를 구 전체 또는 차량군 VKT로 자동 환산하지 않습니다.')
+        st.write('부산·대구·인천 2024 도로 교통량·속도 원문을 추가했습니다. 도로 관측 환산 경로에서 개별 원문을 선택할 수 있으며 연료·제작연월별 실제 도로 주행량은 미확보입니다.')
     fields=intake.get('fields',{})
     names=dict(zip(geo.sgg_code,geo.sido_name+' '+geo.sgg_short_name))
     regions=list(names)
     region=st.selectbox('적용 시군구',regions,index=regions.index(fields['region']) if fields.get('region') in regions else 0,
                         format_func=names.get,key='vc_region')
     profile=st.selectbox('차종·연료',list(PROFILE_LABELS),index=2,format_func=PROFILE_LABELS.get,key='vc_profile')
-    a,b=st.columns(2)
-    survey_year=a.selectbox('공식 주행 통계연도',[2023,2024],key='vc_survey_year')
-    use=b.selectbox('차량 용도',['전체','사업용','비사업용'],key='vc_use')
-    proxy=province_proxy(activity,region,survey_year,*profile,use)
-    basis=st.radio('기준 주행거리 입력 방식',['직접 입력','공식 시도 평균 대용값'],key='vc_activity_mode',horizontal=True)
+    road_mode='도로 관측자료로 조건부 환산'
+    basis=st.radio('기준 주행거리 입력 방식',['직접 입력','공식 시도 평균 대용값',road_mode],key='vc_activity_mode',horizontal=True)
+    observed=basis==road_mode
+    proxy=None
+    if not observed:
+        a,b=st.columns(2)
+        survey_year=a.selectbox('공식 주행 통계연도',[2023,2024],key='vc_survey_year')
+        use=b.selectbox('차량 용도',['전체','사업용','비사업용'],key='vc_use')
+        if basis=='공식 시도 평균 대용값': proxy=province_proxy(activity,region,survey_year,*profile,use)
+    road_selection=None
+    if observed:
+        road_selection,road_versions=regional_road_inputs.render(region,profile)
+        versions={**versions,'regional_roads':road_versions}
     if basis=='공식 시도 평균 대용값':
         if proxy: st.info(f'{proxy["daily_km"]:g} km/대/일 · {proxy["basis"]}')
         else: st.warning('해당 차량군·연료의 적용 가능한 평균이 없습니다. 실제 주행자료를 직접 입력하세요. 기타연료를 CNG로 간주하지 않습니다.')
@@ -40,19 +51,30 @@ def render(intake, geo):
         a,b,c=st.columns(3)
         start=a.date_input('시행 시작일',value=date.fromisoformat(fields['start']) if fields.get('start') else None,key='vc_start')
         days=b.number_input('평가 일수',1,1830,value=fields.get('days'),step=1,key='vc_days')
-        count=c.number_input('이 차량군 대수',1,10_000_000,value=None,step=1,key='vc_count')
+        count=None
+        if not observed: count=c.number_input('이 차량군 대수',1,10_000_000,value=None,step=1,key='vc_count')
+        else: c.caption('위의 관측 통과대수와 차량군 비중으로 환산합니다.')
         model=st.text_input('제작연월 (YYYY-MM)',placeholder='연식이 바뀌는 월까지 확인해 주세요',key='vc_model')
         a,b=st.columns(2)
-        km=a.number_input('기준 일평균 주행거리 (km/대/일)',min_value=0.,max_value=2000.,value=None,key='vc_km',
-                          disabled=basis=='공식 시도 평균 대용값')
-        policy_km=b.number_input('정책 시행 후 일평균 주행거리 (km/대/일)',min_value=0.,max_value=2000.,value=None,key='vc_policy_km')
+        km=policy_km=None
+        if not observed:
+            km=a.number_input('기준 일평균 주행거리 (km/대/일)',min_value=0.,max_value=2000.,value=None,key='vc_km',
+                              disabled=basis=='공식 시도 평균 대용값')
+            policy_km=b.number_input('정책 시행 후 일평균 주행거리 (km/대/일)',min_value=0.,max_value=2000.,value=None,key='vc_policy_km')
+        policy_total=None
+        if observed:
+            st.caption('대수×대당 거리 대신 관측 통과량×대표 구간거리×차량군 비중×평가일수를 사용합니다. 선택 시간구간만 평가하며 24시간·시군구 전체로 확대하지 않습니다.')
+            policy_total=st.number_input('선택 시간구간 전체 평가기간의 정책 후 총 VKT (차량·km)',min_value=0.,max_value=1e15,value=None,key='vc_policy_total')
         st.caption('정책 주행거리는 준수·우회·대체 운행을 반영한 별도 입력입니다. 차량 규제 비율에서 자동으로 만들지 않습니다.')
         temperature=st.number_input('외기온도 조건 (℃)',-80.,70.,value=None,key='vc_temperature')
         st.write('속도 구간 두 개와 각 구간의 VKT 비중을 입력하세요. 한 구간은 비중 100%로 입력합니다.')
         a,b,c=st.columns(3)
-        speed1=a.number_input('기준 속도 1 (km/h)',5.,120.,value=None,key='vc_ref_speed1')
-        speed2=b.number_input('기준 속도 2 (km/h)',5.,120.,value=None,key='vc_ref_speed2')
-        share=c.number_input('기준 구간 1의 VKT 비중 (%)',0.,100.,value=None,key='vc_ref_share')
+        speed1=speed2=share=None
+        if not observed:
+            speed1=a.number_input('기준 속도 1 (km/h)',5.,120.,value=None,key='vc_ref_speed1')
+            speed2=b.number_input('기준 속도 2 (km/h)',5.,120.,value=None,key='vc_ref_speed2')
+            share=c.number_input('기준 구간 1의 VKT 비중 (%)',0.,100.,value=None,key='vc_ref_share')
+        if observed: st.caption('기준 속도는 위에서 선택한 관측 도로 평균 하나를 비중 100%로 전용합니다. 정책 속도는 아래에 별도로 입력하세요.')
         a,b,c=st.columns(3)
         pspeed1=a.number_input('정책 속도 1 (km/h)',5.,120.,value=None,key='vc_pol_speed1')
         pspeed2=b.number_input('정책 속도 2 (km/h)',5.,120.,value=None,key='vc_pol_speed2')
@@ -62,7 +84,7 @@ def render(intake, geo):
         nox=a.number_input('NOx 장치 저감률 (%)',0.,100.,value=0.,key='vc_device_nox')
         pm=b.number_input('PM2.5 장치 저감률 (%)',0.,100.,value=0.,key='vc_device_pm')
         device=st.text_input('장치 저감률 근거 (0이면 장치 미적용 가정 명시)',key='vc_device_note',max_chars=3000)
-        note=st.text_area('대수·제작연월·주행·속도 조건의 자료 또는 가정',key='vc_note',max_chars=3000)
+        note=st.text_area('대수·제작연월·주행·속도 조건의 자료 또는 가정',key='vc_note',max_chars=2000 if observed else 3000)
         confirmed=st.checkbox('실제 관측·지역 평균 대용·정책 가정의 차이와 열간 배기관만의 계산 범위를 확인했습니다.',key='vc_confirmed')
         submitted=st.form_submit_button('차량군 주행·배출계수로 계산',type='primary')
     def bins(first,second,pct):
@@ -74,21 +96,30 @@ def render(intake, geo):
     context=dict(label=names[region]+' · '+PROFILE_LABELS[profile],region=region,start=str(start),days=days,
         count=count,profile=list(profile),model=model,basis=basis,proxy=proxy,km=km,policy_km=policy_km,
         temperature=temperature,speeds=[speed1,speed2,share,pspeed1,pspeed2,pshare],device=[nox,pm,device],note=note,confirmed=confirmed,
-        question=intake.get('text',''))
+        question=intake.get('text',''),road_selection=road_selection,policy_total=policy_total)
     if submitted:
         st.session_state['vc_record']=None
         try:
             ref_km=proxy['daily_km'] if basis=='공식 시도 평균 대용값' and proxy else km
-            if not start or days is None or count is None or ref_km is None or policy_km is None:
+            if not start or days is None or (not observed and (count is None or ref_km is None or policy_km is None)):
                 raise ValueError('기간·대수·기준/정책 주행거리를 입력하세요. 대용값이 없으면 직접 입력해야 합니다.')
             if basis=='공식 시도 평균 대용값' and not proxy: raise ValueError('이 조건의 주행 대용값은 미확보입니다.')
             end=start+timedelta(days=int(days)-1)
             if end.year!=start.year: raise ValueError('열화 연도를 구분하기 위해 연도를 넘는 평가는 연도별 차량군으로 나누어 주세요.')
+            road=None
+            if observed:
+                if not road_selection: raise ValueError('선택 지역의 도로 관측자료를 확보하지 못했습니다.')
+                if policy_total is None: raise ValueError('정책 후 총 VKT를 별도 입력해 주세요.')
+                road=road_reference(**{k:v for k,v in road_selection.items() if k!='status'},region=region,
+                                    vehicle_type=profile[0],repetitions=int(days))
             cohort=dict(id='입력 차량군',vehicle_type=profile[0],fuel=profile[1],model_month=model,ambient_temperature_c=temperature,
-                reference_total_vkt_km=count*ref_km*days,policy_total_vkt_km=count*policy_km*days,
-                reference_speed_bins=bins(speed1,speed2,share),policy_speed_bins=bins(pspeed1,pspeed2,pshare),
+                reference_total_vkt_km=road['reference_total_vkt_km'] if observed else count*ref_km*days,
+                policy_total_vkt_km=policy_total if observed else count*policy_km*days,
+                reference_speed_bins=road['reference_speed_bins'] if observed else bins(speed1,speed2,share),policy_speed_bins=bins(pspeed1,pspeed2,pshare),
                 device_reduction_fraction={'NOx':nox/100,'PM2.5':pm/100},device_basis=device,
-                activity_basis=proxy['basis'] if basis=='공식 시도 평균 대용값' else '사용자 직접 입력: 차량군 실측 여부·범위는 아래 근거와 함께 확인',assumption_note=note)
+                activity_basis=road['activity_basis'] if observed else proxy['basis'] if basis=='공식 시도 평균 대용값' else '사용자 직접 입력: 차량군 실측 여부·범위는 아래 근거와 함께 확인',
+                assumption_note=(note+'\n'+road['assumption_note']) if observed else note)
+            if observed: cohort['road_observation_provenance']=road['provenance']
             result=evaluate_cohorts([cohort],source['factors'],inventory_year=start.year,assumptions_confirmed=confirmed)
             used={f for row in result['rows'] for f in row['factor_ids']}
             record=report.freeze(result,context,versions,[f for f in source['factors'] if f['id'] in used])

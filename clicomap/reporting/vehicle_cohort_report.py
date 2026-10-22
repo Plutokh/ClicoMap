@@ -4,6 +4,7 @@ from html import escape
 from io import StringIO
 
 from clicomap.planning.documents import fingerprint, dumps
+from clicomap.data_access.regional_roads import UNIT_LABELS
 
 
 def freeze(result, context, versions, factor_rows):
@@ -22,17 +23,26 @@ def checked(record):
 def summary(record):
     r=checked(record)
     return '\n\n'.join([record['context']['label'],
+        *(['도로 관측 기반 조건부 환산입니다. 선택 지점·방향·시간구간만 평가하며, 연료·연식별 실제 VKT나 시군구 전체 배출량이 아닙니다.']
+          if any(c.get('road_observation_provenance') for c in r['cohorts']) else []),
         *(f'{p} 열간 배기관 감축: {r["totals"][p]["reduction_kg"]:,.6g} kg (조건부 산출)' for p in ('NOx','PM2.5')),
         '실제 관측된 정책 효과가 아닙니다. 대기 PM2.5 농도·건강편익·전체 사회적 비용은 미산출입니다.'])
 
 
 def results_csv(record):
     r=checked(record); s=StringIO(newline=''); w=csv.writer(s)
-    w.writerow(['차량군','물질','기준 kg','정책 kg','감축 kg','계수 ID','출처 페이지','결과 해시'])
+    observed=any(c.get('road_observation_provenance') for c in r['cohorts'])
+    w.writerow(['차량군','물질','기준 kg','정책 kg','감축 kg','계수 ID','출처 페이지','결과 해시']+
+               (['주행자료 구분','교통량 원문 ID','속도 원문 ID'] if observed else []))
     for row in r['rows']:
         identity=row['id']; identity="'"+identity if identity.lstrip().startswith(('=','+','-','@')) else identity
+        provenance=next((c.get('road_observation_provenance') for c in r['cohorts'] if c['id']==row['id']),None)
+        extra=([provenance['status'],provenance['volume_observation']['id'],provenance['speed_observation']['id']]
+               if observed and provenance else ['직접입력/시도평균 대용','',''] if observed else [])
+        extra=["'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@')) else x for x in extra]
         w.writerow([identity,row['pollutant'],row['reference_kg'],row['policy_kg'],row['reduction_kg'],
-                    ', '.join(row['factor_ids']),', '.join(map(str,row['source_pages'])),record['content_hash']])
+                    ', '.join(row['factor_ids']),', '.join(map(str,row['source_pages'])),record['content_hash']]+
+                   extra)
     return ('\ufeff'+s.getvalue()).encode('utf-8')
 
 
@@ -40,11 +50,26 @@ def report_html(record):
     r=checked(record)
     def e(x):return escape(str(x))
     rows=''.join('<tr>'+''.join('<td>'+e(row[k])+'</td>' for k in ('id','pollutant','reference_kg','policy_kg','reduction_kg','factor_ids','source_pages'))+'</tr>' for row in r['rows'])
+    observations=[]
+    for c in r['cohorts']:
+        p=c.get('road_observation_provenance')
+        if not p: continue
+        v,s=p['volume_observation'],p['speed_observation']
+        observations.append(f'''<h2>관측값·대용값·가정 구분</h2>
+<p>원문 관측 통과량: {e(v[p['category']])} {e(UNIT_LABELS.get(v['unit'],v['unit']))} · {e(v['location'])} · {e(v['direction'])} · {e(v['window'])} · {e(v['period'])}.</p>
+<p>원문 관측 도로 속도: {e(s['speed_kmh'])} km/h · {e(s['location'])} · {e(s['direction'])} · {e(s['window'])} · {e(s['period'])}.</p>
+<p>속도 적용: {e(p['speed_usage'])}. 지점·가로축·시간·차량군 결합 미검증.</p>
+<p>환산 가정: 대표 구간거리 {e(p['distance_km'])} km × 차량군 배분비 {e(p['fleet_fraction'])} × 관측 시간구간 반복 {e(p['repetitions'])}회.</p>
+<p>조건부 기준 VKT: {e(p['reference_total_vkt_km'])} 차량·km. {e(p['scope'])}.</p>
+<p>전용 근거/가정: {e(p['transfer_note'])}</p>
+<p>교통량 원문 {e(v['source_file'])}, 행 {e(v['source_row'])}, PDF 쪽 {e(v['source_page'])}, SHA-256 {e(v['source_sha256'])}.</p>
+<p>속도 원문 {e(s['source_file'])}, 행 {e(s['source_row'])}, PDF 쪽 {e(s['source_page'])}, SHA-256 {e(s['source_sha256'])}.</p>''')
     return f'''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>차량군 주행·배출계수 보고서</title><style>body{{font-family:system-ui,sans-serif;max-width:1100px;margin:40px auto;padding:20px;line-height:1.7;color:#18302d}}table{{border-collapse:collapse;width:100%;font-size:14px}}td,th{{border:1px solid #ccdcd6;padding:8px;overflow-wrap:anywhere}}pre{{white-space:pre-wrap;overflow-wrap:anywhere}}</style>
 <h1>차량군 주행·배출계수 보고서</h1><pre>{e(summary(record))}</pre>
 <h2>계산</h2><p>Σ VKT(km) × 속도구간별 EF(g/km) × 열화계수 × (1−물질별 장치 저감률) ÷ 1,000. 속도 비중은 VKT 가중치입니다.</p>
 <table><tr><th>차량군</th><th>물질</th><th>기준 kg</th><th>정책 kg</th><th>감축 kg</th><th>계수 ID</th><th>PDF 쪽</th></tr>{rows}</table>
+{''.join(observations)}
 <h2>주행 근거·가정</h2><ul>{''.join('<li>'+e(x)+'</li>' for x in r['assumptions'])}</ul>
 <h2>제외된 계산 범위</h2><ul>{''.join('<li>'+e(x)+'</li>' for x in r['excluded_components'])}</ul>
 <h2>사용한 조건과 출처</h2><pre>{e(dumps(record['context']))}</pre><pre>{e(dumps(r['cohorts']))}</pre>

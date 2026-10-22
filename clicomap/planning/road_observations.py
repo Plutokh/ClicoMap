@@ -1,0 +1,55 @@
+"""Explicit, conditional bridge from a road observation window into cohort inputs."""
+from copy import deepcopy
+import math
+
+from clicomap.data_access.regional_roads import categories
+
+
+def _number(value, label, lo, hi):
+    if type(value) not in (int,float) or not math.isfinite(value) or not lo<=value<=hi:
+        raise ValueError(label+'를 적용 범위의 유한한 숫자로 입력하세요.')
+    return value
+
+
+def road_reference(volume, speed, *, region, vehicle_type, category, distance_km,
+                   fleet_fraction, repetitions, transfer_note, confirmed):
+    if confirmed is not True:
+        raise ValueError('관측 통과량과 차량군 VKT·속도 전용 가정의 차이를 확인하세요.')
+    if not isinstance(volume,dict) or not isinstance(speed,dict):
+        raise ValueError('교통량과 속도 원문 레코드를 각각 선택하세요.')
+    if volume.get('region_code')!=str(region)[:2] or speed.get('region_code')!=str(region)[:2]:
+        raise ValueError('선택 지역과 도로 관측 지역이 다릅니다.')
+    if volume.get('observation_status')=='outside_or_unverified_survey_hours':
+        raise ValueError('조사시간 밖이거나 관측시간 미확인 값입니다. 원문 0을 실제 무통행으로 사용할 수 없습니다.')
+    if category not in categories(volume,vehicle_type):
+        raise ValueError('선택한 관측 차종은 계산 차량군과 호환되지 않습니다.')
+    count=_number(volume[category],'관측 통과대수',0,1e12)
+    velocity=_number(speed.get('speed_kmh'),'관측 속도',5,120)
+    if speed.get('quality_note'):
+        raise ValueError('원문 속도 수치가 불명확해 계산에 적용할 수 없습니다.')
+    if speed.get('speed_vehicle_scope')=='passenger' and not vehicle_type.startswith('passenger_small'):
+        raise ValueError('승용차 관측 속도를 버스 속도로 자동 적용할 수 없습니다.')
+    if speed.get('speed_vehicle_scope')=='bus' and vehicle_type.startswith('passenger_small'):
+        raise ValueError('버스 관측 속도를 승용차 속도로 자동 적용할 수 없습니다.')
+    distance=_number(distance_km,'대표 구간거리 (km)',.001,1000)
+    fraction=_number(fleet_fraction,'선택 연료·연식·규모 차량군 배분비',0,1)
+    if type(repetitions) is not int or not 1<=repetitions<=1830:
+        raise ValueError('관측 시간구간 반복횟수는 1~1830 정수여야 합니다.')
+    if not isinstance(transfer_note,str) or not transfer_note.strip() or len(transfer_note)>3000:
+        raise ValueError('지점·방향·시간·차량군 및 다른 시기로의 전용 근거 또는 가정을 적어 주세요.')
+    for row in (volume,speed):
+        if not row.get('id') or not row.get('source_sha256') or not row.get('source_file'):
+            raise ValueError('관측 원문 식별자·파일·해시가 필요합니다.')
+    total=count*distance*fraction*repetitions
+    note=('도로 관측 기반 조건부 환산: 통과대수×대표 구간거리×차량군 배분비×관측 시간구간 반복횟수. '
+          '구간거리·연료/제작연월/규모 배분·반복·집계속도의 차량군 대표성은 확인한 가정입니다. '
+          '지점과 가로축의 공간·시간·차량군 결합은 검증되지 않았으며 시군구 전체 실측 VKT가 아닙니다.')
+    return dict(reference_total_vkt_km=total,reference_speed_bins=[dict(speed_kmh=velocity,vkt_share=1.)],
+                activity_basis=note, assumption_note=transfer_note.strip(),
+                provenance=dict(status='conditional_road_transfer', fleet_vkt_observed=False,
+                    fuel_model_month_join_verified=False,point_link_time_join_verified=False,
+                    speed_usage='관측 도로 집계속도를 차량군의 단일 속도 구간으로 전용한 대용값',
+                    volume_observation=deepcopy(volume),speed_observation=deepcopy(speed),category=category,
+                    distance_km=distance,fleet_fraction=fraction,repetitions=repetitions,
+                    reference_total_vkt_km=total,transfer_note=transfer_note.strip(),
+                    scope='선택한 관측 지점·방향·시간구간을 가정한 횟수만큼 반복; 시군구 전체나 24시간으로 확대하지 않음'))
