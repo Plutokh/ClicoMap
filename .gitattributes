@@ -23,3 +23,6 @@ clicomap/research_validation/regional_policy.py -text
 data/policy_targets/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Preserve exact CSV audit output bytes referenced by the inspection manifest.
 docs/audits/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# New policy review documents fingerprint these exact executable bytes.
+clicomap/planning/policy_workspace.py text eol=lf
+clicomap/reporting/policy_workspace.py text eol=lf

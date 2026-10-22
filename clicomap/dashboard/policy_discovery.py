@@ -21,8 +21,11 @@ def render(text):
     sector=st.selectbox('정책 분야',sectors,key='discovery_sector')
     options=[r for r in catalog['entries'] if sector=='전체' or r['sector']==sector]
     labels={r['id']:r['name'] for r in options}
+    all_paths=st.checkbox('이 분야의 모든 경로 검토',key='discovery_all_'+sector)
     chosen=st.multiselect('검토할 정책 경로',list(labels),default=[r['id'] for r in hits if r['id'] in labels],
                           format_func=labels.get,key='discovery_pathways_'+fingerprint([sector,text]))
+    if all_paths:
+        chosen=list(labels)
     selected=[r for r in options if r['id'] in chosen]
     for row in selected:
         with st.expander(row['name'],expanded=len(selected)<=2):
@@ -31,7 +34,9 @@ def render(text):
             st.write('필요한 지역 자료: '+'; '.join(row['required_local_data']))
             st.write('모델 연결: '+row['model_extension'])
             st.warning(row['caveat'])
-            st.caption('현재 상태: '+('기존 조건부 시나리오 경로 있음; 이 사업의 실측 효과는 미확정' if row['implementation_status']=='conditional_existing_path' else '연구 경로 정리; 정량 계산기는 미구현'))
+            from clicomap.planning.policy_workspace import PATH_MODELS
+            st.caption('현재 상태: '+('세부 가지의 조건부 물리식 검토 지원; 아래 작업공간 이용' if row['id'] in PATH_MODELS else
+                '기존 조건부 시나리오 경로 있음; 이 사업의 실측 효과는 미확정' if row['implementation_status']=='conditional_existing_path' else '연구 경로 정리; 전용 정량 계산기는 미구현'))
             for ref in row['source_refs']:
                 label=('국내 종합계획 PDF '+','.join(map(str,ref['pdf_pages']))+'쪽' if ref.get('pdf_pages') else '공식 기술·분류 근거')
                 st.markdown('['+label+']('+ref['url']+')')
@@ -39,4 +44,12 @@ def render(text):
         plan=research_plan(text,selected,catalog)
         plan['source_versions']=data['versions']
         st.download_button('정책 자료·모델 검토표 JSON',dumps(plan),'policy-research-plan.json','application/json',key='policy_research_download')
+        from clicomap.planning.policy_workspace import assessment, readiness
+        from clicomap.reporting.policy_workspace import html_report, csv_report
+        review=assessment(plan,readiness(selected),region='미정 (자료 수집 검토)',period='미정',pollutant='미정',
+            boundary='선택한 정책 경로의 자료 요건 검토; 현장 대상 미확정',issues=['지역·사업·기간·비용 자료 미확보; 정량 효과 미산출'])
+        st.download_button('정책 자료·모델 검토표 HTML',html_report(review),'policy-research-review.html','text/html',key='policy_research_html')
+        st.download_button('정책 자료·모델 검토표 CSV',csv_report(review),'policy-research-review.csv','text/csv',key='policy_research_csv')
+        from clicomap.dashboard.policy_workspace import render as render_workspace
+        render_workspace(plan)
     st.caption('사업 설치·운영·정비 비용과 투자 수익, 사회적 비용·건강편익은 별도입니다. 지역 활동량·검증된 농도 반응이 없으면 수치 결과를 만들지 않습니다.')
