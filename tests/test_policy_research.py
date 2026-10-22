@@ -19,7 +19,9 @@ def material():
 
 def test_frozen_artifacts_and_reused_sources(material):
     for name,digest in material['audit']['outputs'].items():
-        assert sha256((BUNDLE/name).read_bytes()).hexdigest()==digest
+        payload=(BUNDLE/name).read_bytes()
+        assert b'\r\n' not in payload  # Must survive Git's LF normalization on Windows.
+        assert sha256(payload).hexdigest()==digest
     manifest=json.loads((BUNDLE/'source_manifest.json').read_text(encoding='utf-8'))
     assert sum(bool(s.get('reused')) for s in manifest['sources'])==4
     root=Path(__file__).resolve().parents[1]

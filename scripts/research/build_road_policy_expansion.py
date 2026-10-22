@@ -22,7 +22,7 @@ OUT = ROOT/'data/road_policy_expansion/2026-10-22'
 
 
 def save_json(name, value):
-    (OUT/name).write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    (OUT/name).write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n', encoding='utf-8', newline='\n')
 
 
 def save_csv(name, rows):

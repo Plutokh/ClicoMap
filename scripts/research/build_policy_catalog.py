@@ -232,7 +232,7 @@ def main():
             '공식 계획은 의도/사례 근거; 추진 목표와 검증된 실현효과를 구분',
             '13개 과거 CAPSS 분류와 2026 개편 분류의 교차표 미확보; 자동 재분류/합산 안 함'])
     OUT.mkdir(parents=True,exist_ok=True)
-    (OUT/'policy_catalog.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (OUT/'policy_catalog.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(len(entries),'policy pathways')
 
 

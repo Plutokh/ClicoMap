@@ -57,7 +57,7 @@ def main():
             outputs=[dict(output_type='stream',name='stdout',text=buffer.getvalue().splitlines(keepends=True))]))
     notebook=dict(cells=cells,nbformat=4,nbformat_minor=5,
         metadata=dict(kernelspec=dict(display_name='Python 3',language='python',name='python3')))
-    (OUT/'review_evidence.ipynb').write_text(json.dumps(notebook,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (OUT/'review_evidence.ipynb').write_text(json.dumps(notebook,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     print('Executed',len(CELLS),'cells.')
 
 
