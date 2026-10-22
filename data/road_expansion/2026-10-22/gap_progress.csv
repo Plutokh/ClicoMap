@@ -1,0 +1,17 @@
+﻿id,case_id,priority,previous_status,current_status,new_evidence,remaining_condition
+restriction_eligible,seoul_grade5_season5,P0,missing,still_missing,,단속 적발 건수에는 대상 운행량 분모가 없음
+restriction_activity,seoul_grade5_season5,P0,missing,partial_public_reference,observed_volume_coverage.csv; observed_speed_coverage.csv; regional_activity.csv,TOPIS5개월 관측 교통량·12월 링크 속도 및 TS 시도 주행거리. 대상등급별/우회/VKT 대표성·인과 변화는 미확보
+restriction_compliance,seoul_grade5_season5,P0,missing,still_missing,,46/94는 준수율 또는 운행 감소율이 아님
+restriction_calendar,seoul_grade5_season5,P0,missing,still_missing,,기간 공고는 일별 실제 운영 확인과 다름; 현 도우미 최대30일이라 계절 전체 직접 입력 불가
+restriction_cost,seoul_grade5_season5,P0,missing,still_missing,,과태료×적발수는 정책 비용이 아님; 연간 예산을 2일 비용으로 나누지 않음
+bus_replacement,seoul_ebus_2023,P0,missing,still_missing,,지원347대가 경유347대 추가 대체를 뜻하지 않음; CNG·신규증차·자연교체 분리
+bus_operations,seoul_ebus_2023,P0,missing,partial_public_reference,regional_activity.csv,사업용 승합차의 별도 규모·연료 주행 통계 확보. 실제 지원 버스 노선·전비·충전·운영일 미확보
+bus_capital,seoul_ebus_2023,P0,missing,still_missing,,38955백만원 보조금은 전체 차량 구매비나 총사업비 아님
+bus_cashflow,seoul_ebus_2023,P0,missing,still_missing,,연료 절감이 사업자 이익으로 귀속되는 계약인지 확인 필요
+bus_fiscal_split,seoul_ebus_2023,P1,missing,still_missing,,현재 국비 포함 집행액이며 시 자체 부담 아님
+bus_charger_match,seoul_ebus_2023,P1,missing,still_missing,,기존 서울 전체2511기·14342백만원 결산을 버스 전용으로 배분할 수 없음
+emission_factors,both,P0,missing,partial_reviewed_implementation,reviewed_factors.json,열간 NOx/PM2.5 87분기 및 열화 구현. 2020이후제작·전체차종·비배기·냉간·일부원문분기·CAPSS2023일치 남음
+concentration_response,both,P0,missing,still_missing,,배출 감소를 농도 변화로 단순 비례 환산하면 검증된 효과 아님
+health_baseline,both,P1,missing,still_missing,,2024 주민등록 인구와 전국 사망률은 2023 대상인구·기저위험의 대체 관측이 아님
+restriction_sensitivity,seoul_grade5_season5,P1,assumption_candidate,assumption_candidate,,자동 기본값을 넣지 않음; 선택한 값이 실제 실적 아님을 보고서에 보존
+investment_sensitivity,seoul_ebus_2023,P1,assumption_candidate,assumption_candidate,,현재 장기계획 최대5년. 버스 전 수명 평가에는 별도 기간 확장 필요

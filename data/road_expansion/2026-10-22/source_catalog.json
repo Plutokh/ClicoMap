@@ -1,0 +1,417 @@
+[
+  {
+    "file": "topis_home.html",
+    "url": "https://topis.seoul.go.kr/",
+    "role": "official_observed_activity_catalogue"
+  },
+  {
+    "file": "tmacs_size_catalogue.html",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg1700_01.jsp?mid=S3079",
+    "role": "official_survey_size_activity_catalogue"
+  },
+  {
+    "file": "sgg_vkt_2019_catalogue.html",
+    "url": "https://www.data.go.kr/data/15088483/fileData.do?recommendDataYn=Y",
+    "role": "historical_district_survey_catalogue"
+  },
+  {
+    "file": "capss_publications.html",
+    "url": "https://www.air.go.kr/article/list.do?boardId=8&menuId=49",
+    "role": "methodology_version_check"
+  },
+  {
+    "file": "sgg_vkt_2019.csv",
+    "url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003202423&fileDetailSn=1&insertDataPrcus=N",
+    "role": "historical_2019_district_survey_not_current"
+  },
+  {
+    "file": "topis_common.js",
+    "url": "https://topis.seoul.go.kr/js/common.js",
+    "role": "public_download_form_definition"
+  },
+  {
+    "file": "ts_size_layout.xml",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2100/LayOut/Tg1700_01_LayOutXml.jsp?width=75",
+    "role": "size_activity_column_definition"
+  },
+  {
+    "file": "ts_size_daily_2023_all.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_01",
+      "year": "2023",
+      "carUse": "전체"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "km/vehicle/day"
+  },
+  {
+    "file": "ts_size_annual_2023_all.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_02",
+      "year": "2023",
+      "carUse": "전체"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "thousand_km/year"
+  },
+  {
+    "file": "ts_fuel_annual_2023_all.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_04",
+      "year": "2023",
+      "carUse": "전체"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "thousand_km/year"
+  },
+  {
+    "file": "ts_size_daily_2023_business.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_01",
+      "year": "2023",
+      "carUse": "사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "km/vehicle/day"
+  },
+  {
+    "file": "ts_size_annual_2023_business.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_02",
+      "year": "2023",
+      "carUse": "사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "thousand_km/year"
+  },
+  {
+    "file": "ts_fuel_daily_2023_business.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_03",
+      "year": "2023",
+      "carUse": "사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "km/vehicle/day"
+  },
+  {
+    "file": "ts_fuel_annual_2023_business.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_04",
+      "year": "2023",
+      "carUse": "사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "thousand_km/year"
+  },
+  {
+    "file": "ts_size_daily_2023_private.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_01",
+      "year": "2023",
+      "carUse": "비사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "km/vehicle/day"
+  },
+  {
+    "file": "ts_size_annual_2023_private.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_02",
+      "year": "2023",
+      "carUse": "비사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "thousand_km/year"
+  },
+  {
+    "file": "ts_fuel_daily_2023_private.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_03",
+      "year": "2023",
+      "carUse": "비사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "km/vehicle/day"
+  },
+  {
+    "file": "ts_fuel_annual_2023_private.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_04",
+      "year": "2023",
+      "carUse": "비사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "thousand_km/year"
+  },
+  {
+    "file": "topis_speed_2023_catalogue.json",
+    "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+    "method": "POST",
+    "form": {
+      "blbdDivCd": "06",
+      "bdwrDivCd": "2023",
+      "mainBdwrRowNum": "12"
+    },
+    "role": "observed_station_activity_catalogue"
+  },
+  {
+    "file": "topis_volume_2023_catalogue.json",
+    "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+    "method": "POST",
+    "form": {
+      "blbdDivCd": "08",
+      "bdwrDivCd": "2023",
+      "mainBdwrRowNum": "12"
+    },
+    "role": "observed_station_activity_catalogue"
+  },
+  {
+    "file": "ts_size_daily_2024_all.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_01",
+      "year": "2024",
+      "carUse": "전체"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "km/vehicle/day"
+  },
+  {
+    "file": "ts_size_annual_2024_all.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_02",
+      "year": "2024",
+      "carUse": "전체"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "thousand_km/year"
+  },
+  {
+    "file": "ts_fuel_annual_2024_all.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_04",
+      "year": "2024",
+      "carUse": "전체"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "thousand_km/year"
+  },
+  {
+    "file": "ts_size_daily_2024_business.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_01",
+      "year": "2024",
+      "carUse": "사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "km/vehicle/day"
+  },
+  {
+    "file": "ts_size_annual_2024_business.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_02",
+      "year": "2024",
+      "carUse": "사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "thousand_km/year"
+  },
+  {
+    "file": "ts_fuel_daily_2024_business.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_03",
+      "year": "2024",
+      "carUse": "사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "km/vehicle/day"
+  },
+  {
+    "file": "ts_fuel_annual_2024_business.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_04",
+      "year": "2024",
+      "carUse": "사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "thousand_km/year"
+  },
+  {
+    "file": "ts_size_daily_2024_private.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_01",
+      "year": "2024",
+      "carUse": "비사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "km/vehicle/day"
+  },
+  {
+    "file": "ts_size_annual_2024_private.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_02",
+      "year": "2024",
+      "carUse": "비사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "thousand_km/year"
+  },
+  {
+    "file": "ts_fuel_daily_2024_private.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_03",
+      "year": "2024",
+      "carUse": "비사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "km/vehicle/day"
+  },
+  {
+    "file": "ts_fuel_annual_2024_private.json",
+    "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+    "method": "POST",
+    "form": {
+      "gubun": "Tg1700_04",
+      "year": "2024",
+      "carUse": "비사업용"
+    },
+    "role": "official_survey_estimate_not_policy_observation",
+    "unit": "thousand_km/year"
+  },
+  {
+    "file": "topis_speed_2024_catalogue.json",
+    "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+    "method": "POST",
+    "form": {
+      "blbdDivCd": "06",
+      "bdwrDivCd": "2024",
+      "mainBdwrRowNum": "12"
+    },
+    "role": "observed_station_activity_catalogue"
+  },
+  {
+    "file": "topis_volume_2024_catalogue.json",
+    "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+    "method": "POST",
+    "form": {
+      "blbdDivCd": "08",
+      "bdwrDivCd": "2024",
+      "mainBdwrRowNum": "12"
+    },
+    "role": "observed_station_activity_catalogue"
+  },
+  {
+    "file": "topis_volume_202311.xlsx",
+    "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+    "method": "POST",
+    "form": {
+      "apndFileNm": "11월 서울시 교통량 조사자료(2023).xlsx",
+      "apndFilePathNm": "170356337214315637075583277995.xlsx",
+      "bdwrSeq": "3858",
+      "blbdDivCd": "08"
+    },
+    "role": "observed_station_count_not_vkt"
+  },
+  {
+    "file": "topis_volume_202312.xlsx",
+    "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+    "method": "POST",
+    "form": {
+      "apndFileNm": "12월 서울시 교통량 조사자료(2023).xlsx",
+      "apndFilePathNm": "170556209965617200803091370343.xlsx",
+      "bdwrSeq": "3904",
+      "blbdDivCd": "08"
+    },
+    "role": "observed_station_count_not_vkt"
+  },
+  {
+    "file": "topis_volume_202401.xlsx",
+    "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+    "method": "POST",
+    "form": {
+      "apndFileNm": "01월 서울시 교통량 조사자료(2024).xlsx",
+      "apndFilePathNm": "170892923153021002928088432131.xlsx",
+      "bdwrSeq": "3953",
+      "blbdDivCd": "08"
+    },
+    "role": "observed_station_count_not_vkt"
+  },
+  {
+    "file": "topis_volume_202402.xlsx",
+    "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+    "method": "POST",
+    "form": {
+      "apndFileNm": "02월 서울시 교통량 조사자료(2024).xlsx",
+      "apndFilePathNm": "171141465718223053353774896238.xlsx",
+      "bdwrSeq": "4007",
+      "blbdDivCd": "08"
+    },
+    "role": "observed_station_count_not_vkt"
+  },
+  {
+    "file": "topis_volume_202403.xlsx",
+    "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+    "method": "POST",
+    "form": {
+      "apndFileNm": "03월 서울시 교통량 조사자료(2024).xlsx",
+      "apndFilePathNm": "171392149605125995192609695095.xlsx",
+      "bdwrSeq": "4073",
+      "blbdDivCd": "08"
+    },
+    "role": "observed_station_count_not_vkt"
+  },
+  {
+    "file": "topis_speed_202312.xlsx",
+    "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+    "method": "POST",
+    "form": {
+      "apndFileNm": "2023년 12월 서울시 차량통행속도.xlsx",
+      "apndFilePathNm": "170434131990216415023342260242.xlsx",
+      "bdwrSeq": "3875",
+      "blbdDivCd": "06"
+    },
+    "role": "observed_link_speed_not_speed_distribution"
+  }
+]

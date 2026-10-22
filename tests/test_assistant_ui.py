@@ -93,3 +93,29 @@ def test_new_policy_proposal_never_executes_previous_vehicle(assistant):
     assert not app.exception
     assert app.session_state['assistant_proposal']['calculable'] is False
     assert 'assistant_proposal_download' in {b.key for b in app.get('download_button')}
+
+
+def test_cohort_question_flow_proxy_calculation_download_and_stale(assistant):
+    app=assistant.button(key='assistant_example').click().run()
+    app.radio(key='assistant_emissions_method').set_value('차량군 주행·배출계수').run()
+    assert not app.exception
+    app.radio(key='vc_activity_mode').set_value('공식 시도 평균 대용값').run()
+    app.date_input(key='vc_start').set_value(date(2026,11,2))
+    app.number_input(key='vc_count').set_value(100)
+    app.text_input(key='vc_model').set_value('2010-01')
+    for key,value in [('policy_km',18.6),('temperature',15.),('ref_speed1',15.),('ref_speed2',40.),
+                      ('ref_share',40.),('pol_speed1',20.),('pol_speed2',45.),('pol_share',40.)]:
+        app.number_input(key='vc_'+key).set_value(value)
+    app.text_input(key='vc_device_note').set_value('합성 시나리오: 추가 저감장치 없음')
+    app.text_area(key='vc_note').set_value('합성 대수·연식·속도·정책 주행. 주행 기준만 공식 시도평균 대용')
+    app.checkbox(key='vc_confirmed').check()
+    button(app,'차량군 주행·배출계수로 계산').click().run()
+    assert not app.exception and not app.error
+    record=app.session_state['vc_record']
+    assert record['result']['totals']['NOx']['reduction_kg']>0
+    assert record['context']['proxy']['status']=='survey_proxy'
+    assert record['result']['health_benefit'] is None
+    assert {'vc_html','vc_csv','vc_json'} <= {b.key for b in app.get('download_button')}
+    app.number_input(key='vc_count').set_value(101).run()
+    assert any('변경' in w.value for w in app.warning)
+    assert 'vc_html' not in {b.key for b in app.get('download_button')}

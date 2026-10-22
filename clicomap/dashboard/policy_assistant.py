@@ -12,6 +12,7 @@ from . import planning_data as data
 
 EXAMPLE = '서울 강남구에서 차량통행을 이틀 간 규제한다고 했을 때 드는 비용과 건강 편익 알려줘'
 MODEL_NOTES = [
+    '차량군 방식: 검토된 차종·연료·제작연월·기온별 속도 함수에 실제 또는 명시한 대용 주행거리를 연결합니다. 속도별 VKT 가중 합·열화·물질별 장치 효율을 적용하며 열간 배기관 NOx·PM2.5만 산출합니다.',
     '배출량: 연간 도로 NOx 재고를 일별로 균등 배분하고 대상 비중·제외율·준수율·주행 감소·시간대 활동 비중을 곱합니다. 각 비율에는 비례하는 산술 모형이며 교통망 시뮬레이션이 아닙니다.',
     '일정: 실제 시행일과 운영시간을 반영합니다. 시간대 활동 비중은 운영시간/24와 다르므로 별도 근거가 필요합니다. 우회 운행·혼잡·속도·대체 교통의 반응은 자동 추정하지 않습니다.',
     '농도: 참고 건강평가의 배출→PM2.5 변환은 검증되지 않은 선형 가정입니다. NOx와 PM2.5의 대기화학을 재현하지 않습니다.',
@@ -172,6 +173,11 @@ def render():
         st.info(message)
     if intake['policy_kind'] != 'vehicle_restriction':
         _proposal(st.session_state['assistant_question'])
+        return
+    method = st.radio('배출 계산 방식', ['정책 비율 입력', '차량군 주행·배출계수'], key='assistant_emissions_method', horizontal=True)
+    if method == '차량군 주행·배출계수':
+        from .vehicle_cohorts import render as render_cohorts
+        render_cohorts(intake, geo)
         return
     spec, submitted = _conditions(intake, geo, capss)
     if submitted:

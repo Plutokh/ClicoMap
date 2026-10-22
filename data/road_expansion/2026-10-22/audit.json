@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "ts": {
+    "rows": 12744,
+    "regions": 18,
+    "provinces": 17,
+    "years": [
+      2023,
+      2024
+    ],
+    "duplicate_keys": 0,
+    "source_zeros": 336,
+    "missing": 0,
+    "method": "pre2025_weighted_survey_estimate",
+    "no_joint_age_fuel_size_distribution": true
+  },
+  "historical_district": {
+    "district_rows": 230,
+    "provinces": 16,
+    "derived_rows": 3450,
+    "year": 2019,
+    "current_year_ready": false,
+    "warning": "2019 행정구역·등록지 기반 과거 통계. 현재 경계로 자동 재매핑하지 않음."
+  },
+  "volume": {
+    "station_direction_days": 42256,
+    "stations": 139,
+    "start": "2023-11-01",
+    "end": "2024-03-31",
+    "complete_days": 32663,
+    "missing_hour_cells": 205654,
+    "duplicate_keys": 0,
+    "panel": {
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/station_daily.parquet",
+      "sha256": "35167e9d5de23a32b4b3ba35f853e3a3c5d854f94aee5e6642893d921f4aa499"
+    },
+    "interpretation": "통과 대수·관측 완결성. 해당 구 총 VKT·차종/등급별 활동량·정책 인과효과 아님."
+  },
+  "speed": {
+    "link_days": 157097,
+    "districts": 25,
+    "duplicate_keys": 0,
+    "period": "2023-12",
+    "hour_semantics": "원문01~24시 보존. 교통량0~23시와 자동 결합하지 않음.",
+    "valid_interpretation": "링크별 시간 집계 속도. 차량군별 VKT 가중 분포가 아니며 무가중 빈도로 배출계수 가중 불가."
+  },
+  "originals": 39,
+  "unavailable": 0,
+  "reused_sources": [
+    {
+      "path": "clicomap/data/raw/road_update_2026-10-07/capss_manual_vii.pdf",
+      "sha256": "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37",
+      "source_page": "https://www.air.go.kr/article/view.do?articleId=491&boardId=8&currentPageNo=1&menuId=49",
+      "retrieved_at_utc": "2026-10-07T07:13:12.652681+00:00"
+    },
+    {
+      "path": "clicomap/data/raw/road_update_2026-10-07/ts_fuel_vkt_2023.json",
+      "sha256": "7981c5baa6456b32ef9495d202be89abeff87f38a87cb2613a741c2180ae8eef",
+      "source_page": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg1700_02.jsp?mid=S3080",
+      "retrieved_at_utc": "2026-10-07T07:23:47.201133+00:00"
+    },
+    {
+      "path": "clicomap/data/raw/road_update_2026-10-07/ts_fuel_vkt_2024.json",
+      "sha256": "34a72b65157caf89a5a7accff249c75ad62ac862a0983a053e5cb8e3a66b3c54",
+      "source_page": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg1700_02.jsp?mid=S3080",
+      "retrieved_at_utc": "2026-10-07T07:23:49.200859+00:00"
+    }
+  ],
+  "reviewed_factor_branches": 87,
+  "factor_source_reused": {
+    "url": "https://www.air.go.kr/article/view.do?articleId=491&boardId=8&currentPageNo=1&menuId=49",
+    "raw_sha256": "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37",
+    "method": "CAPSS VII",
+    "published_on": "2025-04-29",
+    "original_path": "clicomap/data/raw/road_update_2026-10-07/capss_manual_vii.pdf",
+    "original_retrieved_on": "2026-10-07"
+  },
+  "outputs": {
+    "district_activity_2019.csv": "5bf139f58087f9ab9c01be579129f15ddf4a660fb455e24c95823e58d4901816",
+    "gap_progress.csv": "594176c0d24e0e15a6b38e7c890a3b32ab8b4377b37078dd2bc56b196fbc8d61",
+    "observed_speed_coverage.csv": "f8a057847081cef93c1220e88b27ebf5bf038dadd8828c6a790293c6a47193ec",
+    "observed_speed_examples.csv": "2d1a96975568031c88567c289eeaf90838a132da0fc1cf99ad32341790ee684b",
+    "observed_volume_coverage.csv": "7e7db33be7964cb2e687dcc66fee41172a6d85b8c011ed57c33e500f43c7e680",
+    "observed_volume_examples.csv": "2d6edc486b7c288bde2a26efc3d2dc49b85afd695c6a3de0269941c324ff6b2f",
+    "regional_activity.csv": "3b5f440609d13b7a35217a64f9b258cc5d1ccb96a8dcf026e43b33e5a1ef2562",
+    "regional_coverage.csv": "50a7214588c4508ab33291f60226f6a0e8e498a5516c787f014d23cea87f81f2",
+    "regional_model_examples.json": "7091f4866cc48e6308226aacf6c61ca927557428d82423226adfa855ed79dc2b",
+    "reviewed_factors.json": "418092ad983192ecd12c7ca6393a55b34a887fe638f75924697a47030e37f095",
+    "source_catalog.json": "cdaefccfdd817d6799ba71f972f1677b67d71d3ccc3ca31e2273c7be2c0975e5",
+    "source_manifest.json": "49accb6c5ad7bcaa20d20025ec40bc1bc047b5d1b193283dc2874570b24736bf"
+  }
+}

@@ -1,0 +1,733 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "file": "topis_home.html",
+      "url": "https://topis.seoul.go.kr/",
+      "role": "official_observed_activity_catalogue",
+      "retrieved_at_utc": "2026-10-22T08:55:52.165962+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/",
+      "content_type": "text/html; charset=UTF-8",
+      "content_disposition": null,
+      "bytes": 114747,
+      "sha256": "070882233519b2c57bf866996d545b7e4d8f22c3b653d0e01a77cede6908551f",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_home.html"
+    },
+    {
+      "file": "tmacs_size_catalogue.html",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg1700_01.jsp?mid=S3079",
+      "role": "official_survey_size_activity_catalogue",
+      "retrieved_at_utc": "2026-10-22T08:55:52.166476+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg1700_01.jsp?mid=S3079",
+      "content_type": "text/html;charset=UTF-8",
+      "content_disposition": null,
+      "bytes": 112165,
+      "sha256": "e9a4f78034f8398f2e8a06a88ce520b0cdf8e94bfa3e2433696ae829f3daa1bf",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/tmacs_size_catalogue.html"
+    },
+    {
+      "file": "sgg_vkt_2019_catalogue.html",
+      "url": "https://www.data.go.kr/data/15088483/fileData.do?recommendDataYn=Y",
+      "role": "historical_district_survey_catalogue",
+      "retrieved_at_utc": "2026-10-22T08:55:52.167481+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://www.data.go.kr/data/15088483/fileData.do?recommendDataYn=Y",
+      "content_type": "text/html;charset=UTF-8",
+      "content_disposition": null,
+      "bytes": 213114,
+      "sha256": "c892e93a45b95c6ff47d9e9aab77f801c31fea8a4e479fe846a429919970718d",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/sgg_vkt_2019_catalogue.html"
+    },
+    {
+      "file": "capss_publications.html",
+      "url": "https://www.air.go.kr/article/list.do?boardId=8&menuId=49",
+      "role": "methodology_version_check",
+      "retrieved_at_utc": "2026-10-22T08:55:52.167481+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://www.air.go.kr/article/list.do?boardId=8&menuId=49",
+      "content_type": "text/html;charset=UTF-8",
+      "content_disposition": null,
+      "bytes": 82391,
+      "sha256": "fa500e3d65d2d5eb41422bfa4bb58c5a852a1e3da983531809b7ed7c29fcf3c2",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/capss_publications.html"
+    },
+    {
+      "file": "sgg_vkt_2019.csv",
+      "url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003202423&fileDetailSn=1&insertDataPrcus=N",
+      "role": "historical_2019_district_survey_not_current",
+      "retrieved_at_utc": "2026-10-22T08:57:43.430934+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003202423&fileDetailSn=1&insertDataPrcus=N",
+      "content_type": "application/octet-stream; charset=UTF-8",
+      "content_disposition": "attachment; filename=\"ì©ëë³ì°¨ì¢ë³ìêµ°êµ¬ë³ ì¼íê·  ìëì°¨ì£¼íê±°ë¦¬(2019ë).csv\"",
+      "bytes": 21479,
+      "sha256": "102f2cd1ddee5dddd22763640a42623311c346574763c7d793ee61e05c9bfc9d",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/sgg_vkt_2019.csv"
+    },
+    {
+      "file": "topis_common.js",
+      "url": "https://topis.seoul.go.kr/js/common.js",
+      "role": "public_download_form_definition",
+      "retrieved_at_utc": "2026-10-22T08:57:43.465318+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/js/common.js",
+      "content_type": "text/javascript",
+      "content_disposition": null,
+      "bytes": 13667,
+      "sha256": "f18a600b54ff740b9860e78128281af7681109b0423764bf25dd1cc8a315381b",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_common.js"
+    },
+    {
+      "file": "ts_size_layout.xml",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2100/LayOut/Tg1700_01_LayOutXml.jsp?width=75",
+      "role": "size_activity_column_definition",
+      "retrieved_at_utc": "2026-10-22T08:57:43.478607+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2100/LayOut/Tg1700_01_LayOutXml.jsp?width=75",
+      "content_type": "text/xml; charset=utf-8",
+      "content_disposition": null,
+      "bytes": 4941,
+      "sha256": "3be4da240cbc54e16e5bf80df8513f048a08d4db905f170a4423f431c0530726",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_layout.xml"
+    },
+    {
+      "file": "ts_size_daily_2023_all.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_01",
+        "year": "2023",
+        "carUse": "전체"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "km/vehicle/day",
+      "retrieved_at_utc": "2026-10-22T08:57:43.517279+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 12107,
+      "sha256": "8d81f47f7272056ad66d97efea9a4451f3d2adc7de998eb75f3692b129e6864d",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_daily_2023_all.json"
+    },
+    {
+      "file": "ts_size_annual_2023_all.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_02",
+        "year": "2023",
+        "carUse": "전체"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "thousand_km/year",
+      "retrieved_at_utc": "2026-10-22T08:57:43.575835+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 14497,
+      "sha256": "b0d3527112056be8985944a462126bcaded9cd05f7ecc62b93ea01ef2d5b3997",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_annual_2023_all.json"
+    },
+    {
+      "file": "ts_fuel_annual_2023_all.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_04",
+        "year": "2023",
+        "carUse": "전체"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "thousand_km/year",
+      "retrieved_at_utc": "2026-10-22T08:57:43.598349+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 10047,
+      "sha256": "2b4b825a3baf5d9e0ce5612baeb7560f454ee8c0ddfa9ba871cd56b69b9f8c6d",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_fuel_annual_2023_all.json"
+    },
+    {
+      "file": "ts_size_daily_2023_business.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_01",
+        "year": "2023",
+        "carUse": "사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "km/vehicle/day",
+      "retrieved_at_utc": "2026-10-22T08:57:43.631355+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 12333,
+      "sha256": "7f6b32d8445cad5e747c785d3996ef6622bc2dc1550638371cc6d6f540547413",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_daily_2023_business.json"
+    },
+    {
+      "file": "ts_size_annual_2023_business.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_02",
+        "year": "2023",
+        "carUse": "사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "thousand_km/year",
+      "retrieved_at_utc": "2026-10-22T08:57:43.734933+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 13945,
+      "sha256": "046be843f5d36a890a90284438846c8b5a5e273984a27f9c3c714cec99e58539",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_annual_2023_business.json"
+    },
+    {
+      "file": "ts_fuel_daily_2023_business.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_03",
+        "year": "2023",
+        "carUse": "사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "km/vehicle/day",
+      "retrieved_at_utc": "2026-10-22T08:57:43.744454+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 8491,
+      "sha256": "f694c232e5c5a7b039f6c401e6856932ca213b2139b5f65ed9b661acc8af2093",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_fuel_daily_2023_business.json"
+    },
+    {
+      "file": "ts_fuel_annual_2023_business.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_04",
+        "year": "2023",
+        "carUse": "사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "thousand_km/year",
+      "retrieved_at_utc": "2026-10-22T08:57:43.751458+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 9700,
+      "sha256": "bca8fe18a10788024fa936619041324c717b6ef7d57ac9274d6cbfa5aed97789",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_fuel_annual_2023_business.json"
+    },
+    {
+      "file": "ts_size_daily_2023_private.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_01",
+        "year": "2023",
+        "carUse": "비사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "km/vehicle/day",
+      "retrieved_at_utc": "2026-10-22T08:57:43.914633+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 12264,
+      "sha256": "1e99f0f8a9915ab5c09735a20201171e53b758141648b430d2a1831434486e0d",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_daily_2023_private.json"
+    },
+    {
+      "file": "ts_size_annual_2023_private.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_02",
+        "year": "2023",
+        "carUse": "비사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "thousand_km/year",
+      "retrieved_at_utc": "2026-10-22T08:57:43.933637+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 14584,
+      "sha256": "514503827cc1b3a20eeb668885fdd60967f13acd3fb5ec3ad86e4ef43e0429d9",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_annual_2023_private.json"
+    },
+    {
+      "file": "ts_fuel_daily_2023_private.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_03",
+        "year": "2023",
+        "carUse": "비사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "km/vehicle/day",
+      "retrieved_at_utc": "2026-10-22T08:57:43.943636+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 8417,
+      "sha256": "5ae2f7699e7ec64d08f1e81defd77528a4d31a9b8acfb60bf881f7692bbecc6a",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_fuel_daily_2023_private.json"
+    },
+    {
+      "file": "ts_fuel_annual_2023_private.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_04",
+        "year": "2023",
+        "carUse": "비사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "thousand_km/year",
+      "retrieved_at_utc": "2026-10-22T08:57:43.976694+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 10110,
+      "sha256": "674d9a06fceaafb8130fcfdafa55676110956a424ce2a545901d1744f961c5f3",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_fuel_annual_2023_private.json"
+    },
+    {
+      "file": "topis_speed_2023_catalogue.json",
+      "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "method": "POST",
+      "form": {
+        "blbdDivCd": "06",
+        "bdwrDivCd": "2023",
+        "mainBdwrRowNum": "12"
+      },
+      "role": "observed_station_activity_catalogue",
+      "retrieved_at_utc": "2026-10-22T08:57:44.136271+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "content_type": "application/json;charset=UTF-8",
+      "content_disposition": null,
+      "bytes": 4790,
+      "sha256": "64a28f1cbe0a2cfba0539e7cc1a9958f5fa9b309ed6f3831d0832e411756a5e3",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_speed_2023_catalogue.json"
+    },
+    {
+      "file": "topis_volume_2023_catalogue.json",
+      "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "method": "POST",
+      "form": {
+        "blbdDivCd": "08",
+        "bdwrDivCd": "2023",
+        "mainBdwrRowNum": "12"
+      },
+      "role": "observed_station_activity_catalogue",
+      "retrieved_at_utc": "2026-10-22T08:57:44.159824+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "content_type": "application/json;charset=UTF-8",
+      "content_disposition": null,
+      "bytes": 4889,
+      "sha256": "629e476bfa83ca510bdb7a8eeb20841a3b6d59bd5947799207fb08b9d8b5a93e",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_volume_2023_catalogue.json"
+    },
+    {
+      "file": "ts_size_daily_2024_all.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_01",
+        "year": "2024",
+        "carUse": "전체"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "km/vehicle/day",
+      "retrieved_at_utc": "2026-10-22T08:57:44.172478+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 13231,
+      "sha256": "44b2a02cf7897e2814654b11959bfd1e048930a6c97454f70558dcd4037b2d49",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_daily_2024_all.json"
+    },
+    {
+      "file": "ts_size_annual_2024_all.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_02",
+        "year": "2024",
+        "carUse": "전체"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "thousand_km/year",
+      "retrieved_at_utc": "2026-10-22T08:57:44.176477+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 14499,
+      "sha256": "c8d7ab4f069620aaf113f6c1383e617c59c53a5de6599769e038ad7c0c43c7b1",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_annual_2024_all.json"
+    },
+    {
+      "file": "ts_fuel_annual_2024_all.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_04",
+        "year": "2024",
+        "carUse": "전체"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "thousand_km/year",
+      "retrieved_at_utc": "2026-10-22T08:57:44.208504+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 10075,
+      "sha256": "7284e6b89b0aa3351a15609fb34ef28235326bacbd41c1296828c932de75e4d0",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_fuel_annual_2024_all.json"
+    },
+    {
+      "file": "ts_size_daily_2024_business.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_01",
+        "year": "2024",
+        "carUse": "사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "km/vehicle/day",
+      "retrieved_at_utc": "2026-10-22T08:57:44.241509+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 13390,
+      "sha256": "a9f321d4f610d3b1f30c7de05b218db9bd7e84a72e623d4e27b9a2faacad13f9",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_daily_2024_business.json"
+    },
+    {
+      "file": "ts_size_annual_2024_business.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_02",
+        "year": "2024",
+        "carUse": "사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "thousand_km/year",
+      "retrieved_at_utc": "2026-10-22T08:57:44.372593+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 13951,
+      "sha256": "3e21e4d9b6f2e525dbee0f90690eb95ceda5dc877d3ede428a52cc101ac352fe",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_annual_2024_business.json"
+    },
+    {
+      "file": "ts_fuel_daily_2024_business.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_03",
+        "year": "2024",
+        "carUse": "사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "km/vehicle/day",
+      "retrieved_at_utc": "2026-10-22T08:57:44.375595+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 9219,
+      "sha256": "ab7183435690bbddb83596dbc130b95901c37f0b5ed623d1d046c7968f4e47a2",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_fuel_daily_2024_business.json"
+    },
+    {
+      "file": "ts_fuel_annual_2024_business.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_04",
+        "year": "2024",
+        "carUse": "사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "thousand_km/year",
+      "retrieved_at_utc": "2026-10-22T08:57:44.402671+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 9717,
+      "sha256": "56e454f6d6ff32216116ae9bd546283e1a27be916c1c4cc556a61cf57fe70208",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_fuel_annual_2024_business.json"
+    },
+    {
+      "file": "ts_size_daily_2024_private.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_01",
+        "year": "2024",
+        "carUse": "비사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "km/vehicle/day",
+      "retrieved_at_utc": "2026-10-22T08:57:44.421671+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 13353,
+      "sha256": "a37c217199e0191c99f982af32f9d5aa39413e481430d50639036c5fa64544fe",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_daily_2024_private.json"
+    },
+    {
+      "file": "ts_size_annual_2024_private.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_02",
+        "year": "2024",
+        "carUse": "비사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "thousand_km/year",
+      "retrieved_at_utc": "2026-10-22T08:57:44.571782+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 14587,
+      "sha256": "22437914f3573be1d681f4826cd6a641b9c1cc832d153a68262b5e1ff699a62d",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_annual_2024_private.json"
+    },
+    {
+      "file": "ts_fuel_daily_2024_private.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_03",
+        "year": "2024",
+        "carUse": "비사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "km/vehicle/day",
+      "retrieved_at_utc": "2026-10-22T08:57:44.603241+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 9228,
+      "sha256": "41fb60fca26151cf1737ccb59e1b558ff76e1ee73fd98c1bd67b34b0d1d50e2a",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_fuel_daily_2024_private.json"
+    },
+    {
+      "file": "ts_fuel_annual_2024_private.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_04",
+        "year": "2024",
+        "carUse": "비사업용"
+      },
+      "role": "official_survey_estimate_not_policy_observation",
+      "unit": "thousand_km/year",
+      "retrieved_at_utc": "2026-10-22T08:57:44.606240+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "content_type": "text/xml;charset=utf-8",
+      "content_disposition": null,
+      "bytes": 10139,
+      "sha256": "8060ece132c0cb54fcffeff1c1e6e145944d335045dc57b554a65fbc37493a2f",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_fuel_annual_2024_private.json"
+    },
+    {
+      "file": "topis_speed_2024_catalogue.json",
+      "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "method": "POST",
+      "form": {
+        "blbdDivCd": "06",
+        "bdwrDivCd": "2024",
+        "mainBdwrRowNum": "12"
+      },
+      "role": "observed_station_activity_catalogue",
+      "retrieved_at_utc": "2026-10-22T08:57:44.629239+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "content_type": "application/json;charset=UTF-8",
+      "content_disposition": null,
+      "bytes": 4807,
+      "sha256": "03062f80eee0e85f9b0b91c7522447ef94ff6fc46be4e7f5e5e6ad13eaecbc64",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_speed_2024_catalogue.json"
+    },
+    {
+      "file": "topis_volume_2024_catalogue.json",
+      "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "method": "POST",
+      "form": {
+        "blbdDivCd": "08",
+        "bdwrDivCd": "2024",
+        "mainBdwrRowNum": "12"
+      },
+      "role": "observed_station_activity_catalogue",
+      "retrieved_at_utc": "2026-10-22T08:57:44.691276+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "content_type": "application/json;charset=UTF-8",
+      "content_disposition": null,
+      "bytes": 4890,
+      "sha256": "551b8606f18d1d3dbf17462d817cd980a7f8036f48beb78b3479c799e2656c75",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_volume_2024_catalogue.json"
+    },
+    {
+      "file": "topis_volume_202311.xlsx",
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "method": "POST",
+      "form": {
+        "apndFileNm": "11월 서울시 교통량 조사자료(2023).xlsx",
+        "apndFilePathNm": "170356337214315637075583277995.xlsx",
+        "bdwrSeq": "3858",
+        "blbdDivCd": "08"
+      },
+      "role": "observed_station_count_not_vkt",
+      "retrieved_at_utc": "2026-10-22T08:58:39.645217+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "content_type": "application/download; charset=utf-8",
+      "content_disposition": "attachment; filename=11%EC%9B%94 %EC%84%9C%EC%9A%B8%EC%8B%9C %EA%B5%90%ED%86%B5%EB%9F%89 %EC%A1%B0%EC%82%AC%EC%9E%90%EB%A3%8C%282023%29.xlsx;",
+      "bytes": 1425401,
+      "sha256": "ffe6a4dee96623af8e9693473cd46be1568b83f0fe0fa60ee39a9fb03c36c165",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_volume_202311.xlsx"
+    },
+    {
+      "file": "topis_volume_202312.xlsx",
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "method": "POST",
+      "form": {
+        "apndFileNm": "12월 서울시 교통량 조사자료(2023).xlsx",
+        "apndFilePathNm": "170556209965617200803091370343.xlsx",
+        "bdwrSeq": "3904",
+        "blbdDivCd": "08"
+      },
+      "role": "observed_station_count_not_vkt",
+      "retrieved_at_utc": "2026-10-22T08:58:39.648214+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "content_type": "application/download; charset=utf-8",
+      "content_disposition": "attachment; filename=12%EC%9B%94 %EC%84%9C%EC%9A%B8%EC%8B%9C %EA%B5%90%ED%86%B5%EB%9F%89 %EC%A1%B0%EC%82%AC%EC%9E%90%EB%A3%8C%282023%29.xlsx;",
+      "bytes": 1473538,
+      "sha256": "23d8a03ccc71edcb64a20b2acdc6c04bd13f5d885b3fd887d103fff2e16c8044",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_volume_202312.xlsx"
+    },
+    {
+      "file": "topis_volume_202401.xlsx",
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "method": "POST",
+      "form": {
+        "apndFileNm": "01월 서울시 교통량 조사자료(2024).xlsx",
+        "apndFilePathNm": "170892923153021002928088432131.xlsx",
+        "bdwrSeq": "3953",
+        "blbdDivCd": "08"
+      },
+      "role": "observed_station_count_not_vkt",
+      "retrieved_at_utc": "2026-10-22T08:58:39.648214+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "content_type": "application/download; charset=utf-8",
+      "content_disposition": "attachment; filename=01%EC%9B%94 %EC%84%9C%EC%9A%B8%EC%8B%9C %EA%B5%90%ED%86%B5%EB%9F%89 %EC%A1%B0%EC%82%AC%EC%9E%90%EB%A3%8C%282024%29.xlsx;",
+      "bytes": 1461721,
+      "sha256": "cac5304a53b6b8647015c92871703d597322759fdc17434542f9b2e850bb5c5d",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_volume_202401.xlsx"
+    },
+    {
+      "file": "topis_volume_202402.xlsx",
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "method": "POST",
+      "form": {
+        "apndFileNm": "02월 서울시 교통량 조사자료(2024).xlsx",
+        "apndFilePathNm": "171141465718223053353774896238.xlsx",
+        "bdwrSeq": "4007",
+        "blbdDivCd": "08"
+      },
+      "role": "observed_station_count_not_vkt",
+      "retrieved_at_utc": "2026-10-22T08:58:39.655513+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "content_type": "application/download; charset=utf-8",
+      "content_disposition": "attachment; filename=02%EC%9B%94 %EC%84%9C%EC%9A%B8%EC%8B%9C %EA%B5%90%ED%86%B5%EB%9F%89 %EC%A1%B0%EC%82%AC%EC%9E%90%EB%A3%8C%282024%29.xlsx;",
+      "bytes": 1371543,
+      "sha256": "75c0963890967c4e114e964676788be7fb9871b3719e23612224d6defdf83e07",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_volume_202402.xlsx"
+    },
+    {
+      "file": "topis_volume_202403.xlsx",
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "method": "POST",
+      "form": {
+        "apndFileNm": "03월 서울시 교통량 조사자료(2024).xlsx",
+        "apndFilePathNm": "171392149605125995192609695095.xlsx",
+        "bdwrSeq": "4073",
+        "blbdDivCd": "08"
+      },
+      "role": "observed_station_count_not_vkt",
+      "retrieved_at_utc": "2026-10-22T08:58:39.892953+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "content_type": "application/download; charset=utf-8",
+      "content_disposition": "attachment; filename=03%EC%9B%94 %EC%84%9C%EC%9A%B8%EC%8B%9C %EA%B5%90%ED%86%B5%EB%9F%89 %EC%A1%B0%EC%82%AC%EC%9E%90%EB%A3%8C%282024%29.xlsx;",
+      "bytes": 1512551,
+      "sha256": "1782ecbdcf56c22277ff90deb1a4fb0afa6d33c4cfbf94519144401c5deb172e",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_volume_202403.xlsx"
+    },
+    {
+      "file": "topis_speed_202312.xlsx",
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "method": "POST",
+      "form": {
+        "apndFileNm": "2023년 12월 서울시 차량통행속도.xlsx",
+        "apndFilePathNm": "170434131990216415023342260242.xlsx",
+        "bdwrSeq": "3875",
+        "blbdDivCd": "06"
+      },
+      "role": "observed_link_speed_not_speed_distribution",
+      "retrieved_at_utc": "2026-10-22T08:58:39.962192+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "content_type": "application/download; charset=utf-8",
+      "content_disposition": "attachment; filename=2023%EB%85%84 12%EC%9B%94 %EC%84%9C%EC%9A%B8%EC%8B%9C %EC%B0%A8%EB%9F%89%ED%86%B5%ED%96%89%EC%86%8D%EB%8F%84.xlsx;",
+      "bytes": 36165157,
+      "sha256": "be34055b0d9bd3b8ec7e071238afc1e865f2c7c9c9bac6785113b6b13bb9029f",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_speed_202312.xlsx"
+    }
+  ],
+  "note": "Downloaded means bytes preserved; applicability and schema checks are in audit.json. Frozen prior sources are reused separately."
+}
