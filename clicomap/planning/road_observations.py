@@ -2,7 +2,14 @@
 from copy import deepcopy
 import math
 
-from clicomap.data_access.regional_roads import categories
+
+def categories(row, vehicle_type):
+    """Broad source taxonomy compatibility; no loading or fuel/age disaggregation."""
+    labels = {'total':'원문 전체 통과량', 'passenger':'승용차', 'taxi':'택시', 'bus_large':'대형버스'}
+    if row.get('class_scheme')=='daegu_combined_taxi':
+        labels['passenger']='승용차·택시 합산'
+    allowed = ('total','passenger','taxi') if vehicle_type.startswith('passenger_small') else ('total','bus_large')
+    return {key:labels[key] for key in allowed if row.get(key) is not None}
 
 
 def _number(value, label, lo, hi):

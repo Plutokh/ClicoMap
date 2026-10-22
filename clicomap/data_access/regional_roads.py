@@ -4,6 +4,8 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from clicomap.planning.road_observations import categories
+
 ROOT = Path(__file__).resolve().parents[2]
 BUNDLE = ROOT/'data/regional_roads/2026-10-22'
 COUNT_COLUMNS = ('total','passenger','van','taxi','bus_medium','bus_large','motorcycle',
@@ -39,12 +41,3 @@ def load_regional_roads(path=BUNDLE):
 
 def for_region(rows, region):
     return [dict(row) for row in rows if row['region_code']==str(region)[:2]]
-
-
-def categories(row, vehicle_type):
-    """Only compatible broad groups; every fuel/age/size assignment still needs a share."""
-    labels = {'total':'원문 전체 통과량', 'passenger':'승용차', 'taxi':'택시', 'bus_large':'대형버스'}
-    if row.get('class_scheme')=='daegu_combined_taxi':
-        labels['passenger']='승용차·택시 합산'
-    allowed = ('total','passenger','taxi') if vehicle_type.startswith('passenger_small') else ('total','bus_large')
-    return {key:labels[key] for key in allowed if row.get(key) is not None}
