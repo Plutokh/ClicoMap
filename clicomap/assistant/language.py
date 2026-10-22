@@ -10,7 +10,14 @@ PERCENT_LABELS = {'target_share': r'대상\s*(?:차량의\s*도로\s*배출\s*)?
 PERCENT_KEYS = set(PERCENT_LABELS)
 ALLOWED = {'region', 'region_name', 'start', 'days', 'target_group', *PERCENT_KEYS,
            'daily_start_hour', 'daily_end_hour'}
-UNSUPPORTED = r'혼잡\s*통행료|주차\s*요금|대중교통|증편|저배출\s*구역|재택|도로\s*청소|사업장|공장|산업|전기차|보조금|통행료'
+UNSUPPORTED = (r'혼잡\s*통행료|주차\s*요금|대중교통|증편|저배출\s*구역|재택|도로\s*청소|사업장|공장|산업|전기차|보조금|통행료'
+               r'|보일러|히트펌프|공사장|건설기계|세륜|방진막|살수|재비산|항만|선박|육상전원|하역|농업|축산|축사'
+               r'|분뇨|비료|암모니아|영농|소각|조리|급식|도료|용제|세탁소|주유소|집진|탈질|탈황|발전소'
+               r'|공기청정|환기|지하역사|도시숲|가로수|바람길|측정망|센서|단열|창호'
+               r'|공동배송|신호최적화|공회전|에코드라이빙|배출가스점검|조기폐차|수소차|전동화'
+               r'|야적|방풍|비포장|타이어|브레이크|급식|화목|장작|펠릿|질소저감|저단백|바이오가스'
+               r'|폐기물|유증기|석탄|태양광|풍력|재생에너지|저유황|펜스라인|쉼터|마스크'
+               r'|(?<![a-zA-Z])(?:AMP|GHP|LDAR|RTO|HEPA|DPF|SCR|SNCR|BRT)(?![a-zA-Z])')
 
 
 def _normal(value):
@@ -89,7 +96,7 @@ def _local(text, regions):
         fields['target_group'] = '지역 내 도로 차량 전체'
     elif '화물차' in text:
         fields['target_group'] = '화물차'
-    kind = ('proposal' if re.search(UNSUPPORTED, text) else 'vehicle_restriction'
+    kind = ('proposal' if re.search(UNSUPPORTED, normalized, re.I) else 'vehicle_restriction'
             if re.search(r'(?:차량|운행|통행|2부제)', text) and re.search(r'규제|제한|금지|2부제', text) else 'unknown')
     return fields, kind, warnings
 

@@ -2,11 +2,15 @@
 import streamlit as st
 
 from clicomap.data_access.regional_roads import load_regional_roads, for_region, categories, UNIT_LABELS
+from clicomap.data_access.policy_research import load_research, attach_lengths, link_candidates
 
 
 def render(region, profile):
     try:
         volumes,speeds,versions=load_regional_roads()
+        research=load_research()
+        speeds=attach_lengths(speeds,research)
+        versions={**versions,'road_connections':research['versions']}
     except (OSError,ValueError,KeyError) as exc:
         st.error('지역 도로 관측자료를 확인할 수 없습니다: '+str(exc))
         return None,{}
@@ -51,11 +55,30 @@ def render(region, profile):
         st.warning('미확인·0·미지원 범위 또는 불명확한 속도는 계산에 사용할 수 없습니다.')
     if speed.get('source_length_km') is not None:
         st.caption(f"속도 조사 가로축 전체 길이 {speed['source_length_km']:g} km는 교통량 지점의 대표 구간거리로 자동 사용하지 않습니다.")
+        if speed.get('road_length_reference'):
+            r=speed['road_length_reference']
+            st.caption(f"거리 원문: {r['start']} → {r['end']} · {r['source_file']} PDF {r['source_page']}쪽. 가로명·시종점 대조이며 도로 위상 매칭은 미검증입니다.")
+    candidates=[r for r in link_candidates(volume,research) if r['direction_candidate']]
+    distance_reference=None
+    if candidates:
+        mode=st.radio('대표 거리 근거',['직접 입력','공식 도로 링크의 공간 후보'],key='vcr_distance_basis',horizontal=True)
+        if mode=='공식 도로 링크의 공간 후보':
+            labels={r['id']:f"{r['road_name']} · 링크 {r['link_id']} · {r['length_km']:g} km" for r in candidates}
+            cid=st.selectbox('공식 도로 링크 후보',list(labels),format_func=labels.get,key='vcr_link')
+            distance_reference=next(r for r in candidates if r['id']==cid)
+            st.warning('공식 길이·형상을 확보한 공간 후보입니다. 2024년 검지기-링크 공식 대응은 미확인입니다. 선택한 속도는 별도 가로축의 대용이며 현재 지도 속도는 계산에 사용하지 않습니다.')
+            accepted=st.checkbox('2024~2026 도로 형상이 같고 선택한 관측 차로의 교통량이 링크 전 구간에서 일정하다고 가정합니다.',key='vcr_link_confirmed')
+            distance_reference={**distance_reference,'spatial_transfer_confirmed':accepted}
     a,b=st.columns(2)
-    distance=a.number_input('통과대수에 적용할 대표 구간거리 (km)',min_value=.001,max_value=1000.,value=None,key='vcr_distance')
+    if distance_reference:
+        distance=distance_reference['length_km']
+        a.metric('공식 링크 길이 (km)',f'{distance:g}')
+    else:
+        distance=a.number_input('통과대수에 적용할 대표 구간거리 (km)',min_value=.001,max_value=1000.,value=None,key='vcr_distance')
     fraction=b.number_input('이 연료·제작연월·규모 차량군의 배분 비중 (%)',0.,100.,value=None,key='vcr_fraction')
     note=st.text_area('지점·방향·시간·차량군과 평가 시기로의 전용 근거 또는 가정',key='vcr_note',max_chars=1500)
     confirmed=st.checkbox('원문 관측과 VKT 환산·속도 전용을 구분하고, 선택한 관측 시간구간을 평가일마다 1회 반복하는 가정을 확인했습니다.',key='vcr_confirmed')
     return dict(volume=volume,speed=speed,category=category,distance_km=distance,
+                distance_reference=distance_reference,
                 fleet_fraction=fraction/100 if fraction is not None else None,
                 transfer_note=note,confirmed=confirmed,status='conditional_road_transfer'),versions

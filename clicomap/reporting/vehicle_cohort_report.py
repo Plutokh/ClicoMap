@@ -55,11 +55,16 @@ def report_html(record):
         p=c.get('road_observation_provenance')
         if not p: continue
         v,s=p['volume_observation'],p['speed_observation']
+        distance_info=''
+        if p.get('distance_reference'):
+            d=p['distance_reference']
+            distance_info=f"<p>거리 근거: 공식 링크 {e(d['link_id'])}, {e(d['length_km'])} km, 원문 SHA-256 {e(d['source_sha256'])}. 공간 후보.</p><p>{e(p['distance_assumption'])}</p>"
         observations.append(f'''<h2>관측값·대용값·가정 구분</h2>
 <p>원문 관측 통과량: {e(v[p['category']])} {e(UNIT_LABELS.get(v['unit'],v['unit']))} · {e(v['location'])} · {e(v['direction'])} · {e(v['window'])} · {e(v['period'])}.</p>
 <p>원문 관측 도로 속도: {e(s['speed_kmh'])} km/h · {e(s['location'])} · {e(s['direction'])} · {e(s['window'])} · {e(s['period'])}.</p>
 <p>속도 적용: {e(p['speed_usage'])}. 지점·가로축·시간·차량군 결합 미검증.</p>
 <p>환산 가정: 대표 구간거리 {e(p['distance_km'])} km × 차량군 배분비 {e(p['fleet_fraction'])} × 관측 시간구간 반복 {e(p['repetitions'])}회.</p>
+{distance_info}
 <p>조건부 기준 VKT: {e(p['reference_total_vkt_km'])} 차량·km. {e(p['scope'])}.</p>
 <p>전용 근거/가정: {e(p['transfer_note'])}</p>
 <p>교통량 원문 {e(v['source_file'])}, 행 {e(v['source_row'])}, PDF 쪽 {e(v['source_page'])}, SHA-256 {e(v['source_sha256'])}.</p>

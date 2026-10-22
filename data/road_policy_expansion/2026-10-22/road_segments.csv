@@ -1,0 +1,263 @@
+id,region_code,road_name,start,end,direction,length_km,vehicle_scope,source_file,source_page,source_row,source_period,status
+BS-C1,26,중앙대로,옛시청교차로,부산종합버스터미널,원문 양방향 가로축,22.8,passenger,busan_2024_speed.pdf,42,2,2024-10,source_defined_corridor
+BS-C2,26,번영로,대연램프,구서IC,원문 양방향 가로축,13.9,passenger,busan_2024_speed.pdf,42,4,2024-10,source_defined_corridor
+BS-C3,26,강변대로,낙동강관리본부,66호광장,원문 양방향 가로축,14.9,passenger,busan_2024_speed.pdf,42,6,2024-10,source_defined_corridor
+BS-C4,26,수영강변대로~해운대해변로,반여농산물도매시장,해운대소방서삼거리,원문 양방향 가로축,7.2,passenger,busan_2024_speed.pdf,42,8,2024-10,source_defined_corridor
+BS-C5,26,공항로,신덕삼거리,명지시장교차로,원문 양방향 가로축,12.2,passenger,busan_2024_speed.pdf,42,10,2024-10,source_defined_corridor
+BS-C6,26,관문대로,모라주공단지아파트앞,수정터널남단,원문 양방향 가로축,8.1,passenger,busan_2024_speed.pdf,42,12,2024-10,source_defined_corridor
+BS-C7,26,충무대로,충무교차로,암남동주민센터,원문 양방향 가로축,2.0,passenger,busan_2024_speed.pdf,42,14,2024-10,source_defined_corridor
+BS-C8,26,학감대로,사상구청교차로,구덕교차로,원문 양방향 가로축,4.8,passenger,busan_2024_speed.pdf,42,16,2024-10,source_defined_corridor
+BS-C9,26,다대로,66호광장,다대포해수욕장,원문 양방향 가로축,4.9,passenger,busan_2024_speed.pdf,42,18,2024-10,source_defined_corridor
+BS-C10,26,낙동대로,서대신사거리,하단교차로,원문 양방향 가로축,4.7,passenger,busan_2024_speed.pdf,42,20,2024-10,source_defined_corridor
+BS-C11,26,기장대로,송정호교(북측),교리삼거리,원문 양방향 가로축,6.3,passenger,busan_2024_speed.pdf,42,22,2024-10,source_defined_corridor
+BS-C12,26,만덕대로,미남교차로,구포낙동강교동측,원문 양방향 가로축,6.1,passenger,busan_2024_speed.pdf,42,24,2024-10,source_defined_corridor
+BS-C13,26,충렬대로,원동IC 교차로,미남교차로,원문 양방향 가로축,4.4,passenger,busan_2024_speed.pdf,43,2,2024-10,source_defined_corridor
+BS-C14,26,해운대로,원동IC 교차로,해운대역,원문 양방향 가로축,6.1,passenger,busan_2024_speed.pdf,43,4,2024-10,source_defined_corridor
+BS-C15,26,반송로,연산교차로,금사교차로,원문 양방향 가로축,4.0,passenger,busan_2024_speed.pdf,43,6,2024-10,source_defined_corridor
+BS-C16,26,연수로,수영교차로,양정교차로,원문 양방향 가로축,4.3,passenger,busan_2024_speed.pdf,43,8,2024-10,source_defined_corridor
+BS-C17,26,동평로,하마정교차로,진양사거리,원문 양방향 가로축,2.6,passenger,busan_2024_speed.pdf,43,10,2024-10,source_defined_corridor
+BS-C18,26,백양대로,진양사거리,덕천교차로,원문 양방향 가로축,12.1,passenger,busan_2024_speed.pdf,43,12,2024-10,source_defined_corridor
+BS-C19,26,수영로,문현교차로,수영교차로,원문 양방향 가로축,6.9,passenger,busan_2024_speed.pdf,43,14,2024-10,source_defined_corridor
+BS-C20,26,가야대로,서면교차로,주례교차로,원문 양방향 가로축,5.5,passenger,busan_2024_speed.pdf,43,16,2024-10,source_defined_corridor
+BS-C21,26,동서고가로,우암컨테이너터미널,사상램프,원문 양방향 가로축,12.9,passenger,busan_2024_speed.pdf,43,18,2024-10,source_defined_corridor
+BS-C22,26,황령대로,문전사거리,49호광장,원문 양방향 가로축,4.8,passenger,busan_2024_speed.pdf,43,20,2024-10,source_defined_corridor
+BS-C23,26,낙동남로,하단교차로,본녹산삼거리,원문 양방향 가로축,8.5,passenger,busan_2024_speed.pdf,43,22,2024-10,source_defined_corridor
+BS-C24,26,정관산업로,곰내터널입구교차로,회동교차로,원문 양방향 가로축,11.4,passenger,busan_2024_speed.pdf,43,24,2024-10,source_defined_corridor
+BS-C25,26,신정관로,좌천사거리,월평교차로,원문 양방향 가로축,10.5,passenger,busan_2024_speed.pdf,44,2,2024-10,source_defined_corridor
+BS-C26,26,녹산산업대로,1번신호등교차로,경제자유구역청,원문 양방향 가로축,2.7,passenger,busan_2024_speed.pdf,44,4,2024-10,source_defined_corridor
+BS-C27,26,가락대로,세산교차로,경제자유구역청,원문 양방향 가로축,7.1,passenger,busan_2024_speed.pdf,44,6,2024-10,source_defined_corridor
+BS-C28,26,르노삼성대로,명지IC,1번신호등교차로,원문 양방향 가로축,7.6,passenger,busan_2024_speed.pdf,44,8,2024-10,source_defined_corridor
+BS-C29,26,대동화명대교,화명대교동측,안막나들목,원문 양방향 가로축,1.2,passenger,busan_2024_speed.pdf,44,10,2024-10,source_defined_corridor
+BS-C30,26,구포낙동강교,구포낙동강교(서측),덕천IC,원문 양방향 가로축,1.1,passenger,busan_2024_speed.pdf,44,12,2024-10,source_defined_corridor
+BS-C31,26,구포대교,구포대교사거리,구포대교(서측),원문 양방향 가로축,1.4,passenger,busan_2024_speed.pdf,44,14,2024-10,source_defined_corridor
+BS-C32,26,강서낙동강교,신덕삼거리남측,모라주공단지아파트앞,원문 양방향 가로축,3.1,passenger,busan_2024_speed.pdf,44,16,2024-10,source_defined_corridor
+BS-C33,26,서부산낙동강교,서부산IC,사상램프,원문 양방향 가로축,1.7,passenger,busan_2024_speed.pdf,44,18,2024-10,source_defined_corridor
+BS-C34,26,부산항대교,부산항대교영도접속교,요금소,원문 양방향 가로축,2.5,passenger,busan_2024_speed.pdf,44,20,2024-10,source_defined_corridor
+BS-C35,26,을숙도대교,을숙도대교,을숙도대교TG,원문 양방향 가로축,4.1,passenger,busan_2024_speed.pdf,44,22,2024-10,source_defined_corridor
+BS-C36,26,남항대교,영도접속교,암남동주민센터,원문 양방향 가로축,1.5,passenger,busan_2024_speed.pdf,44,24,2024-10,source_defined_corridor
+BS-C37,26,중앙대로,옛시청교차로 ,부산종합버스터미널,원문 양방향 가로축,22.9,bus,busan_2024_speed.pdf,83,2,2024-10,source_defined_corridor
+BS-C38,26,공항로~르노삼성대로~녹산산업대로,신덕삼거리 ,경제자유구역청,원문 양방향 가로축,22.3,bus,busan_2024_speed.pdf,83,4,2024-10,source_defined_corridor
+BS-C39,26,사상로~학감대로~보수대로~충무대로,구포삼거리, 송도교차로,원문 양방향 가로축,15.8,bus,busan_2024_speed.pdf,83,6,2024-10,source_defined_corridor
+BS-C40,26,범일로~충장대로~대교로~태종로,범내골교차로 ,동삼국민은행사거리,원문 양방향 가로축,12.2,bus,busan_2024_speed.pdf,83,8,2024-10,source_defined_corridor
+BS-C41,26,금곡대로~낙동대로,금곡삼거리, 하단교차로,원문 양방향 가로축,20.1,bus,busan_2024_speed.pdf,83,10,2024-10,source_defined_corridor
+BS-C42,26,기장대로,송정호교(북측), 교리삼거리,원문 양방향 가로축,6.3,bus,busan_2024_speed.pdf,83,12,2024-10,source_defined_corridor
+BS-C43,26,낙동북로~만덕대로~충렬대로~해운대로,평강양수장입구 ,삼호가든 앞 교차로,원문 양방향 가로축,19.9,bus,busan_2024_speed.pdf,83,14,2024-10,source_defined_corridor
+BS-C44,26,반송로,연산교차로, 교리삼거리,원문 양방향 가로축,16.8,bus,busan_2024_speed.pdf,83,16,2024-10,source_defined_corridor
+BS-C45,26,연수로~동평로~백양대로,망미교차로, 덕천교차로,원문 양방향 가로축,18.6,bus,busan_2024_speed.pdf,83,18,2024-10,source_defined_corridor
+BS-C46,26,자성로~수영로~해운대로,좌천삼거리, 송정호교(북측),원문 양방향 가로축,19.8,bus,busan_2024_speed.pdf,83,20,2024-10,source_defined_corridor
+BS-C47,26,가야대로,서면교차로 ,새벽시장사거리,원문 양방향 가로축,6.3,bus,busan_2024_speed.pdf,83,22,2024-10,source_defined_corridor
+BS-C48,26,황령대로,문전사거리, 49호 광장,원문 양방향 가로축,4.8,bus,busan_2024_speed.pdf,83,24,2024-10,source_defined_corridor
+BS-C49,26,광남로~해운대해변로,KBS삼거리 ,해운대온천사거리,원문 양방향 가로축,6.5,bus,busan_2024_speed.pdf,83,26,2024-10,source_defined_corridor
+BS-C50,26,낙동대로~낙동남로,서대신사거리, 성산삼거리,원문 양방향 가로축,11.8,bus,busan_2024_speed.pdf,83,28,2024-10,source_defined_corridor
+BS-C51,26,신천대로,부암교차로 ,광무교사거리,원문 양방향 가로축,2.4,bus,busan_2024_speed.pdf,83,30,2024-10,source_defined_corridor
+BS-C52,26,대청로,부민사거리 ,부산우체국교차로,원문 양방향 가로축,1.5,bus,busan_2024_speed.pdf,84,2,2024-10,source_defined_corridor
+BS-C53,26,신선로,동명오거리, 49호광장,원문 양방향 가로축,2.0,bus,busan_2024_speed.pdf,84,4,2024-10,source_defined_corridor
+BS-C54,26,우암로,문현교차로, 감만사거리,원문 양방향 가로축,3.0,bus,busan_2024_speed.pdf,84,6,2024-10,source_defined_corridor
+BS-C55,26,재반로,유창맨션 앞 교차로," 반여2,3파출소",원문 양방향 가로축,1.9,bus,busan_2024_speed.pdf,84,8,2024-10,source_defined_corridor
+BS-C56,26,감천로,옥천초등삼거리, 송도곡각지,원문 양방향 가로축,3.1,bus,busan_2024_speed.pdf,84,10,2024-10,source_defined_corridor
+BS-C57,26,거제대로,송공삼거리, 교대사거리,원문 양방향 가로축,3.2,bus,busan_2024_speed.pdf,84,12,2024-10,source_defined_corridor
+BS-C58,26,구덕로,구덕운동장삼거리, 옛시청교차로,원문 양방향 가로축,3.6,bus,busan_2024_speed.pdf,84,14,2024-10,source_defined_corridor
+BS-C59,26,사하로~을숙도대로~다대로,괴정교차로 ,다대포해수욕장,원문 양방향 가로축,7.9,bus,busan_2024_speed.pdf,84,16,2024-10,source_defined_corridor
+BS-C60,26,대영로,영주사거리 ,서대신사거리,원문 양방향 가로축,2.5,bus,busan_2024_speed.pdf,84,18,2024-10,source_defined_corridor
+BS-C61,26,대저로,대저초교 ,대동사거리,원문 양방향 가로축,3.1,bus,busan_2024_speed.pdf,84,20,2024-10,source_defined_corridor
+BS-C62,26,아시아드대로,미남교차로, 거제삼거리,원문 양방향 가로축,2.8,bus,busan_2024_speed.pdf,84,22,2024-10,source_defined_corridor
+BS-C63,26,월드컵대로,신리삼거리, 초읍삼거리,원문 양방향 가로축,4.8,bus,busan_2024_speed.pdf,84,24,2024-10,source_defined_corridor
+BS-C64,26,신암로,범곡교차로 ,가야굴다리삼거리,원문 양방향 가로축,2.0,bus,busan_2024_speed.pdf,84,26,2024-10,source_defined_corridor
+BS-C65,26,새싹로,서면교차로 ,어린이대공원,원문 양방향 가로축,3.0,bus,busan_2024_speed.pdf,84,28,2024-10,source_defined_corridor
+BS-C66,26,좌동순환로,미포오거리 ,중동역교차로,원문 양방향 가로축,4.5,bus,busan_2024_speed.pdf,84,30,2024-10,source_defined_corridor
+DG-C82-3,27,공항로·팔공로,침산교,파군재,침산교→파군재,9.4,passenger,daegu_2024_report.pdf,82,3,2024,source_defined_directional_corridor
+DG-C82-4,27,공항로·팔공로,파군재,침산교,파군재→침산교,9.5,passenger,daegu_2024_report.pdf,82,4,2024,source_defined_directional_corridor
+DG-C82-5,27,구마로·대명로,강창교,영대병원네거리,강창교→영대병원네거리,9.2,passenger,daegu_2024_report.pdf,82,5,2024,source_defined_directional_corridor
+DG-C82-6,27,구마로·대명로,영대병원네거리,강창교,영대병원네거리→강창교,9.2,passenger,daegu_2024_report.pdf,82,6,2024,source_defined_directional_corridor
+DG-C82-7,27,국채보상로,세방골,무열대,세방골→무열대,13.0,passenger,daegu_2024_report.pdf,82,7,2024,source_defined_directional_corridor
+DG-C82-8,27,국채보상로,무열대,세방골,무열대→세방골,13.0,passenger,daegu_2024_report.pdf,82,8,2024,source_defined_directional_corridor
+DG-C82-9,27,노원로·동북로,만평네거리,효목네거리,만평네거리→효목네거리,9.1,passenger,daegu_2024_report.pdf,82,9,2024,source_defined_directional_corridor
+DG-C82-10,27,노원로·동북로,효목네거리,만평네거리,효목네거리→만평네거리,9.2,passenger,daegu_2024_report.pdf,82,10,2024,source_defined_directional_corridor
+DG-C82-11,27,달구벌대로,성서,경산,성서→경산,19.2,passenger,daegu_2024_report.pdf,82,11,2024,source_defined_directional_corridor
+DG-C82-12,27,달구벌대로,경산,성서,경산→성서,19.2,passenger,daegu_2024_report.pdf,82,12,2024,source_defined_directional_corridor
+DG-C82-13,27,두류공원로·서대구로,앞산네거리,만평네거리,앞산네거리→만평네거리,6.9,passenger,daegu_2024_report.pdf,82,13,2024,source_defined_directional_corridor
+DG-C82-14,27,두류공원로·서대구로,만평네거리,앞산네거리,만평네거리→앞산네거리,6.9,passenger,daegu_2024_report.pdf,82,14,2024,source_defined_directional_corridor
+DG-C82-15,27,명덕로,반고개,궁전맨션삼거리,반고개→궁전맨션삼거리,5.1,passenger,daegu_2024_report.pdf,82,15,2024,source_defined_directional_corridor
+DG-C82-16,27,명덕로,궁전맨션삼거리,반고개,궁전맨션삼거리→반고개,5.0,passenger,daegu_2024_report.pdf,82,16,2024,source_defined_directional_corridor
+DG-C82-17,27,무열로·청호로,효목네거리,관계삼거리,효목네거리→관계삼거리,7.1,passenger,daegu_2024_report.pdf,82,17,2024,source_defined_directional_corridor
+DG-C82-18,27,무열로·청호로,관계삼거리,효목네거리,관계삼거리→효목네거리,6.7,passenger,daegu_2024_report.pdf,82,18,2024,source_defined_directional_corridor
+DG-C82-19,27,범안로,관계삼거리,율하역,관계삼거리→율하역,7.3,passenger,daegu_2024_report.pdf,82,19,2024,source_defined_directional_corridor
+DG-C82-20,27,범안로,율하역,관계삼거리,율하역→관계삼거리,7.3,passenger,daegu_2024_report.pdf,82,20,2024,source_defined_directional_corridor
+DG-C82-21,27,봉덕로,영대병원네거리,중동교,영대병원네거리→중동교,1.9,passenger,daegu_2024_report.pdf,82,21,2024,source_defined_directional_corridor
+DG-C82-22,27,봉덕로,중동교,영대병원네거리,중동교→영대병원네거리,1.8,passenger,daegu_2024_report.pdf,82,22,2024,source_defined_directional_corridor
+DG-C83-3,27,북비산로·태평로,이현삼거리,효목고가입구,이현삼거리→효목고가입구,9.1,passenger,daegu_2024_report.pdf,83,3,2024,source_defined_directional_corridor
+DG-C83-4,27,북비산로·태평로,효목고가입구,이현삼거리,효목고가입구→이현삼거리,9.2,passenger,daegu_2024_report.pdf,83,4,2024,source_defined_directional_corridor
+DG-C83-5,27,상화로·앞산순환로,유천교,상동교,유천교→상동교,11.1,passenger,daegu_2024_report.pdf,83,5,2024,source_defined_directional_corridor
+DG-C83-6,27,상화로·앞산순환로,상동교,유천교,상동교→유천교,11.4,passenger,daegu_2024_report.pdf,83,6,2024,source_defined_directional_corridor
+DG-C83-7,27,들안로,경대교,들안길삼거리,경대교→들안길삼거리,7.0,passenger,daegu_2024_report.pdf,83,7,2024,source_defined_directional_corridor
+DG-C83-8,27,들안로,들안길삼거리,경대교,들안길삼거리→경대교,7.1,passenger,daegu_2024_report.pdf,83,8,2024,source_defined_directional_corridor
+DG-C83-9,27,신암로·아양로,동인네거리,불로삼거리,동인네거리→불로삼거리,5.7,passenger,daegu_2024_report.pdf,83,9,2024,source_defined_directional_corridor
+DG-C83-10,27,신암로·아양로,불로삼거리,동인네거리,불로삼거리→동인네거리,5.7,passenger,daegu_2024_report.pdf,83,10,2024,source_defined_directional_corridor
+DG-C83-11,27,신천대로,상동교,화원IC,상동교→화원IC,20.6,passenger,daegu_2024_report.pdf,83,11,2024,source_defined_directional_corridor
+DG-C83-12,27,신천대로,화원IC,상동교,화원IC→상동교,20.6,passenger,daegu_2024_report.pdf,83,12,2024,source_defined_directional_corridor
+DG-C83-13,27,신천동로,상동교,침산교,상동교→침산교,10.2,passenger,daegu_2024_report.pdf,83,13,2024,source_defined_directional_corridor
+DG-C83-14,27,신천동로,침산교,상동교,침산교→상동교,10.3,passenger,daegu_2024_report.pdf,83,14,2024,source_defined_directional_corridor
+DG-C83-15,27,안심로,입석네거리,반야월,입석네거리→반야월,8.5,passenger,daegu_2024_report.pdf,83,15,2024,source_defined_directional_corridor
+DG-C83-16,27,안심로,반야월,입석네거리,반야월→입석네거리,8.6,passenger,daegu_2024_report.pdf,83,16,2024,source_defined_directional_corridor
+DG-C83-17,27,와룡로,본리네거리,이현삼거리,본리네거리→이현삼거리,4.5,passenger,daegu_2024_report.pdf,83,17,2024,source_defined_directional_corridor
+DG-C83-18,27,와룡로,이현삼거리,본리네거리,이현삼거리→본리네거리,4.6,passenger,daegu_2024_report.pdf,83,18,2024,source_defined_directional_corridor
+DG-C83-19,27,월배로·성당로,옥포,반고개,옥포→반고개,12.7,passenger,daegu_2024_report.pdf,83,19,2024,source_defined_directional_corridor
+DG-C83-20,27,월배로·성당로,반고개,옥포,반고개→옥포,12.7,passenger,daegu_2024_report.pdf,83,20,2024,source_defined_directional_corridor
+DG-C83-21,27,청수로,중동교,담티고개,중동교→담티고개,8.6,passenger,daegu_2024_report.pdf,83,21,2024,source_defined_directional_corridor
+DG-C83-22,27,청수로,담티고개,중동교,담티고개→중동교,5.7,passenger,daegu_2024_report.pdf,83,22,2024,source_defined_directional_corridor
+DG-C83-23,27,중앙대로,영대병원네거리,동침산네거리,영대병원네거리→동침산네거리,3.6,passenger,daegu_2024_report.pdf,83,23,2024,source_defined_directional_corridor
+DG-C83-24,27,중앙대로,동침산네거리,영대병원네거리,동침산네거리→영대병원네거리,3.6,passenger,daegu_2024_report.pdf,83,24,2024,source_defined_directional_corridor
+DG-C83-25,27,지산로·동대구로,파티마삼거리,관계삼거리,파티마삼거리→관계삼거리,9.0,passenger,daegu_2024_report.pdf,83,25,2024,source_defined_directional_corridor
+DG-C83-26,27,지산로·동대구로,관계삼거리,파티마삼거리,관계삼거리→파티마삼거리,9.0,passenger,daegu_2024_report.pdf,83,26,2024,source_defined_directional_corridor
+DG-C83-27,27,팔달로·칠곡로,팔거교,고성네거리,팔거교→고성네거리,11.9,passenger,daegu_2024_report.pdf,83,27,2024,source_defined_directional_corridor
+DG-C83-28,27,팔달로·칠곡로,고성네거리,팔거교,고성네거리→팔거교,11.8,passenger,daegu_2024_report.pdf,83,28,2024,source_defined_directional_corridor
+DG-C83-29,27,호국로,공산수원지삼거리,팔거교,공산수원지삼거리→팔거교,9.5,passenger,daegu_2024_report.pdf,83,29,2024,source_defined_directional_corridor
+DG-C83-30,27,호국로,팔거교,공산수원지삼거리,팔거교→공산수원지삼거리,9.3,passenger,daegu_2024_report.pdf,83,30,2024,source_defined_directional_corridor
+DG-C83-31,27,화랑로,MBC네거리,반야월,MBC네거리→반야월,10.7,passenger,daegu_2024_report.pdf,83,31,2024,source_defined_directional_corridor
+DG-C83-32,27,화랑로,반야월,MBC네거리,반야월→MBC네거리,10.6,passenger,daegu_2024_report.pdf,83,32,2024,source_defined_directional_corridor
+DG-C83-33,27,달서로,노원네거리,반고개,노원네거리→반고개,4.2,passenger,daegu_2024_report.pdf,83,33,2024,source_defined_directional_corridor
+DG-C83-34,27,달서로,반고개,노원네거리,반고개→노원네거리,4.2,passenger,daegu_2024_report.pdf,83,34,2024,source_defined_directional_corridor
+DG-C83-35,27,침산남로,원대오거리,경대교,원대오거리→경대교,2.5,passenger,daegu_2024_report.pdf,83,35,2024,source_defined_directional_corridor
+DG-C83-36,27,침산남로,경대교,원대오거리,경대교→원대오거리,2.5,passenger,daegu_2024_report.pdf,83,36,2024,source_defined_directional_corridor
+DG-C83-37,27,매천로,매천대교,국우터널,매천대교→국우터널,9.6,passenger,daegu_2024_report.pdf,83,37,2024,source_defined_directional_corridor
+DG-C83-38,27,매천로,국우터널,매천대교,국우터널→매천대교,9.7,passenger,daegu_2024_report.pdf,83,38,2024,source_defined_directional_corridor
+DG-C83-39,27,달성로,고성네거리,신남네거리,고성네거리→신남네거리,5.2,passenger,daegu_2024_report.pdf,83,39,2024,source_defined_directional_corridor
+DG-C83-40,27,달성로,신남네거리,고성네거리,신남네거리→고성네거리,5.2,passenger,daegu_2024_report.pdf,83,40,2024,source_defined_directional_corridor
+DG-C83-41,27,서성로·침산로,계산오거리,침산네거리,계산오거리→침산네거리,2.4,passenger,daegu_2024_report.pdf,83,41,2024,source_defined_directional_corridor
+DG-C83-42,27,서성로·침산로,침산네거리,계산오거리,침산네거리→계산오거리,2.4,passenger,daegu_2024_report.pdf,83,42,2024,source_defined_directional_corridor
+DG-C83-43,27,공평로·이천로,교동네거리,남구청네거리,교동네거리→남구청네거리,3.2,passenger,daegu_2024_report.pdf,83,43,2024,source_defined_directional_corridor
+DG-C83-44,27,공평로·이천로,남구청네거리,교동네거리,남구청네거리→교동네거리,3.2,passenger,daegu_2024_report.pdf,83,44,2024,source_defined_directional_corridor
+DG-C83-45,27,달서대로,유천교,매천대교 남단,유천교→매천대교 남단,14.5,passenger,daegu_2024_report.pdf,83,45,2024,source_defined_directional_corridor
+DG-C83-46,27,달서대로,매천대교 남단,유천교,매천대교 남단→유천교,14.6,passenger,daegu_2024_report.pdf,83,46,2024,source_defined_directional_corridor
+DG-C83-47,27,평리로·선원로,남평리네거리,문화대삼거리,남평리네거리→문화대삼거리,4.1,passenger,daegu_2024_report.pdf,83,47,2024,source_defined_directional_corridor
+DG-C83-48,27,평리로·선원로,문화대삼거리,남평리네거리,문화대삼거리→남평리네거리,4.1,passenger,daegu_2024_report.pdf,83,48,2024,source_defined_directional_corridor
+DG-C84-3,27,진천로,진천역네거리,진천남네거리,진천역네거리→진천남네거리,0.6,passenger,daegu_2024_report.pdf,84,3,2024,source_defined_directional_corridor
+DG-C84-4,27,진천로,진천남네거리,진천역네거리,진천남네거리→진천역네거리,0.6,passenger,daegu_2024_report.pdf,84,4,2024,source_defined_directional_corridor
+DG-C84-5,27,월곡로,남대구IC네거리,월곡네거리,남대구IC네거리→월곡네거리,4.0,passenger,daegu_2024_report.pdf,84,5,2024,source_defined_directional_corridor
+DG-C84-6,27,월곡로,월곡네거리,남대구IC네거리,월곡네거리→남대구IC네거리,3.0,passenger,daegu_2024_report.pdf,84,6,2024,source_defined_directional_corridor
+DG-C84-7,27,현충로,계명네거리,현충삼거리,계명네거리→현충삼거리,2.7,passenger,daegu_2024_report.pdf,84,7,2024,source_defined_directional_corridor
+DG-C84-8,27,현충로,현충삼거리,계명네거리,현충삼거리→계명네거리,2.6,passenger,daegu_2024_report.pdf,84,8,2024,source_defined_directional_corridor
+DG-C84-9,27,무학로,두산교,두산오거리,두산교→두산오거리,1.4,passenger,daegu_2024_report.pdf,84,9,2024,source_defined_directional_corridor
+DG-C84-10,27,무학로,두산오거리,두산교,두산오거리→두산교,1.4,passenger,daegu_2024_report.pdf,84,10,2024,source_defined_directional_corridor
+DG-C84-11,27,앞산터널로,월곡네거리,관계삼거리,월곡네거리→관계삼거리,10.1,passenger,daegu_2024_report.pdf,84,11,2024,source_defined_directional_corridor
+DG-C84-12,27,앞산터널로,관계삼거리,월곡네거리,관계삼거리→월곡네거리,10.1,passenger,daegu_2024_report.pdf,84,12,2024,source_defined_directional_corridor
+DG-C84-13,27,성북로,원대오거리,성북교,원대오거리→성북교,1.7,passenger,daegu_2024_report.pdf,84,13,2024,source_defined_directional_corridor
+DG-C84-14,27,성북로,성북교,원대오거리,성북교→원대오거리,1.7,passenger,daegu_2024_report.pdf,84,14,2024,source_defined_directional_corridor
+DG-C84-15,27,연암로,성북교,서변교,성북교→서변교,2.7,passenger,daegu_2024_report.pdf,84,15,2024,source_defined_directional_corridor
+DG-C84-16,27,연암로,서변교,성북교,서변교→성북교,2.6,passenger,daegu_2024_report.pdf,84,16,2024,source_defined_directional_corridor
+DG-C84-17,27,대학로,복현오거리,경대교,복현오거리→경대교,1.8,passenger,daegu_2024_report.pdf,84,17,2024,source_defined_directional_corridor
+DG-C84-18,27,대학로,경대교,복현오거리,경대교→복현오거리,1.8,passenger,daegu_2024_report.pdf,84,18,2024,source_defined_directional_corridor
+DG-C84-19,27,동원로,만촌VMS,효신네거리,만촌VMS→효신네거리,0.8,passenger,daegu_2024_report.pdf,84,19,2024,source_defined_directional_corridor
+DG-C84-20,27,동원로,효신네거리,만촌VMS,효신네거리→만촌VMS,0.7,passenger,daegu_2024_report.pdf,84,20,2024,source_defined_directional_corridor
+DG-C84-21,27,학정로,매천초교,구암네거리,매천초교→구암네거리,3.0,passenger,daegu_2024_report.pdf,84,21,2024,source_defined_directional_corridor
+DG-C84-22,27,학정로,구암네거리,매천초교,구암네거리→매천초교,3.0,passenger,daegu_2024_report.pdf,84,22,2024,source_defined_directional_corridor
+DG-C84-23,27,구암로,구암네거리,학정2교,구암네거리→학정2교,2.4,passenger,daegu_2024_report.pdf,84,23,2024,source_defined_directional_corridor
+DG-C84-24,27,구암로,학정2교,구암네거리,학정2교→구암네거리,2.4,passenger,daegu_2024_report.pdf,84,24,2024,source_defined_directional_corridor
+DG-C84-25,27,동화천로,유니버시아드레포츠네거리,파계교,유니버시아드레포츠네거리 → 파계교,4.7,passenger,daegu_2024_report.pdf,84,25,2024,source_defined_directional_corridor
+DG-C84-26,27,동화천로,파계교,유니버시아드레포츠네거리,파계교 → 유니버시아드레포츠네거리,4.7,passenger,daegu_2024_report.pdf,84,26,2024,source_defined_directional_corridor
+DG-C84-27,27,성서공단남로,강창교동편삼거리,월성교삼거리,강창교동편삼거리→월성교삼거리,5.0,passenger,daegu_2024_report.pdf,84,27,2024,source_defined_directional_corridor
+DG-C84-28,27,성서공단남로,월성교삼거리,강창교동편삼거리,월성교삼거리→강창교동편삼거리,5.0,passenger,daegu_2024_report.pdf,84,28,2024,source_defined_directional_corridor
+DG-C84-29,27,서변남로,침산교,서변교네거리,침산교→서변교네거리,2.9,passenger,daegu_2024_report.pdf,84,29,2024,source_defined_directional_corridor
+DG-C84-30,27,서변남로,서변교네거리,침산교,서변교네거리→침산교,2.9,passenger,daegu_2024_report.pdf,84,30,2024,source_defined_directional_corridor
+DG-C84-31,27,성서로,대천교삼거리,불미골네거리,대천교삼거리→불미골네거리,1.8,passenger,daegu_2024_report.pdf,84,31,2024,source_defined_directional_corridor
+DG-C84-32,27,성서로,불미골네거리,대천교삼거리,불미골네거리→대천교삼거리,1.8,passenger,daegu_2024_report.pdf,84,32,2024,source_defined_directional_corridor
+DG-C84-33,27,용학로,지산삼거리,범물네거리*,지산삼거리→범물네거리*,0.9,passenger,daegu_2024_report.pdf,84,33,2024,source_defined_directional_corridor
+DG-C84-34,27,용학로,범물네거리,지산삼거리,범물네거리→지산삼거리,0.8,passenger,daegu_2024_report.pdf,84,34,2024,source_defined_directional_corridor
+DG-C84-35,27,경안로,반야월네거리,각산네거리,반야월네거리→각산네거리,0.7,passenger,daegu_2024_report.pdf,84,35,2024,source_defined_directional_corridor
+DG-C84-36,27,경안로,각산네거리,반야월네거리,각산네거리→반야월네거리,0.7,passenger,daegu_2024_report.pdf,84,36,2024,source_defined_directional_corridor
+DG-C84-37,27,남산로,신남네거리,계명네거리,신남네거리→계명네거리,0.9,passenger,daegu_2024_report.pdf,84,37,2024,source_defined_directional_corridor
+DG-C84-38,27,남산로,계명네거리,신남네거리,계명네거리→신남네거리,0.9,passenger,daegu_2024_report.pdf,84,38,2024,source_defined_directional_corridor
+DG-C84-39,27,테크노폴리스로,산성사거리,수목원입구삼거리,산성사거리→수목원입구삼거리,13.2,passenger,daegu_2024_report.pdf,84,39,2024,source_defined_directional_corridor
+DG-C84-40,27,테크노폴리스로,수목원입구삼거리,산성사거리,수목원입구삼거리→산성사거리,13.2,passenger,daegu_2024_report.pdf,84,40,2024,source_defined_directional_corridor
+DG-C84-41,27,테크노대로,포산고사거리,ETRI,포산고사거리→ETRI,1.9,passenger,daegu_2024_report.pdf,84,41,2024,source_defined_directional_corridor
+DG-C84-42,27,테크노대로,ETRI,포산고사거리,ETRI→포산고사거리,1.9,passenger,daegu_2024_report.pdf,84,42,2024,source_defined_directional_corridor
+DG-C84-43,27,테크노순환로,산성사거리,유가우체국,산성사거리→유가우체국,3.7,passenger,daegu_2024_report.pdf,84,43,2024,source_defined_directional_corridor
+DG-C84-44,27,테크노순환로,유가우체국,산성사거리,유가우체국→산성사거리,3.7,passenger,daegu_2024_report.pdf,84,44,2024,source_defined_directional_corridor
+DG-C84-45,27,비슬로,포산고사거리,유가우체국,포산고사거리→유가우체국,1.9,passenger,daegu_2024_report.pdf,84,45,2024,source_defined_directional_corridor
+DG-C84-46,27,비슬로,유가우체국,포산고사거리,유가우체국→포산고사거리,1.9,passenger,daegu_2024_report.pdf,84,46,2024,source_defined_directional_corridor
+IC-C250,28,가정로,가현사거리,가좌삼거리,원문 양방향 가로축,4.2,general_vehicle,incheon_2024_part2.pdf,250,시점·종점·총연장,2024,source_defined_corridor
+IC-C251,28,건지로,북항4부두,장고개삼거리,원문 양방향 가로축,4.3,general_vehicle,incheon_2024_part2.pdf,251,시점·종점·총연장,2024,source_defined_corridor
+IC-C252,28,검단로,검단일반산업단지,검단로 시계,원문 양방향 가로축,8.3,general_vehicle,incheon_2024_part2.pdf,252,시점·종점·총연장,2024,source_defined_corridor
+IC-C253,28,경명대로,장도삼거리,도로공사사거리,원문 양방향 가로축,13.5,general_vehicle,incheon_2024_part2.pdf,253,시점·종점·총연장,2024,source_defined_corridor
+IC-C254,28,경원대로,굴다리오거리,솔청공원사거리,원문 양방향 가로축,18.2,general_vehicle,incheon_2024_part2.pdf,254,시점·종점·총연장,2024,source_defined_corridor
+IC-C255,28,경인로,숭의로터리,경인로 시계,원문 양방향 가로축,13.3,general_vehicle,incheon_2024_part2.pdf,255,시점·종점·총연장,2024,source_defined_corridor
+IC-C256,28,계산새로,계산3동주민센터,신대초교삼거리,원문 양방향 가로축,1.5,general_vehicle,incheon_2024_part2.pdf,256,시점·종점·총연장,2024,source_defined_corridor
+IC-C257,28,계양대로,계산삼거리,부평IC삼거리,원문 양방향 가로축,2.3,general_vehicle,incheon_2024_part2.pdf,257,시점·종점·총연장,2024,source_defined_corridor
+IC-C258,28,고산후로,블로대림삼거리,원당지구입구삼거리,원문 양방향 가로축,4.1,general_vehicle,incheon_2024_part2.pdf,258,시점·종점·총연장,2024,source_defined_corridor
+IC-C259,28,구월로,석바위사거리,만수주공사거리,원문 양방향 가로축,3.9,general_vehicle,incheon_2024_part2.pdf,259,시점·종점·총연장,2024,source_defined_corridor
+IC-C260,28,굴포로,한국지엠삼거리,전산과학고,원문 양방향 가로축,2.2,general_vehicle,incheon_2024_part2.pdf,260,시점·종점·총연장,2024,source_defined_corridor
+IC-C261,28,길주로,길주로종점삼거리,길주로 시계,원문 양방향 가로축,7.2,general_vehicle,incheon_2024_part2.pdf,261,시점·종점·총연장,2024,source_defined_corridor
+IC-C262,28,남동대로,간석오거리,송도4교사거리,원문 양방향 가로축,9.5,general_vehicle,incheon_2024_part2.pdf,262,시점·종점·총연장,2024,source_defined_corridor
+IC-C263,28,남동서로,남동공단입구삼거리,유수지삼거리,원문 양방향 가로축,4.0,general_vehicle,incheon_2024_part2.pdf,263,시점·종점·총연장,2024,source_defined_corridor
+IC-C264,28,논고개로,도림방죽삼거리,고잔중고,원문 양방향 가로축,4.2,general_vehicle,incheon_2024_part2.pdf,264,시점·종점·총연장,2024,source_defined_corridor
+IC-C265,28,논현고잔로,논현2동주민센터,인천운전면허시험장,원문 양방향 가로축,2.5,general_vehicle,incheon_2024_part2.pdf,265,시점·종점·총연장,2024,source_defined_corridor
+IC-C266,28,능허대로,옹암사거리,동신목재삼거리,원문 양방향 가로축,7.8,general_vehicle,incheon_2024_part2.pdf,266,시점·종점·총연장,2024,source_defined_corridor
+IC-C267,28,담방로,장수초교앞삼거리,남동중교,원문 양방향 가로축,1.3,general_vehicle,incheon_2024_part2.pdf,267,시점·종점·총연장,2024,source_defined_corridor
+IC-C268,28,독배로,송도전화국앞,숭의로터리,원문 양방향 가로축,5.0,general_vehicle,incheon_2024_part2.pdf,268,시점·종점·총연장,2024,source_defined_corridor
+IC-C269,28,동수로,동수역삼거리,부개사거리,원문 양방향 가로축,1.9,general_vehicle,incheon_2024_part2.pdf,269,시점·종점·총연장,2024,source_defined_corridor
+IC-C270,28,동암남로,동암역동측,동암역입구사거리,원문 양방향 가로축,0.4,general_vehicle,incheon_2024_part2.pdf,270,시점·종점·총연장,2024,source_defined_corridor
+IC-C271,28,동양로,현대박촌주유소,동양로 시계,원문 양방향 가로축,2.2,general_vehicle,incheon_2024_part2.pdf,271,시점·종점·총연장,2024,source_defined_corridor
+IC-C272,28,드림로,삼력환경,장기사거리,원문 양방향 가로축,8.4,general_vehicle,incheon_2024_part2.pdf,272,시점·종점·총연장,2024,source_defined_corridor
+IC-C273,28,마장로,효성노인문화센터,부평사거리,원문 양방향 가로축,5.5,general_vehicle,incheon_2024_part2.pdf,273,시점·종점·총연장,2024,source_defined_corridor
+IC-C274,28,매소홀로,수산물검사원사거리,서창소방삼거리,원문 양방향 가로축,10.5,general_vehicle,incheon_2024_part2.pdf,274,시점·종점·총연장,2024,source_defined_corridor
+IC-C275,28,먼우금로,수리봉사거리,구석말삼거리,원문 양방향 가로축,3.2,general_vehicle,incheon_2024_part2.pdf,275,시점·종점·총연장,2024,source_defined_corridor
+IC-C276,28,무네미로,구산사거리,서창JC,원문 양방향 가로축,5.0,general_vehicle,incheon_2024_part2.pdf,276,시점·종점·총연장,2024,source_defined_corridor
+IC-C277,28,문화로,주원초교사거리,교통공원사거리,원문 양방향 가로축,2.7,general_vehicle,incheon_2024_part2.pdf,277,시점·종점·총연장,2024,source_defined_corridor
+IC-C278,28,미추홀대로,주안역삼거리,인천대사거리,원문 양방향 가로축,10.6,general_vehicle,incheon_2024_part2.pdf,278,시점·종점·총연장,2024,source_defined_corridor
+IC-C279,28,방축로,방축삼거리,간석역북측,원문 양방향 가로축,5.1,general_vehicle,incheon_2024_part2.pdf,279,시점·종점·총연장,2024,source_defined_corridor
+IC-C280,28,백범로,인천환경공단앞,장수사거리,원문 양방향 가로축,12.5,general_vehicle,incheon_2024_part2.pdf,280,시점·종점·총연장,2024,source_defined_corridor
+IC-C281,28,벌말로,하야교삼거리,동호주유소삼거리,원문 양방향 가로축,2.9,general_vehicle,incheon_2024_part2.pdf,281,시점·종점·총연장,2024,source_defined_corridor
+IC-C282,28,봉수대로,신동마을,송림삼거리,원문 양방향 가로축,16.6,general_vehicle,incheon_2024_part2.pdf,282,시점·종점·총연장,2024,source_defined_corridor
+IC-C283,28,봉오대로,중봉사거리,계양재활용센터,원문 양방향 가로축,9.3,general_vehicle,incheon_2024_part2.pdf,283,시점·종점·총연장,2024,source_defined_corridor
+IC-C284,28,부평대로,부평IC사거리,부평역사거리,원문 양방향 가로축,3.5,general_vehicle,incheon_2024_part2.pdf,284,시점·종점·총연장,2024,source_defined_corridor
+IC-C285,28,부평북로,청천농장입구,삼산고삼거리,원문 양방향 가로축,4.6,general_vehicle,incheon_2024_part2.pdf,285,시점·종점·총연장,2024,source_defined_corridor
+IC-C286,28,비류대로,옹암사거리,주적골삼거리,원문 양방향 가로축,9.1,general_vehicle,incheon_2024_part2.pdf,286,시점·종점·총연장,2024,source_defined_corridor
+IC-C287,28,새천년로,재능대학삼거리,송림진로아파트앞,원문 양방향 가로축,1.1,general_vehicle,incheon_2024_part2.pdf,287,시점·종점·총연장,2024,source_defined_corridor
+IC-C288,28,샛골로,송현2차아파트북측,숭의로터리,원문 양방향 가로축,2.5,general_vehicle,incheon_2024_part2.pdf,288,시점·종점·총연장,2024,source_defined_corridor
+IC-C289,28,서곶로,완정사거리,서달산길삼거리,원문 양방향 가로축,8.6,general_vehicle,incheon_2024_part2.pdf,289,시점·종점·총연장,2024,source_defined_corridor
+IC-C290,28,서달로,건지삼거리,청천농장입구,원문 양방향 가로축,3.5,general_vehicle,incheon_2024_part2.pdf,290,시점·종점·총연장,2024,source_defined_corridor
+IC-C291,28,서해대로,유동삼거리,시멘트부두입구사거리,원문 양방향 가로축,4.1,general_vehicle,incheon_2024_part2.pdf,291,시점·종점·총연장,2024,source_defined_corridor
+IC-C292,28,석정로,벽돌막사거리,남부역삼거리,원문 양방향 가로축,5.9,general_vehicle,incheon_2024_part2.pdf,292,시점·종점·총연장,2024,source_defined_corridor
+IC-C293,28,소래로,만수사거리,소래포구사거리,원문 양방향 가로축,5.7,general_vehicle,incheon_2024_part2.pdf,293,시점·종점·총연장,2024,source_defined_corridor
+IC-C294,28,소성로,비룡삼거리,문학고개,원문 양방향 가로축,2.6,general_vehicle,incheon_2024_part2.pdf,294,시점·종점·총연장,2024,source_defined_corridor
+IC-C295,28,송림로,배다리사거리,인천교삼거리,원문 양방향 가로축,3.3,general_vehicle,incheon_2024_part2.pdf,295,시점·종점·총연장,2024,source_defined_corridor
+IC-C296,28,송현로,송현사거리,동인천역북광장,원문 양방향 가로축,0.8,general_vehicle,incheon_2024_part2.pdf,296,시점·종점·총연장,2024,source_defined_corridor
+IC-C297,28,수변로,대보뚝사거리,부개사거리,원문 양방향 가로축,3.6,general_vehicle,incheon_2024_part2.pdf,297,시점·종점·총연장,2024,source_defined_corridor
+IC-C298,28,수인로,장수사거리,수인로시계,원문 양방향 가로축,2.5,general_vehicle,incheon_2024_part2.pdf,298,시점·종점·총연장,2024,source_defined_corridor
+IC-C299,28,숙골로,인천대삼거리,도화초교사거리,원문 양방향 가로축,1.5,general_vehicle,incheon_2024_part2.pdf,299,시점·종점·총연장,2024,source_defined_corridor
+IC-C300,28,승학로,풍림아이원1차,현광아파트입구,원문 양방향 가로축,6.0,general_vehicle,incheon_2024_part2.pdf,300,시점·종점·총연장,2024,source_defined_corridor
+IC-C301,28,아나지로,효성교사거리,서운산단삼거리,원문 양방향 가로축,5.5,general_vehicle,incheon_2024_part2.pdf,301,시점·종점·총연장,2024,source_defined_corridor
+IC-C302,28,아암대로,능안삼거리,소래대교,원문 양방향 가로축,16.0,general_vehicle,incheon_2024_part2.pdf,302,시점·종점·총연장,2024,source_defined_corridor
+IC-C303,28,아트센터로,백운공원,동암역남광장입구,원문 양방향 가로축,1.8,general_vehicle,incheon_2024_part2.pdf,303,시점·종점·총연장,2024,source_defined_corridor
+IC-C304,28,안남로,효일사무소,부곡초교,원문 양방향 가로축,3.3,general_vehicle,incheon_2024_part2.pdf,304,시점·종점·총연장,2024,source_defined_corridor
+IC-C305,28,앵고개로,소래교입구삼거리,아트센터북삼거리,원문 양방향 가로축,12.5,general_vehicle,incheon_2024_part2.pdf,305,시점·종점·총연장,2024,source_defined_corridor
+IC-C306,28,연안부두로,태광통상,연안사거리,원문 양방향 가로축,1.6,general_vehicle,incheon_2024_part2.pdf,306,시점·종점·총연장,2024,source_defined_corridor
+IC-C307,28,열우물로,가재울사거리,벽돌막사거리,원문 양방향 가로축,3.0,general_vehicle,incheon_2024_part2.pdf,307,시점·종점·총연장,2024,source_defined_corridor
+IC-C308,28,염곡로,가현초교,염곡로종점삼거리,원문 양방향 가로축,4.3,general_vehicle,incheon_2024_part2.pdf,308,시점·종점·총연장,2024,source_defined_corridor
+IC-C309,28,염전로,염전삼거리,석정삼거리,원문 양방향 가로축,4.5,general_vehicle,incheon_2024_part2.pdf,309,시점·종점·총연장,2024,source_defined_corridor
+IC-C310,28,예술로,동암역입구사거리,종합터미널입구사거리,원문 양방향 가로축,4.0,general_vehicle,incheon_2024_part2.pdf,310,시점·종점·총연장,2024,source_defined_corridor
+IC-C311,28,오조산공원로,계산주공1단지,오조산공원,원문 양방향 가로축,0.4,general_vehicle,incheon_2024_part2.pdf,311,시점·종점·총연장,2024,source_defined_corridor
+IC-C312,28,완정로,검단검문소삼거리,완정사거리,원문 양방향 가로축,2.4,general_vehicle,incheon_2024_part2.pdf,312,시점·종점·총연장,2024,source_defined_corridor
+IC-C313,28,원당대로,검단일반산업단지,유현사거리,원문 양방향 가로축,9.7,general_vehicle,incheon_2024_part2.pdf,313,시점·종점·총연장,2024,source_defined_corridor
+IC-C314,28,원인재로,길마산사거리,서면초교사거리,원문 양방향 가로축,3.3,general_vehicle,incheon_2024_part2.pdf,314,시점·종점·총연장,2024,source_defined_corridor
+IC-C315,28,원적로,가재울사거리,산곡입구삼거리,원문 양방향 가로축,4.9,general_vehicle,incheon_2024_part2.pdf,315,시점·종점·총연장,2024,source_defined_corridor
+IC-C316,28,은봉로,영일포장사거리,동녘방죽삼거리,원문 양방향 가로축,4.6,general_vehicle,incheon_2024_part2.pdf,316,시점·종점·총연장,2024,source_defined_corridor
+IC-C317,28,인주대로,능안삼거리,치야고개삼거리,원문 양방향 가로축,10.8,general_vehicle,incheon_2024_part2.pdf,317,시점·종점·총연장,2024,source_defined_corridor
+IC-C318,28,인중로,숭의로터리,송림고가교,원문 양방향 가로축,6.1,general_vehicle,incheon_2024_part2.pdf,318,시점·종점·총연장,2024,source_defined_corridor
+IC-C319,28,인하로,용현굴다리사거리,다락골삼거리,원문 양방향 가로축,6.4,general_vehicle,incheon_2024_part2.pdf,319,시점·종점·총연장,2024,source_defined_corridor
+IC-C320,28,장고개로,장고개삼거리,도화오거리,원문 양방향 가로축,3.6,general_vehicle,incheon_2024_part2.pdf,320,시점·종점·총연장,2024,source_defined_corridor
+IC-C321,28,장제로,유현사거리,동수지하차도,원문 양방향 가로축,13.4,general_vehicle,incheon_2024_part2.pdf,321,시점·종점·총연장,2024,source_defined_corridor
+IC-C322,28,정서진로,경인항입구,계양경관삼거리,원문 양방향 가로축,9.7,general_vehicle,incheon_2024_part2.pdf,322,시점·종점·총연장,2024,source_defined_corridor
+IC-C323,28,제물량로,능안삼거리,송월사거리,원문 양방향 가로축,3.7,general_vehicle,incheon_2024_part2.pdf,323,시점·종점·총연장,2024,source_defined_corridor
+IC-C324,28,주부토로,계산사거리,북부교육청,원문 양방향 가로축,5.5,general_vehicle,incheon_2024_part2.pdf,324,시점·종점·총연장,2024,source_defined_corridor
+IC-C325,28,주안로,도화초교사거리,주원초교사거리,원문 양방향 가로축,2.8,general_vehicle,incheon_2024_part2.pdf,325,시점·종점·총연장,2024,source_defined_corridor
+IC-C326,28,중봉대로,경서삼거리,송현사거리,원문 양방향 가로축,8.3,general_vehicle,incheon_2024_part2.pdf,326,시점·종점·총연장,2024,source_defined_corridor
+IC-C327,28,참외전로,송월사거리,숭의삼거리,원문 양방향 가로축,3.0,general_vehicle,incheon_2024_part2.pdf,327,시점·종점·총연장,2024,source_defined_corridor
+IC-C328,28,청능대로,청학중삼거리,소래나들목삼거리,원문 양방향 가로축,7.2,general_vehicle,incheon_2024_part2.pdf,328,시점·종점·총연장,2024,source_defined_corridor
+IC-C329,28,축항대로,연안여객터미널,능해IC,원문 양방향 가로축,3.5,general_vehicle,incheon_2024_part2.pdf,329,시점·종점·총연장,2024,source_defined_corridor
+IC-C330,28,평천로,청천농장입구,삼산측도삼거리,원문 양방향 가로축,5.3,general_vehicle,incheon_2024_part2.pdf,330,시점·종점·총연장,2024,source_defined_corridor
+IC-C331,28,한나루로,도화IC,학산사거리,원문 양방향 가로축,2.5,general_vehicle,incheon_2024_part2.pdf,331,시점·종점·총연장,2024,source_defined_corridor
+IC-C332,28,함박뫼로,청학중삼거리,논현1지구사거리,원문 양방향 가로축,4.5,general_vehicle,incheon_2024_part2.pdf,332,시점·종점·총연장,2024,source_defined_corridor
+IC-C333,28,호구포로,동수지하차도,송도5교사거리,원문 양방향 가로축,20.7,general_vehicle,incheon_2024_part2.pdf,333,시점·종점·총연장,2024,source_defined_corridor
+IC-C334,28,화도진로,배다리사거리,부두입구,원문 양방향 가로축,2.2,general_vehicle,incheon_2024_part2.pdf,334,시점·종점·총연장,2024,source_defined_corridor
+IC-C335,28,효서로,크리스탈타운,서운고교,원문 양방향 가로축,4.7,general_vehicle,incheon_2024_part2.pdf,335,시점·종점·총연장,2024,source_defined_corridor

@@ -1,0 +1,746 @@
+source_file,source_row,source_column,year,year_basis,use,vehicle_type,size,dimension,category,count,unit,geography,role,joint_fuel_age_available
+ts_fuel.csv,2,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,승용,경형,fuel,휘발유,851197,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,2,경유검사대수 (대),2025,portal_reference_date_only,자가용,승용,경형,fuel,경유,19,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,2,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,승용,경형,fuel,엘피지,32318,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,2,전기검사대수 (대),2025,portal_reference_date_only,자가용,승용,경형,fuel,전기,3079,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,2,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,승용,경형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,2,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,승용,경형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,2,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,승용,경형,fuel,하이브리드,4,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,2,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,승용,경형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,2,기타검사대수 (대),2025,portal_reference_date_only,자가용,승용,경형,fuel,기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,3,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,승용,소형,fuel,휘발유,40531,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,3,경유검사대수 (대),2025,portal_reference_date_only,자가용,승용,소형,fuel,경유,4734,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,3,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,승용,소형,fuel,엘피지,39,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,3,전기검사대수 (대),2025,portal_reference_date_only,자가용,승용,소형,fuel,전기,148,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,3,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,승용,소형,fuel,씨엔지,5,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,3,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,승용,소형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,3,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,승용,소형,fuel,하이브리드,964,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,3,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,승용,소형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,3,기타검사대수 (대),2025,portal_reference_date_only,자가용,승용,소형,fuel,기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,4,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,승용,중형,fuel,휘발유,2630613,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,4,경유검사대수 (대),2025,portal_reference_date_only,자가용,승용,중형,fuel,경유,1594366,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,4,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,승용,중형,fuel,엘피지,440749,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,4,전기검사대수 (대),2025,portal_reference_date_only,자가용,승용,중형,fuel,전기,93061,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,4,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,승용,중형,fuel,씨엔지,170,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,4,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,승용,중형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,4,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,승용,중형,fuel,하이브리드,288077,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,4,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,승용,중형,fuel,수소전기,12664,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,4,기타검사대수 (대),2025,portal_reference_date_only,자가용,승용,중형,fuel,기타,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,5,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,승용,대형,fuel,휘발유,1522493,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,5,경유검사대수 (대),2025,portal_reference_date_only,자가용,승용,대형,fuel,경유,833699,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,5,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,승용,대형,fuel,엘피지,139717,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,5,전기검사대수 (대),2025,portal_reference_date_only,자가용,승용,대형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,5,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,승용,대형,fuel,씨엔지,837,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,5,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,승용,대형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,5,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,승용,대형,fuel,하이브리드,194620,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,5,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,승용,대형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,5,기타검사대수 (대),2025,portal_reference_date_only,자가용,승용,대형,fuel,기타,4,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,6,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,승합,경형,fuel,휘발유,3,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,6,경유검사대수 (대),2025,portal_reference_date_only,자가용,승합,경형,fuel,경유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,6,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,승합,경형,fuel,엘피지,10567,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,6,전기검사대수 (대),2025,portal_reference_date_only,자가용,승합,경형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,6,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,승합,경형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,6,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,승합,경형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,6,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,승합,경형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,6,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,승합,경형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,6,기타검사대수 (대),2025,portal_reference_date_only,자가용,승합,경형,fuel,기타,88,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,7,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,승합,소형,fuel,휘발유,18,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,7,경유검사대수 (대),2025,portal_reference_date_only,자가용,승합,소형,fuel,경유,262,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,7,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,승합,소형,fuel,엘피지,66,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,7,전기검사대수 (대),2025,portal_reference_date_only,자가용,승합,소형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,7,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,승합,소형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,7,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,승합,소형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,7,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,승합,소형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,7,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,승합,소형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,7,기타검사대수 (대),2025,portal_reference_date_only,자가용,승합,소형,fuel,기타,17,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,8,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,승합,중형,fuel,휘발유,4122,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,8,경유검사대수 (대),2025,portal_reference_date_only,자가용,승합,중형,fuel,경유,623298,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,8,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,승합,중형,fuel,엘피지,39510,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,8,전기검사대수 (대),2025,portal_reference_date_only,자가용,승합,중형,fuel,전기,542,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,8,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,승합,중형,fuel,씨엔지,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,8,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,승합,중형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,8,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,승합,중형,fuel,하이브리드,3,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,8,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,승합,중형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,8,기타검사대수 (대),2025,portal_reference_date_only,자가용,승합,중형,fuel,기타,6944,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,9,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,승합,대형,fuel,휘발유,7,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,9,경유검사대수 (대),2025,portal_reference_date_only,자가용,승합,대형,fuel,경유,21042,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,9,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,승합,대형,fuel,엘피지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,9,전기검사대수 (대),2025,portal_reference_date_only,자가용,승합,대형,fuel,전기,45,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,9,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,승합,대형,fuel,씨엔지,299,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,9,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,승합,대형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,9,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,승합,대형,fuel,하이브리드,2,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,9,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,승합,대형,fuel,수소전기,35,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,9,기타검사대수 (대),2025,portal_reference_date_only,자가용,승합,대형,fuel,기타,71,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,10,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,화물,경형,fuel,휘발유,72,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,10,경유검사대수 (대),2025,portal_reference_date_only,자가용,화물,경형,fuel,경유,4,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,10,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,화물,경형,fuel,엘피지,37516,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,10,전기검사대수 (대),2025,portal_reference_date_only,자가용,화물,경형,fuel,전기,576,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,10,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,화물,경형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,10,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,화물,경형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,10,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,화물,경형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,10,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,화물,경형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,10,기타검사대수 (대),2025,portal_reference_date_only,자가용,화물,경형,fuel,기타,3028,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,11,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,화물,소형,fuel,휘발유,11936,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,11,경유검사대수 (대),2025,portal_reference_date_only,자가용,화물,소형,fuel,경유,1803862,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,11,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,화물,소형,fuel,엘피지,28448,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,11,전기검사대수 (대),2025,portal_reference_date_only,자가용,화물,소형,fuel,전기,17931,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,11,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,화물,소형,fuel,씨엔지,6,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,11,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,화물,소형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,11,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,화물,소형,fuel,하이브리드,16,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,11,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,화물,소형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,11,기타검사대수 (대),2025,portal_reference_date_only,자가용,화물,소형,fuel,기타,16408,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,12,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,화물,중형,fuel,휘발유,567,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,12,경유검사대수 (대),2025,portal_reference_date_only,자가용,화물,중형,fuel,경유,380474,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,12,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,화물,중형,fuel,엘피지,5008,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,12,전기검사대수 (대),2025,portal_reference_date_only,자가용,화물,중형,fuel,전기,8,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,12,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,화물,중형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,12,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,화물,중형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,12,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,화물,중형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,12,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,화물,중형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,12,기타검사대수 (대),2025,portal_reference_date_only,자가용,화물,중형,fuel,기타,776,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,13,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,화물,기타,fuel,휘발유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,13,경유검사대수 (대),2025,portal_reference_date_only,자가용,화물,기타,fuel,경유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,13,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,화물,기타,fuel,엘피지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,13,전기검사대수 (대),2025,portal_reference_date_only,자가용,화물,기타,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,13,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,화물,기타,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,13,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,화물,기타,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,13,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,화물,기타,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,13,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,화물,기타,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,13,기타검사대수 (대),2025,portal_reference_date_only,자가용,화물,기타,fuel,기타,43,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,14,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,화물,대형,fuel,휘발유,7,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,14,경유검사대수 (대),2025,portal_reference_date_only,자가용,화물,대형,fuel,경유,202983,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,14,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,화물,대형,fuel,엘피지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,14,전기검사대수 (대),2025,portal_reference_date_only,자가용,화물,대형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,14,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,화물,대형,fuel,씨엔지,420,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,14,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,화물,대형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,14,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,화물,대형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,14,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,화물,대형,fuel,수소전기,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,14,기타검사대수 (대),2025,portal_reference_date_only,자가용,화물,대형,fuel,기타,2972,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,15,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,특수,경형,fuel,휘발유,2,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,15,경유검사대수 (대),2025,portal_reference_date_only,자가용,특수,경형,fuel,경유,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,15,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,특수,경형,fuel,엘피지,148,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,15,전기검사대수 (대),2025,portal_reference_date_only,자가용,특수,경형,fuel,전기,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,15,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,특수,경형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,15,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,특수,경형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,15,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,특수,경형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,15,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,특수,경형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,15,기타검사대수 (대),2025,portal_reference_date_only,자가용,특수,경형,fuel,기타,10,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,16,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,특수,소형,fuel,휘발유,229,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,16,경유검사대수 (대),2025,portal_reference_date_only,자가용,특수,소형,fuel,경유,69524,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,16,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,특수,소형,fuel,엘피지,2037,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,16,전기검사대수 (대),2025,portal_reference_date_only,자가용,특수,소형,fuel,전기,233,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,16,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,특수,소형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,16,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,특수,소형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,16,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,특수,소형,fuel,하이브리드,4,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,16,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,특수,소형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,16,기타검사대수 (대),2025,portal_reference_date_only,자가용,특수,소형,fuel,기타,4566,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,17,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,특수,중형,fuel,휘발유,39,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,17,경유검사대수 (대),2025,portal_reference_date_only,자가용,특수,중형,fuel,경유,7681,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,17,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,특수,중형,fuel,엘피지,8,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,17,전기검사대수 (대),2025,portal_reference_date_only,자가용,특수,중형,fuel,전기,5,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,17,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,특수,중형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,17,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,특수,중형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,17,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,특수,중형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,17,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,특수,중형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,17,기타검사대수 (대),2025,portal_reference_date_only,자가용,특수,중형,fuel,기타,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,18,휘발유검사대수 (대),2025,portal_reference_date_only,자가용,특수,대형,fuel,휘발유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,18,경유검사대수 (대),2025,portal_reference_date_only,자가용,특수,대형,fuel,경유,4766,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,18,엘피지검사대수 (대),2025,portal_reference_date_only,자가용,특수,대형,fuel,엘피지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,18,전기검사대수 (대),2025,portal_reference_date_only,자가용,특수,대형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,18,씨엔지검사대수 (대),2025,portal_reference_date_only,자가용,특수,대형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,18,엘엔지검사대수(대),2025,portal_reference_date_only,자가용,특수,대형,fuel,엘엔지,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,18,하이브리드검사대수 (대),2025,portal_reference_date_only,자가용,특수,대형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,18,수소전기검사대수 (대),2025,portal_reference_date_only,자가용,특수,대형,fuel,수소전기,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,18,기타검사대수 (대),2025,portal_reference_date_only,자가용,특수,대형,fuel,기타,26,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,19,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,승용,경형,fuel,휘발유,62750,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,19,경유검사대수 (대),2025,portal_reference_date_only,영업용,승용,경형,fuel,경유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,19,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,승용,경형,fuel,엘피지,161,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,19,전기검사대수 (대),2025,portal_reference_date_only,영업용,승용,경형,fuel,전기,963,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,19,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,승용,경형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,19,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,승용,경형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,19,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,승용,경형,fuel,하이브리드,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,19,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,승용,경형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,19,기타검사대수 (대),2025,portal_reference_date_only,영업용,승용,경형,fuel,기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,20,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,승용,소형,fuel,휘발유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,20,경유검사대수 (대),2025,portal_reference_date_only,영업용,승용,소형,fuel,경유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,20,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,승용,소형,fuel,엘피지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,20,전기검사대수 (대),2025,portal_reference_date_only,영업용,승용,소형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,20,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,승용,소형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,20,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,승용,소형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,20,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,승용,소형,fuel,하이브리드,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,20,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,승용,소형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,20,기타검사대수 (대),2025,portal_reference_date_only,영업용,승용,소형,fuel,기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,21,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,승용,중형,fuel,휘발유,170894,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,21,경유검사대수 (대),2025,portal_reference_date_only,영업용,승용,중형,fuel,경유,29402,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,21,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,승용,중형,fuel,엘피지,73509,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,21,전기검사대수 (대),2025,portal_reference_date_only,영업용,승용,중형,fuel,전기,47916,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,21,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,승용,중형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,21,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,승용,중형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,21,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,승용,중형,fuel,하이브리드,105700,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,21,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,승용,중형,fuel,수소전기,422,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,21,기타검사대수 (대),2025,portal_reference_date_only,영업용,승용,중형,fuel,기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,22,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,승용,대형,fuel,휘발유,172123,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,22,경유검사대수 (대),2025,portal_reference_date_only,영업용,승용,대형,fuel,경유,108777,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,22,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,승용,대형,fuel,엘피지,24836,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,22,전기검사대수 (대),2025,portal_reference_date_only,영업용,승용,대형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,22,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,승용,대형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,22,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,승용,대형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,22,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,승용,대형,fuel,하이브리드,20842,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,22,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,승용,대형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,22,기타검사대수 (대),2025,portal_reference_date_only,영업용,승용,대형,fuel,기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,23,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,승합,경형,fuel,휘발유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,23,경유검사대수 (대),2025,portal_reference_date_only,영업용,승합,경형,fuel,경유,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,23,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,승합,경형,fuel,엘피지,52,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,23,전기검사대수 (대),2025,portal_reference_date_only,영업용,승합,경형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,23,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,승합,경형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,23,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,승합,경형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,23,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,승합,경형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,23,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,승합,경형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,23,기타검사대수 (대),2025,portal_reference_date_only,영업용,승합,경형,fuel,기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,24,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,승합,소형,fuel,휘발유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,24,경유검사대수 (대),2025,portal_reference_date_only,영업용,승합,소형,fuel,경유,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,24,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,승합,소형,fuel,엘피지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,24,전기검사대수 (대),2025,portal_reference_date_only,영업용,승합,소형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,24,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,승합,소형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,24,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,승합,소형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,24,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,승합,소형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,24,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,승합,소형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,24,기타검사대수 (대),2025,portal_reference_date_only,영업용,승합,소형,fuel,기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,25,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,승합,중형,fuel,휘발유,354,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,25,경유검사대수 (대),2025,portal_reference_date_only,영업용,승합,중형,fuel,경유,34644,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,25,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,승합,중형,fuel,엘피지,1329,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,25,전기검사대수 (대),2025,portal_reference_date_only,영업용,승합,중형,fuel,전기,521,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,25,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,승합,중형,fuel,씨엔지,764,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,25,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,승합,중형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,25,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,승합,중형,fuel,하이브리드,571,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,25,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,승합,중형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,25,기타검사대수 (대),2025,portal_reference_date_only,영업용,승합,중형,fuel,기타,5,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,26,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,승합,대형,fuel,휘발유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,26,경유검사대수 (대),2025,portal_reference_date_only,영업용,승합,대형,fuel,경유,38421,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,26,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,승합,대형,fuel,엘피지,4,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,26,전기검사대수 (대),2025,portal_reference_date_only,영업용,승합,대형,fuel,전기,10150,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,26,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,승합,대형,fuel,씨엔지,20151,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,26,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,승합,대형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,26,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,승합,대형,fuel,하이브리드,157,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,26,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,승합,대형,fuel,수소전기,1439,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,26,기타검사대수 (대),2025,portal_reference_date_only,영업용,승합,대형,fuel,기타,176,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,27,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,화물,경형,fuel,휘발유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,27,경유검사대수 (대),2025,portal_reference_date_only,영업용,화물,경형,fuel,경유,2,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,27,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,화물,경형,fuel,엘피지,6837,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,27,전기검사대수 (대),2025,portal_reference_date_only,영업용,화물,경형,fuel,전기,16,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,27,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,화물,경형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,27,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,화물,경형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,27,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,화물,경형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,27,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,화물,경형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,27,기타검사대수 (대),2025,portal_reference_date_only,영업용,화물,경형,fuel,기타,138,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,28,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,화물,소형,fuel,휘발유,4,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,28,경유검사대수 (대),2025,portal_reference_date_only,영업용,화물,소형,fuel,경유,126278,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,28,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,화물,소형,fuel,엘피지,3692,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,28,전기검사대수 (대),2025,portal_reference_date_only,영업용,화물,소형,fuel,전기,20980,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,28,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,화물,소형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,28,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,화물,소형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,28,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,화물,소형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,28,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,화물,소형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,28,기타검사대수 (대),2025,portal_reference_date_only,영업용,화물,소형,fuel,기타,16,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,29,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,화물,중형,fuel,휘발유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,29,경유검사대수 (대),2025,portal_reference_date_only,영업용,화물,중형,fuel,경유,114151,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,29,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,화물,중형,fuel,엘피지,1875,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,29,전기검사대수 (대),2025,portal_reference_date_only,영업용,화물,중형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,29,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,화물,중형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,29,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,화물,중형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,29,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,화물,중형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,29,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,화물,중형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,29,기타검사대수 (대),2025,portal_reference_date_only,영업용,화물,중형,fuel,기타,34,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,30,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,화물,기타,fuel,휘발유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,30,경유검사대수 (대),2025,portal_reference_date_only,영업용,화물,기타,fuel,경유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,30,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,화물,기타,fuel,엘피지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,30,전기검사대수 (대),2025,portal_reference_date_only,영업용,화물,기타,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,30,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,화물,기타,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,30,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,화물,기타,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,30,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,화물,기타,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,30,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,화물,기타,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,30,기타검사대수 (대),2025,portal_reference_date_only,영업용,화물,기타,fuel,기타,123,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,31,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,화물,대형,fuel,휘발유,3,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,31,경유검사대수 (대),2025,portal_reference_date_only,영업용,화물,대형,fuel,경유,284929,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,31,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,화물,대형,fuel,엘피지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,31,전기검사대수 (대),2025,portal_reference_date_only,영업용,화물,대형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,31,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,화물,대형,fuel,씨엔지,42,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,31,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,화물,대형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,31,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,화물,대형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,31,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,화물,대형,fuel,수소전기,17,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,31,기타검사대수 (대),2025,portal_reference_date_only,영업용,화물,대형,fuel,기타,24123,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,32,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,특수,소형,fuel,휘발유,12,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,32,경유검사대수 (대),2025,portal_reference_date_only,영업용,특수,소형,fuel,경유,20314,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,32,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,특수,소형,fuel,엘피지,162,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,32,전기검사대수 (대),2025,portal_reference_date_only,영업용,특수,소형,fuel,전기,22,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,32,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,특수,소형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,32,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,특수,소형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,32,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,특수,소형,fuel,하이브리드,10,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,32,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,특수,소형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,32,기타검사대수 (대),2025,portal_reference_date_only,영업용,특수,소형,fuel,기타,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,33,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,특수,중형,fuel,휘발유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,33,경유검사대수 (대),2025,portal_reference_date_only,영업용,특수,중형,fuel,경유,21588,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,33,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,특수,중형,fuel,엘피지,3,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,33,전기검사대수 (대),2025,portal_reference_date_only,영업용,특수,중형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,33,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,특수,중형,fuel,씨엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,33,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,특수,중형,fuel,엘엔지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,33,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,특수,중형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,33,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,특수,중형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,33,기타검사대수 (대),2025,portal_reference_date_only,영업용,특수,중형,fuel,기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,34,휘발유검사대수 (대),2025,portal_reference_date_only,영업용,특수,대형,fuel,휘발유,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,34,경유검사대수 (대),2025,portal_reference_date_only,영업용,특수,대형,fuel,경유,66903,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,34,엘피지검사대수 (대),2025,portal_reference_date_only,영업용,특수,대형,fuel,엘피지,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,34,전기검사대수 (대),2025,portal_reference_date_only,영업용,특수,대형,fuel,전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,34,씨엔지검사대수 (대),2025,portal_reference_date_only,영업용,특수,대형,fuel,씨엔지,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,34,엘엔지검사대수(대),2025,portal_reference_date_only,영업용,특수,대형,fuel,엘엔지,16,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,34,하이브리드검사대수 (대),2025,portal_reference_date_only,영업용,특수,대형,fuel,하이브리드,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,34,수소전기검사대수 (대),2025,portal_reference_date_only,영업용,특수,대형,fuel,수소전기,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_fuel.csv,34,기타검사대수 (대),2025,portal_reference_date_only,영업용,특수,대형,fuel,기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,2,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,승용차,경형,age_band,2024년 4년 이하,86474,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,2,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,경형,age_band,2024년 5-6년,57362,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,2,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,경형,age_band,2024년 7-8년,135976,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,2,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,경형,age_band,2024년 9-10년,156873,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,2,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,경형,age_band,2024년 11-12년,162856,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,2,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,경형,age_band,2024년 13-14년,144811,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,2,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,승용차,경형,age_band,2024년 15년 이상,130108,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,2,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,승용차,경형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,3,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,승용차,소형,age_band,2024년 4년 이하,353,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,3,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,소형,age_band,2024년 5-6년,575,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,3,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,소형,age_band,2024년 7-8년,1025,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,3,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,소형,age_band,2024년 9-10년,1805,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,3,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,소형,age_band,2024년 11-12년,2735,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,3,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,소형,age_band,2024년 13-14년,6759,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,3,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,승용차,소형,age_band,2024년 15년 이상,38095,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,3,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,승용차,소형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,4,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,승용차,중형,age_band,2024년 4년 이하,780971,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,4,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,중형,age_band,2024년 5-6년,382743,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,4,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,중형,age_band,2024년 7-8년,804569,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,4,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,중형,age_band,2024년 9-10년,753129,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,4,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,중형,age_band,2024년 11-12년,652556,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,4,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,중형,age_band,2024년 13-14년,570184,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,4,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,승용차,중형,age_band,2024년 15년 이상,803846,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,4,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,승용차,중형,age_band,2024년 기타,3,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,5,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,승용차,대형,age_band,2024년 4년 이하,538256,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,5,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,대형,age_band,2024년 5-6년,215545,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,5,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,대형,age_band,2024년 7-8년,432118,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,5,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,대형,age_band,2024년 9-10년,364876,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,5,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,대형,age_band,2024년 11-12년,272074,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,5,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,승용차,대형,age_band,2024년 13-14년,219777,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,5,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,승용차,대형,age_band,2024년 15년 이상,416440,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,5,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,승용차,대형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,6,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,승합차,경형,age_band,2024년 4년 이하,2190,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,6,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,경형,age_band,2024년 5-6년,1117,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,6,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,경형,age_band,2024년 7-8년,2358,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,6,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,경형,age_band,2024년 9-10년,2451,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,6,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,경형,age_band,2024년 11-12년,2047,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,6,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,경형,age_band,2024년 13-14년,1074,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,6,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,승합차,경형,age_band,2024년 15년 이상,1326,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,6,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,승합차,경형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,7,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,승합차,소형,age_band,2024년 4년 이하,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,7,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,소형,age_band,2024년 5-6년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,7,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,소형,age_band,2024년 7-8년,2,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,7,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,소형,age_band,2024년 9-10년,5,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,7,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,소형,age_band,2024년 11-12년,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,7,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,소형,age_band,2024년 13-14년,3,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,7,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,승합차,소형,age_band,2024년 15년 이상,184,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,7,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,승합차,소형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,8,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,승합차,중형,age_band,2024년 4년 이하,63788,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,8,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,중형,age_band,2024년 5-6년,24965,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,8,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,중형,age_band,2024년 7-8년,53286,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,8,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,중형,age_band,2024년 9-10년,117710,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,8,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,중형,age_band,2024년 11-12년,164137,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,8,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,중형,age_band,2024년 13-14년,137899,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,8,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,승합차,중형,age_band,2024년 15년 이상,160696,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,8,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,승합차,중형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,9,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,승합차,대형,age_band,2024년 4년 이하,2236,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,9,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,대형,age_band,2024년 5-6년,1368,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,9,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,대형,age_band,2024년 7-8년,2434,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,9,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,대형,age_band,2024년 9-10년,4573,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,9,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,대형,age_band,2024년 11-12년,3651,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,9,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,승합차,대형,age_band,2024년 13-14년,4347,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,9,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,승합차,대형,age_band,2024년 15년 이상,5563,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,9,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,승합차,대형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,10,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,화물차,경형,age_band,2024년 4년 이하,8396,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,10,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,경형,age_band,2024년 5-6년,3835,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,10,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,경형,age_band,2024년 7-8년,8754,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,10,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,경형,age_band,2024년 9-10년,9099,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,10,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,경형,age_band,2024년 11-12년,7895,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,10,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,경형,age_band,2024년 13-14년,4015,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,10,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,화물차,경형,age_band,2024년 15년 이상,4975,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,10,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,화물차,경형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,11,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,화물차,소형,age_band,2024년 4년 이하,687501,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,11,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,소형,age_band,2024년 5-6년,180204,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,11,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,소형,age_band,2024년 7-8년,335852,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,11,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,소형,age_band,2024년 9-10년,315839,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,11,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,소형,age_band,2024년 11-12년,268504,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,11,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,소형,age_band,2024년 13-14년,213277,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,11,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,화물차,소형,age_band,2024년 15년 이상,297940,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,11,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,화물차,소형,age_band,2024년 기타,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,12,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,화물차,중형,age_band,2024년 4년 이하,48341,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,12,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,중형,age_band,2024년 5-6년,21326,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,12,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,중형,age_band,2024년 7-8년,42687,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,12,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,중형,age_band,2024년 9-10년,40787,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,12,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,중형,age_band,2024년 11-12년,37687,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,12,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,중형,age_band,2024년 13-14년,32014,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,12,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,화물차,중형,age_band,2024년 15년 이상,174383,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,12,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,화물차,중형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,13,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,화물차,대형,age_band,2024년 4년 이하,26432,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,13,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,대형,age_band,2024년 5-6년,10986,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,13,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,대형,age_band,2024년 7-8년,25396,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,13,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,대형,age_band,2024년 9-10년,19735,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,13,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,대형,age_band,2024년 11-12년,18960,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,13,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,화물차,대형,age_band,2024년 13-14년,22565,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,13,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,화물차,대형,age_band,2024년 15년 이상,85624,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,13,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,화물차,대형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,14,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,특수차,경형,age_band,2024년 4년 이하,18,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,14,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,경형,age_band,2024년 5-6년,8,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,14,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,경형,age_band,2024년 7-8년,42,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,14,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,경형,age_band,2024년 9-10년,20,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,14,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,경형,age_band,2024년 11-12년,32,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,14,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,경형,age_band,2024년 13-14년,14,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,14,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,특수차,경형,age_band,2024년 15년 이상,13,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,14,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,특수차,경형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,15,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,특수차,소형,age_band,2024년 4년 이하,23621,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,15,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,소형,age_band,2024년 5-6년,8544,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,15,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,소형,age_band,2024년 7-8년,12888,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,15,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,소형,age_band,2024년 9-10년,7947,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,15,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,소형,age_band,2024년 11-12년,5408,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,15,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,소형,age_band,2024년 13-14년,4077,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,15,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,특수차,소형,age_band,2024년 15년 이상,3509,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,15,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,특수차,소형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,16,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,특수차,중형,age_band,2024년 4년 이하,1875,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,16,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,중형,age_band,2024년 5-6년,527,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,16,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,중형,age_band,2024년 7-8년,1397,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,16,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,중형,age_band,2024년 9-10년,987,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,16,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,중형,age_band,2024년 11-12년,619,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,16,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,중형,age_band,2024년 13-14년,657,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,16,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,특수차,중형,age_band,2024년 15년 이상,3198,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,16,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,특수차,중형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,17,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,비사업용,특수차,대형,age_band,2024년 4년 이하,896,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,17,2024년 5-6년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,대형,age_band,2024년 5-6년,501,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,17,2024년 7-8년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,대형,age_band,2024년 7-8년,1008,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,17,2024년 9-10년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,대형,age_band,2024년 9-10년,830,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,17,2024년 11-12년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,대형,age_band,2024년 11-12년,578,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,17,2024년 13-14년 검사대수 (대),2024,CSV header 2024,비사업용,특수차,대형,age_band,2024년 13-14년,713,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,17,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,비사업용,특수차,대형,age_band,2024년 15년 이상,1682,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,17,2024년 기타 검사대수 (대),2024,CSV header 2024,비사업용,특수차,대형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,18,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,승용차,경형,age_band,2024년 4년 이하,56205,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,18,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,승용차,경형,age_band,2024년 5-6년,1162,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,18,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,승용차,경형,age_band,2024년 7-8년,57,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,18,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,승용차,경형,age_band,2024년 9-10년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,18,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,승용차,경형,age_band,2024년 11-12년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,18,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,승용차,경형,age_band,2024년 13-14년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,18,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,승용차,경형,age_band,2024년 15년 이상,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,18,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,승용차,경형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,19,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,승용차,소형,age_band,2024년 4년 이하,10,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,19,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,승용차,소형,age_band,2024년 5-6년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,19,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,승용차,소형,age_band,2024년 7-8년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,19,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,승용차,소형,age_band,2024년 9-10년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,19,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,승용차,소형,age_band,2024년 11-12년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,19,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,승용차,소형,age_band,2024년 13-14년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,19,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,승용차,소형,age_band,2024년 15년 이상,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,19,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,승용차,소형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,20,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,승용차,중형,age_band,2024년 4년 이하,442884,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,20,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,승용차,중형,age_band,2024년 5-6년,29317,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,20,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,승용차,중형,age_band,2024년 7-8년,19098,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,20,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,승용차,중형,age_band,2024년 9-10년,2249,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,20,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,승용차,중형,age_band,2024년 11-12년,44,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,20,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,승용차,중형,age_band,2024년 13-14년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,20,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,승용차,중형,age_band,2024년 15년 이상,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,20,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,승용차,중형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,21,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,승용차,대형,age_band,2024년 4년 이하,312449,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,21,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,승용차,대형,age_band,2024년 5-6년,15276,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,21,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,승용차,대형,age_band,2024년 7-8년,13603,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,21,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,승용차,대형,age_band,2024년 9-10년,2141,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,21,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,승용차,대형,age_band,2024년 11-12년,199,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,21,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,승용차,대형,age_band,2024년 13-14년,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,21,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,승용차,대형,age_band,2024년 15년 이상,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,21,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,승용차,대형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,22,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,승합차,경형,age_band,2024년 4년 이하,52,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,22,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,승합차,경형,age_band,2024년 5-6년,6,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,22,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,승합차,경형,age_band,2024년 7-8년,13,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,22,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,승합차,경형,age_band,2024년 9-10년,2,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,22,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,승합차,경형,age_band,2024년 11-12년,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,22,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,승합차,경형,age_band,2024년 13-14년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,22,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,승합차,경형,age_band,2024년 15년 이상,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,22,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,승합차,경형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,23,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,승합차,소형,age_band,2024년 4년 이하,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,23,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,승합차,소형,age_band,2024년 5-6년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,23,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,승합차,소형,age_band,2024년 7-8년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,23,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,승합차,소형,age_band,2024년 9-10년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,23,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,승합차,소형,age_band,2024년 11-12년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,23,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,승합차,소형,age_band,2024년 13-14년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,23,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,승합차,소형,age_band,2024년 15년 이상,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,23,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,승합차,소형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,24,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,승합차,중형,age_band,2024년 4년 이하,19940,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,24,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,승합차,중형,age_band,2024년 5-6년,3548,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,24,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,승합차,중형,age_band,2024년 7-8년,5381,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,24,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,승합차,중형,age_band,2024년 9-10년,7772,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,24,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,승합차,중형,age_band,2024년 11-12년,2839,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,24,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,승합차,중형,age_band,2024년 13-14년,99,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,24,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,승합차,중형,age_band,2024년 15년 이상,2,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,24,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,승합차,중형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,25,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,승합차,대형,age_band,2024년 4년 이하,24741,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,25,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,승합차,대형,age_band,2024년 5-6년,6883,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,25,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,승합차,대형,age_band,2024년 7-8년,13851,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,25,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,승합차,대형,age_band,2024년 9-10년,17930,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,25,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,승합차,대형,age_band,2024년 11-12년,5391,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,25,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,승합차,대형,age_band,2024년 13-14년,201,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,25,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,승합차,대형,age_band,2024년 15년 이상,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,25,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,승합차,대형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,26,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,화물차,경형,age_band,2024년 4년 이하,3810,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,26,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,화물차,경형,age_band,2024년 5-6년,1195,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,26,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,화물차,경형,age_band,2024년 7-8년,1446,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,26,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,화물차,경형,age_band,2024년 9-10년,705,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,26,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,화물차,경형,age_band,2024년 11-12년,314,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,26,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,화물차,경형,age_band,2024년 13-14년,106,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,26,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,화물차,경형,age_band,2024년 15년 이상,211,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,26,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,화물차,경형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,27,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,화물차,소형,age_band,2024년 4년 이하,78149,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,27,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,화물차,소형,age_band,2024년 5-6년,15666,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,27,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,화물차,소형,age_band,2024년 7-8년,26623,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,27,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,화물차,소형,age_band,2024년 9-10년,19812,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,27,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,화물차,소형,age_band,2024년 11-12년,11085,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,27,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,화물차,소형,age_band,2024년 13-14년,6229,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,27,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,화물차,소형,age_band,2024년 15년 이상,3851,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,27,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,화물차,소형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,28,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,화물차,중형,age_band,2024년 4년 이하,20496,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,28,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,화물차,중형,age_band,2024년 5-6년,7551,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,28,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,화물차,중형,age_band,2024년 7-8년,14198,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,28,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,화물차,중형,age_band,2024년 9-10년,14303,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,28,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,화물차,중형,age_band,2024년 11-12년,13370,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,28,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,화물차,중형,age_band,2024년 13-14년,10803,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,28,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,화물차,중형,age_band,2024년 15년 이상,33735,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,28,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,화물차,중형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,29,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,화물차,대형,age_band,2024년 4년 이하,57275,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,29,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,화물차,대형,age_band,2024년 5-6년,15599,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,29,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,화물차,대형,age_band,2024년 7-8년,42221,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,29,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,화물차,대형,age_band,2024년 9-10년,39004,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,29,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,화물차,대형,age_band,2024년 11-12년,34536,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,29,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,화물차,대형,age_band,2024년 13-14년,38208,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,29,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,화물차,대형,age_band,2024년 15년 이상,75273,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,29,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,화물차,대형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,30,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,특수차,경형,age_band,2024년 4년 이하,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,30,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,특수차,경형,age_band,2024년 5-6년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,30,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,특수차,경형,age_band,2024년 7-8년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,30,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,특수차,경형,age_band,2024년 9-10년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,30,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,특수차,경형,age_band,2024년 11-12년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,30,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,특수차,경형,age_band,2024년 13-14년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,30,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,특수차,경형,age_band,2024년 15년 이상,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,30,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,특수차,경형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,31,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,특수차,소형,age_band,2024년 4년 이하,3706,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,31,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,특수차,소형,age_band,2024년 5-6년,1579,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,31,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,특수차,소형,age_band,2024년 7-8년,3842,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,31,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,특수차,소형,age_band,2024년 9-10년,4707,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,31,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,특수차,소형,age_band,2024년 11-12년,2942,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,31,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,특수차,소형,age_band,2024년 13-14년,2133,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,31,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,특수차,소형,age_band,2024년 15년 이상,1167,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,31,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,특수차,소형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,32,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,특수차,중형,age_band,2024년 4년 이하,4893,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,32,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,특수차,중형,age_band,2024년 5-6년,1663,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,32,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,특수차,중형,age_band,2024년 7-8년,4706,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,32,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,특수차,중형,age_band,2024년 9-10년,3790,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,32,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,특수차,중형,age_band,2024년 11-12년,1691,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,32,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,특수차,중형,age_band,2024년 13-14년,1413,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,32,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,특수차,중형,age_band,2024년 15년 이상,2450,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,32,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,특수차,중형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,33,2024년 4년 이하 검사대수 (대),2024,CSV header 2024,사업용,특수차,대형,age_band,2024년 4년 이하,12225,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,33,2024년 5-6년 검사대수 (대),2024,CSV header 2024,사업용,특수차,대형,age_band,2024년 5-6년,4032,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,33,2024년 7-8년 검사대수 (대),2024,CSV header 2024,사업용,특수차,대형,age_band,2024년 7-8년,9537,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,33,2024년 9-10년 검사대수 (대),2024,CSV header 2024,사업용,특수차,대형,age_band,2024년 9-10년,9408,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,33,2024년 11-12년 검사대수 (대),2024,CSV header 2024,사업용,특수차,대형,age_band,2024년 11-12년,8510,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,33,2024년 13-14년 검사대수 (대),2024,CSV header 2024,사업용,특수차,대형,age_band,2024년 13-14년,7682,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,33,2024년 15년 이상 검사대수 (대),2024,CSV header 2024,사업용,특수차,대형,age_band,2024년 15년 이상,13695,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age.csv,33,2024년 기타 검사대수 (대),2024,CSV header 2024,사업용,특수차,대형,age_band,2024년 기타,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,2,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,경형,age_band,4년이하,93582,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,3,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,경형,age_band,5년,65737,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,4,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,경형,age_band,6년,83613,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,5,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,경형,age_band,7년,79585,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,6,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,경형,age_band,8년,82893,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,7,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,경형,age_band,9년,88692,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,8,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,경형,age_band,10년,82895,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,9,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,경형,age_band,11년,99211,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,10,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,경형,age_band,12년,56459,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,11,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,경형,age_band,13년,69041,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,12,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,경형,age_band,14년,33758,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,13,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,경형,age_band,15년 이상,72751,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,14,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,소형,age_band,4년이하,592,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,15,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,소형,age_band,5년,678,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,16,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,소형,age_band,6년,449,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,17,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,소형,age_band,7년,964,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,18,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,소형,age_band,8년,961,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,19,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,소형,age_band,9년,2187,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,20,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,소형,age_band,10년,618,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,21,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,소형,age_band,11년,1391,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,22,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,소형,age_band,12년,7306,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,23,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,소형,age_band,13년,10285,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,24,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,소형,age_band,14년,8939,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,25,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,소형,age_band,15년 이상,42084,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,26,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,중형,age_band,4년이하,719269,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,27,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,중형,age_band,5년,505156,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,28,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,중형,age_band,6년,431237,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,29,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,중형,age_band,7년,444352,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,30,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,중형,age_band,8년,358828,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,31,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,중형,age_band,9년,388107,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,32,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,중형,age_band,10년,312743,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,33,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,중형,age_band,11년,363543,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,34,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,중형,age_band,12년,275091,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,35,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,중형,age_band,13년,350732,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,36,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,중형,age_band,14년,151217,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,37,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,중형,age_band,15년 이상,635518,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,38,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,대형,age_band,4년이하,435165,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,39,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,대형,age_band,5년,271125,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,40,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,대형,age_band,6년,218631,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,41,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,대형,age_band,7년,226508,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,42,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,대형,age_band,8년,156551,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,43,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,대형,age_band,9년,173258,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,44,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,대형,age_band,10년,111972,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,45,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,대형,age_band,11년,140222,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,46,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,대형,age_band,12년,96208,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,47,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,대형,age_band,13년,135199,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,48,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,대형,age_band,14년,76182,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,49,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승용,대형,age_band,15년 이상,367526,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,50,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,경형,age_band,4년이하,3759,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,51,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,경형,age_band,5년,1238,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,52,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,경형,age_band,6년,1577,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,53,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,경형,age_band,7년,1732,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,54,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,경형,age_band,8년,1364,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,55,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,경형,age_band,9년,1452,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,56,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,경형,age_band,10년,1429,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,57,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,경형,age_band,11년,898,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,58,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,경형,age_band,12년,706,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,59,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,경형,age_band,13년,512,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,60,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,경형,age_band,14년,392,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,61,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,경형,age_band,15년 이상,1229,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,62,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,소형,age_band,4년이하,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,63,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,소형,age_band,5년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,64,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,소형,age_band,6년,3,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,65,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,소형,age_band,7년,5,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,66,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,소형,age_band,8년,2,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,67,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,소형,age_band,9년,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,68,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,소형,age_band,10년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,69,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,소형,age_band,11년,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,70,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,소형,age_band,12년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,71,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,소형,age_band,13년,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,72,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,소형,age_band,14년,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,73,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,소형,age_band,15년 이상,321,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,74,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,중형,age_band,4년이하,82918,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,75,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,중형,age_band,5년,31437,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,76,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,중형,age_band,6년,30006,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,77,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,중형,age_band,7년,31848,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,78,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,중형,age_band,8년,37599,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,79,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,중형,age_band,9년,84304,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,80,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,중형,age_band,10년,97198,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,81,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,중형,age_band,11년,86330,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,82,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,중형,age_band,12년,78618,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,83,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,중형,age_band,13년,68918,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,84,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,중형,age_band,14년,50574,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,85,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,중형,age_band,15년 이상,128810,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,86,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,대형,age_band,4년이하,22460,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,87,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,대형,age_band,5년,8455,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,88,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,대형,age_band,6년,9916,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,89,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,대형,age_band,7년,9300,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,90,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,대형,age_band,8년,9592,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,91,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,대형,age_band,9년,12931,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,92,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,대형,age_band,10년,7061,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,93,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,대형,age_band,11년,4736,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,94,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,대형,age_band,12년,2195,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,95,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,대형,age_band,13년,2150,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,96,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,대형,age_band,14년,1834,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,97,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,승합,대형,age_band,15년 이상,4180,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,98,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,경형,age_band,4년이하,18941,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,99,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,경형,age_band,5년,5884,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,100,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,경형,age_band,6년,5835,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,101,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,경형,age_band,7년,6400,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,102,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,경형,age_band,8년,5383,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,103,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,경형,age_band,9년,5275,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,104,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,경형,age_band,10년,5055,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,105,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,경형,age_band,11년,3185,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,106,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,경형,age_band,12년,2558,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,107,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,경형,age_band,13년,1975,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,108,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,경형,age_band,14년,1361,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,109,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,경형,age_band,15년 이상,4375,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,110,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,소형,age_band,4년이하,669990,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,111,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,소형,age_band,5년,190671,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,112,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,소형,age_band,6년,181677,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,113,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,소형,age_band,7년,175201,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,114,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,소형,age_band,8년,173802,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,115,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,소형,age_band,9년,157112,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,116,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,소형,age_band,10년,139856,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,117,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,소형,age_band,11년,127972,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,118,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,소형,age_band,12년,126739,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,119,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,소형,age_band,13년,107943,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,120,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,소형,age_band,14년,84001,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,121,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,소형,age_band,15년 이상,254825,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,122,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,중형,age_band,4년이하,52690,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,123,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,중형,age_band,5년,15278,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,124,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,중형,age_band,6년,29082,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,125,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,중형,age_band,7년,28280,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,126,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,중형,age_band,8년,30605,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,127,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,중형,age_band,9년,30485,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,128,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,중형,age_band,10년,24632,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,129,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,중형,age_band,11년,24037,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,130,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,중형,age_band,12년,24031,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,131,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,중형,age_band,13년,22641,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,132,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,중형,age_band,14년,16411,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,133,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,중형,age_band,15년 이상,243488,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,134,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,대형,age_band,4년이하,59375,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,135,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,대형,age_band,5년,26779,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,136,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,대형,age_band,6년,33987,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,137,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,대형,age_band,7년,29954,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,138,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,대형,age_band,8년,28936,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,139,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,대형,age_band,9년,28689,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,140,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,대형,age_band,10년,25439,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,141,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,대형,age_band,11년,30999,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,142,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,대형,age_band,12년,30791,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,143,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,대형,age_band,13년,26664,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,144,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,대형,age_band,14년,20140,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,145,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,화물,대형,age_band,15년 이상,141806,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,146,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,경형,age_band,4년이하,3,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,147,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,경형,age_band,5년,6,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,148,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,경형,age_band,6년,14,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,149,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,경형,age_band,7년,2,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,150,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,경형,age_band,8년,1,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,151,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,경형,age_band,9년,13,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,152,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,경형,age_band,10년,10,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,153,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,경형,age_band,11년,11,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,154,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,경형,age_band,12년,7,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,155,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,경형,age_band,13년,2,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,156,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,경형,age_band,14년,0,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,157,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,경형,age_band,15년 이상,10,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,158,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,소형,age_band,4년이하,18295,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,159,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,소형,age_band,5년,4423,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,160,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,소형,age_band,6년,6368,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,161,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,소형,age_band,7년,6557,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,162,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,소형,age_band,8년,5294,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,163,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,소형,age_band,9년,4194,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,164,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,소형,age_band,10년,3619,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,165,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,소형,age_band,11년,3730,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,166,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,소형,age_band,12년,2525,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,167,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,소형,age_band,13년,1418,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,168,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,소형,age_band,14년,939,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,169,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,소형,age_band,15년 이상,2548,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,170,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,중형,age_band,4년이하,4857,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,171,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,중형,age_band,5년,1524,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,172,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,중형,age_band,6년,3182,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,173,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,중형,age_band,7년,2677,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,174,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,중형,age_band,8년,2315,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,175,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,중형,age_band,9년,1462,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,176,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,중형,age_band,10년,1285,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,177,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,중형,age_band,11년,1424,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,178,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,중형,age_band,12년,1270,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,179,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,중형,age_band,13년,678,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,180,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,중형,age_band,14년,584,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,181,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,중형,age_band,15년 이상,6794,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,182,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,대형,age_band,4년이하,9261,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,183,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,대형,age_band,5년,2579,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,184,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,대형,age_band,6년,5615,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,185,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,대형,age_band,7년,5318,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,186,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,대형,age_band,8년,5071,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,187,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,대형,age_band,9년,4672,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,188,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,대형,age_band,10년,4741,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,189,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,대형,age_band,11년,5022,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,190,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,대형,age_band,12년,4182,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,191,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,대형,age_band,13년,3292,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,192,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,대형,age_band,14년,3066,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False
+ts_age_size_2022.csv,193,검사대수,2022,portal_reference_date,전체; 용도 분리 없음,특수,대형,age_band,15년 이상,17106,inspection_count,전국; 지역 차원 없음,inspection_sample_proxy,False

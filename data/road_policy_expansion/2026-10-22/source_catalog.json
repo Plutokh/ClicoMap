@@ -1,0 +1,199 @@
+[
+  {
+    "name": "capss_classification.html",
+    "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26",
+    "source_page": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "capss_reclassification_2026.html",
+    "url": "https://www.air.go.kr/article/view.do?articleId=693&boardId=21&menuId=214",
+    "source_page": "https://www.air.go.kr/article/view.do?articleId=693&boardId=21&menuId=214",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "capss_sectors.html",
+    "url": "https://air.go.kr/capss/emission/sector.do",
+    "source_page": "https://air.go.kr/capss/emission/sector.do",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "daegu_map.html",
+    "url": "https://car.daegu.go.kr/map",
+    "source_page": "https://car.daegu.go.kr/map",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "daegu_vds7_info.json",
+    "url": "https://car.daegu.go.kr/map/ajax/getTrafficVolumnVdsInfo",
+    "source_page": "https://car.daegu.go.kr/board/speedStat2",
+    "method": "POST",
+    "form": {
+      "fac_sn": "7",
+      "addr": "20241024",
+      "addr_typ": "20241024"
+    }
+  },
+  {
+    "name": "daegu_vds7_map_buffer.json",
+    "url": "https://car.daegu.go.kr/map/ajax/getFlowData",
+    "source_page": "https://car.daegu.go.kr/map",
+    "method": "POST",
+    "form": {
+      "url": "http://210.91.152.37:8080/geoserver/atms3/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=atms3%3Amoct_link&QUERY_LAYERS=atms3%3Amoct_link&SRS=EPSG%3A4326&BBOX=128.70845200000002%2C35.828128%2C128.709452%2C35.829128000000004&WIDTH=101&HEIGHT=101&X=50&Y=50&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=10&buffer=40"
+    }
+  },
+  {
+    "name": "daegu_vds7_map_click.json",
+    "url": "https://car.daegu.go.kr/map/ajax/getFlowData",
+    "source_page": "https://car.daegu.go.kr/map",
+    "method": "POST",
+    "form": {
+      "url": "http://210.91.152.37:8080/geoserver/atms3/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=atms3%3Amoct_link&QUERY_LAYERS=atms3%3Amoct_link&STYLES=&SRS=EPSG%3A4326&BBOX=128.70845200000002%2C35.828128%2C128.709452%2C35.829128000000004&WIDTH=101&HEIGHT=101&X=50&Y=50&INFO_FORMAT=application%2Fjson&FEATURE_COUNT=5"
+    }
+  },
+  {
+    "name": "epa_agriculture.html",
+    "url": "https://www.epa.gov/agriculture/agriculture-and-air-quality",
+    "source_page": "https://www.epa.gov/agriculture/agriculture-and-air-quality",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "epa_control_library.xlsx",
+    "url": "https://www.epa.gov/system/files/documents/2025-10/control-measures-reference-library_read-only.xlsx",
+    "source_page": "https://www.epa.gov/system/files/documents/2025-10/control-measures-reference-library_read-only.xlsx",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "epa_control_readme.pdf",
+    "url": "https://www.epa.gov/system/files/documents/2025-10/readme-for-the-control-measures-reference-library.pdf",
+    "source_page": "https://www.epa.gov/system/files/documents/2025-10/readme-for-the-control-measures-reference-library.pdf",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "epa_dust.pdf",
+    "url": "https://www.epa.gov/system/files/documents/2022-02/fugitive-dust-control-best-practices.pdf",
+    "source_page": "https://www.epa.gov/system/files/documents/2022-02/fugitive-dust-control-best-practices.pdf",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "epa_filtration.html",
+    "url": "https://www.epa.gov/indoor-air-quality-iaq/air-cleaners-and-air-filters-home",
+    "source_page": "https://www.epa.gov/indoor-air-quality-iaq/air-cleaners-and-air-filters-home",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "epa_green_research.html",
+    "url": "https://cfpub.epa.gov/si/si_public_record_report.cfm?Lab=CEMM&dirEntryId=363811",
+    "source_page": "https://cfpub.epa.gov/si/si_public_record_report.cfm?Lab=CEMM&dirEntryId=363811",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "epa_menu.html",
+    "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation",
+    "source_page": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "epa_menu.xlsx",
+    "url": "https://www.epa.gov/sites/default/files/2016-02/menuofcontrolmeasures.xlsx",
+    "source_page": "https://www.epa.gov/sites/default/files/2016-02/menuofcontrolmeasures.xlsx",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "epa_ports.html",
+    "url": "https://www.epa.gov/ports-initiative/ocean-going-vessel-ogv-best-practices-improve-air-quality",
+    "source_page": "https://www.epa.gov/ports-initiative/ocean-going-vessel-ogv-best-practices-improve-air-quality",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "epa_shorepower.html",
+    "url": "https://www.epa.gov/ports-initiative/shore-power-technology-assessment-us-ports",
+    "source_page": "https://www.epa.gov/ports-initiative/shore-power-technology-assessment-us-ports",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "korea_plan_2025_2029.pdf",
+    "url": "https://www.me.go.kr/home/file/readDownloadFile.do?fileId=289556&fileSeq=1",
+    "source_page": "https://www.me.go.kr/home/file/readDownloadFile.do?fileId=289556&fileSeq=1",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "korea_plan_page.html",
+    "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369",
+    "source_page": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "ktdb_2024_matching.pdf",
+    "url": "https://www.ktdb.go.kr/DATA/pblcte/20250805093928585.pdf",
+    "source_page": "https://www.ktdb.go.kr/DATA/pblcte/20250805093928585.pdf",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "ktdb_access.html",
+    "url": "https://www.ktdb.go.kr/www/contents.do?key=202",
+    "source_page": "https://www.ktdb.go.kr/www/contents.do?key=202",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "ts_age.csv",
+    "url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003575359&fileDetailSn=1&insertDataPrcus=N",
+    "source_page": "https://www.data.go.kr/data/15105999/fileData.do",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "ts_age_page.html",
+    "url": "https://www.data.go.kr/data/15105999/fileData.do",
+    "source_page": "https://www.data.go.kr/data/15105999/fileData.do",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "ts_age_size_2022.csv",
+    "url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000002849091&fileDetailSn=1&insertDataPrcus=N",
+    "source_page": "https://www.data.go.kr/data/15125340/fileData.do",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "ts_age_size_2022_page.html",
+    "url": "https://www.data.go.kr/data/15125340/fileData.do",
+    "source_page": "https://www.data.go.kr/data/15125340/fileData.do",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "ts_fuel.csv",
+    "url": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003683747&fileDetailSn=1&insertDataPrcus=N",
+    "source_page": "https://www.data.go.kr/data/15105888/fileData.do",
+    "method": "GET",
+    "form": null
+  },
+  {
+    "name": "ts_fuel_page.html",
+    "url": "https://www.data.go.kr/data/15105888/fileData.do",
+    "source_page": "https://www.data.go.kr/data/15105888/fileData.do",
+    "method": "GET",
+    "form": null
+  }
+]

@@ -42,6 +42,8 @@ def _accept_question(question, regions, use_llm):
 
 def _proposal(text):
     from clicomap.assistant.policies import POLICY_IDEAS, proposal_document
+    from clicomap.dashboard.policy_discovery import render as render_discovery
+    render_discovery(text)
     st.info('이 정책의 작동 방식은 별도 검토가 필요합니다. 기존 차량 규제의 감축률로 자동 치환하지 않습니다.')
     st.caption('추가로 검토할 정책: ' + ' · '.join(POLICY_IDEAS))
     with st.form('assistant_proposal_form'):
