@@ -1,0 +1,96 @@
+"""Portable assistant output rendered exclusively from a frozen calculation."""
+from copy import deepcopy
+import csv
+from html import escape
+import io
+
+from clicomap.planning.documents import dumps, fingerprint
+
+STATUS = {'data': '보유 자료', 'conditional': '가정에 따른 산출', 'missing': '미산출'}
+
+
+def freeze_result(result, interpretation):
+    payload = dict(result=deepcopy(result), interpretation=deepcopy(interpretation))
+    return dict(schema_version=1, application='ClicoMap Assistant', **payload,
+                content_hash=fingerprint(payload))
+
+
+def checked(record):
+    if record.get('schema_version') != 1 or record.get('application') != 'ClicoMap Assistant':
+        raise ValueError('정책 도우미 결과 형식을 확인해 주세요.')
+    if fingerprint(dict(result=record['result'], interpretation=record['interpretation'])) != record.get('content_hash'):
+        raise ValueError('결과 기록이 변경되었습니다. 다시 계산해 주세요.')
+    return record['result']
+
+
+def display_value(metric):
+    value = metric['value']
+    if value is None:
+        return '미산출'
+    return f'{value:,.6g} {metric["unit"]}'
+
+
+def summary(record):
+    result = checked(record)
+    spec = result['request']
+    metrics = {r['key']: r for r in result['metrics']}
+    sentences = [f'{spec["region_name"]}에서 {spec["start"]}부터 {spec["days"]}일간 '
+                 f'{spec["target_group"]} 운행을 제한하는 조건을 계산했습니다.']
+    labels = [('emission_reduction', 'NOx 배출 감축량'), ('public_cost', '공공 집행비'),
+              ('avoided_cases', '회피 사망 기대값'), ('health_benefit', '건강위험 감소의 금전 환산')]
+    for key, label in labels:
+        metric = metrics[key]
+        sentences.append(f'{label}: {display_value(metric)} ({STATUS[metric["status"]]}).')
+    sentences.append('정책의 실제 인과효과나 전체 사회적 비용을 확정한 결과가 아닙니다.')
+    return '\n\n'.join(sentences)
+
+
+def metrics_csv(record):
+    result = checked(record)
+    stream = io.StringIO(newline='')
+    writer = csv.writer(stream)
+    writer.writerow(['항목', '값', '단위', '산출 상태', '산정 기준', '출처', '결과 해시'])
+    for metric in result['metrics']:
+        # Prevent text sources becoming spreadsheet formulas on opening CSV.
+        def cell(value):
+            value = str(value)
+            return "'" + value if value.lstrip().startswith(('=', '+', '-', '@')) else value
+        writer.writerow([cell(metric['label']), '' if metric['value'] is None else metric['value'],
+                         cell(metric['unit']), STATUS[metric['status']], cell(metric['basis']),
+                         cell(metric['source']), record['content_hash']])
+    return ('\ufeff' + stream.getvalue()).encode('utf-8')
+
+
+def report_html(record):
+    result = checked(record)
+    spec = result['request']
+    def text(value):
+        return escape(str(value))
+    def bullets(values):
+        return '<ul>' + ''.join(f'<li>{text(v)}</li>' for v in values) + '</ul>'
+    rows = ''.join('<tr>' + ''.join(f'<td>{text(v)}</td>' for v in
+        [m['label'], display_value(m), STATUS[m['status']], m['basis'], m['source']]) + '</tr>'
+        for m in result['metrics'])
+    calculation = result['calculation']
+    from clicomap.reporting.detailed_report import detailed_report_html
+    detailed = detailed_report_html(calculation, {spec['region']: spec['region_name']})
+    # Keep the existing standalone report as an escaped downloadable document
+    # inside an iframe; neither template executes user HTML.
+    return f'''<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClicoMap 정책 질문 보고서</title><style>
+body{{font-family:system-ui,sans-serif;max-width:1100px;margin:40px auto;padding:0 24px;color:#18302d;line-height:1.7}}
+h1,h2{{color:#126454}}table{{border-collapse:collapse;width:100%;font-size:14px}}
+td,th{{border:1px solid #ccdcd6;padding:10px;text-align:left;overflow-wrap:anywhere}}
+pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7f5;padding:16px}}
+iframe{{width:100%;height:900px;border:1px solid #ccdcd6}}@media print{{iframe{{display:none}}}}
+</style><h1>정책 질문 분석 보고서</h1>
+<p>{text(calculation['calculated_at'])} · 결과 해시 {text(record['content_hash'])}</p>
+<h2>요청과 요약</h2><p>{text(spec.get('question', ''))}</p><pre>{text(summary(record))}</pre>
+<h2>자료와 조건부 산출</h2><table><thead><tr><th>항목</th><th>결과</th><th>상태</th><th>기준</th><th>출처</th></tr></thead><tbody>{rows}</tbody></table>
+<h2>적용 가정</h2>{bullets(result['assumptions'])}<h2>계산 방법</h2>{bullets(result['model'])}
+<h2>해석 범위와 부족한 자료</h2>{bullets(result['limitations'])}
+<h2>확정한 조건</h2><pre>{text(dumps(spec))}</pre>
+<h2>자료 버전</h2><pre>{text(dumps(calculation['versions']))}</pre>
+<h2>상세 계산 원장</h2><iframe title="상세 계산" srcdoc="{text(detailed)}" sandbox=""></iframe>
+<details><summary>전체 계산 기록</summary><pre>{text(dumps(calculation))}</pre></details></html>'''

@@ -8,6 +8,7 @@ from clicomap.dashboard import theme
 
 
 MODE_LABELS = {
+    "Assistant": "질문으로 분석",
     "Historical": "관측 자료",
     "Scenario": "정책 비교",
     "EmissionForecast": "배출량 연구",
@@ -53,7 +54,7 @@ def render(default_mode: str = "Historical") -> str:
         )
 
     with col_mode:
-        options = ['Scenario', 'Historical']
+        options = ['Assistant', 'Scenario', 'Historical']
         if default_mode == 'EmissionForecast':
             options.append('EmissionForecast')
         mode = st.radio(

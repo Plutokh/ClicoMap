@@ -1,0 +1,218 @@
+"""Question → explicit conditions → deterministic results → portable report."""
+from copy import deepcopy
+from datetime import date, timedelta
+
+import streamlit as st
+
+from clicomap.planning.contracts import PlanningInputs
+from clicomap.planning.documents import dumps, fingerprint
+from clicomap.reporting.assistant_report import (freeze_result, summary, report_html,
+                                                metrics_csv, display_value, STATUS)
+from . import planning_data as data
+
+EXAMPLE = '서울 강남구에서 차량통행을 이틀 간 규제한다고 했을 때 드는 비용과 건강 편익 알려줘'
+MODEL_NOTES = [
+    '배출량: 연간 도로 NOx 재고를 일별로 균등 배분하고 대상 비중·제외율·준수율·주행 감소·시간대 활동 비중을 곱합니다. 각 비율에는 비례하는 산술 모형이며 교통망 시뮬레이션이 아닙니다.',
+    '일정: 실제 시행일과 운영시간을 반영합니다. 시간대 활동 비중은 운영시간/24와 다르므로 별도 근거가 필요합니다. 우회 운행·혼잡·속도·대체 교통의 반응은 자동 추정하지 않습니다.',
+    '농도: 참고 건강평가의 배출→PM2.5 변환은 검증되지 않은 선형 가정입니다. NOx와 PM2.5의 대기화학을 재현하지 않습니다.',
+    '건강: 당일·전일 평균 농도와 지수형 위험함수를 적용하고 종료 다음 날 지연효과를 포함합니다. 함수가 비선형이어도 입력 농도 가정의 실증 타당성이 확보되는 것은 아닙니다.',
+    '정책 적용의 정밀도를 높이려면 차량군별 활동·속도·배출계수, 실제 준수율·우회량, 정책에 대응하는 검증된 대기모형, 지역별 단기 건강·비용 자료가 필요합니다.',
+]
+
+
+def _accept_question(question, regions, use_llm):
+    from clicomap.assistant.language import interpret
+    prior = st.session_state.get('assistant_intake')
+    intake = interpret(question, regions, previous=prior, use_llm=use_llm)
+    st.session_state['assistant_intake'] = intake
+    st.session_state['assistant_question'] = question
+    st.session_state['assistant_record'] = None
+    for field in ('region', 'start', 'days', 'target_group', 'target_share', 'restriction', 'compliance'):
+        if field not in intake['fields']:
+            st.session_state['as_' + field] = '' if field == 'target_group' else None
+    for field, value in intake['fields'].items():
+        if field == 'start' and value:
+            value = date.fromisoformat(value)
+        st.session_state['as_' + field] = value
+    # Switching policy mechanisms must not retain an executable vehicle result.
+    if intake['policy_kind'] != 'vehicle_restriction':
+        st.session_state['assistant_record'] = None
+
+
+def _proposal(text):
+    from clicomap.assistant.policies import POLICY_IDEAS, proposal_document
+    st.info('이 정책의 작동 방식은 별도 검토가 필요합니다. 기존 차량 규제의 감축률로 자동 치환하지 않습니다.')
+    st.caption('추가로 검토할 정책: ' + ' · '.join(POLICY_IDEAS))
+    with st.form('assistant_proposal_form'):
+        labels = dict(name='정책 이름', objective='달성하려는 목표', mechanism='정책 수단과 작동 방식',
+                      target='대상 지역·차량·시설·집단', schedule='기간·요일·시간대',
+                      exceptions='예외·면제 대상', rebound='우회·대체 이동·반동효과', evidence='효과·비용 근거와 보유 자료')
+        details = {key: st.text_area(label, key='proposal_' + key, max_chars=2000)
+                   for key, label in labels.items()}
+        save = st.form_submit_button('정책 제안 정리하기')
+    if save:
+        try:
+            st.session_state['assistant_proposal'] = proposal_document(text, details)
+        except ValueError as exc:
+            st.error(str(exc))
+    proposal = st.session_state.get('assistant_proposal')
+    if proposal and proposal.get('text') == text:
+        st.write('추가 검토에 필요한 자료')
+        for item in proposal['required_evidence']:
+            st.write('• ' + item)
+        st.download_button('정책 제안 JSON 다운로드', dumps(proposal), 'policy-proposal.json',
+                           'application/json', key='assistant_proposal_download')
+
+
+def _conditions(intake, geo, capss):
+    st.subheader('2. 계산 조건 확인')
+    st.caption('빈 항목을 채워 주세요. 날짜·규제 강도는 임의로 채우지 않습니다. 비용을 비워 두면 미산출로 표시합니다.')
+    fields = intake['fields']
+    names = dict(zip(geo.sgg_code, geo.sido_name + ' ' + geo.sgg_short_name))
+    for key, default in dict(region=None, start=None, days=None, target_group='', target_share=None,
+                             restriction=None, compliance=None, excluded=0., daily_start_hour=0,
+                             daily_end_hour=24, time_share=100.).items():
+        st.session_state.setdefault('as_' + key, fields.get(key, default))
+    with st.form('assistant_conditions'):
+        a, b, c = st.columns(3)
+        region = a.selectbox('시군구', list(names), index=None, format_func=names.get,
+                             placeholder='지역을 선택하세요', key='as_region')
+        start = b.date_input('시행 시작일', value=None, key='as_start')
+        days = c.number_input('연속 시행 일수', min_value=1, max_value=30, value=None, step=1, key='as_days')
+        target = st.text_input('대상 차량군', key='as_target_group', placeholder='예: 지역 내 도로 차량 전체', max_chars=200)
+        a, b, c = st.columns(3)
+        share = a.number_input('대상 차량의 도로 배출 비중 (%)', 0., 100., value=None, key='as_target_share')
+        restriction = b.number_input('준수 차량의 주행 감소 (%)', 0., 100., value=None, key='as_restriction')
+        compliance = c.number_input('규제 준수율 (%)', 0., 100., value=None, key='as_compliance')
+        st.caption('차량 대수 비율과 배출 비중은 다를 수 있습니다. 2부제의 주행 감소도 실제 이행·대체 운행에 따라 달라집니다.')
+        with st.expander('운영시간·제외 대상·배출 기준자료'):
+            a, b = st.columns(2)
+            excluded = a.number_input('대상 중 면제·제외 비율 (%)', 0., 100., key='as_excluded')
+            time_share = b.number_input('운영시간대의 일일 주행 활동 비중 (%)', 0., 100., key='as_time_share')
+            a, b = st.columns(2)
+            hour_start = a.number_input('시작 시각', 0, 23, key='as_daily_start_hour')
+            hour_end = b.number_input('종료 시각', 1, 24, key='as_daily_end_hour')
+            years = sorted(map(int, capss.year.unique()), reverse=True)
+            base_year = st.selectbox('CAPSS 재고 기준연도', years, key='as_base_year')
+            st.caption('미래 시행일에도 위 재고를 기준으로 비교합니다. 최신 실시간 배출량 또는 미래 농도 예보가 아닙니다. 연간 재고는 일별 균등 배분입니다.')
+            if base_year == 2020:
+                st.warning('보유 기본 2020년 CAPSS는 2019년 중복 오류가 확인된 자료입니다. 별도 보정본은 기본 입력에 연결되지 않았습니다. 다른 검수 연도를 선택해 주세요.')
+        source_note = st.text_area('대상 비중·주행 감소·준수율의 근거 또는 가정', max_chars=3000, key='as_source_note')
+        with st.expander('공공 집행비 입력 · 실제 지출과 구분', expanded=True):
+            a, b, c = st.columns(3)
+            fixed = a.number_input('추가 준비비 (백만원)', min_value=0., value=None, key='as_cost_fixed')
+            daily = b.number_input('시행일당 추가 운영비 (백만원)', min_value=0., value=None, key='as_cost_daily')
+            price_year = c.number_input('비용 가격 기준연도', 2000, 2100, value=2024, key='as_price_year')
+            cost_source = st.text_input('비용 근거·포함 범위 (0이면 제외·무비용 사유)', max_chars=2000, key='as_cost_source')
+            st.caption('총액 = 준비비 + 일당 운영비 × 시행일. 입력 금액은 시나리오 가정으로 표시합니다. 타 지역 연간 예산을 이틀 비용으로 나누어 사용하지 않습니다. 민간 손실·전체 사회적 비용은 포함하지 않습니다.')
+        health = st.checkbox('선형 농도 환산 가정에 따른 단기 건강 참고값 포함', key='as_health')
+        st.caption('건강 참고값은 실제 정책효과가 아닙니다. 실제 농도반응 자료가 없으면 기본 결과는 미산출입니다.')
+        from clicomap.data_access.population import population_context
+        try:
+            pop = population_context(region) if region else None
+        except (OSError, ValueError, KeyError):
+            pop = None
+        if pop:
+            st.caption(f'보유 인구자료: {names[region]} {pop["total"]:,}명 · {pop["reference_date"]} · {pop["source"]}')
+        else:
+            st.caption('선택 지역의 인구자료가 없으면 건강 참고값을 계산하지 않습니다.')
+        transfer = st.number_input('배출 1,000 t/년 상당 감축당 PM2.5 감소 가정 (µg/m³)', 0., 100., value=1., key='as_pm_transfer')
+        confirmed = st.checkbox('입력한 비율·비용·농도 환산이 적용 가정이며 실제 정책효과 검증과 다름을 확인했습니다.', key='as_confirmed')
+        submitted = st.form_submit_button('이 조건으로 계산하기', type='primary')
+    spec = dict(region=region, region_name=names.get(region, ''), start=start.isoformat() if start else None,
+                days=days, base_year=base_year, target_group=target, target_share=share,
+                restriction=restriction, compliance=compliance, excluded=excluded, daily_start_hour=hour_start,
+                daily_end_hour=hour_end, time_share=time_share, source_note=source_note,
+                cost_fixed=fixed, cost_daily=daily, cost_source=cost_source, price_year=price_year,
+                health_mode='illustrative' if health else 'none', population=float(pop['total']) if pop else None,
+                population_source=(f'{pop["source"]} · {pop["reference_date"]} · {pop["source_url"]} · SHA256 {pop["source_hash"]}' if pop else ''),
+                pm25_per_1000_tpy=transfer, assumptions_confirmed=confirmed,
+                question=st.session_state.get('assistant_question', ''))
+    if start and days:
+        st.caption(f'시행기간: {start} ~ {start + timedelta(days=days - 1)} · {days}개 연속 달력일, 주말 포함')
+    return spec, submitted
+
+
+def render():
+    st.title('질문으로 정책 분석하기')
+    st.write('정책을 문장으로 설명하면 조건을 확인하고, 보유 자료에 기반한 계산과 참고 가정을 구분해 보고서로 정리합니다.')
+    with st.expander('현재 계산 모델은 얼마나 정밀한가요?'):
+        for note in MODEL_NOTES:
+            st.write(note)
+    try:
+        geo, capss, edges, weather = data.load_inputs()
+        if capss is None or edges is None or capss.empty or edges.empty:
+            st.info('계산에 필요한 지역 배출자료와 공간자료를 먼저 준비해 주세요.')
+            return
+    except (OSError, ValueError, KeyError) as exc:
+        st.error('계산 자료를 불러오지 못했습니다: ' + str(exc))
+        return
+    regions = [dict(code=r.sgg_code, name=r.sido_name + ' ' + r.sgg_short_name) for r in geo.itertuples()]
+    from clicomap.assistant.provider import configured
+    use_llm = st.toggle('LLM으로 질문 해석', value=False, disabled=not configured(), key='assistant_use_llm',
+                        help='서버의 OPENAI_API_KEY와 CLICOMAP_ASSISTANT_MODEL 설정이 필요합니다. 켜면 질문과 해석 조건을 API로 전달합니다.')
+    st.caption('현재 해석: ' + ('설정된 LLM' if use_llm else '로컬 문장 해석 · 지원 표현 밖의 조건은 직접 확인'))
+    st.subheader('1. 정책 질문 입력')
+    if st.button('강남구 이틀 차량규제 예시', key='assistant_example'):
+        _accept_question(EXAMPLE, regions, use_llm)
+    with st.form('assistant_question_form', clear_on_submit=True):
+        question = st.text_area('정책 질문 또는 조건 변경', placeholder=EXAMPLE, max_chars=4000, key='assistant_question_text')
+        ask = st.form_submit_button('질문 해석하기')
+    if ask and question.strip():
+        try:
+            _accept_question(question, regions, use_llm)
+        except (ValueError, TypeError) as exc:
+            st.error('질문을 확인해 주세요: ' + str(exc))
+    intake = st.session_state.get('assistant_intake')
+    if intake is None:
+        st.info('예시를 누르거나 지역·정책·기간을 입력해 주세요. 다른 정책도 자유롭게 제안할 수 있습니다.')
+        return
+    st.write(st.session_state.get('assistant_question', ''))
+    for message in intake['warnings']:
+        st.info(message)
+    if intake['policy_kind'] != 'vehicle_restriction':
+        _proposal(st.session_state['assistant_question'])
+        return
+    spec, submitted = _conditions(intake, geo, capss)
+    if submitted:
+        try:
+            if spec['base_year'] == 2020:
+                raise ValueError('중복 오류가 확인된 2020년 기본 재고로는 도우미 계산을 실행하지 않습니다. 다른 기준연도를 선택해 주세요.')
+            from clicomap.assistant.engine import evaluate_request
+            with st.spinner('조건과 자료를 검증하고 계산합니다…'):
+                versions = data.data_versions('emissions', None)
+                inputs = PlanningInputs(tuple(geo.sgg_code), versions, capss, edges, weather,
+                                        target_context=data.load_target_context())
+                result = evaluate_request(spec, inputs)
+                st.session_state['assistant_record'] = freeze_result(result, intake)
+                st.session_state['assistant_input_revisions'] = data.input_revision()
+                intake['fields'] = {k: deepcopy(spec[k]) for k in intake['fields'].keys() | {
+                    'region', 'region_name', 'start', 'days', 'target_group', 'target_share', 'restriction', 'compliance'}}
+        except (ValueError, TypeError, KeyError) as exc:
+            st.session_state['assistant_record'] = None
+            st.error(str(exc))
+    record = st.session_state.get('assistant_record')
+    if record:
+        stale = (fingerprint(spec) != fingerprint(record['result']['request']) or
+                 st.session_state.get('assistant_input_revisions') != data.input_revision())
+        st.subheader('3. 요약과 보고서')
+        if stale:
+            st.warning('조건 또는 자료가 변경되었습니다. 다시 계산하면 새 보고서를 받을 수 있습니다.')
+            return
+        st.write(summary(record))
+        st.dataframe([dict(항목=m['label'], 결과=display_value(m), 상태=STATUS[m['status']],
+                           산정기준=m['basis'], 출처=m['source']) for m in record['result']['metrics']],
+                     hide_index=True, width='stretch')
+        with st.expander('적용 가정·모델·부족한 자료'):
+            for key in ('assumptions', 'model', 'limitations'):
+                for note in record['result'][key]:
+                    st.write('• ' + note)
+        a, b, c = st.columns(3)
+        a.download_button('분석 보고서 HTML', report_html(record), 'policy-report.html', 'text/html', key='assistant_html')
+        b.download_button('결과 CSV', metrics_csv(record), 'policy-results.csv', 'text/csv', key='assistant_csv')
+        c.download_button('계산 기록 JSON', dumps(record), 'policy-result.json', 'application/json', key='assistant_json')
+        st.caption('후속 질문 예: “나흘이면?”, “준수율을 70%로 바꾸면?” · 변경 조건을 확인한 뒤 다시 계산합니다.')
+    with st.expander('추가 정책을 제안하고 싶어요'):
+        extra = st.text_area('추가 정책 설명', max_chars=4000, key='assistant_extra_policy',
+                             placeholder='예: 출퇴근 시간에 혼잡통행료를 부과하고 대중교통을 증편')
+        _proposal(extra)

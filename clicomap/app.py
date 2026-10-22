@@ -27,6 +27,11 @@ def main() -> None:
     # Section A — 헤더
     mode = header.render(default_mode=st.session_state.get("view_mode", "Scenario"))
 
+    if mode == "Assistant":
+        from clicomap.dashboard.policy_assistant import render as render_assistant
+        render_assistant()
+        return
+
     if mode == "Scenario":
         from clicomap.dashboard.planning_workspace import render as render_regional_policy
         render_regional_policy()

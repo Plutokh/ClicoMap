@@ -120,12 +120,12 @@ st.write(header.render(st.session_state.get('view_mode', 'Scenario')))
     app.run()
     assert not app.exception
     assert app.radio(key='view_mode').value == 'Historical'
-    assert app.radio(key='view_mode').options == ['정책 비교', '관측 자료']
+    assert app.radio(key='view_mode').options == ['질문으로 분석', '정책 비교', '관측 자료']
     app.button(key='open_emission_research').click().run()
     assert not app.exception
     assert app.radio(key='view_mode').value == 'EmissionForecast'
     app.radio(key='view_mode').set_value('Scenario').run()
-    assert app.radio(key='view_mode').options == ['정책 비교', '관측 자료']
+    assert app.radio(key='view_mode').options == ['질문으로 분석', '정책 비교', '관측 자료']
 
 
 def test_sparse_observations_are_averaged_and_shown(app, monkeypatch, geo):
