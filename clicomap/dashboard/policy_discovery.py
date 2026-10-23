@@ -16,6 +16,8 @@ def render(text):
     st.caption(f"공식 계획·기술자료를 검토한 {len(catalog['entries'])}개 경로입니다. 검색 결과는 정책 후보이며 효과가 검증된 계산 결과는 아닙니다.")
     from clicomap.dashboard.domestic_cases import render as render_domestic_cases
     render_domestic_cases()
+    from clicomap.dashboard.matched_cases import render as render_matched_cases
+    render_matched_cases()
     hits=discover(text,catalog)
     if hits:
         st.write('질문에서 찾은 후보: '+' · '.join(r['name'] for r in hits))

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "outputs": {
+    "cases.json": "ec0b732261e90e9b566fa29b5b8c4475eb428930475b9c4e05228956d44b904f",
+    "factors.json": "ed17eda9f21728f242edebdb2412aee517e4cca2da26ca752e38db72477974b5",
+    "source_manifest.json": "11d4d0f6778852089a06b8e7a5c2fa28b5283fcfba455b2647612805f89847d4"
+  },
+  "new_documents": 11,
+  "annual_industry_rows": 3,
+  "heat_daily_rows": 43,
+  "shore_annual_rows": 5,
+  "same_target_complete_cost_ledgers": 0,
+  "paid_receipts": 0,
+  "meaning": "동일 경계·같은 기간·원단위 조건 확인; 완전 비용원장0을 0원 비용으로 해석하지 않음",
+  "exports": {
+    "matched-cases.json": "f35719d8d478941ce1c7843dea1f592282b2dca1f6be8e2a056e785be410bd13",
+    "matched-cases.html": "878aafb95400098f16579d25f688642e150a4b76cec012953d60a6c23731cc23",
+    "matched-cases.csv": "421f7a9e3d241f6baff8cad3d001c1165f1b79924af21890d1fedebd1158968e",
+    "review.ipynb": "11dbb2444e8ac18028c5932b9d12c78a0cfbc9587aca78a424b94c3869f90e6a"
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "name": "aerogel_2020.html",
+      "url": "https://www.ksbec.org/articles/xml/WDOO/",
+      "source_page": "https://www.ksbec.org/articles/xml/WDOO/",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-23T01:50:01.627392+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 73081,
+      "sha256": "59a55106112db73c3dfdbcff33c19c86a9f0e793133bc9d56db0046f40946146",
+      "id": "aerogel_2020.html",
+      "path": "clicomap/data/raw/matched_policy_cases_2026-10-23/aerogel_2020.html"
+    },
+    {
+      "name": "agri_tariff_2018.pdf",
+      "url": "https://www.keei.re.kr/keei/download/KIP1802.pdf",
+      "source_page": "https://www.keei.re.kr/keei/download/KIP1802.pdf",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-23T01:51:37.133911+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf",
+      "bytes": 532794,
+      "sha256": "9587891eec4ea4149e7ff52d9177b478b9d02fcd5497e59cfa16eac84042a88f",
+      "id": "agri_tariff_2018.pdf",
+      "path": "clicomap/data/raw/matched_policy_cases_2026-10-23/agri_tariff_2018.pdf"
+    },
+    {
+      "name": "agricultural_ef_2024.html",
+      "url": "https://jccr.re.kr/_PR/view/?aidx=43649&bidx=3940",
+      "source_page": "https://jccr.re.kr/_PR/view/?aidx=43649&bidx=3940",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-23T01:51:36.852861+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 188709,
+      "sha256": "298dddd508b4d292bd0337ab82b0fb619ebe4f09e920bfa60eef4b9a91564ad2",
+      "id": "agricultural_ef_2024.html",
+      "path": "clicomap/data/raw/matched_policy_cases_2026-10-23/agricultural_ef_2024.html"
+    },
+    {
+      "name": "daegu_heat_2020.pdf",
+      "url": "https://mdpi-res.com/d_attachment/energies/energies-13-02928/article_deploy/energies-13-02928.pdf",
+      "source_page": "https://mdpi-res.com/d_attachment/energies/energies-13-02928/article_deploy/energies-13-02928.pdf",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-23T01:39:23.682695+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf",
+      "bytes": 705379,
+      "sha256": "52b213bfbb0f020a0fb241135c06ac96aeb08c935e7f01819d4d447b263d275d",
+      "id": "daegu_heat_2020.pdf",
+      "path": "clicomap/data/raw/matched_policy_cases_2026-10-23/daegu_heat_2020.pdf"
+    },
+    {
+      "name": "esco_cases.html",
+      "url": "https://www.esco.or.kr/information/investmentcase?bc_seq=3",
+      "source_page": "https://www.esco.or.kr/information/investmentcase?bc_seq=3",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-23T01:37:41.747707+00:00",
+      "status_code": 200,
+      "content_type": "text/html; Charset=utf-8",
+      "bytes": 30937,
+      "sha256": "82067047a18bf4532fd802e05a054272439c2aaec0a0b8400723f3350e61f72a",
+      "id": "esco_cases.html",
+      "path": "clicomap/data/raw/matched_policy_cases_2026-10-23/esco_cases.html"
+    },
+    {
+      "name": "gangneung_heat_2019.html",
+      "url": "https://journalksnre.com/_PR/view/?aidx=19105&bidx=2315",
+      "source_page": "https://journalksnre.com/_PR/view/?aidx=19105&bidx=2315",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-23T01:37:40.072151+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 94704,
+      "sha256": "f0a6cd3d329e2d83297bd4d5bb730fda352d88885e2b4156b24e06c58b91153f",
+      "id": "gangneung_heat_2019.html",
+      "path": "clicomap/data/raw/matched_policy_cases_2026-10-23/gangneung_heat_2019.html"
+    },
+    {
+      "name": "heat_keei_2024.pdf",
+      "url": "https://www.keei.re.kr/boardDownload.es?bid=0001&list_no=124897&seq=1",
+      "source_page": "https://www.keei.re.kr/boardDownload.es?bid=0001&list_no=124897&seq=1",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-23T01:36:13.618876+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf;charset=UTF-8",
+      "bytes": 5360451,
+      "sha256": "a1305a8c015d578f6a919f62de4f37035e54b327704677c2f39323f06e4666a7",
+      "id": "heat_keei_2024.pdf",
+      "path": "clicomap/data/raw/matched_policy_cases_2026-10-23/heat_keei_2024.pdf"
+    },
+    {
+      "name": "hsrna_2025.pdf",
+      "url": "https://www.hsrna.com/hsrna/_Data/esg_policy_2025_17.pdf",
+      "source_page": "https://www.hsrna.com/hsrna/_Data/esg_policy_2025_17.pdf",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-23T01:47:01.020786+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf",
+      "bytes": 9885000,
+      "sha256": "fa85cebc009ff754d88f5d94d93f03de80f2dacc6e3a582e6d34e0c0a571ac6b",
+      "id": "hsrna_2025.pdf",
+      "path": "clicomap/data/raw/matched_policy_cases_2026-10-23/hsrna_2025.pdf"
+    },
+    {
+      "name": "nara_amp_2024.html",
+      "url": "https://english.ksfme.or.kr/_PR/view/?aidx=40918&bidx=3699",
+      "source_page": "https://english.ksfme.or.kr/_PR/view/?aidx=40918&bidx=3699",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-23T01:36:13.126048+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 50447,
+      "sha256": "d0a3fcbc01e146676e6b9227ea6146c5f3060db22a0552b9cfe375235af72cb2",
+      "id": "nara_amp_2024.html",
+      "path": "clicomap/data/raw/matched_policy_cases_2026-10-23/nara_amp_2024.html"
+    },
+    {
+      "name": "nara_amp_2024.pdf",
+      "url": "https://english.ksfme.or.kr/xml/40918/40918.pdf",
+      "source_page": "https://english.ksfme.or.kr/xml/40918/40918.pdf",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-23T01:50:02.347517+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf",
+      "bytes": 1486623,
+      "sha256": "da3b0f71c80ba29f541accf167d3617e85b7f09db4397baa609afedecde72e72",
+      "id": "nara_amp_2024.pdf",
+      "path": "clicomap/data/raw/matched_policy_cases_2026-10-23/nara_amp_2024.pdf"
+    },
+    {
+      "name": "rda_aerogel_2025.html",
+      "url": "https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=2015",
+      "source_page": "https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=2015",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-23T01:50:00.983630+00:00",
+      "status_code": 200,
+      "content_type": "text/html;charset=utf-8",
+      "bytes": 28580,
+      "sha256": "5952f4b3440ad58315f6e6c4a6a92a429c353952e2ee34d0a313b961326fef5a",
+      "id": "rda_aerogel_2025.html",
+      "path": "clicomap/data/raw/matched_policy_cases_2026-10-23/rda_aerogel_2025.html"
+    }
+  ],
+  "reuse": [
+    "기존4종 동결 묶음과 남제주 원자료는 변경 없이 앱에서 계속 제공"
+  ],
+  "excluded": [
+    {
+      "source": "gangneung_heat_2019.html",
+      "reason": "본문550.5만원 전력비와 계량전력·공식요금 불일치; 표2/4 투자 및 pellet/oil 명칭 충돌; 실지출·NPV로 미채택"
+    },
+    {
+      "source": "daegu_heat_2020.pdf",
+      "reason": "실제 호텔이나 비교운전은 시뮬레이션, 설치비310백만원은 저자 추정; 실지출로 미채택"
+    },
+    {
+      "source": "heat_keei_2024.pdf",
+      "reason": "국내 가구 경제성 정책 모의; 현장 설치비·지출 증빙 아님"
+    },
+    {
+      "source": "aerogel_2020.html",
+      "reason": "양평과 별도 시험온실; 등유 실측 절감량을 양평 실적에 결합 금지"
+    },
+    {
+      "source": "esco_cases.html",
+      "reason": "목록은 확보했으나 사례집 첨부는 로그인 필요; 원문 확보로 처리하지 않음"
+    }
+  ],
+  "unavailable": [
+    {
+      "url": "https://www.kncpc.or.kr/v2024/info/echo_case_view1.asp?id=284&page=3",
+      "reason": "기본TLS 인증서 검증 실패; 인증 검증을 끄지 않음; 검색 발췌의4%는 예상치라 실적 미채택"
+    },
+    {
+      "url": "https://www.kncpc.or.kr/v2024/info/echo_case_view1.asp?id=236&page=8",
+      "reason": "기본TLS 인증서 검증 실패; 원문 미확보"
+    },
+    {
+      "url": "https://www.lscns.co.kr/upload/download/LS_2019_reports_korean.pdf",
+      "reason": "연결시간 초과; 원문 미확보"
+    }
+  ]
+}

@@ -28,3 +28,6 @@ clicomap/planning/policy_workspace.py text eol=lf
 clicomap/reporting/policy_workspace.py text eol=lf
 clicomap/planning/domestic_cases.py text eol=lf
 clicomap/reporting/domestic_cases.py text eol=lf
+clicomap/planning/matched_cases.py text eol=lf
+clicomap/reporting/matched_cases.py text eol=lf
+data/matched_policy_cases/2026-10-23/** text eol=lf
