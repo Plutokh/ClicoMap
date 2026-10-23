@@ -56,3 +56,6 @@ data/field_settlements/2026-10-23/*.csv -text whitespace=cr-at-eol
 clicomap/planning/boiler_load.py text eol=lf
 clicomap/reporting/boiler_load.py text eol=lf
 data/boiler_load/2026-10-23/** text eol=lf
+clicomap/planning/heating_certificates.py text eol=lf
+clicomap/reporting/heating_certificates.py text eol=lf
+data/heating_certificates/2026-10-23/** text eol=lf

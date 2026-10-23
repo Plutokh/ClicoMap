@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "kea_heatpump_export.xls",
+      "path": "clicomap/data/raw/heat_certificates_2026-10-23/kea_heatpump_export.xls",
+      "sha256": "5b19ea49c5762152d72da672e9969e6dd011602ce3889023b616fe8fde6361cc",
+      "bytes": 13738,
+      "url": "https://eep.energy.or.kr/higheff/excel.aspx?artc_model_no=&artc_code=379&searchfield=&searchword=",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-10-23T08:41:40.599941+00:00",
+      "locator": "HTML 원문 표; .xls 내보내기는 실제 euc-kr HTML, 시트·수식 없음",
+      "title": "한국에너지공단 kea_heatpump_export.xls",
+      "status": "공식 공개 인증 보고·규정; 현장 운전계량 아님"
+    },
+    {
+      "id": "kea_boiler_export.xls",
+      "path": "clicomap/data/raw/heat_certificates_2026-10-23/kea_boiler_export.xls",
+      "sha256": "434790cbe98d2f62648f668d95e51522fff25efae0a754ff8ef07976e9ab4f27",
+      "bytes": 412087,
+      "url": "https://eep.energy.or.kr/higheff/excel.aspx?artc_model_no=&artc_code=309&searchfield=&searchword=",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-10-23T08:41:40.964253+00:00",
+      "locator": "HTML 원문 표; .xls 내보내기는 실제 euc-kr HTML, 시트·수식 없음",
+      "title": "한국에너지공단 kea_boiler_export.xls",
+      "status": "공식 공개 인증 보고·규정; 현장 운전계량 아님"
+    },
+    {
+      "id": "kea_heatpump_list.html",
+      "path": "clicomap/data/raw/heat_certificates_2026-10-23/kea_heatpump_list.html",
+      "sha256": "d175ed07780dc051a7f3c4f7afbd8598a317213e7f56c2e52734d47ba579b04e",
+      "bytes": 26525,
+      "url": "https://eep.energy.or.kr/higheff/hieff_list.aspx?artc_term=%EA%B3%B5%EA%B8%B0-%EB%AC%BC+%ED%9E%88%ED%8A%B8%ED%8E%8C%ED%94%84&key=379",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-10-23T08:34:54.775128+00:00",
+      "locator": "공식 제품목록 또는 규정공지",
+      "title": "한국에너지공단 kea_heatpump_list.html",
+      "status": "공식 공개 인증 보고·규정; 현장 운전계량 아님"
+    },
+    {
+      "id": "kea_boiler_list.html",
+      "path": "clicomap/data/raw/heat_certificates_2026-10-23/kea_boiler_list.html",
+      "sha256": "7b8b4be38ecd3ef474948817b52d87723bb8966d74da678f3ae34c741c2a90ec",
+      "bytes": 27176,
+      "url": "https://eep.energy.or.kr/higheff/hieff_list.aspx?artc_term=%EC%82%B0%EC%97%85%E3%86%8D%EA%B1%B4%EB%AC%BC%EC%9A%A9+%EA%B0%80%EC%8A%A4%EB%B3%B4%EC%9D%BC%EB%9F%AC&key=309",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-10-23T08:34:54.976575+00:00",
+      "locator": "공식 제품목록 또는 규정공지",
+      "title": "한국에너지공단 kea_boiler_list.html",
+      "status": "공식 공개 인증 보고·규정; 현장 운전계량 아님"
+    },
+    {
+      "id": "kea_regulation_2026.pdf",
+      "path": "clicomap/data/raw/heat_certificates_2026-10-23/kea_regulation_2026.pdf",
+      "sha256": "02c2045aa465443b39cbadf5f431af2f36544d8a0a5277075a346c20d7b2990c",
+      "bytes": 2795596,
+      "url": "https://eep.energy.or.kr/common/fnc/file_download.aspx?code=243&type=pds",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-10-23T08:35:54.170154+00:00",
+      "locator": "PDF152~153쪽, 인쇄303~306쪽, 부속22의 표2~5",
+      "title": "한국에너지공단 kea_regulation_2026.pdf",
+      "status": "공식 공개 인증 보고·규정; 현장 운전계량 아님"
+    },
+    {
+      "id": "kea_regulation_2026_notice.html",
+      "path": "clicomap/data/raw/heat_certificates_2026-10-23/kea_regulation_2026_notice.html",
+      "sha256": "1e1ac511ca0ac6ccee3e552306a0205e956b6a9af4d8504db969282ee9b4702d",
+      "bytes": 11391,
+      "url": "https://eep.energy.or.kr/pds/view.aspx?cate=4&no=194",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-10-23T08:35:53.578366+00:00",
+      "locator": "공식 제품목록 또는 규정공지",
+      "title": "한국에너지공단 kea_regulation_2026_notice.html",
+      "status": "공식 공개 인증 보고·규정; 현장 운전계량 아님"
+    }
+  ]
+}

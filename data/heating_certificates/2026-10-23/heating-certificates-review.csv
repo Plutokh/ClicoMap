@@ -1,0 +1,415 @@
+﻿section,index,value_json
+document,0,"{
+  ""boiler_snapshot"": {
+    ""certificate_id"": ""26-20"",
+    ""certified"": ""2026-06-04"",
+    ""comparison_eligible"": true,
+    ""exclusion"": ""온수 범위·명시된 양의 HHV효율 확인"",
+    ""expires"": ""2030-06-03"",
+    ""hhv_efficiency"": 0.887,
+    ""html_table_row"": 446,
+    ""id"": ""boiler-26-20"",
+    ""manufacturer"": ""(주)경동나비엔"",
+    ""model"": ""NFB790-95LS"",
+    ""raw_capacity"": ""온수보일러 용량[㎉/h] : 95000"",
+    ""raw_efficiency"": ""열효율(총발열량기준)[%] : 88.7 입열율(정격출력기준)[%] : 0"",
+    ""raw_features"": ""1. 보일러 전열면적[㎡] : 3.39 2. 난방정격출력[%] : 89.0 3. 급탕정격출력[%] : 0 4. 버너(형식, 모델명) : 강제혼합식, NFB-399C 5. 버너 연소량 범위[kcal/h] : 6700~100000 6. 송풍기 : 원심형 7. 송풍기[㎥/min] : 4.33 8. 송풍기[kPa] : 5.6 9. 송풍기[kW] : 0.3 10. 온수발생장치 전열면적[㎡] : 0"",
+    ""source_id"": ""kea_boiler_export.xls"",
+    ""test_agency"": ""한국산업기술시험원"",
+    ""type"": ""온수|노통연관식|미부착"",
+    ""warm_water"": true
+  },
+  ""causal_policy_effect_verified"": false,
+  ""condition_snapshot"": {
+    ""air_dry_c"": 7,
+    ""air_wet_c"": 6,
+    ""id"": ""heating1"",
+    ""inlet_water_c"": 40,
+    ""interpretation"": ""원문 - 는 미지정으로 보존. 다른 시험조건 간 온도보간·계절COP 미산출."",
+    ""label"": ""난방정격1"",
+    ""locator"": ""PDF152쪽 오른쪽 인쇄304쪽 표3"",
+    ""outlet_water_c"": 45,
+    ""source_id"": ""kea_regulation_2026.pdf"",
+    ""water_flow"": ""정격 유량 결정""
+  },
+  ""coverage"": {
+    ""boiler_count_conflict"": ""목록500건과 내보내기499건 불일치 원인 미확정. 전체 모집단·완전조사 주장 금지."",
+    ""boiler_coverage_complete"": false,
+    ""boiler_export_count"": 499,
+    ""boiler_list_count"": 500,
+    ""heatpump_export_count"": 11,
+    ""heatpump_list_count"": 11
+  },
+  ""data_versions"": {
+    ""combustion/factors.json"": ""967d05272fdeecae0c0c91a69f1b5b8f4fc0dbc6f8970d3dc2f40785e2723055"",
+    ""combustion/planning/combustion.py"": ""bc1c7d32b2bb0ac62f382641860966e429d3bd1c90c97fabee6ae3e453d46e04"",
+    ""combustion/reporting/combustion.py"": ""a0c484aea7a03671bb52b51b39354ba70017f330b35f7de17423fb9a03bb7b80"",
+    ""combustion/source_manifest.json"": ""542b47a54e9e26906990d80795884cd14832624623b642c35fe7867c868a1444"",
+    ""planning/heating_certificates.py"": ""81c16148ee236b5e1c3c5aa592eefac9c7c9a6b2c3140e54ee1da50fd57726b8"",
+    ""power_actuals/cost_review.json"": ""f021c1a828ae66d1859715e30d223c3c44c6a54618ea0be2cf8cbc81413a9c78"",
+    ""power_actuals/planning/matched_cases.py"": ""cc09c0408a31af0f8e90f3736fb308c68eda44d05cea10b22c9f7c5cfd4f77d8"",
+    ""power_actuals/planning/power_actuals.py"": ""db0d62822d6c6e8968fd0db7fa67107795a7e22a46fe38144d2c3fab4e26305a"",
+    ""power_actuals/plant_records.json"": ""615d206e158a36945fa3f76491d4e7f8ce31d162efec9374a4d6044f66e29400"",
+    ""power_actuals/reporting/energy_profiles.py"": ""038e581fee5f8623ffcc6d1103a9191207fe2fedd41cd1f8ea0cecc2801b7a31"",
+    ""power_actuals/reporting/power_actuals.py"": ""da1b8b0e9e52b17a677dd4601219d2bc2684a8a240635e37fa98f0a9f5e6b891"",
+    ""power_actuals/source_cells.json"": ""c7e850077b12b3fd86006d40fca9d3a291854938dde85dfd1cebef89159c1bbf"",
+    ""power_actuals/source_manifest.json"": ""5b326339fed982f45a7f5a2075f715f6c00b4ee200d5f012c41b73b7e7b61ef2"",
+    ""records.json"": ""97522a91518300995edaf8779ca245e2a6a708fbef51ca95b4340e10cda4c493"",
+    ""reporting/heating_certificates.py"": ""49744e0df03c59c8f1ba5db591c71ea70fdd51221e2d88b8bad0d54df146b841"",
+    ""source_manifest.json"": ""4198d8037b650b4ded08d652d7b9572a32e517fafd82a90cc2998fec38d7a46a""
+  },
+  ""grid_snapshot"": null,
+  ""heat_value_snapshot"": {
+    ""gross"": 42.7,
+    ""id"": ""energy2022"",
+    ""locator"": ""2022-11-21 별표 도시가스(LNG)·비고6"",
+    ""net"": 38.5,
+    ""normal_conditions"": ""0℃·1atm"",
+    ""source_id"": ""energy_conversion_2022.pdf"",
+    ""unit"": ""MJ/Nm3""
+  },
+  ""heatpump_snapshot"": {
+    ""certificate_id"": ""26-5"",
+    ""certified"": ""2026-05-11"",
+    ""condition_capacities_w"": null,
+    ""cooling_eer"": 3.08,
+    ""expires"": ""2030-05-10"",
+    ""heating_cop"": {
+      ""defrost"": 2.76,
+      ""heating1"": 3.59,
+      ""heating2"": 2.98,
+      ""low_temperature"": 2.38
+    },
+    ""html_table_row"": 7,
+    ""id"": ""hp-26-5"",
+    ""manufacturer"": ""엘지전자(주) 창원2공장"",
+    ""model"": ""KCHH020LDG3"",
+    ""raw_capacity"": ""난방정격능력[W] : 70000"",
+    ""raw_efficiency"": ""성능계수(냉방/난방1/난방2/난방제상/난방저온) : 3.08/3.59/2.98/2.76/2.38"",
+    ""reported_rated_heating_capacity_w"": 70000,
+    ""source_id"": ""kea_heatpump_export.xls"",
+    ""status"": ""공단 인증목록의 제품 보고 시험값; 원시험성적서 미확보"",
+    ""test_agency"": ""한국냉동공조시험연구원"",
+    ""type"": ""일체형|가변형|자동제상""
+  },
+  ""limitations"": [
+    ""동일 열량은 동일 온도·압력·시간의 열서비스를 보장하지 않음. 온수 열등급·부하 충족은 별도 사용자 확인."",
+    ""COP는 시험조건별 제품 보고값. 건물 분포·외기 시계열·제어·축열·분배손실·계절성·열화는 미반영."",
+    ""조건 간 출수·입수 조건도 달라 외기온도만의 곡선으로 보간하거나 단순 평균해 연간COP로 쓰지 않음."",
+    ""정격 능력만 확보했고 저온·제상 실제 능력과 원시험성적서는 미확보. 설비 대수·최대부하 충족 자동 판정 금지."",
+    ""보일러는 HHV 효율 보고값을 일정하게 전용하는 가정. 노후 현장 효율·부분부하곡선 아님."",
+    ""발전소 과거 연간 원단위는 전국·지역 공급·추가수요의 한계배출계수가 아님. 선택 시 명시적 대용 시나리오."",
+    ""실제 설치·증분유지비·요금청구·계절수요 미확보. 조건부 에너지비와 투자 순편익을 구분."",
+    ""기준 보일러 NOx 계수·양쪽 부대전력이 없으면 순배출 미산출. 발전소 TSP를 PM2.5로 사용하지 않음.""
+  ],
+  ""method"": ""유효열량 보존: LNG=Q×3.6/(HHV×HHV효율), 본체전력=Q/COP. 조건 간 보간·계절COP 추정 없음."",
+  ""model_version"": ""heating-certificates-v1"",
+  ""request"": {
+    ""boiler_aux_kwh"": null,
+    ""boiler_id"": ""boiler-26-20"",
+    ""condition_id"": ""heating1"",
+    ""confirmed"": true,
+    ""cost_note"": """",
+    ""electric_price_krw_kwh"": null,
+    ""emissions_note"": """",
+    ""gas_nox_factor_kg_knm3"": null,
+    ""gas_price_krw_nm3"": null,
+    ""grid_id"": null,
+    ""grid_proxy_confirmed"": false,
+    ""heat_value_id"": ""energy2022"",
+    ""heatpump_aux_kwh"": null,
+    ""heatpump_id"": ""hp-26-5"",
+    ""question"": ""온수보일러를 공기-물 히트펌프로 전환하는 동일열 시나리오"",
+    ""scope_note"": ""설명용 동일 유효열10만kWh·출수45°C 온수 시나리오. 평가기간·현장부하·계절분포는 미확정. 인증 HHV효율과 COP의 일정 전용 가정."",
+    ""useful_heat_kwh"": 100000.0
+  },
+  ""result"": {
+    ""actual_incremental_om_krw"": null,
+    ""actual_installation_paid_krw"": null,
+    ""additional_power_kwh"": null,
+    ""assumed_additional_power_nox_kg"": null,
+    ""assumed_boiler_energy_cost_krw"": null,
+    ""assumed_boiler_nox_kg"": null,
+    ""assumed_energy_cost_saving_krw"": null,
+    ""assumed_gas_cost_krw"": null,
+    ""assumed_heatpump_energy_cost_krw"": null,
+    ""assumed_net_nox_reduction_kg"": null,
+    ""boiler_aux_kwh"": null,
+    ""capacity_feasible"": null,
+    ""full_net_benefit_krw"": null,
+    ""gas_nm3"": 9504.975590694627,
+    ""health_benefit_krw"": null,
+    ""heatpump_main_kwh"": 27855.15320334262,
+    ""heatpump_total_kwh"": null,
+    ""pm25_reduction_kg"": null,
+    ""seasonal_cop"": null,
+    ""status"": ""제품 보고 시험값과 명시한 사용자 조건의 시나리오; 현장 실현값·계절 예측 아님"",
+    ""useful_heat_kwh"": 100000.0
+  },
+  ""schema_version"": 1,
+  ""source_snapshot"": {
+    ""schema_version"": 1,
+    ""sources"": [
+      {
+        ""bytes"": 13738,
+        ""id"": ""kea_heatpump_export.xls"",
+        ""locator"": ""HTML 원문 표; .xls 내보내기는 실제 euc-kr HTML, 시트·수식 없음"",
+        ""path"": ""clicomap/data/raw/heat_certificates_2026-10-23/kea_heatpump_export.xls"",
+        ""request_method"": ""GET"",
+        ""retrieved_at_utc"": ""2026-10-23T08:41:40.599941+00:00"",
+        ""sha256"": ""5b19ea49c5762152d72da672e9969e6dd011602ce3889023b616fe8fde6361cc"",
+        ""status"": ""공식 공개 인증 보고·규정; 현장 운전계량 아님"",
+        ""title"": ""한국에너지공단 kea_heatpump_export.xls"",
+        ""url"": ""https://eep.energy.or.kr/higheff/excel.aspx?artc_model_no=&artc_code=379&searchfield=&searchword=""
+      },
+      {
+        ""bytes"": 412087,
+        ""id"": ""kea_boiler_export.xls"",
+        ""locator"": ""HTML 원문 표; .xls 내보내기는 실제 euc-kr HTML, 시트·수식 없음"",
+        ""path"": ""clicomap/data/raw/heat_certificates_2026-10-23/kea_boiler_export.xls"",
+        ""request_method"": ""GET"",
+        ""retrieved_at_utc"": ""2026-10-23T08:41:40.964253+00:00"",
+        ""sha256"": ""434790cbe98d2f62648f668d95e51522fff25efae0a754ff8ef07976e9ab4f27"",
+        ""status"": ""공식 공개 인증 보고·규정; 현장 운전계량 아님"",
+        ""title"": ""한국에너지공단 kea_boiler_export.xls"",
+        ""url"": ""https://eep.energy.or.kr/higheff/excel.aspx?artc_model_no=&artc_code=309&searchfield=&searchword=""
+      },
+      {
+        ""bytes"": 26525,
+        ""id"": ""kea_heatpump_list.html"",
+        ""locator"": ""공식 제품목록 또는 규정공지"",
+        ""path"": ""clicomap/data/raw/heat_certificates_2026-10-23/kea_heatpump_list.html"",
+        ""request_method"": ""GET"",
+        ""retrieved_at_utc"": ""2026-10-23T08:34:54.775128+00:00"",
+        ""sha256"": ""d175ed07780dc051a7f3c4f7afbd8598a317213e7f56c2e52734d47ba579b04e"",
+        ""status"": ""공식 공개 인증 보고·규정; 현장 운전계량 아님"",
+        ""title"": ""한국에너지공단 kea_heatpump_list.html"",
+        ""url"": ""https://eep.energy.or.kr/higheff/hieff_list.aspx?artc_term=%EA%B3%B5%EA%B8%B0-%EB%AC%BC+%ED%9E%88%ED%8A%B8%ED%8E%8C%ED%94%84&key=379""
+      },
+      {
+        ""bytes"": 27176,
+        ""id"": ""kea_boiler_list.html"",
+        ""locator"": ""공식 제품목록 또는 규정공지"",
+        ""path"": ""clicomap/data/raw/heat_certificates_2026-10-23/kea_boiler_list.html"",
+        ""request_method"": ""GET"",
+        ""retrieved_at_utc"": ""2026-10-23T08:34:54.976575+00:00"",
+        ""sha256"": ""7b8b4be38ecd3ef474948817b52d87723bb8966d74da678f3ae34c741c2a90ec"",
+        ""status"": ""공식 공개 인증 보고·규정; 현장 운전계량 아님"",
+        ""title"": ""한국에너지공단 kea_boiler_list.html"",
+        ""url"": ""https://eep.energy.or.kr/higheff/hieff_list.aspx?artc_term=%EC%82%B0%EC%97%85%E3%86%8D%EA%B1%B4%EB%AC%BC%EC%9A%A9+%EA%B0%80%EC%8A%A4%EB%B3%B4%EC%9D%BC%EB%9F%AC&key=309""
+      },
+      {
+        ""bytes"": 2795596,
+        ""id"": ""kea_regulation_2026.pdf"",
+        ""locator"": ""PDF152~153쪽, 인쇄303~306쪽, 부속22의 표2~5"",
+        ""path"": ""clicomap/data/raw/heat_certificates_2026-10-23/kea_regulation_2026.pdf"",
+        ""request_method"": ""GET"",
+        ""retrieved_at_utc"": ""2026-10-23T08:35:54.170154+00:00"",
+        ""sha256"": ""02c2045aa465443b39cbadf5f431af2f36544d8a0a5277075a346c20d7b2990c"",
+        ""status"": ""공식 공개 인증 보고·규정; 현장 운전계량 아님"",
+        ""title"": ""한국에너지공단 kea_regulation_2026.pdf"",
+        ""url"": ""https://eep.energy.or.kr/common/fnc/file_download.aspx?code=243&type=pds""
+      },
+      {
+        ""bytes"": 11391,
+        ""id"": ""kea_regulation_2026_notice.html"",
+        ""locator"": ""공식 제품목록 또는 규정공지"",
+        ""path"": ""clicomap/data/raw/heat_certificates_2026-10-23/kea_regulation_2026_notice.html"",
+        ""request_method"": ""GET"",
+        ""retrieved_at_utc"": ""2026-10-23T08:35:53.578366+00:00"",
+        ""sha256"": ""1e1ac511ca0ac6ccee3e552306a0205e956b6a9af4d8504db969282ee9b4702d"",
+        ""status"": ""공식 공개 인증 보고·규정; 현장 운전계량 아님"",
+        ""title"": ""한국에너지공단 kea_regulation_2026_notice.html"",
+        ""url"": ""https://eep.energy.or.kr/pds/view.aspx?cate=4&no=194""
+      },
+      {
+        ""bytes"": 18620,
+        ""content_type"": ""text/html;charset=UTF-8"",
+        ""form"": null,
+        ""id"": ""energy_conversion_2017.html"",
+        ""method"": ""GET"",
+        ""name"": ""energy_conversion_2017.html"",
+        ""path"": ""clicomap/data/raw/combustion_factors_2026-10-23/energy_conversion_2017.html"",
+        ""retrieved_at_utc"": ""2026-10-23T04:34:11.598817+00:00"",
+        ""sha256"": ""149b9b1fd236b020c912bab23e68299f22f2383d75d925e69f6c0c5d01cbfb16"",
+        ""source_page"": ""https://law.go.kr/LSW/nwRvsLsInfoR.do?lsiSeq=200561"",
+        ""status_code"": 200,
+        ""title"": ""에너지법 시행규칙 2017-12-28 개정문·열량 환산표"",
+        ""url"": ""https://law.go.kr/LSW/nwRvsLsInfoR.do?lsiSeq=200561""
+      },
+      {
+        ""bytes"": 81179,
+        ""content_type"": ""application/pdf;;charset=UTF-8"",
+        ""form"": null,
+        ""id"": ""energy_conversion_2022.pdf"",
+        ""method"": ""GET"",
+        ""name"": ""energy_conversion_2022.pdf"",
+        ""path"": ""clicomap/data/raw/combustion_factors_2026-10-23/energy_conversion_2022.pdf"",
+        ""retrieved_at_utc"": ""2026-10-23T04:34:12.059561+00:00"",
+        ""sha256"": ""986495a3d44f73f2cf6b62692e301a5ef8498d562b64f4796b88736e7e0435ab"",
+        ""source_page"": ""https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=156772313&gubun="",
+        ""status_code"": 200,
+        ""title"": ""에너지법 시행규칙 별표 2022-11-21 개정 열량 환산표"",
+        ""url"": ""https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=156772313&gubun=""
+      },
+      {
+        ""bytes"": 212609,
+        ""id"": ""komipo_emissions_index.html"",
+        ""method"": ""GET"",
+        ""name"": ""komipo_emissions_index.html"",
+        ""path"": ""clicomap/data/raw/site_cost_followup_2026-10-23/komipo_emissions_index.html"",
+        ""retrieved_at_utc"": ""2026-10-23T03:09:10.700560+00:00"",
+        ""sha256"": ""73dfefeade741657598f393361cf493b88f006484c6a79bb46984421c86246c2"",
+        ""source_page"": ""https://www.komipo.co.kr/kor/announceInfo/view.do?infoSeq=237&mnCd=FN011301&pageIndex=1"",
+        ""status_code"": 200,
+        ""title"": ""중부발전 대기오염물질 배출현황 공표 목록"",
+        ""transport"": ""PowerShell Invoke-WebRequest; Windows default certificate validation"",
+        ""url"": ""https://www.komipo.co.kr/kor/announceInfo/view.do?infoSeq=237&mnCd=FN011301&pageIndex=1""
+      },
+      {
+        ""bytes"": 204200,
+        ""form"": {
+          ""infoDtlSeq"": ""5062"",
+          ""infoSeq"": ""237"",
+          ""mnCd"": ""FN011301"",
+          ""pageIndex"": ""1"",
+          ""schTabCd"": ""KH041010""
+        },
+        ""id"": ""komipo_2026_detail.html"",
+        ""method"": ""POST"",
+        ""name"": ""komipo_2026_detail.html"",
+        ""path"": ""clicomap/data/raw/site_cost_followup_2026-10-23/komipo_2026_detail.html"",
+        ""retrieved_at_utc"": ""2026-10-23T03:10:47.301137+00:00"",
+        ""sha256"": ""48d78ccb7860a4feb1cbce2bc87bf600a7125a74ba4f624026db8838442ccee2"",
+        ""source_page"": ""https://www.komipo.co.kr/kor/announceInfo/view.do?infoSeq=237&mnCd=FN011301&pageIndex=1"",
+        ""status_code"": 200,
+        ""title"": ""중부발전2025 실적 공개 게시물 (2026-06-12)"",
+        ""transport"": ""PowerShell Invoke-WebRequest; Windows default certificate validation"",
+        ""url"": ""https://www.komipo.co.kr/kor/announceInfo/detailView.do""
+      },
+      {
+        ""bytes"": 47789,
+        ""form"": {
+          ""atchFileId"": ""CMS0000000002026061209445828709438"",
+          ""fileSn"": ""1"",
+          ""infoDtlSeq"": ""5062"",
+          ""infoSeq"": ""237"",
+          ""mnCd"": ""FN011301"",
+          ""pageIndex"": ""1"",
+          ""schTabCd"": ""KH041010""
+        },
+        ""id"": ""komipo_2025_mass.hwpx"",
+        ""method"": ""POST"",
+        ""name"": ""komipo_2025_mass.hwpx"",
+        ""path"": ""clicomap/data/raw/site_cost_followup_2026-10-23/komipo_2025_mass.hwpx"",
+        ""retrieved_at_utc"": ""2026-10-23T03:11:50.505099+00:00"",
+        ""sha256"": ""d17b71e5f15045ef69ed77a2e0bff647b82cee45bcfee57e8accb7f1c7c1f9f2"",
+        ""source_page"": ""https://www.komipo.co.kr/kor/announceInfo/view.do?infoSeq=237&mnCd=FN011301&pageIndex=1"",
+        ""status_code"": 200,
+        ""title"": ""발전소 대기오염물질 배출량 현황(2025년)"",
+        ""transport"": ""PowerShell Invoke-WebRequest; Windows default certificate validation"",
+        ""url"": ""https://www.komipo.co.kr/atch/fileDown.do""
+      },
+      {
+        ""bytes"": 42808,
+        ""form"": {
+          ""atchFileId"": ""CMS0000000002026061209445828709438"",
+          ""fileSn"": ""0"",
+          ""infoDtlSeq"": ""5062"",
+          ""infoSeq"": ""237"",
+          ""mnCd"": ""FN011301"",
+          ""pageIndex"": ""1"",
+          ""schTabCd"": ""KH041010""
+        },
+        ""id"": ""komipo_2025_concentration.hwpx"",
+        ""method"": ""POST"",
+        ""name"": ""komipo_2025_concentration.hwpx"",
+        ""path"": ""clicomap/data/raw/site_cost_followup_2026-10-23/komipo_2025_concentration.hwpx"",
+        ""retrieved_at_utc"": ""2026-10-23T03:11:50.356992+00:00"",
+        ""sha256"": ""5ffd9bf1f2db23a7c61ac456363a865b984de60603ea739e153317c3bb227776"",
+        ""source_page"": ""https://www.komipo.co.kr/kor/announceInfo/view.do?infoSeq=237&mnCd=FN011301&pageIndex=1"",
+        ""status_code"": 200,
+        ""title"": ""발전소 대기오염물질 배출농도 현황(2025년)"",
+        ""transport"": ""PowerShell Invoke-WebRequest; Windows default certificate validation"",
+        ""url"": ""https://www.komipo.co.kr/atch/fileDown.do""
+      },
+      {
+        ""bytes"": 13178644,
+        ""content_type"": ""application/pdf"",
+        ""form"": null,
+        ""id"": ""keco_best_practices2.pdf"",
+        ""method"": ""GET"",
+        ""name"": ""keco_best_practices2.pdf"",
+        ""path"": ""clicomap/data/raw/site_cost_followup_2026-10-23/keco_best_practices2.pdf"",
+        ""retrieved_at_utc"": ""2026-10-23T03:00:46.850018+00:00"",
+        ""sha256"": ""cd421acdd1e4c5775458133b0776e9388fd3afcdf5ec1dd1c5a9eeec57c5ca41"",
+        ""source_page"": ""https://www.keco.or.kr/web/lay1/S1T264C265/contents.do"",
+        ""status_code"": 200,
+        ""title"": ""고효율 MPS 집진설비 사업계획서 샘플"",
+        ""url"": ""https://www.keco.or.kr/doc/web/BEST%20PRACTICES2.pdf""
+      }
+    ]
+  },
+  ""title"": ""조건별 공기-물 히트펌프 난방 전환"",
+  ""validated_seasonal_or_weather_model"": false
+}"
+metric,0,"{
+  ""값"": ""9,504.98"",
+  ""구분"": ""HHV효율 보고값의 현장 전용 가정"",
+  ""단위"": ""Nm³"",
+  ""항목"": ""기준 LNG""
+}"
+metric,1,"{
+  ""값"": ""27,855.2"",
+  ""구분"": ""해당 시험 COP의 현장 전용 가정"",
+  ""단위"": ""kWh"",
+  ""항목"": ""대안 본체전력""
+}"
+metric,2,"{
+  ""값"": ""미산출"",
+  ""구분"": ""부대전력 입력 시 산출"",
+  ""단위"": ""kWh"",
+  ""항목"": ""대안 전체전력""
+}"
+metric,3,"{
+  ""값"": ""미산출"",
+  ""구분"": ""양쪽 부대전력 입력 시 산출"",
+  ""단위"": ""kWh"",
+  ""항목"": ""순 추가전력""
+}"
+metric,4,"{
+  ""값"": ""미산출"",
+  ""구분"": ""입력 가격·부대전력 시나리오"",
+  ""단위"": ""원"",
+  ""항목"": ""에너지비 차이 (기준−대안)""
+}"
+metric,5,"{
+  ""값"": ""미산출"",
+  ""구분"": ""선택 발전소 연간 원단위 대용"",
+  ""단위"": ""kg"",
+  ""항목"": ""추가전력 NOx""
+}"
+metric,6,"{
+  ""값"": ""미산출"",
+  ""구분"": ""보일러 계수·전력 대용 모두 필요"",
+  ""단위"": ""kg"",
+  ""항목"": ""순 NOx 감축""
+}"
+metric,7,"{
+  ""값"": ""미산출"",
+  ""구분"": ""미확보"",
+  ""단위"": ""kg"",
+  ""항목"": ""순 PM2.5 감축""
+}"
+metric,8,"{
+  ""값"": ""미산출"",
+  ""구분"": ""미확보"",
+  ""단위"": ""원"",
+  ""항목"": ""건강편익""
+}"
+metric,9,"{
+  ""값"": ""미산출"",
+  ""구분"": ""실제 설치·증분운영비 미확보"",
+  ""단위"": ""원"",
+  ""항목"": ""전체 순편익""
+}"

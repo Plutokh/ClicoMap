@@ -12,6 +12,7 @@ from . import planning_data as data
 
 EXAMPLE = '서울 강남구에서 차량통행을 이틀 간 규제한다고 했을 때 드는 비용과 건강 편익 알려줘'
 MODEL_NOTES = [
+    '히트펌프 난방 전환: 인증목록의 조건별 COP와 온수보일러 HHV효율에 유효열량 보존식을 적용합니다. COP의 역수 관계를 사용하며, 시험조건을 일반 날씨곡선·현장 연간COP로 보간하지 않습니다. 부대전력·가격·배출 근거가 부족한 순비용·순배출은 미산출로 남깁니다.',
     '산업용 보일러 부하 비교: 2015년 LB-800 검사사본6점의 범위 내 구간 선형 보간입니다. 같은 열공급 비교의 효율은 사용자 가정이며 일반 비선형 연소모델·현장 감축 검증과 구분합니다.',
     '차량군 방식: 검토된 차종·연료·제작연월·기온별 속도 함수에 실제 또는 명시한 대용 주행거리를 연결합니다. 속도별 VKT 가중 합·열화·물질별 장치 효율을 적용하며 열간 배기관 NOx·PM2.5만 산출합니다.',
     '배출량: 연간 도로 NOx 재고를 일별로 균등 배분하고 대상 비중·제외율·준수율·주행 감소·시간대 활동 비중을 곱합니다. 각 비율에는 비례하는 산술 모형이며 교통망 시뮬레이션이 아닙니다.',
@@ -31,6 +32,8 @@ def _accept_question(question, regions, use_llm):
     st.session_state['assistant_record'] = None
     st.session_state['bl_record'] = None
     st.session_state['bl_confirmed'] = False
+    st.session_state['hc_record'] = None
+    st.session_state['hc_confirmed'] = False
     for field in ('region', 'start', 'days', 'target_group', 'target_share', 'restriction', 'compliance'):
         if field not in intake['fields']:
             st.session_state['as_' + field] = '' if field == 'target_group' else None
@@ -159,12 +162,15 @@ def render():
                         help='서버의 OPENAI_API_KEY와 CLICOMAP_ASSISTANT_MODEL 설정이 필요합니다. 켜면 질문과 해석 조건을 API로 전달합니다.')
     st.caption('현재 해석: ' + ('설정된 LLM' if use_llm else '로컬 문장 해석 · 지원 표현 밖의 조건은 직접 확인'))
     st.subheader('1. 정책 질문 입력')
-    a,b = st.columns(2)
+    a,b,c = st.columns(3)
     if a.button('강남구 이틀 차량규제 예시', key='assistant_example'):
         _accept_question(EXAMPLE, regions, use_llm)
     if b.button('산업용 보일러 부하 비교 예시', key='assistant_boiler_example'):
         from clicomap.assistant.boiler import EXAMPLE as boiler_example
         _accept_question(boiler_example, regions, use_llm)
+    if c.button('히트펌프 난방 전환 예시', key='assistant_heating_example'):
+        from clicomap.assistant.heating import EXAMPLE as heating_example
+        _accept_question(heating_example, regions, use_llm)
     with st.form('assistant_question_form', clear_on_submit=True):
         question = st.text_area('정책 질문 또는 조건 변경', placeholder=EXAMPLE, max_chars=4000, key='assistant_question_text')
         ask = st.form_submit_button('질문 해석하기')
@@ -182,12 +188,18 @@ def render():
         st.info(message)
     if intake['policy_kind'] != 'vehicle_restriction':
         from clicomap.assistant.boiler import is_candidate
-        if is_candidate(st.session_state['assistant_question']):
-            route = st.radio('보일러 질문의 분석 경로', ['부하·운전조건 비교', '설비 전환·다른 정책 검토'],
-                key='assistant_boiler_route_'+fingerprint(st.session_state['assistant_question']), horizontal=True)
+        from clicomap.assistant.heating import is_candidate as heating_candidate
+        is_heating = heating_candidate(st.session_state['assistant_question'])
+        if is_candidate(st.session_state['assistant_question']) or is_heating:
+            route = st.radio('보일러 질문의 분석 경로', ['부하·운전조건 비교', '공기-물 히트펌프 전환', '설비 전환·다른 정책 검토'],
+                index=1 if is_heating else 0, key='assistant_boiler_route_'+fingerprint(st.session_state['assistant_question']), horizontal=True)
             if route == '부하·운전조건 비교':
                 from .boiler_load import render as render_boiler
                 render_boiler(st.session_state['assistant_question'])
+                return
+            if route == '공기-물 히트펌프 전환':
+                from .heating_certificates import render as render_heating
+                render_heating(st.session_state['assistant_question'])
                 return
         _proposal(st.session_state['assistant_question'])
         return
