@@ -1,0 +1,19 @@
+{
+  "factor_count": 8,
+  "outputs": {
+    "factors.json": "967d05272fdeecae0c0c91a69f1b5b8f4fc0dbc6f8970d3dc2f40785e2723055",
+    "source_manifest.json": "542b47a54e9e26906990d80795884cd14832624623b642c35fe7867c868a1444"
+  },
+  "raw_sources": 13,
+  "reduction_reviewed_pdf_pages": [
+    41,
+    42
+  ],
+  "reviewed_pdf_pages": [
+    49,
+    54,
+    65,
+    66,
+    70
+  ]
+}

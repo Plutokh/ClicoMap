@@ -22,7 +22,7 @@ def render():
         except (OSError,ValueError,KeyError) as exc:
             st.warning('전력·부하 자료 확인 실패: '+str(exc));return
         st.caption('2018 자료 기반 연구계수21개, 2025 발전소 실적, 제조사 연비곡선을 구분합니다. 전국 전력의 가중평균·한계계수는 미확보입니다.')
-        power_tab,fuel_tab,actuals_tab,site_tab,evidence_tab=st.tabs(['전력 포함 배출 비교','부분부하 연료 계산','발전사2025 실적','국내 현장 비용·운전','원문·자료 부족'])
+        power_tab,fuel_tab,actuals_tab,site_tab,combustion_tab,evidence_tab=st.tabs(['전력 포함 배출 비교','부분부하 연료 계산','발전사2025 실적','국내 현장 비용·운전','연소·전기화','원문·자료 부족'])
         with power_tab:
             st.write('계량 전력과 현장 대체량에 발전원별 상류 배출을 연결합니다.')
             selected=st.selectbox('전력 비교 사례',['','gangneung_2017','nara_2019_2023'],
@@ -85,6 +85,9 @@ def render():
         with site_tab:
             from clicomap.dashboard.site_energy import render as render_site_energy
             render_site_energy()
+        with combustion_tab:
+            from clicomap.dashboard.combustion import render as render_combustion
+            render_combustion()
         with evidence_tab:
             st.write('계수와 기준성능 확보, 현장 운전·정산자료는 추가 필요')
             for note in data['power']['limitations']:st.caption(note)

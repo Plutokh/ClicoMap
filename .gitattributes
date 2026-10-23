@@ -40,3 +40,6 @@ data/power_actuals/2026-10-23/** text eol=lf
 clicomap/planning/site_energy.py text eol=lf
 clicomap/reporting/site_energy.py text eol=lf
 data/site_energy/2026-10-23/** text eol=lf
+clicomap/planning/combustion.py text eol=lf
+clicomap/reporting/combustion.py text eol=lf
+data/combustion/2026-10-23/** text eol=lf
