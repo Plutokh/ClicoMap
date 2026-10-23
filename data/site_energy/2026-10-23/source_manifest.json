@@ -1,0 +1,150 @@
+{
+  "sources": [
+    {
+      "bytes": 88728,
+      "content_type": "text/html;charset=UTF-8",
+      "form": null,
+      "id": "bizinfo_esco_2022_page.html",
+      "method": "GET",
+      "name": "bizinfo_esco_2022_page.html",
+      "path": "clicomap/data/raw/site_cost_followup_2026-10-23/bizinfo_esco_2022_page.html",
+      "retrieved_at_utc": "2026-10-23T03:44:04.020232+00:00",
+      "sha256": "d3c528e45fa2633fa4b8a894fa18d4bbcec0c51aa5e5dc5b26dc333469c708fa",
+      "source_page": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000088784&target=PR",
+      "status_code": 200,
+      "title": "기업마당 공개 ESCO 사업안내서 배포",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000088784&target=PR"
+    },
+    {
+      "bytes": 3015380,
+      "content_type": "application/octet-stream",
+      "form": null,
+      "id": "kea_esco_2022_guide.pdf",
+      "method": "GET",
+      "name": "kea_esco_2022_guide.pdf",
+      "path": "clicomap/data/raw/site_cost_followup_2026-10-23/kea_esco_2022_guide.pdf",
+      "retrieved_at_utc": "2026-10-23T03:44:04.014229+00:00",
+      "sha256": "ca4337283738ee49a5cf2a5fb5df2e9118f374b81f50f3e8cfae9d4dcc234082",
+      "source_page": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000088784&target=PR",
+      "status_code": 200,
+      "title": "한국에너지공단 ESCO 사업안내서 (2022.5)",
+      "url": "https://www.bizinfo.go.kr/cmm/fms/fileDown.do?atchFileId=FILE_000000000646659&fileSn=0"
+    },
+    {
+      "bytes": 30471,
+      "content_type": "text/html; Charset=utf-8",
+      "form": null,
+      "id": "esco_contract_outline.html",
+      "method": "GET",
+      "name": "esco_contract_outline.html",
+      "path": "clicomap/data/raw/site_cost_followup_2026-10-23/esco_contract_outline.html",
+      "retrieved_at_utc": "2026-10-23T03:52:57.181455+00:00",
+      "sha256": "cf118078ce2d7b094e4fd61bdf3d0bb86325cab7b7455bd7d7b0c4b2b9c8a375",
+      "source_page": "https://www.esco.or.kr/escoguide/outline",
+      "status_code": 200,
+      "title": "ESCO협회 계약 방식 설명",
+      "url": "https://www.esco.or.kr/escoguide/outline"
+    },
+    {
+      "bytes": 33393,
+      "content_type": [
+        "text/html"
+      ],
+      "form": null,
+      "id": "kncpc_ir_drying_289.html",
+      "method": "GET",
+      "name": "kncpc_ir_drying_289.html",
+      "path": "clicomap/data/raw/site_cost_followup_2026-10-23/kncpc_ir_drying_289.html",
+      "retrieved_at_utc": "2026-10-23T03:53:25.9461896Z",
+      "sha256": "7758ef867d7c338a98e6b335153de3aeda9d430391c186f098b377ab6843bf80",
+      "source_page": "https://www.kncpc.or.kr/v2024/info/echo_case_view1.asp?id=289&page=3",
+      "status_code": 200,
+      "title": "국가청정생산지원센터 부산 세진이앤드티 건조 전기화",
+      "transport": "PowerShell Invoke-WebRequest; normal Windows certificate validation",
+      "url": "https://www.kncpc.or.kr/v2024/info/echo_case_view1.asp?id=289&page=3"
+    },
+    {
+      "bytes": 31848,
+      "content_type": [
+        "text/html"
+      ],
+      "form": null,
+      "id": "kncpc_heat_recovery_185.html",
+      "method": "GET",
+      "name": "kncpc_heat_recovery_185.html",
+      "path": "clicomap/data/raw/site_cost_followup_2026-10-23/kncpc_heat_recovery_185.html",
+      "retrieved_at_utc": "2026-10-23T03:53:26.3237857Z",
+      "sha256": "598e75298540dab9037fa0f51b470dfc49d951d9ae08a3e64f25063c858999b9",
+      "source_page": "https://www.kncpc.or.kr/v2024/info/echo_case_view1.asp?id=185&page=13",
+      "status_code": 200,
+      "title": "국가청정생산지원센터 광주 씨피코리아 열회수",
+      "transport": "PowerShell Invoke-WebRequest; normal Windows certificate validation",
+      "url": "https://www.kncpc.or.kr/v2024/info/echo_case_view1.asp?id=185&page=13"
+    },
+    {
+      "bytes": 17843784,
+      "content_type": "application/pdf",
+      "form": null,
+      "id": "hd_infracore_2023_report.pdf",
+      "method": "GET",
+      "name": "hd_infracore_2023_report.pdf",
+      "path": "clicomap/data/raw/site_cost_followup_2026-10-23/hd_infracore_2023_report.pdf",
+      "retrieved_at_utc": "2026-10-23T03:52:57.800075+00:00",
+      "sha256": "8be9d171538fba5df2dba6dc70cdd9f9867c4c3852a96a3d07730d3f16cee02f",
+      "source_page": "https://esg.hd.com/upload/admin/report/1719542154784/%28KOR%29%202023_HD%20Hyundai%20Infracore_Integrated%20Report.pdf",
+      "status_code": 200,
+      "title": "HD현대인프라코어 2023 통합보고서",
+      "url": "https://esg.hd.com/upload/admin/report/1719542154784/%28KOR%29%202023_HD%20Hyundai%20Infracore_Integrated%20Report.pdf"
+    },
+    {
+      "bytes": 51387,
+      "content_type": "text/html;charset=UTF-8",
+      "form": null,
+      "id": "keei_geothermal_2022_page.html",
+      "method": "GET",
+      "name": "keei_geothermal_2022_page.html",
+      "path": "clicomap/data/raw/site_cost_followup_2026-10-23/keei_geothermal_2022_page.html",
+      "retrieved_at_utc": "2026-10-23T03:54:39.965352+00:00",
+      "sha256": "fc4f01d5df624c78dde6bb550bced6f90e77835127e2b10d85391ae557d65fad",
+      "source_page": "https://www.keei.re.kr/board.es?act=view&bid=0001&list_no=82186&mid=a10101020000",
+      "status_code": 200,
+      "title": "에너지경제연구원 기본연구22-12 배포 페이지",
+      "url": "https://www.keei.re.kr/board.es?act=view&bid=0001&list_no=82186&mid=a10101020000"
+    },
+    {
+      "bytes": 2948907,
+      "content_type": "application/pdf;charset=UTF-8",
+      "form": null,
+      "id": "keei_geothermal_2022.pdf",
+      "method": "GET",
+      "name": "keei_geothermal_2022.pdf",
+      "path": "clicomap/data/raw/site_cost_followup_2026-10-23/keei_geothermal_2022.pdf",
+      "retrieved_at_utc": "2026-10-23T03:54:40.336288+00:00",
+      "sha256": "e81ea3e35cf17b240b6541841512dc752cd068caac81a316e33bfdf5500ea694",
+      "source_page": "https://www.keei.re.kr/boardDownload.es?bid=0001&list_no=82186&seq=1",
+      "status_code": 200,
+      "title": "지열냉난방 시스템 보급을 통한 환경편익 개선효과 분석",
+      "url": "https://www.keei.re.kr/boardDownload.es?bid=0001&list_no=82186&seq=1"
+    }
+  ],
+  "unavailable": [
+    {
+      "item": "KEA2015 삼천리ES 열회수 첨부",
+      "reason": "정상 공개 다운로드가 로그인으로 이동. 첨부 원문 미확보; 공개 요약 설계 사양만 확보",
+      "url": "https://tips.energy.or.kr/knowledge/FileDown.do?key=1744"
+    },
+    {
+      "item": "ESCO협회 투자사례 상세",
+      "reason": "공개 목록에서 로그인 필요. 상세 원문 미확보; 정부가 공개 배포한2022안내서로 대체",
+      "url": "https://www.esco.or.kr/information/investmentcase?bc_seq=3"
+    },
+    {
+      "item": "나라호 설치·전용 유지비",
+      "reason": "기존 공개 논문은 계량전력·전력비만 재사용 가능. 다른 항만 예산으로 배분하지 않음"
+    },
+    {
+      "item": "동일 현장 전체 실제 O&M·지급원장",
+      "reason": "이번 추가 원문에도 완전 정산 원장은 없음. 보고·준용·가정 구분 유지"
+    }
+  ]
+}

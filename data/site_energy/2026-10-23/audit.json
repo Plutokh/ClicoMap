@@ -1,0 +1,19 @@
+{
+  "original_pdf_pages": {
+    "kea": 147,
+    "keei": 139
+  },
+  "originals_changed": false,
+  "outputs": {
+    "geothermal.json": "9f94f405ffa28612a00cd48a9ace561524377dd9c11493b02d7d6f5c115581f8",
+    "investment_review.json": "c4c5d08f66d3c7f4abbaaac2d97c603606b047447d7a8adb390a86ab45e0ce66",
+    "source_manifest.json": "6388ffc8772a76c10d14007bc01f48d3c891d1c60e735fb698a5214c1d52e859"
+  },
+  "schema": 1,
+  "verified_complete_site_cost_ledgers": 0,
+  "visual_review": [
+    "KEA2022 PDF143-145",
+    "KEEI2022 PDF51/54-57/61-63",
+    "HD2023 PDF28"
+  ]
+}
