@@ -7,7 +7,7 @@ from clicomap.planning.farm_flux import assess, example_request, POLLUTANTS, EVI
 from clicomap.planning.documents import dumps, fingerprint
 from clicomap.reporting.farm_flux import summary, result_rows, html_report, csv_report
 
-MODES = ['공개 측정회차 재계산', '같은 기간의 조건 비교']
+MODES = ['공개 측정회차 재계산', '같은 기간의 조건 비교', '액비순환 실증 조건 검토']
 
 
 def _references(data):
@@ -39,6 +39,10 @@ def render(question):
     _references(data)
     st.info('유량×유입·배기 농도 차의 수지를 계산합니다. 사료나 설비 변경의 농도·휘산률을 자동 예측하지 않습니다.')
     mode = st.radio('돈사 수지 분석 방식', MODES, horizontal=True, key='ff_mode')
+    if mode==MODES[2]:
+        from .farm_interventions import render as render_interventions
+        render_interventions(question)
+        return
     if mode == MODES[1] and st.button('가상 수지 예시 채우기', key='ff_example'):
         ex = example_request(question)
         st.session_state['ff_pollutant'] = ex['pollutant']

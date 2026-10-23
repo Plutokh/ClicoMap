@@ -1,0 +1,13 @@
+{
+  "schema": "farm-intervention-audit-v1",
+  "cases": 5,
+  "daily_cases": 2,
+  "ventilation_bins": 3,
+  "sign_reversal_preserved": true,
+  "general_causal_model": false,
+  "actual_paid_costs_available": false,
+  "outputs": {
+    "records.json": "525f8d8f569ce3daa4257b5b32e9d8cc0678403bd1ea940668c314ffd5a7c445",
+    "source_manifest.json": "28b8ee2e1194a05880c5cb80ef14282c8c3d88342c942609d21668c93f010cf3"
+  }
+}

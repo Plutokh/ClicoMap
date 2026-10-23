@@ -66,3 +66,6 @@ data/indoor_schedule/2026-10-24/** text eol=lf
 clicomap/planning/farm_flux.py text eol=lf
 clicomap/reporting/farm_flux.py text eol=lf
 data/farm_flux/2026-10-24/** text eol=lf
+clicomap/planning/farm_interventions.py text eol=lf
+clicomap/reporting/farm_interventions.py text eol=lf
+data/farm_interventions/2026-10-24/** text eol=lf
