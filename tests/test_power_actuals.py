@@ -146,7 +146,7 @@ def test_html_escaping_and_csv_json_replay(data,cases):
     assert dumps(restored)==dumps(d)
 
 
-def test_widget_flow_refuses_cross_year_without_confirmation():
+def test_widget_flow_refuses_cross_year_without_confirmation(caplog):
     from streamlit.testing.v1 import AppTest
     app=AppTest.from_string('from clicomap.dashboard.power_actuals import render\nrender()').run()
     assert not app.exception
@@ -158,6 +158,7 @@ def test_widget_flow_refuses_cross_year_without_confirmation():
     assert not app.exception
     assert [b for b in app.get('download_button') if b.key=='pa_json']
     assert any('PM2.5' in x.value and '미산출' in x.value for x in app.warning)
+    assert 'Serialization of dataframe to Arrow table was unsuccessful' not in caplog.text
 
 
 def test_saved_examples_replay_all_inputs_results_and_versions(data,cases):

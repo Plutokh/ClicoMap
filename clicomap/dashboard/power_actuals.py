@@ -59,6 +59,10 @@ def render():
                          'NOx 톤/GWh':r['NOx']['intensity_tonnes_gwh']['value'],'NOx 원문':r['NOx']['intensity_tonnes_gwh']['raw'],
                          'TSP 톤':r['TSP']['mass_tonnes']['value'],'PM2.5 계수':r['pm25_kg_mwh'],'배분·경계':r['boundary_note']})
         frame=pd.DataFrame(rows).astype(object)
+        # A column containing floats and a missing-value label triggers Arrow
+        # recovery on every rerun. Format the displayed numeric columns first.
+        for column in ('NOx 톤','NOx 톤/GWh','TSP 톤','PM2.5 계수'):
+            frame[column]=frame[column].map(lambda value:'미확보' if pd.isna(value) else f'{value:,.6g}')
         st.dataframe(frame.where(pd.notna(frame),'미확보'),hide_index=True)
         for note in data['plants']['limitations']:st.caption(note)
         st.write('계획 비용은 실제 정산과 구분합니다')

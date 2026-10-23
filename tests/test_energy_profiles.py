@@ -138,7 +138,10 @@ def test_report_escape_csv_round_trip_and_no_missing_as_zero(data,cases):
 def test_dashboard_flow_gates_and_downloads(tmp_path,monkeypatch):
     from streamlit.testing.v1 import AppTest
     # Native widget state is tested without loading unrelated regional models.
-    app=AppTest.from_string('from clicomap.dashboard.energy_profiles import render\nrender()').run()
+    # This journey renders six research panels and their source tables per run.
+    # Keep all flow assertions while bounding execution independently of a cold
+    # full-suite host's three-second default.
+    app=AppTest.from_string('from clicomap.dashboard.energy_profiles import render\nrender()',default_timeout=15).run()
     assert not app.exception
     app.selectbox(key='ep_case').select('gangneung_2017').run()
     assert not [b for b in app.get('download_button') if b.key=='ep_power_json']
