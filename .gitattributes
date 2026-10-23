@@ -75,3 +75,6 @@ data/heating_dispatch/2026-10-24/** text eol=lf
 clicomap/planning/road_dust.py text eol=lf
 clicomap/reporting/road_dust.py text eol=lf
 data/road_dust/2026-10-24/** text eol=lf
+clicomap/planning/cooking.py text eol=lf
+clicomap/reporting/cooking.py text eol=lf
+data/cooking/2026-10-24/** text eol=lf
