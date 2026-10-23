@@ -16,6 +16,11 @@ def render(question):
         for k in list(st.session_state):
             if k.startswith('hc_'):del st.session_state[k]
         st.session_state['hc_question']=question; st.session_state['hc_record']=None
+    mode=st.selectbox('난방 전환 분석 방식',['같은 총열량 비교','구간별 용량·보조열원 검토'],key='hc_analysis_mode')
+    if mode=='구간별 용량·보조열원 검토':
+        from clicomap.dashboard.heating_dispatch import render as render_dispatch
+        render_dispatch(question)
+        return
     st.info('히트펌프11개 모델의 인증목록 COP와 온수보일러 HHV효율을 연결합니다. 실제 현장의 연간 운전성능은 미확보입니다.')
     st.caption('시험조건 간 공급수 온도·제상 조건도 다릅니다. 외기온도 보간·연간COP·저온 최대부하 충족을 자동 추정하지 않습니다.')
     hps={r['id']:r for r in data['records']['heatpumps']}

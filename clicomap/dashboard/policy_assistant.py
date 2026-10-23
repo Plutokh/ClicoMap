@@ -12,6 +12,7 @@ from . import planning_data as data
 
 EXAMPLE = '서울 강남구에서 차량통행을 이틀 간 규제한다고 했을 때 드는 비용과 건강 편익 알려줘'
 MODEL_NOTES = [
+    '난방 용량 검토: 구간별 일정 부하에서 기종의 보고 능력·대수로 공급 상한을 두고 보조열원·미공급열을 나눕니다. 능력/전력쌍의 등가운전 가정이며 실제 비선형 부분부하·날씨 예측은 아닙니다. 양쪽이 전체 수요를 충족할 때만 동일서비스 에너지비 차이를 표시합니다.',
     '액비순환 실증 검토: 같은 국내 시설의 가을 감축·여름 증가 관측과 가을 환기3구간을 나누어 조회합니다. 조건 사이 보간·일반 감축률은 없으며,활동량 확장은 명시한 두수·시간의 비례 가정입니다. 다른 계절·구간에는 자동 전용하지 않습니다.',
     '돈사 관측·조건 비교: 같은 기준의 실제 유량과 유입/배기 농도 차를 구간별로 곱해 적분합니다. NH3의 온도·압력 기준을 명시하며 농도감소를 질량감축으로 치환하지 않습니다. 사료·설비 개입의 인과효과나2차PM 반응 예측은 미연결입니다.',
     '실내 정화 운전: 외기·환기·유효CADR·발생원·체류 여부가 달라지는 구간의 지수해와 시간적분을 이어 계산합니다. 평균CADR의 단순 비율 계산과 다르며 완전혼합·구간별 일정 조건의 가정입니다. 국내 실험공간의 체적은 명시적으로 선택할 때만 대용 연결합니다.',
@@ -37,6 +38,8 @@ def _accept_question(question, regions, use_llm):
     st.session_state['bl_confirmed'] = False
     st.session_state['hc_record'] = None
     st.session_state['hc_confirmed'] = False
+    st.session_state['hd_record'] = None
+    st.session_state['hd_confirmed'] = False
     st.session_state['iq_record'] = None
     st.session_state['iq_confirmed'] = False
     st.session_state['ff_record'] = None

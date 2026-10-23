@@ -1,0 +1,846 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>난방 부하별 용량·보조열원 검토</title><style>body{font:16px/1.65 system-ui;color:#16384a;max-width:1200px;margin:32px auto;padding:0 24px}.note{background:#fff1d9;border-left:4px solid #c88300;padding:16px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #cfdbe4;padding:10px;text-align:left;vertical-align:top}th{background:#eef4f7}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#12617d}</style><h1>난방 부하별 용량·보조열원 검토</h1><p>질문: 히트펌프 한 대로 시간별 난방 수요를 충족할 수 있을까?</p><p class="note">국내 인증목록의 보고 능력·전력쌍과 사용자가 명시한 부하·용량·등가운전 가정의 시나리오입니다. 실제 현장 설계 적정성·계절 성능 검증이 아닙니다. 미공급열을 절감량으로 계산하지 않습니다.</p><p>2시간의 입력 열수요는 140kWh입니다. 히트펌프 공급 110.324kWh, 보조 공급 0kWh, 대안 미공급 29.676kWh입니다. 기준 미공급은 0kWh입니다. 기준 또는 대안이 수요를 모두 충족하지 않아 동일서비스 비용 차이는 미산출입니다. 실제 설비 적정성·설치비·운영 지급액·미세먼지·건강편익은 미확정입니다.</p><div class="scroll"><table><tr><th>항목</th><th>값</th><th>단위</th><th>구분</th></tr><tr><td>입력 유효열수요</td><td>140</td><td>kWh</td><td>구간별 일정 부하·시간의 명시한 입력</td></tr><tr><td>기준 공급열</td><td>140</td><td>kWh</td><td>명시한 기준 용량 제한 가정</td></tr><tr><td>기준 미공급열</td><td>0</td><td>kWh</td><td>공급 부족; 편익으로 사용하지 않음</td></tr><tr><td>히트펌프 공급열</td><td>110.324</td><td>kWh</td><td>보고 능력의 시험점 전용·등가운전</td></tr><tr><td>보조열원 공급열</td><td>0</td><td>kWh</td><td>명시한 종류·유효출력 용량 가정</td></tr><tr><td>대안 미공급열</td><td>29.676</td><td>kWh</td><td>공급 부족; 절감열이 아님</td></tr><tr><td>히트펌프 본체전력</td><td>30.7484</td><td>kWh</td><td>보고 능력/전력쌍·동등 듀티</td></tr><tr><td>보조열원 본체전력</td><td>0</td><td>kWh</td><td>명시한 전기저항 효율 가정</td></tr><tr><td>기준 LNG</td><td>13.307</td><td>Nm³</td><td>산출 공급열·HHV효율 전용 가정</td></tr><tr><td>보조 LNG</td><td>0</td><td>Nm³</td><td>보조 공급열·선택 보일러 HHV효율 전용</td></tr><tr><td>대안 전체전력</td><td>미산출</td><td>kWh</td><td>부대·대기전력 입력 시 산출</td></tr><tr><td>양쪽 전체 수요충족</td><td>아니오</td><td>여부</td><td>입력 가정 내 판정; 현장 검증 아님</td></tr><tr><td>기준 공급에 든 에너지비</td><td>미산출</td><td>원</td><td>입력 단가·부대전력; 부족 시 부분서비스 비용</td></tr><tr><td>대안 공급에 든 에너지비</td><td>미산출</td><td>원</td><td>입력 단가·부대전력; 부족 시 부분서비스 비용</td></tr><tr><td>동일서비스 에너지비 차이 (기준−대안)</td><td>미산출</td><td>원</td><td>양쪽 전체 수요충족·모든 에너지/가격 입력 필요</td></tr><tr><td>실제 설치 지급액</td><td>미산출</td><td>원</td><td>미확보</td></tr><tr><td>실제 증분운영 지급액</td><td>미산출</td><td>원</td><td>미확보</td></tr><tr><td>순 PM2.5 감축</td><td>미산출</td><td>kg</td><td>미확보</td></tr><tr><td>건강편익</td><td>미산출</td><td>원</td><td>미확보</td></tr><tr><td>전체 순편익</td><td>미산출</td><td>원</td><td>미확보</td></tr></table></div><h2>구간별 공급·부족·에너지</h2><div class="scroll"><table><tr><th>구간</th><th>시간_h</th><th>부하_kW</th><th>시험조건</th><th>보고능력_kW</th><th>보고전력_kW</th><th>표시_COP</th><th>능력전력_산술비</th><th>HP공급_kWh</th><th>보조공급_kWh</th><th>미공급_kWh</th><th>기준미공급_kWh</th><th>기기당_등가운전_h</th><th>본체전력_kWh</th><th>근거구분</th><th>근거</th><th>확인사항</th></tr><tr><td>낮은 부하</td><td>1</td><td>40</td><td>난방정격1</td><td>70.324</td><td>19.6</td><td>3.59</td><td>3.58796</td><td>40</td><td>0</td><td>0</td><td>0</td><td>0.568796</td><td>11.1484</td><td>가정</td><td>설명용1시간40kW 부하 가정. 현장 관측 아님.</td><td></td></tr><tr><td>피크 부하</td><td>1</td><td>100</td><td>난방정격1</td><td>70.324</td><td>19.6</td><td>3.59</td><td>3.58796</td><td>70.324</td><td>0</td><td>29.676</td><td>0</td><td>1</td><td>19.6</td><td>가정</td><td>설명용1시간100kW 부하 가정. 현장 관측 아님.</td><td></td></tr></table></div><p>능력/전력비는 원문 표시COP와 별도 보존합니다. 이 모드의 에너지는 능력·전력쌍과 등가운전시간으로 계산하며, 원문 COP를 수정하지 않습니다. 미확정 구간을0으로 합산하지 않습니다.</p><h2>모델과 적용범위</h2><p>구간별 HP출력=min(부하,보고능력×대수), 보조출력=min(남는부하,명시한보조용량), 나머지는미공급. 등가운전시간=HP열/(능력×대수), 본체전력=보고전력×대수×등가운전시간. LNG=공급열×3.6/(HHV×HHV효율). 용량 경계의 구간별 선형식이며 실제 비선형 부분부하·기상 예측모델은 아님.</p><ul><li>각 구간 부하는 일정한 유효열출력 kW 가정이다. 구간 평균보다 짧은 피크·분배손실·열등급 충족은 별도 확인해야 한다.</li><li>보고 능력·전력쌍을 선택한 시험조건에 일정하게 전용한다. 동일 기종이 같은 듀티로 켜짐/꺼짐을 반복하는 등가 계산이며 실제 인버터 부분부하·기동·열화·사이클 손실은 미확보이다.</li><li>조건 간 공급수온·제상 조건이 다르다. 외기온도 보간·실제 날씨 자동매칭·계절COP·축열 최적화를 수행하지 않는다.</li><li>능력 역할이 미확정인 조건은 용량·대안 에너지 합계를 미산출로 남긴다. 표시COP와 능력/전력비 불일치는 원문대로 보존하며 표시COP를 수정하지 않는다.</li><li>기준 및 보조열원 용량은 명시한 사용자 입력이다. 보일러 HHV효율도 시험 보고값의 일정 전용 가정이며 현장 최대출력·부분부하 검증이 아니다.</li><li>부대·대기·펌프·보조열원 전력을 비우면 전체전력·전체 에너지비는 미산출이다. 0 입력도 제외 범위를 명시한 가정이다.</li><li>어느 대안이라도 미공급열이 있으면 공급한 에너지의 비용만 표시하고 동일서비스 비용 차이는 미산출로 남긴다. 미공급열을 절감열이나 편익으로 계산하지 않는다.</li><li>실제 설치·증분운영 지급액·한계 전력배출·PM2.5·건강·투자 순편익은 미확보다. 새 논문의 견적·문헌 비율을 실제 현장 비용으로 채우지 않는다.</li></ul><h2>새 공개연구의 적용 제외 검토</h2><pre>{
+  &quot;as_of&quot;: &quot;2026-10-24&quot;,
+  &quot;capacity_role_ambiguous_pairs&quot;: 1,
+  &quot;condition_pairs&quot;: 44,
+  &quot;cop_pair_rounding_disagreement_pairs&quot;: 1,
+  &quot;heatpump_models&quot;: 11,
+  &quot;limitations&quot;: [
+    &quot;각 구간 부하는 일정한 유효열출력 kW 가정이다. 구간 평균보다 짧은 피크·분배손실·열등급 충족은 별도 확인해야 한다.&quot;,
+    &quot;보고 능력·전력쌍을 선택한 시험조건에 일정하게 전용한다. 동일 기종이 같은 듀티로 켜짐/꺼짐을 반복하는 등가 계산이며 실제 인버터 부분부하·기동·열화·사이클 손실은 미확보이다.&quot;,
+    &quot;조건 간 공급수온·제상 조건이 다르다. 외기온도 보간·실제 날씨 자동매칭·계절COP·축열 최적화를 수행하지 않는다.&quot;,
+    &quot;능력 역할이 미확정인 조건은 용량·대안 에너지 합계를 미산출로 남긴다. 표시COP와 능력/전력비 불일치는 원문대로 보존하며 표시COP를 수정하지 않는다.&quot;,
+    &quot;기준 및 보조열원 용량은 명시한 사용자 입력이다. 보일러 HHV효율도 시험 보고값의 일정 전용 가정이며 현장 최대출력·부분부하 검증이 아니다.&quot;,
+    &quot;부대·대기·펌프·보조열원 전력을 비우면 전체전력·전체 에너지비는 미산출이다. 0 입력도 제외 범위를 명시한 가정이다.&quot;,
+    &quot;어느 대안이라도 미공급열이 있으면 공급한 에너지의 비용만 표시하고 동일서비스 비용 차이는 미산출로 남긴다. 미공급열을 절감열이나 편익으로 계산하지 않는다.&quot;,
+    &quot;실제 설치·증분운영 지급액·한계 전력배출·PM2.5·건강·투자 순편익은 미확보다. 새 논문의 견적·문헌 비율을 실제 현장 비용으로 채우지 않는다.&quot;
+  ],
+  &quot;new_source_review&quot;: [
+    {
+      &quot;actual_installation_paid_krw&quot;: null,
+      &quot;actual_om_paid_krw&quot;: null,
+      &quot;adopted_as_model_input&quot;: false,
+      &quot;annual_om_fraction_assumed&quot;: 0.015,
+      &quot;bop_fraction_assumed&quot;: 0.4,
+      &quot;id&quot;: &quot;cost-estimates&quot;,
+      &quot;installed_cost_krw_mw&quot;: 620000000,
+      &quot;locator&quot;: &quot;PDF7쪽 본문·Table4&quot;,
+      &quot;reason&quot;: &quot;80°C 공급계의 연구 입력. 현재45/55°C 인증 기종과 현장·설치경계·지급내역 일치 미확정. 자동비용 연결 제외.&quot;,
+      &quot;source_id&quot;: &quot;kimm_p2h_2026.pdf&quot;,
+      &quot;status&quot;: &quot;국내 견적·문헌과 저자 가정; 실제 지급액 미확보&quot;
+    },
+    {
+      &quot;adopted_as_model_input&quot;: false,
+      &quot;id&quot;: &quot;cop-equation&quot;,
+      &quot;literal_diagnostic&quot;: {
+        &quot;air_c&quot;: -6.0,
+        &quot;cop&quot;: -2.7636219528243293
+      },
+      &quot;locator&quot;: &quot;PDF5쪽 식(4)·Table2&quot;,
+      &quot;printed_equation&quot;: &quot;COP(Ta)=1.7+0.9*(1-exp(-0.085*(Ta-15)))&quot;,
+      &quot;reason&quot;: &quot;논문 겨울 대표온도에서 인쇄식을 그대로 적용하면 음수가 나옴. 정정·원성능표·저자코드 미확보. 부호 임의수정·곡선 채택 제외.&quot;,
+      &quot;source_id&quot;: &quot;kimm_p2h_2026.pdf&quot;,
+      &quot;status&quot;: &quot;인쇄식의 문자 그대로 산술 대조; 현장 COP 아님&quot;
+    },
+    {
+      &quot;adopted_as_model_input&quot;: false,
+      &quot;id&quot;: &quot;load-weather&quot;,
+      &quot;locator&quot;: &quot;PDF4~5쪽 Table1/2·열수요 설명&quot;,
+      &quot;reason&quot;: &quot;실측 참고 문헌에서1,000세대 규모로 조정한 모델 입력이다. 사용자의 건물 시간별 부하·실제 기상으로 자동 전용하지 않음.&quot;,
+      &quot;source_id&quot;: &quot;kimm_p2h_2026.pdf&quot;,
+      &quot;status&quot;: &quot;대표 수요비·척도 조정과 대표 기온 입력; 원시 현장 시계열 미확보&quot;
+    }
+  ],
+  &quot;reused_panel&quot;: &quot;data/heating_certificates/2026-10-23-v2&quot;,
+  &quot;schema_version&quot;: 1
+}</pre><h2>명시한 사용자 입력</h2><pre>{
+  &quot;aux_note&quot;: &quot;&quot;,
+  &quot;backup_capacity_kw&quot;: null,
+  &quot;backup_kind&quot;: &quot;none&quot;,
+  &quot;base_aux_kwh&quot;: null,
+  &quot;base_capacity_kw&quot;: 120.0,
+  &quot;boiler_id&quot;: &quot;boiler-26-20&quot;,
+  &quot;confirmed&quot;: true,
+  &quot;cost_note&quot;: &quot;&quot;,
+  &quot;electric_backup_efficiency&quot;: null,
+  &quot;electric_price_krw_kwh&quot;: null,
+  &quot;gas_price_krw_nm3&quot;: null,
+  &quot;heat_value_id&quot;: &quot;energy2022&quot;,
+  &quot;heatpump_id&quot;: &quot;hp-26-5&quot;,
+  &quot;policy_aux_kwh&quot;: null,
+  &quot;question&quot;: &quot;히트펌프 한 대로 시간별 난방 수요를 충족할 수 있을까?&quot;,
+  &quot;scope_note&quot;: &quot;설명용2시간·유효열140kWh·출수45°C. 기준용량120kW 가정. 같은 시험점에서 동일기종 동등듀티·손실/기동/축열 미반영 가정. 현장 최대부하 충족 검증 아님.&quot;,
+  &quot;segments&quot;: [
+    {
+      &quot;condition_id&quot;: &quot;heating1&quot;,
+      &quot;evidence&quot;: &quot;가정&quot;,
+      &quot;hours&quot;: 1.0,
+      &quot;label&quot;: &quot;낮은 부하&quot;,
+      &quot;load_kw&quot;: 40.0,
+      &quot;note&quot;: &quot;설명용1시간40kW 부하 가정. 현장 관측 아님.&quot;
+    },
+    {
+      &quot;condition_id&quot;: &quot;heating1&quot;,
+      &quot;evidence&quot;: &quot;가정&quot;,
+      &quot;hours&quot;: 1.0,
+      &quot;label&quot;: &quot;피크 부하&quot;,
+      &quot;load_kw&quot;: 100.0,
+      &quot;note&quot;: &quot;설명용1시간100kW 부하 가정. 현장 관측 아님.&quot;
+    }
+  ],
+  &quot;units&quot;: 1
+}</pre><h2>선택 제품·시험조건 근거</h2><pre>{
+  &quot;boiler&quot;: {
+    &quot;certificate_id&quot;: &quot;26-20&quot;,
+    &quot;certified&quot;: &quot;2026-06-04&quot;,
+    &quot;comparison_eligible&quot;: true,
+    &quot;exclusion&quot;: &quot;온수 범위·명시된 양의 HHV효율 확인&quot;,
+    &quot;expires&quot;: &quot;2030-06-03&quot;,
+    &quot;hhv_efficiency&quot;: 0.887,
+    &quot;html_table_row&quot;: 446,
+    &quot;id&quot;: &quot;boiler-26-20&quot;,
+    &quot;manufacturer&quot;: &quot;(주)경동나비엔&quot;,
+    &quot;model&quot;: &quot;NFB790-95LS&quot;,
+    &quot;raw_capacity&quot;: &quot;온수보일러 용량[㎉/h] : 95000&quot;,
+    &quot;raw_efficiency&quot;: &quot;열효율(총발열량기준)[%] : 88.7 입열율(정격출력기준)[%] : 0&quot;,
+    &quot;raw_features&quot;: &quot;1. 보일러 전열면적[㎡] : 3.39 2. 난방정격출력[%] : 89.0 3. 급탕정격출력[%] : 0 4. 버너(형식, 모델명) : 강제혼합식, NFB-399C 5. 버너 연소량 범위[kcal/h] : 6700~100000 6. 송풍기 : 원심형 7. 송풍기[㎥/min] : 4.33 8. 송풍기[kPa] : 5.6 9. 송풍기[kW] : 0.3 10. 온수발생장치 전열면적[㎡] : 0&quot;,
+    &quot;source_id&quot;: &quot;kea_boiler_export.xls&quot;,
+    &quot;test_agency&quot;: &quot;한국산업기술시험원&quot;,
+    &quot;type&quot;: &quot;온수|노통연관식|미부착&quot;,
+    &quot;warm_water&quot;: true
+  },
+  &quot;heat_value&quot;: {
+    &quot;gross&quot;: 42.7,
+    &quot;id&quot;: &quot;energy2022&quot;,
+    &quot;locator&quot;: &quot;2022-11-21 별표 도시가스(LNG)·비고6&quot;,
+    &quot;net&quot;: 38.5,
+    &quot;normal_conditions&quot;: &quot;0℃·1atm&quot;,
+    &quot;source_id&quot;: &quot;energy_conversion_2022.pdf&quot;,
+    &quot;unit&quot;: &quot;MJ/Nm3&quot;
+  },
+  &quot;heatpump&quot;: {
+    &quot;certificate_id&quot;: &quot;26-5&quot;,
+    &quot;certified&quot;: &quot;2026-05-11&quot;,
+    &quot;condition_capacities_w&quot;: {
+      &quot;defrost&quot;: 52225,
+      &quot;heating1&quot;: 70324,
+      &quot;heating2&quot;: 59760,
+      &quot;low_temperature&quot;: 51959
+    },
+    &quot;condition_performance&quot;: {
+      &quot;defrost&quot;: {
+        &quot;capacity_role&quot;: &quot;원문 해당조건 능력 보고값&quot;,
+        &quot;capacity_role_ambiguous&quot;: false,
+        &quot;derived_capacity_power_ratio&quot;: 2.763227513227513,
+        &quot;ratio_note&quot;: &quot;정수W·소수2자리COP를 통상 반올림했다고 놓은 산술 대조. 측정 신뢰구간·원문 오류 확정 아님. 표시COP를 대체하지 않음.&quot;,
+        &quot;ratio_rounding_bounds&quot;: [
+          2.763127959577789,
+          2.7633270721447656
+        ],
+        &quot;raw_capacity&quot;: &quot;52 225&quot;,
+        &quot;raw_power&quot;: &quot;18 900&quot;,
+        &quot;reported_capacity_w&quot;: 52225,
+        &quot;reported_cop&quot;: 2.76,
+        &quot;reported_effective_power_w&quot;: 18900,
+        &quot;reported_rated_capacity_w&quot;: null,
+        &quot;usual_2dp_rounding_overlap&quot;: true
+      },
+      &quot;heating1&quot;: {
+        &quot;capacity_role&quot;: &quot;정격/실측2값 중 실측 보고값&quot;,
+        &quot;capacity_role_ambiguous&quot;: false,
+        &quot;derived_capacity_power_ratio&quot;: 3.5879591836734694,
+        &quot;ratio_note&quot;: &quot;정수W·소수2자리COP를 통상 반올림했다고 놓은 산술 대조. 측정 신뢰구간·원문 오류 확정 아님. 표시COP를 대체하지 않음.&quot;,
+        &quot;ratio_rounding_bounds&quot;: [
+          3.5878421468840083,
+          3.5880762264343478
+        ],
+        &quot;raw_capacity&quot;: &quot;70000/70324&quot;,
+        &quot;raw_power&quot;: &quot;19 600&quot;,
+        &quot;reported_capacity_w&quot;: 70324,
+        &quot;reported_cop&quot;: 3.59,
+        &quot;reported_effective_power_w&quot;: 19600,
+        &quot;reported_rated_capacity_w&quot;: 70000,
+        &quot;usual_2dp_rounding_overlap&quot;: true
+      },
+      &quot;heating2&quot;: {
+        &quot;capacity_role&quot;: &quot;원문 해당조건 능력 보고값&quot;,
+        &quot;capacity_role_ambiguous&quot;: false,
+        &quot;derived_capacity_power_ratio&quot;: 2.982333566224174,
+        &quot;ratio_note&quot;: &quot;정수W·소수2자리COP를 통상 반올림했다고 놓은 산술 대조. 측정 신뢰구간·원문 오류 확정 아님. 표시COP를 대체하지 않음.&quot;,
+        &quot;ratio_rounding_bounds&quot;: [
+          2.982234199166604,
+          2.9824329382407986
+        ],
+        &quot;raw_capacity&quot;: &quot;59 760&quot;,
+        &quot;raw_power&quot;: &quot;20 038&quot;,
+        &quot;reported_capacity_w&quot;: 59760,
+        &quot;reported_cop&quot;: 2.98,
+        &quot;reported_effective_power_w&quot;: 20038,
+        &quot;reported_rated_capacity_w&quot;: null,
+        &quot;usual_2dp_rounding_overlap&quot;: true
+      },
+      &quot;low_temperature&quot;: {
+        &quot;capacity_role&quot;: &quot;원문 해당조건 능력 보고값&quot;,
+        &quot;capacity_role_ambiguous&quot;: false,
+        &quot;derived_capacity_power_ratio&quot;: 2.384205937686413,
+        &quot;ratio_note&quot;: &quot;정수W·소수2자리COP를 통상 반올림했다고 놓은 산술 대조. 측정 신뢰구간·원문 오류 확정 아님. 표시COP를 대체하지 않음.&quot;,
+        &quot;ratio_rounding_bounds&quot;: [
+          2.3841282951338703,
+          2.384283583801767
+        ],
+        &quot;raw_capacity&quot;: &quot;51 959&quot;,
+        &quot;raw_power&quot;: &quot;21 793&quot;,
+        &quot;reported_capacity_w&quot;: 51959,
+        &quot;reported_cop&quot;: 2.38,
+        &quot;reported_effective_power_w&quot;: 21793,
+        &quot;reported_rated_capacity_w&quot;: null,
+        &quot;usual_2dp_rounding_overlap&quot;: true
+      }
+    },
+    &quot;cooling_eer&quot;: 3.08,
+    &quot;expires&quot;: &quot;2030-05-10&quot;,
+    &quot;heating_cop&quot;: {
+      &quot;defrost&quot;: 2.76,
+      &quot;heating1&quot;: 3.59,
+      &quot;heating2&quot;: 2.98,
+      &quot;low_temperature&quot;: 2.38
+    },
+    &quot;html_table_row&quot;: 7,
+    &quot;id&quot;: &quot;hp-26-5&quot;,
+    &quot;manufacturer&quot;: &quot;엘지전자(주) 창원2공장&quot;,
+    &quot;model&quot;: &quot;KCHH020LDG3&quot;,
+    &quot;raw_capacity&quot;: &quot;난방정격능력[W] : 70000&quot;,
+    &quot;raw_efficiency&quot;: &quot;성능계수(냉방/난방1/난방2/난방제상/난방저온) : 3.08/3.59/2.98/2.76/2.38&quot;,
+    &quot;raw_features&quot;: &quot;냉방능력(정격/실측, [W]) : 65000/65275 냉방 유효소비전력[W] : 21 163 난방능력1(정격/실측, [W]) : 70000/70324 난방1 유효소비전력[W] : 19 600 난방능력2(실측,[W]) : 59 760 난방2 유효소비전력[W] : 20 038 난방제상능력[W] : 52 225 난방제상 유효소비전력[W] : 18 900 난방저온능력[W] : 51 959 난방저온 유효소비전력[W] : 21 793 난방정격능력[W] : 70 000&quot;,
+    &quot;reported_rated_heating_capacity_w&quot;: 70000,
+    &quot;source_id&quot;: &quot;kea_heatpump_export.xls&quot;,
+    &quot;status&quot;: &quot;공단 인증목록의 제품 보고 시험값; 원시험성적서 미확보&quot;,
+    &quot;test_agency&quot;: &quot;한국냉동공조시험연구원&quot;,
+    &quot;type&quot;: &quot;일체형|가변형|자동제상&quot;
+  }
+}</pre><h2>출처와 보존 해시</h2><p><a href="https://eep.energy.or.kr/higheff/excel.aspx?artc_model_no=&amp;artc_code=379&amp;searchfield=&amp;searchword=">한국에너지공단 kea_heatpump_export.xls</a> · HTML 원문 표; .xls 내보내기는 실제 euc-kr HTML, 시트·수식 없음<br>SHA256 5b19ea49c5762152d72da672e9969e6dd011602ce3889023b616fe8fde6361cc</p><p><a href="https://eep.energy.or.kr/higheff/excel.aspx?artc_model_no=&amp;artc_code=309&amp;searchfield=&amp;searchword=">한국에너지공단 kea_boiler_export.xls</a> · HTML 원문 표; .xls 내보내기는 실제 euc-kr HTML, 시트·수식 없음<br>SHA256 434790cbe98d2f62648f668d95e51522fff25efae0a754ff8ef07976e9ab4f27</p><p><a href="https://eep.energy.or.kr/higheff/hieff_list.aspx?artc_term=%EA%B3%B5%EA%B8%B0-%EB%AC%BC+%ED%9E%88%ED%8A%B8%ED%8E%8C%ED%94%84&amp;key=379">한국에너지공단 kea_heatpump_list.html</a> · 공식 제품목록 또는 규정공지<br>SHA256 d175ed07780dc051a7f3c4f7afbd8598a317213e7f56c2e52734d47ba579b04e</p><p><a href="https://eep.energy.or.kr/higheff/hieff_list.aspx?artc_term=%EC%82%B0%EC%97%85%E3%86%8D%EA%B1%B4%EB%AC%BC%EC%9A%A9+%EA%B0%80%EC%8A%A4%EB%B3%B4%EC%9D%BC%EB%9F%AC&amp;key=309">한국에너지공단 kea_boiler_list.html</a> · 공식 제품목록 또는 규정공지<br>SHA256 7b8b4be38ecd3ef474948817b52d87723bb8966d74da678f3ae34c741c2a90ec</p><p><a href="https://eep.energy.or.kr/common/fnc/file_download.aspx?code=243&amp;type=pds">한국에너지공단 kea_regulation_2026.pdf</a> · PDF152~153쪽, 인쇄303~306쪽, 부속22의 표2~5<br>SHA256 02c2045aa465443b39cbadf5f431af2f36544d8a0a5277075a346c20d7b2990c</p><p><a href="https://eep.energy.or.kr/pds/view.aspx?cate=4&amp;no=194">한국에너지공단 kea_regulation_2026_notice.html</a> · 공식 제품목록 또는 규정공지<br>SHA256 1e1ac511ca0ac6ccee3e552306a0205e956b6a9af4d8504db969282ee9b4702d</p><p><a href="https://law.go.kr/LSW/nwRvsLsInfoR.do?lsiSeq=200561">에너지법 시행규칙 2017-12-28 개정문·열량 환산표</a> · <br>SHA256 149b9b1fd236b020c912bab23e68299f22f2383d75d925e69f6c0c5d01cbfb16</p><p><a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=156772313&amp;gubun=">에너지법 시행규칙 별표 2022-11-21 개정 열량 환산표</a> · <br>SHA256 986495a3d44f73f2cf6b62692e301a5ef8498d562b64f4796b88736e7e0435ab</p><p><a href="https://www.komipo.co.kr/kor/announceInfo/view.do?infoSeq=237&amp;mnCd=FN011301&amp;pageIndex=1">중부발전 대기오염물질 배출현황 공표 목록</a> · <br>SHA256 73dfefeade741657598f393361cf493b88f006484c6a79bb46984421c86246c2</p><p><a href="https://www.komipo.co.kr/kor/announceInfo/detailView.do">중부발전2025 실적 공개 게시물 (2026-06-12)</a> · <br>SHA256 48d78ccb7860a4feb1cbce2bc87bf600a7125a74ba4f624026db8838442ccee2</p><p><a href="https://www.komipo.co.kr/atch/fileDown.do">발전소 대기오염물질 배출량 현황(2025년)</a> · <br>SHA256 d17b71e5f15045ef69ed77a2e0bff647b82cee45bcfee57e8accb7f1c7c1f9f2</p><p><a href="https://www.komipo.co.kr/atch/fileDown.do">발전소 대기오염물질 배출농도 현황(2025년)</a> · <br>SHA256 5ffd9bf1f2db23a7c61ac456363a865b984de60603ea739e153317c3bb227776</p><p><a href="https://www.keco.or.kr/doc/web/BEST%20PRACTICES2.pdf">고효율 MPS 집진설비 사업계획서 샘플</a> · <br>SHA256 cd421acdd1e4c5775458133b0776e9388fd3afcdf5ec1dd1c5a9eeec57c5ca41</p><p><a href="https://www.ksesjournal.co.kr/articles/xml/OqP1/">국내 지역난방 P2H 경제성 분석 (KIMM, 2026)</a> · <br>SHA256 de61a5a67e1c20ae279b6c3ea513a42c49f5b85f90e77291157fe582d500f8fc</p><p><a href="https://www.ksesjournal.co.kr/articles/pdf/OqP1/kses-2026-046-02-1.pdf">국내 지역난방 P2H 경제성 분석 (KIMM, 2026)</a> · <br>SHA256 b95b533189dac0c23958dfec446bbc8af3d78fe8b2e27c199feaac5101d946f7</p><p>입력·결과 지문: f866b5c05cf66c2735b026ee34c83fcfcf5e6cc41070e0718afa1599dd90d3b3</p><details><summary>전체 입력·근거·결과·버전</summary><pre>{
+  &quot;actual_policy_effect_verified&quot;: false,
+  &quot;boiler_snapshot&quot;: {
+    &quot;certificate_id&quot;: &quot;26-20&quot;,
+    &quot;certified&quot;: &quot;2026-06-04&quot;,
+    &quot;comparison_eligible&quot;: true,
+    &quot;exclusion&quot;: &quot;온수 범위·명시된 양의 HHV효율 확인&quot;,
+    &quot;expires&quot;: &quot;2030-06-03&quot;,
+    &quot;hhv_efficiency&quot;: 0.887,
+    &quot;html_table_row&quot;: 446,
+    &quot;id&quot;: &quot;boiler-26-20&quot;,
+    &quot;manufacturer&quot;: &quot;(주)경동나비엔&quot;,
+    &quot;model&quot;: &quot;NFB790-95LS&quot;,
+    &quot;raw_capacity&quot;: &quot;온수보일러 용량[㎉/h] : 95000&quot;,
+    &quot;raw_efficiency&quot;: &quot;열효율(총발열량기준)[%] : 88.7 입열율(정격출력기준)[%] : 0&quot;,
+    &quot;raw_features&quot;: &quot;1. 보일러 전열면적[㎡] : 3.39 2. 난방정격출력[%] : 89.0 3. 급탕정격출력[%] : 0 4. 버너(형식, 모델명) : 강제혼합식, NFB-399C 5. 버너 연소량 범위[kcal/h] : 6700~100000 6. 송풍기 : 원심형 7. 송풍기[㎥/min] : 4.33 8. 송풍기[kPa] : 5.6 9. 송풍기[kW] : 0.3 10. 온수발생장치 전열면적[㎡] : 0&quot;,
+    &quot;source_id&quot;: &quot;kea_boiler_export.xls&quot;,
+    &quot;test_agency&quot;: &quot;한국산업기술시험원&quot;,
+    &quot;type&quot;: &quot;온수|노통연관식|미부착&quot;,
+    &quot;warm_water&quot;: true
+  },
+  &quot;data_versions&quot;: {
+    &quot;certificates/combustion/factors.json&quot;: &quot;967d05272fdeecae0c0c91a69f1b5b8f4fc0dbc6f8970d3dc2f40785e2723055&quot;,
+    &quot;certificates/combustion/planning/combustion.py&quot;: &quot;bc1c7d32b2bb0ac62f382641860966e429d3bd1c90c97fabee6ae3e453d46e04&quot;,
+    &quot;certificates/combustion/reporting/combustion.py&quot;: &quot;a0c484aea7a03671bb52b51b39354ba70017f330b35f7de17423fb9a03bb7b80&quot;,
+    &quot;certificates/combustion/source_manifest.json&quot;: &quot;542b47a54e9e26906990d80795884cd14832624623b642c35fe7867c868a1444&quot;,
+    &quot;certificates/planning/heating_certificates.py&quot;: &quot;b85ca38169885f8224b6a7b83854d75ec479c0de2b544444245fefc5d569f9c0&quot;,
+    &quot;certificates/power_actuals/cost_review.json&quot;: &quot;f021c1a828ae66d1859715e30d223c3c44c6a54618ea0be2cf8cbc81413a9c78&quot;,
+    &quot;certificates/power_actuals/planning/matched_cases.py&quot;: &quot;cc09c0408a31af0f8e90f3736fb308c68eda44d05cea10b22c9f7c5cfd4f77d8&quot;,
+    &quot;certificates/power_actuals/planning/power_actuals.py&quot;: &quot;db0d62822d6c6e8968fd0db7fa67107795a7e22a46fe38144d2c3fab4e26305a&quot;,
+    &quot;certificates/power_actuals/plant_records.json&quot;: &quot;615d206e158a36945fa3f76491d4e7f8ce31d162efec9374a4d6044f66e29400&quot;,
+    &quot;certificates/power_actuals/reporting/energy_profiles.py&quot;: &quot;038e581fee5f8623ffcc6d1103a9191207fe2fedd41cd1f8ea0cecc2801b7a31&quot;,
+    &quot;certificates/power_actuals/reporting/power_actuals.py&quot;: &quot;da1b8b0e9e52b17a677dd4601219d2bc2684a8a240635e37fa98f0a9f5e6b891&quot;,
+    &quot;certificates/power_actuals/source_cells.json&quot;: &quot;c7e850077b12b3fd86006d40fca9d3a291854938dde85dfd1cebef89159c1bbf&quot;,
+    &quot;certificates/power_actuals/source_manifest.json&quot;: &quot;5b326339fed982f45a7f5a2075f715f6c00b4ee200d5f012c41b73b7e7b61ef2&quot;,
+    &quot;certificates/records.json&quot;: &quot;2d17de483f0389f82a86da7d9b17c86c342d3c8a6a83fb50752349eee50d8985&quot;,
+    &quot;certificates/reporting/heating_certificates.py&quot;: &quot;dc93c318bf2d065f3f10895b28cd98db05546a7b71f1486d439505972a0c7d33&quot;,
+    &quot;certificates/source_manifest.json&quot;: &quot;4198d8037b650b4ded08d652d7b9572a32e517fafd82a90cc2998fec38d7a46a&quot;,
+    &quot;planning/heating_dispatch.py&quot;: &quot;37712580e84d9a81b77bbd3e1c01f7022dca776445dea690b58c488f74dee24c&quot;,
+    &quot;reporting/heating_dispatch.py&quot;: &quot;d06955fdf6a3d40c61c3728d6e3020be6e406b5b65e7ced2dc0f01a75f756415&quot;,
+    &quot;source_manifest.json&quot;: &quot;53bcfab5e16609fba293de2337230cb19230b5637493e02dfd261116bae2b7b2&quot;,
+    &quot;source_review.json&quot;: &quot;ced2ff6b2b98bd3cc1530d91c0a51190f75b0ab91733b31e613b3cd62f862274&quot;
+  },
+  &quot;heat_value_snapshot&quot;: {
+    &quot;gross&quot;: 42.7,
+    &quot;id&quot;: &quot;energy2022&quot;,
+    &quot;locator&quot;: &quot;2022-11-21 별표 도시가스(LNG)·비고6&quot;,
+    &quot;net&quot;: 38.5,
+    &quot;normal_conditions&quot;: &quot;0℃·1atm&quot;,
+    &quot;source_id&quot;: &quot;energy_conversion_2022.pdf&quot;,
+    &quot;unit&quot;: &quot;MJ/Nm3&quot;
+  },
+  &quot;heatpump_snapshot&quot;: {
+    &quot;certificate_id&quot;: &quot;26-5&quot;,
+    &quot;certified&quot;: &quot;2026-05-11&quot;,
+    &quot;condition_capacities_w&quot;: {
+      &quot;defrost&quot;: 52225,
+      &quot;heating1&quot;: 70324,
+      &quot;heating2&quot;: 59760,
+      &quot;low_temperature&quot;: 51959
+    },
+    &quot;condition_performance&quot;: {
+      &quot;defrost&quot;: {
+        &quot;capacity_role&quot;: &quot;원문 해당조건 능력 보고값&quot;,
+        &quot;capacity_role_ambiguous&quot;: false,
+        &quot;derived_capacity_power_ratio&quot;: 2.763227513227513,
+        &quot;ratio_note&quot;: &quot;정수W·소수2자리COP를 통상 반올림했다고 놓은 산술 대조. 측정 신뢰구간·원문 오류 확정 아님. 표시COP를 대체하지 않음.&quot;,
+        &quot;ratio_rounding_bounds&quot;: [
+          2.763127959577789,
+          2.7633270721447656
+        ],
+        &quot;raw_capacity&quot;: &quot;52 225&quot;,
+        &quot;raw_power&quot;: &quot;18 900&quot;,
+        &quot;reported_capacity_w&quot;: 52225,
+        &quot;reported_cop&quot;: 2.76,
+        &quot;reported_effective_power_w&quot;: 18900,
+        &quot;reported_rated_capacity_w&quot;: null,
+        &quot;usual_2dp_rounding_overlap&quot;: true
+      },
+      &quot;heating1&quot;: {
+        &quot;capacity_role&quot;: &quot;정격/실측2값 중 실측 보고값&quot;,
+        &quot;capacity_role_ambiguous&quot;: false,
+        &quot;derived_capacity_power_ratio&quot;: 3.5879591836734694,
+        &quot;ratio_note&quot;: &quot;정수W·소수2자리COP를 통상 반올림했다고 놓은 산술 대조. 측정 신뢰구간·원문 오류 확정 아님. 표시COP를 대체하지 않음.&quot;,
+        &quot;ratio_rounding_bounds&quot;: [
+          3.5878421468840083,
+          3.5880762264343478
+        ],
+        &quot;raw_capacity&quot;: &quot;70000/70324&quot;,
+        &quot;raw_power&quot;: &quot;19 600&quot;,
+        &quot;reported_capacity_w&quot;: 70324,
+        &quot;reported_cop&quot;: 3.59,
+        &quot;reported_effective_power_w&quot;: 19600,
+        &quot;reported_rated_capacity_w&quot;: 70000,
+        &quot;usual_2dp_rounding_overlap&quot;: true
+      },
+      &quot;heating2&quot;: {
+        &quot;capacity_role&quot;: &quot;원문 해당조건 능력 보고값&quot;,
+        &quot;capacity_role_ambiguous&quot;: false,
+        &quot;derived_capacity_power_ratio&quot;: 2.982333566224174,
+        &quot;ratio_note&quot;: &quot;정수W·소수2자리COP를 통상 반올림했다고 놓은 산술 대조. 측정 신뢰구간·원문 오류 확정 아님. 표시COP를 대체하지 않음.&quot;,
+        &quot;ratio_rounding_bounds&quot;: [
+          2.982234199166604,
+          2.9824329382407986
+        ],
+        &quot;raw_capacity&quot;: &quot;59 760&quot;,
+        &quot;raw_power&quot;: &quot;20 038&quot;,
+        &quot;reported_capacity_w&quot;: 59760,
+        &quot;reported_cop&quot;: 2.98,
+        &quot;reported_effective_power_w&quot;: 20038,
+        &quot;reported_rated_capacity_w&quot;: null,
+        &quot;usual_2dp_rounding_overlap&quot;: true
+      },
+      &quot;low_temperature&quot;: {
+        &quot;capacity_role&quot;: &quot;원문 해당조건 능력 보고값&quot;,
+        &quot;capacity_role_ambiguous&quot;: false,
+        &quot;derived_capacity_power_ratio&quot;: 2.384205937686413,
+        &quot;ratio_note&quot;: &quot;정수W·소수2자리COP를 통상 반올림했다고 놓은 산술 대조. 측정 신뢰구간·원문 오류 확정 아님. 표시COP를 대체하지 않음.&quot;,
+        &quot;ratio_rounding_bounds&quot;: [
+          2.3841282951338703,
+          2.384283583801767
+        ],
+        &quot;raw_capacity&quot;: &quot;51 959&quot;,
+        &quot;raw_power&quot;: &quot;21 793&quot;,
+        &quot;reported_capacity_w&quot;: 51959,
+        &quot;reported_cop&quot;: 2.38,
+        &quot;reported_effective_power_w&quot;: 21793,
+        &quot;reported_rated_capacity_w&quot;: null,
+        &quot;usual_2dp_rounding_overlap&quot;: true
+      }
+    },
+    &quot;cooling_eer&quot;: 3.08,
+    &quot;expires&quot;: &quot;2030-05-10&quot;,
+    &quot;heating_cop&quot;: {
+      &quot;defrost&quot;: 2.76,
+      &quot;heating1&quot;: 3.59,
+      &quot;heating2&quot;: 2.98,
+      &quot;low_temperature&quot;: 2.38
+    },
+    &quot;html_table_row&quot;: 7,
+    &quot;id&quot;: &quot;hp-26-5&quot;,
+    &quot;manufacturer&quot;: &quot;엘지전자(주) 창원2공장&quot;,
+    &quot;model&quot;: &quot;KCHH020LDG3&quot;,
+    &quot;raw_capacity&quot;: &quot;난방정격능력[W] : 70000&quot;,
+    &quot;raw_efficiency&quot;: &quot;성능계수(냉방/난방1/난방2/난방제상/난방저온) : 3.08/3.59/2.98/2.76/2.38&quot;,
+    &quot;raw_features&quot;: &quot;냉방능력(정격/실측, [W]) : 65000/65275 냉방 유효소비전력[W] : 21 163 난방능력1(정격/실측, [W]) : 70000/70324 난방1 유효소비전력[W] : 19 600 난방능력2(실측,[W]) : 59 760 난방2 유효소비전력[W] : 20 038 난방제상능력[W] : 52 225 난방제상 유효소비전력[W] : 18 900 난방저온능력[W] : 51 959 난방저온 유효소비전력[W] : 21 793 난방정격능력[W] : 70 000&quot;,
+    &quot;reported_rated_heating_capacity_w&quot;: 70000,
+    &quot;source_id&quot;: &quot;kea_heatpump_export.xls&quot;,
+    &quot;status&quot;: &quot;공단 인증목록의 제품 보고 시험값; 원시험성적서 미확보&quot;,
+    &quot;test_agency&quot;: &quot;한국냉동공조시험연구원&quot;,
+    &quot;type&quot;: &quot;일체형|가변형|자동제상&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;각 구간 부하는 일정한 유효열출력 kW 가정이다. 구간 평균보다 짧은 피크·분배손실·열등급 충족은 별도 확인해야 한다.&quot;,
+    &quot;보고 능력·전력쌍을 선택한 시험조건에 일정하게 전용한다. 동일 기종이 같은 듀티로 켜짐/꺼짐을 반복하는 등가 계산이며 실제 인버터 부분부하·기동·열화·사이클 손실은 미확보이다.&quot;,
+    &quot;조건 간 공급수온·제상 조건이 다르다. 외기온도 보간·실제 날씨 자동매칭·계절COP·축열 최적화를 수행하지 않는다.&quot;,
+    &quot;능력 역할이 미확정인 조건은 용량·대안 에너지 합계를 미산출로 남긴다. 표시COP와 능력/전력비 불일치는 원문대로 보존하며 표시COP를 수정하지 않는다.&quot;,
+    &quot;기준 및 보조열원 용량은 명시한 사용자 입력이다. 보일러 HHV효율도 시험 보고값의 일정 전용 가정이며 현장 최대출력·부분부하 검증이 아니다.&quot;,
+    &quot;부대·대기·펌프·보조열원 전력을 비우면 전체전력·전체 에너지비는 미산출이다. 0 입력도 제외 범위를 명시한 가정이다.&quot;,
+    &quot;어느 대안이라도 미공급열이 있으면 공급한 에너지의 비용만 표시하고 동일서비스 비용 차이는 미산출로 남긴다. 미공급열을 절감열이나 편익으로 계산하지 않는다.&quot;,
+    &quot;실제 설치·증분운영 지급액·한계 전력배출·PM2.5·건강·투자 순편익은 미확보다. 새 논문의 견적·문헌 비율을 실제 현장 비용으로 채우지 않는다.&quot;
+  ],
+  &quot;method&quot;: &quot;구간별 HP출력=min(부하,보고능력×대수), 보조출력=min(남는부하,명시한보조용량), 나머지는미공급. 등가운전시간=HP열/(능력×대수), 본체전력=보고전력×대수×등가운전시간. LNG=공급열×3.6/(HHV×HHV효율). 용량 경계의 구간별 선형식이며 실제 비선형 부분부하·기상 예측모델은 아님.&quot;,
+  &quot;model_version&quot;: &quot;heating-dispatch-v1&quot;,
+  &quot;request&quot;: {
+    &quot;aux_note&quot;: &quot;&quot;,
+    &quot;backup_capacity_kw&quot;: null,
+    &quot;backup_kind&quot;: &quot;none&quot;,
+    &quot;base_aux_kwh&quot;: null,
+    &quot;base_capacity_kw&quot;: 120.0,
+    &quot;boiler_id&quot;: &quot;boiler-26-20&quot;,
+    &quot;confirmed&quot;: true,
+    &quot;cost_note&quot;: &quot;&quot;,
+    &quot;electric_backup_efficiency&quot;: null,
+    &quot;electric_price_krw_kwh&quot;: null,
+    &quot;gas_price_krw_nm3&quot;: null,
+    &quot;heat_value_id&quot;: &quot;energy2022&quot;,
+    &quot;heatpump_id&quot;: &quot;hp-26-5&quot;,
+    &quot;policy_aux_kwh&quot;: null,
+    &quot;question&quot;: &quot;히트펌프 한 대로 시간별 난방 수요를 충족할 수 있을까?&quot;,
+    &quot;scope_note&quot;: &quot;설명용2시간·유효열140kWh·출수45°C. 기준용량120kW 가정. 같은 시험점에서 동일기종 동등듀티·손실/기동/축열 미반영 가정. 현장 최대부하 충족 검증 아님.&quot;,
+    &quot;segments&quot;: [
+      {
+        &quot;condition_id&quot;: &quot;heating1&quot;,
+        &quot;evidence&quot;: &quot;가정&quot;,
+        &quot;hours&quot;: 1.0,
+        &quot;label&quot;: &quot;낮은 부하&quot;,
+        &quot;load_kw&quot;: 40.0,
+        &quot;note&quot;: &quot;설명용1시간40kW 부하 가정. 현장 관측 아님.&quot;
+      },
+      {
+        &quot;condition_id&quot;: &quot;heating1&quot;,
+        &quot;evidence&quot;: &quot;가정&quot;,
+        &quot;hours&quot;: 1.0,
+        &quot;label&quot;: &quot;피크 부하&quot;,
+        &quot;load_kw&quot;: 100.0,
+        &quot;note&quot;: &quot;설명용1시간100kW 부하 가정. 현장 관측 아님.&quot;
+      }
+    ],
+    &quot;units&quot;: 1
+  },
+  &quot;result&quot;: {
+    &quot;actual_capacity_feasibility_verified&quot;: false,
+    &quot;actual_incremental_om_paid_krw&quot;: null,
+    &quot;actual_installation_paid_krw&quot;: null,
+    &quot;backup_electric_kwh&quot;: 0.0,
+    &quot;backup_gas_nm3&quot;: 0.0,
+    &quot;backup_heat_kwh&quot;: 0.0,
+    &quot;base_gas_nm3&quot;: 13.306965826972478,
+    &quot;base_served_kwh&quot;: 140.0,
+    &quot;base_supply_energy_cost_krw&quot;: null,
+    &quot;base_unserved_kwh&quot;: 0.0,
+    &quot;complete&quot;: true,
+    &quot;demand_kwh&quot;: 140.0,
+    &quot;full_net_benefit_krw&quot;: null,
+    &quot;health_benefit_krw&quot;: null,
+    &quot;hours&quot;: 2.0,
+    &quot;hp_heat_kwh&quot;: 110.324,
+    &quot;hp_main_kwh&quot;: 30.74839883965645,
+    &quot;known_hp_heat_subtotal_kwh&quot;: 110.324,
+    &quot;known_policy_hours&quot;: 2.0,
+    &quot;nox_reduction_kg&quot;: null,
+    &quot;pm25_reduction_kg&quot;: null,
+    &quot;policy_core_kwh&quot;: 30.74839883965645,
+    &quot;policy_served_kwh&quot;: 110.324,
+    &quot;policy_supply_energy_cost_krw&quot;: null,
+    &quot;policy_total_kwh&quot;: null,
+    &quot;policy_unserved_kwh&quot;: 29.676000000000002,
+    &quot;same_full_demand_met_assuming_inputs&quot;: false,
+    &quot;same_service_energy_cost_saving_krw&quot;: null,
+    &quot;seasonal_cop&quot;: null
+  },
+  &quot;rows&quot;: [
+    {
+      &quot;backup_electric_kwh&quot;: 0.0,
+      &quot;backup_gas_nm3&quot;: 0.0,
+      &quot;backup_heat_kwh&quot;: 0.0,
+      &quot;base_gas_nm3&quot;: 3.801990236277851,
+      &quot;base_served_kwh&quot;: 40.0,
+      &quot;base_unserved_kwh&quot;: 0.0,
+      &quot;condition_snapshot&quot;: {
+        &quot;air_dry_c&quot;: 7,
+        &quot;air_wet_c&quot;: 6,
+        &quot;id&quot;: &quot;heating1&quot;,
+        &quot;inlet_water_c&quot;: 40,
+        &quot;interpretation&quot;: &quot;원문 - 는 미지정으로 보존. 다른 시험조건 간 온도보간·계절COP 미산출.&quot;,
+        &quot;label&quot;: &quot;난방정격1&quot;,
+        &quot;locator&quot;: &quot;PDF152쪽 오른쪽 인쇄304쪽 표3&quot;,
+        &quot;outlet_water_c&quot;: 45,
+        &quot;source_id&quot;: &quot;kea_regulation_2026.pdf&quot;,
+        &quot;water_flow&quot;: &quot;정격 유량 결정&quot;
+      },
+      &quot;demand_kwh&quot;: 40.0,
+      &quot;evidence&quot;: &quot;가정&quot;,
+      &quot;heat_balance_residual_kwh&quot;: 0.0,
+      &quot;hours&quot;: 1.0,
+      &quot;hp_heat_kwh&quot;: 40.0,
+      &quot;hp_main_kwh&quot;: 11.148398839656448,
+      &quot;hp_max_heat_kwh&quot;: 70.324,
+      &quot;index&quot;: 1,
+      &quot;issues&quot;: [],
+      &quot;label&quot;: &quot;낮은 부하&quot;,
+      &quot;load_kw&quot;: 40.0,
+      &quot;note&quot;: &quot;설명용1시간40kW 부하 가정. 현장 관측 아님.&quot;,
+      &quot;performance_snapshot&quot;: {
+        &quot;capacity_role&quot;: &quot;정격/실측2값 중 실측 보고값&quot;,
+        &quot;capacity_role_ambiguous&quot;: false,
+        &quot;derived_capacity_power_ratio&quot;: 3.5879591836734694,
+        &quot;ratio_note&quot;: &quot;정수W·소수2자리COP를 통상 반올림했다고 놓은 산술 대조. 측정 신뢰구간·원문 오류 확정 아님. 표시COP를 대체하지 않음.&quot;,
+        &quot;ratio_rounding_bounds&quot;: [
+          3.5878421468840083,
+          3.5880762264343478
+        ],
+        &quot;raw_capacity&quot;: &quot;70000/70324&quot;,
+        &quot;raw_power&quot;: &quot;19 600&quot;,
+        &quot;reported_capacity_w&quot;: 70324,
+        &quot;reported_cop&quot;: 3.59,
+        &quot;reported_effective_power_w&quot;: 19600,
+        &quot;reported_rated_capacity_w&quot;: 70000,
+        &quot;usual_2dp_rounding_overlap&quot;: true
+      },
+      &quot;policy_served_kwh&quot;: 40.0,
+      &quot;policy_unserved_kwh&quot;: 0.0,
+      &quot;runtime_h_per_unit&quot;: 0.5687958591661453
+    },
+    {
+      &quot;backup_electric_kwh&quot;: 0.0,
+      &quot;backup_gas_nm3&quot;: 0.0,
+      &quot;backup_heat_kwh&quot;: 0.0,
+      &quot;base_gas_nm3&quot;: 9.504975590694627,
+      &quot;base_served_kwh&quot;: 100.0,
+      &quot;base_unserved_kwh&quot;: 0.0,
+      &quot;condition_snapshot&quot;: {
+        &quot;air_dry_c&quot;: 7,
+        &quot;air_wet_c&quot;: 6,
+        &quot;id&quot;: &quot;heating1&quot;,
+        &quot;inlet_water_c&quot;: 40,
+        &quot;interpretation&quot;: &quot;원문 - 는 미지정으로 보존. 다른 시험조건 간 온도보간·계절COP 미산출.&quot;,
+        &quot;label&quot;: &quot;난방정격1&quot;,
+        &quot;locator&quot;: &quot;PDF152쪽 오른쪽 인쇄304쪽 표3&quot;,
+        &quot;outlet_water_c&quot;: 45,
+        &quot;source_id&quot;: &quot;kea_regulation_2026.pdf&quot;,
+        &quot;water_flow&quot;: &quot;정격 유량 결정&quot;
+      },
+      &quot;demand_kwh&quot;: 100.0,
+      &quot;evidence&quot;: &quot;가정&quot;,
+      &quot;heat_balance_residual_kwh&quot;: 0.0,
+      &quot;hours&quot;: 1.0,
+      &quot;hp_heat_kwh&quot;: 70.324,
+      &quot;hp_main_kwh&quot;: 19.6,
+      &quot;hp_max_heat_kwh&quot;: 70.324,
+      &quot;index&quot;: 2,
+      &quot;issues&quot;: [],
+      &quot;label&quot;: &quot;피크 부하&quot;,
+      &quot;load_kw&quot;: 100.0,
+      &quot;note&quot;: &quot;설명용1시간100kW 부하 가정. 현장 관측 아님.&quot;,
+      &quot;performance_snapshot&quot;: {
+        &quot;capacity_role&quot;: &quot;정격/실측2값 중 실측 보고값&quot;,
+        &quot;capacity_role_ambiguous&quot;: false,
+        &quot;derived_capacity_power_ratio&quot;: 3.5879591836734694,
+        &quot;ratio_note&quot;: &quot;정수W·소수2자리COP를 통상 반올림했다고 놓은 산술 대조. 측정 신뢰구간·원문 오류 확정 아님. 표시COP를 대체하지 않음.&quot;,
+        &quot;ratio_rounding_bounds&quot;: [
+          3.5878421468840083,
+          3.5880762264343478
+        ],
+        &quot;raw_capacity&quot;: &quot;70000/70324&quot;,
+        &quot;raw_power&quot;: &quot;19 600&quot;,
+        &quot;reported_capacity_w&quot;: 70324,
+        &quot;reported_cop&quot;: 3.59,
+        &quot;reported_effective_power_w&quot;: 19600,
+        &quot;reported_rated_capacity_w&quot;: 70000,
+        &quot;usual_2dp_rounding_overlap&quot;: true
+      },
+      &quot;policy_served_kwh&quot;: 70.324,
+      &quot;policy_unserved_kwh&quot;: 29.676000000000002,
+      &quot;runtime_h_per_unit&quot;: 1.0
+    }
+  ],
+  &quot;schema_version&quot;: 1,
+  &quot;source_review_snapshot&quot;: {
+    &quot;as_of&quot;: &quot;2026-10-24&quot;,
+    &quot;capacity_role_ambiguous_pairs&quot;: 1,
+    &quot;condition_pairs&quot;: 44,
+    &quot;cop_pair_rounding_disagreement_pairs&quot;: 1,
+    &quot;heatpump_models&quot;: 11,
+    &quot;limitations&quot;: [
+      &quot;각 구간 부하는 일정한 유효열출력 kW 가정이다. 구간 평균보다 짧은 피크·분배손실·열등급 충족은 별도 확인해야 한다.&quot;,
+      &quot;보고 능력·전력쌍을 선택한 시험조건에 일정하게 전용한다. 동일 기종이 같은 듀티로 켜짐/꺼짐을 반복하는 등가 계산이며 실제 인버터 부분부하·기동·열화·사이클 손실은 미확보이다.&quot;,
+      &quot;조건 간 공급수온·제상 조건이 다르다. 외기온도 보간·실제 날씨 자동매칭·계절COP·축열 최적화를 수행하지 않는다.&quot;,
+      &quot;능력 역할이 미확정인 조건은 용량·대안 에너지 합계를 미산출로 남긴다. 표시COP와 능력/전력비 불일치는 원문대로 보존하며 표시COP를 수정하지 않는다.&quot;,
+      &quot;기준 및 보조열원 용량은 명시한 사용자 입력이다. 보일러 HHV효율도 시험 보고값의 일정 전용 가정이며 현장 최대출력·부분부하 검증이 아니다.&quot;,
+      &quot;부대·대기·펌프·보조열원 전력을 비우면 전체전력·전체 에너지비는 미산출이다. 0 입력도 제외 범위를 명시한 가정이다.&quot;,
+      &quot;어느 대안이라도 미공급열이 있으면 공급한 에너지의 비용만 표시하고 동일서비스 비용 차이는 미산출로 남긴다. 미공급열을 절감열이나 편익으로 계산하지 않는다.&quot;,
+      &quot;실제 설치·증분운영 지급액·한계 전력배출·PM2.5·건강·투자 순편익은 미확보다. 새 논문의 견적·문헌 비율을 실제 현장 비용으로 채우지 않는다.&quot;
+    ],
+    &quot;new_source_review&quot;: [
+      {
+        &quot;actual_installation_paid_krw&quot;: null,
+        &quot;actual_om_paid_krw&quot;: null,
+        &quot;adopted_as_model_input&quot;: false,
+        &quot;annual_om_fraction_assumed&quot;: 0.015,
+        &quot;bop_fraction_assumed&quot;: 0.4,
+        &quot;id&quot;: &quot;cost-estimates&quot;,
+        &quot;installed_cost_krw_mw&quot;: 620000000,
+        &quot;locator&quot;: &quot;PDF7쪽 본문·Table4&quot;,
+        &quot;reason&quot;: &quot;80°C 공급계의 연구 입력. 현재45/55°C 인증 기종과 현장·설치경계·지급내역 일치 미확정. 자동비용 연결 제외.&quot;,
+        &quot;source_id&quot;: &quot;kimm_p2h_2026.pdf&quot;,
+        &quot;status&quot;: &quot;국내 견적·문헌과 저자 가정; 실제 지급액 미확보&quot;
+      },
+      {
+        &quot;adopted_as_model_input&quot;: false,
+        &quot;id&quot;: &quot;cop-equation&quot;,
+        &quot;literal_diagnostic&quot;: {
+          &quot;air_c&quot;: -6.0,
+          &quot;cop&quot;: -2.7636219528243293
+        },
+        &quot;locator&quot;: &quot;PDF5쪽 식(4)·Table2&quot;,
+        &quot;printed_equation&quot;: &quot;COP(Ta)=1.7+0.9*(1-exp(-0.085*(Ta-15)))&quot;,
+        &quot;reason&quot;: &quot;논문 겨울 대표온도에서 인쇄식을 그대로 적용하면 음수가 나옴. 정정·원성능표·저자코드 미확보. 부호 임의수정·곡선 채택 제외.&quot;,
+        &quot;source_id&quot;: &quot;kimm_p2h_2026.pdf&quot;,
+        &quot;status&quot;: &quot;인쇄식의 문자 그대로 산술 대조; 현장 COP 아님&quot;
+      },
+      {
+        &quot;adopted_as_model_input&quot;: false,
+        &quot;id&quot;: &quot;load-weather&quot;,
+        &quot;locator&quot;: &quot;PDF4~5쪽 Table1/2·열수요 설명&quot;,
+        &quot;reason&quot;: &quot;실측 참고 문헌에서1,000세대 규모로 조정한 모델 입력이다. 사용자의 건물 시간별 부하·실제 기상으로 자동 전용하지 않음.&quot;,
+        &quot;source_id&quot;: &quot;kimm_p2h_2026.pdf&quot;,
+        &quot;status&quot;: &quot;대표 수요비·척도 조정과 대표 기온 입력; 원시 현장 시계열 미확보&quot;
+      }
+    ],
+    &quot;reused_panel&quot;: &quot;data/heating_certificates/2026-10-23-v2&quot;,
+    &quot;schema_version&quot;: 1
+  },
+  &quot;source_snapshot&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;sources&quot;: [
+      {
+        &quot;bytes&quot;: 13738,
+        &quot;id&quot;: &quot;kea_heatpump_export.xls&quot;,
+        &quot;locator&quot;: &quot;HTML 원문 표; .xls 내보내기는 실제 euc-kr HTML, 시트·수식 없음&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/heat_certificates_2026-10-23/kea_heatpump_export.xls&quot;,
+        &quot;request_method&quot;: &quot;GET&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T08:41:40.599941+00:00&quot;,
+        &quot;sha256&quot;: &quot;5b19ea49c5762152d72da672e9969e6dd011602ce3889023b616fe8fde6361cc&quot;,
+        &quot;status&quot;: &quot;공식 공개 인증 보고·규정; 현장 운전계량 아님&quot;,
+        &quot;title&quot;: &quot;한국에너지공단 kea_heatpump_export.xls&quot;,
+        &quot;url&quot;: &quot;https://eep.energy.or.kr/higheff/excel.aspx?artc_model_no=&amp;artc_code=379&amp;searchfield=&amp;searchword=&quot;
+      },
+      {
+        &quot;bytes&quot;: 412087,
+        &quot;id&quot;: &quot;kea_boiler_export.xls&quot;,
+        &quot;locator&quot;: &quot;HTML 원문 표; .xls 내보내기는 실제 euc-kr HTML, 시트·수식 없음&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/heat_certificates_2026-10-23/kea_boiler_export.xls&quot;,
+        &quot;request_method&quot;: &quot;GET&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T08:41:40.964253+00:00&quot;,
+        &quot;sha256&quot;: &quot;434790cbe98d2f62648f668d95e51522fff25efae0a754ff8ef07976e9ab4f27&quot;,
+        &quot;status&quot;: &quot;공식 공개 인증 보고·규정; 현장 운전계량 아님&quot;,
+        &quot;title&quot;: &quot;한국에너지공단 kea_boiler_export.xls&quot;,
+        &quot;url&quot;: &quot;https://eep.energy.or.kr/higheff/excel.aspx?artc_model_no=&amp;artc_code=309&amp;searchfield=&amp;searchword=&quot;
+      },
+      {
+        &quot;bytes&quot;: 26525,
+        &quot;id&quot;: &quot;kea_heatpump_list.html&quot;,
+        &quot;locator&quot;: &quot;공식 제품목록 또는 규정공지&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/heat_certificates_2026-10-23/kea_heatpump_list.html&quot;,
+        &quot;request_method&quot;: &quot;GET&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T08:34:54.775128+00:00&quot;,
+        &quot;sha256&quot;: &quot;d175ed07780dc051a7f3c4f7afbd8598a317213e7f56c2e52734d47ba579b04e&quot;,
+        &quot;status&quot;: &quot;공식 공개 인증 보고·규정; 현장 운전계량 아님&quot;,
+        &quot;title&quot;: &quot;한국에너지공단 kea_heatpump_list.html&quot;,
+        &quot;url&quot;: &quot;https://eep.energy.or.kr/higheff/hieff_list.aspx?artc_term=%EA%B3%B5%EA%B8%B0-%EB%AC%BC+%ED%9E%88%ED%8A%B8%ED%8E%8C%ED%94%84&amp;key=379&quot;
+      },
+      {
+        &quot;bytes&quot;: 27176,
+        &quot;id&quot;: &quot;kea_boiler_list.html&quot;,
+        &quot;locator&quot;: &quot;공식 제품목록 또는 규정공지&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/heat_certificates_2026-10-23/kea_boiler_list.html&quot;,
+        &quot;request_method&quot;: &quot;GET&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T08:34:54.976575+00:00&quot;,
+        &quot;sha256&quot;: &quot;7b8b4be38ecd3ef474948817b52d87723bb8966d74da678f3ae34c741c2a90ec&quot;,
+        &quot;status&quot;: &quot;공식 공개 인증 보고·규정; 현장 운전계량 아님&quot;,
+        &quot;title&quot;: &quot;한국에너지공단 kea_boiler_list.html&quot;,
+        &quot;url&quot;: &quot;https://eep.energy.or.kr/higheff/hieff_list.aspx?artc_term=%EC%82%B0%EC%97%85%E3%86%8D%EA%B1%B4%EB%AC%BC%EC%9A%A9+%EA%B0%80%EC%8A%A4%EB%B3%B4%EC%9D%BC%EB%9F%AC&amp;key=309&quot;
+      },
+      {
+        &quot;bytes&quot;: 2795596,
+        &quot;id&quot;: &quot;kea_regulation_2026.pdf&quot;,
+        &quot;locator&quot;: &quot;PDF152~153쪽, 인쇄303~306쪽, 부속22의 표2~5&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/heat_certificates_2026-10-23/kea_regulation_2026.pdf&quot;,
+        &quot;request_method&quot;: &quot;GET&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T08:35:54.170154+00:00&quot;,
+        &quot;sha256&quot;: &quot;02c2045aa465443b39cbadf5f431af2f36544d8a0a5277075a346c20d7b2990c&quot;,
+        &quot;status&quot;: &quot;공식 공개 인증 보고·규정; 현장 운전계량 아님&quot;,
+        &quot;title&quot;: &quot;한국에너지공단 kea_regulation_2026.pdf&quot;,
+        &quot;url&quot;: &quot;https://eep.energy.or.kr/common/fnc/file_download.aspx?code=243&amp;type=pds&quot;
+      },
+      {
+        &quot;bytes&quot;: 11391,
+        &quot;id&quot;: &quot;kea_regulation_2026_notice.html&quot;,
+        &quot;locator&quot;: &quot;공식 제품목록 또는 규정공지&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/heat_certificates_2026-10-23/kea_regulation_2026_notice.html&quot;,
+        &quot;request_method&quot;: &quot;GET&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T08:35:53.578366+00:00&quot;,
+        &quot;sha256&quot;: &quot;1e1ac511ca0ac6ccee3e552306a0205e956b6a9af4d8504db969282ee9b4702d&quot;,
+        &quot;status&quot;: &quot;공식 공개 인증 보고·규정; 현장 운전계량 아님&quot;,
+        &quot;title&quot;: &quot;한국에너지공단 kea_regulation_2026_notice.html&quot;,
+        &quot;url&quot;: &quot;https://eep.energy.or.kr/pds/view.aspx?cate=4&amp;no=194&quot;
+      },
+      {
+        &quot;bytes&quot;: 18620,
+        &quot;content_type&quot;: &quot;text/html;charset=UTF-8&quot;,
+        &quot;form&quot;: null,
+        &quot;id&quot;: &quot;energy_conversion_2017.html&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;name&quot;: &quot;energy_conversion_2017.html&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/combustion_factors_2026-10-23/energy_conversion_2017.html&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T04:34:11.598817+00:00&quot;,
+        &quot;sha256&quot;: &quot;149b9b1fd236b020c912bab23e68299f22f2383d75d925e69f6c0c5d01cbfb16&quot;,
+        &quot;source_page&quot;: &quot;https://law.go.kr/LSW/nwRvsLsInfoR.do?lsiSeq=200561&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;에너지법 시행규칙 2017-12-28 개정문·열량 환산표&quot;,
+        &quot;url&quot;: &quot;https://law.go.kr/LSW/nwRvsLsInfoR.do?lsiSeq=200561&quot;
+      },
+      {
+        &quot;bytes&quot;: 81179,
+        &quot;content_type&quot;: &quot;application/pdf;;charset=UTF-8&quot;,
+        &quot;form&quot;: null,
+        &quot;id&quot;: &quot;energy_conversion_2022.pdf&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;name&quot;: &quot;energy_conversion_2022.pdf&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/combustion_factors_2026-10-23/energy_conversion_2022.pdf&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T04:34:12.059561+00:00&quot;,
+        &quot;sha256&quot;: &quot;986495a3d44f73f2cf6b62692e301a5ef8498d562b64f4796b88736e7e0435ab&quot;,
+        &quot;source_page&quot;: &quot;https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=156772313&amp;gubun=&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;에너지법 시행규칙 별표 2022-11-21 개정 열량 환산표&quot;,
+        &quot;url&quot;: &quot;https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=156772313&amp;gubun=&quot;
+      },
+      {
+        &quot;bytes&quot;: 212609,
+        &quot;id&quot;: &quot;komipo_emissions_index.html&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;name&quot;: &quot;komipo_emissions_index.html&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/site_cost_followup_2026-10-23/komipo_emissions_index.html&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T03:09:10.700560+00:00&quot;,
+        &quot;sha256&quot;: &quot;73dfefeade741657598f393361cf493b88f006484c6a79bb46984421c86246c2&quot;,
+        &quot;source_page&quot;: &quot;https://www.komipo.co.kr/kor/announceInfo/view.do?infoSeq=237&amp;mnCd=FN011301&amp;pageIndex=1&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;중부발전 대기오염물질 배출현황 공표 목록&quot;,
+        &quot;transport&quot;: &quot;PowerShell Invoke-WebRequest; Windows default certificate validation&quot;,
+        &quot;url&quot;: &quot;https://www.komipo.co.kr/kor/announceInfo/view.do?infoSeq=237&amp;mnCd=FN011301&amp;pageIndex=1&quot;
+      },
+      {
+        &quot;bytes&quot;: 204200,
+        &quot;form&quot;: {
+          &quot;infoDtlSeq&quot;: &quot;5062&quot;,
+          &quot;infoSeq&quot;: &quot;237&quot;,
+          &quot;mnCd&quot;: &quot;FN011301&quot;,
+          &quot;pageIndex&quot;: &quot;1&quot;,
+          &quot;schTabCd&quot;: &quot;KH041010&quot;
+        },
+        &quot;id&quot;: &quot;komipo_2026_detail.html&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;name&quot;: &quot;komipo_2026_detail.html&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/site_cost_followup_2026-10-23/komipo_2026_detail.html&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T03:10:47.301137+00:00&quot;,
+        &quot;sha256&quot;: &quot;48d78ccb7860a4feb1cbce2bc87bf600a7125a74ba4f624026db8838442ccee2&quot;,
+        &quot;source_page&quot;: &quot;https://www.komipo.co.kr/kor/announceInfo/view.do?infoSeq=237&amp;mnCd=FN011301&amp;pageIndex=1&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;중부발전2025 실적 공개 게시물 (2026-06-12)&quot;,
+        &quot;transport&quot;: &quot;PowerShell Invoke-WebRequest; Windows default certificate validation&quot;,
+        &quot;url&quot;: &quot;https://www.komipo.co.kr/kor/announceInfo/detailView.do&quot;
+      },
+      {
+        &quot;bytes&quot;: 47789,
+        &quot;form&quot;: {
+          &quot;atchFileId&quot;: &quot;CMS0000000002026061209445828709438&quot;,
+          &quot;fileSn&quot;: &quot;1&quot;,
+          &quot;infoDtlSeq&quot;: &quot;5062&quot;,
+          &quot;infoSeq&quot;: &quot;237&quot;,
+          &quot;mnCd&quot;: &quot;FN011301&quot;,
+          &quot;pageIndex&quot;: &quot;1&quot;,
+          &quot;schTabCd&quot;: &quot;KH041010&quot;
+        },
+        &quot;id&quot;: &quot;komipo_2025_mass.hwpx&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;name&quot;: &quot;komipo_2025_mass.hwpx&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/site_cost_followup_2026-10-23/komipo_2025_mass.hwpx&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T03:11:50.505099+00:00&quot;,
+        &quot;sha256&quot;: &quot;d17b71e5f15045ef69ed77a2e0bff647b82cee45bcfee57e8accb7f1c7c1f9f2&quot;,
+        &quot;source_page&quot;: &quot;https://www.komipo.co.kr/kor/announceInfo/view.do?infoSeq=237&amp;mnCd=FN011301&amp;pageIndex=1&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;발전소 대기오염물질 배출량 현황(2025년)&quot;,
+        &quot;transport&quot;: &quot;PowerShell Invoke-WebRequest; Windows default certificate validation&quot;,
+        &quot;url&quot;: &quot;https://www.komipo.co.kr/atch/fileDown.do&quot;
+      },
+      {
+        &quot;bytes&quot;: 42808,
+        &quot;form&quot;: {
+          &quot;atchFileId&quot;: &quot;CMS0000000002026061209445828709438&quot;,
+          &quot;fileSn&quot;: &quot;0&quot;,
+          &quot;infoDtlSeq&quot;: &quot;5062&quot;,
+          &quot;infoSeq&quot;: &quot;237&quot;,
+          &quot;mnCd&quot;: &quot;FN011301&quot;,
+          &quot;pageIndex&quot;: &quot;1&quot;,
+          &quot;schTabCd&quot;: &quot;KH041010&quot;
+        },
+        &quot;id&quot;: &quot;komipo_2025_concentration.hwpx&quot;,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;name&quot;: &quot;komipo_2025_concentration.hwpx&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/site_cost_followup_2026-10-23/komipo_2025_concentration.hwpx&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T03:11:50.356992+00:00&quot;,
+        &quot;sha256&quot;: &quot;5ffd9bf1f2db23a7c61ac456363a865b984de60603ea739e153317c3bb227776&quot;,
+        &quot;source_page&quot;: &quot;https://www.komipo.co.kr/kor/announceInfo/view.do?infoSeq=237&amp;mnCd=FN011301&amp;pageIndex=1&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;발전소 대기오염물질 배출농도 현황(2025년)&quot;,
+        &quot;transport&quot;: &quot;PowerShell Invoke-WebRequest; Windows default certificate validation&quot;,
+        &quot;url&quot;: &quot;https://www.komipo.co.kr/atch/fileDown.do&quot;
+      },
+      {
+        &quot;bytes&quot;: 13178644,
+        &quot;content_type&quot;: &quot;application/pdf&quot;,
+        &quot;form&quot;: null,
+        &quot;id&quot;: &quot;keco_best_practices2.pdf&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;name&quot;: &quot;keco_best_practices2.pdf&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/site_cost_followup_2026-10-23/keco_best_practices2.pdf&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T03:00:46.850018+00:00&quot;,
+        &quot;sha256&quot;: &quot;cd421acdd1e4c5775458133b0776e9388fd3afcdf5ec1dd1c5a9eeec57c5ca41&quot;,
+        &quot;source_page&quot;: &quot;https://www.keco.or.kr/web/lay1/S1T264C265/contents.do&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;고효율 MPS 집진설비 사업계획서 샘플&quot;,
+        &quot;url&quot;: &quot;https://www.keco.or.kr/doc/web/BEST%20PRACTICES2.pdf&quot;
+      },
+      {
+        &quot;bytes&quot;: 126770,
+        &quot;canonical_url&quot;: &quot;https://doi.org/10.7836/kses.2026.46.2.001&quot;,
+        &quot;content_type&quot;: &quot;text/html; charset=utf-8&quot;,
+        &quot;final_url&quot;: &quot;https://www.ksesjournal.co.kr/articles/xml/OqP1/&quot;,
+        &quot;id&quot;: &quot;kimm_p2h_2026.html&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/heating_dispatch_2026-10-24/kimm_p2h_2026.html&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T16:55:53.862373+00:00&quot;,
+        &quot;reuse_license&quot;: &quot;CC BY-NC4.0; 원문은 로컬 보존, 사실·계산 적용범위 검토&quot;,
+        &quot;sha256&quot;: &quot;de61a5a67e1c20ae279b6c3ea513a42c49f5b85f90e77291157fe582d500f8fc&quot;,
+        &quot;status&quot;: &quot;연구 시뮬레이션·견적/문헌 입력; 현장 지급·운전 실적 아님&quot;,
+        &quot;title&quot;: &quot;국내 지역난방 P2H 경제성 분석 (KIMM, 2026)&quot;,
+        &quot;url&quot;: &quot;https://www.ksesjournal.co.kr/articles/xml/OqP1/&quot;
+      },
+      {
+        &quot;bytes&quot;: 938808,
+        &quot;canonical_url&quot;: &quot;https://doi.org/10.7836/kses.2026.46.2.001&quot;,
+        &quot;final_url&quot;: &quot;https://www.ksesjournal.co.kr/media/sites/kses/2026-046-02/N0600460201/N0600460201.pdf&quot;,
+        &quot;id&quot;: &quot;kimm_p2h_2026.pdf&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/heating_dispatch_2026-10-24/kimm_p2h_2026.pdf&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T16:56:34.627371+00:00&quot;,
+        &quot;reuse_license&quot;: &quot;CC BY-NC4.0; 원문은 로컬 보존, 사실·계산 적용범위 검토&quot;,
+        &quot;sha256&quot;: &quot;b95b533189dac0c23958dfec446bbc8af3d78fe8b2e27c199feaac5101d946f7&quot;,
+        &quot;status&quot;: &quot;연구 시뮬레이션·견적/문헌 입력; 현장 지급·운전 실적 아님&quot;,
+        &quot;title&quot;: &quot;국내 지역난방 P2H 경제성 분석 (KIMM, 2026)&quot;,
+        &quot;url&quot;: &quot;https://www.ksesjournal.co.kr/articles/pdf/OqP1/kses-2026-046-02-1.pdf&quot;
+      }
+    ]
+  },
+  &quot;title&quot;: &quot;난방 부하별 용량·보조열원 검토&quot;,
+  &quot;validated_weather_or_partload_model&quot;: false
+}</pre></details></html>
