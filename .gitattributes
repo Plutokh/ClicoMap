@@ -34,3 +34,6 @@ data/matched_policy_cases/2026-10-23/** text eol=lf
 clicomap/planning/energy_profiles.py text eol=lf
 clicomap/reporting/energy_profiles.py text eol=lf
 data/power_boundary/2026-10-23/** text eol=lf
+clicomap/planning/power_actuals.py text eol=lf
+clicomap/reporting/power_actuals.py text eol=lf
+data/power_actuals/2026-10-23/** text eol=lf

@@ -21,8 +21,8 @@ def render():
         try:data=load_power_boundary();cases=load_cases()
         except (OSError,ValueError,KeyError) as exc:
             st.warning('전력·부하 자료 확인 실패: '+str(exc));return
-        st.caption('국내 연구의 발전원·준공시기별 NOx·PM2.5 계수21개와 제조사 연비곡선을 추가했습니다. 전국 전력의 가중평균·한계계수는 미확보입니다.')
-        power_tab,fuel_tab,evidence_tab=st.tabs(['전력 포함 배출 비교','부분부하 연료 계산','원문·자료 부족'])
+        st.caption('2018 자료 기반 연구계수21개, 2025 발전소 실적, 제조사 연비곡선을 구분합니다. 전국 전력의 가중평균·한계계수는 미확보입니다.')
+        power_tab,fuel_tab,actuals_tab,evidence_tab=st.tabs(['전력 포함 배출 비교','부분부하 연료 계산','발전사2025 실적','원문·자료 부족'])
         with power_tab:
             st.write('계량 전력과 현장 대체량에 발전원별 상류 배출을 연결합니다.')
             selected=st.selectbox('전력 비교 사례',['','gangneung_2017','nara_2019_2023'],
@@ -79,6 +79,9 @@ def render():
                         st.write(f"시나리오 연료 {doc['totals']['fuel_kg']:,.2f}kg · 정격연비 상수 계산보다 {doc['additional_fuel_vs_constant_kg']:,.2f}kg 증가")
                         st.caption('NOx·PM2.5 부하곡선 미확보. 연료량 곡선을 배출곡선으로 대신 쓰지 않습니다. +5% 연비 보증은 원문100% 부하에만 해당합니다.')
                         _downloads(doc,data['sources'],'ep_fuel')
+        with actuals_tab:
+            from clicomap.dashboard.power_actuals import render as render_actuals
+            render_actuals()
         with evidence_tab:
             st.write('계수와 기준성능 확보, 현장 운전·정산자료는 추가 필요')
             for note in data['power']['limitations']:st.caption(note)

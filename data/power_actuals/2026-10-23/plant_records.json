@@ -1,0 +1,1268 @@
+{
+  "limitations": [
+    "자료는2025년 발전소별 연간 공개 실적이다. 전국 전력 가중평균·시간별 한계계수나 정책 인과효과는 미확보.",
+    "원문 원단위 단위 톤/GWh는 수치상 kg/MWh와 같다. 소비단 kg/kWh로 쓸 때는1000으로 나누고 공급비를 한 번 적용.",
+    "발전사 공표 원단위의 분모 원시 발전량·소내소비 포함 여부는 독립 대조하지 못했다. 열 공급·배분이 미확정인 검토 대상과 전사 합계는 자동 비교에서 제외.",
+    "보령복합 NOx 배출량124톤과 공란 원단위를 각각 보존. 공란을0이나 전사 원단위로 대체하지 않음.",
+    "원단위는 원문 각주에 따라 소수 넷째자리에서 반올림. 표기0.000은 무배출의 증거가 아님.",
+    "TSP 총먼지는 PM2.5와 다른 종점이다. 발전소별 입경분율 미확보로 PM2.5를 임의 환산하지 않음.",
+    "농도표 TSP 단위가 원문에 mg/Sm²로 표기됨. 임의로 mg/Sm³로 고치거나 농도×유량의 질량 계산에 사용하지 않음.",
+    "제주내연 NOx 기준119와 평균141.9ppm이 함께 표기됨. 평균·기준·가동구간 정의를 추가 확인해야 하므로 이 표만으로 법규 위반을 판정하지 않음.",
+    "다른 연도·지역의 난방·육상전력에 적용하는 값은 발전원·연도 전용 대용값이며 실제 해당 정책의 계통 배출계수가 아님."
+  ],
+  "published_date": "2026-06-12",
+  "reconciliations": [
+    {
+      "blank_or_dash_plants": 5,
+      "interpretation": "수치가 있는 행의 합계 대조. 공란·대시를 물리적0으로 채우지 않음",
+      "known_sum_tonnes": 2468.0,
+      "pollutant": "SOx",
+      "reported_total_tonnes": 2468.0
+    },
+    {
+      "blank_or_dash_plants": 0,
+      "interpretation": "수치가 있는 행의 합계 대조. 공란·대시를 물리적0으로 채우지 않음",
+      "known_sum_tonnes": 2027.0,
+      "pollutant": "NOx",
+      "reported_total_tonnes": 2027.0
+    },
+    {
+      "blank_or_dash_plants": 5,
+      "interpretation": "수치가 있는 행의 합계 대조. 공란·대시를 물리적0으로 채우지 않음",
+      "known_sum_tonnes": 143.0,
+      "pollutant": "TSP",
+      "reported_total_tonnes": 143.0
+    },
+    {
+      "blank_or_dash_plants": 0,
+      "interpretation": "수치가 있는 행의 합계 대조. 공란·대시를 물리적0으로 채우지 않음",
+      "known_sum_tonnes": 4638.0,
+      "pollutant": "all",
+      "reported_total_tonnes": 4638.0
+    }
+  ],
+  "records": [
+    {
+      "NOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.054",
+          "source_cell": {
+            "column": 5,
+            "column_span": 1,
+            "row": 3,
+            "row_span": 1
+          },
+          "value": 0.054
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "856",
+          "source_cell": {
+            "column": 4,
+            "column_span": 1,
+            "row": 3,
+            "row_span": 1
+          },
+          "value": 856.0
+        }
+      },
+      "SOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.115",
+          "source_cell": {
+            "column": 3,
+            "column_span": 1,
+            "row": 3,
+            "row_span": 1
+          },
+          "value": 0.115
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "1,807",
+          "source_cell": {
+            "column": 2,
+            "column_span": 1,
+            "row": 3,
+            "row_span": 1
+          },
+          "value": 1807.0
+        }
+      },
+      "TSP": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.007",
+          "source_cell": {
+            "column": 7,
+            "column_span": 1,
+            "row": 3,
+            "row_span": 1
+          },
+          "value": 0.007
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "111",
+          "source_cell": {
+            "column": 6,
+            "column_span": 1,
+            "row": 3,
+            "row_span": 1
+          },
+          "value": 111.0
+        }
+      },
+      "all": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.176",
+          "source_cell": {
+            "column": 9,
+            "column_span": 1,
+            "row": 3,
+            "row_span": 1
+          },
+          "value": 0.176
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "2,774",
+          "source_cell": {
+            "column": 8,
+            "column_span": 1,
+            "row": 3,
+            "row_span": 1
+          },
+          "value": 2774.0
+        }
+      },
+      "boundary_note": "발전량의 소내소비 포함·현장 공급 경계는 추가 확인 필요",
+      "boundary_review_required": false,
+      "evidence_type": "발전사 공개 연간 실적·원단위 (원시 TMS·발전량 독립 검증 아님)",
+      "generation_mwh": null,
+      "id": "komipo25_0",
+      "locator": "1쪽 표 3행 (제목행 포함)",
+      "name": "보령기력",
+      "pm25_kg_mwh": null,
+      "published_date": "2026-06-12",
+      "rounding_quantum_tonnes_gwh": 0.001,
+      "scope": "발전소 연간 집계",
+      "source_id": "komipo_2025_mass.hwpx",
+      "year": 2025
+    },
+    {
+      "NOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": "공란",
+          "raw": "",
+          "source_cell": {
+            "column": 5,
+            "column_span": 1,
+            "row": 4,
+            "row_span": 1
+          },
+          "value": null
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "124",
+          "source_cell": {
+            "column": 4,
+            "column_span": 1,
+            "row": 4,
+            "row_span": 1
+          },
+          "value": 124.0
+        }
+      },
+      "SOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 2,
+            "column_span": 2,
+            "row": 4,
+            "row_span": 1
+          },
+          "value": null
+        },
+        "mass_tonnes": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 2,
+            "column_span": 2,
+            "row": 4,
+            "row_span": 1
+          },
+          "value": null
+        }
+      },
+      "TSP": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 6,
+            "column_span": 2,
+            "row": 4,
+            "row_span": 1
+          },
+          "value": null
+        },
+        "mass_tonnes": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 6,
+            "column_span": 2,
+            "row": 4,
+            "row_span": 1
+          },
+          "value": null
+        }
+      },
+      "all": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": "공란",
+          "raw": "",
+          "source_cell": {
+            "column": 9,
+            "column_span": 1,
+            "row": 4,
+            "row_span": 1
+          },
+          "value": null
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "124",
+          "source_cell": {
+            "column": 8,
+            "column_span": 1,
+            "row": 4,
+            "row_span": 1
+          },
+          "value": 124.0
+        }
+      },
+      "boundary_note": "발전량의 소내소비 포함·현장 공급 경계는 추가 확인 필요",
+      "boundary_review_required": false,
+      "evidence_type": "발전사 공개 연간 실적·원단위 (원시 TMS·발전량 독립 검증 아님)",
+      "generation_mwh": null,
+      "id": "komipo25_1",
+      "locator": "1쪽 표 4행 (제목행 포함)",
+      "name": "보령복합",
+      "pm25_kg_mwh": null,
+      "published_date": "2026-06-12",
+      "rounding_quantum_tonnes_gwh": 0.001,
+      "scope": "발전소 연간 집계",
+      "source_id": "komipo_2025_mass.hwpx",
+      "year": 2025
+    },
+    {
+      "NOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.028",
+          "source_cell": {
+            "column": 5,
+            "column_span": 1,
+            "row": 5,
+            "row_span": 1
+          },
+          "value": 0.028
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "284",
+          "source_cell": {
+            "column": 4,
+            "column_span": 1,
+            "row": 5,
+            "row_span": 1
+          },
+          "value": 284.0
+        }
+      },
+      "SOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.057",
+          "source_cell": {
+            "column": 3,
+            "column_span": 1,
+            "row": 5,
+            "row_span": 1
+          },
+          "value": 0.057
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "579",
+          "source_cell": {
+            "column": 2,
+            "column_span": 1,
+            "row": 5,
+            "row_span": 1
+          },
+          "value": 579.0
+        }
+      },
+      "TSP": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.002",
+          "source_cell": {
+            "column": 7,
+            "column_span": 1,
+            "row": 5,
+            "row_span": 1
+          },
+          "value": 0.002
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "24",
+          "source_cell": {
+            "column": 6,
+            "column_span": 1,
+            "row": 5,
+            "row_span": 1
+          },
+          "value": 24.0
+        }
+      },
+      "all": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.087",
+          "source_cell": {
+            "column": 9,
+            "column_span": 1,
+            "row": 5,
+            "row_span": 1
+          },
+          "value": 0.087
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "887",
+          "source_cell": {
+            "column": 8,
+            "column_span": 1,
+            "row": 5,
+            "row_span": 1
+          },
+          "value": 887.0
+        }
+      },
+      "boundary_note": "발전량의 소내소비 포함·현장 공급 경계는 추가 확인 필요",
+      "boundary_review_required": false,
+      "evidence_type": "발전사 공개 연간 실적·원단위 (원시 TMS·발전량 독립 검증 아님)",
+      "generation_mwh": null,
+      "id": "komipo25_2",
+      "locator": "1쪽 표 5행 (제목행 포함)",
+      "name": "신보령",
+      "pm25_kg_mwh": null,
+      "published_date": "2026-06-12",
+      "rounding_quantum_tonnes_gwh": 0.001,
+      "scope": "발전소 연간 집계",
+      "source_id": "komipo_2025_mass.hwpx",
+      "year": 2025
+    },
+    {
+      "NOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.026",
+          "source_cell": {
+            "column": 5,
+            "column_span": 1,
+            "row": 6,
+            "row_span": 1
+          },
+          "value": 0.026
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "97",
+          "source_cell": {
+            "column": 4,
+            "column_span": 1,
+            "row": 6,
+            "row_span": 1
+          },
+          "value": 97.0
+        }
+      },
+      "SOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.021",
+          "source_cell": {
+            "column": 3,
+            "column_span": 1,
+            "row": 6,
+            "row_span": 1
+          },
+          "value": 0.021
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "79",
+          "source_cell": {
+            "column": 2,
+            "column_span": 1,
+            "row": 6,
+            "row_span": 1
+          },
+          "value": 79.0
+        }
+      },
+      "TSP": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.000",
+          "source_cell": {
+            "column": 7,
+            "column_span": 1,
+            "row": 6,
+            "row_span": 1
+          },
+          "value": 0.0
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "1",
+          "source_cell": {
+            "column": 6,
+            "column_span": 1,
+            "row": 6,
+            "row_span": 1
+          },
+          "value": 1.0
+        }
+      },
+      "all": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.048",
+          "source_cell": {
+            "column": 9,
+            "column_span": 1,
+            "row": 6,
+            "row_span": 1
+          },
+          "value": 0.048
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "177",
+          "source_cell": {
+            "column": 8,
+            "column_span": 1,
+            "row": 6,
+            "row_span": 1
+          },
+          "value": 177.0
+        }
+      },
+      "boundary_note": "발전량의 소내소비 포함·현장 공급 경계는 추가 확인 필요",
+      "boundary_review_required": false,
+      "evidence_type": "발전사 공개 연간 실적·원단위 (원시 TMS·발전량 독립 검증 아님)",
+      "generation_mwh": null,
+      "id": "komipo25_3",
+      "locator": "1쪽 표 6행 (제목행 포함)",
+      "name": "신서천",
+      "pm25_kg_mwh": null,
+      "published_date": "2026-06-12",
+      "rounding_quantum_tonnes_gwh": 0.001,
+      "scope": "발전소 연간 집계",
+      "source_id": "komipo_2025_mass.hwpx",
+      "year": 2025
+    },
+    {
+      "NOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.215",
+          "source_cell": {
+            "column": 5,
+            "column_span": 1,
+            "row": 7,
+            "row_span": 1
+          },
+          "value": 0.215
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "100",
+          "source_cell": {
+            "column": 4,
+            "column_span": 1,
+            "row": 7,
+            "row_span": 1
+          },
+          "value": 100.0
+        }
+      },
+      "SOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.004",
+          "source_cell": {
+            "column": 3,
+            "column_span": 1,
+            "row": 7,
+            "row_span": 1
+          },
+          "value": 0.004
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "2",
+          "source_cell": {
+            "column": 2,
+            "column_span": 1,
+            "row": 7,
+            "row_span": 1
+          },
+          "value": 2.0
+        }
+      },
+      "TSP": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.012",
+          "source_cell": {
+            "column": 7,
+            "column_span": 1,
+            "row": 7,
+            "row_span": 1
+          },
+          "value": 0.012
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "6",
+          "source_cell": {
+            "column": 6,
+            "column_span": 1,
+            "row": 7,
+            "row_span": 1
+          },
+          "value": 6.0
+        }
+      },
+      "all": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.232",
+          "source_cell": {
+            "column": 9,
+            "column_span": 1,
+            "row": 7,
+            "row_span": 1
+          },
+          "value": 0.232
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "108",
+          "source_cell": {
+            "column": 8,
+            "column_span": 1,
+            "row": 7,
+            "row_span": 1
+          },
+          "value": 108.0
+        }
+      },
+      "boundary_note": "발전량의 소내소비 포함·현장 공급 경계는 추가 확인 필요",
+      "boundary_review_required": false,
+      "evidence_type": "발전사 공개 연간 실적·원단위 (원시 TMS·발전량 독립 검증 아님)",
+      "generation_mwh": null,
+      "id": "komipo25_4",
+      "locator": "1쪽 표 7행 (제목행 포함)",
+      "name": "제주기력",
+      "pm25_kg_mwh": null,
+      "published_date": "2026-06-12",
+      "rounding_quantum_tonnes_gwh": 0.001,
+      "scope": "발전소 연간 집계",
+      "source_id": "komipo_2025_mass.hwpx",
+      "year": 2025
+    },
+    {
+      "NOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "1.957",
+          "source_cell": {
+            "column": 5,
+            "column_span": 1,
+            "row": 8,
+            "row_span": 1
+          },
+          "value": 1.957
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "23",
+          "source_cell": {
+            "column": 4,
+            "column_span": 1,
+            "row": 8,
+            "row_span": 1
+          },
+          "value": 23.0
+        }
+      },
+      "SOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.072",
+          "source_cell": {
+            "column": 3,
+            "column_span": 1,
+            "row": 8,
+            "row_span": 1
+          },
+          "value": 0.072
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "1",
+          "source_cell": {
+            "column": 2,
+            "column_span": 1,
+            "row": 8,
+            "row_span": 1
+          },
+          "value": 1.0
+        }
+      },
+      "TSP": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.06",
+          "source_cell": {
+            "column": 7,
+            "column_span": 1,
+            "row": 8,
+            "row_span": 1
+          },
+          "value": 0.06
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "1",
+          "source_cell": {
+            "column": 6,
+            "column_span": 1,
+            "row": 8,
+            "row_span": 1
+          },
+          "value": 1.0
+        }
+      },
+      "all": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "2.089",
+          "source_cell": {
+            "column": 9,
+            "column_span": 1,
+            "row": 8,
+            "row_span": 1
+          },
+          "value": 2.089
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "25",
+          "source_cell": {
+            "column": 8,
+            "column_span": 1,
+            "row": 8,
+            "row_span": 1
+          },
+          "value": 25.0
+        }
+      },
+      "boundary_note": "발전량의 소내소비 포함·현장 공급 경계는 추가 확인 필요",
+      "boundary_review_required": false,
+      "evidence_type": "발전사 공개 연간 실적·원단위 (원시 TMS·발전량 독립 검증 아님)",
+      "generation_mwh": null,
+      "id": "komipo25_5",
+      "locator": "1쪽 표 8행 (제목행 포함)",
+      "name": "제주내연",
+      "pm25_kg_mwh": null,
+      "published_date": "2026-06-12",
+      "rounding_quantum_tonnes_gwh": 0.001,
+      "scope": "발전소 연간 집계",
+      "source_id": "komipo_2025_mass.hwpx",
+      "year": 2025
+    },
+    {
+      "NOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.028",
+          "source_cell": {
+            "column": 5,
+            "column_span": 1,
+            "row": 9,
+            "row_span": 1
+          },
+          "value": 0.028
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "23",
+          "source_cell": {
+            "column": 4,
+            "column_span": 1,
+            "row": 9,
+            "row_span": 1
+          },
+          "value": 23.0
+        }
+      },
+      "SOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 2,
+            "column_span": 2,
+            "row": 9,
+            "row_span": 1
+          },
+          "value": null
+        },
+        "mass_tonnes": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 2,
+            "column_span": 2,
+            "row": 9,
+            "row_span": 1
+          },
+          "value": null
+        }
+      },
+      "TSP": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 6,
+            "column_span": 2,
+            "row": 9,
+            "row_span": 1
+          },
+          "value": null
+        },
+        "mass_tonnes": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 6,
+            "column_span": 2,
+            "row": 9,
+            "row_span": 1
+          },
+          "value": null
+        }
+      },
+      "all": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.028",
+          "source_cell": {
+            "column": 9,
+            "column_span": 1,
+            "row": 9,
+            "row_span": 1
+          },
+          "value": 0.028
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "23",
+          "source_cell": {
+            "column": 8,
+            "column_span": 1,
+            "row": 9,
+            "row_span": 1
+          },
+          "value": 23.0
+        }
+      },
+      "boundary_note": "발전량의 소내소비 포함·현장 공급 경계는 추가 확인 필요",
+      "boundary_review_required": false,
+      "evidence_type": "발전사 공개 연간 실적·원단위 (원시 TMS·발전량 독립 검증 아님)",
+      "generation_mwh": null,
+      "id": "komipo25_6",
+      "locator": "1쪽 표 9행 (제목행 포함)",
+      "name": "제주복합",
+      "pm25_kg_mwh": null,
+      "published_date": "2026-06-12",
+      "rounding_quantum_tonnes_gwh": 0.001,
+      "scope": "발전소 연간 집계",
+      "source_id": "komipo_2025_mass.hwpx",
+      "year": 2025
+    },
+    {
+      "NOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.09",
+          "source_cell": {
+            "column": 5,
+            "column_span": 1,
+            "row": 10,
+            "row_span": 1
+          },
+          "value": 0.09
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "249",
+          "source_cell": {
+            "column": 4,
+            "column_span": 1,
+            "row": 10,
+            "row_span": 1
+          },
+          "value": 249.0
+        }
+      },
+      "SOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 2,
+            "column_span": 2,
+            "row": 10,
+            "row_span": 1
+          },
+          "value": null
+        },
+        "mass_tonnes": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 2,
+            "column_span": 2,
+            "row": 10,
+            "row_span": 1
+          },
+          "value": null
+        }
+      },
+      "TSP": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 6,
+            "column_span": 2,
+            "row": 10,
+            "row_span": 1
+          },
+          "value": null
+        },
+        "mass_tonnes": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 6,
+            "column_span": 2,
+            "row": 10,
+            "row_span": 1
+          },
+          "value": null
+        }
+      },
+      "all": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.09",
+          "source_cell": {
+            "column": 9,
+            "column_span": 1,
+            "row": 10,
+            "row_span": 1
+          },
+          "value": 0.09
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "249",
+          "source_cell": {
+            "column": 8,
+            "column_span": 1,
+            "row": 10,
+            "row_span": 1
+          },
+          "value": 249.0
+        }
+      },
+      "boundary_note": "발전량의 소내소비 포함·현장 공급 경계는 추가 확인 필요",
+      "boundary_review_required": false,
+      "evidence_type": "발전사 공개 연간 실적·원단위 (원시 TMS·발전량 독립 검증 아님)",
+      "generation_mwh": null,
+      "id": "komipo25_7",
+      "locator": "1쪽 표 10행 (제목행 포함)",
+      "name": "인천복합",
+      "pm25_kg_mwh": null,
+      "published_date": "2026-06-12",
+      "rounding_quantum_tonnes_gwh": 0.001,
+      "scope": "발전소 연간 집계",
+      "source_id": "komipo_2025_mass.hwpx",
+      "year": 2025
+    },
+    {
+      "NOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.07",
+          "source_cell": {
+            "column": 5,
+            "column_span": 1,
+            "row": 11,
+            "row_span": 1
+          },
+          "value": 0.07
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "189",
+          "source_cell": {
+            "column": 4,
+            "column_span": 1,
+            "row": 11,
+            "row_span": 1
+          },
+          "value": 189.0
+        }
+      },
+      "SOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 2,
+            "column_span": 2,
+            "row": 11,
+            "row_span": 1
+          },
+          "value": null
+        },
+        "mass_tonnes": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 2,
+            "column_span": 2,
+            "row": 11,
+            "row_span": 1
+          },
+          "value": null
+        }
+      },
+      "TSP": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 6,
+            "column_span": 2,
+            "row": 11,
+            "row_span": 1
+          },
+          "value": null
+        },
+        "mass_tonnes": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 6,
+            "column_span": 2,
+            "row": 11,
+            "row_span": 1
+          },
+          "value": null
+        }
+      },
+      "all": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.07",
+          "source_cell": {
+            "column": 9,
+            "column_span": 1,
+            "row": 11,
+            "row_span": 1
+          },
+          "value": 0.07
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "189",
+          "source_cell": {
+            "column": 8,
+            "column_span": 1,
+            "row": 11,
+            "row_span": 1
+          },
+          "value": 189.0
+        }
+      },
+      "boundary_note": "전력·열 공급 및 배분 경계 추가 검토 대상; 비교에서 제외",
+      "boundary_review_required": true,
+      "evidence_type": "발전사 공개 연간 실적·원단위 (원시 TMS·발전량 독립 검증 아님)",
+      "generation_mwh": null,
+      "id": "komipo25_8",
+      "locator": "1쪽 표 11행 (제목행 포함)",
+      "name": "서울복합",
+      "pm25_kg_mwh": null,
+      "published_date": "2026-06-12",
+      "rounding_quantum_tonnes_gwh": 0.001,
+      "scope": "발전소 연간 집계",
+      "source_id": "komipo_2025_mass.hwpx",
+      "year": 2025
+    },
+    {
+      "NOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.062",
+          "source_cell": {
+            "column": 5,
+            "column_span": 1,
+            "row": 12,
+            "row_span": 1
+          },
+          "value": 0.062
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "82",
+          "source_cell": {
+            "column": 4,
+            "column_span": 1,
+            "row": 12,
+            "row_span": 1
+          },
+          "value": 82.0
+        }
+      },
+      "SOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 2,
+            "column_span": 2,
+            "row": 12,
+            "row_span": 1
+          },
+          "value": null
+        },
+        "mass_tonnes": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 2,
+            "column_span": 2,
+            "row": 12,
+            "row_span": 1
+          },
+          "value": null
+        }
+      },
+      "TSP": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 6,
+            "column_span": 2,
+            "row": 12,
+            "row_span": 1
+          },
+          "value": null
+        },
+        "mass_tonnes": {
+          "missing_reason": "원문 대시 (0으로 해석하지 않음)",
+          "raw": "-",
+          "source_cell": {
+            "column": 6,
+            "column_span": 2,
+            "row": 12,
+            "row_span": 1
+          },
+          "value": null
+        }
+      },
+      "all": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.062",
+          "source_cell": {
+            "column": 9,
+            "column_span": 1,
+            "row": 12,
+            "row_span": 1
+          },
+          "value": 0.062
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "82",
+          "source_cell": {
+            "column": 8,
+            "column_span": 1,
+            "row": 12,
+            "row_span": 1
+          },
+          "value": 82.0
+        }
+      },
+      "boundary_note": "전력·열 공급 및 배분 경계 추가 검토 대상; 비교에서 제외",
+      "boundary_review_required": true,
+      "evidence_type": "발전사 공개 연간 실적·원단위 (원시 TMS·발전량 독립 검증 아님)",
+      "generation_mwh": null,
+      "id": "komipo25_9",
+      "locator": "1쪽 표 12행 (제목행 포함)",
+      "name": "세종복합",
+      "pm25_kg_mwh": null,
+      "published_date": "2026-06-12",
+      "rounding_quantum_tonnes_gwh": 0.001,
+      "scope": "발전소 연간 집계",
+      "source_id": "komipo_2025_mass.hwpx",
+      "year": 2025
+    },
+    {
+      "NOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.053",
+          "source_cell": {
+            "column": 5,
+            "column_span": 1,
+            "row": 13,
+            "row_span": 1
+          },
+          "value": 0.053
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "2,027",
+          "source_cell": {
+            "column": 4,
+            "column_span": 1,
+            "row": 13,
+            "row_span": 1
+          },
+          "value": 2027.0
+        }
+      },
+      "SOx": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.064",
+          "source_cell": {
+            "column": 3,
+            "column_span": 1,
+            "row": 13,
+            "row_span": 1
+          },
+          "value": 0.064
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "2,468",
+          "source_cell": {
+            "column": 2,
+            "column_span": 1,
+            "row": 13,
+            "row_span": 1
+          },
+          "value": 2468.0
+        }
+      },
+      "TSP": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.004",
+          "source_cell": {
+            "column": 7,
+            "column_span": 1,
+            "row": 13,
+            "row_span": 1
+          },
+          "value": 0.004
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "143",
+          "source_cell": {
+            "column": 6,
+            "column_span": 1,
+            "row": 13,
+            "row_span": 1
+          },
+          "value": 143.0
+        }
+      },
+      "all": {
+        "intensity_tonnes_gwh": {
+          "missing_reason": null,
+          "raw": "0.121",
+          "source_cell": {
+            "column": 9,
+            "column_span": 1,
+            "row": 13,
+            "row_span": 1
+          },
+          "value": 0.121
+        },
+        "mass_tonnes": {
+          "missing_reason": null,
+          "raw": "4,638",
+          "source_cell": {
+            "column": 8,
+            "column_span": 1,
+            "row": 13,
+            "row_span": 1
+          },
+          "value": 4638.0
+        }
+      },
+      "boundary_note": "전사 합계는 전국 계통계수가 아님",
+      "boundary_review_required": true,
+      "evidence_type": "발전사 공개 연간 실적·원단위 (원시 TMS·발전량 독립 검증 아님)",
+      "generation_mwh": null,
+      "id": "komipo25_total",
+      "locator": "1쪽 표 13행 (제목행 포함)",
+      "name": "합계",
+      "pm25_kg_mwh": null,
+      "published_date": "2026-06-12",
+      "rounding_quantum_tonnes_gwh": 0.001,
+      "scope": "전사 합계",
+      "source_id": "komipo_2025_mass.hwpx",
+      "year": 2025
+    }
+  ],
+  "year": 2025
+}
