@@ -46,3 +46,6 @@ data/combustion/2026-10-23/** text eol=lf
 clicomap/planning/burner_profiles.py text eol=lf
 clicomap/reporting/burner_profiles.py text eol=lf
 data/burner_profiles/2026-10-23/** text eol=lf
+clicomap/planning/field_costs.py text eol=lf
+clicomap/reporting/field_costs.py text eol=lf
+data/field_costs/2026-10-23/** text eol=lf

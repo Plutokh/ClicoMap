@@ -1,0 +1,31 @@
+{
+  "contracts": [
+    {
+      "id": "yongin_monitor2022",
+      "site_id": "yongin_branch",
+      "title": "2022년 용인지사 대기오염물질 위탁측정용역 단가계약",
+      "notice_no": "306100-22014",
+      "award_date": "2022-05-25",
+      "award_amount_raw": "1,822,160",
+      "estimated_price_raw": "2,069,314.32",
+      "awardee": "주식회사한국환경연구소",
+      "source_id": "kdhc_yongin_measurement_2022_detail.json",
+      "bid_source_id": "kdhc_yongin_measurement_2022_bidview.json",
+      "estimated_total_including_vat_krw": 24121350,
+      "preliminary_base_including_vat_krw": 2067340,
+      "contract_end": "2023-03-31",
+      "scope": "「환경오염시설의 통합관리에 관한 법률 시행규칙 제 32조」에 의거 용인지사 온수보일러 대기오염물질 자가측정 수행",
+      "amount_basis": "단가계약 낙찰표시1822160; 추정총액24121350원·기초금액2067340원과 구분. 산출수량·원문단가표 추가확인 필요",
+      "annual_cost_krw": null,
+      "actual_paid_krw": null,
+      "full_annual_om_krw": null,
+      "matched_to_burner_increment": false
+    }
+  ],
+  "limitations": [
+    "1822160을 연간 운영비로 대입하지 않음. 낙찰금액·단가·예산·실제정산은 서로 다름.",
+    "대상은용인지사 온수보일러 자가측정, 종료2023-03-31. 달력2022년 실제운영비로 간주하지 않음.",
+    "추정금액은VAT포함24121350원, 예비가격기초금액VAT포함2067340원. 낙찰표시액과 분모가 다름.",
+    "추가첨부 목록에서 공고문·용역설명서·산출xls 식별, 파일원문·수량·실제정산은 미확보. 실제집행·증분배분 미확보."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "projects": [
+    {
+      "id": "yongin2019",
+      "label": "2019 용인#3·동백#1,2 버너3기",
+      "source_id": "envinfo_yongin_2019.html",
+      "start": "2019-05-22",
+      "end": "2019-12-31",
+      "equipment": [
+        "yongin_3",
+        "dongbaek_1",
+        "dongbaek_2"
+      ],
+      "reported_total_investment_krw": 1428000000,
+      "reported_unit": "1428 백만원",
+      "permit_forecast_nox_t_year": 64.7,
+      "reported_operating_days": 89,
+      "control_groups": [
+        {
+          "id": "yongin_3",
+          "label": "용인#3",
+          "before": 0.6892,
+          "after": 0.81
+        },
+        {
+          "id": "dongbaek_12",
+          "label": "동백#1,2",
+          "before": 0.5471,
+          "after": 0.81
+        }
+      ],
+      "site_id": "yongin_branch",
+      "locator": "의무12 투자 (의무5 중복 등록은 합계 제외)",
+      "money_status": "사업장 총투자비 보고, 실제 지급·VAT·가격기준 세부 미확인",
+      "effect_status": "허가증·89일 가동 기준 향후 예상량, 실측 감축·인과효과 아님",
+      "actual_annual_om_krw": null,
+      "paid_installation_krw": null,
+      "measured_equipment_reduction_kg": null
+    },
+    {
+      "id": "yongin2020",
+      "label": "2020 용인#1,2 버너2기",
+      "source_id": "envinfo_yongin_2020.html",
+      "start": "2019-12-20",
+      "end": "2020-07-31",
+      "equipment": [
+        "yongin_1",
+        "yongin_2"
+      ],
+      "reported_total_investment_krw": 848504000,
+      "reported_unit": "848.504 백만원",
+      "permit_forecast_nox_t_year": 22.0,
+      "reported_operating_days": 89,
+      "control_groups": [
+        {
+          "id": "yongin_12",
+          "label": "용인#1,2",
+          "before": 0.6892,
+          "after": 0.81
+        }
+      ],
+      "site_id": "yongin_branch",
+      "locator": "의무12 투자 (의무5 중복 등록은 합계 제외)",
+      "money_status": "사업장 총투자비 보고, 실제 지급·VAT·가격기준 세부 미확인",
+      "effect_status": "허가증·89일 가동 기준 향후 예상량, 실측 감축·인과효과 아님",
+      "actual_annual_om_krw": null,
+      "paid_installation_krw": null,
+      "measured_equipment_reduction_kg": null
+    }
+  ]
+}
