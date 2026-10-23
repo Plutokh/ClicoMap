@@ -1,0 +1,555 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>돈사 관측·조건별 배출 수지</title><style>body{font:16px/1.6 system-ui;max-width:1100px;margin:32px auto;padding:0 24px;color:#173a49}.note{background:#fff1d9;padding:16px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #ccd9df;padding:9px;text-align:left;vertical-align:top}th{background:#edf4f6}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>돈사 관측·조건별 배출 수지</h1><p>질문: 장성 돈사 공개 측정자료로 암모니아 시간당 배출량을 확인해줘</p><p class="note">공개 회차 평균의 재계산 또는 사용자가 명시한 관측 주장·대용값·가정에 따른 수지입니다. 농도 감소를 정책 질량 감축으로 자동 치환하지 않습니다.</p><h2>요약</h2><p>장성 자돈 2020-05-21의 회차 평균으로 재계산한 NH3 결과입니다. 순배출속도는 0.0321719kg/h입니다. 기간 질량은 미산출입니다. 정확한 측정시간·시간별 원시 관측이 없으므로 실제 기간 총배출로 간주하지 않습니다. NH3 온도·압력 기준은 명시한 재계산 가정입니다.</p><div class="scroll"><table><tr><th>항목</th><th>값</th><th>단위</th><th>구분</th></tr><tr><td>회차 평균의 순배출속도</td><td>0.0321719</td><td>kg/h</td><td>공개 회차 평균+기준상태 가정</td></tr><tr><td>두당 순배출속도</td><td>0.102786</td><td>g/두/h</td><td>당일 보고 두수 사용</td></tr><tr><td>명시한 시간 전용 질량</td><td>미산출</td><td>kg</td><td>시간 입력 시에만 가상 기간 적분</td></tr><tr><td>원문 공표 연환산 계수</td><td>0.91</td><td>kg/두/년</td><td>실제 연간 총배출 아님</td></tr><tr><td>재계산 연환산 감사값</td><td>0.900403</td><td>kg/두/년</td><td>공표값을 대체하지 않음</td></tr><tr><td>같은 사업 실제 설치 지급액</td><td>미산출</td><td>원</td><td>미확보</td></tr><tr><td>같은 사업 실제 증분운영 지급액</td><td>미산출</td><td>원</td><td>미확보</td></tr><tr><td>정책 인과 감축량</td><td>미산출</td><td>kg</td><td>수지 차이와 구분</td></tr><tr><td>2차 PM2.5 감축</td><td>미산출</td><td>kg</td><td>대기화학 미연결</td></tr><tr><td>건강편익</td><td>미산출</td><td>원</td><td>노출·역학 미연결</td></tr><tr><td>전체 순편익</td><td>미산출</td><td>원</td><td>미산출</td></tr></table></div><h2>구간별 계산</h2><div class="scroll"><table><tr><th>관측ID</th><th>순배출 kg/h</th><th>배기−외기 농도</th><th>미확보 항목</th></tr><tr><td>piglet-2020-05-21</td><td>0.0321719</td><td>13.87</td><td>[]</td></tr></table></div><h2>입력과 기준</h2><p>동일 기준의 유량×(배기−유입 농도) 수지. 구간별 곱을 시간 적분하며 음수 순흡수를 보존합니다. 농도에는 선형, 유량·농도를 함께 바꾸면 곱 관계입니다. 축분 질소 생성·휘산·기상 반응을 예측하는 학습·CFD 모형은 아닙니다.</p><pre>{
+  &quot;confirmed&quot;: true,
+  &quot;hours&quot;: null,
+  &quot;mode&quot;: &quot;public&quot;,
+  &quot;observation_id&quot;: &quot;piglet-2020-05-21&quot;,
+  &quot;period_note&quot;: &quot;&quot;,
+  &quot;pollutant&quot;: &quot;NH3&quot;,
+  &quot;question&quot;: &quot;장성 돈사 공개 측정자료로 암모니아 시간당 배출량을 확인해줘&quot;,
+  &quot;temperature_basis&quot;: &quot;indoor&quot;
+}</pre><h2>선택한 공개 측정회차 · 원문 공표값 보존</h2><pre>{
+  &quot;age_days&quot;: 23,
+  &quot;animals&quot;: 313,
+  &quot;concentrations&quot;: {
+    &quot;NH3&quot;: {
+      &quot;background&quot;: 0.0,
+      &quot;outlet&quot;: 13.87,
+      &quot;reported_annualized_ef_kg_head_year&quot;: 0.91,
+      &quot;reported_net&quot;: 13.87,
+      &quot;unit&quot;: &quot;ppm&quot;
+    },
+    &quot;PM10&quot;: {
+      &quot;background&quot;: 20.63,
+      &quot;outlet&quot;: 184.27,
+      &quot;reported_annualized_ef_kg_head_year&quot;: 0.02,
+      &quot;reported_net&quot;: 163.65,
+      &quot;unit&quot;: &quot;µg/m³&quot;
+    },
+    &quot;PM2.5&quot;: {
+      &quot;background&quot;: 10.88,
+      &quot;outlet&quot;: 134.68,
+      &quot;reported_annualized_ef_kg_head_year&quot;: 0.01,
+      &quot;reported_net&quot;: 123.81,
+      &quot;unit&quot;: &quot;µg/m³&quot;
+    },
+    &quot;TSP&quot;: {
+      &quot;background&quot;: 35.03,
+      &quot;outlet&quot;: 322.72,
+      &quot;reported_annualized_ef_kg_head_year&quot;: 0.03,
+      &quot;reported_net&quot;: 287.69,
+      &quot;unit&quot;: &quot;µg/m³&quot;
+    }
+  },
+  &quot;date&quot;: &quot;2020-05-21&quot;,
+  &quot;exact_measurement_hours&quot;: null,
+  &quot;group&quot;: &quot;piglet&quot;,
+  &quot;group_label&quot;: &quot;자돈&quot;,
+  &quot;id&quot;: &quot;piglet-2020-05-21&quot;,
+  &quot;indoor_relative_humidity_pct&quot;: 60.0,
+  &quot;indoor_temperature_c&quot;: 27.9,
+  &quot;locator&quot;: {
+    &quot;data_row_on_page&quot;: 1,
+    &quot;pdf_page&quot;: 2,
+    &quot;table&quot;: &quot;S1&quot;
+  },
+  &quot;measured_pressure_kpa&quot;: null,
+  &quot;outdoor_relative_humidity_pct&quot;: 54.5,
+  &quot;outdoor_temperature_c&quot;: 23.6,
+  &quot;quality_flags&quot;: [
+    &quot;PM10: 표시 반올림값의 차분과 공표EC 차이;원문값 보존&quot;,
+    &quot;PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존&quot;
+  ],
+  &quot;raw_cells&quot;: [
+    &quot;20.05.21&quot;,
+    &quot;313&quot;,
+    &quot;23&quot;,
+    &quot;3394&quot;,
+    &quot;23.6&quot;,
+    &quot;54.5&quot;,
+    &quot;27.9&quot;,
+    &quot;60.0&quot;,
+    &quot;0.00&quot;,
+    &quot;35.03&quot;,
+    &quot;20.63&quot;,
+    &quot;10.88&quot;,
+    &quot;13.87&quot;,
+    &quot;322.72&quot;,
+    &quot;184.27&quot;,
+    &quot;134.68&quot;,
+    &quot;13.87&quot;,
+    &quot;0.91&quot;,
+    &quot;287.69&quot;,
+    &quot;0.03&quot;,
+    &quot;163.65&quot;,
+    &quot;0.02&quot;,
+    &quot;123.81&quot;,
+    &quot;0.01&quot;
+  ],
+  &quot;source_assumed_pressure_kpa&quot;: 100.4436,
+  &quot;source_id&quot;: &quot;animals-13-03347-s001.zip&quot;,
+  &quot;status&quot;: &quot;공개 논문 회차 평균;원시 시간별 관측 아님&quot;,
+  &quot;ventilation_m3_h&quot;: 3394.0
+}</pre><h2>다른 국내 실험 · 같은 사업으로 결합하지 않은 근거</h2><pre>{
+  &quot;intervention_references&quot;: [
+    {
+      &quot;actual_feed_paid_krw&quot;: null,
+      &quot;arithmetic_mean_phase_reduction_pct&quot;: 44.35333333333333,
+      &quot;days&quot;: 83,
+      &quot;head_per_room&quot;: 48,
+      &quot;id&quot;: &quot;nias-low-protein-2024&quot;,
+      &quot;nh3_mass_reduction_kg&quot;: null,
+      &quot;note&quot;: &quot;47%의 가중 정의·각 단계 시간 미확보. 세 단계 단순평균과 다르며 임의로 고치지 않음. 농도효율을 질량효율로 전용 금지.&quot;,
+      &quot;outlet_nh3_ppm_control&quot;: [
+        9.35,
+        10.3,
+        8.48
+      ],
+      &quot;outlet_nh3_ppm_treatment&quot;: [
+        4.07,
+        6.08,
+        5.46
+      ],
+      &quot;reported_overall_reduction_pct&quot;: 47,
+      &quot;reported_phase_reduction_pct&quot;: [
+        56.48,
+        40.94,
+        35.64
+      ],
+      &quot;reuse&quot;: &quot;공공누리2유형:출처표시·상업적 이용금지. 원문/이미지 외부 재배포 없음. 로컬 검토 사실·조건만 보존.&quot;,
+      &quot;room_count&quot;: 2,
+      &quot;source_id&quot;: &quot;nias_lowprotein_2024.hwpx&quot;,
+      &quot;treatment_protein_change_percentage_points&quot;: -4,
+      &quot;ventilation_m3_h&quot;: null
+    },
+    {
+      &quot;actual_feed_paid_krw&quot;: null,
+      &quot;cost_basis&quot;: &quot;당시 실험사료 비용 산정;현재가격·실제지급 검증 아님&quot;,
+      &quot;groups&quot;: [
+        &quot;CON&quot;,
+        &quot;P4&quot;,
+        &quot;P5&quot;,
+        &quot;LP5&quot;
+      ],
+      &quot;id&quot;: &quot;snu-phase-feed-2016&quot;,
+      &quot;locator&quot;: &quot;Table8 protein main effects&quot;,
+      &quot;nh3_emissions_measured&quot;: false,
+      &quot;note&quot;: &quot;단백질 주효과 평균,에너지×단백질8개 조합 셀값 아님. 비용차이 통계적 유의성 미확인. 질소배설 Table6는 별도24두시험;NIAS2024농도시험과 같은 현장/돼지로 결합하지 않음.&quot;,
+      &quot;reported_13_week_feed_cost_krw_head&quot;: [
+        87585,
+        84230,
+        87326,
+        82023
+      ],
+      &quot;reported_p_value&quot;: 0.55,
+      &quot;source_id&quot;: &quot;snu_phasefeed_2016.html&quot;
+    }
+  ],
+  &quot;missing_fields&quot;: [
+    &quot;회차별 정확한 측정시간&quot;,
+    &quot;회차 안 동시 시간별 유량·농도 원시값&quot;,
+    &quot;NH3환산T위치·유량 기준상태·수분 보정 상세&quot;,
+    &quot;실제 돈방유입 농도(본문 외기언덕 대용)&quot;,
+    &quot;같은현장 개입 전후·비교군&quot;,
+    &quot;같은현장 실제 설치·운영 지급액&quot;,
+    &quot;NH3→2차PM 농도반응·건강자료&quot;
+  ],
+  &quot;seasonal_reference&quot;: {
+    &quot;au_live_mass_kg&quot;: 500,
+    &quot;days&quot;: [
+      14,
+      16,
+      16
+    ],
+    &quot;head&quot;: [
+      171,
+      161,
+      176
+    ],
+    &quot;intervention_control&quot;: false,
+    &quot;labels&quot;: [
+      &quot;여름2020&quot;,
+      &quot;늦가을2019&quot;,
+      &quot;겨울2019&quot;
+    ],
+    &quot;locator&quot;: &quot;Table1/3;Methods2.1;SupplementS4/S5&quot;,
+    &quot;note&quot;: &quot;같은 방의 다른 계절·사육군. 공표계절평균 곱으로 일별 배출을 재생하지 않음. 설치/운영 지급액 미확보.&quot;,
+    &quot;reported_nh3_g_day_au&quot;: [
+      111.0,
+      125.0,
+      107.1
+    ],
+    &quot;reported_nh3_ppm&quot;: [
+      11.0,
+      24.2,
+      26.8
+    ],
+    &quot;reported_ventilation_m3_h_head&quot;: [
+      87.1,
+      44.3,
+      31.5
+    ],
+    &quot;same_animals&quot;: false,
+    &quot;same_room&quot;: true,
+    &quot;source_id&quot;: &quot;groundchannel_2025.xml&quot;
+  }
+}</pre><h2>미확보·전용 한계</h2><ul><li>순배출은 같은 체적·수분 기준의 유량과 유입/배기 농도를 결합한 수지입니다. 유입 공기는 외기 대표값과 다를 수 있습니다. 바이패스·누설·다른 배출구가 빠지면 농장 전체 배출이 아닙니다.</li><li>NH3는 ppm(부피분율), 직접 PM은 µg/m³입니다. NH3의 온도·압력은 체적유량과 같은 기준이어야 합니다. 건식/습식·표준/실제 상태의 불일치는 자동 보정하지 않습니다.</li><li>장성 공개 자료는39회 측정의 회차 평균입니다. 시간별 원시 관측·회차별 정확한 측정시간은 확보되지 않았습니다. 회차 안의 평균유량×평균농도와 동시 곱의 평균은 다를 수 있습니다.</li><li>원문 NH3 환산식의 T는 측정 공기온도로만 설명되어 위치가 불명확합니다. 선택한 실내/외기 온도 기준과 고도 기반100.4436kPa 적용은 재계산 가정입니다. 공표 EF를 덮어쓰지 않습니다.</li><li>발표된 kg/두/년 계수는 표본 배출속도의 연환산입니다. 실제 연간 총배출 관측·대한민국 평균·현재 농장 계수가 아닙니다. 겨울 측정은 자돈/육성비육 각1회입니다.</li><li>계절·사육군·돈사·기상·분뇨 조건이 다릅니다. 두 조건의 순배출 차이는 사료·환기·설비 정책의 인과효과가 아닙니다. 저단백 실험의 ppm 감소율을 질량 감축률로 적용하지 않습니다.</li><li>TSP·PM10·PM2.5는 중첩 입경입니다. 서로 더하지 않습니다. 일부 원문 분획의 크기 역전과 n/a를 보존하며 임의로 정렬·보정·0 대체하지 않습니다.</li><li>NH3와 직접 PM의 결과는2차 PM2.5 농도·지역 배출 감축·건강편익·전체 순편익으로 자동 전환되지 않습니다. 같은 사업의 실제 설치·운영 지급액은 미확보입니다.</li></ul><h2>출처와 보존 해시</h2><p><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10649674/fullTextXML">장성 상업돈사 관측 연구 (2023)</a><br>SHA256 e30d96065f87a0b3c411da00b4661a2eea3dff56c5bc217ed81b726eb538a10c</p><p><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC10649674.1/animals-13-03347-s001.zip?md5=77412467c7cb2a48fc2c2a2aae96135a">장성 측정별 보충자료 (공개 NLM,2023)</a><br>SHA256 ea2f47719dea26824325c05cb407935e2c762f05293fe07bf6e26ca919a0d0ac</p><p><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC10649674.1/PMC10649674.1.json">NLM 공개자료 버전·이용조건 메타데이터</a><br>SHA256 1515ac68e86f8d30a0b658a76e101df6b9f85733f62e134724ac54324eef1dac</p><p><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12248801/fullTextXML">국내 지하채널 돈사 계절 관측 (2025)</a><br>SHA256 43f6eb011909f31aebd390d0f029907002d79f1d9d6e8da7291e4ce1de963672</p><p><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12248801.1/animals-15-01892-s001.zip?md5=d622ca7254897e635fe325ecafce90fc">지하채널 돈사 보충자료 (공개 NLM,2025)</a><br>SHA256 6d42791ee1216324f3e51feb53f4e376503aa18eab028774029ffddaa2f880dc</p><p><a href="https://www.nias.go.kr/front/atis_FarmingApply_view.do?cmCode=M091023194037455&amp;otptCode=CIEA014383">국립축산과학원 저단백 사료 공식 안내 (2024)</a><br>SHA256 021221803d561217b2d8558fc6964ed75108c8e973613808396d0b7a8052cdf6</p><p><a href="https://atis.rda.go.kr/sys/file/extrlDownloadFile.do?extrlAtchFileId=c0a4cd3f-637a-46c4-8824-ab9e63d0ef9f&amp;fileNmOpt=N">국립축산과학원 저단백 사료 실험 (2024)</a><br>SHA256 3a77b3626f698fb272289257d3c12202359f8c960475512375b00014d13393f4</p><p><a href="https://www.ejast.org/archive/view_article?pid=jast-58-0-37">국내 단계별 사료·질소수지·비용 실험 (2016)</a><br>SHA256 ce70f883eba036580d46a268d4515f6a25efb76a15374923a65599076b65c704</p><p>계산 기록 지문: 94c5bf6a9c24ec90bffcbcee9b8cd9e098564bfc10a83ddcf25a9e46240bd996</p><details><summary>전체 기록과 버전</summary><pre>{
+  &quot;data_versions&quot;: {
+    &quot;planning/farm_flux.py&quot;: &quot;c3ce6545a1501fddbf7781ad1033785922853c6fb33218e3b9de8f0d92aae8e9&quot;,
+    &quot;records.json&quot;: &quot;c5939d299ac7668b4b3a8190ebd192d12377882ba877243ef91b793c56295b4d&quot;,
+    &quot;reporting/farm_flux.py&quot;: &quot;c5d9f7bbef4b159a064816b0ee462dffe8ef1f956cf9ce6162a8a19689d9793f&quot;,
+    &quot;source_manifest.json&quot;: &quot;53089192b88004fa4ba7e6dd6be1223dd7c2ba86f3d993483a7e64c363dcb9df&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;순배출은 같은 체적·수분 기준의 유량과 유입/배기 농도를 결합한 수지입니다. 유입 공기는 외기 대표값과 다를 수 있습니다. 바이패스·누설·다른 배출구가 빠지면 농장 전체 배출이 아닙니다.&quot;,
+    &quot;NH3는 ppm(부피분율), 직접 PM은 µg/m³입니다. NH3의 온도·압력은 체적유량과 같은 기준이어야 합니다. 건식/습식·표준/실제 상태의 불일치는 자동 보정하지 않습니다.&quot;,
+    &quot;장성 공개 자료는39회 측정의 회차 평균입니다. 시간별 원시 관측·회차별 정확한 측정시간은 확보되지 않았습니다. 회차 안의 평균유량×평균농도와 동시 곱의 평균은 다를 수 있습니다.&quot;,
+    &quot;원문 NH3 환산식의 T는 측정 공기온도로만 설명되어 위치가 불명확합니다. 선택한 실내/외기 온도 기준과 고도 기반100.4436kPa 적용은 재계산 가정입니다. 공표 EF를 덮어쓰지 않습니다.&quot;,
+    &quot;발표된 kg/두/년 계수는 표본 배출속도의 연환산입니다. 실제 연간 총배출 관측·대한민국 평균·현재 농장 계수가 아닙니다. 겨울 측정은 자돈/육성비육 각1회입니다.&quot;,
+    &quot;계절·사육군·돈사·기상·분뇨 조건이 다릅니다. 두 조건의 순배출 차이는 사료·환기·설비 정책의 인과효과가 아닙니다. 저단백 실험의 ppm 감소율을 질량 감축률로 적용하지 않습니다.&quot;,
+    &quot;TSP·PM10·PM2.5는 중첩 입경입니다. 서로 더하지 않습니다. 일부 원문 분획의 크기 역전과 n/a를 보존하며 임의로 정렬·보정·0 대체하지 않습니다.&quot;,
+    &quot;NH3와 직접 PM의 결과는2차 PM2.5 농도·지역 배출 감축·건강편익·전체 순편익으로 자동 전환되지 않습니다. 같은 사업의 실제 설치·운영 지급액은 미확보입니다.&quot;
+  ],
+  &quot;method&quot;: &quot;동일 기준의 유량×(배기−유입 농도) 수지. 구간별 곱을 시간 적분하며 음수 순흡수를 보존합니다. 농도에는 선형, 유량·농도를 함께 바꾸면 곱 관계입니다. 축분 질소 생성·휘산·기상 반응을 예측하는 학습·CFD 모형은 아닙니다.&quot;,
+  &quot;reference_snapshot&quot;: {
+    &quot;age_days&quot;: 23,
+    &quot;animals&quot;: 313,
+    &quot;concentrations&quot;: {
+      &quot;NH3&quot;: {
+        &quot;background&quot;: 0.0,
+        &quot;outlet&quot;: 13.87,
+        &quot;reported_annualized_ef_kg_head_year&quot;: 0.91,
+        &quot;reported_net&quot;: 13.87,
+        &quot;unit&quot;: &quot;ppm&quot;
+      },
+      &quot;PM10&quot;: {
+        &quot;background&quot;: 20.63,
+        &quot;outlet&quot;: 184.27,
+        &quot;reported_annualized_ef_kg_head_year&quot;: 0.02,
+        &quot;reported_net&quot;: 163.65,
+        &quot;unit&quot;: &quot;µg/m³&quot;
+      },
+      &quot;PM2.5&quot;: {
+        &quot;background&quot;: 10.88,
+        &quot;outlet&quot;: 134.68,
+        &quot;reported_annualized_ef_kg_head_year&quot;: 0.01,
+        &quot;reported_net&quot;: 123.81,
+        &quot;unit&quot;: &quot;µg/m³&quot;
+      },
+      &quot;TSP&quot;: {
+        &quot;background&quot;: 35.03,
+        &quot;outlet&quot;: 322.72,
+        &quot;reported_annualized_ef_kg_head_year&quot;: 0.03,
+        &quot;reported_net&quot;: 287.69,
+        &quot;unit&quot;: &quot;µg/m³&quot;
+      }
+    },
+    &quot;date&quot;: &quot;2020-05-21&quot;,
+    &quot;exact_measurement_hours&quot;: null,
+    &quot;group&quot;: &quot;piglet&quot;,
+    &quot;group_label&quot;: &quot;자돈&quot;,
+    &quot;id&quot;: &quot;piglet-2020-05-21&quot;,
+    &quot;indoor_relative_humidity_pct&quot;: 60.0,
+    &quot;indoor_temperature_c&quot;: 27.9,
+    &quot;locator&quot;: {
+      &quot;data_row_on_page&quot;: 1,
+      &quot;pdf_page&quot;: 2,
+      &quot;table&quot;: &quot;S1&quot;
+    },
+    &quot;measured_pressure_kpa&quot;: null,
+    &quot;outdoor_relative_humidity_pct&quot;: 54.5,
+    &quot;outdoor_temperature_c&quot;: 23.6,
+    &quot;quality_flags&quot;: [
+      &quot;PM10: 표시 반올림값의 차분과 공표EC 차이;원문값 보존&quot;,
+      &quot;PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존&quot;
+    ],
+    &quot;raw_cells&quot;: [
+      &quot;20.05.21&quot;,
+      &quot;313&quot;,
+      &quot;23&quot;,
+      &quot;3394&quot;,
+      &quot;23.6&quot;,
+      &quot;54.5&quot;,
+      &quot;27.9&quot;,
+      &quot;60.0&quot;,
+      &quot;0.00&quot;,
+      &quot;35.03&quot;,
+      &quot;20.63&quot;,
+      &quot;10.88&quot;,
+      &quot;13.87&quot;,
+      &quot;322.72&quot;,
+      &quot;184.27&quot;,
+      &quot;134.68&quot;,
+      &quot;13.87&quot;,
+      &quot;0.91&quot;,
+      &quot;287.69&quot;,
+      &quot;0.03&quot;,
+      &quot;163.65&quot;,
+      &quot;0.02&quot;,
+      &quot;123.81&quot;,
+      &quot;0.01&quot;
+    ],
+    &quot;source_assumed_pressure_kpa&quot;: 100.4436,
+    &quot;source_id&quot;: &quot;animals-13-03347-s001.zip&quot;,
+    &quot;status&quot;: &quot;공개 논문 회차 평균;원시 시간별 관측 아님&quot;,
+    &quot;ventilation_m3_h&quot;: 3394.0
+  },
+  &quot;request&quot;: {
+    &quot;confirmed&quot;: true,
+    &quot;hours&quot;: null,
+    &quot;mode&quot;: &quot;public&quot;,
+    &quot;observation_id&quot;: &quot;piglet-2020-05-21&quot;,
+    &quot;period_note&quot;: &quot;&quot;,
+    &quot;pollutant&quot;: &quot;NH3&quot;,
+    &quot;question&quot;: &quot;장성 돈사 공개 측정자료로 암모니아 시간당 배출량을 확인해줘&quot;,
+    &quot;temperature_basis&quot;: &quot;indoor&quot;
+  },
+  &quot;research_snapshot&quot;: {
+    &quot;intervention_references&quot;: [
+      {
+        &quot;actual_feed_paid_krw&quot;: null,
+        &quot;arithmetic_mean_phase_reduction_pct&quot;: 44.35333333333333,
+        &quot;days&quot;: 83,
+        &quot;head_per_room&quot;: 48,
+        &quot;id&quot;: &quot;nias-low-protein-2024&quot;,
+        &quot;nh3_mass_reduction_kg&quot;: null,
+        &quot;note&quot;: &quot;47%의 가중 정의·각 단계 시간 미확보. 세 단계 단순평균과 다르며 임의로 고치지 않음. 농도효율을 질량효율로 전용 금지.&quot;,
+        &quot;outlet_nh3_ppm_control&quot;: [
+          9.35,
+          10.3,
+          8.48
+        ],
+        &quot;outlet_nh3_ppm_treatment&quot;: [
+          4.07,
+          6.08,
+          5.46
+        ],
+        &quot;reported_overall_reduction_pct&quot;: 47,
+        &quot;reported_phase_reduction_pct&quot;: [
+          56.48,
+          40.94,
+          35.64
+        ],
+        &quot;reuse&quot;: &quot;공공누리2유형:출처표시·상업적 이용금지. 원문/이미지 외부 재배포 없음. 로컬 검토 사실·조건만 보존.&quot;,
+        &quot;room_count&quot;: 2,
+        &quot;source_id&quot;: &quot;nias_lowprotein_2024.hwpx&quot;,
+        &quot;treatment_protein_change_percentage_points&quot;: -4,
+        &quot;ventilation_m3_h&quot;: null
+      },
+      {
+        &quot;actual_feed_paid_krw&quot;: null,
+        &quot;cost_basis&quot;: &quot;당시 실험사료 비용 산정;현재가격·실제지급 검증 아님&quot;,
+        &quot;groups&quot;: [
+          &quot;CON&quot;,
+          &quot;P4&quot;,
+          &quot;P5&quot;,
+          &quot;LP5&quot;
+        ],
+        &quot;id&quot;: &quot;snu-phase-feed-2016&quot;,
+        &quot;locator&quot;: &quot;Table8 protein main effects&quot;,
+        &quot;nh3_emissions_measured&quot;: false,
+        &quot;note&quot;: &quot;단백질 주효과 평균,에너지×단백질8개 조합 셀값 아님. 비용차이 통계적 유의성 미확인. 질소배설 Table6는 별도24두시험;NIAS2024농도시험과 같은 현장/돼지로 결합하지 않음.&quot;,
+        &quot;reported_13_week_feed_cost_krw_head&quot;: [
+          87585,
+          84230,
+          87326,
+          82023
+        ],
+        &quot;reported_p_value&quot;: 0.55,
+        &quot;source_id&quot;: &quot;snu_phasefeed_2016.html&quot;
+      }
+    ],
+    &quot;missing_fields&quot;: [
+      &quot;회차별 정확한 측정시간&quot;,
+      &quot;회차 안 동시 시간별 유량·농도 원시값&quot;,
+      &quot;NH3환산T위치·유량 기준상태·수분 보정 상세&quot;,
+      &quot;실제 돈방유입 농도(본문 외기언덕 대용)&quot;,
+      &quot;같은현장 개입 전후·비교군&quot;,
+      &quot;같은현장 실제 설치·운영 지급액&quot;,
+      &quot;NH3→2차PM 농도반응·건강자료&quot;
+    ],
+    &quot;seasonal_reference&quot;: {
+      &quot;au_live_mass_kg&quot;: 500,
+      &quot;days&quot;: [
+        14,
+        16,
+        16
+      ],
+      &quot;head&quot;: [
+        171,
+        161,
+        176
+      ],
+      &quot;intervention_control&quot;: false,
+      &quot;labels&quot;: [
+        &quot;여름2020&quot;,
+        &quot;늦가을2019&quot;,
+        &quot;겨울2019&quot;
+      ],
+      &quot;locator&quot;: &quot;Table1/3;Methods2.1;SupplementS4/S5&quot;,
+      &quot;note&quot;: &quot;같은 방의 다른 계절·사육군. 공표계절평균 곱으로 일별 배출을 재생하지 않음. 설치/운영 지급액 미확보.&quot;,
+      &quot;reported_nh3_g_day_au&quot;: [
+        111.0,
+        125.0,
+        107.1
+      ],
+      &quot;reported_nh3_ppm&quot;: [
+        11.0,
+        24.2,
+        26.8
+      ],
+      &quot;reported_ventilation_m3_h_head&quot;: [
+        87.1,
+        44.3,
+        31.5
+      ],
+      &quot;same_animals&quot;: false,
+      &quot;same_room&quot;: true,
+      &quot;source_id&quot;: &quot;groundchannel_2025.xml&quot;
+    }
+  },
+  &quot;result&quot;: {
+    &quot;actual_incremental_om_paid_krw&quot;: null,
+    &quot;actual_installation_paid_krw&quot;: null,
+    &quot;causal_policy_reduction_kg&quot;: null,
+    &quot;diagnostic_annualized_ef_kg_head_year&quot;: 0.9004033036467848,
+    &quot;full_net_benefit_krw&quot;: null,
+    &quot;g_head_h&quot;: 0.10278576525648228,
+    &quot;health_benefit_krw&quot;: null,
+    &quot;kg_h&quot;: 0.03217194452527895,
+    &quot;missing&quot;: [],
+    &quot;period_mass_kg&quot;: null,
+    &quot;published_annualized_ef_kg_head_year&quot;: 0.91,
+    &quot;secondary_pm25_reduction_kg&quot;: null
+  },
+  &quot;rows&quot;: [
+    {
+      &quot;kg_h&quot;: 0.03217194452527895,
+      &quot;missing&quot;: [],
+      &quot;net_concentration&quot;: 13.87,
+      &quot;observation_id&quot;: &quot;piglet-2020-05-21&quot;
+    }
+  ],
+  &quot;schema&quot;: &quot;farm-flux-v1&quot;,
+  &quot;source_snapshot&quot;: {
+    &quot;archive_member&quot;: {
+      &quot;bytes&quot;: 222380,
+      &quot;name&quot;: &quot;animals-2669095-SI.pdf&quot;,
+      &quot;sha256&quot;: &quot;4e8523e264ce90621905ca88347f929df32f30db592c6c39b6b59d0d07f2164c&quot;,
+      &quot;source_id&quot;: &quot;animals-13-03347-s001.zip&quot;
+    },
+    &quot;as_of&quot;: &quot;2026-10-24&quot;,
+    &quot;attribution&quot;: &quot;NIH NLM NCBI PMC Article Datasets와 원저자/학술지에 출처 표시.2026-10-24 수집시점 보존본;최신값 보장·기관 보증 아님.&quot;,
+    &quot;no_paid_cost_or_causal_join&quot;: true,
+    &quot;schema&quot;: &quot;farm-flux-manifest-v1&quot;,
+    &quot;sources&quot;: [
+      {
+        &quot;bytes&quot;: 150906,
+        &quot;content_type&quot;: &quot;application/xml&quot;,
+        &quot;final_url&quot;: &quot;https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10649674/fullTextXML&quot;,
+        &quot;id&quot;: &quot;commercial_2023.xml&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/agri_followup_2026-10-24/commercial_2023.xml&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T15:45:16.399590+00:00&quot;,
+        &quot;sha256&quot;: &quot;e30d96065f87a0b3c411da00b4661a2eea3dff56c5bc217ed81b726eb538a10c&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;장성 상업돈사 관측 연구 (2023)&quot;,
+        &quot;url&quot;: &quot;https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10649674/fullTextXML&quot;
+      },
+      {
+        &quot;bytes&quot;: 206971,
+        &quot;declared_md5&quot;: &quot;77412467c7cb2a48fc2c2a2aae96135a&quot;,
+        &quot;id&quot;: &quot;animals-13-03347-s001.zip&quot;,
+        &quot;license_code&quot;: &quot;CC BY&quot;,
+        &quot;metadata_file&quot;: &quot;PMC10649674.1-metadata.json&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/agri_followup_2026-10-24/animals-13-03347-s001.zip&quot;,
+        &quot;repository&quot;: &quot;NIH NLM NCBI PMC Article Datasets, current public Cloud Service&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T15:51:13.534168+00:00&quot;,
+        &quot;sha256&quot;: &quot;ea2f47719dea26824325c05cb407935e2c762f05293fe07bf6e26ca919a0d0ac&quot;,
+        &quot;source_article_id&quot;: &quot;PMC10649674&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;장성 측정별 보충자료 (공개 NLM,2023)&quot;,
+        &quot;url&quot;: &quot;https://pmc-oa-opendata.s3.amazonaws.com/PMC10649674.1/animals-13-03347-s001.zip?md5=77412467c7cb2a48fc2c2a2aae96135a&quot;
+      },
+      {
+        &quot;bytes&quot;: 1150,
+        &quot;id&quot;: &quot;PMC10649674.1-metadata.json&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/agri_followup_2026-10-24/PMC10649674.1-metadata.json&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T15:50:51.602672+00:00&quot;,
+        &quot;sha256&quot;: &quot;1515ac68e86f8d30a0b658a76e101df6b9f85733f62e134724ac54324eef1dac&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;NLM 공개자료 버전·이용조건 메타데이터&quot;,
+        &quot;url&quot;: &quot;https://pmc-oa-opendata.s3.amazonaws.com/PMC10649674.1/PMC10649674.1.json&quot;
+      },
+      {
+        &quot;bytes&quot;: 131626,
+        &quot;content_type&quot;: &quot;application/xml&quot;,
+        &quot;final_url&quot;: &quot;https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12248801/fullTextXML&quot;,
+        &quot;id&quot;: &quot;groundchannel_2025.xml&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/agri_followup_2026-10-24/groundchannel_2025.xml&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T15:45:16.296321+00:00&quot;,
+        &quot;sha256&quot;: &quot;43f6eb011909f31aebd390d0f029907002d79f1d9d6e8da7291e4ce1de963672&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;국내 지하채널 돈사 계절 관측 (2025)&quot;,
+        &quot;url&quot;: &quot;https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12248801/fullTextXML&quot;
+      },
+      {
+        &quot;bytes&quot;: 819309,
+        &quot;declared_md5&quot;: &quot;d622ca7254897e635fe325ecafce90fc&quot;,
+        &quot;id&quot;: &quot;animals-15-01892-s001.zip&quot;,
+        &quot;license_code&quot;: &quot;CC BY&quot;,
+        &quot;metadata_file&quot;: &quot;PMC12248801.1-metadata.json&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/agri_followup_2026-10-24/animals-15-01892-s001.zip&quot;,
+        &quot;repository&quot;: &quot;NIH NLM NCBI PMC Article Datasets, current public Cloud Service&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T15:51:14.018309+00:00&quot;,
+        &quot;sha256&quot;: &quot;6d42791ee1216324f3e51feb53f4e376503aa18eab028774029ffddaa2f880dc&quot;,
+        &quot;source_article_id&quot;: &quot;PMC12248801&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;지하채널 돈사 보충자료 (공개 NLM,2025)&quot;,
+        &quot;url&quot;: &quot;https://pmc-oa-opendata.s3.amazonaws.com/PMC12248801.1/animals-15-01892-s001.zip?md5=d622ca7254897e635fe325ecafce90fc&quot;
+      },
+      {
+        &quot;bytes&quot;: 101067,
+        &quot;content_type&quot;: &quot;text/html;charset=utf-8&quot;,
+        &quot;final_url&quot;: &quot;https://www.nias.go.kr/front/atis_FarmingApply_view.do?cmCode=M091023194037455&amp;otptCode=CIEA014383&quot;,
+        &quot;id&quot;: &quot;nias_lowprotein_2024.html&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/agri_followup_2026-10-23/nias_lowprotein_2024.html&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T11:33:04.639186+00:00&quot;,
+        &quot;sha256&quot;: &quot;021221803d561217b2d8558fc6964ed75108c8e973613808396d0b7a8052cdf6&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;국립축산과학원 저단백 사료 공식 안내 (2024)&quot;,
+        &quot;url&quot;: &quot;https://www.nias.go.kr/front/atis_FarmingApply_view.do?cmCode=M091023194037455&amp;otptCode=CIEA014383&quot;
+      },
+      {
+        &quot;bytes&quot;: 259234,
+        &quot;content_type&quot;: &quot;application/octet-stream;charset=UTF-8&quot;,
+        &quot;final_url&quot;: &quot;https://atis.rda.go.kr/sys/file/extrlDownloadFile.do?extrlAtchFileId=c0a4cd3f-637a-46c4-8824-ab9e63d0ef9f&amp;fileNmOpt=N&quot;,
+        &quot;id&quot;: &quot;nias_lowprotein_2024.hwpx&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/agri_followup_2026-10-23/nias_lowprotein_2024.hwpx&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T11:33:05.291044+00:00&quot;,
+        &quot;sha256&quot;: &quot;3a77b3626f698fb272289257d3c12202359f8c960475512375b00014d13393f4&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;국립축산과학원 저단백 사료 실험 (2024)&quot;,
+        &quot;url&quot;: &quot;https://atis.rda.go.kr/sys/file/extrlDownloadFile.do?extrlAtchFileId=c0a4cd3f-637a-46c4-8824-ab9e63d0ef9f&amp;fileNmOpt=N&quot;
+      },
+      {
+        &quot;bytes&quot;: 232746,
+        &quot;content_type&quot;: &quot;text/html; charset=UTF-8&quot;,
+        &quot;final_url&quot;: &quot;https://www.ejast.org/archive/view_article?pid=jast-58-0-37&quot;,
+        &quot;id&quot;: &quot;snu_phasefeed_2016.html&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/agri_followup_2026-10-23/snu_phasefeed_2016.html&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T11:33:04.675185+00:00&quot;,
+        &quot;sha256&quot;: &quot;ce70f883eba036580d46a268d4515f6a25efb76a15374923a65599076b65c704&quot;,
+        &quot;status_code&quot;: 200,
+        &quot;title&quot;: &quot;국내 단계별 사료·질소수지·비용 실험 (2016)&quot;,
+        &quot;url&quot;: &quot;https://www.ejast.org/archive/view_article?pid=jast-58-0-37&quot;
+      }
+    ]
+  }
+}</pre></details></html>

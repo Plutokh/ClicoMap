@@ -1,0 +1,3286 @@
+{
+  "schema": "farm-flux-sources-v1",
+  "as_of": "2026-10-24",
+  "site": "전남 장성 상업 양돈장",
+  "observational_scope": "2020-05~2021-10,자돈20회/육성비육19회,각6h이상 주간측정;정확한 회차시간과 시간별 원시값 미확보",
+  "observations": [
+    {
+      "id": "piglet-2020-05-21",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2020-05-21",
+      "animals": 313,
+      "age_days": 23,
+      "ventilation_m3_h": 3394.0,
+      "outdoor_temperature_c": 23.6,
+      "outdoor_relative_humidity_pct": 54.5,
+      "indoor_temperature_c": 27.9,
+      "indoor_relative_humidity_pct": 60.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 13.87,
+          "reported_net": 13.87,
+          "reported_annualized_ef_kg_head_year": 0.91
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 35.03,
+          "outlet": 322.72,
+          "reported_net": 287.69,
+          "reported_annualized_ef_kg_head_year": 0.03
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 20.63,
+          "outlet": 184.27,
+          "reported_net": 163.65,
+          "reported_annualized_ef_kg_head_year": 0.02
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 10.88,
+          "outlet": 134.68,
+          "reported_net": 123.81,
+          "reported_annualized_ef_kg_head_year": 0.01
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 2,
+        "data_row_on_page": 1
+      },
+      "raw_cells": [
+        "20.05.21",
+        "313",
+        "23",
+        "3394",
+        "23.6",
+        "54.5",
+        "27.9",
+        "60.0",
+        "0.00",
+        "35.03",
+        "20.63",
+        "10.88",
+        "13.87",
+        "322.72",
+        "184.27",
+        "134.68",
+        "13.87",
+        "0.91",
+        "287.69",
+        "0.03",
+        "163.65",
+        "0.02",
+        "123.81",
+        "0.01"
+      ],
+      "quality_flags": [
+        "PM10: 표시 반올림값의 차분과 공표EC 차이;원문값 보존",
+        "PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2020-06-05",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2020-06-05",
+      "animals": 421,
+      "age_days": 33,
+      "ventilation_m3_h": 16617.0,
+      "outdoor_temperature_c": 29.2,
+      "outdoor_relative_humidity_pct": 57.4,
+      "indoor_temperature_c": 31.2,
+      "indoor_relative_humidity_pct": 55.4,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.36,
+          "outlet": 1.76,
+          "reported_net": 1.4,
+          "reported_annualized_ef_kg_head_year": 0.33
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 196.22,
+          "outlet": 291.28,
+          "reported_net": 95.06,
+          "reported_annualized_ef_kg_head_year": 0.03
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 127.0,
+          "outlet": null,
+          "reported_net": null,
+          "reported_annualized_ef_kg_head_year": null
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 27.6,
+          "outlet": 105.61,
+          "reported_net": 78.01,
+          "reported_annualized_ef_kg_head_year": 0.03
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 2,
+        "data_row_on_page": 2
+      },
+      "raw_cells": [
+        "20.06.05",
+        "421",
+        "33",
+        "16617",
+        "29.2",
+        "57.4",
+        "31.2",
+        "55.4",
+        "0.36",
+        "196.22",
+        "127.00",
+        "27.60",
+        "1.76",
+        "291.28",
+        "n/a",
+        "105.61",
+        "1.40",
+        "0.33",
+        "95.06",
+        "0.03",
+        "n/a",
+        "n/a",
+        "78.01",
+        "0.03"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2020-06-16",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2020-06-16",
+      "animals": 421,
+      "age_days": 44,
+      "ventilation_m3_h": 11601.0,
+      "outdoor_temperature_c": 27.3,
+      "outdoor_relative_humidity_pct": 52.7,
+      "indoor_temperature_c": 29.1,
+      "indoor_relative_humidity_pct": 60.9,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.12,
+          "outlet": 2.31,
+          "reported_net": 2.19,
+          "reported_annualized_ef_kg_head_year": 0.36
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 80.02,
+          "outlet": 253.63,
+          "reported_net": 173.61,
+          "reported_annualized_ef_kg_head_year": 0.04
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 37.63,
+          "outlet": 70.02,
+          "reported_net": 32.39,
+          "reported_annualized_ef_kg_head_year": 0.01
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 18.38,
+          "outlet": 51.65,
+          "reported_net": 33.28,
+          "reported_annualized_ef_kg_head_year": 0.01
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 2,
+        "data_row_on_page": 3
+      },
+      "raw_cells": [
+        "20.06.16",
+        "421",
+        "44",
+        "11601",
+        "27.3",
+        "52.7",
+        "29.1",
+        "60.9",
+        "0.12",
+        "80.02",
+        "37.63",
+        "18.38",
+        "2.31",
+        "253.63",
+        "70.02",
+        "51.65",
+        "2.19",
+        "0.36",
+        "173.61",
+        "0.04",
+        "32.39",
+        "0.01",
+        "33.28",
+        "0.01"
+      ],
+      "quality_flags": [
+        "PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2020-06-23",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2020-06-23",
+      "animals": 421,
+      "age_days": 51,
+      "ventilation_m3_h": 16617.0,
+      "outdoor_temperature_c": 30.7,
+      "outdoor_relative_humidity_pct": 50.3,
+      "indoor_temperature_c": 30.0,
+      "indoor_relative_humidity_pct": 55.1,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.22,
+          "outlet": 1.54,
+          "reported_net": 1.32,
+          "reported_annualized_ef_kg_head_year": 0.31
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 102.02,
+          "outlet": 246.97,
+          "reported_net": 144.95,
+          "reported_annualized_ef_kg_head_year": 0.05
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 30.13,
+          "outlet": 100.69,
+          "reported_net": 70.56,
+          "reported_annualized_ef_kg_head_year": 0.02
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 16.63,
+          "outlet": null,
+          "reported_net": null,
+          "reported_annualized_ef_kg_head_year": null
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 2,
+        "data_row_on_page": 4
+      },
+      "raw_cells": [
+        "20.06.23",
+        "421",
+        "51",
+        "16617",
+        "30.7",
+        "50.3",
+        "30.0",
+        "55.1",
+        "0.22",
+        "102.02",
+        "30.13",
+        "16.63",
+        "1.54",
+        "246.97",
+        "100.69",
+        "n/a",
+        "1.32",
+        "0.31",
+        "144.95",
+        "0.05",
+        "70.56",
+        "0.02",
+        "n/a",
+        "n/a"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2020-08-20",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2020-08-20",
+      "animals": 383,
+      "age_days": 47,
+      "ventilation_m3_h": 18728.0,
+      "outdoor_temperature_c": 34.8,
+      "outdoor_relative_humidity_pct": 56.6,
+      "indoor_temperature_c": 32.7,
+      "indoor_relative_humidity_pct": 66.6,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.15,
+          "outlet": 1.41,
+          "reported_net": 1.26,
+          "reported_annualized_ef_kg_head_year": 0.36
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 58.22,
+          "outlet": 144.16,
+          "reported_net": 85.94,
+          "reported_annualized_ef_kg_head_year": 0.04
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 23.38,
+          "outlet": 87.77,
+          "reported_net": 64.4,
+          "reported_annualized_ef_kg_head_year": 0.03
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 16.0,
+          "outlet": 58.87,
+          "reported_net": 42.87,
+          "reported_annualized_ef_kg_head_year": 0.02
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 2,
+        "data_row_on_page": 5
+      },
+      "raw_cells": [
+        "20.08.20",
+        "383",
+        "47",
+        "18728",
+        "34.8",
+        "56.6",
+        "32.7",
+        "66.6",
+        "0.15",
+        "58.22",
+        "23.38",
+        "16.00",
+        "1.41",
+        "144.16",
+        "87.77",
+        "58.87",
+        "1.26",
+        "0.36",
+        "85.94",
+        "0.04",
+        "64.40",
+        "0.03",
+        "42.87",
+        "0.02"
+      ],
+      "quality_flags": [
+        "PM10: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2020-08-28",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2020-08-28",
+      "animals": 383,
+      "age_days": 55,
+      "ventilation_m3_h": 17582.0,
+      "outdoor_temperature_c": 32.8,
+      "outdoor_relative_humidity_pct": 67.2,
+      "indoor_temperature_c": 32.1,
+      "indoor_relative_humidity_pct": 71.7,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 1.33,
+          "reported_net": 1.33,
+          "reported_annualized_ef_kg_head_year": 0.36
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 35.96,
+          "outlet": 72.76,
+          "reported_net": 36.79,
+          "reported_annualized_ef_kg_head_year": 0.01
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 17.91,
+          "outlet": 53.78,
+          "reported_net": 35.87,
+          "reported_annualized_ef_kg_head_year": 0.01
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 7.73,
+          "outlet": 22.84,
+          "reported_net": 15.12,
+          "reported_annualized_ef_kg_head_year": 0.01
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 2,
+        "data_row_on_page": 6
+      },
+      "raw_cells": [
+        "20.08.28",
+        "383",
+        "55",
+        "17582",
+        "32.8",
+        "67.2",
+        "32.1",
+        "71.7",
+        "0.00",
+        "35.96",
+        "17.91",
+        "7.73",
+        "1.33",
+        "72.76",
+        "53.78",
+        "22.84",
+        "1.33",
+        "0.36",
+        "36.79",
+        "0.01",
+        "35.87",
+        "0.01",
+        "15.12",
+        "0.01"
+      ],
+      "quality_flags": [
+        "TSP: 표시 반올림값의 차분과 공표EC 차이;원문값 보존",
+        "PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2020-09-24",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2020-09-24",
+      "animals": 403,
+      "age_days": 26,
+      "ventilation_m3_h": 4399.0,
+      "outdoor_temperature_c": 26.0,
+      "outdoor_relative_humidity_pct": 56.6,
+      "indoor_temperature_c": 27.6,
+      "indoor_relative_humidity_pct": 70.4,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.01,
+          "outlet": 10.81,
+          "reported_net": 10.8,
+          "reported_annualized_ef_kg_head_year": 0.71
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 42.93,
+          "outlet": 145.39,
+          "reported_net": 102.46,
+          "reported_annualized_ef_kg_head_year": 0.01
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 15.0,
+          "outlet": 71.49,
+          "reported_net": 56.49,
+          "reported_annualized_ef_kg_head_year": 0.01
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 4.67,
+          "outlet": 31.14,
+          "reported_net": 26.47,
+          "reported_annualized_ef_kg_head_year": 0.0
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 2,
+        "data_row_on_page": 7
+      },
+      "raw_cells": [
+        "20.09.24",
+        "403",
+        "26",
+        "4399",
+        "26.0",
+        "56.6",
+        "27.6",
+        "70.4",
+        "0.01",
+        "42.93",
+        "15.00",
+        "4.67",
+        "10.81",
+        "145.39",
+        "71.49",
+        "31.14",
+        "10.80",
+        "0.71",
+        "102.46",
+        "0.01",
+        "56.49",
+        "0.01",
+        "26.47",
+        "0.00"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2020-10-06",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2020-10-06",
+      "animals": 404,
+      "age_days": 38,
+      "ventilation_m3_h": 2950.0,
+      "outdoor_temperature_c": 19.7,
+      "outdoor_relative_humidity_pct": 46.0,
+      "indoor_temperature_c": 29.6,
+      "indoor_relative_humidity_pct": 76.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 8.81,
+          "reported_net": 8.81,
+          "reported_annualized_ef_kg_head_year": 0.4
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 38.49,
+          "outlet": 968.38,
+          "reported_net": 929.89,
+          "reported_annualized_ef_kg_head_year": 0.06
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 30.36,
+          "outlet": 377.48,
+          "reported_net": 347.13,
+          "reported_annualized_ef_kg_head_year": 0.02
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 24.4,
+          "outlet": 86.04,
+          "reported_net": 61.64,
+          "reported_annualized_ef_kg_head_year": 0.0
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 2,
+        "data_row_on_page": 8
+      },
+      "raw_cells": [
+        "20.10.06",
+        "404",
+        "38",
+        "2950",
+        "19.7",
+        "46.0",
+        "29.6",
+        "76.0",
+        "0.00",
+        "38.49",
+        "30.36",
+        "24.40",
+        "8.81",
+        "968.38",
+        "377.48",
+        "86.04",
+        "8.81",
+        "0.40",
+        "929.89",
+        "0.06",
+        "347.13",
+        "0.02",
+        "61.64",
+        "0.00"
+      ],
+      "quality_flags": [
+        "PM10: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2020-10-22",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2020-10-22",
+      "animals": 389,
+      "age_days": 54,
+      "ventilation_m3_h": 2771.0,
+      "outdoor_temperature_c": 17.5,
+      "outdoor_relative_humidity_pct": 64.7,
+      "indoor_temperature_c": 28.1,
+      "indoor_relative_humidity_pct": 77.5,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 7.56,
+          "reported_net": 7.56,
+          "reported_annualized_ef_kg_head_year": 0.33
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 188.17,
+          "outlet": 645.88,
+          "reported_net": 457.71,
+          "reported_annualized_ef_kg_head_year": 0.03
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 124.0,
+          "outlet": 436.12,
+          "reported_net": 312.12,
+          "reported_annualized_ef_kg_head_year": 0.02
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 34.86,
+          "outlet": 121.54,
+          "reported_net": 86.68,
+          "reported_annualized_ef_kg_head_year": 0.01
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 2,
+        "data_row_on_page": 9
+      },
+      "raw_cells": [
+        "20.10.22",
+        "389",
+        "54",
+        "2771",
+        "17.5",
+        "64.7",
+        "28.1",
+        "77.5",
+        "0.00",
+        "188.17",
+        "124.00",
+        "34.86",
+        "7.56",
+        "645.88",
+        "436.12",
+        "121.54",
+        "7.56",
+        "0.33",
+        "457.71",
+        "0.03",
+        "312.12",
+        "0.02",
+        "86.68",
+        "0.01"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2020-11-05",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2020-11-05",
+      "animals": 389,
+      "age_days": 68,
+      "ventilation_m3_h": 2546.0,
+      "outdoor_temperature_c": 16.3,
+      "outdoor_relative_humidity_pct": 31.0,
+      "indoor_temperature_c": 26.8,
+      "indoor_relative_humidity_pct": 68.9,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 6.07,
+          "reported_net": 6.07,
+          "reported_annualized_ef_kg_head_year": 0.25
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 41.18,
+          "outlet": 727.38,
+          "reported_net": 686.2,
+          "reported_annualized_ef_kg_head_year": 0.04
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 30.43,
+          "outlet": 353.5,
+          "reported_net": 323.08,
+          "reported_annualized_ef_kg_head_year": 0.02
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 10.71,
+          "outlet": 165.44,
+          "reported_net": 154.73,
+          "reported_annualized_ef_kg_head_year": 0.01
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 2,
+        "data_row_on_page": 10
+      },
+      "raw_cells": [
+        "20.11.05",
+        "389",
+        "68",
+        "2546",
+        "16.3",
+        "31.0",
+        "26.8",
+        "68.9",
+        "0.00",
+        "41.18",
+        "30.43",
+        "10.71",
+        "6.07",
+        "727.38",
+        "353.50",
+        "165.44",
+        "6.07",
+        "0.25",
+        "686.20",
+        "0.04",
+        "323.08",
+        "0.02",
+        "154.73",
+        "0.01"
+      ],
+      "quality_flags": [
+        "PM10: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2021-02-18",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2021-02-18",
+      "animals": 307,
+      "age_days": 63,
+      "ventilation_m3_h": 934.0,
+      "outdoor_temperature_c": -1.0,
+      "outdoor_relative_humidity_pct": 64.2,
+      "indoor_temperature_c": 27.2,
+      "indoor_relative_humidity_pct": 81.1,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 5.79,
+          "reported_net": 5.79,
+          "reported_annualized_ef_kg_head_year": 0.12
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 62.55,
+          "outlet": 400.6,
+          "reported_net": 338.05,
+          "reported_annualized_ef_kg_head_year": 0.01
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 32.5,
+          "outlet": 252.51,
+          "reported_net": 220.01,
+          "reported_annualized_ef_kg_head_year": 0.01
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 9.75,
+          "outlet": 70.28,
+          "reported_net": 60.53,
+          "reported_annualized_ef_kg_head_year": 0.0
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 3,
+        "data_row_on_page": 1
+      },
+      "raw_cells": [
+        "21.02.18",
+        "307",
+        "63",
+        "934",
+        "-1.0",
+        "64.2",
+        "27.2",
+        "81.1",
+        "0.00",
+        "62.55",
+        "32.50",
+        "9.75",
+        "5.79",
+        "400.60",
+        "252.51",
+        "70.28",
+        "5.79",
+        "0.12",
+        "338.05",
+        "0.01",
+        "220.01",
+        "0.01",
+        "60.53",
+        "0.00"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2021-03-11",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2021-03-11",
+      "animals": 374,
+      "age_days": 28,
+      "ventilation_m3_h": 2030.0,
+      "outdoor_temperature_c": 15.9,
+      "outdoor_relative_humidity_pct": 39.3,
+      "indoor_temperature_c": 28.7,
+      "indoor_relative_humidity_pct": 67.3,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.02,
+          "outlet": 0.59,
+          "reported_net": 0.57,
+          "reported_annualized_ef_kg_head_year": 0.02
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 109.01,
+          "outlet": 467.59,
+          "reported_net": 358.58,
+          "reported_annualized_ef_kg_head_year": 0.02
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 73.13,
+          "outlet": 284.03,
+          "reported_net": 210.9,
+          "reported_annualized_ef_kg_head_year": 0.01
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 43.38,
+          "outlet": 218.29,
+          "reported_net": 174.91,
+          "reported_annualized_ef_kg_head_year": 0.01
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 3,
+        "data_row_on_page": 2
+      },
+      "raw_cells": [
+        "21.03.11",
+        "374",
+        "28",
+        "2030",
+        "15.9",
+        "39.3",
+        "28.7",
+        "67.3",
+        "0.02",
+        "109.01",
+        "73.13",
+        "43.38",
+        "0.59",
+        "467.59",
+        "284.03",
+        "218.29",
+        "0.57",
+        "0.02",
+        "358.58",
+        "0.02",
+        "210.90",
+        "0.01",
+        "174.91",
+        "0.01"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2021-03-30",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2021-03-30",
+      "animals": 374,
+      "age_days": 47,
+      "ventilation_m3_h": 2935.0,
+      "outdoor_temperature_c": 18.1,
+      "outdoor_relative_humidity_pct": 33.1,
+      "indoor_temperature_c": 28.1,
+      "indoor_relative_humidity_pct": 76.3,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 5.07,
+          "reported_net": 5.07,
+          "reported_annualized_ef_kg_head_year": 0.25
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 358.84,
+          "outlet": 974.07,
+          "reported_net": 615.24,
+          "reported_annualized_ef_kg_head_year": 0.04
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 244.88,
+          "outlet": 733.8,
+          "reported_net": 488.92,
+          "reported_annualized_ef_kg_head_year": 0.03
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 41.88,
+          "outlet": 164.7,
+          "reported_net": 122.82,
+          "reported_annualized_ef_kg_head_year": 0.01
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 3,
+        "data_row_on_page": 3
+      },
+      "raw_cells": [
+        "21.03.30",
+        "374",
+        "47",
+        "2935",
+        "18.1",
+        "33.1",
+        "28.1",
+        "76.3",
+        "0.00",
+        "358.84",
+        "244.88",
+        "41.88",
+        "5.07",
+        "974.07",
+        "733.80",
+        "164.70",
+        "5.07",
+        "0.25",
+        "615.24",
+        "0.04",
+        "488.92",
+        "0.03",
+        "122.82",
+        "0.01"
+      ],
+      "quality_flags": [
+        "TSP: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2021-04-14",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2021-04-14",
+      "animals": 374,
+      "age_days": 62,
+      "ventilation_m3_h": 2876.0,
+      "outdoor_temperature_c": 14.8,
+      "outdoor_relative_humidity_pct": 35.8,
+      "indoor_temperature_c": 28.0,
+      "indoor_relative_humidity_pct": 69.3,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 6.63,
+          "reported_net": 6.63,
+          "reported_annualized_ef_kg_head_year": 0.32
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 199.51,
+          "outlet": 469.87,
+          "reported_net": 270.37,
+          "reported_annualized_ef_kg_head_year": 0.02
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 146.3,
+          "outlet": 480.77,
+          "reported_net": 334.47,
+          "reported_annualized_ef_kg_head_year": 0.02
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 91.67,
+          "outlet": 167.2,
+          "reported_net": 75.53,
+          "reported_annualized_ef_kg_head_year": 0.01
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 3,
+        "data_row_on_page": 4
+      },
+      "raw_cells": [
+        "21.04.14",
+        "374",
+        "62",
+        "2876",
+        "14.8",
+        "35.8",
+        "28.0",
+        "69.3",
+        "0.00",
+        "199.51",
+        "146.30",
+        "91.67",
+        "6.63",
+        "469.87",
+        "480.77",
+        "167.20",
+        "6.63",
+        "0.32",
+        "270.37",
+        "0.02",
+        "334.47",
+        "0.02",
+        "75.53",
+        "0.01"
+      ],
+      "quality_flags": [
+        "TSP: 표시 반올림값의 차분과 공표EC 차이;원문값 보존",
+        "배기 PM10>TSP;분획별 별도 측정·불확도 확인 필요"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2021-05-13",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2021-05-13",
+      "animals": 389,
+      "age_days": 35,
+      "ventilation_m3_h": 14109.0,
+      "outdoor_temperature_c": 29.0,
+      "outdoor_relative_humidity_pct": 46.0,
+      "indoor_temperature_c": 30.6,
+      "indoor_relative_humidity_pct": 67.8,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 1.89,
+          "reported_net": 1.89,
+          "reported_annualized_ef_kg_head_year": 0.41
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 59.91,
+          "outlet": 424.77,
+          "reported_net": 364.86,
+          "reported_annualized_ef_kg_head_year": 0.12
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 40.0,
+          "outlet": 240.62,
+          "reported_net": 200.62,
+          "reported_annualized_ef_kg_head_year": 0.06
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 20.0,
+          "outlet": 93.4,
+          "reported_net": 73.4,
+          "reported_annualized_ef_kg_head_year": 0.02
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 3,
+        "data_row_on_page": 5
+      },
+      "raw_cells": [
+        "21.05.13",
+        "389",
+        "35",
+        "14109",
+        "29.0",
+        "46.0",
+        "30.6",
+        "67.8",
+        "0.00",
+        "59.91",
+        "40.00",
+        "20.00",
+        "1.89",
+        "424.77",
+        "240.62",
+        "93.40",
+        "1.89",
+        "0.41",
+        "364.86",
+        "0.12",
+        "200.62",
+        "0.06",
+        "73.40",
+        "0.02"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2021-06-09",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2021-06-09",
+      "animals": 351,
+      "age_days": 55,
+      "ventilation_m3_h": 17604.0,
+      "outdoor_temperature_c": 31.1,
+      "outdoor_relative_humidity_pct": 52.6,
+      "indoor_temperature_c": 31.6,
+      "indoor_relative_humidity_pct": 56.4,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 0.39,
+          "reported_net": 0.39,
+          "reported_annualized_ef_kg_head_year": 0.12
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 67.57,
+          "outlet": 327.31,
+          "reported_net": 259.74,
+          "reported_annualized_ef_kg_head_year": 0.11
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 33.17,
+          "outlet": 195.95,
+          "reported_net": 162.78,
+          "reported_annualized_ef_kg_head_year": 0.07
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 19.5,
+          "outlet": 106.83,
+          "reported_net": 87.33,
+          "reported_annualized_ef_kg_head_year": 0.04
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 3,
+        "data_row_on_page": 6
+      },
+      "raw_cells": [
+        "21.06.09",
+        "351",
+        "55",
+        "17604",
+        "31.1",
+        "52.6",
+        "31.6",
+        "56.4",
+        "0.00",
+        "67.57",
+        "33.17",
+        "19.50",
+        "0.39",
+        "327.31",
+        "195.95",
+        "106.83",
+        "0.39",
+        "0.12",
+        "259.74",
+        "0.11",
+        "162.78",
+        "0.07",
+        "87.33",
+        "0.04"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2021-07-29",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2021-07-29",
+      "animals": 351,
+      "age_days": 63,
+      "ventilation_m3_h": 24540.0,
+      "outdoor_temperature_c": 33.8,
+      "outdoor_relative_humidity_pct": 52.0,
+      "indoor_temperature_c": 33.5,
+      "indoor_relative_humidity_pct": 63.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 0.61,
+          "reported_net": 0.61,
+          "reported_annualized_ef_kg_head_year": 0.25
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 60.19,
+          "outlet": null,
+          "reported_net": null,
+          "reported_annualized_ef_kg_head_year": null
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 30.0,
+          "outlet": 266.22,
+          "reported_net": 236.22,
+          "reported_annualized_ef_kg_head_year": 0.14
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 16.33,
+          "outlet": 74.44,
+          "reported_net": 58.11,
+          "reported_annualized_ef_kg_head_year": 0.04
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 3,
+        "data_row_on_page": 7
+      },
+      "raw_cells": [
+        "21.07.29",
+        "351",
+        "63",
+        "24540",
+        "33.8",
+        "52.0",
+        "33.5",
+        "63.0",
+        "0.00",
+        "60.19",
+        "30.00",
+        "16.33",
+        "0.61",
+        "n/a",
+        "266.22",
+        "74.44",
+        "0.61",
+        "0.25",
+        "n/a",
+        "n/a",
+        "236.22",
+        "0.14",
+        "58.11",
+        "0.04"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2021-09-15",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2021-09-15",
+      "animals": 353,
+      "age_days": 62,
+      "ventilation_m3_h": 6576.0,
+      "outdoor_temperature_c": 30.1,
+      "outdoor_relative_humidity_pct": 55.1,
+      "indoor_temperature_c": 29.6,
+      "indoor_relative_humidity_pct": 55.1,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 0.79,
+          "reported_net": 0.79,
+          "reported_annualized_ef_kg_head_year": 0.09
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 48.44,
+          "outlet": 498.12,
+          "reported_net": 449.69,
+          "reported_annualized_ef_kg_head_year": 0.07
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 19.14,
+          "outlet": 187.56,
+          "reported_net": 168.42,
+          "reported_annualized_ef_kg_head_year": 0.03
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 5.86,
+          "outlet": 107.51,
+          "reported_net": 101.65,
+          "reported_annualized_ef_kg_head_year": 0.02
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 3,
+        "data_row_on_page": 8
+      },
+      "raw_cells": [
+        "21.09.15",
+        "353",
+        "62",
+        "6576",
+        "30.1",
+        "55.1",
+        "29.6",
+        "55.1",
+        "0.00",
+        "48.44",
+        "19.14",
+        "5.86",
+        "0.79",
+        "498.12",
+        "187.56",
+        "107.51",
+        "0.79",
+        "0.09",
+        "449.69",
+        "0.07",
+        "168.42",
+        "0.03",
+        "101.65",
+        "0.02"
+      ],
+      "quality_flags": [
+        "TSP: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2021-09-30",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2021-09-30",
+      "animals": 353,
+      "age_days": 77,
+      "ventilation_m3_h": 5545.0,
+      "outdoor_temperature_c": 27.3,
+      "outdoor_relative_humidity_pct": 57.4,
+      "indoor_temperature_c": 28.8,
+      "indoor_relative_humidity_pct": 63.7,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 1.36,
+          "outlet": 2.67,
+          "reported_net": 1.3,
+          "reported_annualized_ef_kg_head_year": 0.12
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 52.85,
+          "outlet": 446.22,
+          "reported_net": 393.38,
+          "reported_annualized_ef_kg_head_year": 0.05
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 19.43,
+          "outlet": 202.56,
+          "reported_net": 183.13,
+          "reported_annualized_ef_kg_head_year": 0.03
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 11.29,
+          "outlet": 86.11,
+          "reported_net": 74.83,
+          "reported_annualized_ef_kg_head_year": 0.01
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 3,
+        "data_row_on_page": 9
+      },
+      "raw_cells": [
+        "21.09.30",
+        "353",
+        "77",
+        "5545",
+        "27.3",
+        "57.4",
+        "28.8",
+        "63.7",
+        "1.36",
+        "52.85",
+        "19.43",
+        "11.29",
+        "2.67",
+        "446.22",
+        "202.56",
+        "86.11",
+        "1.30",
+        "0.12",
+        "393.38",
+        "0.05",
+        "183.13",
+        "0.03",
+        "74.83",
+        "0.01"
+      ],
+      "quality_flags": [
+        "NH3: 표시 반올림값의 차분과 공표EC 차이;원문값 보존",
+        "TSP: 표시 반올림값의 차분과 공표EC 차이;원문값 보존",
+        "PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "piglet-2021-10-19",
+      "group": "piglet",
+      "group_label": "자돈",
+      "date": "2021-10-19",
+      "animals": 376,
+      "age_days": 46,
+      "ventilation_m3_h": 1154.0,
+      "outdoor_temperature_c": 16.4,
+      "outdoor_relative_humidity_pct": 62.2,
+      "indoor_temperature_c": 28.7,
+      "indoor_relative_humidity_pct": 81.2,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 6.3,
+          "reported_net": 6.3,
+          "reported_annualized_ef_kg_head_year": 0.12
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 55.75,
+          "outlet": 345.56,
+          "reported_net": 289.8,
+          "reported_annualized_ef_kg_head_year": 0.01
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 26.38,
+          "outlet": 243.22,
+          "reported_net": 216.85,
+          "reported_annualized_ef_kg_head_year": 0.01
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 14.25,
+          "outlet": 106.56,
+          "reported_net": 92.31,
+          "reported_annualized_ef_kg_head_year": 0.0
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S1",
+        "pdf_page": 3,
+        "data_row_on_page": 10
+      },
+      "raw_cells": [
+        "21.10.19",
+        "376",
+        "46",
+        "1154",
+        "16.4",
+        "62.2",
+        "28.7",
+        "81.2",
+        "0.00",
+        "55.75",
+        "26.38",
+        "14.25",
+        "6.30",
+        "345.56",
+        "243.22",
+        "106.56",
+        "6.30",
+        "0.12",
+        "289.80",
+        "0.01",
+        "216.85",
+        "0.01",
+        "92.31",
+        "0.00"
+      ],
+      "quality_flags": [
+        "TSP: 표시 반올림값의 차분과 공표EC 차이;원문값 보존",
+        "PM10: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2020-05-21",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2020-05-21",
+      "animals": 1059,
+      "age_days": 153,
+      "ventilation_m3_h": 91112.0,
+      "outdoor_temperature_c": 24.0,
+      "outdoor_relative_humidity_pct": 54.0,
+      "indoor_temperature_c": 29.0,
+      "indoor_relative_humidity_pct": 42.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 8.64,
+          "reported_net": 8.64,
+          "reported_annualized_ef_kg_head_year": 4.52
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 35.03,
+          "outlet": 403.29,
+          "reported_net": 368.26,
+          "reported_annualized_ef_kg_head_year": 0.28
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 20.63,
+          "outlet": null,
+          "reported_net": null,
+          "reported_annualized_ef_kg_head_year": null
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 10.88,
+          "outlet": 103.6,
+          "reported_net": 92.73,
+          "reported_annualized_ef_kg_head_year": 0.07
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 4,
+        "data_row_on_page": 1
+      },
+      "raw_cells": [
+        "20.05.21",
+        "1059",
+        "153",
+        "91112",
+        "24",
+        "54",
+        "29",
+        "42",
+        "0.00",
+        "35.03",
+        "20.63",
+        "10.88",
+        "8.64",
+        "403.29",
+        "n/a",
+        "103.60",
+        "8.64",
+        "4.52",
+        "368.26",
+        "0.28",
+        "n/a",
+        "n/a",
+        "92.73",
+        "0.07"
+      ],
+      "quality_flags": [
+        "PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2020-06-05",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2020-06-05",
+      "animals": 1059,
+      "age_days": 168,
+      "ventilation_m3_h": 196555.0,
+      "outdoor_temperature_c": 29.0,
+      "outdoor_relative_humidity_pct": 57.0,
+      "indoor_temperature_c": 31.0,
+      "indoor_relative_humidity_pct": 48.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.36,
+          "outlet": 1.08,
+          "reported_net": 0.72,
+          "reported_annualized_ef_kg_head_year": 0.8
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 196.22,
+          "outlet": 676.65,
+          "reported_net": 480.43,
+          "reported_annualized_ef_kg_head_year": 0.78
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 127.0,
+          "outlet": 209.2,
+          "reported_net": 82.2,
+          "reported_annualized_ef_kg_head_year": 0.13
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 27.6,
+          "outlet": null,
+          "reported_net": null,
+          "reported_annualized_ef_kg_head_year": null
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 4,
+        "data_row_on_page": 2
+      },
+      "raw_cells": [
+        "20.06.05",
+        "1059",
+        "168",
+        "196555",
+        "29",
+        "57",
+        "31",
+        "48",
+        "0.36",
+        "196.22",
+        "127.00",
+        "27.60",
+        "1.08",
+        "676.65",
+        "209.20",
+        "n/a",
+        "0.72",
+        "0.80",
+        "480.43",
+        "0.78",
+        "82.20",
+        "0.13",
+        "n/a",
+        "n/a"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2020-06-16",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2020-06-16",
+      "animals": 1064,
+      "age_days": 177,
+      "ventilation_m3_h": 129717.0,
+      "outdoor_temperature_c": 27.0,
+      "outdoor_relative_humidity_pct": 53.0,
+      "indoor_temperature_c": 29.0,
+      "indoor_relative_humidity_pct": 62.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.12,
+          "outlet": 1.53,
+          "reported_net": 1.41,
+          "reported_annualized_ef_kg_head_year": 1.03
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 80.02,
+          "outlet": 229.94,
+          "reported_net": 149.91,
+          "reported_annualized_ef_kg_head_year": 0.16
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 37.63,
+          "outlet": 139.33,
+          "reported_net": 101.7,
+          "reported_annualized_ef_kg_head_year": 0.11
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 18.38,
+          "outlet": null,
+          "reported_net": null,
+          "reported_annualized_ef_kg_head_year": null
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 4,
+        "data_row_on_page": 3
+      },
+      "raw_cells": [
+        "20.06.16",
+        "1064",
+        "177",
+        "129717",
+        "27",
+        "53",
+        "29",
+        "62",
+        "0.12",
+        "80.02",
+        "37.63",
+        "18.38",
+        "1.53",
+        "229.94",
+        "139.33",
+        "n/a",
+        "1.41",
+        "1.03",
+        "149.91",
+        "0.16",
+        "101.70",
+        "0.11",
+        "n/a",
+        "n/a"
+      ],
+      "quality_flags": [
+        "TSP: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2020-06-23",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2020-06-23",
+      "animals": 1040,
+      "age_days": 151,
+      "ventilation_m3_h": 178445.0,
+      "outdoor_temperature_c": 31.0,
+      "outdoor_relative_humidity_pct": 50.0,
+      "indoor_temperature_c": 30.0,
+      "indoor_relative_humidity_pct": 52.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.22,
+          "outlet": 0.88,
+          "reported_net": 0.66,
+          "reported_annualized_ef_kg_head_year": 0.67
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 102.02,
+          "outlet": null,
+          "reported_net": null,
+          "reported_annualized_ef_kg_head_year": null
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 30.13,
+          "outlet": 120.81,
+          "reported_net": 90.69,
+          "reported_annualized_ef_kg_head_year": 0.14
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 16.63,
+          "outlet": 291.34,
+          "reported_net": 274.71,
+          "reported_annualized_ef_kg_head_year": 0.41
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 4,
+        "data_row_on_page": 4
+      },
+      "raw_cells": [
+        "20.06.23",
+        "1040",
+        "151",
+        "178445",
+        "31",
+        "50",
+        "30",
+        "52",
+        "0.22",
+        "102.02",
+        "30.13",
+        "16.63",
+        "0.88",
+        "n/a",
+        "120.81",
+        "291.34",
+        "0.66",
+        "0.67",
+        "n/a",
+        "n/a",
+        "90.69",
+        "0.14",
+        "274.71",
+        "0.41"
+      ],
+      "quality_flags": [
+        "PM10: 표시 반올림값의 차분과 공표EC 차이;원문값 보존",
+        "배기 PM2.5>PM10;분획별 별도 측정·불확도 확인 필요"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2020-08-20",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2020-08-20",
+      "animals": 1085,
+      "age_days": 135,
+      "ventilation_m3_h": 289327.0,
+      "outdoor_temperature_c": 35.0,
+      "outdoor_relative_humidity_pct": 57.0,
+      "indoor_temperature_c": 32.0,
+      "indoor_relative_humidity_pct": 63.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.15,
+          "outlet": 0.33,
+          "reported_net": 0.18,
+          "reported_annualized_ef_kg_head_year": 0.28
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 58.22,
+          "outlet": 67.11,
+          "reported_net": 8.89,
+          "reported_annualized_ef_kg_head_year": 0.02
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 23.38,
+          "outlet": 52.85,
+          "reported_net": 29.48,
+          "reported_annualized_ef_kg_head_year": 0.07
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 16.0,
+          "outlet": null,
+          "reported_net": null,
+          "reported_annualized_ef_kg_head_year": null
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 4,
+        "data_row_on_page": 5
+      },
+      "raw_cells": [
+        "20.08.20",
+        "1085",
+        "135",
+        "289327",
+        "35",
+        "57",
+        "32",
+        "63",
+        "0.15",
+        "58.22",
+        "23.38",
+        "16.00",
+        "0.33",
+        "67.11",
+        "52.85",
+        "n/a",
+        "0.18",
+        "0.28",
+        "8.89",
+        "0.02",
+        "29.48",
+        "0.07",
+        "n/a",
+        "n/a"
+      ],
+      "quality_flags": [
+        "PM10: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2020-08-28",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2020-08-28",
+      "animals": 1085,
+      "age_days": 143,
+      "ventilation_m3_h": 218592.0,
+      "outdoor_temperature_c": 33.0,
+      "outdoor_relative_humidity_pct": 67.0,
+      "indoor_temperature_c": 32.0,
+      "indoor_relative_humidity_pct": 72.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 0.51,
+          "reported_net": 0.51,
+          "reported_annualized_ef_kg_head_year": 0.61
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 35.96,
+          "outlet": 70.04,
+          "reported_net": 34.08,
+          "reported_annualized_ef_kg_head_year": 0.06
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 17.91,
+          "outlet": 57.7,
+          "reported_net": 39.79,
+          "reported_annualized_ef_kg_head_year": 0.07
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 7.73,
+          "outlet": 40.08,
+          "reported_net": 32.36,
+          "reported_annualized_ef_kg_head_year": 0.06
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 4,
+        "data_row_on_page": 6
+      },
+      "raw_cells": [
+        "20.08.28",
+        "1085",
+        "143",
+        "218592",
+        "33",
+        "67",
+        "32",
+        "72",
+        "0.00",
+        "35.96",
+        "17.91",
+        "7.73",
+        "0.51",
+        "70.04",
+        "57.70",
+        "40.08",
+        "0.51",
+        "0.61",
+        "34.08",
+        "0.06",
+        "39.79",
+        "0.07",
+        "32.36",
+        "0.06"
+      ],
+      "quality_flags": [
+        "PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2020-09-10",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2020-09-10",
+      "animals": 1065,
+      "age_days": 134,
+      "ventilation_m3_h": 95282.0,
+      "outdoor_temperature_c": 26.0,
+      "outdoor_relative_humidity_pct": 70.0,
+      "indoor_temperature_c": 29.0,
+      "indoor_relative_humidity_pct": 66.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 2.01,
+          "reported_net": 2.01,
+          "reported_annualized_ef_kg_head_year": 1.08
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 71.97,
+          "outlet": 129.57,
+          "reported_net": 57.6,
+          "reported_annualized_ef_kg_head_year": 0.05
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 27.14,
+          "outlet": 74.46,
+          "reported_net": 47.32,
+          "reported_annualized_ef_kg_head_year": 0.04
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 13.57,
+          "outlet": 53.76,
+          "reported_net": 40.19,
+          "reported_annualized_ef_kg_head_year": 0.03
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 4,
+        "data_row_on_page": 7
+      },
+      "raw_cells": [
+        "20.09.10",
+        "1065",
+        "134",
+        "95282",
+        "26",
+        "70",
+        "29",
+        "66",
+        "0.00",
+        "71.97",
+        "27.14",
+        "13.57",
+        "2.01",
+        "129.57",
+        "74.46",
+        "53.76",
+        "2.01",
+        "1.08",
+        "57.60",
+        "0.05",
+        "47.32",
+        "0.04",
+        "40.19",
+        "0.03"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2020-10-22",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2020-10-22",
+      "animals": 1169,
+      "age_days": 134,
+      "ventilation_m3_h": 42410.0,
+      "outdoor_temperature_c": 18.0,
+      "outdoor_relative_humidity_pct": 65.0,
+      "indoor_temperature_c": 26.0,
+      "indoor_relative_humidity_pct": 67.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 4.15,
+          "reported_net": 4.15,
+          "reported_annualized_ef_kg_head_year": 0.93
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 188.17,
+          "outlet": 344.44,
+          "reported_net": 156.27,
+          "reported_annualized_ef_kg_head_year": 0.05
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 124.0,
+          "outlet": 243.56,
+          "reported_net": 119.56,
+          "reported_annualized_ef_kg_head_year": 0.04
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 34.86,
+          "outlet": 115.0,
+          "reported_net": 80.14,
+          "reported_annualized_ef_kg_head_year": 0.03
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 4,
+        "data_row_on_page": 8
+      },
+      "raw_cells": [
+        "20.10.22",
+        "1169",
+        "134",
+        "42410",
+        "18",
+        "65",
+        "26",
+        "67",
+        "0.00",
+        "188.17",
+        "124.00",
+        "34.86",
+        "4.15",
+        "344.44",
+        "243.56",
+        "115.00",
+        "4.15",
+        "0.93",
+        "156.27",
+        "0.05",
+        "119.56",
+        "0.04",
+        "80.14",
+        "0.03"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2020-11-05",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2020-11-05",
+      "animals": 1271,
+      "age_days": 137,
+      "ventilation_m3_h": 42286.0,
+      "outdoor_temperature_c": 16.0,
+      "outdoor_relative_humidity_pct": 31.0,
+      "indoor_temperature_c": 25.0,
+      "indoor_relative_humidity_pct": 55.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 6.49,
+          "reported_net": 6.49,
+          "reported_annualized_ef_kg_head_year": 1.34
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 41.18,
+          "outlet": 414.23,
+          "reported_net": 373.05,
+          "reported_annualized_ef_kg_head_year": 0.11
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 30.43,
+          "outlet": 294.22,
+          "reported_net": 263.79,
+          "reported_annualized_ef_kg_head_year": 0.08
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 10.71,
+          "outlet": 134.45,
+          "reported_net": 123.73,
+          "reported_annualized_ef_kg_head_year": 0.04
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 4,
+        "data_row_on_page": 9
+      },
+      "raw_cells": [
+        "20.11.05",
+        "1271",
+        "137",
+        "42286",
+        "16",
+        "31",
+        "25",
+        "55",
+        "0.00",
+        "41.18",
+        "30.43",
+        "10.71",
+        "6.49",
+        "414.23",
+        "294.22",
+        "134.45",
+        "6.49",
+        "1.34",
+        "373.05",
+        "0.11",
+        "263.79",
+        "0.08",
+        "123.73",
+        "0.04"
+      ],
+      "quality_flags": [
+        "PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2021-02-18",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2021-02-18",
+      "animals": 1340,
+      "age_days": 158,
+      "ventilation_m3_h": 20827.0,
+      "outdoor_temperature_c": -1.0,
+      "outdoor_relative_humidity_pct": 64.0,
+      "indoor_temperature_c": 26.0,
+      "indoor_relative_humidity_pct": 64.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 19.22,
+          "reported_net": 19.22,
+          "reported_annualized_ef_kg_head_year": 1.98
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 62.55,
+          "outlet": 1876.91,
+          "reported_net": 1814.36,
+          "reported_annualized_ef_kg_head_year": 0.25
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 32.5,
+          "outlet": 1164.37,
+          "reported_net": 1131.87,
+          "reported_annualized_ef_kg_head_year": 0.15
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 9.75,
+          "outlet": 393.09,
+          "reported_net": 383.34,
+          "reported_annualized_ef_kg_head_year": 0.05
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 4,
+        "data_row_on_page": 10
+      },
+      "raw_cells": [
+        "21.02.18",
+        "1340",
+        "158",
+        "20827",
+        "-1",
+        "64",
+        "26",
+        "64",
+        "0.00",
+        "62.55",
+        "32.50",
+        "9.75",
+        "19.22",
+        "1876.91",
+        "1164.37",
+        "393.09",
+        "19.22",
+        "1.98",
+        "1814.36",
+        "0.25",
+        "1131.87",
+        "0.15",
+        "383.34",
+        "0.05"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2021-03-11",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2021-03-11",
+      "animals": 1306,
+      "age_days": 124,
+      "ventilation_m3_h": 39024.0,
+      "outdoor_temperature_c": 16.0,
+      "outdoor_relative_humidity_pct": 39.0,
+      "indoor_temperature_c": 26.0,
+      "indoor_relative_humidity_pct": 48.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.02,
+          "outlet": 9.78,
+          "reported_net": 9.77,
+          "reported_annualized_ef_kg_head_year": 1.82
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 109.01,
+          "outlet": 980.41,
+          "reported_net": 871.4,
+          "reported_annualized_ef_kg_head_year": 0.23
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 73.13,
+          "outlet": 593.75,
+          "reported_net": 520.62,
+          "reported_annualized_ef_kg_head_year": 0.14
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 43.38,
+          "outlet": 344.37,
+          "reported_net": 301.0,
+          "reported_annualized_ef_kg_head_year": 0.08
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 4,
+        "data_row_on_page": 11
+      },
+      "raw_cells": [
+        "21.03.11",
+        "1306",
+        "124",
+        "39024",
+        "16",
+        "39",
+        "26",
+        "48",
+        "0.02",
+        "109.01",
+        "73.13",
+        "43.38",
+        "9.78",
+        "980.41",
+        "593.75",
+        "344.37",
+        "9.77",
+        "1.82",
+        "871.40",
+        "0.23",
+        "520.62",
+        "0.14",
+        "301.00",
+        "0.08"
+      ],
+      "quality_flags": [
+        "NH3: 표시 반올림값의 차분과 공표EC 차이;원문값 보존",
+        "PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2021-03-30",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2021-03-30",
+      "animals": 1206,
+      "age_days": 144,
+      "ventilation_m3_h": 44950.0,
+      "outdoor_temperature_c": 18.0,
+      "outdoor_relative_humidity_pct": 33.0,
+      "indoor_temperature_c": 26.0,
+      "indoor_relative_humidity_pct": 42.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 6.54,
+          "reported_net": 6.54,
+          "reported_annualized_ef_kg_head_year": 1.51
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 358.84,
+          "outlet": 769.68,
+          "reported_net": 410.84,
+          "reported_annualized_ef_kg_head_year": 0.13
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 244.88,
+          "outlet": 535.65,
+          "reported_net": 290.77,
+          "reported_annualized_ef_kg_head_year": 0.09
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 41.88,
+          "outlet": 168.98,
+          "reported_net": 127.11,
+          "reported_annualized_ef_kg_head_year": 0.04
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 5,
+        "data_row_on_page": 1
+      },
+      "raw_cells": [
+        "21.03.30",
+        "1206",
+        "144",
+        "44950",
+        "18",
+        "33",
+        "26",
+        "42",
+        "0.00",
+        "358.84",
+        "244.88",
+        "41.88",
+        "6.54",
+        "769.68",
+        "535.65",
+        "168.98",
+        "6.54",
+        "1.51",
+        "410.84",
+        "0.13",
+        "290.77",
+        "0.09",
+        "127.11",
+        "0.04"
+      ],
+      "quality_flags": [
+        "PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2021-04-14",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2021-04-14",
+      "animals": 1236,
+      "age_days": 129,
+      "ventilation_m3_h": 38960.0,
+      "outdoor_temperature_c": 15.0,
+      "outdoor_relative_humidity_pct": 36.0,
+      "indoor_temperature_c": 26.0,
+      "indoor_relative_humidity_pct": 50.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 20.54,
+          "reported_net": 20.54,
+          "reported_annualized_ef_kg_head_year": 4.05
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 199.51,
+          "outlet": 1489.12,
+          "reported_net": 1289.61,
+          "reported_annualized_ef_kg_head_year": 0.36
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 146.3,
+          "outlet": 758.91,
+          "reported_net": 612.62,
+          "reported_annualized_ef_kg_head_year": 0.17
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 91.67,
+          "outlet": 190.49,
+          "reported_net": 98.82,
+          "reported_annualized_ef_kg_head_year": 0.03
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 5,
+        "data_row_on_page": 2
+      },
+      "raw_cells": [
+        "21.04.14",
+        "1236",
+        "129",
+        "38960",
+        "15",
+        "36",
+        "26",
+        "50",
+        "0.00",
+        "199.51",
+        "146.30",
+        "91.67",
+        "20.54",
+        "1489.12",
+        "758.91",
+        "190.49",
+        "20.54",
+        "4.05",
+        "1289.61",
+        "0.36",
+        "612.62",
+        "0.17",
+        "98.82",
+        "0.03"
+      ],
+      "quality_flags": [
+        "PM10: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2021-06-09",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2021-06-09",
+      "animals": 1182,
+      "age_days": 139,
+      "ventilation_m3_h": 208269.0,
+      "outdoor_temperature_c": 31.0,
+      "outdoor_relative_humidity_pct": 53.0,
+      "indoor_temperature_c": 31.0,
+      "indoor_relative_humidity_pct": 62.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 1.15,
+          "reported_net": 1.15,
+          "reported_annualized_ef_kg_head_year": 1.2
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 67.57,
+          "outlet": 319.44,
+          "reported_net": 251.87,
+          "reported_annualized_ef_kg_head_year": 0.39
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 33.17,
+          "outlet": 129.75,
+          "reported_net": 96.58,
+          "reported_annualized_ef_kg_head_year": 0.15
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 19.5,
+          "outlet": 78.12,
+          "reported_net": 58.62,
+          "reported_annualized_ef_kg_head_year": 0.09
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 5,
+        "data_row_on_page": 3
+      },
+      "raw_cells": [
+        "21.06.09",
+        "1182",
+        "139",
+        "208269",
+        "31",
+        "53",
+        "31",
+        "62",
+        "0.00",
+        "67.57",
+        "33.17",
+        "19.50",
+        "1.15",
+        "319.44",
+        "129.75",
+        "78.12",
+        "1.15",
+        "1.20",
+        "251.87",
+        "0.39",
+        "96.58",
+        "0.15",
+        "58.62",
+        "0.09"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2021-07-21",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2021-07-21",
+      "animals": 1182,
+      "age_days": 188,
+      "ventilation_m3_h": 226800.0,
+      "outdoor_temperature_c": 34.0,
+      "outdoor_relative_humidity_pct": 46.0,
+      "indoor_temperature_c": 34.0,
+      "indoor_relative_humidity_pct": 57.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 1.58,
+          "reported_net": 1.58,
+          "reported_annualized_ef_kg_head_year": 1.78
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 47.52,
+          "outlet": null,
+          "reported_net": null,
+          "reported_annualized_ef_kg_head_year": null
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 20.78,
+          "outlet": 178.01,
+          "reported_net": 157.23,
+          "reported_annualized_ef_kg_head_year": 0.26
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 14.83,
+          "outlet": 103.94,
+          "reported_net": 89.1,
+          "reported_annualized_ef_kg_head_year": 0.15
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 5,
+        "data_row_on_page": 4
+      },
+      "raw_cells": [
+        "21.07.21",
+        "1182",
+        "188",
+        "226800",
+        "34",
+        "46",
+        "34",
+        "57",
+        "0.00",
+        "47.52",
+        "20.78",
+        "14.83",
+        "1.58",
+        "n/a",
+        "178.01",
+        "103.94",
+        "1.58",
+        "1.78",
+        "n/a",
+        "n/a",
+        "157.23",
+        "0.26",
+        "89.10",
+        "0.15"
+      ],
+      "quality_flags": [
+        "PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2021-07-29",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2021-07-29",
+      "animals": 1182,
+      "age_days": 139,
+      "ventilation_m3_h": 300608.0,
+      "outdoor_temperature_c": 34.0,
+      "outdoor_relative_humidity_pct": 52.0,
+      "indoor_temperature_c": 33.0,
+      "indoor_relative_humidity_pct": 62.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 1.18,
+          "reported_net": 1.18,
+          "reported_annualized_ef_kg_head_year": 1.76
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 60.19,
+          "outlet": null,
+          "reported_net": null,
+          "reported_annualized_ef_kg_head_year": null
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 30.0,
+          "outlet": 380.48,
+          "reported_net": 350.48,
+          "reported_annualized_ef_kg_head_year": 0.78
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 16.33,
+          "outlet": 129.68,
+          "reported_net": 113.35,
+          "reported_annualized_ef_kg_head_year": 0.25
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 5,
+        "data_row_on_page": 5
+      },
+      "raw_cells": [
+        "21.07.29",
+        "1182",
+        "139",
+        "300608",
+        "34",
+        "52",
+        "33",
+        "62",
+        "0.00",
+        "60.19",
+        "30.00",
+        "16.33",
+        "1.18",
+        "n/a",
+        "380.48",
+        "129.68",
+        "1.18",
+        "1.76",
+        "n/a",
+        "n/a",
+        "350.48",
+        "0.78",
+        "113.35",
+        "0.25"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2021-09-15",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2021-09-15",
+      "animals": 1127,
+      "age_days": 133,
+      "ventilation_m3_h": 116986.0,
+      "outdoor_temperature_c": 30.0,
+      "outdoor_relative_humidity_pct": 55.0,
+      "indoor_temperature_c": 30.0,
+      "indoor_relative_humidity_pct": 61.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 6.33,
+          "reported_net": 6.33,
+          "reported_annualized_ef_kg_head_year": 3.91
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 48.44,
+          "outlet": 467.11,
+          "reported_net": 418.68,
+          "reported_annualized_ef_kg_head_year": 0.38
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 19.14,
+          "outlet": 170.67,
+          "reported_net": 151.52,
+          "reported_annualized_ef_kg_head_year": 0.14
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 5.86,
+          "outlet": 96.0,
+          "reported_net": 90.14,
+          "reported_annualized_ef_kg_head_year": 0.08
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 5,
+        "data_row_on_page": 6
+      },
+      "raw_cells": [
+        "21.09.15",
+        "1127",
+        "133",
+        "116986",
+        "30",
+        "55",
+        "30",
+        "61",
+        "0.00",
+        "48.44",
+        "19.14",
+        "5.86",
+        "6.33",
+        "467.11",
+        "170.67",
+        "96.00",
+        "6.33",
+        "3.91",
+        "418.68",
+        "0.38",
+        "151.52",
+        "0.14",
+        "90.14",
+        "0.08"
+      ],
+      "quality_flags": [
+        "TSP: 표시 반올림값의 차분과 공표EC 차이;원문값 보존",
+        "PM10: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2021-09-30",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2021-09-30",
+      "animals": 1127,
+      "age_days": 148,
+      "ventilation_m3_h": 71013.0,
+      "outdoor_temperature_c": 27.0,
+      "outdoor_relative_humidity_pct": 57.0,
+      "indoor_temperature_c": 29.0,
+      "indoor_relative_humidity_pct": 63.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 1.36,
+          "outlet": 8.32,
+          "reported_net": 6.96,
+          "reported_annualized_ef_kg_head_year": 2.63
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 52.85,
+          "outlet": 307.52,
+          "reported_net": 254.68,
+          "reported_annualized_ef_kg_head_year": 0.14
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 19.43,
+          "outlet": null,
+          "reported_net": null,
+          "reported_annualized_ef_kg_head_year": null
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 11.29,
+          "outlet": 112.15,
+          "reported_net": 100.87,
+          "reported_annualized_ef_kg_head_year": 0.06
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 5,
+        "data_row_on_page": 7
+      },
+      "raw_cells": [
+        "21.09.30",
+        "1127",
+        "148",
+        "71013",
+        "27",
+        "57",
+        "29",
+        "63",
+        "1.36",
+        "52.85",
+        "19.43",
+        "11.29",
+        "8.32",
+        "307.52",
+        "n/a",
+        "112.15",
+        "6.96",
+        "2.63",
+        "254.68",
+        "0.14",
+        "n/a",
+        "n/a",
+        "100.87",
+        "0.06"
+      ],
+      "quality_flags": [
+        "TSP: 표시 반올림값의 차분과 공표EC 차이;원문값 보존",
+        "PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"
+      ],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    },
+    {
+      "id": "growing-finishing-2021-10-19",
+      "group": "growing-finishing",
+      "group_label": "육성·비육돈",
+      "date": "2021-10-19",
+      "animals": 1182,
+      "age_days": 166,
+      "ventilation_m3_h": 36689.0,
+      "outdoor_temperature_c": 16.0,
+      "outdoor_relative_humidity_pct": 62.0,
+      "indoor_temperature_c": 27.0,
+      "indoor_relative_humidity_pct": 57.0,
+      "concentrations": {
+        "NH3": {
+          "unit": "ppm",
+          "background": 0.0,
+          "outlet": 17.18,
+          "reported_net": 17.18,
+          "reported_annualized_ef_kg_head_year": 3.32
+        },
+        "TSP": {
+          "unit": "µg/m³",
+          "background": 62.55,
+          "outlet": 415.74,
+          "reported_net": 353.19,
+          "reported_annualized_ef_kg_head_year": 0.1
+        },
+        "PM10": {
+          "unit": "µg/m³",
+          "background": 26.38,
+          "outlet": 382.41,
+          "reported_net": 356.03,
+          "reported_annualized_ef_kg_head_year": 0.1
+        },
+        "PM2.5": {
+          "unit": "µg/m³",
+          "background": 14.25,
+          "outlet": 153.01,
+          "reported_net": 138.76,
+          "reported_annualized_ef_kg_head_year": 0.04
+        }
+      },
+      "exact_measurement_hours": null,
+      "measured_pressure_kpa": null,
+      "source_assumed_pressure_kpa": 100.4436,
+      "source_id": "animals-13-03347-s001.zip",
+      "locator": {
+        "table": "S2",
+        "pdf_page": 5,
+        "data_row_on_page": 8
+      },
+      "raw_cells": [
+        "21.10.19",
+        "1182",
+        "166",
+        "36689",
+        "16",
+        "62",
+        "27",
+        "57",
+        "0.00",
+        "62.55",
+        "26.38",
+        "14.25",
+        "17.18",
+        "415.74",
+        "382.41",
+        "153.01",
+        "17.18",
+        "3.32",
+        "353.19",
+        "0.10",
+        "356.03",
+        "0.10",
+        "138.76",
+        "0.04"
+      ],
+      "quality_flags": [],
+      "status": "공개 논문 회차 평균;원시 시간별 관측 아님"
+    }
+  ],
+  "seasonal_reference": {
+    "source_id": "groundchannel_2025.xml",
+    "locator": "Table1/3;Methods2.1;SupplementS4/S5",
+    "labels": [
+      "여름2020",
+      "늦가을2019",
+      "겨울2019"
+    ],
+    "head": [
+      171,
+      161,
+      176
+    ],
+    "days": [
+      14,
+      16,
+      16
+    ],
+    "reported_ventilation_m3_h_head": [
+      87.1,
+      44.3,
+      31.5
+    ],
+    "reported_nh3_ppm": [
+      11.0,
+      24.2,
+      26.8
+    ],
+    "reported_nh3_g_day_au": [
+      111.0,
+      125.0,
+      107.1
+    ],
+    "au_live_mass_kg": 500,
+    "same_room": true,
+    "same_animals": false,
+    "intervention_control": false,
+    "note": "같은 방의 다른 계절·사육군. 공표계절평균 곱으로 일별 배출을 재생하지 않음. 설치/운영 지급액 미확보."
+  },
+  "intervention_references": [
+    {
+      "id": "nias-low-protein-2024",
+      "source_id": "nias_lowprotein_2024.hwpx",
+      "outlet_nh3_ppm_control": [
+        9.35,
+        10.3,
+        8.48
+      ],
+      "outlet_nh3_ppm_treatment": [
+        4.07,
+        6.08,
+        5.46
+      ],
+      "reported_phase_reduction_pct": [
+        56.48,
+        40.94,
+        35.64
+      ],
+      "reported_overall_reduction_pct": 47,
+      "arithmetic_mean_phase_reduction_pct": 44.35333333333333,
+      "treatment_protein_change_percentage_points": -4,
+      "head_per_room": 48,
+      "room_count": 2,
+      "days": 83,
+      "ventilation_m3_h": null,
+      "nh3_mass_reduction_kg": null,
+      "actual_feed_paid_krw": null,
+      "reuse": "공공누리2유형:출처표시·상업적 이용금지. 원문/이미지 외부 재배포 없음. 로컬 검토 사실·조건만 보존.",
+      "note": "47%의 가중 정의·각 단계 시간 미확보. 세 단계 단순평균과 다르며 임의로 고치지 않음. 농도효율을 질량효율로 전용 금지."
+    },
+    {
+      "id": "snu-phase-feed-2016",
+      "source_id": "snu_phasefeed_2016.html",
+      "locator": "Table8 protein main effects",
+      "groups": [
+        "CON",
+        "P4",
+        "P5",
+        "LP5"
+      ],
+      "reported_13_week_feed_cost_krw_head": [
+        87585,
+        84230,
+        87326,
+        82023
+      ],
+      "reported_p_value": 0.55,
+      "cost_basis": "당시 실험사료 비용 산정;현재가격·실제지급 검증 아님",
+      "nh3_emissions_measured": false,
+      "actual_feed_paid_krw": null,
+      "note": "단백질 주효과 평균,에너지×단백질8개 조합 셀값 아님. 비용차이 통계적 유의성 미확인. 질소배설 Table6는 별도24두시험;NIAS2024농도시험과 같은 현장/돼지로 결합하지 않음."
+    }
+  ],
+  "missing_fields": [
+    "회차별 정확한 측정시간",
+    "회차 안 동시 시간별 유량·농도 원시값",
+    "NH3환산T위치·유량 기준상태·수분 보정 상세",
+    "실제 돈방유입 농도(본문 외기언덕 대용)",
+    "같은현장 개입 전후·비교군",
+    "같은현장 실제 설치·운영 지급액",
+    "NH3→2차PM 농도반응·건강자료"
+  ]
+}

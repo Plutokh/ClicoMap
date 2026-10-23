@@ -12,6 +12,7 @@ from . import planning_data as data
 
 EXAMPLE = '서울 강남구에서 차량통행을 이틀 간 규제한다고 했을 때 드는 비용과 건강 편익 알려줘'
 MODEL_NOTES = [
+    '돈사 관측·조건 비교: 같은 기준의 실제 유량과 유입/배기 농도 차를 구간별로 곱해 적분합니다. NH3의 온도·압력 기준을 명시하며 농도감소를 질량감축으로 치환하지 않습니다. 사료·설비 개입의 인과효과나2차PM 반응 예측은 미연결입니다.',
     '실내 정화 운전: 외기·환기·유효CADR·발생원·체류 여부가 달라지는 구간의 지수해와 시간적분을 이어 계산합니다. 평균CADR의 단순 비율 계산과 다르며 완전혼합·구간별 일정 조건의 가정입니다. 국내 실험공간의 체적은 명시적으로 선택할 때만 대용 연결합니다.',
     '히트펌프 난방 전환: 인증목록의 조건별 COP와 온수보일러 HHV효율에 유효열량 보존식을 적용합니다. COP의 역수 관계를 사용하며, 시험조건을 일반 날씨곡선·현장 연간COP로 보간하지 않습니다. 부대전력·가격·배출 근거가 부족한 순비용·순배출은 미산출로 남깁니다.',
     '산업용 보일러 부하 비교: 2015년 LB-800 검사사본6점의 범위 내 구간 선형 보간입니다. 같은 열공급 비교의 효율은 사용자 가정이며 일반 비선형 연소모델·현장 감축 검증과 구분합니다.',
@@ -37,6 +38,8 @@ def _accept_question(question, regions, use_llm):
     st.session_state['hc_confirmed'] = False
     st.session_state['iq_record'] = None
     st.session_state['iq_confirmed'] = False
+    st.session_state['ff_record'] = None
+    st.session_state['ff_confirmed'] = False
     for field in ('region', 'start', 'days', 'target_group', 'target_share', 'restriction', 'compliance'):
         if field not in intake['fields']:
             st.session_state['as_' + field] = '' if field == 'target_group' else None
@@ -177,6 +180,9 @@ def render():
     if d.button('실내 청정 운전 예시', key='assistant_indoor_example'):
         from clicomap.assistant.indoor import EXAMPLE as indoor_example
         _accept_question(indoor_example, regions, use_llm)
+    if st.button('돈사 암모니아 수지 예시', key='assistant_farm_example'):
+        from clicomap.assistant.farm_flux import EXAMPLE as farm_example
+        _accept_question(farm_example, regions, use_llm)
     with st.form('assistant_question_form', clear_on_submit=True):
         question = st.text_area('정책 질문 또는 조건 변경', placeholder=EXAMPLE, max_chars=4000, key='assistant_question_text')
         ask = st.form_submit_button('질문 해석하기')
@@ -193,6 +199,14 @@ def render():
     for message in intake['warnings']:
         st.info(message)
     if intake['policy_kind'] != 'vehicle_restriction':
+        from clicomap.assistant.farm_flux import is_candidate as farm_candidate
+        if farm_candidate(st.session_state['assistant_question']):
+            farm_route=st.radio('돈사 질문의 분석 경로',['관측·조건별 배출 수지','다른 정책·필요자료 검토'],
+                key='assistant_farm_route_'+fingerprint(st.session_state['assistant_question']),horizontal=True)
+            if farm_route=='관측·조건별 배출 수지':
+                from .farm_flux import render as render_farm
+                render_farm(st.session_state['assistant_question'])
+                return
         from clicomap.assistant.indoor import is_candidate as indoor_candidate
         if indoor_candidate(st.session_state['assistant_question']):
             indoor_route=st.radio('실내 질문의 분석 경로',['청정기·환기 운전 일정 비교','설치·다른 정책 검토'],

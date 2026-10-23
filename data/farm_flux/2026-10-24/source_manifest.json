@@ -1,0 +1,122 @@
+{
+  "schema": "farm-flux-manifest-v1",
+  "as_of": "2026-10-24",
+  "sources": [
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10649674/fullTextXML",
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10649674/fullTextXML",
+      "method": "GET",
+      "status_code": 200,
+      "retrieved_at_utc": "2026-10-23T15:45:16.399590+00:00",
+      "content_type": "application/xml",
+      "bytes": 150906,
+      "sha256": "e30d96065f87a0b3c411da00b4661a2eea3dff56c5bc217ed81b726eb538a10c",
+      "id": "commercial_2023.xml",
+      "path": "clicomap/data/raw/agri_followup_2026-10-24/commercial_2023.xml",
+      "title": "장성 상업돈사 관측 연구 (2023)"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10649674.1/animals-13-03347-s001.zip?md5=77412467c7cb2a48fc2c2a2aae96135a",
+      "method": "GET",
+      "status_code": 200,
+      "retrieved_at_utc": "2026-10-23T15:51:13.534168+00:00",
+      "bytes": 206971,
+      "sha256": "ea2f47719dea26824325c05cb407935e2c762f05293fe07bf6e26ca919a0d0ac",
+      "repository": "NIH NLM NCBI PMC Article Datasets, current public Cloud Service",
+      "metadata_file": "PMC10649674.1-metadata.json",
+      "source_article_id": "PMC10649674",
+      "license_code": "CC BY",
+      "declared_md5": "77412467c7cb2a48fc2c2a2aae96135a",
+      "id": "animals-13-03347-s001.zip",
+      "path": "clicomap/data/raw/agri_followup_2026-10-24/animals-13-03347-s001.zip",
+      "title": "장성 측정별 보충자료 (공개 NLM,2023)"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10649674.1/PMC10649674.1.json",
+      "method": "GET",
+      "status_code": 200,
+      "retrieved_at_utc": "2026-10-23T15:50:51.602672+00:00",
+      "bytes": 1150,
+      "sha256": "1515ac68e86f8d30a0b658a76e101df6b9f85733f62e134724ac54324eef1dac",
+      "id": "PMC10649674.1-metadata.json",
+      "path": "clicomap/data/raw/agri_followup_2026-10-24/PMC10649674.1-metadata.json",
+      "title": "NLM 공개자료 버전·이용조건 메타데이터"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12248801/fullTextXML",
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12248801/fullTextXML",
+      "method": "GET",
+      "status_code": 200,
+      "retrieved_at_utc": "2026-10-23T15:45:16.296321+00:00",
+      "content_type": "application/xml",
+      "bytes": 131626,
+      "sha256": "43f6eb011909f31aebd390d0f029907002d79f1d9d6e8da7291e4ce1de963672",
+      "id": "groundchannel_2025.xml",
+      "path": "clicomap/data/raw/agri_followup_2026-10-24/groundchannel_2025.xml",
+      "title": "국내 지하채널 돈사 계절 관측 (2025)"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12248801.1/animals-15-01892-s001.zip?md5=d622ca7254897e635fe325ecafce90fc",
+      "method": "GET",
+      "status_code": 200,
+      "retrieved_at_utc": "2026-10-23T15:51:14.018309+00:00",
+      "bytes": 819309,
+      "sha256": "6d42791ee1216324f3e51feb53f4e376503aa18eab028774029ffddaa2f880dc",
+      "repository": "NIH NLM NCBI PMC Article Datasets, current public Cloud Service",
+      "metadata_file": "PMC12248801.1-metadata.json",
+      "source_article_id": "PMC12248801",
+      "license_code": "CC BY",
+      "declared_md5": "d622ca7254897e635fe325ecafce90fc",
+      "id": "animals-15-01892-s001.zip",
+      "path": "clicomap/data/raw/agri_followup_2026-10-24/animals-15-01892-s001.zip",
+      "title": "지하채널 돈사 보충자료 (공개 NLM,2025)"
+    },
+    {
+      "url": "https://www.nias.go.kr/front/atis_FarmingApply_view.do?cmCode=M091023194037455&otptCode=CIEA014383",
+      "final_url": "https://www.nias.go.kr/front/atis_FarmingApply_view.do?cmCode=M091023194037455&otptCode=CIEA014383",
+      "method": "GET",
+      "retrieved_at_utc": "2026-10-23T11:33:04.639186+00:00",
+      "status_code": 200,
+      "content_type": "text/html;charset=utf-8",
+      "bytes": 101067,
+      "sha256": "021221803d561217b2d8558fc6964ed75108c8e973613808396d0b7a8052cdf6",
+      "id": "nias_lowprotein_2024.html",
+      "path": "clicomap/data/raw/agri_followup_2026-10-23/nias_lowprotein_2024.html",
+      "title": "국립축산과학원 저단백 사료 공식 안내 (2024)"
+    },
+    {
+      "url": "https://atis.rda.go.kr/sys/file/extrlDownloadFile.do?extrlAtchFileId=c0a4cd3f-637a-46c4-8824-ab9e63d0ef9f&fileNmOpt=N",
+      "final_url": "https://atis.rda.go.kr/sys/file/extrlDownloadFile.do?extrlAtchFileId=c0a4cd3f-637a-46c4-8824-ab9e63d0ef9f&fileNmOpt=N",
+      "method": "GET",
+      "retrieved_at_utc": "2026-10-23T11:33:05.291044+00:00",
+      "status_code": 200,
+      "content_type": "application/octet-stream;charset=UTF-8",
+      "bytes": 259234,
+      "sha256": "3a77b3626f698fb272289257d3c12202359f8c960475512375b00014d13393f4",
+      "id": "nias_lowprotein_2024.hwpx",
+      "path": "clicomap/data/raw/agri_followup_2026-10-23/nias_lowprotein_2024.hwpx",
+      "title": "국립축산과학원 저단백 사료 실험 (2024)"
+    },
+    {
+      "url": "https://www.ejast.org/archive/view_article?pid=jast-58-0-37",
+      "final_url": "https://www.ejast.org/archive/view_article?pid=jast-58-0-37",
+      "method": "GET",
+      "retrieved_at_utc": "2026-10-23T11:33:04.675185+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 232746,
+      "sha256": "ce70f883eba036580d46a268d4515f6a25efb76a15374923a65599076b65c704",
+      "id": "snu_phasefeed_2016.html",
+      "path": "clicomap/data/raw/agri_followup_2026-10-23/snu_phasefeed_2016.html",
+      "title": "국내 단계별 사료·질소수지·비용 실험 (2016)"
+    }
+  ],
+  "archive_member": {
+    "source_id": "animals-13-03347-s001.zip",
+    "name": "animals-2669095-SI.pdf",
+    "bytes": 222380,
+    "sha256": "4e8523e264ce90621905ca88347f929df32f30db592c6c39b6b59d0d07f2164c"
+  },
+  "attribution": "NIH NLM NCBI PMC Article Datasets와 원저자/학술지에 출처 표시.2026-10-24 수집시점 보존본;최신값 보장·기관 보증 아님.",
+  "no_paid_cost_or_causal_join": true
+}
