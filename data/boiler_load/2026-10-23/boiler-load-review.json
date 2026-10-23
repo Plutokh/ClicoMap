@@ -1,0 +1,325 @@
+{
+  "alternative": {
+    "co_ppm_4pct_o2": 14.9,
+    "fuel_nm3": 4848.8,
+    "fuel_nm3_h": 405.0,
+    "gas_cost_krw": null,
+    "hours": 11.972345679012346,
+    "interpolation_weight": 0.0,
+    "load_percent": 61.2,
+    "lower_load": 61.2,
+    "nox_ppm_4pct_o2": 27.6,
+    "operation_status": "검사점의 정상상태 응답을 입력 운전시간 동안 유지하는 사용자 시나리오",
+    "status": "검사사본 측정점",
+    "upper_load": 61.2,
+    "useful_heat_kwh": 46669.700000000004
+  },
+  "causal_policy_effect_verified": false,
+  "data_versions": {
+    "planning/boiler_load.py": "d37dc92152d2adf66078a7634ac6e03a11fe41a1b3b28754e5659548d541c7c0",
+    "records.json": "ee69b19febcf30f663b3f4be2691f20a33a76bf1283c9b79492c3f6f04dc7702",
+    "reporting/boiler_load.py": "964eb2c1461ab884f20ab819fe2ed5f337ee3dcb6d8adfdb3c1e0921f33b1318",
+    "source_manifest.json": "52094a648c8766c62d7b266be6b69a9686f482ba49911212b3ed490cde450c99"
+  },
+  "limitations": [
+    "2015년 검사사본 한 기종의 6개 시험점. 반복성·측정불확도·다른 계절·다른 기종 검증 자료 없음.",
+    "실제 부하53.4~103.5% 내 인접점 구간 선형 보간만 허용. 100%는 실측점103.5%와 구별되는 보간값.",
+    "91.6%에서 NOx가103.5%보다 높음. 비단조 응답을 보존하며 일반 비선형 연소모델로 주장하지 않음.",
+    "시험점의 연료량·농도를 입력 운전시간 동안 유지한다는 시나리오. 기동·정지·과도운전·습도·열화 미반영.",
+    "같은 시간 비교는 같은 열공급량을 보장하지 않음. 같은 열공급 비교의 두 효율·발열량·체적상태 일치는 사용자 가정.",
+    "효율이 같다면 같은 열공급량의 연료는 같고 저부하는 필요한 운전시간만 늘림.",
+    "O2 보정된 ppm 농도 차이는 kg 감축률이 아님. 대응되는 건배기가스 유량·상태·질량환산 기준이 없어 질량 미산출.",
+    "PM2.5·2차 생성·확산·노출·역학 경로가 없어 NOx농도를 미세먼지 건강편익으로 직접 환산하지 않음.",
+    "연료비 차이는 동일 단가 가정에 따른 항목별 시나리오. 실제 설치비·증분운영비가 없어 총순편익·원/kg 미산출."
+  ],
+  "method": "실제 부하를 독립변수로 한 인접 2점의 구간 선형 보간. 범위 외 계산 금지.",
+  "missing_inputs": [
+    {
+      "input": "현장 식별자·기종 적용 확인",
+      "purpose": "다른 현장으로의 전용 검증",
+      "status": "미확보"
+    },
+    {
+      "input": "시간별 부하·기동정지·연료 계량",
+      "purpose": "실제 운전기간 활동량과 시험점 가정 대체",
+      "status": "미확보"
+    },
+    {
+      "input": "공급수·증기의 온도/압력/유량·엔탈피와 저위발열량",
+      "purpose": "실제 유효열과 부하별 효율",
+      "status": "미확보"
+    },
+    {
+      "input": "같은 건가스·표준상태·산소 기준의 배기가스 유량",
+      "purpose": "NOx 질량 환산",
+      "status": "미확보"
+    },
+    {
+      "input": "동일 현장 전후 NOx·활동량·대조조건",
+      "purpose": "인과감축 검증",
+      "status": "미확보"
+    },
+    {
+      "input": "동일 기기 실제 설치비·증분운영비·세금/가격연도",
+      "purpose": "전체 비용과 투자 비교",
+      "status": "미확보"
+    },
+    {
+      "input": "PM2.5와 전구물질 반응·확산·노출·건강 함수",
+      "purpose": "농도·건강 편익",
+      "status": "미확보"
+    }
+  ],
+  "model_version": "boiler-load-v1",
+  "profile_snapshot": {
+    "actual_efficiency_curve": null,
+    "applicant_claim": {
+      "nox_ppm": 28.8,
+      "removal_efficiency_percent": 60,
+      "status": "1절 신청업체 제시 내용; 측정 평균·전후 감축률 아님"
+    },
+    "boiler_capacity_t_h": 10,
+    "boiler_manufacturer": "동보중공업",
+    "boiler_model": "DBHI-SS1000",
+    "criteria_date": "2015-04-09",
+    "domain_percent": [
+      53.4,
+      103.5
+    ],
+    "fuel": "LNG",
+    "id": "lb800-15a10-2015-copy",
+    "load_definition": "원문 실제 측정부하율. 연료/정격연료×100과 0.1%p 이내 일치하나 유효열 부하·열효율을 의미한다고 단정하지 않음.",
+    "manufacturer": "흥국공업(주)",
+    "measured_stack_flow_nm3_h": null,
+    "model": "LB-800",
+    "points": [
+      {
+        "co_ppm_4pct_o2": 10.6,
+        "feedwater_l_h": 10476,
+        "flue_temperature_c": 230.7,
+        "fuel_nm3_h": 684.5,
+        "load_percent": 103.5,
+        "locator": "18쪽 도면8, 2~3절",
+        "measured_oxygen_percent": 3.4,
+        "nominal_load_band": "100±5",
+        "nox_ppm_4pct_o2": 32.2,
+        "source_id": "venturi_lnb_KR101745427B1.pdf",
+        "status": "검사사본 측정값; 정상상태 시험점",
+        "steam_pressure_kg_cm2": 10.3
+      },
+      {
+        "co_ppm_4pct_o2": 18.3,
+        "feedwater_l_h": 9160,
+        "flue_temperature_c": 226.2,
+        "fuel_nm3_h": 606.1,
+        "load_percent": 91.6,
+        "locator": "18쪽 도면8, 2~3절",
+        "measured_oxygen_percent": 3.4,
+        "nominal_load_band": "90±5",
+        "nox_ppm_4pct_o2": 33.9,
+        "source_id": "venturi_lnb_KR101745427B1.pdf",
+        "status": "검사사본 측정값; 정상상태 시험점",
+        "steam_pressure_kg_cm2": 10.0
+      },
+      {
+        "co_ppm_4pct_o2": 17.4,
+        "feedwater_l_h": 8240,
+        "flue_temperature_c": 212.7,
+        "fuel_nm3_h": 511.2,
+        "load_percent": 77.3,
+        "locator": "18쪽 도면8, 2~3절",
+        "measured_oxygen_percent": 3.5,
+        "nominal_load_band": "80±5",
+        "nox_ppm_4pct_o2": 32.2,
+        "source_id": "venturi_lnb_KR101745427B1.pdf",
+        "status": "검사사본 측정값; 정상상태 시험점",
+        "steam_pressure_kg_cm2": 8.5
+      },
+      {
+        "co_ppm_4pct_o2": 15.7,
+        "feedwater_l_h": 7892,
+        "flue_temperature_c": 208.4,
+        "fuel_nm3_h": 465.5,
+        "load_percent": 70.4,
+        "locator": "18쪽 도면8, 2~3절",
+        "measured_oxygen_percent": 3.2,
+        "nominal_load_band": "70±5",
+        "nox_ppm_4pct_o2": 29.4,
+        "source_id": "venturi_lnb_KR101745427B1.pdf",
+        "status": "검사사본 측정값; 정상상태 시험점",
+        "steam_pressure_kg_cm2": 9.0
+      },
+      {
+        "co_ppm_4pct_o2": 14.9,
+        "feedwater_l_h": 6648,
+        "flue_temperature_c": 203.6,
+        "fuel_nm3_h": 405.0,
+        "load_percent": 61.2,
+        "locator": "18쪽 도면8, 2~3절",
+        "measured_oxygen_percent": 3.7,
+        "nominal_load_band": "60±5",
+        "nox_ppm_4pct_o2": 27.6,
+        "source_id": "venturi_lnb_KR101745427B1.pdf",
+        "status": "검사사본 측정값; 정상상태 시험점",
+        "steam_pressure_kg_cm2": 8.8
+      },
+      {
+        "co_ppm_4pct_o2": 13.9,
+        "feedwater_l_h": 5150,
+        "flue_temperature_c": 198.7,
+        "fuel_nm3_h": 353.3,
+        "load_percent": 53.4,
+        "locator": "18쪽 도면8, 2~3절",
+        "measured_oxygen_percent": 3.1,
+        "nominal_load_band": "50±5",
+        "nox_ppm_4pct_o2": 26.2,
+        "source_id": "venturi_lnb_KR101745427B1.pdf",
+        "status": "검사사본 측정값; 정상상태 시험점",
+        "steam_pressure_kg_cm2": 9.0
+      }
+    ],
+    "rated_fuel_nm3_h": 661.3,
+    "reference_oxygen_percent": 4,
+    "registry_context": {
+      "cached_cells": {
+        "A230": "15A-10",
+        "B230": "흥국공업㈜",
+        "C230": "흥국공업㈜",
+        "D230": "LB-800",
+        "E230": "LNG",
+        "F230": "○",
+        "G230": "○",
+        "H230": "○",
+        "I230": null,
+        "J230": null,
+        "K230": null,
+        "L230": null,
+        "M230": 661.3,
+        "N230": "N㎥/hr",
+        "O230": 871565,
+        "P230": "2020-02-21T00:00:00",
+        "Q230": "2027-02-27T00:00:00",
+        "R230": "유효",
+        "S230": null,
+        "T230": "노통연관식증기보일러",
+        "U230": "동보중공업",
+        "V230": "DBHI-SS1000",
+        "W230": 10,
+        "X230": "ton/hr",
+        "Y230": 208,
+        "Z230": 7.891
+      },
+      "cached_units": {
+        "N230": "N㎥/hr",
+        "X230": "ton/hr"
+      },
+      "cell_range": "A230:Z230",
+      "limitation": "2020년 성적발급일은 2015년 측정일을 대체하지 않음. 유효 표시는 목록 작성시점 기준. 현재 26열에 부하별 측정농도 없음.",
+      "match": "관리번호·모델·정격연료량·보일러 모델·용량 일치. 동일 형식의 적용범위만 확인.",
+      "original_unit_formulas": {
+        "N230": "=IF(OR(E230=\"중유(B-A)\",E230=\"중유(B-B)\",E230=\"중유(B-C)\",E230=\"경유\",E230=\"등유\",E230=\"액체기타\",E230=\"기타(액체)\"),\"L/hr\",\"N㎥/hr\")",
+        "X230": "=IF(RIGHT(T230,5)=\"증기보일러\",\"ton/hr\",IF(OR(RIGHT(T230,5)=\"온수보일러\",RIGHT(T230,7)=\"가스온수보일러\",RIGHT(T230,5)=\"가스온수기\",RIGHT(T230,6)=\"열매체보일러\",RIGHT(T230,6)=\"콘덴싱보일러\"),\"kcal/hr\",IF(RIGHT(T230,4)=\"냉온수기\",\"RT\",\"확인\")))"
+      },
+      "sheet": "저녹스버너 설치지원사업 인정모델",
+      "snapshot_date": "2026-02-13",
+      "source_id": "keco_lnb_models_2026-02-13.xlsx"
+    },
+    "report_date": "2015-04-13",
+    "report_id": "15A-10",
+    "reported_average": {
+      "co_ppm": 15.1,
+      "nox_ppm": 30.2,
+      "oxygen_percent": 3.4
+    },
+    "source_id": "venturi_lnb_KR101745427B1.pdf",
+    "volume_temperature_pressure_basis": null
+  },
+  "reference": {
+    "co_ppm_4pct_o2": 18.3,
+    "fuel_nm3": 4848.8,
+    "fuel_nm3_h": 606.1,
+    "gas_cost_krw": null,
+    "hours": 8.0,
+    "interpolation_weight": 0.0,
+    "load_percent": 91.6,
+    "lower_load": 91.6,
+    "nox_ppm_4pct_o2": 33.9,
+    "operation_status": "검사점의 정상상태 응답을 입력 운전시간 동안 유지하는 사용자 시나리오",
+    "status": "검사사본 측정점",
+    "upper_load": 91.6,
+    "useful_heat_kwh": 46669.700000000004
+  },
+  "request": {
+    "alternative_efficiency": 0.9,
+    "alternative_load": 61.2,
+    "basis": "equal_useful_heat",
+    "confirmed": true,
+    "efficiency_note": "양쪽 모두 LHV 기준90%로 놓는 설명용 사용자 가정. 실제 부하별 효율 미확보.",
+    "gas_price_krw_nm3": null,
+    "lhv_mj_nm3": 38.5,
+    "lhv_note": "양쪽 같은 LNG·체적상태와 LHV38.5MJ/Nm³를 가정. 검사 원문 표준상태 미확보.",
+    "period_hours": 24.0,
+    "price_note": "",
+    "profile_use": "historical_test",
+    "question": "LB-800 검사사례의 부하91.6%→61.2%, 같은 열공급량의 연료와 NOx 비교",
+    "reference_efficiency": 0.9,
+    "reference_hours": 8.0,
+    "reference_load": 91.6,
+    "site_note": "2015년 LB-800 검사사본 재현 시나리오. 현재 다른 현장 실측값 아님."
+  },
+  "savings": {
+    "actual_incremental_om_krw": null,
+    "actual_installation_paid_krw": null,
+    "fuel_nm3": 0.0,
+    "full_net_benefit_krw": null,
+    "gas_cost_krw": null,
+    "health_benefit_krw": null,
+    "nox_concentration_ppm_4pct_o2": 6.299999999999997,
+    "nox_reduction_kg": null,
+    "pm25_reduction_kg": null
+  },
+  "schema_version": 1,
+  "source_snapshot": {
+    "schema_version": 1,
+    "sources": [
+      {
+        "bytes": 832543,
+        "id": "venturi_lnb_KR101745427B1.pdf",
+        "locator": "PDF18쪽 도면8, 결과서15A-10의 1~3절",
+        "path": "clicomap/data/raw/field_costs_2026-10-23/venturi_lnb_KR101745427B1.pdf",
+        "request_method": "GET",
+        "retrieved_at_utc": "2026-10-23T07:50:33.734815+00:00",
+        "sha256": "43f694a6cd578188781faff19306cb23ff98f15100d9a99ab9f57ace12ece1ab",
+        "status": "특허 첨부 검사결과서 사본; KECO 직접 배포 원본 미확보",
+        "title": "KR101745427B1 등록특허 첨부 저녹스버너 검사결과서 사본",
+        "url": "https://patentimages.storage.googleapis.com/44/d2/e4/db71cc1c5427bc/KR101745427B1.pdf"
+      },
+      {
+        "bytes": 156034,
+        "id": "keco_lnb_models_2026-02-13.xlsx",
+        "locator": "저녹스버너 설치지원사업 인정모델!A230:Z230",
+        "path": "clicomap/data/raw/field_costs_2026-10-23/keco_lnb_models_2026-02-13.xlsx",
+        "request_method": "GET",
+        "retrieved_at_utc": "2026-10-23T07:45:51.780790+00:00",
+        "sha256": "a5dcbe756723aa20535b2d7739fdf310f7ef36be14535ddc4645d34eac93a2ec",
+        "status": "공식 목록의 2026-02-13 스냅샷; 현재 재검사 성능표 아님",
+        "title": "KECO 저녹스버너 인정모델 현황 2026.2.",
+        "url": "https://www.keco.or.kr/download.do?uuid=7ef7c3a4-0d37-4e1e-b126-c5ba37bcdf33.xlsx"
+      },
+      {
+        "bytes": 172547,
+        "id": "keco_lnb_2026_page.html",
+        "locator": "article_seq=99079; 게시일2026-02-13, 첨부 XLSX 링크",
+        "path": "clicomap/data/raw/field_costs_2026-10-23/keco_lnb_2026_page.html",
+        "request_method": "GET",
+        "retrieved_at_utc": "2026-10-23T07:45:22.539645+00:00",
+        "sha256": "7862d85da0b862584944082878427688646952fb480ff406d2a58d4c850251fa",
+        "status": "공식 공지; 목록의 게시 시점과 출처 확인",
+        "title": "한국환경공단 저녹스버너 인정모델 현황 공지",
+        "url": "https://www.keco.or.kr/web/lay1/bbs/S1T197C1136/A/101/view.do?article_seq=99079&condition=&cpage=1&keyword=&rows=10"
+      }
+    ]
+  },
+  "title": "산업용 보일러 부하·열공급 조건 비교",
+  "validated_nonlinear_combustion_model": false
+}

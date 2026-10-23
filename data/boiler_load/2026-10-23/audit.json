@@ -1,0 +1,19 @@
+{
+  "outputs": {
+    "records.json": "ee69b19febcf30f663b3f4be2691f20a33a76bf1283c9b79492c3f6f04dc7702",
+    "source_manifest.json": "52094a648c8766c62d7b266be6b69a9686f482ba49911212b3ed490cde450c99"
+  },
+  "source_hashes": {
+    "venturi_lnb_KR101745427B1.pdf": "43f694a6cd578188781faff19306cb23ff98f15100d9a99ab9f57ace12ece1ab",
+    "keco_lnb_models_2026-02-13.xlsx": "a5dcbe756723aa20535b2d7739fdf310f7ef36be14535ddc4645d34eac93a2ec",
+    "keco_lnb_2026_page.html": "7862d85da0b862584944082878427688646952fb480ff406d2a58d4c850251fa"
+  },
+  "quality": {
+    "unique_loads": 6,
+    "observed_points": 6,
+    "missing_stack_flow": 6,
+    "missing_actual_efficiency": 6,
+    "extrapolation_allowed": false,
+    "load_fuel_max_rounding_difference_pp": 0.052805080901279666
+  }
+}

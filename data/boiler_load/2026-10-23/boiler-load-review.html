@@ -1,0 +1,342 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>산업용 보일러 부하·열공급 조건 비교</title><style>body{font:16px/1.65 system-ui;max-width:1120px;margin:32px auto;padding:0 24px;color:#17384a}h1{line-height:1.3}.note{padding:16px;background:#fff1d9;border-left:4px solid #c88300}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #cfdae2;padding:10px;text-align:left;vertical-align:top}th{background:#edf4f7}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#12617d}</style><h1>산업용 보일러 부하·열공급 조건 비교</h1><p>질문: LB-800 검사사례의 부하91.6%→61.2%, 같은 열공급량의 연료와 NOx 비교</p><p class="note">2015년 LB-800 / 10t/h 보일러의 특허 첨부 검사결과서 사본입니다. 다른 현장의 실측 성능과 구분합니다. 현재 목록의2020년 성적발급일로2015년 시험값을 갱신하지 않았습니다.</p><p>같은 열공급량을 효율 가정으로 맞춘 비교에서 필요 운전시간은 8→11.9723시간, 연료 사용량은 4,848.8→4,848.8Nm³입니다. 연료단가가 없어 연료비는 미산출입니다. 시험점/보간 NOx 농도는 33.9→27.6ppm(산소4% 보정)입니다. 농도 차이는 감축 중량이 아니며, NOx kg·PM2.5·건강편익과 전체 순편익은 미산출입니다.</p><h2>조건 확인과 결과</h2><div class="scroll"><table><tr><th>항목</th><th>기준</th><th>대안</th><th>구분</th></tr><tr><td>부하 %</td><td>91.6</td><td>61.2</td><td>입력 운전조건</td></tr><tr><td>연료 유량 Nm³/h</td><td>606.1</td><td>405</td><td>검사점/보간 응답</td></tr><tr><td>NOx ppm (O2 4%)</td><td>33.9</td><td>27.6</td><td>검사점/보간 응답</td></tr><tr><td>CO ppm (O2 4%)</td><td>18.3</td><td>14.9</td><td>검사점/보간 응답</td></tr><tr><td>필요 운전시간 h</td><td>8</td><td>11.9723</td><td>사용자 조건·가정에 따른 산출</td></tr><tr><td>연료 사용량 Nm³</td><td>4,848.8</td><td>4,848.8</td><td>사용자 조건·가정에 따른 산출</td></tr><tr><td>가정 유효열 kWh</td><td>46,669.7</td><td>46,669.7</td><td>사용자 조건·가정에 따른 산출</td></tr><tr><td>가정 연료비 원</td><td>미산출</td><td>미산출</td><td>사용자 조건·가정에 따른 산출</td></tr></table></div><p>기준 응답: 검사사본 측정점 / 대안 응답: 검사사본 측정점</p><p>연료 차이(기준−대안): 0Nm³. 음수는 증가입니다. 같은 시간 비교에서는 유효열량이 미확보여서 에너지 효율 개선으로 해석할 수 없습니다.</p><h2>실제로 확보한 검사사본 측정값</h2><div class="scroll"><table><tr><th>실제 부하 %</th><th>명목 구간</th><th>연료 Nm³/h</th><th>NOx ppm (O2 4%)</th><th>CO ppm (O2 4%)</th></tr><tr><td>103.5</td><td>100±5</td><td>684.5</td><td>32.2</td><td>10.6</td></tr><tr><td>91.6</td><td>90±5</td><td>606.1</td><td>33.9</td><td>18.3</td></tr><tr><td>77.3</td><td>80±5</td><td>511.2</td><td>32.2</td><td>17.4</td></tr><tr><td>70.4</td><td>70±5</td><td>465.5</td><td>29.4</td><td>15.7</td></tr><tr><td>61.2</td><td>60±5</td><td>405</td><td>27.6</td><td>14.9</td></tr><tr><td>53.4</td><td>50±5</td><td>353.3</td><td>26.2</td><td>13.9</td></tr></table></div><p>신청자 제시 NOx28.8ppm·저감효율60%와 측정표 보고 평균30.2ppm을 구분합니다. 신청자60%를 정책 감축률로 사용하지 않았습니다.</p><h2>사용자가 확인한 조건·가정</h2><pre>{
+  &quot;alternative_efficiency&quot;: 0.9,
+  &quot;alternative_load&quot;: 61.2,
+  &quot;basis&quot;: &quot;equal_useful_heat&quot;,
+  &quot;confirmed&quot;: true,
+  &quot;efficiency_note&quot;: &quot;양쪽 모두 LHV 기준90%로 놓는 설명용 사용자 가정. 실제 부하별 효율 미확보.&quot;,
+  &quot;gas_price_krw_nm3&quot;: null,
+  &quot;lhv_mj_nm3&quot;: 38.5,
+  &quot;lhv_note&quot;: &quot;양쪽 같은 LNG·체적상태와 LHV38.5MJ/Nm³를 가정. 검사 원문 표준상태 미확보.&quot;,
+  &quot;period_hours&quot;: 24.0,
+  &quot;price_note&quot;: &quot;&quot;,
+  &quot;profile_use&quot;: &quot;historical_test&quot;,
+  &quot;question&quot;: &quot;LB-800 검사사례의 부하91.6%→61.2%, 같은 열공급량의 연료와 NOx 비교&quot;,
+  &quot;reference_efficiency&quot;: 0.9,
+  &quot;reference_hours&quot;: 8.0,
+  &quot;reference_load&quot;: 91.6,
+  &quot;site_note&quot;: &quot;2015년 LB-800 검사사본 재현 시나리오. 현재 다른 현장 실측값 아님.&quot;
+}</pre><h2>계산 방법과 한계</h2><p>실제 부하를 독립변수로 한 인접 2점의 구간 선형 보간. 범위 외 계산 금지.</p><p>같은 열공급량: 대안 연료량 = 기준 연료량 × 기준 효율 ÷ 대안 효율. 대안 시간 = 대안 연료량 ÷ 대안 연료유량. 유효열 kWh = 기준 연료량 × 저위발열량 MJ/Nm³ × 기준 효율 ÷ 3.6. 연료비 차이 = (기준 연료량−대안 연료량)×동일 단가. 효율이 같으면 연료 차이는0입니다.</p><ul><li>2015년 검사사본 한 기종의 6개 시험점. 반복성·측정불확도·다른 계절·다른 기종 검증 자료 없음.</li><li>실제 부하53.4~103.5% 내 인접점 구간 선형 보간만 허용. 100%는 실측점103.5%와 구별되는 보간값.</li><li>91.6%에서 NOx가103.5%보다 높음. 비단조 응답을 보존하며 일반 비선형 연소모델로 주장하지 않음.</li><li>시험점의 연료량·농도를 입력 운전시간 동안 유지한다는 시나리오. 기동·정지·과도운전·습도·열화 미반영.</li><li>같은 시간 비교는 같은 열공급량을 보장하지 않음. 같은 열공급 비교의 두 효율·발열량·체적상태 일치는 사용자 가정.</li><li>효율이 같다면 같은 열공급량의 연료는 같고 저부하는 필요한 운전시간만 늘림.</li><li>O2 보정된 ppm 농도 차이는 kg 감축률이 아님. 대응되는 건배기가스 유량·상태·질량환산 기준이 없어 질량 미산출.</li><li>PM2.5·2차 생성·확산·노출·역학 경로가 없어 NOx농도를 미세먼지 건강편익으로 직접 환산하지 않음.</li><li>연료비 차이는 동일 단가 가정에 따른 항목별 시나리오. 실제 설치비·증분운영비가 없어 총순편익·원/kg 미산출.</li></ul><h2>다음으로 확보해야 할 자료</h2><div class="scroll"><table><tr><th>input</th><th>purpose</th><th>status</th></tr><tr><td>현장 식별자·기종 적용 확인</td><td>다른 현장으로의 전용 검증</td><td>미확보</td></tr><tr><td>시간별 부하·기동정지·연료 계량</td><td>실제 운전기간 활동량과 시험점 가정 대체</td><td>미확보</td></tr><tr><td>공급수·증기의 온도/압력/유량·엔탈피와 저위발열량</td><td>실제 유효열과 부하별 효율</td><td>미확보</td></tr><tr><td>같은 건가스·표준상태·산소 기준의 배기가스 유량</td><td>NOx 질량 환산</td><td>미확보</td></tr><tr><td>동일 현장 전후 NOx·활동량·대조조건</td><td>인과감축 검증</td><td>미확보</td></tr><tr><td>동일 기기 실제 설치비·증분운영비·세금/가격연도</td><td>전체 비용과 투자 비교</td><td>미확보</td></tr><tr><td>PM2.5와 전구물질 반응·확산·노출·건강 함수</td><td>농도·건강 편익</td><td>미확보</td></tr></table></div><h2>출처와 보존 해시</h2><p><a href="https://patentimages.storage.googleapis.com/44/d2/e4/db71cc1c5427bc/KR101745427B1.pdf">KR101745427B1 등록특허 첨부 저녹스버너 검사결과서 사본</a> · PDF18쪽 도면8, 결과서15A-10의 1~3절<br>특허 첨부 검사결과서 사본; KECO 직접 배포 원본 미확보<br>SHA256 43f694a6cd578188781faff19306cb23ff98f15100d9a99ab9f57ace12ece1ab</p><p><a href="https://www.keco.or.kr/download.do?uuid=7ef7c3a4-0d37-4e1e-b126-c5ba37bcdf33.xlsx">KECO 저녹스버너 인정모델 현황 2026.2.</a> · 저녹스버너 설치지원사업 인정모델!A230:Z230<br>공식 목록의 2026-02-13 스냅샷; 현재 재검사 성능표 아님<br>SHA256 a5dcbe756723aa20535b2d7739fdf310f7ef36be14535ddc4645d34eac93a2ec</p><p><a href="https://www.keco.or.kr/web/lay1/bbs/S1T197C1136/A/101/view.do?article_seq=99079&amp;condition=&amp;cpage=1&amp;keyword=&amp;rows=10">한국환경공단 저녹스버너 인정모델 현황 공지</a> · article_seq=99079; 게시일2026-02-13, 첨부 XLSX 링크<br>공식 공지; 목록의 게시 시점과 출처 확인<br>SHA256 7862d85da0b862584944082878427688646952fb480ff406d2a58d4c850251fa</p><p>입력·결과 지문: b8568c67078900b3f22bc42bba0c822aae715d1c0791584bfcdd2d6f1827ac61</p><details><summary>전체 입력·근거·결과·버전</summary><pre>{
+  &quot;alternative&quot;: {
+    &quot;co_ppm_4pct_o2&quot;: 14.9,
+    &quot;fuel_nm3&quot;: 4848.8,
+    &quot;fuel_nm3_h&quot;: 405.0,
+    &quot;gas_cost_krw&quot;: null,
+    &quot;hours&quot;: 11.972345679012346,
+    &quot;interpolation_weight&quot;: 0.0,
+    &quot;load_percent&quot;: 61.2,
+    &quot;lower_load&quot;: 61.2,
+    &quot;nox_ppm_4pct_o2&quot;: 27.6,
+    &quot;operation_status&quot;: &quot;검사점의 정상상태 응답을 입력 운전시간 동안 유지하는 사용자 시나리오&quot;,
+    &quot;status&quot;: &quot;검사사본 측정점&quot;,
+    &quot;upper_load&quot;: 61.2,
+    &quot;useful_heat_kwh&quot;: 46669.700000000004
+  },
+  &quot;causal_policy_effect_verified&quot;: false,
+  &quot;data_versions&quot;: {
+    &quot;planning/boiler_load.py&quot;: &quot;d37dc92152d2adf66078a7634ac6e03a11fe41a1b3b28754e5659548d541c7c0&quot;,
+    &quot;records.json&quot;: &quot;ee69b19febcf30f663b3f4be2691f20a33a76bf1283c9b79492c3f6f04dc7702&quot;,
+    &quot;reporting/boiler_load.py&quot;: &quot;964eb2c1461ab884f20ab819fe2ed5f337ee3dcb6d8adfdb3c1e0921f33b1318&quot;,
+    &quot;source_manifest.json&quot;: &quot;52094a648c8766c62d7b266be6b69a9686f482ba49911212b3ed490cde450c99&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;2015년 검사사본 한 기종의 6개 시험점. 반복성·측정불확도·다른 계절·다른 기종 검증 자료 없음.&quot;,
+    &quot;실제 부하53.4~103.5% 내 인접점 구간 선형 보간만 허용. 100%는 실측점103.5%와 구별되는 보간값.&quot;,
+    &quot;91.6%에서 NOx가103.5%보다 높음. 비단조 응답을 보존하며 일반 비선형 연소모델로 주장하지 않음.&quot;,
+    &quot;시험점의 연료량·농도를 입력 운전시간 동안 유지한다는 시나리오. 기동·정지·과도운전·습도·열화 미반영.&quot;,
+    &quot;같은 시간 비교는 같은 열공급량을 보장하지 않음. 같은 열공급 비교의 두 효율·발열량·체적상태 일치는 사용자 가정.&quot;,
+    &quot;효율이 같다면 같은 열공급량의 연료는 같고 저부하는 필요한 운전시간만 늘림.&quot;,
+    &quot;O2 보정된 ppm 농도 차이는 kg 감축률이 아님. 대응되는 건배기가스 유량·상태·질량환산 기준이 없어 질량 미산출.&quot;,
+    &quot;PM2.5·2차 생성·확산·노출·역학 경로가 없어 NOx농도를 미세먼지 건강편익으로 직접 환산하지 않음.&quot;,
+    &quot;연료비 차이는 동일 단가 가정에 따른 항목별 시나리오. 실제 설치비·증분운영비가 없어 총순편익·원/kg 미산출.&quot;
+  ],
+  &quot;method&quot;: &quot;실제 부하를 독립변수로 한 인접 2점의 구간 선형 보간. 범위 외 계산 금지.&quot;,
+  &quot;missing_inputs&quot;: [
+    {
+      &quot;input&quot;: &quot;현장 식별자·기종 적용 확인&quot;,
+      &quot;purpose&quot;: &quot;다른 현장으로의 전용 검증&quot;,
+      &quot;status&quot;: &quot;미확보&quot;
+    },
+    {
+      &quot;input&quot;: &quot;시간별 부하·기동정지·연료 계량&quot;,
+      &quot;purpose&quot;: &quot;실제 운전기간 활동량과 시험점 가정 대체&quot;,
+      &quot;status&quot;: &quot;미확보&quot;
+    },
+    {
+      &quot;input&quot;: &quot;공급수·증기의 온도/압력/유량·엔탈피와 저위발열량&quot;,
+      &quot;purpose&quot;: &quot;실제 유효열과 부하별 효율&quot;,
+      &quot;status&quot;: &quot;미확보&quot;
+    },
+    {
+      &quot;input&quot;: &quot;같은 건가스·표준상태·산소 기준의 배기가스 유량&quot;,
+      &quot;purpose&quot;: &quot;NOx 질량 환산&quot;,
+      &quot;status&quot;: &quot;미확보&quot;
+    },
+    {
+      &quot;input&quot;: &quot;동일 현장 전후 NOx·활동량·대조조건&quot;,
+      &quot;purpose&quot;: &quot;인과감축 검증&quot;,
+      &quot;status&quot;: &quot;미확보&quot;
+    },
+    {
+      &quot;input&quot;: &quot;동일 기기 실제 설치비·증분운영비·세금/가격연도&quot;,
+      &quot;purpose&quot;: &quot;전체 비용과 투자 비교&quot;,
+      &quot;status&quot;: &quot;미확보&quot;
+    },
+    {
+      &quot;input&quot;: &quot;PM2.5와 전구물질 반응·확산·노출·건강 함수&quot;,
+      &quot;purpose&quot;: &quot;농도·건강 편익&quot;,
+      &quot;status&quot;: &quot;미확보&quot;
+    }
+  ],
+  &quot;model_version&quot;: &quot;boiler-load-v1&quot;,
+  &quot;profile_snapshot&quot;: {
+    &quot;actual_efficiency_curve&quot;: null,
+    &quot;applicant_claim&quot;: {
+      &quot;nox_ppm&quot;: 28.8,
+      &quot;removal_efficiency_percent&quot;: 60,
+      &quot;status&quot;: &quot;1절 신청업체 제시 내용; 측정 평균·전후 감축률 아님&quot;
+    },
+    &quot;boiler_capacity_t_h&quot;: 10,
+    &quot;boiler_manufacturer&quot;: &quot;동보중공업&quot;,
+    &quot;boiler_model&quot;: &quot;DBHI-SS1000&quot;,
+    &quot;criteria_date&quot;: &quot;2015-04-09&quot;,
+    &quot;domain_percent&quot;: [
+      53.4,
+      103.5
+    ],
+    &quot;fuel&quot;: &quot;LNG&quot;,
+    &quot;id&quot;: &quot;lb800-15a10-2015-copy&quot;,
+    &quot;load_definition&quot;: &quot;원문 실제 측정부하율. 연료/정격연료×100과 0.1%p 이내 일치하나 유효열 부하·열효율을 의미한다고 단정하지 않음.&quot;,
+    &quot;manufacturer&quot;: &quot;흥국공업(주)&quot;,
+    &quot;measured_stack_flow_nm3_h&quot;: null,
+    &quot;model&quot;: &quot;LB-800&quot;,
+    &quot;points&quot;: [
+      {
+        &quot;co_ppm_4pct_o2&quot;: 10.6,
+        &quot;feedwater_l_h&quot;: 10476,
+        &quot;flue_temperature_c&quot;: 230.7,
+        &quot;fuel_nm3_h&quot;: 684.5,
+        &quot;load_percent&quot;: 103.5,
+        &quot;locator&quot;: &quot;18쪽 도면8, 2~3절&quot;,
+        &quot;measured_oxygen_percent&quot;: 3.4,
+        &quot;nominal_load_band&quot;: &quot;100±5&quot;,
+        &quot;nox_ppm_4pct_o2&quot;: 32.2,
+        &quot;source_id&quot;: &quot;venturi_lnb_KR101745427B1.pdf&quot;,
+        &quot;status&quot;: &quot;검사사본 측정값; 정상상태 시험점&quot;,
+        &quot;steam_pressure_kg_cm2&quot;: 10.3
+      },
+      {
+        &quot;co_ppm_4pct_o2&quot;: 18.3,
+        &quot;feedwater_l_h&quot;: 9160,
+        &quot;flue_temperature_c&quot;: 226.2,
+        &quot;fuel_nm3_h&quot;: 606.1,
+        &quot;load_percent&quot;: 91.6,
+        &quot;locator&quot;: &quot;18쪽 도면8, 2~3절&quot;,
+        &quot;measured_oxygen_percent&quot;: 3.4,
+        &quot;nominal_load_band&quot;: &quot;90±5&quot;,
+        &quot;nox_ppm_4pct_o2&quot;: 33.9,
+        &quot;source_id&quot;: &quot;venturi_lnb_KR101745427B1.pdf&quot;,
+        &quot;status&quot;: &quot;검사사본 측정값; 정상상태 시험점&quot;,
+        &quot;steam_pressure_kg_cm2&quot;: 10.0
+      },
+      {
+        &quot;co_ppm_4pct_o2&quot;: 17.4,
+        &quot;feedwater_l_h&quot;: 8240,
+        &quot;flue_temperature_c&quot;: 212.7,
+        &quot;fuel_nm3_h&quot;: 511.2,
+        &quot;load_percent&quot;: 77.3,
+        &quot;locator&quot;: &quot;18쪽 도면8, 2~3절&quot;,
+        &quot;measured_oxygen_percent&quot;: 3.5,
+        &quot;nominal_load_band&quot;: &quot;80±5&quot;,
+        &quot;nox_ppm_4pct_o2&quot;: 32.2,
+        &quot;source_id&quot;: &quot;venturi_lnb_KR101745427B1.pdf&quot;,
+        &quot;status&quot;: &quot;검사사본 측정값; 정상상태 시험점&quot;,
+        &quot;steam_pressure_kg_cm2&quot;: 8.5
+      },
+      {
+        &quot;co_ppm_4pct_o2&quot;: 15.7,
+        &quot;feedwater_l_h&quot;: 7892,
+        &quot;flue_temperature_c&quot;: 208.4,
+        &quot;fuel_nm3_h&quot;: 465.5,
+        &quot;load_percent&quot;: 70.4,
+        &quot;locator&quot;: &quot;18쪽 도면8, 2~3절&quot;,
+        &quot;measured_oxygen_percent&quot;: 3.2,
+        &quot;nominal_load_band&quot;: &quot;70±5&quot;,
+        &quot;nox_ppm_4pct_o2&quot;: 29.4,
+        &quot;source_id&quot;: &quot;venturi_lnb_KR101745427B1.pdf&quot;,
+        &quot;status&quot;: &quot;검사사본 측정값; 정상상태 시험점&quot;,
+        &quot;steam_pressure_kg_cm2&quot;: 9.0
+      },
+      {
+        &quot;co_ppm_4pct_o2&quot;: 14.9,
+        &quot;feedwater_l_h&quot;: 6648,
+        &quot;flue_temperature_c&quot;: 203.6,
+        &quot;fuel_nm3_h&quot;: 405.0,
+        &quot;load_percent&quot;: 61.2,
+        &quot;locator&quot;: &quot;18쪽 도면8, 2~3절&quot;,
+        &quot;measured_oxygen_percent&quot;: 3.7,
+        &quot;nominal_load_band&quot;: &quot;60±5&quot;,
+        &quot;nox_ppm_4pct_o2&quot;: 27.6,
+        &quot;source_id&quot;: &quot;venturi_lnb_KR101745427B1.pdf&quot;,
+        &quot;status&quot;: &quot;검사사본 측정값; 정상상태 시험점&quot;,
+        &quot;steam_pressure_kg_cm2&quot;: 8.8
+      },
+      {
+        &quot;co_ppm_4pct_o2&quot;: 13.9,
+        &quot;feedwater_l_h&quot;: 5150,
+        &quot;flue_temperature_c&quot;: 198.7,
+        &quot;fuel_nm3_h&quot;: 353.3,
+        &quot;load_percent&quot;: 53.4,
+        &quot;locator&quot;: &quot;18쪽 도면8, 2~3절&quot;,
+        &quot;measured_oxygen_percent&quot;: 3.1,
+        &quot;nominal_load_band&quot;: &quot;50±5&quot;,
+        &quot;nox_ppm_4pct_o2&quot;: 26.2,
+        &quot;source_id&quot;: &quot;venturi_lnb_KR101745427B1.pdf&quot;,
+        &quot;status&quot;: &quot;검사사본 측정값; 정상상태 시험점&quot;,
+        &quot;steam_pressure_kg_cm2&quot;: 9.0
+      }
+    ],
+    &quot;rated_fuel_nm3_h&quot;: 661.3,
+    &quot;reference_oxygen_percent&quot;: 4,
+    &quot;registry_context&quot;: {
+      &quot;cached_cells&quot;: {
+        &quot;A230&quot;: &quot;15A-10&quot;,
+        &quot;B230&quot;: &quot;흥국공업㈜&quot;,
+        &quot;C230&quot;: &quot;흥국공업㈜&quot;,
+        &quot;D230&quot;: &quot;LB-800&quot;,
+        &quot;E230&quot;: &quot;LNG&quot;,
+        &quot;F230&quot;: &quot;○&quot;,
+        &quot;G230&quot;: &quot;○&quot;,
+        &quot;H230&quot;: &quot;○&quot;,
+        &quot;I230&quot;: null,
+        &quot;J230&quot;: null,
+        &quot;K230&quot;: null,
+        &quot;L230&quot;: null,
+        &quot;M230&quot;: 661.3,
+        &quot;N230&quot;: &quot;N㎥/hr&quot;,
+        &quot;O230&quot;: 871565,
+        &quot;P230&quot;: &quot;2020-02-21T00:00:00&quot;,
+        &quot;Q230&quot;: &quot;2027-02-27T00:00:00&quot;,
+        &quot;R230&quot;: &quot;유효&quot;,
+        &quot;S230&quot;: null,
+        &quot;T230&quot;: &quot;노통연관식증기보일러&quot;,
+        &quot;U230&quot;: &quot;동보중공업&quot;,
+        &quot;V230&quot;: &quot;DBHI-SS1000&quot;,
+        &quot;W230&quot;: 10,
+        &quot;X230&quot;: &quot;ton/hr&quot;,
+        &quot;Y230&quot;: 208,
+        &quot;Z230&quot;: 7.891
+      },
+      &quot;cached_units&quot;: {
+        &quot;N230&quot;: &quot;N㎥/hr&quot;,
+        &quot;X230&quot;: &quot;ton/hr&quot;
+      },
+      &quot;cell_range&quot;: &quot;A230:Z230&quot;,
+      &quot;limitation&quot;: &quot;2020년 성적발급일은 2015년 측정일을 대체하지 않음. 유효 표시는 목록 작성시점 기준. 현재 26열에 부하별 측정농도 없음.&quot;,
+      &quot;match&quot;: &quot;관리번호·모델·정격연료량·보일러 모델·용량 일치. 동일 형식의 적용범위만 확인.&quot;,
+      &quot;original_unit_formulas&quot;: {
+        &quot;N230&quot;: &quot;=IF(OR(E230=\&quot;중유(B-A)\&quot;,E230=\&quot;중유(B-B)\&quot;,E230=\&quot;중유(B-C)\&quot;,E230=\&quot;경유\&quot;,E230=\&quot;등유\&quot;,E230=\&quot;액체기타\&quot;,E230=\&quot;기타(액체)\&quot;),\&quot;L/hr\&quot;,\&quot;N㎥/hr\&quot;)&quot;,
+        &quot;X230&quot;: &quot;=IF(RIGHT(T230,5)=\&quot;증기보일러\&quot;,\&quot;ton/hr\&quot;,IF(OR(RIGHT(T230,5)=\&quot;온수보일러\&quot;,RIGHT(T230,7)=\&quot;가스온수보일러\&quot;,RIGHT(T230,5)=\&quot;가스온수기\&quot;,RIGHT(T230,6)=\&quot;열매체보일러\&quot;,RIGHT(T230,6)=\&quot;콘덴싱보일러\&quot;),\&quot;kcal/hr\&quot;,IF(RIGHT(T230,4)=\&quot;냉온수기\&quot;,\&quot;RT\&quot;,\&quot;확인\&quot;)))&quot;
+      },
+      &quot;sheet&quot;: &quot;저녹스버너 설치지원사업 인정모델&quot;,
+      &quot;snapshot_date&quot;: &quot;2026-02-13&quot;,
+      &quot;source_id&quot;: &quot;keco_lnb_models_2026-02-13.xlsx&quot;
+    },
+    &quot;report_date&quot;: &quot;2015-04-13&quot;,
+    &quot;report_id&quot;: &quot;15A-10&quot;,
+    &quot;reported_average&quot;: {
+      &quot;co_ppm&quot;: 15.1,
+      &quot;nox_ppm&quot;: 30.2,
+      &quot;oxygen_percent&quot;: 3.4
+    },
+    &quot;source_id&quot;: &quot;venturi_lnb_KR101745427B1.pdf&quot;,
+    &quot;volume_temperature_pressure_basis&quot;: null
+  },
+  &quot;reference&quot;: {
+    &quot;co_ppm_4pct_o2&quot;: 18.3,
+    &quot;fuel_nm3&quot;: 4848.8,
+    &quot;fuel_nm3_h&quot;: 606.1,
+    &quot;gas_cost_krw&quot;: null,
+    &quot;hours&quot;: 8.0,
+    &quot;interpolation_weight&quot;: 0.0,
+    &quot;load_percent&quot;: 91.6,
+    &quot;lower_load&quot;: 91.6,
+    &quot;nox_ppm_4pct_o2&quot;: 33.9,
+    &quot;operation_status&quot;: &quot;검사점의 정상상태 응답을 입력 운전시간 동안 유지하는 사용자 시나리오&quot;,
+    &quot;status&quot;: &quot;검사사본 측정점&quot;,
+    &quot;upper_load&quot;: 91.6,
+    &quot;useful_heat_kwh&quot;: 46669.700000000004
+  },
+  &quot;request&quot;: {
+    &quot;alternative_efficiency&quot;: 0.9,
+    &quot;alternative_load&quot;: 61.2,
+    &quot;basis&quot;: &quot;equal_useful_heat&quot;,
+    &quot;confirmed&quot;: true,
+    &quot;efficiency_note&quot;: &quot;양쪽 모두 LHV 기준90%로 놓는 설명용 사용자 가정. 실제 부하별 효율 미확보.&quot;,
+    &quot;gas_price_krw_nm3&quot;: null,
+    &quot;lhv_mj_nm3&quot;: 38.5,
+    &quot;lhv_note&quot;: &quot;양쪽 같은 LNG·체적상태와 LHV38.5MJ/Nm³를 가정. 검사 원문 표준상태 미확보.&quot;,
+    &quot;period_hours&quot;: 24.0,
+    &quot;price_note&quot;: &quot;&quot;,
+    &quot;profile_use&quot;: &quot;historical_test&quot;,
+    &quot;question&quot;: &quot;LB-800 검사사례의 부하91.6%→61.2%, 같은 열공급량의 연료와 NOx 비교&quot;,
+    &quot;reference_efficiency&quot;: 0.9,
+    &quot;reference_hours&quot;: 8.0,
+    &quot;reference_load&quot;: 91.6,
+    &quot;site_note&quot;: &quot;2015년 LB-800 검사사본 재현 시나리오. 현재 다른 현장 실측값 아님.&quot;
+  },
+  &quot;savings&quot;: {
+    &quot;actual_incremental_om_krw&quot;: null,
+    &quot;actual_installation_paid_krw&quot;: null,
+    &quot;fuel_nm3&quot;: 0.0,
+    &quot;full_net_benefit_krw&quot;: null,
+    &quot;gas_cost_krw&quot;: null,
+    &quot;health_benefit_krw&quot;: null,
+    &quot;nox_concentration_ppm_4pct_o2&quot;: 6.299999999999997,
+    &quot;nox_reduction_kg&quot;: null,
+    &quot;pm25_reduction_kg&quot;: null
+  },
+  &quot;schema_version&quot;: 1,
+  &quot;source_snapshot&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;sources&quot;: [
+      {
+        &quot;bytes&quot;: 832543,
+        &quot;id&quot;: &quot;venturi_lnb_KR101745427B1.pdf&quot;,
+        &quot;locator&quot;: &quot;PDF18쪽 도면8, 결과서15A-10의 1~3절&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/field_costs_2026-10-23/venturi_lnb_KR101745427B1.pdf&quot;,
+        &quot;request_method&quot;: &quot;GET&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T07:50:33.734815+00:00&quot;,
+        &quot;sha256&quot;: &quot;43f694a6cd578188781faff19306cb23ff98f15100d9a99ab9f57ace12ece1ab&quot;,
+        &quot;status&quot;: &quot;특허 첨부 검사결과서 사본; KECO 직접 배포 원본 미확보&quot;,
+        &quot;title&quot;: &quot;KR101745427B1 등록특허 첨부 저녹스버너 검사결과서 사본&quot;,
+        &quot;url&quot;: &quot;https://patentimages.storage.googleapis.com/44/d2/e4/db71cc1c5427bc/KR101745427B1.pdf&quot;
+      },
+      {
+        &quot;bytes&quot;: 156034,
+        &quot;id&quot;: &quot;keco_lnb_models_2026-02-13.xlsx&quot;,
+        &quot;locator&quot;: &quot;저녹스버너 설치지원사업 인정모델!A230:Z230&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/field_costs_2026-10-23/keco_lnb_models_2026-02-13.xlsx&quot;,
+        &quot;request_method&quot;: &quot;GET&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T07:45:51.780790+00:00&quot;,
+        &quot;sha256&quot;: &quot;a5dcbe756723aa20535b2d7739fdf310f7ef36be14535ddc4645d34eac93a2ec&quot;,
+        &quot;status&quot;: &quot;공식 목록의 2026-02-13 스냅샷; 현재 재검사 성능표 아님&quot;,
+        &quot;title&quot;: &quot;KECO 저녹스버너 인정모델 현황 2026.2.&quot;,
+        &quot;url&quot;: &quot;https://www.keco.or.kr/download.do?uuid=7ef7c3a4-0d37-4e1e-b126-c5ba37bcdf33.xlsx&quot;
+      },
+      {
+        &quot;bytes&quot;: 172547,
+        &quot;id&quot;: &quot;keco_lnb_2026_page.html&quot;,
+        &quot;locator&quot;: &quot;article_seq=99079; 게시일2026-02-13, 첨부 XLSX 링크&quot;,
+        &quot;path&quot;: &quot;clicomap/data/raw/field_costs_2026-10-23/keco_lnb_2026_page.html&quot;,
+        &quot;request_method&quot;: &quot;GET&quot;,
+        &quot;retrieved_at_utc&quot;: &quot;2026-10-23T07:45:22.539645+00:00&quot;,
+        &quot;sha256&quot;: &quot;7862d85da0b862584944082878427688646952fb480ff406d2a58d4c850251fa&quot;,
+        &quot;status&quot;: &quot;공식 공지; 목록의 게시 시점과 출처 확인&quot;,
+        &quot;title&quot;: &quot;한국환경공단 저녹스버너 인정모델 현황 공지&quot;,
+        &quot;url&quot;: &quot;https://www.keco.or.kr/web/lay1/bbs/S1T197C1136/A/101/view.do?article_seq=99079&amp;condition=&amp;cpage=1&amp;keyword=&amp;rows=10&quot;
+      }
+    ]
+  },
+  &quot;title&quot;: &quot;산업용 보일러 부하·열공급 조건 비교&quot;,
+  &quot;validated_nonlinear_combustion_model&quot;: false
+}</pre></details></html>
