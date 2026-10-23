@@ -43,3 +43,6 @@ data/site_energy/2026-10-23/** text eol=lf
 clicomap/planning/combustion.py text eol=lf
 clicomap/reporting/combustion.py text eol=lf
 data/combustion/2026-10-23/** text eol=lf
+clicomap/planning/burner_profiles.py text eol=lf
+clicomap/reporting/burner_profiles.py text eol=lf
+data/burner_profiles/2026-10-23/** text eol=lf

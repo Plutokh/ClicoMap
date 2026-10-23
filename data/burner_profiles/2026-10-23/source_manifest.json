@@ -1,0 +1,60 @@
+{
+  "excluded_transport": {
+    "challenge_page": "kim2021_lng_page.html (Client Challenge, 논문 아님)",
+    "kci_preview": "kim2021_kci_preview.pdf (공개1쪽, 전체원문 아님)"
+  },
+  "not_secured": [
+    "실제 감전동 대안 보일러의 용량·버너별 현장 NOx/PM2.5·계량 연료·전체O&M",
+    "김2021 반복측정 원시값·가스터빈 실제 발전량/연료 경계·부분부하 배출곡선",
+    "해양보일러 SCR2023 본문 PDF: 현재403/429, 부하별 수치 모델 적용 보류",
+    "나라호 동일현장 AMP 설치·유지관리 정산원장: 이번 추가 공식검색에도 미확보"
+  ],
+  "sources": [
+    {
+      "bytes": 1071055,
+      "content_type": "application/pdf (validated magic and pypdf)",
+      "id": "kim2021_lng_full.pdf",
+      "method": "GET",
+      "name": "kim2021_lng_full.pdf",
+      "pages": 11,
+      "path": "clicomap/data/raw/combustion_performance_2026-10-23/kim2021_lng_full.pdf",
+      "retrieved_at_utc": "2026-10-23T05:16:57.640467+00:00",
+      "sha256": "aa7d46758c42ec2b8edac7423a0f1255c941214bdb6d345908e2d6ed3c90f65f",
+      "source_page": "https://link.springer.com/article/10.5572/ajae.2021.15.4.129",
+      "status_code": null,
+      "title": "Kim et al.2021 国内LNG 가스터빈·소형보일러 배출 측정",
+      "transport": "cua browser public Download PDF link; ordinary browser session, no challenge solved or access control modified",
+      "url": "https://link.springer.com/content/pdf/10.5572/ajae.2021.15.4.129.pdf"
+    },
+    {
+      "bytes": 764374,
+      "content_type": "application/pdf",
+      "form": null,
+      "id": "song2023_condensable_lng.pdf",
+      "method": "GET",
+      "name": "song2023_condensable_lng.pdf",
+      "path": "clicomap/data/raw/combustion_performance_2026-10-23/song2023_condensable_lng.pdf",
+      "retrieved_at_utc": "2026-10-23T04:50:58.482728+00:00",
+      "sha256": "bfeb365f92193398ba5bff597704b18cc3f7e7069284243dcd73a5d89b3fea8f",
+      "source_page": "https://jekosae.or.kr/xml/37613/37613.pdf",
+      "status_code": 200,
+      "title": "송지한 외2023 화력발전시설 여과성·응축성 먼지",
+      "url": "https://jekosae.or.kr/xml/37613/37613.pdf"
+    },
+    {
+      "bytes": 2948907,
+      "content_type": "application/pdf;charset=UTF-8",
+      "form": null,
+      "id": "keei_geothermal_2022.pdf",
+      "method": "GET",
+      "name": "keei_geothermal_2022.pdf",
+      "path": "clicomap/data/raw/site_cost_followup_2026-10-23/keei_geothermal_2022.pdf",
+      "retrieved_at_utc": "2026-10-23T03:54:40.336288+00:00",
+      "sha256": "e81ea3e35cf17b240b6541841512dc752cd068caac81a316e33bfdf5500ea694",
+      "source_page": "https://www.keei.re.kr/boardDownload.es?bid=0001&list_no=82186&seq=1",
+      "status_code": 200,
+      "title": "KEEI22-12 지열냉난방: 가구 대안 보일러 유형·효율 재검토",
+      "url": "https://www.keei.re.kr/boardDownload.es?bid=0001&list_no=82186&seq=1"
+    }
+  ]
+}

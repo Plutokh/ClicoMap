@@ -1,0 +1,137 @@
+{
+  "limits": [
+    "가정용 보일러는70kW 이하 신제품3대씩, 실험실 장시간 연속운전. 노후·간헐기동·실주택 운전을 관측한 자료가 아님.",
+    "NOx의 LNB/SCR 방지상태와 입자필터 방지상태를 물질별로 기록. 측정 후단계수에 추가 효율을 곱하지 않음.",
+    "Table7/8 제목은uncontrolled이나 NOx각주는controlled LNB/SCR. 제목만으로 전체 물질 방지상태를 결정하지 않음.",
+    "본문 NOx농도23%lower라는 문구와 표4의60.1→14.3ppm(23.79%잔류)이 맞지 않음. 23%를 감축률로 사용하지 않음.",
+    "농도비·평균계수비는 같은 기계의 전후 감축률이 아님. 동일 열서비스 연료량은 별도로 효율 보정해야 함.",
+    "가스터빈 연료분모 계수를 전력 kg/MWh로 변환할 실제 발전량 분모·열배분 미확보. 전력망 계수로 사용하지 않음.",
+    "개별측정 원시 유량·가스조성·연료량·반복기동 시계열·분산 미확보. 표본 신뢰구간·부하곡선 추정 불가."
+  ],
+  "profiles": [
+    {
+      "activity_unit": "1000m3",
+      "endpoints": {
+        "NOx": {
+          "additional_control_efficiency_supported": false,
+          "apcd": "별도 APCD 없음",
+          "basis": "measured_outlet",
+          "cohort": "일반형3대·9반복 측정",
+          "kg_per_1000m3": 0.81,
+          "measurement_boundary": "NOx 후단 농도·연료 사용량 기반"
+        },
+        "PM2.5": {
+          "additional_control_efficiency_supported": false,
+          "apcd": "별도 입자 집진장치 없음",
+          "basis": "measured_outlet",
+          "cohort": "일반형3대·9반복 측정",
+          "kg_per_1000m3": 0.000159,
+          "measurement_boundary": "입경별 여과성 PM2.5, 응축성 제외"
+        }
+      },
+      "family": "household_boiler",
+      "id": "kim21_gb",
+      "label": "일반 가정용 LNG보일러 · 신제품 실험",
+      "load_curve_available": false,
+      "locator": "PDF9쪽 표8; 설비조건 PDF2~3쪽",
+      "measurement_year": null,
+      "observed_site_match": false,
+      "publication_year": 2021,
+      "source_id": "kim2021_lng_full.pdf",
+      "status": "국내 신제품 실험실3대 반복측정"
+    },
+    {
+      "activity_unit": "1000m3",
+      "endpoints": {
+        "NOx": {
+          "additional_control_efficiency_supported": false,
+          "apcd": "LNB 적용 후단",
+          "basis": "measured_outlet",
+          "cohort": "콘덴싱3대·9반복 측정",
+          "kg_per_1000m3": 0.243,
+          "measurement_boundary": "NOx 후단 농도·연료 사용량 기반"
+        },
+        "PM2.5": {
+          "additional_control_efficiency_supported": false,
+          "apcd": "LNB 장착 연소조건·별도 입자 집진장치 없음",
+          "basis": "measured_outlet",
+          "cohort": "콘덴싱3대·9반복 측정",
+          "kg_per_1000m3": 0.000274,
+          "measurement_boundary": "입경별 여과성 PM2.5, 응축성 제외"
+        }
+      },
+      "family": "household_boiler",
+      "id": "kim21_cb",
+      "label": "콘덴싱 가정용 LNG보일러 · LNB 신제품 실험",
+      "load_curve_available": false,
+      "locator": "PDF9쪽 표8; 설비조건 PDF2~3쪽",
+      "measurement_year": null,
+      "observed_site_match": false,
+      "publication_year": 2021,
+      "source_id": "kim2021_lng_full.pdf",
+      "status": "국내 신제품 실험실3대 반복측정"
+    },
+    {
+      "activity_unit": "1000m3",
+      "endpoints": {
+        "NOx": {
+          "additional_control_efficiency_supported": false,
+          "apcd": "LNB+SCR 적용 후단",
+          "basis": "measured_outlet",
+          "cohort": "가스터빈14시설·60측정",
+          "kg_per_1000m3": 0.463,
+          "measurement_boundary": "NOx 후단 농도·연료 사용량 기반"
+        },
+        "PM2.5": {
+          "additional_control_efficiency_supported": false,
+          "apcd": "별도 입자필터 없는 군",
+          "basis": "measured_outlet",
+          "cohort": "입자 측정8시설 중 필터 없는6시설",
+          "kg_per_1000m3": 0.00124,
+          "measurement_boundary": "입경별 여과성 PM2.5, 응축성 제외"
+        }
+      },
+      "family": "gas_turbine",
+      "id": "kim21_gt",
+      "label": "LNG가스터빈 · NOx와 입자 표본군 구분",
+      "load_curve_available": false,
+      "locator": "PDF8쪽 표7; 설비조건 PDF2~3쪽",
+      "measurement_year": null,
+      "observed_site_match": false,
+      "publication_year": 2021,
+      "source_id": "kim2021_lng_full.pdf",
+      "status": "국내 가스터빈 현장 측정군, 물질별 표본 다름"
+    },
+    {
+      "activity_unit": "1000m3",
+      "endpoints": {
+        "NOx": {
+          "additional_control_efficiency_supported": false,
+          "apcd": "LNB+SCR; 필터 군의 별도 NOx 평균 미보고",
+          "basis": "measured_outlet",
+          "cohort": "분리 미확보",
+          "kg_per_1000m3": null,
+          "measurement_boundary": "NOx 후단 농도·연료 사용량 기반"
+        },
+        "PM2.5": {
+          "additional_control_efficiency_supported": false,
+          "apcd": "필터 적용 후단; 필터 종류 미확인",
+          "basis": "measured_outlet",
+          "cohort": "GT13·14 필터군2시설",
+          "kg_per_1000m3": 0.000511,
+          "measurement_boundary": "입경별 여과성 PM2.5, 응축성 제외"
+        }
+      },
+      "family": "gas_turbine",
+      "id": "kim21_gt_filter",
+      "label": "LNG가스터빈 · 입자필터 군",
+      "load_curve_available": false,
+      "locator": "PDF8쪽 표7; 설비조건 PDF2~3쪽",
+      "measurement_year": null,
+      "observed_site_match": false,
+      "publication_year": 2021,
+      "source_id": "kim2021_lng_full.pdf",
+      "status": "국내 가스터빈 현장 측정군, 물질별 표본 다름"
+    }
+  ]
+}

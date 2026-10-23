@@ -1,0 +1,31 @@
+{
+  "arithmetic_mean_percent": 92.375,
+  "capacity_verified": false,
+  "conflicts": [
+    "표4-3 규격100만kcal/h는 가정용 소형 모델 설명·단가와 상충. 70kW 이하로 조용히 정정하지 않음.",
+    "표4-9 열효율 표인데 열 제목은가격(천원). 본문 열효율92.3% 설명에 따라 보존하되 잘못된 표제도 기록.",
+    "표4-9 4개 효율 산술평균92.375%, 원문 적용평균92.3%. 적용값을92.4%로 자동 수정하지 않음.",
+    "원문의 효율·가스 MJ 총/순 기준 미명시. 일치시킨다는 가정 없이는 동일열 서비스 환산하지 않음."
+  ],
+  "efficiency_status": "연구자가4제품을 참고해 적용한 대안 가정, 현장 효율 실측 아님",
+  "gas_price_krw_mj": 15.5704,
+  "locator": "PDF54쪽 표4-3, PDF60쪽 본문·표4-9",
+  "price_basis": "2022-04-01 부산 주택 난방 도시가스 요금",
+  "product_efficiencies_percent": [
+    92.2,
+    92.2,
+    92.6,
+    92.5
+  ],
+  "product_models": [
+    "거꾸로 ECO 콘덴싱",
+    "NCB353-18K(LNG, FF)",
+    "RC600-27KF",
+    "DNC-18K"
+  ],
+  "reference_boiler_type": "가정용 콘덴싱 가스보일러 대안",
+  "reference_efficiency": 0.923,
+  "reported_mean_percent": 92.3,
+  "source_capacity_raw": "100만kcal/h ·277대 (표4-3)",
+  "source_id": "keei_geothermal_2022.pdf"
+}

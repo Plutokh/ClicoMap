@@ -91,3 +91,5 @@ def render():
         for s in data['sources'].values():st.markdown('['+s['title']+']('+s['url']+')')
         for x in data['manifest']['exclusions']:st.caption('사용 보류: '+x['source_id']+' · '+x['reason'])
         for x in data['manifest']['unavailable']:st.caption('미확보: '+x)
+    from clicomap.dashboard.burner_profiles import render as render_burner_profiles
+    render_burner_profiles()
