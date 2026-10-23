@@ -2,7 +2,7 @@
 from copy import deepcopy
 import math
 
-VERSION='heating-certificates-v1'
+VERSION='heating-certificates-v2'
 KEYS={'question','heatpump_id','boiler_id','condition_id','useful_heat_kwh','heat_value_id',
     'boiler_aux_kwh','heatpump_aux_kwh','gas_price_krw_nm3','electric_price_krw_kwh','grid_id',
     'gas_nox_factor_kg_knm3','scope_note','cost_note','emissions_note','confirmed','grid_proxy_confirmed'}
@@ -44,6 +44,7 @@ def assess(data,request):
         raise ValueError('총발열량 기준 효율은100%를 넘을 수 없습니다.')
     hhv=_number(heat_value['gross'],'총발열량 MJ/Nm³',positive=True)
     cop=_number(hp['heating_cop'][condition['id']],'해당 난방조건 COP',positive=True)
+    performance=deepcopy(hp.get('condition_performance',{}).get(condition['id']))
     gas=_number(q*3.6/hhv/eta,'시나리오 LNG Nm³')
     main_power=_number(q/cop,'히트펌프 본체 전력 kWh')
     for key in ('boiler_aux_kwh','heatpump_aux_kwh','gas_price_krw_nm3','electric_price_krw_kwh','gas_nox_factor_kg_knm3'):
@@ -69,6 +70,8 @@ def assess(data,request):
     gas_nox=None if r['gas_nox_factor_kg_knm3'] is None else _number(gas/1000*r['gas_nox_factor_kg_knm3'],'기준 보일러 NOx 가정')
     net_nox=None if gas_nox is None or power_nox is None else _number(gas_nox-power_nox,'순 NOx 시나리오',signed=True)
     result=dict(useful_heat_kwh=q,gas_nm3=gas,heatpump_main_kwh=main_power,heatpump_total_kwh=total_power,
+        reported_test_capacity_w=None if performance is None else performance['reported_capacity_w'],
+        reported_test_effective_power_w=None if performance is None else performance['reported_effective_power_w'],
         boiler_aux_kwh=r['boiler_aux_kwh'],additional_power_kwh=extra,
         assumed_gas_cost_krw=gas_cost,assumed_boiler_energy_cost_krw=bcost,assumed_heatpump_energy_cost_krw=hcost,
         assumed_energy_cost_saving_krw=saving,assumed_boiler_nox_kg=gas_nox,
@@ -78,6 +81,7 @@ def assess(data,request):
         status='제품 보고 시험값과 명시한 사용자 조건의 시나리오; 현장 실현값·계절 예측 아님')
     return dict(schema_version=1,model_version=VERSION,title='조건별 공기-물 히트펌프 난방 전환',request=r,result=result,
         heatpump_snapshot=hp,boiler_snapshot=boiler,condition_snapshot=condition,heat_value_snapshot=heat_value,
+        condition_performance_snapshot=performance,
         grid_snapshot=grid,source_snapshot=deepcopy(data['manifest']),data_versions=deepcopy(data['versions']),
         coverage=deepcopy(data['records']['coverage']),limitations=deepcopy(data['records']['limitations']),
         method='유효열량 보존: LNG=Q×3.6/(HHV×HHV효율), 본체전력=Q/COP. 조건 간 보간·계절COP 추정 없음.',

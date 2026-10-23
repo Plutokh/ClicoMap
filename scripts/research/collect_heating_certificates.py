@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 
 def main():
-    manifest=json.loads((ROOT/'data/heating_certificates/2026-10-23/source_manifest.json').read_text(encoding='utf-8'))
+    manifest=json.loads((ROOT/'data/heating_certificates/2026-10-23-v2/source_manifest.json').read_text(encoding='utf-8'))
     rawroot=(ROOT/'clicomap/data/raw').resolve()
     temp=ROOT/'tmp/planning/heating_certificates/collection'
     for s in manifest['sources']:

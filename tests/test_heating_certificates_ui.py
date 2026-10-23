@@ -59,3 +59,15 @@ def test_signed_cost_with_explicit_aux_and_proxy_confirmation(app):
     app.button(key='assistant_boiler_example').click().run()
     assert not app.exception and app.session_state['hc_record'] is None
     assert not {'hc_html','hc_csv','hc_json'} & {b.key for b in app.get('download_button')}
+
+
+def test_detailed_capacity_source_flags_visible(app):
+    app.button(key='assistant_heating_example').click().run();fill(app)
+    app.selectbox(key='hc_hp').select('hp-26-11')
+    app.selectbox(key='hc_condition').select('defrost').run()
+    assert any('반올림' in w.value for w in app.warning)
+    app.button(key='hc_calculate').click().run()
+    assert not app.exception and not app.error
+    assert app.session_state['hc_record']['result']['reported_test_capacity_w']==49426
+    app.selectbox(key='hc_condition').select('heating1').run()
+    assert any('단일값' in w.value for w in app.warning)

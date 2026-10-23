@@ -32,7 +32,17 @@ def render(question):
             ('외기 습구','air_wet_c'),('입수','inlet_water_c'),('출수','outlet_water_c')]))
         st.caption(c['water_flow']+' · 미지정 조건을0°C로 채우지 않습니다.')
     if hp:
-        st.dataframe([dict(제품보고_난방조건=cond[k]['label'],COP=str(v)) for k,v in hps[hp]['heating_cop'].items()],hide_index=True,width='stretch')
+        st.dataframe([{'난방조건':cond[k]['label'],'표시 COP':str(v),
+            '능력 보고 kW':str(hps[hp]['condition_performance'][k]['reported_capacity_w']/1000),
+            '유효소비전력 보고 kW':str(hps[hp]['condition_performance'][k]['reported_effective_power_w']/1000),
+            '능력값 구분':hps[hp]['condition_performance'][k]['capacity_role']}
+            for k,v in hps[hp]['heating_cop'].items()],hide_index=True,width='stretch')
+        if condition:
+            p=hps[hp]['condition_performance'][condition]
+            if p['capacity_role_ambiguous']:
+                st.warning('이 기종 난방1은 정격/실측 열에 단일값만 있어 능력값의 구분이 미확정입니다. 원문 값을 보존합니다.')
+            if not p['usual_2dp_rounding_overlap']:
+                st.warning('이 조건의 표시COP와 능력/전력비가 통상 두자리 반올림 기준에서 일치하지 않습니다. 원문 재확인이 필요하며, 계산에는 표시COP를 사용합니다.')
     if boiler:
         st.caption('기준 모델 보고 HHV효율: '+str(boilers[boiler]['hhv_efficiency']*100)+'%. 실제 노후·부분부하 효율은 미확보입니다.')
     heat=st.number_input('같은 서비스의 유효 공급열량 kWh',min_value=0.,value=None,key='hc_heat')

@@ -27,7 +27,7 @@ def example():return assess(load_heating_certificates(),example_request())
 
 def notebook():
     cells=[dict(cell_type='markdown',id='scope',metadata={},source=[
-        '# 난방 전환 인증자료 감사\n\n## tl;dr\n히트펌프11개·보일러499개를 보존하고 온수·양의 HHV효율13개만 비교한다. 시험조건과 연간 현장성능은 다르다.\n\n## Context & Methods\n엑셀 확장자의 원문은 euc-kr HTML표이며 시트·수식을 실행하지 않았다. 공단2026규정 PDF152~153쪽(인쇄303~306쪽)을 육안 확인했다. 아래3개 저장소 작성 셀은 stdlib 순차 실행으로 실행했으며 Jupyter 커널을 사용하지 않았다.\n'])]
+        '# 난방 전환 인증자료 감사 v2\n\n## tl;dr\n히트펌프11개·보일러499개를 보존하고 온수·양의 HHV효율13개만 비교한다. v2는 세부특징열의44개 조건별 능력·소비전력 보고값을 추가해 v1의 미확보 분류를 정정한다.\n\n## Context & Methods\n엑셀 확장자의 원문은 euc-kr HTML표이며 시트·수식을 실행하지 않았다. 공단2026규정 PDF152~153쪽(인쇄303~306쪽)을 육안 확인했다. 아래3개 저장소 작성 셀은 stdlib 순차 실행으로 실행했으며 Jupyter 커널을 사용하지 않았다.\n'])]
     scripts=[('data',"""from pathlib import Path
 import sys,math
 ROOT=next(p for p in [Path.cwd(),*Path.cwd().parents] if (p/'clicomap').is_dir())
@@ -40,6 +40,8 @@ assert len(data['records']['heatpumps'])==11 and len(data['records']['boilers'])
 assert sum(b['comparison_eligible'] for b in data['records']['boilers'])==13
 assert data['records']['coverage']['boiler_coverage_complete'] is False
 assert d['boiler_snapshot']['hhv_efficiency']==.887
+assert sum(len(h['condition_performance']) for h in data['records']['heatpumps'])==44
+assert d['condition_performance_snapshot']['reported_capacity_w']==70324
 print('11개HP·499개보일러·13개온수비교. 목록500건과내보내기499건 불일치 보존')
 """),('balance',"""x=d['result']
 assert math.isclose(x['gas_nm3']*42.7*.887/3.6,100000)
@@ -53,7 +55,12 @@ assert conditions['heating1']['outlet_water_c']==45
 assert conditions['heating2']['outlet_water_c']==55
 assert conditions['low_temperature']['air_dry_c']==-15
 assert conditions['defrost']['outlet_water_c'] is None
+hp=next(h for h in data['records']['heatpumps'] if h['id']=='hp-26-11')
+assert hp['condition_performance']['heating1']['capacity_role_ambiguous']
+assert not hp['condition_performance']['defrost']['usual_2dp_rounding_overlap']
+assert hp['condition_performance']['defrost']['reported_cop']==2.76
 r['condition_id']='low_temperature'; cold=assess(data,r)
+assert cold['condition_performance_snapshot']['reported_capacity_w']==51959
 assert math.isclose(cold['result']['heatpump_main_kwh']*2.38,100000)
 assert cold['result']['heatpump_main_kwh']>x['heatpump_main_kwh']
 print('독립 시험조건별 동일열 전력 증가 배수:',cold['result']['heatpump_main_kwh']/x['heatpump_main_kwh'],'/ 연간계절성 아님')
@@ -65,7 +72,7 @@ print('독립 시험조건별 동일열 전력 증가 배수:',cold['result']['h
         cells.append(dict(cell_type='code',id=name,metadata={},source=source.splitlines(keepends=True),execution_count=i,
             outputs=[dict(output_type='stream',name='stdout',text=out.getvalue().splitlines(keepends=True))]))
     cells.append(dict(cell_type='markdown',id='takeaways',metadata={},source=[
-        '## Takeaways\n일반 날씨곡선·연간COP로 보간하지 않는다. 원시험성적서, 조건별 실제 능력, 현장 열부하·분배손실·부대전력·요금·실제 설치비·증분운영비가 다음 수집 항목이다.\n']))
+        '## Takeaways\n일반 날씨곡선·연간COP로 보간하지 않는다. 조건별 능력·전력 보고값을 확보했으나 현장 열부하·분배손실·부대전력·요금·원시험성적서·실제 설치비·증분운영비가 필요하다. 정격/실측 단일값1건과 통상 반올림 대조 미일치1건은 원문 재확인 대상으로 보존했다.\n']))
     return dict(nbformat=4,nbformat_minor=5,cells=cells,metadata=dict(kernelspec=dict(name='python3',display_name='Python3',language='python'),
         language_info=dict(name='python',version=platform.python_version()),execution=dict(runner='stdlib sequential exec',executed_cells=3)))
 

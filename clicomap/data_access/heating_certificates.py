@@ -8,7 +8,7 @@ from clicomap.data_access.combustion import load_combustion
 from clicomap.data_access.power_actuals import load_power_actuals
 
 ROOT=Path(__file__).resolve().parents[2]
-BUNDLE=ROOT/'data/heating_certificates/2026-10-23'
+BUNDLE=ROOT/'data/heating_certificates/2026-10-23-v2'
 
 
 def load_heating_certificates(path=BUNDLE):
@@ -19,6 +19,11 @@ def load_heating_certificates(path=BUNDLE):
     for name,digest in audit['outputs'].items():
         if sha256((path/name).read_bytes()).hexdigest()!=digest:
             raise ValueError('난방 인증 근거 해시 불일치: '+name)
+    if 'prior_revision' in audit:
+        prior=ROOT/'data/heating_certificates/2026-10-23'
+        if audit['prior_revision']['path']!=prior.relative_to(ROOT).as_posix() or any(
+            sha256((prior/n).read_bytes()).hexdigest()!=v for n,v in audit['prior_revision']['outputs'].items()):
+            raise ValueError('이전 난방 인증 자료판 보존 해시 불일치')
     records=json.loads((path/'records.json').read_text(encoding='utf-8'))
     manifest=json.loads((path/'source_manifest.json').read_text(encoding='utf-8'))
     for rows in (records['heatpumps'],records['boilers'],records['conditions'],manifest['sources']):

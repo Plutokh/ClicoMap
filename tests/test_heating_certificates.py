@@ -26,11 +26,33 @@ def test_registry_grain_and_incomplete_coverage(data):
     assert records['coverage']['boiler_coverage_complete'] is False
     assert all(not any(k in b for k in ('address','phone','email')) for b in records['boilers'])
     hp=next(r for r in records['heatpumps'] if r['id']=='hp-26-5')
-    assert hp['reported_rated_heating_capacity_w']==70000 and hp['condition_capacities_w'] is None
+    assert hp['reported_rated_heating_capacity_w']==70000
+    assert hp['condition_capacities_w']['heating1']==70324
+    assert hp['condition_capacities_w']['low_temperature']==51959
+    assert hp['condition_performance']['low_temperature']['reported_effective_power_w']==21793
     assert hp['cooling_eer']==3.08 and hp['heating_cop']['heating1']==3.59
     for s in data['manifest']['sources']:
         p=ROOT/s['path']
         if p.exists():assert sha256(p.read_bytes()).hexdigest()==s['sha256']
+    assert data['audit']['quality']['condition_performance_records']==44
+    assert data['audit']['quality']['capacity_role_ambiguous']==1
+    assert data['audit']['quality']['cop_usual_rounding_not_matched']==1
+    prior=ROOT/data['audit']['prior_revision']['path']
+    for n,digest in data['audit']['prior_revision']['outputs'].items():
+        assert sha256((prior/n).read_bytes()).hexdigest()==digest
+
+
+def test_source_detail_ambiguity_and_cop_pairing_are_not_silently_repaired(data):
+    r=example_request();r.update(heatpump_id='hp-26-11',condition_id='heating1')
+    d=assess(data,r);p=d['condition_performance_snapshot']
+    assert p['reported_capacity_w']==66565 and p['capacity_role_ambiguous'] is True
+    assert p['reported_rated_capacity_w'] is None
+    r['condition_id']='defrost';d=assess(data,r);p=d['condition_performance_snapshot']
+    assert p['reported_capacity_w']==49426 and p['reported_effective_power_w']==17863
+    assert p['reported_cop']==2.76 and p['derived_capacity_power_ratio']==pytest.approx(2.766948440911381)
+    assert p['usual_2dp_rounding_overlap'] is False
+    assert d['result']['heatpump_main_kwh']==pytest.approx(100000/2.76)
+    assert d['result']['capacity_feasible'] is None
 
 
 @pytest.mark.parametrize('label,expected',[
