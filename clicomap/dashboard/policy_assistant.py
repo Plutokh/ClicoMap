@@ -12,6 +12,7 @@ from . import planning_data as data
 
 EXAMPLE = '서울 강남구에서 차량통행을 이틀 간 규제한다고 했을 때 드는 비용과 건강 편익 알려줘'
 MODEL_NOTES = [
+    '도로 청소: 국내 수거 관측의 미사·청소차거리·부피입도와 재비산 배출을 구분합니다. 별도 건조 포장도로 시나리오는 노면미사^0.91×전체통행 평균중량^1.02의 미국 경험식 전용 가정이며, 수거량을 배출감축으로 자동 변환하거나 살수·재축적·국내 인과효과를 추정하지 않습니다.',
     '난방 용량 검토: 구간별 일정 부하에서 기종의 보고 능력·대수로 공급 상한을 두고 보조열원·미공급열을 나눕니다. 능력/전력쌍의 등가운전 가정이며 실제 비선형 부분부하·날씨 예측은 아닙니다. 양쪽이 전체 수요를 충족할 때만 동일서비스 에너지비 차이를 표시합니다.',
     '액비순환 실증 검토: 같은 국내 시설의 가을 감축·여름 증가 관측과 가을 환기3구간을 나누어 조회합니다. 조건 사이 보간·일반 감축률은 없으며,활동량 확장은 명시한 두수·시간의 비례 가정입니다. 다른 계절·구간에는 자동 전용하지 않습니다.',
     '돈사 관측·조건 비교: 같은 기준의 실제 유량과 유입/배기 농도 차를 구간별로 곱해 적분합니다. NH3의 온도·압력 기준을 명시하며 농도감소를 질량감축으로 치환하지 않습니다. 사료·설비 개입의 인과효과나2차PM 반응 예측은 미연결입니다.',
@@ -40,6 +41,8 @@ def _accept_question(question, regions, use_llm):
     st.session_state['hc_confirmed'] = False
     st.session_state['hd_record'] = None
     st.session_state['hd_confirmed'] = False
+    st.session_state['du_record'] = None
+    st.session_state['du_confirmed'] = False
     st.session_state['iq_record'] = None
     st.session_state['iq_confirmed'] = False
     st.session_state['ff_record'] = None
@@ -189,6 +192,9 @@ def render():
     if st.button('돈사 암모니아 수지 예시', key='assistant_farm_example'):
         from clicomap.assistant.farm_flux import EXAMPLE as farm_example
         _accept_question(farm_example, regions, use_llm)
+    if st.button('도로 청소 관측·재비산 예시',key='assistant_road_dust_example'):
+        from clicomap.assistant.road_dust import EXAMPLE as road_dust_example
+        _accept_question(road_dust_example,regions,use_llm)
     with st.form('assistant_question_form', clear_on_submit=True):
         question = st.text_area('정책 질문 또는 조건 변경', placeholder=EXAMPLE, max_chars=4000, key='assistant_question_text')
         ask = st.form_submit_button('질문 해석하기')
@@ -204,6 +210,14 @@ def render():
     st.write(st.session_state.get('assistant_question', ''))
     for message in intake['warnings']:
         st.info(message)
+    from clicomap.assistant.road_dust import is_candidate as road_dust_candidate
+    if road_dust_candidate(st.session_state['assistant_question']):
+        dust_route=st.radio('도로 청소 질문의 분석 경로',['수거 관측·건조 재비산 검토','다른 정책 검토'],
+            key='assistant_dust_route_'+fingerprint(st.session_state['assistant_question']),horizontal=True)
+        if dust_route=='수거 관측·건조 재비산 검토':
+            from .road_dust import render as render_road_dust
+            render_road_dust(st.session_state['assistant_question'])
+            return
     if intake['policy_kind'] != 'vehicle_restriction':
         from clicomap.assistant.farm_flux import is_candidate as farm_candidate
         if farm_candidate(st.session_state['assistant_question']):

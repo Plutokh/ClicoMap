@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "seoul_cleaning_2018.pdf",
+      "url": "https://www.codil.or.kr/filebank/original/RK/OTKCRK190797/OTKCRK190797.pdf?stream=T",
+      "retrieved_at_utc": "2026-10-23T17:23:52.478335+00:00",
+      "final_url": "https://www.codil.or.kr/filebank/original/RK/OTKCRK190797/OTKCRK190797.pdf?stream=T",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "국내 관측·연구검토·외국 경험식·단위표는 각각 구분. 실제 정책 인과효과 아님",
+      "path": "clicomap/data/raw/road_dust_2026-10-24/seoul_cleaning_2018.pdf",
+      "bytes": 11136197,
+      "sha256": "4515069023e1998573cc089fac96baaaeb18117c6f678ae7bbe8e7e56c244277",
+      "title": "서울연구원 미세먼지 저감 위한 도로청소 개선방안 (2018 보고·2019 공개)",
+      "locator": "PDF108~110쪽 Table5-3/5-4·Figure5-4, 인쇄94~96쪽"
+    },
+    {
+      "id": "goyang_cleaning_2024.pdf",
+      "url": "https://www.goyang.re.kr/lib/download.php?file_name=%5B%EC%A0%95%EC%B1%85+24-06%5D+%EC%9E%84%EC%A7%80%EC%97%B4-+%EA%B3%A0%EC%96%91%EC%8B%9C+%EB%85%B8%EB%A9%B4+%EC%B2%AD%EC%86%8C+%ED%9A%A8%EC%9C%A8%ED%99%94+%EB%B0%A9%EC%95%88+%EC%97%B0%EA%B5%AC%281024%29-241113-.pdf&save_file=b57232_202412041438590.pdf",
+      "retrieved_at_utc": "2026-10-23T17:23:52.478335+00:00",
+      "final_url": "https://www.goyang.re.kr/lib/download.php?file_name=%5B%EC%A0%95%EC%B1%85+24-06%5D+%EC%9E%84%EC%A7%80%EC%97%B4-+%EA%B3%A0%EC%96%91%EC%8B%9C+%EB%85%B8%EB%A9%B4+%EC%B2%AD%EC%86%8C+%ED%9A%A8%EC%9C%A8%ED%99%94+%EB%B0%A9%EC%95%88+%EC%97%B0%EA%B5%AC%281024%29-241113-.pdf&save_file=b57232_202412041438590.pdf",
+      "content_type": "application/octet-stream",
+      "status": "국내 관측·연구검토·외국 경험식·단위표는 각각 구분. 실제 정책 인과효과 아님",
+      "path": "clicomap/data/raw/road_dust_2026-10-24/goyang_cleaning_2024.pdf",
+      "bytes": 6140120,
+      "sha256": "4cd44785f8b94c2547c1e005793c3887ff467aaea1eded53c55f56f7b622839b",
+      "title": "고양시 노면 청소 효율화 방안 연구 (정책24-06)",
+      "locator": "PDF74/82쪽; 제3장 기존 비점오염 연구 동향. 현재 모델 입력으로 사용하지 않음"
+    },
+    {
+      "id": "epa_paved_roads_2011.pdf",
+      "url": "https://www.epa.gov/sites/production/files/2020-10/documents/13.2.1_paved_roads.pdf",
+      "final_url": "https://www.epa.gov/sites/default/files/2020-10/documents/13.2.1_paved_roads.pdf",
+      "path": "clicomap/data/raw/road_dust_2026-10-24/epa_paved_roads_2011.pdf",
+      "bytes": 771383,
+      "sha256": "a1beae71ae0ef2ffcf520b4d92997a9a187e42ed938134648602b3dec28c280e",
+      "retrieved_at_utc": "2026-10-23T17:27:13.581782+00:00",
+      "title": "US EPA AP-42 13.2.1 Paved Roads (January2011)",
+      "locator": "PDF4쪽 Eq1/Table13.2.1-1,5쪽 적용범위,11쪽 제어/재분포",
+      "status": "국내 관측·연구검토·외국 경험식·단위표는 각각 구분. 실제 정책 인과효과 아님"
+    },
+    {
+      "id": "nist_mass_2026.pdf",
+      "url": "https://www.nist.gov/system/files/documents/2025/12/30/appc-26-HB44-20251222.pdf",
+      "final_url": "https://www.nist.gov/system/files/documents/2025/12/30/appc-26-HB44-20251222.pdf",
+      "path": "clicomap/data/raw/road_dust_2026-10-24/nist_mass_2026.pdf",
+      "bytes": 1543325,
+      "sha256": "41c43b7827bb02725faebe7257bd4032686013975b520ae6671a2ec3cce375db",
+      "retrieved_at_utc": "2026-10-23T17:30:56.295292+00:00",
+      "title": "NIST Handbook44-2026 AppendixC 질량 단위",
+      "locator": "PDF17쪽/C17 정확한 short ton–kg 환산",
+      "status": "국내 관측·연구검토·외국 경험식·단위표는 각각 구분. 실제 정책 인과효과 아님"
+    }
+  ],
+  "visual_review": [
+    {
+      "source_id": "seoul_cleaning_2018.pdf",
+      "pdf_pages": [
+        108,
+        109,
+        110
+      ]
+    },
+    {
+      "source_id": "epa_paved_roads_2011.pdf",
+      "pdf_pages": [
+        4,
+        5,
+        11
+      ]
+    },
+    {
+      "source_id": "nist_mass_2026.pdf",
+      "pdf_pages": [
+        17
+      ]
+    }
+  ],
+  "reuse_note": "원문 로컬 보존·사실/방법 적용범위 검토. 서울연구원 원문 공공누리 출처표시+비상업+변경금지 조건,원문 이미지 외부게시 없음."
+}
