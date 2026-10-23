@@ -1,0 +1,197 @@
+{
+  "duplicate_keys": 0,
+  "energy_industry": [
+    {
+      "middle": "공공발전시설",
+      "pollutants": {
+        "NOx": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 16169089.50377
+        },
+        "PM2.5": {
+          "blank_records": 1,
+          "known_sum_kg_yr": 1004061.98177
+        }
+      },
+      "records": 47,
+      "small": "1,2,3종(보일러)"
+    },
+    {
+      "middle": "공공발전시설",
+      "pollutants": {
+        "NOx": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 4446668.23948
+        },
+        "PM2.5": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 321866.23324000003
+        }
+      },
+      "records": 19,
+      "small": "가스터빈"
+    },
+    {
+      "middle": "공공발전시설",
+      "pollutants": {
+        "NOx": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 2926085.58217
+        },
+        "PM2.5": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 9260.09227
+        }
+      },
+      "records": 18,
+      "small": "내연기관"
+    },
+    {
+      "middle": "민간발전시설",
+      "pollutants": {
+        "NOx": {
+          "blank_records": 4,
+          "known_sum_kg_yr": 8512612.13275
+        },
+        "PM2.5": {
+          "blank_records": 4,
+          "known_sum_kg_yr": 341120.26039999997
+        }
+      },
+      "records": 108,
+      "small": "1,2,3종(보일러)"
+    },
+    {
+      "middle": "민간발전시설",
+      "pollutants": {
+        "NOx": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 6072536.36931
+        },
+        "PM2.5": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 450372.26385
+        }
+      },
+      "records": 21,
+      "small": "가스터빈"
+    },
+    {
+      "middle": "석유정제시설",
+      "pollutants": {
+        "NOx": {
+          "blank_records": 2,
+          "known_sum_kg_yr": 2116632.69521
+        },
+        "PM2.5": {
+          "blank_records": 2,
+          "known_sum_kg_yr": 39317.5536
+        }
+      },
+      "records": 14,
+      "small": "1,2,3종(보일러)"
+    },
+    {
+      "middle": "석유정제시설",
+      "pollutants": {
+        "NOx": {
+          "blank_records": 3,
+          "known_sum_kg_yr": 6511399.355570001
+        },
+        "PM2.5": {
+          "blank_records": 4,
+          "known_sum_kg_yr": 128598.76299999999
+        }
+      },
+      "records": 11,
+      "small": "공정로"
+    },
+    {
+      "middle": "석유정제시설",
+      "pollutants": {
+        "NOx": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 14741.80799
+        },
+        "PM2.5": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 735.13152
+        }
+      },
+      "records": 1,
+      "small": "내연기관"
+    },
+    {
+      "middle": "지역난방시설",
+      "pollutants": {
+        "NOx": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 1440633.57485
+        },
+        "PM2.5": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 47792.54784
+        }
+      },
+      "records": 58,
+      "small": "1,2,3종(보일러)"
+    },
+    {
+      "middle": "지역난방시설",
+      "pollutants": {
+        "NOx": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 1422339.49004
+        },
+        "PM2.5": {
+          "blank_records": 0,
+          "known_sum_kg_yr": 113772.95471
+        }
+      },
+      "records": 17,
+      "small": "가스터빈"
+    }
+  ],
+  "generation_mwh": null,
+  "key_columns": "시도·시군구·대분류·중분류·소분류·연료대분류·연료소분류",
+  "limitations": [
+    "빈 배출량 셀은0으로 채우지 않고 알려진 값 합계와 빈칸 수를 함께 기록.",
+    "연료 소분류 공란은 비연소·미세분류 항목에서도 발생. 원문 공란 유지, 임의 전방 채우기 없음.",
+    "지역·배출원·연료별 추계 원장. 발전기 ID·동일경계 MWh가 없어 계수 분모로 직접 연결 불가.",
+    "에너지산업에는 정유시설·지역난방이 포함. 총량을 전국 발전량으로 나누면 경계가 달라짐."
+  ],
+  "locator": "2023년!A5:P46713",
+  "null_counts_by_column": {
+    "6": 16657,
+    "7": 34440,
+    "8": 11967,
+    "9": 11861,
+    "10": 16102,
+    "11": 6732,
+    "12": 6735,
+    "13": 6755,
+    "14": 8419,
+    "15": 10991,
+    "16": 14119
+  },
+  "records": 46709,
+  "schema": 1,
+  "sector_counts": {
+    "기타 면오염원": 669,
+    "농업": 1897,
+    "도로이동오염원": 13409,
+    "비도로이동오염원": 4374,
+    "비산먼지": 5293,
+    "비산업 연소": 4111,
+    "생물성 연소": 3948,
+    "생산공정": 628,
+    "에너지산업 연소": 314,
+    "에너지수송 및 저장": 279,
+    "유기용제 사용": 2973,
+    "제조업 연소": 7844,
+    "폐기물처리": 970
+  },
+  "source_id": "capss_2023.xlsx",
+  "usable_as_grid_factor": false,
+  "year": 2023
+}

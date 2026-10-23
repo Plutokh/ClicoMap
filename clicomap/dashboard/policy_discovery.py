@@ -18,6 +18,8 @@ def render(text):
     render_domestic_cases()
     from clicomap.dashboard.matched_cases import render as render_matched_cases
     render_matched_cases()
+    from clicomap.dashboard.energy_profiles import render as render_energy_profiles
+    render_energy_profiles()
     hits=discover(text,catalog)
     if hits:
         st.write('질문에서 찾은 후보: '+' · '.join(r['name'] for r in hits))

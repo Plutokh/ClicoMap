@@ -31,3 +31,6 @@ clicomap/reporting/domestic_cases.py text eol=lf
 clicomap/planning/matched_cases.py text eol=lf
 clicomap/reporting/matched_cases.py text eol=lf
 data/matched_policy_cases/2026-10-23/** text eol=lf
+clicomap/planning/energy_profiles.py text eol=lf
+clicomap/reporting/energy_profiles.py text eol=lf
+data/power_boundary/2026-10-23/** text eol=lf

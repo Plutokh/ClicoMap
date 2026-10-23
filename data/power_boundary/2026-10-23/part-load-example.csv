@@ -1,0 +1,126 @@
+﻿record_type,field,value_json
+context,additional_fuel_vs_constant_kg,8.110374999999976
+context,assumptions,"{
+  ""efficiency"": 0.94,
+  ""fuel_density_kg_l"": 0.8504,
+  ""fuel_price_krw_l"": 1558.0,
+  ""rated_shaft_kw"": 805.0,
+  ""segments"": [
+    {
+      ""hours"": 1.0,
+      ""load_fraction"": 0.5
+    },
+    {
+      ""hours"": 1.0,
+      ""load_fraction"": 0.75
+    }
+  ],
+  ""status"": ""사용자 운전 시나리오·제조사 기준성능 전용""
+}"
+context,causal_effect_verified,false
+context,constant_full_load_sfoc_fuel_kg,189.175
+context,curve_source,"{
+  ""conditions"": [
+    ""ISO3046-1:2002: 공기1bar·흡기25°C·LT냉각수25°C, IMO Tier II, SCR 비작동."",
+    ""MDO 저위발열량42700kJ/kg. 엔진 구동 펌프 분리·청정 누유 제외. 현장 보조기 부하는 별도."",
+    ""연비 +5% 허용 및 보증은100% 부하에만 명시. 부분부하의 ±5% 오차범위나 통계 신뢰구간으로 확대하지 않음."",
+    ""표110% 값은 보존하되 연속 운전의 기본 허용범위는25~100%로 제한. 범위 밖 외삽 금지."",
+    ""제조사 공식 사이트의 July2023 다운로드는 HTML 응답으로 미확보. 확보판은 외부 자료실의 제조사 작성 December2022 원문."",
+    ""나라호 주기관798kW(2018 논문)·805kW(2024 논문) 차이와 정박용5번째 발전기 사양 미확인. 동일 장비·부하계측 매칭은 미완료.""
+  ],
+  ""edition"": ""2nd Edit. Dec. 2022"",
+  ""id"": ""h1728_normal_900"",
+  ""label"": ""H17/28 normal rating 900rpm"",
+  ""locator"": ""PDF23~24쪽 / 인쇄22~23쪽 표3.4·각주3"",
+  ""nox_load_curve"": null,
+  ""operating_domain"": [
+    0.25,
+    1.0
+  ],
+  ""pm25_load_curve"": null,
+  ""points"": [
+    {
+      ""load_fraction"": 0.25,
+      ""sfoc_g_shaft_kwh"": 236.4
+    },
+    {
+      ""load_fraction"": 0.5,
+      ""sfoc_g_shaft_kwh"": 204.4
+    },
+    {
+      ""load_fraction"": 0.75,
+      ""sfoc_g_shaft_kwh"": 190.5
+    },
+    {
+      ""load_fraction"": 0.9,
+      ""sfoc_g_shaft_kwh"": 188.3
+    },
+    {
+      ""load_fraction"": 1.0,
+      ""sfoc_g_shaft_kwh"": 188.0
+    },
+    {
+      ""load_fraction"": 1.1,
+      ""sfoc_g_shaft_kwh"": 191.2
+    }
+  ],
+  ""rated_kw_per_cylinder"": 115,
+  ""rpm"": 900,
+  ""schema"": 1,
+  ""source_id"": ""hyundai_h1728_2022_mirror.pdf"",
+  ""status"": ""제조사 기준성능 대용 (현장 부하별 계량 아님)""
+}"
+context,formula,"""Σ[정격 kW축 × 부하율 × 시간 × 구간보간 SFOC g/kWh축 /1000]"""
+context,health_benefit_krw,null
+context,kind,"""part_load_fuel"""
+context,limitations,"[
+  ""ISO3046-1:2002: 공기1bar·흡기25°C·LT냉각수25°C, IMO Tier II, SCR 비작동."",
+  ""MDO 저위발열량42700kJ/kg. 엔진 구동 펌프 분리·청정 누유 제외. 현장 보조기 부하는 별도."",
+  ""연비 +5% 허용 및 보증은100% 부하에만 명시. 부분부하의 ±5% 오차범위나 통계 신뢰구간으로 확대하지 않음."",
+  ""표110% 값은 보존하되 연속 운전의 기본 허용범위는25~100%로 제한. 범위 밖 외삽 금지."",
+  ""제조사 공식 사이트의 July2023 다운로드는 HTML 응답으로 미확보. 확보판은 외부 자료실의 제조사 작성 December2022 원문."",
+  ""나라호 주기관798kW(2018 논문)·805kW(2024 논문) 차이와 정박용5번째 발전기 사양 미확인. 동일 장비·부하계측 매칭은 미완료."",
+  ""연비를 구간별 선형 보간한 뒤 부하와 곱하므로 연료량은 부하의 단순비례식이 아님. NOx·PM 부하반응은 미확보."",
+  ""가동시간·부하·효율·밀도·단가는 사용자 가정. 계량된 동일 서비스·연간 운전표가 없으면 실제 연간 절감·전체 운영비로 해석할 수 없음.""
+]"
+context,nox_kg,null
+context,npv_krw,null
+context,pm25_kg,null
+result,rows,"{
+  ""electric_kwh"": 378.34999999999997,
+  ""fuel_cost_krw"": 150726.9731890875,
+  ""fuel_kg"": 82.271,
+  ""fuel_l"": 96.74388523047978,
+  ""hours"": 1.0,
+  ""load_fraction"": 0.5,
+  ""sfoc_g_shaft_kwh"": 204.4,
+  ""shaft_kwh"": 402.5
+}"
+result,rows,"{
+  ""electric_kwh"": 567.525,
+  ""fuel_cost_krw"": 210715.42362417685,
+  ""fuel_kg"": 115.014375,
+  ""fuel_l"": 135.24738358419566,
+  ""hours"": 1.0,
+  ""load_fraction"": 0.75,
+  ""sfoc_g_shaft_kwh"": 190.5,
+  ""shaft_kwh"": 603.75
+}"
+context,schema,1
+context,source_versions,"{
+  ""engine_curve.json"": ""7d56db14be778e4424c29cfb037582525863433464e4d93309f66a42d439e2f6"",
+  ""inventory_context.json"": ""2cae7dce110e4558d80e822a95a1274e6fbadb056705bbb4e809969cacd948db"",
+  ""planning/energy_profiles.py"": ""27937f6592ecff152372dd075843b383c4d300afb50cfbfac4e4460d4b75772c"",
+  ""power_factors.json"": ""9ef28e4c7eecb316ea2194fd49ba7869d2692dfa37c7deb344ba0ef09a1629c5"",
+  ""reporting/energy_profiles.py"": ""038e581fee5f8623ffcc6d1103a9191207fe2fedd41cd1f8ea0cecc2801b7a31"",
+  ""source_manifest.json"": ""773a4e8ee837e403425e04648017142716cd1541503e5ba639184f1100ea5aa5""
+}"
+context,totals,"{
+  ""electric_kwh"": 945.875,
+  ""fuel_cost_krw"": 361442.39681326435,
+  ""fuel_kg"": 197.285375,
+  ""fuel_l"": 231.99126881467544,
+  ""hours"": 2.0,
+  ""shaft_kwh"": 1006.25
+}"
+context,version,"""energy-profiles-v1"""

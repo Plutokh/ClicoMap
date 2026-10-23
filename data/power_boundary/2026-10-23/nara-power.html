@@ -1,0 +1,372 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>전력 상류 포함 배출 비교</title><style>body{font:16px/1.65 system-ui;max-width:1200px;margin:36px auto;padding:0 24px;color:#17283b}table{border-collapse:collapse;font-size:13px;width:100%}td,th{padding:9px;border:1px solid #c6d3de;text-align:left}th{background:#eaf0f5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}a{color:#145b89}</style><h1>전력 상류 포함 배출 비교</h1><p>대용값·사용자 가정을 포함한 조건부 계산. 실측 정책효과·전국 전력 평균·건강편익으로 확정하지 않습니다.</p><p>항만 — 나라호 육상전력 5년 이용·요금</p><p>계산식: 현장대체 kg − 계량 kWh × (원문 kg/MWh /1000 /공급비)</p><table><thead><tr><th>발전원 대용</th><th>물질</th><th>기간</th><th>계량 kWh</th><th>현장 대체 kg</th><th>상류 kg</th><th>순대체 kg</th><th>손익분기 kg/kWh소비</th><th>대용 kg/kWh소비</th><th>자료 구분</th></tr></thead><tbody><tr><td>석탄 준공~1990</td><td>NOx</td><td>2023년</td><td>462204</td><td>4180.3784</td><td>227.16835</td><td>3953.2101</td><td>0.0090444444</td><td>0.00049148936</td><td>발전원 전용·서비스·효율·공급비 가정 포함</td></tr><tr><td>LNG 복합 준공2011~2018</td><td>NOx</td><td>2023년</td><td>462204</td><td>4180.3784</td><td>64.413536</td><td>4115.9649</td><td>0.0090444444</td><td>0.0001393617</td><td>발전원 전용·서비스·효율·공급비 가정 포함</td></tr></tbody></table><h2>가정·적용 한계</h2><ul><li>발전원·준공시기 선택은 대용 시나리오이며 전국 전력의 가중평균·시간별 한계계수는 미확보.</li><li>PM2.5는 TMS 직접 측정값이 아니라 TSP와 발전원별 분율로 추정. 2022 본문 표기와 각주17의 불일치는 각주·2021 방법 설명에 따라 구분.</li><li>일부 발전소는 배출·발전량 누락에 다른 발전소 계수를 대용. 모든 계수를 동일 현장 실측으로 해석할 수 없음.</li><li>원문 발전량의 소내소비 포함 여부와 CHP 전력·열 배분은 미확정. 발전량→현장 공급비는 별도 가정이며 송배전손실률 실측으로 표시하지 않음.</li><li>발전량에 상수 계수를 곱하는 연구 모형은 배출량 선형 가정. 새 연료 부하곡선을 NOx 부하곡선으로 전용하지 않음.</li><li>반올림된 0.000은 물리적 무배출을 입증하지 않음. IGCC PM2.5 표값0은 반올림 표기 그대로 보존.</li><li>양수는 조건부 배출 질량 순대체, 음수는 증가. 시나리오 차이는 통계적 신뢰구간이 아님.</li><li>서로 다른 배출 위치·오염물질의 질량을 건강편익으로 환산하지 않음. 에너지비·설치비·운영비는 이 계산으로 새로 확정되지 않음.</li><li>선박 PM2.5 현장·동일부하 계수: 순PM2.5·농도·건강편익 미산출</li></ul><h2>입력</h2><pre>{
+  &quot;delivery_ratio&quot;: 0.94,
+  &quot;delivery_ratio_status&quot;: &quot;사용자 가정&quot;,
+  &quot;generator_efficiency&quot;: 0.9,
+  &quot;generator_efficiency_status&quot;: &quot;사용자 가정&quot;,
+  &quot;grid_selection_status&quot;: &quot;발전원 대용 시나리오&quot;,
+  &quot;profile_ids&quot;: [
+    &quot;kei21_coal_0&quot;,
+    &quot;kei21_lng_cc_6&quot;
+  ],
+  &quot;service_equivalent&quot;: null
+}</pre><h2>원문</h2><ul><li><a href="https://www.ksbec.org/articles/xml/WDOO/">aerogel_2020.html</a> · SHA256 59a55106112db73c3dfdbcff33c19c86a9f0e793133bc9d56db0046f40946146</li><li><a href="https://www.keei.re.kr/keei/download/KIP1802.pdf">agri_tariff_2018.pdf</a> · SHA256 9587891eec4ea4149e7ff52d9177b478b9d02fcd5497e59cfa16eac84042a88f</li><li><a href="https://jccr.re.kr/_PR/view/?aidx=43649&amp;bidx=3940">agricultural_ef_2024.html</a> · SHA256 298dddd508b4d292bd0337ab82b0fb619ebe4f09e920bfa60eef4b9a91564ad2</li><li><a href="https://mdpi-res.com/d_attachment/energies/energies-13-02928/article_deploy/energies-13-02928.pdf">daegu_heat_2020.pdf</a> · SHA256 52b213bfbb0f020a0fb241135c06ac96aeb08c935e7f01819d4d447b263d275d</li><li><a href="https://www.esco.or.kr/information/investmentcase?bc_seq=3">esco_cases.html</a> · SHA256 82067047a18bf4532fd802e05a054272439c2aaec0a0b8400723f3350e61f72a</li><li><a href="https://journalksnre.com/_PR/view/?aidx=19105&amp;bidx=2315">gangneung_heat_2019.html</a> · SHA256 f0a6cd3d329e2d83297bd4d5bb730fda352d88885e2b4156b24e06c58b91153f</li><li><a href="https://www.keei.re.kr/boardDownload.es?bid=0001&amp;list_no=124897&amp;seq=1">heat_keei_2024.pdf</a> · SHA256 a1305a8c015d578f6a919f62de4f37035e54b327704677c2f39323f06e4666a7</li><li><a href="https://www.hsrna.com/hsrna/_Data/esg_policy_2025_17.pdf">hsrna_2025.pdf</a> · SHA256 fa85cebc009ff754d88f5d94d93f03de80f2dacc6e3a582e6d34e0c0a571ac6b</li><li><a href="https://english.ksfme.or.kr/_PR/view/?aidx=40918&amp;bidx=3699">nara_amp_2024.html</a> · SHA256 d0a3fcbc01e146676e6b9227ea6146c5f3060db22a0552b9cfe375235af72cb2</li><li><a href="https://english.ksfme.or.kr/xml/40918/40918.pdf">nara_amp_2024.pdf</a> · SHA256 da3b0f71c80ba29f541accf167d3617e85b7f09db4397baa609afedecde72e72</li><li><a href="https://www.rda.go.kr/middlePopOpenPopNongsaroDBView.do?no=2015">rda_aerogel_2025.html</a> · SHA256 5952f4b3440ad58315f6e6c4a6a92a429c353952e2ee34d0a313b961326fef5a</li><li><a href="https://library.kei.re.kr/pyxis-api/1/digital-files/e7b0c28f-9680-4d50-9af6-37caf98cad21">kei_power_2021.pdf</a> · SHA256 b53f6e4d78bddcbb0ec366fc5efd14c08b499f8bd4411466d7a1ca650cb88605</li><li><a href="https://library.kei.re.kr/pyxis-api/1/digital-files/9f785286-1d7e-45b8-91d6-9aa3e10b896f">kei_pm_2022.pdf</a> · SHA256 33f6d538b276f8694d51a0cbabc6b6107c2a66b23f86867da387acab6f2e71b2</li><li><a href="https://air.go.kr/article/view.do?articleId=580&amp;boardId=10&amp;currentPageNo=1&amp;menuId=32">capss_2023_page.html</a> · SHA256 0b78130005d8a57661f213498cb704fa452b08890cadb1aecb6b87d64680ff88</li><li><a href="https://air.go.kr/file/download.do?fileId=887">capss_2023.xlsx</a> · SHA256 bdf13aa612b4629b5e5c0f05d9fbc38c2d12ed710ed0e2171fdc967d3b897e24</li><li><a href="https://www.hyundai-engine.com/ko/products/detail/52">hyundai_h1728_product.html</a> · SHA256 a2616e615251bb22d6a38f4463a6af5a08a395ea24182104560ea85517d007df</li><li><a href="https://www.maritimeinformed.com/datasheets/hyundai-heavy-industries-7h17-28m-prime-mover/co-1623926422-ga/h1728-project-guide-for-marine-dec-2022.pdf">hyundai_h1728_2022_mirror.pdf</a> · SHA256 e3b48ee4d0caf934e8832163c0b984b35d5ed5ecf75f932dc0ba6768cbfe1f15</li><li><a href="https://english.ksfme.or.kr/_common/do.php?a=full&amp;aidx=16423&amp;b=&amp;bidx=1268">nara_engine_2018.html</a> · SHA256 fa57db042f0a6d7ad10f2abbba94922a78c24790fa0239ba5854771fd8564be3</li></ul><details><summary>전체 입력·결과·근거 버전</summary><pre>{
+  &quot;assumptions&quot;: {
+    &quot;delivery_ratio&quot;: 0.94,
+    &quot;delivery_ratio_status&quot;: &quot;사용자 가정&quot;,
+    &quot;generator_efficiency&quot;: 0.9,
+    &quot;generator_efficiency_status&quot;: &quot;사용자 가정&quot;,
+    &quot;grid_selection_status&quot;: &quot;발전원 대용 시나리오&quot;,
+    &quot;profile_ids&quot;: [
+      &quot;kei21_coal_0&quot;,
+      &quot;kei21_lng_cc_6&quot;
+    ],
+    &quot;service_equivalent&quot;: null
+  },
+  &quot;case&quot;: {
+    &quot;actual_causal_effect_verified&quot;: false,
+    &quot;complete_installation_operating_ledger&quot;: false,
+    &quot;connection&quot;: &quot;계량 전력에서 정박 발전기 사용량을 추정합니다. 정격·저부하 연료 추정과 선박의 NOx 대체량을 구분하고, 전력 생산단 배출은 별도로 차감합니다.&quot;,
+    &quot;costs&quot;: [
+      {
+        &quot;key&quot;: &quot;shore_bill&quot;,
+        &quot;label&quot;: &quot;2023 실제 사용 전기요금 보고&quot;,
+        &quot;locator&quot;: &quot;5쪽 표4 / 68406천원&quot;,
+        &quot;price_year&quot;: 2023,
+        &quot;scope&quot;: &quot;나라호 육상전력; 전체 정비 운영비 아님&quot;,
+        &quot;source_id&quot;: &quot;nara_amp_2024.pdf&quot;,
+        &quot;status&quot;: &quot;공개 운영 실적&quot;,
+        &quot;unit&quot;: &quot;KRW/2023&quot;,
+        &quot;value&quot;: 68406000
+      },
+      {
+        &quot;key&quot;: &quot;capex&quot;,
+        &quot;label&quot;: &quot;나라호·해당 부두 육상전원 설치비&quot;,
+        &quot;locator&quot;: &quot;원문은 초기비용의 수치 없음&quot;,
+        &quot;price_year&quot;: null,
+        &quot;scope&quot;: &quot;다른 항만210억 등 배분 금지&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;KRW&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;key&quot;: &quot;maintenance&quot;,
+        &quot;label&quot;: &quot;육상전원·발전기 유지관리비 차이&quot;,
+        &quot;locator&quot;: &quot;원문 미공개&quot;,
+        &quot;price_year&quot;: null,
+        &quot;scope&quot;: &quot;연료절감액이 전체 운영비절감액은 아님&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;KRW/년&quot;,
+        &quot;value&quot;: null
+      }
+    ],
+    &quot;evidence&quot;: [
+      {
+        &quot;key&quot;: &quot;annual_power_bill&quot;,
+        &quot;label&quot;: &quot;연도별 육상전력·전기요금·MGO가격&quot;,
+        &quot;locator&quot;: &quot;PDF5쪽 표4&quot;,
+        &quot;scope&quot;: &quot;나라호 정박 전력·요금; 요금 원청구서 미공개&quot;,
+        &quot;source_id&quot;: &quot;nara_amp_2024.pdf&quot;,
+        &quot;status&quot;: &quot;공개 운영 실적&quot;,
+        &quot;unit&quot;: &quot;kWh·KRW·KRW/L&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;key&quot;: &quot;nox_factor&quot;,
+        &quot;label&quot;: &quot;엔진 기술파일 NOx&quot;,
+        &quot;locator&quot;: &quot;표3; 본문8.1과 구별&quot;,
+        &quot;scope&quot;: &quot;Bunker A ISO8217 DMC 시험; 실제 MGO 정박저부하로 전용은 대용값&quot;,
+        &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+        &quot;status&quot;: &quot;공개 시험 보고&quot;,
+        &quot;unit&quot;: &quot;g/kWh축&quot;,
+        &quot;value&quot;: 8.14
+      },
+      {
+        &quot;key&quot;: &quot;fuel_test&quot;,
+        &quot;label&quot;: &quot;통상130kW 공급 시 연료소비&quot;,
+        &quot;locator&quot;: &quot;2. 연구방법; 직접 측정 서술&quot;,
+        &quot;scope&quot;: &quot;130kW 전기 부하 한 점; 연간 일정 부하 아님&quot;,
+        &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+        &quot;status&quot;: &quot;공개 현장시험 보고&quot;,
+        &quot;unit&quot;: &quot;L/h&quot;,
+        &quot;value&quot;: 80
+      },
+      {
+        &quot;key&quot;: &quot;fuel_density&quot;,
+        &quot;label&quot;: &quot;경유 밀도15℃&quot;,
+        &quot;locator&quot;: &quot;표2·2. 연구방법&quot;,
+        &quot;scope&quot;: &quot;사용 경유의 성상&quot;,
+        &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+        &quot;status&quot;: &quot;공개 보고&quot;,
+        &quot;unit&quot;: &quot;kg/L&quot;,
+        &quot;value&quot;: 0.8504
+      },
+      {
+        &quot;key&quot;: &quot;rated_sfoc&quot;,
+        &quot;label&quot;: &quot;MCR 연료소비율&quot;,
+        &quot;locator&quot;: &quot;2. 연구방법; 720rpm MCR&quot;,
+        &quot;scope&quot;: &quot;표1 엔진900rpm과도 차이; 정박 실측 제원 아님&quot;,
+        &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+        &quot;status&quot;: &quot;공개 정격 제원&quot;,
+        &quot;unit&quot;: &quot;g/kWh축&quot;,
+        &quot;value&quot;: 186
+      }
+    ],
+    &quot;gaps&quot;: [
+      &quot;나라호·해당 부두의 설치 계약·준공 정산액&quot;,
+      &quot;같은 기간 유지보수·접속·인력비와 발전기 정비비&quot;,
+      &quot;실제 정박 부하곡선·부분부하별 연료 및 NOx/PM계수, 발전효율&quot;,
+      &quot;국내 육상전력의 NOx·PM2.5 소비단 배출계수&quot;
+    ],
+    &quot;id&quot;: &quot;nara_2019_2023&quot;,
+    &quot;limitations&quot;: [
+      &quot;정격SFOC와130kW에서80L/h 시험은 서로 다른 조건이다. 두 반사실을 각각 제시하고 검증된 연간 절감액으로 합치지 않는다.&quot;,
+      &quot;육상전력kWh를 기계출력kWh로 그대로 사용하지 않는다. NOx에는 축→전기 효율 가정이 필요하다.&quot;,
+      &quot;NOx 기술파일은 Bunker A 시험이며 실제MGO와 부하가 다르다. 현장 연간 배출 실측이 아니다.&quot;,
+      &quot;황함량0.04%와80L/h·밀도를 SO2 질량수지(황×2)에 대입하면54.4256g/h로 원문27.21g/h와 다르다. SOx 정량결과는 채택하지 않는다.&quot;,
+      &quot;육상전력 전환 후에도 보일러 등 잔여 배출이 있을 수 있다. 항만 전체 배출 0을 의미하지 않는다.&quot;
+    ],
+    &quot;method&quot;: &quot;metered_shore&quot;,
+    &quot;name&quot;: &quot;항만 — 나라호 육상전력 5년 이용·요금&quot;,
+    &quot;parameters&quot;: [
+      {
+        &quot;key&quot;: &quot;generator_efficiency&quot;,
+        &quot;label&quot;: &quot;발전기 축→전기 효율&quot;,
+        &quot;note&quot;: &quot;현장 효율 미확보; NOx축계수·정격SFOC에만 적용. 연료 실측L/h에 중복 적용 금지&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;비율&quot;,
+        &quot;value&quot;: 0.9
+      },
+      {
+        &quot;key&quot;: &quot;nox_factor&quot;,
+        &quot;label&quot;: &quot;NOx 기술파일 계수 전용&quot;,
+        &quot;note&quot;: &quot;표3; 기술파일 시험 연료·부하와 정박 조건 다름&quot;,
+        &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+        &quot;status&quot;: &quot;대용값&quot;,
+        &quot;unit&quot;: &quot;g/kWh축&quot;,
+        &quot;value&quot;: 8.14
+      },
+      {
+        &quot;key&quot;: &quot;berth_power&quot;,
+        &quot;label&quot;: &quot;저부하 시험 전력&quot;,
+        &quot;note&quot;: &quot;본문 통상 부하 한 점을 전기간에 전용&quot;,
+        &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+        &quot;status&quot;: &quot;대용값&quot;,
+        &quot;unit&quot;: &quot;kW전기&quot;,
+        &quot;value&quot;: 130
+      },
+      {
+        &quot;key&quot;: &quot;fuel_rate&quot;,
+        &quot;label&quot;: &quot;저부하 시험 연료량&quot;,
+        &quot;note&quot;: &quot;본문 실험값; 연간 부하곡선 미확보&quot;,
+        &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+        &quot;status&quot;: &quot;대용값&quot;,
+        &quot;unit&quot;: &quot;L/h&quot;,
+        &quot;value&quot;: 80
+      },
+      {
+        &quot;key&quot;: &quot;fuel_density&quot;,
+        &quot;label&quot;: &quot;경유 밀도&quot;,
+        &quot;note&quot;: &quot;15℃ 성상; 원 소비량 산정과 온도 일치 가정&quot;,
+        &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+        &quot;status&quot;: &quot;대용값&quot;,
+        &quot;unit&quot;: &quot;kg/L&quot;,
+        &quot;value&quot;: 0.8504
+      },
+      {
+        &quot;key&quot;: &quot;sfoc&quot;,
+        &quot;label&quot;: &quot;정격 연료소비율&quot;,
+        &quot;note&quot;: &quot;MCR값을 정박 전력에 전용하는 별도 시나리오; 저부하 실측법과 섞지 않음&quot;,
+        &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+        &quot;status&quot;: &quot;대용값&quot;,
+        &quot;unit&quot;: &quot;g/kWh축&quot;,
+        &quot;value&quot;: 186
+      },
+      {
+        &quot;key&quot;: &quot;grid_nox&quot;,
+        &quot;label&quot;: &quot;육상전력 NOx 소비단 계수&quot;,
+        &quot;note&quot;: &quot;전력 공급단 상류 배출 미확보&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;kg/kWh소비&quot;,
+        &quot;value&quot;: null
+      }
+    ],
+    &quot;period&quot;: &quot;2019~2023 연간5행; 연료 반사실은 정격/저부하 분리&quot;,
+    &quot;records&quot;: [
+      {
+        &quot;electricity_krw&quot;: 48116000.0,
+        &quot;mgo_krw_l&quot;: 1341.0,
+        &quot;shore_kwh&quot;: 370128.0,
+        &quot;year&quot;: 2019
+      },
+      {
+        &quot;electricity_krw&quot;: 61480000.0,
+        &quot;mgo_krw_l&quot;: 1190.0,
+        &quot;shore_kwh&quot;: 512340.0,
+        &quot;year&quot;: 2020
+      },
+      {
+        &quot;electricity_krw&quot;: 60213000.0,
+        &quot;mgo_krw_l&quot;: 1391.0,
+        &quot;shore_kwh&quot;: 537624.0,
+        &quot;year&quot;: 2021
+      },
+      {
+        &quot;electricity_krw&quot;: 55283000.0,
+        &quot;mgo_krw_l&quot;: 1843.0,
+        &quot;shore_kwh&quot;: 464568.0,
+        &quot;year&quot;: 2022
+      },
+      {
+        &quot;electricity_krw&quot;: 68406000.0,
+        &quot;mgo_krw_l&quot;: 1558.0,
+        &quot;shore_kwh&quot;: 462204.0,
+        &quot;year&quot;: 2023
+      }
+    ],
+    &quot;scope&quot;: &quot;부경대 탐사선 나라호; 정박 중 전력&quot;,
+    &quot;sector&quot;: &quot;항만&quot;,
+    &quot;verified_paid_receipts_available&quot;: false
+  },
+  &quot;case_id&quot;: &quot;nara_2019_2023&quot;,
+  &quot;case_name&quot;: &quot;항만 — 나라호 육상전력 5년 이용·요금&quot;,
+  &quot;case_source_versions&quot;: {
+    &quot;cases.json&quot;: &quot;ec0b732261e90e9b566fa29b5b8c4475eb428930475b9c4e05228956d44b904f&quot;,
+    &quot;factors.json&quot;: &quot;ed17eda9f21728f242edebdb2412aee517e4cca2da26ca752e38db72477974b5&quot;,
+    &quot;planning/matched_cases.py&quot;: &quot;cc09c0408a31af0f8e90f3736fb308c68eda44d05cea10b22c9f7c5cfd4f77d8&quot;,
+    &quot;reporting/matched_cases.py&quot;: &quot;1b60270e6e040ff4402ea65e982e93f2974723ddc804f882abc12644dab4afac&quot;,
+    &quot;source_manifest.json&quot;: &quot;11d4d0f6778852089a06b8e7a5c2fa28b5283fcfba455b2647612805f89847d4&quot;
+  },
+  &quot;causal_effect_verified&quot;: false,
+  &quot;cost_per_kg_krw&quot;: null,
+  &quot;formula&quot;: &quot;현장대체 kg − 계량 kWh × (원문 kg/MWh /1000 /공급비)&quot;,
+  &quot;health_benefit_krw&quot;: null,
+  &quot;kind&quot;: &quot;energy_power_comparison&quot;,
+  &quot;limitations&quot;: [
+    &quot;발전원·준공시기 선택은 대용 시나리오이며 전국 전력의 가중평균·시간별 한계계수는 미확보.&quot;,
+    &quot;PM2.5는 TMS 직접 측정값이 아니라 TSP와 발전원별 분율로 추정. 2022 본문 표기와 각주17의 불일치는 각주·2021 방법 설명에 따라 구분.&quot;,
+    &quot;일부 발전소는 배출·발전량 누락에 다른 발전소 계수를 대용. 모든 계수를 동일 현장 실측으로 해석할 수 없음.&quot;,
+    &quot;원문 발전량의 소내소비 포함 여부와 CHP 전력·열 배분은 미확정. 발전량→현장 공급비는 별도 가정이며 송배전손실률 실측으로 표시하지 않음.&quot;,
+    &quot;발전량에 상수 계수를 곱하는 연구 모형은 배출량 선형 가정. 새 연료 부하곡선을 NOx 부하곡선으로 전용하지 않음.&quot;,
+    &quot;반올림된 0.000은 물리적 무배출을 입증하지 않음. IGCC PM2.5 표값0은 반올림 표기 그대로 보존.&quot;,
+    &quot;양수는 조건부 배출 질량 순대체, 음수는 증가. 시나리오 차이는 통계적 신뢰구간이 아님.&quot;,
+    &quot;서로 다른 배출 위치·오염물질의 질량을 건강편익으로 환산하지 않음. 에너지비·설치비·운영비는 이 계산으로 새로 확정되지 않음.&quot;
+  ],
+  &quot;missing&quot;: [
+    &quot;선박 PM2.5 현장·동일부하 계수: 순PM2.5·농도·건강편익 미산출&quot;
+  ],
+  &quot;npv_krw&quot;: null,
+  &quot;onsite_parameters&quot;: [
+    {
+      &quot;key&quot;: &quot;generator_efficiency&quot;,
+      &quot;label&quot;: &quot;발전기 축→전기 효율&quot;,
+      &quot;note&quot;: &quot;현장 효율 미확보; NOx축계수·정격SFOC에만 적용. 연료 실측L/h에 중복 적용 금지&quot;,
+      &quot;source_id&quot;: null,
+      &quot;status&quot;: &quot;가정&quot;,
+      &quot;unit&quot;: &quot;비율&quot;,
+      &quot;value&quot;: 0.9
+    },
+    {
+      &quot;key&quot;: &quot;nox_factor&quot;,
+      &quot;label&quot;: &quot;NOx 기술파일 계수 전용&quot;,
+      &quot;note&quot;: &quot;표3; 기술파일 시험 연료·부하와 정박 조건 다름&quot;,
+      &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+      &quot;status&quot;: &quot;대용값&quot;,
+      &quot;unit&quot;: &quot;g/kWh축&quot;,
+      &quot;value&quot;: 8.14
+    },
+    {
+      &quot;key&quot;: &quot;berth_power&quot;,
+      &quot;label&quot;: &quot;저부하 시험 전력&quot;,
+      &quot;note&quot;: &quot;본문 통상 부하 한 점을 전기간에 전용&quot;,
+      &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+      &quot;status&quot;: &quot;대용값&quot;,
+      &quot;unit&quot;: &quot;kW전기&quot;,
+      &quot;value&quot;: 130
+    },
+    {
+      &quot;key&quot;: &quot;fuel_rate&quot;,
+      &quot;label&quot;: &quot;저부하 시험 연료량&quot;,
+      &quot;note&quot;: &quot;본문 실험값; 연간 부하곡선 미확보&quot;,
+      &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+      &quot;status&quot;: &quot;대용값&quot;,
+      &quot;unit&quot;: &quot;L/h&quot;,
+      &quot;value&quot;: 80
+    },
+    {
+      &quot;key&quot;: &quot;fuel_density&quot;,
+      &quot;label&quot;: &quot;경유 밀도&quot;,
+      &quot;note&quot;: &quot;15℃ 성상; 원 소비량 산정과 온도 일치 가정&quot;,
+      &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+      &quot;status&quot;: &quot;대용값&quot;,
+      &quot;unit&quot;: &quot;kg/L&quot;,
+      &quot;value&quot;: 0.8504
+    },
+    {
+      &quot;key&quot;: &quot;sfoc&quot;,
+      &quot;label&quot;: &quot;정격 연료소비율&quot;,
+      &quot;note&quot;: &quot;MCR값을 정박 전력에 전용하는 별도 시나리오; 저부하 실측법과 섞지 않음&quot;,
+      &quot;source_id&quot;: &quot;nara_amp_2024.html&quot;,
+      &quot;status&quot;: &quot;대용값&quot;,
+      &quot;unit&quot;: &quot;g/kWh축&quot;,
+      &quot;value&quot;: 186
+    },
+    {
+      &quot;key&quot;: &quot;grid_nox&quot;,
+      &quot;label&quot;: &quot;육상전력 NOx 소비단 계수&quot;,
+      &quot;note&quot;: &quot;전력 공급단 상류 배출 미확보&quot;,
+      &quot;source_id&quot;: null,
+      &quot;status&quot;: &quot;미확보&quot;,
+      &quot;unit&quot;: &quot;kg/kWh소비&quot;,
+      &quot;value&quot;: null
+    }
+  ],
+  &quot;period&quot;: &quot;2023년&quot;,
+  &quot;rows&quot;: [
+    {
+      &quot;break_even_consumption_kg_kwh&quot;: 0.009044444444444445,
+      &quot;consumption_kg_kwh&quot;: 0.0004914893617021277,
+      &quot;electricity_kwh&quot;: 462204.0,
+      &quot;generation_kg_mwh&quot;: 0.462,
+      &quot;locator&quot;: &quot;PDF79쪽 / 인쇄49쪽 표3-10·각주40~41; 방법 PDF77~78쪽&quot;,
+      &quot;net_replaced_kg&quot;: 3953.21005106383,
+      &quot;onsite_replaced_kg&quot;: 4180.3784000000005,
+      &quot;period&quot;: &quot;2023년&quot;,
+      &quot;pollutant&quot;: &quot;NOx&quot;,
+      &quot;profile&quot;: &quot;석탄 준공~1990&quot;,
+      &quot;profile_id&quot;: &quot;kei21_coal_0&quot;,
+      &quot;source_id&quot;: &quot;kei_power_2021.pdf&quot;,
+      &quot;status&quot;: &quot;발전원 전용·서비스·효율·공급비 가정 포함&quot;,
+      &quot;upstream_kg&quot;: 227.16834893617022
+    },
+    {
+      &quot;break_even_consumption_kg_kwh&quot;: 0.009044444444444445,
+      &quot;consumption_kg_kwh&quot;: 0.0001393617021276596,
+      &quot;electricity_kwh&quot;: 462204.0,
+      &quot;generation_kg_mwh&quot;: 0.131,
+      &quot;locator&quot;: &quot;PDF79쪽 / 인쇄49쪽 표3-10·각주40~41; 방법 PDF77~78쪽&quot;,
+      &quot;net_replaced_kg&quot;: 4115.964863829788,
+      &quot;onsite_replaced_kg&quot;: 4180.3784000000005,
+      &quot;period&quot;: &quot;2023년&quot;,
+      &quot;pollutant&quot;: &quot;NOx&quot;,
+      &quot;profile&quot;: &quot;LNG 복합 준공2011~2018&quot;,
+      &quot;profile_id&quot;: &quot;kei21_lng_cc_6&quot;,
+      &quot;source_id&quot;: &quot;kei_power_2021.pdf&quot;,
+      &quot;status&quot;: &quot;발전원 전용·서비스·효율·공급비 가정 포함&quot;,
+      &quot;upstream_kg&quot;: 64.41353617021278
+    }
+  ],
+  &quot;schema&quot;: 1,
+  &quot;source_versions&quot;: {
+    &quot;engine_curve.json&quot;: &quot;7d56db14be778e4424c29cfb037582525863433464e4d93309f66a42d439e2f6&quot;,
+    &quot;inventory_context.json&quot;: &quot;2cae7dce110e4558d80e822a95a1274e6fbadb056705bbb4e809969cacd948db&quot;,
+    &quot;planning/energy_profiles.py&quot;: &quot;27937f6592ecff152372dd075843b383c4d300afb50cfbfac4e4460d4b75772c&quot;,
+    &quot;power_factors.json&quot;: &quot;9ef28e4c7eecb316ea2194fd49ba7869d2692dfa37c7deb344ba0ef09a1629c5&quot;,
+    &quot;reporting/energy_profiles.py&quot;: &quot;038e581fee5f8623ffcc6d1103a9191207fe2fedd41cd1f8ea0cecc2801b7a31&quot;,
+    &quot;source_manifest.json&quot;: &quot;773a4e8ee837e403425e04648017142716cd1541503e5ba639184f1100ea5aa5&quot;
+  },
+  &quot;version&quot;: &quot;energy-profiles-v1&quot;
+}</pre></details><p>입력·결과 지문: f2787530235dec1b9f7694c6039e2011f458571381c0b2056c7870c2bb46fcca</p></html>
