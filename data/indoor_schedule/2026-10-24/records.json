@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-10-24",
+  "houses": [
+    {
+      "id": "House A",
+      "city": "대전",
+      "exclusive_area_m2": 84.9,
+      "experimental_area_m2": 37.4,
+      "experimental_volume_m3": 86.0,
+      "built_year": 2007,
+      "source_model_deposition_h": 0.05,
+      "reported_table_ach50_h": 4.8,
+      "alternate_reported_ach50_h": 4.8,
+      "natural_ach_h": null,
+      "locator": "Table1 / experimental setup; alternate values in abstract/results",
+      "source_id": "residential_2022.xml",
+      "status": "공개 실험장소 보고값; 현장 전용·기밀시험 경계 확인 필요"
+    },
+    {
+      "id": "House B",
+      "city": "세종",
+      "exclusive_area_m2": 72.5,
+      "experimental_area_m2": 36.7,
+      "experimental_volume_m3": 84.5,
+      "built_year": 2018,
+      "source_model_deposition_h": 0.05,
+      "reported_table_ach50_h": 2.3,
+      "alternate_reported_ach50_h": 2.1,
+      "natural_ach_h": null,
+      "locator": "Table1 / experimental setup; alternate values in abstract/results",
+      "source_id": "residential_2022.xml",
+      "status": "공개 실험장소 보고값; 현장 전용·기밀시험 경계 확인 필요"
+    },
+    {
+      "id": "House C",
+      "city": "세종",
+      "exclusive_area_m2": 50.3,
+      "experimental_area_m2": 34.6,
+      "experimental_volume_m3": 79.0,
+      "built_year": 2017,
+      "source_model_deposition_h": 0.05,
+      "reported_table_ach50_h": 1.7,
+      "alternate_reported_ach50_h": 1.8,
+      "natural_ach_h": null,
+      "locator": "Table1 / experimental setup; alternate values in abstract/results",
+      "source_id": "residential_2022.xml",
+      "status": "공개 실험장소 보고값; 현장 전용·기밀시험 경계 확인 필요"
+    }
+  ],
+  "chamber_cadr": [
+    {
+      "level": 1,
+      "cadr_m3_min": 1.68,
+      "cadr_m3_h": 100.8,
+      "source_id": "residential_2022.xml",
+      "locator": "Experimental setup: CADRAP for each level",
+      "particle_scope": "0.3–1.0µm 입자수 감쇠시험",
+      "device_model": null,
+      "power_w": null,
+      "status": "시험 챔버 보고값; PM2.5 질량·현장 전용은 대용 가정 필요"
+    },
+    {
+      "level": 2,
+      "cadr_m3_min": 4.37,
+      "cadr_m3_h": 262.2,
+      "source_id": "residential_2022.xml",
+      "locator": "Experimental setup: CADRAP for each level",
+      "particle_scope": "0.3–1.0µm 입자수 감쇠시험",
+      "device_model": null,
+      "power_w": null,
+      "status": "시험 챔버 보고값; PM2.5 질량·현장 전용은 대용 가정 필요"
+    },
+    {
+      "level": 3,
+      "cadr_m3_min": 6.02,
+      "cadr_m3_h": 361.2,
+      "source_id": "residential_2022.xml",
+      "locator": "Experimental setup: CADRAP for each level",
+      "particle_scope": "0.3–1.0µm 입자수 감쇠시험",
+      "device_model": null,
+      "power_w": null,
+      "status": "시험 챔버 보고값; PM2.5 질량·현장 전용은 대용 가정 필요"
+    },
+    {
+      "level": 4,
+      "cadr_m3_min": 10.6,
+      "cadr_m3_h": 636.0,
+      "source_id": "residential_2022.xml",
+      "locator": "Experimental setup: CADRAP for each level",
+      "particle_scope": "0.3–1.0µm 입자수 감쇠시험",
+      "device_model": null,
+      "power_w": null,
+      "status": "시험 챔버 보고값; PM2.5 질량·현장 전용은 대용 가정 필요"
+    }
+  ],
+  "historical_costs": [
+    {
+      "model": "CA-7000WS",
+      "test_standard_area_m2": 41.7,
+      "test_purchase_price_krw": 199000,
+      "reported_annual_energy_cost_krw": 15000,
+      "reported_annual_filter_cost_krw": 110000,
+      "recommended_filter_interval_months": 6,
+      "discontinued_as_reported_2023": false,
+      "historical_quality_flags": [],
+      "source_id": "kca_aircleaner_2023.pdf",
+      "locator": "PDF13 printed13 붙임2",
+      "exact_power_w": null,
+      "actual_field_installation_paid_krw": null,
+      "actual_field_om_paid_krw": null
+    },
+    {
+      "model": "KA650F",
+      "test_standard_area_m2": 44.6,
+      "test_purchase_price_krw": 134850,
+      "reported_annual_energy_cost_krw": 15000,
+      "reported_annual_filter_cost_krw": 15000,
+      "recommended_filter_interval_months": 12,
+      "discontinued_as_reported_2023": true,
+      "historical_quality_flags": [
+        "당시 표시정확성 1㎡당소비전력 부적합"
+      ],
+      "source_id": "kca_aircleaner_2023.pdf",
+      "locator": "PDF13 printed13 붙임2",
+      "exact_power_w": null,
+      "actual_field_installation_paid_krw": null,
+      "actual_field_om_paid_krw": null
+    },
+    {
+      "model": "HSAC-550",
+      "test_standard_area_m2": 46.4,
+      "test_purchase_price_krw": 137050,
+      "reported_annual_energy_cost_krw": 15000,
+      "reported_annual_filter_cost_krw": 59000,
+      "recommended_filter_interval_months": 12,
+      "discontinued_as_reported_2023": true,
+      "historical_quality_flags": [],
+      "source_id": "kca_aircleaner_2023.pdf",
+      "locator": "PDF13 printed13 붙임2",
+      "exact_power_w": null,
+      "actual_field_installation_paid_krw": null,
+      "actual_field_om_paid_krw": null
+    },
+    {
+      "model": "RCAPS-F050YRRW",
+      "test_standard_area_m2": 40.9,
+      "test_purchase_price_krw": 163720,
+      "reported_annual_energy_cost_krw": 8000,
+      "reported_annual_filter_cost_krw": 94000,
+      "recommended_filter_interval_months": 6,
+      "discontinued_as_reported_2023": true,
+      "historical_quality_flags": [],
+      "source_id": "kca_aircleaner_2023.pdf",
+      "locator": "PDF13 printed13 붙임2",
+      "exact_power_w": null,
+      "actual_field_installation_paid_krw": null,
+      "actual_field_om_paid_krw": null
+    },
+    {
+      "model": "ThinkAir AD24S",
+      "test_standard_area_m2": 43.9,
+      "test_purchase_price_krw": 109650,
+      "reported_annual_energy_cost_krw": 29000,
+      "reported_annual_filter_cost_krw": 80000,
+      "recommended_filter_interval_months": 6,
+      "discontinued_as_reported_2023": true,
+      "historical_quality_flags": [
+        "당시 시험필터 CMIT/MIT 검출·업체교환회신",
+        "당시 유해가스 제거 준용기준 미달"
+      ],
+      "source_id": "kca_aircleaner_2023.pdf",
+      "locator": "PDF13 printed13 붙임2",
+      "exact_power_w": null,
+      "actual_field_installation_paid_krw": null,
+      "actual_field_om_paid_krw": null
+    },
+    {
+      "model": "ZWA-210DW",
+      "test_standard_area_m2": 41.2,
+      "test_purchase_price_krw": 239000,
+      "reported_annual_energy_cost_krw": 15000,
+      "reported_annual_filter_cost_krw": 34800,
+      "recommended_filter_interval_months": 12,
+      "discontinued_as_reported_2023": true,
+      "historical_quality_flags": [
+        "당시 유해가스 제거 준용기준 미달"
+      ],
+      "source_id": "kca_aircleaner_2023.pdf",
+      "locator": "PDF13 printed13 붙임2",
+      "exact_power_w": null,
+      "actual_field_installation_paid_krw": null,
+      "actual_field_om_paid_krw": null
+    },
+    {
+      "model": "HK1705",
+      "test_standard_area_m2": 49.4,
+      "test_purchase_price_krw": 254600,
+      "reported_annual_energy_cost_krw": 15000,
+      "reported_annual_filter_cost_krw": 45000,
+      "recommended_filter_interval_months": 12,
+      "discontinued_as_reported_2023": true,
+      "historical_quality_flags": [
+        "당시 암모니아 개별가스40%미만",
+        "당시 최대소음 준용기준 미달",
+        "기본특수형필터품절·헤파형가격"
+      ],
+      "source_id": "kca_aircleaner_2023.pdf",
+      "locator": "PDF13 printed13 붙임2",
+      "exact_power_w": null,
+      "actual_field_installation_paid_krw": null,
+      "actual_field_om_paid_krw": null
+    },
+    {
+      "model": "HAP-1318A1",
+      "test_standard_area_m2": 47.9,
+      "test_purchase_price_krw": 253800,
+      "reported_annual_energy_cost_krw": 32000,
+      "reported_annual_filter_cost_krw": 184800,
+      "recommended_filter_interval_months": 6,
+      "discontinued_as_reported_2023": true,
+      "historical_quality_flags": [
+        "당시 유해가스 제거 준용기준 미달",
+        "당시 최대소음 준용기준 미달"
+      ],
+      "source_id": "kca_aircleaner_2023.pdf",
+      "locator": "PDF13 printed13 붙임2",
+      "exact_power_w": null,
+      "actual_field_installation_paid_krw": null,
+      "actual_field_om_paid_krw": null
+    }
+  ],
+  "cost_basis": {
+    "purchase_month": "2023-04",
+    "filter_price_month": "2023-05",
+    "hours_day": 7.2,
+    "days_year": 365,
+    "krw_kwh": 160,
+    "current_prices_verified": false,
+    "matched_to_research_device": false
+  },
+  "limitations": [
+    "단일 실 완전혼합·구간별 일정 계수 시나리오. 실제 정책효과·다구역·CFD·날씨 예보·건강함수는 검증하지 않았습니다.",
+    "주택2022의 ACH50는50Pa 기밀시험 값이며 자연침기율이 아닙니다. 표의 B2.3/C1.7과 본문·초록의 B2.1/C1.8을 함께 보존했습니다.",
+    "주택A의 보고 침기0.74m³/min은 실험체적86m³×ACH50/20과 다릅니다. 주택전체 기밀시험과 거실·주방 농도시험의 경계 미확정이며 자동 침기량을 만들지 않습니다.",
+    "현장 apparent CADRActual는 외기 유입을 포함한 순감쇠 차이입니다. 정화항에 넣고 침기항을 다시 더하는 중복을 피해야 합니다.",
+    "주택연구 챔버CADR는0.3–1.0µm 입자수 시험입니다. PM2.5 질량의 유효CADR로 직접 전용하지 않으며 이 계산의 값은 사용자가 근거·대용 가정을 명시해야 합니다.",
+    "KCA 가격은2023-04 시험 온라인 구입가, 필터는2023-05 판매처 가격·권장교체주기입니다. 연에너지비는최대풍량7.2h/일·365일·160원/kWh 산정치이며 실제청구액이 아닙니다.",
+    "과거8기종 중7기종은2023 시험 당시 단종 표시입니다. 당시 품질태그를 보존했으며 현재 판매·안전상태·구매추천을 확인한 자료가 아닙니다.",
+    "익명 주택 시험청정기와 KCA8기종은 매칭되지 않습니다. 가격·소비전력·필터수명·CADR를 서로 자동 결합하지 않습니다.",
+    "같은 현장의 설치 지급액·전체 운영정산·농도 시계열·W는 미확보입니다. 실제 비용·전체 순편익·건강편익·지역배출 감축량은 미산출입니다."
+  ]
+}

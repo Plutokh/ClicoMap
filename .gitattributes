@@ -60,3 +60,6 @@ clicomap/planning/heating_certificates.py text eol=lf
 clicomap/reporting/heating_certificates.py text eol=lf
 data/heating_certificates/2026-10-23/** text eol=lf
 data/heating_certificates/2026-10-23-v2/** text eol=lf
+clicomap/planning/indoor_schedule.py text eol=lf
+clicomap/reporting/indoor_schedule.py text eol=lf
+data/indoor_schedule/2026-10-24/** text eol=lf

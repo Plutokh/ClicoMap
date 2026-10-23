@@ -1,0 +1,1112 @@
+{
+  "actual_policy_effect_verified": false,
+  "curve": [
+    {
+      "base_ug_m3": 35.0,
+      "occupied": true,
+      "policy_ug_m3": 35.0,
+      "segment": 1,
+      "time_h": 0.0
+    },
+    {
+      "base_ug_m3": 28.527804444831585,
+      "occupied": true,
+      "policy_ug_m3": 28.527804444831585,
+      "segment": 1,
+      "time_h": 0.1
+    },
+    {
+      "base_ug_m3": 23.537407798388188,
+      "occupied": true,
+      "policy_ug_m3": 23.537407798388188,
+      "segment": 1,
+      "time_h": 0.2
+    },
+    {
+      "base_ug_m3": 19.689554550359205,
+      "occupied": true,
+      "policy_ug_m3": 19.689554550359205,
+      "segment": 1,
+      "time_h": 0.3
+    },
+    {
+      "base_ug_m3": 16.722661201527053,
+      "occupied": true,
+      "policy_ug_m3": 16.722661201527053,
+      "segment": 1,
+      "time_h": 0.4
+    },
+    {
+      "base_ug_m3": 14.435033379999972,
+      "occupied": true,
+      "policy_ug_m3": 14.435033379999972,
+      "segment": 1,
+      "time_h": 0.5
+    },
+    {
+      "base_ug_m3": 12.671154320483158,
+      "occupied": true,
+      "policy_ug_m3": 12.671154320483158,
+      "segment": 1,
+      "time_h": 0.6
+    },
+    {
+      "base_ug_m3": 11.311112574477015,
+      "occupied": true,
+      "policy_ug_m3": 11.311112574477015,
+      "segment": 1,
+      "time_h": 0.7
+    },
+    {
+      "base_ug_m3": 10.262450229459926,
+      "occupied": true,
+      "policy_ug_m3": 10.262450229459926,
+      "segment": 1,
+      "time_h": 0.8
+    },
+    {
+      "base_ug_m3": 9.453877465362012,
+      "occupied": true,
+      "policy_ug_m3": 9.453877465362012,
+      "segment": 1,
+      "time_h": 0.9
+    },
+    {
+      "base_ug_m3": 8.830426153366744,
+      "occupied": true,
+      "policy_ug_m3": 8.830426153366744,
+      "segment": 1,
+      "time_h": 1.0
+    },
+    {
+      "base_ug_m3": 8.34971303058148,
+      "occupied": true,
+      "policy_ug_m3": 8.34971303058148,
+      "segment": 1,
+      "time_h": 1.1
+    },
+    {
+      "base_ug_m3": 7.979058414941318,
+      "occupied": true,
+      "policy_ug_m3": 7.979058414941318,
+      "segment": 1,
+      "time_h": 1.2
+    },
+    {
+      "base_ug_m3": 7.693264585766558,
+      "occupied": true,
+      "policy_ug_m3": 7.693264585766558,
+      "segment": 1,
+      "time_h": 1.3
+    },
+    {
+      "base_ug_m3": 7.472902800568487,
+      "occupied": true,
+      "policy_ug_m3": 7.472902800568487,
+      "segment": 1,
+      "time_h": 1.4
+    },
+    {
+      "base_ug_m3": 7.302992496641008,
+      "occupied": true,
+      "policy_ug_m3": 7.302992496641008,
+      "segment": 1,
+      "time_h": 1.5
+    },
+    {
+      "base_ug_m3": 7.17198288735336,
+      "occupied": true,
+      "policy_ug_m3": 7.17198288735336,
+      "segment": 1,
+      "time_h": 1.6
+    },
+    {
+      "base_ug_m3": 7.070967720356615,
+      "occupied": true,
+      "policy_ug_m3": 7.070967720356615,
+      "segment": 1,
+      "time_h": 1.7
+    },
+    {
+      "base_ug_m3": 6.99307981565356,
+      "occupied": true,
+      "policy_ug_m3": 6.99307981565356,
+      "segment": 1,
+      "time_h": 1.8
+    },
+    {
+      "base_ug_m3": 6.9330242232173545,
+      "occupied": true,
+      "policy_ug_m3": 6.9330242232173545,
+      "segment": 1,
+      "time_h": 1.9
+    },
+    {
+      "base_ug_m3": 6.886718263433044,
+      "occupied": true,
+      "policy_ug_m3": 6.886718263433044,
+      "segment": 1,
+      "time_h": 2.0
+    },
+    {
+      "base_ug_m3": 6.886718263433044,
+      "occupied": false,
+      "policy_ug_m3": 6.886718263433044,
+      "segment": 2,
+      "time_h": 2.0
+    },
+    {
+      "base_ug_m3": 6.851013979709196,
+      "occupied": false,
+      "policy_ug_m3": 8.184201450414228,
+      "segment": 2,
+      "time_h": 2.1
+    },
+    {
+      "base_ug_m3": 6.823484135123943,
+      "occupied": false,
+      "policy_ug_m3": 9.406125098834966,
+      "segment": 2,
+      "time_h": 2.2
+    },
+    {
+      "base_ug_m3": 6.802257204799558,
+      "occupied": false,
+      "policy_ug_m3": 10.556889453665487,
+      "segment": 2,
+      "time_h": 2.3
+    },
+    {
+      "base_ug_m3": 6.785890146511198,
+      "occupied": false,
+      "policy_ug_m3": 11.640638509557832,
+      "segment": 2,
+      "time_h": 2.4
+    },
+    {
+      "base_ug_m3": 6.77327030026302,
+      "occupied": false,
+      "policy_ug_m3": 12.661274933702654,
+      "segment": 2,
+      "time_h": 2.5
+    },
+    {
+      "base_ug_m3": 6.763539747800765,
+      "occupied": false,
+      "policy_ug_m3": 13.622474119646498,
+      "segment": 2,
+      "time_h": 2.6
+    },
+    {
+      "base_ug_m3": 6.756036989893997,
+      "occupied": false,
+      "policy_ug_m3": 14.527697422678463,
+      "segment": 2,
+      "time_h": 2.7
+    },
+    {
+      "base_ug_m3": 6.750251976512084,
+      "occupied": false,
+      "policy_ug_m3": 15.380204624447952,
+      "segment": 2,
+      "time_h": 2.8
+    },
+    {
+      "base_ug_m3": 6.745791432770066,
+      "occupied": false,
+      "policy_ug_m3": 16.18306567169961,
+      "segment": 2,
+      "time_h": 2.9
+    },
+    {
+      "base_ug_m3": 6.742352123444236,
+      "occupied": false,
+      "policy_ug_m3": 16.93917173139753,
+      "segment": 2,
+      "time_h": 3.0
+    },
+    {
+      "base_ug_m3": 6.7397002385344855,
+      "occupied": false,
+      "policy_ug_m3": 17.651245602049165,
+      "segment": 2,
+      "time_h": 3.1
+    },
+    {
+      "base_ug_m3": 6.737655498469455,
+      "occupied": false,
+      "policy_ug_m3": 18.32185151872093,
+      "segment": 2,
+      "time_h": 3.2
+    },
+    {
+      "base_ug_m3": 6.736078898399756,
+      "occupied": false,
+      "policy_ug_m3": 18.953404387054157,
+      "segment": 2,
+      "time_h": 3.3
+    },
+    {
+      "base_ug_m3": 6.734863258415839,
+      "occupied": false,
+      "policy_ug_m3": 19.548178479533792,
+      "segment": 2,
+      "time_h": 3.4
+    },
+    {
+      "base_ug_m3": 6.73392593727847,
+      "occupied": false,
+      "policy_ug_m3": 20.108315625325865,
+      "segment": 2,
+      "time_h": 3.5
+    },
+    {
+      "base_ug_m3": 6.733203214329096,
+      "occupied": false,
+      "policy_ug_m3": 20.635832923175958,
+      "segment": 2,
+      "time_h": 3.6
+    },
+    {
+      "base_ug_m3": 6.732645957652886,
+      "occupied": false,
+      "policy_ug_m3": 21.132630005143366,
+      "segment": 2,
+      "time_h": 3.7
+    },
+    {
+      "base_ug_m3": 6.732216284008992,
+      "occupied": false,
+      "policy_ug_m3": 21.600495877328424,
+      "segment": 2,
+      "time_h": 3.8
+    },
+    {
+      "base_ug_m3": 6.731884983464491,
+      "occupied": false,
+      "policy_ug_m3": 22.04111536222677,
+      "segment": 2,
+      "time_h": 3.9
+    },
+    {
+      "base_ug_m3": 6.731629533654275,
+      "occupied": false,
+      "policy_ug_m3": 22.45607516591019,
+      "segment": 2,
+      "time_h": 4.0
+    },
+    {
+      "base_ug_m3": 6.731629533654275,
+      "occupied": true,
+      "policy_ug_m3": 22.45607516591019,
+      "segment": 3,
+      "time_h": 4.0
+    },
+    {
+      "base_ug_m3": 6.731432568673015,
+      "occupied": true,
+      "policy_ug_m3": 18.855791309305896,
+      "segment": 3,
+      "time_h": 4.1
+    },
+    {
+      "base_ug_m3": 6.731280698511868,
+      "occupied": true,
+      "policy_ug_m3": 16.079786732328184,
+      "segment": 3,
+      "time_h": 4.2
+    },
+    {
+      "base_ug_m3": 6.731163598783278,
+      "occupied": true,
+      "policy_ug_m3": 13.939344001051555,
+      "segment": 3,
+      "time_h": 4.3
+    },
+    {
+      "base_ug_m3": 6.731073308851853,
+      "occupied": true,
+      "policy_ug_m3": 12.288952238778997,
+      "segment": 3,
+      "time_h": 4.4
+    },
+    {
+      "base_ug_m3": 6.731003690657045,
+      "occupied": true,
+      "policy_ug_m3": 11.016415053281596,
+      "segment": 3,
+      "time_h": 4.5
+    },
+    {
+      "base_ug_m3": 6.730950011437537,
+      "occupied": true,
+      "policy_ug_m3": 10.03522323840982,
+      "segment": 3,
+      "time_h": 4.6
+    },
+    {
+      "base_ug_m3": 6.73090862199021,
+      "occupied": true,
+      "policy_ug_m3": 9.278673733575456,
+      "segment": 3,
+      "time_h": 4.7
+    },
+    {
+      "base_ug_m3": 6.7308767085912145,
+      "occupied": true,
+      "policy_ug_m3": 8.695335038134019,
+      "segment": 3,
+      "time_h": 4.8
+    },
+    {
+      "base_ug_m3": 6.7308521017143095,
+      "occupied": true,
+      "policy_ug_m3": 8.245550811953313,
+      "segment": 3,
+      "time_h": 4.9
+    },
+    {
+      "base_ug_m3": 6.730833128542851,
+      "occupied": true,
+      "policy_ug_m3": 7.898743971087251,
+      "segment": 3,
+      "time_h": 5.0
+    },
+    {
+      "base_ug_m3": 6.730818499248909,
+      "occupied": true,
+      "policy_ug_m3": 7.631338006469948,
+      "segment": 3,
+      "time_h": 5.1
+    },
+    {
+      "base_ug_m3": 6.730807219308618,
+      "occupied": true,
+      "policy_ug_m3": 7.4251542133984465,
+      "segment": 3,
+      "time_h": 5.2
+    },
+    {
+      "base_ug_m3": 6.730798521892767,
+      "occupied": true,
+      "policy_ug_m3": 7.266175872783668,
+      "segment": 3,
+      "time_h": 5.3
+    },
+    {
+      "base_ug_m3": 6.7307918157364846,
+      "occupied": true,
+      "policy_ug_m3": 7.143595371144227,
+      "segment": 3,
+      "time_h": 5.4
+    },
+    {
+      "base_ug_m3": 6.730786644944046,
+      "occupied": true,
+      "policy_ug_m3": 7.049079480966536,
+      "segment": 3,
+      "time_h": 5.5
+    },
+    {
+      "base_ug_m3": 6.730782657996338,
+      "occupied": true,
+      "policy_ug_m3": 6.976202853961393,
+      "segment": 3,
+      "time_h": 5.6
+    },
+    {
+      "base_ug_m3": 6.730779583853985,
+      "occupied": true,
+      "policy_ug_m3": 6.920011215141063,
+      "segment": 3,
+      "time_h": 5.7
+    },
+    {
+      "base_ug_m3": 6.730777213531647,
+      "occupied": true,
+      "policy_ug_m3": 6.876684562919744,
+      "segment": 3,
+      "time_h": 5.8
+    },
+    {
+      "base_ug_m3": 6.730775385890852,
+      "occupied": true,
+      "policy_ug_m3": 6.8432774790169395,
+      "segment": 3,
+      "time_h": 5.9
+    },
+    {
+      "base_ug_m3": 6.730773976685517,
+      "occupied": true,
+      "policy_ug_m3": 6.817518893996607,
+      "segment": 3,
+      "time_h": 6.0
+    },
+    {
+      "base_ug_m3": 6.730773976685517,
+      "occupied": false,
+      "policy_ug_m3": 6.817518893996607,
+      "segment": 4,
+      "time_h": 6.0
+    },
+    {
+      "base_ug_m3": 6.730772890115508,
+      "occupied": false,
+      "policy_ug_m3": 8.119031938532597,
+      "segment": 4,
+      "time_h": 6.1
+    },
+    {
+      "base_ug_m3": 6.730772052313982,
+      "occupied": false,
+      "policy_ug_m3": 9.344750763873849,
+      "segment": 4,
+      "time_h": 6.2
+    },
+    {
+      "base_ug_m3": 6.730771406325784,
+      "occupied": false,
+      "policy_ug_m3": 10.499089281726787,
+      "segment": 4,
+      "time_h": 6.3
+    },
+    {
+      "base_ug_m3": 6.730770908235563,
+      "occupied": false,
+      "policy_ug_m3": 11.586204357590892,
+      "segment": 4,
+      "time_h": 6.4
+    },
+    {
+      "base_ug_m3": 6.730770524182306,
+      "occupied": false,
+      "policy_ug_m3": 12.610010779964455,
+      "segment": 4,
+      "time_h": 6.5
+    },
+    {
+      "base_ug_m3": 6.730770228057434,
+      "occupied": false,
+      "policy_ug_m3": 13.57419535781165,
+      "segment": 4,
+      "time_h": 6.6
+    },
+    {
+      "base_ug_m3": 6.730769999729881,
+      "occupied": false,
+      "policy_ug_m3": 14.482230197057044,
+      "segment": 4,
+      "time_h": 6.7
+    },
+    {
+      "base_ug_m3": 6.7307698236775595,
+      "occupied": false,
+      "policy_ug_m3": 15.33738520391723,
+      "segment": 4,
+      "time_h": 6.8
+    },
+    {
+      "base_ug_m3": 6.7307696879321375,
+      "occupied": false,
+      "policy_ug_m3": 16.142739860095144,
+      "segment": 4,
+      "time_h": 6.9
+    },
+    {
+      "base_ug_m3": 6.730769583265414,
+      "occupied": false,
+      "policy_ug_m3": 16.90119431224044,
+      "segment": 4,
+      "time_h": 7.0
+    },
+    {
+      "base_ug_m3": 6.730769502561972,
+      "occupied": false,
+      "policy_ug_m3": 17.61547981560996,
+      "segment": 4,
+      "time_h": 7.1
+    },
+    {
+      "base_ug_m3": 6.730769440335456,
+      "occupied": false,
+      "policy_ug_m3": 18.288168569536737,
+      "segment": 4,
+      "time_h": 7.2
+    },
+    {
+      "base_ug_m3": 6.7307693923556,
+      "occupied": false,
+      "policy_ug_m3": 18.921682980125965,
+      "segment": 4,
+      "time_h": 7.3
+    },
+    {
+      "base_ug_m3": 6.730769355360659,
+      "occupied": false,
+      "policy_ug_m3": 19.518304383533426,
+      "segment": 4,
+      "time_h": 7.4
+    },
+    {
+      "base_ug_m3": 6.730769326835647,
+      "occupied": false,
+      "policy_ug_m3": 20.08018126123983,
+      "segment": 4,
+      "time_h": 7.5
+    },
+    {
+      "base_ug_m3": 6.730769304841394,
+      "occupied": false,
+      "policy_ug_m3": 20.609336976904782,
+      "segment": 4,
+      "time_h": 7.6
+    },
+    {
+      "base_ug_m3": 6.73076928788269,
+      "occupied": false,
+      "policy_ug_m3": 21.10767706266142,
+      "segment": 4,
+      "time_h": 7.7
+    },
+    {
+      "base_ug_m3": 6.7307692748066525,
+      "occupied": false,
+      "policy_ug_m3": 21.57699608109036,
+      "segment": 4,
+      "time_h": 7.8
+    },
+    {
+      "base_ug_m3": 6.730769264724356,
+      "occupied": false,
+      "policy_ug_m3": 22.018984087583306,
+      "segment": 4,
+      "time_h": 7.9
+    },
+    {
+      "base_ug_m3": 6.730769256950383,
+      "occupied": false,
+      "policy_ug_m3": 22.43523271636796,
+      "segment": 4,
+      "time_h": 8.0
+    }
+  ],
+  "curve_note": "표시 점은 각 구간20등분 시각의 해석해입니다. 계산의 시간적분은 이 점들의 수치적분이 아닙니다.",
+  "data_versions": {
+    "planning/indoor_schedule.py": "5214b74bcf6d4d575961027601571f7281bc66c2ce90e2277ce5e2e504d9f60b",
+    "planning/policy_workspace.py": "4a415621c408f50b4c67d6b572790967224598246c2ea0f0ae7dde1e0afff75c",
+    "records.json": "973af84307ae1d44a99e2b02f282305cbc6831b6b0cbc0e197b313be523dba0a",
+    "reporting/indoor_schedule.py": "ac0b84ff46bf99ca9d49d7886a7ebbfb9e1cc43dcbf6dccb90aa3d2106a75f94",
+    "source_manifest.json": "24b35bc83879f48a7cdc3b22d1eaaccbc52afd79be99113446b6c215b081c1b6"
+  },
+  "limitations": [
+    "단일 실 완전혼합·구간별 일정 계수 시나리오. 실제 정책효과·다구역·CFD·날씨 예보·건강함수는 검증하지 않았습니다.",
+    "주택2022의 ACH50는50Pa 기밀시험 값이며 자연침기율이 아닙니다. 표의 B2.3/C1.7과 본문·초록의 B2.1/C1.8을 함께 보존했습니다.",
+    "주택A의 보고 침기0.74m³/min은 실험체적86m³×ACH50/20과 다릅니다. 주택전체 기밀시험과 거실·주방 농도시험의 경계 미확정이며 자동 침기량을 만들지 않습니다.",
+    "현장 apparent CADRActual는 외기 유입을 포함한 순감쇠 차이입니다. 정화항에 넣고 침기항을 다시 더하는 중복을 피해야 합니다.",
+    "주택연구 챔버CADR는0.3–1.0µm 입자수 시험입니다. PM2.5 질량의 유효CADR로 직접 전용하지 않으며 이 계산의 값은 사용자가 근거·대용 가정을 명시해야 합니다.",
+    "KCA 가격은2023-04 시험 온라인 구입가, 필터는2023-05 판매처 가격·권장교체주기입니다. 연에너지비는최대풍량7.2h/일·365일·160원/kWh 산정치이며 실제청구액이 아닙니다.",
+    "과거8기종 중7기종은2023 시험 당시 단종 표시입니다. 당시 품질태그를 보존했으며 현재 판매·안전상태·구매추천을 확인한 자료가 아닙니다.",
+    "익명 주택 시험청정기와 KCA8기종은 매칭되지 않습니다. 가격·소비전력·필터수명·CADR를 서로 자동 결합하지 않습니다.",
+    "같은 현장의 설치 지급액·전체 운영정산·농도 시계열·W는 미확보입니다. 실제 비용·전체 순편익·건강편익·지역배출 감축량은 미산출입니다."
+  ],
+  "method": "dC/dt=a·p·C외기+S/V−(a+k+CADR/V)·C. 구간별 지수해·해석적 적분, 종료농도 연속 전달; 구간 평균CADR로 대체하지 않음.",
+  "model_version": "indoor-schedule-v1",
+  "reference_snapshot": {
+    "chamber_cadr": [
+      {
+        "cadr_m3_h": 100.8,
+        "cadr_m3_min": 1.68,
+        "device_model": null,
+        "level": 1,
+        "locator": "Experimental setup: CADRAP for each level",
+        "particle_scope": "0.3–1.0µm 입자수 감쇠시험",
+        "power_w": null,
+        "source_id": "residential_2022.xml",
+        "status": "시험 챔버 보고값; PM2.5 질량·현장 전용은 대용 가정 필요"
+      },
+      {
+        "cadr_m3_h": 262.2,
+        "cadr_m3_min": 4.37,
+        "device_model": null,
+        "level": 2,
+        "locator": "Experimental setup: CADRAP for each level",
+        "particle_scope": "0.3–1.0µm 입자수 감쇠시험",
+        "power_w": null,
+        "source_id": "residential_2022.xml",
+        "status": "시험 챔버 보고값; PM2.5 질량·현장 전용은 대용 가정 필요"
+      },
+      {
+        "cadr_m3_h": 361.2,
+        "cadr_m3_min": 6.02,
+        "device_model": null,
+        "level": 3,
+        "locator": "Experimental setup: CADRAP for each level",
+        "particle_scope": "0.3–1.0µm 입자수 감쇠시험",
+        "power_w": null,
+        "source_id": "residential_2022.xml",
+        "status": "시험 챔버 보고값; PM2.5 질량·현장 전용은 대용 가정 필요"
+      },
+      {
+        "cadr_m3_h": 636.0,
+        "cadr_m3_min": 10.6,
+        "device_model": null,
+        "level": 4,
+        "locator": "Experimental setup: CADRAP for each level",
+        "particle_scope": "0.3–1.0µm 입자수 감쇠시험",
+        "power_w": null,
+        "source_id": "residential_2022.xml",
+        "status": "시험 챔버 보고값; PM2.5 질량·현장 전용은 대용 가정 필요"
+      }
+    ],
+    "cost_basis": {
+      "current_prices_verified": false,
+      "days_year": 365,
+      "filter_price_month": "2023-05",
+      "hours_day": 7.2,
+      "krw_kwh": 160,
+      "matched_to_research_device": false,
+      "purchase_month": "2023-04"
+    },
+    "historical_costs": [
+      {
+        "actual_field_installation_paid_krw": null,
+        "actual_field_om_paid_krw": null,
+        "discontinued_as_reported_2023": false,
+        "exact_power_w": null,
+        "historical_quality_flags": [],
+        "locator": "PDF13 printed13 붙임2",
+        "model": "CA-7000WS",
+        "recommended_filter_interval_months": 6,
+        "reported_annual_energy_cost_krw": 15000,
+        "reported_annual_filter_cost_krw": 110000,
+        "source_id": "kca_aircleaner_2023.pdf",
+        "test_purchase_price_krw": 199000,
+        "test_standard_area_m2": 41.7
+      },
+      {
+        "actual_field_installation_paid_krw": null,
+        "actual_field_om_paid_krw": null,
+        "discontinued_as_reported_2023": true,
+        "exact_power_w": null,
+        "historical_quality_flags": [
+          "당시 표시정확성 1㎡당소비전력 부적합"
+        ],
+        "locator": "PDF13 printed13 붙임2",
+        "model": "KA650F",
+        "recommended_filter_interval_months": 12,
+        "reported_annual_energy_cost_krw": 15000,
+        "reported_annual_filter_cost_krw": 15000,
+        "source_id": "kca_aircleaner_2023.pdf",
+        "test_purchase_price_krw": 134850,
+        "test_standard_area_m2": 44.6
+      },
+      {
+        "actual_field_installation_paid_krw": null,
+        "actual_field_om_paid_krw": null,
+        "discontinued_as_reported_2023": true,
+        "exact_power_w": null,
+        "historical_quality_flags": [],
+        "locator": "PDF13 printed13 붙임2",
+        "model": "HSAC-550",
+        "recommended_filter_interval_months": 12,
+        "reported_annual_energy_cost_krw": 15000,
+        "reported_annual_filter_cost_krw": 59000,
+        "source_id": "kca_aircleaner_2023.pdf",
+        "test_purchase_price_krw": 137050,
+        "test_standard_area_m2": 46.4
+      },
+      {
+        "actual_field_installation_paid_krw": null,
+        "actual_field_om_paid_krw": null,
+        "discontinued_as_reported_2023": true,
+        "exact_power_w": null,
+        "historical_quality_flags": [],
+        "locator": "PDF13 printed13 붙임2",
+        "model": "RCAPS-F050YRRW",
+        "recommended_filter_interval_months": 6,
+        "reported_annual_energy_cost_krw": 8000,
+        "reported_annual_filter_cost_krw": 94000,
+        "source_id": "kca_aircleaner_2023.pdf",
+        "test_purchase_price_krw": 163720,
+        "test_standard_area_m2": 40.9
+      },
+      {
+        "actual_field_installation_paid_krw": null,
+        "actual_field_om_paid_krw": null,
+        "discontinued_as_reported_2023": true,
+        "exact_power_w": null,
+        "historical_quality_flags": [
+          "당시 시험필터 CMIT/MIT 검출·업체교환회신",
+          "당시 유해가스 제거 준용기준 미달"
+        ],
+        "locator": "PDF13 printed13 붙임2",
+        "model": "ThinkAir AD24S",
+        "recommended_filter_interval_months": 6,
+        "reported_annual_energy_cost_krw": 29000,
+        "reported_annual_filter_cost_krw": 80000,
+        "source_id": "kca_aircleaner_2023.pdf",
+        "test_purchase_price_krw": 109650,
+        "test_standard_area_m2": 43.9
+      },
+      {
+        "actual_field_installation_paid_krw": null,
+        "actual_field_om_paid_krw": null,
+        "discontinued_as_reported_2023": true,
+        "exact_power_w": null,
+        "historical_quality_flags": [
+          "당시 유해가스 제거 준용기준 미달"
+        ],
+        "locator": "PDF13 printed13 붙임2",
+        "model": "ZWA-210DW",
+        "recommended_filter_interval_months": 12,
+        "reported_annual_energy_cost_krw": 15000,
+        "reported_annual_filter_cost_krw": 34800,
+        "source_id": "kca_aircleaner_2023.pdf",
+        "test_purchase_price_krw": 239000,
+        "test_standard_area_m2": 41.2
+      },
+      {
+        "actual_field_installation_paid_krw": null,
+        "actual_field_om_paid_krw": null,
+        "discontinued_as_reported_2023": true,
+        "exact_power_w": null,
+        "historical_quality_flags": [
+          "당시 암모니아 개별가스40%미만",
+          "당시 최대소음 준용기준 미달",
+          "기본특수형필터품절·헤파형가격"
+        ],
+        "locator": "PDF13 printed13 붙임2",
+        "model": "HK1705",
+        "recommended_filter_interval_months": 12,
+        "reported_annual_energy_cost_krw": 15000,
+        "reported_annual_filter_cost_krw": 45000,
+        "source_id": "kca_aircleaner_2023.pdf",
+        "test_purchase_price_krw": 254600,
+        "test_standard_area_m2": 49.4
+      },
+      {
+        "actual_field_installation_paid_krw": null,
+        "actual_field_om_paid_krw": null,
+        "discontinued_as_reported_2023": true,
+        "exact_power_w": null,
+        "historical_quality_flags": [
+          "당시 유해가스 제거 준용기준 미달",
+          "당시 최대소음 준용기준 미달"
+        ],
+        "locator": "PDF13 printed13 붙임2",
+        "model": "HAP-1318A1",
+        "recommended_filter_interval_months": 6,
+        "reported_annual_energy_cost_krw": 32000,
+        "reported_annual_filter_cost_krw": 184800,
+        "source_id": "kca_aircleaner_2023.pdf",
+        "test_purchase_price_krw": 253800,
+        "test_standard_area_m2": 47.9
+      }
+    ],
+    "houses": [
+      {
+        "alternate_reported_ach50_h": 4.8,
+        "built_year": 2007,
+        "city": "대전",
+        "exclusive_area_m2": 84.9,
+        "experimental_area_m2": 37.4,
+        "experimental_volume_m3": 86.0,
+        "id": "House A",
+        "locator": "Table1 / experimental setup; alternate values in abstract/results",
+        "natural_ach_h": null,
+        "reported_table_ach50_h": 4.8,
+        "source_id": "residential_2022.xml",
+        "source_model_deposition_h": 0.05,
+        "status": "공개 실험장소 보고값; 현장 전용·기밀시험 경계 확인 필요"
+      },
+      {
+        "alternate_reported_ach50_h": 2.1,
+        "built_year": 2018,
+        "city": "세종",
+        "exclusive_area_m2": 72.5,
+        "experimental_area_m2": 36.7,
+        "experimental_volume_m3": 84.5,
+        "id": "House B",
+        "locator": "Table1 / experimental setup; alternate values in abstract/results",
+        "natural_ach_h": null,
+        "reported_table_ach50_h": 2.3,
+        "source_id": "residential_2022.xml",
+        "source_model_deposition_h": 0.05,
+        "status": "공개 실험장소 보고값; 현장 전용·기밀시험 경계 확인 필요"
+      },
+      {
+        "alternate_reported_ach50_h": 1.8,
+        "built_year": 2017,
+        "city": "세종",
+        "exclusive_area_m2": 50.3,
+        "experimental_area_m2": 34.6,
+        "experimental_volume_m3": 79.0,
+        "id": "House C",
+        "locator": "Table1 / experimental setup; alternate values in abstract/results",
+        "natural_ach_h": null,
+        "reported_table_ach50_h": 1.7,
+        "source_id": "residential_2022.xml",
+        "source_model_deposition_h": 0.05,
+        "status": "공개 실험장소 보고값; 현장 전용·기밀시험 경계 확인 필요"
+      }
+    ],
+    "limitations": [
+      "단일 실 완전혼합·구간별 일정 계수 시나리오. 실제 정책효과·다구역·CFD·날씨 예보·건강함수는 검증하지 않았습니다.",
+      "주택2022의 ACH50는50Pa 기밀시험 값이며 자연침기율이 아닙니다. 표의 B2.3/C1.7과 본문·초록의 B2.1/C1.8을 함께 보존했습니다.",
+      "주택A의 보고 침기0.74m³/min은 실험체적86m³×ACH50/20과 다릅니다. 주택전체 기밀시험과 거실·주방 농도시험의 경계 미확정이며 자동 침기량을 만들지 않습니다.",
+      "현장 apparent CADRActual는 외기 유입을 포함한 순감쇠 차이입니다. 정화항에 넣고 침기항을 다시 더하는 중복을 피해야 합니다.",
+      "주택연구 챔버CADR는0.3–1.0µm 입자수 시험입니다. PM2.5 질량의 유효CADR로 직접 전용하지 않으며 이 계산의 값은 사용자가 근거·대용 가정을 명시해야 합니다.",
+      "KCA 가격은2023-04 시험 온라인 구입가, 필터는2023-05 판매처 가격·권장교체주기입니다. 연에너지비는최대풍량7.2h/일·365일·160원/kWh 산정치이며 실제청구액이 아닙니다.",
+      "과거8기종 중7기종은2023 시험 당시 단종 표시입니다. 당시 품질태그를 보존했으며 현재 판매·안전상태·구매추천을 확인한 자료가 아닙니다.",
+      "익명 주택 시험청정기와 KCA8기종은 매칭되지 않습니다. 가격·소비전력·필터수명·CADR를 서로 자동 결합하지 않습니다.",
+      "같은 현장의 설치 지급액·전체 운영정산·농도 시계열·W는 미확보입니다. 실제 비용·전체 순편익·건강편익·지역배출 감축량은 미산출입니다."
+    ],
+    "schema_version": 1,
+    "snapshot_date": "2026-10-24"
+  },
+  "request": {
+    "confirmed": true,
+    "initial_evidence": "가정",
+    "initial_ug_m3": 35.0,
+    "price_krw_kwh": null,
+    "price_note": "",
+    "question": "교실 청정기 연속 운전과 체류시간 운전 비교",
+    "reference_house_id": null,
+    "segments": [
+      {
+        "base_air_h": 0.5,
+        "base_cadr_m3h": 300.0,
+        "base_penetration": 1.0,
+        "base_power_w": null,
+        "deposition_h": 0.1,
+        "evidence": "가정",
+        "hours": 2.0,
+        "label": "체류1",
+        "note": "설명용 가상 운전. W·실제 현장자료 없음; 정지 중 대기전력도 미확보.",
+        "occupied": true,
+        "outside_ug_m3": 35.0,
+        "policy_air_h": 0.5,
+        "policy_cadr_m3h": 300.0,
+        "policy_penetration": 1.0,
+        "policy_power_w": null,
+        "source_ug_h": 0.0
+      },
+      {
+        "base_air_h": 0.5,
+        "base_cadr_m3h": 300.0,
+        "base_penetration": 1.0,
+        "base_power_w": null,
+        "deposition_h": 0.1,
+        "evidence": "가정",
+        "hours": 2.0,
+        "label": "비움1",
+        "note": "설명용 가상 운전. W·실제 현장자료 없음; 정지 중 대기전력도 미확보.",
+        "occupied": false,
+        "outside_ug_m3": 35.0,
+        "policy_air_h": 0.5,
+        "policy_cadr_m3h": 0.0,
+        "policy_penetration": 1.0,
+        "policy_power_w": null,
+        "source_ug_h": 0.0
+      },
+      {
+        "base_air_h": 0.5,
+        "base_cadr_m3h": 300.0,
+        "base_penetration": 1.0,
+        "base_power_w": null,
+        "deposition_h": 0.1,
+        "evidence": "가정",
+        "hours": 2.0,
+        "label": "체류2",
+        "note": "설명용 가상 운전. W·실제 현장자료 없음; 정지 중 대기전력도 미확보.",
+        "occupied": true,
+        "outside_ug_m3": 35.0,
+        "policy_air_h": 0.5,
+        "policy_cadr_m3h": 300.0,
+        "policy_penetration": 1.0,
+        "policy_power_w": null,
+        "source_ug_h": 0.0
+      },
+      {
+        "base_air_h": 0.5,
+        "base_cadr_m3h": 300.0,
+        "base_penetration": 1.0,
+        "base_power_w": null,
+        "deposition_h": 0.1,
+        "evidence": "가정",
+        "hours": 2.0,
+        "label": "비움2",
+        "note": "설명용 가상 운전. W·실제 현장자료 없음; 정지 중 대기전력도 미확보.",
+        "occupied": false,
+        "outside_ug_m3": 35.0,
+        "policy_air_h": 0.5,
+        "policy_cadr_m3h": 0.0,
+        "policy_penetration": 1.0,
+        "policy_power_w": null,
+        "source_ug_h": 0.0
+      }
+    ],
+    "space_note": "설명용 가상150m³·초기35µg/m³. 국내 실험일 재현 아님. 모든 운전·침기·발생·체류 조건 가정.",
+    "volume_evidence": "가정",
+    "volume_m3": 150.0
+  },
+  "result": {
+    "actual_incremental_om_paid_krw": null,
+    "actual_installation_paid_krw": null,
+    "base_end_ug_m3": 6.730769256950383,
+    "base_kwh": null,
+    "base_mean_ug_m3": 8.089866862646616,
+    "base_occupied_mean_ug_m3": 9.434051662839973,
+    "base_occupied_peak_ug_m3": 35.0,
+    "energy_cost_saving_krw": null,
+    "full_net_benefit_krw": null,
+    "health_benefit_krw": null,
+    "hours": 8.0,
+    "mean_reduction_ug_m3": -5.464998435468946,
+    "occupied_exposure_reduction_ug_h_m3": -6.014500274978772,
+    "occupied_hours": 4.0,
+    "policy_end_ug_m3": 22.43523271636796,
+    "policy_kwh": null,
+    "policy_mean_ug_m3": 13.554865298115562,
+    "policy_occupied_mean_ug_m3": 10.937676731584666,
+    "policy_occupied_peak_ug_m3": 35.0,
+    "regional_pm25_reduction_kg": null
+  },
+  "rows": [
+    {
+      "base_balance_residual_ug": 0.0,
+      "base_end_ug_m3": 6.886718263433044,
+      "base_initial_ug_m3": 35.0,
+      "base_integral_ug_h_m3": 24.27433912944883,
+      "base_kwh": null,
+      "base_mean_ug_m3": 12.137169564724415,
+      "end_h": 2.0,
+      "index": 1,
+      "label": "체류1",
+      "occupied": true,
+      "policy_balance_residual_ug": 0.0,
+      "policy_end_ug_m3": 6.886718263433044,
+      "policy_initial_ug_m3": 35.0,
+      "policy_integral_ug_h_m3": 24.27433912944883,
+      "policy_kwh": null,
+      "policy_mean_ug_m3": 12.137169564724415,
+      "start_h": 0.0
+    },
+    {
+      "base_balance_residual_ug": 9.094947017729282e-13,
+      "base_end_ug_m3": 6.731629533654275,
+      "base_initial_ug_m3": 6.886718263433044,
+      "base_integral_ug_h_m3": 13.521187972991836,
+      "base_kwh": null,
+      "base_mean_ug_m3": 6.760593986495918,
+      "end_h": 4.0,
+      "index": 2,
+      "label": "비움1",
+      "occupied": false,
+      "policy_balance_residual_ug": 0.0,
+      "policy_end_ug_m3": 22.45607516591019,
+      "policy_initial_ug_m3": 6.886718263433044,
+      "policy_integral_ug_h_m3": 32.384405162538094,
+      "policy_kwh": null,
+      "policy_mean_ug_m3": 16.192202581269047,
+      "start_h": 2.0
+    },
+    {
+      "base_balance_residual_ug": 9.094947017729282e-13,
+      "base_end_ug_m3": 6.730773976685517,
+      "base_initial_ug_m3": 6.731629533654275,
+      "base_integral_ug_h_m3": 13.461867521911062,
+      "base_kwh": null,
+      "base_mean_ug_m3": 6.730933760955531,
+      "end_h": 6.0,
+      "index": 3,
+      "label": "체류2",
+      "occupied": true,
+      "policy_balance_residual_ug": 0.0,
+      "policy_end_ug_m3": 6.817518893996607,
+      "policy_initial_ug_m3": 22.45607516591019,
+      "policy_integral_ug_h_m3": 19.47636779688984,
+      "policy_kwh": null,
+      "policy_mean_ug_m3": 9.73818389844492,
+      "start_h": 4.0
+    },
+    {
+      "base_balance_residual_ug": 9.094947017729282e-13,
+      "base_end_ug_m3": 6.730769256950383,
+      "base_initial_ug_m3": 6.730773976685517,
+      "base_integral_ug_h_m3": 13.461540276821207,
+      "base_kwh": null,
+      "base_mean_ug_m3": 6.730770138410604,
+      "end_h": 8.0,
+      "index": 4,
+      "label": "비움2",
+      "occupied": false,
+      "policy_balance_residual_ug": 0.0,
+      "policy_end_ug_m3": 22.43523271636796,
+      "policy_initial_ug_m3": 6.817518893996607,
+      "policy_integral_ug_h_m3": 32.30381029604774,
+      "policy_kwh": null,
+      "policy_mean_ug_m3": 16.15190514802387,
+      "start_h": 6.0
+    }
+  ],
+  "schema_version": 1,
+  "selected_house_snapshot": null,
+  "source_snapshot": {
+    "sources": [
+      {
+        "bytes": 122352,
+        "id": "residential_2022.xml",
+        "method": "GET via PowerShell Invoke-WebRequest",
+        "path": "clicomap/data/raw/indoor_followup_2026-10-23/residential_2022.xml",
+        "retrieved_at_utc": "2026-10-23T11:10:29.374134+00:00",
+        "role": "public_primary_reference",
+        "sha256": "80395ffcb8c370ba517ab6230ebbe8a5e94fffb5ce1946dd1a074d25780bd27d",
+        "status_code": null,
+        "status_note": "command completed; response headers were not saved",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9610078/fullTextXML"
+      },
+      {
+        "bytes": 844539,
+        "content_type": "application/octet-stream",
+        "final_url": "https://www.kca.go.kr/kca/board/download.do?menukey=5084&fno=10040636&bid=00000013&did=1003586783",
+        "id": "kca_aircleaner_2023.pdf",
+        "method": "GET",
+        "path": "clicomap/data/raw/indoor_followup_2026-10-23/kca_aircleaner_2023.pdf",
+        "retrieved_at_utc": "2026-10-23T11:13:06.844116+00:00",
+        "role": "public_primary_reference",
+        "sha256": "56fc5c69c7ec44593a2cbcada77265548e8772e718daddda47e895dd0597fc6c",
+        "status_code": 200,
+        "url": "https://www.kca.go.kr/kca/board/download.do?menukey=5084&fno=10040636&bid=00000013&did=1003586783"
+      },
+      {
+        "bytes": 91325,
+        "content_type": "text/html;charset=UTF-8",
+        "final_url": "https://www.kca.go.kr/kca/sub.do?menukey=5084&mode=view&no=1003586783&page=25",
+        "id": "kca_2023_aircleaner.html",
+        "method": "GET",
+        "path": "clicomap/data/raw/indoor_followup_2026-10-23/kca_2023_aircleaner.html",
+        "retrieved_at_utc": "2026-10-23T11:12:36.229772+00:00",
+        "role": "public_primary_reference",
+        "sha256": "56b6630a7151e2ee6e60952f5e9c5ebe34fb17a9cad34caaa6e68e73d885510c",
+        "status_code": 200,
+        "url": "https://www.kca.go.kr/kca/sub.do?menukey=5084&mode=view&no=1003586783&page=25"
+      },
+      {
+        "bytes": 356775,
+        "content_type": "application/pdf; charset=ISO-8859-1",
+        "form": null,
+        "id": "epa_indoor_model.pdf",
+        "method": "GET",
+        "name": "epa_indoor_model.pdf",
+        "path": "clicomap/data/raw/policy_methods_2026-10-23/epa_indoor_model.pdf",
+        "retrieved_at_utc": "2026-10-22T17:21:34.272076+00:00",
+        "role": "reused_method_reference",
+        "sha256": "9a3d08605a13f7a8ba634d086a7928c9740f95102b99b95ec24198f20defbadc",
+        "source_page": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P100LTIP.pdf",
+        "status_code": 200,
+        "url": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P100LTIP.pdf"
+      }
+    ]
+  }
+}

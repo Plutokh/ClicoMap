@@ -1,0 +1,15 @@
+{
+  "outputs": {
+    "records.json": "973af84307ae1d44a99e2b02f282305cbc6831b6b0cbc0e197b313be523dba0a",
+    "source_manifest.json": "24b35bc83879f48a7cdc3b22d1eaaccbc52afd79be99113446b6c215b081c1b6"
+  },
+  "quality": {
+    "houses": 3,
+    "chamber_levels": 4,
+    "historical_products": 8,
+    "ach50_conflicts": 2,
+    "matched_field_cost_and_performance": 0,
+    "actual_paid_installation_and_full_om_cases": 0
+  },
+  "visual_check": "KCA PDF13 printed13; original table viewed, not chart digitization"
+}
