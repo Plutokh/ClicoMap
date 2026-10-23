@@ -1,0 +1,23 @@
+{
+  "outputs": {
+    "records.json": "2539c190af0d8ed9595f5488fce22961ff89883b3d300568d59efaa4d2f8af25",
+    "source_manifest.json": "7a5f0bef969dd3decde7dcc97657385af3f74cd5567f2d3267850bc4dc45d3cc"
+  },
+  "upstream_versions": {
+    "site.json": "9d8733f80c40e4eaf9c7ef4186c036856f4e0f8923e280c2e5ebb6ec2c9f50b1",
+    "projects.json": "8aec42510962af0bd728218eabb11a7225b1ef677e2a93efc35db960a918e2e1",
+    "contracts.json": "85e0e8e9cfd6c2005e7a72bdbe0e9374fee9a8ea74e557a02dcc06d3d5f310ec",
+    "source_manifest.json": "86c112fc34bf709860defc78e00298a38fb92810244648e544703319c999217d",
+    "planning/field_costs.py": "c5aedaef02b9ee53d3b21732e73e476f73ede5ea22a47e4fb78be141ab905df7",
+    "reporting/field_costs.py": "b615a00097a3cf527448a8a4896bf785dc874c6d7b4d8bc88e482b760de42c75"
+  },
+  "profile": {
+    "annual_years": 7,
+    "contract_records": 6,
+    "contextual_measurement_match": 1,
+    "exact_common_key_matches": 0,
+    "actual_annual_om_records": 0,
+    "source_files": 20
+  },
+  "workbook_analysis": "read-only openpyxl in bundled Python; source cells have no formulas; no workbook edited"
+}

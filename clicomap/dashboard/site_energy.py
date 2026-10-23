@@ -78,3 +78,5 @@ def render():
             st.caption('미확보: '+gap['item']+' · '+gap['reason'])
     from clicomap.dashboard.field_costs import render as render_field_costs
     render_field_costs()
+    from clicomap.dashboard.field_settlements import render as render_field_settlements
+    render_field_settlements()
