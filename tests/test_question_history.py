@@ -127,3 +127,37 @@ def test_optional_assistant_attachment_frozen_and_scope_mismatch_labelled():
     assert '지역 또는 기간이 다릅니다' in report_html(record)
     record['historical_context']['daily'][0]['pm25']=1000
     with pytest.raises(ValueError,match='변경'):checked_assistant(record)
+
+
+def test_daily_model_timeline_uses_same_dates_and_breaks_missing_paths():
+    from clicomap.reporting.question_history import model_chart_svg,model_daily_rows
+    data=material('2025-01-01','2025-01-04');data['predictions']=models(pd.date_range('2025-01-01',periods=4))
+    data['observed'].loc[1,'pm25']=np.nan
+    doc=assess(data,request());before=deepcopy(doc)
+    chart=model_chart_svg(doc);rows=model_daily_rows(doc)
+    assert chart.count('<polyline')==6 and chart.count('<circle')==9
+    assert rows[0]['날짜']=='2025-01-01' and rows[0]['관측빼기v4']=='2' and rows[0]['관측빼기선택']=='-1'
+    assert rows[1]['관측']=='미산출' and rows[1]['기존v4']=='미산출'
+    assert '2025-01-04' in chart and '기존 v4 (3/4일)' in chart
+    assert doc==before
+
+
+def test_single_day_zero_and_unavailable_model_are_visible_without_fabricated_values():
+    from clicomap.reporting.question_history import model_chart_svg
+    data=material('2025-01-01','2025-01-01');data['observed']['pm25']=0.
+    doc=assess(data,request(days=1));chart=model_chart_svg(doc)
+    assert chart.count('<circle')==1 and '0.0000µg/m³' in chart and '기존 v4 (0/1일)' in chart
+    future=assess(data,request('2026-01-01',1));chart=model_chart_svg(future)
+    assert '<circle' not in chart and '이 창의 유효 관측·모델 대조 자료 없음' in chart
+    assert '관측 (0/1일)' in chart
+
+
+def test_model_timeline_lookup_and_html_contains_all_windows_without_mutating_record():
+    from clicomap.reporting.question_history import model_chart_svg,model_daily_rows
+    doc=assess(material(),request());before=deepcopy(doc)
+    with pytest.raises(ValueError,match='관측 창'):model_chart_svg(doc,'not-a-window')
+    with pytest.raises(ValueError,match='관측 창'):model_daily_rows(doc,'not-a-window')
+    html=html_report(doc)
+    assert html.count('role="img"')==5  # one observed comparison plus four per-window model figures
+    assert html.count('날짜별 농도·잔차 표')==4 and '2022-01-01부터 2022-01-04까지' in html
+    assert doc==before

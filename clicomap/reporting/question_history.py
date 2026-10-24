@@ -76,6 +76,54 @@ def chart_svg(doc):
     parts.append('</svg>');return ''.join(parts)
 
 
+def model_daily_rows(doc,window_id='requested'):
+    checked(doc)
+    if window_id not in {w['id'] for w in doc['windows']}:raise ValueError('대조할 관측 창을 확인하세요.')
+    result=[]
+    for row in sorted((r for r in doc['daily'] if r['window']==window_id),key=lambda r:r['relative_day']):
+        observed=row['pm25'];base=row['model_v4'];selected=row['model_selected']
+        result.append(dict(날짜=row['date'],관측=display(observed),기존v4=display(base),보완선택=display(selected),
+            관측빼기v4=display(observed-base if observed is not None and base is not None else None),
+            관측빼기선택=display(observed-selected if observed is not None and selected is not None else None)))
+    return result
+
+
+def model_chart_svg(doc,window_id='requested'):
+    """Plot only frozen daily values. Missing days break each trace independently."""
+    checked(doc)
+    windows={w['id']:w for w in doc['windows']}
+    if window_id not in windows:raise ValueError('대조할 관측 창을 확인하세요.')
+    window=windows[window_id]
+    rows=sorted((r for r in doc['daily'] if r['window']==window_id),key=lambda r:r['relative_day'])
+    traces=[('pm25','관측','#16455c',''),('model_v4','기존 v4','#a45122','8 4'),('model_selected','보완 선택모형','#587335','3 4')]
+    days=window['expected_days'];left,top,plot_w,plot_h=65,25,800,180
+    peak=max([r[field] for r in rows for field,*_ in traces if r[field] is not None]+[1.])
+    title=f"{window['start']}부터 {window['end']}까지 일별 관측과 모델 대조"
+    parts=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 295" role="img" aria-label="'+escape(title,quote=True)+'">',
+        '<title>'+escape(title)+'. 같은 날짜·축의 회고 재현이며 결측은 연결하지 않습니다.</title>',
+        f'<path d="M{left},{top}V{top+plot_h}H{left+plot_w}" fill="none" stroke="#999"/>',
+        f'<text x="4" y="{top+12}" font-size="12">{peak:.1f}</text><text x="20" y="{top+plot_h}" font-size="12">0</text>',
+        f'<text x="{left}" y="226" font-size="12">{escape(window["start"])}</text><text x="{left+plot_w}" y="226" text-anchor="end" font-size="12">{escape(window["end"])}</text>']
+    for j,(field,label,color,dash) in enumerate(traces):
+        points=[];count=0
+        def flush():
+            if points:
+                parts.append(f'<polyline fill="none" stroke="{color}" stroke-width="2" stroke-dasharray="{dash}" points="'+ ' '.join(points)+'"/>')
+                points.clear()
+        for row in rows:
+            value=row[field]
+            if value is None:flush();continue
+            count+=1;x=left+(row['relative_day']-1)/max(1,days-1)*plot_w;y=top+plot_h-value/peak*plot_h
+            points.append(f'{x:.2f},{y:.2f}')
+            parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2" fill="{color}"><title>{escape(row["date"])} · {label}: {value:.4f}µg/m³</title></circle>')
+        flush()
+        parts.append(f'<path d="M{left+j*250},248h25" stroke="{color}" stroke-width="2" stroke-dasharray="{dash}"/><text x="{left+j*250+32}" y="252" fill="{color}" font-size="12">{label} ({count}/{days}일)</text>')
+    if not any(r['pm25'] is not None for r in rows):
+        parts.append('<text x="450" y="110" text-anchor="middle" font-size="15" fill="#555">이 창의 유효 관측·모델 대조 자료 없음</text>')
+    parts.append('<text x="4" y="281" font-size="12">PM2.5 µg/m³ · 당일 확정 기상 포함 회고 재현 · 정책효과/발행 예보 검증 아님</text></svg>')
+    return ''.join(parts)
+
+
 def _table(rows):
     if not rows:return '<p>비교 가능한 행 없음</p>'
     keys=list(rows[0]);return '<div class="scroll"><table><tr>'+''.join('<th>'+escape(k)+'</th>' for k in keys)+'</tr>'+''.join(
@@ -87,6 +135,9 @@ def fragment(doc):
     return ('<h2>질문의 과거 관측·시계열 근거</h2><p>'+escape(summary(doc))+'</p>'+chart_svg(doc)+
         '<p>농도 단위 µg/m³. 부분평균은 유효일만 집계하며 전기간 평균과 구분합니다. 평균 차이의 부호는 조회기간−과거입니다.</p>'+_table(window_rows(doc))+
         '<h3>동일 날짜의 관측·모델 오차</h3><p>모두 µg/m³. 같은 날짜 쌍으로 대조한 회고 오차이며 신뢰도 점수·정책 검증이 아닙니다.</p>'+_table(model_rows(doc))+
+        '<h3>일별 관측과 모델 곡선</h3><p>각 창의 동결 일별 값만 대조합니다. 결측 구간을 연결하거나 미래 값을 만들지 않습니다. 관측만 있는 창은 모델 원장 미확보를 뜻합니다.</p>'+
+        ''.join('<h4>'+escape(w['start']+'부터 '+w['end']+'까지')+'</h4>'+model_chart_svg(doc,w['id'])+
+            '<details><summary>날짜별 농도·잔차 표 (µg/m³)</summary>'+_table(model_daily_rows(doc,w['id']))+'</details>' for w in doc['windows'])+
         '<h3>동시 기상 배경</h3><p>부분평균이며 기상보정·원인 기여도가 아닙니다.</p>'+_table(weather_rows(doc))+
         '<h3>답변의 적용 범위와 다음 확인</h3><ul>'+''.join('<li>'+escape(v)+'</li>' for v in doc['limitations'])+'</ul>'+
         '<p>추가 확인: 실제 시행일·시간, 같은 현장의 활동량·배출 측정·기상과 외부유입, 우회·동시 정책·대조지역, 실제 비용의 기간과 지급 경계를 확인하세요.</p>'+

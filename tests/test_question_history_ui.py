@@ -47,3 +47,17 @@ def test_source_revision_invalidates_context(app,monkeypatch):
     app.date_input(key='qh_start').set_value(date(2025,1,1));app.button(key='qh_calculate').click().run()
     monkeypatch.setattr(ui,'revisions',lambda *a:('changed',))
     app.run();assert not app.get('download_button') and app.session_state['tested_history'] is None
+
+
+def test_timeline_view_is_presentation_only_and_new_result_resets_selection(app):
+    app.date_input(key='qh_start').set_value(date(2025,1,1));app.button(key='qh_calculate').click().run()
+    assert not app.exception and app.selectbox(key='qh_plot_window').value=='requested'
+    before=app.session_state['tested_history']['content_hash']
+    app.selectbox(key='qh_plot_window').select('prior-2024').run()
+    assert not app.exception and app.session_state['tested_history']['content_hash']==before
+    assert app.session_state['tested_history']['request']['start']=='2025-01-01'
+    assert {'qh_html','qh_csv','qh_json'}<={b.key for b in app.get('download_button')}
+    app.number_input(key='qh_days').set_value(3).run()
+    assert not app.get('download_button')
+    app.button(key='qh_calculate').click().run()
+    assert not app.exception and app.selectbox(key='qh_plot_window').value=='requested'

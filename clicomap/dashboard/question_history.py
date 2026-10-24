@@ -5,7 +5,7 @@ from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.question_history import load_history,revisions
 from clicomap.planning.question_history import assess
 from clicomap.planning.documents import dumps,fingerprint
-from clicomap.reporting.question_history import summary,window_rows,model_rows,weather_rows,chart_svg,html_report,csv_report
+from clicomap.reporting.question_history import summary,window_rows,model_rows,weather_rows,chart_svg,model_chart_svg,model_daily_rows,html_report,csv_report
 
 
 @st.cache_data(max_entries=8,show_spinner=False)
@@ -51,6 +51,15 @@ def render(question,intake,regions):
     with st.expander('관측·모델 오차와 적용 범위',expanded=True):
         st.caption(doc['source_snapshot']['model_status']);st.dataframe(model_rows(doc),hide_index=True,width='stretch')
         st.caption('MAE·RMSE·평균잔차 단위 µg/m³. 평균잔차=관측−모델. 과거 표본의 오차가 정책효과 검증·미래 신뢰도 점수는 아닙니다.')
+        if st.session_state.get('qh_plot_record_hash')!=doc['content_hash']:
+            st.session_state['qh_plot_record_hash']=doc['content_hash'];st.session_state['qh_plot_window']='requested'
+        windows={w['id']:w for w in doc['windows']}
+        window=st.selectbox('시계열로 대조할 기간',list(windows),key='qh_plot_window',
+            format_func=lambda key:('조회기간 · ' if key=='requested' else '과거 같은 시기 · ')+windows[key]['start']+'부터 '+windows[key]['end']+'까지')
+        st.markdown(model_chart_svg(doc,window),unsafe_allow_html=True)
+        st.caption('실선은 관측, 긴 점선은 기존 v4, 짧은 점선은 보완 선택모형입니다. 같은 날짜 축이며 빈 구간은 연결하지 않습니다. 기간 선택은 보기만 바꾸며 보고서에는 모든 창이 포함됩니다.')
+        with st.expander('선택한 창의 날짜별 농도·잔차'):
+            st.dataframe(model_daily_rows(doc,window),hide_index=True,width='stretch')
         for note in doc['limitations']:st.write('• '+note)
         with st.expander('기상·일별 자료·출처'):
             st.dataframe(weather_rows(doc),hide_index=True,width='stretch');st.dataframe(doc['daily'],hide_index=True,width='stretch')
