@@ -2,6 +2,7 @@
 import csv
 from html import escape
 import io
+from urllib.parse import urlsplit
 from clicomap.planning.documents import dumps
 from clicomap.planning.question_history import checked
 
@@ -47,6 +48,29 @@ def weather_rows(doc):
     names=dict(wind_speed_mean_ms='풍속 m/s',pblh_m='혼합높이 m',precipitation_mm='강수 mm/일',temperature_2m_c='기온 °C')
     return [dict(기간=w['start']+'~'+w['end'],변수=names[k],유효일=f"{v['valid_days']}/{w['expected_days']}",부분평균=display(v['partial_mean']))
         for w in doc['windows'] for k,v in w['weather'].items()]
+
+
+def case_rows(doc):
+    case=doc.get('policy_case_comparison')
+    if not case:return []
+    return [dict(기간=row['period'],시작=row['start'],종료=row['end'],
+        유효관측일=f"{row['valid_days']}/{row['expected_days']}",완비관측평균=display(row['observed_full_mean']),
+        동일날짜모델대조일=row['model_paired_days'],완비평균잔차_v4=display(row['residual_v4_full_mean']),
+        완비평균잔차_선택=display(row['residual_selected_full_mean'])) for row in case['rows']]
+
+
+def case_fragment(doc):
+    case=doc.get('policy_case_comparison')
+    if not case:return ''
+    event=case['announcement']
+    source='<p>원본 SHA256 '+escape(event['source_sha256'])+'</p>'
+    if urlsplit(event['source_url']).scheme in ('http','https'):
+        source+='<p><a href="'+escape(event['source_url'],quote=True)+'">선택한 사례의 공식 공고</a></p>'
+    return ('<h3>선택한 실제 공고와 전후 관측</h3><p>'+escape(event['title'])+'</p><p>'+escape(event['vehicle_note'])+'</p><p>'+escape(event['industry_note'])+'</p><p>'+escape(event['scope_note'])+'</p>'+
+        '<p>'+escape(f"{event['date']} {event['start_hour']:02}:00부터 {event['end_hour']:02}:00까지의 공고입니다. 아래는24시간 관측 일평균입니다.")+'</p>'+source+
+        '<p>농도·잔차 단위 µg/m³. 3일 구간은 달력 전일이 완비된 경우에만 평균을 표시합니다.</p>'+_table(case_rows(doc))+
+        '<p>직후−직전 완비 관측 평균 차이 (µg/m³): '+escape(display(case['after_minus_before_observed_mean']))+' · 정책의 인과효과 아님</p><ul>'+
+        ''.join('<li>'+escape(v)+'</li>' for v in case['limitations'])+'</ul><p>'+escape(doc['source_snapshot']['policy_case_catalog']['coverage_note'])+'</p>')
 
 
 def chart_svg(doc):
@@ -132,7 +156,7 @@ def _table(rows):
 
 def fragment(doc):
     checked(doc)
-    return ('<h2>질문의 과거 관측·시계열 근거</h2><p>'+escape(summary(doc))+'</p>'+chart_svg(doc)+
+    return ('<h2>질문의 과거 관측·시계열 근거</h2><p>'+escape(summary(doc))+'</p>'+case_fragment(doc)+chart_svg(doc)+
         '<p>농도 단위 µg/m³. 부분평균은 유효일만 집계하며 전기간 평균과 구분합니다. 평균 차이의 부호는 조회기간−과거입니다.</p>'+_table(window_rows(doc))+
         '<h3>동일 날짜의 관측·모델 오차</h3><p>모두 µg/m³. 같은 날짜 쌍으로 대조한 회고 오차이며 신뢰도 점수·정책 검증이 아닙니다.</p>'+_table(model_rows(doc))+
         '<h3>일별 관측과 모델 곡선</h3><p>각 창의 동결 일별 값만 대조합니다. 결측 구간을 연결하거나 미래 값을 만들지 않습니다. 관측만 있는 창은 모델 원장 미확보를 뜻합니다.</p>'+

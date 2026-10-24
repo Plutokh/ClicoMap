@@ -39,7 +39,7 @@ def _dates(frame,label):
 
 
 def assess(data,request):
-    if not isinstance(request,dict) or set(request)!=KEYS:raise ValueError('관측 비교의 입력 항목을 확인하세요.')
+    if not isinstance(request,dict) or set(request) not in (KEYS,KEYS|{'event_id'}):raise ValueError('관측 비교의 입력 항목을 확인하세요.')
     r=deepcopy(request)
     for key in ('question','region_name'):
         if not isinstance(r[key],str) or not 1<=len(r[key].strip())<=4000:raise ValueError('질문과 지역 이름을 확인하세요.')
@@ -49,6 +49,17 @@ def assess(data,request):
     start=date.fromisoformat(r['start'])
     if start.isoformat()!=r['start'] or not 2000<=start.year<=2100:raise ValueError('비교 시작일을 확인하세요.')
     end=start+timedelta(days=r['days']-1)
+    event=None
+    if 'event_id' in r:
+        event=deepcopy(data.get('selected_case'))
+        if (not isinstance(r['event_id'],str) or not isinstance(event,dict) or event.get('id')!=r['event_id'] or
+            r['region'][:2] not in event['sido_prefixes'] or r['days']!=15 or
+            start!=date.fromisoformat(event['date'])-timedelta(days=7)):
+            raise ValueError('검증 공고의 지역·id·전후15일 조회 조건이 일치해야 합니다.')
+        case_source=data['source'].get('policy_case_catalog')
+        if not isinstance(case_source,dict) or case_source.get('evidence_stage')!='official_announcement_not_verified_execution':
+            raise ValueError('선택 공고의 원본 검증 기록을 확인하세요.')
+    elif data.get('selected_case') is not None:raise ValueError('공고는 명시적으로 선택한 요청에서만 연결합니다.')
     if 'timezone' not in data['observed']:raise ValueError('관측의 한국시간 기준을 확인하세요.')
     obs=_dates(data['observed'],'관측')
     obs=obs.loc[obs.sgg_code.eq(r['region'])].copy()
@@ -128,6 +139,26 @@ def assess(data,request):
         availability=dict(first_valid=None if valid.empty else valid.date.min().date().isoformat(),last_valid=None if valid.empty else valid.date.max().date().isoformat(),valid_days=len(valid)),
         windows=summaries,daily=rows,skipped_years=skipped,source_snapshot=deepcopy(data['source']),
         policy_effect_validated=False,operational_forecast=False,limitations=deepcopy(LIMITATIONS))
+    if event is not None:
+        when=pd.Timestamp(event['date']);case_rows=[]
+        for label,offset,count in [('직전3일',-3,3),('공고일',0,1),('직후3일',1,3)]:
+            dates=pd.date_range(when+pd.Timedelta(days=offset),periods=count)
+            part=frame.set_index('date').reindex(dates);values=part.pm25.dropna()
+            paired=part.loc[part[['pm25','model_v4','model_selected']].notna().all(axis=1)]
+            case_rows.append(dict(period=label,start=dates[0].date().isoformat(),end=dates[-1].date().isoformat(),
+                expected_days=count,valid_days=len(values),observed_full_mean=_number(values.mean()) if len(values)==count else None,
+                model_paired_days=len(paired),
+                residual_v4_full_mean=_number((paired.pm25-paired.model_v4).mean()) if len(paired)==count else None,
+                residual_selected_full_mean=_number((paired.pm25-paired.model_selected).mean()) if len(paired)==count else None))
+        before,after=case_rows[0]['observed_full_mean'],case_rows[2]['observed_full_mean']
+        payload['policy_case_comparison']=dict(announcement=event,rows=case_rows,
+            after_minus_before_observed_mean=None if before is None or after is None else after-before,
+            evidence_stage='official_announcement_not_verified_execution',actual_implementation_intensity=None,
+            causal_policy_effect=None,limitations=[
+                '공고의 수단·미시행 조건을 보존한 사례입니다. 시설별 실제 이행 강도·차량 준수율·주행량 감소는 미확보입니다.',
+                '공고된 운영시간과24시간 도시대기 일평균의 측정 경계가 다릅니다. 전후 차이를 공고시간의 변화나 정책 감축량으로 쓰지 않습니다.',
+                '고농도 상황에서 조치가 선정되고 기상·외부유입·동시정책이 함께 변합니다. 모델 잔차도 정책의 인과효과가 아닙니다.',
+                '공고를 고르는 것은 과거 관측 조회에만 적용됩니다. 별도 차량·시설 시나리오의 조건·비용·건강 산출을 자동 설정하지 않습니다.'])
     return dict(payload,content_hash=fingerprint(payload))
 
 

@@ -1,16 +1,55 @@
 """Explicit historical context before policy-specific calculations; no model retraining."""
-from datetime import date
+from datetime import date,timedelta
 import streamlit as st
 from clicomap.data_access.paths import DataPaths
-from clicomap.data_access.question_history import load_history,revisions
+from clicomap.data_access.question_history import load_history,revisions,load_policy_cases,case_revisions
 from clicomap.planning.question_history import assess
 from clicomap.planning.documents import dumps,fingerprint
 from clicomap.reporting.question_history import summary,window_rows,model_rows,weather_rows,chart_svg,model_chart_svg,model_daily_rows,html_report,csv_report
 
 
 @st.cache_data(max_entries=8,show_spinner=False)
-def _load(root,output,revision,region):
-    return load_history(region,DataPaths(root,output))
+def _load(root,output,revision,region,event_id=None):
+    return load_history(region,DataPaths(root,output),event_id)
+
+
+@st.cache_data(max_entries=16,show_spinner=False)
+def _cases(revision,region):
+    return load_policy_cases(region)
+
+
+def _use_case(event,region):
+    st.session_state.update(qh_start=date.fromisoformat(event['date'])-timedelta(days=7),qh_days=15,
+        qh_active_case_id=event['id'],qh_active_case_region=region,qh_record=None)
+
+
+def _clear_case():
+    st.session_state['qh_active_case_id']=None;st.session_state['qh_active_case_region']=None
+
+
+def _case_inputs(region):
+    if not region:return {}
+    with st.expander('실제 공고 사례로 관측 기간 정하기'):
+        try:catalog=_cases(case_revisions(),region)
+        except (OSError,ValueError,TypeError,KeyError) as exc:
+            st.info('공고 원본을 검증하지 못해 사례 선택은 제공하지 않습니다. 임의 기간 관측 조회는 계속할 수 있습니다: '+str(exc));return {}
+        events={e['id']:e for e in catalog['events']}
+        st.caption(catalog['coverage_note'])
+        if not events:
+            st.info('이 지역에 연결한 검증 공고가 없습니다. 미시행을 뜻하지 않습니다.');return {}
+        if st.session_state.get('qh_case_choice') not in events:st.session_state['qh_case_choice']=None
+        selected=st.selectbox('관측과 함께 검토할 실제 공고',list(events),index=None,
+            format_func=lambda key:events[key]['title'],key='qh_case_choice')
+        event=events.get(selected)
+        if event:
+            st.write(event['vehicle_note']);st.write(event['industry_note']);st.caption(event['scope_note'])
+            st.caption(f"{event['date']} {event['start_hour']:02}:00부터 {event['end_hour']:02}:00까지의 공고입니다. 실제 이행 강도는 미확보이며 관측은24시간 일평균입니다.")
+            st.link_button('선택한 사례의 공식 공고',event['source_url'])
+            st.caption('원본 SHA256 '+event['source_sha256'])
+        st.button('이 사례의 전후15일을 비교 조건에 넣기',disabled=event is None,
+            on_click=_use_case,args=(event,region),key='qh_use_case')
+        st.caption('선택만으로 조회하지 않습니다. 버튼은 과거 관측 입력만 바꾸며 아래 정책 계산의 조건·강도·비용은 자동 설정하지 않습니다.')
+        return events
 
 
 def render(question,intake,regions):
@@ -26,18 +65,23 @@ def render(question,intake,regions):
     names={r['code']:r['name'] for r in regions}
     with st.expander('과거 관측·시계열 비교 조건',expanded=False):
         a,b,c=st.columns(3)
-        region=a.selectbox('관측 비교 시군구',list(names),index=None,format_func=names.get,key='qh_region')
-        start=b.date_input('관측 비교 시작일',value=None,min_value=date(2000,1,1),max_value=date(2100,12,31),key='qh_start')
-        days=c.number_input('관측 비교 일수',min_value=1,max_value=366,step=1,key='qh_days')
+        region=a.selectbox('관측 비교 시군구',list(names),index=None,format_func=names.get,key='qh_region',on_change=_clear_case)
+        start=b.date_input('관측 비교 시작일',value=None,min_value=date(2000,1,1),max_value=date(2100,12,31),key='qh_start',on_change=_clear_case)
+        days=c.number_input('관측 비교 일수',min_value=1,max_value=366,step=1,key='qh_days',on_change=_clear_case)
+        events=_case_inputs(region)
         st.caption('질문에 날짜가 없으면 비워 둡니다. 이전3개 보유연도의 같은 시작 월일·같은 일수와 대조합니다. 미래 관측은 임의로 채우지 않습니다. 아래 정책 계산 조건은 별도로 확인하세요.')
         run=st.button('과거 관측과 모델 대조하기',key='qh_calculate')
     request=dict(question=question,region=region,region_name=names.get(region,''),start=None if start is None else start.isoformat(),days=days)
+    active=events.get(st.session_state.get('qh_active_case_id'))
+    if (active and st.session_state.get('qh_active_case_region')==region and days==15 and
+        start==date.fromisoformat(active['date'])-timedelta(days=7)):
+        request['event_id']=active['id']
     paths=DataPaths.from_environment();revision=revisions(paths)
     if run:
         try:
             if not region or start is None:raise ValueError('관측 비교 지역과 시작일을 먼저 확인하세요.')
             with st.spinner('보유 관측과 대조 원장의 품질·출처를 확인합니다…'):
-                material=_load(str(paths.data_root),str(paths.output_root),revision,region)
+                material=_load(str(paths.data_root),str(paths.output_root),revision,region,request.get('event_id'))
                 st.session_state['qh_record']=assess(material,request);st.session_state['qh_revision']=revision
         except (OSError,ValueError,TypeError,KeyError) as exc:
             st.session_state['qh_record']=None;st.error('관측 비교를 준비하지 못했습니다: '+str(exc))
@@ -46,6 +90,14 @@ def render(question,intake,regions):
     if doc['request']!=request or st.session_state.get('qh_revision')!=revision:
         st.warning('관측 비교 조건 또는 자료가 변경되었습니다. 다시 조회해야 관측 보고서를 받을 수 있습니다.');return None
     st.write(summary(doc));st.markdown(chart_svg(doc),unsafe_allow_html=True)
+    if doc.get('policy_case_comparison'):
+        from clicomap.reporting.question_history import case_rows
+        case=doc['policy_case_comparison'];event=case['announcement']
+        st.write('연결된 공고: '+event['title']);st.write(event['vehicle_note']);st.write(event['industry_note'])
+        st.dataframe(case_rows(doc),hide_index=True,width='stretch')
+        from clicomap.reporting.question_history import display
+        st.caption('직후−직전 완비 관측 평균 차이 (µg/m³): '+display(case['after_minus_before_observed_mean'])+' · 정책의 인과효과가 아닙니다.')
+        for note in case['limitations']:st.caption(note)
     st.caption('관측 평균·평균 차이 단위 µg/m³. 차이=조회기간−과거. 양쪽 전기간이 완비된 경우에만 차이를 표시하며, 정책효과로 해석하지 않습니다.')
     st.dataframe(window_rows(doc),hide_index=True,width='stretch')
     with st.expander('관측·모델 오차와 적용 범위',expanded=True):

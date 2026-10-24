@@ -161,3 +161,51 @@ def test_model_timeline_lookup_and_html_contains_all_windows_without_mutating_re
     assert html.count('role="img"')==5  # one observed comparison plus four per-window model figures
     assert html.count('날짜별 농도·잔차 표')==4 and '2022-01-01부터 2022-01-04까지' in html
     assert doc==before
+
+
+def case_material():
+    data=material('2022-01-01','2025-01-10')
+    event=dict(id='test-case',title='합성 휴일 공고',date='2025-01-02',start_hour=6,end_hour=21,sido_prefixes=['11'],
+        vehicle_note='휴일 차량운행 제한·공공기관2부제 미시행',industry_note='합성 사업장 조정 공고. 실제 이행 강도 미확보.',
+        scope_note='합성 서울 범위',source_url='https://example.test/notice',source_sha256='b'*64)
+    data['selected_case']=event
+    data['source']['policy_case_catalog']=dict(evidence_stage='official_announcement_not_verified_execution',coverage_note='합성 검수 목록이며 전체 이력 아님')
+    data['observed'].loc[data['observed'].date.between('2025-01-03','2025-01-05'),'pm25']=6.
+    data['predictions']=models(pd.date_range('2024-12-30',periods=7))
+    data['predictions'].loc[data['predictions'].date.between('2025-01-03','2025-01-05'),'pm25']=6.
+    return data,request('2024-12-26',15)|{'event_id':'test-case'}
+
+
+def test_selected_case_three_complete_periods_observed_change_is_not_effect():
+    data,r=case_material();doc=assess(data,r);case=doc['policy_case_comparison']
+    assert [x['observed_full_mean'] for x in case['rows']]==[10.,10.,6.]
+    assert case['after_minus_before_observed_mean']==-4.
+    assert [x['model_paired_days'] for x in case['rows']]==[3,1,3]
+    assert case['rows'][2]['residual_v4_full_mean']==-2.
+    assert case['causal_policy_effect'] is None and case['actual_implementation_intensity'] is None
+    assert doc['policy_effect_validated'] is False
+    html=html_report(doc)
+    assert '휴일 차량운행 제한·공공기관2부제 미시행' in html and '24시간 관측 일평균' in html
+    assert '직후−직전 완비 관측 평균 차이' in html and '정책의 인과효과 아님' in html
+    rows=list(csv.DictReader(io.StringIO(csv_report(doc).lstrip('\ufeff'))))
+    assert json.loads(rows[0]['value_json'])==doc
+
+
+def test_case_partial_before_is_missing_not_zero_and_zero_after_remains_valid():
+    data,r=case_material();data['observed'].loc[data['observed'].date.eq('2024-12-31'),'is_interpolated']=True
+    data['observed'].loc[data['observed'].date.between('2025-01-03','2025-01-05'),'pm25']=0.
+    case=assess(data,r)['policy_case_comparison']
+    assert case['rows'][0]['valid_days']==2 and case['rows'][0]['observed_full_mean'] is None
+    assert case['rows'][2]['observed_full_mean']==0 and case['after_minus_before_observed_mean'] is None
+
+
+@pytest.mark.parametrize('fault',['id','region','start','days','source','unselected'])
+def test_case_scope_and_source_require_explicit_matching_selection(fault):
+    data,r=case_material()
+    if fault=='id':r['event_id']='other'
+    if fault=='region':data['selected_case']['sido_prefixes']=['26']
+    if fault=='start':r['start']='2024-12-27'
+    if fault=='days':r['days']=14
+    if fault=='source':data['source']['policy_case_catalog']=None
+    if fault=='unselected':r.pop('event_id')
+    with pytest.raises(ValueError):assess(data,r)

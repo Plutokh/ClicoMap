@@ -1,5 +1,10 @@
 """Read existing quality-scoped observations and verified retrospective model ledgers."""
 from pathlib import Path
+from copy import deepcopy
+from datetime import date
+import json
+import re
+from urllib.parse import urlsplit
 import pandas as pd
 
 from .paths import DataPaths, REPOSITORY
@@ -7,15 +12,58 @@ from .replay_predictions import digest, code_digest
 from .v4_replay import revisions as model_revisions, load_window, ROOT as MODEL_ROOT
 from clicomap.utils.file_revision import file_revision
 
+CASE_FOLDER = Path('data/policy_history/2026-10-08')
+CASE_CATALOG = Path('clicomap/data/static/emergency_events.json')
+
+
+def case_revisions(repository=REPOSITORY):
+    repository=Path(repository)
+    files=[repository/CASE_CATALOG,repository/CASE_FOLDER/'source_manifest.json']
+    files+=sorted((repository/CASE_FOLDER/'raw').glob('*.html'))
+    return tuple(file_revision(p) for p in files)
+
+
+def load_policy_cases(region,repository=REPOSITORY):
+    """Verify all three frozen announcements before offering a region-scoped case."""
+    repository=Path(repository).resolve();catalog_path=repository/CASE_CATALOG
+    manifest_path=repository/CASE_FOLDER/'source_manifest.json'
+    catalog=json.loads(catalog_path.read_text('utf-8'));manifest=json.loads(manifest_path.read_text('utf-8'))
+    if catalog.get('version')!=1 or not isinstance(catalog.get('events'),list):raise ValueError('공고 목록 형식을 확인하세요.')
+    events=catalog['events'];sources=manifest['sources']
+    if len({e['id'] for e in events})!=len(events) or len({s['id'] for s in sources})!=len(sources):raise ValueError('공고 또는 원본 출처 id가 중복되었습니다.')
+    by_id={s['id']:s for s in sources};checks=[]
+    for event in events:
+        source=by_id.get(event['id'])
+        if source is None or source['url']!=event['source_url'] or source['sha256']!=event['source_sha256']:
+            raise ValueError('공고와 원본 출처 기록이 다릅니다.')
+        parsed=urlsplit(source['url'])
+        if parsed.scheme not in ('http','https') or not parsed.hostname:raise ValueError('공고의 웹 출처 주소를 확인하세요.')
+        if not re.fullmatch(r'[a-f0-9]{64}',source['sha256']):raise ValueError('공고 원본 해시를 확인하세요.')
+        raw=(repository/source['local_path']).resolve()
+        if not raw.is_relative_to((repository/CASE_FOLDER/'raw').resolve()):raise ValueError('공고 원본 경로 범위를 확인하세요.')
+        if digest(raw)!=source['sha256'] or raw.stat().st_size!=source['bytes']:raise ValueError('공고 원본이 검수 기록과 다릅니다.')
+        if date.fromisoformat(event['date']).isoformat()!=event['date']:raise ValueError('공고 날짜를 확인하세요.')
+        if (type(event['start_hour']) is not int or type(event['end_hour']) is not int or
+            not 0<=event['start_hour']<event['end_hour']<=24):raise ValueError('공고 시간을 확인하세요.')
+        if not event['sido_prefixes'] or any(not isinstance(p,str) or not re.fullmatch(r'\d{2}',p) for p in event['sido_prefixes']):
+            raise ValueError('공고의 연결 가능한 지역 범위를 확인하세요.')
+        checks.append(deepcopy(source))
+    eligible=[deepcopy(e) for e in events if str(region)[:2] in e['sido_prefixes']]
+    eligible.sort(key=lambda e:e['date'],reverse=True)
+    return dict(events=eligible,coverage_note=catalog['coverage_note'],reviewed_on=catalog['reviewed_on'],
+        catalog_sha256=digest(catalog_path),manifest_sha256=digest(manifest_path),
+        retrieved_on=manifest['retrieved_on'],verified_sources=checks,
+        evidence_stage='official_announcement_not_verified_execution',policy_effect_validated=False)
+
 
 def revisions(paths=None):
     paths = paths or DataPaths.from_environment()
     files = [paths.processed/'pm25_sgg_daily.parquet', paths.processed/'weather_sgg_daily.parquet']
     files += [REPOSITORY/f'clicomap/{part}/question_history.py' for part in ('data_access','planning','reporting')]
-    return tuple(file_revision(p) for p in files) + model_revisions(paths.data_root)
+    return tuple(file_revision(p) for p in files) + model_revisions(paths.data_root) + case_revisions()
 
 
-def load_history(region, paths=None):
+def load_history(region, paths=None, event_id=None):
     paths = paths or DataPaths.from_environment()
     obs_path, met_path = [paths.processed/name for name in ('pm25_sgg_daily.parquet','weather_sgg_daily.parquet')]
     observed = pd.read_parquet(obs_path, filters=[('sgg_code','==',region)])
@@ -38,4 +86,11 @@ def load_history(region, paths=None):
                 production_enabled=False,policy_effect_validated=False)
         except (OSError,ValueError,KeyError) as exc:
             source['model_status'] = '모델 대조 원장이 없거나 출처를 확인하지 못해 관측만 제공합니다: '+str(exc)
-    return dict(observed=observed,weather=weather,predictions=predictions,source=source)
+    result=dict(observed=observed,weather=weather,predictions=predictions,source=source)
+    if event_id is not None:
+        cases=load_policy_cases(region)
+        selected=next((e for e in cases['events'] if e['id']==event_id),None)
+        if selected is None:raise ValueError('선택 지역에 연결한 검증 공고를 확인할 수 없습니다.')
+        result['selected_case']=selected
+        source['policy_case_catalog']={k:deepcopy(v) for k,v in cases.items() if k!='events'}
+    return result
