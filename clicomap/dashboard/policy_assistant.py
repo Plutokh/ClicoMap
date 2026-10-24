@@ -228,7 +228,7 @@ def render():
         format_func=lambda value:'계획·가정의 비용·효과 비교' if value=='scenario' else '지난 조치의 공고·관측 검토',
         key='assistant_goal_'+fingerprint(st.session_state['assistant_question']),horizontal=True)
     st.caption('공고·발령의 과거 검토가 명확한 표현은 관측 검토를 추천합니다. 목적을 직접 바꿀 수 있으며 수치나 정책 조건을 자동 설정하지 않습니다.')
-    # Detach hidden policy widgets from Streamlit cleanup when changing purpose.
+    # Preserve hidden values and re-send them before widgets mount again.
     prefixes=('as_','vc_','bl_','hc_','hd_','du_','ck_','vl_','iq_','ff_','fi_','proposal_',
         'assistant_boiler_route_','assistant_cooking_route_','assistant_voc_route_',
         'assistant_dust_route_','assistant_farm_route_','assistant_indoor_route_')
@@ -239,11 +239,11 @@ def render():
             if snapshot in st.session_state:
                 st.session_state[rows]=st.session_state.pop(snapshot)
                 st.session_state[revision]=st.session_state.get(revision,0)+1
-        for key in list(st.session_state):
-            ephemeral=(key.endswith(('_calculate','_example','_html','_csv','_json')) or
-                       (key.startswith(('ff_editor_','iq_editor_')) and key.rsplit('_',1)[-1].isdigit()))
-            if not ephemeral and (key.startswith(prefixes) or key=='assistant_emissions_method'):
-                st.session_state[key]=st.session_state[key]
+    for key in list(st.session_state):
+        ephemeral=(key.endswith(('_calculate','_example','_html','_csv','_json')) or
+                   (key.startswith(('ff_editor_','iq_editor_')) and key.rsplit('_',1)[-1].isdigit()))
+        if not ephemeral and (key.startswith(prefixes) or key=='assistant_emissions_method'):
+            st.session_state[key]=st.session_state[key]
     from .question_history import render as render_history
     historical_context=render_history(st.session_state['assistant_question'],intake,regions,review=goal=='historical_review')
     if goal=='historical_review':

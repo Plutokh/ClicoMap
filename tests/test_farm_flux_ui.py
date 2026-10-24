@@ -84,6 +84,7 @@ def test_purpose_switch_preserves_edited_flux_rows_and_cost(app):
     assert not app.exception and not any(x.key=='ff_calculate' for x in app.button)
     app.radio(key=purpose).set_value('scenario').run()
     assert not app.exception and app.number_input(key='ff_base_cost').value==57.
+    assert app.number_input(key='ff_base_cost').proto.set_value
     app.checkbox(key='ff_confirmed').check()
     app.button(key='ff_calculate').click().run()
     assert not app.exception and not app.error

@@ -87,6 +87,7 @@ def test_purpose_switch_preserves_edited_schedule_and_inputs(app):
     app.radio(key=purpose).set_value('scenario').run()
     assert not app.exception
     assert app.number_input(key='iq_initial_ug_m3').value==45.
+    assert app.number_input(key='iq_initial_ug_m3').proto.set_value
     app.checkbox(key='iq_confirmed').check()
     app.button(key='iq_calculate').click().run()
     assert not app.exception and not app.error

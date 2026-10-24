@@ -133,6 +133,7 @@ def test_actual_announcement_question_routes_to_review_without_assumed_vehicle_r
     assert not any(b.label in ('이 조건으로 계산하기','정책 제안 정리하기') for b in app.button)
     purpose.set_value('scenario').run()
     assert not app.exception and app.date_input(key='as_start').value==date(2025,1,22)
+    assert app.date_input(key='as_start').proto.set_value
     assert app.number_input(key='as_days').value is None
     assert any(b.label=='이 조건으로 계산하기' for b in app.button)
 
@@ -149,5 +150,6 @@ def test_purpose_switch_hides_calculation_and_preserves_user_inputs(assistant):
     assert 'assistant_json' not in {b.key for b in app.get('download_button')}
     next(r for r in app.radio if r.label=='이번 질문의 목적').set_value('scenario').run()
     assert not app.exception and app.number_input(key='as_cost_fixed').value==1.
+    assert app.number_input(key='as_cost_fixed').proto.set_value
     assert app.text_input(key='as_cost_source').value=='합성 직접 비용 가정'
     assert app.number_input(key='as_compliance').value==80.
