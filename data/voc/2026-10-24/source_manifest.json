@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "seoul_voc_2026.pdf",
+      "url": "https://kiss.kstudy.com/Detail/Ar?key=4276899",
+      "canonical_url": "https://si.re.kr/bbs/view.do?key=2024100039&pstSn=2602040006",
+      "path": "clicomap/data/raw/voc_2026-10-24/seoul_voc_2026.pdf",
+      "bytes": 1932372,
+      "sha256": "27f0b5da8d53f3fd978458927dd6ddae47bfa7e9d4d5e9b33f37a80d0d124505",
+      "retrieved_at_utc": "2026-10-24T01:14:36.809953+00:00",
+      "retrieval_method": "KISS 발행기관 요청 무료 제공 다운로드 버튼,실제 브라우저 다운로드",
+      "status": "secured, pending table/basis review",
+      "title": "서울연구원 송민영·전혜준, 서울시 VOCs 배출원 관리 효과분석과 개선방안(2026)",
+      "locator": "PDF38 Table2-8/printed22,PDF57~66 Table4-1~4-10/printed43~52",
+      "evidence": "공개 사업 산정·지원 실적;같은 현장 실측배출·실제 전체 지급액 아님"
+    },
+    {
+      "request_url": "https://www.air.go.kr/file/download.do?fileId=699",
+      "request_method": "GET",
+      "form": null,
+      "resolved_url": "https://www.air.go.kr/file/download.do?fileId=699",
+      "source_page": "https://www.air.go.kr/article/view.do?articleId=491&boardId=8&currentPageNo=1&menuId=49",
+      "retrieved_at_utc": "2026-10-07T07:13:12.652681+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "last_modified": null,
+      "content_disposition": "attachment; filename=\"%EA%B5%AD%EA%B0%80%20%EB%8C%80%EA%B8%B0%EC%98%A4%EC%97%BC%EB%AC%BC%EC%A7%88%20%EB%B0%B0%EC%B6%9C%EB%9F%89%20%EC%82%B0%EC%A0%95%EB%B0%A9%EB%B2%95%20%ED%8E%B8%EB%9E%8C%28VII%29.pdf\"",
+      "bytes": 7557218,
+      "sha256": "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37",
+      "kind": "documentation",
+      "note": "Official 2025 manual VII; road-source methodology and NOx coefficient tables require scoped extraction.",
+      "training_ready": false,
+      "id": "capss_manual_vii.pdf",
+      "path": "clicomap/data/raw/road_update_2026-10-07/capss_manual_vii.pdf",
+      "title": "국가미세먼지정보센터 국가 대기오염물질 배출량 산정방법 편람VII(2025)",
+      "locator": "PDF161/printed133 Table6-20,PDF164/printed136 Table6-22;기보유 원문 재사용",
+      "url": "https://www.air.go.kr/file/download.do?fileId=699",
+      "evidence": "국가 재고 산정계수·단위;현장 정책효과 아님"
+    }
+  ],
+  "visual_review": [
+    {
+      "source_id": "seoul_voc_2026.pdf",
+      "pdf_pages": [
+        38,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ]
+    },
+    {
+      "source_id": "capss_manual_vii.pdf",
+      "pdf_pages": [
+        161,
+        164
+      ]
+    }
+  ],
+  "reuse_note": "서울연구원 공개 원문을 발행기관 무료 배포 경로로 확보. 원문 이미지 외부 게시 없음. 공공누리 출처표시/비상업/변경금지 조건을 보존. 국가VII는 기존2026-10-07 보존본을 재사용."
+}

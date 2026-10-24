@@ -78,3 +78,6 @@ data/road_dust/2026-10-24/** text eol=lf
 clicomap/planning/cooking.py text eol=lf
 clicomap/reporting/cooking.py text eol=lf
 data/cooking/2026-10-24/** text eol=lf
+clicomap/planning/voc.py text eol=lf
+clicomap/reporting/voc.py text eol=lf
+data/voc/2026-10-24/** text eol=lf

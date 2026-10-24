@@ -12,6 +12,7 @@ from . import planning_data as data
 
 EXAMPLE = '서울 강남구에서 차량통행을 이틀 간 규제한다고 했을 때 드는 비용과 건강 편익 알려줘'
 MODEL_NOTES = [
+    'VOC 용제 전환: 공개 사업의 연도·코호트별 산정값과 표시 입력 재계산을 구분합니다. 별도 시나리오는 L×g/L 또는kg×함유질량%로 구한 VOC량에 명시한 공기배출분율을 곱하는 선형 물질수지입니다. VOC총량을 비선형 대기화학·PM2.5/오존·건강 반응으로 자동 변환하지 않습니다.',
     '조리매연: 국내5음식점의 장치 전후 농도쌍과 발표 제거율을 회차별로 보존합니다. 별도 물질수지는 발생량×후드포집×덕트전달×장치제거의 분율 곱셈이며,일반 비선형 조리·유지관리 반응모델이 아닙니다. 연결 식탁 수를 포집률로 쓰지 않고 실외농도·건강·실제비용은 미확보로 둡니다.',
     '도로 청소: 국내 수거 관측의 미사·청소차거리·부피입도와 재비산 배출을 구분합니다. 별도 건조 포장도로 시나리오는 노면미사^0.91×전체통행 평균중량^1.02의 미국 경험식 전용 가정이며, 수거량을 배출감축으로 자동 변환하거나 살수·재축적·국내 인과효과를 추정하지 않습니다.',
     '난방 용량 검토: 구간별 일정 부하에서 기종의 보고 능력·대수로 공급 상한을 두고 보조열원·미공급열을 나눕니다. 능력/전력쌍의 등가운전 가정이며 실제 비선형 부분부하·날씨 예측은 아닙니다. 양쪽이 전체 수요를 충족할 때만 동일서비스 에너지비 차이를 표시합니다.',
@@ -46,6 +47,8 @@ def _accept_question(question, regions, use_llm):
     st.session_state['du_confirmed'] = False
     st.session_state['ck_record'] = None
     st.session_state['ck_confirmed'] = False
+    st.session_state['vl_record'] = None
+    st.session_state['vl_confirmed'] = False
     st.session_state['iq_record'] = None
     st.session_state['iq_confirmed'] = False
     st.session_state['ff_record'] = None
@@ -201,6 +204,9 @@ def render():
     if st.button('조리매연 관측·포집·장치 예시',key='assistant_cooking_example'):
         from clicomap.assistant.cooking import EXAMPLE as cooking_example
         _accept_question(cooking_example,regions,use_llm)
+    if st.button('VOC 도료·용제 전환 예시',key='assistant_voc_example'):
+        from clicomap.assistant.voc import EXAMPLE as voc_example
+        _accept_question(voc_example,regions,use_llm)
     with st.form('assistant_question_form', clear_on_submit=True):
         question = st.text_area('정책 질문 또는 조건 변경', placeholder=EXAMPLE, max_chars=4000, key='assistant_question_text')
         ask = st.form_submit_button('질문 해석하기')
@@ -223,6 +229,14 @@ def render():
         if cooking_route=='장치 관측·포집 물질수지 검토':
             from .cooking import render as render_cooking
             render_cooking(st.session_state['assistant_question'])
+            return
+    from clicomap.assistant.voc import is_candidate as voc_candidate
+    if voc_candidate(st.session_state['assistant_question']):
+        voc_route=st.radio('VOC 질문의 분석 경로',['사업 산정·용제 물질량 검토','대기반응·다른 정책 검토'],
+            key='assistant_voc_route_'+fingerprint(st.session_state['assistant_question']),horizontal=True)
+        if voc_route=='사업 산정·용제 물질량 검토':
+            from .voc import render as render_voc
+            render_voc(st.session_state['assistant_question'])
             return
     from clicomap.assistant.road_dust import is_candidate as road_dust_candidate
     if road_dust_candidate(st.session_state['assistant_question']):
