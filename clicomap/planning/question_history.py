@@ -6,13 +6,12 @@ import re
 import numpy as np
 import pandas as pd
 
-from clicomap.data_access.policy_history import quality_checked_observations
-from clicomap.data_access.event_replay import quality_checked_weather, WEATHER
 from .documents import fingerprint
 
 VERSION = 'question_history_v1'
 APPLICATION = 'ClicoMap Historical Context'
 KEYS = {'question','region','region_name','start','days'}
+WEATHER = ('wind_speed_mean_ms','pblh_m','precipitation_mm','temperature_2m_c')
 LIMITATIONS = [
     '시군구 도시대기 PM2.5의 과거 배경 검토입니다. 시설 배출구·실내·도로변 노출이나 다른 물질의 측정과 동일하지 않습니다.',
     '같은 시작 월일·동일 일수라도 요일·기상·활동량·배출원·외부유입·동시 정책이 다릅니다. 기상 평균은 보정·원인 기여도가 아닙니다.',
@@ -52,7 +51,11 @@ def assess(data,request):
     end=start+timedelta(days=r['days']-1)
     if 'timezone' not in data['observed']:raise ValueError('관측의 한국시간 기준을 확인하세요.')
     obs=_dates(data['observed'],'관측')
-    obs=quality_checked_observations(obs.loc[obs.sgg_code.eq(r['region'])])
+    obs=obs.loc[obs.sgg_code.eq(r['region'])].copy()
+    if not {'quality_flag','is_real','is_interpolated','pm25'}<=set(obs):
+        raise ValueError('관측의 유효성·보간 여부를 확인할 자료가 필요합니다.')
+    qualified=obs.quality_flag.eq('observed')&obs.is_real.eq(True)&obs.is_interpolated.eq(False)
+    obs.loc[~qualified,'pm25']=None
     obs['pm25']=pd.to_numeric(obs.pm25,errors='coerce').where(lambda x:np.isfinite(x)&x.ge(0))
     if 'source_sha256' not in obs or obs.loc[obs.pm25.notna(),'source_sha256'].isna().any():
         raise ValueError('유효 관측의 원본 출처 해시를 확인하세요.')
@@ -62,7 +65,14 @@ def assess(data,request):
     if not met.empty:
         if 'timezone' not in met:raise ValueError('기상의 한국시간 기준을 확인하세요.')
         met=_dates(met,'기상')
-    met=quality_checked_weather(met.loc[met.sgg_code.astype(str).eq(r['region'])] if not met.empty else met)
+        met=met.loc[met.sgg_code.eq(r['region'])].copy()
+    else:met=pd.DataFrame(columns=['date',*WEATHER])
+    required={'quality_flag','is_interpolated','valid_hours'}
+    qualified=(met.quality_flag.isin(['reanalysis','asos_idw'])&met.is_interpolated.eq(False)&met.valid_hours.eq(24)) if required<=set(met) else pd.Series(False,index=met.index)
+    for field in WEATHER:
+        values=pd.to_numeric(met[field],errors='coerce').replace([np.inf,-np.inf],np.nan) if field in met else pd.Series(np.nan,index=met.index)
+        if field!='temperature_2m_c':values=values.where(values.ge(0))
+        met[field]=values.where(qualified)
     columns=['date','pm25',*[k for k in ('station_count','station_reference_used','source','source_sha256') if k in obs]]
     frame=obs[columns].merge(met[['date',*WEATHER]],on='date',how='left',validate='one_to_one')
     for key in ('model_v4','model_selected'):frame[key]=np.nan
