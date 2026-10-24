@@ -1,0 +1,128 @@
+"""Calendar-preserving descriptive context; never estimates a causal policy effect."""
+from copy import deepcopy
+from datetime import date, timedelta
+import math
+import re
+import numpy as np
+import pandas as pd
+
+from clicomap.data_access.policy_history import quality_checked_observations
+from clicomap.data_access.event_replay import quality_checked_weather, WEATHER
+from .documents import fingerprint
+
+VERSION = 'question_history_v1'
+APPLICATION = 'ClicoMap Historical Context'
+KEYS = {'question','region','region_name','start','days'}
+LIMITATIONS = [
+    '시군구 도시대기 PM2.5의 과거 배경 검토입니다. 시설 배출구·실내·도로변 노출이나 다른 물질의 측정과 동일하지 않습니다.',
+    '같은 시작 월일·동일 일수라도 요일·기상·활동량·배출원·외부유입·동시 정책이 다릅니다. 기상 평균은 보정·원인 기여도가 아닙니다.',
+    '유효일 부분평균과 전기간 완비 평균을 구분합니다. 완비된 두 창 사이에서만 전기간 평균 차이를 계산하며 정책 인과효과로 해석하지 않습니다.',
+    '원장이 있는 동일 날짜의 현재 관측과 원장 관측이 일치할 때만 기존 v4와 보완 선택모형의 오차를 같은 표본으로 계산합니다. 잔차의 부호는 관측−모델입니다.',
+    '당일 확정 기상을 포함한 회고 재현입니다. 당시 발행한 예보·새로운 미래자료 검증·정책 개입 후 농도반응 검증이 아닙니다. 조회 창의 오차가 전체 지역·계절 성능을 보장하지 않습니다.',
+    '미래 농도·배출감축·건강편익·투자수익을 이 관측 비교로 산출하지 않습니다. 측정소 구성과 주소 기준 매칭의 변화도 장기 비교에 영향을 줄 수 있습니다.',
+]
+
+
+def _number(value):
+    return float(value) if pd.notna(value) and math.isfinite(value) else None
+
+
+def _dates(frame,label):
+    frame=frame.copy(deep=True)
+    frame['sgg_code']=frame.sgg_code.astype(str).str.zfill(5)
+    frame['date']=pd.to_datetime(frame.date,errors='coerce')
+    if (frame.date.isna().any() or frame.duplicated(['sgg_code','date']).any()
+        or frame.date.dt.tz is not None or not frame.date.eq(frame.date.dt.normalize()).all()):
+        raise ValueError(label+'의 고유한 KST 달력 날짜를 확인하세요.')
+    if 'timezone' in frame and not frame.timezone.eq('Asia/Seoul').all():
+        raise ValueError(label+'의 한국시간 기준을 확인하세요.')
+    return frame
+
+
+def assess(data,request):
+    if not isinstance(request,dict) or set(request)!=KEYS:raise ValueError('관측 비교의 입력 항목을 확인하세요.')
+    r=deepcopy(request)
+    for key in ('question','region_name'):
+        if not isinstance(r[key],str) or not 1<=len(r[key].strip())<=4000:raise ValueError('질문과 지역 이름을 확인하세요.')
+    if not isinstance(r['region'],str) or not re.fullmatch(r'\d{5}',r['region']):raise ValueError('시군구를 선택하세요.')
+    if type(r['days']) is not int or not 1<=r['days']<=366:raise ValueError('비교 일수는1~366일입니다.')
+    if not isinstance(r['start'],str):raise ValueError('비교 시작일을 확인하세요.')
+    start=date.fromisoformat(r['start'])
+    if start.isoformat()!=r['start'] or not 2000<=start.year<=2100:raise ValueError('비교 시작일을 확인하세요.')
+    end=start+timedelta(days=r['days']-1)
+    if 'timezone' not in data['observed']:raise ValueError('관측의 한국시간 기준을 확인하세요.')
+    obs=_dates(data['observed'],'관측')
+    obs=quality_checked_observations(obs.loc[obs.sgg_code.eq(r['region'])])
+    obs['pm25']=pd.to_numeric(obs.pm25,errors='coerce').where(lambda x:np.isfinite(x)&x.ge(0))
+    if 'source_sha256' not in obs or obs.loc[obs.pm25.notna(),'source_sha256'].isna().any():
+        raise ValueError('유효 관측의 원본 출처 해시를 확인하세요.')
+    if not obs.loc[obs.pm25.notna(),'source_sha256'].astype(str).str.fullmatch(r'[a-f0-9]{64}').all():
+        raise ValueError('유효 관측의 원본 출처 해시를 확인하세요.')
+    met=data['weather']
+    if not met.empty:
+        if 'timezone' not in met:raise ValueError('기상의 한국시간 기준을 확인하세요.')
+        met=_dates(met,'기상')
+    met=quality_checked_weather(met.loc[met.sgg_code.astype(str).eq(r['region'])] if not met.empty else met)
+    columns=['date','pm25',*[k for k in ('station_count','station_reference_used','source','source_sha256') if k in obs]]
+    frame=obs[columns].merge(met[['date',*WEATHER]],on='date',how='left',validate='one_to_one')
+    for key in ('model_v4','model_selected'):frame[key]=np.nan
+    frame['model_observation_mismatch']=False
+    pred=data['predictions']
+    if not pred.empty:
+        pred=_dates(pred,'모델 원장');pred=pred.loc[pred.sgg_code.eq(r['region'])].copy()
+        for field in ('train_end','v4_calibration_end','revision_calibration_end'):
+            if not pd.to_datetime(pred[field]).lt(pred.date).all():raise ValueError('모델 학습·보정의 시간 분리를 확인하세요.')
+        if not np.isfinite(pred[['v4','selected','pm25']]).all().all() or pred[['v4','selected','pm25']].lt(0).any().any():
+            raise ValueError('모델 원장의 유효 농도를 확인하세요.')
+        match=frame[['date','pm25']].merge(pred[['date','pm25','v4','selected']].rename(columns={'pm25':'reference'}),on='date',how='left',validate='one_to_one')
+        agrees=np.isclose(match.pm25,match.reference,rtol=0,atol=1e-10,equal_nan=False)
+        frame['model_observation_mismatch']=match.reference.notna()&match.pm25.notna()&~agrees
+        frame['model_v4']=match.v4.where(agrees);frame['model_selected']=match.selected.where(agrees)
+    valid=obs.loc[obs.pm25.notna()].sort_values('date')
+    windows=[('requested',start)]
+    skipped=[]
+    for year in sorted(set(valid.date.dt.year.loc[valid.date.dt.year.lt(start.year)]),reverse=True):
+        try:prior=start.replace(year=int(year))
+        except ValueError:
+            skipped.append(dict(year=int(year),reason='같은 시작 월일이 없는 연도. 윤일을 다른 날짜로 대체하지 않음.'));continue
+        if prior+timedelta(days=r['days']-1)>=start:continue
+        windows.append((f'prior-{year}',prior))
+        if len(windows)==4:break
+    summaries=[];rows=[]
+    for window,first in windows:
+        dates=pd.date_range(first,periods=r['days']);part=frame.set_index('date').reindex(dates)
+        values=part.pm25.dropna();n=len(values)
+        paired=part.loc[part[['pm25','model_v4','model_selected']].notna().all(axis=1)]
+        metrics={}
+        for key in ('model_v4','model_selected'):
+            errors=paired.pm25-paired[key]
+            metrics[key]=dict(n=len(errors),mae=_number(errors.abs().mean()),rmse=_number(np.sqrt((errors**2).mean())),bias_observed_minus_model=_number(errors.mean()))
+        summaries.append(dict(id=window,start=first.isoformat(),end=dates[-1].date().isoformat(),expected_days=r['days'],valid_days=n,
+            observed_partial_mean=_number(values.mean()),observed_full_mean=_number(values.mean()) if n==r['days'] else None,
+            model_metrics=metrics,model_observation_mismatch_days=int(part.model_observation_mismatch.eq(True).sum()),
+            weather={k:dict(valid_days=int(part[k].notna().sum()),partial_mean=_number(part[k].mean())) for k in WEATHER},
+            station_counts=sorted({int(v) for v in part.get('station_count',pd.Series(dtype=float)).dropna()})))
+        for i,(day,row) in enumerate(part.iterrows()):
+            rows.append(dict(window=window,date=day.date().isoformat(),relative_day=i+1,
+                pm25=_number(row.pm25),model_v4=_number(row.model_v4),model_selected=_number(row.model_selected),
+                **{k:_number(row[k]) for k in WEATHER},station_count=_number(row.get('station_count')),
+                station_reference_used=None if pd.isna(row.get('station_reference_used')) else bool(row.station_reference_used),
+                model_observation_mismatch=bool(row.model_observation_mismatch==True),
+                source=None if pd.isna(row.get('source')) else str(row.source),
+                source_sha256=None if pd.isna(row.get('source_sha256')) else str(row.source_sha256)))
+    target=summaries[0]['observed_full_mean']
+    for part in summaries:
+        previous=part['observed_full_mean']
+        part['requested_minus_prior_full_mean']=target-previous if part['id']!='requested' and target is not None and previous is not None else None
+    payload=dict(schema_version=1,application=APPLICATION,model_version=VERSION,request=r,
+        availability=dict(first_valid=None if valid.empty else valid.date.min().date().isoformat(),last_valid=None if valid.empty else valid.date.max().date().isoformat(),valid_days=len(valid)),
+        windows=summaries,daily=rows,skipped_years=skipped,source_snapshot=deepcopy(data['source']),
+        policy_effect_validated=False,operational_forecast=False,limitations=deepcopy(LIMITATIONS))
+    return dict(payload,content_hash=fingerprint(payload))
+
+
+def checked(doc):
+    if (doc.get('schema_version')!=1 or doc.get('application')!=APPLICATION or
+        fingerprint({k:v for k,v in doc.items() if k!='content_hash'})!=doc.get('content_hash')):
+        raise ValueError('관측 비교 기록이 변경되었습니다. 다시 조회하세요.')
+    return doc

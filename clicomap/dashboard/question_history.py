@@ -1,0 +1,63 @@
+"""Explicit historical context before policy-specific calculations; no model retraining."""
+from datetime import date
+import streamlit as st
+from clicomap.data_access.paths import DataPaths
+from clicomap.data_access.question_history import load_history,revisions
+from clicomap.planning.question_history import assess
+from clicomap.planning.documents import dumps,fingerprint
+from clicomap.reporting.question_history import summary,window_rows,model_rows,weather_rows,chart_svg,html_report,csv_report
+
+
+@st.cache_data(max_entries=8,show_spinner=False)
+def _load(root,output,revision,region):
+    return load_history(region,DataPaths(root,output))
+
+
+def render(question,intake,regions):
+    st.subheader('1-1. 질문의 과거 관측 근거')
+    st.caption('지역·기간을 확인해 시계열과 모델 오차를 먼저 살펴볼 수 있습니다. 시설 배출·실내 노출·정책 인과효과와 구분한 지역 대기 PM2.5 배경입니다.')
+    if not regions:
+        st.info('지역 목록을 불러오지 못해 과거 관측 조회를 준비하지 못했습니다. 개별 정책의 자료 검토는 계속할 수 있습니다.');return None
+    if st.session_state.get('qh_question')!=question:
+        for key in list(st.session_state):
+            if key.startswith('qh_'):del st.session_state[key]
+        fields=intake['fields'];st.session_state.update(qh_question=question,qh_record=None,
+            qh_region=fields.get('region'),qh_start=date.fromisoformat(fields['start']) if fields.get('start') else None,qh_days=fields.get('days',30))
+    names={r['code']:r['name'] for r in regions}
+    with st.expander('과거 관측·시계열 비교 조건',expanded=False):
+        a,b,c=st.columns(3)
+        region=a.selectbox('관측 비교 시군구',list(names),index=None,format_func=names.get,key='qh_region')
+        start=b.date_input('관측 비교 시작일',value=None,min_value=date(2000,1,1),max_value=date(2100,12,31),key='qh_start')
+        days=c.number_input('관측 비교 일수',min_value=1,max_value=366,step=1,key='qh_days')
+        st.caption('질문에 날짜가 없으면 비워 둡니다. 이전3개 보유연도의 같은 시작 월일·같은 일수와 대조합니다. 미래 관측은 임의로 채우지 않습니다. 아래 정책 계산 조건은 별도로 확인하세요.')
+        run=st.button('과거 관측과 모델 대조하기',key='qh_calculate')
+    request=dict(question=question,region=region,region_name=names.get(region,''),start=None if start is None else start.isoformat(),days=days)
+    paths=DataPaths.from_environment();revision=revisions(paths)
+    if run:
+        try:
+            if not region or start is None:raise ValueError('관측 비교 지역과 시작일을 먼저 확인하세요.')
+            with st.spinner('보유 관측과 대조 원장의 품질·출처를 확인합니다…'):
+                material=_load(str(paths.data_root),str(paths.output_root),revision,region)
+                st.session_state['qh_record']=assess(material,request);st.session_state['qh_revision']=revision
+        except (OSError,ValueError,TypeError,KeyError) as exc:
+            st.session_state['qh_record']=None;st.error('관측 비교를 준비하지 못했습니다: '+str(exc))
+    doc=st.session_state.get('qh_record')
+    if not doc:return None
+    if doc['request']!=request or st.session_state.get('qh_revision')!=revision:
+        st.warning('관측 비교 조건 또는 자료가 변경되었습니다. 다시 조회해야 관측 보고서를 받을 수 있습니다.');return None
+    st.write(summary(doc));st.markdown(chart_svg(doc),unsafe_allow_html=True)
+    st.caption('관측 평균·평균 차이 단위 µg/m³. 차이=조회기간−과거. 양쪽 전기간이 완비된 경우에만 차이를 표시하며, 정책효과로 해석하지 않습니다.')
+    st.dataframe(window_rows(doc),hide_index=True,width='stretch')
+    with st.expander('관측·모델 오차와 적용 범위',expanded=True):
+        st.caption(doc['source_snapshot']['model_status']);st.dataframe(model_rows(doc),hide_index=True,width='stretch')
+        st.caption('MAE·RMSE·평균잔차 단위 µg/m³. 평균잔차=관측−모델. 과거 표본의 오차가 정책효과 검증·미래 신뢰도 점수는 아닙니다.')
+        for note in doc['limitations']:st.write('• '+note)
+        with st.expander('기상·일별 자료·출처'):
+            st.dataframe(weather_rows(doc),hide_index=True,width='stretch');st.dataframe(doc['daily'],hide_index=True,width='stretch')
+            st.json(doc['source_snapshot'],expanded=False)
+    a,b,c=st.columns(3)
+    a.download_button('관측 근거 HTML',html_report(doc),'question-history.html','text/html',key='qh_html')
+    b.download_button('관측 근거 CSV',csv_report(doc),'question-history.csv','text/csv',key='qh_csv')
+    c.download_button('관측 근거 JSON',dumps(doc)+'\n','question-history.json','application/json',key='qh_json')
+    st.caption('관측 검토는 독립 첨부자료입니다. 차량 기본 도우미 보고서에는 선택 기록과 정책 요청의 지역·기간 일치 여부를 함께 담습니다. 개별 설비 계산의 감축량에 자동 적용하지 않습니다.')
+    return doc

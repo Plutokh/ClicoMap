@@ -1,0 +1,129 @@
+from copy import deepcopy
+from datetime import date
+import csv,io,json
+import numpy as np
+import pandas as pd
+import pytest
+from clicomap.planning.question_history import assess,checked
+from clicomap.reporting.question_history import summary,html_report,csv_report,chart_svg
+
+
+def material(start='2022-01-01',end='2025-01-04'):
+    dates=pd.date_range(start,end);n=len(dates)
+    obs=pd.DataFrame(dict(sgg_code=['11680']*n,date=dates,pm25=[10.]*n,quality_flag=['observed']*n,
+        is_real=[True]*n,is_interpolated=[False]*n,timezone=['Asia/Seoul']*n,
+        source_sha256=['a'*64]*n,source=['AirKorea synthetic test']*n,station_count=[1]*n))
+    return dict(observed=obs,weather=pd.DataFrame(),predictions=pd.DataFrame(),source={'model_status':'합성 관측만 사용'})
+
+
+def request(start='2025-01-01',days=4):
+    return dict(question='강남구에서 차량규제를 하면 과거 관측과 어떻게 비교할까?',region='11680',region_name='서울 강남구',start=start,days=days)
+
+
+def models(dates,observed=10.,v4=8.,selected=11.):
+    n=len(dates)
+    return pd.DataFrame(dict(sgg_code=['11680']*n,date=pd.to_datetime(dates),pm25=[observed]*n,v4=[v4]*n,selected=[selected]*n,
+        train_end=[pd.Timestamp('2021-12-31')]*n,v4_calibration_end=[pd.Timestamp('2021-12-31')]*n,
+        revision_calibration_end=[pd.Timestamp('2021-12-31')]*n))
+
+
+def test_full_windows_calendar_order_and_noncausal_difference():
+    data=material();data['observed'].loc[data['observed'].date.dt.year.eq(2025),'pm25']=0.
+    original=data['observed'].copy(deep=True);doc=assess(data,request())
+    assert [w['start'] for w in doc['windows']]==['2025-01-01','2024-01-01','2023-01-01','2022-01-01']
+    assert doc['windows'][0]['observed_full_mean']==0
+    assert doc['windows'][1]['requested_minus_prior_full_mean']==-10
+    assert len(doc['daily'])==16 and doc['policy_effect_validated'] is False
+    pd.testing.assert_frame_equal(original,data['observed'])
+    assert '政策' not in summary(doc) and '정책효과 검증' in summary(doc)
+    assert '~' not in summary(doc)  # Multiple date separators must not become Markdown strikethrough.
+
+
+@pytest.mark.parametrize('change',['missing_row','negative','nan','inf','interpolated','not_real','bad_quality'])
+def test_invalid_and_absent_days_remain_gaps_not_zero_or_full_means(change):
+    data=material();x=data['observed'];mask=x.date.eq('2025-01-02')
+    if change=='missing_row':data['observed']=x.loc[~mask]
+    elif change in ('negative','nan','inf'):x.loc[mask,'pm25']={'negative':-1.,'nan':np.nan,'inf':np.inf}[change]
+    else:
+        field,value={'interpolated':('is_interpolated',True),'not_real':('is_real',False),'bad_quality':('quality_flag','imputed')}[change]
+        x.loc[mask,field]=value
+    doc=assess(data,request());w=doc['windows'][0]
+    assert w['valid_days']==3 and w['observed_partial_mean']==10 and w['observed_full_mean'] is None
+    assert doc['daily'][1]['pm25'] is None
+    assert all(w['requested_minus_prior_full_mean'] is None for w in doc['windows'])
+    assert 'nan' not in json.dumps(doc,allow_nan=False).lower()
+
+
+def test_future_reuses_latest_available_years_without_fake_prediction():
+    doc=assess(material(),request('2030-01-01'))
+    assert doc['windows'][0]['valid_days']==0 and doc['windows'][0]['observed_partial_mean'] is None
+    assert [w['start'] for w in doc['windows'][1:]]==['2025-01-01','2024-01-01','2023-01-01']
+    assert all(w['model_metrics']['model_v4']['n']==0 for w in doc['windows'])
+
+
+def test_leap_start_not_changed_and_cross_year_duration_is_preserved():
+    doc=assess(material('2018-01-01','2025-01-04'),request('2024-02-29',2))
+    assert [w['start'] for w in doc['windows']]==['2024-02-29','2020-02-29']
+    assert {w['year'] for w in doc['skipped_years']} >= {2023,2022,2021}
+    doc=assess(material(),request('2024-12-31',3))
+    assert doc['windows'][0]['end']=='2025-01-02' and len(doc['daily'])==9
+    assert all(w['end']<'2024-12-31' for w in doc['windows'][1:])
+
+
+def test_models_use_same_dates_and_current_observation_reference_and_error_sign():
+    data=material();data['predictions']=models(['2025-01-01','2025-01-02','2025-01-03'])
+    data['predictions'].loc[1,'pm25']=99.
+    data['observed'].loc[data['observed'].date.eq('2025-01-03'),'is_interpolated']=True
+    doc=assess(data,request());w=doc['windows'][0]
+    assert w['model_metrics']['model_v4']==dict(n=1,mae=2.,rmse=2.,bias_observed_minus_model=2.)
+    assert w['model_metrics']['model_selected']==dict(n=1,mae=1.,rmse=1.,bias_observed_minus_model=-1.)
+    assert w['model_observation_mismatch_days']==1
+    assert doc['daily'][1]['model_v4'] is None and doc['daily'][3]['model_selected'] is None
+
+
+@pytest.mark.parametrize('fault',['duplicate','timezone','intraday','missing_hash','model_future','model_infinite'])
+def test_ambiguous_dates_provenance_and_lookahead_rejected(fault):
+    data=material()
+    if fault=='duplicate':data['observed']=pd.concat([data['observed'],data['observed'].iloc[[0]]])
+    if fault=='timezone':data['observed']['timezone']='UTC'
+    if fault=='intraday':data['observed'].loc[0,'date']+=pd.Timedelta(hours=1)
+    if fault=='missing_hash':data['observed'].loc[0,'source_sha256']=None
+    if fault.startswith('model_'):
+        data['predictions']=models(['2025-01-01'])
+        data['predictions'].loc[0,'train_end' if fault=='model_future' else 'v4']=pd.Timestamp('2025-01-01') if fault=='model_future' else np.inf
+    with pytest.raises(ValueError):assess(data,request())
+
+
+def test_weather_requires_24_hour_noninterpolated_quality_and_does_not_fill():
+    data=material();data['weather']=pd.DataFrame(dict(sgg_code=['11680']*2,date=pd.to_datetime(['2025-01-01','2025-01-02']),
+        temperature_2m_c=[-3.,20.],wind_speed_mean_ms=[0.,1.],pblh_m=[100.,200.],precipitation_mm=[0.,5.],
+        quality_flag=['reanalysis']*2,is_interpolated=[False]*2,valid_hours=[24,23],timezone=['Asia/Seoul']*2))
+    doc=assess(data,request());w=doc['windows'][0]['weather']
+    assert w['temperature_2m_c']==dict(valid_days=1,partial_mean=-3.)
+    assert w['wind_speed_mean_ms']==dict(valid_days=1,partial_mean=0.)
+    assert doc['daily'][1]['precipitation_mm'] is None
+
+
+def test_portable_report_csv_snapshot_and_gap_chart_are_safe():
+    data=material();data['observed'].loc[data['observed'].date.eq('2025-01-02'),'pm25']=np.nan
+    doc=assess(data,request()|{'question':'<script>alert(1)</script>','region_name':'=unsafe <img onerror=alert(1)>'})
+    html=html_report(doc);assert '<script>alert(1)</script>' not in html and '&lt;script&gt;' in html
+    chart=chart_svg(doc);assert chart.count('<polyline')==5  # requested one isolated point + final pair, and 3 intact past windows
+    rows=list(csv.DictReader(io.StringIO(csv_report(doc).lstrip('\ufeff'))))
+    assert json.loads(rows[0]['value_json'])==doc and len([r for r in rows if r['section']=='daily'])==16
+    data['source']['model_status']='changed';assert doc['source_snapshot']['model_status']!='changed'
+    altered=deepcopy(doc);altered['daily'][0]['pm25']=999
+    with pytest.raises(ValueError,match='변경'):checked(altered)
+
+
+def test_optional_assistant_attachment_frozen_and_scope_mismatch_labelled():
+    from assistant_support import spec,inputs
+    from clicomap.assistant.engine import evaluate_request
+    from clicomap.reporting.assistant_report import freeze_result,report_html,checked as checked_assistant
+    history=assess(material(),request())
+    record=freeze_result(evaluate_request(spec(),inputs()),{},historical_context=history)
+    history['daily'][0]['pm25']=999
+    assert record['historical_context']['daily'][0]['pm25']==10
+    assert '지역 또는 기간이 다릅니다' in report_html(record)
+    record['historical_context']['daily'][0]['pm25']=1000
+    with pytest.raises(ValueError,match='변경'):checked_assistant(record)

@@ -1,0 +1,108 @@
+"""Portable historical context with identical chart/table values across UI and report."""
+import csv
+from html import escape
+import io
+from clicomap.planning.documents import dumps
+from clicomap.planning.question_history import checked
+
+
+def display(value):
+    if value is None:return '미산출'
+    if type(value) is int:return f'{value:,}'
+    if type(value) is float:return f'{value:,.4f}'.rstrip('0').rstrip('.')
+    return str(value)
+
+
+def summary(doc):
+    checked(doc);r=doc['request'];w=doc['windows'][0];a=doc['availability']
+    available='유효 관측 없음' if a['first_valid'] is None else f"{a['first_valid']}부터 {a['last_valid']}까지"
+    mean='미산출' if w['observed_full_mean'] is None else display(w['observed_full_mean'])+'µg/m³'
+    text=f"{r['region_name']}의 보유 관측은 {available}입니다. 조회한 {w['start']}부터 {w['end']}까지의 유효 관측은 {w['valid_days']}/{w['expected_days']}일, 전기간 평균은 {mean}입니다."
+    if w['valid_days']!=w['expected_days']:
+        text+=' 결측이 있어 전기간 평균·과거 창과의 전기간 차이는 산출하지 않습니다. 부분평균은 별도로 표시합니다.'
+    text+=f" 이전 {len(doc['windows'])-1}개 연도의 같은 시작 월일·동일 일수 창을 함께 확인했습니다."
+    text+=' 관측 추이와 회고 모델 오차의 대조이며 정책효과 검증·미래 예보·건강편익 산출과 구분합니다.'
+    return text
+
+
+def window_rows(doc):
+    return [dict(구분='조회기간' if w['id']=='requested' else '과거 같은 시기',시작=w['start'],종료=w['end'],
+        유효일=f"{w['valid_days']}/{w['expected_days']}",부분평균=display(w['observed_partial_mean']),
+        전기간평균=display(w['observed_full_mean']),조회기간빼기과거=display(w['requested_minus_prior_full_mean']),
+        참여측정소수=', '.join(map(str,w['station_counts'])) or '미확인') for w in doc['windows']]
+
+
+def model_rows(doc):
+    result=[]
+    for w in doc['windows']:
+        for key,label in [('model_v4','기존 v4'),('model_selected','보완 선택모형')]:
+            m=w['model_metrics'][key]
+            result.append(dict(기간=w['start']+'~'+w['end'],모형=label,동일날짜대조일=m['n'],전체달력일=w['expected_days'],
+                MAE=display(m['mae']),RMSE=display(m['rmse']),평균잔차_관측빼기모델=display(m['bias_observed_minus_model']),
+                관측불일치제외일=w['model_observation_mismatch_days']))
+    return result
+
+
+def weather_rows(doc):
+    names=dict(wind_speed_mean_ms='풍속 m/s',pblh_m='혼합높이 m',precipitation_mm='강수 mm/일',temperature_2m_c='기온 °C')
+    return [dict(기간=w['start']+'~'+w['end'],변수=names[k],유효일=f"{v['valid_days']}/{w['expected_days']}",부분평균=display(v['partial_mean']))
+        for w in doc['windows'] for k,v in w['weather'].items()]
+
+
+def chart_svg(doc):
+    checked(doc);width,height=900,280;left,top,plot_w,plot_h=65,20,800,190
+    days=doc['request']['days'];peak=max([r['pm25'] for r in doc['daily'] if r['pm25'] is not None]+[1.])
+    colors=['#12617d','#a14c20','#537035','#8062a0']
+    parts=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="같은 시기 일별 PM2.5 관측 비교">',
+        '<title>같은 시작 월일·동일 일수의 일별 관측. 빈 구간은 선을 연결하지 않음.</title>',
+        f'<path d="M{left},{top}V{top+plot_h}H{left+plot_w}" fill="none" stroke="#999"/>',
+        f'<text x="4" y="{top+12}" font-size="12">{peak:.1f}</text><text x="20" y="{top+plot_h}" font-size="12">0</text>',
+        f'<text x="{left}" y="{top+plot_h+18}" font-size="12">1일</text><text x="{left+plot_w-35}" y="{top+plot_h+18}" font-size="12">{days}일</text>',
+        '<text x="4" y="265" font-size="12">PM2.5 µg/m³ · 각 창의 시작일부터 일수 · 결측 유지</text>']
+    for j,w in enumerate(doc['windows']):
+        points=[]
+        def flush():
+            if points:
+                parts.append('<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2" points="'+' '.join(points)+'"/>')
+                points.clear()
+        for row in [v for v in doc['daily'] if v['window']==w['id']]:
+            value=row['pm25']
+            if value is None:flush();continue
+            x=left+(row['relative_day']-1)/max(1,days-1)*plot_w;y=top+plot_h-value/peak*plot_h
+            points.append(f'{x:.2f},{y:.2f}')
+            parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2" fill="{colors[j]}"><title>{escape(w["start"])} · {escape(row["date"])}: {value:.4f}µg/m³</title></circle>')
+        flush()
+        parts.append(f'<text x="{left+j*198}" y="246" fill="{colors[j]}" font-size="12">{escape(w["start"])} ({w["valid_days"]}/{days}일)</text>')
+    parts.append('</svg>');return ''.join(parts)
+
+
+def _table(rows):
+    if not rows:return '<p>비교 가능한 행 없음</p>'
+    keys=list(rows[0]);return '<div class="scroll"><table><tr>'+''.join('<th>'+escape(k)+'</th>' for k in keys)+'</tr>'+''.join(
+        '<tr>'+''.join('<td>'+escape(display(r[k]))+'</td>' for k in keys)+'</tr>' for r in rows)+'</table></div>'
+
+
+def fragment(doc):
+    checked(doc)
+    return ('<h2>질문의 과거 관측·시계열 근거</h2><p>'+escape(summary(doc))+'</p>'+chart_svg(doc)+
+        '<p>농도 단위 µg/m³. 부분평균은 유효일만 집계하며 전기간 평균과 구분합니다. 평균 차이의 부호는 조회기간−과거입니다.</p>'+_table(window_rows(doc))+
+        '<h3>동일 날짜의 관측·모델 오차</h3><p>모두 µg/m³. 같은 날짜 쌍으로 대조한 회고 오차이며 신뢰도 점수·정책 검증이 아닙니다.</p>'+_table(model_rows(doc))+
+        '<h3>동시 기상 배경</h3><p>부분평균이며 기상보정·원인 기여도가 아닙니다.</p>'+_table(weather_rows(doc))+
+        '<h3>답변의 적용 범위와 다음 확인</h3><ul>'+''.join('<li>'+escape(v)+'</li>' for v in doc['limitations'])+'</ul>'+
+        '<p>추가 확인: 실제 시행일·시간, 같은 현장의 활동량·배출 측정·기상과 외부유입, 우회·동시 정책·대조지역, 실제 비용의 기간과 지급 경계를 확인하세요.</p>'+
+        '<h3>확인한 조건·출처</h3><pre>'+escape(dumps(doc['request']))+'</pre><pre>'+escape(dumps(doc['source_snapshot']))+'</pre>'+
+        '<p>기록 지문 '+escape(doc['content_hash'])+'</p>')
+
+
+def html_report(doc):
+    return ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>ClicoMap 과거 관측 근거</title><style>body{font:16px/1.65 system-ui;max-width:1100px;margin:32px auto;padding:0 24px;color:#183442}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cfd8df;padding:8px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}.scroll{overflow:auto}svg{max-width:100%;height:auto}h2,h3{color:#12617d}</style>'+
+        fragment(doc)+'<details><summary>전체 일별 기록</summary><pre>'+escape(dumps(doc))+'</pre></details></html>')
+
+
+def csv_report(doc):
+    checked(doc);out=io.StringIO(newline='');writer=csv.writer(out,lineterminator='\n')
+    writer.writerow(['section','index','value_json']);writer.writerow(['document',0,dumps(doc)])
+    for section,rows in [('window',doc['windows']),('daily',doc['daily'])]:
+        for i,row in enumerate(rows):writer.writerow([section,i,dumps(row)])
+    return '\ufeff'+out.getvalue()

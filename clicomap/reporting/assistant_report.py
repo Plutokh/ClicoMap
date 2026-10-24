@@ -9,8 +9,11 @@ from clicomap.planning.documents import dumps, fingerprint
 STATUS = {'data': '보유 자료', 'conditional': '가정에 따른 산출', 'missing': '미산출'}
 
 
-def freeze_result(result, interpretation):
+def freeze_result(result, interpretation, *, historical_context=None):
     payload = dict(result=deepcopy(result), interpretation=deepcopy(interpretation))
+    if historical_context is not None:
+        from clicomap.planning.question_history import checked as checked_history
+        payload['historical_context']=deepcopy(checked_history(historical_context))
     return dict(schema_version=1, application='ClicoMap Assistant', **payload,
                 content_hash=fingerprint(payload))
 
@@ -18,7 +21,9 @@ def freeze_result(result, interpretation):
 def checked(record):
     if record.get('schema_version') != 1 or record.get('application') != 'ClicoMap Assistant':
         raise ValueError('정책 도우미 결과 형식을 확인해 주세요.')
-    if fingerprint(dict(result=record['result'], interpretation=record['interpretation'])) != record.get('content_hash'):
+    payload=dict(result=record['result'], interpretation=record['interpretation'])
+    if 'historical_context' in record:payload['historical_context']=record['historical_context']
+    if fingerprint(payload) != record.get('content_hash'):
         raise ValueError('결과 기록이 변경되었습니다. 다시 계산해 주세요.')
     return record['result']
 
@@ -74,6 +79,13 @@ def report_html(record):
     calculation = result['calculation']
     from clicomap.reporting.detailed_report import detailed_report_html
     detailed = detailed_report_html(calculation, {spec['region']: spec['region_name']})
+    historical=''
+    if record.get('historical_context') is not None:
+        from clicomap.reporting.question_history import fragment
+        context=record['historical_context'];selected=context['request']
+        matches=all(selected.get(k)==spec.get(k) for k in ('region','start','days'))
+        note='선택한 관측 조회의 지역·기간은 정책 요청과 일치합니다. 정책 인과효과 검증을 의미하지 않습니다.' if matches else '선택한 관측 조회는 정책 요청과 지역 또는 기간이 다릅니다. 별도 조회 근거이며 이 정책의 효과 검증으로 사용하지 않습니다.'
+        historical='<p>'+text(note)+'</p>'+fragment(context)
     # Keep the existing standalone report as an escaped downloadable document
     # inside an iframe; neither template executes user HTML.
     return f'''<!doctype html><html lang="ko"><meta charset="utf-8">
@@ -87,6 +99,7 @@ iframe{{width:100%;height:900px;border:1px solid #ccdcd6}}@media print{{iframe{{
 </style><h1>정책 질문 분석 보고서</h1>
 <p>{text(calculation['calculated_at'])} · 결과 해시 {text(record['content_hash'])}</p>
 <h2>요청과 요약</h2><p>{text(spec.get('question', ''))}</p><pre>{text(summary(record))}</pre>
+{historical}
 <h2>자료와 조건부 산출</h2><table><thead><tr><th>항목</th><th>결과</th><th>상태</th><th>기준</th><th>출처</th></tr></thead><tbody>{rows}</tbody></table>
 <h2>적용 가정</h2>{bullets(result['assumptions'])}<h2>계산 방법</h2>{bullets(result['model'])}
 <h2>해석 범위와 부족한 자료</h2>{bullets(result['limitations'])}

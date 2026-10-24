@@ -222,6 +222,8 @@ def render():
     st.write(st.session_state.get('assistant_question', ''))
     for message in intake['warnings']:
         st.info(message)
+    from .question_history import render as render_history
+    historical_context=render_history(st.session_state['assistant_question'],intake,regions)
     from clicomap.assistant.cooking import is_candidate as cooking_candidate
     if cooking_candidate(st.session_state['assistant_question']):
         cooking_route=st.radio('조리매연 질문의 분석 경로',['장치 관측·포집 물질수지 검토','다른 정책 검토'],
@@ -298,7 +300,7 @@ def render():
                 inputs = PlanningInputs(tuple(geo.sgg_code), versions, capss, edges, weather,
                                         target_context=data.load_target_context())
                 result = evaluate_request(spec, inputs)
-                st.session_state['assistant_record'] = freeze_result(result, intake)
+                st.session_state['assistant_record'] = freeze_result(result, intake,historical_context=historical_context)
                 st.session_state['assistant_input_revisions'] = data.input_revision()
                 intake['fields'] = {k: deepcopy(spec[k]) for k in intake['fields'].keys() | {
                     'region', 'region_name', 'start', 'days', 'target_group', 'target_share', 'restriction', 'compliance'}}
@@ -308,7 +310,8 @@ def render():
     record = st.session_state.get('assistant_record')
     if record:
         stale = (fingerprint(spec) != fingerprint(record['result']['request']) or
-                 st.session_state.get('assistant_input_revisions') != data.input_revision())
+                 st.session_state.get('assistant_input_revisions') != data.input_revision() or
+                 fingerprint(record.get('historical_context')) != fingerprint(historical_context))
         st.subheader('3. 요약과 보고서')
         if stale:
             st.warning('조건 또는 자료가 변경되었습니다. 다시 계산하면 새 보고서를 받을 수 있습니다.')
