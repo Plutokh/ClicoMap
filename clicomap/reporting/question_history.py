@@ -26,6 +26,20 @@ def summary(doc):
     return text
 
 
+def review_answer(doc):
+    """A short factual answer from this frozen record; no new effect inference."""
+    checked(doc);r=doc['request'];window=doc['windows'][0];case=doc.get('policy_case_comparison')
+    if case:
+        event=case['announcement'];value=case['after_minus_before_observed_mean']
+        change='직전·직후3일의 완비 관측이 부족해 전후 평균 차이는 미산출입니다.' if value is None else f'직후3일과 직전3일의 관측 평균 차이(직후−직전,24시간 일평균 자료)는 {value:+,.4f}µg/m³입니다.'
+        facts=f"{r['region_name']}에 연결한 {event['date']} 공고의 차량 조건은 ‘{event['vehicle_note']}’입니다. {change}"
+    else:
+        mean=window['observed_full_mean']
+        value='전기간 평균은 미산출입니다.' if mean is None else f'전기간 관측 평균은 {display(mean)}µg/m³입니다.'
+        facts=f"{r['region_name']}의 조회기간 유효 관측은 {window['valid_days']}/{window['expected_days']}일이며 {value} 이 조회에 공고·실제 이행 사례를 연결하지 않았습니다."
+    return facts+' 이 자료는 정책의 실제 감축량·인과효과를 검증하지 않습니다. 실제 이행 강도·동시 정책·기상과 외부유입, 같은 범위의 비용과 건강 근거가 추가로 필요합니다.'
+
+
 def window_rows(doc):
     return [dict(구분='조회기간' if w['id']=='requested' else '과거 같은 시기',시작=w['start'],종료=w['end'],
         유효일=f"{w['valid_days']}/{w['expected_days']}",부분평균=display(w['observed_partial_mean']),
@@ -156,7 +170,7 @@ def _table(rows):
 
 def fragment(doc):
     checked(doc)
-    return ('<h2>질문의 과거 관측·시계열 근거</h2><p>'+escape(summary(doc))+'</p>'+case_fragment(doc)+chart_svg(doc)+
+    return ('<h2>질문의 과거 관측·시계열 근거</h2><h3>현재 자료로 답할 수 있는 범위</h3><p>'+escape(review_answer(doc))+'</p><p>'+escape(summary(doc))+'</p>'+case_fragment(doc)+chart_svg(doc)+
         '<p>농도 단위 µg/m³. 부분평균은 유효일만 집계하며 전기간 평균과 구분합니다. 평균 차이의 부호는 조회기간−과거입니다.</p>'+_table(window_rows(doc))+
         '<h3>동일 날짜의 관측·모델 오차</h3><p>모두 µg/m³. 같은 날짜 쌍으로 대조한 회고 오차이며 신뢰도 점수·정책 검증이 아닙니다.</p>'+_table(model_rows(doc))+
         '<h3>일별 관측과 모델 곡선</h3><p>각 창의 동결 일별 값만 대조합니다. 결측 구간을 연결하거나 미래 값을 만들지 않습니다. 관측만 있는 창은 모델 원장 미확보를 뜻합니다.</p>'+

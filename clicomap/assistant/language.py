@@ -10,6 +10,8 @@ PERCENT_LABELS = {'target_share': r'대상\s*(?:차량의\s*도로\s*배출\s*)?
 PERCENT_KEYS = set(PERCENT_LABELS)
 ALLOWED = {'region', 'region_name', 'start', 'days', 'target_group', *PERCENT_KEYS,
            'daily_start_hour', 'daily_end_hour'}
+DATE_UNRESOLVED = '연·월·일이 완전하지 않은 날짜는 추정하지 않습니다. 시작일과 비교 기간을 직접 확인해 주세요.'
+FULL_DATE = re.compile(r'(?<!\d)(?:(\d{4})-(\d{2})-(\d{2})|(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일|(\d{4})\.(\d{1,2})\.(\d{1,2})\.?)(?!\d)')
 UNSUPPORTED = (r'혼잡\s*통행료|주차\s*요금|대중교통|증편|저배출\s*구역|재택|도로\s*청소|사업장|공장|산업|전기차|보조금|통행료'
                r'|보일러|히트펌프|공사장|건설기계|세륜|방진막|살수|재비산|항만|선박|육상전원|하역|농업|축산|축사'
                r'|분뇨|비료|암모니아|영농|소각|조리|급식|도료|용제|세탁소|주유소|집진|탈질|탈황|발전소'
@@ -22,6 +24,33 @@ UNSUPPORTED = (r'혼잡\s*통행료|주차\s*요금|대중교통|증편|저배�
 
 def _normal(value):
     return re.sub(r'\s+', '', value.replace('특별시', '').replace('광역시', '').replace('특별자치시', ''))
+
+
+def default_question_goal(text):
+    """Bounded recommendation only; the user can always choose the other purpose."""
+    hypothetical=r'가정|만약|한다면|한다고|할\s*때|하면|계획|시나리오|예정'
+    historical=(re.search(r'공고|발령|비상저감조치',text) and re.search(r'과거|실제|당시|지난|전후|관측|실측|이행',text))
+    return 'historical_review' if historical and not re.search(hypothetical,text) else 'scenario'
+
+
+def _calendar(text):
+    explicit=[]
+    for match in FULL_DATE.finditer(text):
+        values=[int(v) for v in match.groups() if v is not None]
+        try:day=date(*values)
+        except ValueError:raise ValueError('달력에 존재하는 연·월·일을 확인해 주세요.') from None
+        explicit.append((day.isoformat(),match.start(),match.end()))
+    remainder=FULL_DATE.sub(' ',text)
+    partial_patterns=[r'(?<!\d)\d{1,2}\s*월\s*\d{1,2}\s*일',r'(?<![\d-])\d{1,2}\s*일(?=\s*(?:부터|까지|에))']
+    incomplete=False
+    for pattern in partial_patterns:
+        incomplete |= bool(re.search(pattern,remainder))
+        remainder=re.sub(pattern,' ',remainder)
+    range_days=None
+    if len(explicit)==2 and re.fullmatch(r'\s*(?:부터|~|–|—|-)\s*',text[explicit[0][2]:explicit[1][1]]):
+        range_days=(date.fromisoformat(explicit[1][0])-date.fromisoformat(explicit[0][0])).days+1
+        if range_days<1:raise ValueError('날짜 범위의 종료일이 시작일보다 앞섭니다.')
+    return explicit,remainder,incomplete,range_days
 
 
 def validate_fields(fields, regions):
@@ -69,19 +98,22 @@ def _local(text, regions):
         fields.update(region=matches[0]['code'], region_name=matches[0]['name'])
     elif len(matches) > 1:
         warnings.append('지역이 여러 곳이거나 이름이 모호합니다. 한 시군구를 직접 선택해 주세요.')
-    days = re.search(r'(?<![\d-])(\d+)\s*일(?:\s*간)?', text)
+    dates,duration_text,incomplete,range_days=_calendar(text)
+    if incomplete:warnings.append(DATE_UNRESOLVED)
+    days = re.search(r'(?<![\d-])(\d+)\s*일(?!\s*(?:부터|까지|에))(?:\s*간)?', duration_text)
     if days:
         fields['days'] = int(days[1])
     else:
         for word, count in [('하루', 1), ('이틀', 2), ('사흘', 3), ('나흘', 4), ('닷새', 5), ('일주일', 7)]:
-            if word in text:
+            if word in duration_text:
                 fields['days'] = count
                 break
-    dates = re.findall(r'(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)', text)
     if dates:
-        fields['start'] = dates[0]
-        if len(dates) == 2 and re.search(r'부터|~|까지', text) and 'days' not in fields:
-            fields['days'] = (date.fromisoformat(dates[1]) - date.fromisoformat(dates[0])).days + 1
+        fields['start'] = dates[0][0]
+        if range_days is not None:
+            if 'days' in fields and fields['days']!=range_days:raise ValueError('날짜 범위와 명시한 시행 일수가 다릅니다. 조건을 확인해 주세요.')
+            fields['days']=range_days
+        elif len(dates)>1:warnings.append('여러 날짜 중 첫 날짜를 시작일 후보로 읽었습니다. 비교할 한 기간을 직접 확인해 주세요.')
     for key, label in PERCENT_LABELS.items():
         found = re.search(label + r'\s*(?:을|를|은|는|이|가|:)?\s*([-+]?\d+(?:\.\d+)?)\s*%', text)
         if found:
@@ -105,12 +137,16 @@ def interpret(text, regions, previous=None, *, use_llm=False):
     if not isinstance(text, str) or not 1 <= len(text.strip()) <= 4000:
         raise ValueError('질문을 1~4,000자로 입력해 주세요.')
     fields, kind, warnings = _local(text, regions)
+    local_fields=deepcopy(fields)
     interpreter = 'local'
     if use_llm:
         from .provider import extract
         try:
             response = extract(text, regions, previous)
             extra = validate_fields(response['fields'], regions)
+            if DATE_UNRESOLVED in warnings:
+                for key in ('start','days'):
+                    if key not in local_fields:extra.pop(key,None)
             # Explicit local slots take precedence; language classification can
             # never override a detected unsupported/compound mechanism.
             fields = {**extra, **fields}
@@ -124,7 +160,11 @@ def interpret(text, regions, previous=None, *, use_llm=False):
     if followup:
         kind = 'vehicle_restriction'
     if kind == 'vehicle_restriction' and previous and previous.get('policy_kind') == kind:
-        fields = {**validate_fields(previous.get('fields', {}), regions), **fields}
+        prior=validate_fields(previous.get('fields', {}), regions)
+        if DATE_UNRESOLVED in warnings:
+            for key in ('start','days'):
+                if key not in fields:prior.pop(key,None)
+        fields = {**prior, **fields}
         if any('지역이 여러 곳' in message for message in warnings):
             fields.pop('region', None)
             fields.pop('region_name', None)

@@ -80,6 +80,7 @@ def render(question):
         st.caption('모든 구간의 양쪽 전체전력W와 단가를 입력해야 에너지비 차이를 계산합니다. 정지 중 대기전력을0으로 가정하려면 명시해야 합니다. 과거KCA비용에서W를 역산하지 않습니다.')
     confirmed=st.checkbox('완전혼합·구간별 일정 조건·관측 주장과 대용·가정의 경계를 확인했습니다',key='iq_confirmed')
     segments=edited.astype(object).where(pd.notna(edited),None).to_dict('records')
+    st.session_state['iq_snapshot_segments']=segments
     request=dict(question=question,space_note=space,volume_evidence=ve,initial_evidence=ie,reference_house_id=house,
         volume_m3=volume,initial_ug_m3=initial,segments=segments,price_krw_kwh=tariff,price_note=price_note,confirmed=confirmed)
     if st.button('실내 운전 일정으로 계산하기',key='iq_calculate'):

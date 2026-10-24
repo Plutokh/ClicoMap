@@ -5,7 +5,7 @@ from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.question_history import load_history,revisions,load_policy_cases,case_revisions
 from clicomap.planning.question_history import assess
 from clicomap.planning.documents import dumps,fingerprint
-from clicomap.reporting.question_history import summary,window_rows,model_rows,weather_rows,chart_svg,model_chart_svg,model_daily_rows,html_report,csv_report
+from clicomap.reporting.question_history import summary,review_answer,window_rows,model_rows,weather_rows,chart_svg,model_chart_svg,model_daily_rows,html_report,csv_report
 
 
 @st.cache_data(max_entries=8,show_spinner=False)
@@ -52,7 +52,7 @@ def _case_inputs(region):
         return events
 
 
-def render(question,intake,regions):
+def render(question,intake,regions,*,review=False):
     st.subheader('1-1. 질문의 과거 관측 근거')
     st.caption('지역·기간을 확인해 시계열과 모델 오차를 먼저 살펴볼 수 있습니다. 시설 배출·실내 노출·정책 인과효과와 구분한 지역 대기 PM2.5 배경입니다.')
     if not regions:
@@ -63,7 +63,7 @@ def render(question,intake,regions):
         fields=intake['fields'];st.session_state.update(qh_question=question,qh_record=None,
             qh_region=fields.get('region'),qh_start=date.fromisoformat(fields['start']) if fields.get('start') else None,qh_days=fields.get('days',30))
     names={r['code']:r['name'] for r in regions}
-    with st.expander('과거 관측·시계열 비교 조건',expanded=False):
+    with st.expander('과거 관측·시계열 비교 조건',expanded=review):
         a,b,c=st.columns(3)
         region=a.selectbox('관측 비교 시군구',list(names),index=None,format_func=names.get,key='qh_region',on_change=_clear_case)
         start=b.date_input('관측 비교 시작일',value=None,min_value=date(2000,1,1),max_value=date(2100,12,31),key='qh_start',on_change=_clear_case)
@@ -89,7 +89,7 @@ def render(question,intake,regions):
     if not doc:return None
     if doc['request']!=request or st.session_state.get('qh_revision')!=revision:
         st.warning('관측 비교 조건 또는 자료가 변경되었습니다. 다시 조회해야 관측 보고서를 받을 수 있습니다.');return None
-    st.write(summary(doc));st.markdown(chart_svg(doc),unsafe_allow_html=True)
+    st.write(review_answer(doc) if review else summary(doc));st.markdown(chart_svg(doc),unsafe_allow_html=True)
     if doc.get('policy_case_comparison'):
         from clicomap.reporting.question_history import case_rows
         case=doc['policy_case_comparison'];event=case['announcement']

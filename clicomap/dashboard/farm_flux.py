@@ -106,6 +106,7 @@ def render(question):
                           'base_temperature','policy_temperature','base_pressure','policy_pressure','evidence','note'])
         st.caption('표를 가로로 이동해 유입 농도·온도·압력·근거를 입력하세요. 농도와 유량은 동시 구간의 같은 체적·수분 기준이어야 합니다. 한 행에 가정이 섞이면 행 근거를 가정으로 두고 항목별 출처를 적으세요. NH3는 온도·압력이 필수입니다.')
         rows = edited.astype(object).where(pd.notna(edited),None).to_dict('records')
+        st.session_state['ff_snapshot_rows']=rows
         with st.expander('같은 기간·범위의 비용 시나리오 (선택)'):
             a,b = st.columns(2)
             base_cost = a.number_input('기준 입력 비용 원', min_value=0., value=None, key='ff_base_cost')

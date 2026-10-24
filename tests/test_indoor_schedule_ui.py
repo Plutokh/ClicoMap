@@ -73,3 +73,22 @@ def test_switching_question_removes_indoor_result_without_road_inputs(app):
     assert app.session_state['iq_record'] is None
     assert not {'iq_html','iq_csv','iq_json'} & {x.key for x in app.get('download_button')}
     assert app.selectbox(key='hc_hp').value is None
+
+
+def test_purpose_switch_preserves_edited_schedule_and_inputs(app):
+    open_example(app)
+    editor='iq_editor_'+str(app.session_state['iq_editor_revision'])
+    app.session_state[editor]={'edited_rows':{0:{'hours':3.5,'label':'수정한 체류 구간'}},'added_rows':[],'deleted_rows':[]}
+    app.number_input(key='iq_initial_ug_m3').set_value(45.).run()
+    assert app.session_state['iq_snapshot_segments'][0]['hours']==3.5
+    purpose=next(x.key for x in app.radio if x.key.startswith('assistant_goal_'))
+    app.radio(key=purpose).set_value('historical_review').run()
+    assert not app.exception and not any(x.key=='iq_calculate' for x in app.button)
+    app.radio(key=purpose).set_value('scenario').run()
+    assert not app.exception
+    assert app.number_input(key='iq_initial_ug_m3').value==45.
+    app.checkbox(key='iq_confirmed').check()
+    app.button(key='iq_calculate').click().run()
+    assert not app.exception and not app.error
+    assert app.session_state['iq_record']['request']['segments'][0]['label']=='수정한 체류 구간'
+    assert app.session_state['iq_record']['request']['segments'][0]['hours']==3.5

@@ -69,3 +69,22 @@ def test_missing_public_pm_and_switch_question_keep_original_routes(app):
     assert not app.exception and app.session_state['ff_record'] is None
     assert app.number_input(key='iq_volume_m3').value is None
     assert not {'ff_html','ff_csv','ff_json'} & {x.key for x in app.get('download_button')}
+
+
+def test_purpose_switch_preserves_edited_flux_rows_and_cost(app):
+    app.button(key='assistant_farm_example').click().run()
+    app.radio(key='ff_mode').set_value('같은 기간의 조건 비교').run()
+    app.button(key='ff_example').click().run()
+    editor='ff_editor_'+str(app.session_state['ff_revision'])
+    app.session_state[editor]={'edited_rows':{0:{'label':'수정한 배출 구간'}},'added_rows':[],'deleted_rows':[]}
+    app.number_input(key='ff_base_cost').set_value(57.).run()
+    assert app.session_state['ff_snapshot_rows'][0]['label']=='수정한 배출 구간'
+    purpose=next(x.key for x in app.radio if x.key.startswith('assistant_goal_'))
+    app.radio(key=purpose).set_value('historical_review').run()
+    assert not app.exception and not any(x.key=='ff_calculate' for x in app.button)
+    app.radio(key=purpose).set_value('scenario').run()
+    assert not app.exception and app.number_input(key='ff_base_cost').value==57.
+    app.checkbox(key='ff_confirmed').check()
+    app.button(key='ff_calculate').click().run()
+    assert not app.exception and not app.error
+    assert app.session_state['ff_record']['request']['rows'][0]['label']=='수정한 배출 구간'

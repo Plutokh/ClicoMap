@@ -209,3 +209,14 @@ def test_case_scope_and_source_require_explicit_matching_selection(fault):
     if fault=='source':data['source']['policy_case_catalog']=None
     if fault=='unselected':r.pop('event_id')
     with pytest.raises(ValueError):assess(data,r)
+
+
+def test_short_review_answer_uses_frozen_facts_and_preserves_causal_boundary():
+    from clicomap.reporting.question_history import review_answer
+    data,r=case_material();doc=assess(data,r);before=deepcopy(doc)
+    answer=review_answer(doc)
+    assert '미시행' in answer and '-4.0000µg/m³' in answer and '직후3일과 직전3일' in answer
+    assert '인과효과를 검증하지 않습니다' in answer
+    assert answer in html_report(doc) and doc==before
+    plain=assess(material(),request('2030-01-01'))
+    assert '전기간 평균은 미산출' in review_answer(plain) and '사례를 연결하지 않았습니다' in review_answer(plain)

@@ -222,8 +222,35 @@ def render():
     st.write(st.session_state.get('assistant_question', ''))
     for message in intake['warnings']:
         st.info(message)
+    from clicomap.assistant.language import default_question_goal
+    goals=['scenario','historical_review']
+    goal=st.radio('이번 질문의 목적',goals,index=goals.index(default_question_goal(st.session_state['assistant_question'])),
+        format_func=lambda value:'계획·가정의 비용·효과 비교' if value=='scenario' else '지난 조치의 공고·관측 검토',
+        key='assistant_goal_'+fingerprint(st.session_state['assistant_question']),horizontal=True)
+    st.caption('공고·발령의 과거 검토가 명확한 표현은 관측 검토를 추천합니다. 목적을 직접 바꿀 수 있으며 수치나 정책 조건을 자동 설정하지 않습니다.')
+    # Detach hidden policy widgets from Streamlit cleanup when changing purpose.
+    prefixes=('as_','vc_','bl_','hc_','hd_','du_','ck_','vl_','iq_','ff_','fi_','proposal_',
+        'assistant_boiler_route_','assistant_cooking_route_','assistant_voc_route_',
+        'assistant_dust_route_','assistant_farm_route_','assistant_indoor_route_')
+    if goal=='historical_review':
+        # Keep the editor's returned rows as new input data, never assign its widget state.
+        for snapshot,rows,revision in [('ff_snapshot_rows','ff_rows','ff_revision'),
+                                       ('iq_snapshot_segments','iq_segments','iq_editor_revision')]:
+            if snapshot in st.session_state:
+                st.session_state[rows]=st.session_state.pop(snapshot)
+                st.session_state[revision]=st.session_state.get(revision,0)+1
+        for key in list(st.session_state):
+            ephemeral=(key.endswith(('_calculate','_example','_html','_csv','_json')) or
+                       (key.startswith(('ff_editor_','iq_editor_')) and key.rsplit('_',1)[-1].isdigit()))
+            if not ephemeral and (key.startswith(prefixes) or key=='assistant_emissions_method'):
+                st.session_state[key]=st.session_state[key]
     from .question_history import render as render_history
-    historical_context=render_history(st.session_state['assistant_question'],intake,regions)
+    historical_context=render_history(st.session_state['assistant_question'],intake,regions,review=goal=='historical_review')
+    if goal=='historical_review':
+        st.session_state['assistant_record']=None
+        if historical_context is None:st.info('지역·날짜·일수를 확인하거나 실제 공고 사례를 명시적으로 선택한 뒤 관측을 조회해 주세요.')
+        st.caption('이 목적에서는 공고·관측 근거를 검토합니다. 실제 이행 강도·정책 인과효과·전체 비용·건강편익을 가정 계산으로 채우지 않습니다. 계획을 비교하려면 위에서 가정 비교를 선택하세요.')
+        return
     from clicomap.assistant.cooking import is_candidate as cooking_candidate
     if cooking_candidate(st.session_state['assistant_question']):
         cooking_route=st.radio('조리매연 질문의 분석 경로',['장치 관측·포집 물질수지 검토','다른 정책 검토'],
