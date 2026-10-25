@@ -74,6 +74,7 @@ def test_missing_and_zero_are_distinct_fractional_values_not_rounded():
     from clicomap.reporting.bus_operations import chart_svg
     svg=chart_svg(out)
     assert '공고일=0' in svg
+    assert '2025-01-15 → 2025-01-29' in svg and '~' not in svg
     # Fourteen valid points, one missing day: two segments adjacent to the gap are absent.
     assert svg.count('<circle ')==14 and svg.count('<line x1=')==13  # twelve segments + event line
 

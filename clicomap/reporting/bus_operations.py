@@ -49,7 +49,7 @@ def chart_svg(context):
                 parts.append(f'<line x1="{previous[0]:.2f}" y1="{previous[1]:.2f}" x2="{x:.2f}" y2="{y:.2f}" stroke="{color}"/>')
             parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2" fill="{color}"><title>{escape(row["date"])}: {row["trips"]}</title></circle>')
             previous = (x,y)
-        parts.append(f'<text x="{35+(index%2)*365}" y="{185+(index//2)*17}" font-size="11" fill="{colors[index%len(colors)]}">{escape(p["start"])}~{escape(p["end"])}</text>')
+        parts.append(f'<text x="{35+(index%2)*365}" y="{185+(index//2)*17}" font-size="11" fill="{colors[index%len(colors)]}">{escape(p["start"])} → {escape(p["end"])}</text>')
     case = context.get('case_comparison')
     if case and periods:
         day0 = (date.fromisoformat(case['event_date'])-date.fromisoformat(periods[0]['start'])).days
