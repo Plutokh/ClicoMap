@@ -46,7 +46,8 @@ def parse(path, source, district_codes):
         found = re.search(r'(\S+구)',address)
         district = found.group(1) if found else ''
         # Only exact source-address district matches; no nearest-road or border transfer.
-        region = district_codes.get(district,'') if address.startswith(('서울시 ','서울특별시 ')) else ''
+        # Observed city spelling variants; preserve the published address itself.
+        region = district_codes.get(district,'') if re.match(r'^서울(?:특별시|시)?(?:[\s,]|$)',address) else ''
         counts = row[6:30]
         if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or v<0 or int(v)!=v) for v in counts):
             raise ValueError('Invalid hourly count')
@@ -80,7 +81,7 @@ def main():
     keys = ['date','station_id','direction','movement']
     if panel.duplicated(keys).any():
         raise ValueError('Duplicate station-direction-movement day')
-    path = OUT/'raw/daily.parquet'
+    path = OUT/'raw/daily-v2.parquet'
     panel.sort_values(['date','station_key']).to_parquet(path,index=False)
     stats = []
     for month,part in panel.groupby(panel.date.str[:7],sort=True):
@@ -88,9 +89,11 @@ def main():
             districts=part.loc[part.region.ne(''),'region'].nunique(),complete_days=int(part.complete_day_count.notna().sum()),
             missing_hours=int((24-part.valid_hours).sum()),all_zero_suspect_days=int(part.all_zero_suspect.sum()),
             unmapped_rows=int(part.region.eq('').sum())))
-    result = dict(version=1,reviewed_on='2026-10-25',grain='station_direction_movement_KST_calendar_day',
+    result = dict(version=2,reviewed_on='2026-10-25',grain='station_direction_movement_KST_calendar_day',
         panel=dict(path=path.relative_to(ROOT).as_posix(),sha256=sha(path),rows=len(panel)),months=stats,duplicate_keys=0,
-        address_mapping=dict(file=geo.relative_to(ROOT).as_posix(),sha256=sha(geo),method='exact published Seoul address district; boundary effects not verified'),
+        address_mapping=dict(file=geo.relative_to(ROOT).as_posix(),sha256=sha(geo),method='exact district plus observed Seoul city-prefix variants; original address preserved; boundary effects not verified',
+            reviewed_aliases=[dict(station_id='D-10',address_raw='서울시, 노원구 공릉동 280-2',region='11350'),
+                              dict(station_id='B-32',address_raw='서울 강서구 개화동 280-2',region='11500')]),
         hourly_definition='0시 means 00:00 through 01:00 in the published legend; 24 source cells form the calendar day.',
         zeros='Published numeric zero retained. All-24-hour zero days flagged suspect and excluded from complete totals; absence of traffic not independently verified.',
         day_label='Source weekday labels mark public holidays as 일. Calendar weekday is separately derived; holiday matching is not assumed.',
@@ -98,7 +101,7 @@ def main():
         sources=[dict(id=s['id'],path=s['path'],sha256=s['sha256'],bytes=s['bytes'],url=s['url'],
             observation_month=s.get('observation_month'),publication_date=s.get('publication_date'),reused=s.get('reused',False))
             for s in manifest['sources']],code_sha256=sha(Path(__file__)))
-    (OUT/'validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n','utf-8',newline='\n')
+    (OUT/'validation-v2.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n','utf-8',newline='\n')
     print(json.dumps(dict(months=stats,rows=len(panel),duplicates=0),ensure_ascii=False,indent=2))
 
 

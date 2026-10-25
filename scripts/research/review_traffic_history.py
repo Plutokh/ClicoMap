@@ -6,7 +6,7 @@ import json
 import platform
 
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'data/traffic_history/2026-10-25/review.ipynb'
+OUT=ROOT/'data/traffic_history/2026-10-25/review-v2.ipynb'
 
 
 def markdown(text):return dict(cell_type='markdown',metadata={},source=text.splitlines(keepends=True))
@@ -24,7 +24,8 @@ def main():
 ## 방법·적용 범위
 원본 해시를 먼저 검증한다. 제품에서 결정한 고정 지점 집합을 선택 조건으로만 가져오고,
 합계는 openpyxl 원문 행의24개 시간 수치를 직접 더해 교차 검증한다.
-결측·공휴일·다른 측정 경계는 README와 validation.json에 보존한다.
+결측·공휴일·다른 측정 경계는 README와 validation-v2.json에 보존한다.
+원문의 서울시 쉼표·서울 약칭을 처리한 v2이며 v1 원장과 검수본도 그대로 보존한다.
 '''),code('''from pathlib import Path
 import hashlib,json,sys
 import openpyxl
@@ -39,7 +40,7 @@ for source in manifest['sources']:
     body=(root/source['path']).read_bytes()
     assert len(body)==source['bytes'] and hashlib.sha256(body).hexdigest()==source['sha256']
 print('Three original source receipts verified; January2024 reused, not freshly downloaded.')
-'''),markdown('## 자료 품질'),code('''validation=json.loads((folder/'validation.json').read_text('utf-8'))
+'''),markdown('## 자료 품질'),code('''validation=json.loads((folder/'validation-v2.json').read_text('utf-8'))
 assert validation['duplicate_keys']==0
 print(json.dumps(validation['months'],ensure_ascii=False,indent=2))
 '''),markdown('## 같은 정책일의 원문 합계 검산'),code('''from clicomap.data_access.question_history import load_history

@@ -14,7 +14,7 @@ CODE=('data_access','planning','reporting')
 
 def revisions(repository=REPOSITORY):
     root=Path(repository);folder=root/FOLDER
-    files=[folder/'source_manifest.json',folder/'validation.json',folder/'raw/daily.parquet',
+    files=[folder/'source_manifest.json',folder/'validation-v2.json',folder/'raw/daily-v2.parquet',
            folder/'raw/topis_volume_202501.xlsx',folder/'raw/topis_volume_2025_catalogue.json',
            root/'clicomap/data/raw/road_expansion_2026-10-22/topis_volume_202401.xlsx']
     files += [root/f'clicomap/{part}/traffic_history.py' for part in CODE]
@@ -27,9 +27,9 @@ def load_traffic(region,repository=REPOSITORY):
         raise ValueError('교통 관측의 시군구 코드를 확인하세요.')
     if not region.startswith('11'):
         return None
-    manifest_path=folder/'source_manifest.json';validation_path=folder/'validation.json'
+    manifest_path=folder/'source_manifest.json';validation_path=folder/'validation-v2.json'
     manifest=json.loads(manifest_path.read_text('utf-8'));validation=json.loads(validation_path.read_text('utf-8'))
-    if manifest.get('version')!=1 or validation.get('version')!=1:
+    if manifest.get('version')!=1 or validation.get('version')!=2:
         raise ValueError('교통 관측 검수 버전을 확인하세요.')
     sources=manifest['sources']
     if len(sources)!=3 or len({s['id'] for s in sources})!=3:
@@ -50,7 +50,7 @@ def load_traffic(region,repository=REPOSITORY):
     if checked!=validation.get('sources'):
         raise ValueError('교통 자료와 본문 검수 출처가 다릅니다.')
     panel_path=(root/validation['panel']['path']).resolve()
-    if panel_path!=(folder/'raw/daily.parquet').resolve() or digest(panel_path)!=validation['panel']['sha256']:
+    if panel_path!=(folder/'raw/daily-v2.parquet').resolve() or digest(panel_path)!=validation['panel']['sha256']:
         raise ValueError('교통 일별 원장이 검수 기록과 다릅니다.')
     panel=pd.read_parquet(panel_path)
     if len(panel)!=validation['panel']['rows']:

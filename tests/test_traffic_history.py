@@ -152,7 +152,7 @@ def test_verified_source_and_cache_guards(tmp_path,change):
     from clicomap.data_access.traffic_history import load_traffic,revisions,FOLDER,CODE
     root=Path.cwd();folder=root/FOLDER
     manifest=json.loads((folder/'source_manifest.json').read_text('utf-8'))
-    files=[FOLDER/'source_manifest.json',FOLDER/'validation.json',FOLDER/'raw/daily.parquet']
+    files=[FOLDER/'source_manifest.json',FOLDER/'validation-v2.json',FOLDER/'raw/daily-v2.parquet']
     files += [Path(s['path']) for s in manifest['sources']]
     files += [Path(f'clicomap/{part}/traffic_history.py') for part in CODE]
     for name in files:
@@ -165,7 +165,33 @@ def test_verified_source_and_cache_guards(tmp_path,change):
         manifest['sources'][1]['url']='https://unverified.example/traffic'
         (tmp_path/FOLDER/'source_manifest.json').write_text(json.dumps(manifest),'utf-8')
     else:
-        path=tmp_path/FOLDER/'validation.json';doc=json.loads(path.read_text('utf-8'))
+        path=tmp_path/FOLDER/'validation-v2.json';doc=json.loads(path.read_text('utf-8'))
         doc['panel']['path']='../outside.parquet';path.write_text(json.dumps(doc),'utf-8')
     assert revisions(tmp_path)!=before
     with pytest.raises(ValueError):load_traffic('11680',tmp_path)
+
+
+def test_observed_seoul_address_aliases_preserve_source_and_do_not_map_gyeonggi(tmp_path):
+    import openpyxl
+    from scripts.research.build_traffic_history import parse
+    book=openpyxl.Workbook();sheet=book.active
+    sheet.append(['일자','요일','지점명','지점번호','방향','구분']+[f'{h}시' for h in range(24)])
+    locations=book.create_sheet('수집지점 주소 및 좌표');locations.append(['지점번호','명칭','유형','위도','경도','주소',None,None,None])
+    addresses=['서울시 노원구 합성','서울특별시 노원구 합성','서울시, 노원구 합성','서울 노원구 합성','경기도 노원구 합성']
+    for i,address in enumerate(addresses):
+        sheet.append([20250101,'일','합성',str(i),'유입','합성구간']+[1]*24)
+        locations.append([str(i),'합성','합성',37.5,127.,address,None,None,None])
+    path=tmp_path/'source.xlsx';book.save(path)
+    result=parse(path,dict(observation_month='2025-01',id='synthetic',sha256='a'*64,path='synthetic.xlsx'),{'노원구':'11350'})
+    assert list(result.region)==['11350']*4+[''] and list(result.address)==addresses
+
+
+def test_corrected_mapping_keeps_v1_frozen_and_adds_only_reviewed_alias_sites():
+    from clicomap.data_access.traffic_history import load_traffic
+    from clicomap.data_access.replay_predictions import digest
+    folder=Path('data/traffic_history/2026-10-25')
+    old=json.loads((folder/'validation.json').read_text('utf-8'));new=json.loads((folder/'validation-v2.json').read_text('utf-8'))
+    assert digest(Path(old['panel']['path']))==old['panel']['sha256']
+    assert all(m['unmapped_rows']==620 for m in old['months']) and all(m['unmapped_rows']==496 for m in new['months'])
+    assert any(r['station_id']=='D-10' for r in load_traffic('11350')['rows'])
+    assert any(r['station_id']=='B-32' for r in load_traffic('11500')['rows'])
