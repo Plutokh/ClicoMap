@@ -102,6 +102,15 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
     if 'answer_scope' in doc:
         from .question_requirements import render as render_scope
         render_scope(doc['answer_scope'])
+    if doc.get('comparability_context'):
+        from clicomap.reporting import history_comparability as comparability_report
+        context=doc['comparability_context']
+        with st.expander('비교 기간의 요일·PM·기상 자료 점검',expanded=False):
+            st.write(comparability_report.summary(context));st.dataframe(comparability_report.period_rows(context),hide_index=True,width='stretch')
+            st.dataframe(comparability_report.comparison_rows(context),hide_index=True,width='stretch')
+            st.caption('기상 평균 차이는 오른쪽−왼쪽입니다. 양쪽 전기간 완비 변수만 산출하며 기상보정이 아닙니다.')
+            st.dataframe(comparability_report.label_rows(context),hide_index=True,width='stretch')
+            for note in context['limitations']:st.caption(note)
     st.markdown(chart_svg(doc),unsafe_allow_html=True)
     if doc.get('policy_case_comparison'):
         from clicomap.reporting.question_history import case_rows,case_weather_rows,case_weather_difference_rows,context_notice,context_activity_rows,context_validation_rows,context_end_description,context_narrative_rows,context_narrative_scope,context_source_note

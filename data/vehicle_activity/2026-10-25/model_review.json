@@ -1,0 +1,34 @@
+{
+  "conditional_totals": {
+    "NOx": {
+      "reference_kg": 1.3968493066163965,
+      "policy_kg": 0.7523820467678712,
+      "reduction_kg": 0.6444672598485253
+    },
+    "PM2.5": {
+      "reference_kg": 0.02604883230089337,
+      "policy_kg": 0.01679489341274732,
+      "reduction_kg": 0.00925393888814605
+    }
+  },
+  "reference_vkt": 2884.0,
+  "source_daily_km": 144.2,
+  "separate_size_daily_km": 195,
+  "calendar_case": {
+    "left": "case-before",
+    "right": "case-after",
+    "label": "직후3일 − 직전3일",
+    "calendar_weekday_mix_equal": false,
+    "valid_pm_weekday_mix_equal": false,
+    "full_weather_difference_right_minus_left": {
+      "wind_speed_mean_ms": 0.2768261999999999,
+      "pblh_m": 84.6640228133333,
+      "precipitation_mm": -0.08964538666666666,
+      "temperature_2m_c": 0.21130370999999992
+    },
+    "weather_adjusted": false,
+    "causal_effect_validated": false
+  },
+  "confidence_score": null,
+  "source_manifest_sha256": "3778f218176c1d605f2035d9689b449b9ec22fc69a23b913ce1c992b1ad6be1e"
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "source_manifest_sha256": "3778f218176c1d605f2035d9689b449b9ec22fc69a23b913ce1c992b1ad6be1e",
+  "reused_sources_sha256": "70b4e4353fc9004cb2f89a7f2f33492837ebf0430d784f38f5e694d6c351ec87",
+  "builder_sha256": "c5570c72385549ad09606116fe105bb2f2dc692ff37acbf6d200abd4d6fd3840",
+  "output_sha256": "f7406b273981d24ce4ad177fe0a7e61c43e0ec8b455720b5f64f6ef1abf75908",
+  "rows": 3186,
+  "profiles": [
+    {
+      "source_id": "size_daily_2025_all",
+      "source_rows": 34,
+      "derived_cells": 612,
+      "zero_cells": 0,
+      "missing_cells": 0,
+      "omitted_region_cells": 0
+    },
+    {
+      "source_id": "size_daily_2025_business",
+      "source_rows": 34,
+      "derived_cells": 612,
+      "zero_cells": 0,
+      "missing_cells": 34,
+      "omitted_region_cells": 34
+    },
+    {
+      "source_id": "size_daily_2025_private",
+      "source_rows": 34,
+      "derived_cells": 612,
+      "zero_cells": 0,
+      "missing_cells": 0,
+      "omitted_region_cells": 0
+    },
+    {
+      "source_id": "fuel_daily_2025_all",
+      "source_rows": 25,
+      "derived_cells": 450,
+      "zero_cells": 0,
+      "missing_cells": 1,
+      "omitted_region_cells": 1
+    },
+    {
+      "source_id": "fuel_daily_2025_business",
+      "source_rows": 25,
+      "derived_cells": 450,
+      "zero_cells": 0,
+      "missing_cells": 36,
+      "omitted_region_cells": 36
+    },
+    {
+      "source_id": "fuel_daily_2025_private",
+      "source_rows": 25,
+      "derived_cells": 450,
+      "zero_cells": 0,
+      "missing_cells": 1,
+      "omitted_region_cells": 1
+    }
+  ],
+  "provinces": 17,
+  "regions_including_national": 18,
+  "method": "2025_published_measurement_summary",
+  "pre2025_method": "weighted_survey_estimate",
+  "method_break_year": 2025,
+  "annual_total_available": false,
+  "joint_age_fuel_size_vkt_available": false,
+  "district_road_vkt_observed": false,
+  "sample_counts_available": false,
+  "zero_interpretation": "Source zero retained; cannot distinguish absent fleet vs absent sample. Not an applicable positive proxy.",
+  "aggregate_interpretation": "계 rows overlap detail rows. Means cannot be summed; sample counts/weights not published here.",
+  "application": "Optional province-category proxy only with explicit acknowledgement; never splice growth with pre2025 estimates."
+}

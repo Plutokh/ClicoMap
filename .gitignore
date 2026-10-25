@@ -68,6 +68,7 @@ clicomap/data/earth_engine/
 /data/policy_history/*/raw/
 /data/traffic_history/*/raw/
 /data/traffic_speed/*/raw/
+/data/vehicle_activity/*/raw/
 /tmp/
 .env
 .env.*

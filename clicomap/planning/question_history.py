@@ -244,6 +244,10 @@ def assess(data,request):
         if ('speed_link_id' not in r or data['speed_data'].get('source_version')!=payload['source_snapshot'].get('traffic_speed')):
             raise ValueError('선택한 속도 링크와 출처 스냅샷이 다릅니다.')
         payload['speed_context']=compare_speed(data['speed_data'],summaries,r['region'],r['speed_link_id'],None if event is None else event['date'])
+    if 'comparability' in data['source']:
+        from .history_comparability import diagnose
+        if data['source']['comparability'].get('version')!=1:raise ValueError('비교 점검 버전을 확인하세요.')
+        payload['comparability_context']=diagnose(payload)
     if 'requested_targets' in r:payload['answer_scope']=history_answer_scope(payload,r['requested_targets'])
     return dict(payload,content_hash=fingerprint(payload))
 
@@ -270,4 +274,8 @@ def checked(doc):
         if (context['source_version']!=doc['source_snapshot'].get('traffic_speed') or
             context!=compare_speed(material,doc['windows'],doc['request']['region'],material['link_id'],event)):
             raise ValueError('속도 비교의 원문·완결성·해석 범위가 다릅니다.')
+    if 'comparability' in doc['source_snapshot'] or 'comparability_context' in doc:
+        from .history_comparability import diagnose
+        if doc['source_snapshot'].get('comparability',{}).get('version')!=1 or doc.get('comparability_context')!=diagnose(doc):
+            raise ValueError('요일·기상 동시 관측 점검과 원장이 다릅니다.')
     return doc

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "reused_size_layout",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/ts_size_layout.xml",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2100/LayOut/Tg1700_01_LayOutXml.jsp?width=75",
+      "sha256": "3be4da240cbc54e16e5bf80df8513f048a08d4db905f170a4423f431c0530726",
+      "bytes": 4941,
+      "role": "original_schema_region_labels",
+      "reused": true
+    },
+    {
+      "id": "reused_daily_panel",
+      "path": "data/road_expansion/2026-10-22/regional_activity.csv",
+      "sha256": "3b5f440609d13b7a35217a64f9b258cc5d1ccb96a8dcf026e43b33e5a1ef2562",
+      "bytes": 2517305,
+      "role": "pre2025_weighted_estimates_not_2025_measurements",
+      "reused": true
+    },
+    {
+      "id": "reused_panel_audit",
+      "path": "data/road_expansion/2026-10-22/audit.json",
+      "sha256": "f57e498cd145421411808b722b7507bfef3fb11230d0431d98502311aa1b5453",
+      "bytes": 4212,
+      "role": "frozen_legacy_panel_hash",
+      "reused": true
+    }
+  ]
+}

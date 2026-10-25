@@ -37,11 +37,17 @@ def render(intake, geo):
     basis=st.radio('기준 주행거리 입력 방식',['직접 입력','공식 시도 평균 대용값',road_mode],key='vc_activity_mode',horizontal=True)
     observed=basis==road_mode
     proxy=None
+    activity_material=None;activity_confirmed=False
     if not observed:
         a,b=st.columns(2)
-        survey_year=a.selectbox('공식 주행 통계연도',[2023,2024],key='vc_survey_year')
+        survey_year=a.selectbox('공식 주행 통계연도',[2023,2024,2025],key='vc_survey_year')
         use=b.selectbox('차량 용도',['전체','사업용','비사업용'],key='vc_use')
-        if basis=='공식 시도 평균 대용값': proxy=province_proxy(activity,region,survey_year,*profile,use)
+        if basis=='공식 시도 평균 대용값':
+            if survey_year==2025:
+                from .vehicle_activity_inputs import render as render_activity
+                activity_material,proxy,activity_version,activity_confirmed=render_activity(region,profile,use,activity)
+                versions={**versions,'vehicle_activity_2025':activity_version}
+            else:proxy=province_proxy(activity,region,survey_year,*profile,use)
     road_selection=None
     if observed:
         road_selection,road_versions=regional_road_inputs.render(region,profile)
@@ -117,6 +123,8 @@ def render(intake, geo):
         question=intake.get('text',''),road_selection=road_selection,policy_total=policy_total)
     if source_selection is not None:
         context.update(speed_selection=source_selection,speed_basis=speed_basis,policy_speed_mode=policy_speed_mode,policy_speed_delta=delta)
+    if not observed and basis=='공식 시도 평균 대용값' and survey_year==2025:
+        context['activity_measurement_confirmation']=activity_confirmed
     if submitted:
         st.session_state['vc_record']=None
         try:
@@ -127,6 +135,11 @@ def render(intake, geo):
             end=start+timedelta(days=int(days)-1)
             if end.year!=start.year: raise ValueError('열화 연도를 구분하기 위해 연도를 넘는 평가는 연도별 차량군으로 나누어 주세요.')
             road=None
+            activity_reference=None
+            if activity_material is not None:
+                from clicomap.planning.vehicle_activity import reference as build_activity
+                activity_reference=build_activity(activity_material,region=region,vehicle_type=profile[0],fuel=profile[1],use=use,
+                    count=count,evaluation_start=start.isoformat(),evaluation_days=int(days),confirmed=activity_confirmed)
             speed_reference=None
             if source_selection is not None:
                 from clicomap.planning.traffic_speed import speed_reference as build_speed
@@ -148,6 +161,7 @@ def render(intake, geo):
                 activity_basis=road['activity_basis'] if observed else proxy['basis'] if basis=='공식 시도 평균 대용값' else '사용자 직접 입력: 차량군 실측 여부·범위는 아래 근거와 함께 확인',
                 assumption_note=(note+'\n'+road['assumption_note']) if observed else note)
             if observed: cohort['road_observation_provenance']=road['provenance']
+            if activity_reference:cohort['activity_reference_provenance']=activity_reference['provenance']
             if speed_reference:
                 cohort['speed_profile_provenance']=speed_reference['provenance']
                 cohort['assumption_note']+='\n'+speed_reference['assumption_note']

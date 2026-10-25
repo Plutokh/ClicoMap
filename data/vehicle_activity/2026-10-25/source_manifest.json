@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "size_catalogue",
+      "path": "data/vehicle_activity/2026-10-25/raw/size_catalogue.html",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg1700_01.jsp?mid=S3079",
+      "method": "GET",
+      "form": null,
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T11:41:14.478538+00:00",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg1700_01.jsp?mid=S3079",
+      "sha256": "595e93e6dca8c6f1f42065ade4468dee9daa465044fc006b775974c5a6dffb05",
+      "bytes": 112168,
+      "content_type": "text/html;charset=UTF-8"
+    },
+    {
+      "id": "fuel_catalogue",
+      "path": "data/vehicle_activity/2026-10-25/raw/fuel_catalogue.html",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg1700_02.jsp?mid=S3080",
+      "method": "GET",
+      "form": null,
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T11:41:14.844159+00:00",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg1700_02.jsp?mid=S3080",
+      "sha256": "e96f7962e1de01935e77710890a636734be763cbdcec7e6f958dd2c4e3ee742b",
+      "bytes": 113168,
+      "content_type": "text/html;charset=UTF-8"
+    },
+    {
+      "id": "size_daily_2025_all",
+      "path": "data/vehicle_activity/2026-10-25/raw/size_daily_2025_all.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_01",
+        "year": "2025",
+        "carUse": "전체"
+      },
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T11:42:01.378364+00:00",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "sha256": "2e95793dd23e1864b069c480ae8c7e7368215be3d1cf58d1bc7716b5fb758369",
+      "bytes": 13215,
+      "content_type": "text/xml;charset=utf-8",
+      "observation_year": 2025,
+      "use": "전체",
+      "dimension": "type_size",
+      "unit": "km/vehicle/day",
+      "evidence_stage": "published_measurement_summary_after_2025_method_break",
+      "annual_total_available": false
+    },
+    {
+      "id": "size_daily_2025_business",
+      "path": "data/vehicle_activity/2026-10-25/raw/size_daily_2025_business.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_01",
+        "year": "2025",
+        "carUse": "사업용"
+      },
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T11:42:01.581543+00:00",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "sha256": "e632a71f81079dfcd38918d5f199cd68567d14602a3da228be168c8312e665af",
+      "bytes": 13006,
+      "content_type": "text/xml;charset=utf-8",
+      "observation_year": 2025,
+      "use": "사업용",
+      "dimension": "type_size",
+      "unit": "km/vehicle/day",
+      "evidence_stage": "published_measurement_summary_after_2025_method_break",
+      "annual_total_available": false
+    },
+    {
+      "id": "size_daily_2025_private",
+      "path": "data/vehicle_activity/2026-10-25/raw/size_daily_2025_private.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_01",
+        "year": "2025",
+        "carUse": "비사업용"
+      },
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T11:42:01.797547+00:00",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "sha256": "38bc54f95d51f80be775661541894a031407b2c2e52317c486107f0ef37f83d7",
+      "bytes": 13338,
+      "content_type": "text/xml;charset=utf-8",
+      "observation_year": 2025,
+      "use": "비사업용",
+      "dimension": "type_size",
+      "unit": "km/vehicle/day",
+      "evidence_stage": "published_measurement_summary_after_2025_method_break",
+      "annual_total_available": false
+    },
+    {
+      "id": "fuel_layout",
+      "path": "data/vehicle_activity/2026-10-25/raw/fuel_layout.xml",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2100/LayOut/Tg1700_02_LayOutXml.jsp?width=75",
+      "method": "GET",
+      "form": null,
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T11:42:01.932651+00:00",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2100/LayOut/Tg1700_02_LayOutXml.jsp?width=75",
+      "sha256": "75dc5adff706a12e7913f0acd146d319e1a1531de58a3f9fe633a3f77446b203",
+      "bytes": 4776,
+      "content_type": "text/xml; charset=utf-8"
+    },
+    {
+      "id": "fuel_daily_2025_all",
+      "path": "data/vehicle_activity/2026-10-25/raw/fuel_daily_2025_all.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_03",
+        "year": "2025",
+        "carUse": "전체"
+      },
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T11:42:02.118384+00:00",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "sha256": "52db965761c0cd336701f4b5474080a33ee667950ce7ac8b92d8e20225422525",
+      "bytes": 9082,
+      "content_type": "text/xml;charset=utf-8",
+      "observation_year": 2025,
+      "use": "전체",
+      "dimension": "fuel",
+      "unit": "km/vehicle/day",
+      "evidence_stage": "published_measurement_summary_after_2025_method_break",
+      "annual_total_available": false
+    },
+    {
+      "id": "fuel_daily_2025_business",
+      "path": "data/vehicle_activity/2026-10-25/raw/fuel_daily_2025_business.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_03",
+        "year": "2025",
+        "carUse": "사업용"
+      },
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T11:42:02.295072+00:00",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "sha256": "ec71621c4fac60e8905c85fe413b1c68627d5eb1cc5685c288fb291212fdd377",
+      "bytes": 8873,
+      "content_type": "text/xml;charset=utf-8",
+      "observation_year": 2025,
+      "use": "사업용",
+      "dimension": "fuel",
+      "unit": "km/vehicle/day",
+      "evidence_stage": "published_measurement_summary_after_2025_method_break",
+      "annual_total_available": false
+    },
+    {
+      "id": "fuel_daily_2025_private",
+      "path": "data/vehicle_activity/2026-10-25/raw/fuel_daily_2025_private.json",
+      "url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "method": "POST",
+      "form": {
+        "gubun": "Tg1700_03",
+        "year": "2025",
+        "carUse": "비사업용"
+      },
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T11:42:02.544796+00:00",
+      "resolved_url": "https://tmacs.kotsa.or.kr/web/TG/TG200/TG2200/Tg2119_AJAX.jsp",
+      "sha256": "7c1a4f07531c89d3434033aca47b8e98234e989e9a522164f8a778bc4aab0416",
+      "bytes": 9212,
+      "content_type": "text/xml;charset=utf-8",
+      "observation_year": 2025,
+      "use": "비사업용",
+      "dimension": "fuel",
+      "unit": "km/vehicle/day",
+      "evidence_stage": "published_measurement_summary_after_2025_method_break",
+      "annual_total_available": false
+    }
+  ]
+}

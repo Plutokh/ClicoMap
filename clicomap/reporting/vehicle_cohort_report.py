@@ -18,14 +18,16 @@ def checked(record):
     if record.get('schema_version')!=1 or record.get('application')!='ClicoMap vehicle cohorts' or fingerprint(body)!=record.get('content_hash'):
         raise ValueError('차량군 계산 기록이 변경됐습니다.')
     result=record['result']
-    if any(c.get('speed_profile_provenance') for c in result['cohorts']):
+    if any(c.get('speed_profile_provenance') or c.get('activity_reference_provenance') for c in result['cohorts']):
         from clicomap.planning.traffic_speed import validate_cohort_profile,aggregation_sensitivity
         from clicomap.planning.vehicle_cohorts import evaluate_cohorts
+        from clicomap.planning.vehicle_activity import validate_reference
         for c in result['cohorts']:validate_cohort_profile(c)
+        for c in result['cohorts']:validate_reference(c,result['inventory_year'])
         replay=evaluate_cohorts(result['cohorts'],record['factors'],inventory_year=result['inventory_year'],assumptions_confirmed=True)
         if {k:v for k,v in result.items() if k!='speed_aggregation_sensitivity'}!=replay:
             raise ValueError('공개 속도 차량군 기록과 배출량 재계산이 다릅니다.')
-        if result.get('speed_aggregation_sensitivity')!=aggregation_sensitivity(result,record['factors']):
+        if any(c.get('speed_profile_provenance') for c in result['cohorts']) and result.get('speed_aggregation_sensitivity')!=aggregation_sensitivity(result,record['factors']):
             raise ValueError('속도 집계 방식 민감도와 적용 계수가 다릅니다.')
     return record['result']
 
@@ -37,6 +39,8 @@ def summary(record):
           if any(c.get('road_observation_provenance') for c in r['cohorts']) else []),
         *(['TOPIS 공개 시간대 속도를 조건부 전용했습니다. 실제 차량군 속도·VKT 분포가 아니며 가중치·기간 전용 가정을 보고서에 보존했습니다.']
           if any(c.get('speed_profile_provenance') for c in r['cohorts']) else []),
+        *(['기준 VKT는2025년 시도 측정치 요약에 별도 대수·기간을 적용한 대용 계산입니다. 2024년까지의 가중 추정치와 방법이 다르며 원문 연간 총량·연식별 현장 관측이 아닙니다.']
+          if any(c.get('activity_reference_provenance') for c in r['cohorts']) else []),
         *(f'{p} 열간 배기관 감축: {r["totals"][p]["reduction_kg"]:,.6g} kg (조건부 산출)' for p in ('NOx','PM2.5')),
         '실제 관측된 정책 효과가 아닙니다. 대기 PM2.5 농도·건강편익·전체 사회적 비용은 미산출입니다.'])
 
@@ -45,9 +49,11 @@ def results_csv(record):
     r=checked(record); s=StringIO(newline=''); w=csv.writer(s)
     observed=any(c.get('road_observation_provenance') for c in r['cohorts'])
     speed_profile=any(c.get('speed_profile_provenance') for c in r['cohorts'])
+    activity_profile=any(c.get('activity_reference_provenance') for c in r['cohorts'])
     w.writerow(['차량군','물질','기준 kg','정책 kg','감축 kg','계수 ID','출처 페이지','결과 해시']+
                (['주행자료 구분','교통량 원문 ID','속도 원문 ID'] if observed else [])+
-               (['시간대속도 구분','VKT 가중치 구분','기간 전용 가정','속도 출처 SHA256'] if speed_profile else []))
+               (['시간대속도 구분','VKT 가중치 구분','기간 전용 가정','속도 출처 SHA256'] if speed_profile else [])+
+               (['주행거리 근거','통계방법 단절연도','원문 연간총량 제공'] if activity_profile else []))
     for row in r['rows']:
         identity=row['id']; identity="'"+identity if identity.lstrip().startswith(('=','+','-','@')) else identity
         provenance=next((c.get('road_observation_provenance') for c in r['cohorts'] if c['id']==row['id']),None)
@@ -58,6 +64,9 @@ def results_csv(record):
             profile=next((c.get('speed_profile_provenance') for c in r['cohorts'] if c['id']==row['id']),None)
             extra+=([profile['status'],profile['inputs']['weight_basis'],str(profile['period_transfer_assumed']),
                 ', '.join(sorted({v['source_sha256'] for v in profile['material']['rows']}))] if profile else ['직접 입력','','',''])
+        if activity_profile:
+            p=next((c.get('activity_reference_provenance') for c in r['cohorts'] if c['id']==row['id']),None)
+            extra+=([p['status'],2025,False] if p else ['기존 주행 조건','',''])
         w.writerow([identity,row['pollutant'],row['reference_kg'],row['policy_kg'],row['reduction_kg'],
                     ', '.join(row['factor_ids']),', '.join(map(str,row['source_pages'])),record['content_hash']]+
                    extra)
@@ -67,6 +76,7 @@ def results_csv(record):
 def report_html(record):
     r=checked(record)
     from .traffic_speed import profile_fragment
+    from .vehicle_activity import fragment as activity_fragment
     def e(x):return escape(str(x))
     rows=''.join('<tr>'+''.join('<td>'+e(row[k])+'</td>' for k in ('id','pollutant','reference_kg','policy_kg','reduction_kg','factor_ids','source_pages'))+'</tr>' for row in r['rows'])
     observations=[]
@@ -93,7 +103,7 @@ def report_html(record):
 <h1>차량군 주행·배출계수 보고서</h1><pre>{e(summary(record))}</pre>
 <h2>계산</h2><p>Σ VKT(km) × 속도구간별 EF(g/km) × 열화계수 × (1−물질별 장치 저감률) ÷ 1,000. 속도 비중은 VKT 가중치입니다.</p>
 <table><tr><th>차량군</th><th>물질</th><th>기준 kg</th><th>정책 kg</th><th>감축 kg</th><th>계수 ID</th><th>PDF 쪽</th></tr>{rows}</table>
-{''.join(observations)}{profile_fragment(r)}
+{''.join(observations)}{profile_fragment(r)}{activity_fragment(r)}
 <h2>주행 근거·가정</h2><ul>{''.join('<li>'+e(x)+'</li>' for x in r['assumptions'])}</ul>
 <h2>제외된 계산 범위</h2><ul>{''.join('<li>'+e(x)+'</li>' for x in r['excluded_components'])}</ul>
 <h2>사용한 조건과 출처</h2><pre>{e(dumps(record['context']))}</pre><pre>{e(dumps(r['cohorts']))}</pre>

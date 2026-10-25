@@ -135,6 +135,9 @@ def evaluate_cohorts(cohorts, factors, *, inventory_year, assumptions_confirmed)
         if not isinstance(c, dict) or not isinstance(c.get('id'), str) or not c['id'].strip() or c['id'] in ids:
             raise ValueError('차량군 식별자가 비어 있거나 중복됐습니다.')
         ids.add(c['id'])
+        if c.get('activity_reference_provenance'):
+            from .vehicle_activity import validate_reference
+            validate_reference(c,inventory_year)
         if c.get('speed_profile_provenance'):
             from .traffic_speed import validate_cohort_profile
             validate_cohort_profile(c)
