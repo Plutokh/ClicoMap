@@ -32,6 +32,27 @@ def synthetic_history_context(event_id='synthetic',region='11680',event_date='20
         source_version=dict(catalog_sha256='d'*64,verified_sources=[source]))
 
 
+def synthetic_narrative_history_context(event_id='synthetic',region='11680',event_date='2025-01-02'):
+    """Synthetic narrative, intentionally distinct from quantified activity reports."""
+    from datetime import date,timedelta
+    before=(date.fromisoformat(event_date)-timedelta(days=1)).isoformat()
+    source=dict(id='synthetic-body',url='https://example.test/synthetic-body',publication_date=before,
+        sha256='c'*64,capture_kind='rendered_dom',content_review_status='body_reviewed')
+    return dict(event_id=event_id,event_date=event_date,requested_region=region,region_name='합성 시도',
+        context_kind='narrative',application_sido_prefix=region[:2],scope_level='sido_context_for_sgg_question',
+        evidence_stage='official_narrative_implementation_and_plan_not_measured_effect',automatic_numeric_policy_input=False,
+        actual_implementation_intensity=None,causal_policy_effect=None,
+        prior_action=dict(date=before,application_sido_prefixes=[region[:2]],source_id=source['id'],evidence_stage='government_reported_implementation'),
+        prior_action_unavailable_note=None,activity_report=None,release=None,
+        narrative_report=dict(publication_date=before,source_id=source['id'],scope='합성 광역 서술형 근거이며 구별 실적 아님.',
+            vehicle_restriction_on_event_day='not_operated_holiday',activities=[
+                dict(date=before,status='reported_field_inspection',subject='합성 시설',location='합성 현장',description='전날 점검 보고(합성).'),
+                dict(date=event_date,status='planned',subject='합성 청소',location='시 전체',description='다음날 계획(합성).')]),
+        validation=dict(status='reviewed_narrative_no_quantified_activity',body_reviewed=True,attachment_content_reviewed=False,
+            numeric_activity_available=False,capture_note='합성 DOM 캡처. 첨부 내용 미검수.',limitations=['독립 출처 수와 캡처 수는 다릅니다.']),
+        limitations=['이행강도·감축량·비용·건강 미확보(합성).'],source_version=dict(catalog_sha256='d'*64,verified_sources=[source]))
+
+
 def certified_absence_context(code='11110', year=2023):
     """Synthetic reviewed coverage proof, never used by the production bundle."""
     from clicomap.scenarios.regional import POLICY_SECTORS

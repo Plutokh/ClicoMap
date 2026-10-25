@@ -90,7 +90,9 @@ def assess(data,request):
     elif data.get('selected_case') is not None:raise ValueError('공고는 명시적으로 선택한 요청에서만 연결합니다.')
     context=deepcopy(data.get('policy_context'))
     if context is not None:
-        stage='official_retrospective_activity_report_not_measured_effect'
+        narrative=context.get('context_kind')=='narrative' if isinstance(context,dict) else False
+        stage=('official_narrative_implementation_and_plan_not_measured_effect' if narrative else
+               'official_retrospective_activity_report_not_measured_effect')
         receipt=data['source'].get('policy_context',{})
         if (event is None or not isinstance(context,dict) or context.get('event_id')!=r.get('event_id') or
             context.get('event_date')!=event['date'] or context.get('requested_region')!=r['region'] or
@@ -100,7 +102,28 @@ def assess(data,request):
             raise ValueError('검수한 집행 맥락의 사례·지역·시점·해석 범위가 일치해야 합니다.')
         if context.get('source_version')!={key:value for key,value in receipt.items() if key!='evidence_stage'}:
             raise ValueError('집행 맥락과 출처 검수 기록이 다릅니다.')
-        if context['activity_report']['row']['application_sido_prefix']!=r['region'][:2]:
+        if narrative:
+            report=context.get('narrative_report');prior=context.get('prior_action')
+            if (context.get('application_sido_prefix')!=r['region'][:2] or context.get('activity_report') is not None or
+                context.get('release') is not None or not isinstance(report,dict) or not isinstance(prior,dict) or
+                report.get('publication_date')!=prior.get('date') or prior.get('evidence_stage')!='government_reported_implementation' or
+                report.get('vehicle_restriction_on_event_day')!='not_operated_holiday'):
+                raise ValueError('서술형 맥락의 시도·게시일·미확보 정량보고·휴일 예외를 확인하세요.')
+            activities=report.get('activities')
+            if not isinstance(activities,list) or not activities:raise ValueError('서술형 시행보고와 계획이 필요합니다.')
+            for activity in activities:
+                if (not isinstance(activity,dict) or set(activity)!={'date','status','subject','location','description'} or
+                    activity['status'] not in ('reported_field_inspection','planned') or
+                    activity['date']!=(prior['date'] if activity['status']=='reported_field_inspection' else event['date']) or
+                    any(not isinstance(activity[key],str) or not activity[key].strip() for key in ('subject','location','description'))):
+                    raise ValueError('서술형 현장점검 보고와 다음날 계획의 날짜·항목을 확인하세요.')
+            reviewed={source['id'] for source in context['source_version']['verified_sources'] if source.get('content_review_status')=='body_reviewed'}
+            quality=context.get('validation',{})
+            if (report.get('source_id') not in reviewed or prior.get('source_id') not in reviewed or
+                quality.get('body_reviewed') is not True or quality.get('numeric_activity_available') is not False or
+                quality.get('attachment_content_reviewed') is not False):
+                raise ValueError('검수한 본문과 내용 미검수 첨부·정량자료 미확보를 구분하세요.')
+        elif context['activity_report']['row']['application_sido_prefix']!=r['region'][:2]:
             raise ValueError('집행보고의 시도 범위가 질문 지역과 다릅니다.')
         prior=context.get('prior_action')
         if prior and (r['region'][:2] not in prior['application_sido_prefixes'] or

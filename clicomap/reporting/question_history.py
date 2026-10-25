@@ -43,7 +43,12 @@ def review_answer(doc):
         if context:
             prior=context.get('prior_action')
             if prior:facts+=f" 직전3일 중 {prior['date']}에도 비상조치 시행이 정부자료에 보고되어, 정책이 없던 기간과의 비교가 아닙니다."
-            facts+=' 같은 시도의 집행보고는 참고자료로 연결했으며, 시군구별 실측 이행강도를 검증한 자료는 아닙니다.'
+            if context.get('context_kind')=='narrative':
+                activities=context['narrative_report']['activities']
+                inspected='·'.join(row['subject'] for row in activities if row['status']=='reported_field_inspection')
+                planned='·'.join(row['subject'] for row in activities if row['status']=='planned')
+                facts+=f" {context['region_name']} 공식 본문은 전날 {inspected}의 현장점검을 보고하고, {planned}는 다음날 계획으로 서술합니다. 실제 집행량·해당 구의 현장 실적은 미확보입니다."
+            else:facts+=' 같은 시도의 집행보고는 참고자료로 연결했으며, 시군구별 실측 이행강도를 검증한 자료는 아닙니다.'
         weather=case.get('weather_comparison')
         if weather:
             details=[]
@@ -116,7 +121,7 @@ def case_weather_difference_rows(doc):
 
 def context_activity_rows(doc):
     context=doc.get('policy_case_comparison',{}).get('policy_context')
-    if not context:return []
+    if not context or context.get('context_kind')=='narrative':return []
     values=context['activity_report']['row']['values'];rows=[]
     for key,label in ACTIVITY_LABELS.items():
         unit='km' if key=='cleaning_km_reported' else '대 · 고유/누적 집계 미확인' if key=='cleaning_vehicle_count_reported' else '개소 · 정부보고'
@@ -129,9 +134,29 @@ def context_activity_rows(doc):
 
 def context_validation_rows(doc):
     context=doc.get('policy_case_comparison',{}).get('policy_context')
-    if not context:return []
+    if not context or context.get('context_kind')=='narrative':return []
     return [dict(항목=ACTIVITY_LABELS[key],발표합=value['published_total'],비결측행합=value['sum_nonmissing'],
         미확인셀=value['missing_cells'],행합빼기발표=value['sum_minus_published']) for key,value in context['validation']['table_checks'].items()]
+
+
+def context_narrative_rows(doc):
+    context=doc.get('policy_case_comparison',{}).get('policy_context')
+    if not context or context.get('context_kind')!='narrative':return []
+    return [dict(일자=row['date'],근거단계='시의 현장점검 보고' if row['status']=='reported_field_inspection' else '다음날 시행 계획',
+        항목=row['subject'],보고된장소범위=row['location'],내용=row['description']) for row in context['narrative_report']['activities']]
+
+
+def context_narrative_scope(doc):
+    context=doc['policy_case_comparison']['policy_context'];report=context['narrative_report']
+    return '보고 지역: '+context['region_name']+' · 시도 수준. 게시일 '+report['publication_date']+' · '+report['scope']
+
+
+def context_source_note(source):
+    labels={'rendered_dom':'브라우저 렌더링 DOM · 서버 원응답과 구분',
+            'rendered_visible_text':'같은 페이지의 표시 텍스트 · 독립 출처 아님',
+            'downloaded_attachment':'다운로드한 첨부 원본 바이트 · 내부 내용 미검수'}
+    label=labels.get(source.get('capture_kind'),'')
+    return label+(' · 공개 본문 내용 확인' if source.get('content_review_status')=='body_reviewed' else '')
 
 
 def context_notice(doc):
@@ -144,7 +169,7 @@ def context_notice(doc):
 
 def context_end_description(doc):
     context=doc.get('policy_case_comparison',{}).get('policy_context')
-    if context is None:return ''
+    if context is None or context.get('release') is None:return ''
     release=context['release'];end=datetime.fromisoformat(release['reported_end']).strftime('%Y-%m-%d %H:%M')
     return f"{release['publication_date']} 사후 문서는 {end}(한국시간) 종료를 보고했습니다. 게시일은 새로운 조치 시행일이 아닙니다."
 
@@ -153,10 +178,15 @@ def policy_context_fragment(doc):
     context=doc.get('policy_case_comparison',{}).get('policy_context')
     notice='<p>'+escape(context_notice(doc))+'</p>'
     if context is None:return '<h4>인접일 조치·집행 맥락</h4>'+notice
-    report=context['activity_report'];quality=context['validation'];conflict=quality['date_conflict']
-    scope=f"보고 지역: {context['region_name']} · 시도 수준. 선택 시군구의 실제 활동량으로 나누어 쓰지 않습니다. 보고기간은 {report['start']}부터 {report['end']}까지, 게시일은 {report['publication_date']}입니다."
-    sources=''.join('<li><a href="'+escape(source['url'],quote=True)+'">'+escape(source['id'])+'</a> · 게시일 '+escape(source['publication_date'])+' · SHA256 '+escape(source['sha256'])+'</li>'
+    sources=''.join('<li><a href="'+escape(source['url'],quote=True)+'">'+escape(source['id'])+'</a> · 게시일 '+escape(source['publication_date'])+' · SHA256 '+escape(source['sha256'])+(' · '+escape(context_source_note(source)) if source.get('capture_kind') else '')+'</li>'
         for source in context['source_version']['verified_sources'] if urlsplit(source['url']).scheme in ('http','https'))
+    quality=context['validation']
+    if context.get('context_kind')=='narrative':
+        return ('<h4>공식 본문의 현장점검 보고·다음날 계획</h4>'+notice+'<p>'+escape(context_narrative_scope(doc))+'</p>'+_table(context_narrative_rows(doc))+
+            '<p>공고 당일 5등급 차량 제한: 휴일로 미시행. 정량 집행량·준수율·감축량·비용·건강편익: 미확보.</p><p>'+escape(quality['capture_note'])+'</p><ul>'+
+            ''.join('<li>'+escape(note)+'</li>' for note in quality['limitations']+context['limitations'])+'</ul><h4>공식 본문·보관 자료 출처</h4><ul>'+sources+'</ul>')
+    report=context['activity_report'];conflict=quality['date_conflict']
+    scope=f"보고 지역: {context['region_name']} · 시도 수준. 선택 시군구의 실제 활동량으로 나누어 쓰지 않습니다. 보고기간은 {report['start']}부터 {report['end']}까지, 게시일은 {report['publication_date']}입니다."
     return ('<h4>인접일 조치·정부 집행보고 맥락</h4>'+notice+'<p>'+escape(scope)+'</p><p>'+escape(report['scope'])+'</p>'+_table(context_activity_rows(doc))+
         '<p>'+escape(report['footnote_raw'])+'</p><p>'+escape(context_end_description(doc))+'</p><h4>원문 전체지역 표의 발표합·행합·미확인 셀</h4><p>아래는 원문 전체지역 합계의 검산이며, 선택 시도의 보고값과 구분합니다.</p>'+_table(context_validation_rows(doc))+
         '<p>원문 배포란 '+escape(conflict['distribution_date_raw'])+' / 게시·보도시점 '+escape(conflict['publication_and_release_header_date'])+' · 원문 날짜 충돌을 보존합니다.</p><ul>'+

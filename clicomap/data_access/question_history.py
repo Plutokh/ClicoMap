@@ -99,7 +99,8 @@ def load_history(region, paths=None, event_id=None):
             if context is not None:
                 result['policy_context']=context
                 source['policy_context']=dict(evidence_stage=context['evidence_stage'],**deepcopy(context['source_version']))
-                source['policy_context_status']='검수한 정부 집행보고를 시도 수준의 맥락으로 연결했습니다. 구별 실제 이행강도·정책 인과효과는 미확보입니다.'
+                source['policy_context_status']=('공식 본문의 전일 현장점검 보고와 다음날 계획을 구분해 연결했습니다. 정량 집행량·구별 실제 이행강도·정책 인과효과는 미확보입니다.' if context.get('context_kind')=='narrative' else
+                    '검수한 정부 집행보고를 시도 수준의 맥락으로 연결했습니다. 구별 실제 이행강도·정책 인과효과는 미확보입니다.')
             else:
                 source['policy_context_status']='이 사례·지역의 인접일 조치·집행 맥락은 미확보입니다. 다른 조치가 없었다는 뜻이 아닙니다.'
         except (OSError,ValueError,TypeError,KeyError) as exc:

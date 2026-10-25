@@ -137,3 +137,27 @@ def test_government_context_is_province_scoped_and_previous_day_is_not_control(a
     assert app.session_state['tested_history']['policy_case_comparison']['causal_policy_effect'] is None
     app.number_input(key='qh_days').set_value(14).run()
     assert not app.get('download_button')
+
+
+def test_narrative_context_has_plan_labels_without_quantitative_report(app,monkeypatch):
+    from clicomap.dashboard import question_history as ui
+    from planning_support import synthetic_narrative_history_context
+    previous=ui._load
+    def narrative(*args):
+        result=previous(*args)
+        if result.get('selected_case'):
+            event=result['selected_case'];context=synthetic_narrative_history_context(event['id'],'11680',event['date'])
+            result['policy_context']=context
+            result['source']['policy_context']=dict(evidence_stage=context['evidence_stage'],**context['source_version'])
+        return result
+    monkeypatch.setattr(ui,'_load',narrative)
+    app.selectbox(key='qh_case_choice').select('synthetic').run()
+    app.button(key='qh_use_case').click().run();app.button(key='qh_calculate').click().run()
+    assert not app.exception and any('비처리 대조기간' in warning.value for warning in app.warning)
+    rows=next(frame.value for frame in app.dataframe if '근거단계' in frame.value.columns)
+    assert set(rows['근거단계'])=={'시의 현장점검 보고','다음날 시행 계획'}
+    assert not any('보고값' in frame.value.columns or '행합빼기발표' in frame.value.columns for frame in app.dataframe)
+    assert any('첨부 내용 미검수' in caption.value for caption in app.caption)
+    assert {'qh_html','qh_csv','qh_json'}<={button.key for button in app.get('download_button')}
+    app.number_input(key='qh_days').set_value(14).run()
+    assert not app.get('download_button') and app.session_state['tested_history'] is None

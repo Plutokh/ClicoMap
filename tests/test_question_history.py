@@ -307,6 +307,46 @@ def context_material():
     return data,r
 
 
+def narrative_material():
+    from planning_support import synthetic_narrative_history_context
+    data,r=case_material();context=synthetic_narrative_history_context(r['event_id'],r['region'],data['selected_case']['date'])
+    data['policy_context']=context
+    data['source']['policy_context']=dict(evidence_stage=context['evidence_stage'],**deepcopy(context['source_version']))
+    return data,r
+
+
+def test_narrative_freezes_report_and_plan_without_quantifying_or_changing_observations():
+    from clicomap.reporting.question_history import context_narrative_rows,context_activity_rows,context_validation_rows,review_answer
+    plain,r=case_material();baseline=assess(plain,r)
+    data,r=narrative_material();doc=assess(data,r);before=deepcopy(doc)
+    for key in ('windows','daily','availability'):assert doc[key]==baseline[key]
+    for key,value in baseline['policy_case_comparison'].items():assert doc['policy_case_comparison'][key]==value
+    assert [row['근거단계'] for row in context_narrative_rows(doc)]==['시의 현장점검 보고','다음날 시행 계획']
+    assert context_activity_rows(doc)==context_validation_rows(doc)==[]
+    report=html_report(doc)
+    assert '첨부 내용 미검수' in report and '다음날 시행 계획' in report and '휴일로 미시행' in report
+    assert '행합빼기발표' not in report and '다음날 계획으로 서술' in review_answer(doc)
+    assert doc==before
+    data['policy_context']['narrative_report']['activities'][0]['description']='changed'
+    assert doc['policy_case_comparison']['policy_context']['narrative_report']['activities'][0]['description']!='changed'
+    assert json.loads(list(csv.DictReader(io.StringIO(csv_report(doc).lstrip('\ufeff'))))[0]['value_json'])==doc
+
+
+@pytest.mark.parametrize('fault',['province','plan_as_executed','inspection_on_event','extra_numeric','numeric_report','end_time','unreviewed_source','quant_available','prior_stage'])
+def test_narrative_contract_rejects_scope_timing_and_quantification_errors(fault):
+    data,r=narrative_material();context=data['policy_context']
+    if fault=='province':context['application_sido_prefix']='26'
+    if fault=='plan_as_executed':context['narrative_report']['activities'][1]['status']='reported_field_inspection'
+    if fault=='inspection_on_event':context['narrative_report']['activities'][0]['date']=context['event_date']
+    if fault=='extra_numeric':context['narrative_report']['activities'][0]['reduction_tonnes']=0
+    if fault=='numeric_report':context['activity_report']={'rows':[]}
+    if fault=='end_time':context['release']={'reported_end':'2025-01-02T21:00:00+09:00'}
+    if fault=='unreviewed_source':context['narrative_report']['source_id']='unreviewed-attachment'
+    if fault=='quant_available':context['validation']['numeric_activity_available']=True
+    if fault=='prior_stage':context['prior_action']['evidence_stage']='planned'
+    with pytest.raises(ValueError):assess(data,r)
+
+
 def test_reported_context_warns_about_previous_day_but_keeps_observed_calculations():
     from clicomap.reporting.question_history import review_answer,context_activity_rows,context_validation_rows
     plain,r=case_material();original=assess(plain,r)

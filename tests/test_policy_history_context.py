@@ -67,7 +67,9 @@ def test_source_conflicts_and_missing_cells_remain_distinct(repository):
 
 
 def test_unmatched_cases_and_unresolved_east_west_boundary_do_not_borrow_report(repository,tmp_path):
-    assert load_context('26350','airkorea_755',repository) is None
+    assert load_context('26350','airkorea_762',repository) is None
+    # The new Busan case has its own archive; do not silently borrow the 2025 table.
+    with pytest.raises(OSError):load_context('26350','airkorea_755',repository)
     assert load_context('11680','airkorea_762',tmp_path/'missing') is None
     assert load_context('42110','airkorea_1026',repository) is None
 
@@ -107,7 +109,7 @@ def test_unverified_source_or_semantic_scope_is_rejected(repository,fault):
 def test_missing_archive_and_cache_revisions_are_observable(repository,tmp_path):
     with pytest.raises(OSError):load_context('11680','airkorea_1026',tmp_path/'absent')
     before=revisions(repository)
-    assert len(before)==8
+    assert len(before)==12  # Includes the second archive's absent metadata and narrative loader.
     raw=next((repository/FOLDER/'raw').glob('*'));raw.write_bytes(raw.read_bytes()+b'changed')
     assert revisions(repository)!=before
 

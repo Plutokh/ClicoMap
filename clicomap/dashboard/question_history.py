@@ -91,7 +91,7 @@ def render(question,intake,regions,*,review=False):
         st.warning('관측 비교 조건 또는 자료가 변경되었습니다. 다시 조회해야 관측 보고서를 받을 수 있습니다.');return None
     st.write(review_answer(doc) if review else summary(doc));st.markdown(chart_svg(doc),unsafe_allow_html=True)
     if doc.get('policy_case_comparison'):
-        from clicomap.reporting.question_history import case_rows,case_weather_rows,case_weather_difference_rows,context_notice,context_activity_rows,context_validation_rows,context_end_description
+        from clicomap.reporting.question_history import case_rows,case_weather_rows,case_weather_difference_rows,context_notice,context_activity_rows,context_validation_rows,context_end_description,context_narrative_rows,context_narrative_scope,context_source_note
         case=doc['policy_case_comparison'];event=case['announcement']
         st.write('연결된 공고: '+event['title']);st.write(event['vehicle_note']);st.write(event['industry_note'])
         st.dataframe(case_rows(doc),hide_index=True,width='stretch')
@@ -100,7 +100,17 @@ def render(question,intake,regions,*,review=False):
         context=case.get('policy_context')
         if context and context.get('prior_action'):st.warning(context_notice(doc))
         else:st.caption(context_notice(doc))
-        if context:
+        if context and context.get('context_kind')=='narrative':
+            with st.expander('공식 본문의 현장점검 보고·다음날 계획'):
+                st.write(context_narrative_scope(doc))
+                st.dataframe(context_narrative_rows(doc),hide_index=True,width='stretch')
+                st.caption('공고 당일 5등급 차량 제한: 휴일로 미시행. 정량 집행량·준수율·감축량·비용·건강편익: 미확보.')
+                st.caption(context['validation']['capture_note'])
+                for note in context['validation']['limitations']+context['limitations']:st.caption(note)
+                for source in context['source_version']['verified_sources']:
+                    st.link_button(source['id']+' · 공식 출처',source['url'])
+                    st.caption(context_source_note(source)+' · 게시일 '+source['publication_date']+' · SHA256 '+source['sha256'])
+        elif context:
             with st.expander('집행보고 맥락·지역 범위·원문 검산'):
                 report=context['activity_report']
                 st.write('보고 지역: '+context['region_name']+' · 시도 수준의 정부 자체보고입니다. 선택 시군구의 실제 활동량으로 나누어 쓰지 않습니다.')

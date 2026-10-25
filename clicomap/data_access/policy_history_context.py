@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 from .paths import REPOSITORY
 from .replay_predictions import digest,code_digest
 from clicomap.utils.file_revision import file_revision
+from .policy_history_busan import load_busan_context,FOLDER as BUSAN_FOLDER
 
 FOLDER=Path('data/policy_history/2026-10-25')
 EVENT='airkorea_1026'
@@ -24,6 +25,10 @@ def revisions(repository=REPOSITORY):
     files=[root/name for name in ('catalog.json','validation.json','source_manifest.json')]
     files+=sorted((root/'raw').glob('*'))
     files.append(Path(__file__))
+    busan=Path(repository)/BUSAN_FOLDER
+    files += [busan/name for name in ('catalog.json','validation.json','source_manifest.json')]
+    files += sorted((busan/'raw').glob('*'))
+    files.append(Path(__file__).with_name('policy_history_busan.py'))
     return tuple(file_revision(path) for path in files)
 
 
@@ -64,7 +69,7 @@ def load_context(region,event_id,repository=REPOSITORY):
     Missing/corrupt archive errors are left to the caller to label as unavailable.
     Unmatched cases are distinct from evidence that no other action happened.
     """
-    if event_id!=EVENT:return None
+    if event_id!=EVENT:return load_busan_context(region,event_id,repository)
     if not isinstance(region,str) or not re.fullmatch(r'\d{5}',region):raise ValueError('집행 맥락의 시군구를 확인하세요.')
     repository=Path(repository).resolve();root=repository/FOLDER
     catalog=json.loads((root/'catalog.json').read_text('utf-8'))
