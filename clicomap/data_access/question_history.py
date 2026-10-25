@@ -14,6 +14,7 @@ from clicomap.utils.file_revision import file_revision
 from .policy_history_context import load_context,revisions as context_revisions
 from .traffic_history import load_traffic,revisions as traffic_revisions
 from .traffic_speed import load_speed,revisions as speed_revisions
+from .traffic_clock import load_clock
 
 CASE_FOLDER = Path('data/policy_history/2026-10-08')
 CASE_CATALOG = Path('clicomap/data/static/emergency_events.json')
@@ -148,4 +149,20 @@ def load_history(region, paths=None, event_id=None, speed_link_id=None, bus_rout
         except (OSError,ValueError,TypeError,KeyError) as exc:
             source['policy_context_status']='집행 맥락 원문·검수 기록을 확인하지 못해 미확보로 남겼습니다. 기존 관측 조회는 유지합니다.'
             source['policy_context_error']=type(exc).__name__+': '+str(exc)
+        first,last=selected.get('start_hour'),selected.get('end_hour')
+        if not region.startswith('11'):
+            source['traffic_clock_status']='선택 지역의 같은 시간대 교통 원장은 아직 연결하지 못했습니다. 서울 자료나 시도 평균으로 대신 채우지 않습니다.'
+        elif type(first) is not int or type(last) is not int or not 0<=first<last<=24:
+            source['traffic_clock_status']='이 공고의 같은 날짜 정시 시작·종료를 확인하지 못해 시간대 비교는 미확보입니다. 자정을 넘는 구간을 임의로 환산하지 않습니다.'
+        elif 'traffic_data' not in result:
+            source['traffic_clock_status']='기준 고정 지점의 전일 원장을 확인하지 못해 시간대 비교를 연결하지 않았습니다. 도시대기 관측 조회는 유지합니다.'
+        else:
+            try:
+                clock=load_clock(region)
+                if clock is not None:
+                    result['traffic_clock_data']=clock;source['traffic_clock']=deepcopy(clock['source_version'])
+                    source['traffic_clock_status']='같은 고정 지점의 원문 한 시간 셀을 공고 시각 범위로 대조했습니다. 실제 이행·주행감소·정책효과와 구분합니다.'
+            except (OSError,ValueError,TypeError,KeyError) as exc:
+                source['traffic_clock_status']='시간 셀 원문·검수 원장을 확인하지 못해 해당 시간대 비교는 미확보로 남겼습니다. 기존 도시대기·24시간 교통 조회는 유지합니다.'
+                source['traffic_clock_error']=type(exc).__name__
     return result

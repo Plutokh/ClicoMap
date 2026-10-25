@@ -90,6 +90,9 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
         start==date.fromisoformat(active['date'])-timedelta(days=7)):
         request['event_id']=active['id']
     paths=DataPaths.from_environment();revision=revisions(paths)
+    if request.get('event_id') and region.startswith('11'):
+        from clicomap.data_access.traffic_clock import revisions as clock_revisions
+        revision+=clock_revisions()
     if bus_route:revision+=bus_revision
     if operator_id:revision+=finance_revision
     if run:
@@ -117,6 +120,8 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
     if 'answer_scope' in doc:
         from .question_requirements import render as render_scope
         render_scope(doc['answer_scope'])
+    from .traffic_clock import render as render_clock
+    render_clock(doc)
     if doc.get('comparability_context'):
         from clicomap.reporting import history_comparability as comparability_report
         context=doc['comparability_context']
@@ -183,7 +188,8 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
             st.info(doc['source_snapshot'].get('traffic_history_status','이 기록에는 교통 활동량 비교가 없습니다. 새 값을 추정하지 않습니다.'))
         else:
             from clicomap.reporting import traffic_history as traffic_report
-            st.write(traffic_report.summary(traffic));st.dataframe(traffic_report.window_rows(traffic),hide_index=True,width='stretch')
+            st.write(traffic_report.summary(traffic))
+            st.dataframe(traffic_report.window_rows(traffic),hide_index=True,width='stretch')
             if traffic.get('case_comparison'):
                 st.dataframe(traffic_report.case_rows(traffic),hide_index=True,width='stretch')
                 comparison=traffic['case_comparison']

@@ -92,3 +92,4 @@ clicomap/data/earth_engine/
 /docs/harness/
 /data/bus_operations/*/raw/
 /data/operator_finance/*/raw/
+/data/traffic_clock/*/raw/

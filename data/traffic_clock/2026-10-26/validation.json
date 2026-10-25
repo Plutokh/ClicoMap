@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "topis_volume_2025_catalogue",
+      "path": "data/traffic_history/2026-10-25/raw/topis_volume_2025_catalogue.json",
+      "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "method": "POST",
+      "form": {
+        "blbdDivCd": "08",
+        "bdwrDivCd": "2025",
+        "mainBdwrRowNum": "12"
+      },
+      "retrieved_at_utc": "2026-10-25T09:33:42.747060+00:00",
+      "status": "downloaded",
+      "bytes": 4893,
+      "sha256": "bf43e72f6c0a06838abc5e778d5bf4023fec66ebacfa3ad808dcfb5a2cb6d155",
+      "resolved_url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "content_type": "application/json;charset=UTF-8"
+    },
+    {
+      "id": "topis_volume_202501",
+      "path": "data/traffic_history/2026-10-25/raw/topis_volume_202501.xlsx",
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "method": "POST",
+      "form": {
+        "apndFileNm": "01월 서울시 교통량 조사자료(2025).xlsx",
+        "apndFilePathNm": "174055413809421952746758349263.xlsx",
+        "bdwrSeq": "4679",
+        "blbdDivCd": "08"
+      },
+      "retrieved_at_utc": "2026-10-25T09:33:43.121267+00:00",
+      "status": "downloaded",
+      "bytes": 1469628,
+      "sha256": "5d4e7bf5dcee2f9a487cd9a263b1eae8e1b479ab9d4b3bd4351cf3af2e515701",
+      "resolved_url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "content_type": "application/download; charset=utf-8",
+      "publication_date": "2025-02-26",
+      "catalogue_update_date": "2025-02-26",
+      "observation_month": "2025-01",
+      "role": "published_station_hourly_passages_not_vkt_or_compliance"
+    },
+    {
+      "file": "topis_volume_202401.xlsx",
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "method": "POST",
+      "form": {
+        "apndFileNm": "01월 서울시 교통량 조사자료(2024).xlsx",
+        "apndFilePathNm": "170892923153021002928088432131.xlsx",
+        "bdwrSeq": "3953",
+        "blbdDivCd": "08"
+      },
+      "role": "published_station_hourly_passages_not_vkt_or_compliance",
+      "retrieved_at_utc": "2026-10-22T08:58:39.648214+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "content_type": "application/download; charset=utf-8",
+      "content_disposition": "attachment; filename=01%EC%9B%94 %EC%84%9C%EC%9A%B8%EC%8B%9C %EA%B5%90%ED%86%B5%EB%9F%89 %EC%A1%B0%EC%82%AC%EC%9E%90%EB%A3%8C%282024%29.xlsx;",
+      "bytes": 1461721,
+      "sha256": "cac5304a53b6b8647015c92871703d597322759fdc17434542f9b2e850bb5c5d",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_volume_202401.xlsx",
+      "id": "topis_volume_202401",
+      "observation_month": "2024-01",
+      "reused": true
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "base_manifest",
+      "path": "data/traffic_history/2026-10-25/source_manifest.json",
+      "sha256": "4c156dccf8fa683bbb360ea055d3de6a3aa751f5be08258d01bee9dc65168f34",
+      "bytes": 2968
+    },
+    {
+      "id": "base_validation",
+      "path": "data/traffic_history/2026-10-25/validation-v2.json",
+      "sha256": "7c95cdefdf56d1c7493e629e094921bcbab6420b157c04edb6b85328e8391fb2",
+      "bytes": 3266
+    },
+    {
+      "id": "base_daily_panel",
+      "path": "data/traffic_history/2026-10-25/raw/daily-v2.parquet",
+      "sha256": "95cf569323bf0bc358f094d7d2bfe9227d1bfb6a7063d21107a8e0d7d1d283f7",
+      "bytes": 304238
+    },
+    {
+      "id": "geography",
+      "path": "clicomap/data/static/sgg.geojson",
+      "sha256": "df84141e62adadcb8281a74fa7a1d3727606742dd8c2183aa194ad31b3a41df1",
+      "bytes": 783874
+    }
+  ],
+  "hour_definition": {
+    "timezone": "Asia/Seoul",
+    "start_hours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "end_exclusive": true,
+    "first_excel_hour_column": 7,
+    "cell_duration_hours": 1,
+    "quantity": "published_detector_passages_in_one_hour"
+  },
+  "legend_cells": [
+    {
+      "source_id": "topis_volume_202501",
+      "sheet": "범례",
+      "hour_definition_row": 9,
+      "hour_label_column": 3,
+      "hour_interval_column": 4,
+      "hour_raw": "0시",
+      "interval_raw": "0시~1시",
+      "quantity_row": 10,
+      "quantity_raw": "809대/시"
+    },
+    {
+      "source_id": "topis_volume_202401",
+      "sheet": "범례",
+      "hour_definition_row": 9,
+      "hour_label_column": 3,
+      "hour_interval_column": 4,
+      "hour_raw": "0시",
+      "interval_raw": "0시~1시",
+      "quantity_row": 10,
+      "quantity_raw": "809대/시"
+    }
+  ],
+  "panel": {
+    "path": "data/traffic_clock/2026-10-26/raw/hour-cells.parquet",
+    "sha256": "72f8bafc688f5bd407a2f99186ccc8a481239550d97a3668063f6bf7eaac91f3",
+    "rows": 17236,
+    "columns": [
+      "date",
+      "region",
+      "district",
+      "station_id",
+      "station_name",
+      "direction",
+      "movement",
+      "latitude",
+      "longitude",
+      "address",
+      "station_key",
+      "reported_day_label",
+      "calendar_weekday",
+      "valid_hours",
+      "expected_hours",
+      "published_zero_hours",
+      "all_zero_suspect",
+      "partial_hour_sum",
+      "complete_day_count",
+      "source_id",
+      "source_sha256",
+      "source_file",
+      "source_sheet",
+      "source_row",
+      "hourly_counts"
+    ]
+  },
+  "statistics": [
+    {
+      "source_id": "topis_volume_202401",
+      "rows": 8618,
+      "first": "2024-01-01",
+      "last": "2024-01-31",
+      "expected_hour_cells": 206832,
+      "observed_hour_cells": 160924,
+      "missing_hour_cells": 45908,
+      "published_zero_hour_cells": 0,
+      "all_day_zero_suspect_rows": 0,
+      "complete_day_rows": 6597
+    },
+    {
+      "source_id": "topis_volume_202501",
+      "rows": 8618,
+      "first": "2025-01-01",
+      "last": "2025-01-31",
+      "expected_hour_cells": 206832,
+      "observed_hour_cells": 165397,
+      "missing_hour_cells": 41435,
+      "published_zero_hour_cells": 0,
+      "all_day_zero_suspect_rows": 0,
+      "complete_day_rows": 6805
+    }
+  ],
+  "duplicate_station_dates": 0,
+  "daily_reconciliation": {
+    "rows": 17236,
+    "all_existing_columns_equal": true
+  },
+  "grain": "원문 지점·방향·구간·날짜 한 행의 24개 원문 시간 셀; 시간은 KST 시작시각0..23, 각1시간",
+  "missing": "공란=null, 숫자0 보존.24시간 전부0은 기존 원장과 같은 의심값; 선택 시간대의0 판단은 별도 비교에 보존.",
+  "measured_boundary": "검지기 지점 통과 대수. 고유 차량·구 전체 VKT·준수율·정책 효과 아님."
+}
