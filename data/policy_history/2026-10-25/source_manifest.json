@@ -1,0 +1,59 @@
+{
+  "acquisition_note": "me.go.kr에서공식mcee.go.kr로이동한응답을수집. 실제요청/최종URL상세기록은연구staging의fetch_manifest.json/pdf_fetch_manifest.json에보존. 원문과기존archive불변.",
+  "outputs": {
+    "catalog.json": "015707a96718e195303e01336b1558282d625408d4350157f5bf02b9d8f52ff7",
+    "validation.json": "dfc0e89348fa1ee6694262eafa0db27b6c7ae2ac6e9863240217f0aca8c09616"
+  },
+  "retrieved_on": "2026-10-25",
+  "sources": [
+    {
+      "bytes": 299658,
+      "id": "me_1721070_html",
+      "local_path": "data/policy_history/2026-10-25/raw/me_1721070.html",
+      "media_type": "text/html",
+      "publication_date": "2025-01-21",
+      "retrieved_at": "2026-10-25T05:13:46.342375+00:00",
+      "review_note": "공식 원문·게시일·보도시점·사건 범위를 대조. PDF 배포란과 표의 충돌은 validation에 보존.",
+      "sha256": "9a48868bb26bde14cf127436062999c1168694527a0bab1171ef5255ae1ee85e",
+      "url": "https://www.me.go.kr/home/web/newsRead.do?boardId=1721070&boardMasterId=939&menuId=10607"
+    },
+    {
+      "attachment_file_id": "291516",
+      "attachment_sequence": 2,
+      "bytes": 390267,
+      "id": "me_1721070_pdf",
+      "local_path": "data/policy_history/2026-10-25/raw/me_1721070.pdf",
+      "media_type": "application/pdf",
+      "publication_date": "2025-01-21",
+      "retrieved_at": "2026-10-25T05:15:21.512272+00:00",
+      "review_note": "공식 원문·게시일·보도시점·사건 범위를 대조. PDF 배포란과 표의 충돌은 validation에 보존.",
+      "sha256": "073768f5ac0b6c65f1d0124877e512f8a3f02ee3949686a689141f1160a76060",
+      "url": "https://www.me.go.kr/home/web/newsRead.do?boardId=1721070&boardMasterId=939&menuId=10607"
+    },
+    {
+      "bytes": 297835,
+      "id": "me_1721730_html",
+      "local_path": "data/policy_history/2026-10-25/raw/me_1721730.html",
+      "media_type": "text/html",
+      "publication_date": "2025-01-23",
+      "retrieved_at": "2026-10-25T05:13:45.470535+00:00",
+      "review_note": "공식 원문·게시일·보도시점·사건 범위를 대조. PDF 배포란과 표의 충돌은 validation에 보존.",
+      "sha256": "f943b1299f33563eb4817e14f74a642e6ac20c6fec53085ae6413ccbf31839c9",
+      "url": "https://www.me.go.kr/home/web/newsRead.do?boardId=1721730&boardMasterId=939&menuId=10607"
+    },
+    {
+      "attachment_file_id": "291704",
+      "attachment_sequence": 2,
+      "bytes": 252130,
+      "id": "me_1721730_pdf",
+      "local_path": "data/policy_history/2026-10-25/raw/me_1721730.pdf",
+      "media_type": "application/pdf",
+      "publication_date": "2025-01-23",
+      "retrieved_at": "2026-10-25T05:15:21.240818+00:00",
+      "review_note": "공식 원문·게시일·보도시점·사건 범위를 대조. PDF 배포란과 표의 충돌은 validation에 보존.",
+      "sha256": "17109adbcff6419f12dba2caa51c5a1c8df3ab10ae41204e2ca2bc84ba2b4696",
+      "url": "https://www.me.go.kr/home/web/newsRead.do?boardId=1721730&boardMasterId=939&menuId=10607"
+    }
+  ],
+  "version": 1
+}

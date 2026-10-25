@@ -1,6 +1,6 @@
 """Portable historical context with identical chart/table values across UI and report."""
 import csv
-from datetime import date
+from datetime import date,datetime
 from html import escape
 import io
 from urllib.parse import urlsplit
@@ -8,6 +8,9 @@ from clicomap.planning.documents import dumps
 from clicomap.planning.question_history import checked
 
 WEATHER_LABELS=dict(wind_speed_mean_ms='풍속 m/s',pblh_m='혼합높이 m',precipitation_mm='일강수 mm/일',temperature_2m_c='기온 °C')
+ACTIVITY_LABELS=dict(industrial_mandatory_reported='사업장 가동조정 · 의무*',industrial_other_reported='사업장 가동조정 · 비의무',
+    construction_mandatory_reported='공사장 가동조정 · 의무*',construction_other_reported='공사장 가동조정 · 비의무',
+    cleaning_vehicle_count_reported='도로청소 보고대수',cleaning_km_reported='도로청소 운영거리')
 
 
 def display(value):
@@ -36,6 +39,11 @@ def review_answer(doc):
         event=case['announcement'];value=case['after_minus_before_observed_mean']
         change='직전·직후3일의 완비 관측이 부족해 전후 평균 차이는 미산출입니다.' if value is None else f'직후3일과 직전3일의 관측 평균 차이(직후−직전,24시간 일평균 자료)는 {value:+,.4f}µg/m³입니다.'
         facts=f"{r['region_name']}에 연결한 {event['date']} 공고의 차량 조건은 ‘{event['vehicle_note']}’입니다. {change}"
+        context=case.get('policy_context')
+        if context:
+            prior=context.get('prior_action')
+            if prior:facts+=f" 직전3일 중 {prior['date']}에도 비상조치 시행이 정부자료에 보고되어, 정책이 없던 기간과의 비교가 아닙니다."
+            facts+=' 같은 시도의 집행보고는 참고자료로 연결했으며, 시군구별 실측 이행강도를 검증한 자료는 아닙니다.'
         weather=case.get('weather_comparison')
         if weather:
             details=[]
@@ -106,6 +114,55 @@ def case_weather_difference_rows(doc):
     return [dict(변수=WEATHER_LABELS[key],직후빼기직전_완비평균차이=display(value)) for key,value in weather['after_minus_before_full_mean'].items()]
 
 
+def context_activity_rows(doc):
+    context=doc.get('policy_case_comparison',{}).get('policy_context')
+    if not context:return []
+    values=context['activity_report']['row']['values'];rows=[]
+    for key,label in ACTIVITY_LABELS.items():
+        unit='km' if key=='cleaning_km_reported' else '대 · 고유/누적 집계 미확인' if key=='cleaning_vehicle_count_reported' else '개소 · 정부보고'
+        rows.append(dict(항목=label,보고값='미확인(원문 –)' if values[key] is None else display(values[key]),단위=unit))
+    row=context['activity_report']['row']
+    for key,label in [('vehicle_grade5_mark_reported','5등급 차량운행 제한'),('public_vehicle_rotation_mark_reported','행정·공공기관 차량2부제')]:
+        rows.append(dict(항목=label,보고값=row[key],단위='정부표의 시행보고 표시 · 준수율 아님'))
+    return rows
+
+
+def context_validation_rows(doc):
+    context=doc.get('policy_case_comparison',{}).get('policy_context')
+    if not context:return []
+    return [dict(항목=ACTIVITY_LABELS[key],발표합=value['published_total'],비결측행합=value['sum_nonmissing'],
+        미확인셀=value['missing_cells'],행합빼기발표=value['sum_minus_published']) for key,value in context['validation']['table_checks'].items()]
+
+
+def context_notice(doc):
+    context=doc.get('policy_case_comparison',{}).get('policy_context')
+    if context is None:return doc['source_snapshot'].get('policy_context_status','이 기록의 인접일 조치·집행 맥락은 미확보입니다. 다른 조치가 없었다는 뜻이 아닙니다.')
+    prior=context.get('prior_action')
+    if prior:return prior['date']+'에도 비상저감조치 시행이 정부자료에 보고되었습니다. 직전3일을 정책이 없던 비처리 대조기간으로 볼 수 없습니다.'
+    return context['prior_action_unavailable_note']
+
+
+def context_end_description(doc):
+    context=doc.get('policy_case_comparison',{}).get('policy_context')
+    if context is None:return ''
+    release=context['release'];end=datetime.fromisoformat(release['reported_end']).strftime('%Y-%m-%d %H:%M')
+    return f"{release['publication_date']} 사후 문서는 {end}(한국시간) 종료를 보고했습니다. 게시일은 새로운 조치 시행일이 아닙니다."
+
+
+def policy_context_fragment(doc):
+    context=doc.get('policy_case_comparison',{}).get('policy_context')
+    notice='<p>'+escape(context_notice(doc))+'</p>'
+    if context is None:return '<h4>인접일 조치·집행 맥락</h4>'+notice
+    report=context['activity_report'];quality=context['validation'];conflict=quality['date_conflict']
+    scope=f"보고 지역: {context['region_name']} · 시도 수준. 선택 시군구의 실제 활동량으로 나누어 쓰지 않습니다. 보고기간은 {report['start']}부터 {report['end']}까지, 게시일은 {report['publication_date']}입니다."
+    sources=''.join('<li><a href="'+escape(source['url'],quote=True)+'">'+escape(source['id'])+'</a> · 게시일 '+escape(source['publication_date'])+' · SHA256 '+escape(source['sha256'])+'</li>'
+        for source in context['source_version']['verified_sources'] if urlsplit(source['url']).scheme in ('http','https'))
+    return ('<h4>인접일 조치·정부 집행보고 맥락</h4>'+notice+'<p>'+escape(scope)+'</p><p>'+escape(report['scope'])+'</p>'+_table(context_activity_rows(doc))+
+        '<p>'+escape(report['footnote_raw'])+'</p><p>'+escape(context_end_description(doc))+'</p><h4>원문 전체지역 표의 발표합·행합·미확인 셀</h4><p>아래는 원문 전체지역 합계의 검산이며, 선택 시도의 보고값과 구분합니다.</p>'+_table(context_validation_rows(doc))+
+        '<p>원문 배포란 '+escape(conflict['distribution_date_raw'])+' / 게시·보도시점 '+escape(conflict['publication_and_release_header_date'])+' · 원문 날짜 충돌을 보존합니다.</p><ul>'+
+        ''.join('<li>'+escape(note)+'</li>' for note in quality['limitations']+context['limitations'])+'</ul><h4>집행보고 원문</h4><ul>'+sources+'</ul>')
+
+
 def case_weather_fragment(doc):
     weather=doc.get('policy_case_comparison',{}).get('weather_comparison')
     if not weather:return '<p>이 기록에는 공고 전후 기상 비교가 없습니다. 새 값을 추정하지 않습니다.</p>'
@@ -124,7 +181,7 @@ def case_fragment(doc):
     return ('<h3>선택한 실제 공고와 전후 관측</h3><p>'+escape(event['title'])+'</p><p>'+escape(event['vehicle_note'])+'</p><p>'+escape(event['industry_note'])+'</p><p>'+escape(event['scope_note'])+'</p>'+
         '<p>'+escape(f"{event['date']} {event['start_hour']:02}:00부터 {event['end_hour']:02}:00까지의 공고입니다. 아래는24시간 관측 일평균입니다.")+'</p>'+source+
         '<p>농도·잔차 단위 µg/m³. 3일 구간은 달력 전일이 완비된 경우에만 평균을 표시합니다.</p>'+_table(case_rows(doc))+
-        '<p>직후−직전 완비 관측 평균 차이 (µg/m³): '+escape(display(case['after_minus_before_observed_mean']))+' · 정책의 인과효과 아님</p>'+case_weather_fragment(doc)+'<ul>'+
+        '<p>직후−직전 완비 관측 평균 차이 (µg/m³): '+escape(display(case['after_minus_before_observed_mean']))+' · 정책의 인과효과 아님</p>'+policy_context_fragment(doc)+case_weather_fragment(doc)+'<ul>'+
         ''.join('<li>'+escape(v)+'</li>' for v in case['limitations'])+'</ul><p>'+escape(doc['source_snapshot']['policy_case_catalog']['coverage_note'])+'</p>')
 
 

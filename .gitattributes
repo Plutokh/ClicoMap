@@ -81,3 +81,5 @@ data/cooking/2026-10-24/** text eol=lf
 clicomap/planning/voc.py text eol=lf
 clicomap/reporting/voc.py text eol=lf
 data/voc/2026-10-24/** text eol=lf
+# Preserve JSON byte hashes in the reviewed government activity context receipt.
+data/policy_history/2026-10-25/*.json text eol=lf

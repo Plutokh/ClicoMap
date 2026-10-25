@@ -88,6 +88,24 @@ def assess(data,request):
         if not isinstance(case_source,dict) or case_source.get('evidence_stage')!='official_announcement_not_verified_execution':
             raise ValueError('선택 공고의 원본 검증 기록을 확인하세요.')
     elif data.get('selected_case') is not None:raise ValueError('공고는 명시적으로 선택한 요청에서만 연결합니다.')
+    context=deepcopy(data.get('policy_context'))
+    if context is not None:
+        stage='official_retrospective_activity_report_not_measured_effect'
+        receipt=data['source'].get('policy_context',{})
+        if (event is None or not isinstance(context,dict) or context.get('event_id')!=r.get('event_id') or
+            context.get('event_date')!=event['date'] or context.get('requested_region')!=r['region'] or
+            context.get('scope_level')!='sido_context_for_sgg_question' or context.get('evidence_stage')!=stage or
+            not isinstance(receipt,dict) or receipt.get('evidence_stage')!=stage or context.get('automatic_numeric_policy_input') is not False or
+            context.get('actual_implementation_intensity') is not None or context.get('causal_policy_effect') is not None):
+            raise ValueError('검수한 집행 맥락의 사례·지역·시점·해석 범위가 일치해야 합니다.')
+        if context.get('source_version')!={key:value for key,value in receipt.items() if key!='evidence_stage'}:
+            raise ValueError('집행 맥락과 출처 검수 기록이 다릅니다.')
+        if context['activity_report']['row']['application_sido_prefix']!=r['region'][:2]:
+            raise ValueError('집행보고의 시도 범위가 질문 지역과 다릅니다.')
+        prior=context.get('prior_action')
+        if prior and (r['region'][:2] not in prior['application_sido_prefixes'] or
+                      date.fromisoformat(prior['date'])!=date.fromisoformat(event['date'])-timedelta(days=1)):
+            raise ValueError('전일 조치는 검수한 날짜·지역에만 연결합니다.')
     if 'timezone' not in data['observed']:raise ValueError('관측의 한국시간 기준을 확인하세요.')
     obs=_dates(data['observed'],'관측')
     obs=obs.loc[obs.sgg_code.eq(r['region'])].copy()
@@ -188,6 +206,7 @@ def assess(data,request):
                 '공고된 운영시간과24시간 도시대기 일평균의 측정 경계가 다릅니다. 전후 차이를 공고시간의 변화나 정책 감축량으로 쓰지 않습니다.',
                 '고농도 상황에서 조치가 선정되고 기상·외부유입·동시정책이 함께 변합니다. 모델 잔차도 정책의 인과효과가 아닙니다.',
                 '공고를 고르는 것은 과거 관측 조회에만 적용됩니다. 별도 차량·시설 시나리오의 조건·비용·건강 산출을 자동 설정하지 않습니다.'])
+        if context is not None:payload['policy_case_comparison']['policy_context']=context
     return dict(payload,content_hash=fingerprint(payload))
 
 

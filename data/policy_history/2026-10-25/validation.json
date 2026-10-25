@@ -1,0 +1,56 @@
+{
+  "date_conflict": {
+    "distribution_date_raw": "2023.1.23.(목)",
+    "page": 1,
+    "publication_and_release_header_date": "2025-01-23",
+    "resolution": "게시일·보도시점·사건 연도는2025로 대조하되 배포란의 원문 충돌을 보존. 원문 수정 없음.",
+    "source_id": "me_1721730_pdf"
+  },
+  "limitations": [
+    "사업장 비의무 발표합622와 행합624가2개소 다릅니다. 발표합과 행합을 보존하고 이 합계를 자동 계산 입력으로 확정하지 않습니다.",
+    "서울·인천 공사장 비의무의 –는 미확인입니다. 비결측 합이 발표합과 같아도 이 셀을0으로 바꾸지 않습니다.",
+    "청소차 대수의 고유 차량·일별 중복·누적 집계 방식은 미확인입니다. 거리는 보고기간·시도 범위이며 구별·일별 VKT로 나누지 않습니다.",
+    "○는 정부 표의 시행보고 표시입니다. 대상대수·준수율·실제 주행 감소·감축량이 아닙니다.",
+    "기관 자체보고에 대한 원문 검수이며 제3자 현장 검증이나 정책 인과효과 검증이 아닙니다."
+  ],
+  "status": "reviewed_with_source_conflicts",
+  "table_checks": {
+    "cleaning_km_reported": {
+      "missing_cells": 0,
+      "published_total": 40486,
+      "sum_minus_published": 0,
+      "sum_nonmissing": 40486
+    },
+    "cleaning_vehicle_count_reported": {
+      "missing_cells": 0,
+      "published_total": 1164,
+      "sum_minus_published": 0,
+      "sum_nonmissing": 1164
+    },
+    "construction_mandatory_reported": {
+      "missing_cells": 0,
+      "published_total": 16727,
+      "sum_minus_published": 0,
+      "sum_nonmissing": 16727
+    },
+    "construction_other_reported": {
+      "missing_cells": 2,
+      "published_total": 2305,
+      "sum_minus_published": 0,
+      "sum_nonmissing": 2305
+    },
+    "industrial_mandatory_reported": {
+      "missing_cells": 0,
+      "published_total": 724,
+      "sum_minus_published": 0,
+      "sum_nonmissing": 724
+    },
+    "industrial_other_reported": {
+      "missing_cells": 0,
+      "published_total": 622,
+      "sum_minus_published": 2,
+      "sum_nonmissing": 624
+    }
+  },
+  "version": 1
+}

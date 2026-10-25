@@ -15,12 +15,15 @@ def app(monkeypatch):
     def load(*args):
         result=dict(observed=obs,weather=pd.DataFrame(),predictions=pd.DataFrame(),source={'model_status':'합성 관측만 사용'})
         if len(args)>4 and args[4] is not None:
+            from planning_support import synthetic_history_context
             result['selected_case']=dict(event)
             result['source']['policy_case_catalog']=dict(evidence_stage='official_announcement_not_verified_execution',coverage_note='합성 검수 목록')
             result['weather']=pd.DataFrame(dict(sgg_code=['11680']*7,date=pd.date_range('2024-12-30',periods=7),
                 timezone=['Asia/Seoul']*7,quality_flag=['reanalysis']*7,is_interpolated=[False]*7,valid_hours=[24]*7,
                 wind_speed_mean_ms=[1.]*7,pblh_m=[100.]*7,precipitation_mm=[0.]*7,temperature_2m_c=[-3.]*7,
                 source=['합성 기상']*7,source_sha256=['c'*64]*7,aggregation=['polygon']*7))
+            context=synthetic_history_context(event['id'],'11680',event['date']);result['policy_context']=context
+            result['source']['policy_context']=dict(evidence_stage=context['evidence_stage'],**context['source_version'])
         return result
     monkeypatch.setattr(ui,'_load',load)
     monkeypatch.setattr(ui,'_cases',lambda *a:dict(events=[event],coverage_note='합성 목록이며 전체 이력 아님'))
@@ -122,3 +125,15 @@ def test_case_weather_and_day_zero_follow_selected_view_without_changing_record(
     assert not app.exception and app.session_state['tested_history']['content_hash']==before
     assert not any('공고일=0 · 2025-01-02' in item.value for item in app.markdown)
     assert {'qh_html','qh_csv','qh_json'}<={button.key for button in app.get('download_button')}
+
+
+def test_government_context_is_province_scoped_and_previous_day_is_not_control(app):
+    app.selectbox(key='qh_case_choice').select('synthetic').run()
+    app.button(key='qh_use_case').click().run();app.button(key='qh_calculate').click().run()
+    assert not app.exception
+    assert any('비처리 대조기간' in warning.value for warning in app.warning)
+    report=next(frame.value for frame in app.dataframe if '보고값' in frame.value.columns)
+    assert '미확인(원문 –)' in set(report['보고값']) and '14,449' in set(report['보고값'])
+    assert app.session_state['tested_history']['policy_case_comparison']['causal_policy_effect'] is None
+    app.number_input(key='qh_days').set_value(14).run()
+    assert not app.get('download_button')

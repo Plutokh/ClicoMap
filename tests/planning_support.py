@@ -10,6 +10,28 @@ from clicomap.scenarios.response_curve import RegionalResponseCurve
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def synthetic_history_context(event_id='synthetic',region='11680',event_date='2025-01-02'):
+    """Synthetic government-report context, never used as production evidence."""
+    from datetime import date,timedelta
+    when=date.fromisoformat(event_date);before=(when-timedelta(days=1)).isoformat();published=(when+timedelta(days=1)).isoformat()
+    values=dict(industrial_mandatory_reported=43,industrial_other_reported=49,construction_mandatory_reported=1221,
+        construction_other_reported=None,cleaning_vehicle_count_reported=261,cleaning_km_reported=14449)
+    checks={key:dict(published_total=0,sum_nonmissing=0,missing_cells=0,sum_minus_published=0) for key in values}
+    checks['industrial_other_reported']=dict(published_total=622,sum_nonmissing=624,missing_cells=0,sum_minus_published=2)
+    source=dict(id='synthetic-report',url='https://example.test/synthetic-report',publication_date=published,sha256='c'*64)
+    return dict(event_id=event_id,event_date=event_date,requested_region=region,region_name='합성 서울',
+        scope_level='sido_context_for_sgg_question',evidence_stage='official_retrospective_activity_report_not_measured_effect',
+        automatic_numeric_policy_input=False,actual_implementation_intensity=None,causal_policy_effect=None,
+        prior_action=dict(date=before,application_sido_prefixes=[region[:2]]),prior_action_unavailable_note=None,
+        activity_report=dict(start=before,end=event_date,publication_date=published,scope='합성 광역 보고. 구별·일별 전용 금지.',
+            footnote_raw='* 합성 원문 분류. 법적 의미 추가 없음.',row=dict(application_sido_prefix=region[:2],values=values,
+            vehicle_grade5_mark_reported='○',public_vehicle_rotation_mark_reported='○')),
+        release=dict(reported_end=event_date+'T21:00:00+09:00',publication_date=published),
+        validation=dict(table_checks=checks,date_conflict=dict(distribution_date_raw='배포란 확인 불가(합성)',publication_and_release_header_date=published),
+            limitations=['합계 불일치를 보존하는 합성 검수 자료.']),limitations=['정부보고와 실제 이행강도·정책 효과를 구분하는 합성 자료.'],
+        source_version=dict(catalog_sha256='d'*64,verified_sources=[source]))
+
+
 def certified_absence_context(code='11110', year=2023):
     """Synthetic reviewed coverage proof, never used by the production bundle."""
     from clicomap.scenarios.regional import POLICY_SECTORS

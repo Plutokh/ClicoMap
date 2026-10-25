@@ -297,3 +297,48 @@ def test_announcement_day_zero_only_marks_explicit_case_requested_window():
     assert all('공고일대비일' not in row for row in model_daily_rows(doc,past))
     plain=assess(material(),request());assert '공고일=0' not in model_chart_svg(plain)
     assert doc==original
+
+
+def context_material():
+    from planning_support import synthetic_history_context
+    data,r=case_material();context=synthetic_history_context(r['event_id'],r['region'],data['selected_case']['date'])
+    data['policy_context']=context
+    data['source']['policy_context']=dict(evidence_stage=context['evidence_stage'],**deepcopy(context['source_version']))
+    return data,r
+
+
+def test_reported_context_warns_about_previous_day_but_keeps_observed_calculations():
+    from clicomap.reporting.question_history import review_answer,context_activity_rows,context_validation_rows
+    plain,r=case_material();original=assess(plain,r)
+    data,r=context_material();doc=assess(data,r);before=deepcopy(doc)
+    for key in ('windows','daily','availability'):assert doc[key]==original[key]
+    assert doc['policy_case_comparison']['after_minus_before_observed_mean']==-4.
+    assert doc['policy_case_comparison']['actual_implementation_intensity'] is None
+    assert '정책이 없던 기간과의 비교가 아닙니다' in review_answer(doc)
+    assert '시군구별 실측 이행강도를 검증한 자료는 아닙니다' in review_answer(doc)
+    assert any(row['보고값']=='미확인(원문 –)' for row in context_activity_rows(doc))
+    assert any(row['발표합']==622 and row['비결측행합']==624 for row in context_validation_rows(doc))
+    assert '시도 수준' in html_report(doc) and '행합빼기발표' in html_report(doc)
+    assert '2025-01-02 21:00(한국시간)' in html_report(doc)
+    assert doc==before
+    data['policy_context']['activity_report']['row']['values']['cleaning_km_reported']=0
+    assert doc['policy_case_comparison']['policy_context']['activity_report']['row']['values']['cleaning_km_reported']==14449
+    rows=list(csv.DictReader(io.StringIO(csv_report(doc).lstrip('\ufeff'))))
+    assert json.loads(rows[0]['value_json'])==doc
+
+
+@pytest.mark.parametrize('fault',['id','region','date','province','stage','receipt','receipt_version','prior_date','prior_scope','automatic','without_case'])
+def test_context_requires_matching_case_region_date_and_source_receipt(fault):
+    data,r=context_material();context=data['policy_context']
+    if fault=='id':context['event_id']='other'
+    if fault=='region':context['requested_region']='26350'
+    if fault=='date':context['event_date']='2025-01-03'
+    if fault=='province':context['activity_report']['row']['application_sido_prefix']='26'
+    if fault=='stage':context['evidence_stage']='measured_causal_effect'
+    if fault=='receipt':data['source']['policy_context']=None
+    if fault=='receipt_version':data['source']['policy_context']['catalog_sha256']='e'*64
+    if fault=='prior_date':context['prior_action']['date']='2024-12-31'
+    if fault=='prior_scope':context['prior_action']['application_sido_prefixes']=['26']
+    if fault=='automatic':context['automatic_numeric_policy_input']=True
+    if fault=='without_case':r.pop('event_id');data.pop('selected_case')
+    with pytest.raises(ValueError):assess(data,r)

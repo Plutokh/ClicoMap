@@ -91,12 +91,29 @@ def render(question,intake,regions,*,review=False):
         st.warning('관측 비교 조건 또는 자료가 변경되었습니다. 다시 조회해야 관측 보고서를 받을 수 있습니다.');return None
     st.write(review_answer(doc) if review else summary(doc));st.markdown(chart_svg(doc),unsafe_allow_html=True)
     if doc.get('policy_case_comparison'):
-        from clicomap.reporting.question_history import case_rows,case_weather_rows,case_weather_difference_rows
+        from clicomap.reporting.question_history import case_rows,case_weather_rows,case_weather_difference_rows,context_notice,context_activity_rows,context_validation_rows,context_end_description
         case=doc['policy_case_comparison'];event=case['announcement']
         st.write('연결된 공고: '+event['title']);st.write(event['vehicle_note']);st.write(event['industry_note'])
         st.dataframe(case_rows(doc),hide_index=True,width='stretch')
         from clicomap.reporting.question_history import display
         st.caption('직후−직전 완비 관측 평균 차이 (µg/m³): '+display(case['after_minus_before_observed_mean'])+' · 정책의 인과효과가 아닙니다.')
+        context=case.get('policy_context')
+        if context and context.get('prior_action'):st.warning(context_notice(doc))
+        else:st.caption(context_notice(doc))
+        if context:
+            with st.expander('집행보고 맥락·지역 범위·원문 검산'):
+                report=context['activity_report']
+                st.write('보고 지역: '+context['region_name']+' · 시도 수준의 정부 자체보고입니다. 선택 시군구의 실제 활동량으로 나누어 쓰지 않습니다.')
+                st.caption(report['start']+'부터 '+report['end']+'까지의 보고 · 게시일 '+report['publication_date'])
+                st.dataframe(context_activity_rows(doc),hide_index=True,width='stretch');st.caption(report['footnote_raw'])
+                st.caption(context_end_description(doc))
+                st.caption('아래는 원문 전체지역 표의 합계 검산이며, 선택 시도의 보고값과 구분합니다.')
+                st.dataframe(context_validation_rows(doc),hide_index=True,width='stretch')
+                conflict=context['validation']['date_conflict']
+                st.caption('원문 배포란 '+conflict['distribution_date_raw']+' / 게시·보도시점 '+conflict['publication_and_release_header_date']+' · 원문 날짜 충돌을 보존합니다.')
+                for note in context['validation']['limitations']+context['limitations']:st.caption(note)
+                for source in context['source_version']['verified_sources']:
+                    st.link_button(source['id']+' · 공식 원문',source['url']);st.caption('게시일 '+source['publication_date']+' · SHA256 '+source['sha256'])
         with st.expander('공고 전후의 기상 배경 확인',expanded=True):
             weather=case.get('weather_comparison')
             if weather:

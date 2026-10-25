@@ -11,6 +11,7 @@ from .paths import DataPaths, REPOSITORY
 from .replay_predictions import digest, code_digest
 from .v4_replay import revisions as model_revisions, load_window, ROOT as MODEL_ROOT
 from clicomap.utils.file_revision import file_revision
+from .policy_history_context import load_context,revisions as context_revisions
 
 CASE_FOLDER = Path('data/policy_history/2026-10-08')
 CASE_CATALOG = Path('clicomap/data/static/emergency_events.json')
@@ -60,7 +61,7 @@ def revisions(paths=None):
     paths = paths or DataPaths.from_environment()
     files = [paths.processed/'pm25_sgg_daily.parquet', paths.processed/'weather_sgg_daily.parquet']
     files += [REPOSITORY/f'clicomap/{part}/question_history.py' for part in ('data_access','planning','reporting')]
-    return tuple(file_revision(p) for p in files) + model_revisions(paths.data_root) + case_revisions()
+    return tuple(file_revision(p) for p in files) + model_revisions(paths.data_root) + case_revisions() + context_revisions()
 
 
 def load_history(region, paths=None, event_id=None):
@@ -93,4 +94,15 @@ def load_history(region, paths=None, event_id=None):
         if selected is None:raise ValueError('선택 지역에 연결한 검증 공고를 확인할 수 없습니다.')
         result['selected_case']=selected
         source['policy_case_catalog']={k:deepcopy(v) for k,v in cases.items() if k!='events'}
+        try:
+            context=load_context(region,event_id)
+            if context is not None:
+                result['policy_context']=context
+                source['policy_context']=dict(evidence_stage=context['evidence_stage'],**deepcopy(context['source_version']))
+                source['policy_context_status']='검수한 정부 집행보고를 시도 수준의 맥락으로 연결했습니다. 구별 실제 이행강도·정책 인과효과는 미확보입니다.'
+            else:
+                source['policy_context_status']='이 사례·지역의 인접일 조치·집행 맥락은 미확보입니다. 다른 조치가 없었다는 뜻이 아닙니다.'
+        except (OSError,ValueError,TypeError,KeyError) as exc:
+            source['policy_context_status']='집행 맥락 원문·검수 기록을 확인하지 못해 미확보로 남겼습니다. 기존 관측 조회는 유지합니다.'
+            source['policy_context_error']=type(exc).__name__+': '+str(exc)
     return result
