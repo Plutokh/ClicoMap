@@ -220,3 +220,80 @@ def test_short_review_answer_uses_frozen_facts_and_preserves_causal_boundary():
     assert answer in html_report(doc) and doc==before
     plain=assess(material(),request('2030-01-01'))
     assert '전기간 평균은 미산출' in review_answer(plain) and '사례를 연결하지 않았습니다' in review_answer(plain)
+
+
+def case_weather_material():
+    data,r=case_material();dates=pd.date_range('2024-12-30',periods=7);n=len(dates)
+    data['weather']=pd.DataFrame(dict(sgg_code=['11680']*n,date=dates,timezone=['Asia/Seoul']*n,
+        quality_flag=['reanalysis']*3+['asos_idw']*4,valid_hours=[24]*n,is_interpolated=[False]*n,
+        wind_speed_mean_ms=[1.,2.,3.,4.,0.,0.,0.],pblh_m=[100.,200.,300.,400.,500.,600.,700.],
+        precipitation_mm=[0.]*n,temperature_2m_c=[-4.,-3.,-2.,-1.,0.,1.,2.],source=['synthetic weather']*n,
+        source_sha256=['c'*64]*n,aggregation=['polygon']*3+['station_idw']*4))
+    return data,r
+
+
+def test_case_weather_independent_calendar_pm_missing_and_mixed_evidence():
+    from clicomap.reporting.question_history import case_weather_rows,review_answer
+    data,r=case_weather_material();data['observed']=data['observed'].loc[data['observed'].date.ne('2024-12-31')]
+    original=deepcopy(data);doc=assess(data,r);case=doc['policy_case_comparison'];weather=case['weather_comparison']
+    assert case['after_minus_before_observed_mean'] is None
+    assert weather['rows'][0]['variables']['wind_speed_mean_ms']['valid_days']==3
+    assert weather['rows'][0]['variables']['wind_speed_mean_ms']['full_mean']==2.
+    assert weather['after_minus_before_full_mean']['wind_speed_mean_ms']==-2.
+    assert weather['after_minus_before_full_mean']['precipitation_mm']==0.
+    assert weather['rows'][0]['variables']['temperature_2m_c']['full_mean']==-3.
+    assert doc['windows'][0]['weather']['wind_speed_mean_ms']['valid_days']==7
+    day=next(x for x in doc['daily'] if x['window']=='requested' and x['date']=='2024-12-31')
+    assert day['pm25'] is None and day['wind_speed_mean_ms']==2. and day['model_v4'] is None
+    source=weather['rows'][0]['variables']['wind_speed_mean_ms']['source_records'][0]
+    assert source['quality_flag']=='reanalysis' and source['source_sha256']=='c'*64 and source['valid_days']==3
+    table=case_weather_rows(doc)
+    assert any(x['근거구성']=='ASOS 관측 기반 공간대용 3일' for x in table)
+    assert '풍속(m/s) 2.00→0.00' in review_answer(doc) and '기상보정은 아닙니다' in review_answer(doc)
+    pd.testing.assert_frame_equal(data['weather'],original['weather'])
+    pd.testing.assert_frame_equal(data['observed'],original['observed'])
+    assert '기상 행의 근거 메타데이터' in html_report(doc)
+    rows=list(csv.DictReader(io.StringIO(csv_report(doc).lstrip('\ufeff'))))
+    assert json.loads(rows[0]['value_json'])['policy_case_comparison']['weather_comparison']==weather
+
+
+@pytest.mark.parametrize('fault',['hours','interpolated','quality','negative','missing_row','nan','inf'])
+def test_case_weather_partial_days_do_not_become_full_differences(fault):
+    data,r=case_weather_material();met=data['weather'];i=1
+    if fault=='missing_row':data['weather']=met.drop(index=i)
+    elif fault in ('negative','nan','inf'):met.loc[i,'wind_speed_mean_ms']={'negative':-1.,'nan':np.nan,'inf':np.inf}[fault]
+    else:
+        field,value={'hours':('valid_hours',23),'interpolated':('is_interpolated',True),'quality':('quality_flag','imputed')}[fault]
+        met.loc[i,field]=value
+    weather=assess(data,r)['policy_case_comparison']['weather_comparison'];before=weather['rows'][0]['variables']['wind_speed_mean_ms']
+    assert before['valid_days']==2 and before['partial_mean']==2. and before['full_mean'] is None
+    assert weather['after_minus_before_full_mean']['wind_speed_mean_ms'] is None
+    assert weather['rows'][2]['variables']['wind_speed_mean_ms']['full_mean']==0.
+
+
+def test_case_weather_missing_is_not_zero_and_legacy_record_does_not_gain_new_values():
+    from clicomap.reporting.question_history import case_weather_rows,case_weather_fragment,review_answer
+    from clicomap.planning.documents import fingerprint
+    data,r=case_material();doc=assess(data,r);weather=doc['policy_case_comparison']['weather_comparison']
+    assert all(value is None for value in weather['after_minus_before_full_mean'].values())
+    assert all(row['근거구성']=='미확보' for row in case_weather_rows(doc))
+    assert '보유 기상 배경은' not in review_answer(doc)
+    legacy=deepcopy(doc);legacy['policy_case_comparison'].pop('weather_comparison')
+    legacy['content_hash']=fingerprint({k:v for k,v in legacy.items() if k!='content_hash'})
+    assert case_weather_rows(legacy)==[] and '새 값을 추정하지 않습니다' in case_weather_fragment(legacy)
+    assert '풍속(m/s)' not in review_answer(legacy)
+
+
+def test_announcement_day_zero_only_marks_explicit_case_requested_window():
+    from clicomap.reporting.question_history import model_chart_svg,model_daily_rows
+    data,r=case_material();doc=assess(data,r);original=deepcopy(doc)
+    chart=model_chart_svg(doc);rows=model_daily_rows(doc)
+    assert '공고일=0 · 2025-01-02' in chart and '-7일' in chart and '+7일' in chart
+    assert 'M465.00,25V205' in chart and '실제 이행 확인 아님' in chart
+    assert [row['공고일대비일'] for row in rows]==list(range(-7,8))
+    assert rows[7]['날짜']=='2025-01-02' and rows[7]['공고일대비일']==0
+    past=doc['windows'][1]['id']
+    assert '공고일=0' not in model_chart_svg(doc,past)
+    assert all('공고일대비일' not in row for row in model_daily_rows(doc,past))
+    plain=assess(material(),request());assert '공고일=0' not in model_chart_svg(plain)
+    assert doc==original

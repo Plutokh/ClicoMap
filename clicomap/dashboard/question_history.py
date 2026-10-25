@@ -91,12 +91,21 @@ def render(question,intake,regions,*,review=False):
         st.warning('관측 비교 조건 또는 자료가 변경되었습니다. 다시 조회해야 관측 보고서를 받을 수 있습니다.');return None
     st.write(review_answer(doc) if review else summary(doc));st.markdown(chart_svg(doc),unsafe_allow_html=True)
     if doc.get('policy_case_comparison'):
-        from clicomap.reporting.question_history import case_rows
+        from clicomap.reporting.question_history import case_rows,case_weather_rows,case_weather_difference_rows
         case=doc['policy_case_comparison'];event=case['announcement']
         st.write('연결된 공고: '+event['title']);st.write(event['vehicle_note']);st.write(event['industry_note'])
         st.dataframe(case_rows(doc),hide_index=True,width='stretch')
         from clicomap.reporting.question_history import display
         st.caption('직후−직전 완비 관측 평균 차이 (µg/m³): '+display(case['after_minus_before_observed_mean'])+' · 정책의 인과효과가 아닙니다.')
+        with st.expander('공고 전후의 기상 배경 확인',expanded=True):
+            weather=case.get('weather_comparison')
+            if weather:
+                st.dataframe(case_weather_rows(doc),hide_index=True,width='stretch')
+                st.dataframe(case_weather_difference_rows(doc),hide_index=True,width='stretch')
+                for note in weather['limitations']:st.caption(note)
+                with st.expander('기상 근거의 종류·행 출처'):
+                    st.caption(weather['provenance_note']);st.json(weather['rows'],expanded=False)
+            else:st.info('이 기록에는 공고 전후 기상 비교가 없습니다. 새 값을 추정하지 않습니다.')
         for note in case['limitations']:st.caption(note)
     st.caption('관측 평균·평균 차이 단위 µg/m³. 차이=조회기간−과거. 양쪽 전기간이 완비된 경우에만 차이를 표시하며, 정책효과로 해석하지 않습니다.')
     st.dataframe(window_rows(doc),hide_index=True,width='stretch')
@@ -109,6 +118,8 @@ def render(question,intake,regions,*,review=False):
         window=st.selectbox('시계열로 대조할 기간',list(windows),key='qh_plot_window',
             format_func=lambda key:('조회기간 · ' if key=='requested' else '과거 같은 시기 · ')+windows[key]['start']+'부터 '+windows[key]['end']+'까지')
         st.markdown(model_chart_svg(doc,window),unsafe_allow_html=True)
+        if doc.get('policy_case_comparison'):
+            st.caption('공고일=0 기준선과 전후 일수는 선택한 공고의 요청 창에만 표시합니다. 이전 연도에 같은 조치가 시행되었다는 뜻이 아니며, 공고일은 실제 이행 확인 시점과 구분합니다.')
         st.caption('실선은 관측, 긴 점선은 기존 v4, 짧은 점선은 보완 선택모형입니다. 같은 날짜 축이며 빈 구간은 연결하지 않습니다. 기간 선택은 보기만 바꾸며 보고서에는 모든 창이 포함됩니다.')
         with st.expander('선택한 창의 날짜별 농도·잔차'):
             st.dataframe(model_daily_rows(doc,window),hide_index=True,width='stretch')

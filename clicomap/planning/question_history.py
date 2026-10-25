@@ -26,6 +26,34 @@ def _number(value):
     return float(value) if pd.notna(value) and math.isfinite(value) else None
 
 
+def _case_weather(met,periods):
+    """Independent calendar summaries of qualified weather, never adjustment."""
+    weather=met.set_index('date');rows=[]
+    source_fields=['quality_flag','source','source_sha256','aggregation']
+    for period in periods:
+        dates=pd.date_range(period['start'],period['end']);part=weather.reindex(dates);variables={}
+        for field in WEATHER:
+            valid=part.loc[part[field].notna()];sources=valid.reindex(columns=source_fields).fillna('').astype(str)
+            records=[]
+            for key,count in sources.groupby(source_fields,dropna=False,sort=True).size().items():
+                records.append(dict(zip(source_fields,[value or None for value in key]),valid_days=int(count)))
+            mean=_number(valid[field].mean())
+            variables[field]=dict(valid_days=len(valid),partial_mean=mean,full_mean=mean if len(valid)==len(dates) else None,
+                source_records=records)
+        rows.append(dict(period=period['period'],start=period['start'],end=period['end'],expected_days=len(dates),variables=variables))
+    differences={}
+    for field in WEATHER:
+        before,after=[row['variables'][field]['full_mean'] for row in (rows[0],rows[2])]
+        differences[field]=None if before is None or after is None else after-before
+    return dict(method='unadjusted_calendar_period_summary',rows=rows,after_minus_before_full_mean=differences,
+        provenance_note='근거 구성은 유효한 행의 메타데이터입니다. 파일 버전은 source_snapshot.weather에 보존하며, 행 해시는 새 원문 재검증을 뜻하지 않습니다.',
+        limitations=[
+            '재분석은 관측 또는 당시 발행 예보가 아닙니다. ASOS IDW는 관측 기반 공간 대용이며 시군구 현장 실측과 구분합니다.',
+            '24시간·비보간·검토한 품질의 변수만 집계합니다. PM2.5의 결측과 독립적으로 기상 유효일을 셉니다.',
+            '부분평균은 유효일만 사용합니다. 전후 차이는 양쪽3일이 모두 완비된 변수만 계산합니다. 강수 평균은 일강수량의 일평균이며 기간 누적강수와 다릅니다.',
+            '같은 기간의 기상 배경 비교이며 기상보정·원인 기여율·정책 인과효과가 아닙니다. 외부유입·동시정책·실제 이행 자료가 더 필요합니다.'])
+
+
 def _dates(frame,label):
     frame=frame.copy(deep=True)
     frame['sgg_code']=frame.sgg_code.astype(str).str.zfill(5)
@@ -85,7 +113,7 @@ def assess(data,request):
         if field!='temperature_2m_c':values=values.where(values.ge(0))
         met[field]=values.where(qualified)
     columns=['date','pm25',*[k for k in ('station_count','station_reference_used','source','source_sha256') if k in obs]]
-    frame=obs[columns].merge(met[['date',*WEATHER]],on='date',how='left',validate='one_to_one')
+    frame=obs[columns].merge(met[['date',*WEATHER]],on='date',how='outer',validate='one_to_one').sort_values('date').reset_index(drop=True)
     for key in ('model_v4','model_selected'):frame[key]=np.nan
     frame['model_observation_mismatch']=False
     pred=data['predictions']
@@ -153,6 +181,7 @@ def assess(data,request):
         before,after=case_rows[0]['observed_full_mean'],case_rows[2]['observed_full_mean']
         payload['policy_case_comparison']=dict(announcement=event,rows=case_rows,
             after_minus_before_observed_mean=None if before is None or after is None else after-before,
+            weather_comparison=_case_weather(met,case_rows),
             evidence_stage='official_announcement_not_verified_execution',actual_implementation_intensity=None,
             causal_policy_effect=None,limitations=[
                 '공고의 수단·미시행 조건을 보존한 사례입니다. 시설별 실제 이행 강도·차량 준수율·주행량 감소는 미확보입니다.',

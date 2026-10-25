@@ -7,7 +7,7 @@ from streamlit.testing.v1 import AppTest
 @pytest.fixture
 def app(monkeypatch):
     from clicomap.dashboard import question_history as ui
-    n=380;dates=pd.date_range('2024-01-01',periods=n)
+    dates=pd.date_range('2023-01-01','2025-01-14');n=len(dates)
     obs=pd.DataFrame(dict(sgg_code=['11680']*n,date=dates,pm25=[10.]*n,quality_flag=['observed']*n,
         is_real=[True]*n,is_interpolated=[False]*n,timezone=['Asia/Seoul']*n,source_sha256=['a'*64]*n))
     event=dict(id='synthetic',title='합성 휴일 공고',date='2025-01-02',start_hour=6,end_hour=21,sido_prefixes=['11'],
@@ -17,6 +17,10 @@ def app(monkeypatch):
         if len(args)>4 and args[4] is not None:
             result['selected_case']=dict(event)
             result['source']['policy_case_catalog']=dict(evidence_stage='official_announcement_not_verified_execution',coverage_note='합성 검수 목록')
+            result['weather']=pd.DataFrame(dict(sgg_code=['11680']*7,date=pd.date_range('2024-12-30',periods=7),
+                timezone=['Asia/Seoul']*7,quality_flag=['reanalysis']*7,is_interpolated=[False]*7,valid_hours=[24]*7,
+                wind_speed_mean_ms=[1.]*7,pblh_m=[100.]*7,precipitation_mm=[0.]*7,temperature_2m_c=[-3.]*7,
+                source=['합성 기상']*7,source_sha256=['c'*64]*7,aggregation=['polygon']*7))
         return result
     monkeypatch.setattr(ui,'_load',load)
     monkeypatch.setattr(ui,'_cases',lambda *a:dict(events=[event],coverage_note='합성 목록이며 전체 이력 아님'))
@@ -103,3 +107,18 @@ def test_case_source_failure_leaves_plain_observation_query_available(app,monkey
     app.date_input(key='qh_start').set_value(date(2025,1,1));app.button(key='qh_calculate').click().run()
     assert not app.exception and app.session_state['tested_history'] is not None
     assert 'policy_case_comparison' not in app.session_state['tested_history']
+
+
+def test_case_weather_and_day_zero_follow_selected_view_without_changing_record(app):
+    app.selectbox(key='qh_case_choice').select('synthetic').run()
+    app.button(key='qh_use_case').click().run();app.button(key='qh_calculate').click().run()
+    assert not app.exception
+    doc=app.session_state['tested_history'];before=doc['content_hash']
+    assert doc['policy_case_comparison']['weather_comparison']['after_minus_before_full_mean']['precipitation_mm']==0.
+    table=next(frame.value for frame in app.dataframe if '근거구성' in frame.value.columns)
+    assert len(table)==12 and set(table['근거구성'])=={'재분석 3일','재분석 1일'}
+    assert any('공고일=0 · 2025-01-02' in item.value for item in app.markdown)
+    app.selectbox(key='qh_plot_window').select('prior-2023').run()
+    assert not app.exception and app.session_state['tested_history']['content_hash']==before
+    assert not any('공고일=0 · 2025-01-02' in item.value for item in app.markdown)
+    assert {'qh_html','qh_csv','qh_json'}<={button.key for button in app.get('download_button')}

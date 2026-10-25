@@ -1,10 +1,13 @@
 """Portable historical context with identical chart/table values across UI and report."""
 import csv
+from datetime import date
 from html import escape
 import io
 from urllib.parse import urlsplit
 from clicomap.planning.documents import dumps
 from clicomap.planning.question_history import checked
+
+WEATHER_LABELS=dict(wind_speed_mean_ms='풍속 m/s',pblh_m='혼합높이 m',precipitation_mm='일강수 mm/일',temperature_2m_c='기온 °C')
 
 
 def display(value):
@@ -33,11 +36,18 @@ def review_answer(doc):
         event=case['announcement'];value=case['after_minus_before_observed_mean']
         change='직전·직후3일의 완비 관측이 부족해 전후 평균 차이는 미산출입니다.' if value is None else f'직후3일과 직전3일의 관측 평균 차이(직후−직전,24시간 일평균 자료)는 {value:+,.4f}µg/m³입니다.'
         facts=f"{r['region_name']}에 연결한 {event['date']} 공고의 차량 조건은 ‘{event['vehicle_note']}’입니다. {change}"
+        weather=case.get('weather_comparison')
+        if weather:
+            details=[]
+            for field,label in [('wind_speed_mean_ms','풍속(m/s)'),('pblh_m','혼합높이(m)')]:
+                before,after=[row['variables'][field]['full_mean'] for row in (weather['rows'][0],weather['rows'][2])]
+                if before is not None and after is not None:details.append(f'{label} {before:.2f}→{after:.2f}')
+            if details:facts+=' 같은 직전·직후3일의 보유 기상 배경은 '+', '.join(details)+'입니다. 재분석·관측 기반 대용의 구성은 아래 표에서 구분하며 기상보정은 아닙니다.'
     else:
         mean=window['observed_full_mean']
         value='전기간 평균은 미산출입니다.' if mean is None else f'전기간 관측 평균은 {display(mean)}µg/m³입니다.'
         facts=f"{r['region_name']}의 조회기간 유효 관측은 {window['valid_days']}/{window['expected_days']}일이며 {value} 이 조회에 공고·실제 이행 사례를 연결하지 않았습니다."
-    return facts+' 이 자료는 정책의 실제 감축량·인과효과를 검증하지 않습니다. 실제 이행 강도·동시 정책·기상과 외부유입, 같은 범위의 비용과 건강 근거가 추가로 필요합니다.'
+    return facts+' 이 자료는 정책의 실제 감축량·인과효과를 검증하지 않습니다. 실제 이행 강도·동시 정책·기상과 외부유입의 영향, 같은 범위의 비용과 건강 근거가 추가로 필요합니다.'
 
 
 def window_rows(doc):
@@ -59,8 +69,7 @@ def model_rows(doc):
 
 
 def weather_rows(doc):
-    names=dict(wind_speed_mean_ms='풍속 m/s',pblh_m='혼합높이 m',precipitation_mm='강수 mm/일',temperature_2m_c='기온 °C')
-    return [dict(기간=w['start']+'~'+w['end'],변수=names[k],유효일=f"{v['valid_days']}/{w['expected_days']}",부분평균=display(v['partial_mean']))
+    return [dict(기간=w['start']+'~'+w['end'],변수=WEATHER_LABELS[k],유효일=f"{v['valid_days']}/{w['expected_days']}",부분평균=display(v['partial_mean']))
         for w in doc['windows'] for k,v in w['weather'].items()]
 
 
@@ -73,6 +82,38 @@ def case_rows(doc):
         완비평균잔차_선택=display(row['residual_selected_full_mean'])) for row in case['rows']]
 
 
+def case_weather_rows(doc):
+    weather=doc.get('policy_case_comparison',{}).get('weather_comparison')
+    if not weather:return []
+    labels={'reanalysis':'재분석','asos_idw':'ASOS 관측 기반 공간대용'}
+    rows=[]
+    for period in weather['rows']:
+        for field,value in period['variables'].items():
+            counts={}
+            for source in value['source_records']:
+                label=labels.get(source['quality_flag'],'근거종류 미확인')
+                if source['aggregation'] and 'fallback' in source['aggregation']:label+=' · 격자 대용'
+                counts[label]=counts.get(label,0)+source['valid_days']
+            rows.append(dict(구간=period['period'],시작=period['start'],종료=period['end'],변수=WEATHER_LABELS[field],
+                유효일=f"{value['valid_days']}/{period['expected_days']}",유효일부분평균=display(value['partial_mean']),
+                전일완비평균=display(value['full_mean']),근거구성=' · '.join(f'{key} {n}일' for key,n in counts.items()) or '미확보'))
+    return rows
+
+
+def case_weather_difference_rows(doc):
+    weather=doc.get('policy_case_comparison',{}).get('weather_comparison')
+    if not weather:return []
+    return [dict(변수=WEATHER_LABELS[key],직후빼기직전_완비평균차이=display(value)) for key,value in weather['after_minus_before_full_mean'].items()]
+
+
+def case_weather_fragment(doc):
+    weather=doc.get('policy_case_comparison',{}).get('weather_comparison')
+    if not weather:return '<p>이 기록에는 공고 전후 기상 비교가 없습니다. 새 값을 추정하지 않습니다.</p>'
+    return ('<h4>같은 기간의 기상 배경</h4>'+_table(case_weather_rows(doc))+_table(case_weather_difference_rows(doc))+
+        '<p>'+escape(weather['provenance_note'])+'</p><ul>'+''.join('<li>'+escape(note)+'</li>' for note in weather['limitations'])+
+        '</ul><details><summary>기상 행의 근거 메타데이터</summary><pre>'+escape(dumps(weather['rows']))+'</pre></details>')
+
+
 def case_fragment(doc):
     case=doc.get('policy_case_comparison')
     if not case:return ''
@@ -83,7 +124,7 @@ def case_fragment(doc):
     return ('<h3>선택한 실제 공고와 전후 관측</h3><p>'+escape(event['title'])+'</p><p>'+escape(event['vehicle_note'])+'</p><p>'+escape(event['industry_note'])+'</p><p>'+escape(event['scope_note'])+'</p>'+
         '<p>'+escape(f"{event['date']} {event['start_hour']:02}:00부터 {event['end_hour']:02}:00까지의 공고입니다. 아래는24시간 관측 일평균입니다.")+'</p>'+source+
         '<p>농도·잔차 단위 µg/m³. 3일 구간은 달력 전일이 완비된 경우에만 평균을 표시합니다.</p>'+_table(case_rows(doc))+
-        '<p>직후−직전 완비 관측 평균 차이 (µg/m³): '+escape(display(case['after_minus_before_observed_mean']))+' · 정책의 인과효과 아님</p><ul>'+
+        '<p>직후−직전 완비 관측 평균 차이 (µg/m³): '+escape(display(case['after_minus_before_observed_mean']))+' · 정책의 인과효과 아님</p>'+case_weather_fragment(doc)+'<ul>'+
         ''.join('<li>'+escape(v)+'</li>' for v in case['limitations'])+'</ul><p>'+escape(doc['source_snapshot']['policy_case_catalog']['coverage_note'])+'</p>')
 
 
@@ -120,7 +161,9 @@ def model_daily_rows(doc,window_id='requested'):
     result=[]
     for row in sorted((r for r in doc['daily'] if r['window']==window_id),key=lambda r:r['relative_day']):
         observed=row['pm25'];base=row['model_v4'];selected=row['model_selected']
-        result.append(dict(날짜=row['date'],관측=display(observed),기존v4=display(base),보완선택=display(selected),
+        event=doc.get('policy_case_comparison',{}).get('announcement') if window_id=='requested' else None
+        relative={} if event is None else {'공고일대비일':(date.fromisoformat(row['date'])-date.fromisoformat(event['date'])).days}
+        result.append(dict(날짜=row['date'],**relative,관측=display(observed),기존v4=display(base),보완선택=display(selected),
             관측빼기v4=display(observed-base if observed is not None and base is not None else None),
             관측빼기선택=display(observed-selected if observed is not None and selected is not None else None)))
     return result
@@ -136,12 +179,21 @@ def model_chart_svg(doc,window_id='requested'):
     traces=[('pm25','관측','#16455c',''),('model_v4','기존 v4','#a45122','8 4'),('model_selected','보완 선택모형','#587335','3 4')]
     days=window['expected_days'];left,top,plot_w,plot_h=65,25,800,180
     peak=max([r[field] for r in rows for field,*_ in traces if r[field] is not None]+[1.])
+    event=doc.get('policy_case_comparison',{}).get('announcement') if window_id=='requested' else None
     title=f"{window['start']}부터 {window['end']}까지 일별 관측과 모델 대조"
-    parts=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 295" role="img" aria-label="'+escape(title,quote=True)+'">',
+    if event:title+=' · 공고일=0'
+    height=320 if event else 295
+    parts=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 {height}" role="img" aria-label="'+escape(title,quote=True)+'">',
         '<title>'+escape(title)+'. 같은 날짜·축의 회고 재현이며 결측은 연결하지 않습니다.</title>',
         f'<path d="M{left},{top}V{top+plot_h}H{left+plot_w}" fill="none" stroke="#999"/>',
         f'<text x="4" y="{top+12}" font-size="12">{peak:.1f}</text><text x="20" y="{top+plot_h}" font-size="12">0</text>',
         f'<text x="{left}" y="226" font-size="12">{escape(window["start"])}</text><text x="{left+plot_w}" y="226" text-anchor="end" font-size="12">{escape(window["end"])}</text>']
+    if event:
+        first=date.fromisoformat(window['start']);day=date.fromisoformat(event['date']);offset=(day-first).days
+        x=left+offset/max(1,days-1)*plot_w
+        parts.append(f'<path d="M{x:.2f},{top}V{top+plot_h}" fill="none" stroke="#725390" stroke-dasharray="2 5"/><text x="{x:.2f}" y="17" text-anchor="middle" font-size="12">공고일=0 · {escape(event["date"])}</text>')
+        for position,number,anchor in [(left,-offset,'start'),(x,0,'middle'),(left+plot_w,days-1-offset,'end')]:
+            parts.append(f'<text x="{position:.2f}" y="243" text-anchor="{anchor}" font-size="12">{number:+d}일</text>')
     for j,(field,label,color,dash) in enumerate(traces):
         points=[];count=0
         def flush():
@@ -155,10 +207,11 @@ def model_chart_svg(doc,window_id='requested'):
             points.append(f'{x:.2f},{y:.2f}')
             parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2" fill="{color}"><title>{escape(row["date"])} · {label}: {value:.4f}µg/m³</title></circle>')
         flush()
-        parts.append(f'<path d="M{left+j*250},248h25" stroke="{color}" stroke-width="2" stroke-dasharray="{dash}"/><text x="{left+j*250+32}" y="252" fill="{color}" font-size="12">{label} ({count}/{days}일)</text>')
+        parts.append(f'<path d="M{left+j*250},{273 if event else 248}h25" stroke="{color}" stroke-width="2" stroke-dasharray="{dash}"/><text x="{left+j*250+32}" y="{277 if event else 252}" fill="{color}" font-size="12">{label} ({count}/{days}일)</text>')
     if not any(r['pm25'] is not None for r in rows):
         parts.append('<text x="450" y="110" text-anchor="middle" font-size="15" fill="#555">이 창의 유효 관측·모델 대조 자료 없음</text>')
-    parts.append('<text x="4" y="281" font-size="12">PM2.5 µg/m³ · 당일 확정 기상 포함 회고 재현 · 정책효과/발행 예보 검증 아님</text></svg>')
+    note=' · 0일은 공고일, 실제 이행 확인 아님' if event else ''
+    parts.append(f'<text x="4" y="{306 if event else 281}" font-size="12">PM2.5 µg/m³ · 당일 확정 기상 포함 회고 재현 · 정책효과/발행 예보 검증 아님{note}</text></svg>')
     return ''.join(parts)
 
 
