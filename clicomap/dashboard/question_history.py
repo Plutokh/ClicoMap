@@ -144,6 +144,24 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
                     st.caption(weather['provenance_note']);st.json(weather['rows'],expanded=False)
             else:st.info('이 기록에는 공고 전후 기상 비교가 없습니다. 새 값을 추정하지 않습니다.')
         for note in case['limitations']:st.caption(note)
+    traffic=doc.get('traffic_context')
+    with st.expander('동시 도로 활동량 관측 · 고정 지점 비교',expanded=traffic is not None):
+        if traffic is None:
+            st.info(doc['source_snapshot'].get('traffic_history_status','이 기록에는 교통 활동량 비교가 없습니다. 새 값을 추정하지 않습니다.'))
+        else:
+            from clicomap.reporting import traffic_history as traffic_report
+            st.write(traffic_report.summary(traffic));st.dataframe(traffic_report.window_rows(traffic),hide_index=True,width='stretch')
+            if traffic.get('case_comparison'):
+                st.dataframe(traffic_report.case_rows(traffic),hide_index=True,width='stretch')
+                comparison=traffic['case_comparison']
+                st.caption('직후−직전 완비 일평균 차이: '+display(comparison['after_minus_before'])+'대/일 · 공고일−전주 같은 요일: '+display(comparison['event_minus_prior_week'])+'대/일. 요일·휴일 보정 또는 정책효과가 아닙니다.')
+            st.markdown(traffic_report.chart_svg(traffic),unsafe_allow_html=True)
+            with st.expander('같은 날짜의 교통·도시대기 관측과 고정 지점'):
+                st.caption('통과 대수와 PM2.5는 측정 경계·단위가 다르며 상관·원인 기여도를 산출하지 않습니다.')
+                st.dataframe(traffic_report.daily_rows(traffic,doc['daily']),hide_index=True,width='stretch')
+                st.dataframe(traffic_report.station_rows(traffic),hide_index=True,width='stretch')
+                st.caption('원문 행·파일·해시는 다운로드 JSON의 traffic_context.source_rows에 보존합니다.')
+            for note in traffic['limitations']:st.caption(note)
     st.caption('관측 평균·평균 차이 단위 µg/m³. 차이=조회기간−과거. 양쪽 전기간이 완비된 경우에만 차이를 표시하며, 정책효과로 해석하지 않습니다.')
     st.dataframe(window_rows(doc),hide_index=True,width='stretch')
     with st.expander('관측·모델 오차와 적용 범위',expanded=True):

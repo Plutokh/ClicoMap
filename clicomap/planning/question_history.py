@@ -232,6 +232,11 @@ def assess(data,request):
                 '고농도 상황에서 조치가 선정되고 기상·외부유입·동시정책이 함께 변합니다. 모델 잔차도 정책의 인과효과가 아닙니다.',
                 '공고를 고르는 것은 과거 관측 조회에만 적용됩니다. 별도 차량·시설 시나리오의 조건·비용·건강 산출을 자동 설정하지 않습니다.'])
         if context is not None:payload['policy_case_comparison']['policy_context']=context
+    if 'traffic_data' in data:
+        from .traffic_history import compare as compare_traffic
+        if data['traffic_data'].get('source_version')!=payload['source_snapshot'].get('traffic_history'):
+            raise ValueError('교통 관측과 출처 스냅샷이 다릅니다.')
+        payload['traffic_context']=compare_traffic(data['traffic_data'],summaries,r['region'],None if event is None else event['date'])
     if 'requested_targets' in r:payload['answer_scope']=history_answer_scope(payload,r['requested_targets'])
     return dict(payload,content_hash=fingerprint(payload))
 
@@ -240,6 +245,13 @@ def checked(doc):
     if (doc.get('schema_version')!=1 or doc.get('application')!=APPLICATION or
         fingerprint({k:v for k,v in doc.items() if k!='content_hash'})!=doc.get('content_hash')):
         raise ValueError('관측 비교 기록이 변경되었습니다. 다시 조회하세요.')
+    if 'traffic_context' in doc:
+        from .traffic_history import compare as compare_traffic
+        context=doc['traffic_context'];event=doc.get('policy_case_comparison',{}).get('announcement',{}).get('date')
+        material=dict(version=1,region=doc['request']['region'],rows=context['source_rows'],source_version=context['source_version'])
+        if (context['source_version']!=doc['source_snapshot'].get('traffic_history') or
+            context!=compare_traffic(material,doc['windows'],doc['request']['region'],event)):
+            raise ValueError('교통 비교의 고정 지점·완결성·해석 범위가 다릅니다.')
     if 'requested_targets' in doc['request'] or 'answer_scope' in doc:
         if doc.get('answer_scope')!=history_answer_scope(doc,doc['request'].get('requested_targets')):
             raise ValueError('관측 답변 범위와 실제 기록이 다릅니다.')

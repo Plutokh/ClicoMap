@@ -60,6 +60,9 @@ def review_answer(doc):
         mean=window['observed_full_mean']
         value='전기간 평균은 미산출입니다.' if mean is None else f'전기간 관측 평균은 {display(mean)}µg/m³입니다.'
         facts=f"{r['region_name']}의 조회기간 유효 관측은 {window['valid_days']}/{window['expected_days']}일이며 {value} 이 조회에 공고·실제 이행 사례를 연결하지 않았습니다."
+    if doc.get('traffic_context'):
+        from .traffic_history import summary as traffic_summary
+        facts+=' '+traffic_summary(doc['traffic_context'])
     return facts+' 이 자료는 정책의 실제 감축량·인과효과를 검증하지 않습니다. 실제 이행 강도·동시 정책·기상과 외부유입의 영향, 같은 범위의 비용과 건강 근거가 추가로 필요합니다.'
 
 
@@ -312,6 +315,7 @@ def fragment(doc):
     checked(doc)
     from .question_requirements import fragment as scope_fragment
     from .question_context import fragment as context_fragment
+    from .traffic_history import fragment as traffic_fragment
     coverage=scope_fragment(doc['answer_scope']) if 'answer_scope' in doc else ''
     return ('<h2>질문의 과거 관측·시계열 근거</h2><h3>현재 자료로 답할 수 있는 범위</h3><p>'+escape(review_answer(doc))+'</p>'+context_fragment(doc['source_snapshot'].get('question_context'))+coverage+'<p>'+escape(summary(doc))+'</p>'+case_fragment(doc)+chart_svg(doc)+
         '<p>농도 단위 µg/m³. 부분평균은 유효일만 집계하며 전기간 평균과 구분합니다. 평균 차이의 부호는 조회기간−과거입니다.</p>'+_table(window_rows(doc))+
@@ -319,7 +323,7 @@ def fragment(doc):
         '<h3>일별 관측과 모델 곡선</h3><p>각 창의 동결 일별 값만 대조합니다. 결측 구간을 연결하거나 미래 값을 만들지 않습니다. 관측만 있는 창은 모델 원장 미확보를 뜻합니다.</p>'+
         ''.join('<h4>'+escape(w['start']+'부터 '+w['end']+'까지')+'</h4>'+model_chart_svg(doc,w['id'])+
             '<details><summary>날짜별 농도·잔차 표 (µg/m³)</summary>'+_table(model_daily_rows(doc,w['id']))+'</details>' for w in doc['windows'])+
-        '<h3>동시 기상 배경</h3><p>부분평균이며 기상보정·원인 기여도가 아닙니다.</p>'+_table(weather_rows(doc))+
+        traffic_fragment(doc)+'<h3>동시 기상 배경</h3><p>부분평균이며 기상보정·원인 기여도가 아닙니다.</p>'+_table(weather_rows(doc))+
         '<h3>답변의 적용 범위와 다음 확인</h3><ul>'+''.join('<li>'+escape(v)+'</li>' for v in doc['limitations'])+'</ul>'+
         '<p>추가 확인: 실제 시행일·시간, 같은 현장의 활동량·배출 측정·기상과 외부유입, 우회·동시 정책·대조지역, 실제 비용의 기간과 지급 경계를 확인하세요.</p>'+
         '<h3>확인한 조건·출처</h3><pre>'+escape(dumps(doc['request']))+'</pre><pre>'+escape(dumps(doc['source_snapshot']))+'</pre>'+

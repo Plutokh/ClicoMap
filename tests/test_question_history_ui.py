@@ -200,3 +200,26 @@ def test_narrative_context_has_plan_labels_without_quantitative_report(app,monke
     assert {'qh_html','qh_csv','qh_json'}<={button.key for button in app.get('download_button')}
     app.number_input(key='qh_days').set_value(14).run()
     assert not app.get('download_button') and app.session_state['tested_history'] is None
+
+
+def test_real_traffic_context_is_frozen_without_requiring_pm_on_same_day(app,monkeypatch):
+    from copy import deepcopy
+    from clicomap.dashboard import question_history as ui
+    from clicomap.data_access.traffic_history import load_traffic
+    previous=ui._load;traffic=load_traffic('11680')
+    def load(*args):
+        data=previous(*args);data['traffic_data']=deepcopy(traffic)
+        data['source']['traffic_history']=deepcopy(traffic['source_version'])
+        return data
+    monkeypatch.setattr(ui,'_load',load)
+    app.date_input(key='qh_start').set_value(date(2025,1,15))
+    app.number_input(key='qh_days').set_value(3)
+    app.button(key='qh_calculate').click().run()
+    assert not app.exception
+    record=app.session_state['tested_history']
+    assert record['windows'][0]['valid_days']==0
+    assert record['traffic_context']['windows'][0]['valid_days']>0
+    assert any('고정 지점·방향' in item.value for item in app.markdown)
+    assert {'qh_html','qh_csv','qh_json'}<={b.key for b in app.get('download_button')}
+    app.number_input(key='qh_days').set_value(4).run()
+    assert not app.exception and app.session_state['tested_history'] is None and not app.get('download_button')

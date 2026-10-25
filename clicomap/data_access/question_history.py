@@ -12,6 +12,7 @@ from .replay_predictions import digest, code_digest
 from .v4_replay import revisions as model_revisions, load_window, ROOT as MODEL_ROOT
 from clicomap.utils.file_revision import file_revision
 from .policy_history_context import load_context,revisions as context_revisions
+from .traffic_history import load_traffic,revisions as traffic_revisions
 
 CASE_FOLDER = Path('data/policy_history/2026-10-08')
 CASE_CATALOG = Path('clicomap/data/static/emergency_events.json')
@@ -68,7 +69,7 @@ def revisions(paths=None):
     files = [paths.processed/'pm25_sgg_daily.parquet', paths.processed/'weather_sgg_daily.parquet']
     files += [REPOSITORY/f'clicomap/{part}/question_history.py' for part in ('data_access','planning','reporting')]
     files += [REPOSITORY/name for name in ANSWER_CODE]
-    return tuple(file_revision(p) for p in files) + model_revisions(paths.data_root) + case_revisions() + context_revisions()
+    return tuple(file_revision(p) for p in files) + model_revisions(paths.data_root) + case_revisions() + context_revisions() + traffic_revisions()
 
 
 def load_history(region, paths=None, event_id=None):
@@ -95,6 +96,16 @@ def load_history(region, paths=None, event_id=None):
         except (OSError,ValueError,KeyError) as exc:
             source['model_status'] = '모델 대조 원장이 없거나 출처를 확인하지 못해 관측만 제공합니다: '+str(exc)
     result=dict(observed=observed,weather=weather,predictions=predictions,source=source)
+    try:
+        traffic=load_traffic(region)
+        if traffic is not None:
+            result['traffic_data']=traffic
+            source['traffic_history']=deepcopy(traffic['source_version'])
+            source['traffic_history_status']='검수한 서울 TOPIS 지점 통과량을 연결했습니다. 확보 월과 고정 지점 완결성을 따로 확인하며 차량군 VKT·정책 인과효과로 전용하지 않습니다.'
+        else:source['traffic_history_status']='이 지역의 같은 날짜 교통 활동량 원장은 아직 연결하지 못했습니다. 미확보는 무통행이 아니며 시도 평균으로 대신 채우지 않습니다.'
+    except (OSError,ValueError,TypeError,KeyError) as exc:
+        source['traffic_history_status']='교통 원본·검수 기록을 확인하지 못해 활동량 비교는 미확보로 남겼습니다. 도시대기 관측 비교는 유지합니다.'
+        source['traffic_history_error']=type(exc).__name__+': '+str(exc)
     if event_id is not None:
         cases=load_policy_cases(region)
         selected=next((e for e in cases['events'] if e['id']==event_id),None)

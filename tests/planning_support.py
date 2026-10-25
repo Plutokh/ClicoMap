@@ -154,3 +154,15 @@ def add_policy(app):
     app.slider(key='rp_coverage').set_value(100.).run()
     app.button(key='rp_submit').click().run()
     assert not app.exception
+
+
+def observations_only_history():
+    """Small synthetic PM-only history for cross-source evidence contracts."""
+    import pandas as pd
+    dates=pd.date_range('2024-01-01','2025-01-31');n=len(dates)
+    observed=pd.DataFrame(dict(sgg_code=['11680']*n,date=dates,pm25=[10.]*n,
+        quality_flag=['observed']*n,is_real=[True]*n,is_interpolated=[False]*n,
+        timezone=['Asia/Seoul']*n,source=['synthetic']*n,source_sha256=['a'*64]*n))
+    data=dict(observed=observed,weather=pd.DataFrame(),predictions=pd.DataFrame(),source={'model_status':'합성 관측'})
+    request=dict(question='합성 과거 비교',region='11680',region_name='서울 강남구',start='2025-01-15',days=15)
+    return data,request

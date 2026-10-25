@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-10-25",
+  "grain": "station_direction_movement_KST_calendar_day",
+  "panel": {
+    "path": "data/traffic_history/2026-10-25/raw/daily.parquet",
+    "sha256": "7ca5dc2e8f4e4def2ffd135decb8069b42f6a88835c44fda5f1da02df927e577",
+    "rows": 17236
+  },
+  "months": [
+    {
+      "month": "2024-01",
+      "rows": 8618,
+      "stations": 139,
+      "districts": 24,
+      "complete_days": 6597,
+      "missing_hours": 45908,
+      "all_zero_suspect_days": 0,
+      "unmapped_rows": 620
+    },
+    {
+      "month": "2025-01",
+      "rows": 8618,
+      "stations": 139,
+      "districts": 24,
+      "complete_days": 6805,
+      "missing_hours": 41435,
+      "all_zero_suspect_days": 0,
+      "unmapped_rows": 620
+    }
+  ],
+  "duplicate_keys": 0,
+  "address_mapping": {
+    "file": "clicomap/data/static/sgg.geojson",
+    "sha256": "df84141e62adadcb8281a74fa7a1d3727606742dd8c2183aa194ad31b3a41df1",
+    "method": "exact published Seoul address district; boundary effects not verified"
+  },
+  "hourly_definition": "0시 means 00:00 through 01:00 in the published legend; 24 source cells form the calendar day.",
+  "zeros": "Published numeric zero retained. All-24-hour zero days flagged suspect and excluded from complete totals; absence of traffic not independently verified.",
+  "day_label": "Source weekday labels mark public holidays as 일. Calendar weekday is separately derived; holiday matching is not assumed.",
+  "measurement_boundary": "Published detector station passages. Not unique vehicles, fuel/age VKT, district total, compliance, or measured policy effect.",
+  "sources": [
+    {
+      "id": "topis_volume_2025_catalogue",
+      "path": "data/traffic_history/2026-10-25/raw/topis_volume_2025_catalogue.json",
+      "sha256": "bf43e72f6c0a06838abc5e778d5bf4023fec66ebacfa3ad808dcfb5a2cb6d155",
+      "bytes": 4893,
+      "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "observation_month": null,
+      "publication_date": null,
+      "reused": false
+    },
+    {
+      "id": "topis_volume_202501",
+      "path": "data/traffic_history/2026-10-25/raw/topis_volume_202501.xlsx",
+      "sha256": "5d4e7bf5dcee2f9a487cd9a263b1eae8e1b479ab9d4b3bd4351cf3af2e515701",
+      "bytes": 1469628,
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "observation_month": "2025-01",
+      "publication_date": "2025-02-26",
+      "reused": false
+    },
+    {
+      "id": "topis_volume_202401",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_volume_202401.xlsx",
+      "sha256": "cac5304a53b6b8647015c92871703d597322759fdc17434542f9b2e850bb5c5d",
+      "bytes": 1461721,
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "observation_month": "2024-01",
+      "publication_date": null,
+      "reused": true
+    }
+  ],
+  "code_sha256": "ef5116de47d40ebeff49c29be4a4ffb3403e4bd74b813f0e72455531ccb3034c"
+}

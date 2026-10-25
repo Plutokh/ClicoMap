@@ -66,6 +66,7 @@ clicomap/data/earth_engine/
 # Downloaded research inputs and machine-local temporary output.
 /clicomap/data/raw/
 /data/policy_history/*/raw/
+/data/traffic_history/*/raw/
 /tmp/
 .env
 .env.*
