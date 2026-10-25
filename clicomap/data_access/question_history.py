@@ -13,6 +13,7 @@ from .v4_replay import revisions as model_revisions, load_window, ROOT as MODEL_
 from clicomap.utils.file_revision import file_revision
 from .policy_history_context import load_context,revisions as context_revisions
 from .traffic_history import load_traffic,revisions as traffic_revisions
+from .traffic_speed import load_speed,revisions as speed_revisions
 
 CASE_FOLDER = Path('data/policy_history/2026-10-08')
 CASE_CATALOG = Path('clicomap/data/static/emergency_events.json')
@@ -69,10 +70,10 @@ def revisions(paths=None):
     files = [paths.processed/'pm25_sgg_daily.parquet', paths.processed/'weather_sgg_daily.parquet']
     files += [REPOSITORY/f'clicomap/{part}/question_history.py' for part in ('data_access','planning','reporting')]
     files += [REPOSITORY/name for name in ANSWER_CODE]
-    return tuple(file_revision(p) for p in files) + model_revisions(paths.data_root) + case_revisions() + context_revisions() + traffic_revisions()
+    return tuple(file_revision(p) for p in files) + model_revisions(paths.data_root) + case_revisions() + context_revisions() + traffic_revisions() + speed_revisions()
 
 
-def load_history(region, paths=None, event_id=None):
+def load_history(region, paths=None, event_id=None, speed_link_id=None):
     paths = paths or DataPaths.from_environment()
     obs_path, met_path = [paths.processed/name for name in ('pm25_sgg_daily.parquet','weather_sgg_daily.parquet')]
     observed = pd.read_parquet(obs_path, filters=[('sgg_code','==',region)])
@@ -96,6 +97,16 @@ def load_history(region, paths=None, event_id=None):
         except (OSError,ValueError,KeyError) as exc:
             source['model_status'] = '모델 대조 원장이 없거나 출처를 확인하지 못해 관측만 제공합니다: '+str(exc)
     result=dict(observed=observed,weather=weather,predictions=predictions,source=source)
+    if speed_link_id is not None:
+        try:
+            speed=load_speed(region,speed_link_id)
+            if speed is not None:
+                result['speed_data']=speed;source['traffic_speed']=deepcopy(speed['source_version'])
+                source['traffic_speed_status']='선택 링크의 공개 시간대 속도를 연결했습니다. 공식 일평균·차량군 VKT·정책효과와 구분합니다.'
+            else:source['traffic_speed_status']='이 지역의 같은 날짜 링크별 속도 원장은 미확보입니다. 다른 지역으로 대신 채우지 않습니다.'
+        except (OSError,ValueError,TypeError,KeyError) as exc:
+            source['traffic_speed_status']='속도 원본·검수 기록을 확인하지 못해 속도 비교는 미확보로 남겼습니다. 도시대기 관측 비교는 유지합니다.'
+            source['traffic_speed_error']=type(exc).__name__+': '+str(exc)
     try:
         traffic=load_traffic(region)
         if traffic is not None:

@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "topis_speed_2025_catalogue",
+      "path": "data/traffic_speed/2026-10-25/raw/topis_speed_2025_catalogue.json",
+      "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "method": "POST",
+      "form": {
+        "blbdDivCd": "06",
+        "bdwrDivCd": "2025",
+        "mainBdwrRowNum": "12"
+      },
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T10:32:55.265960+00:00",
+      "resolved_url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "bytes": 4810,
+      "sha256": "7b9dbe67c59aafc0c71734c0a26de997bad6d386eec153710524fe8cbd702b87",
+      "content_type": "application/json;charset=UTF-8"
+    },
+    {
+      "id": "topis_speed_202501",
+      "path": "data/traffic_speed/2026-10-25/raw/topis_speed_202501.xlsx",
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "method": "POST",
+      "form": {
+        "apndFileNm": "2025년 1월 서울시 차량통행속도.xlsx",
+        "apndFilePathNm": "173862802196820026630632797165.xlsx",
+        "bdwrSeq": "4616",
+        "blbdDivCd": "06"
+      },
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T10:32:56.581344+00:00",
+      "resolved_url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "bytes": 36170895,
+      "sha256": "2bf4228e59032628941661bc99bbe9bbbe4afbe79f8c20f5b96c1277be166b14",
+      "content_type": "application/download; charset=utf-8",
+      "publication_date": "2025-02-04",
+      "catalogue_update_date": "2025-02-04",
+      "observation_month": "2025-01",
+      "role": "published_link_hourly_speed_not_fleet_vkt_distribution"
+    },
+    {
+      "id": "topis_speed_2024_catalogue",
+      "path": "data/traffic_speed/2026-10-25/raw/topis_speed_2024_catalogue.json",
+      "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "method": "POST",
+      "form": {
+        "blbdDivCd": "06",
+        "bdwrDivCd": "2024",
+        "mainBdwrRowNum": "12"
+      },
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T10:32:56.676379+00:00",
+      "resolved_url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "bytes": 4807,
+      "sha256": "5c20f33c206b4df0719691fd0bc58ca22049f8b82d3e72ce4da9a1bd51a5a020",
+      "content_type": "application/json;charset=UTF-8"
+    },
+    {
+      "id": "topis_speed_202401",
+      "path": "data/traffic_speed/2026-10-25/raw/topis_speed_202401.xlsx",
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "method": "POST",
+      "form": {
+        "apndFileNm": "2024년 1월 서울시 차량통행속도.xlsx",
+        "apndFilePathNm": "170675241227818826115718090003.xlsx",
+        "bdwrSeq": "3919",
+        "blbdDivCd": "06"
+      },
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-10-25T10:32:57.838070+00:00",
+      "resolved_url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "bytes": 36168220,
+      "sha256": "44406150335108f6e2439abef6d0d04cc2506d3549ee54b90b65f6996b2c1bee",
+      "content_type": "application/download; charset=utf-8",
+      "publication_date": "2024-02-01",
+      "catalogue_update_date": "2024-02-01",
+      "observation_month": "2024-01",
+      "role": "published_link_hourly_speed_not_fleet_vkt_distribution"
+    }
+  ],
+  "note": "Preserved public bytes and exact requests; worksheet/hour/unit/sampling review is required before model use."
+}

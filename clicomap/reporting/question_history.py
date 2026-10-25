@@ -63,6 +63,9 @@ def review_answer(doc):
     if doc.get('traffic_context'):
         from .traffic_history import summary as traffic_summary
         facts+=' '+traffic_summary(doc['traffic_context'])
+    if doc.get('speed_context'):
+        from .traffic_speed import summary as speed_summary
+        facts+=' '+speed_summary(doc['speed_context'])
     return facts+' 이 자료는 정책의 실제 감축량·인과효과를 검증하지 않습니다. 실제 이행 강도·동시 정책·기상과 외부유입의 영향, 같은 범위의 비용과 건강 근거가 추가로 필요합니다.'
 
 
@@ -86,7 +89,7 @@ def model_rows(doc):
 
 def weather_rows(doc):
     return [dict(기간=w['start']+'~'+w['end'],변수=WEATHER_LABELS[k],유효일=f"{v['valid_days']}/{w['expected_days']}",부분평균=display(v['partial_mean']))
-        for w in doc['windows'] for k,v in w['weather'].items()]
+        for w in doc['windows'] for k in WEATHER_LABELS for v in [w['weather'][k]]]
 
 
 def case_rows(doc):
@@ -104,7 +107,8 @@ def case_weather_rows(doc):
     labels={'reanalysis':'재분석','asos_idw':'ASOS 관측 기반 공간대용'}
     rows=[]
     for period in weather['rows']:
-        for field,value in period['variables'].items():
+        for field in WEATHER_LABELS:
+            value=period['variables'][field]
             counts={}
             for source in value['source_records']:
                 label=labels.get(source['quality_flag'],'근거종류 미확인')
@@ -119,7 +123,7 @@ def case_weather_rows(doc):
 def case_weather_difference_rows(doc):
     weather=doc.get('policy_case_comparison',{}).get('weather_comparison')
     if not weather:return []
-    return [dict(변수=WEATHER_LABELS[key],직후빼기직전_완비평균차이=display(value)) for key,value in weather['after_minus_before_full_mean'].items()]
+    return [dict(변수=WEATHER_LABELS[key],직후빼기직전_완비평균차이=display(weather['after_minus_before_full_mean'][key])) for key in WEATHER_LABELS]
 
 
 def context_activity_rows(doc):
@@ -139,7 +143,7 @@ def context_validation_rows(doc):
     context=doc.get('policy_case_comparison',{}).get('policy_context')
     if not context or context.get('context_kind')=='narrative':return []
     return [dict(항목=ACTIVITY_LABELS[key],발표합=value['published_total'],비결측행합=value['sum_nonmissing'],
-        미확인셀=value['missing_cells'],행합빼기발표=value['sum_minus_published']) for key,value in context['validation']['table_checks'].items()]
+        미확인셀=value['missing_cells'],행합빼기발표=value['sum_minus_published']) for key in sorted(ACTIVITY_LABELS) for value in [context['validation']['table_checks'][key]]]
 
 
 def context_narrative_rows(doc):
@@ -316,6 +320,7 @@ def fragment(doc):
     from .question_requirements import fragment as scope_fragment
     from .question_context import fragment as context_fragment
     from .traffic_history import fragment as traffic_fragment
+    from .traffic_speed import fragment as speed_fragment
     coverage=scope_fragment(doc['answer_scope']) if 'answer_scope' in doc else ''
     return ('<h2>질문의 과거 관측·시계열 근거</h2><h3>현재 자료로 답할 수 있는 범위</h3><p>'+escape(review_answer(doc))+'</p>'+context_fragment(doc['source_snapshot'].get('question_context'))+coverage+'<p>'+escape(summary(doc))+'</p>'+case_fragment(doc)+chart_svg(doc)+
         '<p>농도 단위 µg/m³. 부분평균은 유효일만 집계하며 전기간 평균과 구분합니다. 평균 차이의 부호는 조회기간−과거입니다.</p>'+_table(window_rows(doc))+
@@ -323,7 +328,7 @@ def fragment(doc):
         '<h3>일별 관측과 모델 곡선</h3><p>각 창의 동결 일별 값만 대조합니다. 결측 구간을 연결하거나 미래 값을 만들지 않습니다. 관측만 있는 창은 모델 원장 미확보를 뜻합니다.</p>'+
         ''.join('<h4>'+escape(w['start']+'부터 '+w['end']+'까지')+'</h4>'+model_chart_svg(doc,w['id'])+
             '<details><summary>날짜별 농도·잔차 표 (µg/m³)</summary>'+_table(model_daily_rows(doc,w['id']))+'</details>' for w in doc['windows'])+
-        traffic_fragment(doc)+'<h3>동시 기상 배경</h3><p>부분평균이며 기상보정·원인 기여도가 아닙니다.</p>'+_table(weather_rows(doc))+
+        traffic_fragment(doc)+speed_fragment(doc)+'<h3>동시 기상 배경</h3><p>부분평균이며 기상보정·원인 기여도가 아닙니다.</p>'+_table(weather_rows(doc))+
         '<h3>답변의 적용 범위와 다음 확인</h3><ul>'+''.join('<li>'+escape(v)+'</li>' for v in doc['limitations'])+'</ul>'+
         '<p>추가 확인: 실제 시행일·시간, 같은 현장의 활동량·배출 측정·기상과 외부유입, 우회·동시 정책·대조지역, 실제 비용의 기간과 지급 경계를 확인하세요.</p>'+
         '<h3>확인한 조건·출처</h3><pre>'+escape(dumps(doc['request']))+'</pre><pre>'+escape(dumps(doc['source_snapshot']))+'</pre>'+

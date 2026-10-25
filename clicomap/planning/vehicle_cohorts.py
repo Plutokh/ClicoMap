@@ -135,6 +135,11 @@ def evaluate_cohorts(cohorts, factors, *, inventory_year, assumptions_confirmed)
         if not isinstance(c, dict) or not isinstance(c.get('id'), str) or not c['id'].strip() or c['id'] in ids:
             raise ValueError('차량군 식별자가 비어 있거나 중복됐습니다.')
         ids.add(c['id'])
+        if c.get('speed_profile_provenance'):
+            from .traffic_speed import validate_cohort_profile
+            validate_cohort_profile(c)
+            if int(c['speed_profile_provenance']['inputs']['evaluation_start'][:4])!=inventory_year:
+                raise ValueError('속도 전용의 평가 기간과 열화 평가연도가 다릅니다.')
         _month(c['model_month'])
         for key in ('activity_basis', 'assumption_note', 'device_basis'):
             if not isinstance(c.get(key), str) or not c[key].strip() or len(c[key]) > 4000:

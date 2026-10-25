@@ -49,6 +49,18 @@ def render(intake, geo):
     if basis=='공식 시도 평균 대용값':
         if proxy: st.info(f'{proxy["daily_km"]:g} km/대/일 · {proxy["basis"]}')
         else: st.warning('해당 차량군·연료의 적용 가능한 평균이 없습니다. 실제 주행자료를 직접 입력하세요. 기타연료를 CNG로 간주하지 않습니다.')
+    source_selection=None
+    source_mode='공개 링크 시간대 속도 + 명시적 VKT 가중치'
+    speed_basis='직접 속도 입력'
+    if not observed:
+        speed_basis=st.radio('기준 속도 입력 방식',['직접 속도 입력',source_mode],key='vc_speed_basis')
+        if speed_basis==source_mode:
+            from . import traffic_speed_inputs
+            source_selection,speed_revision=traffic_speed_inputs.cohort_selector(region)
+            versions={**versions,'traffic_speed':speed_revision}
+    policy_speed_mode='직접 입력'
+    if source_selection is not None:
+        policy_speed_mode=st.radio('정책 속도 입력 방식',['직접 입력','선택한 시간대 속도에 변화량 가정'],key='vc_source_policy_mode')
     with st.form('vehicle_cohort_conditions'):
         a,b,c=st.columns(3)
         start=a.date_input('시행 시작일',value=date.fromisoformat(fields['start']) if fields.get('start') else None,key='vc_start')
@@ -72,15 +84,19 @@ def render(intake, geo):
         st.write('속도 구간 두 개와 각 구간의 VKT 비중을 입력하세요. 한 구간은 비중 100%로 입력합니다.')
         a,b,c=st.columns(3)
         speed1=speed2=share=None
-        if not observed:
+        if not observed and source_selection is None:
             speed1=a.number_input('기준 속도 1 (km/h)',5.,120.,value=None,key='vc_ref_speed1')
             speed2=b.number_input('기준 속도 2 (km/h)',5.,120.,value=None,key='vc_ref_speed2')
             share=c.number_input('기준 구간 1의 VKT 비중 (%)',0.,100.,value=None,key='vc_ref_share')
         if observed: st.caption('기준 속도는 위에서 선택한 관측 도로 평균 하나를 비중 100%로 전용합니다. 정책 속도는 아래에 별도로 입력하세요.')
         a,b,c=st.columns(3)
-        pspeed1=a.number_input('정책 속도 1 (km/h)',5.,120.,value=None,key='vc_pol_speed1')
-        pspeed2=b.number_input('정책 속도 2 (km/h)',5.,120.,value=None,key='vc_pol_speed2')
-        pshare=c.number_input('정책 구간 1의 VKT 비중 (%)',0.,100.,value=None,key='vc_pol_share')
+        pspeed1=pspeed2=pshare=delta=None
+        if policy_speed_mode=='직접 입력':
+            pspeed1=a.number_input('정책 속도 1 (km/h)',5.,120.,value=None,key='vc_pol_speed1')
+            pspeed2=b.number_input('정책 속도 2 (km/h)',5.,120.,value=None,key='vc_pol_speed2')
+            pshare=c.number_input('정책 구간 1의 VKT 비중 (%)',0.,100.,value=None,key='vc_pol_share')
+        else:
+            delta=a.number_input('모든 양의 VKT 시간 열의 정책 속도 변화 가정 (km/h)',-115.,115.,value=None,key='vc_source_delta')
         st.caption('관측 지점 수·시간 비율을 VKT 비중으로 사용하려면 별도 대표성 근거가 필요합니다. 평균 속도의 계수와 구간별 계수 평균은 다릅니다.')
         a,b=st.columns(2)
         nox=a.number_input('NOx 장치 저감률 (%)',0.,100.,value=0.,key='vc_device_nox')
@@ -99,6 +115,8 @@ def render(intake, geo):
         count=count,profile=list(profile),model=model,basis=basis,proxy=proxy,km=km,policy_km=policy_km,
         temperature=temperature,speeds=[speed1,speed2,share,pspeed1,pspeed2,pshare],device=[nox,pm,device],note=note,confirmed=confirmed,
         question=intake.get('text',''),road_selection=road_selection,policy_total=policy_total)
+    if source_selection is not None:
+        context.update(speed_selection=source_selection,speed_basis=speed_basis,policy_speed_mode=policy_speed_mode,policy_speed_delta=delta)
     if submitted:
         st.session_state['vc_record']=None
         try:
@@ -109,6 +127,13 @@ def render(intake, geo):
             end=start+timedelta(days=int(days)-1)
             if end.year!=start.year: raise ValueError('열화 연도를 구분하기 위해 연도를 넘는 평가는 연도별 차량군으로 나누어 주세요.')
             road=None
+            speed_reference=None
+            if source_selection is not None:
+                from clicomap.planning.traffic_speed import speed_reference as build_speed
+                material,inputs=traffic_speed_inputs.selected_material(source_selection,region,speed_revision)
+                if policy_speed_mode!='직접 입력' and delta is None:raise ValueError('정책 속도 변화 가정을 입력하세요.0은 변화 없음 가정입니다.')
+                speed_reference=build_speed(material,**inputs,region=region,evaluation_start=start.isoformat(),evaluation_days=int(days),
+                    policy_speed_delta=delta if policy_speed_mode!='직접 입력' else None)
             if observed:
                 if not road_selection: raise ValueError('선택 지역의 도로 관측자료를 확보하지 못했습니다.')
                 if policy_total is None: raise ValueError('정책 후 총 VKT를 별도 입력해 주세요.')
@@ -117,22 +142,36 @@ def render(intake, geo):
             cohort=dict(id='입력 차량군',vehicle_type=profile[0],fuel=profile[1],model_month=model,ambient_temperature_c=temperature,
                 reference_total_vkt_km=road['reference_total_vkt_km'] if observed else count*ref_km*days,
                 policy_total_vkt_km=policy_total if observed else count*policy_km*days,
-                reference_speed_bins=road['reference_speed_bins'] if observed else bins(speed1,speed2,share),policy_speed_bins=bins(pspeed1,pspeed2,pshare),
+                reference_speed_bins=road['reference_speed_bins'] if observed else speed_reference['reference_speed_bins'] if speed_reference else bins(speed1,speed2,share),
+                policy_speed_bins=speed_reference['policy_speed_bins'] if speed_reference and speed_reference['policy_speed_bins'] is not None else bins(pspeed1,pspeed2,pshare),
                 device_reduction_fraction={'NOx':nox/100,'PM2.5':pm/100},device_basis=device,
                 activity_basis=road['activity_basis'] if observed else proxy['basis'] if basis=='공식 시도 평균 대용값' else '사용자 직접 입력: 차량군 실측 여부·범위는 아래 근거와 함께 확인',
                 assumption_note=(note+'\n'+road['assumption_note']) if observed else note)
             if observed: cohort['road_observation_provenance']=road['provenance']
+            if speed_reference:
+                cohort['speed_profile_provenance']=speed_reference['provenance']
+                cohort['assumption_note']+='\n'+speed_reference['assumption_note']
             result=evaluate_cohorts([cohort],source['factors'],inventory_year=start.year,assumptions_confirmed=confirmed)
+            if speed_reference:
+                from clicomap.planning.traffic_speed import aggregation_sensitivity
+                result['speed_aggregation_sensitivity']=aggregation_sensitivity(result,source['factors'])
             used={f for row in result['rows'] for f in row['factor_ids']}
+            used.update(f for row in result.get('speed_aggregation_sensitivity',[]) for f in row['mean_speed_factor_ids'])
             record=report.freeze(result,context,versions,[f for f in source['factors'] if f['id'] in used])
             st.session_state['vc_record']=record
-        except (ValueError,TypeError,KeyError,OverflowError) as exc: st.error(str(exc))
+        except (OSError,ValueError,TypeError,KeyError,OverflowError) as exc: st.error(str(exc))
     record=st.session_state.get('vc_record')
     if record:
         if fingerprint(context)!=fingerprint(record['context']) or versions!=record['versions']:
             st.warning('조건·근거가 변경되었습니다. 다시 계산한 뒤 보고서를 받으세요.'); return
         st.subheader('요약과 보고서')
         st.write(report.summary(record))
+        if source_selection is not None:
+            from clicomap.reporting.traffic_speed import profile_summary
+            for c in record['result']['cohorts']:
+                if c.get('speed_profile_provenance'):st.write(profile_summary(c['speed_profile_provenance']))
+            st.caption('같은 VKT·차령·장치 조건의 집계 방식 민감도입니다. 시간대별 EF 계산과 평균 속도 하나의 EF 계산을 대조하며 정책효과 검증이 아닙니다.')
+            st.dataframe(record['result']['speed_aggregation_sensitivity'],hide_index=True,width='stretch')
         st.dataframe([{'차량군':r['id'],'물질':r['pollutant'],'기준 배출 (kg)':f'{r["reference_kg"]:,.6g}',
             '정책 배출 (kg)':f'{r["policy_kg"]:,.6g}','감축 (kg)':f'{r["reduction_kg"]:,.6g}'}
             for r in record['result']['rows']],hide_index=True,width='stretch')

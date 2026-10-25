@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "seoul_2025_annual_method",
+      "url": "https://www.seoul.go.kr/news/news_report.do?nttNo=453910",
+      "path": "data/traffic_speed/2026-10-25/raw/seoul_2025_annual_method.html",
+      "method": "GET",
+      "publication_date": "2026-03-12",
+      "retrieved_at_utc": "2026-10-25T10:57:16.880487+00:00",
+      "bytes": 115067,
+      "sha256": "12573031f628ecaff3521368f45ac0b32b0293558de1d073e52c26b6485645ba",
+      "role": "general_method_context_not_monthly_link_sampling_validation"
+    },
+    {
+      "id": "seoul_speed_portal",
+      "url": "https://data.seoul.go.kr/dataList/OA-22817/L/1/datasetView.do",
+      "path": "data/traffic_speed/2026-10-25/raw/seoul_speed_portal.html",
+      "method": "GET",
+      "publication_date": null,
+      "retrieved_at_utc": "2026-10-25T10:57:17.226153+00:00",
+      "bytes": 100319,
+      "sha256": "9b1e33619c2d9091bda8f77bc9ce2ebfd42a027a36783a93705f6e7b03aeebac",
+      "role": "general_method_context_not_monthly_link_sampling_validation"
+    }
+  ]
+}

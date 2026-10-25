@@ -9,8 +9,8 @@ from clicomap.reporting.question_history import summary,review_answer,window_row
 
 
 @st.cache_data(max_entries=8,show_spinner=False)
-def _load(root,output,revision,region,event_id=None):
-    return load_history(region,DataPaths(root,output),event_id)
+def _load(root,output,revision,region,event_id=None,speed_link_id=None):
+    return load_history(region,DataPaths(root,output),event_id,speed_link_id)
 
 
 @st.cache_data(max_entries=16,show_spinner=False)
@@ -69,9 +69,12 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
         start=b.date_input('관측 비교 시작일',value=None,min_value=date(2000,1,1),max_value=date(2100,12,31),key='qh_start',on_change=_clear_case)
         days=c.number_input('관측 비교 일수',min_value=1,max_value=366,step=1,key='qh_days',on_change=_clear_case)
         events=_case_inputs(region)
+        from .traffic_speed_inputs import history_selector
+        speed_link=history_selector(region)
         st.caption('질문에 날짜가 없으면 비워 둡니다. 이전3개 보유연도의 같은 시작 월일·같은 일수와 대조합니다. 미래 관측은 임의로 채우지 않습니다. 아래 정책 계산 조건은 별도로 확인하세요.')
         run=st.button('과거 관측과 모델 대조하기',key='qh_calculate',disabled=requested_targets==[])
     request=dict(question=question,region=region,region_name=names.get(region,''),start=None if start is None else start.isoformat(),days=days)
+    if speed_link:request['speed_link_id']=speed_link
     if requested_targets is not None:request['requested_targets']=list(requested_targets)
     active=events.get(st.session_state.get('qh_active_case_id'))
     if (active and st.session_state.get('qh_active_case_region')==region and days==15 and
@@ -82,7 +85,7 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
         try:
             if not region or start is None:raise ValueError('관측 비교 지역과 시작일을 먼저 확인하세요.')
             with st.spinner('보유 관측과 대조 원장의 품질·출처를 확인합니다…'):
-                material=_load(str(paths.data_root),str(paths.output_root),revision,region,request.get('event_id'))
+                material=_load(str(paths.data_root),str(paths.output_root),revision,region,request.get('event_id'),speed_link)
                 if intake.get('context'):
                     from copy import deepcopy
                     material={**material,'source':deepcopy(material['source'])}
@@ -162,6 +165,18 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
                 st.dataframe(traffic_report.station_rows(traffic),hide_index=True,width='stretch')
                 st.caption('원문 행·파일·해시는 다운로드 JSON의 traffic_context.source_rows에 보존합니다.')
             for note in traffic['limitations']:st.caption(note)
+    if speed_link:
+        from clicomap.reporting import traffic_speed as speed_report
+        with st.expander('선택 도로의 과거 속도 · 공개 집계와 가정 구분',expanded=True):
+            speed=doc.get('speed_context')
+            if speed is None:st.info(doc['source_snapshot'].get('traffic_speed_status','선택 속도 원장 미확보. 기존 관측 비교를 유지합니다.'))
+            else:
+                st.write(speed_report.summary(speed));st.dataframe(speed_report.window_rows(speed),hide_index=True,width='stretch')
+                for w in speed['windows']:
+                    st.caption(w['start']+'부터 '+w['end']+'까지');st.markdown(speed_report.chart_svg(speed,w['window']),unsafe_allow_html=True)
+                with st.expander('원문 시간 열별 속도와 출처'):
+                    st.dataframe(speed_report.hourly_rows(speed),hide_index=True,width='stretch');st.json(speed['source_version'],expanded=False)
+                for note in speed['limitations']:st.caption(note)
     st.caption('관측 평균·평균 차이 단위 µg/m³. 차이=조회기간−과거. 양쪽 전기간이 완비된 경우에만 차이를 표시하며, 정책효과로 해석하지 않습니다.')
     st.dataframe(window_rows(doc),hide_index=True,width='stretch')
     with st.expander('관측·모델 오차와 적용 범위',expanded=True):

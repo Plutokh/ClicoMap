@@ -68,12 +68,14 @@ def _dates(frame,label):
 
 
 def assess(data,request):
-    if not isinstance(request,dict) or not KEYS<=set(request) or set(request)-KEYS-{'event_id','requested_targets'}:raise ValueError('관측 비교의 입력 항목을 확인하세요.')
+    if not isinstance(request,dict) or not KEYS<=set(request) or set(request)-KEYS-{'event_id','requested_targets','speed_link_id'}:raise ValueError('관측 비교의 입력 항목을 확인하세요.')
     r=deepcopy(request)
     if 'requested_targets' in r:r['requested_targets']=validate_targets(r['requested_targets'])
     for key in ('question','region_name'):
         if not isinstance(r[key],str) or not 1<=len(r[key].strip())<=4000:raise ValueError('질문과 지역 이름을 확인하세요.')
     if not isinstance(r['region'],str) or not re.fullmatch(r'\d{5}',r['region']):raise ValueError('시군구를 선택하세요.')
+    if 'speed_link_id' in r and (not isinstance(r['speed_link_id'],str) or not re.fullmatch(r'\d{10}',r['speed_link_id'])):
+        raise ValueError('속도 링크 ID는10자리입니다.')
     if type(r['days']) is not int or not 1<=r['days']<=366:raise ValueError('비교 일수는1~366일입니다.')
     if not isinstance(r['start'],str):raise ValueError('비교 시작일을 확인하세요.')
     start=date.fromisoformat(r['start'])
@@ -237,6 +239,11 @@ def assess(data,request):
         if data['traffic_data'].get('source_version')!=payload['source_snapshot'].get('traffic_history'):
             raise ValueError('교통 관측과 출처 스냅샷이 다릅니다.')
         payload['traffic_context']=compare_traffic(data['traffic_data'],summaries,r['region'],None if event is None else event['date'])
+    if 'speed_data' in data:
+        from .traffic_speed import compare as compare_speed
+        if ('speed_link_id' not in r or data['speed_data'].get('source_version')!=payload['source_snapshot'].get('traffic_speed')):
+            raise ValueError('선택한 속도 링크와 출처 스냅샷이 다릅니다.')
+        payload['speed_context']=compare_speed(data['speed_data'],summaries,r['region'],r['speed_link_id'],None if event is None else event['date'])
     if 'requested_targets' in r:payload['answer_scope']=history_answer_scope(payload,r['requested_targets'])
     return dict(payload,content_hash=fingerprint(payload))
 
@@ -255,4 +262,12 @@ def checked(doc):
     if 'requested_targets' in doc['request'] or 'answer_scope' in doc:
         if doc.get('answer_scope')!=history_answer_scope(doc,doc['request'].get('requested_targets')):
             raise ValueError('관측 답변 범위와 실제 기록이 다릅니다.')
+    if 'speed_context' in doc:
+        from .traffic_speed import compare as compare_speed
+        context=doc['speed_context'];event=doc.get('policy_case_comparison',{}).get('announcement',{}).get('date')
+        material=dict(version=1,region=doc['request']['region'],link_id=doc['request'].get('speed_link_id'),
+            rows=context['source_rows'],source_version=context['source_version'])
+        if (context['source_version']!=doc['source_snapshot'].get('traffic_speed') or
+            context!=compare_speed(material,doc['windows'],doc['request']['region'],material['link_id'],event)):
+            raise ValueError('속도 비교의 원문·완결성·해석 범위가 다릅니다.')
     return doc

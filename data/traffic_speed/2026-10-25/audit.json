@@ -1,0 +1,97 @@
+{
+  "profiles": [
+    {
+      "month": "2024-01",
+      "link_days": 157216,
+      "links": 5072,
+      "complete_days": 156944,
+      "missing_hours": 2407,
+      "unmapped_days": 62,
+      "unsupported_ef_hours": 1095
+    },
+    {
+      "month": "2025-01",
+      "link_days": 157422,
+      "links": 5079,
+      "complete_days": 157180,
+      "missing_hours": 1886,
+      "unmapped_days": 0,
+      "unsupported_ef_hours": 1576
+    }
+  ],
+  "example_history": [
+    {
+      "window": "requested",
+      "start": "2025-01-15",
+      "end": "2025-01-29",
+      "expected_days": 15,
+      "source_days": 15,
+      "identity_mismatch_days": 0,
+      "valid_days": 15,
+      "partial_mean_kmh": 23.703833333333332,
+      "full_mean_kmh": 23.703833333333332,
+      "requested_minus_prior_full_mean_kmh": null
+    },
+    {
+      "window": "prior-2024",
+      "start": "2024-01-15",
+      "end": "2024-01-29",
+      "expected_days": 15,
+      "source_days": 15,
+      "identity_mismatch_days": 0,
+      "valid_days": 15,
+      "partial_mean_kmh": 23.905194444444444,
+      "full_mean_kmh": 23.905194444444444,
+      "requested_minus_prior_full_mean_kmh": -0.20136111111111177
+    }
+  ],
+  "example_case": {
+    "event_date": "2025-01-22",
+    "before_3day_mean_kmh": 24.35875,
+    "event_mean_kmh": 22.455833333333334,
+    "after_3day_mean_kmh": 22.83861111111111,
+    "prior_week_mean_kmh": 23.147916666666664,
+    "after_minus_before": -1.5201388888888907,
+    "event_minus_prior_week": -0.6920833333333292
+  },
+  "example_totals": {
+    "NOx": {
+      "reference_kg": 0.8288114236418311,
+      "policy_kg": 0.464952792108148,
+      "reduction_kg": 0.36385863153368314
+    },
+    "PM2.5": {
+      "reference_kg": 0.010427887842738605,
+      "policy_kg": 0.00756067894983958,
+      "reduction_kg": 0.002867208892899025
+    }
+  },
+  "aggregation_sensitivity": [
+    {
+      "id": "검산 경유버스",
+      "pollutant": "NOx",
+      "reference_bins_kg": 0.8288114236418311,
+      "reference_mean_speed_kg": 0.7605290106850456,
+      "reference_aggregation_difference_kg": 0.0682824129567855,
+      "policy_bins_kg": 0.464952792108148,
+      "policy_mean_speed_kg": 0.43948243712667107,
+      "mean_speed_factor_ids": [
+        "capss7-071"
+      ]
+    },
+    {
+      "id": "검산 경유버스",
+      "pollutant": "PM2.5",
+      "reference_bins_kg": 0.010427887842738605,
+      "reference_mean_speed_kg": 0.010287253351039518,
+      "reference_aggregation_difference_kg": 0.00014063449169908655,
+      "policy_bins_kg": 0.00756067894983958,
+      "policy_mean_speed_kg": 0.00749299082346421,
+      "mean_speed_factor_ids": [
+        "capss7-079"
+      ]
+    }
+  ],
+  "source_manifest_sha256": "f85e7f5b237a5b37c92092b7a75ced792363382e75e55f0e390316461f54ad9a",
+  "panel_sha256": "f7e8d8fe2319e3068abf754c4fa7f4fc98b6b32e9917076f1e570b3734777f9d"
+}
