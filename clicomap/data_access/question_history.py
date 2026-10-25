@@ -180,4 +180,17 @@ def load_history(region, paths=None, event_id=None, speed_link_id=None, bus_rout
             except (OSError,ValueError,TypeError,KeyError) as exc:
                 source['pm_clock_status']='PM 시간 원문·검수 기록을 확인하지 못해 같은 시각 PM 비교는 미확보로 남겼습니다. 기존 도시대기 일평균·교통 조회는 유지합니다.'
                 source['pm_clock_error']=type(exc).__name__
+        if type(first) is not int or type(last) is not int or not 0<=first<last<=24:
+            source['weather_clock_status']='공고의 같은 날짜 정시 범위를 확인하지 못해 기상 시간대 비교는 미확보입니다. 기존 일별 기상은 유지합니다.'
+        else:
+            try:
+                from .weather_clock import load_clock as load_weather_clock
+                weather_clock=load_weather_clock(region)
+                if source['weather'] is None or weather_clock['source_version']['base_weather_sha256']!=source['weather']['sha256']:
+                    raise ValueError('같은 시각 기상 원장과 기존 일별 기상의 버전이 다릅니다.')
+                result['weather_clock_data']=weather_clock;source['weather_clock']=deepcopy(weather_clock['source_version'])
+                source['weather_clock_status']='같은 공고 시각의 재분석 기상 배경을 연결했습니다. 현장 관측·당시 예보·기상보정·정책효과와 구분합니다.'
+            except (OSError,ValueError,TypeError,KeyError) as exc:
+                source['weather_clock_status']='기상 시간 원본·검수 또는 기존 일별 기상과의 연결을 확인하지 못해 같은 시각 기상은 미확보로 남겼습니다. 기존 PM·일별 기상 조회는 유지합니다.'
+                source['weather_clock_error']=type(exc).__name__
     return result
