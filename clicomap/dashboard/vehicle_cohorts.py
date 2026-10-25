@@ -12,7 +12,7 @@ from clicomap.planning.road_observations import road_reference
 from clicomap.dashboard import regional_road_inputs
 
 
-def render(intake, geo):
+def render(intake, geo, *, requested_targets=None,historical_context=None):
     st.subheader('차량군별 주행·배출계수 계산')
     st.write('차종·연료·제작연월, 기준/정책 주행거리와 속도 구간을 지정하면 열간 배기관 NOx·PM2.5를 계산합니다.')
     st.caption('소형 승용 MPI/GDI·경유·LPG, 경유 대형버스·CNG 시내버스 일부 계수 지원. 제작연월 2020-12까지, 속도 5~120km/h. 미지원 조건은 계산을 중단합니다.')
@@ -56,6 +56,10 @@ def render(intake, geo):
         if proxy: st.info(f'{proxy["daily_km"]:g} km/대/일 · {proxy["basis"]}')
         else: st.warning('해당 차량군·연료의 적용 가능한 평균이 없습니다. 실제 주행자료를 직접 입력하세요. 기타연료를 CNG로 간주하지 않습니다.')
     source_selection=None
+    coverage_source=None
+    if requested_targets is not None:
+        from clicomap.data_access.cohort_question import source_version
+        coverage_source=source_version()
     source_mode='공개 링크 시간대 속도 + 명시적 VKT 가중치'
     speed_basis='직접 속도 입력'
     if not observed:
@@ -117,7 +121,7 @@ def render(intake, geo):
         if pct>0: parts.append(dict(speed_kmh=first,vkt_share=pct/100))
         if pct<100: parts.append(dict(speed_kmh=second,vkt_share=1-pct/100))
         return parts
-    context=dict(label=names[region]+' · '+PROFILE_LABELS[profile],region=region,start=str(start),days=days,
+    context=dict(label=names[region]+' · '+PROFILE_LABELS[profile],region=region,start=None if start is None else str(start),days=days,
         count=count,profile=list(profile),model=model,basis=basis,proxy=proxy,km=km,policy_km=policy_km,
         temperature=temperature,speeds=[speed1,speed2,share,pspeed1,pspeed2,pshare],device=[nox,pm,device],note=note,confirmed=confirmed,
         question=intake.get('text',''),road_selection=road_selection,policy_total=policy_total)
@@ -125,6 +129,17 @@ def render(intake, geo):
         context.update(speed_selection=source_selection,speed_basis=speed_basis,policy_speed_mode=policy_speed_mode,policy_speed_delta=delta)
     if not observed and basis=='공식 시도 평균 대용값' and survey_year==2025:
         context['activity_measurement_confirmation']=activity_confirmed
+    def record_current(record):
+        if not record or fingerprint(context)!=fingerprint(record['context']) or versions!=record['versions']:return False
+        if requested_targets is None:return 'answer_scope' not in record
+        return (record.get('answer_scope',{}).get('requested_targets')==requested_targets and
+            record.get('answer_scope_source')==coverage_source and
+            fingerprint(record.get('historical_context'))==fingerprint(historical_context))
+    if requested_targets is not None and not submitted and not record_current(st.session_state.get('vc_record')):
+        from clicomap.planning.cohort_question import preflight
+        from .question_requirements import render as render_scope
+        with st.expander('계산 전 요청 항목·입력 확인',expanded=True):
+            render_scope(preflight(context,requested_targets,historical_context))
     if submitted:
         st.session_state['vc_record']=None
         try:
@@ -171,15 +186,21 @@ def render(intake, geo):
                 result['speed_aggregation_sensitivity']=aggregation_sensitivity(result,source['factors'])
             used={f for row in result['rows'] for f in row['factor_ids']}
             used.update(f for row in result.get('speed_aggregation_sensitivity',[]) for f in row['mean_speed_factor_ids'])
-            record=report.freeze(result,context,versions,[f for f in source['factors'] if f['id'] in used])
+            record=report.freeze(result,context,versions,[f for f in source['factors'] if f['id'] in used],
+                requested_targets=requested_targets,historical_context=historical_context,answer_scope_source=coverage_source)
             st.session_state['vc_record']=record
         except (OSError,ValueError,TypeError,KeyError,OverflowError) as exc: st.error(str(exc))
     record=st.session_state.get('vc_record')
     if record:
-        if fingerprint(context)!=fingerprint(record['context']) or versions!=record['versions']:
+        if not record_current(record):
             st.warning('조건·근거가 변경되었습니다. 다시 계산한 뒤 보고서를 받으세요.'); return
         st.subheader('요약과 보고서')
         st.write(report.summary(record))
+        if 'answer_scope' in record:
+            from .question_requirements import render as render_scope
+            render_scope(record['answer_scope'])
+            if historical_context is not None:
+                st.caption('선택한 과거 관측 원장 전체와 지역·기간 일치 여부를 차량군 보고서에도 보존했습니다. 도시대기 관측은 차량군 감축량에 자동 적용하지 않습니다.')
         if source_selection is not None:
             from clicomap.reporting.traffic_speed import profile_summary
             for c in record['result']['cohorts']:

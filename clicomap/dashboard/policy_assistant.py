@@ -354,7 +354,9 @@ def render():
     method = st.radio('배출 계산 방식', ['정책 비율 입력', '차량군 주행·배출계수'], key='assistant_emissions_method', horizontal=True)
     if method == '차량군 주행·배출계수':
         from .vehicle_cohorts import render as render_cohorts
-        render_cohorts(intake, geo)
+        requested_targets=select_targets(st.session_state['assistant_question'],'vehicle_cohort_scenario')
+        if not requested_targets:return
+        render_cohorts(intake, geo,requested_targets=requested_targets,historical_context=historical_context)
         return
     requested_targets=select_targets(st.session_state['assistant_question'],'road_scenario')
     if not requested_targets:return
