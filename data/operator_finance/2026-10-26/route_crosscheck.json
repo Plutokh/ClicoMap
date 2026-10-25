@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "route": "146",
+  "authorization_snapshot": "2026-01",
+  "date_precision": "month_not_exact_effective_date",
+  "authorization_source": "authorizations-2026",
+  "authorization_rows": [
+    {
+      "source_row": 27,
+      "company": "삼화상운",
+      "route": "146",
+      "type": "간선",
+      "start": "상계주공7단지",
+      "end": "강남역",
+      "authorized_vehicles": 12,
+      "operating_vehicles": 11,
+      "reserve_vehicles": 1,
+      "authorized_distance_as_published": 57.2,
+      "authorized_trips_as_published": 40
+    },
+    {
+      "source_row": 28,
+      "company": "흥안운수",
+      "route": "146",
+      "type": "간선",
+      "start": "상계주공7단지",
+      "end": "강남역",
+      "authorized_vehicles": 29,
+      "operating_vehicles": 27,
+      "reserve_vehicles": 2,
+      "authorized_distance_as_published": 57.2,
+      "authorized_trips_as_published": 107
+    }
+  ],
+  "settlement_period": {
+    "start": "2022-11-03",
+    "end": "2025-02-28",
+    "days": 849
+  },
+  "settlement_ratio_counts": [
+    {
+      "distance_value_per_trip": 57.2,
+      "days": 849
+    }
+  ],
+  "settlement_source_header": "운행거리(m)",
+  "authorization_source_header": "인가거리",
+  "authorization_unit_explicitly_stated": false,
+  "inference": "인가거리 수치57.2와 정산거리/건수57.2가 일치하나2026스냅샷이며 원본 거리단위 확인을 대신하지 않음.",
+  "fuel_stock_date": "2024-10-04",
+  "fuel_stock_rows": [
+    {
+      "source_row": 31,
+      "company": "삼화상운",
+      "cng": 98,
+      "hydrogen": null,
+      "electric": 18,
+      "total": 116
+    },
+    {
+      "source_row": 68,
+      "company": "흥안운수",
+      "cng": 126,
+      "hydrogen": null,
+      "electric": 15,
+      "total": 141
+    }
+  ],
+  "same_period_vehicle_fuel_age_vkt_available": false,
+  "actual_fuel_invoices_available": false,
+  "automatic_numeric_policy_input": false,
+  "limitations": [
+    "2026년 공동 운영사를2025년 일별 회사별 운행비중으로 전용하지 않음.",
+    "인가·운행 대수는 특정시점 행정대수이며 연평균 가동·취득 대수가 아님.",
+    "회사 전체 회계비용을146번·특정연료·차량1대로 배분할 근거는 미확보."
+  ]
+}

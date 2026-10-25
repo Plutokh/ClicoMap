@@ -68,7 +68,7 @@ def _dates(frame,label):
 
 
 def assess(data,request):
-    if not isinstance(request,dict) or not KEYS<=set(request) or set(request)-KEYS-{'event_id','requested_targets','speed_link_id','bus_route_name'}:raise ValueError('관측 비교의 입력 항목을 확인하세요.')
+    if not isinstance(request,dict) or not KEYS<=set(request) or set(request)-KEYS-{'event_id','requested_targets','speed_link_id','bus_route_name','operator_id'}:raise ValueError('관측 비교의 입력 항목을 확인하세요.')
     r=deepcopy(request)
     if 'requested_targets' in r:r['requested_targets']=validate_targets(r['requested_targets'])
     for key in ('question','region_name'):
@@ -78,6 +78,8 @@ def assess(data,request):
         raise ValueError('속도 링크 ID는10자리입니다.')
     if 'bus_route_name' in r and (not r['region'].startswith('11') or not isinstance(r['bus_route_name'],str) or not 1<=len(r['bus_route_name'])<=80):
         raise ValueError('서울 버스 노선명을 직접 선택하세요.')
+    if 'operator_id' in r and (not r['region'].startswith('11') or not isinstance(r['operator_id'],str) or not re.fullmatch(r'[a-z0-9_-]{1,80}',r['operator_id'])):
+        raise ValueError('회사 회계 참고자료를 직접 선택하세요.')
     if type(r['days']) is not int or not 1<=r['days']<=366:raise ValueError('비교 일수는1~366일입니다.')
     if not isinstance(r['start'],str):raise ValueError('비교 시작일을 확인하세요.')
     start=date.fromisoformat(r['start'])
@@ -268,6 +270,14 @@ def assess(data,request):
         payload['bus_operations_context']=compare_bus(bus,summaries,r['region'],r['bus_route_name'],None if event is None else event['date'])
     elif 'bus_operations_data' in data or 'bus_operations' in payload['source_snapshot']:
         raise ValueError('노선을 선택하지 않은 질문에 버스 자료를 연결할 수 없습니다.')
+    if 'operator_id' in r:
+        from .operator_finance import compare as compare_finance
+        finance=data.get('operator_finance_data')
+        if not isinstance(finance,dict) or finance.get('source_version')!=payload['source_snapshot'].get('operator_finance'):
+            raise ValueError('선택 회사 회계자료와 원문 출처를 확인하세요.')
+        payload['operator_finance_context']=compare_finance(finance,r,r['operator_id'])
+    elif 'operator_finance_data' in data or 'operator_finance' in payload['source_snapshot']:
+        raise ValueError('회사를 선택하지 않은 질문에 회계자료를 연결할 수 없습니다.')
     if 'comparability' in data['source']:
         from .history_comparability import diagnose
         if data['source']['comparability'].get('version')!=2:raise ValueError('비교 점검 버전을 확인하세요.')
@@ -280,6 +290,12 @@ def checked(doc):
     if (doc.get('schema_version')!=1 or doc.get('application')!=APPLICATION or
         fingerprint({k:v for k,v in doc.items() if k!='content_hash'})!=doc.get('content_hash')):
         raise ValueError('관측 비교 기록이 변경되었습니다. 다시 조회하세요.')
+    if 'operator_id' in doc['request'] or 'operator_finance_context' in doc or 'operator_finance' in doc['source_snapshot']:
+        from .operator_finance import checked_context as check_finance
+        context=doc.get('operator_finance_context')
+        if not isinstance(context,dict) or context.get('source_version')!=doc['source_snapshot'].get('operator_finance'):
+            raise ValueError('회사 회계 비교의 출처·선택 기록을 확인하세요.')
+        check_finance(context,doc['request'],doc['request'].get('operator_id'))
     if ('bus_route_name' in doc['request'] or 'bus_operations_context' in doc or 'bus_operations' in doc['source_snapshot']):
         from .bus_operations import checked_context
         context=doc.get('bus_operations_context')

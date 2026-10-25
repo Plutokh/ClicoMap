@@ -21,8 +21,9 @@ def _clear_confirmation():
 def selector(region):
     revision = revisions()
     if st.session_state.get('qh_bus_region') != region:
-        st.session_state.pop('qh_bus_route',None)
-        st.session_state.pop('qh_bus_scope_confirmed',None)
+        # Explicit values also reset a previously rendered browser widget.
+        st.session_state['qh_bus_route']=None
+        st.session_state['qh_bus_scope_confirmed']=False
         st.session_state['qh_bus_region']=region
     if not region or not region.startswith('11'):
         st.session_state.pop('qh_bus_route',None)

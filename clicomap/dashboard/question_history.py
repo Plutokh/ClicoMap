@@ -9,10 +9,11 @@ from clicomap.reporting.question_history import summary,review_answer,window_row
 
 
 @st.cache_data(max_entries=8,show_spinner=False)
-def _load(root,output,revision,region,event_id=None,speed_link_id=None,bus_route_name=None):
-    if bus_route_name is not None:
-        return load_history(region,DataPaths(root,output),event_id,speed_link_id,bus_route_name=bus_route_name)
-    return load_history(region,DataPaths(root,output),event_id,speed_link_id)
+def _load(root,output,revision,region,event_id=None,speed_link_id=None,bus_route_name=None,operator_id=None):
+    extra={}
+    if bus_route_name is not None:extra['bus_route_name']=bus_route_name
+    if operator_id is not None:extra['operator_id']=operator_id
+    return load_history(region,DataPaths(root,output),event_id,speed_link_id,**extra)
 
 
 @st.cache_data(max_entries=16,show_spinner=False)
@@ -75,11 +76,14 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
         speed_link=history_selector(region)
         from .bus_operations import selector as bus_selector
         bus_route,bus_revision=bus_selector(region)
+        from .operator_finance import selector as finance_selector
+        operator_id,finance_revision=finance_selector(region)
         st.caption('질문에 날짜가 없으면 비워 둡니다. 이전3개 보유연도의 같은 시작 월일·같은 일수와 대조합니다. 미래 관측은 임의로 채우지 않습니다. 아래 정책 계산 조건은 별도로 확인하세요.')
         run=st.button('과거 관측과 모델 대조하기',key='qh_calculate',disabled=requested_targets==[])
     request=dict(question=question,region=region,region_name=names.get(region,''),start=None if start is None else start.isoformat(),days=days)
     if speed_link:request['speed_link_id']=speed_link
     if bus_route:request['bus_route_name']=bus_route
+    if operator_id:request['operator_id']=operator_id
     if requested_targets is not None:request['requested_targets']=list(requested_targets)
     active=events.get(st.session_state.get('qh_active_case_id'))
     if (active and st.session_state.get('qh_active_case_region')==region and days==15 and
@@ -87,12 +91,16 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
         request['event_id']=active['id']
     paths=DataPaths.from_environment();revision=revisions(paths)
     if bus_route:revision+=bus_revision
+    if operator_id:revision+=finance_revision
     if run:
         try:
             if not region or start is None:raise ValueError('관측 비교 지역과 시작일을 먼저 확인하세요.')
             with st.spinner('보유 관측과 대조 원장의 품질·출처를 확인합니다…'):
                 args=(str(paths.data_root),str(paths.output_root),revision,region,request.get('event_id'),speed_link)
-                material=_load(*args,**({'bus_route_name':bus_route} if bus_route else {}))
+                extra={}
+                if bus_route:extra['bus_route_name']=bus_route
+                if operator_id:extra['operator_id']=operator_id
+                material=_load(*args,**extra)
                 if intake.get('context'):
                     from copy import deepcopy
                     material={**material,'source':deepcopy(material['source'])}
@@ -122,6 +130,8 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
             for note in context['limitations']:st.caption(note)
     from .bus_operations import render as render_bus
     render_bus(doc)
+    from .operator_finance import render as render_finance
+    render_finance(doc)
     st.markdown(chart_svg(doc),unsafe_allow_html=True)
     if doc.get('policy_case_comparison'):
         from clicomap.reporting.question_history import case_rows,case_weather_rows,case_weather_difference_rows,context_notice,context_activity_rows,context_validation_rows,context_end_description,context_narrative_rows,context_narrative_scope,context_source_note

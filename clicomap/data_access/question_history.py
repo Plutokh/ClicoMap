@@ -75,7 +75,7 @@ def revisions(paths=None):
     return tuple(file_revision(p) for p in files) + model_revisions(paths.data_root) + case_revisions() + context_revisions() + traffic_revisions() + speed_revisions()
 
 
-def load_history(region, paths=None, event_id=None, speed_link_id=None, bus_route_name=None):
+def load_history(region, paths=None, event_id=None, speed_link_id=None, bus_route_name=None, operator_id=None):
     paths = paths or DataPaths.from_environment()
     obs_path, met_path = [paths.processed/name for name in ('pm25_sgg_daily.parquet','weather_sgg_daily.parquet')]
     observed = pd.read_parquet(obs_path, filters=[('sgg_code','==',region)])
@@ -104,6 +104,11 @@ def load_history(region, paths=None, event_id=None, speed_link_id=None, bus_rout
         bus=load_operations(region,bus_route_name)
         result['bus_operations_data']=bus
         source['bus_operations']=deepcopy(bus['source_version'])
+    if operator_id is not None:
+        from .operator_finance import load_reference
+        finance=load_reference(operator_id)
+        result['operator_finance_data']=finance
+        source['operator_finance']=deepcopy(finance['source_version'])
     source['comparability']=dict(version=2,code_sha256={name:code_digest(REPOSITORY/name) for name in COMPARABILITY_CODE})
     if speed_link_id is not None:
         try:

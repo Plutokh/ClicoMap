@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "recorded_on": "2026-10-26",
+  "sources": [
+    {
+      "id": "samwha-2023-statements",
+      "path": "data/operator_finance/2026-10-26/raw/samwha-2023-statements.html",
+      "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240325000041&dcmNo=9760407&eleId=3&offset=10812&length=261977&dtd=dart4.xsd",
+      "method": "GET",
+      "sha256": "67fe154073827d55592a55bf789f12cf64ddbb489b4714c665f59bc34e151de2",
+      "bytes": 254849,
+      "status": "downloaded",
+      "local_download_finished_at_utc": "2026-10-25T15:00:09.454580+00:00",
+      "fiscal_current_year": 2023,
+      "filing_date": "2024-03-25",
+      "review_scope": "fiscal_headers_income_cashflow_and_vehicle_asset_note_cells"
+    },
+    {
+      "id": "samwha-2023-audit",
+      "path": "data/operator_finance/2026-10-26/raw/samwha-2023-audit.html",
+      "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240325000041&dcmNo=9760407&eleId=2&offset=6402&length=4380&dtd=dart4.xsd",
+      "method": "GET",
+      "sha256": "bf1c92e1e76af7d2c31386fb8545909f257ceeb5199605fa367d98d9b7eedad7",
+      "bytes": 8417,
+      "status": "downloaded",
+      "local_download_finished_at_utc": "2026-10-25T15:00:09.560128+00:00",
+      "fiscal_current_year": 2023,
+      "filing_date": "2024-03-25",
+      "review_scope": "issuer_and_opinion_section_available_not_policy_validation"
+    },
+    {
+      "id": "samwha-2024-statements",
+      "path": "data/operator_finance/2026-10-26/raw/samwha-2024-statements.html",
+      "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20250326000145&dcmNo=10459272&eleId=3&offset=11798&length=275201&dtd=dart4.xsd",
+      "method": "GET",
+      "sha256": "a73aa499a9b6c6c81bd9639cfe0c9a2b54e70b1ebf062cefed2e91349d66f42a",
+      "bytes": 260197,
+      "status": "downloaded",
+      "local_download_finished_at_utc": "2026-10-25T14:51:15.966498+00:00",
+      "fiscal_current_year": 2024,
+      "filing_date": "2025-03-26",
+      "review_scope": "fiscal_headers_income_cashflow_and_vehicle_asset_note_cells"
+    },
+    {
+      "id": "samwha-2024-audit",
+      "path": "data/operator_finance/2026-10-26/raw/samwha-2024-audit.html",
+      "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20250326000145&dcmNo=10459272&eleId=2&offset=7309&length=4459&dtd=dart4.xsd",
+      "method": "GET",
+      "sha256": "a571d7a4f82717562e2ae6127e7e5ebeb95952b5a2bcc1f4c8a6c697ddc5e9fe",
+      "bytes": 8613,
+      "status": "downloaded",
+      "local_download_finished_at_utc": "2026-10-25T15:00:09.656276+00:00",
+      "fiscal_current_year": 2024,
+      "filing_date": "2025-03-26",
+      "review_scope": "issuer_and_opinion_section_available_not_policy_validation"
+    },
+    {
+      "id": "samwha-2025-statements",
+      "path": "data/operator_finance/2026-10-26/raw/samwha-2025-statements.html",
+      "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260325000127&dcmNo=11174855&eleId=3&offset=11679&length=275626&dtd=dart4.xsd",
+      "method": "GET",
+      "sha256": "3e569050286172beff87179f00c0dadebbdf00ba216f74d4dfb1e7aec5419fd5",
+      "bytes": 259835,
+      "status": "downloaded",
+      "local_download_finished_at_utc": "2026-10-25T14:51:16.971887+00:00",
+      "fiscal_current_year": 2025,
+      "filing_date": "2026-03-25",
+      "review_scope": "fiscal_headers_income_cashflow_and_vehicle_asset_note_cells"
+    },
+    {
+      "id": "samwha-2025-audit",
+      "path": "data/operator_finance/2026-10-26/raw/samwha-2025-audit.html",
+      "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260325000127&dcmNo=11174855&eleId=2&offset=7309&length=4340&dtd=dart4.xsd",
+      "method": "GET",
+      "sha256": "49a68d418b71d39f782c2aa20bd7b5bb7e49a024ca3c4e52f390dc0db746d9b2",
+      "bytes": 8189,
+      "status": "downloaded",
+      "local_download_finished_at_utc": "2026-10-25T15:00:09.751815+00:00",
+      "fiscal_current_year": 2025,
+      "filing_date": "2026-03-25",
+      "review_scope": "issuer_and_opinion_section_available_not_policy_validation"
+    },
+    {
+      "id": "samwha-2023-main",
+      "path": "data/operator_finance/2026-10-26/raw/samwha-2023-main.html",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240325000041",
+      "method": "GET",
+      "sha256": "f0b82d3237ecf781943d9d020b48d892d7f7df85dc4c5151ba794df225660dc3",
+      "bytes": 41515,
+      "status": "downloaded",
+      "local_download_finished_at_utc": "2026-10-25T14:58:05.317127+00:00",
+      "fiscal_current_year": 2023,
+      "filing_date": "2024-03-25",
+      "review_scope": "issuer_and_filing_metadata"
+    },
+    {
+      "id": "samwha-2024-main",
+      "path": "data/operator_finance/2026-10-26/raw/samwha-2024-main.html",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250326000145",
+      "method": "GET",
+      "sha256": "1049cbc6ddb59c5910fd9d69caea923ef6bcef3f87bf384febebf59a48c08d08",
+      "bytes": 41529,
+      "status": "downloaded",
+      "local_download_finished_at_utc": "2026-10-25T14:50:21.171359+00:00",
+      "fiscal_current_year": 2024,
+      "filing_date": "2025-03-26",
+      "review_scope": "issuer_and_filing_metadata"
+    },
+    {
+      "id": "samwha-2025-main",
+      "path": "data/operator_finance/2026-10-26/raw/samwha-2025-main.html",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260325000127",
+      "method": "GET",
+      "sha256": "1a6a2512e917ca6b544ee484404926547576ac51402391a1ec7379bdd0742115",
+      "bytes": 41529,
+      "status": "downloaded",
+      "local_download_finished_at_utc": "2026-10-25T14:50:21.319905+00:00",
+      "fiscal_current_year": 2025,
+      "filing_date": "2026-03-25",
+      "review_scope": "issuer_and_filing_metadata"
+    },
+    {
+      "id": "authorizations-page",
+      "path": "data/operator_finance/2026-10-26/raw/authorizations-page.html",
+      "url": "https://news.seoul.go.kr/traffic/archives/6838",
+      "method": "GET",
+      "sha256": "bb94063375613e4c377da4f8196828ec9336f5a7b10eb5caf9cdef7b672f0609",
+      "bytes": 95540,
+      "status": "downloaded",
+      "local_download_finished_at_utc": "2026-10-25T14:48:31.238721+00:00",
+      "snapshot_month": "2026-01",
+      "publication_date": null,
+      "review_scope": "146_operator_route_metadata_and_source_headers"
+    },
+    {
+      "id": "authorizations-2026",
+      "path": "data/operator_finance/2026-10-26/raw/authorizations-2026.xlsx",
+      "url": "https://news.seoul.go.kr/traffic/files/2012/02/69ae225a251650.68990697.xlsx",
+      "method": "GET",
+      "sha256": "b8133a38c600db6c343a2e7c742f3e8955d00c8310b99b9bc283e1a7e4fe3c6e",
+      "bytes": 54296,
+      "status": "downloaded",
+      "local_download_finished_at_utc": "2026-10-25T14:48:32.716506+00:00",
+      "snapshot_month": "2026-01",
+      "publication_date": null,
+      "review_scope": "146_operator_route_metadata_and_source_headers"
+    },
+    {
+      "id": "cashless-2026",
+      "path": "data/operator_finance/2026-10-26/raw/cashless-2026.html",
+      "url": "https://news.seoul.go.kr/traffic/archives/508898",
+      "method": "GET",
+      "sha256": "d2f2cda5869f67eea5c6749d86121cf3b0770877f69953d8ff7ebb27979a55a3",
+      "bytes": 133448,
+      "status": "downloaded",
+      "local_download_finished_at_utc": "2026-10-25T15:12:22.616482+00:00",
+      "snapshot_month": "2026-01",
+      "publication_date": null,
+      "review_scope": "146_operator_route_metadata_and_source_headers"
+    }
+  ],
+  "reused_sources": [
+    {
+      "id": "reused-source_manifest-json",
+      "path": "data/bus_operations/2026-10-25/source_manifest.json",
+      "sha256": "5d887aac06876a36ca2d515e1b6eb36ac81a4b03ffff6ac52ef99458795bb463",
+      "bytes": 3624,
+      "role": "previously_verified_source_or_derived_panel"
+    },
+    {
+      "id": "reused-validation-json",
+      "path": "data/bus_operations/2026-10-25/validation.json",
+      "sha256": "c1124b1aa7c2fd3be3d021a144ee0c0d25645dcf151f576c1831cfb8a99d4c47",
+      "bytes": 4331,
+      "role": "previously_verified_source_or_derived_panel"
+    },
+    {
+      "id": "reused-fleet_fuel-json",
+      "path": "data/bus_operations/2026-10-25/fleet_fuel.json",
+      "sha256": "6408e72a32553c172c59da5fa711ed6712d430f0db14b66aa5aa735b0906d202",
+      "bytes": 10160,
+      "role": "previously_verified_source_or_derived_panel"
+    },
+    {
+      "id": "reused-raw-route-distance-xlsx",
+      "path": "data/bus_operations/2026-10-25/raw/route-distance.xlsx",
+      "sha256": "f88d0adf7c9d4191f6150d5f29fd5e2716d0d763156bc47967a11233f2e0a2b3",
+      "bytes": 9509546,
+      "role": "previously_verified_source_or_derived_panel"
+    },
+    {
+      "id": "reused-raw-route-days-parquet",
+      "path": "data/bus_operations/2026-10-25/raw/route-days.parquet",
+      "sha256": "2bcc836fdf132382f035205c37a3a037b36d5fa51fea1624972cad513d282659",
+      "bytes": 2600555,
+      "role": "previously_verified_source_or_derived_panel"
+    },
+    {
+      "id": "reused-raw-fleet-fuel-xlsx",
+      "path": "data/bus_operations/2026-10-25/raw/fleet-fuel.xlsx",
+      "sha256": "e464ee24fd8a9160f18f7e93f28ff6bad208d1ae2276cb77866de2ffe346d193",
+      "bytes": 11747,
+      "role": "previously_verified_source_or_derived_panel"
+    }
+  ],
+  "note": "Three DART filings contain six current/prior fiscal presentations, not six independent company samples. Original cells and signs retained."
+}
