@@ -12,7 +12,8 @@ def record(days=15):
         first=date(year,1,15);windows.append(dict(id=identity,start=first.isoformat(),end=(first+timedelta(days=days-1)).isoformat(),expected_days=days))
         for n in range(days):
             day=first+timedelta(days=n)
-            daily.append(dict(window=identity,date=day.isoformat(),pm25=10.,wind_speed_mean_ms=1.,pblh_m=100.,precipitation_mm=0.,temperature_2m_c=-2.,source='synthetic_reanalysis'))
+            daily.append(dict(window=identity,date=day.isoformat(),pm25=10.,wind_speed_mean_ms=1.,pblh_m=100.,precipitation_mm=0.,temperature_2m_c=-2.,source='synthetic_pm_source',
+                weather_provenance=dict(source='synthetic_weather_source',source_sha256='b'*64,quality_flag='reanalysis',aggregation='synthetic_area_mean',valid_hours=24,is_interpolated=False)))
     return dict(windows=windows,daily=daily,policy_case_comparison=dict(announcement=dict(date='2025-01-22'))) if days==15 else dict(windows=windows,daily=daily)
 
 
@@ -47,7 +48,7 @@ def test_all_missing_weather_is_not_zero_and_weekday_match_is_not_sufficiency():
         for field in WEATHER:row[field]=None
     r=diagnose(doc)
     assert r['comparisons'][0]['calendar_weekday_mix_equal'] is True
-    assert all(p['joint_pm_all_weather_days']==0 and not p['weather_sources'] for p in r['periods'])
+    assert all(p['joint_pm_all_weather_days']==0 and not p['weather_source_records'] for p in r['periods'])
     assert all(v is None for v in r['comparisons'][0]['full_weather_difference_right_minus_left'].values())
 
 
@@ -78,9 +79,10 @@ def test_portable_history_extension_retains_old_values_and_rejects_rehashed_diag
     from clicomap.planning.question_history import assess,checked
     from clicomap.reporting.question_history import html_report,csv_report
     data,request=observations_only_history();old=assess(data,request)
-    data['source']['comparability']=dict(version=1,code_sha256={})
+    data['source']['comparability']=dict(version=2,code_sha256={})
     current=assess(data,request);checked(current)
-    assert all(current[k]==old[k] for k in ('windows','daily','availability','limitations'))
+    assert all(current[k]==old[k] for k in ('windows','availability','limitations'))
+    assert [{k:v for k,v in row.items() if k!='weather_provenance'} for row in current['daily']]==old['daily']
     assert 'comparability_context' not in old and '비교 기간의 요일·PM·기상 자료 점검' not in html_report(old)
     assert html_report(current)==html_report(json.loads(dumps(current)))
     assert 'comparability_context' in csv_report(current)
@@ -101,6 +103,12 @@ def test_actual_case_weekday_mix_and_joint_support_source_revisions():
     assert all(p['joint_pm_all_weather_days']==p['expected_days'] for p in c['periods'])
     weather=doc['policy_case_comparison']['weather_comparison']['after_minus_before_full_mean']
     assert r['full_weather_difference_right_minus_left']==pytest.approx(weather)
+    day=next(row for row in doc['daily'] if row['date']=='2025-01-22')
+    assert day['source']=='AirKorea final hourly'
+    assert day['weather_provenance']['source']=='CDS/reanalysis-era5-single-levels'
+    assert day['source_sha256']!=day['weather_provenance']['source_sha256']
+    assert all(r['source']=='CDS/reanalysis-era5-single-levels' and r['quality_flag']=='reanalysis'
+        for p in c['periods'] for r in p['weather_source_records'])
     assert all(str(REPOSITORY/name) in {v[0] for v in revisions()} for name in COMPARABILITY_CODE)
 
 
@@ -109,7 +117,7 @@ def test_history_comparability_widget_is_descriptive_and_downloadable(monkeypatc
     from clicomap.dashboard import question_history as ui
     from planning_support import observations_only_history
     def load(*a):
-        data,_=observations_only_history();data['source']['comparability']=dict(version=1,code_sha256={});return data
+        data,_=observations_only_history();data['source']['comparability']=dict(version=2,code_sha256={});return data
     monkeypatch.setattr(ui,'_load',load)
     app=AppTest.from_string('''import streamlit as st
 from clicomap.dashboard.question_history import render
@@ -121,3 +129,42 @@ st.session_state['tested_history']=render('합성 관측 비교',{'fields':{'reg
     assert any(e.label=='비교 기간의 요일·PM·기상 자료 점검' for e in app.expander)
     assert app.session_state['tested_history']['comparability_context']['confidence_score'] is None
     assert {'qh_html','qh_csv','qh_json'}<={b.key for b in app.get('download_button')}
+
+
+def test_pm_source_is_never_used_as_weather_source_and_missing_metadata_stays_unknown():
+    doc=record();context=diagnose(doc)
+    assert context['version']==2
+    assert context['periods'][0]['weather_source_records'][0]['source']=='synthetic_weather_source'
+    assert 'synthetic_pm_source' not in json.dumps(context)
+    for row in doc['daily']:row['weather_provenance']=None
+    context=diagnose(doc)
+    assert context['periods'][0]['weather_metadata_missing_days']==15
+    assert context['periods'][0]['weather_source_records'][0]['source'] is None
+    assert 'synthetic_pm_source' not in json.dumps(context)
+
+
+def test_assess_keeps_weather_provenance_when_pm_is_missing():
+    import pandas as pd
+    from planning_support import observations_only_history
+    from clicomap.planning.question_history import assess
+    data,q=observations_only_history();q['days']=2
+    data['source']['comparability']=dict(version=2,code_sha256={})
+    data['observed'].loc[data['observed'].date.eq('2025-01-15'),'pm25']=None
+    data['weather']=pd.DataFrame(dict(sgg_code=['11680']*2,date=pd.date_range('2025-01-15',periods=2),timezone=['Asia/Seoul']*2,
+        quality_flag=['reanalysis']*2,is_interpolated=[False]*2,valid_hours=[24]*2,source=['synthetic_weather']*2,
+        source_sha256=['b'*64]*2,aggregation=['synthetic_area_mean']*2,wind_speed_mean_ms=[1.]*2,pblh_m=[100.]*2,
+        precipitation_mm=[0.]*2,temperature_2m_c=[-2.]*2))
+    doc=assess(data,q);p=doc['comparability_context']['periods'][0]
+    assert p['pm_valid_days']==1 and p['joint_pm_all_weather_days']==1
+    assert p['weather_source_records'][0]['valid_days']==2 and p['weather_source_records'][0]['source']=='synthetic_weather'
+    assert doc['daily'][0]['weather_provenance']['source']=='synthetic_weather'
+
+
+@pytest.mark.parametrize('change',['missing_field','bad_quality','interpolated','partial_day'])
+def test_qualified_weather_provenance_contract_rejected_when_inconsistent(change):
+    doc=record();row=doc['daily'][0]
+    if change=='missing_field':row.pop('weather_provenance')
+    elif change=='bad_quality':row['weather_provenance']['quality_flag']='unreviewed'
+    elif change=='interpolated':row['weather_provenance']['is_interpolated']=True
+    else:row['weather_provenance']['valid_hours']=18
+    with pytest.raises(ValueError):diagnose(doc)

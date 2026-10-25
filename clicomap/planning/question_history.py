@@ -159,6 +159,19 @@ def assess(data,request):
         met[field]=values.where(qualified)
     columns=['date','pm25',*[k for k in ('station_count','station_reference_used','source','source_sha256') if k in obs]]
     frame=obs[columns].merge(met[['date',*WEATHER]],on='date',how='outer',validate='one_to_one').sort_values('date').reset_index(drop=True)
+    comparability=data['source'].get('comparability')
+    weather_provenance={}
+    if 'comparability' in data['source'] and (not isinstance(comparability,dict) or comparability.get('version')!=2):
+        raise ValueError('기상 출처를 분리한 비교 점검2판으로 다시 조회하세요.')
+    if comparability is not None:
+        if comparability.get('version')!=2:raise ValueError('기상 출처를 분리한 비교 점검2판으로 다시 조회하세요.')
+        for _,weather_row in met.iterrows():
+            metadata={k:None if pd.isna(weather_row.get(k)) else str(weather_row[k]) for k in ('quality_flag','source','source_sha256','aggregation')}
+            hours=pd.to_numeric(weather_row.get('valid_hours'),errors='coerce')
+            metadata['valid_hours']=None if pd.isna(hours) else float(hours)
+            interpolated=weather_row.get('is_interpolated')
+            metadata['is_interpolated']=None if pd.isna(interpolated) else bool(interpolated)
+            weather_provenance[weather_row['date']]=metadata
     for key in ('model_v4','model_selected'):frame[key]=np.nan
     frame['model_observation_mismatch']=False
     pred=data['predictions']
@@ -204,6 +217,7 @@ def assess(data,request):
                 model_observation_mismatch=bool(row.model_observation_mismatch==True),
                 source=None if pd.isna(row.get('source')) else str(row.source),
                 source_sha256=None if pd.isna(row.get('source_sha256')) else str(row.source_sha256)))
+            if comparability is not None:rows[-1]['weather_provenance']=deepcopy(weather_provenance.get(day))
     target=summaries[0]['observed_full_mean']
     for part in summaries:
         previous=part['observed_full_mean']
@@ -246,7 +260,7 @@ def assess(data,request):
         payload['speed_context']=compare_speed(data['speed_data'],summaries,r['region'],r['speed_link_id'],None if event is None else event['date'])
     if 'comparability' in data['source']:
         from .history_comparability import diagnose
-        if data['source']['comparability'].get('version')!=1:raise ValueError('비교 점검 버전을 확인하세요.')
+        if data['source']['comparability'].get('version')!=2:raise ValueError('비교 점검 버전을 확인하세요.')
         payload['comparability_context']=diagnose(payload)
     if 'requested_targets' in r:payload['answer_scope']=history_answer_scope(payload,r['requested_targets'])
     return dict(payload,content_hash=fingerprint(payload))
@@ -276,6 +290,7 @@ def checked(doc):
             raise ValueError('속도 비교의 원문·완결성·해석 범위가 다릅니다.')
     if 'comparability' in doc['source_snapshot'] or 'comparability_context' in doc:
         from .history_comparability import diagnose
-        if doc['source_snapshot'].get('comparability',{}).get('version')!=1 or doc.get('comparability_context')!=diagnose(doc):
+        marker=doc['source_snapshot'].get('comparability')
+        if not isinstance(marker,dict) or marker.get('version')!=2 or doc.get('comparability_context')!=diagnose(doc):
             raise ValueError('요일·기상 동시 관측 점검과 원장이 다릅니다.')
     return doc

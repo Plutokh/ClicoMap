@@ -99,7 +99,7 @@ def load_history(region, paths=None, event_id=None, speed_link_id=None):
         except (OSError,ValueError,KeyError) as exc:
             source['model_status'] = '모델 대조 원장이 없거나 출처를 확인하지 못해 관측만 제공합니다: '+str(exc)
     result=dict(observed=observed,weather=weather,predictions=predictions,source=source)
-    source['comparability']=dict(version=1,code_sha256={name:code_digest(REPOSITORY/name) for name in COMPARABILITY_CODE})
+    source['comparability']=dict(version=2,code_sha256={name:code_digest(REPOSITORY/name) for name in COMPARABILITY_CODE})
     if speed_link_id is not None:
         try:
             speed=load_speed(region,speed_link_id)

@@ -110,6 +110,8 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
             st.dataframe(comparability_report.comparison_rows(context),hide_index=True,width='stretch')
             st.caption('기상 평균 차이는 오른쪽−왼쪽입니다. 양쪽 전기간 완비 변수만 산출하며 기상보정이 아닙니다.')
             st.dataframe(comparability_report.label_rows(context),hide_index=True,width='stretch')
+            with st.expander('PM과 분리한 기상 행의 출처·해시'):
+                st.dataframe(comparability_report.source_rows(context),hide_index=True,width='stretch')
             for note in context['limitations']:st.caption(note)
     st.markdown(chart_svg(doc),unsafe_allow_html=True)
     if doc.get('policy_case_comparison'):
