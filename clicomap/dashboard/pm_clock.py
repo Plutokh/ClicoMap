@@ -4,20 +4,26 @@ from clicomap.reporting import pm_clock as report
 
 
 def render(doc):
+    if doc['source_snapshot'].get('pm_catalog_status'):st.info(doc['source_snapshot']['pm_catalog_status'])
     if doc['source_snapshot'].get('pm_history_status'):st.info(doc['source_snapshot']['pm_history_status'])
     context=doc.get('pm_clock_context')
     if context is None:
         note=doc['source_snapshot'].get('pm_clock_status')
         if note:st.info(note)
         return
-    st.write(report.summary(context))
+    # Streamlit interprets paired tildes as strike-through, including date ranges.
+    st.write(report.summary(context).replace('~','–'))
     with st.expander('PM 시간대의 완결성·시계열·원문',expanded=False):
         if context.get('version')==2:
             st.caption('원문 주소 대조와 실제 측정 위치·기기 이력의 검증은 구분합니다.')
-            st.dataframe(report.identity_rows(context),hide_index=True,width='stretch')
+            if report.identity_rows(context):st.dataframe(report.identity_rows(context),hide_index=True,width='stretch')
+            else:st.info('고정 비교에 포함할 측정소가 없습니다. 지역 원문 관측 유무와 제외 이유를 아래에서 확인할 수 있습니다.')
             if report.exclusion_rows(context):
                 st.caption('고정 비교에서 제외한 측정소와 이유')
                 st.dataframe(report.exclusion_rows(context),hide_index=True,width='stretch')
+        if report.month_rows(context):
+            st.caption('조회·과거 비교에 필요한 월별 원문과 지역 관측. 원문 시간 행에는 공란이 포함되며 고정 시간대 완비일과 다릅니다.')
+            st.dataframe(report.month_rows(context),hide_index=True,width='stretch')
         st.caption('평균 농도는µg/m³, 교통은통과 대수입니다. 같은 시각 자료의 동시 확보는 동일 측정 위치·대조군·정책 효과 검증을 뜻하지 않습니다.')
         st.dataframe(report.window_rows(context),hide_index=True,width='stretch')
         st.dataframe(report.case_rows(context),hide_index=True,width='stretch')
@@ -42,4 +48,4 @@ def render(doc):
                 st.caption('행 위치는 실제 Excel1부터 셉니다. 읽은 원문 값은 셀 해석값이며 XML의 숫자 표기 문자열 자체는 아닙니다.0과 공란·행 미확보를 구분합니다.')
             else:st.info('선택한 기간·지역의 PM 시간 원문은 미확보입니다. 기존 일평균의 결측과 구분합니다.')
         st.caption(context['timezone_basis']);st.caption(context['source_version']['acquisition_note']);st.caption(context['source_version']['publication_note'])
-        for note in context['limitations']:st.caption(note)
+        for note in context['limitations']:st.caption(note.replace('~','–'))

@@ -18,6 +18,11 @@ def actual_inputs(region='11680',event='airkorea_1026',start='2025-01-15'):
     from clicomap.data_access.question_history import load_history
     from clicomap.planning.question_history import assess
     data=load_history(region,event_id=event)
+    # These tests retain the explicit four-January version2 contract.
+    from clicomap.data_access.pm_clock_history import load_current_pm_clock
+    previous=load_current_pm_clock(region)
+    data['pm_clock_data']=previous;data['source']['pm_clock']=deepcopy(previous['source_version'])
+    data['source'].pop('pm_catalog_status',None)
     request=dict(question='실제 과거 시간 원문과 비용·건강 검수',region=region,region_name=region,start=start,days=15,event_id=event,
         requested_targets=['observations','public_cost','health'])
     return data,request,assess(data,request)

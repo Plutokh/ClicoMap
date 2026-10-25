@@ -11,14 +11,18 @@ def window_label(key):return '조회기간' if key=='requested' else key.removep
 
 def summary(context):
     w=next(w for w in context['windows'] if w['window']=='requested')
+    coverage=context.get('monthly_coverage');prefix=''
+    if coverage:
+        required={r['month'] for r in coverage};available={r['month'] for r in coverage if r['national_source_available']}
+        prefix=f'조회·과거 비교에 필요한 {len(required)}개월 중 국가 월 원문 {len(available)}개월을 확인했습니다. 월 파일과 지역 관측·시간대 완비는 별도로 셉니다. '
     if context.get('version')==2 and not w['source_available']:
-        return '이 지역·공고 기간의 시간별 PM 원문 행은 미확보입니다. 보관 월의 존재와 지역 관측의 존재를 구분하며 기존 일평균 조회는 유지합니다.'
+        return prefix+'이 지역·공고 기간의 시간별 PM 원문 행은 미확보입니다. 보관 월의 존재와 지역 관측의 존재를 구분하며 기존 일평균 조회는 유지합니다.'
     if not w['source_available']:return '이 공고 기간의 시간별 PM 원문은 미확보입니다. 보관한2024년1월·2025년1월 이외의 시각 자료를 채우지 않으며 기존 일평균 조회는 유지합니다.'
     if not context['matched_sites']:
-        if context.get('version')==2:return '비교 창에서 코드·명칭·도로명 주소 대조와18시간 유효일 조건을 만족하는 고정 PM 측정소가 없어 시간대 평균은 미산출입니다. 기존 일평균은 유지하며 제외 이유를 상세 근거에 보존합니다.'
+        if context.get('version')==2:return prefix+'비교 창에서 코드·명칭·도로명 주소 대조와18시간 유효일 조건을 만족하는 고정 PM 측정소가 없어 시간대 평균은 미산출입니다. 기존 일평균은 유지하며 제외 이유를 상세 근거에 보존합니다.'
         return '비교 창에서 원문 코드·명칭·주소와18시간 유효일 조건을 함께 만족하는 고정 PM 측정소를 확보하지 못해 시간대 평균은 미산출입니다. 기존 일평균 조회는 유지합니다.'
     at=next(r for r in context['daily'] if r['window']=='requested' and r['date']==context['reference_announcement']['date'])
-    result=f"공고 시각 {label(context)}의 도시대기 고정 {context['matched_sites']}개 측정소를 대조했습니다. "
+    result=prefix+f"공고 시각 {label(context)}의 도시대기 고정 {context['matched_sites']}개 측정소를 대조했습니다. "
     if context.get('address_alias_sites'):
         result+=f"이 중 {context['address_alias_sites']}개는 주소 표기를 도로명·번호로 대조한 대용 연결이며 과거 위치·기기 불변은 미검증입니다. "
     result+=(f"공고일 해당 시간 평균은 {value(at['clock_mean'])}µg/m³입니다. " if at['clock_mean'] is not None else
@@ -39,7 +43,18 @@ def window_rows(context):
         전24시간_전기간평균=value(w['full_day_full_mean']),동일시각_PM교통_동시완비일=f"{w['same_clock_both_days']}/{w['expected_days']}" if w['traffic_comparison_available'] else '교통 미확보') for w in context['windows']]
     if context.get('version')==2:
         for row,w in zip(rows,context['windows']):row.update(국가월파일='확보' if w['national_months_available'] else '미확보',지역원문행=w['region_hour_rows'],주소표기대용측정소=context['address_alias_sites'])
+    if context.get('monthly_coverage'):
+        for row,w in zip(rows,context['windows']):
+            row.update(국가월파일='모두 확보' if w['national_months_complete'] else '일부 미확보' if w['national_months_available'] else '미확보',
+                필요한월=' · '.join(w['required_months']),미확보월=' · '.join(w['missing_months']) or '없음')
     return rows
+
+
+def month_rows(context):
+    return [dict(기간=window_label(r['window']),필요한월=r['month'],국가월원문='확보' if r['national_source_available'] else '미확보',
+        지역원문일=f"{r['region_observed_days']}/{r['expected_days']}",지역원문시간행=r['region_source_hour_rows'],
+        유효PM시간값=r['valid_pm_hour_cells'],원문0시간값=r['published_zero_hour_cells'],
+        고정시간대완비일=f"{r['clock_complete_days']}/{r['expected_days']}",원본=r['source_file'],원본SHA256=r['source_sha256']) for r in context.get('monthly_coverage',[])]
 
 
 def case_rows(context):
@@ -124,5 +139,8 @@ def fragment(doc):
     extra=''
     if context.get('version')==2:extra='<p>측정소 주소 대조와 현장 이력의 확인 범위</p>'+_table(identity_rows(context))
     if exclusion_rows(context):extra+='<p>고정 비교에서 제외한 측정소와 이유</p>'+_table(exclusion_rows(context))
+    note=doc['source_snapshot'].get('pm_catalog_status')
+    if note is not None:extra='<p>'+escape(note)+'</p>'+extra
+    if month_rows(context):extra='<p>비교 창에 필요한 월과 지역 관측</p>'+_table(month_rows(context))+extra
     note=doc['source_snapshot'].get('pm_history_status');notice='' if note is None else '<p>'+escape(note)+'</p>'
     return notice+'<h4>공고 시각에 맞춘 도시대기 PM 관측</h4><p>'+escape(summary(context))+'</p><details><summary>PM 시간대 완결성·시계열·원문</summary>'+extra+_table(window_rows(context))+_table(case_rows(context))+'<p>평균 농도 단위 µg/m³. 시간 범위가 다른 평균의 차이는 정책 효과가 아닙니다.</p>'+''.join(chart_svg(context,w['window']) for w in context['windows'] if w['source_available'])+_table(daily_rows(context))+'<p>'+escape(context['timezone_basis'])+'</p><p>'+escape(context['source_version']['acquisition_note'])+'</p><p>'+escape(context['source_version']['publication_note'])+'</p><ul>'+''.join('<li>'+escape(n)+'</li>' for n in context['limitations'])+'</ul><details><summary>원문 종료시각·자료 행·읽은 값</summary>'+''.join(_table(source_cell_rows(context,stamp)) for stamp in sorted({r['date'] for r in context['source_rows']}))+'</details></details>'

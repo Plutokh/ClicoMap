@@ -91,7 +91,7 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
         request['event_id']=active['id']
     paths=DataPaths.from_environment();revision=revisions(paths)
     if request.get('event_id'):
-        from clicomap.data_access.pm_clock_history import revisions as pm_clock_revisions
+        from clicomap.data_access.pm_clock_catalog import revisions as pm_clock_revisions
         revision+=pm_clock_revisions()
     if request.get('event_id') and region.startswith('11'):
         from clicomap.data_access.traffic_clock import revisions as clock_revisions

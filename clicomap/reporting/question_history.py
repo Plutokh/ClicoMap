@@ -379,4 +379,6 @@ def csv_report(doc):
         for section,rows in [('pm_clock_daily',doc['pm_clock_context']['daily']),('pm_clock_period',doc['pm_clock_context']['case_comparison']['rows']),
             ('pm_clock_source_row',doc['pm_clock_context']['source_rows'])]:
             for i,row in enumerate(rows):writer.writerow([section,i,dumps(row)])
+        for i,row in enumerate(doc['pm_clock_context'].get('monthly_coverage',[])):
+            writer.writerow(['pm_clock_month',i,dumps(row)])
     return '\ufeff'+out.getvalue()

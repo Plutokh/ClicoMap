@@ -84,3 +84,7 @@ data/voc/2026-10-24/** text eol=lf
 # Preserve JSON byte hashes in the reviewed government activity context receipt.
 data/policy_history/2026-10-25/*.json text eol=lf
 data/policy_history/2026-10-25-busan/*.json text eol=lf
+
+# PM archive receipts and their frozen parser dependency use exact byte hashes.
+data/pm_clock/*/*.json text eol=lf
+clicomap/data_access/pm_clock.py text eol=lf

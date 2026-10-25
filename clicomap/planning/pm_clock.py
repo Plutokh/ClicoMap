@@ -14,6 +14,11 @@ ADDITIONAL_HOUR_EVIDENCE=dict(source_id='guideline_2022',pdf_page=177,printed_pa
     rule='AirKorea/NAMIS 한 시간 자료의 종료시각 표기 예외;02:00:00~02:59:59는03시 자료')
 IDENTITY_POLICY=dict(version=1,street_rule='first_two_tokens_parentheses_suffix_whitespace_strict_road_building_v1',
     required_reference='station_boundary_crosswalk_same_code_region_street',physical_history_verified=False,current_seoul_reference_is_historical=False)
+MONTH_CATALOG_CONTRACT=dict(version=1,selection='approved_monthly_originals_not_directory_discovery',
+    daily_reconciliation='exact_monthly_and_global_with_explicit_null_calendar',
+    hour_evidence=dict(source_id='guideline_2016_part1',pdf_page=150,printed_page=142,
+        rule='AirKorea/NAMIS 한 시간 자료의 종료시각 표기 예외;02:00:00~02:59:59는03시 자료'),
+    physical_history_verified=False,automatic_numeric_policy_input=False)
 LIMITATIONS=[
     '원문의 도시대기 측정소 코드·명칭·주소가 비교 창에서 일치하는 집합입니다. 실제 기기 교체·위치 불변·대표성을 독립 검증한 자료는 아닙니다.',
     'AirKorea의 종료시각 표기를 적용합니다.06:00~21:00은07~21시 원문이며, TOPIS의 시작시각06~20시와 같은 시각 범위입니다.24시는 원문 날짜의23:00~24:00입니다.',
@@ -103,6 +108,11 @@ def _source(material,parent_source):
         raise ValueError('PM 시간 원장과 기존 일평균 자료 버전이 다릅니다.')
     known={r['id']:r for r in version['verified_sources'] if 'month' in r}
     if len({r['month'] for r in known.values()})!=len(known):raise ValueError('PM 원문 월이 중복되었습니다.')
+    catalog=version.get('month_catalog')
+    if catalog is not None and (version['version']!=2 or catalog.get('contract')!=MONTH_CATALOG_CONTRACT or
+        catalog.get('catalogued_months')!=sorted(r['month'] for r in known.values()) or
+        any(not re.fullmatch(r'[a-f0-9]{64}',str(catalog.get(k,''))) for k in ('manifest_sha256','validation_sha256'))):
+        raise ValueError('검수한 월별 PM 카탈로그·시간 근거·적용 월이 다릅니다.')
     index={};positions=set()
     for row in material['rows']:
         key=(row['date'],row['station_key']);source=known.get(row['source_id'])
@@ -278,6 +288,26 @@ def compare(material,windows,announcement,parent_daily,parent_source,traffic=Non
         result['limitations'][0]='동일 지역·코드·명칭·도로명 주소를 대조합니다. 원문 주소 표기가 다른 경우 동결 주소 원장과 맞춘 대용 연결로 표시하며 실제 위치·기기 불변은 미검증입니다.'
         result['limitations'][-1]='2022~2025년1월 보관 원문을 재사용합니다. 원문 없는 월·지역·날짜를0으로 채우지 않으며 비용·건강·배출감축·투자수익의 자동 입력으로 쓰지 않습니다.'
         result['limitations'].append('현재 서울 공식 목록은 코드·도로명 주소의 추가 대조 근거이며 과거 이전·기기 교체 이력이 아닙니다. 설치년도를 연속성 증거로 사용하지 않습니다.')
+    if version.get('month_catalog') is not None:
+        coverage=[]
+        for summary in summaries:
+            stamps=bounds[summary['window']];months=sorted({s[:7] for s in stamps})
+            summary['required_months']=months;summary['missing_months']=[m for m in months if m not in available_months]
+            summary['national_months_complete']=not summary['missing_months']
+            for month in months:
+                source=next((s for s in known.values() if s['month']==month),None)
+                raw=[r for r in source_rows if r['date'] in stamps and r['date'].startswith(month)]
+                coverage.append(dict(window=summary['window'],month=month,expected_days=sum(s.startswith(month) for s in stamps),
+                    national_source_available=source is not None,source_id=None if source is None else source['id'],
+                    source_file=None if source is None else source['path'],source_sha256=None if source is None else source['sha256'],
+                    region_observed_days=len({r['date'] for r in raw}),region_station_days=len(raw),
+                    region_source_hour_rows=sum(p is not None for r in raw for p in r['source_rows']),
+                    valid_pm_hour_cells=sum(v is not None for r in raw for v in r['hourly_pm25']),
+                    published_zero_hour_cells=sum(v==0 for r in raw for v in r['hourly_pm25'] if v is not None),
+                    clock_complete_days=sum(r['window']==summary['window'] and r['date'].startswith(month) and r['clock_mean'] is not None for r in daily)))
+        result['monthly_coverage']=coverage
+        result['limitations'][-2]='검수한 월별 원문 카탈로그를 재사용합니다. 조회 창에 필요한 월과 지역 관측을 따로 확인하며 미확보·공란을0으로 채우지 않습니다. 비용·건강·배출감축·투자수익의 자동 입력으로 쓰지 않습니다.'
+        result['limitations'].append('2016지침 제1권 PDF150쪽·인쇄142쪽에도 AirKorea/NAMIS 종료시각 예외가 있습니다. 지침은 시간 표기의 문서 근거이며 각 과거 측정기의 시각·가동·위치 이력을 검증하지 않습니다.')
     return result
 
 
