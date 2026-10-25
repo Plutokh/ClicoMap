@@ -33,6 +33,16 @@ def test_scope_semantics_and_text_escaping_survive_saved_record_checks():
     with pytest.raises(ValueError,match='답변 범위'):checked(record)
 
 
+def test_scope_code_provenance_is_copied_and_covered_by_the_record_hash():
+    from clicomap.reporting.assistant_report import checked
+    source={'contract_version':1,'code_sha256':{'synthetic-producer.py':'a'*64}}
+    record=freeze_result(evaluate_request(spec(),inputs()),{},requested_targets=['health'],answer_scope_source=source)
+    source['contract_version']=99
+    assert record['answer_scope_source']['contract_version']==1 and checked(record)
+    record['answer_scope_source']['code_sha256']['synthetic-producer.py']='b'*64
+    with pytest.raises(ValueError,match='변경'):checked(record)
+
+
 def test_same_frozen_results_summary_html_csv_and_escaping():
     result = evaluate_request(spec() | {'question': '<script>alert(1)</script>'}, inputs())
     record = freeze_result(result, {'interpreter': 'local'})

@@ -108,6 +108,17 @@ def test_requested_outputs_do_not_enable_health_and_changing_them_requires_new_r
     assert not app.exception
 
 
+def test_answer_producer_change_invalidates_download_even_if_data_are_the_same(assistant,monkeypatch):
+    from clicomap.data_access import question_history as access
+    app=assistant.button(key='assistant_example').click().run();fill(app)
+    button(app,'이 조건으로 계산하기').click().run()
+    assert app.session_state['assistant_record']['answer_scope_source']['contract_version']==1
+    assert 'assistant_html' in {widget.key for widget in app.get('download_button')}
+    monkeypatch.setattr(access,'answer_scope_source',lambda:dict(contract_version=1,code_sha256={'synthetic-changed':'f'*64}))
+    app.run()
+    assert not app.exception and 'assistant_html' not in {widget.key for widget in app.get('download_button')}
+
+
 def test_new_policy_proposal_never_executes_previous_vehicle(assistant):
     app = assistant.button(key='assistant_example').click().run()
     app.text_area(key='assistant_question_text').set_value('강남구 혼잡통행료를 부과하고 대중교통을 증편하면?')

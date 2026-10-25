@@ -164,10 +164,12 @@ def _conditions(intake, geo, capss):
 
 
 def _record_current(record,spec,historical_context,requested_targets):
+    from clicomap.data_access.question_history import answer_scope_source
     return bool(record and fingerprint(spec)==fingerprint(record['result']['request']) and
         st.session_state.get('assistant_input_revisions')==data.input_revision() and
         fingerprint(record.get('historical_context'))==fingerprint(historical_context) and
-        record.get('answer_scope',{}).get('requested_targets')==requested_targets)
+        record.get('answer_scope',{}).get('requested_targets')==requested_targets and
+        record.get('answer_scope_source')==answer_scope_source())
 
 
 def render():
@@ -342,7 +344,9 @@ def render():
                 inputs = PlanningInputs(tuple(geo.sgg_code), versions, capss, edges, weather,
                                         target_context=data.load_target_context())
                 result = evaluate_request(spec, inputs)
-                st.session_state['assistant_record'] = freeze_result(result, intake,historical_context=historical_context,requested_targets=requested_targets)
+                from clicomap.data_access.question_history import answer_scope_source
+                st.session_state['assistant_record'] = freeze_result(result, intake,historical_context=historical_context,requested_targets=requested_targets,
+                    answer_scope_source=answer_scope_source())
                 st.session_state['assistant_input_revisions'] = data.input_revision()
                 intake['fields'] = {k: deepcopy(spec[k]) for k in intake['fields'].keys() | {
                     'region', 'region_name', 'start', 'days', 'target_group', 'target_share', 'restriction', 'compliance'}}

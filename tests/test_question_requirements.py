@@ -29,6 +29,7 @@ def test_history_is_only_a_context_for_requested_effects(valid,expected):
     assert '같은 사업의 비용' in items['public_cost']['finding']
     assert history==before and scope['request_scope']==dict(region='11680',start='2025-01-01',days=4)
     assert 'source_snapshot' in items['observations']['evidence_refs']
+    assert '선택한 관측 조회' in items['observations']['boundary'] and '정책 요청과' not in items['observations']['boundary']
 
 
 def test_real_result_zero_cost_is_conditional_not_missing_and_no_social_bc():
@@ -68,6 +69,15 @@ def test_preflight_never_certifies_data_or_success_and_does_not_treat_zero_as_bl
     assert rows['health']['status']=='missing' and '선택되지' in rows['health']['finding']
     assert rows['ambient_pm25']['status']=='missing' and rows['investment']['status']=='missing'
     assert request==before
+
+
+def test_answer_producer_is_in_the_historical_revision_and_source_contract():
+    from clicomap.data_access.question_history import revisions,answer_scope_source,ANSWER_CODE
+    paths={str(row[0]).replace('\\','/') for row in revisions()}
+    assert all(any(path.endswith(name) for path in paths) for name in ANSWER_CODE)
+    source=answer_scope_source()
+    assert source['contract_version']==1 and set(source['code_sha256'])==set(ANSWER_CODE)
+    assert all(len(value)==64 for value in source['code_sha256'].values())
 
 
 @pytest.mark.parametrize('fault',['data_status','missing_status','negative','nonfinite','duplicate'])

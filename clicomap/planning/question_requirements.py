@@ -1,4 +1,8 @@
-"""Question-level coverage from existing results, never a new effect model."""
+"""Question-level coverage from existing results, never a new effect model.
+
+Version 1 includes its saved prose and meaning checks. Preserve its reader when
+introducing a new contract version; do not reinterpret old saved records.
+"""
 from copy import deepcopy
 import math
 import re
@@ -59,7 +63,8 @@ def _observation(history,request,*,prefix='historical_context.'):
     finding=f"{source['region_name']} · {window['start']}~{window['end']} · 유효 {valid}/{expected}일. "
     finding+=('평균 미산출.' if value is None else ('전기간' if mean is not None else '유효일 부분')+f' 관측 평균 {value:,.4f} µg/m³.')
     if not matches:status='context_only'
-    boundary=('정책 요청과 지역·기간이 일치합니다. ' if matches else '정책 요청과 지역 또는 기간이 다릅니다. 별도 조회입니다. ')
+    boundary=('선택한 관측 조회의 지역·기간입니다. ' if not prefix else
+              '정책 요청과 지역·기간이 일치합니다. ' if matches else '정책 요청과 지역 또는 기간이 다릅니다. 별도 조회입니다. ')
     return _item('observations',status,finding,boundary+'지역 대기 배경의 기술통계이며 정책 효과·실내·굴뚝·도로변 노출 검증이 아닙니다.',
                  [prefix+'windows[0] (id=requested)',prefix+'source_snapshot'])
 

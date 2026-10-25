@@ -15,6 +15,12 @@ from .policy_history_context import load_context,revisions as context_revisions
 
 CASE_FOLDER = Path('data/policy_history/2026-10-08')
 CASE_CATALOG = Path('clicomap/data/static/emergency_events.json')
+ANSWER_CODE = ('clicomap/planning/question_requirements.py','clicomap/reporting/question_requirements.py',
+               'clicomap/reporting/assistant_report.py')
+
+
+def answer_scope_source():
+    return dict(contract_version=1,code_sha256={name:code_digest(REPOSITORY/name) for name in ANSWER_CODE})
 
 
 def case_revisions(repository=REPOSITORY):
@@ -61,6 +67,7 @@ def revisions(paths=None):
     paths = paths or DataPaths.from_environment()
     files = [paths.processed/'pm25_sgg_daily.parquet', paths.processed/'weather_sgg_daily.parquet']
     files += [REPOSITORY/f'clicomap/{part}/question_history.py' for part in ('data_access','planning','reporting')]
+    files += [REPOSITORY/name for name in ANSWER_CODE]
     return tuple(file_revision(p) for p in files) + model_revisions(paths.data_root) + case_revisions() + context_revisions()
 
 
@@ -74,7 +81,7 @@ def load_history(region, paths=None, event_id=None):
         weather=None if not met_path.exists() else dict(file=met_path.name,sha256=digest(met_path),
             description='보유 KST 일별 기상. 품질·24시간·비보간 조건 확인. 재분석은 당시 예보와 구분.'),
         code_sha256={str(p.relative_to(REPOSITORY)).replace('\\','/'):code_digest(p)
-            for p in [REPOSITORY/f'clicomap/{part}/question_history.py' for part in ('data_access','planning','reporting')]})
+            for p in [REPOSITORY/f'clicomap/{part}/question_history.py' for part in ('data_access','planning','reporting')]+[REPOSITORY/name for name in ANSWER_CODE]})
     predictions = pd.DataFrame()
     source['model_status'] = '이 지역에 관측 기록이 없어 모델 대조를 준비하지 않았습니다.'
     if not observed.empty:

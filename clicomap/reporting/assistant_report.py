@@ -9,7 +9,7 @@ from clicomap.planning.documents import dumps, fingerprint
 STATUS = {'data': '보유 자료', 'conditional': '가정에 따른 산출', 'missing': '미산출'}
 
 
-def freeze_result(result, interpretation, *, historical_context=None,requested_targets=None):
+def freeze_result(result, interpretation, *, historical_context=None,requested_targets=None,answer_scope_source=None):
     payload = dict(result=deepcopy(result), interpretation=deepcopy(interpretation))
     if historical_context is not None:
         from clicomap.planning.question_history import checked as checked_history
@@ -17,6 +17,9 @@ def freeze_result(result, interpretation, *, historical_context=None,requested_t
     if requested_targets is not None:
         from clicomap.planning.question_requirements import road_answer_scope
         payload['answer_scope']=road_answer_scope(payload['result'],requested_targets,payload.get('historical_context'))
+    if answer_scope_source is not None:
+        if requested_targets is None or not isinstance(answer_scope_source,dict):raise ValueError('답변 범위와 작성 근거를 함께 확인하세요.')
+        payload['answer_scope_source']=deepcopy(answer_scope_source)
     return dict(schema_version=1, application='ClicoMap Assistant', **payload,
                 content_hash=fingerprint(payload))
 
@@ -27,6 +30,7 @@ def checked(record):
     payload=dict(result=record['result'], interpretation=record['interpretation'])
     if 'historical_context' in record:payload['historical_context']=record['historical_context']
     if 'answer_scope' in record:payload['answer_scope']=record['answer_scope']
+    if 'answer_scope_source' in record:payload['answer_scope_source']=record['answer_scope_source']
     if fingerprint(payload) != record.get('content_hash'):
         raise ValueError('결과 기록이 변경되었습니다. 다시 계산해 주세요.')
     if 'answer_scope' in record:
