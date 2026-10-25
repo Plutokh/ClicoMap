@@ -68,7 +68,7 @@ def _dates(frame,label):
 
 
 def assess(data,request):
-    if not isinstance(request,dict) or not KEYS<=set(request) or set(request)-KEYS-{'event_id','requested_targets','speed_link_id'}:raise ValueError('관측 비교의 입력 항목을 확인하세요.')
+    if not isinstance(request,dict) or not KEYS<=set(request) or set(request)-KEYS-{'event_id','requested_targets','speed_link_id','bus_route_name'}:raise ValueError('관측 비교의 입력 항목을 확인하세요.')
     r=deepcopy(request)
     if 'requested_targets' in r:r['requested_targets']=validate_targets(r['requested_targets'])
     for key in ('question','region_name'):
@@ -76,6 +76,8 @@ def assess(data,request):
     if not isinstance(r['region'],str) or not re.fullmatch(r'\d{5}',r['region']):raise ValueError('시군구를 선택하세요.')
     if 'speed_link_id' in r and (not isinstance(r['speed_link_id'],str) or not re.fullmatch(r'\d{10}',r['speed_link_id'])):
         raise ValueError('속도 링크 ID는10자리입니다.')
+    if 'bus_route_name' in r and (not r['region'].startswith('11') or not isinstance(r['bus_route_name'],str) or not 1<=len(r['bus_route_name'])<=80):
+        raise ValueError('서울 버스 노선명을 직접 선택하세요.')
     if type(r['days']) is not int or not 1<=r['days']<=366:raise ValueError('비교 일수는1~366일입니다.')
     if not isinstance(r['start'],str):raise ValueError('비교 시작일을 확인하세요.')
     start=date.fromisoformat(r['start'])
@@ -258,6 +260,14 @@ def assess(data,request):
         if ('speed_link_id' not in r or data['speed_data'].get('source_version')!=payload['source_snapshot'].get('traffic_speed')):
             raise ValueError('선택한 속도 링크와 출처 스냅샷이 다릅니다.')
         payload['speed_context']=compare_speed(data['speed_data'],summaries,r['region'],r['speed_link_id'],None if event is None else event['date'])
+    if 'bus_route_name' in r:
+        from .bus_operations import compare as compare_bus
+        bus=data.get('bus_operations_data')
+        if not isinstance(bus,dict) or bus.get('source_version')!=payload['source_snapshot'].get('bus_operations'):
+            raise ValueError('선택 버스의 원문·출처를 확인하세요.')
+        payload['bus_operations_context']=compare_bus(bus,summaries,r['region'],r['bus_route_name'],None if event is None else event['date'])
+    elif 'bus_operations_data' in data or 'bus_operations' in payload['source_snapshot']:
+        raise ValueError('노선을 선택하지 않은 질문에 버스 자료를 연결할 수 없습니다.')
     if 'comparability' in data['source']:
         from .history_comparability import diagnose
         if data['source']['comparability'].get('version')!=2:raise ValueError('비교 점검 버전을 확인하세요.')
@@ -270,6 +280,13 @@ def checked(doc):
     if (doc.get('schema_version')!=1 or doc.get('application')!=APPLICATION or
         fingerprint({k:v for k,v in doc.items() if k!='content_hash'})!=doc.get('content_hash')):
         raise ValueError('관측 비교 기록이 변경되었습니다. 다시 조회하세요.')
+    if ('bus_route_name' in doc['request'] or 'bus_operations_context' in doc or 'bus_operations' in doc['source_snapshot']):
+        from .bus_operations import checked_context
+        context=doc.get('bus_operations_context')
+        if (not isinstance(context,dict) or context.get('source_version')!=doc['source_snapshot'].get('bus_operations')):
+            raise ValueError('버스 정산 비교의 출처·노선 기록을 확인하세요.')
+        checked_context(context,doc['windows'],doc['request']['region'],doc['request'].get('bus_route_name'),
+                        doc.get('policy_case_comparison',{}).get('announcement',{}).get('date'))
     if 'traffic_context' in doc:
         from .traffic_history import compare as compare_traffic
         context=doc['traffic_context'];event=doc.get('policy_case_comparison',{}).get('announcement',{}).get('date')

@@ -90,3 +90,4 @@ clicomap/data/earth_engine/
 /.local-harness/
 /docs/PARALLEL_HARNESS_DESIGN.md
 /docs/harness/
+/data/bus_operations/*/raw/

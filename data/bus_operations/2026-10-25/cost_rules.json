@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "year": 2024,
+  "source_id": "cost-2024",
+  "evidence_stage": "settlement_standard_not_actual_expenditure",
+  "tyre_krw_per_km": {
+    "general": 9.061,
+    "cng_lowfloor": 9.967,
+    "electric_or_hydrogen": 10.873,
+    "metropolitan": 11.779
+  },
+  "maintenance_krw_per_km": {
+    "general": 31.175,
+    "cng_lowfloor": 35.852,
+    "metropolitan_or_age_extended": 40.528
+  },
+  "locator": "별첨1 버스1대당 표준운송원가의 항목별 내용: 타이어비·정비비; 본문 가동비용 연료비(CNG)",
+  "cng_rule": "일별 표준연비 가정산과 격월 증빙 확정정산을 구분. 실제 연료사용량·단가·증빙은 이 파일에 없음.",
+  "electric_rule": "도입연도별 표준전비·충전시설 감가 항목을 구분. 일률적인 실제 전기요금·현재 단가로 전용하지 않음.",
+  "actual_fuel_cost_krw": null,
+  "actual_total_opex_krw": null,
+  "automatic_cost_input": false
+}

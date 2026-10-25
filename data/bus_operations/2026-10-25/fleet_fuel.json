@@ -1,0 +1,531 @@
+{
+  "version": 1,
+  "as_of": "2024-10-04",
+  "source_id": "fleet-fuel",
+  "totals": {
+    "cng": 5791,
+    "hydrogen": 58,
+    "electric": 1534,
+    "total": 7383
+  },
+  "companies": [
+    {
+      "source_row": 5,
+      "company": "경성여객",
+      "cng": 70,
+      "hydrogen": null,
+      "electric": 13,
+      "total": 83
+    },
+    {
+      "source_row": 6,
+      "company": "공항버스",
+      "cng": 53,
+      "hydrogen": 5,
+      "electric": 27,
+      "total": 85
+    },
+    {
+      "source_row": 7,
+      "company": "관악교통",
+      "cng": 53,
+      "hydrogen": null,
+      "electric": 28,
+      "total": 81
+    },
+    {
+      "source_row": 8,
+      "company": "군포교통",
+      "cng": 64,
+      "hydrogen": null,
+      "electric": 30,
+      "total": 94
+    },
+    {
+      "source_row": 9,
+      "company": "김포교통",
+      "cng": 75,
+      "hydrogen": 17,
+      "electric": 25,
+      "total": 117
+    },
+    {
+      "source_row": 10,
+      "company": "남성버스",
+      "cng": 161,
+      "hydrogen": null,
+      "electric": 6,
+      "total": 167
+    },
+    {
+      "source_row": 11,
+      "company": "다모아자동차",
+      "cng": 64,
+      "hydrogen": 16,
+      "electric": 43,
+      "total": 123
+    },
+    {
+      "source_row": 12,
+      "company": "대성운수",
+      "cng": 89,
+      "hydrogen": null,
+      "electric": 18,
+      "total": 107
+    },
+    {
+      "source_row": 13,
+      "company": "대원교통",
+      "cng": 57,
+      "hydrogen": null,
+      "electric": 67,
+      "total": 124
+    },
+    {
+      "source_row": 14,
+      "company": "대원여객",
+      "cng": 145,
+      "hydrogen": 4,
+      "electric": 54,
+      "total": 203
+    },
+    {
+      "source_row": 15,
+      "company": "대진여객",
+      "cng": 132,
+      "hydrogen": null,
+      "electric": 40,
+      "total": 172
+    },
+    {
+      "source_row": 16,
+      "company": "대흥교통",
+      "cng": 39,
+      "hydrogen": null,
+      "electric": 7,
+      "total": 46
+    },
+    {
+      "source_row": 17,
+      "company": "도선여객",
+      "cng": 139,
+      "hydrogen": null,
+      "electric": null,
+      "total": 139
+    },
+    {
+      "source_row": 18,
+      "company": "도원교통",
+      "cng": 110,
+      "hydrogen": null,
+      "electric": 46,
+      "total": 156
+    },
+    {
+      "source_row": 19,
+      "company": "동성교통",
+      "cng": 137,
+      "hydrogen": null,
+      "electric": 25,
+      "total": 162
+    },
+    {
+      "source_row": 20,
+      "company": "동아운수",
+      "cng": 178,
+      "hydrogen": null,
+      "electric": 30,
+      "total": 208
+    },
+    {
+      "source_row": 21,
+      "company": "동해운수",
+      "cng": 66,
+      "hydrogen": null,
+      "electric": 12,
+      "total": 78
+    },
+    {
+      "source_row": 22,
+      "company": "메트로버스",
+      "cng": 55,
+      "hydrogen": null,
+      "electric": 41,
+      "total": 96
+    },
+    {
+      "source_row": 23,
+      "company": "범일운수",
+      "cng": 165,
+      "hydrogen": null,
+      "electric": 23,
+      "total": 188
+    },
+    {
+      "source_row": 24,
+      "company": "보광교통",
+      "cng": 60,
+      "hydrogen": null,
+      "electric": 21,
+      "total": 81
+    },
+    {
+      "source_row": 25,
+      "company": "보광운수",
+      "cng": 41,
+      "hydrogen": null,
+      "electric": null,
+      "total": 41
+    },
+    {
+      "source_row": 26,
+      "company": "보성운수",
+      "cng": 76,
+      "hydrogen": null,
+      "electric": 35,
+      "total": 111
+    },
+    {
+      "source_row": 27,
+      "company": "보영운수",
+      "cng": 81,
+      "hydrogen": null,
+      "electric": null,
+      "total": 81
+    },
+    {
+      "source_row": 28,
+      "company": "북부운수",
+      "cng": 149,
+      "hydrogen": null,
+      "electric": 47,
+      "total": 196
+    },
+    {
+      "source_row": 29,
+      "company": "삼성여객",
+      "cng": 70,
+      "hydrogen": null,
+      "electric": 13,
+      "total": 83
+    },
+    {
+      "source_row": 30,
+      "company": "삼양교통",
+      "cng": 70,
+      "hydrogen": null,
+      "electric": 17,
+      "total": 87
+    },
+    {
+      "source_row": 31,
+      "company": "삼화상운",
+      "cng": 98,
+      "hydrogen": null,
+      "electric": 18,
+      "total": 116
+    },
+    {
+      "source_row": 32,
+      "company": "상진운수",
+      "cng": 83,
+      "hydrogen": null,
+      "electric": null,
+      "total": 83
+    },
+    {
+      "source_row": 33,
+      "company": "서부운수",
+      "cng": 42,
+      "hydrogen": null,
+      "electric": 18,
+      "total": 60
+    },
+    {
+      "source_row": 34,
+      "company": "서울교통네트웍",
+      "cng": 145,
+      "hydrogen": null,
+      "electric": 40,
+      "total": 185
+    },
+    {
+      "source_row": 35,
+      "company": "서울매일버스",
+      "cng": 70,
+      "hydrogen": null,
+      "electric": 38,
+      "total": 108
+    },
+    {
+      "source_row": 36,
+      "company": "서울버스",
+      "cng": 79,
+      "hydrogen": null,
+      "electric": 25,
+      "total": 104
+    },
+    {
+      "source_row": 37,
+      "company": "서울승합",
+      "cng": 102,
+      "hydrogen": null,
+      "electric": 58,
+      "total": 160
+    },
+    {
+      "source_row": 38,
+      "company": "선일교통",
+      "cng": 65,
+      "hydrogen": null,
+      "electric": null,
+      "total": 65
+    },
+    {
+      "source_row": 39,
+      "company": "선진운수",
+      "cng": 203,
+      "hydrogen": null,
+      "electric": 88,
+      "total": 291
+    },
+    {
+      "source_row": 40,
+      "company": "세풍운수",
+      "cng": 86,
+      "hydrogen": null,
+      "electric": 37,
+      "total": 123
+    },
+    {
+      "source_row": 41,
+      "company": "송파상운",
+      "cng": 82,
+      "hydrogen": 2,
+      "electric": 17,
+      "total": 101
+    },
+    {
+      "source_row": 42,
+      "company": "신길교통",
+      "cng": 117,
+      "hydrogen": null,
+      "electric": null,
+      "total": 117
+    },
+    {
+      "source_row": 43,
+      "company": "신수교통",
+      "cng": 102,
+      "hydrogen": null,
+      "electric": null,
+      "total": 102
+    },
+    {
+      "source_row": 44,
+      "company": "신인운수",
+      "cng": 71,
+      "hydrogen": null,
+      "electric": null,
+      "total": 71
+    },
+    {
+      "source_row": 45,
+      "company": "신촌교통",
+      "cng": 65,
+      "hydrogen": null,
+      "electric": 22,
+      "total": 87
+    },
+    {
+      "source_row": 46,
+      "company": "신흥운수",
+      "cng": 107,
+      "hydrogen": null,
+      "electric": 8,
+      "total": 115
+    },
+    {
+      "source_row": 47,
+      "company": "아진교통",
+      "cng": 52,
+      "hydrogen": null,
+      "electric": 49,
+      "total": 101
+    },
+    {
+      "source_row": 48,
+      "company": "양천운수",
+      "cng": 64,
+      "hydrogen": null,
+      "electric": 54,
+      "total": 118
+    },
+    {
+      "source_row": 49,
+      "company": "영신여객",
+      "cng": 59,
+      "hydrogen": null,
+      "electric": null,
+      "total": 59
+    },
+    {
+      "source_row": 50,
+      "company": "영인운수",
+      "cng": 50,
+      "hydrogen": 11,
+      "electric": 28,
+      "total": 89
+    },
+    {
+      "source_row": 51,
+      "company": "우신버스",
+      "cng": 133,
+      "hydrogen": null,
+      "electric": null,
+      "total": 133
+    },
+    {
+      "source_row": 52,
+      "company": "우신운수",
+      "cng": 83,
+      "hydrogen": null,
+      "electric": 7,
+      "total": 90
+    },
+    {
+      "source_row": 53,
+      "company": "원버스",
+      "cng": 27,
+      "hydrogen": null,
+      "electric": 13,
+      "total": 40
+    },
+    {
+      "source_row": 54,
+      "company": "유성운수",
+      "cng": 34,
+      "hydrogen": null,
+      "electric": 57,
+      "total": 91
+    },
+    {
+      "source_row": 55,
+      "company": "정평운수",
+      "cng": 38,
+      "hydrogen": 3,
+      "electric": 6,
+      "total": 47
+    },
+    {
+      "source_row": 56,
+      "company": "제일교통",
+      "cng": 89,
+      "hydrogen": null,
+      "electric": 17,
+      "total": 106
+    },
+    {
+      "source_row": 57,
+      "company": "중부운수",
+      "cng": 125,
+      "hydrogen": null,
+      "electric": 28,
+      "total": 153
+    },
+    {
+      "source_row": 58,
+      "company": "진아교통",
+      "cng": 84,
+      "hydrogen": null,
+      "electric": null,
+      "total": 84
+    },
+    {
+      "source_row": 59,
+      "company": "진화운수",
+      "cng": 143,
+      "hydrogen": null,
+      "electric": null,
+      "total": 143
+    },
+    {
+      "source_row": 60,
+      "company": "태릉교통",
+      "cng": 61,
+      "hydrogen": null,
+      "electric": null,
+      "total": 61
+    },
+    {
+      "source_row": 61,
+      "company": "태진운수",
+      "cng": 16,
+      "hydrogen": null,
+      "electric": 38,
+      "total": 54
+    },
+    {
+      "source_row": 62,
+      "company": "한국brt자동차",
+      "cng": 180,
+      "hydrogen": null,
+      "electric": null,
+      "total": 180
+    },
+    {
+      "source_row": 63,
+      "company": "한남여객",
+      "cng": 126,
+      "hydrogen": null,
+      "electric": 77,
+      "total": 203
+    },
+    {
+      "source_row": 64,
+      "company": "한서교통",
+      "cng": 72,
+      "hydrogen": null,
+      "electric": 12,
+      "total": 84
+    },
+    {
+      "source_row": 65,
+      "company": "한성여객",
+      "cng": 107,
+      "hydrogen": null,
+      "electric": 21,
+      "total": 128
+    },
+    {
+      "source_row": 66,
+      "company": "한성운수",
+      "cng": 161,
+      "hydrogen": null,
+      "electric": 42,
+      "total": 203
+    },
+    {
+      "source_row": 67,
+      "company": "현대교통",
+      "cng": 45,
+      "hydrogen": null,
+      "electric": 33,
+      "total": 78
+    },
+    {
+      "source_row": 68,
+      "company": "흥안운수",
+      "cng": 126,
+      "hydrogen": null,
+      "electric": 15,
+      "total": 141
+    }
+  ],
+  "missing_cells": {
+    "cng": 0,
+    "hydrogen": 57,
+    "electric": 14
+  },
+  "note": "회사별 특정일 보유대수 보고. 공란을0으로 바꾸지 않음. 노선·차량ID·연식·일별 연료 VKT 없음."
+}
