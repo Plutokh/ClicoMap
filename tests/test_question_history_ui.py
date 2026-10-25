@@ -65,6 +65,25 @@ def test_source_revision_invalidates_context(app,monkeypatch):
     app.run();assert not app.get('download_button') and app.session_state['tested_history'] is None
 
 
+def test_answer_targets_are_saved_and_changes_invalidate_old_observation_downloads(app):
+    script="""import streamlit as st
+from clicomap.dashboard.question_history import render
+targets=st.multiselect('테스트 답변항목',['observations','health'],default=['observations','health'],key='test_targets')
+st.session_state['tested_history']=render('합성 과거 관측',{'fields':{'region':'11680','days':2}},
+    [{'code':'11680','name':'합성 서울 강남구'}],review=True,requested_targets=targets)
+"""
+    checked=AppTest.from_string(script,default_timeout=30).run()
+    checked.date_input(key='qh_start').set_value(date(2025,1,1));checked.button(key='qh_calculate').click().run()
+    assert not checked.exception
+    assert [row['status'] for row in checked.session_state['tested_history']['answer_scope']['items']]==['available','missing']
+    checked.multiselect(key='test_targets').set_value(['health']).run()
+    assert not checked.exception and not checked.get('download_button') and checked.session_state['tested_history'] is None
+    checked.button(key='qh_calculate').click().run()
+    assert checked.session_state['tested_history']['request']['requested_targets']==['health']
+    checked.multiselect(key='test_targets').set_value([]).run()
+    assert checked.button(key='qh_calculate').disabled and not checked.get('download_button')
+
+
 def test_timeline_view_is_presentation_only_and_new_result_resets_selection(app):
     app.date_input(key='qh_start').set_value(date(2025,1,1));app.button(key='qh_calculate').click().run()
     assert not app.exception and app.selectbox(key='qh_plot_window').value=='requested'

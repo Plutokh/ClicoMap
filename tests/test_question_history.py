@@ -27,6 +27,26 @@ def models(dates,observed=10.,v4=8.,selected=11.):
         revision_calibration_end=[pd.Timestamp('2021-12-31')]*n))
 
 
+def test_requested_answers_are_frozen_without_changing_any_historical_numbers():
+    plain=assess(material(),request());doc=assess(material(),request()|{'requested_targets':['health','observations','public_cost']})
+    for key in ('windows','daily','availability','limitations'):assert plain[key]==doc[key]
+    assert doc['request']['requested_targets']==['observations','public_cost','health']
+    assert [row['status'] for row in doc['answer_scope']['items']]==['available','missing','missing']
+    assert '요청한 결과와 현재 답변 범위' in html_report(doc)
+    exported=list(csv.DictReader(io.StringIO(csv_report(doc).lstrip('\ufeff'))))
+    assert json.loads(exported[0]['value_json'])==doc
+    assert [json.loads(row['value_json']) for row in exported if row['section']=='answer_scope']==doc['answer_scope']['items']
+    assert 'answer_scope' not in plain and '요청한 결과와 현재 답변 범위' not in html_report(plain)
+
+
+def test_refingerprinting_cannot_promote_observations_to_causal_health_answers():
+    from clicomap.planning.documents import fingerprint
+    doc=assess(material(),request()|{'requested_targets':['health']})
+    doc['answer_scope']['items'][0]['status']='available'
+    doc['content_hash']=fingerprint({key:value for key,value in doc.items() if key!='content_hash'})
+    with pytest.raises(ValueError,match='답변 범위'):checked(doc)
+
+
 def test_full_windows_calendar_order_and_noncausal_difference():
     data=material();data['observed'].loc[data['observed'].date.dt.year.eq(2025),'pm25']=0.
     original=data['observed'].copy(deep=True);doc=assess(data,request())

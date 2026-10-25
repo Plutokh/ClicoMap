@@ -52,7 +52,7 @@ def _case_inputs(region):
         return events
 
 
-def render(question,intake,regions,*,review=False):
+def render(question,intake,regions,*,review=False,requested_targets=None):
     st.subheader('1-1. 질문의 과거 관측 근거')
     st.caption('지역·기간을 확인해 시계열과 모델 오차를 먼저 살펴볼 수 있습니다. 시설 배출·실내 노출·정책 인과효과와 구분한 지역 대기 PM2.5 배경입니다.')
     if not regions:
@@ -70,8 +70,9 @@ def render(question,intake,regions,*,review=False):
         days=c.number_input('관측 비교 일수',min_value=1,max_value=366,step=1,key='qh_days',on_change=_clear_case)
         events=_case_inputs(region)
         st.caption('질문에 날짜가 없으면 비워 둡니다. 이전3개 보유연도의 같은 시작 월일·같은 일수와 대조합니다. 미래 관측은 임의로 채우지 않습니다. 아래 정책 계산 조건은 별도로 확인하세요.')
-        run=st.button('과거 관측과 모델 대조하기',key='qh_calculate')
+        run=st.button('과거 관측과 모델 대조하기',key='qh_calculate',disabled=requested_targets==[])
     request=dict(question=question,region=region,region_name=names.get(region,''),start=None if start is None else start.isoformat(),days=days)
+    if requested_targets is not None:request['requested_targets']=list(requested_targets)
     active=events.get(st.session_state.get('qh_active_case_id'))
     if (active and st.session_state.get('qh_active_case_region')==region and days==15 and
         start==date.fromisoformat(active['date'])-timedelta(days=7)):
@@ -89,7 +90,11 @@ def render(question,intake,regions,*,review=False):
     if not doc:return None
     if doc['request']!=request or st.session_state.get('qh_revision')!=revision:
         st.warning('관측 비교 조건 또는 자료가 변경되었습니다. 다시 조회해야 관측 보고서를 받을 수 있습니다.');return None
-    st.write(review_answer(doc) if review else summary(doc));st.markdown(chart_svg(doc),unsafe_allow_html=True)
+    st.write(review_answer(doc) if review else summary(doc))
+    if 'answer_scope' in doc:
+        from .question_requirements import render as render_scope
+        render_scope(doc['answer_scope'])
+    st.markdown(chart_svg(doc),unsafe_allow_html=True)
     if doc.get('policy_case_comparison'):
         from clicomap.reporting.question_history import case_rows,case_weather_rows,case_weather_difference_rows,context_notice,context_activity_rows,context_validation_rows,context_end_description,context_narrative_rows,context_narrative_scope,context_source_note
         case=doc['policy_case_comparison'];event=case['announcement']

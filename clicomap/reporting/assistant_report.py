@@ -9,11 +9,14 @@ from clicomap.planning.documents import dumps, fingerprint
 STATUS = {'data': '보유 자료', 'conditional': '가정에 따른 산출', 'missing': '미산출'}
 
 
-def freeze_result(result, interpretation, *, historical_context=None):
+def freeze_result(result, interpretation, *, historical_context=None,requested_targets=None):
     payload = dict(result=deepcopy(result), interpretation=deepcopy(interpretation))
     if historical_context is not None:
         from clicomap.planning.question_history import checked as checked_history
         payload['historical_context']=deepcopy(checked_history(historical_context))
+    if requested_targets is not None:
+        from clicomap.planning.question_requirements import road_answer_scope
+        payload['answer_scope']=road_answer_scope(payload['result'],requested_targets,payload.get('historical_context'))
     return dict(schema_version=1, application='ClicoMap Assistant', **payload,
                 content_hash=fingerprint(payload))
 
@@ -23,8 +26,14 @@ def checked(record):
         raise ValueError('정책 도우미 결과 형식을 확인해 주세요.')
     payload=dict(result=record['result'], interpretation=record['interpretation'])
     if 'historical_context' in record:payload['historical_context']=record['historical_context']
+    if 'answer_scope' in record:payload['answer_scope']=record['answer_scope']
     if fingerprint(payload) != record.get('content_hash'):
         raise ValueError('결과 기록이 변경되었습니다. 다시 계산해 주세요.')
+    if 'answer_scope' in record:
+        from clicomap.planning.question_requirements import road_answer_scope
+        if not isinstance(record['answer_scope'],dict):raise ValueError('답변 범위 기록 형식을 확인하세요.')
+        if record['answer_scope']!=road_answer_scope(record['result'],record['answer_scope'].get('requested_targets'),record.get('historical_context')):
+            raise ValueError('답변 범위와 실제 계산 기록이 다릅니다.')
     return record['result']
 
 
@@ -41,6 +50,11 @@ def summary(record):
     metrics = {r['key']: r for r in result['metrics']}
     sentences = [f'{spec["region_name"]}에서 {spec["start"]}부터 {spec["days"]}일간 '
                  f'{spec["target_group"]} 운행을 제한하는 조건을 계산했습니다.']
+    if record.get('answer_scope'):
+        from clicomap.planning.question_requirements import STATUS as SCOPE_STATUS
+        sentences.extend(row['label']+': '+SCOPE_STATUS[row['status']]+'. '+row['finding']+' '+row['boundary'] for row in record['answer_scope']['items'])
+        sentences.append('정책의 실제 인과효과나 전체 사회적 비용을 확정한 결과가 아닙니다.')
+        return '\n\n'.join(sentences)
     labels = [('emission_reduction', 'NOx 배출 감축량'), ('public_cost', '공공 집행비'),
               ('avoided_cases', '회피 사망 기대값'), ('health_benefit', '건강위험 감소의 금전 환산')]
     for key, label in labels:
@@ -63,6 +77,12 @@ def metrics_csv(record):
         writer.writerow([cell(metric['label']), '' if metric['value'] is None else metric['value'],
                          cell(metric['unit']), STATUS[metric['status']], cell(metric['basis']),
                          cell(metric['source']), record['content_hash']])
+    if record.get('answer_scope'):
+        from clicomap.planning.question_requirements import STATUS as SCOPE_STATUS
+        for row in record['answer_scope']['items']:
+            writer.writerow([cell('답변 범위: '+row['label']),'','',SCOPE_STATUS[row['status']],
+                cell(row['finding']+' '+row['boundary']+' 더 필요한 자료: '+'; '.join(row['required_evidence'])),
+                cell('; '.join(row['evidence_refs'])),record['content_hash']])
     return ('\ufeff' + stream.getvalue()).encode('utf-8')
 
 
@@ -80,6 +100,8 @@ def report_html(record):
     from clicomap.reporting.detailed_report import detailed_report_html
     detailed = detailed_report_html(calculation, {spec['region']: spec['region_name']})
     historical=''
+    from .question_requirements import fragment as scope_fragment
+    coverage=scope_fragment(record['answer_scope']) if record.get('answer_scope') else ''
     if record.get('historical_context') is not None:
         from clicomap.reporting.question_history import fragment
         context=record['historical_context'];selected=context['request']
@@ -99,6 +121,7 @@ iframe{{width:100%;height:900px;border:1px solid #ccdcd6}}@media print{{iframe{{
 </style><h1>정책 질문 분석 보고서</h1>
 <p>{text(calculation['calculated_at'])} · 결과 해시 {text(record['content_hash'])}</p>
 <h2>요청과 요약</h2><p>{text(spec.get('question', ''))}</p><pre>{text(summary(record))}</pre>
+{coverage}
 {historical}
 <h2>자료와 조건부 산출</h2><table><thead><tr><th>항목</th><th>결과</th><th>상태</th><th>기준</th><th>출처</th></tr></thead><tbody>{rows}</tbody></table>
 <h2>적용 가정</h2>{bullets(result['assumptions'])}<h2>계산 방법</h2>{bullets(result['model'])}

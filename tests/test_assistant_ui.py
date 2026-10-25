@@ -82,6 +82,32 @@ def test_explicit_health_cost_and_stale_download(assistant):
     assert 'assistant_html' not in {b.key for b in app.get('download_button')}
 
 
+def test_requested_outputs_do_not_enable_health_and_changing_them_requires_new_report(assistant):
+    app=assistant.button(key='assistant_example').click().run()
+    targets=next(widget for widget in app.multiselect if widget.label=='답변에서 확인할 항목')
+    assert targets.value==['public_cost','health'] and app.checkbox(key='as_health').value is False
+    fill(app);button(app,'이 조건으로 계산하기').click().run()
+    original=app.session_state['assistant_record']
+    assert original['answer_scope']['requested_targets']==['public_cost','health']
+    assert all(row['status']=='missing' for row in original['answer_scope']['items'])
+    assert not any(expander.label=='계산 전 요청 항목·입력 확인' for expander in app.expander)
+    targets=next(widget for widget in app.multiselect if widget.label=='답변에서 확인할 항목')
+    targets.set_value(['public_cost','health','investment']).run()
+    assert not app.exception and 'assistant_html' not in {widget.key for widget in app.get('download_button')}
+    assert any(expander.label=='계산 전 요청 항목·입력 확인' for expander in app.expander)
+    assert app.checkbox(key='as_health').value is False
+    button(app,'이 조건으로 계산하기').click().run()
+    current=app.session_state['assistant_record']
+    assert current['result']['metrics']==original['result']['metrics']
+    assert current['answer_scope']['items'][-1]['target']=='investment' and current['answer_scope']['items'][-1]['status']=='missing'
+    purpose=next(widget for widget in app.radio if widget.label=='이번 질문의 목적')
+    purpose.set_value('historical_review').run()
+    assert 'assistant_html' not in {widget.key for widget in app.get('download_button')}
+    next(widget for widget in app.radio if widget.label=='이번 질문의 목적').set_value('scenario').run()
+    assert next(widget for widget in app.multiselect if widget.label=='답변에서 확인할 항목').value==['public_cost','health','investment']
+    assert not app.exception
+
+
 def test_new_policy_proposal_never_executes_previous_vehicle(assistant):
     app = assistant.button(key='assistant_example').click().run()
     app.text_area(key='assistant_question_text').set_value('강남구 혼잡통행료를 부과하고 대중교통을 증편하면?')

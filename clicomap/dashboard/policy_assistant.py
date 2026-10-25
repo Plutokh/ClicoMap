@@ -163,6 +163,13 @@ def _conditions(intake, geo, capss):
     return spec, submitted
 
 
+def _record_current(record,spec,historical_context,requested_targets):
+    return bool(record and fingerprint(spec)==fingerprint(record['result']['request']) and
+        st.session_state.get('assistant_input_revisions')==data.input_revision() and
+        fingerprint(record.get('historical_context'))==fingerprint(historical_context) and
+        record.get('answer_scope',{}).get('requested_targets')==requested_targets)
+
+
 def render():
     st.title('질문으로 정책 분석하기')
     st.write('정책을 문장으로 설명하면 조건을 확인하고, 보유 자료에 기반한 계산과 참고 가정을 구분해 보고서로 정리합니다.')
@@ -231,7 +238,7 @@ def render():
     # Preserve hidden values and re-send them before widgets mount again.
     prefixes=('as_','vc_','bl_','hc_','hd_','du_','ck_','vl_','iq_','ff_','fi_','proposal_',
         'assistant_boiler_route_','assistant_cooking_route_','assistant_voc_route_',
-        'assistant_dust_route_','assistant_farm_route_','assistant_indoor_route_')
+        'assistant_dust_route_','assistant_farm_route_','assistant_indoor_route_','answer_targets_')
     if goal=='historical_review':
         # Keep the editor's returned rows as new input data, never assign its widget state.
         for snapshot,rows,revision in [('ff_snapshot_rows','ff_rows','ff_revision'),
@@ -245,7 +252,9 @@ def render():
         if not ephemeral and (key.startswith(prefixes) or key=='assistant_emissions_method'):
             st.session_state[key]=st.session_state[key]
     from .question_history import render as render_history
-    historical_context=render_history(st.session_state['assistant_question'],intake,regions,review=goal=='historical_review')
+    from .question_requirements import select_targets,render as render_scope
+    review_targets=select_targets(st.session_state['assistant_question'],'historical_review') if goal=='historical_review' else None
+    historical_context=render_history(st.session_state['assistant_question'],intake,regions,review=goal=='historical_review',requested_targets=review_targets)
     if goal=='historical_review':
         st.session_state['assistant_record']=None
         if historical_context is None:st.info('지역·날짜·일수를 확인하거나 실제 공고 사례를 명시적으로 선택한 뒤 관측을 조회해 주세요.')
@@ -316,7 +325,13 @@ def render():
         from .vehicle_cohorts import render as render_cohorts
         render_cohorts(intake, geo)
         return
+    requested_targets=select_targets(st.session_state['assistant_question'],'road_scenario')
+    if not requested_targets:return
     spec, submitted = _conditions(intake, geo, capss)
+    from clicomap.planning.question_requirements import road_preflight
+    if not submitted and not _record_current(st.session_state.get('assistant_record'),spec,historical_context,requested_targets):
+        with st.expander('계산 전 요청 항목·입력 확인',expanded=True):
+            render_scope(road_preflight(spec,requested_targets,historical_context))
     if submitted:
         try:
             if spec['base_year'] == 2020:
@@ -327,7 +342,7 @@ def render():
                 inputs = PlanningInputs(tuple(geo.sgg_code), versions, capss, edges, weather,
                                         target_context=data.load_target_context())
                 result = evaluate_request(spec, inputs)
-                st.session_state['assistant_record'] = freeze_result(result, intake,historical_context=historical_context)
+                st.session_state['assistant_record'] = freeze_result(result, intake,historical_context=historical_context,requested_targets=requested_targets)
                 st.session_state['assistant_input_revisions'] = data.input_revision()
                 intake['fields'] = {k: deepcopy(spec[k]) for k in intake['fields'].keys() | {
                     'region', 'region_name', 'start', 'days', 'target_group', 'target_share', 'restriction', 'compliance'}}
@@ -336,14 +351,13 @@ def render():
             st.error(str(exc))
     record = st.session_state.get('assistant_record')
     if record:
-        stale = (fingerprint(spec) != fingerprint(record['result']['request']) or
-                 st.session_state.get('assistant_input_revisions') != data.input_revision() or
-                 fingerprint(record.get('historical_context')) != fingerprint(historical_context))
+        stale = not _record_current(record,spec,historical_context,requested_targets)
         st.subheader('3. 요약과 보고서')
         if stale:
             st.warning('조건 또는 자료가 변경되었습니다. 다시 계산하면 새 보고서를 받을 수 있습니다.')
             return
         st.write(summary(record))
+        if record.get('answer_scope'):render_scope(record['answer_scope'])
         st.dataframe([dict(항목=m['label'], 결과=display_value(m), 상태=STATUS[m['status']],
                            산정기준=m['basis'], 출처=m['source']) for m in record['result']['metrics']],
                      hide_index=True, width='stretch')

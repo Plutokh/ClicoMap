@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 from .documents import fingerprint
+from .question_requirements import validate_targets,history_answer_scope
 
 VERSION = 'question_history_v1'
 APPLICATION = 'ClicoMap Historical Context'
@@ -67,8 +68,9 @@ def _dates(frame,label):
 
 
 def assess(data,request):
-    if not isinstance(request,dict) or set(request) not in (KEYS,KEYS|{'event_id'}):raise ValueError('관측 비교의 입력 항목을 확인하세요.')
+    if not isinstance(request,dict) or not KEYS<=set(request) or set(request)-KEYS-{'event_id','requested_targets'}:raise ValueError('관측 비교의 입력 항목을 확인하세요.')
     r=deepcopy(request)
+    if 'requested_targets' in r:r['requested_targets']=validate_targets(r['requested_targets'])
     for key in ('question','region_name'):
         if not isinstance(r[key],str) or not 1<=len(r[key].strip())<=4000:raise ValueError('질문과 지역 이름을 확인하세요.')
     if not isinstance(r['region'],str) or not re.fullmatch(r'\d{5}',r['region']):raise ValueError('시군구를 선택하세요.')
@@ -230,6 +232,7 @@ def assess(data,request):
                 '고농도 상황에서 조치가 선정되고 기상·외부유입·동시정책이 함께 변합니다. 모델 잔차도 정책의 인과효과가 아닙니다.',
                 '공고를 고르는 것은 과거 관측 조회에만 적용됩니다. 별도 차량·시설 시나리오의 조건·비용·건강 산출을 자동 설정하지 않습니다.'])
         if context is not None:payload['policy_case_comparison']['policy_context']=context
+    if 'requested_targets' in r:payload['answer_scope']=history_answer_scope(payload,r['requested_targets'])
     return dict(payload,content_hash=fingerprint(payload))
 
 
@@ -237,4 +240,7 @@ def checked(doc):
     if (doc.get('schema_version')!=1 or doc.get('application')!=APPLICATION or
         fingerprint({k:v for k,v in doc.items() if k!='content_hash'})!=doc.get('content_hash')):
         raise ValueError('관측 비교 기록이 변경되었습니다. 다시 조회하세요.')
+    if 'requested_targets' in doc['request'] or 'answer_scope' in doc:
+        if doc.get('answer_scope')!=history_answer_scope(doc,doc['request'].get('requested_targets')):
+            raise ValueError('관측 답변 범위와 실제 기록이 다릅니다.')
     return doc

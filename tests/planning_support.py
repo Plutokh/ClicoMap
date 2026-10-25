@@ -53,6 +53,18 @@ def synthetic_narrative_history_context(event_id='synthetic',region='11680',even
         limitations=['이행강도·감축량·비용·건강 미확보(합성).'],source_version=dict(catalog_sha256='d'*64,verified_sources=[source]))
 
 
+def synthetic_question_history(region='11680',start='2025-01-01',days=4,valid_days=None,requested_targets=None):
+    """Actual historical aggregation over synthetic, explicitly quality-marked rows."""
+    from clicomap.planning.question_history import assess
+    dates=pd.date_range(start,periods=days);valid_days=days if valid_days is None else valid_days
+    obs=pd.DataFrame(dict(sgg_code=[region]*days,date=dates,pm25=[10. if i<valid_days else None for i in range(days)],
+        quality_flag=['observed']*days,is_real=[True]*days,is_interpolated=[False]*days,timezone=['Asia/Seoul']*days,source_sha256=['a'*64]*days))
+    data=dict(observed=obs,weather=pd.DataFrame(),predictions=pd.DataFrame(),source={'model_status':'합성 관측, 정책반응 근거 아님'})
+    request=dict(question='합성 과거 관측 질문',region=region,region_name='합성 지역',start=start,days=days)
+    if requested_targets is not None:request['requested_targets']=requested_targets
+    return assess(data,request)
+
+
 def certified_absence_context(code='11110', year=2023):
     """Synthetic reviewed coverage proof, never used by the production bundle."""
     from clicomap.scenarios.regional import POLICY_SECTORS
