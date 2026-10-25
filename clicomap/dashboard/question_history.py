@@ -46,7 +46,7 @@ def _case_inputs(region):
         event=events.get(selected)
         if event:
             st.write(event['vehicle_note']);st.write(event['industry_note']);st.caption(event['scope_note'])
-            st.caption(f"{event['date']} {event['start_hour']:02}:00부터 {event['end_hour']:02}:00까지의 공고입니다. 실제 이행 강도는 미확보이며 관측은24시간 일평균입니다.")
+            st.caption(f"{event['date']} {event['start_hour']:02}:00부터 {event['end_hour']:02}:00까지의 공고입니다. 실제 이행 강도는 미확보입니다. 기본 PM 비교는24시간 일평균이며 공고 시간대 원문의 확보 여부는 결과에서 따로 확인합니다.")
             st.link_button('선택한 사례의 공식 공고',event['source_url'])
             st.caption('원본 SHA256 '+event['source_sha256'])
         st.button('이 사례의 전후15일을 비교 조건에 넣기',disabled=event is None,
@@ -90,6 +90,9 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
         start==date.fromisoformat(active['date'])-timedelta(days=7)):
         request['event_id']=active['id']
     paths=DataPaths.from_environment();revision=revisions(paths)
+    if request.get('event_id'):
+        from clicomap.data_access.pm_clock import revisions as pm_clock_revisions
+        revision+=pm_clock_revisions()
     if request.get('event_id') and region.startswith('11'):
         from clicomap.data_access.traffic_clock import revisions as clock_revisions
         revision+=clock_revisions()
@@ -120,6 +123,8 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
     if 'answer_scope' in doc:
         from .question_requirements import render as render_scope
         render_scope(doc['answer_scope'])
+    from .pm_clock import render as render_pm_clock
+    render_pm_clock(doc)
     from .traffic_clock import render as render_clock
     render_clock(doc)
     if doc.get('comparability_context'):

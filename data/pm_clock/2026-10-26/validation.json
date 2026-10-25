@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "airkorea_202401",
+      "path": "airkorea/2024/2024년 1월.xlsx",
+      "month": "2024-01",
+      "sha256": "4e9ac9497d087b82bc4dda1e1f69bba4783ce6fc177534e60ed1f8960ca139ae",
+      "bytes": 33526757,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null,
+      "source_landing_hint": "https://www.airkorea.or.kr/web/last_amb_hour_data",
+      "note": "기존 월별 처리 메타데이터와 지문이 일치함. 최초 수집 요청·수집 시각과 현재 공개 파일의 동일성은 별도 미확인."
+    },
+    {
+      "id": "airkorea_202501",
+      "path": "airkorea/2025/2025년 1월.xlsx",
+      "month": "2025-01",
+      "sha256": "c07e984b5be51f65c1d86b6b8846faf9efc717c6ddc4235f1a027234986b03e1",
+      "bytes": 34212959,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null,
+      "source_landing_hint": "https://www.airkorea.or.kr/web/last_amb_hour_data",
+      "note": "기존 월별 처리 메타데이터와 지문이 일치함. 최초 수집 요청·수집 시각과 현재 공개 파일의 동일성은 별도 미확인."
+    },
+    {
+      "id": "guideline_2024",
+      "path": "data/pm_clock/2026-10-26/raw/guideline_2024.pdf",
+      "bytes": 21645896,
+      "sha256": "612eec60d7c01fe7c6d542407941ddf3bb19f5d020280b6c7a6dfd7e12148244",
+      "acquisition": "actual_http_download",
+      "url": "https://www.keco.or.kr/download.do?uuid=dd6bea93-569c-4f9a-a70a-f57622c80c04.pdf",
+      "method": "GET",
+      "retrieved_at": "2026-10-25T19:38:25.099981+00:00",
+      "final_url": "https://www.keco.or.kr/download.do?uuid=dd6bea93-569c-4f9a-a70a-f57622c80c04.pdf",
+      "status": 200,
+      "content_type": "application/pdf;charset=UTF-8",
+      "etag": null,
+      "last_modified": null
+    },
+    {
+      "id": "guideline_landing",
+      "path": "data/pm_clock/2026-10-26/raw/guideline_landing.html",
+      "bytes": 172269,
+      "sha256": "68ad8e458817c38ef23455bee9f1a3f4aed55a7f09f9f5a93b8a8826adf8ff42",
+      "acquisition": "actual_http_download",
+      "url": "https://www.keco.or.kr/web/lay1/bbs/S1T166C1023/A/78/view.do?article_seq=80112",
+      "method": "GET",
+      "retrieved_at": "2026-10-25T19:55:57.540242+00:00",
+      "final_url": "https://www.keco.or.kr/web/lay1/bbs/S1T166C1023/A/78/view.do?article_seq=80112",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "etag": null,
+      "last_modified": null
+    },
+    {
+      "id": "airkorea_landing",
+      "path": "data/pm_clock/2026-10-26/raw/airkorea_landing.html",
+      "bytes": 82245,
+      "sha256": "00cf490bda2785631b41a10de800e2a32be4edde63a5c90a1a9fe450ad761de2",
+      "acquisition": "actual_http_download",
+      "url": "https://www.airkorea.or.kr/web/last_amb_hour_data",
+      "method": "GET",
+      "retrieved_at": "2026-10-25T19:55:57.907175+00:00",
+      "final_url": "https://www.airkorea.or.kr/web/last_amb_hour_data",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "etag": null,
+      "last_modified": null
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "geography",
+      "path": "clicomap/data/static/sgg.geojson",
+      "bytes": 783874,
+      "sha256": "df84141e62adadcb8281a74fa7a1d3727606742dd8c2183aa194ad31b3a41df1"
+    },
+    {
+      "id": "station_crosswalk",
+      "path": "clicomap/data/processed/station_boundary_crosswalk.parquet",
+      "bytes": 39498,
+      "sha256": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf"
+    },
+    {
+      "id": "base_pm_daily",
+      "path": "clicomap/data/processed/pm25_sgg_daily.parquet",
+      "bytes": 2955644,
+      "sha256": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71"
+    },
+    {
+      "id": "monthly_metadata_202401",
+      "path": "clicomap/data/processed/pm_partitions/2024_2024년 1월.json",
+      "bytes": 380,
+      "sha256": "cf40b70f24d803e369034d0eb270f1c682cf5228aff3b1a86bc494b62f4f092a"
+    },
+    {
+      "id": "monthly_daily_202401",
+      "path": "clicomap/data/processed/pm_partitions/2024_2024년 1월.parquet",
+      "bytes": 55325,
+      "sha256": "588ccff4ca7d753168244b1f69492b90545db6c15782770d1818b6be2b88b672"
+    },
+    {
+      "id": "monthly_metadata_202501",
+      "path": "clicomap/data/processed/pm_partitions/2025_2025년 1월.json",
+      "bytes": 11020,
+      "sha256": "58ff907f0fdde7431f605a0d25b86941e6dccd2558b131c05fe15749c3c936ef"
+    },
+    {
+      "id": "monthly_daily_202501",
+      "path": "clicomap/data/processed/pm_partitions/2025_2025년 1월.parquet",
+      "bytes": 55361,
+      "sha256": "861fc931c75dae2770b3db534454e7e6d77f1bd85e997bc64cb811bb2c8fc35f"
+    }
+  ],
+  "hour_definition": {
+    "timezone": "Asia/Seoul",
+    "published_end_hours": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "interval_start_offset_hours": -1,
+    "interval_end_exclusive": true,
+    "hours_per_day": 24,
+    "quantity": "published_urban_pm25_hour_concentration",
+    "unit": "ug/m3",
+    "printed_day_label24_stays_on_printed_day": true
+  },
+  "hour_evidence": {
+    "source_id": "guideline_2024",
+    "pdf_page": 177,
+    "printed_page": 169,
+    "section": "별표6-1 대기측정망 데이터 통신규약 ③ 자료생성일시",
+    "rule": "AirKorea/NAMIS의 한 시간 자료는 종료시각 표기; 02:00:00~02:59:59는03시 자료",
+    "daily_rule_pdf_page": 31,
+    "daily_rule_printed_page": 23,
+    "standard_daily_minimum_hours": 18
+  },
+  "panel": {
+    "path": "data/pm_clock/2026-10-26/raw/hour-cells.parquet",
+    "sha256": "afc94158fa5903e6ec9264ab64a8643fa66222970d53e33c72f5e4e542f474de",
+    "rows": 32705,
+    "columns": [
+      "date",
+      "region",
+      "station_code",
+      "station_name",
+      "address",
+      "station_key",
+      "valid_hours",
+      "published_zero_hours",
+      "day18_mean",
+      "source_id",
+      "source_sha256",
+      "source_file",
+      "source_sheet",
+      "hourly_pm25",
+      "hourly_raw_text",
+      "hourly_status",
+      "source_rows"
+    ]
+  },
+  "profiles": [
+    {
+      "source_id": "airkorea_202401",
+      "raw_rows": 488064,
+      "network_rows": {
+        "도시대기": 390600,
+        "도로변대기": 44640,
+        "항만": 21576,
+        "교외대기": 20088,
+        "국가배경농도": 11160
+      },
+      "urban_rows": 390600,
+      "unmatched_urban_rows": 0,
+      "station_regional_move_rows": 0,
+      "urban_stations": 525,
+      "regions": 250,
+      "station_days": 16275,
+      "missing_value_hours": 16311,
+      "published_zero_hours": 1308,
+      "status_counts": {
+        "published_value": 374289,
+        "blank": 16311
+      },
+      "row_check": {
+        "sheet": "Data",
+        "header_row": 1,
+        "data_rows": 488064,
+        "sequential_excel_rows": true
+      }
+    },
+    {
+      "source_id": "airkorea_202501",
+      "raw_rows": 495775,
+      "network_rows": {
+        "도시대기": 394320,
+        "도로변대기": 46399,
+        "항만": 23808,
+        "교외대기": 20088,
+        "국가배경농도": 11160
+      },
+      "urban_rows": 394320,
+      "unmatched_urban_rows": 0,
+      "station_regional_move_rows": 0,
+      "urban_stations": 530,
+      "regions": 250,
+      "station_days": 16430,
+      "missing_value_hours": 18981,
+      "published_zero_hours": 395,
+      "status_counts": {
+        "published_value": 375339,
+        "blank": 18981
+      },
+      "row_check": {
+        "sheet": "Data",
+        "header_row": 1,
+        "data_rows": 495775,
+        "sequential_excel_rows": true
+      }
+    }
+  ],
+  "daily_reconciliation": {
+    "all_months_equal": true,
+    "rows": [
+      {
+        "source_id": "airkorea_202401",
+        "monthly_rows": 7750,
+        "base_series_rows": 7750,
+        "exact_numeric_values_equal": true
+      },
+      {
+        "source_id": "airkorea_202501",
+        "monthly_rows": 7750,
+        "base_series_rows": 7750,
+        "exact_numeric_values_equal": true
+      }
+    ]
+  },
+  "raw_text_basis": "reader_decoded_cell_value_not_literal_XML_lexeme",
+  "spatial_boundary": "원문 주소·측정소 코드의 도시대기. 도로 검지기와 동일 위치나 인구가중 노출이 아님.",
+  "clock_completeness": "모든 고정 측정소의 선택시간 전체가 유효한 경우만 평균.18시간 일평균 규칙과 별도인 분석 포함조건.",
+  "raw_numeric_rule": "유한 비음수만 사용. 원문0은 보존하며 공란·음수·비수치와 구분. 현장 기기플래그는 별도 미확보."
+}

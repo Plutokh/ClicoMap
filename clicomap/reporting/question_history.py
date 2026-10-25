@@ -324,12 +324,13 @@ def fragment(doc):
     from .question_context import fragment as context_fragment
     from .traffic_history import fragment as traffic_fragment
     from .traffic_clock import fragment as clock_fragment
+    from .pm_clock import fragment as pm_clock_fragment
     from .traffic_speed import fragment as speed_fragment
     from .bus_operations import fragment as bus_fragment
     from .operator_finance import fragment as finance_fragment
     from .history_comparability import fragment as comparability_fragment
     coverage=scope_fragment(doc['answer_scope']) if 'answer_scope' in doc else ''
-    return ('<h2>질문의 과거 관측·시계열 근거</h2><h3>현재 자료로 답할 수 있는 범위</h3><p>'+escape(review_answer(doc))+'</p>'+context_fragment(doc['source_snapshot'].get('question_context'))+coverage+clock_fragment(doc)+'<p>'+escape(summary(doc))+'</p>'+case_fragment(doc)+chart_svg(doc)+
+    return ('<h2>질문의 과거 관측·시계열 근거</h2><h3>현재 자료로 답할 수 있는 범위</h3><p>'+escape(review_answer(doc))+'</p>'+context_fragment(doc['source_snapshot'].get('question_context'))+coverage+pm_clock_fragment(doc)+clock_fragment(doc)+'<p>'+escape(summary(doc))+'</p>'+case_fragment(doc)+chart_svg(doc)+
         comparability_fragment(doc)+'<p>농도 단위 µg/m³. 부분평균은 유효일만 집계하며 전기간 평균과 구분합니다. 평균 차이의 부호는 조회기간−과거입니다.</p>'+_table(window_rows(doc))+
         '<h3>동일 날짜의 관측·모델 오차</h3><p>모두 µg/m³. 같은 날짜 쌍으로 대조한 회고 오차이며 신뢰도 점수·정책 검증이 아닙니다.</p>'+_table(model_rows(doc))+
         '<h3>일별 관측과 모델 곡선</h3><p>각 창의 동결 일별 값만 대조합니다. 결측 구간을 연결하거나 미래 값을 만들지 않습니다. 관측만 있는 창은 모델 원장 미확보를 뜻합니다.</p>'+
@@ -352,7 +353,8 @@ def csv_report(doc):
     checked(doc);out=io.StringIO(newline='');writer=csv.writer(out,lineterminator='\n')
     writer.writerow(['section','index','value_json'])
     snapshot=dumps(doc)
-    if 'operator_finance_context' in doc or 'traffic_clock_context' in doc or 'traffic_clock_status' in doc['source_snapshot']:
+    if ('operator_finance_context' in doc or 'traffic_clock_context' in doc or 'traffic_clock_status' in doc['source_snapshot'] or
+        'pm_clock_context' in doc or 'pm_clock_status' in doc['source_snapshot']):
         chunks=[snapshot[i:i+16000] for i in range(0,len(snapshot),16000)]
         writer.writerow(['document',0,dumps(dict(format='question_history_chunked_snapshot_v1',
             content_hash=doc['content_hash'],parts=len(chunks),characters=len(snapshot)))])
@@ -372,5 +374,9 @@ def csv_report(doc):
         for section,rows in [('traffic_clock_daily',doc['traffic_clock_context']['daily']),
             ('traffic_clock_period',doc['traffic_clock_context']['case_comparison']['rows']),
             ('traffic_clock_source_row',doc['traffic_clock_context']['source_rows'])]:
+            for i,row in enumerate(rows):writer.writerow([section,i,dumps(row)])
+    if 'pm_clock_context' in doc:
+        for section,rows in [('pm_clock_daily',doc['pm_clock_context']['daily']),('pm_clock_period',doc['pm_clock_context']['case_comparison']['rows']),
+            ('pm_clock_source_row',doc['pm_clock_context']['source_rows'])]:
             for i,row in enumerate(rows):writer.writerow([section,i,dumps(row)])
     return '\ufeff'+out.getvalue()

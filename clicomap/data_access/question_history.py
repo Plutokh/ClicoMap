@@ -165,4 +165,17 @@ def load_history(region, paths=None, event_id=None, speed_link_id=None, bus_rout
             except (OSError,ValueError,TypeError,KeyError) as exc:
                 source['traffic_clock_status']='시간 셀 원문·검수 원장을 확인하지 못해 해당 시간대 비교는 미확보로 남겼습니다. 기존 도시대기·24시간 교통 조회는 유지합니다.'
                 source['traffic_clock_error']=type(exc).__name__
+        if type(first) is not int or type(last) is not int or not 0<=first<last<=24:
+            source['pm_clock_status']='공고의 같은 날짜 정시 범위를 확인하지 못해 PM 시간대 비교는 미확보입니다. 기존 일평균 조회는 유지합니다.'
+        else:
+            try:
+                from .pm_clock import load_pm_clock
+                pm=load_pm_clock(region)
+                base=next(s for s in pm['source_version']['verified_dependencies'] if s['id']=='base_pm_daily')
+                if base['sha256']!=source['observations']['sha256']:raise ValueError('PM 시간 원장과 기존 일평균 버전이 다릅니다.')
+                result['pm_clock_data']=pm;source['pm_clock']=deepcopy(pm['source_version'])
+                source['pm_clock_status']='원문 종료시각을 검증한 도시대기 PM을 공고 시각 범위로 대조했습니다. 고정 측정소·자료 완결성은 기존 지역 일평균과 구분합니다.'
+            except (OSError,ValueError,TypeError,KeyError) as exc:
+                source['pm_clock_status']='PM 시간 원문·검수 기록을 확인하지 못해 같은 시각 PM 비교는 미확보로 남겼습니다. 기존 도시대기 일평균·교통 조회는 유지합니다.'
+                source['pm_clock_error']=type(exc).__name__
     return result

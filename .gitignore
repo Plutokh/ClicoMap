@@ -93,3 +93,4 @@ clicomap/data/earth_engine/
 /data/bus_operations/*/raw/
 /data/operator_finance/*/raw/
 /data/traffic_clock/*/raw/
+/data/pm_clock/*/raw/

@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "review_recorded_on": "2026-10-26",
+  "hourly_data_new_download": false,
+  "sources": [
+    {
+      "id": "airkorea_202401",
+      "path": "airkorea/2024/2024년 1월.xlsx",
+      "month": "2024-01",
+      "sha256": "4e9ac9497d087b82bc4dda1e1f69bba4783ce6fc177534e60ed1f8960ca139ae",
+      "bytes": 33526757,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null,
+      "source_landing_hint": "https://www.airkorea.or.kr/web/last_amb_hour_data",
+      "note": "기존 월별 처리 메타데이터와 지문이 일치함. 최초 수집 요청·수집 시각과 현재 공개 파일의 동일성은 별도 미확인."
+    },
+    {
+      "id": "airkorea_202501",
+      "path": "airkorea/2025/2025년 1월.xlsx",
+      "month": "2025-01",
+      "sha256": "c07e984b5be51f65c1d86b6b8846faf9efc717c6ddc4235f1a027234986b03e1",
+      "bytes": 34212959,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null,
+      "source_landing_hint": "https://www.airkorea.or.kr/web/last_amb_hour_data",
+      "note": "기존 월별 처리 메타데이터와 지문이 일치함. 최초 수집 요청·수집 시각과 현재 공개 파일의 동일성은 별도 미확인."
+    },
+    {
+      "id": "guideline_2024",
+      "path": "data/pm_clock/2026-10-26/raw/guideline_2024.pdf",
+      "bytes": 21645896,
+      "sha256": "612eec60d7c01fe7c6d542407941ddf3bb19f5d020280b6c7a6dfd7e12148244",
+      "acquisition": "actual_http_download",
+      "url": "https://www.keco.or.kr/download.do?uuid=dd6bea93-569c-4f9a-a70a-f57622c80c04.pdf",
+      "method": "GET",
+      "retrieved_at": "2026-10-25T19:38:25.099981+00:00",
+      "final_url": "https://www.keco.or.kr/download.do?uuid=dd6bea93-569c-4f9a-a70a-f57622c80c04.pdf",
+      "status": 200,
+      "content_type": "application/pdf;charset=UTF-8",
+      "etag": null,
+      "last_modified": null
+    },
+    {
+      "id": "guideline_landing",
+      "path": "data/pm_clock/2026-10-26/raw/guideline_landing.html",
+      "bytes": 172269,
+      "sha256": "68ad8e458817c38ef23455bee9f1a3f4aed55a7f09f9f5a93b8a8826adf8ff42",
+      "acquisition": "actual_http_download",
+      "url": "https://www.keco.or.kr/web/lay1/bbs/S1T166C1023/A/78/view.do?article_seq=80112",
+      "method": "GET",
+      "retrieved_at": "2026-10-25T19:55:57.540242+00:00",
+      "final_url": "https://www.keco.or.kr/web/lay1/bbs/S1T166C1023/A/78/view.do?article_seq=80112",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "etag": null,
+      "last_modified": null
+    },
+    {
+      "id": "airkorea_landing",
+      "path": "data/pm_clock/2026-10-26/raw/airkorea_landing.html",
+      "bytes": 82245,
+      "sha256": "00cf490bda2785631b41a10de800e2a32be4edde63a5c90a1a9fe450ad761de2",
+      "acquisition": "actual_http_download",
+      "url": "https://www.airkorea.or.kr/web/last_amb_hour_data",
+      "method": "GET",
+      "retrieved_at": "2026-10-25T19:55:57.907175+00:00",
+      "final_url": "https://www.airkorea.or.kr/web/last_amb_hour_data",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "etag": null,
+      "last_modified": null
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "geography",
+      "path": "clicomap/data/static/sgg.geojson",
+      "bytes": 783874,
+      "sha256": "df84141e62adadcb8281a74fa7a1d3727606742dd8c2183aa194ad31b3a41df1"
+    },
+    {
+      "id": "station_crosswalk",
+      "path": "clicomap/data/processed/station_boundary_crosswalk.parquet",
+      "bytes": 39498,
+      "sha256": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf"
+    },
+    {
+      "id": "base_pm_daily",
+      "path": "clicomap/data/processed/pm25_sgg_daily.parquet",
+      "bytes": 2955644,
+      "sha256": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71"
+    },
+    {
+      "id": "monthly_metadata_202401",
+      "path": "clicomap/data/processed/pm_partitions/2024_2024년 1월.json",
+      "bytes": 380,
+      "sha256": "cf40b70f24d803e369034d0eb270f1c682cf5228aff3b1a86bc494b62f4f092a"
+    },
+    {
+      "id": "monthly_daily_202401",
+      "path": "clicomap/data/processed/pm_partitions/2024_2024년 1월.parquet",
+      "bytes": 55325,
+      "sha256": "588ccff4ca7d753168244b1f69492b90545db6c15782770d1818b6be2b88b672"
+    },
+    {
+      "id": "monthly_metadata_202501",
+      "path": "clicomap/data/processed/pm_partitions/2025_2025년 1월.json",
+      "bytes": 11020,
+      "sha256": "58ff907f0fdde7431f605a0d25b86941e6dccd2558b131c05fe15749c3c936ef"
+    },
+    {
+      "id": "monthly_daily_202501",
+      "path": "clicomap/data/processed/pm_partitions/2025_2025년 1월.parquet",
+      "bytes": 55361,
+      "sha256": "861fc931c75dae2770b3db534454e7e6d77f1bd85e997bc64cb811bb2c8fc35f"
+    }
+  ],
+  "acquisition_note": "PM 월별 파일은 기존 보관본을 재사용하며 최초 수집 요청·시각은 미확인입니다. 지침·공개 안내의 실제 HTTP 수집 기록과 구분합니다.",
+  "publication_note": "공개 안내는2025년* 자료에 월보 통계·연간 확정 수정 가능성을 표시합니다. 보관 월별 파일의 현재 공개본 동일성·최초 공개일은 검증하지 않았습니다."
+}
