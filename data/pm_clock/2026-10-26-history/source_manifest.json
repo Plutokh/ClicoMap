@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "hourly_data_new_download": false,
+  "sources": [
+    {
+      "id": "airkorea_202201",
+      "path": "airkorea/2022/2022년 1월.xlsx",
+      "month": "2022-01",
+      "sha256": "59dd9dec94a121f2fa83d7d90f704f7714cd8677b256b17873bb5823f803f611",
+      "bytes": 28117965,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null
+    },
+    {
+      "id": "airkorea_202301",
+      "path": "airkorea/2023/2023년 1월.xlsx",
+      "month": "2023-01",
+      "sha256": "2c7cd0d2fee3e7dfdc2535d9dee1d7a3c2b4a5dc331620563c55aef0ce81dd8e",
+      "bytes": 30918538,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null
+    },
+    {
+      "url": "https://www.airkorea.or.kr/jfile/readDownloadFile.do?fileId=1867bddca8666&fileSeq=1&uploadMode=db&useSecurity=",
+      "method": "GET",
+      "status": 200,
+      "final_url": "https://www.airkorea.or.kr/jfile/readDownloadFile.do?fileId=1867bddca8666&fileSeq=1&uploadMode=db&useSecurity=",
+      "retrieved_at": "2026-10-25T20:48:33.246625+00:00",
+      "content_type": "application/octet-stream;charset=UTF-8",
+      "bytes": 21325467,
+      "sha256": "06d5d2c9436798978a122850e146cafb049532d9e71f3b439d6e323d1b17af00",
+      "id": "guideline_2022",
+      "path": "data/pm_clock/2026-10-26-history/raw/guideline_2022.pdf",
+      "acquisition": "actual_http_download"
+    },
+    {
+      "url": "https://cleanair.seoul.go.kr/information/monitorListAjax",
+      "method": "GET",
+      "status": 200,
+      "final_url": "https://cleanair.seoul.go.kr/information/monitorListAjax",
+      "retrieved_at": "2026-10-25T21:02:51.713512+00:00",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 10657,
+      "sha256": "d5c0e001d636603a0bf8a1a98dc58e4c7125d5efdf50b8723a65fe573003f8ad",
+      "id": "seoul_station_list",
+      "path": "data/pm_clock/2026-10-26-history/raw/seoul_station_list.json",
+      "acquisition": "actual_http_download"
+    },
+    {
+      "url": "https://cleanair.seoul.go.kr/information/monitorList.do",
+      "method": "GET",
+      "status": 200,
+      "final_url": "https://cleanair.seoul.go.kr/information/monitorList.do",
+      "retrieved_at": "2026-10-25T21:02:51.836294+00:00",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 67412,
+      "sha256": "66d81e2d24284a24eee6166e540035180b874f2c915d67bf16cc38a35d18c17b",
+      "id": "seoul_station_landing",
+      "path": "data/pm_clock/2026-10-26-history/raw/seoul_station_landing.html",
+      "acquisition": "actual_http_download"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "geography",
+      "path": "clicomap/data/static/sgg.geojson",
+      "bytes": 783874,
+      "sha256": "df84141e62adadcb8281a74fa7a1d3727606742dd8c2183aa194ad31b3a41df1"
+    },
+    {
+      "id": "station_crosswalk",
+      "path": "clicomap/data/processed/station_boundary_crosswalk.parquet",
+      "bytes": 39498,
+      "sha256": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf"
+    },
+    {
+      "id": "base_pm_daily",
+      "path": "clicomap/data/processed/pm25_sgg_daily.parquet",
+      "bytes": 2955644,
+      "sha256": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71"
+    },
+    {
+      "id": "previous_manifest",
+      "path": "data/pm_clock/2026-10-26/source_manifest.json",
+      "bytes": 5236,
+      "sha256": "d0031a2b4246299fcae0974252c32dbf628f322d4dd1e4eda33b5d89929aa432"
+    },
+    {
+      "id": "previous_validation",
+      "path": "data/pm_clock/2026-10-26/validation.json",
+      "bytes": 8739,
+      "sha256": "360597d76d3222ca9f58522d7681836775a09fa5d4ac1654c3f6f29664d56586"
+    },
+    {
+      "id": "previous_panel",
+      "path": "data/pm_clock/2026-10-26/raw/hour-cells.parquet",
+      "bytes": 4773471,
+      "sha256": "afc94158fa5903e6ec9264ab64a8643fa66222970d53e33c72f5e4e542f474de"
+    },
+    {
+      "id": "hour_parser_code",
+      "path": "clicomap/data_access/pm_clock.py",
+      "bytes": 15555,
+      "sha256": "5612b03df72446f5638a3127a8cdbb35e7349bcff564d964250790f2e0faa905"
+    },
+    {
+      "id": "monthly_metadata_202201",
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 1월.json",
+      "bytes": 339,
+      "sha256": "ff033e020c93f64f22620cf558b49faeee0018682b8dd2e65dc3dbbab49b896c"
+    },
+    {
+      "id": "monthly_daily_202201",
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 1월.parquet",
+      "bytes": 53613,
+      "sha256": "7f17c04d81b983e58f9bb8b5ca134b8d208b194169d78cf9f4407414a5734d62"
+    },
+    {
+      "id": "monthly_metadata_202301",
+      "path": "clicomap/data/processed/pm_partitions/2023_2023년 1월.json",
+      "bytes": 380,
+      "sha256": "575a9410108abc3bbd07d2a2d23323e5a5218b0b92aaa0dfc944cac1567c636f"
+    },
+    {
+      "id": "monthly_daily_202301",
+      "path": "clicomap/data/processed/pm_partitions/2023_2023년 1월.parquet",
+      "bytes": 55031,
+      "sha256": "773f74796c743bbf3d42e538b8a98766043da2b71ae54c6137761af3955b7bfe"
+    }
+  ],
+  "identity_policy": {
+    "version": 1,
+    "street_rule": "first_two_tokens_parentheses_suffix_whitespace_strict_road_building_v1",
+    "required_reference": "station_boundary_crosswalk_same_code_region_street",
+    "physical_history_verified": false,
+    "current_seoul_reference_is_historical": false
+  },
+  "additional_hour_evidence": {
+    "source_id": "guideline_2022",
+    "pdf_page": 177,
+    "printed_page": 171,
+    "rule": "AirKorea/NAMIS 한 시간 자료의 종료시각 표기 예외;02:00:00~02:59:59는03시 자료"
+  },
+  "acquisition_note": "2022~2025년1월 PM은 기존 보관본이며 최초 수집 요청·시각은 미확인입니다. 지침과 현재 서울 측정소 목록의 실제 HTTP 수집 기록을 분리합니다.",
+  "publication_note": "공개 안내는2025년* 자료에 월보 통계·연간 확정 수정 가능성을 표시합니다. 보관 월별 파일의 현재 공개본 동일성·최초 공개일은 검증하지 않았습니다. 현재 측정소 목록은 과거 위치·기기 이력이나 연속성을 증명하지 않습니다."
+}

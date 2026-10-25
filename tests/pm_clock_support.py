@@ -61,9 +61,18 @@ def synthetic(values=None,start=6,end=21):
 
 
 def actual_inputs():
-    from clicomap.data_access.question_history import load_history
     from clicomap.planning.question_history import assess
-    material=load_history('11680',event_id='airkorea_1026')
+    material=legacy_material('11680','airkorea_1026')
     request=dict(question='실제 공고 시간·과거 관측·비용·건강 검수',region='11680',region_name='서울 강남구',
         start='2025-01-15',days=15,event_id='airkorea_1026',requested_targets=['observations','public_cost','health'])
     return material,request,assess(material,request)
+
+
+def legacy_material(region,event):
+    """Explicit version1 fixture: retain the preceding two-month archive's contract."""
+    from clicomap.data_access.question_history import load_history
+    from clicomap.data_access.pm_clock import load_pm_clock
+    material=load_history(region,event_id=event);old=load_pm_clock(region)
+    material['pm_clock_data']=old;material['source']['pm_clock']=deepcopy(old['source_version'])
+    material['source'].pop('pm_history_status',None)
+    return material

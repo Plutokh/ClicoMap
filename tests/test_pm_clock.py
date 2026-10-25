@@ -149,9 +149,9 @@ def test_rehashed_derived_pm_claims_or_removed_source_are_rejected(actual,change
 
 
 def test_actual_nonseoul_pm_does_not_borrow_seoul_traffic_and_old_period_remains_available():
-    from clicomap.data_access.question_history import load_history
+    from pm_clock_support import legacy_material
     for code,event,stamp,name in [('41135','airkorea_1026','2025-01-15','성남시 분당구'),('26110','airkorea_755','2022-12-31','부산 중구')]:
-        data=load_history(code,event_id=event);doc=assess(data,dict(question=name,region=code,region_name=name,start=stamp,days=15,event_id=event))
+        data=legacy_material(code,event);doc=assess(data,dict(question=name,region=code,region_name=name,start=stamp,days=15,event_id=event))
         assert doc['windows'][0]['valid_days']==15 and 'traffic_clock_context' not in doc
         assert all(r['traffic_clock_total'] is None for r in doc['pm_clock_context']['daily'])
         if code=='41135':assert doc['pm_clock_context']['matched_sites']==3 and doc['pm_clock_context']['windows'][0]['clock_valid_days']==12

@@ -10,6 +10,10 @@ HOUR_EVIDENCE=dict(source_id='guideline_2024',pdf_page=177,printed_page=169,
     section='별표6-1 대기측정망 데이터 통신규약 ③ 자료생성일시',
     rule='AirKorea/NAMIS의 한 시간 자료는 종료시각 표기; 02:00:00~02:59:59는03시 자료',
     daily_rule_pdf_page=31,daily_rule_printed_page=23,standard_daily_minimum_hours=18)
+ADDITIONAL_HOUR_EVIDENCE=dict(source_id='guideline_2022',pdf_page=177,printed_page=171,
+    rule='AirKorea/NAMIS 한 시간 자료의 종료시각 표기 예외;02:00:00~02:59:59는03시 자료')
+IDENTITY_POLICY=dict(version=1,street_rule='first_two_tokens_parentheses_suffix_whitespace_strict_road_building_v1',
+    required_reference='station_boundary_crosswalk_same_code_region_street',physical_history_verified=False,current_seoul_reference_is_historical=False)
 LIMITATIONS=[
     '원문의 도시대기 측정소 코드·명칭·주소가 비교 창에서 일치하는 집합입니다. 실제 기기 교체·위치 불변·대표성을 독립 검증한 자료는 아닙니다.',
     'AirKorea의 종료시각 표기를 적용합니다.06:00~21:00은07~21시 원문이며, TOPIS의 시작시각06~20시와 같은 시각 범위입니다.24시는 원문 날짜의23:00~24:00입니다.',
@@ -32,13 +36,68 @@ def _close(a,b):return a is None and b is None or type(a) in (int,float) and typ
 def _identity(row):return hashlib.sha256(json.dumps([row[k] for k in ('region','station_code','station_name','address')],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 
 
+def street_key(address):
+    """No fuzzy matching: keep a full street and building number, strip label formatting."""
+    parts=str(address).split('(')[0].strip().split(maxsplit=2)
+    token=re.sub(r'\s+','',parts[2]) if len(parts)==3 else ''
+    return token if re.fullmatch(r'.+(?:대로|로|길)\d+(?:-\d+)?',token) else ''
+
+
+def _history_identity(version,rows):
+    refs=version['station_address_reference'];current=version['current_seoul_reference']
+    if (not isinstance(refs,list) or not isinstance(current,list) or
+        len({(r['station_code'],r['address_key']) for r in refs})!=len(refs) or
+        any(r['sgg_code']!=version['region'] for r in refs) or
+        len({r['stationId'] for r in current})!=len(current)):
+        raise ValueError('고정 지역의 주소 대조 근거 키를 확인하세요.')
+    by_code={}
+    for row in rows:by_code.setdefault(row['station_code'],{})[row['station_key']]=row
+    groups={};excluded=[];assignment={}
+    for code,identities in sorted(by_code.items()):
+        part=list(identities.values());names={r['station_name'] for r in part};roads={street_key(r['address']) for r in part}
+        reason=None;ref=None
+        if len(part)==1:key=part[0]['station_key'];basis='exact_raw_address'
+        elif len(names)!=1:reason='동일 코드 측정소 명칭 변경'
+        elif len(roads)!=1 or '' in roads:reason='동일 코드의 도로명 주소 변경 또는 주소 형식 미확인'
+        else:
+            road=next(iter(roads))
+            matching=[r for r in refs if r['station_code']==code and r['address_key']==road and street_key(r['주소'])==road]
+            if len(matching)!=1:reason='코드·지역·도로명 주소가 같은 동결 대조 근거 미확보'
+            else:
+                ref=matching[0];key=_hash(['street_reference',version['region'],code,next(iter(names)),road]);basis='street_address_proxy'
+        if reason:
+            excluded.append(dict(station_code=code,station_keys=sorted(identities),reason=reason));continue
+        entry={k:part[0][k] for k in ('region','station_code','station_name','address')}
+        public=[r for r in current if r['stationId']==code and r['stationNm']==entry['station_name']]
+        corroborated=[r for r in public if street_key('서울 '+r['stationAdr'])==street_key(entry['address'])]
+        entry.update(station_key=key,comparison_key=key,raw_station_keys=sorted(identities),addresses=sorted({r['address'] for r in part}),
+            identity_basis=basis,reference_address=None if ref is None else ref['주소'],
+            reference_source_sha256=None if ref is None else ref['source_sha256'],
+            current_seoul_address=None if not corroborated else corroborated[0]['stationAdr'],physical_history_verified=False)
+        groups[key]=entry
+        assignment.update({raw:key for raw in identities})
+    index={}
+    for row in rows:
+        key=assignment.get(row['station_key'])
+        if key is None:continue
+        target=index.setdefault((row['date'],key),dict(hourly_pm25=[None]*24,source_rows=[None]*24))
+        for h,pos in enumerate(row['source_rows']):
+            if pos is None:continue
+            if target['source_rows'][h] is not None:raise ValueError('주소 표기를 대조한 동일 측정소의 시간 행이 중복되었습니다.')
+            target['source_rows'][h]=pos;target['hourly_pm25'][h]=row['hourly_pm25'][h]
+    return by_code,groups,excluded,index
+
+
 def _source(material,parent_source):
     version=material.get('source_version',{})
-    if (material.get('version')!=1 or version.get('version')!=1 or material.get('region')!=version.get('region') or
+    if (material.get('version') not in (1,2) or version.get('version')!=material.get('version') or material.get('region')!=version.get('region') or
         version.get('hour_definition')!=HOUR_DEFINITION or version.get('hour_evidence')!=HOUR_EVIDENCE or
         version.get('evidence_stage')!='published_urban_hourly_pm_not_policy_effect' or
         version.get('hourly_data_new_download') is not False or version.get('raw_hourly_instrument_flags_available') is not False):
         raise ValueError('PM 원문·종료시각·측정 경계를 확인하세요.')
+    if version['version']==2 and (version.get('identity_policy')!=IDENTITY_POLICY or
+        version.get('additional_hour_evidence')!=ADDITIONAL_HOUR_EVIDENCE):
+        raise ValueError('추가 연도의 시간·주소 대용 비교 조건이 다릅니다.')
     dependencies={r['id']:r for r in version['verified_dependencies']}
     if parent_source.get('sha256')!=dependencies['base_pm_daily']['sha256']:
         raise ValueError('PM 시간 원장과 기존 일평균 자료 버전이 다릅니다.')
@@ -143,19 +202,27 @@ def compare(material,windows,announcement,parent_daily,parent_source,traffic=Non
                 raise ValueError('원문18시간 재집계와 기존 지역 일평균·측정소 수가 다릅니다.')
             if per_station and row.get('source_sha256')!=next(s['sha256'] for s in known.values() if s['month']==stamp[:7]):
                 raise ValueError('동일 날짜 PM 일별 관측과 시간 원문 출처가 다릅니다.')
-    by_code={}
-    for row in source_rows:by_code.setdefault(row['station_code'],set()).add(row['station_key'])
     relevant=[wid for wid,stamps in bounds.items() if any(s[:7] in available_months for s in stamps)]
     fixed=[];excluded=[]
-    for code,identities in sorted(by_code.items()):
-        reason=None
-        if len(identities)!=1:reason='동일 코드의 원문 명칭·주소 변경'
-        else:
-            key=next(iter(identities))
-            if any(not any(r['station_key']==key and r['date'] in bounds[wid] and r['day18_mean'] is not None for r in source_rows) for wid in relevant):
-                reason='한 비교 창의18시간 유효 일평균 원문 미확보'
-        if reason:excluded.append(dict(station_code=code,station_keys=sorted(identities),reason=reason))
-        else:fixed.append(next(iter(identities)))
+    history=version['version']==2;groups={}
+    if history:
+        by_code,groups,excluded,index=_history_identity(version,source_rows)
+        for key,group in sorted(groups.items()):
+            if any(not any(stamp in bounds[wid] and len([v for v in r['hourly_pm25'] if v is not None])>=18 for (stamp,k),r in index.items() if k==key) for wid in relevant):
+                excluded.append(dict(station_code=group['station_code'],station_keys=group['raw_station_keys'],reason='한 비교 창의18시간 유효 일평균 원문 미확보'))
+            else:fixed.append(key)
+    else:
+        by_code={}
+        for row in source_rows:by_code.setdefault(row['station_code'],set()).add(row['station_key'])
+        for code,identities in sorted(by_code.items()):
+            reason=None
+            if len(identities)!=1:reason='동일 코드의 원문 명칭·주소 변경'
+            else:
+                key=next(iter(identities))
+                if any(not any(r['station_key']==key and r['date'] in bounds[wid] and r['day18_mean'] is not None for r in source_rows) for wid in relevant):
+                    reason='한 비교 창의18시간 유효 일평균 원문 미확보'
+            if reason:excluded.append(dict(station_code=code,station_keys=sorted(identities),reason=reason))
+            else:fixed.append(next(iter(identities)))
     fixed.sort();clock=list(range(start,end));outside=[h for h in range(24) if h not in clock]
     road={};road_signature=None
     if traffic is not None:
@@ -182,26 +249,40 @@ def compare(material,windows,announcement,parent_daily,parent_source,traffic=Non
         summary=_period(part,'',_date(window['start']),window['expected_days'],bool(outside));summary.pop('period')
         summary.update(window=wid,source_available=any(s[:7] in available_months for s in bounds[wid]),
             same_clock_both_days=sum(r['same_clock_both_observed'] for r in part),traffic_comparison_available=traffic is not None)
+        if history:
+            summary['national_months_available']=summary['source_available']
+            summary['region_hour_rows']=sum(r['date'] in bounds[wid] for r in source_rows)
+            summary['source_available']=summary['region_hour_rows']>0
+            summary['traffic_comparison_available']=traffic is not None and next(r for r in traffic['windows'] if r['window']==wid)['source_available']
         summaries.append(summary);daily+=part
     requested=[r for r in daily if r['window']=='requested']
     periods=[_period(requested,label,event+timedelta(days=offset),count,bool(outside)) for label,offset,count in
         [('직전3일',-3,3),('공고일',0,1),('직후3일',1,3),('전주 같은 요일',-7,1)]]
     before,at,after,prior=periods
     difference=lambda a,b:None if a is None or b is None else a-b
-    return dict(version=1,region=region,reference_announcement=dict(id=announcement['id'],date=announcement['date'],start_hour=start,end_hour=end),
+    result=dict(version=1,region=region,reference_announcement=dict(id=announcement['id'],date=announcement['date'],start_hour=start,end_hour=end),
         hour_definition=deepcopy(HOUR_DEFINITION),hour_evidence=deepcopy(HOUR_EVIDENCE),timezone_basis=version['timezone_basis'],
         selected_published_end_hours=[h+1 for h in clock],clock_start_hours=clock,outside_start_hours=outside,outside_applicable=bool(outside),
         source_version=deepcopy(version),parent_observations_source=deepcopy(parent_source),traffic_clock_source_signature=road_signature,
         candidate_stations=len(by_code),matched_sites=len(fixed),fixed_station_keys=fixed,excluded_stations=excluded,
-        fixed_stations=[{k:next(r for r in source_rows if r['station_key']==key)[k] for k in ('station_key','station_code','station_name','address','region')} for key in fixed],
+        fixed_stations=([deepcopy(groups[key]) for key in fixed] if history else [{k:next(r for r in source_rows if r['station_key']==key)[k] for k in ('station_key','station_code','station_name','address','region')} for key in fixed]),
         source_rows=source_rows,windows=summaries,daily=daily,
         case_comparison=dict(rows=periods,clock_after_minus_before=difference(after['clock_full_mean'],before['clock_full_mean']),
             clock_event_minus_prior_week=difference(at['clock_full_mean'],prior['clock_full_mean']),causal_policy_effect=None),
         automatic_numeric_policy_input=False,policy_effect_validated=False,limitations=deepcopy(LIMITATIONS))
+    if history:
+        result.update(version=2,identity_policy=deepcopy(IDENTITY_POLICY),additional_hour_evidence=deepcopy(ADDITIONAL_HOUR_EVIDENCE),
+            fixed_comparison_keys=fixed,fixed_stations=[deepcopy(groups[k]) for k in fixed],
+            fixed_station_keys=sorted(k for key in fixed for k in groups[key]['raw_station_keys']),
+            address_alias_sites=sum(groups[k]['identity_basis']=='street_address_proxy' for k in fixed))
+        result['limitations'][0]='동일 지역·코드·명칭·도로명 주소를 대조합니다. 원문 주소 표기가 다른 경우 동결 주소 원장과 맞춘 대용 연결로 표시하며 실제 위치·기기 불변은 미검증입니다.'
+        result['limitations'][-1]='2022~2025년1월 보관 원문을 재사용합니다. 원문 없는 월·지역·날짜를0으로 채우지 않으며 비용·건강·배출감축·투자수익의 자동 입력으로 쓰지 않습니다.'
+        result['limitations'].append('현재 서울 공식 목록은 코드·도로명 주소의 추가 대조 근거이며 과거 이전·기기 교체 이력이 아닙니다. 설치년도를 연속성 증거로 사용하지 않습니다.')
+    return result
 
 
 def checked_context(context,windows,announcement,parent_daily,parent_source,traffic=None):
-    material=dict(version=1,region=context['region'],rows=deepcopy(context['source_rows']),source_version=deepcopy(context['source_version']))
+    material=dict(version=context.get('version',1),region=context['region'],rows=deepcopy(context['source_rows']),source_version=deepcopy(context['source_version']))
     if context!=compare(material,windows,announcement,parent_daily,parent_source,traffic):
         raise ValueError('PM 시간대 기록의 원문·고정 측정소·자료 완결성·해석 경계가 다릅니다.')
     return context

@@ -4,6 +4,7 @@ from clicomap.reporting import pm_clock as report
 
 
 def render(doc):
+    if doc['source_snapshot'].get('pm_history_status'):st.info(doc['source_snapshot']['pm_history_status'])
     context=doc.get('pm_clock_context')
     if context is None:
         note=doc['source_snapshot'].get('pm_clock_status')
@@ -11,6 +12,12 @@ def render(doc):
         return
     st.write(report.summary(context))
     with st.expander('PM 시간대의 완결성·시계열·원문',expanded=False):
+        if context.get('version')==2:
+            st.caption('원문 주소 대조와 실제 측정 위치·기기 이력의 검증은 구분합니다.')
+            st.dataframe(report.identity_rows(context),hide_index=True,width='stretch')
+            if report.exclusion_rows(context):
+                st.caption('고정 비교에서 제외한 측정소와 이유')
+                st.dataframe(report.exclusion_rows(context),hide_index=True,width='stretch')
         st.caption('평균 농도는µg/m³, 교통은통과 대수입니다. 같은 시각 자료의 동시 확보는 동일 측정 위치·대조군·정책 효과 검증을 뜻하지 않습니다.')
         st.dataframe(report.window_rows(context),hide_index=True,width='stretch')
         st.dataframe(report.case_rows(context),hide_index=True,width='stretch')
