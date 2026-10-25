@@ -88,3 +88,79 @@ def test_bounded_historical_purpose_keeps_hypothetical_and_device_questions_sepa
     assert default_question_goal('2025년1월22일 비상저감조치의 실제 공고와 전후 관측 알려줘')=='historical_review'
     assert default_question_goal('과거 공고를 참고해서 강남구를 이틀 규제하면 비용은?')=='scenario'
     assert default_question_goal('실제 조리매연 장치의 관측과 포집 조건을 비교해줘')=='scenario'
+
+
+def previous_scenario():
+    return interpret('서울 강남구 2026-11-02부터 이틀 전체 차량 통행규제 대상 비중100% 주행 감소율20% 준수율80%',regions())
+
+
+@pytest.mark.parametrize('wording',['비상저감조치의 실제 공고와 전후 관측','차량규제의 실제 공고와 전후 관측'])
+def test_new_historical_question_does_not_inherit_duration_or_vehicle_assumptions(wording):
+    old=previous_scenario()
+    result=interpret('서울 강남구에서 2025년1월22일 '+wording+' 비용과 건강편익 알려줘',regions(),old)
+    assert result['question_goal']=='historical_review' and result['context']['resolved_mode']=='new'
+    assert result['fields']==dict(region='11680',region_name='서울특별시 강남구',start='2025-01-22')
+    assert result['context']['inherited_fields']=={} and result['unresolved']==['days']
+
+
+def test_complete_new_scenario_does_not_fill_gaps_from_an_older_one():
+    result=interpret('서울 강남구에서 차량통행을 사흘 규제할 때 비용 알려줘',regions(),previous_scenario())
+    assert result['context']['resolved_mode']=='new'
+    assert result['fields']['days']==3 and 'start' not in result['fields'] and 'compliance' not in result['fields']
+
+
+def test_user_can_choose_fresh_or_followup_without_converting_a_different_mechanism():
+    old=previous_scenario()
+    fresh=interpret('나흘이면?',regions(),old,context_mode='new')
+    assert fresh['fields']=={'days':4} and fresh['context']['inherited_fields']=={}
+    changed=interpret('차량규제를 나흘로',regions(),old,context_mode='followup')
+    assert changed['fields']['start']=='2026-11-02' and changed['fields']['days']==4
+    assert changed['context']['inherited_fields']['compliance']==80.
+    other=interpret('혼잡통행료와 대중교통 증편',regions(),old,context_mode='followup')
+    assert other['policy_kind']=='proposal' and other['context']['resolved_mode']=='new' and not other['fields']
+    with pytest.raises(ValueError):interpret('나흘이면?',regions(),context_mode='followup')
+    with pytest.raises(ValueError):interpret('나흘이면?',regions(),old,context_mode='invalid')
+
+
+@pytest.mark.parametrize('text,field,value',[('종로구로 바꾸면?','region','11110'),('화물차로 바꾸면?','target_group','화물차')])
+def test_changed_scope_drops_incompatible_unstated_ratios(text,field,value):
+    result=interpret(text,regions(),previous_scenario())
+    assert result['context']['resolved_mode']=='followup' and result['context']['scope_changed']
+    assert result['fields'][field]==value and result['fields']['start']=='2026-11-02'
+    assert not {'target_share','restriction','compliance'}&result['fields'].keys()
+    assert {'target_share','restriction','compliance'}<=set(result['context']['discarded_inherited_fields'])
+    ambiguous=interpret('중구로 바꾸면? 사흘',regions(),previous_scenario())
+    assert 'region' not in ambiguous['fields'] and 'compliance' not in ambiguous['fields']
+
+
+def test_historical_followup_only_inherits_calendar_scope_and_supports_longer_windows():
+    old=interpret('서울 강남구 2025년1월1일 실제 비상저감조치 전후 관측90일',regions())
+    assert old['fields']['days']==90
+    old['fields']['compliance']=80.  # An irrelevant field must not become a historical input.
+    result=interpret('나흘이면?',regions(),old)
+    assert result['question_goal']=='historical_review' and result['context']['resolved_mode']=='followup'
+    assert result['fields']==dict(region='11680',region_name='서울특별시 강남구',start='2025-01-01',days=4)
+    assert set(result['context']['inherited_fields'])=={'region','region_name','start'}
+    assert interpret('비교기간366일로 변경',regions(),old)['fields']['days']==366
+    with pytest.raises(ValueError):interpret('비교기간367일로 변경',regions(),old)
+    partial=interpret('1월22일 나흘이면?',regions(),old)
+    assert 'start' not in partial['fields'] and partial['fields']['days']==4
+
+
+def test_optional_llm_gets_no_previous_conditions_for_a_new_historical_question(monkeypatch):
+    from clicomap.assistant import provider
+    seen=[]
+    def extract(text,available,previous):
+        seen.append(previous)
+        return dict(policy_kind='vehicle_restriction',fields=dict(start='2040-01-22',days=22,compliance=80.))
+    monkeypatch.setattr(provider,'extract',extract)
+    result=interpret('서울 강남구 2025년1월22일 실제 비상저감조치의 전후 관측 알려줘',regions(),previous_scenario(),use_llm=True)
+    assert seen==[None] and result['interpreter']=='openai'
+    assert result['fields']['start']=='2025-01-22' and 'days' not in result['fields'] and 'compliance' not in result['fields']
+
+
+def test_optional_llm_cannot_change_unmentioned_followup_slots(monkeypatch):
+    from clicomap.assistant import provider
+    monkeypatch.setattr(provider,'extract',lambda *a:dict(policy_kind='vehicle_restriction',fields=dict(days=4,start='2040-01-01',compliance=10.)))
+    result=interpret('나흘이면?',regions(),previous_scenario(),use_llm=True)
+    assert result['fields']['days']==4 and result['fields']['start']=='2026-11-02' and result['fields']['compliance']==80.

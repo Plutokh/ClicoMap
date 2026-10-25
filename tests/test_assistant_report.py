@@ -43,6 +43,21 @@ def test_scope_code_provenance_is_copied_and_covered_by_the_record_hash():
     with pytest.raises(ValueError,match='변경'):checked(record)
 
 
+def test_question_context_trace_is_frozen_escaped_and_not_invented_for_old_records():
+    import json
+    from clicomap.reporting.question_context import fragment
+    context=dict(version=1,resolved_mode='followup',question_goal='scenario',inherited_fields=dict(
+        target_group='<script>unsafe</script>',start='2026-11-02',region_name='합성 서울'))
+    result=evaluate_request(spec(),inputs());record=freeze_result(result,{'context':context})
+    before=fragment(context);assert before==fragment(json.loads(json.dumps(context,sort_keys=True)))
+    assert '<script>unsafe</script>' not in report_html(record) and '&lt;script&gt;unsafe&lt;/script&gt;' in report_html(record)
+    assert '질문 맥락과 조건의 출발점' in report_html(record)
+    context['inherited_fields']['start']='2040-01-01'
+    assert record['interpretation']['context']['inherited_fields']['start']=='2026-11-02'
+    old=freeze_result(result,{})
+    assert '질문 맥락과 조건의 출발점' not in report_html(old)
+
+
 def test_same_frozen_results_summary_html_csv_and_escaping():
     result = evaluate_request(spec() | {'question': '<script>alert(1)</script>'}, inputs())
     record = freeze_result(result, {'interpreter': 'local'})

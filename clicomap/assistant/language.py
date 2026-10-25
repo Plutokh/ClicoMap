@@ -10,6 +10,7 @@ PERCENT_LABELS = {'target_share': r'대상\s*(?:차량의\s*도로\s*배출\s*)?
 PERCENT_KEYS = set(PERCENT_LABELS)
 ALLOWED = {'region', 'region_name', 'start', 'days', 'target_group', *PERCENT_KEYS,
            'daily_start_hour', 'daily_end_hour'}
+TEMPORAL = {'region','region_name','start','days'}
 DATE_UNRESOLVED = '연·월·일이 완전하지 않은 날짜는 추정하지 않습니다. 시작일과 비교 기간을 직접 확인해 주세요.'
 FULL_DATE = re.compile(r'(?<!\d)(?:(\d{4})-(\d{2})-(\d{2})|(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일|(\d{4})\.(\d{1,2})\.(\d{1,2})\.?)(?!\d)')
 UNSUPPORTED = (r'혼잡\s*통행료|주차\s*요금|대중교통|증편|저배출\s*구역|재택|도로\s*청소|사업장|공장|산업|전기차|보조금|통행료'
@@ -53,7 +54,7 @@ def _calendar(text):
     return explicit,remainder,incomplete,range_days
 
 
-def validate_fields(fields, regions):
+def validate_fields(fields, regions, *, max_days=30):
     if not isinstance(fields, dict) or fields.keys() - ALLOWED:
         raise ValueError('해석한 조건에 지원하지 않는 항목이 있습니다.')
     result = {k: deepcopy(v) for k, v in fields.items() if v is not None}
@@ -67,7 +68,7 @@ def validate_fields(fields, regions):
     for key in PERCENT_KEYS:
         if key in result and (type(result[key]) not in (float, int) or not math.isfinite(result[key]) or not 0 <= result[key] <= 100):
             raise ValueError('비율은 0~100%의 유한한 숫자여야 합니다.')
-    for key, lo, hi in [('days', 1, 30), ('daily_start_hour', 0, 23), ('daily_end_hour', 1, 24)]:
+    for key, lo, hi in [('days', 1, max_days), ('daily_start_hour', 0, 23), ('daily_end_hour', 1, 24)]:
         if key in result and (type(result[key]) is not int or not lo <= result[key] <= hi):
             raise ValueError(f'{key}: {lo}~{hi} 범위의 정수가 필요합니다.')
     if 'start' in result:
@@ -86,7 +87,7 @@ def _local(text, regions):
         # '남구' inside '강남구' is not a second place. Accept Korean case
         # particles after the complete name, and a word boundary before it.
         return bool(re.search(r'(?<![가-힣])' + re.escape(short) +
-                              r'(?=에서|에|와|과|의|를|을|[\s,·/]|$)', text))
+                              r'(?=에서|에|와|과|의|를|을|으로|로|[\s,·/]|$)', text))
     matches = [r for r in regions if _normal(r['name']) in normalized]
     if matches:
         full_shorts = {_normal(r['name'].split()[-1]) for r in matches}
@@ -133,20 +134,49 @@ def _local(text, regions):
     return fields, kind, warnings
 
 
-def interpret(text, regions, previous=None, *, use_llm=False):
+def _previous_goal(previous):
+    value=(previous or {}).get('question_goal')
+    return value if value in ('scenario','historical_review') else default_question_goal((previous or {}).get('policy_text',''))
+
+
+def _context(text,fields,kind,previous,mode):
+    if mode not in ('auto','new','followup'):raise ValueError('질문 방식은 자동·새 질문·이전 조건 수정 중 선택하세요.')
+    if mode=='followup' and not previous:raise ValueError('이어 쓸 이전 질문이 없습니다. 새 질문으로 시작하세요.')
+    goal=default_question_goal(text);prior_goal=_previous_goal(previous)
+    compatible=bool(previous and (previous.get('policy_kind')=='vehicle_restriction' or prior_goal=='historical_review'))
+    if mode=='new':return 'new','selected_new',goal
+    if not previous:return 'new','no_previous',goal
+    if kind=='proposal' and goal!='historical_review':return 'new','different_mechanism',goal
+    if mode=='followup':
+        return ('followup','selected_followup',goal if goal=='historical_review' else prior_goal) if compatible else ('new','incompatible_previous',goal)
+    if goal=='historical_review':return 'new','new_historical_question',goal
+    if re.search(r'새\s*질문|처음부터|별도\s*(?:질문|분석)|다시\s*시작',text):return 'new','explicit_new_question',goal
+    edits=bool(re.search(r'바꾸|변경|수정|같은\s*조건|이전\s*조건|이면',text))
+    if compatible and fields and (kind=='unknown' or kind=='vehicle_restriction' and edits):
+        return 'followup','parameter_edit',prior_goal
+    return 'new','independent_question',goal
+
+
+def interpret(text, regions, previous=None, *, use_llm=False,context_mode='auto'):
     if not isinstance(text, str) or not 1 <= len(text.strip()) <= 4000:
         raise ValueError('질문을 1~4,000자로 입력해 주세요.')
     fields, kind, warnings = _local(text, regions)
     local_fields=deepcopy(fields)
+    resolved,reason,goal=_context(text,fields,kind,previous,context_mode)
+    prior={}
+    if resolved=='followup':
+        prior=validate_fields(previous.get('fields',{}),regions,max_days=366 if _previous_goal(previous)=='historical_review' else 30)
+        if goal=='historical_review':prior={key:value for key,value in prior.items() if key in TEMPORAL}
     interpreter = 'local'
     if use_llm:
         from .provider import extract
         try:
-            response = extract(text, regions, previous)
-            extra = validate_fields(response['fields'], regions)
-            if DATE_UNRESOLVED in warnings:
+            response = extract(text, regions,dict(previous,fields=deepcopy(prior)) if resolved=='followup' else None)
+            extra = validate_fields(response['fields'], regions,max_days=366 if goal=='historical_review' else 30)
+            if DATE_UNRESOLVED in warnings or goal=='historical_review':
                 for key in ('start','days'):
                     if key not in local_fields:extra.pop(key,None)
+            if resolved=='followup':extra={key:value for key,value in extra.items() if key in local_fields}
             # Explicit local slots take precedence; language classification can
             # never override a detected unsupported/compound mechanism.
             fields = {**extra, **fields}
@@ -155,30 +185,40 @@ def interpret(text, regions, previous=None, *, use_llm=False):
             interpreter = 'openai'
         except (ValueError, OSError, KeyError, TypeError):
             warnings.append('LLM 해석을 완료하지 못해 로컬 문장 해석으로 전환했습니다. 조건을 직접 확인해 주세요.')
-    fields = validate_fields(fields, regions)
-    followup = kind == 'unknown' and bool(fields) and previous and previous.get('policy_kind') == 'vehicle_restriction'
-    if followup:
-        kind = 'vehicle_restriction'
-    if kind == 'vehicle_restriction' and previous and previous.get('policy_kind') == kind:
-        prior=validate_fields(previous.get('fields', {}), regions)
+    if resolved=='followup' and kind=='proposal' and goal!='historical_review':
+        resolved='new';reason='different_mechanism';prior={}
+    if goal=='historical_review':fields={key:value for key,value in fields.items() if key in TEMPORAL}
+    fields = validate_fields(fields, regions,max_days=366 if goal=='historical_review' else 30)
+    explicit=deepcopy(fields);discarded=[];scope_changed=False
+    if resolved=='followup':
+        if kind=='unknown' and goal=='scenario':kind=previous['policy_kind']
         if DATE_UNRESOLVED in warnings:
             for key in ('start','days'):
                 if key not in fields:prior.pop(key,None)
-        fields = {**prior, **fields}
-        if any('지역이 여러 곳' in message for message in warnings):
-            fields.pop('region', None)
-            fields.pop('region_name', None)
-        # A changed region does not carry a source-specific target/efficacy to a
-        # different place. Keep only assumptions that the new text states.
-        old_region = previous.get('fields', {}).get('region')
-        if old_region and fields.get('region') != old_region:
-            explicit, _, _ = _local(text, regions)
-            for key in ('target_group', *PERCENT_KEYS):
-                if key not in explicit:
-                    fields.pop(key, None)
-    if kind != 'vehicle_restriction':
+        ambiguous=any('지역이 여러 곳' in message for message in warnings)
+        old_region=prior.get('region');new_region=fields.get('region',old_region)
+        old_target=prior.get('target_group');new_target=fields.get('target_group',old_target)
+        scope_changed=bool(ambiguous or old_region and new_region!=old_region or old_target and new_target!=old_target)
+        if scope_changed:
+            keys=PERCENT_KEYS|({'target_group'} if ambiguous or new_region!=old_region else set())
+            for key in keys:
+                if key not in explicit and key in prior:discarded.append(key);prior.pop(key)
+        if ambiguous:
+            for key in ('region','region_name'):prior.pop(key,None);fields.pop(key,None)
+        inherited={key:deepcopy(value) for key,value in prior.items() if key not in fields}
+        fields={**prior,**fields}
+        if not explicit:warnings.append('문장에서 지원하는 수정 조건을 읽지 못했습니다. 이어 쓴 조건을 직접 확인하세요.')
+    else:inherited={}
+    if any('지역이 여러 곳' in message for message in warnings):
+        fields.pop('region',None);fields.pop('region_name',None)
+    if kind != 'vehicle_restriction' or goal=='historical_review':
         # Unsupported new policies retain their text, never an old vehicle plan.
-        fields = {k: v for k, v in fields.items() if k in {'region', 'region_name', 'start', 'days'}}
-    required = ['region', 'start', 'days', 'target_group', 'target_share', 'restriction', 'compliance']
+        fields = {k: v for k, v in fields.items() if k in TEMPORAL}
+        inherited={key:value for key,value in inherited.items() if key in TEMPORAL}
+    context=dict(version=1,requested_mode=context_mode,resolved_mode=resolved,reason=reason,question_goal=goal,
+        previous_goal=_previous_goal(previous) if previous else None,inherited_fields=deepcopy(inherited),
+        explicit_fields=sorted(explicit),scope_changed=scope_changed,calendar_unresolved=DATE_UNRESOLVED in warnings,
+        discarded_inherited_fields=sorted(discarded))
+    required = ['region', 'start', 'days'] if goal=='historical_review' else ['region', 'start', 'days', 'target_group', 'target_share', 'restriction', 'compliance']
     return dict(fields=fields, policy_kind=kind, policy_text=text, warnings=warnings,
-                interpreter=interpreter, unresolved=[key for key in required if key not in fields])
+                interpreter=interpreter, unresolved=[key for key in required if key not in fields],question_goal=goal,context=context)

@@ -84,6 +84,26 @@ st.session_state['tested_history']=render('합성 과거 관측',{'fields':{'reg
     assert checked.button(key='qh_calculate').disabled and not checked.get('download_button')
 
 
+def test_language_context_is_copied_to_history_and_a_trace_change_invalidates_download(app):
+    script="""import streamlit as st
+from clicomap.dashboard.question_history import render
+origin=st.text_input('합성 문장 출발일',value='2025-01-01')
+intake={'fields':{'region':'11680','days':2},'context':{'version':1,'resolved_mode':'followup',
+    'question_goal':'historical_review','inherited_fields':{'start':origin}}}
+st.session_state['tested_history']=render('합성 후속 관측',intake,[{'code':'11680','name':'합성 서울'}],review=True)
+"""
+    checked=AppTest.from_string(script,default_timeout=30).run()
+    checked.date_input(key='qh_start').set_value(date(2025,1,1));checked.button(key='qh_calculate').click().run()
+    assert not checked.exception
+    doc=checked.session_state['tested_history']
+    assert doc['source_snapshot']['question_context']['inherited_fields']['start']=='2025-01-01'
+    from clicomap.reporting.question_history import html_report
+    assert '질문 맥락과 조건의 출발점' in html_report(doc)
+    checked.text_input[0].set_value('2024-01-01').run()
+    assert checked.session_state['tested_history'] is None and not checked.get('download_button')
+    assert doc['source_snapshot']['question_context']['inherited_fields']['start']=='2025-01-01'
+
+
 def test_timeline_view_is_presentation_only_and_new_result_resets_selection(app):
     app.date_input(key='qh_start').set_value(date(2025,1,1));app.button(key='qh_calculate').click().run()
     assert not app.exception and app.selectbox(key='qh_plot_window').value=='requested'

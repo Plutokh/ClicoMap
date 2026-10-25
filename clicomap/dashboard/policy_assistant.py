@@ -30,12 +30,27 @@ MODEL_NOTES = [
 ]
 
 
-def _accept_question(question, regions, use_llm):
+def _accept_question(question, regions, use_llm,context_mode='new'):
     from clicomap.assistant.language import interpret
-    prior = st.session_state.get('assistant_intake')
-    intake = interpret(question, regions, previous=prior, use_llm=use_llm)
+    prior = deepcopy(st.session_state.get('assistant_intake'))
+    if prior:
+        old_question=st.session_state.get('assistant_question','')
+        prior['question_goal']=st.session_state.get('assistant_goal_'+fingerprint(old_question),prior.get('question_goal','scenario'))
+        if prior['question_goal']=='historical_review' and st.session_state.get('qh_question')==old_question:
+            for target,key in [('region','qh_region'),('start','qh_start'),('days','qh_days')]:
+                value=st.session_state.get(key)
+                if value is None:prior['fields'].pop(target,None)
+                else:prior['fields'][target]=value.isoformat() if target=='start' else value
+    intake = interpret(question, regions, previous=prior, use_llm=use_llm,context_mode=context_mode)
+    context=intake['context']
+    if context['resolved_mode']=='new' or context['scope_changed'] or context['calendar_unresolved']:
+        prefixes=('as_','vc_','bl_','hc_','hd_','du_','ck_','vl_','iq_','ff_','fi_','proposal_','qh_')
+        for key in list(st.session_state):
+            if key.startswith(prefixes):del st.session_state[key]
+        if context['resolved_mode']=='new':st.session_state.pop('assistant_emissions_method',None)
     st.session_state['assistant_intake'] = intake
     st.session_state['assistant_question'] = question
+    st.session_state['assistant_goal_'+fingerprint(question)]=intake['question_goal']
     st.session_state['assistant_record'] = None
     st.session_state['bl_record'] = None
     st.session_state['bl_confirmed'] = False
@@ -61,6 +76,7 @@ def _accept_question(question, regions, use_llm):
     for field, value in intake['fields'].items():
         if field == 'start' and value:
             value = date.fromisoformat(value)
+        if field=='days' and intake['question_goal']=='historical_review' and value>30:value=None
         st.session_state['as_' + field] = value
     # Switching policy mechanisms must not retain an executable vehicle result.
     if intake['policy_kind'] != 'vehicle_restriction':
@@ -218,10 +234,15 @@ def render():
         _accept_question(voc_example,regions,use_llm)
     with st.form('assistant_question_form', clear_on_submit=True):
         question = st.text_area('정책 질문 또는 조건 변경', placeholder=EXAMPLE, max_chars=4000, key='assistant_question_text')
+        context_mode='auto'
+        if st.session_state.get('assistant_intake'):
+            context_mode=st.selectbox('이전 조건 처리',['auto','new','followup'],
+                format_func=lambda value:{'auto':'자동 구분','new':'새 질문으로 시작','followup':'이전 조건 수정'}[value],key='assistant_context_mode')
+            st.caption('새 질문은 이전 가정을 비웁니다. 나흘·준수율 변경 같은 후속 수정은 이어 쓸 수 있으며 아래에서 직접 확인합니다.')
         ask = st.form_submit_button('질문 해석하기')
     if ask and question.strip():
         try:
-            _accept_question(question, regions, use_llm)
+            _accept_question(question, regions, use_llm,context_mode=context_mode)
         except (ValueError, TypeError) as exc:
             st.error('질문을 확인해 주세요: ' + str(exc))
     intake = st.session_state.get('assistant_intake')
@@ -231,11 +252,19 @@ def render():
     st.write(st.session_state.get('assistant_question', ''))
     for message in intake['warnings']:
         st.info(message)
+    from clicomap.reporting.question_context import description as context_description,rows as context_rows
+    if intake.get('context'):
+        st.caption(context_description(intake['context']))
+        inherited=context_rows(intake['context'])
+        if inherited:
+            with st.expander('문장 해석에서 이어 쓴 조건'):
+                st.table(inherited);st.caption('실제 계산·관측 조회의 확정 조건과 구분합니다. 지역이나 차량군이 바뀌면 이전 비율·비용 근거를 다시 입력해야 합니다.')
     from clicomap.assistant.language import default_question_goal
     goals=['scenario','historical_review']
-    goal=st.radio('이번 질문의 목적',goals,index=goals.index(default_question_goal(st.session_state['assistant_question'])),
+    goal=st.radio('이번 질문의 목적',goals,index=goals.index(intake.get('question_goal',default_question_goal(st.session_state['assistant_question']))),
         format_func=lambda value:'계획·가정의 비용·효과 비교' if value=='scenario' else '지난 조치의 공고·관측 검토',
         key='assistant_goal_'+fingerprint(st.session_state['assistant_question']),horizontal=True)
+    intake['question_goal']=goal
     st.caption('공고·발령의 과거 검토가 명확한 표현은 관측 검토를 추천합니다. 목적을 직접 바꿀 수 있으며 수치나 정책 조건을 자동 설정하지 않습니다.')
     # Preserve hidden values and re-send them before widgets mount again.
     prefixes=('as_','vc_','bl_','hc_','hd_','du_','ck_','vl_','iq_','ff_','fi_','proposal_',

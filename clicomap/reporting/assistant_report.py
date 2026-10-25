@@ -105,6 +105,7 @@ def report_html(record):
     detailed = detailed_report_html(calculation, {spec['region']: spec['region_name']})
     historical=''
     from .question_requirements import fragment as scope_fragment
+    from .question_context import fragment as context_fragment
     coverage=scope_fragment(record['answer_scope']) if record.get('answer_scope') else ''
     if record.get('historical_context') is not None:
         from clicomap.reporting.question_history import fragment
@@ -124,7 +125,7 @@ pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7f5;padding:16px
 iframe{{width:100%;height:900px;border:1px solid #ccdcd6}}@media print{{iframe{{display:none}}}}
 </style><h1>정책 질문 분석 보고서</h1>
 <p>{text(calculation['calculated_at'])} · 결과 해시 {text(record['content_hash'])}</p>
-<h2>요청과 요약</h2><p>{text(spec.get('question', ''))}</p><pre>{text(summary(record))}</pre>
+<h2>요청과 요약</h2><p>{text(spec.get('question', ''))}</p><pre>{text(summary(record))}</pre>{context_fragment(record['interpretation'].get('context'))}
 {coverage}
 {historical}
 <h2>자료와 조건부 산출</h2><table><thead><tr><th>항목</th><th>결과</th><th>상태</th><th>기준</th><th>출처</th></tr></thead><tbody>{rows}</tbody></table>

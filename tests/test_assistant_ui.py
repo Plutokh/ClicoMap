@@ -119,6 +119,58 @@ def test_answer_producer_change_invalidates_download_even_if_data_are_the_same(a
     assert not app.exception and 'assistant_html' not in {widget.key for widget in app.get('download_button')}
 
 
+def test_new_historical_question_clears_previous_vehicle_and_cost_assumptions(assistant):
+    app=assistant.button(key='assistant_example').click().run();fill(app)
+    app.number_input(key='as_cost_fixed').set_value(2.)
+    app.number_input(key='as_cost_daily').set_value(1.)
+    app.text_input(key='as_cost_source').set_value('앞선 지역·차량용 합성 비용')
+    app.checkbox(key='as_health').check();button(app,'이 조건으로 계산하기').click().run()
+    assert app.session_state['assistant_record'] is not None
+    app.text_area(key='assistant_question_text').set_value('서울 강남구 2025년1월22일 비상저감조치의 실제 공고와 전후 관측 알려줘')
+    button(app,'질문 해석하기').click().run()
+    assert not app.exception and app.session_state['assistant_record'] is None
+    intake=app.session_state['assistant_intake']
+    assert intake['context']['resolved_mode']=='new' and 'days' not in intake['fields']
+    assert not {'compliance','restriction','target_share'}&intake['fields'].keys()
+    assert app.number_input(key='qh_days').value==30 and app.date_input(key='qh_start').value==date(2025,1,22)
+    assert 'as_cost_fixed' not in app.session_state and 'as_health' not in app.session_state
+    assert 'assistant_html' not in {widget.key for widget in app.get('download_button')}
+
+
+def test_historical_followup_uses_current_comparison_inputs_and_keeps_review_purpose(assistant):
+    app=assistant.button(key='assistant_example').click().run()
+    app.text_area(key='assistant_question_text').set_value('서울 강남구 2025년1월22일 실제 비상저감조치의 전후 관측 알려줘')
+    button(app,'질문 해석하기').click().run()
+    app.date_input(key='qh_start').set_value(date(2025,1,15));app.number_input(key='qh_days').set_value(90).run()
+    app.text_area(key='assistant_question_text').set_value('나흘이면?')
+    button(app,'질문 해석하기').click().run()
+    assert not app.exception and next(widget for widget in app.radio if widget.label=='이번 질문의 목적').value=='historical_review'
+    assert app.number_input(key='qh_days').value==4 and app.date_input(key='qh_start').value==date(2025,1,15)
+    assert app.session_state['assistant_intake']['context']['inherited_fields']['start']=='2025-01-15'
+    assert not any(widget.label=='이 조건으로 계산하기' for widget in app.button)
+
+
+def test_explicit_new_slot_question_does_not_reuse_previous_start_or_region(assistant):
+    app=assistant.button(key='assistant_example').click().run();fill(app)
+    button(app,'이 조건으로 계산하기').click().run()
+    app.selectbox(key='assistant_context_mode').select('new')
+    app.text_area(key='assistant_question_text').set_value('나흘이면?')
+    button(app,'질문 해석하기').click().run()
+    assert not app.exception and app.session_state['assistant_intake']['fields']=={'days':4}
+    assert app.session_state['assistant_intake']['context']['requested_mode']=='new'
+    assert app.session_state['assistant_record'] is None and 'assistant_html' not in {widget.key for widget in app.get('download_button')}
+
+
+def test_long_historical_period_is_not_forced_into_the_short_road_widget(assistant):
+    app=assistant
+    app.text_area(key='assistant_question_text').set_value('서울 강남구 2025년1월1일 차량규제의 실제 공고 전후 관측90일 알려줘')
+    button(app,'질문 해석하기').click().run()
+    assert not app.exception and app.number_input(key='qh_days').value==90
+    next(widget for widget in app.radio if widget.label=='이번 질문의 목적').set_value('scenario').run()
+    assert not app.exception and app.number_input(key='as_days').value is None
+    assert app.number_input(key='qh_days').value==90
+
+
 def test_new_policy_proposal_never_executes_previous_vehicle(assistant):
     app = assistant.button(key='assistant_example').click().run()
     app.text_area(key='assistant_question_text').set_value('강남구 혼잡통행료를 부과하고 대중교통을 증편하면?')

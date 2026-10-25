@@ -83,12 +83,17 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
             if not region or start is None:raise ValueError('관측 비교 지역과 시작일을 먼저 확인하세요.')
             with st.spinner('보유 관측과 대조 원장의 품질·출처를 확인합니다…'):
                 material=_load(str(paths.data_root),str(paths.output_root),revision,region,request.get('event_id'))
+                if intake.get('context'):
+                    from copy import deepcopy
+                    material={**material,'source':deepcopy(material['source'])}
+                    material['source']['question_context']=deepcopy(intake['context'])
                 st.session_state['qh_record']=assess(material,request);st.session_state['qh_revision']=revision
         except (OSError,ValueError,TypeError,KeyError) as exc:
             st.session_state['qh_record']=None;st.error('관측 비교를 준비하지 못했습니다: '+str(exc))
     doc=st.session_state.get('qh_record')
     if not doc:return None
-    if doc['request']!=request or st.session_state.get('qh_revision')!=revision:
+    if (doc['request']!=request or st.session_state.get('qh_revision')!=revision or
+        doc['source_snapshot'].get('question_context')!=intake.get('context')):
         st.warning('관측 비교 조건 또는 자료가 변경되었습니다. 다시 조회해야 관측 보고서를 받을 수 있습니다.');return None
     st.write(review_answer(doc) if review else summary(doc))
     if 'answer_scope' in doc:

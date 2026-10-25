@@ -311,8 +311,9 @@ def _table(rows):
 def fragment(doc):
     checked(doc)
     from .question_requirements import fragment as scope_fragment
+    from .question_context import fragment as context_fragment
     coverage=scope_fragment(doc['answer_scope']) if 'answer_scope' in doc else ''
-    return ('<h2>질문의 과거 관측·시계열 근거</h2><h3>현재 자료로 답할 수 있는 범위</h3><p>'+escape(review_answer(doc))+'</p>'+coverage+'<p>'+escape(summary(doc))+'</p>'+case_fragment(doc)+chart_svg(doc)+
+    return ('<h2>질문의 과거 관측·시계열 근거</h2><h3>현재 자료로 답할 수 있는 범위</h3><p>'+escape(review_answer(doc))+'</p>'+context_fragment(doc['source_snapshot'].get('question_context'))+coverage+'<p>'+escape(summary(doc))+'</p>'+case_fragment(doc)+chart_svg(doc)+
         '<p>농도 단위 µg/m³. 부분평균은 유효일만 집계하며 전기간 평균과 구분합니다. 평균 차이의 부호는 조회기간−과거입니다.</p>'+_table(window_rows(doc))+
         '<h3>동일 날짜의 관측·모델 오차</h3><p>모두 µg/m³. 같은 날짜 쌍으로 대조한 회고 오차이며 신뢰도 점수·정책 검증이 아닙니다.</p>'+_table(model_rows(doc))+
         '<h3>일별 관측과 모델 곡선</h3><p>각 창의 동결 일별 값만 대조합니다. 결측 구간을 연결하거나 미래 값을 만들지 않습니다. 관측만 있는 창은 모델 원장 미확보를 뜻합니다.</p>'+

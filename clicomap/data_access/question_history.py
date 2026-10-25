@@ -16,7 +16,7 @@ from .policy_history_context import load_context,revisions as context_revisions
 CASE_FOLDER = Path('data/policy_history/2026-10-08')
 CASE_CATALOG = Path('clicomap/data/static/emergency_events.json')
 ANSWER_CODE = ('clicomap/planning/question_requirements.py','clicomap/reporting/question_requirements.py',
-               'clicomap/reporting/assistant_report.py')
+               'clicomap/reporting/assistant_report.py','clicomap/assistant/language.py','clicomap/reporting/question_context.py')
 
 
 def answer_scope_source():
