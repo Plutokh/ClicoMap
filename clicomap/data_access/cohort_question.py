@@ -5,4 +5,6 @@ from clicomap.planning.cohort_question import CODE
 
 
 def source_version():
-    return dict(contract_version=1,code_sha256={name:code_digest(REPOSITORY/name) for name in CODE})
+    from clicomap.planning.cohort_overview import CODE as OVERVIEW_CODE
+    return dict(contract_version=1,code_sha256={name:code_digest(REPOSITORY/name) for name in CODE},
+        overview=dict(version=1,code_sha256={name:code_digest(REPOSITORY/name) for name in OVERVIEW_CODE}))

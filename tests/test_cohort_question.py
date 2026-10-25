@@ -27,8 +27,9 @@ def calculation():
 
 
 def freeze(calculation,history=None,targets=None):
+    source=source_version();source.pop('overview',None)  # Continue testing the original coverage-only reader.
     return report.freeze(*calculation,requested_targets=list(TARGETS) if targets is None else targets,
-        historical_context=history,answer_scope_source=source_version())
+        historical_context=history,answer_scope_source=source)
 
 
 def rehash(doc):

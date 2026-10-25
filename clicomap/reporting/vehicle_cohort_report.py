@@ -18,6 +18,10 @@ def freeze(result, context, versions, factor_rows, *, requested_targets=None,his
             body['historical_context']=deepcopy(checked_history(historical_context))
         body['answer_scope_source']=deepcopy(answer_scope_source)
         body['answer_scope']=answer_scope(body['result'],body['context'],requested_targets,body.get('historical_context'))
+        if 'overview' in answer_scope_source:
+            from clicomap.planning.cohort_overview import build,validate_source as validate_overview_source
+            validate_overview_source(answer_scope_source['overview'])
+            body['answer_overview']=build(body['result'],body['context'],body['answer_scope'],body.get('historical_context'))
     elif historical_context is not None or answer_scope_source is not None:
         raise ValueError('차량군 질문의 요청 항목과 관측·작성 근거를 함께 지정하세요.')
     return dict(schema_version=1,application='ClicoMap vehicle cohorts',content_hash=fingerprint(body),**body)
@@ -25,12 +29,12 @@ def freeze(result, context, versions, factor_rows, *, requested_targets=None,his
 
 def checked(record):
     body={k:record[k] for k in ('result','context','versions','factors')}
-    for key in ('answer_scope','answer_scope_source','historical_context'):
+    for key in ('answer_scope','answer_scope_source','historical_context','answer_overview'):
         if key in record:body[key]=record[key]
     if record.get('schema_version')!=1 or record.get('application')!='ClicoMap vehicle cohorts' or fingerprint(body)!=record.get('content_hash'):
         raise ValueError('차량군 계산 기록이 변경됐습니다.')
     result=record['result']
-    extended=any(k in record for k in ('answer_scope','answer_scope_source','historical_context'))
+    extended=any(k in record for k in ('answer_scope','answer_scope_source','historical_context','answer_overview'))
     if extended:
         from clicomap.planning.cohort_question import answer_scope,validate_source
         validate_source(record.get('answer_scope_source'))
@@ -41,6 +45,11 @@ def checked(record):
             checked_history(history)
         if record['answer_scope']!=answer_scope(result,record['context'],record['answer_scope'].get('requested_targets'),history):
             raise ValueError('차량군 질문의 답변 범위와 계산·관측 원장이 다릅니다.')
+        if 'overview' in record['answer_scope_source'] or 'answer_overview' in record:
+            from clicomap.planning.cohort_overview import build,validate_source as validate_overview_source
+            validate_overview_source(record['answer_scope_source'].get('overview'))
+            if record.get('answer_overview')!=build(result,record['context'],record['answer_scope'],history):
+                raise ValueError('차량군 짧은 답변과 상세 원장이 다릅니다.')
     if extended or any(c.get('speed_profile_provenance') or c.get('activity_reference_provenance') for c in result['cohorts']):
         from clicomap.planning.traffic_speed import validate_cohort_profile,aggregation_sensitivity
         from clicomap.planning.vehicle_cohorts import evaluate_cohorts
@@ -57,6 +66,9 @@ def checked(record):
 
 def summary(record):
     r=checked(record)
+    if 'answer_overview' in record:
+        from .cohort_overview import summary as brief_summary
+        return brief_summary(record)
     if 'answer_scope' in record:
         from .cohort_question import summary_lines
         return '\n\n'.join([record['context']['label'],*summary_lines(record),
@@ -113,6 +125,8 @@ def report_html(record):
     from .traffic_speed import profile_fragment
     from .vehicle_activity import fragment as activity_fragment
     from .cohort_question import fragment as question_fragment
+    if 'answer_overview' in record:
+        from .cohort_overview import fragment as question_fragment
     def e(x):return escape(str(x))
     rows=''.join('<tr>'+''.join('<td>'+e(row[k])+'</td>' for k in ('id','pollutant','reference_kg','policy_kg','reduction_kg','factor_ids','source_pages'))+'</tr>' for row in r['rows'])
     observations=[]

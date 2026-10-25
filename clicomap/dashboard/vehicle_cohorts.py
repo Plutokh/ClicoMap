@@ -137,9 +137,12 @@ def render(intake, geo, *, requested_targets=None,historical_context=None):
             fingerprint(record.get('historical_context'))==fingerprint(historical_context))
     if requested_targets is not None and not submitted and not record_current(st.session_state.get('vc_record')):
         from clicomap.planning.cohort_question import preflight
+        from clicomap.planning.cohort_overview import preflight_lines
         from .question_requirements import render as render_scope
-        with st.expander('계산 전 요청 항목·입력 확인',expanded=True):
-            render_scope(preflight(context,requested_targets,historical_context))
+        guidance=preflight(context,requested_targets,historical_context)
+        for line in preflight_lines(guidance):st.write(line)
+        with st.expander('계산 전 요청 항목·입력 확인',expanded=False):
+            render_scope(guidance)
     if submitted:
         st.session_state['vc_record']=None
         try:
@@ -198,9 +201,10 @@ def render(intake, geo, *, requested_targets=None,historical_context=None):
         st.write(report.summary(record))
         if 'answer_scope' in record:
             from .question_requirements import render as render_scope
-            render_scope(record['answer_scope'])
-            if historical_context is not None:
-                st.caption('선택한 과거 관측 원장 전체와 지역·기간 일치 여부를 차량군 보고서에도 보존했습니다. 도시대기 관측은 차량군 감축량에 자동 적용하지 않습니다.')
+            with st.expander('요청 항목별 답변·관측 근거',expanded=False):
+                render_scope(record['answer_scope'])
+                if historical_context is not None:
+                    st.caption('선택한 과거 관측 원장 전체와 지역·기간 일치 여부를 차량군 보고서에도 보존했습니다. 도시대기 관측은 차량군 감축량에 자동 적용하지 않습니다.')
         if source_selection is not None:
             from clicomap.reporting.traffic_speed import profile_summary
             for c in record['result']['cohorts']:
