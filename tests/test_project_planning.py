@@ -42,6 +42,9 @@ def add_restriction(app):
     options = list(app.session_state[calendar_key])
     app.button(key='calendar:' + calendar_key + '_none').click().run()
     for index in (0, 2, 5):
+        month_key = calendar_key + '_month'
+        if app.session_state[month_key] != options[index][:7]:
+            app.selectbox(key=month_key).set_value(options[index][:7]).run()
         app.button(key='calendar:' + calendar_key + '_day_' + options[index]).click().run()
     app.button(key=ekey(app, 'rp_submit')).click().run()
     assert not app.exception
