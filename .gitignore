@@ -95,3 +95,4 @@ clicomap/data/earth_engine/
 /data/traffic_clock/*/raw/
 /data/pm_clock/*/raw/
 /data/weather_clock/*/raw/
+/data/surface_reference/*/raw/

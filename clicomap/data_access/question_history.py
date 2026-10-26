@@ -193,4 +193,15 @@ def load_history(region, paths=None, event_id=None, speed_link_id=None, bus_rout
             except (OSError,ValueError,TypeError,KeyError) as exc:
                 source['weather_clock_status']='기상 시간 원본·검수 또는 기존 일별 기상과의 연결을 확인하지 못해 같은 시각 기상은 미확보로 남겼습니다. 기존 PM·일별 기상 조회는 유지합니다.'
                 source['weather_clock_error']=type(exc).__name__
+        try:
+            from .surface_reference import load_reference
+            surface=load_reference(region)
+            if surface is None:
+                source['surface_reference_status']='선택 지역에 검수한 지상 보관 보고의 참고 지점 연결이 없습니다. 다른 도시나 재분석으로 지상 관측을 채우지 않습니다.'
+            else:
+                result['surface_reference_data']=surface;source['surface_reference']=deepcopy(surface['source_version'])
+                source['surface_reference_status']='서울·부산의 지상 보관 보고를 광역 참고 지점으로 연결했습니다. 보고 시각·품질·현재 장비정보·과거 유효성은 별도로 확인합니다.'
+        except (OSError,ValueError,TypeError,KeyError) as exc:
+            source['surface_reference_status']='지상 보관 보고·수집 영수증·검수 지문을 확인하지 못해 지상 참고는 미확보로 남겼습니다. 기존 관측 비교는 유지합니다.'
+            source['surface_reference_error']=type(exc).__name__
     return result

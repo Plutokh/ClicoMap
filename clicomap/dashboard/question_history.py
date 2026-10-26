@@ -95,6 +95,8 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
         revision+=pm_clock_revisions()
         from clicomap.data_access.weather_clock import revisions as weather_clock_revisions
         revision+=weather_clock_revisions()
+        from clicomap.data_access.surface_reference import revisions as surface_revisions
+        revision+=surface_revisions()
     if request.get('event_id') and region.startswith('11'):
         from clicomap.data_access.traffic_clock import revisions as clock_revisions
         revision+=clock_revisions()
@@ -129,6 +131,8 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
     render_pm_clock(doc)
     from .weather_clock import render as render_weather_clock
     render_weather_clock(doc)
+    from .surface_reference import render as render_surface_reference
+    render_surface_reference(doc)
     from .traffic_clock import render as render_clock
     render_clock(doc)
     if doc.get('comparability_context'):

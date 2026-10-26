@@ -94,4 +94,5 @@ data/weather_clock/*/*.json text eol=lf
 clicomap/pipeline/era5_cds.py text eol=lf
 clicomap/pipeline/common.py text eol=lf
 scripts/research/build_weather_clock.py text eol=lf
+data/surface_reference/*/*.json text eol=lf
 clicomap/pipeline/era5_collect.py text eol=lf

@@ -278,6 +278,13 @@ def assess(data,request):
             clock.get('source_version')!=payload['source_snapshot'].get('weather_clock')):
             raise ValueError('기상 시간 원장·질문 지역·선택 공고·출처 스냅샷을 확인하세요.')
         payload['weather_clock_context']=compare_weather_clock(clock,summaries,event,payload['daily'],payload['source_snapshot'].get('weather'),payload.get('pm_clock_context'))
+    if 'surface_reference_data' in data or 'surface_reference' in payload['source_snapshot']:
+        from .surface_reference import compare as compare_surface
+        material=data.get('surface_reference_data')
+        if (event is None or not isinstance(material,dict) or material.get('region')!=r['region'] or
+            material.get('source_version')!=payload['source_snapshot'].get('surface_reference')):
+            raise ValueError('지상 참고의 지역·공고·출처를 확인하세요.')
+        payload['surface_reference_context']=compare_surface(material,summaries,event,payload.get('weather_clock_context'))
     if 'speed_data' in data:
         from .traffic_speed import compare as compare_speed
         if ('speed_link_id' not in r or data['speed_data'].get('source_version')!=payload['source_snapshot'].get('traffic_speed')):
@@ -352,6 +359,10 @@ def checked(doc):
             context.get('source_version')!=doc['source_snapshot'].get('weather_clock')):
             raise ValueError('기상 시간 비교의 지역·원문·선택 기록을 확인하세요.')
         check_weather_clock(context,doc['windows'],doc.get('policy_case_comparison',{}).get('announcement'),doc['daily'],doc['source_snapshot'].get('weather'),doc.get('pm_clock_context'))
+    if 'surface_reference_context' in doc or 'surface_reference' in doc['source_snapshot']:
+        from .surface_reference import checked_context as check_surface
+        check_surface(doc.get('surface_reference_context'),doc['windows'],doc.get('policy_case_comparison',{}).get('announcement'),
+                      doc['request']['region'],doc['source_snapshot'].get('surface_reference'),doc.get('weather_clock_context'))
     if 'requested_targets' in doc['request'] or 'answer_scope' in doc:
         if doc.get('answer_scope')!=history_answer_scope(doc,doc['request'].get('requested_targets')):
             raise ValueError('관측 답변 범위와 실제 기록이 다릅니다.')

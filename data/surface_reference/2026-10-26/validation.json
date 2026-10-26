@@ -1,0 +1,825 @@
+{
+  "admitted_scope": "descriptive_historical_station_reference_only",
+  "automatic_numeric_policy_input": false,
+  "contract": {
+    "accepted_qc": [
+      "1",
+      "5"
+    ],
+    "automatic_numeric_policy_input": false,
+    "interpolation": false,
+    "origin": "NOAA ISD archived SYNOP",
+    "temperature_divisor": 10,
+    "timezone": "UTC",
+    "version": 1,
+    "wind_divisor": 10
+  },
+  "definitions": [
+    {
+      "bytes": 1187390,
+      "final_url": "https://www.ncei.noaa.gov/pub/data/noaa/isd-format-document.pdf",
+      "id": "isd-format",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/definitions/isd-format.pdf",
+      "receipt": {
+        "bytes": 443,
+        "path": "data/surface_reference/2026-10-26/raw/definitions/isd-format.pdf.source.json",
+        "sha256": "6d5d92b1a784076ba8be43c14070633e01cdb895d65864f6fed235a84a74bc09"
+      },
+      "retrieved_at": "2026-10-26T00:37:10.919367+00:00",
+      "sha256": "1be604b08b5f7c2429e6aef178ff8893019c234bc7bc51bfb7ec1e16a6682f04",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/pub/data/noaa/isd-format-document.pdf"
+    },
+    {
+      "bytes": 2914601,
+      "final_url": "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv",
+      "id": "isd-history",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/definitions/isd-history.csv",
+      "receipt": {
+        "bytes": 373,
+        "path": "data/surface_reference/2026-10-26/raw/definitions/isd-history.csv.source.json",
+        "sha256": "4ae56b0f290aef6424cef8689ae088d5a656b5b281c8ab9db12e53275d4d1c3b"
+      },
+      "retrieved_at": "2026-10-26T00:07:01.948959+00:00",
+      "sha256": "1994747ab4af1b97e63adb434b4d0d022f2daee76f0c144ea9ab46be2d906604",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv"
+    },
+    {
+      "bytes": 76078,
+      "final_url": "https://www.nesdis.noaa.gov/news/service-location-change-integrated-surface-data-global-hourly",
+      "id": "noaa-migration",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/definitions/noaa-migration.html",
+      "receipt": {
+        "bytes": 465,
+        "path": "data/surface_reference/2026-10-26/raw/definitions/noaa-migration.html.source.json",
+        "sha256": "2ed99cf2809f80d0f9faa11cdcf7931d4049813014259adb32a7a6b083023add"
+      },
+      "retrieved_at": "2026-10-26T00:06:59.756540+00:00",
+      "sha256": "98aae1bf28d2834a9bbaf502cac44269d8287062db8307f35a98fdfd4be81e44",
+      "status": 200,
+      "url": "https://www.nesdis.noaa.gov/news/service-location-change-integrated-surface-data-global-hourly"
+    },
+    {
+      "bytes": 231234,
+      "final_url": "https://data.kma.go.kr/data/grnd/selectAsosRltmList.do",
+      "id": "kma-asos-description",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/definitions/kma-asos-description.html",
+      "receipt": {
+        "bytes": 386,
+        "path": "data/surface_reference/2026-10-26/raw/definitions/kma-asos-description.html.source.json",
+        "sha256": "793d210c25e6683a36a6b51585693e77eef431c39b061d8b658dd46d3cf21664"
+      },
+      "retrieved_at": "2026-10-26T00:06:58.248179+00:00",
+      "sha256": "b85201461d60aa4bd6d34c64cc4da1565cfed2e2bc92934868623b21e28c7639",
+      "status": 200,
+      "url": "https://data.kma.go.kr/data/grnd/selectAsosRltmList.do"
+    },
+    {
+      "bytes": 23258634,
+      "final_url": "https://www.kma.go.kr/download_01/forecast_report/report_2024.pdf",
+      "id": "kma-station-list",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/definitions/kma-station-list.pdf",
+      "receipt": {
+        "bytes": 497,
+        "path": "data/surface_reference/2026-10-26/raw/definitions/kma-station-list.pdf.source.json",
+        "sha256": "28bf0ed098a37ce4497dcda5f8ee5a1ab33069da75b151dee961c9f396e301fe"
+      },
+      "retrieved_at": "2026-10-26T14:23:12.457982+00:00",
+      "sha256": "db0f6df6e66ab8a4c427ea785645b5612f2456cc3a098795a3c61568559a9a09",
+      "status": 200,
+      "url": "https://www.kma.go.kr/download_01/forecast_report/report_2024.pdf"
+    },
+    {
+      "bytes": 50955,
+      "final_url": "https://www.kma.go.kr/busan/html/info/history.jsp",
+      "id": "busan-institution-history",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/definitions/busan-institution-history.html",
+      "receipt": {
+        "bytes": 440,
+        "path": "data/surface_reference/2026-10-26/raw/definitions/busan-institution-history.html.source.json",
+        "sha256": "6753f4f95d5fd49ba23c9a3381de9fe900648cc715db19fefc4cab669f7c92d1"
+      },
+      "retrieved_at": "2026-10-26T14:02:53.386095+00:00",
+      "sha256": "ed38e388501da705a8a2d52d7a4f4dba8e76c6dde8ac7a2156c67df2eb42410c",
+      "status": 200,
+      "url": "https://www.kma.go.kr/busan/html/info/history.jsp"
+    },
+    {
+      "bytes": 69797,
+      "final_url": "https://www.kma.go.kr/busan/html/info/bsob.jsp",
+      "id": "busan-site-history",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/definitions/busan-site-history.html",
+      "receipt": {
+        "bytes": 434,
+        "path": "data/surface_reference/2026-10-26/raw/definitions/busan-site-history.html.source.json",
+        "sha256": "a647ee199bc88b2fa9cbcbfefd434c1337d817225c8d30365008f4c373520825"
+      },
+      "retrieved_at": "2026-10-26T14:02:53.569779+00:00",
+      "sha256": "872a8e7a299b843adec54fc597457b4e065dbae6acee7581f38349c6def50b05",
+      "status": 200,
+      "url": "https://www.kma.go.kr/busan/html/info/bsob.jsp"
+    },
+    {
+      "bytes": 47806,
+      "final_url": "https://testweather.kma.go.kr/metropolitan/html/info/business06.jsp",
+      "id": "seoul-site-history",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/definitions/seoul-site-history.html",
+      "receipt": {
+        "bytes": 476,
+        "path": "data/surface_reference/2026-10-26/raw/definitions/seoul-site-history.html.source.json",
+        "sha256": "207d39f56e32c3f65b5ffaf56cc05a356b16a33473a33940e503a7eacf8307c8"
+      },
+      "retrieved_at": "2026-10-26T14:02:53.890597+00:00",
+      "sha256": "acef400c99d8e63a7e09b73cf36de070540202ea01c8400a2fb57eed9d615876",
+      "status": 200,
+      "url": "https://testweather.kma.go.kr/metropolitan/html/info/business06.jsp"
+    },
+    {
+      "bytes": 141934,
+      "final_url": "https://data.kma.go.kr/tmeta/stn/selectStnDetail.do?isSelectStn=Y&pgmNo=82&stdStnNo=108",
+      "id": "kma-108",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/definitions/kma-108.html",
+      "receipt": {
+        "bytes": 472,
+        "path": "data/surface_reference/2026-10-26/raw/definitions/kma-108.html.source.json",
+        "sha256": "a0be2c49798d0c4ea5ad0dd6f15d0e99bb6781ed43926c5668115b5f24225c1b"
+      },
+      "retrieved_at": "2026-10-26T14:05:29.408624+00:00",
+      "sha256": "5fd2d57f4a70318cc9faac66ce4b8f7bf234c5d303c72fbd4032e4f04051bb88",
+      "status": 200,
+      "url": "https://data.kma.go.kr/tmeta/stn/selectStnDetail.do?isSelectStn=Y&pgmNo=82&stdStnNo=108"
+    },
+    {
+      "bytes": 141956,
+      "final_url": "https://data.kma.go.kr/tmeta/stn/selectStnDetail.do?isSelectStn=Y&pgmNo=82&stdStnNo=159",
+      "id": "kma-159",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/definitions/kma-159.html",
+      "receipt": {
+        "bytes": 472,
+        "path": "data/surface_reference/2026-10-26/raw/definitions/kma-159.html.source.json",
+        "sha256": "5396ca3eb7ba041459f66bd56131f38d9127595f9b121049a0eb47fc17bd4a92"
+      },
+      "retrieved_at": "2026-10-26T14:05:30.104490+00:00",
+      "sha256": "6b162676166d79c858a94dfdf7a8d930befda0339534285f6387fd6a5925eba9",
+      "status": 200,
+      "url": "https://data.kma.go.kr/tmeta/stn/selectStnDetail.do?isSelectStn=Y&pgmNo=82&stdStnNo=159"
+    },
+    {
+      "bytes": 48893,
+      "final_url": "https://minwon.kma.go.kr/main/obvStn.do",
+      "id": "kma-current-instrument-heights",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/definitions/kma-current-instrument-heights.html",
+      "receipt": {
+        "bytes": 398,
+        "path": "data/surface_reference/2026-10-26/raw/definitions/kma-current-instrument-heights.html.source.json",
+        "sha256": "7cf6d57bb528f41b2412bdc008f74fdca907c919aa4ef0071a4bfcd85ad01474"
+      },
+      "retrieved_at": "2026-10-26T14:05:30.727710+00:00",
+      "sha256": "1799a8520e445494e0a3c4b0ae831f737a47140b8acb190d8e10123aebe6bcee",
+      "status": 200,
+      "url": "https://minwon.kma.go.kr/main/obvStn.do"
+    }
+  ],
+  "dependencies": [
+    {
+      "bytes": 1216,
+      "id": "station-list-page",
+      "path": "data/surface_reference/2026-10-26/raw/derived/station-list-page.txt",
+      "sha256": "77edcb18ec5e64b5a2bd5b9ac10299e6927a4dc513b0dd5264a25b127b9a441e"
+    },
+    {
+      "bytes": 1200,
+      "id": "current-parameters",
+      "path": "data/surface_reference/2026-10-26/raw/derived/current-parameters.json",
+      "sha256": "20b95a3253b168914fc82d1860847aec03bf9aa90c4803aba6a433d1e379557c"
+    }
+  ],
+  "forecast_or_health_validation": false,
+  "packets": [
+    {
+      "bytes": 631209,
+      "id": "47108099999",
+      "path": "data/surface_reference/2026-10-26/raw/panels/47108099999.json.gz",
+      "rows": 42460,
+      "sha256": "d6b89fff3632e0198cf86c305eed4854f7b437d0024ed11aa5e45a7a73df600c",
+      "station": "47108099999"
+    },
+    {
+      "bytes": 625363,
+      "id": "47159099999",
+      "path": "data/surface_reference/2026-10-26/raw/panels/47159099999.json.gz",
+      "rows": 42456,
+      "sha256": "5dbf48e0fffb57c256b13f9e5faab00d9d14e10cd0df92180323ac2097d125d5",
+      "station": "47159099999"
+    }
+  ],
+  "policy_effect_validated": false,
+  "profiles": [
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5666667",
+          "longitude": "126.9666667",
+          "rows": 2919
+        }
+      ],
+      "first": "2019-01-01",
+      "last": "2019-12-31",
+      "off_three_hour_grid": 1,
+      "rows": 2919,
+      "station": "47108099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 2919
+        },
+        "wind_speed_ms": {
+          "accepted": 2917,
+          "sentinel": 2
+        }
+      },
+      "year": 2019
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5666667",
+          "longitude": "126.9666667",
+          "rows": 2919
+        }
+      ],
+      "first": "2020-01-01",
+      "last": "2020-12-31",
+      "off_three_hour_grid": 0,
+      "rows": 2919,
+      "station": "47108099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 2919
+        },
+        "wind_speed_ms": {
+          "accepted": 2919
+        }
+      },
+      "year": 2020
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5666667",
+          "longitude": "126.9666667",
+          "rows": 5332
+        }
+      ],
+      "first": "2021-01-01",
+      "last": "2021-12-31",
+      "off_three_hour_grid": 2445,
+      "rows": 5332,
+      "station": "47108099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 5331,
+          "qc_excluded": 1
+        },
+        "wind_speed_ms": {
+          "accepted": 5331,
+          "sentinel": 1
+        }
+      },
+      "year": 2021
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5666667",
+          "longitude": "126.9666667",
+          "rows": 8697
+        }
+      ],
+      "first": "2022-01-01",
+      "last": "2022-12-31",
+      "off_three_hour_grid": 5786,
+      "rows": 8697,
+      "station": "47108099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8697
+        },
+        "wind_speed_ms": {
+          "accepted": 8694,
+          "sentinel": 3
+        }
+      },
+      "year": 2022
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5666667",
+          "longitude": "126.9666667",
+          "rows": 8585
+        }
+      ],
+      "first": "2023-01-01",
+      "last": "2023-12-31",
+      "off_three_hour_grid": 5683,
+      "rows": 8585,
+      "station": "47108099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8578,
+          "qc_excluded": 7
+        },
+        "wind_speed_ms": {
+          "accepted": 8548,
+          "sentinel": 37
+        }
+      },
+      "year": 2023
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5666667",
+          "longitude": "126.9666667",
+          "rows": 8430
+        }
+      ],
+      "first": "2024-01-01",
+      "last": "2024-12-31",
+      "off_three_hour_grid": 5622,
+      "rows": 8430,
+      "station": "47108099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8430
+        },
+        "wind_speed_ms": {
+          "accepted": 8394,
+          "sentinel": 36
+        }
+      },
+      "year": 2024
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5666667",
+          "longitude": "126.9666667",
+          "rows": 5578
+        }
+      ],
+      "first": "2025-01-01",
+      "last": "2025-08-24",
+      "off_three_hour_grid": 3716,
+      "rows": 5578,
+      "station": "47108099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 5576,
+          "qc_excluded": 1,
+          "sentinel": 1
+        },
+        "wind_speed_ms": {
+          "accepted": 5577,
+          "sentinel": 1
+        }
+      },
+      "year": 2025
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "70.96",
+          "latitude": "35.1",
+          "longitude": "129.0333333",
+          "rows": 2919
+        }
+      ],
+      "first": "2019-01-01",
+      "last": "2019-12-31",
+      "off_three_hour_grid": 1,
+      "rows": 2919,
+      "station": "47159099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 2919
+        },
+        "wind_speed_ms": {
+          "accepted": 2917,
+          "sentinel": 2
+        }
+      },
+      "year": 2019
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "70.96",
+          "latitude": "35.1",
+          "longitude": "129.0333333",
+          "rows": 2919
+        }
+      ],
+      "first": "2020-01-01",
+      "last": "2020-12-31",
+      "off_three_hour_grid": 0,
+      "rows": 2919,
+      "station": "47159099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 2919
+        },
+        "wind_speed_ms": {
+          "accepted": 2917,
+          "sentinel": 2
+        }
+      },
+      "year": 2020
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "70.96",
+          "latitude": "35.1",
+          "longitude": "129.0333333",
+          "rows": 5332
+        }
+      ],
+      "first": "2021-01-01",
+      "last": "2021-12-31",
+      "off_three_hour_grid": 2445,
+      "rows": 5332,
+      "station": "47159099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 5330,
+          "qc_excluded": 1,
+          "sentinel": 1
+        },
+        "wind_speed_ms": {
+          "accepted": 5331,
+          "sentinel": 1
+        }
+      },
+      "year": 2021
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "70.96",
+          "latitude": "35.1",
+          "longitude": "129.0333333",
+          "rows": 8691
+        }
+      ],
+      "first": "2022-01-01",
+      "last": "2022-12-31",
+      "off_three_hour_grid": 5782,
+      "rows": 8691,
+      "station": "47159099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8683,
+          "qc_excluded": 2,
+          "sentinel": 6
+        },
+        "wind_speed_ms": {
+          "accepted": 8665,
+          "sentinel": 26
+        }
+      },
+      "year": 2022
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "70.96",
+          "latitude": "35.1",
+          "longitude": "129.0333333",
+          "rows": 8587
+        }
+      ],
+      "first": "2023-01-01",
+      "last": "2023-12-31",
+      "off_three_hour_grid": 5687,
+      "rows": 8587,
+      "station": "47159099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8579,
+          "qc_excluded": 8
+        },
+        "wind_speed_ms": {
+          "accepted": 8586,
+          "sentinel": 1
+        }
+      },
+      "year": 2023
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "70.96",
+          "latitude": "35.1",
+          "longitude": "129.0333333",
+          "rows": 8430
+        }
+      ],
+      "first": "2024-01-01",
+      "last": "2024-12-31",
+      "off_three_hour_grid": 5621,
+      "rows": 8430,
+      "station": "47159099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8424,
+          "qc_excluded": 5,
+          "sentinel": 1
+        },
+        "wind_speed_ms": {
+          "accepted": 8425,
+          "sentinel": 5
+        }
+      },
+      "year": 2024
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "70.96",
+          "latitude": "35.1",
+          "longitude": "129.0333333",
+          "rows": 5578
+        }
+      ],
+      "first": "2025-01-01",
+      "last": "2025-08-24",
+      "off_three_hour_grid": 3716,
+      "rows": 5578,
+      "station": "47159099999",
+      "variables": {
+        "temperature_c": {
+          "accepted": 5577,
+          "sentinel": 1
+        },
+        "wind_speed_ms": {
+          "accepted": 5574,
+          "sentinel": 4
+        }
+      },
+      "year": 2025
+    }
+  ],
+  "source_files": [
+    {
+      "bytes": 998054,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2019/47108099999.csv",
+      "id": "2019-47108099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2019-47108099999.csv",
+      "receipt": {
+        "bytes": 471,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2019-47108099999.csv.source.json",
+        "sha256": "e185f5e37c255b6f616c3ae6e4595f757d8754435504dc7772965b0bd4a6d265"
+      },
+      "retrieved_at": "2026-10-26T00:43:30.005619+00:00",
+      "sha256": "977fb25574ac9bf370e4517ec60cb04e0e94f4bd3795999416cfdb5015f0efb0",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2019/47108099999.csv"
+    },
+    {
+      "bytes": 1005174,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2020/47108099999.csv",
+      "id": "2020-47108099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2020-47108099999.csv",
+      "receipt": {
+        "bytes": 472,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2020-47108099999.csv.source.json",
+        "sha256": "18b815dc657423763f797230e975c69c0a77991decc7eda86e44936b6bc9d903"
+      },
+      "retrieved_at": "2026-10-26T00:43:35.209041+00:00",
+      "sha256": "4d54f116ced6189519b0cd514e9ad167956324ddfeb0e56d15957e6b3f0293af",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2020/47108099999.csv"
+    },
+    {
+      "bytes": 1765217,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2021/47108099999.csv",
+      "id": "2021-47108099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2021-47108099999.csv",
+      "receipt": {
+        "bytes": 472,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2021-47108099999.csv.source.json",
+        "sha256": "6989bbfe1f0804557949de908161bc2e9f24c036b7d97b270f38eb2d62d6e6f3"
+      },
+      "retrieved_at": "2026-10-26T00:43:40.777544+00:00",
+      "sha256": "b67a75a26e921d95e79de4b059408fc3c9bea41ea876549f009eb8ceac7f8091",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2021/47108099999.csv"
+    },
+    {
+      "bytes": 2971320,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2022/47108099999.csv",
+      "id": "2022-47108099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2022-47108099999.csv",
+      "receipt": {
+        "bytes": 472,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2022-47108099999.csv.source.json",
+        "sha256": "d026fda0bac1184e89708a0829b9be3574a33dbf7bf0992b3658f395e1660c15"
+      },
+      "retrieved_at": "2026-10-26T00:43:46.971318+00:00",
+      "sha256": "a34aa409da2ab0651da991736c9dd99517d277d1eb07e7b5428e182e9c151648",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2022/47108099999.csv"
+    },
+    {
+      "bytes": 2864935,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2023/47108099999.csv",
+      "id": "2023-47108099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2023-47108099999.csv",
+      "receipt": {
+        "bytes": 415,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2023-47108099999.csv.source.json",
+        "sha256": "31b6f197f82fb48510b4b4696e2cfeb96b5502e7443dd0ab2f05e35b0b11f2bf"
+      },
+      "retrieved_at": "2026-10-26T00:15:45.171792+00:00",
+      "sha256": "a348e3aff7ff008551e8003e1610de7267fe921cab957b019e5c68f50997518b",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2023/47108099999.csv"
+    },
+    {
+      "bytes": 2969340,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/47108099999.csv",
+      "id": "2024-47108099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2024-47108099999.csv",
+      "receipt": {
+        "bytes": 472,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2024-47108099999.csv.source.json",
+        "sha256": "1dd389a18d4b9974fa6d4a8c6c129e1bcd67c93c74b6aed6969b7dd1ebbf95d0"
+      },
+      "retrieved_at": "2026-10-26T00:43:53.422807+00:00",
+      "sha256": "f8586d857a3ae59584c535867eb1e594daea9402315fd569321ebd9ffcd19064",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/47108099999.csv"
+    },
+    {
+      "bytes": 1973628,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/47108099999.csv",
+      "id": "2025-47108099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2025-47108099999.csv",
+      "receipt": {
+        "bytes": 472,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2025-47108099999.csv.source.json",
+        "sha256": "211de51ec3b78b189bcddaa4cbb1b318d86982a912316f54e16a63606625b31d"
+      },
+      "retrieved_at": "2026-10-26T00:43:59.840023+00:00",
+      "sha256": "edd37dda70f759f835f3bd5492f47aa299c0a724958755676ede01933da2d46b",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/47108099999.csv"
+    },
+    {
+      "bytes": 958085,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2019/47159099999.csv",
+      "id": "2019-47159099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2019-47159099999.csv",
+      "receipt": {
+        "bytes": 471,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2019-47159099999.csv.source.json",
+        "sha256": "9c795ad6e2db41315975c198a2852b604d260b9552bf0c21c4d9525016fe7720"
+      },
+      "retrieved_at": "2026-10-26T00:43:32.573206+00:00",
+      "sha256": "f0c979469d1e10f31a59fce6628e7da757b4283a6a4db7685ef547e4cf4395ab",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2019/47159099999.csv"
+    },
+    {
+      "bytes": 964872,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2020/47159099999.csv",
+      "id": "2020-47159099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2020-47159099999.csv",
+      "receipt": {
+        "bytes": 471,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2020-47159099999.csv.source.json",
+        "sha256": "f5576ec146285a9d1043d7d6211a820fe369f6c149d887512aabbca35e082999"
+      },
+      "retrieved_at": "2026-10-26T00:43:37.859644+00:00",
+      "sha256": "ce691cd9ab36f20a147173af69c109008c08a8698c241c7f07e567502be0fd36",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2020/47159099999.csv"
+    },
+    {
+      "bytes": 1702861,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2021/47159099999.csv",
+      "id": "2021-47159099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2021-47159099999.csv",
+      "receipt": {
+        "bytes": 472,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2021-47159099999.csv.source.json",
+        "sha256": "abfd9d95f2f53244b94a219224dc3cad5d1d3b05abe0d7b7a86b105756be71d4"
+      },
+      "retrieved_at": "2026-10-26T00:43:43.587126+00:00",
+      "sha256": "ae0b33bef6000388141e6fbb70552df10e7c216106d1d2e3639727c3c24c13d2",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2021/47159099999.csv"
+    },
+    {
+      "bytes": 2862951,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2022/47159099999.csv",
+      "id": "2022-47159099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2022-47159099999.csv",
+      "receipt": {
+        "bytes": 472,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2022-47159099999.csv.source.json",
+        "sha256": "6fc3926954486e0f6f7dbcbf917e156c2db03478dbe3ee3a0ee638c4794fa20d"
+      },
+      "retrieved_at": "2026-10-26T00:43:50.037428+00:00",
+      "sha256": "363f1326cb1a4c77796ebab014c11c62133eb8e3a5cabeccdbd01c303303f752",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2022/47159099999.csv"
+    },
+    {
+      "bytes": 2763540,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2023/47159099999.csv",
+      "id": "2023-47159099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2023-47159099999.csv",
+      "receipt": {
+        "bytes": 415,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2023-47159099999.csv.source.json",
+        "sha256": "414db032c479fca23f2dec87035962fbbe032d726e52e1a266b7c957ca33fc10"
+      },
+      "retrieved_at": "2026-10-26T00:15:48.289623+00:00",
+      "sha256": "778d4dd1fdd35d4f4d014ff844e64a4c37d6a14601224e37c40af10269279ae6",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2023/47159099999.csv"
+    },
+    {
+      "bytes": 2923235,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/47159099999.csv",
+      "id": "2024-47159099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2024-47159099999.csv",
+      "receipt": {
+        "bytes": 472,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2024-47159099999.csv.source.json",
+        "sha256": "bda156ec4ffd7a8dcc5cc154cbf97f38d55f99e1c8a9006866eed3d639ba4882"
+      },
+      "retrieved_at": "2026-10-26T00:43:56.565774+00:00",
+      "sha256": "11924bd05367a9e03b6dd35a07668ab884177c149f64c09ef2d3d545684924f2",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/47159099999.csv"
+    },
+    {
+      "bytes": 1918342,
+      "final_url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/47159099999.csv",
+      "id": "2025-47159099999",
+      "method": "GET",
+      "path": "data/surface_reference/2026-10-26/raw/archives/2025-47159099999.csv",
+      "receipt": {
+        "bytes": 472,
+        "path": "data/surface_reference/2026-10-26/raw/archives/2025-47159099999.csv.source.json",
+        "sha256": "77782ac0d0fba37e4be42a301986d07f2317a31e26144f7ab671860c56816ec2"
+      },
+      "retrieved_at": "2026-10-26T00:44:02.851296+00:00",
+      "sha256": "be99e719ae079e65650a045d4db0cd0924e265c0fa1039a878b938e2776d52c1",
+      "status": 200,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/47159099999.csv"
+    }
+  ],
+  "source_snapshot_sha256": {
+    "47108099999": "ec4b37ec8f739333398eab66d06912262dbf7708a5b7d48ab2d65d781fbb06b9",
+    "47159099999": "102c25d40b3d856ea4729cb5b03eb3a1d984486df0ee9419345cd03f7db4c3c9"
+  },
+  "total_raw_records": 84916,
+  "unique_station_utc_keys": true,
+  "version": 1
+}
