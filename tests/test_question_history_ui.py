@@ -65,6 +65,32 @@ def test_source_revision_invalidates_context(app,monkeypatch):
     app.run();assert not app.get('download_button') and app.session_state['tested_history'] is None
 
 
+def test_downloads_use_current_payload_identity_without_rerunning(app):
+    from clicomap.reporting.question_history import download_artifacts
+    from streamlit.runtime.memory_media_file_storage import _calculate_file_id
+    app.date_input(key='qh_start').set_value(date(2025,1,1))
+    app.button(key='qh_calculate').click().run()
+    record=app.session_state['tested_history']
+    files={file['format']:file for file in download_artifacts(record)['files']}
+    initial_urls={}
+    for button in app.get('download_button'):
+        file=files[button.key.removeprefix('qh_')]
+        expected=_calculate_file_id(file['data'],file['mime'],file['file_name'])
+        assert button.proto.ignore_rerun and expected in button.proto.url
+        initial_urls[button.key]=button.proto.url
+    assert any(record['content_hash'][:12] in item.value for item in app.caption)
+    app.selectbox(key='qh_plot_window').select('prior-2024').run()
+    assert app.session_state['tested_history']==record
+    assert {b.key:b.proto.url for b in app.get('download_button')}==initial_urls
+    app.number_input(key='qh_days').set_value(3).run()
+    assert not app.get('download_button')
+    app.button(key='qh_calculate').click().run()
+    assert not app.exception
+    changed=app.session_state['tested_history']
+    assert changed['content_hash']!=record['content_hash']
+    assert all(b.proto.url!=initial_urls[b.key] for b in app.get('download_button'))
+
+
 def test_answer_targets_are_saved_and_changes_invalidate_old_observation_downloads(app):
     script="""import streamlit as st
 from clicomap.dashboard.question_history import render

@@ -1,6 +1,8 @@
 """Portable historical context with identical chart/table values across UI and report."""
 import csv
+from copy import deepcopy
 from datetime import date,datetime
+from hashlib import sha256
 from html import escape
 import io
 from urllib.parse import urlsplit
@@ -348,6 +350,29 @@ def html_report(doc):
     return ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>ClicoMap 과거 관측 근거</title><style>body{font:16px/1.65 system-ui;max-width:1100px;margin:32px auto;padding:0 24px;color:#183442}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cfd8df;padding:8px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}.scroll{overflow:auto}svg{max-width:100%;height:auto}h2,h3{color:#12617d}</style>'+
         fragment(doc)+'<details><summary>전체 일별 기록</summary><pre>'+escape(dumps(doc))+'</pre></details></html>')
+
+
+def download_artifacts(doc):
+    """Freeze one record and give each exact payload its own media identity.
+
+    Large-file media caches may sample the payload. Including its full digest in
+    the filename also separates equal-size files changed outside those samples.
+    Renderer changes are covered even when the record itself is unchanged.
+    """
+    snapshot=deepcopy(doc)
+    payloads=(('html',html_report(snapshot),'text/html'),
+              ('csv',csv_report(snapshot),'text/csv'),
+              ('json',dumps(snapshot)+'\n','application/json'))
+    window=next(w for w in snapshot['windows'] if w['id']=='requested')
+    prefix=(f"question-history-{snapshot['request']['region']}-"
+            f"{window['start']}-{window['end']}-{snapshot['content_hash'][:12]}")
+    files=[]
+    for extension,text,mime in payloads:
+        data=text.encode('utf-8');digest=sha256(data).hexdigest()
+        files.append(dict(format=extension,data=data,mime=mime,sha256=digest,
+                          file_name=f'{prefix}-{digest}.{extension}'))
+    return dict(record_hash=snapshot['content_hash'],region_name=snapshot['request']['region_name'],
+                start=window['start'],end=window['end'],files=files)
 
 
 def csv_report(doc):

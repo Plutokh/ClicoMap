@@ -4,8 +4,8 @@ import streamlit as st
 from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.question_history import load_history,revisions,load_policy_cases,case_revisions
 from clicomap.planning.question_history import assess
-from clicomap.planning.documents import dumps,fingerprint
-from clicomap.reporting.question_history import summary,review_answer,window_rows,model_rows,weather_rows,chart_svg,model_chart_svg,model_daily_rows,html_report,csv_report
+from clicomap.planning.documents import fingerprint
+from clicomap.reporting.question_history import summary,review_answer,window_rows,model_rows,weather_rows,chart_svg,model_chart_svg,model_daily_rows,download_artifacts
 
 
 @st.cache_data(max_entries=8,show_spinner=False)
@@ -242,9 +242,10 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
         with st.expander('기상·일별 자료·출처'):
             st.dataframe(weather_rows(doc),hide_index=True,width='stretch');st.dataframe(doc['daily'],hide_index=True,width='stretch')
             st.json(doc['source_snapshot'],expanded=False)
-    a,b,c=st.columns(3)
-    a.download_button('관측 근거 HTML',html_report(doc),'question-history.html','text/html',key='qh_html')
-    b.download_button('관측 근거 CSV',csv_report(doc),'question-history.csv','text/csv',key='qh_csv')
-    c.download_button('관측 근거 JSON',dumps(doc)+'\n','question-history.json','application/json',key='qh_json')
+    bundle=download_artifacts(doc)
+    st.caption(f"다운로드 기록: {bundle['region_name']} · {bundle['start']}부터 {bundle['end']}까지 · 기록 ID {bundle['record_hash'][:12]}")
+    for column,file in zip(st.columns(3),bundle['files']):
+        column.download_button('관측 근거 '+file['format'].upper(),file['data'],file['file_name'],file['mime'],
+                               key='qh_'+file['format'],on_click='ignore')
     st.caption('관측 검토는 독립 첨부자료입니다. 차량 기본 도우미 보고서에는 선택 기록과 정책 요청의 지역·기간 일치 여부를 함께 담습니다. 개별 설비 계산의 감축량에 자동 적용하지 않습니다.')
     return doc
