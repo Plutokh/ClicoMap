@@ -135,6 +135,33 @@ def test_weather_archive_failure_keeps_actual_pm_and_missing_notice(monkeypatch)
     assert 'pm_clock_context' in doc and 'weather_clock_context' not in doc
 
 
+def test_frozen_weather_context_validation_is_pure_without_data_loader_or_files(monkeypatch):
+    from pathlib import Path
+    from clicomap.data_access import weather_clock as loader
+    from clicomap.planning.weather_clock import checked_context
+    _,_,doc=real_inputs();context=doc['weather_clock_context']
+    def forbidden(*args,**kwargs):raise AssertionError('A frozen calculation must not read files or call a data loader')
+    monkeypatch.setattr(loader,'verify_snapshot',forbidden)
+    monkeypatch.setattr(Path,'read_bytes',forbidden);monkeypatch.setattr(Path,'read_text',forbidden)
+    checked_context(context,doc['windows'],doc['policy_case_comparison']['announcement'],doc['daily'],doc['source_snapshot']['weather'],doc['pm_clock_context'])
+
+
+def test_pure_reviewed_receipts_cover_the_approved_geographies():
+    from clicomap.data_access.weather_clock import verified_archive
+    from clicomap.planning.weather_clock import REGIONAL_RECEIPTS
+    manifest,_=verified_archive()
+    assert len(REGIONAL_RECEIPTS)==250 and REGIONAL_RECEIPTS==manifest['regional_checksums']
+
+
+def test_pure_source_receipt_rejects_altered_metadata_and_missing_fields():
+    from clicomap.planning.weather_clock import verify_source_snapshot
+    _,_,doc=real_inputs();original=doc['weather_clock_context']['source_version']
+    source=deepcopy(original);source['verified_sources'][0]['bytes']+=1
+    with pytest.raises(ValueError,match='검수 원문'):verify_source_snapshot(source)
+    source=deepcopy(original);source.pop('verified_sources')
+    with pytest.raises(ValueError,match='필수 항목'):verify_source_snapshot(source)
+
+
 def test_report_exports_keep_all_windows_and_reconstruct_frozen_document():
     from clicomap.reporting.question_history import csv_report,html_report
     from clicomap.planning.documents import dumps
