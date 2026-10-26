@@ -140,6 +140,8 @@ def test_report_exports_keep_all_windows_and_reconstruct_frozen_document():
     from clicomap.planning.documents import dumps
     from clicomap.reporting.weather_clock import chart_svg
     _,_,doc=real_inputs();original=dumps(doc);html=html_report(doc);text=csv_report(doc)
+    restored=json.loads(original)
+    assert html_report(restored)==html and csv_report(restored)==text
     rows=list(csv.DictReader(io.StringIO(text.removeprefix('\ufeff'))))
     parts=[json.loads(r['value_json']) for r in rows if r['section']=='document_chunk']
     assert ''.join(parts)==original

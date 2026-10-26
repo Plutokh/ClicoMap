@@ -30,7 +30,7 @@ def daily_rows(context):
     return [dict(기간=window_label(r['window']),날짜=r['date'],공고일기준일=r['relative_day'],변수=FIELDS[f][0],단위=FIELDS[f][1],
         집계='구간 누적강수 합' if FIELDS[f][2]=='accum' else '정시 순간값 표본평균',표본=f"{v['valid_samples']}/{v['expected_samples']}",값=v['value'],
         기존24시간값=r['legacy_daily_reconciliation'][f]['existing_daily_value'],기존24시간대조=r['legacy_daily_reconciliation'][f]['matches'])
-        for r in context['daily'] for f,v in r['variables'].items()]
+        for r in context['daily'] for f in FIELDS for v in [r['variables'][f]]]
 
 
 def source_rows(context,stamp):
@@ -40,7 +40,8 @@ def source_rows(context,stamp):
     sources={s['id']:s for s in context['source_version']['verified_sources']};profiles={p['source_id']:p for p in context['source_version']['profiles']}
     native=dict(wind_speed_mean_ms='u10/v10',pblh_m='blh',temperature_2m_c='t2m',precipitation_mm='tp')
     rows=[]
-    for f,v in selected['variables'].items():
+    for f in FIELDS:
+        v=selected['variables'][f]
         for sample in v['samples']:
             source=sources.get(sample['source_id']);profile=profiles.get(sample['source_id']);short=native[f].split('/')[0]
             rows.append(dict(KST날짜=stamp,변수=FIELDS[f][0],원본변수=native[f],종류=FIELDS[f][2],UTC유효시각=sample['utc'],
