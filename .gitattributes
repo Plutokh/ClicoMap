@@ -98,3 +98,4 @@ data/surface_reference/*/*.json text eol=lf
 data/ghcnh_reference/*/*.json text eol=lf
 clicomap/pipeline/era5_collect.py text eol=lf
 data/capss_inventory/2026-10-27/*.json text eol=lf
+data/integrated_inventory/2026-10-27/*.json text eol=lf
