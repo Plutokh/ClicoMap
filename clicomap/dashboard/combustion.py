@@ -83,6 +83,15 @@ def render():
             st.download_button('연소·전기화 보고서 HTML',html_report(doc,sources),'combustion-review.html','text/html',key='cb_html')
             st.download_button('연소·전기화 계산 CSV',csv_report(doc),'combustion-review.csv','text/csv',key='cb_csv')
             st.download_button('연소·전기화 입력·결과 JSON',dumps(doc),'combustion-review.json','application/json',key='cb_json')
+            with st.expander('통합평가 공동 원장 · 다른 물질과 공통 비용'):
+                from clicomap.planning.integrated_physical import assess_combustion_joint,matrix_rows
+                joint=assess_combustion_joint(data,site,power,actuals,doc['inputs'])
+                st.caption('단위 t/사례기간. 현장 대체량에서 전력 상류 증감을 차감합니다. 빈칸은 미평가 또는 필수 자료 부족입니다.')
+                st.dataframe(matrix_rows(joint),hide_index=True,width='stretch')
+                st.caption(joint['costs']['basis'])
+                stages=dict(emissions='배출',concentration='농도',exposure='노출',health='건강',welfare='후생·비용')
+                st.dataframe([dict(단계=stages[s['stage']],상태='부분 계산' if s['status']=='partial' else '미연결',필요_근거=s['reason']) for s in joint['stages']],hide_index=True,width='stretch')
+                st.download_button('원래 물리모형과 공동 원장 저장',dumps(joint),'integrated-physical-case.json','application/json',key='cb_joint_json')
     with st.expander('연소 계수·다른 정책 단위감축량·미확보 근거'):
         st.dataframe(pd.DataFrame(data['catalog']['factors'])[['label','nox','pm25','coefficient_unit','controlled','locator']],hide_index=True)
         p=data['catalog']['boiler_program_reference']

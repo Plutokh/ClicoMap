@@ -13,7 +13,18 @@ def exports(result):
         return '<table><tr>'+''.join('<th>'+esc(k)+'</th>' for k in keys)+'</tr>'+''.join('<tr>'+''.join('<td>'+esc(r.get(k))+'</td>' for k in keys)+'</tr>' for r in rows)+'</table>'
     payload=json.dumps(result,ensure_ascii=False,indent=2,sort_keys=True,allow_nan=False)
     html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>'+esc(result['title'])+'</title><style>body{max-width:1100px;margin:40px auto;padding:0 24px;font:15px/1.8 system-ui;color:#173338}h1,h2{color:#164e50}table{border-collapse:collapse;width:100%;margin:18px 0}td,th{padding:10px;border:1px solid #dbe5e5;text-align:left}th{background:#eff7f5}pre{white-space:pre-wrap;overflow-wrap:anywhere}li{margin:8px 0}</style><h1>'+esc(result['title'])+'</h1><p>'+esc(result['summary'])+'</p><h2>결과</h2>'+table(result['metrics'],['label','value','unit','basis'])+'<h2>사용한 조건과 근거</h2>'+table(result['inputs'],['label','value','unit','basis','source'])+'<h2>해석 범위</h2><ul>'+''.join('<li>'+esc(x)+'</li>' for x in result['limitations'])+'</ul><details><summary>재현 가능한 계산 기록</summary><pre>'+esc(payload)+'</pre></details></html>'
-    buf=io.StringIO(newline='');writer=csv.writer(buf);writer.writerow(['항목','값','단위','구분'])
-    for row in result['metrics']:
-        writer.writerow([json.dumps({'text':v},ensure_ascii=False) if isinstance(v,str) else v for v in [row['label'],row['value'],row['unit'],row['basis']]])
+    buf=io.StringIO(newline='');writer=csv.writer(buf)
+    safe=lambda values:[json.dumps({'text':v},ensure_ascii=False) if isinstance(v,str) else v for v in values]
+    if result.get('stages'):
+        extra=''.join('<h2>'+esc(title)+'</h2>'+table(result['tables'][title],sorted(result['tables'][title][0])) for title in sorted(result['tables']) if result['tables'][title])
+        extra+='<h2>물질별 공동 배출 원장과 근거</h2>'+table(result['rows'],sorted(result['rows'][0]))
+        extra+='<h2>통합평가 연결 상태</h2>'+table(result['stages'],['stage','status','reason'])
+        html=html.replace('<h2>사용한 조건과 근거</h2>',extra+'<h2>사용한 조건과 근거</h2>',1)
+        from .integrated_policy import export_rows
+        writer.writerow(['계산 구분','후보','물질','지표','값','단위','구분','근거'])
+        writer.writerows(safe(row) for row in export_rows(result['document']))
+    else:
+        writer.writerow(['항목','값','단위','구분'])
+        for row in result['metrics']:
+            writer.writerow(safe([row['label'],row['value'],row['unit'],row['basis']]))
     return dict(html=html,csv=buf.getvalue().encode('utf-8-sig'),json=payload)

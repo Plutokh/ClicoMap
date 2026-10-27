@@ -13,6 +13,13 @@ NUMBERS = {'days', 'years', 'budget_million', 'minimum_tonnes', 'discount_pct', 
     'base_airborne', 'policy_airborne'}
 TEXT = {'region', 'start', 'group', 'objective', 'policy', 'specialist_kind', 'voc_basis', 'voc_program'}
 FIELDS = NUMBERS | TEXT
+SPECIES_KEYS={'NOx':'nox','SOx':'sox','PM2.5':'pm25','VOC':'voc','NH3':'nh3','CO':'co','PM10':'pm10','TSP':'tsp','BC':'bc'}
+SPECIES_PATTERNS={'NOx':r'NOx|질소산화물','SOx':r'SOx|황산화물','PM2.5':r'PM[- ]?2\.5|초미세먼지',
+    'VOC':r'VOCs?|휘발성유기화합물','NH3':r'NH3|암모니아','CO':r'CO(?!2)|일산화탄소',
+    'PM10':r'PM[- ]?10','TSP':r'TSP|총부유먼지','BC':r'BC|블랙카본'}
+RATE_FIELDS={prefix+key+'_pct' for key in SPECIES_KEYS.values() for prefix in ('','industrial_','vehicle_')}
+NUMBERS.update(RATE_FIELDS|{key+'_minimum_tonnes' for key in SPECIES_KEYS.values()}|{'activity_pct','industrial_activity_pct','vehicle_activity_pct'})
+TEXT.add('primary_pollutant');FIELDS=NUMBERS|TEXT
 LABELS = {'days':'시행 일수','years':'평가 연수','budget_million':'총지출 예산','minimum_tonnes':'최소 감축 목표','discount_pct':'할인율',
     'reduction_pct':'도로 NOx 순감축 목표','industrial_reduction_pct':'산업 NOx 순감축 목표','investment':'초기비','operating':'반복 운영비','savings':'반복 절감액',
     'base_year':'배출 기준연도','price_year':'가격 기준연도','year':'출처 연도','area_m2':'실 면적','height_m':'높이','volume_m3':'실 체적','initial_ug_m3':'시작 실내 PM2.5',
@@ -26,6 +33,9 @@ SPECIALISTS = [
     ('vehicle', r'차종|차령|연식|배출계수|주행거리|주행량|디젤|경유'),
     ('road_dust', r'도로\s*청소|노면|재비산|살수'), ('farm', r'축산|축사|돈사|분뇨|암모니아'),
     ('cooking', r'조리|후드|음식점|급식'), ('history', r'과거|관측|시계열|전후|공고|발령')]
+LABELS.update({prefix+key+'_pct':({'industrial_':'산업 ','vehicle_':'차량 '}.get(prefix,''))+species+' 순감축률' for species,key in SPECIES_KEYS.items() for prefix in ('','industrial_','vehicle_')})
+LABELS.update({key+'_minimum_tonnes':species+' 최소 감축량' for species,key in SPECIES_KEYS.items()})
+LABELS.update(primary_pollutant='추천 대표 물질',activity_pct='공통 활동 감소율',industrial_activity_pct='산업 공통 활동 감소율')
 
 
 def _num(text, pattern):
@@ -40,11 +50,12 @@ def _money(text, label):
 
 
 def local(text, regions, previous_route=None, today=None):
-    t = text.replace('㎥', 'm3').replace('㎡', 'm2').replace('m³', 'm3').replace('m²', 'm2').replace('μ', 'µ')
+    t = text.replace('㎥', 'm3').replace('㎡', 'm2').replace('m³', 'm3').replace('m²', 'm2').replace('μ', 'µ').replace('ₓ','x').replace('₃','3')
     fields = {}; issues = []; route = None
     if re.search(r'지원.*(?:분석|정책)|뭘.*(?:할|계산)|사용법|도움말', t):route = 'help'
     hits = [key for key, pattern in [('indoor', r'공기청정|실내|CADR|교실|환기'),
-        ('voc', r'VOC|도료|용제|수성|유기화합물'), ('shore', r'육상전력|육상전원|나라호|AMP|항만|선박')] if re.search(pattern,t,re.I)]
+        ('voc', r'도료|용제|수성|VOC[^;\n]{0,20}(?:함유|사업(?!장)|도장|인쇄|세탁)|(?:^VOC$)'), ('shore', r'육상전력|육상전원|나라호|AMP|항만|선박')] if re.search(pattern,t,re.I)]
+    if re.search(r'VOC',t,re.I) and not hits and not re.search(r'차량|통행|사업장|산업|정책.*비교|NOx|SOx|예산|기준|감축|감소|증가',t,re.I):hits.append('voc')
     if len(hits)>1:issues.append('서로 다른 모델의 결과는 단위가 달라 한 순위로 비교할 수 없습니다. 먼저 검토할 분야를 선택해 주세요.')
     elif hits:route=hits[0]
     elif route is None:
@@ -109,7 +120,30 @@ def local(text, regions, previous_route=None, today=None):
     if n is not None:fields['reduction_pct']=n
     n=_num(t,r'(?:산업|사업장)[^%\n]{0,18}?(?:NOx|배출|목표)[^%\n]{0,15}?(-?\d+(?:\.\d+)?)\s*%')
     if n is not None:fields['industrial_reduction_pct']=n
-    if re.search(r'(?:규제|준수|감소|감축)[^%]{0,10}-\d+\s*%|(?:1\d{2}|[2-9]\d{2,})\s*%',t):
+    for species,key in SPECIES_KEYS.items():
+        alias='(?:'+SPECIES_PATTERNS[species]+')'
+        for match in re.finditer(r'(?<![A-Za-z])(?:(산업|사업장|차량|도로)\s*(?:후보\s*)?)?'+alias+r'\s*(?:순감축률|순감축\s*목표|감축|감소|증가|은|는|을|를|:|=)?\s*(-?\d+(?:\.\d+)?)\s*%\s*(감축|감소|증가)?',t,re.I):
+            scope=match[1]
+            if scope is None:
+                clause=re.split(r'[;\n]',t[:match.start()])[-1]
+                cues=re.findall(r'(산업|사업장|차량|도로)\s*(?:후보\s*)?(?:'+'|'.join(SPECIES_PATTERNS.values())+')',clause,re.I)
+                if cues:scope=cues[-1]
+            prefix='industrial_' if scope in ('산업','사업장') else 'vehicle_' if scope in ('차량','도로') else ''
+            value=float(match[2]);increase='증가' in match[0]
+            if value<0:issues.append('배출 증가를 뜻한다면 양수 비율과 증가를 함께 적어주세요. 예: SOx 5% 증가.')
+            fields[prefix+key+'_pct']=-abs(value) if increase else value
+            if species=='NOx' and increase:
+                fields.pop(prefix+'reduction_pct',None)
+        n=_num(t,alias+r'\s*(?:최소\s*(?:감축\s*)?(?:목표\s*)?|감축\s*목표\s*|목표\s*)(-?\d+(?:\.\d+)?)\s*(?:t|톤)')
+        if n is None:n=_num(t,r'최소\s*'+alias+r'\s*(?:감축\s*)?(?:목표\s*)?(-?\d+(?:\.\d+)?)\s*(?:t|톤)')
+        if n is not None:fields[key+'_minimum_tonnes']=n
+        if re.search(alias+r'\s*(?:을|를)?\s*(?:대표|기준|우선|감축량\s*최대)|(?:대표|기준|우선)\s*(?:물질\s*)?'+alias,t,re.I):fields['primary_pollutant']=species
+    n=_num(t,r'(?:공통\s*활동량|모든\s*물질의?\s*활동량)\s*(?:을|은|:)?\s*(?:감축|감소)?\s*(\d+(?:\.\d+)?)\s*%')
+    if n is not None:fields['activity_pct']=n
+    if any(key+'_minimum_tonnes' in fields for key in SPECIES_KEYS.values()):fields.pop('minimum_tonnes',None)
+    if any(k in fields for k in ('vehicle_nox_pct','industrial_nox_pct')) and 'nox_pct' not in fields:
+        fields.pop('reduction_pct',None);fields.pop('industrial_reduction_pct',None)
+    if not RATE_FIELDS&fields.keys() and re.search(r'(?:규제|준수|감소|감축)[^%]{0,10}-\d+\s*%|(?:1\d{2}|[2-9]\d{2,})\s*%',t):
         for v in re.findall(r'(-?\d+(?:\.\d+)?)\s*%',t):
             if not 0<=float(v)<=100:issues.append('비율은 0~100% 안이어야 합니다. 의도한 비율을 다시 알려주세요.');break
     # Physical inputs with explicit labels/units. New derived inputs are not limited by old widgets.
@@ -154,12 +188,14 @@ def validate(fields, regions):
         if key in NUMBERS:
             if type(value) not in (int,float) or not math.isfinite(value):raise ValueError('숫자와 단위를 다시 알려주세요.')
             upper=100 if key.endswith('_pct') or key in ('base_airborne','policy_airborne') else 1 if key=='penetration' else 1e12
-            if not 0<=value<=upper:raise ValueError(f'{LABELS.get(key,key)}: 허용 범위(0~{upper:g})를 벗어났습니다. 의도한 값을 다시 알려주세요.')
+            lower=-1000 if key in RATE_FIELDS else 0
+            if not lower<=value<=upper:raise ValueError(f'{LABELS.get(key,key)}: 허용 범위({lower:g}~{upper:g})를 벗어났습니다. 의도한 값을 다시 알려주세요.')
             if key in ('days','years','year','base_year','price_year') and not float(value).is_integer():raise ValueError('기간·연도는 정수로 알려주세요.')
     if 'days' in fields and not 1<=fields['days']<=30:raise ValueError('단기 계산은 1~30일입니다. 기간을 나누거나 장기 투자로 검토할까요?')
     if 'years' in fields and not 1<=fields['years']<=5:raise ValueError('현재 장기 비교는 1~5년입니다. 평가 연수를 다시 알려주세요.')
     if 'region' in fields and fields['region'] not in {r['code'] for r in regions}:raise ValueError('대상 시도·시군구를 다시 알려주세요.')
     for key,allowed in [('group',{'short','long'}),('objective',{'max_reduction','min_cost','min_unit_cost'}),
+        ('primary_pollutant',set(SPECIES_KEYS)),
         ('policy',{'vehicle_restriction','industrial_operation','ev_transition','industrial_control'}),('voc_basis',{'volume','mass'})]:
         if key in fields and fields[key] not in allowed:raise ValueError('지원하는 정책·단위 범위를 다시 확인해 주세요.')
     if 'start' in fields and date.fromisoformat(fields['start']).isoformat()!=fields['start']:raise ValueError('시작일을 YYYY-MM-DD로 알려주세요.')
@@ -180,6 +216,7 @@ def llm_patch(text, context, regions, config):
     values={}
     # Cost and declared policy effect stay grounded in explicit local expressions.
     protected={'reduction_pct','industrial_reduction_pct','investment','operating','savings','industrial_investment','industrial_operating','industrial_savings'}
+    protected.update(RATE_FIELDS|{'activity_pct','industrial_activity_pct','vehicle_activity_pct'})
     for item in result['updates']:
         if not isinstance(item,dict) or set(item)!={'key','value','quote'}:raise ValueError('AI 입력 형식 오류')
         k=item['key'];v=item['value'];q=item['quote']

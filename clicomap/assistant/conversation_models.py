@@ -7,7 +7,7 @@ from clicomap.planning.documents import fingerprint
 from .conversation_parse import LABELS
 
 CAPABILITIES = [
-    dict(id='comparison', label='정책 후보 비교', description='차량 운행제한·사업장 가동조정·전기차 전환·산업 저감시설', outputs=['NOx 감축 목표 환산','예산 충족','순현재비용'],mode='auto'),
+    dict(id='comparison', label='정책 후보 통합 비교', description='차량 운행제한·사업장 가동조정·전기차 전환·산업 저감시설', outputs=['9종 공동 배출 원장','물질별 목표·예산','정책별 순현재비용'],mode='auto'),
     dict(id='indoor', label='실내 정화',description='공간·환기·청정기 운전 조건의 농도 변화',outputs=['체적','농도 시계열','전력비 차이'],mode='auto'),
     dict(id='voc', label='도료·용제 VOC',description='함유량·공기배출 물질수지와 국내 사업 산정자료',outputs=['함유 VOC','조건부 방출량','공개 산정'],mode='auto'),
     dict(id='shore', label='육상전력 공개 기록',description='나라호 2019~2023년 전력·요금 기록',outputs=['사용 전력','보고 요금','전력당 보고 요금'],mode='auto'),
@@ -27,9 +27,11 @@ def _metric(label,value,unit,basis='입력 조건의 모델 계산'):
     return dict(label=label,value=value,unit=unit,basis=basis)
 
 
-def _envelope(kind,title,summary,metrics,rows,inputs,document,limitations,curve=None,*,adapter_request):
+def _envelope(kind,title,summary,metrics,rows,inputs,document,limitations,curve=None,*,adapter_request,tables=None,stages=None):
     result=dict(kind=kind,title=title,summary=summary,metrics=metrics,rows=rows,inputs=inputs,
         document=document,limitations=list(limitations),curve=curve or [],adapter_request=deepcopy(adapter_request))
+    if tables is not None:result['tables']=tables
+    if stages is not None:result['stages']=stages
     result['seal']=fingerprint(result)
     return result
 
@@ -39,7 +41,7 @@ def _required(f,keys,labels):
         if f.get(k) is None:raise NeedInput(labels[k]+'을 알려주세요.',reason='이 값은 근거 없이 추정하지 않습니다.')
 
 
-def comparison(f,r,question,today):
+def _comparison_request(f,r,question,today,*,require_effect=True):
     from clicomap.planning.policy_demo import assess,SERVICES
     from clicomap.reporting.policy_demo import summary,rows
     if r.get('capss') is None or r['capss'].empty:raise NeedInput('지역 배출 재고를 읽지 못했습니다. 자료를 준비한 뒤 다시 시도해 주세요.')
@@ -59,7 +61,7 @@ def comparison(f,r,question,today):
             raise NeedInput(f'보유 {base}년 재고의 장기 계산 범위는 {base+1}~{base+5}년입니다. 자료 기준 기간으로 조건부 비교할까요?',
                 ['자료 기준 기간으로 비교'],reason='미래 배출량 예측 자료를 임의로 만들지 않습니다.')
         if (d.month,d.day)!=(1,1):raise NeedInput('장기 모델은 1월~12월의 온전한 연도를 비교합니다. 해당 연도 기준으로 계산할까요?',['연단위로 비교'])
-    if f.get('reduction_pct') is None and not f.get('illustrative'):
+    if require_effect and f.get('reduction_pct') is None and not f.get('illustrative'):
         raise NeedInput('어느 정도의 NOx 순감축 목표를 가정할까요? 운행제한 비율과 실제 배출 감축률은 다릅니다. 설명용 가정을 선택하면 목표 10%·20%, 초기비 5·10백만원, 반복 운영비 5·8백만원, 절감액 0으로 비교합니다.',
             ['설명용 목표·비용 가정 사용','감축 목표를 직접 입력할게요'])
     policy=f.get('policy');kinds=[k for k,v in SERVICES.items() if v['group']==f['group']]
@@ -84,12 +86,6 @@ def comparison(f,r,question,today):
         price_year=int(f.get('price_year',date.fromisoformat(today).year)),budget_million=f.get('budget_million'),minimum_tonnes=f.get('minimum_tonnes'),
         objective=f.get('objective','max_reduction'),confirmed=True,candidates=candidates,
         source_note='사용자가 명시한 조건의 비교. 기준 재고 유지·일별 균등분배; 날짜·할인율·가격연도는 결과 조건에 공개. 설명용 가정은 사용자가 대화에서 선택한 때만 적용.')
-    doc=assess(capss,request,r.get('versions',{}))
-    metrics=[]
-    for x in doc['candidates']:
-        if x['id']=='baseline':continue
-        metrics.extend([_metric(x['name']+' NOx',x['reduction_tonnes'],'t','입력한 순감축 목표의 조건부 환산'),
-            _metric(x['name']+' 순현재비용',x['net_present_cost_million'],'백만원','미확보 비용은 미산출')])
     inputs=[_input('지역',names[f['region']]),_input('배출 기준연도',base,'년','공개 배출 재고','CAPSS·자료 버전 참조'),
         _input('시작일',start,'','사용자 입력' if f.get('start') else '평가 달력의 출발값'),_input('평가기간',int(period),'일' if short else '년'),
         _input('할인율',request['discount_pct'],'%','사용자 입력' if 'discount_pct' in f else '표시한 기본 가정'),
@@ -98,7 +94,75 @@ def comparison(f,r,question,today):
     for row in candidates:
         for k,label,unit in [('reduction_pct','순감축 목표','%'),('investment','초기비','백만원'),('operating','반복 운영비','백만원/일' if short else '백만원/년'),('savings','반복 절감액','백만원/일' if short else '백만원/년')]:
             inputs.append(_input(row['name']+' '+label,row[k],unit,'미확보' if row[k] is None else '명시한 가정',row['source']))
+    return request,inputs
+
+
+def _comparison_v1(f,r,question,today):
+    """Replay earlier saved single-pollutant envelopes without migration."""
+    from clicomap.planning.policy_demo import assess
+    from clicomap.reporting.policy_demo import summary,rows
+    request,inputs=_comparison_request(f,r,question,today)
+    doc=assess(r['capss'],request,r.get('versions',{}));metrics=[]
+    for x in doc['candidates']:
+        if x['id']=='baseline':continue
+        metrics.extend([_metric(x['name']+' NOx',x['reduction_tonnes'],'t','입력한 순감축 목표의 조건부 환산'),
+            _metric(x['name']+' 순현재비용',x['net_present_cost_million'],'백만원','미확보 비용은 미산출')])
     return _envelope('comparison','정책 후보 비교',summary(doc),metrics,rows(doc),inputs,doc,[doc['limitation'],doc['cost_basis']],adapter_request=dict(fields=f,question=question,today=today))
+
+
+def comparison(f,r,question,today):
+    from clicomap.planning.integrated_policy import assess,CONDITIONS
+    from clicomap.reporting.integrated_policy import summary,species_rows,candidate_rows,matrix_rows
+    from clicomap.scenarios.emission_inventory import SPECIES
+    from .conversation_parse import SPECIES_KEYS
+    request,inputs=_comparison_request(f,r,question,today,require_effect=False)
+    inputs=[x for x in inputs if not x['label'].endswith(' 순감축 목표')]
+    primary=f.get('primary_pollutant','NOx')
+    from .conversation_parse import RATE_FIELDS
+    if not f.get('illustrative') and not (RATE_FIELDS|{'reduction_pct','industrial_reduction_pct','activity_pct','industrial_activity_pct','vehicle_activity_pct'})&f.keys():
+        raise NeedInput('어느 정도의 '+primary+' 순감축 목표를 가정할까요? 물질마다 효과가 다르므로 다른 물질에는 자동 복사하지 않습니다. 설명용 가정을 선택하면 NOx 목표10%·20%, 초기비5·10백만원, 반복 운영비5·8백만원, 절감액0으로 비교하고 나머지는 미평가로 둡니다.',
+            ['설명용 목표·비용 가정 사용','감축 목표를 직접 입력할게요'])
+    request.update(primary_pollutant=primary,minimum_tonnes_by_pollutant={},
+        boundary_note='동일 지역·평가기간의 정책 대상 부문 보고 배출 소계. 영역 외 전력·통행 전이 효과는 미평가.')
+    if f.get('minimum_tonnes') is not None:request['minimum_tonnes_by_pollutant'][primary]=f['minimum_tonnes']
+    for species,key in SPECIES_KEYS.items():
+        if f.get(key+'_minimum_tonnes') is not None:request['minimum_tonnes_by_pollutant'][species]=f[key+'_minimum_tonnes']
+    for species,value in request['minimum_tonnes_by_pollutant'].items():
+        inputs.append(_input(species+' 최소 감축 목표',value,'t','사용자 제약 조건','대표 물질과 별개로 적용하는 동시 목표'))
+    for row in request['candidates']:
+        industrial=row['policy'].startswith('industrial')
+        prefix='industrial_' if industrial else 'vehicle_'
+        effects={}
+        for species,key in SPECIES_KEYS.items():
+            if row['id']=='baseline':
+                effects[species]=dict(method='unaffected',source=row['source']);continue
+            pct=f.get(prefix+key+'_pct',f.get(key+'_pct'))
+            common=f.get(prefix+'activity_pct',f.get('activity_pct'))
+            if pct is None and species=='NOx':
+                legacy_prefix='industrial_' if industrial and not f.get('policy') else ''
+                pct=f.get(legacy_prefix+'reduction_pct',f.get('reduction_pct'))
+                if pct is None and common is None:pct=row['reduction_pct']
+            if pct is not None:entry=dict(method='rate',reduction_pct=pct,source=row['source']+' '+species+' 물질별 입력값.')
+            elif common is not None:entry=dict(method='shared_activity',reduction_pct=common,source='사용자가 명시한 활동 감소. 모든 물질의 활동당 배출·구성 일정, 우회·회피·반동 없음 가정. 실제 효과 아님.')
+            else:entry=dict(method='unassessed',source='이 정책의 '+species+' 효과 근거 미입력')
+            effects[species]=entry
+            inputs.append(_input(row['name']+' '+species+' 순감축률',entry.get('reduction_pct'),'%','미평가' if entry['method']=='unassessed' else '명시한 가정',entry['source']))
+        row['effects']=effects
+        row.pop('reduction_pct',None)  # Only the species evidence is operative in this contract.
+    stock=r['capss'];versions=dict(r.get('versions',{}))
+    joint=r.get('joint')
+    if joint is not None and request['base_year']==joint['version']['year']:
+        stock=joint['inventory'];versions['integrated_inventory']=joint['version']
+    doc=assess(stock,request,versions);metrics=[]
+    for x in doc['candidates']:
+        if x['id']=='baseline':continue
+        metrics.extend([_metric(x['name']+' '+primary,x['reductions'][primary],'t','물질별 공동 원장 중 선택한 판단 지표'),
+            _metric(x['name']+' 순현재비용',x['net_present_cost_million'],'백만원','정책별 한 번 계산·미확보 비용은 미산출')])
+    inputs.append(_input('추천 대표 물질',primary,'','명시한 기준' if 'primary_pollutant' in f else '표시한 기본 기준','다른 물질의 결과는 공동 원장에 함께 표시'))
+    inputs.append(_input('배출 재고 범위','보고 상세값의 지역·부문 소계','','공개 배출 추정·완전성 미확인','상세 빈칸·해상 미배분 보존, 현장 실측 감축 아님'))
+    return _envelope('comparison','정책 후보 통합 비교',summary(doc),metrics,species_rows(doc),inputs,doc,
+        [*CONDITIONS,'백만원·동일 가격연도 불변가격. 정책비 한 번 계산, 예산은 절감액 차감 전 총지출.'],
+        adapter_request=dict(fields=f,question=question,today=today),tables={'정책·비용 비교':candidate_rows(doc),'물질별 순감축량 (t · 음수는 증가)':matrix_rows(doc)},stages=doc['stages'])
 
 
 def indoor(f,r,question,today):
@@ -189,7 +253,8 @@ def validate_result(result):
     if fingerprint(unsigned)!=seal:raise ValueError('계산 기록이 변경되었습니다. 다시 계산해 주세요.')
     doc=result['document'];kind=result['kind']
     if kind=='comparison':
-        from clicomap.planning.policy_demo import validate
+        if doc['kind']=='integrated_policy_comparison':from clicomap.planning.integrated_policy import validate
+        else:from clicomap.planning.policy_demo import validate
         validate(doc)
     elif kind=='shore':
         from clicomap.planning.shore_power import validate
@@ -205,11 +270,13 @@ def validate_result(result):
     # calculation, even if somebody recomputes the outer accidental-change seal.
     if kind=='comparison':
         import pandas as pd
-        resources=dict(capss=pd.DataFrame(doc['baseline'],columns=['sgg_code','year','sector','nox_tpy']),
+        columns=None if doc['kind']=='integrated_policy_comparison' else ['sgg_code','year','sector','nox_tpy']
+        resources=dict(capss=pd.DataFrame(doc['baseline'],columns=columns),
             regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])],versions=doc['versions'])
     elif kind=='shore':resources={'shore':doc['source_snapshot']}
     else:resources={kind:dict(records=doc['reference_snapshot'],manifest=doc['source_snapshot'],versions=doc['data_versions'])}
     gateway=result['adapter_request']
-    if MODELS[kind](gateway['fields'],resources,gateway['question'],gateway['today'])!=result:
+    adapter=_comparison_v1 if kind=='comparison' and doc['kind']=='policy_demo_comparison' else MODELS[kind]
+    if adapter(gateway['fields'],resources,gateway['question'],gateway['today'])!=result:
         raise ValueError('표시 결과와 입력·모델 재계산이 다릅니다.')
     return result

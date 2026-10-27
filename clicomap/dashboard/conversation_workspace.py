@@ -49,6 +49,9 @@ def _resources():
     for key,loader in [('indoor',load_indoor_schedule),('voc',load_voc),('shore',load_shore_power)]:
         try:resources[key]=loader()
         except (OSError,ValueError,KeyError):errors.append(key+' 분야의 근거 자료를 준비하지 못했습니다.')
+    from clicomap.data_access.integrated_inventory import load_integrated_inventory
+    try:resources['joint']=load_integrated_inventory()
+    except (OSError,ValueError,KeyError):errors.append('9종 공동 재고를 준비하지 못해 기본 재고의 확보 물질만 사용합니다.')
     return resources,errors
 
 
@@ -138,8 +141,20 @@ def _downloads(result,prefix='cw'):
 def _result(result):
     validate_result(result)
     st.markdown('<div class="cw-answer"><span class="cw-basis">'+('공개 기록과 산술 유도' if result['kind']=='shore' else '명시한 조건의 계산')+'</span><h2>'+escape(result['title'])+'</h2><p>'+escape(result['summary'])+'</p></div>',unsafe_allow_html=True)
-    metrics=result['metrics'];cols=st.columns(2 if len(metrics)>3 else min(3,len(metrics)))
-    for i,m in enumerate(metrics):cols[i%len(cols)].metric(m['label'],_display(m['value'])+(' '+m['unit'] if m['value'] is not None else ''),help=m['basis'])
+    metrics=result['metrics']
+    if not result.get('stages'):
+        cols=st.columns(2 if len(metrics)>3 else min(3,len(metrics)))
+        for i,m in enumerate(metrics):cols[i%len(cols)].metric(m['label'],_display(m['value'])+(' '+m['unit'] if m['value'] is not None else ''),help=m['basis'])
+    for title in sorted(result.get('tables',{}),key=lambda name:0 if name.startswith('물질별') else 1):
+        rows=result['tables'][title]
+        st.subheader(title)
+        table=pd.DataFrame(rows)
+        if title.startswith('물질별'):
+            for column in table.columns:
+                if column!='물질':table[column]=table[column].map(lambda value:_display(None if pd.isna(value) else value))
+        st.dataframe(table,hide_index=True,width='stretch')
+    if result.get('stages'):
+        st.caption('NOx·SOx·PM2.5·VOC·NH3·CO·PM10·TSP·BC를 함께 확인합니다. 양수는 감축, 음수는 증가, 미산출은 효과 미평가 또는 자료 부족입니다.')
     if result.get('curve'):
         df=pd.DataFrame(result['curve'])
         if {'time_h','base_ug_m3','policy_ug_m3'}<=set(df):
@@ -150,12 +165,20 @@ def _result(result):
             st.plotly_chart(style_fig(fig),width='stretch',key='cw_curve')
             st.caption('입력 조건에 대한 모델 곡선입니다. 실제 측정 시계열과 구분합니다.')
     if result['rows']:
-        with st.expander('상세 결과 표',expanded=result['kind']=='comparison'):
+        with st.expander('물질별 결과와 근거' if result.get('stages') else '상세 결과 표',expanded=result['kind']=='comparison' and not result.get('stages')):
             st.dataframe(result['rows'],hide_index=True,width='stretch',column_config={
                 'NOx감축_t':st.column_config.NumberColumn('NOx 감축량 (t)',format='%.3f'),
                 '총지출_백만원':st.column_config.NumberColumn('총지출 (백만원)',format='%.2f'),
                 '순현재비용_백만원':st.column_config.NumberColumn('순현재비용 (백만원)',format='%.2f'),
                 '감축t당_백만원':st.column_config.NumberColumn('감축량당 비용 (백만원/t)',format='%.4g')})
+    if result.get('stages'):
+        with st.expander('통합평가 연결 상태'):
+            labels=dict(emissions='배출',concentration='농도',exposure='노출',health='건강',welfare='후생·비용')
+            st.dataframe([dict(단계=labels[s['stage']],상태='조건부 계산' if s['status']=='conditional_complete' else '부분 계산' if s['status']=='partial' else '미연결',필요_근거=s['reason']) for s in result['stages']],hide_index=True,width='stretch')
+            from clicomap.planning.integrated_policy import joint_model_request
+            import json
+            st.download_button('공동 농도모형 전달 자료',json.dumps(joint_model_request(result['document']),ensure_ascii=False,indent=2),
+                'joint-model-request.json','application/json',key='cw_joint_request')
     st.caption(result['limitations'][-1])
     _downloads(result)
     left,right=st.columns(2)
@@ -178,6 +201,9 @@ def _conditions(state):
         if sources or result['kind']=='comparison':
             st.subheader('출처 확인')
             if result['kind']=='comparison':st.link_button('CAPSS 공식 배출 통계 안내','https://www.air.go.kr/capss/emission/year.do?menuId=29')
+            joint=doc.get('versions',{}).get('integrated_inventory',{})
+            if isinstance(joint,dict) and isinstance(joint.get('source_url'),str) and urlsplit(joint['source_url']).scheme in ('http','https'):
+                st.link_button('사용한 2023년 공식 상세 배출자료',joint['source_url'])
             for i,source in enumerate(sources):
                 if isinstance(source,dict) and isinstance(source.get('url'),str) and urlsplit(source['url']).scheme in ('http','https'):
                     st.link_button(source.get('title',source.get('id','출처 자료'))[:140],source['url'])

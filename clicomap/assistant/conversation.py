@@ -4,7 +4,7 @@ from datetime import date
 import re
 
 from .conversation_models import CAPABILITIES,MODELS,NeedInput,validate_result
-from .conversation_parse import local,validate,llm_patch,NUMBERS
+from .conversation_parse import local,validate,llm_patch,NUMBERS,RATE_FIELDS
 
 
 def new_state():
@@ -36,6 +36,9 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     prior_prompt=(s.get('clarification') or {}).get('prompt','')
     old_fields=deepcopy(s.get('fields',{}));old_route=s.get('route')
     route,patch,issues=local(text,resources['regions'],None,today)
+    if (old_route=='comparison' and not old_fields.get('policy') and RATE_FIELDS&patch.keys()
+            and not re.search(r'새\s*질문|처음부터|다른\s*정책|(?:사업장|차량|정책)만|단독|하나만',text)):
+        patch.pop('policy',None)  # A named candidate's rate update keeps the comparison roster.
     if re.search(r'새\s*질문|처음부터|다른\s*정책',text):
         route,patch,issues=local(text,resources['regions'],None,today)
     if old_route=='comparison' and route is None and not patch.get('region') and re.search(r'서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주|뉴욕|런던|도쿄',text):
@@ -115,7 +118,7 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if route=='help' or route is None:
         s['clarification']=dict(prompt='어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.',
             choices=['정책 후보 비교를 하고 싶어요','실내 공기청정 효과를 알고 싶어요','VOC 공개 자료를 보고 싶어요','나라호 2023년 공개 기록 보기'],reason='지원 분야에 맞는 모델로 연결합니다.')
-        return _say(s,note+'정책 후보의 NOx·비용 비교, 실내 정화의 농도·전력비, VOC 물질수지, 육상전력 공개 기록을 대화로 검토할 수 있습니다. 보일러·히트펌프·차량군 등은 세부 모델로 이어갈 수 있습니다. '+s['clarification']['prompt'])
+        return _say(s,note+'정책 후보의 9종 공동 배출·비용 비교, 실내 정화의 농도·전력비, VOC 물질수지, 육상전력 공개 기록을 대화로 검토할 수 있습니다. 농도·건강은 추가 근거가 필요한 별도 단계입니다. 보일러·히트펌프·차량군 등은 세부 모델로 이어갈 수 있습니다. '+s['clarification']['prompt'])
     if route=='specialist':
         s['clarification']=dict(prompt='이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.',
             choices=[],reason='서로 다른 물리량을 NOx 후보 순위로 자동 치환하지 않습니다.')
