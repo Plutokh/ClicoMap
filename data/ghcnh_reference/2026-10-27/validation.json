@@ -1,0 +1,987 @@
+{
+  "admitted_scope": "explicit_descriptive_reference_only",
+  "automatic_numeric_policy_input": false,
+  "contract": {
+    "accepted_quality_codes": [
+      "1"
+    ],
+    "accepted_report_types": [
+      "FM12"
+    ],
+    "automatic_numeric_policy_input": false,
+    "columns": 329,
+    "interpolation": false,
+    "origin": "NOAA GHCNh v1.1.0 PSV",
+    "reviewed_source_codes": [
+      "223"
+    ],
+    "timezone": "UTC",
+    "values_already_in_physical_units": true,
+    "version": 1
+  },
+  "definitions": [
+    {
+      "bytes": 48030,
+      "final_url": "https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly",
+      "id": "product",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/definitions/product.html",
+      "receipt": {
+        "bytes": 501,
+        "path": "data/ghcnh_reference/2026-10-27/raw/definitions/product.html.source.json",
+        "sha256": "54e90ef499952b212a5c1c88a348f3be3b324f22493b15cd89ab43aaf43a110b"
+      },
+      "retrieved_at": "2026-10-26T15:44:25.498662+00:00",
+      "sha256": "748f43b400be899584eedd11fe643ebd7126fc9dcd2390d43f324899304509ad",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly"
+    },
+    {
+      "bytes": 423879,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh_DOCUMENTATION.pdf",
+      "id": "documentation",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/definitions/documentation.pdf",
+      "receipt": {
+        "bytes": 546,
+        "path": "data/ghcnh_reference/2026-10-27/raw/definitions/documentation.pdf.source.json",
+        "sha256": "da98a0daafbda0dafd9a9aae00912838a8951ed45ae6336f9dffeab548beecc4"
+      },
+      "retrieved_at": "2026-10-26T15:44:27.008822+00:00",
+      "sha256": "df5694efdc2d498f006a343165bae65701d14809174b9bed660149bd4fe591b7",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh_DOCUMENTATION.pdf"
+    },
+    {
+      "bytes": 2203945,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-station-list.csv",
+      "id": "station-list",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/definitions/station-list.csv",
+      "receipt": {
+        "bytes": 545,
+        "path": "data/ghcnh_reference/2026-10-27/raw/definitions/station-list.csv.source.json",
+        "sha256": "0b588869050f91676d2383f8e49695241563f564b1f18f77047e7509d1931a85"
+      },
+      "retrieved_at": "2026-10-26T15:45:44.867163+00:00",
+      "sha256": "812ea50bd5efd1b9cc09d5800c55825b3d43b3c5aa75ab17b2848f43b1bfaaef",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-station-list.csv"
+    },
+    {
+      "bytes": 94658,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-columns.pdf",
+      "id": "columns",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/definitions/columns.pdf",
+      "receipt": {
+        "bytes": 533,
+        "path": "data/ghcnh_reference/2026-10-27/raw/definitions/columns.pdf.source.json",
+        "sha256": "5aa4d9882acdfe828d630bb89996b2ba71aad64ee02ddb97fc59e45577fc1d76"
+      },
+      "retrieved_at": "2026-10-26T15:45:46.005908+00:00",
+      "sha256": "2eb051a2919be41a57c5c49ae6aa0f077194fe1983417a2e8ba4fbbaf16ea7b5",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-columns.pdf"
+    },
+    {
+      "bytes": 865574,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-source-list.pdf",
+      "id": "source-list",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/definitions/source-list.pdf",
+      "receipt": {
+        "bytes": 542,
+        "path": "data/ghcnh_reference/2026-10-27/raw/definitions/source-list.pdf.source.json",
+        "sha256": "f3653a8061f172818b3a49d067e06b7d4d6e60fa64ef304e95d73196773f9811"
+      },
+      "retrieved_at": "2026-10-26T15:58:13.130002+00:00",
+      "sha256": "4f6a18c0b18825f28e72af04cc3a2ac8a26bd7015910798d1a0cee2a114f689d",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-source-list.pdf"
+    },
+    {
+      "bytes": 141976,
+      "final_url": "https://data.kma.go.kr/tmeta/stn/selectStnDetail.do?isSelectStn=Y&pgmNo=82&stdStnNo=133",
+      "id": "kma-133",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/definitions/kma-133.html",
+      "receipt": {
+        "bytes": 518,
+        "path": "data/ghcnh_reference/2026-10-27/raw/definitions/kma-133.html.source.json",
+        "sha256": "fe7cdeba2c80c8a001646b4dd34f0af94dded745a0f84b71895b52c99607c9e5"
+      },
+      "retrieved_at": "2026-10-26T16:12:43.222278+00:00",
+      "sha256": "abd04bf06a1666bac9fa3c7a1d49faadf6f061d3bdbf4b0def6f69f318338b03",
+      "status": 200,
+      "url": "https://data.kma.go.kr/tmeta/stn/selectStnDetail.do?isSelectStn=Y&pgmNo=82&stdStnNo=133"
+    },
+    {
+      "bytes": 2914601,
+      "final_url": "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv",
+      "id": "isd-history",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/definitions/isd-history.csv",
+      "receipt": {
+        "bytes": 373,
+        "path": "data/ghcnh_reference/2026-10-27/raw/definitions/isd-history.csv.source.json",
+        "sha256": "4ae56b0f290aef6424cef8689ae088d5a656b5b281c8ab9db12e53275d4d1c3b"
+      },
+      "retrieved_at": "2026-10-26T00:07:01.948959+00:00",
+      "sha256": "1994747ab4af1b97e63adb434b4d0d022f2daee76f0c144ea9ab46be2d906604",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv"
+    },
+    {
+      "bytes": 48893,
+      "final_url": "https://minwon.kma.go.kr/main/obvStn.do",
+      "id": "kma-current-instrument-heights",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/definitions/kma-current-instrument-heights.html",
+      "receipt": {
+        "bytes": 398,
+        "path": "data/ghcnh_reference/2026-10-27/raw/definitions/kma-current-instrument-heights.html.source.json",
+        "sha256": "7cf6d57bb528f41b2412bdc008f74fdca907c919aa4ef0071a4bfcd85ad01474"
+      },
+      "retrieved_at": "2026-10-26T14:05:30.727710+00:00",
+      "sha256": "1799a8520e445494e0a3c4b0ae831f737a47140b8acb190d8e10123aebe6bcee",
+      "status": 200,
+      "url": "https://minwon.kma.go.kr/main/obvStn.do"
+    },
+    {
+      "bytes": 141934,
+      "final_url": "https://data.kma.go.kr/tmeta/stn/selectStnDetail.do?isSelectStn=Y&pgmNo=82&stdStnNo=108",
+      "id": "kma-108",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/definitions/kma-108.html",
+      "receipt": {
+        "bytes": 472,
+        "path": "data/ghcnh_reference/2026-10-27/raw/definitions/kma-108.html.source.json",
+        "sha256": "a0be2c49798d0c4ea5ad0dd6f15d0e99bb6781ed43926c5668115b5f24225c1b"
+      },
+      "retrieved_at": "2026-10-26T14:05:29.408624+00:00",
+      "sha256": "5fd2d57f4a70318cc9faac66ce4b8f7bf234c5d303c72fbd4032e4f04051bb88",
+      "status": 200,
+      "url": "https://data.kma.go.kr/tmeta/stn/selectStnDetail.do?isSelectStn=Y&pgmNo=82&stdStnNo=108"
+    },
+    {
+      "bytes": 23258634,
+      "final_url": "https://www.kma.go.kr/download_01/forecast_report/report_2024.pdf",
+      "id": "kma-station-list",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/definitions/kma-station-list.pdf",
+      "receipt": {
+        "bytes": 497,
+        "path": "data/ghcnh_reference/2026-10-27/raw/definitions/kma-station-list.pdf.source.json",
+        "sha256": "28bf0ed098a37ce4497dcda5f8ee5a1ab33069da75b151dee961c9f396e301fe"
+      },
+      "retrieved_at": "2026-10-26T14:23:12.457982+00:00",
+      "sha256": "db0f6df6e66ab8a4c427ea785645b5612f2456cc3a098795a3c61568559a9a09",
+      "status": 200,
+      "url": "https://www.kma.go.kr/download_01/forecast_report/report_2024.pdf"
+    }
+  ],
+  "packets": [
+    {
+      "bytes": 667217,
+      "id": "KSI0000RKSL",
+      "path": "data/ghcnh_reference/2026-10-27/raw/panels/KSI0000RKSL.json.gz",
+      "rows": 45782,
+      "sha256": "27cf0481044c205146d4670d164ab298a37ccdc36eb36627140b949a3864bea1",
+      "station": "KSI0000RKSL"
+    },
+    {
+      "bytes": 1199495,
+      "id": "KSI0000RKTF",
+      "path": "data/ghcnh_reference/2026-10-27/raw/panels/KSI0000RKTF.json.gz",
+      "rows": 81780,
+      "sha256": "fd1c862716a5e3711f7958f8acad4db97b2fdf03e1879c6617c5641745d070df",
+      "station": "KSI0000RKTF"
+    }
+  ],
+  "policy_effect_validated": false,
+  "profiles": [
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5667",
+          "longitude": "126.9667",
+          "rows": 2919
+        }
+      ],
+      "first": "2019-01-01T00:00:00",
+      "last": "2019-12-31T21:00:00",
+      "off_clock_rows": 0,
+      "report_types": {
+        "temperature_c": {
+          "FM12": 2919
+        },
+        "wind_speed_ms": {
+          "": 2,
+          "FM12": 2917
+        }
+      },
+      "rows": 2919,
+      "station": "KSI0000RKSL",
+      "variables": {
+        "temperature_c": {
+          "accepted": 2919
+        },
+        "wind_speed_ms": {
+          "accepted": 2916,
+          "calculated_excluded": 1,
+          "value_missing": 2
+        }
+      },
+      "year": 2019
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5667",
+          "longitude": "126.9667",
+          "rows": 2927
+        }
+      ],
+      "first": "2020-01-01T00:00:00",
+      "last": "2020-12-31T21:00:00",
+      "off_clock_rows": 0,
+      "report_types": {
+        "temperature_c": {
+          "FM12": 2927
+        },
+        "wind_speed_ms": {
+          "FM12": 2927
+        }
+      },
+      "rows": 2927,
+      "station": "KSI0000RKSL",
+      "variables": {
+        "temperature_c": {
+          "accepted": 2927
+        },
+        "wind_speed_ms": {
+          "accepted": 2927
+        }
+      },
+      "year": 2020
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5667",
+          "longitude": "126.9667",
+          "rows": 5356
+        }
+      ],
+      "first": "2021-01-01T00:00:00",
+      "last": "2021-12-31T23:00:00",
+      "off_clock_rows": 0,
+      "report_types": {
+        "temperature_c": {
+          "FM12": 5356
+        },
+        "wind_speed_ms": {
+          "": 3,
+          "FM12": 5353
+        }
+      },
+      "rows": 5356,
+      "station": "KSI0000RKSL",
+      "variables": {
+        "temperature_c": {
+          "accepted": 5356
+        },
+        "wind_speed_ms": {
+          "accepted": 5353,
+          "value_missing": 3
+        }
+      },
+      "year": 2021
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5667",
+          "longitude": "126.9667",
+          "rows": 8697
+        }
+      ],
+      "first": "2022-01-01T00:00:00",
+      "last": "2022-12-31T23:00:00",
+      "off_clock_rows": 0,
+      "report_types": {
+        "temperature_c": {
+          "FM12": 8697
+        },
+        "wind_speed_ms": {
+          "": 3,
+          "FM12": 8694
+        }
+      },
+      "rows": 8697,
+      "station": "KSI0000RKSL",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8697
+        },
+        "wind_speed_ms": {
+          "accepted": 8694,
+          "value_missing": 3
+        }
+      },
+      "year": 2022
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5667",
+          "longitude": "126.9667",
+          "rows": 8585
+        }
+      ],
+      "first": "2023-01-01T00:00:00",
+      "last": "2023-12-31T23:00:00",
+      "off_clock_rows": 0,
+      "report_types": {
+        "temperature_c": {
+          "FM12": 8585
+        },
+        "wind_speed_ms": {
+          "": 37,
+          "FM12": 8548
+        }
+      },
+      "rows": 8585,
+      "station": "KSI0000RKSL",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8578,
+          "quality_excluded": 7
+        },
+        "wind_speed_ms": {
+          "accepted": 8548,
+          "value_missing": 37
+        }
+      },
+      "year": 2023
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5667",
+          "longitude": "126.9667",
+          "rows": 8730
+        }
+      ],
+      "first": "2024-01-01T00:00:00",
+      "last": "2024-12-31T23:00:00",
+      "off_clock_rows": 0,
+      "report_types": {
+        "temperature_c": {
+          "FM12": 8730
+        },
+        "wind_speed_ms": {
+          "": 36,
+          "FM12": 8694
+        }
+      },
+      "rows": 8730,
+      "station": "KSI0000RKSL",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8721,
+          "quality_excluded": 9
+        },
+        "wind_speed_ms": {
+          "accepted": 8694,
+          "value_missing": 36
+        }
+      },
+      "year": 2024
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "87.0",
+          "latitude": "37.5667",
+          "longitude": "126.9667",
+          "rows": 8568
+        }
+      ],
+      "first": "2025-01-01T00:00:00",
+      "last": "2025-12-31T23:00:00",
+      "off_clock_rows": 0,
+      "report_types": {
+        "temperature_c": {
+          "": 1,
+          "FM12": 8567
+        },
+        "wind_speed_ms": {
+          "": 4,
+          "FM12": 8564
+        }
+      },
+      "rows": 8568,
+      "station": "KSI0000RKSL",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8566,
+          "quality_excluded": 1,
+          "value_missing": 1
+        },
+        "wind_speed_ms": {
+          "accepted": 8564,
+          "value_missing": 4
+        }
+      },
+      "year": 2025
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "78.0",
+          "latitude": "36.3",
+          "longitude": "127.4",
+          "rows": 4918
+        }
+      ],
+      "first": "2019-01-01T00:00:00",
+      "last": "2019-12-31T23:57:00",
+      "off_clock_rows": 1995,
+      "report_types": {
+        "temperature_c": {
+          "": 12,
+          "FM12": 2919,
+          "FM15": 1791,
+          "FM16": 196
+        },
+        "wind_speed_ms": {
+          "": 55,
+          "FM12": 2919,
+          "FM15": 1765,
+          "FM16": 179
+        }
+      },
+      "rows": 4918,
+      "station": "KSI0000RKTF",
+      "variables": {
+        "temperature_c": {
+          "accepted": 2918,
+          "calculated_excluded": 60,
+          "quality_excluded": 13,
+          "report_type_excluded": 1915,
+          "value_missing": 12
+        },
+        "wind_speed_ms": {
+          "accepted": 2918,
+          "calculated_excluded": 1,
+          "report_type_excluded": 1944,
+          "value_missing": 55
+        }
+      },
+      "year": 2019
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "78.0",
+          "latitude": "36.3",
+          "longitude": "127.4",
+          "rows": 13752
+        }
+      ],
+      "first": "2020-01-01T00:00:00",
+      "last": "2020-12-31T23:56:00",
+      "off_clock_rows": 10776,
+      "report_types": {
+        "temperature_c": {
+          "": 40,
+          "FM12": 2927,
+          "FM15": 9650,
+          "FM16": 1135
+        },
+        "wind_speed_ms": {
+          "": 592,
+          "FM12": 2925,
+          "FM15": 9196,
+          "FM16": 1039
+        }
+      },
+      "rows": 13752,
+      "station": "KSI0000RKTF",
+      "variables": {
+        "temperature_c": {
+          "accepted": 2926,
+          "calculated_excluded": 654,
+          "quality_excluded": 71,
+          "report_type_excluded": 10061,
+          "value_missing": 40
+        },
+        "wind_speed_ms": {
+          "accepted": 2925,
+          "report_type_excluded": 10235,
+          "value_missing": 592
+        }
+      },
+      "year": 2020
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "78.0",
+          "latitude": "36.3",
+          "longitude": "127.4",
+          "rows": 11190
+        }
+      ],
+      "first": "2021-01-01T00:00:00",
+      "last": "2021-12-31T23:00:00",
+      "off_clock_rows": 5804,
+      "report_types": {
+        "temperature_c": {
+          "": 24,
+          "FM12": 5356,
+          "FM15": 5158,
+          "FM16": 652
+        },
+        "wind_speed_ms": {
+          "": 266,
+          "FM12": 5351,
+          "FM15": 4966,
+          "FM16": 607
+        }
+      },
+      "rows": 11190,
+      "station": "KSI0000RKTF",
+      "variables": {
+        "temperature_c": {
+          "accepted": 5351,
+          "calculated_excluded": 286,
+          "quality_excluded": 56,
+          "report_type_excluded": 5473,
+          "value_missing": 24
+        },
+        "wind_speed_ms": {
+          "accepted": 5351,
+          "report_type_excluded": 5573,
+          "value_missing": 266
+        }
+      },
+      "year": 2021
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "78.0",
+          "latitude": "36.3",
+          "longitude": "127.4",
+          "rows": 13840
+        }
+      ],
+      "first": "2022-01-01T00:00:00",
+      "last": "2022-12-31T23:56:00",
+      "off_clock_rows": 5145,
+      "report_types": {
+        "temperature_c": {
+          "": 9,
+          "FM12": 8686,
+          "FM15": 4556,
+          "FM16": 589
+        },
+        "wind_speed_ms": {
+          "": 172,
+          "FM12": 8683,
+          "FM15": 4427,
+          "FM16": 558
+        }
+      },
+      "rows": 13840,
+      "station": "KSI0000RKTF",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8684,
+          "calculated_excluded": 192,
+          "quality_excluded": 22,
+          "report_type_excluded": 4933,
+          "value_missing": 9
+        },
+        "wind_speed_ms": {
+          "accepted": 8683,
+          "report_type_excluded": 4985,
+          "value_missing": 172
+        }
+      },
+      "year": 2022
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "78.0",
+          "latitude": "36.3",
+          "longitude": "127.4",
+          "rows": 18351
+        }
+      ],
+      "first": "2023-01-01T00:00:00",
+      "last": "2023-12-31T23:00:00",
+      "off_clock_rows": 9764,
+      "report_types": {
+        "temperature_c": {
+          "": 26,
+          "FM12": 8571,
+          "FM15": 8896,
+          "FM16": 858
+        },
+        "wind_speed_ms": {
+          "": 473,
+          "FM12": 8543,
+          "FM15": 8535,
+          "FM16": 800
+        }
+      },
+      "rows": 18351,
+      "station": "KSI0000RKTF",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8567,
+          "calculated_excluded": 459,
+          "quality_excluded": 30,
+          "report_type_excluded": 9269,
+          "value_missing": 26
+        },
+        "wind_speed_ms": {
+          "accepted": 8543,
+          "report_type_excluded": 9335,
+          "value_missing": 473
+        }
+      },
+      "year": 2023
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "78.0",
+          "latitude": "36.3",
+          "longitude": "127.4",
+          "rows": 9957
+        }
+      ],
+      "first": "2024-01-01T00:00:00",
+      "last": "2024-12-31T23:00:00",
+      "off_clock_rows": 1228,
+      "report_types": {
+        "temperature_c": {
+          "": 12,
+          "FM12": 8728,
+          "FM15": 382,
+          "FM16": 835
+        },
+        "wind_speed_ms": {
+          "": 181,
+          "FM12": 8684,
+          "FM15": 361,
+          "FM16": 731
+        }
+      },
+      "rows": 9957,
+      "station": "KSI0000RKTF",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8728,
+          "calculated_excluded": 138,
+          "quality_excluded": 3,
+          "report_type_excluded": 1076,
+          "value_missing": 12
+        },
+        "wind_speed_ms": {
+          "accepted": 8684,
+          "report_type_excluded": 1092,
+          "value_missing": 181
+        }
+      },
+      "year": 2024
+    },
+    {
+      "coordinates": [
+        {
+          "elevation": "78.0",
+          "latitude": "36.3",
+          "longitude": "127.4",
+          "rows": 9772
+        }
+      ],
+      "first": "2025-01-01T00:00:00",
+      "last": "2025-12-31T23:00:00",
+      "off_clock_rows": 1206,
+      "report_types": {
+        "temperature_c": {
+          "": 15,
+          "FM12": 8565,
+          "FM16": 1192
+        },
+        "wind_speed_ms": {
+          "": 95,
+          "FM12": 8562,
+          "FM16": 1115
+        }
+      },
+      "rows": 9772,
+      "station": "KSI0000RKTF",
+      "variables": {
+        "temperature_c": {
+          "accepted": 8565,
+          "calculated_excluded": 79,
+          "quality_excluded": 1,
+          "report_type_excluded": 1112,
+          "value_missing": 15
+        },
+        "wind_speed_ms": {
+          "accepted": 8562,
+          "report_type_excluded": 1115,
+          "value_missing": 95
+        }
+      },
+      "year": 2025
+    }
+  ],
+  "source_files": [
+    {
+      "bytes": 2325078,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2019/psv/GHCNh_KSI0000RKSL_2019.psv",
+      "id": "KSI0000RKSL-2019",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2019.psv",
+      "receipt": {
+        "bytes": 593,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2019.psv.source.json",
+        "sha256": "dcd8f69d78693746fa9ac527ce2dac81a0043e144ea5ebab16341844a0069f35"
+      },
+      "retrieved_at": "2026-10-26T16:12:34.658119+00:00",
+      "sha256": "7d166166d82d32581ba0261b9bf49dc513e30759250a004f96f6ab12ee3e2a37",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2019/psv/GHCNh_KSI0000RKSL_2019.psv"
+    },
+    {
+      "bytes": 2333815,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2020/psv/GHCNh_KSI0000RKSL_2020.psv",
+      "id": "KSI0000RKSL-2020",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2020.psv",
+      "receipt": {
+        "bytes": 593,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2020.psv.source.json",
+        "sha256": "bc584ddd9a12b0c8d9ad943cd11618f4cd790e79d5fdc89d0fd8d14f138edb86"
+      },
+      "retrieved_at": "2026-10-26T16:12:34.672655+00:00",
+      "sha256": "3aac4644a6fcdd587622563326d991898e52dcea1e1495994ef845a691dd9f03",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2020/psv/GHCNh_KSI0000RKSL_2020.psv"
+    },
+    {
+      "bytes": 4139252,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2021/psv/GHCNh_KSI0000RKSL_2021.psv",
+      "id": "KSI0000RKSL-2021",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2021.psv",
+      "receipt": {
+        "bytes": 593,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2021.psv.source.json",
+        "sha256": "bf3775f0f46044dd4657a5b0dd29f9b30bc99e91ff4a80739b49dc8f241695f1"
+      },
+      "retrieved_at": "2026-10-26T16:12:35.016527+00:00",
+      "sha256": "befbd4c1341f56bcf26bb0215f94745ca755b085631b57757f0b57cbf087fb43",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2021/psv/GHCNh_KSI0000RKSL_2021.psv"
+    },
+    {
+      "bytes": 6543790,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2022/psv/GHCNh_KSI0000RKSL_2022.psv",
+      "id": "KSI0000RKSL-2022",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2022.psv",
+      "receipt": {
+        "bytes": 593,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2022.psv.source.json",
+        "sha256": "707991e30241945e60b8e2bc0a43d3b5ca42674c82a601ca59362a80e5368291"
+      },
+      "retrieved_at": "2026-10-26T16:12:37.327153+00:00",
+      "sha256": "69a7c9873b921f37dc774dbcfa43d49d7db05e3e3a68f38877b2f3f485aea637",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2022/psv/GHCNh_KSI0000RKSL_2022.psv"
+    },
+    {
+      "bytes": 6559618,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2023/psv/GHCNh_KSI0000RKSL_2023.psv",
+      "id": "KSI0000RKSL-2023",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2023.psv",
+      "receipt": {
+        "bytes": 593,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2023.psv.source.json",
+        "sha256": "bbf858c0fecb5ce32f7219df57b87f30933195329f8d99a22c29684d0e8719ba"
+      },
+      "retrieved_at": "2026-10-26T16:12:37.196056+00:00",
+      "sha256": "9f3c23d3c13cb79f4d87a58cacac40b3dd8e4d3fd601e724a80ce071e152e13d",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2023/psv/GHCNh_KSI0000RKSL_2023.psv"
+    },
+    {
+      "bytes": 6471711,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2024/psv/GHCNh_KSI0000RKSL_2024.psv",
+      "id": "KSI0000RKSL-2024",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2024.psv",
+      "receipt": {
+        "bytes": 593,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2024.psv.source.json",
+        "sha256": "fb789955ade19665d87a333d1fc1a9e94b029b21a1834e89aa6a4244cf53313e"
+      },
+      "retrieved_at": "2026-10-26T16:12:37.480024+00:00",
+      "sha256": "31a4600a9ccb2218c1b03958ab4466090888e178b5af0c8e44bce207655c7743",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2024/psv/GHCNh_KSI0000RKSL_2024.psv"
+    },
+    {
+      "bytes": 6428738,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/psv/GHCNh_KSI0000RKSL_2025.psv",
+      "id": "KSI0000RKSL-2025",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2025.psv",
+      "receipt": {
+        "bytes": 593,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2025.psv.source.json",
+        "sha256": "7add1f0bd77298943d88cfeffe7162b86c3b3fd2e1340c1ea06eb237502efea0"
+      },
+      "retrieved_at": "2026-10-26T15:49:34.413308+00:00",
+      "sha256": "bf17eea2e38b4026cf95c2024ab08c025232fda3f56865af3a1ec6403835a926",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/psv/GHCNh_KSI0000RKSL_2025.psv"
+    },
+    {
+      "bytes": 3848291,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2019/psv/GHCNh_KSI0000RKTF_2019.psv",
+      "id": "KSI0000RKTF-2019",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2019.psv",
+      "receipt": {
+        "bytes": 593,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2019.psv.source.json",
+        "sha256": "4ea8076739c994fb0c39ce3088fcea11e83531bbe9f82013cfaa197ebe2f72be"
+      },
+      "retrieved_at": "2026-10-26T16:12:39.546163+00:00",
+      "sha256": "d1b7bd67dd578b2c17f39c418f0fdc2d554ae53f60a0af57e595c74db63f86ed",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2019/psv/GHCNh_KSI0000RKTF_2019.psv"
+    },
+    {
+      "bytes": 11273939,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2020/psv/GHCNh_KSI0000RKTF_2020.psv",
+      "id": "KSI0000RKTF-2020",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2020.psv",
+      "receipt": {
+        "bytes": 594,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2020.psv.source.json",
+        "sha256": "0838903d791c553ffbc0578d495444990fcef2d13a74ced84289ac3167be9ad8"
+      },
+      "retrieved_at": "2026-10-26T16:12:40.194946+00:00",
+      "sha256": "935de8a2c9a3e11d407cf54d9ff9b2b860f09ecca8111ffd346730ac13fb30a4",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2020/psv/GHCNh_KSI0000RKTF_2020.psv"
+    },
+    {
+      "bytes": 8980272,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2021/psv/GHCNh_KSI0000RKTF_2021.psv",
+      "id": "KSI0000RKTF-2021",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2021.psv",
+      "receipt": {
+        "bytes": 593,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2021.psv.source.json",
+        "sha256": "841a7cd579686f3f8052816b8a2923888c67fc7e9d4ae7617e8005032e963ca0"
+      },
+      "retrieved_at": "2026-10-26T16:12:40.160631+00:00",
+      "sha256": "6e55c45cd180178220a525c75f61ec9e309d19611fac7570c24d049bf7d4be57",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2021/psv/GHCNh_KSI0000RKTF_2021.psv"
+    },
+    {
+      "bytes": 10746359,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2022/psv/GHCNh_KSI0000RKTF_2022.psv",
+      "id": "KSI0000RKTF-2022",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2022.psv",
+      "receipt": {
+        "bytes": 594,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2022.psv.source.json",
+        "sha256": "489e80c6ea27dc39a5d7a4400ffabd85f3b9ce035d7fc10b667b82b0556e3872"
+      },
+      "retrieved_at": "2026-10-26T16:12:42.406385+00:00",
+      "sha256": "328affe4fe12c70d42e1495b298aef3b1448fbcbbe0c01754a9331e7418c4375",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2022/psv/GHCNh_KSI0000RKTF_2022.psv"
+    },
+    {
+      "bytes": 14516562,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2023/psv/GHCNh_KSI0000RKTF_2023.psv",
+      "id": "KSI0000RKTF-2023",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2023.psv",
+      "receipt": {
+        "bytes": 594,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2023.psv.source.json",
+        "sha256": "2168256da84446434feecfed953d44bcf837a83248d61e2ad719883a2fa40310"
+      },
+      "retrieved_at": "2026-10-26T16:12:44.249200+00:00",
+      "sha256": "93e39fe6938e1535829c0aad53aafd55f22c358db9ca456b56536b7436745d64",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2023/psv/GHCNh_KSI0000RKTF_2023.psv"
+    },
+    {
+      "bytes": 7385506,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2024/psv/GHCNh_KSI0000RKTF_2024.psv",
+      "id": "KSI0000RKTF-2024",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2024.psv",
+      "receipt": {
+        "bytes": 593,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2024.psv.source.json",
+        "sha256": "99f7f12170ed1749616d9fa6d13fb54946a6fa410f1c1e36745e667687096c8b"
+      },
+      "retrieved_at": "2026-10-26T16:12:43.129949+00:00",
+      "sha256": "be88e64ab764ff1d9ac3b9523e8c909104b52069495bf5078902ee02fae573c4",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2024/psv/GHCNh_KSI0000RKTF_2024.psv"
+    },
+    {
+      "bytes": 7326061,
+      "final_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/psv/GHCNh_KSI0000RKTF_2025.psv",
+      "id": "KSI0000RKTF-2025",
+      "method": "GET",
+      "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2025.psv",
+      "receipt": {
+        "bytes": 593,
+        "path": "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKTF-2025.psv.source.json",
+        "sha256": "8224334c0dd198710f621336a08ad71d6fc86d607cbf82f7baa1ecd108335105"
+      },
+      "retrieved_at": "2026-10-26T15:49:36.954901+00:00",
+      "sha256": "d2215df66ab5947456febf25a5ef38e3a40c39e93ebb77cdb004d0409fb338a9",
+      "status": 200,
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/psv/GHCNh_KSI0000RKTF_2025.psv"
+    }
+  ],
+  "source_snapshot_sha256": {
+    "KSI0000RKSL": "2f55d62e22683393a184719a4af0589b2c4d8041bba9c4f6319c9d191f8b87fb",
+    "KSI0000RKTF": "da1479e83e8031840755390ce147aabed180a5a5c7b01e5007736edae712f205"
+  },
+  "total_raw_records": 127562,
+  "unique_station_utc_keys": true,
+  "version": 1
+}

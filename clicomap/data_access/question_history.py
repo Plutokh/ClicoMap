@@ -76,7 +76,9 @@ def revisions(paths=None):
     return tuple(file_revision(p) for p in files) + model_revisions(paths.data_root) + case_revisions() + context_revisions() + traffic_revisions() + speed_revisions()
 
 
-def load_history(region, paths=None, event_id=None, speed_link_id=None, bus_route_name=None, operator_id=None):
+def load_history(region, paths=None, event_id=None, speed_link_id=None, bus_route_name=None, operator_id=None, ghcnh_reference=False):
+    if type(ghcnh_reference) is not bool or ghcnh_reference and not event_id:
+        raise ValueError('후속 지상 참고는 실제 공고를 선택한 뒤 명시적으로 요청하세요.')
     paths = paths or DataPaths.from_environment()
     obs_path, met_path = [paths.processed/name for name in ('pm25_sgg_daily.parquet','weather_sgg_daily.parquet')]
     observed = pd.read_parquet(obs_path, filters=[('sgg_code','==',region)])
@@ -204,4 +206,16 @@ def load_history(region, paths=None, event_id=None, speed_link_id=None, bus_rout
         except (OSError,ValueError,TypeError,KeyError) as exc:
             source['surface_reference_status']='지상 보관 보고·수집 영수증·검수 지문을 확인하지 못해 지상 참고는 미확보로 남겼습니다. 기존 관측 비교는 유지합니다.'
             source['surface_reference_error']=type(exc).__name__
+        if ghcnh_reference:
+            try:
+                from .ghcnh_reference import load_reference as load_ghcnh
+                successor=load_ghcnh(region)
+                if successor is None:
+                    source['ghcnh_reference_status']='선택 지역에는 검수한 GHCNh 후속 참고 지점이 없습니다. 다른 도시로 채우지 않습니다.'
+                else:
+                    result['ghcnh_reference_data']=successor;source['ghcnh_reference']=deepcopy(successor['source_version'])
+                    source['ghcnh_reference_status']='별도로 선택한 GHCNh 원천223 참고입니다. 기본 ISD·재분석과 구분하고 계산표시·다른 품질·정시 외 보고를 평균에 섞지 않습니다.'
+            except (OSError,ValueError,TypeError,KeyError) as exc:
+                source['ghcnh_reference_status']='후속 지상 원문·수집 기록·검수 지문을 확인하지 못해 해당 참고는 미확보로 남겼습니다. 기존 관측 비교는 유지합니다.'
+                source['ghcnh_reference_error']=type(exc).__name__
     return result

@@ -68,8 +68,9 @@ def _dates(frame,label):
 
 
 def assess(data,request):
-    if not isinstance(request,dict) or not KEYS<=set(request) or set(request)-KEYS-{'event_id','requested_targets','speed_link_id','bus_route_name','operator_id'}:raise ValueError('관측 비교의 입력 항목을 확인하세요.')
+    if not isinstance(request,dict) or not KEYS<=set(request) or set(request)-KEYS-{'event_id','requested_targets','speed_link_id','bus_route_name','operator_id','ghcnh_reference'}:raise ValueError('관측 비교의 입력 항목을 확인하세요.')
     r=deepcopy(request)
+    if 'ghcnh_reference' in r and (r['ghcnh_reference'] is not True or 'event_id' not in r):raise ValueError('후속 지상 참고는 실제 공고와 명시 선택이 필요합니다.')
     if 'requested_targets' in r:r['requested_targets']=validate_targets(r['requested_targets'])
     for key in ('question','region_name'):
         if not isinstance(r[key],str) or not 1<=len(r[key].strip())<=4000:raise ValueError('질문과 지역 이름을 확인하세요.')
@@ -285,6 +286,15 @@ def assess(data,request):
             material.get('source_version')!=payload['source_snapshot'].get('surface_reference')):
             raise ValueError('지상 참고의 지역·공고·출처를 확인하세요.')
         payload['surface_reference_context']=compare_surface(material,summaries,event,payload.get('weather_clock_context'))
+    if r.get('ghcnh_reference') and not isinstance(payload['source_snapshot'].get('ghcnh_reference_status'),str):
+        raise ValueError('선택한 후속 지상 참고의 확보 상태가 없습니다.')
+    if 'ghcnh_reference_data' in data or 'ghcnh_reference' in payload['source_snapshot']:
+        from .ghcnh_reference import compare as compare_ghcnh
+        material=data.get('ghcnh_reference_data')
+        if (r.get('ghcnh_reference') is not True or event is None or not isinstance(material,dict) or material.get('region')!=r['region'] or
+            material.get('source_version')!=payload['source_snapshot'].get('ghcnh_reference')):
+            raise ValueError('후속 지상 참고의 선택·지역·공고·출처를 확인하세요.')
+        payload['ghcnh_reference_context']=compare_ghcnh(material,summaries,event,payload.get('weather_clock_context'),payload.get('surface_reference_context'))
     if 'speed_data' in data:
         from .traffic_speed import compare as compare_speed
         if ('speed_link_id' not in r or data['speed_data'].get('source_version')!=payload['source_snapshot'].get('traffic_speed')):
@@ -318,6 +328,9 @@ def checked(doc):
     if (doc.get('schema_version')!=1 or doc.get('application')!=APPLICATION or
         fingerprint({k:v for k,v in doc.items() if k!='content_hash'})!=doc.get('content_hash')):
         raise ValueError('관측 비교 기록이 변경되었습니다. 다시 조회하세요.')
+    if 'ghcnh_reference' in doc['request'] and (doc['request']['ghcnh_reference'] is not True or 'event_id' not in doc['request'] or
+        not isinstance(doc['source_snapshot'].get('ghcnh_reference_status'),str)):
+        raise ValueError('후속 지상 참고의 명시 선택·공고·확보 상태를 확인하세요.')
     if 'operator_id' in doc['request'] or 'operator_finance_context' in doc or 'operator_finance' in doc['source_snapshot']:
         from .operator_finance import checked_context as check_finance
         context=doc.get('operator_finance_context')
@@ -363,6 +376,11 @@ def checked(doc):
         from .surface_reference import checked_context as check_surface
         check_surface(doc.get('surface_reference_context'),doc['windows'],doc.get('policy_case_comparison',{}).get('announcement'),
                       doc['request']['region'],doc['source_snapshot'].get('surface_reference'),doc.get('weather_clock_context'))
+    if 'ghcnh_reference_context' in doc or 'ghcnh_reference' in doc['source_snapshot']:
+        from .ghcnh_reference import checked_context as check_ghcnh
+        if doc['request'].get('ghcnh_reference') is not True:raise ValueError('후속 지상 참고를 선택한 기록이 아닙니다.')
+        check_ghcnh(doc.get('ghcnh_reference_context'),doc['windows'],doc.get('policy_case_comparison',{}).get('announcement'),
+            doc['request']['region'],doc['source_snapshot'].get('ghcnh_reference'),doc.get('weather_clock_context'),doc.get('surface_reference_context'))
     if 'requested_targets' in doc['request'] or 'answer_scope' in doc:
         if doc.get('answer_scope')!=history_answer_scope(doc,doc['request'].get('requested_targets')):
             raise ValueError('관측 답변 범위와 실제 기록이 다릅니다.')

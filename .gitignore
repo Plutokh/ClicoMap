@@ -96,3 +96,4 @@ clicomap/data/earth_engine/
 /data/pm_clock/*/raw/
 /data/weather_clock/*/raw/
 /data/surface_reference/*/raw/
+/data/ghcnh_reference/*/raw/

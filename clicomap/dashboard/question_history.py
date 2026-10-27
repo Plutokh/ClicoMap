@@ -9,10 +9,11 @@ from clicomap.reporting.question_history import summary,review_answer,window_row
 
 
 @st.cache_data(max_entries=8,show_spinner=False)
-def _load(root,output,revision,region,event_id=None,speed_link_id=None,bus_route_name=None,operator_id=None):
+def _load(root,output,revision,region,event_id=None,speed_link_id=None,bus_route_name=None,operator_id=None,ghcnh_reference=False):
     extra={}
     if bus_route_name is not None:extra['bus_route_name']=bus_route_name
     if operator_id is not None:extra['operator_id']=operator_id
+    if ghcnh_reference:extra['ghcnh_reference']=True
     return load_history(region,DataPaths(root,output),event_id,speed_link_id,**extra)
 
 
@@ -72,6 +73,11 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
         start=b.date_input('관측 비교 시작일',value=None,min_value=date(2000,1,1),max_value=date(2100,12,31),key='qh_start',on_change=_clear_case)
         days=c.number_input('관측 비교 일수',min_value=1,max_value=366,step=1,key='qh_days',on_change=_clear_case)
         events=_case_inputs(region)
+        chosen_event=events.get(st.session_state.get('qh_active_case_id'))
+        ghcnh_available=bool(chosen_event and st.session_state.get('qh_active_case_region')==region and
+            region.startswith(('11','30')) and days==15 and start==date.fromisoformat(chosen_event['date'])-timedelta(days=7))
+        ghcnh_chosen=st.checkbox('후속 지상 보고도 검토하기 · 서울·대전',key='qh_ghcnh_reference',disabled=not ghcnh_available,
+            help='실제 공고의 전후15일을 적용한 뒤 선택하세요. GHCNh 원천223을 별도 자료 버전으로 검토하며 기본 ISD나 정책 계산값을 교체하지 않습니다.')
         from .traffic_speed_inputs import history_selector
         speed_link=history_selector(region)
         from .bus_operations import selector as bus_selector
@@ -84,11 +90,14 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
     if speed_link:request['speed_link_id']=speed_link
     if bus_route:request['bus_route_name']=bus_route
     if operator_id:request['operator_id']=operator_id
-    if requested_targets is not None:request['requested_targets']=list(requested_targets)
+    if requested_targets is not None:
+        from clicomap.planning.question_requirements import validate_targets
+        request['requested_targets']=validate_targets(list(requested_targets)) if requested_targets else []
     active=events.get(st.session_state.get('qh_active_case_id'))
     if (active and st.session_state.get('qh_active_case_region')==region and days==15 and
         start==date.fromisoformat(active['date'])-timedelta(days=7)):
         request['event_id']=active['id']
+    if ghcnh_available and ghcnh_chosen:request['ghcnh_reference']=True
     paths=DataPaths.from_environment();revision=revisions(paths)
     if request.get('event_id'):
         from clicomap.data_access.pm_clock_catalog import revisions as pm_clock_revisions
@@ -97,6 +106,9 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
         revision+=weather_clock_revisions()
         from clicomap.data_access.surface_reference import revisions as surface_revisions
         revision+=surface_revisions()
+    if request.get('ghcnh_reference'):
+        from clicomap.data_access.ghcnh_reference import revisions as ghcnh_revisions
+        revision+=ghcnh_revisions()
     if request.get('event_id') and region.startswith('11'):
         from clicomap.data_access.traffic_clock import revisions as clock_revisions
         revision+=clock_revisions()
@@ -110,6 +122,7 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
                 extra={}
                 if bus_route:extra['bus_route_name']=bus_route
                 if operator_id:extra['operator_id']=operator_id
+                if request.get('ghcnh_reference'):extra['ghcnh_reference']=True
                 material=_load(*args,**extra)
                 if intake.get('context'):
                     from copy import deepcopy
@@ -132,7 +145,9 @@ def render(question,intake,regions,*,review=False,requested_targets=None):
     from .weather_clock import render as render_weather_clock
     render_weather_clock(doc)
     from .surface_reference import render as render_surface_reference
-    render_surface_reference(doc)
+    if doc.get('surface_reference_context') or not doc.get('ghcnh_reference_context'):render_surface_reference(doc)
+    from .ghcnh_reference import render as render_ghcnh
+    render_ghcnh(doc)
     from .traffic_clock import render as render_clock
     render_clock(doc)
     if doc.get('comparability_context'):

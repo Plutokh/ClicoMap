@@ -74,6 +74,9 @@ def review_answer(doc):
     if doc.get('surface_reference_context'):
         from .surface_reference import summary as surface_summary
         facts+=' '+surface_summary(doc['surface_reference_context'])
+    if doc.get('ghcnh_reference_context'):
+        from .ghcnh_reference import summary as ghcnh_summary
+        facts+=' '+ghcnh_summary(doc['ghcnh_reference_context'])
     return facts+' 이 자료는 정책의 실제 감축량·인과효과를 검증하지 않습니다. 실제 이행 강도·동시 정책·기상과 외부유입의 영향, 같은 범위의 비용과 건강 근거가 추가로 필요합니다.'
 
 
@@ -332,6 +335,7 @@ def fragment(doc):
     from .pm_clock import fragment as pm_clock_fragment
     from .weather_clock import fragment as weather_clock_fragment
     from .surface_reference import fragment as surface_reference_fragment
+    from .ghcnh_reference import fragment as ghcnh_reference_fragment
     from .traffic_speed import fragment as speed_fragment
     from .bus_operations import fragment as bus_fragment
     from .operator_finance import fragment as finance_fragment
@@ -342,7 +346,8 @@ def fragment(doc):
         '<h3>동일 날짜의 관측·모델 오차</h3><p>모두 µg/m³. 같은 날짜 쌍으로 대조한 회고 오차이며 신뢰도 점수·정책 검증이 아닙니다.</p>'+_table(model_rows(doc))+
         '<h3>일별 관측과 모델 곡선</h3><p>각 창의 동결 일별 값만 대조합니다. 결측 구간을 연결하거나 미래 값을 만들지 않습니다. 관측만 있는 창은 모델 원장 미확보를 뜻합니다.</p>'+
         ''.join('<h4>'+escape(w['start']+'부터 '+w['end']+'까지')+'</h4>'+model_chart_svg(doc,w['id'])+
-        '<details><summary>날짜별 농도·잔차 표 (µg/m³)</summary>'+_table(model_daily_rows(doc,w['id']))+'</details>' for w in doc['windows'])+surface_reference_fragment(doc)+
+        '<details><summary>날짜별 농도·잔차 표 (µg/m³)</summary>'+_table(model_daily_rows(doc,w['id']))+'</details>' for w in doc['windows'])+
+        (surface_reference_fragment(doc) if doc.get('surface_reference_context') or not doc.get('ghcnh_reference_context') else '')+ghcnh_reference_fragment(doc)+
         traffic_fragment(doc)+speed_fragment(doc)+bus_fragment(doc)+finance_fragment(doc)+'<h3>동시 기상 배경</h3><p>부분평균이며 기상보정·원인 기여도가 아닙니다.</p>'+_table(weather_rows(doc))+
         '<h3>답변의 적용 범위와 다음 확인</h3><ul>'+''.join('<li>'+escape(v)+'</li>' for v in doc['limitations'])+'</ul>'+
         '<p>추가 확인: 실제 시행일·시간, 같은 현장의 활동량·배출 측정·기상과 외부유입, 우회·동시 정책·대조지역, 실제 비용의 기간과 지급 경계를 확인하세요.</p>'+
@@ -385,7 +390,7 @@ def csv_report(doc):
     snapshot=dumps(doc)
     if ('operator_finance_context' in doc or 'traffic_clock_context' in doc or 'traffic_clock_status' in doc['source_snapshot'] or
         'pm_clock_context' in doc or 'pm_clock_status' in doc['source_snapshot'] or 'weather_clock_context' in doc or
-        'surface_reference_context' in doc):
+        'surface_reference_context' in doc or 'ghcnh_reference_context' in doc):
         chunks=[snapshot[i:i+16000] for i in range(0,len(snapshot),16000)]
         writer.writerow(['document',0,dumps(dict(format='question_history_chunked_snapshot_v1',
             content_hash=doc['content_hash'],parts=len(chunks),characters=len(snapshot)))])
@@ -420,5 +425,10 @@ def csv_report(doc):
         context=doc['surface_reference_context']
         for section,rows in [('surface_reference_daily',context['daily']),('surface_reference_window',context['windows']),
             ('surface_reference_source_row',[row for group in context['source_rows'].values() for row in group])]:
+            for i,row in enumerate(rows):writer.writerow([section,i,dumps(row)])
+    if 'ghcnh_reference_context' in doc:
+        context=doc['ghcnh_reference_context']
+        for section,rows in [('ghcnh_reference_daily',context['daily']),('ghcnh_reference_window',context['windows']),
+            ('ghcnh_reference_source_row',[row for group in context['source_rows'].values() for row in group])]:
             for i,row in enumerate(rows):writer.writerow([section,i,dumps(row)])
     return '\ufeff'+out.getvalue()
