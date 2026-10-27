@@ -5,6 +5,7 @@ import io
 import json
 
 from clicomap.planning.joint_stationary import validate
+from clicomap.planning.documents import dumps
 
 DIRECTIONS=dict(reduction_within_bounds='입력 범위 내 감축',increase_within_bounds='입력 범위 내 증가',
                 zero_within_boundary='명시한 경계에서 변화0',direction_unresolved='증감 방향 미확정',
@@ -13,8 +14,7 @@ DIRECTIONS=dict(reduction_within_bounds='입력 범위 내 감축',increase_with
                 missing_required_boundary='필수 경계 확인 필요')
 
 
-def rows(doc):
-    validate(doc)
+def _rows(doc):
     return [dict(발전원=r['scenario_label'],물질=r['pollutant'],순감축_점값_kg=r['reduction_kg'],
         순감축_하한_kg=None if r['reduction_bounds_kg'] is None else r['reduction_bounds_kg'][0],
         순감축_상한_kg=None if r['reduction_bounds_kg'] is None else r['reduction_bounds_kg'][1],
@@ -23,8 +23,12 @@ def rows(doc):
         범위근거=r['bounds_basis'],미확보='; '.join(r['missing'])) for r in doc['species_ledger']]
 
 
-def csv_report(doc):
-    result=rows(doc)
+def rows(doc):
+    validate(doc)
+    return _rows(doc)
+
+
+def _csv(result):
     out=io.StringIO(newline='');writer=csv.writer(out)
     writer.writerow(result[0])
     for row in result:
@@ -32,8 +36,8 @@ def csv_report(doc):
     return out.getvalue().encode('utf-8-sig')
 
 
-def html_report(doc):
-    result=rows(doc);esc=lambda value:escape('확정값 없음' if value is None else str(value),quote=True)
+def _html(doc,result):
+    esc=lambda value:escape('확정값 없음' if value is None else str(value),quote=True)
     def table(values):
         keys=sorted(values[0])
         return '<table><tr>'+''.join('<th>'+esc(k)+'</th>' for k in keys)+'</tr>'+''.join('<tr>'+''.join('<td>'+esc(r[k])+'</td>' for k in keys)+'</tr>' for r in values)+'</table>'
@@ -50,3 +54,18 @@ def html_report(doc):
         '<h2>자료·가정과 해석 범위</h2><ul>'+''.join('<li>'+esc(s)+'</li>' for s in doc['conditions'])+'</ul>'+
         '<p>농도·건강편익과 실제 전체 운영비·정책 인과효과는 이 기록으로 확정하지 않습니다.</p>'+
         '<details><summary>원래 계산과 재현 기록</summary><pre>'+esc(data)+'</pre></details></html>')
+
+
+def csv_report(doc):
+    return _csv(rows(doc))
+
+
+def html_report(doc):
+    return _html(doc,rows(doc))
+
+
+def exports(doc):
+    """Validate the whole nested record once for one UI render's three files."""
+    validate(doc)
+    detail=_rows(doc)
+    return dict(html=_html(doc,detail),csv=_csv(detail),json=dumps(doc),rows=detail)

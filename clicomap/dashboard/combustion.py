@@ -69,7 +69,7 @@ def render():
         else:
             st.warning('조건부 질량 비교입니다. 양수는 순감축, 음수는 증가. 방지 전 잠재대체를 배출구 감축량으로 해석하지 않습니다.')
             from clicomap.dashboard.joint_stationary import render as render_joint
-            render_joint(data,site,power,actuals,doc,extra_controls,particle_boundary)
+            joint_bounds=render_joint(data,site,power,actuals,doc,extra_controls,particle_boundary)
             st.subheader('기존 NOx·PM2.5 상세 계산')
             cols={'profile':'발전원 대용','pollutant':'물질','uncontrolled_potential_replaced_kg':'방지 전 잠재 kg',
                 'conditional_outlet_replaced_kg':'조건부 배출구 kg','upstream_change_kg':'상류 증감 kg',
@@ -91,7 +91,7 @@ def render():
             st.download_button('연소·전기화 입력·결과 JSON',dumps(doc),'combustion-review.json','application/json',key='cb_json')
             with st.expander('통합평가 공동 원장 · 다른 물질과 공통 비용'):
                 from clicomap.planning.integrated_physical import assess_combustion_joint,matrix_rows
-                joint=assess_combustion_joint(data,site,power,actuals,doc['inputs'])
+                joint=joint_bounds['native_joint'] if joint_bounds is not None else assess_combustion_joint(data,site,power,actuals,doc['inputs'])
                 st.caption('단위 t/사례기간. 현장 대체량에서 전력 상류 증감을 차감합니다. 빈칸은 미평가 또는 필수 자료 부족입니다.')
                 st.dataframe(matrix_rows(joint),hide_index=True,width='stretch')
                 st.caption(joint['costs']['basis'])

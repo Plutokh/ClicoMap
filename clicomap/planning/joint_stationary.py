@@ -9,7 +9,7 @@ import math
 
 from clicomap.scenarios.emission_inventory import SPECIES
 from .documents import fingerprint
-from .integrated_physical import assess_combustion_joint,validate as validate_native
+from .integrated_physical import assess_combustion_joint
 from .power_actuals import precision_bounds
 
 VERSION='joint_stationary_partial_identification_v1'
@@ -195,8 +195,9 @@ def assess(data,site,power,actuals,joint_factors,request):
 def validate(doc):
     unsigned=deepcopy(doc);seal=unsigned.pop('seal',None)
     if doc.get('model')!=VERSION or fingerprint(unsigned)!=seal:raise ValueError('공동 구간 계산 기록이 변경됐습니다.')
-    validate_native(doc['native_joint'])
     source=doc['native_joint']['source_snapshot']
+    # The complete replay below includes the native result and its nested seal;
+    # replaying that same native model separately would duplicate the work.
     expected=assess(source['combustion'],source['site'],source['power'],source['actuals'],doc['joint_factors_snapshot'],doc['request'])
     if expected!=doc:raise ValueError('원래 자료·물질수지와 공동 구간 결과가 일치하지 않습니다.')
     return doc

@@ -4,7 +4,7 @@ import json
 import pytest
 
 from clicomap.planning.joint_stationary import assess,validate,matrix_rows
-from clicomap.planning.documents import fingerprint
+from clicomap.planning.documents import fingerprint,dumps
 
 
 @pytest.fixture(scope='module')
@@ -126,7 +126,7 @@ def test_zero_bc_is_only_identified_after_zero_particle_outlet_and_no_power_chan
 
 
 def test_three_case_replay_exports_and_resealed_result_tampering(data):
-    from clicomap.reporting.joint_stationary import html_report,csv_report
+    from clicomap.reporting.joint_stationary import html_report,csv_report,exports,rows
     for cid in ['sejin_ir_drying','cp_heat_recovery','gamjeon_geothermal_2021']:
         req=request(case_id=cid)
         if cid=='cp_heat_recovery':req['cp_auxiliary_delta_kwh']=0.
@@ -135,11 +135,26 @@ def test_three_case_replay_exports_and_resealed_result_tampering(data):
         roundtrip=json.loads(json.dumps(doc,sort_keys=True))
         assert validate(roundtrip)==doc
         assert html_report(roundtrip)==html_report(doc) and csv_report(roundtrip)==csv_report(doc)
+        combined=exports(roundtrip)
+        assert combined['html']==html_report(doc) and combined['csv']==csv_report(doc)
+        assert combined['json']==dumps(doc)
+        assert combined['rows']==rows(doc)
         assert doc['coverage']['finite_bounds']==18
         assert doc['ambient_concentration'] is None and doc['health_benefit'] is None
     forged=deepcopy(doc);forged['species_ledger'][0]['reduction_kg']=999.
     forged['seal']=fingerprint({k:v for k,v in forged.items() if k!='seal'})
-    with pytest.raises(ValueError,match='物|자료|물질수지'):validate(forged)
+    with pytest.raises(ValueError,match='자료|물질수지'):validate(forged)
+
+
+def test_nested_native_tampering_rejected_by_full_replay_even_with_new_seals(data):
+    from clicomap.reporting.joint_stationary import exports
+    doc=assess(*data,request())
+    native=doc['native_joint']
+    native['native_result']['rows'][0]['conditional_net_replaced_kg']=123456.
+    native['seal']=fingerprint({k:v for k,v in native.items() if k!='seal'})
+    doc['seal']=fingerprint({k:v for k,v in doc.items() if k!='seal'})
+    with pytest.raises(ValueError,match='물질수지'):validate(doc)
+    with pytest.raises(ValueError,match='물질수지'):exports(doc)
 
 
 @pytest.mark.parametrize('change',[
