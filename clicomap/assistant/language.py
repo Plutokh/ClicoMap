@@ -157,7 +157,7 @@ def _context(text,fields,kind,previous,mode):
     return 'new','independent_question',goal
 
 
-def interpret(text, regions, previous=None, *, use_llm=False,context_mode='auto'):
+def interpret(text, regions, previous=None, *, use_llm=False,context_mode='auto',llm_config=None):
     if not isinstance(text, str) or not 1 <= len(text.strip()) <= 4000:
         raise ValueError('질문을 1~4,000자로 입력해 주세요.')
     fields, kind, warnings = _local(text, regions)
@@ -171,7 +171,8 @@ def interpret(text, regions, previous=None, *, use_llm=False,context_mode='auto'
     if use_llm:
         from .provider import extract
         try:
-            response = extract(text, regions,dict(previous,fields=deepcopy(prior)) if resolved=='followup' else None)
+            arguments=(text,regions,dict(previous,fields=deepcopy(prior)) if resolved=='followup' else None)
+            response = extract(*arguments,config=llm_config) if llm_config is not None else extract(*arguments)
             extra = validate_fields(response['fields'], regions,max_days=366 if goal=='historical_review' else 30)
             if DATE_UNRESOLVED in warnings or goal=='historical_review':
                 for key in ('start','days'):

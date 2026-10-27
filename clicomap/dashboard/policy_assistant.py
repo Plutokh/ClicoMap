@@ -42,7 +42,9 @@ def _accept_question(question, regions, use_llm,context_mode='new'):
                 value=st.session_state.get(key)
                 if value is None:prior['fields'].pop(target,None)
                 else:prior['fields'][target]=value.isoformat() if target=='start' else value
-    intake = interpret(question, regions, previous=prior, use_llm=use_llm,context_mode=context_mode)
+    connection=st.session_state.get('assistant_llm_connection')
+    extra={'llm_config':connection} if connection is not None else {}
+    intake = interpret(question, regions, previous=prior, use_llm=use_llm,context_mode=context_mode,**extra)
     context=intake['context']
     if context['resolved_mode']=='new' or context['scope_changed'] or context['calendar_unresolved']:
         prefixes=('as_','vc_','bl_','hc_','hd_','du_','ck_','vl_','iq_','ff_','fi_','sp_','proposal_','qh_')
@@ -193,8 +195,23 @@ def _record_current(record,spec,historical_context,requested_targets):
 
 
 def render():
-    st.title('질문으로 정책 분석하기')
+    st.title('질문으로 정책 비교하기')
     st.write('정책을 문장으로 설명하면 조건을 확인하고, 보유 자료에 기반한 계산과 참고 가정을 구분해 보고서로 정리합니다.')
+    from .llm_settings import render as render_llm_settings
+    connection=render_llm_settings()
+    st.session_state['assistant_llm_connection']=connection
+    use_llm=st.toggle('AI로 질문 이해하기',value=False,disabled=connection is None,key='assistant_use_llm',
+        help='AI 연결 설정에서 연결 정보를 입력하세요. 질문의 조건을 정리하고 계산은 확인한 입력으로 수행합니다.')
+    use_llm=bool(use_llm and connection is not None)
+    if 'assistant_workflow' not in st.session_state and st.query_params.get('demo')=='1':
+        st.session_state['assistant_workflow']='정책 후보·경제성 비교'
+    def open_comparison():st.session_state['assistant_workflow']='정책 후보·경제성 비교'
+    st.button('빠른 정책 비교 시작',key='assistant_open_comparison',on_click=open_comparison)
+    flow=st.radio('분석 방식',['기존 정책 분석','정책 후보·경제성 비교'],horizontal=True,key='assistant_workflow')
+    if flow=='정책 후보·경제성 비교':
+        from .policy_demo import render as render_comparison
+        render_comparison(connection,use_llm)
+        return
     with st.expander('현재 계산 모델은 얼마나 정밀한가요?'):
         for note in MODEL_NOTES:
             st.write(note)
@@ -207,9 +224,6 @@ def render():
     except (OSError, ValueError, KeyError) as exc:
         input_error = '계산 자료를 불러오지 못했습니다: ' + str(exc)
     regions = [] if geo is None else [dict(code=r.sgg_code, name=r.sido_name + ' ' + r.sgg_short_name) for r in geo.itertuples()]
-    from clicomap.assistant.provider import configured
-    use_llm = st.toggle('LLM으로 질문 해석', value=False, disabled=not configured(), key='assistant_use_llm',
-                        help='서버의 OPENAI_API_KEY와 CLICOMAP_ASSISTANT_MODEL 설정이 필요합니다. 켜면 질문과 해석 조건을 API로 전달합니다.')
     st.caption('현재 해석: ' + ('설정된 LLM' if use_llm else '로컬 문장 해석 · 지원 표현 밖의 조건은 직접 확인'))
     st.subheader('1. 정책 질문 입력')
     a,b,c,d = st.columns(4)
