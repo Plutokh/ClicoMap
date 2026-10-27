@@ -1,0 +1,144 @@
+"""A conversation is an editable calculation request, never an executable prompt."""
+from copy import deepcopy
+from datetime import date
+import re
+
+from .conversation_models import CAPABILITIES,MODELS,NeedInput,validate_result
+from .conversation_parse import local,validate,llm_patch,NUMBERS
+
+
+def new_state():
+    return dict(messages=[],fields={},route=None,clarification=None,result=None,revision=0,history=[],question='',interpreter='local')
+
+
+def _say(state,text):
+    state['messages'].append(dict(role='assistant',content=text))
+    state['messages']=state['messages'][-40:]
+    return state
+
+
+def _pending_field(prompt):
+    for field,pattern in [('reduction_pct','NOx 순감축|감축 목표를'),('budget_million','총지출 예산'),('days','시행 일수'),('years','평가할 연수'),
+        ('initial_ug_m3','시작 실내'),('outside_ug_m3','실외 PM'),('hours','평가할 시간'),('base_cadr','기준 유효'),
+        ('policy_cadr','대안 유효'),('volume_m3','실 체적'),('quantity','사용량'),('base_content','기준 제품'),('policy_content','대안 제품')]:
+        if re.search(pattern,prompt):return field
+    return None
+
+
+def respond(state,text,resources,*,use_llm=False,config=None,today=None):
+    s=deepcopy(state or new_state())
+    if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
+    text=text.strip();today=today or date.today().isoformat();date.fromisoformat(today)
+    old=s.get('result')
+    if old:s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=old)])[-10:]
+    s['result']=None;s['revision']+=1
+    s['messages'].append(dict(role='user',content=text))
+    prior_prompt=(s.get('clarification') or {}).get('prompt','')
+    old_fields=deepcopy(s.get('fields',{}));old_route=s.get('route')
+    route,patch,issues=local(text,resources['regions'],None,today)
+    if re.search(r'새\s*질문|처음부터|다른\s*정책',text):
+        route,patch,issues=local(text,resources['regions'],None,today)
+    if old_route=='comparison' and route is None and not patch.get('region') and re.search(r'서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주|뉴욕|런던|도쿄',text):
+        issues.append('대상 시도와 시군구를 함께 알려주세요. 지역만으로 기존 계산을 다시 실행하지 않습니다.')
+        route=old_route
+    pending=_pending_field(prior_prompt)
+    simple=re.fullmatch(r'\s*(-?\d+(?:\.\d+)?)\s*%?\s*',text)
+    if simple and pending in NUMBERS:patch[pending]=float(simple[1])
+    choices={'설명용 목표·비용 가정 사용','설명용 실내 조건 사용','보조 실내 조건을 가정해 계산','자료 기준 기간으로 비교',
+        '보유 배출 기준연도로 검토','연단위로 비교','효과만 먼저 보기','감축 목표를 직접 입력할게요',
+        '차량 후보 비용에 적용','사업장 후보 비용에 적용','두 후보에 같은 비용 적용'}
+    if route is None and old_route and (patch or simple or text in choices or re.search(r'같은\s*조건|다시\s*계산|조건.*바|기간.*바',text)):
+        route=old_route
+    if re.search(r'날씨.*(?:어때|알려)|주식|코인|맛집|레시피',text):route='help';patch={}
+    # A terse parameter update continues the current model; topic switches don't.
+    if old_route and re.fullmatch(r'(?:예산|운영비|초기비|절감액|기간|단가|전기요금|할인율).{0,45}',text):route=old_route
+    if text=='지원되는 분석을 볼게요':route='help'
+    if text=='단기 실행으로 검토':route='comparison';patch.update(group='short')
+    if text=='장기 투자로 검토':route='comparison';patch.update(group='long')
+    if text in ('설명용 목표·비용 가정 사용','설명용 실내 조건 사용','보조 실내 조건을 가정해 계산'):
+        patch['illustrative']=True
+    if text=='자료 기준 기간으로 비교':patch['reference_period']=True
+    if text=='보유 배출 기준연도로 검토':patch['base_year']=int(max(resources['capss'].year))
+    if text=='연단위로 비교':patch['start']=(old_fields.get('start') or today)[:4]+'-01-01'
+    if text=='효과만 먼저 보기':
+        old_fields.pop('budget_million',None);patch['objective']='max_reduction'
+    if text in ('차량 후보 비용에 적용','사업장 후보 비용에 적용','두 후보에 같은 비용 적용'):
+        patch.pop('policy',None)
+        pending_cost=s.pop('pending_cost',{})
+        if text!='사업장 후보 비용에 적용':patch.update(pending_cost)
+        if text!='차량 후보 비용에 적용':patch.update({'industrial_'+k:v for k,v in pending_cost.items()})
+    if re.search(r'가정.*(?:빼|지워|제외)',text):old_fields.pop('illustrative',None)
+    changed=(old_route is not None and route!=old_route) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
+    if patch.get('region') and old_fields.get('region') and patch['region']!=old_fields['region'] and not re.search(r'같은\s*조건|지역만|지역을.*바',text):changed=True
+    if changed:old_fields={};s.pop('pending_cost',None)
+    s.update(route=route,clarification=None,interpreter='local')
+    if issues:
+        if any('시군구' in issue or '대상 지역' in issue for issue in issues):old_fields.pop('region',None)
+        s['fields']=old_fields
+        s['clarification']=dict(prompt=issues[0],choices=['지원되는 분석을 볼게요'] if len(issues)>1 else [],reason='모호하거나 충돌하는 조건을 먼저 확인합니다.')
+        return _say(s,issues[0])
+    try:validate(patch,resources['regions'])
+    except (ValueError,TypeError,OverflowError) as exc:
+        s['fields']=old_fields
+        s['clarification']=dict(prompt=str(exc),choices=[],reason='범위를 벗어난 값을 자동 보정하지 않습니다.')
+        return _say(s,str(exc))
+    note=''
+    if use_llm and config is not None and text not in choices:
+        try:
+            ai_route,ai=llm_patch(text,old_fields,resources['regions'],config)
+            patch={**ai,**patch};route=route or ai_route;s['route']=route;s['interpreter']='compatible_llm'
+        except (ValueError,OSError,TypeError,KeyError):note='AI 해석을 사용할 수 없어 로컬에서 확인한 조건을 사용했습니다. '
+    f={**old_fields,**patch}
+    # A new period type must never inherit a different mechanism.
+    if patch.get('group') and old_fields.get('group')!=patch['group'] and not patch.get('policy'):f.pop('policy',None)
+    s['fields']=f
+    s['question']=text if changed or not s.get('question') else (s['question']+'\n추가 조건: '+text)[-4000:]
+    cost_keys={'investment','operating','savings'}
+    if route=='comparison' and not f.get('policy') and cost_keys&patch.keys() and text not in choices:
+        # Keep ambiguous amounts out of both candidates until the user identifies
+        # the intended alternative. Never silently attach them to the first row.
+        s['pending_cost']={k:patch[k] for k in cost_keys&patch.keys()}
+        for k in cost_keys&patch.keys():
+            if k in old_fields:f[k]=old_fields[k]
+            else:f.pop(k,None)
+        prompt='말씀하신 비용은 어느 후보에 적용할까요? 단기 반복액은 일당, 장기 반복액은 연간 금액으로 계산합니다.'
+        s['clarification']=dict(prompt=prompt,choices=['차량 후보 비용에 적용','사업장 후보 비용에 적용','두 후보에 같은 비용 적용'],reason='비용을 다른 정책에 임의로 전용하지 않습니다.')
+        return _say(s,prompt)
+    if re.search(r'예산.*바꾸|예산.*바꿔',text) and 'budget_million' not in patch:
+        prompt='총지출 예산을 얼마로 바꿀까요? 예: 예산 3천만원.'
+        s['clarification']=dict(prompt=prompt,choices=[],reason='기존 예산으로 다시 계산하기 전에 새 값을 확인합니다.')
+        return _say(s,prompt)
+    if re.search(r'(?:평가)?기간.*바꾸|기간.*바꿔',text) and not {'days','years'}&patch.keys():
+        prompt='평가할 연수를 알려주세요.' if f.get('group')=='long' else '시행 일수를 알려주세요.'
+        s['clarification']=dict(prompt=prompt,choices=[],reason='새 기간을 입력하면 다른 조건을 유지해 다시 계산합니다.')
+        return _say(s,prompt)
+    if route=='help' or route is None:
+        s['clarification']=dict(prompt='어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.',
+            choices=['정책 후보 비교를 하고 싶어요','실내 공기청정 효과를 알고 싶어요','VOC 공개 자료를 보고 싶어요','나라호 2023년 공개 기록 보기'],reason='지원 분야에 맞는 모델로 연결합니다.')
+        return _say(s,note+'정책 후보의 NOx·비용 비교, 실내 정화의 농도·전력비, VOC 물질수지, 육상전력 공개 기록을 대화로 검토할 수 있습니다. 보일러·히트펌프·차량군 등은 세부 모델로 이어갈 수 있습니다. '+s['clarification']['prompt'])
+    if route=='specialist':
+        s['clarification']=dict(prompt='이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.',
+            choices=[],reason='서로 다른 물리량을 NOx 후보 순위로 자동 치환하지 않습니다.')
+        return _say(s,note+s['clarification']['prompt'])
+    try:
+        validate(f,resources['regions'])
+        result=MODELS[route](f,resources,s['question'],today)
+        validate_result(result)
+        s['result']=result
+        return _say(s,note+result['summary'])
+    except NeedInput as need:
+        s['clarification']=dict(prompt=need.prompt,choices=need.choices[:4],reason=need.reason)
+        return _say(s,note+need.prompt)
+    except (ValueError,TypeError,KeyError,OverflowError) as exc:
+        message='조건을 다시 확인해 주세요.'
+        if isinstance(exc,ValueError):message=str(exc)
+        else:message='계산에 필요한 자료 또는 입력 형식을 확인해 주세요.'
+        # Show a bounded, non-provider diagnostic; no model/server configuration is stored here.
+        s['clarification']=dict(prompt=message,choices=[],reason='계산이 성립하지 않아 이전 결과를 새 결과로 표시하지 않습니다.')
+        return _say(s,note+message)
+
+
+def exports(result):
+    from clicomap.reporting.conversation import exports as render
+    validate_result(result)
+    return render(result)

@@ -1,0 +1,215 @@
+"""Explicit model adapters consumed by both conversation and reporting."""
+from copy import deepcopy
+from datetime import date
+import math
+
+from clicomap.planning.documents import fingerprint
+from .conversation_parse import LABELS
+
+CAPABILITIES = [
+    dict(id='comparison', label='정책 후보 비교', description='차량 운행제한·사업장 가동조정·전기차 전환·산업 저감시설', outputs=['NOx 감축 목표 환산','예산 충족','순현재비용'],mode='auto'),
+    dict(id='indoor', label='실내 정화',description='공간·환기·청정기 운전 조건의 농도 변화',outputs=['체적','농도 시계열','전력비 차이'],mode='auto'),
+    dict(id='voc', label='도료·용제 VOC',description='함유량·공기배출 물질수지와 국내 사업 산정자료',outputs=['함유 VOC','조건부 방출량','공개 산정'],mode='auto'),
+    dict(id='shore', label='육상전력 공개 기록',description='나라호 2019~2023년 전력·요금 기록',outputs=['사용 전력','보고 요금','전력당 보고 요금'],mode='auto'),
+    dict(id='specialist',label='세부 정책 모델',description='보일러·히트펌프·차량군·도로 먼지·조리매연·농축산·과거 관측',outputs=['분야별 모델과 근거','입력 조건에 따른 계산'],mode='specialist')]
+
+
+class NeedInput(ValueError):
+    def __init__(self,prompt,choices=(),reason='계산에 필요한 조건을 확인합니다.'):
+        super().__init__(prompt);self.prompt=prompt;self.choices=list(choices);self.reason=reason
+
+
+def _input(label,value,unit='',basis='사용자 입력(미검증)',source='질문·후속 응답'):
+    return dict(label=LABELS.get(label,label),value=value,unit=unit,basis=basis,source=source)
+
+
+def _metric(label,value,unit,basis='입력 조건의 모델 계산'):
+    return dict(label=label,value=value,unit=unit,basis=basis)
+
+
+def _envelope(kind,title,summary,metrics,rows,inputs,document,limitations,curve=None,*,adapter_request):
+    result=dict(kind=kind,title=title,summary=summary,metrics=metrics,rows=rows,inputs=inputs,
+        document=document,limitations=list(limitations),curve=curve or [],adapter_request=deepcopy(adapter_request))
+    result['seal']=fingerprint(result)
+    return result
+
+
+def _required(f,keys,labels):
+    for k in keys:
+        if f.get(k) is None:raise NeedInput(labels[k]+'을 알려주세요.',reason='이 값은 근거 없이 추정하지 않습니다.')
+
+
+def comparison(f,r,question,today):
+    from clicomap.planning.policy_demo import assess,SERVICES
+    from clicomap.reporting.policy_demo import summary,rows
+    if r.get('capss') is None or r['capss'].empty:raise NeedInput('지역 배출 재고를 읽지 못했습니다. 자료를 준비한 뒤 다시 시도해 주세요.')
+    if not f.get('group'):raise NeedInput('며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?',
+        ['단기 실행으로 검토','장기 투자로 검토'])
+    if not f.get('region'):raise NeedInput('어느 지역의 정책인가요? 시도와 시군구를 함께 알려주세요.',['서울 강남구','울산 남구','부산 해운대구'])
+    short=f['group']=='short';period=f.get('days' if short else 'years')
+    if period is None:raise NeedInput('시행 일수를 알려주세요.' if short else '평가할 연수를 알려주세요.',
+        ['이틀 동안','일주일 동안'] if short else ['향후 3년','향후 5년'])
+    capss=r['capss'];base=int(f.get('base_year',max(capss.year)))
+    if base not in set(capss.year):raise NeedInput('해당 배출 기준연도 자료가 없습니다. 보유 자료 기준으로 검토할까요?',['보유 배출 기준연도로 검토'])
+    start=f.get('start') or (today if short else str(date.fromisoformat(today).year)+'-01-01')
+    if f.get('reference_period'):start=f'{base+1}-01-01'
+    if not short:
+        d=date.fromisoformat(start)
+        if not base<d.year<=d.year+int(period)-1<=base+5:
+            raise NeedInput(f'보유 {base}년 재고의 장기 계산 범위는 {base+1}~{base+5}년입니다. 자료 기준 기간으로 조건부 비교할까요?',
+                ['자료 기준 기간으로 비교'],reason='미래 배출량 예측 자료를 임의로 만들지 않습니다.')
+        if (d.month,d.day)!=(1,1):raise NeedInput('장기 모델은 1월~12월의 온전한 연도를 비교합니다. 해당 연도 기준으로 계산할까요?',['연단위로 비교'])
+    if f.get('reduction_pct') is None and not f.get('illustrative'):
+        raise NeedInput('어느 정도의 NOx 순감축 목표를 가정할까요? 운행제한 비율과 실제 배출 감축률은 다릅니다. 설명용 가정을 선택하면 목표 10%·20%, 초기비 5·10백만원, 반복 운영비 5·8백만원, 절감액 0으로 비교합니다.',
+            ['설명용 목표·비용 가정 사용','감축 목표를 직접 입력할게요'])
+    policy=f.get('policy');kinds=[k for k,v in SERVICES.items() if v['group']==f['group']]
+    if policy and SERVICES[policy]['group']!=f['group']:raise NeedInput('선택한 정책과 단기·장기 기간이 맞지 않습니다. 검토할 유형을 다시 알려주세요.',['단기 실행으로 검토','장기 투자로 검토'])
+    selected=[policy] if policy else kinds
+    names={x['code']:x['name'] for x in r['regions']};candidates=[]
+    if len(selected)==1:
+        candidates.append(dict(id='baseline',name='추가 조치 없음',policy=policy,reduction_pct=0.,
+            active_days=int(period) if short else 1,investment=0.,operating=0.,savings=0.,source='기준안 정의: 추가 정책·추가 집행비 없음. 기존 운영비가 0이라는 뜻은 아님.'))
+    for i,kind in enumerate(selected):
+        industry=kind.startswith('industrial');prefix='industrial_' if industry and len(selected)>1 else ''
+        pct=f.get(prefix+'reduction_pct',f.get('reduction_pct'))
+        example=bool(f.get('illustrative'))
+        if example and pct is None:pct=[10.,20.][i]
+        row=dict(id=kind,name=SERVICES[kind]['label'],policy=kind,reduction_pct=pct,
+            active_days=int(period) if short else 1,source='사용자가 선택한 설명용 목표·비용 가정. 실제 효과/집행비 아님.' if example else '질문에서 명시한 순감축 목표·비용. 사용자 입력(미검증).')
+        for key,vals in [('investment',[5.,10.]),('operating',[5.,8.]),('savings',[0.,0.])]:
+            row[key]=f.get(prefix+key,vals[i] if example else None)
+        candidates.append(row)
+    request=dict(question=question,group=f['group'],region=f['region'],region_name=names[f['region']],base_year=base,
+        start=start,days=int(period) if short else 1,years=1 if short else int(period),discount_pct=float(f.get('discount_pct',3)),
+        price_year=int(f.get('price_year',date.fromisoformat(today).year)),budget_million=f.get('budget_million'),minimum_tonnes=f.get('minimum_tonnes'),
+        objective=f.get('objective','max_reduction'),confirmed=True,candidates=candidates,
+        source_note='사용자가 명시한 조건의 비교. 기준 재고 유지·일별 균등분배; 날짜·할인율·가격연도는 결과 조건에 공개. 설명용 가정은 사용자가 대화에서 선택한 때만 적용.')
+    doc=assess(capss,request,r.get('versions',{}))
+    metrics=[]
+    for x in doc['candidates']:
+        if x['id']=='baseline':continue
+        metrics.extend([_metric(x['name']+' NOx',x['reduction_tonnes'],'t','입력한 순감축 목표의 조건부 환산'),
+            _metric(x['name']+' 순현재비용',x['net_present_cost_million'],'백만원','미확보 비용은 미산출')])
+    inputs=[_input('지역',names[f['region']]),_input('배출 기준연도',base,'년','공개 배출 재고','CAPSS·자료 버전 참조'),
+        _input('시작일',start,'','사용자 입력' if f.get('start') else '평가 달력의 출발값'),_input('평가기간',int(period),'일' if short else '년'),
+        _input('할인율',request['discount_pct'],'%','사용자 입력' if 'discount_pct' in f else '표시한 기본 가정'),
+        _input('가격 기준연도',request['price_year'],'년','사용자 입력' if 'price_year' in f else '표시한 기본 가정'),
+        _input('총지출 예산',f.get('budget_million'),'백만원','미설정' if f.get('budget_million') is None else '사용자 입력')]
+    for row in candidates:
+        for k,label,unit in [('reduction_pct','순감축 목표','%'),('investment','초기비','백만원'),('operating','반복 운영비','백만원/일' if short else '백만원/년'),('savings','반복 절감액','백만원/일' if short else '백만원/년')]:
+            inputs.append(_input(row['name']+' '+label,row[k],unit,'미확보' if row[k] is None else '명시한 가정',row['source']))
+    return _envelope('comparison','정책 후보 비교',summary(doc),metrics,rows(doc),inputs,doc,[doc['limitation'],doc['cost_basis']],adapter_request=dict(fields=f,question=question,today=today))
+
+
+def indoor(f,r,question,today):
+    from clicomap.planning.indoor_schedule import assess
+    from clicomap.reporting.indoor_schedule import summary,result_rows
+    if 'indoor' not in r:raise NeedInput('실내 정화 근거 자료를 읽지 못했습니다. 자료를 준비한 뒤 다시 시도해 주세요.')
+    f=deepcopy(f)
+    if f.get('illustrative'):
+        defaults=dict(volume_m3=150.,initial_ug_m3=35.,outside_ug_m3=35.,hours=8.,air_h=.5,penetration=1.,deposition_h=.1,source_ug_h=0.,base_cadr=0.,policy_cadr=300.)
+        for k,v in defaults.items():f.setdefault(k,v)
+    if f.get('area_m2') is not None and f.get('height_m') is not None:f['volume_m3']=f['area_m2']*f['height_m']
+    required=['volume_m3','initial_ug_m3','outside_ug_m3','hours','base_cadr','policy_cadr']
+    labels=dict(volume_m3='실 체적(m³) 또는 면적(m²)과 높이(m)',initial_ug_m3='시작 실내 PM2.5 농도(µg/m³)',outside_ug_m3='실외 PM2.5 농도(µg/m³)',hours='평가할 시간',base_cadr='기준 유효 CADR(m³/h)',policy_cadr='대안 유효 CADR(m³/h)')
+    missing=next((k for k in required if f.get(k) is None),None)
+    if missing:raise NeedInput(labels[missing]+'을 알려주세요. 값이 없다면 가상의 조건으로 먼저 살펴볼 수 있습니다.', ['설명용 실내 조건 사용'])
+    if any(f.get(k) is None for k in ('air_h','penetration','deposition_h','source_ug_h')):
+        raise NeedInput('환기율·통과율·침착·실내 발생량이 필요합니다. 환기 0.5/h·통과율 1·침착 0.1/h·발생 0의 가정을 사용하거나 실제 값을 알려주세요.', ['보조 실내 조건을 가정해 계산'])
+    segment=dict(label='입력한 일정 운전',hours=f['hours'],occupied=True,outside_ug_m3=f['outside_ug_m3'],source_ug_h=f['source_ug_h'],deposition_h=f['deposition_h'],
+        evidence='가정',note='질문·대화에서 명시한 일정 조건. 실제 관측 검증 없음.')
+    for prefix in ('base','policy'):
+        segment.update({prefix+'_air_h':f['air_h'],prefix+'_penetration':f['penetration'],prefix+'_cadr_m3h':f[prefix+'_cadr'],prefix+'_power_w':f.get(prefix+'_power_w')})
+    req=dict(question=question,space_note='질문에 명시된 공간·농도와 대화에서 선택한 가정의 조건부 계산. 면적×높이가 있으면 체적을 산술 유도. 현장 인과효과가 아님.',
+        volume_evidence='가정',initial_evidence='가정',reference_house_id=None,volume_m3=f['volume_m3'],initial_ug_m3=f['initial_ug_m3'],segments=[segment],
+        price_krw_kwh=f.get('tariff'),price_note='사용자가 명시한 동일 기간 원/kWh 시나리오. 실제 고지서 요금제 미검증.' if f.get('tariff') is not None else '',confirmed=True)
+    doc=assess(r['indoor'],req);x=doc['result']
+    inputs=[_input(k,v,{'area_m2':'m²','height_m':'m','volume_m3':'m³','hours':'h','base_cadr':'m³/h','policy_cadr':'m³/h'}.get(k,''),
+        '면적×높이의 산술 유도' if k=='volume_m3' and 'area_m2' in f and 'height_m' in f else '명시한 가정' if f.get('illustrative') else '사용자 입력(미검증)') for k,v in sorted(f.items()) if k not in ('illustrative','reference_period')]
+    return _envelope('indoor','실내 정화 조건 비교',summary(doc),[_metric('계산한 공간 체적',f['volume_m3'],'m³','면적×높이 또는 직접 입력'),
+        _metric('기준 평균 PM2.5',x['base_mean_ug_m3'],'µg/m³'),_metric('대안 평균 PM2.5',x['policy_mean_ug_m3'],'µg/m³'),
+        _metric('전력비 절감',x['energy_cost_saving_krw'],'원')],result_rows(doc),inputs,doc,[doc['method'],'완전혼합·일정 계수의 모델 계산이며 실제 정화효과·건강편익은 미검증입니다.'],doc['curve'],adapter_request=dict(fields=f,question=question,today=today))
+
+
+def voc(f,r,question,today):
+    from clicomap.planning.voc import assess
+    from clicomap.reporting.voc import summary,result_rows
+    if 'voc' not in r:raise NeedInput('VOC 근거 자료를 불러오지 못했습니다.')
+    source=r['voc'];material=any(k in f for k in ('quantity','base_content','policy_content'))
+    if material:
+        _required(f,['quantity','base_content','policy_content','voc_basis'],dict(quantity='사용량(L 또는 kg)',base_content='기준 제품 함유량',policy_content='대안 제품 함유량',voc_basis='함유량 단위(g/L 또는 질량%)'))
+        s=dict(label='같은 사용·작업 범위의 용제 전환',evidence='가정',note='질문에 명시한 사용량·함유량·분율. 실제 측정 검증 없음.')
+        for prefix in ('base','policy'):s.update({prefix+'_basis':f['voc_basis'],prefix+'_quantity':f['quantity'],prefix+'_content':f[prefix+'_content'],prefix+'_airborne_pct':f.get(prefix+'_airborne')})
+        req=dict(question=question,mode='material_scenario',record_id=None,segments=[s],context_note='동일한 명시 사용량의 기준·대안 물질수지. 공기배출분율이 없으면 함유량만 산출.',incremental_cost_krw=None,cost_note='',confirmed=True)
+    else:
+        if not f.get('year'):raise NeedInput('공개 VOC 사업의 어느 연도를 검토할까요?',['2023년 자동차 도장 VOC','2024년 건축 도료 VOC'])
+        prefixes={'auto':'auto','construction':'building','printing':'ink','laundry':'laundry'}
+        prefix=prefixes.get(f.get('voc_program'))
+        if not prefix:raise NeedInput('어떤 VOC 사업의 공개 산정자료를 볼까요?',['자동차 도장 VOC','건축 도료 VOC','인쇄 VOC','세탁 VOC'])
+        rid=prefix+'-'+str(int(f['year']))
+        if rid not in {x['id'] for x in source['records']['records']}:raise NeedInput('해당 사업·연도 조합은 확보하지 못했습니다. 다른 공개 기록을 선택해 주세요.',['2023년 자동차 도장 VOC','2024년 건축 도료 VOC'])
+        req=dict(question=question,mode='record_review',record_id=rid,segments=[],context_note='선택한 원문 연도·코호트의 산정 검토. 새 지역 전용·실측 인과효과 아님.',incremental_cost_krw=None,cost_note='',confirmed=True)
+    doc=assess(source,req);x=doc['result'];metrics=[]
+    if material:
+        metrics=[_metric('기준 함유 VOC',x['base_contained_voc_kg'],'kg','사용량×함유량의 물질수지'),_metric('대안 함유 VOC',x['policy_contained_voc_kg'],'kg','사용량×함유량의 물질수지'),
+            _metric('공기방출 VOC 감소',x['conditional_air_voc_change_kg'],'kg','배출분율이 없으면 미산출')]
+        text=summary(doc)
+        if not x['complete']:text=f"함유 VOC는 기준 {x['base_contained_voc_kg']:,.3g}kg, 대안 {x['policy_contained_voc_kg']:,.3g}kg입니다. 공기배출분율이 없어 대기 방출량 변화는 미산출입니다."
+    else:
+        text=summary(doc);metrics=[_metric('원문 발표 변화',x['reported_change_kg_per_year'],'kg/년','공개 사업 산정'),_metric('표시 입력 재계산',x['recalculated_change_kg_per_year'],'kg/년','원문 입력·식의 재계산')]
+    return _envelope('voc','VOC 함유·방출량 검토',text,metrics,result_rows(doc),[_input(k,v) for k,v in sorted(f.items())],doc,
+        [doc['method'],'함유량 감소와 공기배출량·PM2.5·오존·건강편익은 다른 지표입니다.'],adapter_request=dict(fields=f,question=question,today=today))
+
+
+def shore(f,r,question,today):
+    from clicomap.planning.shore_power import assess,FIELDS
+    from clicomap.reporting.shore_power import summary
+    if 'shore' not in r:raise NeedInput('항만 공개 근거를 읽지 못했습니다.')
+    if '나라호' not in question:raise NeedInput('현재 바로 조회할 수 있는 자료는 나라호 2019~2023년 기록입니다. 다른 항만으로 자동 전용하지 않습니다.',['나라호 2023년 공개 기록 보기'])
+    if not f.get('year'):raise NeedInput('나라호 공개 기록의 연도를 선택해 주세요.',['나라호 2023년 공개 기록 보기','나라호 2022년 공개 기록 보기','나라호 2019년 공개 기록 보기'])
+    year=int(f['year'])
+    if not 2019<=year<=2023:raise NeedInput('확보된 나라호 기록은 2019~2023년입니다. 어느 연도로 볼까요?',['나라호 2023년 공개 기록 보기','나라호 2022년 공개 기록 보기'])
+    req=dict.fromkeys(FIELDS);req.update(question=question,profile_use='published_case',site_note='나라호의 선택한 원문 연간 전력·요금 기록 조회. 다른 항만의 사업효과 아님.',year=year,
+        fuel_method='none',price_basis='none',load_segments=[],price_note='',shore_cost_note='',grid_note='',confirmed=True,proxy_confirmed=False)
+    doc=assess(r['shore'],req);ref=next(x for x in r['shore']['case']['records'] if x['year']==year)
+    unit=ref['electricity_krw']/ref['shore_kwh']
+    return _envelope('shore','나라호 육상전력 공개 기록',summary(doc),[_metric('보고 전력량',ref['shore_kwh'],'kWh','공개 연간 기록'),
+        _metric('보고 전기요금',ref['electricity_krw'],'원','공개 연간 기록'),_metric('전력당 보고 요금',unit,'원/kWh','보고 요금÷전력량·일반 요금제 단가 아님')],
+        [dict(연도=year,전력_kWh=ref['shore_kwh'],요금_원=ref['electricity_krw'],전력당_보고요금=unit)],
+        [_input('선박·범위','나라호 연간 기록','','공개자료','자료 버전 참조'),_input('연도',year,'년','공개자료')],doc,
+        ['전력당 보고 요금은 같은 기록의 산술비이며 새 사업의 전력단가·설치비·전체 운영비가 아닙니다.','PM2.5·건강편익·현장 감축량으로 확장하지 않습니다.'],adapter_request=dict(fields=f,question=question,today=today))
+
+
+MODELS={'comparison':comparison,'indoor':indoor,'voc':voc,'shore':shore}
+
+
+def validate_result(result):
+    if not isinstance(result,dict):raise ValueError('계산 결과를 확인하세요.')
+    unsigned=deepcopy(result);seal=unsigned.pop('seal',None)
+    if fingerprint(unsigned)!=seal:raise ValueError('계산 기록이 변경되었습니다. 다시 계산해 주세요.')
+    doc=result['document'];kind=result['kind']
+    if kind=='comparison':
+        from clicomap.planning.policy_demo import validate
+        validate(doc)
+    elif kind=='shore':
+        from clicomap.planning.shore_power import validate
+        validate(doc)
+    elif kind in ('indoor','voc'):
+        if kind=='indoor':from clicomap.planning.indoor_schedule import assess
+        else:from clicomap.planning.voc import assess
+        data=dict(records=doc['reference_snapshot'],manifest=doc['source_snapshot'],versions=doc['data_versions'])
+        if assess(data,doc['request'])!=doc:raise ValueError('계산 기록과 입력이 다릅니다.')
+    else:raise ValueError('지원하지 않는 계산 기록입니다.')
+    if any(not math.isfinite(m['value']) for m in result['metrics'] if type(m['value']) in (int,float)):raise ValueError('결과 숫자의 범위를 확인하세요.')
+    # Bind titles, metrics, input provenance, rows and curves to the same native
+    # calculation, even if somebody recomputes the outer accidental-change seal.
+    if kind=='comparison':
+        import pandas as pd
+        resources=dict(capss=pd.DataFrame(doc['baseline'],columns=['sgg_code','year','sector','nox_tpy']),
+            regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])],versions=doc['versions'])
+    elif kind=='shore':resources={'shore':doc['source_snapshot']}
+    else:resources={kind:dict(records=doc['reference_snapshot'],manifest=doc['source_snapshot'],versions=doc['data_versions'])}
+    gateway=result['adapter_request']
+    if MODELS[kind](gateway['fields'],resources,gateway['question'],gateway['today'])!=result:
+        raise ValueError('표시 결과와 입력·모델 재계산이 다릅니다.')
+    return result

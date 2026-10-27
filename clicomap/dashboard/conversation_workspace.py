@@ -1,0 +1,226 @@
+"""Everyday policy UX: a short conversation opens a reproducible result workspace."""
+from datetime import datetime
+from html import escape
+from zoneinfo import ZoneInfo
+from urllib.parse import urlsplit
+import math
+
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+from clicomap.assistant.conversation import CAPABILITIES,new_state,respond,exports
+from clicomap.assistant.conversation_models import validate_result
+from . import planning_data as data
+from .conversation_style import inject
+from .theme import palette,style_fig
+
+EXAMPLES=[
+    ('예산 안에서 정책 비교','울산 남구에서 예산 2천만원으로 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘'),
+    ('공간에 맞는 실내 정화','실내 50m2, 높이 3m에서 공기청정기를 쓰면 농도가 어떻게 바뀔까?'),
+    ('공개 기록에서 근거 찾기','나라호 2023년 육상전력 사용량과 전력당 보고 요금을 알려줘')]
+
+
+def _resources():
+    resources=dict(regions=[],capss=pd.DataFrame(),versions={});errors=[]
+    try:
+        geo,capss,_,_=data.load_inputs()
+        if geo is not None:resources['regions']=[dict(code=str(x.sgg_code),name=x.sido_name+' '+x.sgg_short_name) for x in geo.itertuples()]
+        if capss is not None:resources['capss']=capss
+        resources['versions']=data.data_versions('emissions',None)
+    except (OSError,ValueError,KeyError) as exc:errors.append('지역 배출자료를 준비하지 못했습니다.')
+    from clicomap.data_access.indoor_schedule import load_indoor_schedule
+    from clicomap.data_access.voc import load_voc
+    from clicomap.data_access.shore_power import load_shore_power
+    for key,loader in [('indoor',load_indoor_schedule),('voc',load_voc),('shore',load_shore_power)]:
+        try:resources[key]=loader()
+        except (OSError,ValueError,KeyError):errors.append(key+' 분야의 근거 자료를 준비하지 못했습니다.')
+    return resources,errors
+
+
+def _queue(text):
+    st.session_state['cw_pending']=text
+
+
+def _send(text,resources,config,use_ai):
+    with st.spinner('질문과 자료를 확인하고 있습니다…'):
+        state=respond(st.session_state.get('cw_state'),text,resources,config=config,use_llm=use_ai,
+            today=datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat())
+    st.session_state['cw_state']=state
+    st.session_state['cw_next_view']='결과' if state.get('result') else '대화'
+    st.rerun()
+
+
+def _display(value):
+    if value is None:return '미산출'
+    if type(value) in (int,float):
+        if not math.isfinite(value):return '미산출'
+        if value==0:return '0'
+        return f'{value:,.4g}' if abs(value)<1 else f'{value:,.3f}'.rstrip('0').rstrip('.')
+    return str(value)
+
+
+def _settings():
+    from .llm_settings import render as render_settings
+    with st.popover('설정',icon=':material/tune:',width='stretch'):
+        config=render_settings()
+        use_ai=st.toggle('AI로 문장 이해',value=True,disabled=config is None,key='cw_use_ai',
+            help='연결 정보가 있으면 AI가 명시한 조건만 정리합니다. 수치는 계산 모델이 산출합니다.')
+        st.caption('키 없이도 로컬에서 인식할 수 있는 표현과 공개 기록 조회를 사용할 수 있습니다.')
+        st.button('세부 모델·기존 비교 화면 열기',key='cw_open_expert',on_click=_open_specialist,width='stretch')
+    st.session_state['assistant_llm_connection']=config
+    return config,bool(config is not None and use_ai)
+
+
+def _welcome():
+    st.markdown('<div class="cw-hero"><div class="cw-kicker">ClicoMap · 정책 작업실</div><h1>정책의 가능성을,<br>대화로 검토하세요.</h1><p>검토 중인 아이디어와 제약을 편하게 적어주세요.<br>필요한 조건은 함께 정리하고, 계산 결과와 근거를 한곳에서 확인합니다.</p></div>',unsafe_allow_html=True)
+def _examples():
+    with st.container(key='cw_welcome'):
+        cols=st.columns(3)
+        for i,(title,question) in enumerate(EXAMPLES):
+            cols[i].button(title,key=f'cw_example_{i}',help=question,on_click=_queue,args=(question,),width='stretch')
+    st.markdown('<div class="cw-footnote">모르는 값은 비워 두세요. 공개자료·계산값·가정·미확보 항목을 구분해 안내합니다.</div>',unsafe_allow_html=True)
+
+
+def _capabilities():
+    with st.expander('어떤 정책과 결과를 검토할 수 있나요?'):
+        for c in CAPABILITIES:
+            st.markdown('**'+c['label']+'** · '+c['description'])
+            st.caption(' / '.join(c['outputs'])+(' · 분야별 조건 화면으로 연결' if c['mode']=='specialist' else ' · 대화에서 조건을 채우면 계산'))
+        st.caption('47개 정책 경로 검토와 현재 실행할 수 있는 계산 모델의 범위는 다릅니다. 연결하지 않은 효과나 건강편익을 임의로 생성하지 않습니다.')
+
+
+def _chat(state):
+    if not state['messages']:_welcome();return
+    with st.container(height=440,border=False,key='cw_chat_feed',autoscroll=True):
+        for m in state['messages']:
+            with st.chat_message(m['role'],avatar=':material/eco:' if m['role']=='assistant' else None):st.markdown(m['content'])
+    clarification=state.get('clarification')
+    if clarification:
+        st.caption(clarification['reason'])
+        with st.container(key='cw_choices'):
+            choices=clarification.get('choices',[])
+            cols=st.columns(min(2,len(choices))) if choices else []
+            for i,choice in enumerate(choices):cols[i%len(cols)].button(choice,key=f'cw_choice_{state["revision"]}_{i}',on_click=_queue,args=(choice,),width='stretch')
+    if state.get('route')=='specialist':
+        st.button('같은 질문으로 세부 모델 열기',key='cw_specialist',type='primary',on_click=_open_specialist)
+    if state.get('result'):
+        st.button('계산 결과 보기',key='cw_show_result',on_click=lambda:st.session_state.update(cw_next_view='결과'))
+
+
+def _open_specialist():
+    st.session_state['cw_expert']=True
+    st.session_state['cw_expert_prepare']=bool(st.session_state.get('cw_state',{}).get('question'))
+
+
+def _downloads(result,prefix='cw'):
+    bundle=exports(result)
+    cols=st.columns(3)
+    cols[0].download_button('보고서 받기',bundle['html'],'policy-review.html','text/html',key=prefix+'_html',icon=':material/download:',width='stretch')
+    cols[1].download_button('결과 표 저장',bundle['csv'],'policy-results.csv','text/csv',key=prefix+'_csv',width='stretch')
+    cols[2].download_button('계산 조건 저장',bundle['json'],'policy-calculation.json','application/json',key=prefix+'_json',width='stretch')
+
+
+def _result(result):
+    validate_result(result)
+    st.markdown('<div class="cw-answer"><span class="cw-basis">'+('공개 기록과 산술 유도' if result['kind']=='shore' else '명시한 조건의 계산')+'</span><h2>'+escape(result['title'])+'</h2><p>'+escape(result['summary'])+'</p></div>',unsafe_allow_html=True)
+    metrics=result['metrics'];cols=st.columns(2 if len(metrics)>3 else min(3,len(metrics)))
+    for i,m in enumerate(metrics):cols[i%len(cols)].metric(m['label'],_display(m['value'])+(' '+m['unit'] if m['value'] is not None else ''),help=m['basis'])
+    if result.get('curve'):
+        df=pd.DataFrame(result['curve'])
+        if {'time_h','base_ug_m3','policy_ug_m3'}<=set(df):
+            fig=go.Figure()
+            for key,label,color in [('base_ug_m3','기준','#98a6ad'),('policy_ug_m3','대안',palette()['accent'])]:
+                fig.add_scatter(x=df.time_h,y=df[key],name=label,mode='lines',line=dict(color=color,width=3))
+            fig.update_layout(height=300,xaxis_title='경과 시간 (h)',yaxis_title='실내 PM2.5 (µg/m³)',margin=dict(l=20,r=20,t=24,b=20))
+            st.plotly_chart(style_fig(fig),width='stretch',key='cw_curve')
+            st.caption('입력 조건에 대한 모델 곡선입니다. 실제 측정 시계열과 구분합니다.')
+    if result['rows']:
+        with st.expander('상세 결과 표',expanded=result['kind']=='comparison'):
+            st.dataframe(result['rows'],hide_index=True,width='stretch',column_config={
+                'NOx감축_t':st.column_config.NumberColumn('NOx 감축량 (t)',format='%.3f'),
+                '총지출_백만원':st.column_config.NumberColumn('총지출 (백만원)',format='%.2f'),
+                '순현재비용_백만원':st.column_config.NumberColumn('순현재비용 (백만원)',format='%.2f'),
+                '감축t당_백만원':st.column_config.NumberColumn('감축량당 비용 (백만원/t)',format='%.4g')})
+    st.caption(result['limitations'][-1])
+    _downloads(result)
+    left,right=st.columns(2)
+    left.button('사용한 조건·근거 확인',key='cw_to_conditions',on_click=lambda:st.session_state.update(cw_next_view='조건·근거'),width='stretch')
+    right.button('조건을 바꿔 다시 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+
+
+def _conditions(state):
+    result=state.get('result')
+    st.subheader('이번 계산에 사용한 조건')
+    if result:
+        st.caption('공개 기준값·질문에서 제공한 값·산술 유도·가정을 함께 표시합니다. 값을 바꾸려면 아래 대화창에서 알려주세요.')
+        table=pd.DataFrame(result['inputs']).rename(columns=dict(label='항목',value='값',unit='단위',basis='구분',source='근거'))
+        table['값']=table['값'].map(_display)
+        st.dataframe(table,hide_index=True,width='stretch')
+        st.subheader('해석할 때 확인할 점')
+        for note in result['limitations']:st.markdown('- '+note)
+        doc=result['document']
+        sources=doc.get('source_snapshot',{}).get('sources',[])
+        if sources or result['kind']=='comparison':
+            st.subheader('출처 확인')
+            if result['kind']=='comparison':st.link_button('CAPSS 공식 배출 통계 안내','https://www.air.go.kr/capss/emission/year.do?menuId=29')
+            for i,source in enumerate(sources):
+                if isinstance(source,dict) and isinstance(source.get('url'),str) and urlsplit(source['url']).scheme in ('http','https'):
+                    st.link_button(source.get('title',source.get('id','출처 자료'))[:140],source['url'])
+        with st.expander('계산 모델·자료 버전'):
+            st.write(doc.get('method',doc.get('model',doc.get('model_version',''))))
+            st.json(doc.get('data_versions',doc.get('versions',{})),expanded=False)
+    elif state.get('fields'):
+        st.info('조건을 정리하고 있습니다. 계산이 성립하면 결과와 근거가 여기에 함께 나타납니다.')
+        from clicomap.assistant.conversation_parse import LABELS
+        st.dataframe([dict(항목=LABELS.get(k,k),값=_display(v)) for k,v in state['fields'].items() if k not in ('illustrative','reference_period')],hide_index=True)
+    else:st.info('먼저 검토할 정책을 대화창에 적어주세요.')
+    cols=st.columns(2)
+    cols[0].button('예산 변경하기',key='cw_edit_budget',on_click=_queue,args=('예산을 바꾸고 싶어요',),width='stretch')
+    cols[1].button('기간 변경하기',key='cw_edit_period',on_click=_queue,args=('평가기간을 바꾸고 싶어요',),width='stretch')
+
+
+def render():
+    inject()
+    st.session_state.setdefault('cw_state',new_state())
+    if st.session_state.get('cw_expert'):
+        if st.button('대화 작업실로 돌아가기',key='cw_back'):
+            st.session_state['cw_expert']=False;st.rerun()
+        from .policy_assistant import render as legacy,_accept_question
+        if st.session_state.pop('cw_expert_prepare',False):
+            resources,_=_resources()
+            _accept_question(st.session_state['cw_state'].get('question',''),resources['regions'],False,context_mode='new')
+            st.session_state['assistant_workflow']='기존 정책 분석'
+        legacy();return
+    with st.container(key='cw_shell'):
+        left,middle,right=st.columns([6,1.5,1.5],vertical_alignment='center')
+        with left:st.markdown('<div class="cw-intro">정책 작업실 · 대화에서 결과까지</div>',unsafe_allow_html=True)
+        with middle:
+            if st.button('새 대화',key='cw_new',icon=':material/add:',width='stretch'):
+                st.session_state['cw_state']=new_state();st.session_state['cw_next_view']='대화';st.session_state.pop('cw_pending',None);st.rerun()
+        with right:config,use_ai=_settings()
+        resources,errors=_resources()
+        for err in errors:st.caption(err)
+        pending=st.session_state.pop('cw_pending',None)
+        if pending:_send(pending,resources,config,use_ai)
+        if st.session_state.get('cw_next_view'):st.session_state['cw_view']=st.session_state.pop('cw_next_view')
+        st.session_state.setdefault('cw_view','대화')
+        state=st.session_state['cw_state']
+        st.segmented_control('작업공간',['대화','결과','조건·근거'],required=True,key='cw_view',label_visibility='collapsed',width='stretch')
+        view=st.session_state['cw_view']
+        if view=='결과':
+            if state.get('result'):_result(state['result'])
+            else:st.info('아직 이 질문의 계산 결과가 없습니다. 대화에서 필요한 조건을 정리해 주세요.')
+        elif view=='조건·근거':_conditions(state)
+        else:_chat(state)
+        if state.get('history'):
+            with st.expander('이전 계산 기록'):
+                selected=st.selectbox('이전 계산 선택',range(len(state['history'])),format_func=lambda i:f"계산 {state['history'][i]['revision']} · {state['history'][i]['result']['title']}",key='cw_history_select')
+                old=state['history'][selected]['result']
+                st.caption('이전 입력으로 계산한 기록입니다. 현재 질문의 결과와 구분합니다.')
+                st.write(old['summary']);_downloads(old,'cw_past_'+str(state['history'][selected]['revision']))
+        prompt=st.chat_input('정책을 설명하거나, 바꾸고 싶은 조건을 알려주세요',key='cw_message',max_chars=4000)
+        if prompt:_send(prompt,resources,config,use_ai)
+        if not state['messages']:
+            _examples();_capabilities()
+        st.markdown('<div class="cw-footnote">'+('AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.')+'</div>',unsafe_allow_html=True)
