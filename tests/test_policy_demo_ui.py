@@ -51,3 +51,20 @@ def test_unknown_policy_requires_explicit_group(demo):
     next(b for b in app.button if b.label=='질문에서 비교 조건 찾기').click().run()
     assert not app.exception and app.selectbox(key='dc_group').value is None
     assert not app.get('download_button') and not any(b.key=='demo_calculate' for b in app.button)
+
+
+def test_new_question_resets_confirmation_sources_and_editor_identity(demo):
+    app=demo.button(key='demo_short_example').click().run()
+    app.button(key='demo_fill_assumptions').click().run()
+    app.checkbox(key='dc_confirmed').check().run()
+    app.number_input(key='dc_minimum').set_value(5.).run()
+    app.number_input(key='dc_discount').set_value(9.).run()
+    old=app.session_state['dc_revision']
+    app.button(key='demo_long_example').click().run()
+    assert not app.exception
+    assert app.checkbox(key='dc_confirmed').value is False
+    assert app.text_input(key='dc_source').value==''
+    assert app.number_input(key='dc_minimum').value is None
+    assert app.number_input(key='dc_discount').value==3.
+    assert app.session_state['dc_revision']>old
+    assert not app.get('download_button')

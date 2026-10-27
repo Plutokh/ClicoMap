@@ -43,6 +43,9 @@ def render(config=None,use_llm=False):
             for key in list(st.session_state):
                 if key.startswith('dc_'):del st.session_state[key]
             st.session_state['demo_intake']=intake
+            st.session_state.update(dc_confirmed=False,dc_source='',dc_minimum=None,dc_discount=3.,
+                dc_base=int(max(capss.year)),dc_start=date(int(max(capss.year))+1,1,1),
+                dc_first_year=int(max(capss.year))+1,dc_price_year=2026)
         except ValueError as exc:st.error(str(exc))
     intake=st.session_state.get('demo_intake')
     if not intake:st.caption('API 키 없이 예시나 자유 문장으로 시작할 수 있습니다. 효과·비용은 다음 단계에서 직접 확인합니다.');return
@@ -63,7 +66,9 @@ def render(config=None,use_llm=False):
     region=b.selectbox('대상 시군구',list(names),index=None,format_func=names.get,key='dc_region')
     base=c.selectbox('CAPSS 배출 기준연도',sorted(map(int,capss.year.unique()),reverse=True),key='dc_base')
     if st.session_state.get('dc_rows_group')!=group:
-        st.session_state['dc_rows_group']=group;st.session_state['dc_rows']=_initial(group);st.session_state['dc_revision']=st.session_state.get('dc_revision',0)+1
+        st.session_state['dc_rows_group']=group;st.session_state['dc_rows']=_initial(group)
+        st.session_state['demo_editor_revision']=st.session_state.get('demo_editor_revision',0)+1
+        st.session_state['dc_revision']=st.session_state['demo_editor_revision']
     a,b,c=st.columns(3)
     if group=='short':
         start=a.date_input('평가 시작일',value=date(base+1,1,1),key='dc_start')
@@ -87,7 +92,8 @@ def render(config=None,use_llm=False):
         st.session_state['dc_source']='설명용 가정 · 공공 집행비 관점의 조건부 비교 · 실제 사업비와 정책효과 미검증'
         if group=='short':
             for row in st.session_state['dc_rows']:row['active_days']=min(2,days)
-        st.session_state['dc_revision']+=1
+        st.session_state['demo_editor_revision']=st.session_state.get('demo_editor_revision',0)+1
+        st.session_state['dc_revision']=st.session_state['demo_editor_revision']
     allowed=[v['label'] for k,v in SERVICES.items() if v['group']==group]
     edited=st.data_editor(pd.DataFrame(st.session_state['dc_rows']),num_rows='dynamic',hide_index=True,
         key='dc_editor_'+str(st.session_state['dc_revision']),column_config={
