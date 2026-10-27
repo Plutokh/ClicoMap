@@ -60,3 +60,15 @@ def test_boundary_vintage_is_checked(tmp_path):
     paths.boundary.write_bytes(b'other boundary')
     with pytest.raises(ValueError, match='행정경계'):
         load_integrated_inventory(paths)
+
+
+def test_git_checkout_line_endings_keep_the_same_geography_identity(tmp_path):
+    paths=DataPaths(tmp_path/'inputs',tmp_path/'outputs')
+    original=DataPaths.from_environment()
+    paths.processed.mkdir(parents=True)
+    paths.integrated_inventory.write_bytes(original.integrated_inventory.read_bytes())
+    paths.boundary.parent.mkdir()
+    lf=original.boundary.read_bytes().replace(b'\r\n',b'\n')
+    for body in (lf,lf.replace(b'\n',b'\r\n')):
+        paths.boundary.write_bytes(body)
+        assert len(load_integrated_inventory(paths)['inventory'])==3064

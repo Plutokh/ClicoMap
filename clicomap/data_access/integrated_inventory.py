@@ -23,7 +23,13 @@ def load_integrated_inventory(paths=None):
     if (doc['version'] != VERSION or doc['year'] != 2023 or doc['unit'] != 't/year'
             or doc['species'] != SPECIES):
         raise ValueError('통합평가 배출자료의 연도·물질·단위가 맞지 않습니다.')
-    if sha256(Path(paths.boundary).read_bytes()).hexdigest() != doc['geography_sha256']:
+    boundary=Path(paths.boundary).read_bytes()
+    # Git may check out an otherwise byte-identical map with CRLF or LF. Retain
+    # the producing source digest and accept only that line-ending equivalence;
+    # changed coordinates, names or other content still fail the digest check.
+    lf=boundary.replace(b'\r\n',b'\n')
+    digests={sha256(body).hexdigest() for body in (boundary,lf,lf.replace(b'\n',b'\r\n'))}
+    if doc['geography_sha256'] not in digests:
         raise ValueError('통합평가 배출자료와 행정경계 판본이 다릅니다.')
     frame = pd.DataFrame(doc['rows'])
     frame['year'] = doc['year']
