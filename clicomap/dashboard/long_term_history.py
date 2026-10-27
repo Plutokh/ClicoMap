@@ -22,6 +22,8 @@ def _load(manifest_revision,reviewed_revision,regional_manifest_revision,regiona
     context=annual_context(obs,weather,region,years)
     from clicomap.data_access.capss_inventory import read_inventory
     capss=read_inventory(capss_revision,capss_correction_revision,region=region)
+    if capss is None:
+        raise ValueError('연도별 배출자료가 없습니다. CAPSS 자료를 준비해 주세요.')
     result=pd.concat([context,emission_context(capss,region,years)],ignore_index=True)
     result.attrs['capss_2020']=capss.attrs.get('capss_2020',{})
     return bundle,result

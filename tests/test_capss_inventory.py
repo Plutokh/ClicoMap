@@ -138,6 +138,16 @@ def test_headless_loader_detects_correction_changed_during_read(tmp_path,monkeyp
     with pytest.raises(ValueError,match='파일이 변경'):planning_inputs.load_planning_inputs(paths)
 
 
+def test_long_term_missing_inventory_uses_existing_unavailable_notice(monkeypatch):
+    from clicomap.dashboard import long_term_history as ui
+    monkeypatch.setattr(ui,'load_combined_bundle',lambda:dict(records=[dict(year=2020)]))
+    monkeypatch.setattr(ui,'annual_context',lambda *args:pd.DataFrame())
+    monkeypatch.setattr(ui.pd,'read_parquet',lambda *args,**kwargs:pd.DataFrame())
+    missing=('missing',None,None)
+    with pytest.raises(ValueError,match='연도별 배출자료가 없습니다'):
+        ui._load.__wrapped__(*([missing]*7),'11680',missing)
+
+
 def test_question_ui_allows_admitted2020_and_invalidates_changed_conditions(admitted,monkeypatch):
     from datetime import date
     from streamlit.testing.v1 import AppTest
