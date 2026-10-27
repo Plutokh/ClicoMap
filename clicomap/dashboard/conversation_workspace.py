@@ -20,6 +20,20 @@ EXAMPLES=[
     ('공간에 맞는 실내 정화','실내 50m2, 높이 3m에서 공기청정기를 쓰면 농도가 어떻게 바뀔까?'),
     ('공개 기록에서 근거 찾기','나라호 2023년 육상전력 사용량과 전력당 보고 요금을 알려줘')]
 
+# Trusted, static UI code only. No question, model output or connection setting
+# is interpolated here. A new result must be visible and announced to keyboard
+# and screen-reader users instead of leaving focus in the old bottom composer.
+RESULT_FOCUS_SCRIPT='''<script>
+requestAnimationFrame(() => {
+  const input = document.activeElement;
+  if (input?.getAttribute('data-testid') === 'stChatInputTextArea') input.blur();
+  const title = document.querySelector('.cw-answer h2, .st-key-cw_shell h3');
+  if (title) { title.setAttribute('tabindex', '-1'); title.focus({preventScroll: true}); }
+  const main = document.querySelector('[data-testid="stMain"]');
+  if (main) main.scrollTo({top: 0, behavior: 'auto'});
+});
+</script>'''
+
 
 def _resources():
     resources=dict(regions=[],capss=pd.DataFrame(),versions={});errors=[]
@@ -203,7 +217,8 @@ def render():
         for err in errors:st.caption(err)
         pending=st.session_state.pop('cw_pending',None)
         if pending:_send(pending,resources,config,use_ai)
-        if st.session_state.get('cw_next_view'):st.session_state['cw_view']=st.session_state.pop('cw_next_view')
+        transition=st.session_state.pop('cw_next_view',None)
+        if transition:st.session_state['cw_view']=transition
         st.session_state.setdefault('cw_view','대화')
         state=st.session_state['cw_state']
         st.segmented_control('작업공간',['대화','결과','조건·근거'],required=True,key='cw_view',label_visibility='collapsed',width='stretch')
@@ -224,3 +239,5 @@ def render():
         if not state['messages']:
             _examples();_capabilities()
         st.markdown('<div class="cw-footnote">'+('AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.')+'</div>',unsafe_allow_html=True)
+        if transition in ('결과','조건·근거'):
+            st.html(RESULT_FOCUS_SCRIPT,unsafe_allow_javascript=True)
