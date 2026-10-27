@@ -1,0 +1,1467 @@
+﻿section,index,value_json
+document,0,"{
+  ""actual_policy_effect_verified"": false,
+  ""data_versions"": {
+    ""planning/cooking.py"": ""a332d0b7c2e92e9d244a8402fd4448c6869d2f3bd5ec7ac07cd7db1349cd657b"",
+    ""records.json"": ""05f899449fac3753bdded7432865e82f713e01bcfac8dc975dc6ece407e1ea3f"",
+    ""reporting/cooking.py"": ""f8205def555d51b6039085e62abcaa588932976bbd36accf10439ae330143aa4"",
+    ""source_manifest.json"": ""28f8b9df67caf1e7d02f29915dfadd8cb7815c57e36593809af1804ceafa23ab""
+  },
+  ""limitations"": [
+    ""연결된 식탁 수/전체 식탁 수는 발생 입자의 후드 포집분율이 아니다. 장치 전후 농도제거율도 전체 조리 발생량의 제거분율과 다르다."",
+    ""원문 Table5 음식 무게당 계수는 장치입구 경계다. 후드·덕트 손실/유량 기준을 확인하지 않고 전체 조리 발생량으로 전용하지 않음."",
+    ""PM2.5는PM10에 포함되는 입도다. 두 입도와 원문의TMP를 더하지 않으며, 한 계산은 하나의 입도만 다룬다."",
+    ""측정쌍은 같은 장치의 입·출구 농도다. 전후 개별유량·건습·온압 기준 대응이 확인되지 않아 원문 농도×유량×시간을 실측 포집kg으로 자동 계산하지 않는다."",
+    ""반복 측정 수·표준오차·신뢰구간을 만들어내지 않는다. 농도 합계의 비율이나 발표효율 평균을 질량가중·인과 정책효과로 해석하지 않는다."",
+    ""두 캠페인은 식재료 투입·굽기·유량 등 조건이 다르다. 청소효과·성능저하곡선·최적 유지관리 주기를 분리 식별할 수 없다."",
+    ""별도 물질수지는 구간별 일정 입력의 곱셈과 합산이다. 일반 비선형 조리·포집·유지관리 반응함수가 아니며 입력효율의 현장 인과검증도 아니다."",
+    ""미포집과 장치출구의 합은 미처리 경로의 입자량이다. 실외 유출·실내 체류/침착·노출·주변 농도를 자동 예측하지 않는다. 덕트잔류와 장치포집물의 재비산·폐기물 처리도 미연결이다."",
+    ""발표농도제거율을 질량제거분율로 가정 전용하려면 명시 확인과 같은 입도 선택이 필요하다. 범위 밖 현장의 성능보증이나 신규 음식점의 관측으로 표시하지 않는다."",
+    ""CNI2024 비용은 기술 문헌 참고표다. 처리용량·세금·가격 기준연도·계약/지급 근거가 미확보이며 AAQR 실증장치와 같은 현장·같은 구성으로 결합하지 않는다. 자동세척형의 별도 운영비도 미확인이다."",
+    ""실제 설치·증분운영 지급액,전체 순편익,실외 PM감축,건강편익,악취·기상 PAH 제거는 미산출이다. 추가비용은 사용자 가정으로만 기록한다.""
+  ],
+  ""mass_efficiency_from_source_verified"": false,
+  ""method"": ""같은 장치의 입·출구 표시농도와 발표 제거율을 조회. (1−출구/입구)×100과 발표값을 나란히 보존. 선택한 발표율의 단순평균과(1−농도합출구/농도합입구)×100을 구분하며 유량·시간 가중 질량제거율로 사용하지 않음."",
+  ""model_version"": ""cooking-v1"",
+  ""reference_snapshot"": {
+    ""aggregation_note"": ""원문 전체 결론88.7%는 표시 PM2.5 농도의 합계비88.734...%와 수치상 일치한다는 검토자의 추론. 원문 집계 정의가 명확하지 않으며 단순 제거율 평균75.09%나 유량·시간 가중 질량제거율과 다르다."",
+    ""as_of"": ""2026-10-24"",
+    ""conflicts"": [
+      ""측정연도: 본문2018년과 Table2 각주2017년이 충돌. 연도를 선택하거나 날씨에 자동 결합하지 않음."",
+      ""장치용량: Table1 D10,000/E4,500m³/h와 본문D4,500m³/h 설명이 다름. Table2의 실측 덕트유량과 정격용량을 분리."",
+      ""E 청소경과: Table2는08-02/07-30과11-21/10-03,본문은2/21일. 경과일별 성능곡선이나 권장 청소주기를 추정하지 않음."",
+      ""E2 PM2.5 발표효율은 Table7 24.4%,다른 본문23.8%/24%;D2도 본문94.9%와 표94.4% 차이. 모델은 Table7을 채택하고 충돌을 보존."",
+      ""반올림 표시농도비와 발표효율이 다름. 특히D1 PM2.5 .2→.1mg/m³의 표시비50%와 발표39.6%를 별도 보존.""
+    ],
+    ""cost_references"": [
+      {
+        ""annual_maintenance_reference_krw"": 4000000,
+        ""capacity_verified"": false,
+        ""id"": ""ceramic-catalyst"",
+        ""installation_reference_krw"": 45000000,
+        ""label"": ""세라믹(DPF 응용)+촉매"",
+        ""locator"": ""PDF28 Table12/인쇄26쪽"",
+        ""matched_field_site"": null,
+        ""note"": ""문헌의 기술군 참고비,현장 지급액 아님"",
+        ""paid_invoice_available"": false,
+        ""price_basis_year"": null,
+        ""reference_year"": 2024,
+        ""separate_autoclean_om_verified"": false,
+        ""source_id"": ""cni_cooking_2024.pdf"",
+        ""vat_basis"": null
+      },
+      {
+        ""annual_maintenance_reference_krw"": 5000000,
+        ""capacity_verified"": false,
+        ""id"": ""esp-catalyst"",
+        ""installation_reference_krw"": 20000000,
+        ""label"": ""전기집진+촉매"",
+        ""locator"": ""PDF28 Table12/인쇄26쪽"",
+        ""matched_field_site"": null,
+        ""note"": ""문헌의 기술군 참고비,현장 지급액 아님"",
+        ""paid_invoice_available"": false,
+        ""price_basis_year"": null,
+        ""reference_year"": 2024,
+        ""separate_autoclean_om_verified"": false,
+        ""source_id"": ""cni_cooking_2024.pdf"",
+        ""vat_basis"": null
+      },
+      {
+        ""annual_maintenance_reference_krw"": null,
+        ""capacity_verified"": false,
+        ""id"": ""esp-catalyst-autoclean"",
+        ""installation_reference_krw"": 40000000,
+        ""label"": ""전기집진+촉매·자동세척 포함"",
+        ""locator"": ""PDF28 Table12/인쇄26쪽"",
+        ""matched_field_site"": null,
+        ""note"": ""자동세척 별도 연간운영비 미확인; 같은 기술군의500만원/년을 자동 전용하지 않음"",
+        ""paid_invoice_available"": false,
+        ""price_basis_year"": null,
+        ""reference_year"": 2024,
+        ""separate_autoclean_om_verified"": false,
+        ""source_id"": ""cni_cooking_2024.pdf"",
+        ""vat_basis"": null
+      },
+      {
+        ""annual_maintenance_reference_krw"": 4000000,
+        ""capacity_verified"": false,
+        ""id"": ""powder-oxidation"",
+        ""installation_reference_krw"": 30000000,
+        ""label"": ""분말촉매필터+건식산화"",
+        ""locator"": ""PDF28 Table12/인쇄26쪽"",
+        ""matched_field_site"": null,
+        ""note"": ""문헌의 기술군 참고비,현장 지급액 아님"",
+        ""paid_invoice_available"": false,
+        ""price_basis_year"": null,
+        ""reference_year"": 2024,
+        ""separate_autoclean_om_verified"": false,
+        ""source_id"": ""cni_cooking_2024.pdf"",
+        ""vat_basis"": null
+      },
+      {
+        ""annual_maintenance_reference_krw"": 4000000,
+        ""capacity_verified"": false,
+        ""id"": ""wet-esp-oxidation"",
+        ""installation_reference_krw"": 30000000,
+        ""label"": ""습식전기집진+건식산화"",
+        ""locator"": ""PDF28 Table12/인쇄26쪽"",
+        ""matched_field_site"": null,
+        ""note"": ""문헌의 기술군 참고비,현장 지급액 아님"",
+        ""paid_invoice_available"": false,
+        ""price_basis_year"": null,
+        ""reference_year"": 2024,
+        ""separate_autoclean_om_verified"": false,
+        ""source_id"": ""cni_cooking_2024.pdf"",
+        ""vat_basis"": null
+      }
+    ],
+    ""episodes"": [
+      {
+        ""calendar_year"": null,
+        ""campaign"": 1,
+        ""cleaning_month_day"": ""07-22"",
+        ""duct_flow_m3_s"": 2.2,
+        ""exhaust_velocity_m_s"": 4.4,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""A-1"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 102,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""beef"": 14,
+          ""pork"": 4
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 20,
+        ""sampling_month_day"": ""07-30"",
+        ""site_id"": ""A"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""calendar_year"": null,
+        ""campaign"": 1,
+        ""cleaning_month_day"": ""07-27"",
+        ""duct_flow_m3_s"": 2.0,
+        ""exhaust_velocity_m_s"": 3.5,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""B-1"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 99,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""pork"": 13
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 20,
+        ""sampling_month_day"": ""07-31"",
+        ""site_id"": ""B"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""calendar_year"": null,
+        ""campaign"": 1,
+        ""cleaning_month_day"": ""07-31"",
+        ""duct_flow_m3_s"": 1.8,
+        ""exhaust_velocity_m_s"": 7.9,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""C-1"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 101,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""duck"": 15
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 20,
+        ""sampling_month_day"": ""08-03"",
+        ""site_id"": ""C"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""calendar_year"": null,
+        ""campaign"": 1,
+        ""cleaning_month_day"": ""07-29"",
+        ""duct_flow_m3_s"": 2.4,
+        ""exhaust_velocity_m_s"": 2.8,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""D-1"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 102,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""pork"": 3.3
+        },
+        ""roasting"": ""medium"",
+        ""sampling_minutes"": 20,
+        ""sampling_month_day"": ""08-01"",
+        ""site_id"": ""D"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""calendar_year"": null,
+        ""campaign"": 1,
+        ""cleaning_month_day"": ""07-30"",
+        ""duct_flow_m3_s"": 1.5,
+        ""exhaust_velocity_m_s"": 3.7,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""E-1"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 105,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""pork"": 5
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 20,
+        ""sampling_month_day"": ""08-02"",
+        ""site_id"": ""E"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""calendar_year"": null,
+        ""campaign"": 2,
+        ""cleaning_month_day"": ""11-10"",
+        ""duct_flow_m3_s"": 2.1,
+        ""exhaust_velocity_m_s"": 4.3,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""A-2"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 103,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""beef"": 12,
+          ""pork"": 1
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 30,
+        ""sampling_month_day"": ""11-20"",
+        ""site_id"": ""A"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""calendar_year"": null,
+        ""campaign"": 2,
+        ""cleaning_month_day"": ""11-17"",
+        ""duct_flow_m3_s"": 2.0,
+        ""exhaust_velocity_m_s"": 5.9,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""B-2"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 97,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""pork"": 10
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 30,
+        ""sampling_month_day"": ""11-22"",
+        ""site_id"": ""B"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""calendar_year"": null,
+        ""campaign"": 2,
+        ""cleaning_month_day"": ""11-14"",
+        ""duct_flow_m3_s"": 1.7,
+        ""exhaust_velocity_m_s"": 7.5,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""C-2"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 101,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""duck"": 12
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 30,
+        ""sampling_month_day"": ""11-24"",
+        ""site_id"": ""C"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""calendar_year"": null,
+        ""campaign"": 2,
+        ""cleaning_month_day"": ""11-07"",
+        ""duct_flow_m3_s"": 1.8,
+        ""exhaust_velocity_m_s"": 2.6,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""D-2"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 103,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""pork"": 3.3
+        },
+        ""roasting"": ""very well-done"",
+        ""sampling_minutes"": 30,
+        ""sampling_month_day"": ""11-23"",
+        ""site_id"": ""D"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""calendar_year"": null,
+        ""campaign"": 2,
+        ""cleaning_month_day"": ""10-03"",
+        ""duct_flow_m3_s"": 2.1,
+        ""exhaust_velocity_m_s"": 4.8,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""E-2"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 102,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""pork"": 16
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 30,
+        ""sampling_month_day"": ""11-21"",
+        ""site_id"": ""E"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      }
+    ],
+    ""limitations"": [
+      ""연결된 식탁 수/전체 식탁 수는 발생 입자의 후드 포집분율이 아니다. 장치 전후 농도제거율도 전체 조리 발생량의 제거분율과 다르다."",
+      ""원문 Table5 음식 무게당 계수는 장치입구 경계다. 후드·덕트 손실/유량 기준을 확인하지 않고 전체 조리 발생량으로 전용하지 않음."",
+      ""PM2.5는PM10에 포함되는 입도다. 두 입도와 원문의TMP를 더하지 않으며, 한 계산은 하나의 입도만 다룬다."",
+      ""측정쌍은 같은 장치의 입·출구 농도다. 전후 개별유량·건습·온압 기준 대응이 확인되지 않아 원문 농도×유량×시간을 실측 포집kg으로 자동 계산하지 않는다."",
+      ""반복 측정 수·표준오차·신뢰구간을 만들어내지 않는다. 농도 합계의 비율이나 발표효율 평균을 질량가중·인과 정책효과로 해석하지 않는다."",
+      ""두 캠페인은 식재료 투입·굽기·유량 등 조건이 다르다. 청소효과·성능저하곡선·최적 유지관리 주기를 분리 식별할 수 없다."",
+      ""별도 물질수지는 구간별 일정 입력의 곱셈과 합산이다. 일반 비선형 조리·포집·유지관리 반응함수가 아니며 입력효율의 현장 인과검증도 아니다."",
+      ""미포집과 장치출구의 합은 미처리 경로의 입자량이다. 실외 유출·실내 체류/침착·노출·주변 농도를 자동 예측하지 않는다. 덕트잔류와 장치포집물의 재비산·폐기물 처리도 미연결이다."",
+      ""발표농도제거율을 질량제거분율로 가정 전용하려면 명시 확인과 같은 입도 선택이 필요하다. 범위 밖 현장의 성능보증이나 신규 음식점의 관측으로 표시하지 않는다."",
+      ""CNI2024 비용은 기술 문헌 참고표다. 처리용량·세금·가격 기준연도·계약/지급 근거가 미확보이며 AAQR 실증장치와 같은 현장·같은 구성으로 결합하지 않는다. 자동세척형의 별도 운영비도 미확인이다."",
+      ""실제 설치·증분운영 지급액,전체 순편익,실외 PM감축,건강편익,악취·기상 PAH 제거는 미산출이다. 추가비용은 사용자 가정으로만 기록한다.""
+    ],
+    ""pairs"": [
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""A-1"",
+        ""id"": ""A-1-PM25"",
+        ""inlet_mg_m3"": 30.8,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.3,
+        ""pollutant"": ""PM25"",
+        ""reported_device_concentration_reduction_pct"": 99.1,
+        ""site_id"": ""A"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""A-2"",
+        ""id"": ""A-2-PM25"",
+        ""inlet_mg_m3"": 46.2,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.91,
+        ""pollutant"": ""PM25"",
+        ""reported_device_concentration_reduction_pct"": 98.0,
+        ""site_id"": ""A"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""A-1"",
+        ""id"": ""A-1-PM10"",
+        ""inlet_mg_m3"": 31.6,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.6,
+        ""pollutant"": ""PM10"",
+        ""reported_device_concentration_reduction_pct"": 98.2,
+        ""site_id"": ""A"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""A-2"",
+        ""id"": ""A-2-PM10"",
+        ""inlet_mg_m3"": 47.0,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.95,
+        ""pollutant"": ""PM10"",
+        ""reported_device_concentration_reduction_pct"": 98.0,
+        ""site_id"": ""A"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""A-1"",
+        ""id"": ""A-1-TMP"",
+        ""inlet_mg_m3"": 32.0,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.9,
+        ""pollutant"": ""TMP"",
+        ""reported_device_concentration_reduction_pct"": 97.3,
+        ""site_id"": ""A"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""A-2"",
+        ""id"": ""A-2-TMP"",
+        ""inlet_mg_m3"": 47.1,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.98,
+        ""pollutant"": ""TMP"",
+        ""reported_device_concentration_reduction_pct"": 97.9,
+        ""site_id"": ""A"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""B-1"",
+        ""id"": ""B-1-PM25"",
+        ""inlet_mg_m3"": 2.5,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 1.7,
+        ""pollutant"": ""PM25"",
+        ""reported_device_concentration_reduction_pct"": 31.5,
+        ""site_id"": ""B"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""B-2"",
+        ""id"": ""B-2-PM25"",
+        ""inlet_mg_m3"": 6.1,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.59,
+        ""pollutant"": ""PM25"",
+        ""reported_device_concentration_reduction_pct"": 90.2,
+        ""site_id"": ""B"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""B-1"",
+        ""id"": ""B-1-PM10"",
+        ""inlet_mg_m3"": 2.8,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 2.0,
+        ""pollutant"": ""PM10"",
+        ""reported_device_concentration_reduction_pct"": 26.7,
+        ""site_id"": ""B"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""B-2"",
+        ""id"": ""B-2-PM10"",
+        ""inlet_mg_m3"": 6.2,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.63,
+        ""pollutant"": ""PM10"",
+        ""reported_device_concentration_reduction_pct"": 89.8,
+        ""site_id"": ""B"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""B-1"",
+        ""id"": ""B-1-TMP"",
+        ""inlet_mg_m3"": 3.0,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 2.3,
+        ""pollutant"": ""TMP"",
+        ""reported_device_concentration_reduction_pct"": 23.2,
+        ""site_id"": ""B"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""B-2"",
+        ""id"": ""B-2-TMP"",
+        ""inlet_mg_m3"": 6.2,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.66,
+        ""pollutant"": ""TMP"",
+        ""reported_device_concentration_reduction_pct"": 89.4,
+        ""site_id"": ""B"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""C-1"",
+        ""id"": ""C-1-PM25"",
+        ""inlet_mg_m3"": 54.6,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 4.1,
+        ""pollutant"": ""PM25"",
+        ""reported_device_concentration_reduction_pct"": 92.5,
+        ""site_id"": ""C"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""C-2"",
+        ""id"": ""C-2-PM25"",
+        ""inlet_mg_m3"": 27.6,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 3.22,
+        ""pollutant"": ""PM25"",
+        ""reported_device_concentration_reduction_pct"": 88.3,
+        ""site_id"": ""C"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""C-1"",
+        ""id"": ""C-1-PM10"",
+        ""inlet_mg_m3"": 55.1,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 4.4,
+        ""pollutant"": ""PM10"",
+        ""reported_device_concentration_reduction_pct"": 91.9,
+        ""site_id"": ""C"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""C-2"",
+        ""id"": ""C-2-PM10"",
+        ""inlet_mg_m3"": 27.7,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 3.3,
+        ""pollutant"": ""PM10"",
+        ""reported_device_concentration_reduction_pct"": 88.1,
+        ""site_id"": ""C"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""C-1"",
+        ""id"": ""C-1-TMP"",
+        ""inlet_mg_m3"": 55.7,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 4.8,
+        ""pollutant"": ""TMP"",
+        ""reported_device_concentration_reduction_pct"": 91.3,
+        ""site_id"": ""C"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""C-2"",
+        ""id"": ""C-2-TMP"",
+        ""inlet_mg_m3"": 27.8,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 3.35,
+        ""pollutant"": ""TMP"",
+        ""reported_device_concentration_reduction_pct"": 87.9,
+        ""site_id"": ""C"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""D-1"",
+        ""id"": ""D-1-PM25"",
+        ""inlet_mg_m3"": 0.2,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.1,
+        ""pollutant"": ""PM25"",
+        ""reported_device_concentration_reduction_pct"": 39.6,
+        ""site_id"": ""D"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""D-2"",
+        ""id"": ""D-2-PM25"",
+        ""inlet_mg_m3"": 24.9,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 1.4,
+        ""pollutant"": ""PM25"",
+        ""reported_device_concentration_reduction_pct"": 94.4,
+        ""site_id"": ""D"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""D-1"",
+        ""id"": ""D-1-PM10"",
+        ""inlet_mg_m3"": 0.5,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.4,
+        ""pollutant"": ""PM10"",
+        ""reported_device_concentration_reduction_pct"": 31.1,
+        ""site_id"": ""D"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""D-2"",
+        ""id"": ""D-2-PM10"",
+        ""inlet_mg_m3"": 25.8,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 1.41,
+        ""pollutant"": ""PM10"",
+        ""reported_device_concentration_reduction_pct"": 94.5,
+        ""site_id"": ""D"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""D-1"",
+        ""id"": ""D-1-TMP"",
+        ""inlet_mg_m3"": 1.2,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.8,
+        ""pollutant"": ""TMP"",
+        ""reported_device_concentration_reduction_pct"": 34.1,
+        ""site_id"": ""D"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""D-2"",
+        ""id"": ""D-2-TMP"",
+        ""inlet_mg_m3"": 25.9,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 1.41,
+        ""pollutant"": ""TMP"",
+        ""reported_device_concentration_reduction_pct"": 94.6,
+        ""site_id"": ""D"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""E-1"",
+        ""id"": ""E-1-PM25"",
+        ""inlet_mg_m3"": 12.9,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 0.9,
+        ""pollutant"": ""PM25"",
+        ""reported_device_concentration_reduction_pct"": 92.9,
+        ""site_id"": ""E"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""E-2"",
+        ""id"": ""E-2-PM25"",
+        ""inlet_mg_m3"": 15.4,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 11.7,
+        ""pollutant"": ""PM25"",
+        ""reported_device_concentration_reduction_pct"": 24.4,
+        ""site_id"": ""E"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""E-1"",
+        ""id"": ""E-1-PM10"",
+        ""inlet_mg_m3"": 13.3,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 1.3,
+        ""pollutant"": ""PM10"",
+        ""reported_device_concentration_reduction_pct"": 90.3,
+        ""site_id"": ""E"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""E-2"",
+        ""id"": ""E-2-PM10"",
+        ""inlet_mg_m3"": 15.6,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 11.9,
+        ""pollutant"": ""PM10"",
+        ""reported_device_concentration_reduction_pct"": 23.8,
+        ""site_id"": ""E"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 1,
+        ""episode_id"": ""E-1"",
+        ""id"": ""E-1-TMP"",
+        ""inlet_mg_m3"": 13.6,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 1.6,
+        ""pollutant"": ""TMP"",
+        ""reported_device_concentration_reduction_pct"": 88.3,
+        ""site_id"": ""E"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""campaign"": 2,
+        ""episode_id"": ""E-2"",
+        ""id"": ""E-2-TMP"",
+        ""inlet_mg_m3"": 15.7,
+        ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+        ""outlet_mg_m3"": 12.0,
+        ""pollutant"": ""TMP"",
+        ""reported_device_concentration_reduction_pct"": 23.8,
+        ""site_id"": ""E"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      }
+    ],
+    ""reported_overall_conclusion_pct"": {
+      ""PM10"": 88.1,
+      ""PM25"": 88.7,
+      ""TMP"": null
+    },
+    ""schema_version"": 1,
+    ""sites"": [
+      {
+        ""area_m2"": 360,
+        ""connected_tables"": 8,
+        ""device"": ""전기집진+활성탄 후단필터"",
+        ""id"": ""A"",
+        ""location"": ""경기 용인"",
+        ""locator"": ""PDF2 Table1"",
+        ""main_meat"": ""소고기"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf"",
+        ""table1_device_capacity_m3_h"": 5400,
+        ""tables"": 39
+      },
+      {
+        ""area_m2"": 400,
+        ""connected_tables"": 12,
+        ""device"": ""원통형 전기집진"",
+        ""id"": ""B"",
+        ""location"": ""경기 군포"",
+        ""locator"": ""PDF2 Table1"",
+        ""main_meat"": ""돼지고기"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf"",
+        ""table1_device_capacity_m3_h"": 11600,
+        ""tables"": 43
+      },
+      {
+        ""area_m2"": 400,
+        ""connected_tables"": 19,
+        ""device"": ""원통형 전기집진"",
+        ""id"": ""C"",
+        ""location"": ""경기 하남"",
+        ""locator"": ""PDF2 Table1"",
+        ""main_meat"": ""오리고기"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf"",
+        ""table1_device_capacity_m3_h"": 13900,
+        ""tables"": 37
+      },
+      {
+        ""area_m2"": 300,
+        ""connected_tables"": 1,
+        ""device"": ""다공성 세라믹필터"",
+        ""id"": ""D"",
+        ""location"": ""경기 오산"",
+        ""locator"": ""PDF2 Table1"",
+        ""main_meat"": ""돼지고기"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf"",
+        ""table1_device_capacity_m3_h"": 10000,
+        ""tables"": 30
+      },
+      {
+        ""area_m2"": 330,
+        ""connected_tables"": 10,
+        ""device"": ""전기집진+활성탄 후단필터"",
+        ""id"": ""E"",
+        ""location"": ""경기 부천"",
+        ""locator"": ""PDF2 Table1"",
+        ""main_meat"": ""돼지고기"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf"",
+        ""table1_device_capacity_m3_h"": 4500,
+        ""tables"": 44
+      }
+    ],
+    ""source_method"": ""장치 전/후3단 캐스케이드 임팩터 입자농도 측정. 19~21시 두 회차,반복 측정 평균. 표준상태·건습 기준과 전후 개별 유량 대응은 확보 자료에서 확인되지 않아 kg으로 자동 변환하지 않음.""
+  },
+  ""request"": {
+    ""confirmed"": true,
+    ""context_note"": ""국내5음식점2회차 PM2.5 장치 전후 농도 검토. 질량감축·다른현장 전용·인과효과를 자동 계산하지 않음."",
+    ""cost_note"": """",
+    ""efficiency_transfer_confirmed"": false,
+    ""incremental_cost_krw"": null,
+    ""mode"": ""observations"",
+    ""pollutant"": ""PM25"",
+    ""question"": ""음식점 조리매연의 국내 현장 관측과 포집·장치제거의 차이는?"",
+    ""segments"": [],
+    ""site_id"": ""all""
+  },
+  ""result"": {
+    ""actual_incremental_om_paid_krw"": null,
+    ""actual_installation_paid_krw"": null,
+    ""actual_observed_mass_removed_kg"": null,
+    ""assumed_incremental_cost_krw"": null,
+    ""causal_outdoor_pm_reduction_kg"": null,
+    ""complete"": true,
+    ""conditional_cost_per_positive_kg"": null,
+    ""conditional_untreated_pathway_change_kg"": null,
+    ""full_net_benefit_krw"": null,
+    ""health_benefit_krw"": null,
+    ""indoor_pm25_change_ug_m3"": null,
+    ""mean_published_device_concentration_reduction_pct"": 75.09,
+    ""outdoor_released_mass_kg"": null,
+    ""reported_all_sites_conclusion_pct"": 88.7,
+    ""rounded_concentration_ratio_of_sums_pct"": 88.73417721518987,
+    ""selected_inlet_concentration_sum_mg_m3"": 221.20000000000002,
+    ""selected_outlet_concentration_sum_mg_m3"": 24.919999999999998,
+    ""selected_pairs"": 10,
+    ""selected_sites"": 5
+  },
+  ""rows"": [
+    {
+      ""campaign"": 1,
+      ""episode"": {
+        ""calendar_year"": null,
+        ""campaign"": 1,
+        ""cleaning_month_day"": ""07-22"",
+        ""duct_flow_m3_s"": 2.2,
+        ""exhaust_velocity_m_s"": 4.4,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""A-1"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 102,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""beef"": 14,
+          ""pork"": 4
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 20,
+        ""sampling_month_day"": ""07-30"",
+        ""site_id"": ""A"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      ""episode_id"": ""A-1"",
+      ""id"": ""A-1-PM25"",
+      ""inlet_mg_m3"": 30.8,
+      ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+      ""outlet_mg_m3"": 0.3,
+      ""pollutant"": ""PM25"",
+      ""recalculated_rounded_concentration_reduction_pct"": 99.02597402597402,
+      ""reported_device_concentration_reduction_pct"": 99.1,
+      ""reported_minus_recalculated_pp"": 0.07402597402597166,
+      ""site_id"": ""A"",
+      ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+    },
+    {
+      ""campaign"": 2,
+      ""episode"": {
+        ""calendar_year"": null,
+        ""campaign"": 2,
+        ""cleaning_month_day"": ""11-10"",
+        ""duct_flow_m3_s"": 2.1,
+        ""exhaust_velocity_m_s"": 4.3,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""A-2"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 103,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""beef"": 12,
+          ""pork"": 1
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 30,
+        ""sampling_month_day"": ""11-20"",
+        ""site_id"": ""A"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      ""episode_id"": ""A-2"",
+      ""id"": ""A-2-PM25"",
+      ""inlet_mg_m3"": 46.2,
+      ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+      ""outlet_mg_m3"": 0.91,
+      ""pollutant"": ""PM25"",
+      ""recalculated_rounded_concentration_reduction_pct"": 98.03030303030303,
+      ""reported_device_concentration_reduction_pct"": 98.0,
+      ""reported_minus_recalculated_pp"": -0.030303030303031164,
+      ""site_id"": ""A"",
+      ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+    },
+    {
+      ""campaign"": 1,
+      ""episode"": {
+        ""calendar_year"": null,
+        ""campaign"": 1,
+        ""cleaning_month_day"": ""07-27"",
+        ""duct_flow_m3_s"": 2.0,
+        ""exhaust_velocity_m_s"": 3.5,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""B-1"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 99,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""pork"": 13
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 20,
+        ""sampling_month_day"": ""07-31"",
+        ""site_id"": ""B"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      ""episode_id"": ""B-1"",
+      ""id"": ""B-1-PM25"",
+      ""inlet_mg_m3"": 2.5,
+      ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+      ""outlet_mg_m3"": 1.7,
+      ""pollutant"": ""PM25"",
+      ""recalculated_rounded_concentration_reduction_pct"": 32.00000000000001,
+      ""reported_device_concentration_reduction_pct"": 31.5,
+      ""reported_minus_recalculated_pp"": -0.5000000000000071,
+      ""site_id"": ""B"",
+      ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+    },
+    {
+      ""campaign"": 2,
+      ""episode"": {
+        ""calendar_year"": null,
+        ""campaign"": 2,
+        ""cleaning_month_day"": ""11-17"",
+        ""duct_flow_m3_s"": 2.0,
+        ""exhaust_velocity_m_s"": 5.9,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""B-2"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 97,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""pork"": 10
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 30,
+        ""sampling_month_day"": ""11-22"",
+        ""site_id"": ""B"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      ""episode_id"": ""B-2"",
+      ""id"": ""B-2-PM25"",
+      ""inlet_mg_m3"": 6.1,
+      ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+      ""outlet_mg_m3"": 0.59,
+      ""pollutant"": ""PM25"",
+      ""recalculated_rounded_concentration_reduction_pct"": 90.32786885245902,
+      ""reported_device_concentration_reduction_pct"": 90.2,
+      ""reported_minus_recalculated_pp"": -0.12786885245901658,
+      ""site_id"": ""B"",
+      ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+    },
+    {
+      ""campaign"": 1,
+      ""episode"": {
+        ""calendar_year"": null,
+        ""campaign"": 1,
+        ""cleaning_month_day"": ""07-31"",
+        ""duct_flow_m3_s"": 1.8,
+        ""exhaust_velocity_m_s"": 7.9,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""C-1"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 101,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""duck"": 15
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 20,
+        ""sampling_month_day"": ""08-03"",
+        ""site_id"": ""C"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      ""episode_id"": ""C-1"",
+      ""id"": ""C-1-PM25"",
+      ""inlet_mg_m3"": 54.6,
+      ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+      ""outlet_mg_m3"": 4.1,
+      ""pollutant"": ""PM25"",
+      ""recalculated_rounded_concentration_reduction_pct"": 92.4908424908425,
+      ""reported_device_concentration_reduction_pct"": 92.5,
+      ""reported_minus_recalculated_pp"": 0.009157509157503796,
+      ""site_id"": ""C"",
+      ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+    },
+    {
+      ""campaign"": 2,
+      ""episode"": {
+        ""calendar_year"": null,
+        ""campaign"": 2,
+        ""cleaning_month_day"": ""11-14"",
+        ""duct_flow_m3_s"": 1.7,
+        ""exhaust_velocity_m_s"": 7.5,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""C-2"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 101,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""duck"": 12
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 30,
+        ""sampling_month_day"": ""11-24"",
+        ""site_id"": ""C"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      ""episode_id"": ""C-2"",
+      ""id"": ""C-2-PM25"",
+      ""inlet_mg_m3"": 27.6,
+      ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+      ""outlet_mg_m3"": 3.22,
+      ""pollutant"": ""PM25"",
+      ""recalculated_rounded_concentration_reduction_pct"": 88.33333333333333,
+      ""reported_device_concentration_reduction_pct"": 88.3,
+      ""reported_minus_recalculated_pp"": -0.03333333333333144,
+      ""site_id"": ""C"",
+      ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+    },
+    {
+      ""campaign"": 1,
+      ""episode"": {
+        ""calendar_year"": null,
+        ""campaign"": 1,
+        ""cleaning_month_day"": ""07-29"",
+        ""duct_flow_m3_s"": 2.4,
+        ""exhaust_velocity_m_s"": 2.8,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""D-1"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 102,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""pork"": 3.3
+        },
+        ""roasting"": ""medium"",
+        ""sampling_minutes"": 20,
+        ""sampling_month_day"": ""08-01"",
+        ""site_id"": ""D"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      ""episode_id"": ""D-1"",
+      ""id"": ""D-1-PM25"",
+      ""inlet_mg_m3"": 0.2,
+      ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+      ""outlet_mg_m3"": 0.1,
+      ""pollutant"": ""PM25"",
+      ""recalculated_rounded_concentration_reduction_pct"": 50.0,
+      ""reported_device_concentration_reduction_pct"": 39.6,
+      ""reported_minus_recalculated_pp"": -10.399999999999999,
+      ""site_id"": ""D"",
+      ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+    },
+    {
+      ""campaign"": 2,
+      ""episode"": {
+        ""calendar_year"": null,
+        ""campaign"": 2,
+        ""cleaning_month_day"": ""11-07"",
+        ""duct_flow_m3_s"": 1.8,
+        ""exhaust_velocity_m_s"": 2.6,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""D-2"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 103,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""pork"": 3.3
+        },
+        ""roasting"": ""very well-done"",
+        ""sampling_minutes"": 30,
+        ""sampling_month_day"": ""11-23"",
+        ""site_id"": ""D"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      ""episode_id"": ""D-2"",
+      ""id"": ""D-2-PM25"",
+      ""inlet_mg_m3"": 24.9,
+      ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+      ""outlet_mg_m3"": 1.4,
+      ""pollutant"": ""PM25"",
+      ""recalculated_rounded_concentration_reduction_pct"": 94.37751004016064,
+      ""reported_device_concentration_reduction_pct"": 94.4,
+      ""reported_minus_recalculated_pp"": 0.022489959839361973,
+      ""site_id"": ""D"",
+      ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+    },
+    {
+      ""campaign"": 1,
+      ""episode"": {
+        ""calendar_year"": null,
+        ""campaign"": 1,
+        ""cleaning_month_day"": ""07-30"",
+        ""duct_flow_m3_s"": 1.5,
+        ""exhaust_velocity_m_s"": 3.7,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""E-1"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 105,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""pork"": 5
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 20,
+        ""sampling_month_day"": ""08-02"",
+        ""site_id"": ""E"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      ""episode_id"": ""E-1"",
+      ""id"": ""E-1-PM25"",
+      ""inlet_mg_m3"": 12.9,
+      ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+      ""outlet_mg_m3"": 0.9,
+      ""pollutant"": ""PM25"",
+      ""recalculated_rounded_concentration_reduction_pct"": 93.02325581395348,
+      ""reported_device_concentration_reduction_pct"": 92.9,
+      ""reported_minus_recalculated_pp"": -0.1232558139534774,
+      ""site_id"": ""E"",
+      ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+    },
+    {
+      ""campaign"": 2,
+      ""episode"": {
+        ""calendar_year"": null,
+        ""campaign"": 2,
+        ""cleaning_month_day"": ""10-03"",
+        ""duct_flow_m3_s"": 2.1,
+        ""exhaust_velocity_m_s"": 4.8,
+        ""gas_reference_basis_verified"": false,
+        ""id"": ""E-2"",
+        ""inlet_outlet_separate_flow_verified"": false,
+        ""isokinetic_sampling_pct"": 102,
+        ""locator"": ""PDF3 Table2;D 조리상태는PDF8 Table6"",
+        ""meat_kg"": {
+          ""pork"": 16
+        },
+        ""roasting"": null,
+        ""sampling_minutes"": 30,
+        ""sampling_month_day"": ""11-21"",
+        ""site_id"": ""E"",
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      ""episode_id"": ""E-2"",
+      ""id"": ""E-2-PM25"",
+      ""inlet_mg_m3"": 15.4,
+      ""locator"": ""PDF9 Table7/인쇄2193쪽"",
+      ""outlet_mg_m3"": 11.7,
+      ""pollutant"": ""PM25"",
+      ""recalculated_rounded_concentration_reduction_pct"": 24.02597402597403,
+      ""reported_device_concentration_reduction_pct"": 24.4,
+      ""reported_minus_recalculated_pp"": 0.3740259740259688,
+      ""site_id"": ""E"",
+      ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+    }
+  ],
+  ""schema_version"": 1,
+  ""source_snapshot"": {
+    ""reuse_note"": ""AAQR 원문CC BY4.0,DOI10.4209/aaqr.2019.09.0457. 공개 DNB 원문 미러 수집URL과 DOI를 분리 보존. CNI는 사실·비용단위 검토이며 원문 이미지를 외부 게시하지 않음."",
+    ""schema_version"": 1,
+    ""sources"": [
+      {
+        ""bytes"": 370733,
+        ""canonical_doi"": ""10.4209/aaqr.2019.09.0457"",
+        ""evidence"": ""국내 현장 농도 관측; 정책 인과효과 아님"",
+        ""id"": ""aaqr_charbroiling_2020_dnb.pdf"",
+        ""locator"": ""PDF2 Table1,3 Table2,8 문맥,9 Table7; 인쇄2186/2187/2192/2193쪽"",
+        ""path"": ""clicomap/data/raw/cooking_2026-10-24/aaqr_charbroiling_2020_dnb.pdf"",
+        ""retrieval_client"": ""PowerShell Invoke-WebRequest, default OS certificate validation"",
+        ""retrieved_at_utc"": ""2026-10-23T17:56:05.975735+00:00"",
+        ""sha256"": ""aefae60fd4fccd37e49e5a9c012b225a5e77ebba8f1d09937576845bfe1354f0"",
+        ""title"": ""Kim 등(2020), 국내 직화구이 음식점5곳의 입자·장치 현장시험"",
+        ""url"": ""https://d-nb.info/1364906473/34""
+      },
+      {
+        ""bytes"": 2932271,
+        ""evidence"": ""공개 문헌 비용참고; 같은 현장의 실제 지급액 아님"",
+        ""final_url"": ""https://www.cni.re.kr/main/contents/report/down?addType=&docId=1024HA0069&gcd=BB0000002235&projectName=%EC%A1%B0%EB%A6%AC%EC%8B%9C%EC%84%A4+%EB%8C%80%EA%B8%B0%EC%98%A4%EC%97%BC%EB%AC%BC%EC%A7%88+%EB%B0%B0%EC%B6%9C%ED%8A%B9%EC%84%B1+%EB%B0%8F+%EC%A0%81%EC%9A%A9%EA%B8%B0%EC%88%A0+%EC%A1%B0%EC%82%AC&projectType=2&seq=1"",
+        ""id"": ""cni_cooking_2024.pdf"",
+        ""locator"": ""PDF28/인쇄26쪽 Table12, 환경부2024를 인용한 기술·비용 참고표"",
+        ""path"": ""clicomap/data/raw/cooking_2026-10-24/cni_cooking_2024.pdf"",
+        ""retrieved_at_utc"": ""2026-10-23T17:53:59.475497+00:00"",
+        ""sha256"": ""8006aa19f559a7d3206a2ca4d32b423b555a9514a45c6a5f89098d1439f021e5"",
+        ""status"": ""secured"",
+        ""title"": ""충남연구원(김종범·황규철), 조리시설 대기오염물질 배출특성 및 적용기술 조사(2024-10-31)"",
+        ""url"": ""https://www.cni.re.kr/main/contents/report/down?addType=&docId=1024HA0069&gcd=BB0000002235&projectName=%EC%A1%B0%EB%A6%AC%EC%8B%9C%EC%84%A4+%EB%8C%80%EA%B8%B0%EC%98%A4%EC%97%BC%EB%AC%BC%EC%A7%88+%EB%B0%B0%EC%B6%9C%ED%8A%B9%EC%84%B1+%EB%B0%8F+%EC%A0%81%EC%9A%A9%EA%B8%B0%EC%88%A0+%EC%A1%B0%EC%82%AC&projectType=2&seq=1""
+      }
+    ],
+    ""visual_review"": [
+      {
+        ""pdf_pages"": [
+          2,
+          3,
+          8,
+          9
+        ],
+        ""source_id"": ""aaqr_charbroiling_2020_dnb.pdf""
+      },
+      {
+        ""pdf_pages"": [
+          28
+        ],
+        ""source_id"": ""cni_cooking_2024.pdf""
+      }
+    ]
+  },
+  ""title"": ""조리매연 관측·포집·장치 검토""
+}"
+metric,0,"{
+  ""값"": ""10"",
+  ""구분"": ""원문Table7;인과 전후평가 아님"",
+  ""단위"": ""개"",
+  ""항목"": ""선택한 장치 전후 농도쌍""
+}"
+metric,1,"{
+  ""값"": ""75.09"",
+  ""구분"": ""표의 효율 평균"",
+  ""단위"": ""%"",
+  ""항목"": ""선택 발표 장치제거율의 단순평균""
+}"
+metric,2,"{
+  ""값"": ""88.73418"",
+  ""구분"": ""유량·시간 가중 질량제거율 아님"",
+  ""단위"": ""%"",
+  ""항목"": ""표시농도 합계의 비율""
+}"
+metric,3,"{
+  ""값"": ""88.7"",
+  ""구분"": ""선택 현장의 평균과 별도;집계정의 미확정"",
+  ""단위"": ""%"",
+  ""항목"": ""원문 전체 현장 결론의 제거율""
+}"
+metric,4,"{
+  ""값"": ""미산출"",
+  ""구분"": ""사용자 시나리오; 문헌 참고비 자동 연결 없음"",
+  ""단위"": ""원"",
+  ""항목"": ""명시한 추가비용""
+}"
+metric,5,"{
+  ""값"": ""미산출"",
+  ""구분"": ""전후 유량·농도 기준 대응 미확보"",
+  ""단위"": ""kg"",
+  ""항목"": ""실측 장치 포집질량""
+}"
+metric,6,"{
+  ""값"": ""미산출"",
+  ""구분"": ""미확보"",
+  ""단위"": ""kg"",
+  ""항목"": ""인과 실외 PM감축""
+}"
+metric,7,"{
+  ""값"": ""미산출"",
+  ""구분"": ""실내 체류/침착·경계 미확보"",
+  ""단위"": ""kg"",
+  ""항목"": ""실외 방출량""
+}"
+metric,8,"{
+  ""값"": ""미산출"",
+  ""구분"": ""미확보"",
+  ""단위"": ""원"",
+  ""항목"": ""같은 현장 실제 설치 지급액""
+}"
+metric,9,"{
+  ""값"": ""미산출"",
+  ""구분"": ""미확보"",
+  ""단위"": ""원"",
+  ""항목"": ""같은 현장 실제 증분운영 지급액""
+}"
+metric,10,"{
+  ""값"": ""미산출"",
+  ""구분"": ""미확보"",
+  ""단위"": ""원"",
+  ""항목"": ""건강편익""
+}"
+metric,11,"{
+  ""값"": ""미산출"",
+  ""구분"": ""미확보"",
+  ""단위"": ""원"",
+  ""항목"": ""전체 순편익""
+}"
+detail,0,"{
+  ""덕트유량_m3_s"": 2.2,
+  ""발표_농도제거_pct"": 99.1,
+  ""발표_재계산_차이_pp"": 0.07402597402597166,
+  ""샘플링_분"": 20,
+  ""연도"": ""본문2018/각주2017 충돌"",
+  ""월일"": ""07-30"",
+  ""입구_mg_m3"": 30.8,
+  ""입도"": ""PM2.5"",
+  ""청소월일"": ""07-22"",
+  ""출구_mg_m3"": 0.3,
+  ""표시농도_재계산_pct"": 99.02597402597402,
+  ""현장"": ""A"",
+  ""회차"": 1
+}"
+detail,1,"{
+  ""덕트유량_m3_s"": 2.1,
+  ""발표_농도제거_pct"": 98.0,
+  ""발표_재계산_차이_pp"": -0.030303030303031164,
+  ""샘플링_분"": 30,
+  ""연도"": ""본문2018/각주2017 충돌"",
+  ""월일"": ""11-20"",
+  ""입구_mg_m3"": 46.2,
+  ""입도"": ""PM2.5"",
+  ""청소월일"": ""11-10"",
+  ""출구_mg_m3"": 0.91,
+  ""표시농도_재계산_pct"": 98.03030303030303,
+  ""현장"": ""A"",
+  ""회차"": 2
+}"
+detail,2,"{
+  ""덕트유량_m3_s"": 2.0,
+  ""발표_농도제거_pct"": 31.5,
+  ""발표_재계산_차이_pp"": -0.5000000000000071,
+  ""샘플링_분"": 20,
+  ""연도"": ""본문2018/각주2017 충돌"",
+  ""월일"": ""07-31"",
+  ""입구_mg_m3"": 2.5,
+  ""입도"": ""PM2.5"",
+  ""청소월일"": ""07-27"",
+  ""출구_mg_m3"": 1.7,
+  ""표시농도_재계산_pct"": 32.00000000000001,
+  ""현장"": ""B"",
+  ""회차"": 1
+}"
+detail,3,"{
+  ""덕트유량_m3_s"": 2.0,
+  ""발표_농도제거_pct"": 90.2,
+  ""발표_재계산_차이_pp"": -0.12786885245901658,
+  ""샘플링_분"": 30,
+  ""연도"": ""본문2018/각주2017 충돌"",
+  ""월일"": ""11-22"",
+  ""입구_mg_m3"": 6.1,
+  ""입도"": ""PM2.5"",
+  ""청소월일"": ""11-17"",
+  ""출구_mg_m3"": 0.59,
+  ""표시농도_재계산_pct"": 90.32786885245902,
+  ""현장"": ""B"",
+  ""회차"": 2
+}"
+detail,4,"{
+  ""덕트유량_m3_s"": 1.8,
+  ""발표_농도제거_pct"": 92.5,
+  ""발표_재계산_차이_pp"": 0.009157509157503796,
+  ""샘플링_분"": 20,
+  ""연도"": ""본문2018/각주2017 충돌"",
+  ""월일"": ""08-03"",
+  ""입구_mg_m3"": 54.6,
+  ""입도"": ""PM2.5"",
+  ""청소월일"": ""07-31"",
+  ""출구_mg_m3"": 4.1,
+  ""표시농도_재계산_pct"": 92.4908424908425,
+  ""현장"": ""C"",
+  ""회차"": 1
+}"
+detail,5,"{
+  ""덕트유량_m3_s"": 1.7,
+  ""발표_농도제거_pct"": 88.3,
+  ""발표_재계산_차이_pp"": -0.03333333333333144,
+  ""샘플링_분"": 30,
+  ""연도"": ""본문2018/각주2017 충돌"",
+  ""월일"": ""11-24"",
+  ""입구_mg_m3"": 27.6,
+  ""입도"": ""PM2.5"",
+  ""청소월일"": ""11-14"",
+  ""출구_mg_m3"": 3.22,
+  ""표시농도_재계산_pct"": 88.33333333333333,
+  ""현장"": ""C"",
+  ""회차"": 2
+}"
+detail,6,"{
+  ""덕트유량_m3_s"": 2.4,
+  ""발표_농도제거_pct"": 39.6,
+  ""발표_재계산_차이_pp"": -10.399999999999999,
+  ""샘플링_분"": 20,
+  ""연도"": ""본문2018/각주2017 충돌"",
+  ""월일"": ""08-01"",
+  ""입구_mg_m3"": 0.2,
+  ""입도"": ""PM2.5"",
+  ""청소월일"": ""07-29"",
+  ""출구_mg_m3"": 0.1,
+  ""표시농도_재계산_pct"": 50.0,
+  ""현장"": ""D"",
+  ""회차"": 1
+}"
+detail,7,"{
+  ""덕트유량_m3_s"": 1.8,
+  ""발표_농도제거_pct"": 94.4,
+  ""발표_재계산_차이_pp"": 0.022489959839361973,
+  ""샘플링_분"": 30,
+  ""연도"": ""본문2018/각주2017 충돌"",
+  ""월일"": ""11-23"",
+  ""입구_mg_m3"": 24.9,
+  ""입도"": ""PM2.5"",
+  ""청소월일"": ""11-07"",
+  ""출구_mg_m3"": 1.4,
+  ""표시농도_재계산_pct"": 94.37751004016064,
+  ""현장"": ""D"",
+  ""회차"": 2
+}"
+detail,8,"{
+  ""덕트유량_m3_s"": 1.5,
+  ""발표_농도제거_pct"": 92.9,
+  ""발표_재계산_차이_pp"": -0.1232558139534774,
+  ""샘플링_분"": 20,
+  ""연도"": ""본문2018/각주2017 충돌"",
+  ""월일"": ""08-02"",
+  ""입구_mg_m3"": 12.9,
+  ""입도"": ""PM2.5"",
+  ""청소월일"": ""07-30"",
+  ""출구_mg_m3"": 0.9,
+  ""표시농도_재계산_pct"": 93.02325581395348,
+  ""현장"": ""E"",
+  ""회차"": 1
+}"
+detail,9,"{
+  ""덕트유량_m3_s"": 2.1,
+  ""발표_농도제거_pct"": 24.4,
+  ""발표_재계산_차이_pp"": 0.3740259740259688,
+  ""샘플링_분"": 30,
+  ""연도"": ""본문2018/각주2017 충돌"",
+  ""월일"": ""11-21"",
+  ""입구_mg_m3"": 15.4,
+  ""입도"": ""PM2.5"",
+  ""청소월일"": ""10-03"",
+  ""출구_mg_m3"": 11.7,
+  ""표시농도_재계산_pct"": 24.02597402597403,
+  ""현장"": ""E"",
+  ""회차"": 2
+}"
+separate_cost_reference,0,"{
+  ""공개문헌연도"": 2024,
+  ""기술"": ""세라믹(DPF 응용)+촉매"",
+  ""비고"": ""문헌의 기술군 참고비,현장 지급액 아님"",
+  ""설치_참고_원"": ""4.5e+07"",
+  ""실제지급"": ""미확보"",
+  ""연간유지_참고_원"": ""4,000,000"",
+  ""용량_세금_가격기준"": ""미확인"",
+  ""현장매칭"": ""미확보;자동 결합하지 않음""
+}"
+separate_cost_reference,1,"{
+  ""공개문헌연도"": 2024,
+  ""기술"": ""전기집진+촉매"",
+  ""비고"": ""문헌의 기술군 참고비,현장 지급액 아님"",
+  ""설치_참고_원"": ""2e+07"",
+  ""실제지급"": ""미확보"",
+  ""연간유지_참고_원"": ""5,000,000"",
+  ""용량_세금_가격기준"": ""미확인"",
+  ""현장매칭"": ""미확보;자동 결합하지 않음""
+}"
+separate_cost_reference,2,"{
+  ""공개문헌연도"": 2024,
+  ""기술"": ""전기집진+촉매·자동세척 포함"",
+  ""비고"": ""자동세척 별도 연간운영비 미확인; 같은 기술군의500만원/년을 자동 전용하지 않음"",
+  ""설치_참고_원"": ""4e+07"",
+  ""실제지급"": ""미확보"",
+  ""연간유지_참고_원"": ""미산출"",
+  ""용량_세금_가격기준"": ""미확인"",
+  ""현장매칭"": ""미확보;자동 결합하지 않음""
+}"
+separate_cost_reference,3,"{
+  ""공개문헌연도"": 2024,
+  ""기술"": ""분말촉매필터+건식산화"",
+  ""비고"": ""문헌의 기술군 참고비,현장 지급액 아님"",
+  ""설치_참고_원"": ""3e+07"",
+  ""실제지급"": ""미확보"",
+  ""연간유지_참고_원"": ""4,000,000"",
+  ""용량_세금_가격기준"": ""미확인"",
+  ""현장매칭"": ""미확보;자동 결합하지 않음""
+}"
+separate_cost_reference,4,"{
+  ""공개문헌연도"": 2024,
+  ""기술"": ""습식전기집진+건식산화"",
+  ""비고"": ""문헌의 기술군 참고비,현장 지급액 아님"",
+  ""설치_참고_원"": ""3e+07"",
+  ""실제지급"": ""미확보"",
+  ""연간유지_참고_원"": ""4,000,000"",
+  ""용량_세금_가격기준"": ""미확인"",
+  ""현장매칭"": ""미확보;자동 결합하지 않음""
+}"

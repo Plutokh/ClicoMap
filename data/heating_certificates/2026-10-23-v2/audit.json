@@ -1,0 +1,33 @@
+{
+  "outputs": {
+    "records.json": "2d17de483f0389f82a86da7d9b17c86c342d3c8a6a83fb50752349eee50d8985",
+    "source_manifest.json": "4198d8037b650b4ded08d652d7b9572a32e517fafd82a90cc2998fec38d7a46a"
+  },
+  "source_hashes": {
+    "kea_heatpump_export.xls": "5b19ea49c5762152d72da672e9969e6dd011602ce3889023b616fe8fde6361cc",
+    "kea_boiler_export.xls": "434790cbe98d2f62648f668d95e51522fff25efae0a754ff8ef07976e9ab4f27",
+    "kea_heatpump_list.html": "d175ed07780dc051a7f3c4f7afbd8598a317213e7f56c2e52734d47ba579b04e",
+    "kea_boiler_list.html": "7b8b4be38ecd3ef474948817b52d87723bb8966d74da678f3ae34c741c2a90ec",
+    "kea_regulation_2026.pdf": "02c2045aa465443b39cbadf5f431af2f36544d8a0a5277075a346c20d7b2990c",
+    "kea_regulation_2026_notice.html": "1e1ac511ca0ac6ccee3e552306a0205e956b6a9af4d8504db969282ee9b4702d"
+  },
+  "prior_revision": {
+    "path": "data/heating_certificates/2026-10-23",
+    "outputs": {
+      "records.json": "97522a91518300995edaf8779ca245e2a6a708fbef51ca95b4340e10cda4c493",
+      "source_manifest.json": "4198d8037b650b4ded08d652d7b9572a32e517fafd82a90cc2998fec38d7a46a"
+    }
+  },
+  "quality": {
+    "heatpump_records": 11,
+    "boiler_records": 499,
+    "condition_performance_records": 44,
+    "capacity_role_ambiguous": 1,
+    "cop_usual_rounding_not_matched": 1,
+    "eligible_warm_water_boilers": 13,
+    "actual_site_cost_records": 0,
+    "actual_seasonal_cop_records": 0,
+    "source_format": "HTML exports (.xls), not binary workbooks",
+    "duplicate_certificates": 0
+  }
+}

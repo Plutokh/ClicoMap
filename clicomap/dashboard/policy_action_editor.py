@@ -98,6 +98,8 @@ def render(codes, names, base_year, project_kind, start, end, capss, save, rende
                 evidence_caption(f'선택 지역 도입 예정 약 {quantity:,.1f}대 · 총 처리용량 {quantity * v["capacity_per_unit"]:,.1f}{v["capacity_unit"]}. '
                            '대상 사업장·대표 설비는 세부 설정의 가정을 따릅니다.')
     pending = bool(editing or amount > 0)
+    if not no_target and amount <= 0:
+        evidence_caption(f'{PLAN_LABELS[package]}에 저장하려면 실행 비율을 0보다 크게 입력해 주세요.')
     if st.button(f'{PLAN_LABELS[package]} 수정 저장' if editing else f'{PLAN_LABELS[package]}에 저장',
                  key=editor_key('rp_submit'), type='primary', width='stretch',
                  disabled=(not no_target and (amount <= 0 or profile['coverage'] <= 0)) or missing or base_year == 2020 or not valid_dates

@@ -1,0 +1,3597 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "route": "0017",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 89421.5,
+      "distance_as_published": 1120440.6
+    },
+    {
+      "route": "01",
+      "source_days": 387,
+      "first": "2022-11-03",
+      "last": "2023-11-24",
+      "trips": 52224.9,
+      "distance_as_published": 835598.4
+    },
+    {
+      "route": "01A",
+      "source_days": 462,
+      "first": "2023-11-25",
+      "last": "2025-02-28",
+      "trips": 65566.29999999999,
+      "distance_as_published": 1049060.7999999998
+    },
+    {
+      "route": "01B",
+      "source_days": 462,
+      "first": "2023-11-25",
+      "last": "2025-02-28",
+      "trips": 33414.3,
+      "distance_as_published": 534628.8
+    },
+    {
+      "route": "040",
+      "source_days": 187,
+      "first": "2024-08-26",
+      "last": "2025-02-28",
+      "trips": 12166.5,
+      "distance_as_published": 468410.25
+    },
+    {
+      "route": "0411",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 69699.7,
+      "distance_as_published": 3087696.7100000004
+    },
+    {
+      "route": "100",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 87734.79999999999,
+      "distance_as_published": 5008779.731999999
+    },
+    {
+      "route": "101",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 122992.2,
+      "distance_as_published": 4650335.082
+    },
+    {
+      "route": "1014",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 114080.0,
+      "distance_as_published": 1437408.0
+    },
+    {
+      "route": "1017",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 64168.0,
+      "distance_as_published": 1536832.2940000002
+    },
+    {
+      "route": "102",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 104683.8,
+      "distance_as_published": 3161450.76
+    },
+    {
+      "route": "1020",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 109999.4,
+      "distance_as_published": 2551986.08
+    },
+    {
+      "route": "103",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 113130.0,
+      "distance_as_published": 3441414.6
+    },
+    {
+      "route": "104",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 124683.7,
+      "distance_as_published": 3802852.85
+    },
+    {
+      "route": "105",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 82931.4,
+      "distance_as_published": 3215250.378
+    },
+    {
+      "route": "106",
+      "source_days": 639,
+      "first": "2022-11-03",
+      "last": "2024-08-02",
+      "trips": 53263.5,
+      "distance_as_published": 2407510.2
+    },
+    {
+      "route": "107",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 71864.1,
+      "distance_as_published": 4370972.6
+    },
+    {
+      "route": "109",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 81479.7,
+      "distance_as_published": 2294468.3520000004
+    },
+    {
+      "route": "110A",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 98872.5,
+      "distance_as_published": 3648395.2500000005
+    },
+    {
+      "route": "110B",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 103404.0,
+      "distance_as_published": 3805267.1999999993
+    },
+    {
+      "route": "111",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 40679.5,
+      "distance_as_published": 2322799.45
+    },
+    {
+      "route": "1111",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 120010.0,
+      "distance_as_published": 3140661.7
+    },
+    {
+      "route": "1112",
+      "source_days": 404,
+      "first": "2024-01-22",
+      "last": "2025-02-28",
+      "trips": 35995.9,
+      "distance_as_published": 820706.52
+    },
+    {
+      "route": "1113",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 57432.0,
+      "distance_as_published": 798304.8
+    },
+    {
+      "route": "1114",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 67867.0,
+      "distance_as_published": 563296.1
+    },
+    {
+      "route": "1115",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 72544.0,
+      "distance_as_published": 847313.9200000002
+    },
+    {
+      "route": "1116",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 55487.5,
+      "distance_as_published": 665850.0
+    },
+    {
+      "route": "1119",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 127943.1,
+      "distance_as_published": 2652268.9185000006
+    },
+    {
+      "route": "1120",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 59979.5,
+      "distance_as_published": 1906748.3049999997
+    },
+    {
+      "route": "1122",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 123636.3,
+      "distance_as_published": 2398544.22
+    },
+    {
+      "route": "1124",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 88897.29999999999,
+      "distance_as_published": 933421.6499999999
+    },
+    {
+      "route": "1126",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 128451.5,
+      "distance_as_published": 2429044.463
+    },
+    {
+      "route": "1127",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 67597.5,
+      "distance_as_published": 1351950.0
+    },
+    {
+      "route": "1128",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 76114.5,
+      "distance_as_published": 2207320.5
+    },
+    {
+      "route": "1129",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 48283.0,
+      "distance_as_published": 424890.4000000001
+    },
+    {
+      "route": "1130",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 91653.3,
+      "distance_as_published": 724061.0700000001
+    },
+    {
+      "route": "1131",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 52317.5,
+      "distance_as_published": 850159.375
+    },
+    {
+      "route": "1132",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 124675.0,
+      "distance_as_published": 2443630.0
+    },
+    {
+      "route": "1133",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 75847.6,
+      "distance_as_published": 978434.0399999999
+    },
+    {
+      "route": "1135",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 78961.0,
+      "distance_as_published": 1389713.5999999999
+    },
+    {
+      "route": "1136",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 71145.9,
+      "distance_as_published": 768375.72
+    },
+    {
+      "route": "1137",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 94627.9,
+      "distance_as_published": 2271069.6
+    },
+    {
+      "route": "1138",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 46369.7,
+      "distance_as_published": 820743.6900000001
+    },
+    {
+      "route": "1139",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 69950.0,
+      "distance_as_published": 1652219.0
+    },
+    {
+      "route": "1140",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 50248.5,
+      "distance_as_published": 798951.1499999999
+    },
+    {
+      "route": "1141",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 51569.5,
+      "distance_as_published": 799327.25
+    },
+    {
+      "route": "1142",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 145468.0,
+      "distance_as_published": 1469226.7999999998
+    },
+    {
+      "route": "1143",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 56319.1,
+      "distance_as_published": 1411356.6460000002
+    },
+    {
+      "route": "1144",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 62311.5,
+      "distance_as_published": 1239375.7349999999
+    },
+    {
+      "route": "1154",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 71561.0,
+      "distance_as_published": 1977946.04
+    },
+    {
+      "route": "1155",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 99124.3,
+      "distance_as_published": 3082765.73
+    },
+    {
+      "route": "1156",
+      "source_days": 239,
+      "first": "2022-11-03",
+      "last": "2023-06-29",
+      "trips": 19378.0,
+      "distance_as_published": 448406.9200000001
+    },
+    {
+      "route": "1162",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 96973.5,
+      "distance_as_published": 805849.7850000001
+    },
+    {
+      "route": "1164",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 176498.0,
+      "distance_as_published": 1549652.4400000002
+    },
+    {
+      "route": "1165",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 123646.8,
+      "distance_as_published": 2633676.84
+    },
+    {
+      "route": "1167",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 84155.5,
+      "distance_as_published": 1592234.8766
+    },
+    {
+      "route": "120",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 146530.2,
+      "distance_as_published": 4850149.62
+    },
+    {
+      "route": "121",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 109607.4,
+      "distance_as_published": 3691569.9409999996
+    },
+    {
+      "route": "1213",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 103700.0,
+      "distance_as_published": 2901189.96
+    },
+    {
+      "route": "1218",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 95029.8,
+      "distance_as_published": 3094791.6
+    },
+    {
+      "route": "1221",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 49352.0,
+      "distance_as_published": 771865.28
+    },
+    {
+      "route": "1222",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 82719.70000000001,
+      "distance_as_published": 1538586.42
+    },
+    {
+      "route": "1224",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 108802.5,
+      "distance_as_published": 3416398.5
+    },
+    {
+      "route": "1226",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 32244.0,
+      "distance_as_published": 281167.67999999993
+    },
+    {
+      "route": "1227",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 77841.9,
+      "distance_as_published": 2093947.1099999999
+    },
+    {
+      "route": "130",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 158023.0,
+      "distance_as_published": 7695720.1
+    },
+    {
+      "route": "140",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 133852.0,
+      "distance_as_published": 7776801.200000001
+    },
+    {
+      "route": "141",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 112156.4,
+      "distance_as_published": 6067661.24
+    },
+    {
+      "route": "142",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 113230.20000000001,
+      "distance_as_published": 6725873.879999999
+    },
+    {
+      "route": "143",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 149361.1,
+      "distance_as_published": 9290260.42
+    },
+    {
+      "route": "144",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 130239.5,
+      "distance_as_published": 6354385.205
+    },
+    {
+      "route": "145",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 124826.0,
+      "distance_as_published": 5692065.600000001
+    },
+    {
+      "route": "146",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 116720.2,
+      "distance_as_published": 6676395.44
+    },
+    {
+      "route": "147",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 114526.9,
+      "distance_as_published": 6049310.857999999
+    },
+    {
+      "route": "148",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 118670.0,
+      "distance_as_published": 5292682.0
+    },
+    {
+      "route": "150",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 116163.6,
+      "distance_as_published": 8689037.28
+    },
+    {
+      "route": "151",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 116382.8,
+      "distance_as_published": 5507234.096000001
+    },
+    {
+      "route": "152",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 112181.5,
+      "distance_as_published": 7227854.044999998
+    },
+    {
+      "route": "160",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 120618.40000000001,
+      "distance_as_published": 8431226.159999998
+    },
+    {
+      "route": "162",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 127216.0,
+      "distance_as_published": 4796043.199999999
+    },
+    {
+      "route": "163",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 129747.0,
+      "distance_as_published": 7217825.609999999
+    },
+    {
+      "route": "171",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 119023.2,
+      "distance_as_published": 5400082.584
+    },
+    {
+      "route": "1711",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 134168.2,
+      "distance_as_published": 4015654.226
+    },
+    {
+      "route": "172",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 90566.4,
+      "distance_as_published": 4256620.8
+    },
+    {
+      "route": "173",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 83613.0,
+      "distance_as_published": 3612081.5999999996
+    },
+    {
+      "route": "201",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 61374.5,
+      "distance_as_published": 3173061.6500000004
+    },
+    {
+      "route": "2012",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 76489.5,
+      "distance_as_published": 2908895.685
+    },
+    {
+      "route": "2013",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 70448.0,
+      "distance_as_published": 1493497.6
+    },
+    {
+      "route": "2014",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 80988.2,
+      "distance_as_published": 1838432.1400000001
+    },
+    {
+      "route": "2015",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 115932.7,
+      "distance_as_published": 3455953.787
+    },
+    {
+      "route": "2016",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 74245.0,
+      "distance_as_published": 4061201.5
+    },
+    {
+      "route": "202",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 116818.29999999999,
+      "distance_as_published": 6203051.729999999
+    },
+    {
+      "route": "2112",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 60308.8,
+      "distance_as_published": 2201874.2879999997
+    },
+    {
+      "route": "2113",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 95331.8,
+      "distance_as_published": 1819884.0619999997
+    },
+    {
+      "route": "2114",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 82061.5,
+      "distance_as_published": 2215660.5
+    },
+    {
+      "route": "2115",
+      "source_days": 509,
+      "first": "2022-11-03",
+      "last": "2024-03-25",
+      "trips": 64025.0,
+      "distance_as_published": 2350885.37
+    },
+    {
+      "route": "2115A",
+      "source_days": 341,
+      "first": "2024-03-25",
+      "last": "2025-02-28",
+      "trips": 21376.0,
+      "distance_as_published": 784499.2000000002
+    },
+    {
+      "route": "2115B",
+      "source_days": 341,
+      "first": "2024-03-25",
+      "last": "2025-02-28",
+      "trips": 26275.6,
+      "distance_as_published": 964314.52
+    },
+    {
+      "route": "2211",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 151146.80000000002,
+      "distance_as_published": 2538225.1499999994
+    },
+    {
+      "route": "2212",
+      "source_days": 610,
+      "first": "2023-06-30",
+      "last": "2025-02-28",
+      "trips": 39813.3,
+      "distance_as_published": 1285969.59
+    },
+    {
+      "route": "2221",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 112324.4,
+      "distance_as_published": 2740715.3600000003
+    },
+    {
+      "route": "2222",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 82735.9,
+      "distance_as_published": 1781234.8900000001
+    },
+    {
+      "route": "2224",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 72096.9,
+      "distance_as_published": 1247276.37
+    },
+    {
+      "route": "2227",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 81717.5,
+      "distance_as_published": 2621075.1
+    },
+    {
+      "route": "2230",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 95801.3,
+      "distance_as_published": 2692016.53
+    },
+    {
+      "route": "2233",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 60630.0,
+      "distance_as_published": 2589507.3
+    },
+    {
+      "route": "2234",
+      "source_days": 130,
+      "first": "2022-11-03",
+      "last": "2023-03-12",
+      "trips": 10580.0,
+      "distance_as_published": 165048.0
+    },
+    {
+      "route": "2235",
+      "source_days": 130,
+      "first": "2022-11-03",
+      "last": "2023-03-12",
+      "trips": 11325.0,
+      "distance_as_published": 210645.0
+    },
+    {
+      "route": "2236",
+      "source_days": 719,
+      "first": "2023-03-13",
+      "last": "2025-02-28",
+      "trips": 57620.0,
+      "distance_as_published": 1607022.0
+    },
+    {
+      "route": "2311",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 75666.4,
+      "distance_as_published": 3442821.2
+    },
+    {
+      "route": "2312A",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 61878.2,
+      "distance_as_published": 2846397.2
+    },
+    {
+      "route": "2312B",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 11368.5,
+      "distance_as_published": 522951.0
+    },
+    {
+      "route": "240",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 75347.7,
+      "distance_as_published": 3149533.8600000003
+    },
+    {
+      "route": "241",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 88432.5,
+      "distance_as_published": 4510057.5
+    },
+    {
+      "route": "2412",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 76635.0,
+      "distance_as_published": 2605590.0
+    },
+    {
+      "route": "2413",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 58919.8,
+      "distance_as_published": 1549590.74
+    },
+    {
+      "route": "2415",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 106332.0,
+      "distance_as_published": 2679566.4000000004
+    },
+    {
+      "route": "2416",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 56082.0,
+      "distance_as_published": 2002127.4
+    },
+    {
+      "route": "242",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 66603.1,
+      "distance_as_published": 3130345.7
+    },
+    {
+      "route": "260",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 108414.6,
+      "distance_as_published": 5756815.260000001
+    },
+    {
+      "route": "261",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 101711.0,
+      "distance_as_published": 5360169.7
+    },
+    {
+      "route": "262",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 95682.1,
+      "distance_as_published": 5317749.25
+    },
+    {
+      "route": "270",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 101095.0,
+      "distance_as_published": 5145735.5
+    },
+    {
+      "route": "271",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 136397.5,
+      "distance_as_published": 7227703.524999999
+    },
+    {
+      "route": "272",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 160237.6,
+      "distance_as_published": 7451048.4
+    },
+    {
+      "route": "273",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 127869.0,
+      "distance_as_published": 5626236.0
+    },
+    {
+      "route": "301",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 133551.2,
+      "distance_as_published": 6430490.279999999
+    },
+    {
+      "route": "3011",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 78218.0,
+      "distance_as_published": 3351165.2199999997
+    },
+    {
+      "route": "302",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 88288.3,
+      "distance_as_published": 4896469.118000001
+    },
+    {
+      "route": "303",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 121748.6,
+      "distance_as_published": 6646256.074
+    },
+    {
+      "route": "320",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 110634.0,
+      "distance_as_published": 4370043.0
+    },
+    {
+      "route": "3212",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 64746.0,
+      "distance_as_published": 1715769.0
+    },
+    {
+      "route": "3214",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 75385.0,
+      "distance_as_published": 2020805.4
+    },
+    {
+      "route": "3216",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 74839.4,
+      "distance_as_published": 2850164.34
+    },
+    {
+      "route": "3217",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 103670.5,
+      "distance_as_published": 4416363.299999999
+    },
+    {
+      "route": "3220",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 74376.0,
+      "distance_as_published": 2780174.8799999994
+    },
+    {
+      "route": "3313",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 101688.3,
+      "distance_as_published": 2135454.3
+    },
+    {
+      "route": "3314",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 97433.5,
+      "distance_as_published": 2864544.8999999994
+    },
+    {
+      "route": "3315",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 136601.90000000002,
+      "distance_as_published": 3742892.0599999996
+    },
+    {
+      "route": "3316",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 90925.5,
+      "distance_as_published": 1700306.8499999996
+    },
+    {
+      "route": "3317",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 104051.0,
+      "distance_as_published": 1914538.3999999994
+    },
+    {
+      "route": "3318",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 72073.2,
+      "distance_as_published": 3171220.8
+    },
+    {
+      "route": "3319",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 63734.5,
+      "distance_as_published": 1491387.2999999998
+    },
+    {
+      "route": "3321",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 64626.0,
+      "distance_as_published": 1508828.2
+    },
+    {
+      "route": "3322",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 96090.0,
+      "distance_as_published": 2623257.0
+    },
+    {
+      "route": "3323",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 62200.3,
+      "distance_as_published": 1411822.56
+    },
+    {
+      "route": "3324",
+      "source_days": 208,
+      "first": "2024-08-05",
+      "last": "2025-02-28",
+      "trips": 16669.5,
+      "distance_as_published": 368395.95000000007
+    },
+    {
+      "route": "333",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 87246.0,
+      "distance_as_published": 4056939.0
+    },
+    {
+      "route": "340",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 131693.5,
+      "distance_as_published": 5412602.85
+    },
+    {
+      "route": "341",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 68104.2,
+      "distance_as_published": 3112361.9400000004
+    },
+    {
+      "route": "3411",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 81973.9,
+      "distance_as_published": 2836994.54
+    },
+    {
+      "route": "3412",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 71423.4,
+      "distance_as_published": 3613375.7199999997
+    },
+    {
+      "route": "3413",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 99248.4,
+      "distance_as_published": 4297455.720000001
+    },
+    {
+      "route": "3414",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 74187.2,
+      "distance_as_published": 2620298.9699999997
+    },
+    {
+      "route": "3416",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 79679.5,
+      "distance_as_published": 1832628.5
+    },
+    {
+      "route": "3417",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 130273.0,
+      "distance_as_published": 3204715.8000000003
+    },
+    {
+      "route": "342",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 86426.2,
+      "distance_as_published": 4076687.4000000004
+    },
+    {
+      "route": "3420",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 79213.59999999999,
+      "distance_as_published": 3841859.5999999996
+    },
+    {
+      "route": "3422",
+      "source_days": 848,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 59967.0,
+      "distance_as_published": 2376673.51
+    },
+    {
+      "route": "3426",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 86937.0,
+      "distance_as_published": 3211452.7800000003
+    },
+    {
+      "route": "343",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 66836.0,
+      "distance_as_published": 2720225.2
+    },
+    {
+      "route": "345",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 81341.0,
+      "distance_as_published": 3985709.0
+    },
+    {
+      "route": "350",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 79736.0,
+      "distance_as_published": 4082483.2
+    },
+    {
+      "route": "360",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 150695.4,
+      "distance_as_published": 8393733.78
+    },
+    {
+      "route": "361",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 80639.3,
+      "distance_as_published": 4370650.0600000005
+    },
+    {
+      "route": "370",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 144774.3,
+      "distance_as_published": 7050508.409999999
+    },
+    {
+      "route": "400",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 71365.5,
+      "distance_as_published": 3491200.26
+    },
+    {
+      "route": "401",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 81349.3,
+      "distance_as_published": 4285481.124
+    },
+    {
+      "route": "402",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 108160.0,
+      "distance_as_published": 6132672.0
+    },
+    {
+      "route": "405",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 69708.8,
+      "distance_as_published": 3060216.32
+    },
+    {
+      "route": "406",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 71857.3,
+      "distance_as_published": 2984233.6689999998
+    },
+    {
+      "route": "420",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 127406.1,
+      "distance_as_published": 5886161.82
+    },
+    {
+      "route": "421",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 107899.5,
+      "distance_as_published": 6177246.375
+    },
+    {
+      "route": "4211",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 74295.2,
+      "distance_as_published": 2447776.6
+    },
+    {
+      "route": "4212",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 128796.0,
+      "distance_as_published": 4531043.279999999
+    },
+    {
+      "route": "422",
+      "source_days": 390,
+      "first": "2024-02-05",
+      "last": "2025-02-28",
+      "trips": 22235.9,
+      "distance_as_published": 1327483.23
+    },
+    {
+      "route": "4312",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 89902.5,
+      "distance_as_published": 3865807.5
+    },
+    {
+      "route": "4318",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 100310.5,
+      "distance_as_published": 5176021.800000001
+    },
+    {
+      "route": "4318풍납",
+      "source_days": 576,
+      "first": "2022-11-03",
+      "last": "2024-05-31",
+      "trips": 12492.0,
+      "distance_as_published": 644587.2000000001
+    },
+    {
+      "route": "4319",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 82637.0,
+      "distance_as_published": 2751812.0999999996
+    },
+    {
+      "route": "440",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 89945.0,
+      "distance_as_published": 4407305.0
+    },
+    {
+      "route": "441",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 87153.6,
+      "distance_as_published": 5586545.76
+    },
+    {
+      "route": "4425",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 59892.5,
+      "distance_as_published": 2874840.0
+    },
+    {
+      "route": "4432",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 99782.0,
+      "distance_as_published": 2572753.5199999996
+    },
+    {
+      "route": "4433",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 97552.0,
+      "distance_as_published": 1190134.4
+    },
+    {
+      "route": "4435",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 73211.5,
+      "distance_as_published": 1727994.25
+    },
+    {
+      "route": "452",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 97676.7,
+      "distance_as_published": 6128236.158
+    },
+    {
+      "route": "461",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 91960.5,
+      "distance_as_published": 5765923.35
+    },
+    {
+      "route": "463",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 94289.1,
+      "distance_as_published": 4667310.45
+    },
+    {
+      "route": "470",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 99819.4,
+      "distance_as_published": 5817474.631999999
+    },
+    {
+      "route": "472",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 133888.9,
+      "distance_as_published": 5308694.885
+    },
+    {
+      "route": "500",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 107908.20000000001,
+      "distance_as_published": 4726379.16
+    },
+    {
+      "route": "501",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 102590.2,
+      "distance_as_published": 3069498.784
+    },
+    {
+      "route": "5012",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 73681.0,
+      "distance_as_published": 3315645.0
+    },
+    {
+      "route": "502",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 79338.2,
+      "distance_as_published": 5590962.954
+    },
+    {
+      "route": "503",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 58871.8,
+      "distance_as_published": 2649231.0
+    },
+    {
+      "route": "504",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 127389.3,
+      "distance_as_published": 5610224.772
+    },
+    {
+      "route": "505",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 84568.5,
+      "distance_as_published": 4854231.9
+    },
+    {
+      "route": "506",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 74712.8,
+      "distance_as_published": 3294834.4800000004
+    },
+    {
+      "route": "507",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 90571.4,
+      "distance_as_published": 4691598.52
+    },
+    {
+      "route": "540",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 115129.7,
+      "distance_as_published": 5986744.4
+    },
+    {
+      "route": "541",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 81483.2,
+      "distance_as_published": 4620097.44
+    },
+    {
+      "route": "5413",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 120523.0,
+      "distance_as_published": 4354495.99
+    },
+    {
+      "route": "542",
+      "source_days": 660,
+      "first": "2022-11-03",
+      "last": "2024-08-23",
+      "trips": 34688.5,
+      "distance_as_published": 2171500.1
+    },
+    {
+      "route": "5511",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 89401.29999999999,
+      "distance_as_published": 2243972.63
+    },
+    {
+      "route": "5513",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 92893.4,
+      "distance_as_published": 1408263.944
+    },
+    {
+      "route": "5515",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 141198.3,
+      "distance_as_published": 1534825.5210000002
+    },
+    {
+      "route": "5516",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 104282.0,
+      "distance_as_published": 3186857.92
+    },
+    {
+      "route": "5517",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 72171.5,
+      "distance_as_published": 2690553.5199999996
+    },
+    {
+      "route": "5519",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 65211.1,
+      "distance_as_published": 593421.01
+    },
+    {
+      "route": "5522A",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 87234.5,
+      "distance_as_published": 1744690.0
+    },
+    {
+      "route": "5522B",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 71532.8,
+      "distance_as_published": 1430656.0
+    },
+    {
+      "route": "5523",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 91981.9,
+      "distance_as_published": 1122179.1800000002
+    },
+    {
+      "route": "5524",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 109392.9,
+      "distance_as_published": 3817812.21
+    },
+    {
+      "route": "5525",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 51486.0,
+      "distance_as_published": 810904.5
+    },
+    {
+      "route": "5528",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 80324.70000000001,
+      "distance_as_published": 3068486.5799999996
+    },
+    {
+      "route": "5530",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 90553.4,
+      "distance_as_published": 5252097.2
+    },
+    {
+      "route": "5531",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 140111.0,
+      "distance_as_published": 7285772.0
+    },
+    {
+      "route": "5535",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 93428.9,
+      "distance_as_published": 3405622.94
+    },
+    {
+      "route": "5536",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 108606.8,
+      "distance_as_published": 2916006.4299999997
+    },
+    {
+      "route": "5537",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 66080.0,
+      "distance_as_published": 733487.9999999998
+    },
+    {
+      "route": "5611",
+      "source_days": 609,
+      "first": "2023-07-01",
+      "last": "2025-02-28",
+      "trips": 39338.3,
+      "distance_as_published": 487794.92000000004
+    },
+    {
+      "route": "5615",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 95930.2,
+      "distance_as_published": 2638080.5
+    },
+    {
+      "route": "5616",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 61245.3,
+      "distance_as_published": 2780536.62
+    },
+    {
+      "route": "5617",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 102527.0,
+      "distance_as_published": 1079609.31
+    },
+    {
+      "route": "5618",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 89909.0,
+      "distance_as_published": 3083878.7
+    },
+    {
+      "route": "5619",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 88143.1,
+      "distance_as_published": 1654445.987
+    },
+    {
+      "route": "5620",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 109997.3,
+      "distance_as_published": 3043625.291
+    },
+    {
+      "route": "5621",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 124749.0,
+      "distance_as_published": 804631.05
+    },
+    {
+      "route": "5623",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 115001.20000000001,
+      "distance_as_published": 6440067.199999999
+    },
+    {
+      "route": "5625",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 84693.0,
+      "distance_as_published": 3351536.16
+    },
+    {
+      "route": "5626",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 89926.29999999999,
+      "distance_as_published": 4423474.696999999
+    },
+    {
+      "route": "5627",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 57793.0,
+      "distance_as_published": 2075346.6300000001
+    },
+    {
+      "route": "5630",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 63417.5,
+      "distance_as_published": 1802325.35
+    },
+    {
+      "route": "5633",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 66018.8,
+      "distance_as_published": 3685169.4159999997
+    },
+    {
+      "route": "5634",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 71982.9,
+      "distance_as_published": 2049353.1630000002
+    },
+    {
+      "route": "571",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 80358.1,
+      "distance_as_published": 4635055.208
+    },
+    {
+      "route": "5712",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 104040.9,
+      "distance_as_published": 4525779.15
+    },
+    {
+      "route": "5713",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 91125.0,
+      "distance_as_published": 4517385.12
+    },
+    {
+      "route": "5714",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 119723.90000000001,
+      "distance_as_published": 4972133.567
+    },
+    {
+      "route": "600",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 123188.4,
+      "distance_as_published": 4693478.04
+    },
+    {
+      "route": "601",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 104420.1,
+      "distance_as_published": 5401651.773000001
+    },
+    {
+      "route": "602",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 107421.3,
+      "distance_as_published": 4239918.710999999
+    },
+    {
+      "route": "603",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 88231.0,
+      "distance_as_published": 3285722.44
+    },
+    {
+      "route": "604",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 75949.1,
+      "distance_as_published": 3212646.93
+    },
+    {
+      "route": "605",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 89548.5,
+      "distance_as_published": 5131129.049999999
+    },
+    {
+      "route": "606",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 62890.5,
+      "distance_as_published": 3955812.4499999997
+    },
+    {
+      "route": "6211",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 78567.0,
+      "distance_as_published": 4138909.5599999996
+    },
+    {
+      "route": "640",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 86904.0,
+      "distance_as_published": 3461410.296
+    },
+    {
+      "route": "641",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 128785.0,
+      "distance_as_published": 5356168.150000001
+    },
+    {
+      "route": "6411",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 76940.1,
+      "distance_as_published": 4171060.81
+    },
+    {
+      "route": "643",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 108812.5,
+      "distance_as_published": 4896562.5
+    },
+    {
+      "route": "650",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 91339.0,
+      "distance_as_published": 3880080.7199999997
+    },
+    {
+      "route": "651",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 87188.29999999999,
+      "distance_as_published": 4490197.449999999
+    },
+    {
+      "route": "6511",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 51309.1,
+      "distance_as_published": 1705760.3699999999
+    },
+    {
+      "route": "6512",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 92543.5,
+      "distance_as_published": 3462977.7700000005
+    },
+    {
+      "route": "6514",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 80498.0,
+      "distance_as_published": 4097348.1999999997
+    },
+    {
+      "route": "6515",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 100386.9,
+      "distance_as_published": 5420892.6
+    },
+    {
+      "route": "6516",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 54275.2,
+      "distance_as_published": 2713760.0
+    },
+    {
+      "route": "652",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 84005.5,
+      "distance_as_published": 4023863.4499999993
+    },
+    {
+      "route": "653",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 57716.0,
+      "distance_as_published": 1611430.7200000004
+    },
+    {
+      "route": "654",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 75390.0,
+      "distance_as_published": 3354855.0
+    },
+    {
+      "route": "660",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 65429.4,
+      "distance_as_published": 3000592.2839999995
+    },
+    {
+      "route": "661",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 52851.0,
+      "distance_as_published": 2810616.1799999997
+    },
+    {
+      "route": "6611",
+      "source_days": 240,
+      "first": "2022-11-03",
+      "last": "2023-06-30",
+      "trips": 16622.0,
+      "distance_as_published": 182842.0
+    },
+    {
+      "route": "6613",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 54378.0,
+      "distance_as_published": 1700568.3599999999
+    },
+    {
+      "route": "6614",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 65321.3,
+      "distance_as_published": 2318906.15
+    },
+    {
+      "route": "6615",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 60657.4,
+      "distance_as_published": 1140365.52
+    },
+    {
+      "route": "6616",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 74979.3,
+      "distance_as_published": 2038687.1670000001
+    },
+    {
+      "route": "6617",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 73522.0,
+      "distance_as_published": 1396918.0
+    },
+    {
+      "route": "662",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 78395.9,
+      "distance_as_published": 2900648.3
+    },
+    {
+      "route": "6620",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 57603.0,
+      "distance_as_published": 1446987.3599999999
+    },
+    {
+      "route": "6623",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 70648.1,
+      "distance_as_published": 2253674.39
+    },
+    {
+      "route": "6624",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 103579.3,
+      "distance_as_published": 2498332.716
+    },
+    {
+      "route": "6625",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 66216.0,
+      "distance_as_published": 1953372.0
+    },
+    {
+      "route": "6627",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 66237.0,
+      "distance_as_published": 1877156.58
+    },
+    {
+      "route": "6628",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 139379.0,
+      "distance_as_published": 3777170.9000000004
+    },
+    {
+      "route": "6629",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 87464.0,
+      "distance_as_published": 3760952.0
+    },
+    {
+      "route": "6630",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 53727.0,
+      "distance_as_published": 1972855.44
+    },
+    {
+      "route": "6631",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 109753.0,
+      "distance_as_published": 4192564.5999999996
+    },
+    {
+      "route": "6632",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 81477.5,
+      "distance_as_published": 2848453.4
+    },
+    {
+      "route": "6633",
+      "source_days": 393,
+      "first": "2024-02-02",
+      "last": "2025-02-28",
+      "trips": 16164.0,
+      "distance_as_published": 821750.0
+    },
+    {
+      "route": "6635",
+      "source_days": 255,
+      "first": "2022-11-03",
+      "last": "2023-07-15",
+      "trips": 21575.4,
+      "distance_as_published": 323631.0
+    },
+    {
+      "route": "6637",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 134577.9,
+      "distance_as_published": 4986111.194999999
+    },
+    {
+      "route": "6638",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 70307.0,
+      "distance_as_published": 1802671.4800000002
+    },
+    {
+      "route": "6640A",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 74025.0,
+      "distance_as_published": 1516032.0000000002
+    },
+    {
+      "route": "6640B",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 74047.0,
+      "distance_as_published": 1537956.1899999997
+    },
+    {
+      "route": "6642",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 73088.0,
+      "distance_as_published": 2236492.8
+    },
+    {
+      "route": "6645",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 73737.5,
+      "distance_as_published": 1991485.43
+    },
+    {
+      "route": "6647",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 100841.5,
+      "distance_as_published": 2339522.8
+    },
+    {
+      "route": "6648",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 62344.6,
+      "distance_as_published": 1807993.4
+    },
+    {
+      "route": "6649",
+      "source_days": 456,
+      "first": "2022-11-03",
+      "last": "2024-02-01",
+      "trips": 29075.5,
+      "distance_as_published": 252956.84999999992
+    },
+    {
+      "route": "6654",
+      "source_days": 456,
+      "first": "2022-11-03",
+      "last": "2024-02-01",
+      "trips": 37664.0,
+      "distance_as_published": 553660.8
+    },
+    {
+      "route": "6657",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 44041.0,
+      "distance_as_published": 840742.6900000001
+    },
+    {
+      "route": "6712",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 67566.4,
+      "distance_as_published": 2918868.48
+    },
+    {
+      "route": "6713",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 79497.79999999999,
+      "distance_as_published": 3132213.32
+    },
+    {
+      "route": "6714",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 56860.5,
+      "distance_as_published": 1921884.9000000001
+    },
+    {
+      "route": "6715",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 109982.1,
+      "distance_as_published": 3343455.84
+    },
+    {
+      "route": "6716",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 94233.8,
+      "distance_as_published": 4534530.456
+    },
+    {
+      "route": "672",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 63655.0,
+      "distance_as_published": 2482545.0
+    },
+    {
+      "route": "673",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 56421.3,
+      "distance_as_published": 2877486.3
+    },
+    {
+      "route": "674",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 68611.3,
+      "distance_as_published": 1921116.4
+    },
+    {
+      "route": "700",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 80658.0,
+      "distance_as_published": 4997569.68
+    },
+    {
+      "route": "701",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 85491.6,
+      "distance_as_published": 3282877.4399999995
+    },
+    {
+      "route": "7011",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 87545.9,
+      "distance_as_published": 3134143.2199999997
+    },
+    {
+      "route": "7013A",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 35597.5,
+      "distance_as_published": 1338466.0
+    },
+    {
+      "route": "7013B",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 35596.0,
+      "distance_as_published": 1341969.2
+    },
+    {
+      "route": "7016",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 105360.3,
+      "distance_as_published": 5268015.0
+    },
+    {
+      "route": "7017",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 95814.0,
+      "distance_as_published": 3506792.4
+    },
+    {
+      "route": "7018",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 94745.20000000001,
+      "distance_as_published": 2501273.28
+    },
+    {
+      "route": "7019",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 109528.7,
+      "distance_as_published": 4271619.3
+    },
+    {
+      "route": "7021",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 102050.0,
+      "distance_as_published": 3438064.5
+    },
+    {
+      "route": "7022",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 102626.0,
+      "distance_as_published": 3160880.8
+    },
+    {
+      "route": "7024",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 54912.100000000006,
+      "distance_as_published": 747353.6810000001
+    },
+    {
+      "route": "7025",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 86874.0,
+      "distance_as_published": 2864235.7800000003
+    },
+    {
+      "route": "702A",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 139372.2,
+      "distance_as_published": 4270364.207999999
+    },
+    {
+      "route": "702B",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 78540.7,
+      "distance_as_published": 2475602.864
+    },
+    {
+      "route": "703",
+      "source_days": 674,
+      "first": "2023-04-27",
+      "last": "2025-02-28",
+      "trips": 35056.3,
+      "distance_as_published": 2338085.1799999997
+    },
+    {
+      "route": "704",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 68792.0,
+      "distance_as_published": 3809733.01
+    },
+    {
+      "route": "705",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 62139.0,
+      "distance_as_published": 2361282.0
+    },
+    {
+      "route": "706",
+      "source_days": 134,
+      "first": "2024-10-18",
+      "last": "2025-02-28",
+      "trips": 8817.0,
+      "distance_as_published": 264510.0
+    },
+    {
+      "route": "707",
+      "source_days": 380,
+      "first": "2024-02-15",
+      "last": "2025-02-28",
+      "trips": 30917.0,
+      "distance_as_published": 2434713.75
+    },
+    {
+      "route": "708",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 78719.2,
+      "distance_as_published": 2676452.8
+    },
+    {
+      "route": "709",
+      "source_days": 90,
+      "first": "2024-12-01",
+      "last": "2025-02-28",
+      "trips": 6912.0,
+      "distance_as_published": 241920.0
+    },
+    {
+      "route": "710",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 88590.1,
+      "distance_as_published": 4305478.859999999
+    },
+    {
+      "route": "720",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 117935.0,
+      "distance_as_published": 5745793.199999999
+    },
+    {
+      "route": "721",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 133296.5,
+      "distance_as_published": 5771738.45
+    },
+    {
+      "route": "7211",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 113849.0,
+      "distance_as_published": 5555831.199999999
+    },
+    {
+      "route": "7212",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 75415.1,
+      "distance_as_published": 4458540.711999999
+    },
+    {
+      "route": "740",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 106207.4,
+      "distance_as_published": 5161679.64
+    },
+    {
+      "route": "741",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 100884.5,
+      "distance_as_published": 6638200.1
+    },
+    {
+      "route": "742",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 90440.0,
+      "distance_as_published": 5236476.000000001
+    },
+    {
+      "route": "750A",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 67040.7,
+      "distance_as_published": 3146220.051000001
+    },
+    {
+      "route": "750B",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 71071.0,
+      "distance_as_published": 3127124.0
+    },
+    {
+      "route": "752",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 96734.0,
+      "distance_as_published": 4952780.8
+    },
+    {
+      "route": "753",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 70149.6,
+      "distance_as_published": 3451360.3200000003
+    },
+    {
+      "route": "760",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 64608.0,
+      "distance_as_published": 4018617.6
+    },
+    {
+      "route": "761",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 87159.5,
+      "distance_as_published": 3399220.5
+    },
+    {
+      "route": "7611",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 79296.70000000001,
+      "distance_as_published": 3095743.1680000005
+    },
+    {
+      "route": "7612",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 129681.8,
+      "distance_as_published": 2589745.546
+    },
+    {
+      "route": "7613",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 66558.5,
+      "distance_as_published": 2296268.25
+    },
+    {
+      "route": "771",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 43334.4,
+      "distance_as_published": 2296723.2
+    },
+    {
+      "route": "7711",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 82364.6,
+      "distance_as_published": 1095449.18
+    },
+    {
+      "route": "7713",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 83110.79999999999,
+      "distance_as_published": 2011281.3600000003
+    },
+    {
+      "route": "7715",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 88183.4,
+      "distance_as_published": 2328041.76
+    },
+    {
+      "route": "7719",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 38159.0,
+      "distance_as_published": 507514.69999999995
+    },
+    {
+      "route": "7720",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 93449.5,
+      "distance_as_published": 2594158.1199999996
+    },
+    {
+      "route": "7722",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 77968.8,
+      "distance_as_published": 1503238.4640000002
+    },
+    {
+      "route": "7723",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 81126.5,
+      "distance_as_published": 1403488.4500000002
+    },
+    {
+      "route": "7726",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 45608.8,
+      "distance_as_published": 1244174.5
+    },
+    {
+      "route": "7727",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 79077.7,
+      "distance_as_published": 4820576.592
+    },
+    {
+      "route": "7728",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 70442.0,
+      "distance_as_published": 4106768.6000000006
+    },
+    {
+      "route": "773",
+      "source_days": 759,
+      "first": "2022-11-03",
+      "last": "2024-11-30",
+      "trips": 45238.8,
+      "distance_as_published": 3750212.7
+    },
+    {
+      "route": "7730",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 98068.0,
+      "distance_as_published": 3000880.8
+    },
+    {
+      "route": "7734",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 103680.5,
+      "distance_as_published": 3369616.25
+    },
+    {
+      "route": "7737",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 80704.5,
+      "distance_as_published": 2205653.9850000003
+    },
+    {
+      "route": "7738",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 103341.5,
+      "distance_as_published": 2003791.685
+    },
+    {
+      "route": "7739",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 61604.8,
+      "distance_as_published": 1076235.8560000001
+    },
+    {
+      "route": "774",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 55164.0,
+      "distance_as_published": 4093168.800000001
+    },
+    {
+      "route": "8001",
+      "source_days": 78,
+      "first": "2023-04-08",
+      "last": "2023-11-19",
+      "trips": 2558.7,
+      "distance_as_published": 41144.8
+    },
+    {
+      "route": "8003",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 33513.0,
+      "distance_as_published": 224537.10000000006
+    },
+    {
+      "route": "8101",
+      "source_days": 508,
+      "first": "2023-02-01",
+      "last": "2025-02-28",
+      "trips": 3192.0,
+      "distance_as_published": 96398.4
+    },
+    {
+      "route": "8111",
+      "source_days": 237,
+      "first": "2024-03-11",
+      "last": "2025-02-28",
+      "trips": 2371.0,
+      "distance_as_published": 35565.0
+    },
+    {
+      "route": "8112",
+      "source_days": 296,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 3427.5,
+      "distance_as_published": 37917.024000000005
+    },
+    {
+      "route": "8146",
+      "source_days": 518,
+      "first": "2023-01-16",
+      "last": "2025-02-28",
+      "trips": 1791.5,
+      "distance_as_published": 102473.79999999999
+    },
+    {
+      "route": "8221",
+      "source_days": 570,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 7250.0,
+      "distance_as_published": 80475.00000000003
+    },
+    {
+      "route": "8331",
+      "source_days": 570,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 6845.0,
+      "distance_as_published": 82824.50000000001
+    },
+    {
+      "route": "8332",
+      "source_days": 237,
+      "first": "2024-03-11",
+      "last": "2025-02-28",
+      "trips": 2373.0,
+      "distance_as_published": 33811.5
+    },
+    {
+      "route": "8441",
+      "source_days": 570,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 5701.0,
+      "distance_as_published": 54159.5
+    },
+    {
+      "route": "8442출근",
+      "source_days": 125,
+      "first": "2024-08-22",
+      "last": "2025-02-28",
+      "trips": 502.0,
+      "distance_as_published": 6124.400000000001
+    },
+    {
+      "route": "8442퇴근",
+      "source_days": 82,
+      "first": "2024-10-28",
+      "last": "2025-02-28",
+      "trips": 163.0,
+      "distance_as_published": 1988.6000000000004
+    },
+    {
+      "route": "8541",
+      "source_days": 690,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 2066.0,
+      "distance_as_published": 59624.76000000001
+    },
+    {
+      "route": "8551",
+      "source_days": 572,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 5718.5,
+      "distance_as_published": 82918.25
+    },
+    {
+      "route": "8552",
+      "source_days": 570,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 6574.3,
+      "distance_as_published": 49964.68000000001
+    },
+    {
+      "route": "8553",
+      "source_days": 64,
+      "first": "2024-11-25",
+      "last": "2025-02-28",
+      "trips": 581.0,
+      "distance_as_published": 4183.2
+    },
+    {
+      "route": "8561",
+      "source_days": 509,
+      "first": "2023-02-01",
+      "last": "2025-02-28",
+      "trips": 7422.5,
+      "distance_as_published": 85358.75
+    },
+    {
+      "route": "8641",
+      "source_days": 405,
+      "first": "2023-07-03",
+      "last": "2025-02-28",
+      "trips": 808.0,
+      "distance_as_published": 42743.19999999998
+    },
+    {
+      "route": "8661",
+      "source_days": 236,
+      "first": "2024-03-11",
+      "last": "2025-02-28",
+      "trips": 2124.1,
+      "distance_as_published": 23365.1
+    },
+    {
+      "route": "8671",
+      "source_days": 222,
+      "first": "2024-04-01",
+      "last": "2025-02-28",
+      "trips": 1779.9,
+      "distance_as_published": 31148.25
+    },
+    {
+      "route": "8701",
+      "source_days": 419,
+      "first": "2023-02-01",
+      "last": "2024-10-17",
+      "trips": 2515.0,
+      "distance_as_published": 67905.0
+    },
+    {
+      "route": "8761",
+      "source_days": 60,
+      "first": "2022-11-03",
+      "last": "2023-01-27",
+      "trips": 1444.0,
+      "distance_as_published": 12274.0
+    },
+    {
+      "route": "8762",
+      "source_days": 509,
+      "first": "2023-02-01",
+      "last": "2025-02-28",
+      "trips": 12200.5,
+      "distance_as_published": 158606.5
+    },
+    {
+      "route": "8771",
+      "source_days": 571,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 6855.0,
+      "distance_as_published": 52783.499999999985
+    },
+    {
+      "route": "8772",
+      "source_days": 278,
+      "first": "2022-11-05",
+      "last": "2025-02-23",
+      "trips": 13219.5,
+      "distance_as_published": 175026.18
+    },
+    {
+      "route": "8773구산",
+      "source_days": 509,
+      "first": "2023-02-01",
+      "last": "2025-02-28",
+      "trips": 2221.5,
+      "distance_as_published": 39427.5
+    },
+    {
+      "route": "8773홍대",
+      "source_days": 509,
+      "first": "2023-02-01",
+      "last": "2025-02-28",
+      "trips": 2035.5,
+      "distance_as_published": 34595.1
+    },
+    {
+      "route": "8774",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 36261.0,
+      "distance_as_published": 678080.7
+    },
+    {
+      "route": "8777",
+      "source_days": 278,
+      "first": "2022-11-05",
+      "last": "2025-02-23",
+      "trips": 5002.0,
+      "distance_as_published": 52521.0
+    },
+    {
+      "route": "9401",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 210384.69999999998,
+      "distance_as_published": 15223436.892
+    },
+    {
+      "route": "9401-1",
+      "source_days": 747,
+      "first": "2023-02-13",
+      "last": "2025-02-28",
+      "trips": 55588.6,
+      "distance_as_published": 3112961.6
+    },
+    {
+      "route": "9403",
+      "source_days": 459,
+      "first": "2022-11-03",
+      "last": "2024-02-04",
+      "trips": 29246.5,
+      "distance_as_published": 1788169.8250000002
+    },
+    {
+      "route": "9404",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 124851.5,
+      "distance_as_published": 6991684.0
+    },
+    {
+      "route": "9408",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 59254.0,
+      "distance_as_published": 4052368.16
+    },
+    {
+      "route": "9409",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 26829.1,
+      "distance_as_published": 1636575.1
+    },
+    {
+      "route": "9701",
+      "source_days": 469,
+      "first": "2022-11-03",
+      "last": "2024-02-14",
+      "trips": 37376.4,
+      "distance_as_published": 2943391.5
+    },
+    {
+      "route": "9703",
+      "source_days": 175,
+      "first": "2022-11-03",
+      "last": "2023-04-26",
+      "trips": 9652.4,
+      "distance_as_published": 656363.2
+    },
+    {
+      "route": "9707",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 105030.0,
+      "distance_as_published": 6910974.0
+    },
+    {
+      "route": "9711",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 72223.6,
+      "distance_as_published": 6536235.8
+    },
+    {
+      "route": "9714",
+      "source_days": 666,
+      "first": "2022-11-03",
+      "last": "2024-08-29",
+      "trips": 18220.5,
+      "distance_as_published": 1366173.09
+    },
+    {
+      "route": "N13상계",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 5059.8,
+      "distance_as_published": 379485.0
+    },
+    {
+      "route": "N13송파",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 5061.0,
+      "distance_as_published": 379575.0
+    },
+    {
+      "route": "N15사당",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 5059.5,
+      "distance_as_published": 376426.79999999993
+    },
+    {
+      "route": "N15우이",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 5062.0,
+      "distance_as_published": 384712.0
+    },
+    {
+      "route": "N16도봉",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 5061.1,
+      "distance_as_published": 385149.7100000001
+    },
+    {
+      "route": "N16온수",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 5061.5,
+      "distance_as_published": 385180.15
+    },
+    {
+      "route": "N26강서",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 4240.5,
+      "distance_as_published": 309132.45
+    },
+    {
+      "route": "N26중랑",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 4241.0,
+      "distance_as_published": 309168.9
+    },
+    {
+      "route": "N30",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 6842.0,
+      "distance_as_published": 324995.0
+    },
+    {
+      "route": "N31강동",
+      "source_days": 821,
+      "first": "2022-12-01",
+      "last": "2025-02-28",
+      "trips": 3283.0,
+      "distance_as_published": 241957.10000000003
+    },
+    {
+      "route": "N31정릉",
+      "source_days": 821,
+      "first": "2022-12-01",
+      "last": "2025-02-28",
+      "trips": 3284.0,
+      "distance_as_published": 242030.80000000005
+    },
+    {
+      "route": "N32",
+      "source_days": 28,
+      "first": "2022-11-03",
+      "last": "2022-11-30",
+      "trips": 197.0,
+      "distance_as_published": 8274.0
+    },
+    {
+      "route": "N34",
+      "source_days": 28,
+      "first": "2022-11-03",
+      "last": "2022-11-30",
+      "trips": 196.0,
+      "distance_as_published": 7683.199999999998
+    },
+    {
+      "route": "N37송파",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 3420.0,
+      "distance_as_published": 251333.21600000001
+    },
+    {
+      "route": "N37진관",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 3420.0,
+      "distance_as_published": 251121.8805
+    },
+    {
+      "route": "N51시흥",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 3420.0,
+      "distance_as_published": 264708.0
+    },
+    {
+      "route": "N51하계",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 3419.0,
+      "distance_as_published": 264630.6
+    },
+    {
+      "route": "N61상계",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 6760.5,
+      "distance_as_published": 598980.3
+    },
+    {
+      "route": "N61양천",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 6755.200000000001,
+      "distance_as_published": 598510.72
+    },
+    {
+      "route": "N62면목",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 5087.0,
+      "distance_as_published": 367790.1000000001
+    },
+    {
+      "route": "N62양천",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 5087.5,
+      "distance_as_published": 367826.2500000001
+    },
+    {
+      "route": "N64강서",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 3419.0,
+      "distance_as_published": 240355.69999999995
+    },
+    {
+      "route": "N64염곡",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 3417.0,
+      "distance_as_published": 240215.09999999995
+    },
+    {
+      "route": "N72",
+      "source_days": 28,
+      "first": "2022-11-03",
+      "last": "2022-11-30",
+      "trips": 168.0,
+      "distance_as_published": 7408.8
+    },
+    {
+      "route": "N72은평",
+      "source_days": 821,
+      "first": "2022-12-01",
+      "last": "2025-02-28",
+      "trips": 4129.0,
+      "distance_as_published": 289030.0
+    },
+    {
+      "route": "N72중랑",
+      "source_days": 821,
+      "first": "2022-12-01",
+      "last": "2025-02-28",
+      "trips": 3329.5,
+      "distance_as_published": 233065.0
+    },
+    {
+      "route": "N73구산",
+      "source_days": 821,
+      "first": "2022-12-01",
+      "last": "2025-02-28",
+      "trips": 3311.0,
+      "distance_as_published": 251636.0
+    },
+    {
+      "route": "N73송파",
+      "source_days": 821,
+      "first": "2022-12-01",
+      "last": "2025-02-28",
+      "trips": 3308.0,
+      "distance_as_published": 251408.0
+    },
+    {
+      "route": "N75신림",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 5063.0,
+      "distance_as_published": 446298.9999999999
+    },
+    {
+      "route": "N75진관",
+      "source_days": 849,
+      "first": "2022-11-03",
+      "last": "2025-02-28",
+      "trips": 5057.6,
+      "distance_as_published": 445822.71999999986
+    },
+    {
+      "route": "서울01출근",
+      "source_days": 371,
+      "first": "2023-08-21",
+      "last": "2025-02-28",
+      "trips": 1113.0,
+      "distance_as_published": 42294.0
+    },
+    {
+      "route": "서울01퇴근",
+      "source_days": 177,
+      "first": "2024-06-10",
+      "last": "2025-02-28",
+      "trips": 354.0,
+      "distance_as_published": 13452.0
+    },
+    {
+      "route": "서울02출근",
+      "source_days": 56,
+      "first": "2024-12-05",
+      "last": "2025-02-28",
+      "trips": 680.0,
+      "distance_as_published": 8160.0
+    },
+    {
+      "route": "서울02퇴근",
+      "source_days": 177,
+      "first": "2024-06-10",
+      "last": "2025-02-28",
+      "trips": 538.0,
+      "distance_as_published": 6456.0
+    },
+    {
+      "route": "서울03출근",
+      "source_days": 321,
+      "first": "2023-11-06",
+      "last": "2025-02-28",
+      "trips": 967.0,
+      "distance_as_published": 35779.0
+    },
+    {
+      "route": "서울03퇴근",
+      "source_days": 177,
+      "first": "2024-06-10",
+      "last": "2025-02-28",
+      "trips": 358.0,
+      "distance_as_published": 13246.0
+    },
+    {
+      "route": "서울04출근",
+      "source_days": 321,
+      "first": "2023-11-06",
+      "last": "2025-02-28",
+      "trips": 1286.0,
+      "distance_as_published": 16718.0
+    },
+    {
+      "route": "서울04퇴근",
+      "source_days": 177,
+      "first": "2024-06-10",
+      "last": "2025-02-28",
+      "trips": 533.0,
+      "distance_as_published": 6929.0
+    },
+    {
+      "route": "서울05출근",
+      "source_days": 321,
+      "first": "2023-11-06",
+      "last": "2025-02-28",
+      "trips": 1279.2,
+      "distance_as_published": 26863.2
+    },
+    {
+      "route": "서울05퇴근",
+      "source_days": 177,
+      "first": "2024-06-10",
+      "last": "2025-02-28",
+      "trips": 352.0,
+      "distance_as_published": 7392.0
+    },
+    {
+      "route": "서울06출근",
+      "source_days": 321,
+      "first": "2023-11-06",
+      "last": "2025-02-28",
+      "trips": 968.0,
+      "distance_as_published": 31944.0
+    },
+    {
+      "route": "서울06퇴근",
+      "source_days": 177,
+      "first": "2024-06-10",
+      "last": "2025-02-28",
+      "trips": 354.0,
+      "distance_as_published": 11682.0
+    },
+    {
+      "route": "서울07출근",
+      "source_days": 199,
+      "first": "2024-05-07",
+      "last": "2025-02-28",
+      "trips": 802.0,
+      "distance_as_published": 10426.0
+    },
+    {
+      "route": "서울07퇴근",
+      "source_days": 177,
+      "first": "2024-06-10",
+      "last": "2025-02-28",
+      "trips": 354.0,
+      "distance_as_published": 4602.0
+    },
+    {
+      "route": "서울08출근",
+      "source_days": 199,
+      "first": "2024-05-07",
+      "last": "2025-02-28",
+      "trips": 601.0,
+      "distance_as_published": 6010.0
+    },
+    {
+      "route": "서울08퇴근",
+      "source_days": 177,
+      "first": "2024-06-10",
+      "last": "2025-02-28",
+      "trips": 358.0,
+      "distance_as_published": 3580.0
+    },
+    {
+      "route": "서울09출근",
+      "source_days": 199,
+      "first": "2024-05-07",
+      "last": "2025-02-28",
+      "trips": 803.0,
+      "distance_as_published": 12848.0
+    },
+    {
+      "route": "서울09퇴근",
+      "source_days": 177,
+      "first": "2024-06-10",
+      "last": "2025-02-28",
+      "trips": 360.0,
+      "distance_as_published": 5760.0
+    },
+    {
+      "route": "서울10출근",
+      "source_days": 199,
+      "first": "2024-05-07",
+      "last": "2025-02-28",
+      "trips": 796.0,
+      "distance_as_published": 7960.0
+    },
+    {
+      "route": "서울10퇴근",
+      "source_days": 177,
+      "first": "2024-06-10",
+      "last": "2025-02-28",
+      "trips": 354.0,
+      "distance_as_published": 3540.0
+    }
+  ]
+}

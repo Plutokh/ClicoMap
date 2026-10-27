@@ -22,12 +22,15 @@ def read_geography(path):
 
 def input_revisions(paths: DataPaths):
     return tuple(file_revision(path) for path in
-                 [paths.boundary, *(paths.processed / name for name in INPUT_COLUMNS)])
+                 [paths.boundary, *(paths.processed / name for name in INPUT_COLUMNS), paths.capss_correction])
 
 
 def read_tables(revisions):
-    return tuple(pd.read_parquet(revision[0], columns=columns) if revision[1] is not None else None
-                 for revision, columns in zip(revisions, INPUT_COLUMNS.values()))
+    from .capss_inventory import read_inventory
+    capss = read_inventory(revisions[0], revisions[3] if len(revisions)>3 else None)
+    rest = tuple(pd.read_parquet(revision[0], columns=columns) if revision[1] is not None else None
+                 for revision, columns in zip(revisions[1:3], list(INPUT_COLUMNS.values())[1:]))
+    return capss, *rest
 
 
 def data_versions(workflow, curve, paths: DataPaths, *, revisions=None):
@@ -40,6 +43,9 @@ def data_versions(workflow, curve, paths: DataPaths, *, revisions=None):
               'calendar': 'explicit_user_dates_no_holiday_inference'}
     for name, revision in zip(['sgg.geojson', *INPUT_COLUMNS], revisions or input_revisions(paths)):
         result[name] = f'{revision[1]}:{revision[2]}' if revision[1] is not None else 'missing'
+    from .capss_inventory import version
+    current = revisions or input_revisions(paths)
+    result['capss_inventory_2020'] = version(current[4] if len(current)>4 else file_revision(paths.capss_correction))
     if paths.policy_targets.exists():
         import hashlib
         result['policy_target_context_sha256'] = hashlib.sha256(paths.policy_targets.read_bytes()).hexdigest()

@@ -1,0 +1,35 @@
+{
+  "coefficient_adopted": false,
+  "locator": "PDF3쪽 표1/PDF7쪽 식1·표4·표5",
+  "observations": [
+    {
+      "cpm_mg_sm3": 2.55,
+      "fpm_mg_sm3": 1.86,
+      "fuel": "coal",
+      "reference_o2_percent": 6
+    },
+    {
+      "cpm_mg_sm3": 14.2,
+      "fpm_mg_sm3": 3.05,
+      "fuel": "heavy_oil",
+      "reference_o2_percent": 4
+    },
+    {
+      "cpm_mg_sm3": 0.5,
+      "fpm_mg_sm3": 0.05,
+      "fuel": "lng",
+      "reference_o2_percent": 15
+    }
+  ],
+  "publication_year": 2023,
+  "ready_for_mass_calculation": false,
+  "reasons": [
+    "식1은 농도mg/Sm³인데10^-9를 사용해 mg→kg10^-6과 불일치. 유량/원자료 미확보로 임의1000배 수정 금지.",
+    "표5 LNG계수controlled LNB/SCR, 초록/결론uncontrolled가 상충.",
+    "kg/km³의kilo부피·용량MWh표기와 발전량 경계 추가 검토 필요.",
+    "FPM총량·FPM2.5·CPM·TPM을 구분. CPM을 모두PM2.5로 간주하거나 기존TMS/TSP에 이중 가산하지 않음.",
+    "CPM은1차 응축성 성분이며 대기 중 NOx/SOx/NH3 2차 화학생성과 같은 항목이 아님."
+  ],
+  "source_id": "song2023_condensable_lng.pdf",
+  "source_scope": "석탄·중유·LNG 각각2시설의 안정운전 중 최종배출구 측정; 표1 용량MWh 표기 그대로 보존"
+}

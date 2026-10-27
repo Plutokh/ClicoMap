@@ -1,0 +1,21 @@
+{
+  "full_original_pages": 11,
+  "outputs": {
+    "heating_context.json": "c04f7940aa567d6c1d33b9b6b75796cadcbf7d171b39111cbd747834529e884b",
+    "particle_scope_audit.json": "364e9079f16fdf3d0063d5397c34e9b85b816d2b12878a93ea3eb8847e3b7278",
+    "profiles.json": "ab1eda2ef5bdd32ba1ac0f6b28b7d9902ec3245eda003b3587fb726bbd5f2b5b",
+    "source_manifest.json": "ba1ab174c6991943429ba9a6ccccbe0548c660fe036d8ae53ad5e818065ea3c0"
+  },
+  "profile_count": 4,
+  "raw_source_count": 3,
+  "reviewed_keei_pages": [
+    54,
+    60
+  ],
+  "reviewed_kim_pages": [
+    3,
+    6,
+    8,
+    9
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-24",
+  "trips": [
+    {
+      "id": "nambu-2018-05-29",
+      "road_id": "nambu",
+      "date": "2018-05-29",
+      "cleaning_vehicle_km": 35,
+      "collected_silt_kg": 8,
+      "reported_volume_pm10_pct": 25.4,
+      "reported_volume_pm25_pct": 6.9,
+      "published_estimated_pm10_g_km": 58.1,
+      "published_estimated_pm25_g_km": 15.8,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": "첫 행 PM2.5 15.8*의 별표 설명은 미확정"
+    },
+    {
+      "id": "nambu-2018-05-31",
+      "road_id": "nambu",
+      "date": "2018-05-31",
+      "cleaning_vehicle_km": 38,
+      "collected_silt_kg": 14,
+      "reported_volume_pm10_pct": 24.4,
+      "reported_volume_pm25_pct": 6.6,
+      "published_estimated_pm10_g_km": 89.9,
+      "published_estimated_pm25_g_km": 24.3,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "nambu-2018-06-05",
+      "road_id": "nambu",
+      "date": "2018-06-05",
+      "cleaning_vehicle_km": 46,
+      "collected_silt_kg": 11,
+      "reported_volume_pm10_pct": 25.1,
+      "reported_volume_pm25_pct": 6.8,
+      "published_estimated_pm10_g_km": 60,
+      "published_estimated_pm25_g_km": 16.3,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "nambu-2018-06-07",
+      "road_id": "nambu",
+      "date": "2018-06-07",
+      "cleaning_vehicle_km": 33,
+      "collected_silt_kg": 6,
+      "reported_volume_pm10_pct": 24.9,
+      "reported_volume_pm25_pct": 6.4,
+      "published_estimated_pm10_g_km": 45.3,
+      "published_estimated_pm25_g_km": 11.3,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "nambu-2018-06-08",
+      "road_id": "nambu",
+      "date": "2018-06-08",
+      "cleaning_vehicle_km": 50,
+      "collected_silt_kg": 7,
+      "reported_volume_pm10_pct": 22.9,
+      "reported_volume_pm25_pct": 6.1,
+      "published_estimated_pm10_g_km": 32.1,
+      "published_estimated_pm25_g_km": 8.5,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "nambu-2018-06-11",
+      "road_id": "nambu",
+      "date": "2018-06-11",
+      "cleaning_vehicle_km": 45,
+      "collected_silt_kg": 9,
+      "reported_volume_pm10_pct": 22.6,
+      "reported_volume_pm25_pct": 5.8,
+      "published_estimated_pm10_g_km": 45.2,
+      "published_estimated_pm25_g_km": 11.6,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "nambu-2018-06-18",
+      "road_id": "nambu",
+      "date": "2018-06-18",
+      "cleaning_vehicle_km": 50,
+      "collected_silt_kg": 8,
+      "reported_volume_pm10_pct": 25.4,
+      "reported_volume_pm25_pct": 7,
+      "published_estimated_pm10_g_km": 40.6,
+      "published_estimated_pm25_g_km": 11.2,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "sillim-2018-05-29",
+      "road_id": "sillim",
+      "date": "2018-05-29",
+      "cleaning_vehicle_km": 31,
+      "collected_silt_kg": 13,
+      "reported_volume_pm10_pct": 24.9,
+      "reported_volume_pm25_pct": 7.5,
+      "published_estimated_pm10_g_km": 104.4,
+      "published_estimated_pm25_g_km": 31.5,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "sillim-2018-05-31",
+      "road_id": "sillim",
+      "date": "2018-05-31",
+      "cleaning_vehicle_km": 39,
+      "collected_silt_kg": 11,
+      "reported_volume_pm10_pct": 22.5,
+      "reported_volume_pm25_pct": 6.7,
+      "published_estimated_pm10_g_km": 63.5,
+      "published_estimated_pm25_g_km": 18.9,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "sillim-2018-06-04",
+      "road_id": "sillim",
+      "date": "2018-06-04",
+      "cleaning_vehicle_km": 52,
+      "collected_silt_kg": 11,
+      "reported_volume_pm10_pct": 24.9,
+      "reported_volume_pm25_pct": 7.2,
+      "published_estimated_pm10_g_km": 52.7,
+      "published_estimated_pm25_g_km": 15.2,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "sillim-2018-06-05",
+      "road_id": "sillim",
+      "date": "2018-06-05",
+      "cleaning_vehicle_km": 58,
+      "collected_silt_kg": 6,
+      "reported_volume_pm10_pct": 21.1,
+      "reported_volume_pm25_pct": 6.5,
+      "published_estimated_pm10_g_km": 21.8,
+      "published_estimated_pm25_g_km": 6.7,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "sillim-2018-06-07",
+      "road_id": "sillim",
+      "date": "2018-06-07",
+      "cleaning_vehicle_km": 56,
+      "collected_silt_kg": 10,
+      "reported_volume_pm10_pct": 26.7,
+      "reported_volume_pm25_pct": 7.8,
+      "published_estimated_pm10_g_km": 47.7,
+      "published_estimated_pm25_g_km": 13.9,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "sillim-2018-06-08",
+      "road_id": "sillim",
+      "date": "2018-06-08",
+      "cleaning_vehicle_km": 59,
+      "collected_silt_kg": 14,
+      "reported_volume_pm10_pct": 20.8,
+      "reported_volume_pm25_pct": 6.2,
+      "published_estimated_pm10_g_km": 49.4,
+      "published_estimated_pm25_g_km": 14.7,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "sillim-2018-06-12",
+      "road_id": "sillim",
+      "date": "2018-06-12",
+      "cleaning_vehicle_km": 16,
+      "collected_silt_kg": 3,
+      "reported_volume_pm10_pct": 16.3,
+      "reported_volume_pm25_pct": 5,
+      "published_estimated_pm10_g_km": 30.6,
+      "published_estimated_pm25_g_km": 9.4,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    },
+    {
+      "id": "sillim-2018-06-18",
+      "road_id": "sillim",
+      "date": "2018-06-18",
+      "cleaning_vehicle_km": 59,
+      "collected_silt_kg": 8,
+      "reported_volume_pm10_pct": 21.4,
+      "reported_volume_pm25_pct": 6.4,
+      "published_estimated_pm10_g_km": 29,
+      "published_estimated_pm25_g_km": 8.7,
+      "source_id": "seoul_cleaning_2018.pdf",
+      "locator": "PDF110쪽 Table5-4",
+      "note": ""
+    }
+  ],
+  "roads": [
+    {
+      "id": "nambu",
+      "label": "관악구 남부순환로",
+      "nominal_road_length_km": 2.6,
+      "description": "서울대입구역~사당역,5차로·녹지/중앙분리대",
+      "reported_secondary_collection_kg": 126
+    },
+    {
+      "id": "sillim",
+      "label": "관악구 신림로 등",
+      "nominal_road_length_km": 3.3,
+      "description": "신림역~서울대입구,2~4차로·대형공사장",
+      "reported_secondary_collection_kg": 184
+    }
+  ],
+  "collection_context": {
+    "source_id": "seoul_cleaning_2018.pdf",
+    "locator": "PDF108~110쪽",
+    "nominal_start": "2018-05-29",
+    "nominal_end": "2018-06-18",
+    "cleaning_speed_kph": 10,
+    "equipment_description": "8.5톤 분진흡입청소차2대,1차 침강실 분리 후2차 분진에서75µm이하 체분리",
+    "particle_analysis": "HELOS(H1534)&RODOS KS A ISO13320 레이저 입도 부피분율",
+    "reported_collection_kg": 310,
+    "reported_silt_kg": 139,
+    "reported_cleaning_km": 667,
+    "published_mean_estimated_pm10_g_km": 51.4,
+    "published_mean_estimated_pm25_g_km": 14.5,
+    "reported_design_visits_per_road": 8,
+    "tabulated_visits_by_road": {
+      "nambu": 7,
+      "sillim": 8
+    },
+    "counts_conflict": "Table5-3는 도로별8회,Table5-4에 보이는 행은 남부7/신림8의15행. 보이지 않는16번째 시료를 만들지 않음.",
+    "actual_installation_paid_krw": null,
+    "actual_incremental_om_paid_krw": null
+  },
+  "dry_paved_ef": {
+    "source_id": "epa_paved_roads_2011.pdf",
+    "revision": "January2011",
+    "equation": "E(g/VKT)=k*sL(g/m²)^0.91*W(US short ton)^1.02",
+    "silt_exponent": 0.91,
+    "weight_exponent": 1.02,
+    "k_g_vkt": {
+      "PM10": 0.62,
+      "PM25": 0.15
+    },
+    "silt_g_m2_range": [
+      0.03,
+      400.0
+    ],
+    "weight_short_ton_range": [
+      2.0,
+      42.0
+    ],
+    "speed_kph_range": [
+      1.0,
+      88.0
+    ],
+    "source_approx_metric_weight_range_mg": [
+      1.8,
+      38.0
+    ],
+    "kg_per_short_ton": 907.18474,
+    "conversion_source_id": "nist_mass_2026.pdf",
+    "conversion_locator": "PDF17쪽/C17",
+    "source_quality_ratings": {
+      "PM10": "A (원문 조건 내)",
+      "PM25": "D (원문 조건 내)"
+    },
+    "fleet_weight_note": "전체 통행 차량군 평균중량1개에 적용. 차종별 EF를 각각 구해 합산하는 식 아님.",
+    "scope": "건조 포장도로 노면 재비산만. 직접 배기관·브레이크·타이어 마모는 별도 경계.",
+    "korea_policy_effect_validated": false
+  },
+  "exclusions": [
+    {
+      "source_id": "goyang_cleaning_2024.pdf",
+      "status": "확보했으나 현장 EF·비용 기본값으로 채택하지 않음",
+      "reason": "제3장 기존 수질/TS 연구의63µm 입도와75µm 노면 미사,수거량과대기배출량을 동일시하지 않음. 고양의 실제 설치/운영 지급액 미확보."
+    },
+    {
+      "source_id": "seoul_cleaning_2018.pdf",
+      "status": "수거관측과9월 교통/농도실험은 별도",
+      "reason": "PDF111쪽9월8일 교통·농도8시간은5~6월 수거와 날짜가 다름. PDF113~114쪽 현장 미사시료 탈거·무게 측정 한계로 동시 sL 미확보. 이동측정농도를 보정식 없이sL로 치환하지 않음."
+    },
+    {
+      "source_id": "busan_fixed_spray.pdf",
+      "status": "원문 미확보; 모형 미채택",
+      "reason": "공식 공개 URL의 원격 연결 종료/시간초과. 검색 발췌만으로 실증 수치·표를 동결하지 않음."
+    }
+  ],
+  "limitations": [
+    "수거 미사 질량은 도로면에서 회수한75µm이하 물질이다. 대기로 배출될 PM 질량 감축·주변 농도감소·건강편익을 직접 뜻하지 않는다.",
+    "레이저 입경 부피분율은 공기역학적 PM 질량분율이 아니다. 균일밀도 전용을 명시해도 기하학적 입도 질량 대용 산술이며 실측 PM 포집질량은 미확정이다.",
+    "청소차 반복 운행거리는 일반 통행 차량 VKT·고유 도로 길이·청소면적이 아니다. 두 모드 사이 자동 환산·결합을 하지 않는다.",
+    "회차별 원단위의 평균,총 질량/총 거리의 비율과 원문 반올림 평균은 다른 집계량이다. 원문 값을 수정하거나16번째 회차를 만들지 않는다.",
+    "재비산 시나리오는 미국2011 경험식의 현장 전용 가정이다. 국내 정책 인과효과·일반 비선형 대기모형 검증이 아니다. 원문 등급·회귀범위를 국내 효과의 신뢰구간으로 사용하지 않는다.",
+    "EF의 차량중량 W는 미국 short ton이다. Mg 입력을 NIST 정확환산으로 변환한 뒤 원문 W2~42범위를 검사한다. 원문 병기 Mg범위는 반올림된 값이다.",
+    "속도는 원식의 시험범위 확인에만 사용하며 독립적인 속도 반응식을 만들지 않는다. 노면 미사와 통행중량은 같은 구간·기간에 맞는 근거가 필요하다.",
+    "습윤·살수·강우 후 잔류효과·청소 후 재축적·분배·거리협곡을 자동 예측하지 않는다. 국내 수거물로 노면 sL을 자동 생성하거나 EPA 장기 습윤보정을 단기 살수효과로 쓰지 않는다.",
+    "미확보·지원범위 밖 구간을0으로 합산하지 않는다. 확인된 소계와 전체 결과를 구분하며 음수 감소량을 보존한다.",
+    "실제 설치·증분운영 지급액·청소장비 자체 배출·수질 전이·농도·건강·전체 순편익은 미확보다. 명시한 추가비용은 사용자 시나리오로만 표시한다."
+  ]
+}

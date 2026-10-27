@@ -1,0 +1,71 @@
+{
+  "activity_report": null,
+  "actual_implementation_intensity": null,
+  "application_sido_prefix": "26",
+  "automatic_numeric_policy_input": false,
+  "causal_policy_effect": null,
+  "context_kind": "narrative",
+  "event_date": "2023-01-07",
+  "event_id": "airkorea_755",
+  "evidence_stage": "official_narrative_implementation_and_plan_not_measured_effect",
+  "limitations": [
+    "2023-01-06 현장 확인은 부산시의 서술형 보고입니다. 제3자 검증·감축량 측정·대상 전체의 이행 확인이 아닙니다.",
+    "2023-01-07 사업장·공사장 조정과 청소 확대는 이 문서 작성 당시의 계획입니다. 다음날 실제 집행량으로 확정하지 않습니다.",
+    "1월7일은 토요일이므로 이 문서도 5등급 차량 제한 미시행을 명시합니다. 이를 차량 규제 시행 효과로 해석하지 않습니다.",
+    "명지자원에너지센터·부산항 주변 점검을 선택 구의 현장점검이나 노출 변화로 바꾸지 않습니다.",
+    "청소 거리·차량 대수·가동 감소율·배출 감축량·준수율·설치비·운영비는 이 자료에서 확보하지 못했습니다. 미확보를0으로 채우지 않습니다.",
+    "공고 전3일에도 조치가 있어 비처리 대조기간이 아닙니다. 관측 차이를 비용·건강편익·인과효과로 변환하지 않습니다."
+  ],
+  "narrative_report": {
+    "activities": [
+      {
+        "date": "2023-01-06",
+        "description": "시가 소각시설의 배출 감축 현장을 확인했다고 보고했습니다.",
+        "location": "명지자원에너지센터",
+        "status": "reported_field_inspection",
+        "subject": "소각시설"
+      },
+      {
+        "date": "2023-01-06",
+        "description": "시가 도로 먼지 제거 현장을 확인했다고 보고했습니다.",
+        "location": "부산항 인근 도로",
+        "status": "reported_field_inspection",
+        "subject": "도로 재비산먼지"
+      },
+      {
+        "date": "2023-01-07",
+        "description": "배출사업장과 공사장의 가동률·가동시간 조정 계획입니다.",
+        "location": "부산 전역",
+        "status": "planned",
+        "subject": "사업장·공사장"
+      },
+      {
+        "date": "2023-01-07",
+        "description": "분진 청소차 운행 확대와 도로 청소 확대 계획입니다.",
+        "location": "부산 전역·학교 주변·공업단지 인근 도로",
+        "status": "planned",
+        "subject": "도로 청소"
+      }
+    ],
+    "publication_date": "2023-01-06",
+    "scope": "부산시 전체의 전일 현장점검 보고와 다음날 조치 계획. 구별 활동량·노출 자료가 아닙니다.",
+    "source_id": "busan_1552493_rendered_html",
+    "source_locator": "부제 및 본문 제1~4문단",
+    "vehicle_restriction_on_event_day": "not_operated_holiday"
+  },
+  "policy_effect_validated": false,
+  "prior_action": {
+    "application_sido_prefixes": [
+      "26"
+    ],
+    "date": "2023-01-06",
+    "description": "전날에도 비상저감조치가 시행되었고 시가 두 현장의 이행사항을 확인했다고 보고했습니다.",
+    "evidence_stage": "government_reported_implementation",
+    "source_id": "busan_1552493_rendered_html",
+    "source_locator": "본문 제3문단"
+  },
+  "region_name": "부산",
+  "release": null,
+  "reviewed_on": "2026-10-25",
+  "version": 1
+}

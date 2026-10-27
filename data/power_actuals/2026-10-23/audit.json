@@ -1,0 +1,16 @@
+{
+  "company_total_rows": 1,
+  "new_documents": 5,
+  "nox_intensity_rows": 9,
+  "original_units_preserved": true,
+  "outputs": {
+    "cost_review.json": "f021c1a828ae66d1859715e30d223c3c44c6a54618ea0be2cf8cbc81413a9c78",
+    "plant_records.json": "615d206e158a36945fa3f76491d4e7f8ce31d162efec9374a4d6044f66e29400",
+    "source_cells.json": "c7e850077b12b3fd86006d40fca9d3a291854938dde85dfd1cebef89159c1bbf",
+    "source_manifest.json": "5b326339fed982f45a7f5a2075f715f6c00b4ee200d5f012c41b73b7e7b61ef2"
+  },
+  "plant_rows": 10,
+  "pm25_intensity_rows": 0,
+  "review": "HWPX내 Preview/PrvImage.png와 표 셀좌표를 대조. PDF2쪽 계획·예상효과를 영상 확인.",
+  "schema": 1
+}

@@ -1,0 +1,2277 @@
+﻿section,index,value_json
+document,0,"{
+  ""actual_annual_om_krw"": null,
+  ""case_id"": ""gamjeon_geothermal_2021"",
+  ""case_snapshot"": {
+    ""actual_annual_om_krw"": null,
+    ""actual_energy_bill_krw"": null,
+    ""annual_om_assumption"": {
+      ""baseline_krw"": 21400000,
+      ""common_general_krw"": 6000000,
+      ""common_inspection_krw"": 400000,
+      ""common_labor_krw"": 15000000,
+      ""geo_groundwater_annualized_krw"": 1800000,
+      ""geo_heat_exchanger_annualized_krw"": 100000,
+      ""locator"": ""PDF54-55쪽 표4-4"",
+      ""project_krw"": 23300000,
+      ""status"": ""선행연구2019 준용·운영업체 자문에 따른 가정, 실제 지출 아님""
+    },
+    ""baseline_capex_components"": [
+      {
+        ""installation_krw"": 243608000,
+        ""item"": ""가스보일러"",
+        ""lifetime_years"": 10,
+        ""locator"": ""PDF54쪽/인쇄37쪽 표4-3"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 340500000,
+        ""item"": ""바닥난방"",
+        ""lifetime_years"": 50,
+        ""locator"": ""PDF54쪽/인쇄37쪽 표4-3"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 136200000,
+        ""item"": ""실내배관"",
+        ""lifetime_years"": 10,
+        ""locator"": ""PDF54쪽/인쇄37쪽 표4-3"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 681000000,
+        ""item"": ""에어컨"",
+        ""lifetime_years"": 10,
+        ""locator"": ""PDF54쪽/인쇄37쪽 표4-3"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 120000000,
+        ""item"": ""에어컨 자동제어"",
+        ""lifetime_years"": 50,
+        ""locator"": ""PDF54쪽/인쇄37쪽 표4-3"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      }
+    ],
+    ""baseline_capex_status"": ""동일 아파트에 가스보일러+에어컨을 설치한다는 가상 신축 대안"",
+    ""cost_information_obtained"": ""2022-04-02"",
+    ""historical_price_basis"": ""에너지2022-04-01 요금 적용 추정. 투자 원가격연도·VAT 미확인; 최신견적 아님"",
+    ""household_months"": [
+      {
+        ""estimated_load_mwh"": 104.1,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 6319000,
+        ""modeled_baseline_gas_mj"": 405847,
+        ""modeled_day_kwh"": 10004,
+        ""modeled_geo_electric_kwh"": 26958,
+        ""modeled_geo_energy_cost_krw"": 2627000,
+        ""modeled_night_kwh"": 16954,
+        ""month"": 1,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 65.8,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 3994000,
+        ""modeled_baseline_gas_mj"": 256486,
+        ""modeled_day_kwh"": 3941,
+        ""modeled_geo_electric_kwh"": 17037,
+        ""modeled_geo_energy_cost_krw"": 1592000,
+        ""modeled_night_kwh"": 13096,
+        ""month"": 2,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 37.2,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 2260000,
+        ""modeled_baseline_gas_mj"": 145132,
+        ""modeled_day_kwh"": null,
+        ""modeled_geo_electric_kwh"": 9640,
+        ""modeled_geo_energy_cost_krw"": 619000,
+        ""modeled_night_kwh"": 9640,
+        ""month"": 3,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 15.8,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 959000,
+        ""modeled_baseline_gas_mj"": 61609,
+        ""modeled_day_kwh"": null,
+        ""modeled_geo_electric_kwh"": 4092,
+        ""modeled_geo_energy_cost_krw"": 369000,
+        ""modeled_night_kwh"": 4092,
+        ""month"": 4,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 4.2,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": 1394,
+        ""modeled_baseline_energy_cost_krw"": 554000,
+        ""modeled_baseline_gas_mj"": null,
+        ""modeled_day_kwh"": null,
+        ""modeled_geo_electric_kwh"": 1378,
+        ""modeled_geo_energy_cost_krw"": 246000,
+        ""modeled_night_kwh"": 1378,
+        ""month"": 5,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 37.4,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": 12455,
+        ""modeled_baseline_energy_cost_krw"": 2182000,
+        ""modeled_baseline_gas_mj"": null,
+        ""modeled_day_kwh"": 3486,
+        ""modeled_geo_electric_kwh"": 12316,
+        ""modeled_geo_energy_cost_krw"": 1232000,
+        ""modeled_night_kwh"": 8830,
+        ""month"": 6,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 109.0,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": 36342,
+        ""modeled_baseline_energy_cost_krw"": 5698000,
+        ""modeled_baseline_gas_mj"": null,
+        ""modeled_day_kwh"": 18044,
+        ""modeled_geo_electric_kwh"": 35935,
+        ""modeled_geo_energy_cost_krw"": 3333000,
+        ""modeled_night_kwh"": 17891,
+        ""month"": 7,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 107.0,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": 35659,
+        ""modeled_baseline_energy_cost_krw"": 5598000,
+        ""modeled_baseline_gas_mj"": null,
+        ""modeled_day_kwh"": 16941,
+        ""modeled_geo_electric_kwh"": 35259,
+        ""modeled_geo_energy_cost_krw"": 3214000,
+        ""modeled_night_kwh"": 18318,
+        ""month"": 8,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 20.2,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": 6722,
+        ""modeled_baseline_energy_cost_krw"": 1338000,
+        ""modeled_baseline_gas_mj"": null,
+        ""modeled_day_kwh"": 1352,
+        ""modeled_geo_electric_kwh"": 6646,
+        ""modeled_geo_energy_cost_krw"": 736000,
+        ""modeled_night_kwh"": 5295,
+        ""month"": 9,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 24.5,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 1485000,
+        ""modeled_baseline_gas_mj"": 95349,
+        ""modeled_day_kwh"": null,
+        ""modeled_geo_electric_kwh"": 6334,
+        ""modeled_geo_energy_cost_krw"": 470000,
+        ""modeled_night_kwh"": 6334,
+        ""month"": 10,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 26.3,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 1600000,
+        ""modeled_baseline_gas_mj"": 102748,
+        ""modeled_day_kwh"": null,
+        ""modeled_geo_electric_kwh"": 6825,
+        ""modeled_geo_energy_cost_krw"": 609000,
+        ""modeled_night_kwh"": 6825,
+        ""month"": 11,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 65.0,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 3949000,
+        ""modeled_baseline_gas_mj"": 253601,
+        ""modeled_day_kwh"": 3527,
+        ""modeled_geo_electric_kwh"": 16845,
+        ""modeled_geo_energy_cost_krw"": 1529000,
+        ""modeled_night_kwh"": 13318,
+        ""month"": 12,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      }
+    ],
+    ""household_reported_totals"": {
+      ""baseline_electric_kwh"": 92572,
+      ""baseline_energy_cost_krw"": 35936000,
+      ""baseline_gas_mj"": 1320772,
+      ""geo_electric_kwh"": 179265,
+      ""geo_energy_cost_krw"": 16575000,
+      ""load_mwh"": 616.4
+    },
+    ""id"": ""gamjeon_geothermal_2021"",
+    ""installed_year"": 2018,
+    ""label"": ""부산 감전동 277세대 지열 냉난방"",
+    ""limitations"": [
+      ""전체 실측408620kWh와 가구부하 추정179265kWh는 다른 경계이며 교차 조합하지 않음."",
+      ""실측 합계의 COP는 열합계/전력합계. 월별 COP 산술평균과 구분하며 히트펌프 단독 COP로 시스템 전체 전력을 대신하지 않음."",
+      ""계량 리셋 제외 기간·불확실성·공용/상가 부문 분리 원시자료 미확보. 완전한 연간 실측으로 단정하지 않음."",
+      ""실측 생산열량은 세대 유효 전달열량이나 난방·급탕 전체가 아님. 급탕 제외."",
+      ""표4-6 월별 부하 합계616.5MWh와 원문합계616.4MWh, 표4-10 9월 세부합6647과 총6646kWh, 표4-11 월합16576천원과 연합16575천원을 각각 보존. 반올림 가능성은 있으나 원인 미확인."",
+      ""표4-1 실내 기계실 장비 수명30년과 PDF73쪽 본문의10년 설비교체 설명이 다름. 10년 대안은 별도 가정으로 비교."",
+      ""가구부하 추정에 전체 설비비를 배정하는 보고서 경계를 따른다는 비용 배분 가정. 공용/상가/소유자별 배분 미확인."",
+      ""전통대안은 신축 가상 설치. 이미 설치된 보일러 교체 사업에 그 초기비용을 회피비용으로 자동 적용하지 않음."",
+      ""에너지비용은 요금 산정치, 유지관리비는 선행연구 준용치. 실제 청구·정산 원장이 아님."",
+      ""냉방 서비스·가동일·기후·요금·노후화가 다른 타 지역에 자동 전용하지 않음."",
+      ""NOx·PM2.5 현장계수·송배전·대기반응·건강편익 미확보. CO2eq를 미세먼지로 치환하지 않음.""
+    ],
+    ""measurement_information_obtained"": ""2022-04-05"",
+    ""measurement_scope"": ""설비 전체 생산열량·시스템/히트펌프 소비전력; 가구별 청구·유효 전달열량 아님"",
+    ""measurements"": [
+      {
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_electric_kwh"": 34493,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 1월"",
+        ""mode"": ""heating"",
+        ""month"": 1,
+        ""produced_thermal_kwh"": 117478,
+        ""reported_heat_pump_cop"": 3.41,
+        ""reported_system_cop"": 3.22,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_electric_kwh"": 36523
+      },
+      {
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_electric_kwh"": 33712,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 2월"",
+        ""mode"": ""heating"",
+        ""month"": 2,
+        ""produced_thermal_kwh"": 161168,
+        ""reported_heat_pump_cop"": 4.78,
+        ""reported_system_cop"": 2.83,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_electric_kwh"": 56911
+      },
+      {
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_electric_kwh"": 26971,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 3월"",
+        ""mode"": ""heating"",
+        ""month"": 3,
+        ""produced_thermal_kwh"": 189737,
+        ""reported_heat_pump_cop"": 7.03,
+        ""reported_system_cop"": 2.97,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_electric_kwh"": 63890
+      },
+      {
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_electric_kwh"": 7410,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 4월"",
+        ""mode"": ""heating"",
+        ""month"": 4,
+        ""produced_thermal_kwh"": 45990,
+        ""reported_heat_pump_cop"": 6.21,
+        ""reported_system_cop"": 2.17,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_electric_kwh"": 21172
+      },
+      {
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_electric_kwh"": 7138,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 5월"",
+        ""mode"": ""cooling"",
+        ""month"": 5,
+        ""produced_thermal_kwh"": 34295,
+        ""reported_heat_pump_cop"": 4.8,
+        ""reported_system_cop"": 3.83,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_electric_kwh"": 8947
+      },
+      {
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_electric_kwh"": 17742,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 6월"",
+        ""mode"": ""cooling"",
+        ""month"": 6,
+        ""produced_thermal_kwh"": 60449,
+        ""reported_heat_pump_cop"": 3.41,
+        ""reported_system_cop"": 3.12,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_electric_kwh"": 19390
+      },
+      {
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_electric_kwh"": 45384,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 7월"",
+        ""mode"": ""cooling"",
+        ""month"": 7,
+        ""produced_thermal_kwh"": 150555,
+        ""reported_heat_pump_cop"": 3.32,
+        ""reported_system_cop"": 3.06,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_electric_kwh"": 49277
+      },
+      {
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_electric_kwh"": 51393,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 8월"",
+        ""mode"": ""cooling"",
+        ""month"": 8,
+        ""produced_thermal_kwh"": 168079,
+        ""reported_heat_pump_cop"": 3.27,
+        ""reported_system_cop"": 2.95,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_electric_kwh"": 56911
+      },
+      {
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_electric_kwh"": 19759,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 9월"",
+        ""mode"": ""cooling"",
+        ""month"": 9,
+        ""produced_thermal_kwh"": 76761,
+        ""reported_heat_pump_cop"": 3.88,
+        ""reported_system_cop"": 3.13,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_electric_kwh"": 24505
+      },
+      {
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_electric_kwh"": 11800,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 10월"",
+        ""mode"": ""heating"",
+        ""month"": 10,
+        ""produced_thermal_kwh"": 55805,
+        ""reported_heat_pump_cop"": 4.73,
+        ""reported_system_cop"": 3.53,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_electric_kwh"": 15801
+      },
+      {
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_electric_kwh"": 20171,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 11월"",
+        ""mode"": ""heating"",
+        ""month"": 11,
+        ""produced_thermal_kwh"": 83320,
+        ""reported_heat_pump_cop"": 4.13,
+        ""reported_system_cop"": 3.7,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_electric_kwh"": 22541
+      },
+      {
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_electric_kwh"": 28323,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 12월"",
+        ""mode"": ""heating"",
+        ""month"": 12,
+        ""produced_thermal_kwh"": 148455,
+        ""reported_heat_pump_cop"": 5.24,
+        ""reported_system_cop"": 4.53,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_electric_kwh"": 32752
+      }
+    ],
+    ""onsite_nox_factor"": null,
+    ""onsite_pm25_factor"": null,
+    ""operation_year"": 2021,
+    ""project_capex_components"": [
+      {
+        ""installation_krw"": 300000000,
+        ""item"": ""히트펌프"",
+        ""lifetime_years"": 10,
+        ""locator"": ""PDF51쪽/인쇄34쪽 표4-1"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 31500000,
+        ""item"": ""심정펌프"",
+        ""lifetime_years"": 10,
+        ""locator"": ""PDF51쪽/인쇄34쪽 표4-1"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 210000000,
+        ""item"": ""기타 지열장비"",
+        ""lifetime_years"": 30,
+        ""locator"": ""PDF51쪽/인쇄34쪽 표4-1"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 720000000,
+        ""item"": ""지열 우물공"",
+        ""lifetime_years"": 100,
+        ""locator"": ""PDF51쪽/인쇄34쪽 표4-1"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 31500000,
+        ""item"": ""트렌치 배관"",
+        ""lifetime_years"": 100,
+        ""locator"": ""PDF51쪽/인쇄34쪽 표4-1"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 50000000,
+        ""item"": ""지열 자동제어"",
+        ""lifetime_years"": 50,
+        ""locator"": ""PDF51쪽/인쇄34쪽 표4-1"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 200000000,
+        ""item"": ""축열조 내부공사"",
+        ""lifetime_years"": 50,
+        ""locator"": ""PDF51쪽/인쇄34쪽 표4-1"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 50000000,
+        ""item"": ""축열장비"",
+        ""lifetime_years"": 30,
+        ""locator"": ""PDF51쪽/인쇄34쪽 표4-1"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 50000000,
+        ""item"": ""실내 기계실 장비"",
+        ""lifetime_years"": 30,
+        ""locator"": ""PDF51쪽/인쇄34쪽 표4-1"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 415500000,
+        ""item"": ""바닥코일·FCU 배관"",
+        ""lifetime_years"": 10,
+        ""locator"": ""PDF51쪽/인쇄34쪽 표4-1"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""installation_krw"": 120000000,
+        ""item"": ""실내 자동제어"",
+        ""lifetime_years"": 50,
+        ""locator"": ""PDF51쪽/인쇄34쪽 표4-1"",
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      }
+    ],
+    ""project_capex_status"": ""동일 설비 시공비에 대한 운영업체 제공·연구보고 (지급·세금계산서 독립 검증 아님)"",
+    ""reported_baseline_capex_krw"": 1521308000,
+    ""reported_measurement_totals"": {
+      ""heat_pump_electric_kwh"": 304296,
+      ""produced_thermal_kwh"": 1292092,
+      ""system_electric_kwh"": 408620
+    },
+    ""reported_project_capex_krw"": 2178500000,
+    ""reset_intervals"": ""계량기 오류로 리셋된 데이터 제외. 제외한 시각·길이·원시10분 자료 미확보"",
+    ""source_id"": ""keei_geothermal_2022.pdf"",
+    ""source_projection_assumptions"": {
+      ""annual_escalation_rate"": 0.0157,
+      ""discount_rate"": 0.045,
+      ""years"": 30
+    },
+    ""verified_installation_payment_available"": false
+  },
+  ""cost_per_kg_krw"": null,
+  ""health_benefit_krw"": null,
+  ""household_estimation"": {
+    ""monthly_minus_reported_total"": {
+      ""geo_electric_kwh"": 0,
+      ""geo_energy_cost_krw"": 1000,
+      ""load_mwh"": 0.1
+    },
+    ""reported_totals"": {
+      ""baseline_electric_kwh"": 92572,
+      ""baseline_energy_cost_krw"": 35936000,
+      ""baseline_gas_mj"": 1320772,
+      ""geo_electric_kwh"": 179265,
+      ""geo_energy_cost_krw"": 16575000,
+      ""load_mwh"": 616.4
+    },
+    ""rows"": [
+      {
+        ""estimated_load_mwh"": 104.1,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 6319000,
+        ""modeled_baseline_gas_mj"": 405847,
+        ""modeled_day_kwh"": 10004,
+        ""modeled_geo_electric_kwh"": 26958,
+        ""modeled_geo_energy_cost_krw"": 2627000,
+        ""modeled_night_kwh"": 16954,
+        ""month"": 1,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 65.8,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 3994000,
+        ""modeled_baseline_gas_mj"": 256486,
+        ""modeled_day_kwh"": 3941,
+        ""modeled_geo_electric_kwh"": 17037,
+        ""modeled_geo_energy_cost_krw"": 1592000,
+        ""modeled_night_kwh"": 13096,
+        ""month"": 2,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 37.2,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 2260000,
+        ""modeled_baseline_gas_mj"": 145132,
+        ""modeled_day_kwh"": null,
+        ""modeled_geo_electric_kwh"": 9640,
+        ""modeled_geo_energy_cost_krw"": 619000,
+        ""modeled_night_kwh"": 9640,
+        ""month"": 3,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 15.8,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 959000,
+        ""modeled_baseline_gas_mj"": 61609,
+        ""modeled_day_kwh"": null,
+        ""modeled_geo_electric_kwh"": 4092,
+        ""modeled_geo_energy_cost_krw"": 369000,
+        ""modeled_night_kwh"": 4092,
+        ""month"": 4,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 4.2,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": 1394,
+        ""modeled_baseline_energy_cost_krw"": 554000,
+        ""modeled_baseline_gas_mj"": null,
+        ""modeled_day_kwh"": null,
+        ""modeled_geo_electric_kwh"": 1378,
+        ""modeled_geo_energy_cost_krw"": 246000,
+        ""modeled_night_kwh"": 1378,
+        ""month"": 5,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 37.4,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": 12455,
+        ""modeled_baseline_energy_cost_krw"": 2182000,
+        ""modeled_baseline_gas_mj"": null,
+        ""modeled_day_kwh"": 3486,
+        ""modeled_geo_electric_kwh"": 12316,
+        ""modeled_geo_energy_cost_krw"": 1232000,
+        ""modeled_night_kwh"": 8830,
+        ""month"": 6,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 109.0,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": 36342,
+        ""modeled_baseline_energy_cost_krw"": 5698000,
+        ""modeled_baseline_gas_mj"": null,
+        ""modeled_day_kwh"": 18044,
+        ""modeled_geo_electric_kwh"": 35935,
+        ""modeled_geo_energy_cost_krw"": 3333000,
+        ""modeled_night_kwh"": 17891,
+        ""month"": 7,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 107.0,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": 35659,
+        ""modeled_baseline_energy_cost_krw"": 5598000,
+        ""modeled_baseline_gas_mj"": null,
+        ""modeled_day_kwh"": 16941,
+        ""modeled_geo_electric_kwh"": 35259,
+        ""modeled_geo_energy_cost_krw"": 3214000,
+        ""modeled_night_kwh"": 18318,
+        ""month"": 8,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 20.2,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": 6722,
+        ""modeled_baseline_energy_cost_krw"": 1338000,
+        ""modeled_baseline_gas_mj"": null,
+        ""modeled_day_kwh"": 1352,
+        ""modeled_geo_electric_kwh"": 6646,
+        ""modeled_geo_energy_cost_krw"": 736000,
+        ""modeled_night_kwh"": 5295,
+        ""month"": 9,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 24.5,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 1485000,
+        ""modeled_baseline_gas_mj"": 95349,
+        ""modeled_day_kwh"": null,
+        ""modeled_geo_electric_kwh"": 6334,
+        ""modeled_geo_energy_cost_krw"": 470000,
+        ""modeled_night_kwh"": 6334,
+        ""month"": 10,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 26.3,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 1600000,
+        ""modeled_baseline_gas_mj"": 102748,
+        ""modeled_day_kwh"": null,
+        ""modeled_geo_electric_kwh"": 6825,
+        ""modeled_geo_energy_cost_krw"": 609000,
+        ""modeled_night_kwh"": 6825,
+        ""month"": 11,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      },
+      {
+        ""estimated_load_mwh"": 65.0,
+        ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"",
+        ""locator"": ""표4-6/4-10/4-11/4-12"",
+        ""modeled_baseline_electric_kwh"": null,
+        ""modeled_baseline_energy_cost_krw"": 3949000,
+        ""modeled_baseline_gas_mj"": 253601,
+        ""modeled_day_kwh"": 3527,
+        ""modeled_geo_electric_kwh"": 16845,
+        ""modeled_geo_energy_cost_krw"": 1529000,
+        ""modeled_night_kwh"": 13318,
+        ""month"": 12,
+        ""source_id"": ""keei_geothermal_2022.pdf""
+      }
+    ]
+  },
+  ""inputs"": {
+    ""baseline_energy_multiplier"": 1.0,
+    ""confirmed"": true,
+    ""discount_rate"": 0.045,
+    ""escalation_rate"": 0.0157,
+    ""indoor_ten_years"": false,
+    ""project_energy_multiplier"": 1.0,
+    ""years"": 30
+  },
+  ""investment_review"": [
+    {
+      ""actual_om_krw_year"": null,
+      ""energy_only_simple_ratio_years"": 7.363636363636363,
+      ""id"": ""esco_city_led"",
+      ""investment_krw"": 810000000,
+      ""label"": ""△△시청 LED"",
+      ""locator"": ""PDF143쪽/인쇄137쪽"",
+      ""net_nox_kg"": null,
+      ""net_pm25_kg"": null,
+      ""reported_payback_years"": 7.4,
+      ""reported_saved_energy_krw_year"": 110000000,
+      ""reported_saved_toe_year"": 217.1,
+      ""saved_kwh_year"": null,
+      ""saved_toe_discrepancy"": 0.0,
+      ""source_id"": ""kea_esco_2022_guide.pdf"",
+      ""status"": ""공공기관 대표사업 보고값; 계약 유형만으로 실측·정산 입증 불가"",
+      ""subtracted_saved_toe_year"": 217.1
+    },
+    {
+      ""actual_om_krw_year"": null,
+      ""energy_only_simple_ratio_years"": 4.072727272727272,
+      ""id"": ""esco_army_led"",
+      ""investment_krw"": 672000000,
+      ""label"": ""육군▽▽▽▽부대 LED"",
+      ""locator"": ""PDF143쪽/인쇄137쪽"",
+      ""net_nox_kg"": null,
+      ""net_pm25_kg"": null,
+      ""reported_payback_years"": 4.1,
+      ""reported_saved_energy_krw_year"": 165000000,
+      ""reported_saved_toe_year"": 348.2,
+      ""saved_kwh_year"": null,
+      ""saved_toe_discrepancy"": 0.0,
+      ""source_id"": ""kea_esco_2022_guide.pdf"",
+      ""status"": ""공공기관 대표사업 보고값; 계약 유형만으로 실측·정산 입증 불가"",
+      ""subtracted_saved_toe_year"": 348.2
+    },
+    {
+      ""actual_om_krw_year"": null,
+      ""energy_only_simple_ratio_years"": 2.583465818759936,
+      ""id"": ""esco_cement_package"",
+      ""investment_krw"": 6500000000,
+      ""label"": ""□□양회 폐열·공정개선 묶음"",
+      ""locator"": ""PDF144쪽/인쇄138쪽"",
+      ""net_nox_kg"": null,
+      ""net_pm25_kg"": null,
+      ""reported_payback_years"": 2.6,
+      ""reported_saved_energy_krw_year"": 2516000000,
+      ""reported_saved_toe_year"": 4874,
+      ""saved_kwh_year"": null,
+      ""saved_toe_discrepancy"": 0.0,
+      ""source_id"": ""kea_esco_2022_guide.pdf"",
+      ""status"": ""공공기관 대표사업 보고값; 계약 유형만으로 실측·정산 입증 불가"",
+      ""subtracted_saved_toe_year"": 4874.0
+    },
+    {
+      ""actual_om_krw_year"": null,
+      ""energy_only_simple_ratio_years"": 2.8634361233480177,
+      ""id"": ""esco_food_compressor"",
+      ""investment_krw"": 650000000,
+      ""label"": ""OO식품 압축기·통합제어"",
+      ""locator"": ""PDF145쪽/인쇄139쪽"",
+      ""net_nox_kg"": null,
+      ""net_pm25_kg"": null,
+      ""reported_payback_years"": 2.9,
+      ""reported_saved_energy_krw_year"": 227000000,
+      ""reported_saved_toe_year"": 397.75,
+      ""saved_kwh_year"": null,
+      ""saved_toe_discrepancy"": 1.0,
+      ""source_id"": ""kea_esco_2022_guide.pdf"",
+      ""status"": ""공공기관 대표사업 보고값; 계약 유형만으로 실측·정산 입증 불가"",
+      ""subtracted_saved_toe_year"": 396.75
+    },
+    {
+      ""actual_om_krw_year"": null,
+      ""additional_electric_kwh_year"": 132000,
+      ""energy_and_reported_material_simple_ratio_years"": 1.602566909068404,
+      ""energy_cost_discrepancy_krw"": 682.0,
+      ""energy_only_simple_ratio_years"": 5.037244276331658,
+      ""formula_energy_saving_krw_year"": 57769682.0,
+      ""gas_avoided_nm3_year"": 74378,
+      ""id"": ""sejin_ir_drying"",
+      ""investment_krw"": 291000000,
+      ""label"": ""부산 세진이앤드티 원적외선 건조"",
+      ""locator"": ""개선효과/에너지·경제적 효과 표"",
+      ""net_nox_kg"": null,
+      ""net_pm25_kg"": null,
+      ""reported_energy_saving_krw_year"": 57769000,
+      ""reported_material_saving_krw_year"": 123814000,
+      ""reported_payback_years"": 1.6,
+      ""reported_saved_toe_year"": 45.56,
+      ""source_id"": ""kncpc_ir_drying_289.html"",
+      ""status"": ""도입 우수사례의 연간 활동·가격 보고값. 사업연도·원계량·지급원장·전체O&M 미공개"",
+      ""subtracted_saved_toe_year"": 45.53
+    },
+    {
+      ""actual_om_krw_year"": null,
+      ""energy_only_simple_ratio_years"": 0.34376397671957976,
+      ""formula_energy_saving_krw_year"": 60797528.0,
+      ""formula_saved_nm3_year"": 70694.8,
+      ""id"": ""cp_heat_recovery"",
+      ""investment_krw"": 20900000,
+      ""label"": ""광주 씨피코리아 냉각수 열회수"",
+      ""locator"": ""개선효과/에너지·경제적 효과 표"",
+      ""net_nox_kg"": null,
+      ""net_pm25_kg"": null,
+      ""raw_conflicting_price_unit"": ""860.00원/kWh"",
+      ""reported_energy_saving_krw_year"": 60797528,
+      ""reported_payback_years"": 0.3,
+      ""reported_saved_nm3_year"": 70694,
+      ""source_id"": ""kncpc_heat_recovery_185.html"",
+      ""status"": ""열회수 도입 보고·2% 절감률 계산. 전후 연료 계량 차이 미공개""
+    },
+    {
+      ""actual_om_krw_year"": null,
+      ""id"": ""hd23_0"",
+      ""intervention_count"": 4,
+      ""investment_krw"": 70000000,
+      ""label"": ""설비교체·보완"",
+      ""locator"": ""PDF28쪽 2023년 에너지 절감활동 및 실적"",
+      ""net_nox_kg"": null,
+      ""net_pm25_kg"": null,
+      ""saved_electric_kwh_year"": 916666.6666666666,
+      ""source_id"": ""hd_infracore_2023_report.pdf"",
+      ""status"": ""회사 사업군별 실적 보고, 개별 현장·설비 단독 성과 아님""
+    },
+    {
+      ""actual_om_krw_year"": null,
+      ""id"": ""hd23_1"",
+      ""intervention_count"": 3,
+      ""investment_krw"": 36000000,
+      ""label"": ""운전관리 합리화"",
+      ""locator"": ""PDF28쪽 2023년 에너지 절감활동 및 실적"",
+      ""net_nox_kg"": null,
+      ""net_pm25_kg"": null,
+      ""saved_electric_kwh_year"": 833333.3333333333,
+      ""source_id"": ""hd_infracore_2023_report.pdf"",
+      ""status"": ""회사 사업군별 실적 보고, 개별 현장·설비 단독 성과 아님""
+    },
+    {
+      ""actual_om_krw_year"": null,
+      ""id"": ""hd23_2"",
+      ""intervention_count"": 7,
+      ""investment_krw"": 47000000,
+      ""label"": ""조명 개선"",
+      ""locator"": ""PDF28쪽 2023년 에너지 절감활동 및 실적"",
+      ""net_nox_kg"": null,
+      ""net_pm25_kg"": null,
+      ""saved_electric_kwh_year"": 638888.8888888889,
+      ""source_id"": ""hd_infracore_2023_report.pdf"",
+      ""status"": ""회사 사업군별 실적 보고, 개별 현장·설비 단독 성과 아님""
+    },
+    {
+      ""actual_om_krw_year"": null,
+      ""id"": ""hd23_3"",
+      ""intervention_count"": 3,
+      ""investment_krw"": 4000000,
+      ""label"": ""조업·공정개선"",
+      ""locator"": ""PDF28쪽 2023년 에너지 절감활동 및 실적"",
+      ""net_nox_kg"": null,
+      ""net_pm25_kg"": null,
+      ""saved_electric_kwh_year"": 55555.555555555555,
+      ""source_id"": ""hd_infracore_2023_report.pdf"",
+      ""status"": ""회사 사업군별 실적 보고, 개별 현장·설비 단독 성과 아님""
+    }
+  ],
+  ""investment_snapshot"": {
+    ""company_packages"": [
+      {
+        ""actual_om_krw_year"": null,
+        ""count"": 4,
+        ""id"": ""hd23_0"",
+        ""label"": ""설비교체·보완"",
+        ""locator"": ""PDF28쪽 2023년 에너지 절감활동 및 실적"",
+        ""reported_investment_krw"": 70000000,
+        ""saved_electric_tj"": 3.3,
+        ""source_id"": ""hd_infracore_2023_report.pdf"",
+        ""status"": ""회사 사업군별 실적 보고, 개별 현장·설비 단독 성과 아님"",
+        ""verified_payment_available"": false
+      },
+      {
+        ""actual_om_krw_year"": null,
+        ""count"": 3,
+        ""id"": ""hd23_1"",
+        ""label"": ""운전관리 합리화"",
+        ""locator"": ""PDF28쪽 2023년 에너지 절감활동 및 실적"",
+        ""reported_investment_krw"": 36000000,
+        ""saved_electric_tj"": 3.0,
+        ""source_id"": ""hd_infracore_2023_report.pdf"",
+        ""status"": ""회사 사업군별 실적 보고, 개별 현장·설비 단독 성과 아님"",
+        ""verified_payment_available"": false
+      },
+      {
+        ""actual_om_krw_year"": null,
+        ""count"": 7,
+        ""id"": ""hd23_2"",
+        ""label"": ""조명 개선"",
+        ""locator"": ""PDF28쪽 2023년 에너지 절감활동 및 실적"",
+        ""reported_investment_krw"": 47000000,
+        ""saved_electric_tj"": 2.3,
+        ""source_id"": ""hd_infracore_2023_report.pdf"",
+        ""status"": ""회사 사업군별 실적 보고, 개별 현장·설비 단독 성과 아님"",
+        ""verified_payment_available"": false
+      },
+      {
+        ""actual_om_krw_year"": null,
+        ""count"": 3,
+        ""id"": ""hd23_3"",
+        ""label"": ""조업·공정개선"",
+        ""locator"": ""PDF28쪽 2023년 에너지 절감활동 및 실적"",
+        ""reported_investment_krw"": 4000000,
+        ""saved_electric_tj"": 0.2,
+        ""source_id"": ""hd_infracore_2023_report.pdf"",
+        ""status"": ""회사 사업군별 실적 보고, 개별 현장·설비 단독 성과 아님"",
+        ""verified_payment_available"": false
+      }
+    ],
+    ""constraints"": [
+      ""익명 사업체의 실명을 추정하지 않음. 다른 현장·연도 비용을 합치지 않음."",
+      ""ESCO TOE의 전력 환산 기준·에너지원 구성 미확보. 0.086/0.229 등을 임의 선택하지 않음."",
+      ""기업 실적·공공기관 도입 보고는 쓸 수 있는 근거이나 실측 인과효과·지급 검증과 구분."",
+      ""비용 절감은 전체 O&M 절대액과 다름. 근거 없는 연간 NPV·원/kg·사회적 BCR 계산 금지.""
+    ],
+    ""esco"": [
+      {
+        ""actual_om_krw_year"": null,
+        ""after_toe_year"": 53.3,
+        ""anonymous"": true,
+        ""before_toe_year"": 270.4,
+        ""carrier_conversion_to_kwh"": null,
+        ""contract"": ""성과확정"",
+        ""id"": ""esco_city_led"",
+        ""investment_krw"": 810000000,
+        ""label"": ""△△시청 LED"",
+        ""locator"": ""PDF143쪽/인쇄137쪽"",
+        ""measurement_year"": null,
+        ""page"": 143,
+        ""reported_payback_years"": 7.4,
+        ""reported_saved_energy_krw_year"": 110000000,
+        ""reported_saved_toe_year"": 217.1,
+        ""scope"": ""가로·보행·보안등1262개. ESCO 조달은 전체 사업비0을 뜻하지 않음"",
+        ""source_id"": ""kea_esco_2022_guide.pdf"",
+        ""status"": ""공공기관 대표사업 보고값; 계약 유형만으로 실측·정산 입증 불가"",
+        ""verified_payment_available"": false
+      },
+      {
+        ""actual_om_krw_year"": null,
+        ""after_toe_year"": 91.5,
+        ""anonymous"": true,
+        ""before_toe_year"": 439.7,
+        ""carrier_conversion_to_kwh"": null,
+        ""contract"": ""사업자파이낸싱성과보증"",
+        ""id"": ""esco_army_led"",
+        ""investment_krw"": 672000000,
+        ""label"": ""육군▽▽▽▽부대 LED"",
+        ""locator"": ""PDF143쪽/인쇄137쪽"",
+        ""measurement_year"": null,
+        ""page"": 143,
+        ""reported_payback_years"": 4.1,
+        ""reported_saved_energy_krw_year"": 165000000,
+        ""reported_saved_toe_year"": 348.2,
+        ""scope"": ""경계등1746개"",
+        ""source_id"": ""kea_esco_2022_guide.pdf"",
+        ""status"": ""공공기관 대표사업 보고값; 계약 유형만으로 실측·정산 입증 불가"",
+        ""verified_payment_available"": false
+      },
+      {
+        ""actual_om_krw_year"": null,
+        ""after_toe_year"": 31517,
+        ""anonymous"": true,
+        ""before_toe_year"": 36391,
+        ""carrier_conversion_to_kwh"": null,
+        ""contract"": ""사용자파이낸싱성과보증"",
+        ""id"": ""esco_cement_package"",
+        ""investment_krw"": 6500000000,
+        ""label"": ""□□양회 폐열·공정개선 묶음"",
+        ""locator"": ""PDF144쪽/인쇄138쪽"",
+        ""measurement_year"": null,
+        ""page"": 144,
+        ""reported_payback_years"": 2.6,
+        ""reported_saved_energy_krw_year"": 2516000000,
+        ""reported_saved_toe_year"": 4874,
+        ""scope"": ""14.2t/h 폐열보일러1대+압축기8대+원료수송 변경. 보일러 단독 비용/성과로 배분 금지"",
+        ""source_id"": ""kea_esco_2022_guide.pdf"",
+        ""status"": ""공공기관 대표사업 보고값; 계약 유형만으로 실측·정산 입증 불가"",
+        ""verified_payment_available"": false
+      },
+      {
+        ""actual_om_krw_year"": null,
+        ""after_toe_year"": 267.03,
+        ""anonymous"": true,
+        ""before_toe_year"": 663.78,
+        ""carrier_conversion_to_kwh"": null,
+        ""contract"": ""사용자파이낸싱성과보증"",
+        ""id"": ""esco_food_compressor"",
+        ""investment_krw"": 650000000,
+        ""label"": ""OO식품 압축기·통합제어"",
+        ""locator"": ""PDF145쪽/인쇄139쪽"",
+        ""measurement_year"": null,
+        ""page"": 145,
+        ""reported_payback_years"": 2.9,
+        ""reported_saved_energy_krw_year"": 227000000,
+        ""reported_saved_toe_year"": 397.75,
+        ""scope"": ""일반압축기11대→인버터4대·통합제어"",
+        ""source_id"": ""kea_esco_2022_guide.pdf"",
+        ""status"": ""공공기관 대표사업 보고값; 계약 유형만으로 실측·정산 입증 불가"",
+        ""verified_payment_available"": false
+      }
+    ],
+    ""industry"": [
+      {
+        ""actual_om_krw_year"": null,
+        ""electric_after_kwh_year"": 192000,
+        ""electric_before_kwh_year"": 60000,
+        ""electric_price_krw_kwh"": 164.7,
+        ""id"": ""sejin_ir_drying"",
+        ""investment_krw"": 291000000,
+        ""label"": ""부산 세진이앤드티 원적외선 건조"",
+        ""lng_nm3_year"": 74378,
+        ""lng_price_krw_nm3"": 1069,
+        ""locator"": ""개선효과/에너지·경제적 효과 표"",
+        ""reported_combined_saving_krw_year"": 181583000,
+        ""reported_energy_saving_krw_year"": 57769000,
+        ""reported_material_saving_krw_year"": 123814000,
+        ""reported_payback_years"": 1.6,
+        ""reported_saved_toe_year"": 45.56,
+        ""scope"": ""건조설비 전기화. 원부자재 절감 편익은 에너지 편익과 분리. LNG 감소와 전력 증가를 모두 보존"",
+        ""source_id"": ""kncpc_ir_drying_289.html"",
+        ""status"": ""도입 우수사례의 연간 활동·가격 보고값. 사업연도·원계량·지급원장·전체O&M 미공개"",
+        ""toe_terms"": [
+          75.8,
+          13.7,
+          -43.97
+        ],
+        ""verified_payment_available"": false
+      },
+      {
+        ""actual_om_krw_year"": null,
+        ""id"": ""cp_heat_recovery"",
+        ""investment_krw"": 20900000,
+        ""label"": ""광주 씨피코리아 냉각수 열회수"",
+        ""lng_baseline_nm3_year"": 3534740,
+        ""lng_price_krw_nm3"": 860,
+        ""locator"": ""개선효과/에너지·경제적 효과 표"",
+        ""raw_conflicting_price_unit"": ""860.00원/kWh"",
+        ""reported_energy_saving_krw_year"": 60797528,
+        ""reported_payback_years"": 0.3,
+        ""reported_saved_nm3_year"": 70694,
+        ""saving_fraction"": 0.02,
+        ""scope"": ""냉각수 약60℃·급수40→50℃. 2% 고정비율의 계산이며 측정 기반 온도·부하 성능함수가 아님"",
+        ""source_id"": ""kncpc_heat_recovery_185.html"",
+        ""status"": ""열회수 도입 보고·2% 절감률 계산. 전후 연료 계량 차이 미공개"",
+        ""verified_payment_available"": false
+      }
+    ]
+  },
+  ""limitations"": [
+    ""전체 실측408620kWh와 가구부하 추정179265kWh는 다른 경계이며 교차 조합하지 않음."",
+    ""실측 합계의 COP는 열합계/전력합계. 월별 COP 산술평균과 구분하며 히트펌프 단독 COP로 시스템 전체 전력을 대신하지 않음."",
+    ""계량 리셋 제외 기간·불확실성·공용/상가 부문 분리 원시자료 미확보. 완전한 연간 실측으로 단정하지 않음."",
+    ""실측 생산열량은 세대 유효 전달열량이나 난방·급탕 전체가 아님. 급탕 제외."",
+    ""표4-6 월별 부하 합계616.5MWh와 원문합계616.4MWh, 표4-10 9월 세부합6647과 총6646kWh, 표4-11 월합16576천원과 연합16575천원을 각각 보존. 반올림 가능성은 있으나 원인 미확인."",
+    ""표4-1 실내 기계실 장비 수명30년과 PDF73쪽 본문의10년 설비교체 설명이 다름. 10년 대안은 별도 가정으로 비교."",
+    ""가구부하 추정에 전체 설비비를 배정하는 보고서 경계를 따른다는 비용 배분 가정. 공용/상가/소유자별 배분 미확인."",
+    ""전통대안은 신축 가상 설치. 이미 설치된 보일러 교체 사업에 그 초기비용을 회피비용으로 자동 적용하지 않음."",
+    ""에너지비용은 요금 산정치, 유지관리비는 선행연구 준용치. 실제 청구·정산 원장이 아님."",
+    ""냉방 서비스·가동일·기후·요금·노후화가 다른 타 지역에 자동 전용하지 않음."",
+    ""NOx·PM2.5 현장계수·송배전·대기반응·건강편익 미확보. CO2eq를 미세먼지로 치환하지 않음.""
+  ],
+  ""measurement"": {
+    ""annual_heat_pump_cop"": 4.2461682046428475,
+    ""annual_system_cop"": 3.162087024619451,
+    ""arithmetic_mean_monthly_system_cop"": 3.2535848240359466,
+    ""calendar_complete"": false,
+    ""excluded_intervals"": ""계량기 오류로 리셋된 데이터 제외. 제외한 시각·길이·원시10분 자료 미확보"",
+    ""heat_pump_only_electricity_undercount_fraction"": 0.2553081102246586,
+    ""reported_total_differences"": {
+      ""heat_pump_electric_kwh"": 0,
+      ""produced_thermal_kwh"": 0,
+      ""system_electric_kwh"": 0
+    },
+    ""rows"": [
+      {
+        ""auxiliary_electric_kwh"": 2030.0,
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_cop"": 3.4058504624126633,
+        ""heat_pump_electric_kwh"": 34493,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 1월"",
+        ""mode"": ""heating"",
+        ""month"": 1,
+        ""produced_thermal_kwh"": 117478,
+        ""reported_heat_pump_cop"": 3.41,
+        ""reported_system_cop"": 3.22,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_cop"": 3.216548476302604,
+        ""system_electric_kwh"": 36523
+      },
+      {
+        ""auxiliary_electric_kwh"": 23199.0,
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_cop"": 4.780730897009967,
+        ""heat_pump_electric_kwh"": 33712,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 2월"",
+        ""mode"": ""heating"",
+        ""month"": 2,
+        ""produced_thermal_kwh"": 161168,
+        ""reported_heat_pump_cop"": 4.78,
+        ""reported_system_cop"": 2.83,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_cop"": 2.831930558240059,
+        ""system_electric_kwh"": 56911
+      },
+      {
+        ""auxiliary_electric_kwh"": 36919.0,
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_cop"": 7.034852248711579,
+        ""heat_pump_electric_kwh"": 26971,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 3월"",
+        ""mode"": ""heating"",
+        ""month"": 3,
+        ""produced_thermal_kwh"": 189737,
+        ""reported_heat_pump_cop"": 7.03,
+        ""reported_system_cop"": 2.97,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_cop"": 2.9697448740021914,
+        ""system_electric_kwh"": 63890
+      },
+      {
+        ""auxiliary_electric_kwh"": 13762.0,
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_cop"": 6.206477732793522,
+        ""heat_pump_electric_kwh"": 7410,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 4월"",
+        ""mode"": ""heating"",
+        ""month"": 4,
+        ""produced_thermal_kwh"": 45990,
+        ""reported_heat_pump_cop"": 6.21,
+        ""reported_system_cop"": 2.17,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_cop"": 2.172208577366333,
+        ""system_electric_kwh"": 21172
+      },
+      {
+        ""auxiliary_electric_kwh"": 1809.0,
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_cop"": 4.80456710563183,
+        ""heat_pump_electric_kwh"": 7138,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 5월"",
+        ""mode"": ""cooling"",
+        ""month"": 5,
+        ""produced_thermal_kwh"": 34295,
+        ""reported_heat_pump_cop"": 4.8,
+        ""reported_system_cop"": 3.83,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_cop"": 3.833128422935062,
+        ""system_electric_kwh"": 8947
+      },
+      {
+        ""auxiliary_electric_kwh"": 1648.0,
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_cop"": 3.4071130650434,
+        ""heat_pump_electric_kwh"": 17742,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 6월"",
+        ""mode"": ""cooling"",
+        ""month"": 6,
+        ""produced_thermal_kwh"": 60449,
+        ""reported_heat_pump_cop"": 3.41,
+        ""reported_system_cop"": 3.12,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_cop"": 3.1175348117586386,
+        ""system_electric_kwh"": 19390
+      },
+      {
+        ""auxiliary_electric_kwh"": 3893.0,
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_cop"": 3.317358540454786,
+        ""heat_pump_electric_kwh"": 45384,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 7월"",
+        ""mode"": ""cooling"",
+        ""month"": 7,
+        ""produced_thermal_kwh"": 150555,
+        ""reported_heat_pump_cop"": 3.32,
+        ""reported_system_cop"": 3.06,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_cop"": 3.05527933924549,
+        ""system_electric_kwh"": 49277
+      },
+      {
+        ""auxiliary_electric_kwh"": 5518.0,
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_cop"": 3.2704648492985426,
+        ""heat_pump_electric_kwh"": 51393,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 8월"",
+        ""mode"": ""cooling"",
+        ""month"": 8,
+        ""produced_thermal_kwh"": 168079,
+        ""reported_heat_pump_cop"": 3.27,
+        ""reported_system_cop"": 2.95,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_cop"": 2.9533657816590817,
+        ""system_electric_kwh"": 56911
+      },
+      {
+        ""auxiliary_electric_kwh"": 4746.0,
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_cop"": 3.8848625942608432,
+        ""heat_pump_electric_kwh"": 19759,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 9월"",
+        ""mode"": ""cooling"",
+        ""month"": 9,
+        ""produced_thermal_kwh"": 76761,
+        ""reported_heat_pump_cop"": 3.88,
+        ""reported_system_cop"": 3.13,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_cop"": 3.1324627627014894,
+        ""system_electric_kwh"": 24505
+      },
+      {
+        ""auxiliary_electric_kwh"": 4001.0,
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_cop"": 4.729237288135593,
+        ""heat_pump_electric_kwh"": 11800,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 10월"",
+        ""mode"": ""heating"",
+        ""month"": 10,
+        ""produced_thermal_kwh"": 55805,
+        ""reported_heat_pump_cop"": 4.73,
+        ""reported_system_cop"": 3.53,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_cop"": 3.5317384975634454,
+        ""system_electric_kwh"": 15801
+      },
+      {
+        ""auxiliary_electric_kwh"": 2370.0,
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_cop"": 4.130682663229389,
+        ""heat_pump_electric_kwh"": 20171,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 11월"",
+        ""mode"": ""heating"",
+        ""month"": 11,
+        ""produced_thermal_kwh"": 83320,
+        ""reported_heat_pump_cop"": 4.13,
+        ""reported_system_cop"": 3.7,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_cop"": 3.6963754935450956,
+        ""system_electric_kwh"": 22541
+      },
+      {
+        ""auxiliary_electric_kwh"": 4429.0,
+        ""evidence"": ""보고서가 게재한 실측 집계"",
+        ""heat_pump_cop"": 5.241499841118525,
+        ""heat_pump_electric_kwh"": 28323,
+        ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 12월"",
+        ""mode"": ""heating"",
+        ""month"": 12,
+        ""produced_thermal_kwh"": 148455,
+        ""reported_heat_pump_cop"": 5.24,
+        ""reported_system_cop"": 4.53,
+        ""source_id"": ""keei_geothermal_2022.pdf"",
+        ""system_cop"": 4.532700293111871,
+        ""system_electric_kwh"": 32752
+      }
+    ],
+    ""scope"": ""설비 전체 생산열량·시스템/히트펌프 소비전력; 가구별 청구·유효 전달열량 아님"",
+    ""totals"": {
+      ""auxiliary_electric_kwh"": 104324.0,
+      ""heat_pump_electric_kwh"": 304296,
+      ""produced_thermal_kwh"": 1292092,
+      ""system_electric_kwh"": 408620
+    }
+  },
+  ""model"": ""domestic_site_energy_v1"",
+  ""net_nox_kg"": null,
+  ""net_pm25_kg"": null,
+  ""observed_npv_krw"": null,
+  ""projection"": {
+    ""allocation"": ""가구 추정 에너지비에 전체 설비비를 배정하는 연구 경계 준용"",
+    ""annual_energy_price_basis"": ""에너지2022-04-01 요금 적용 추정. 투자 원가격연도·VAT 미확인; 최신견적 아님"",
+    ""annual_project_om_status"": ""선행연구2019 준용·운영업체 자문에 따른 가정, 실제 지출 아님"",
+    ""baseline"": {
+      ""rows"": [
+        {
+          ""cost_krw"": 1521308000,
+          ""cost_pv_krw"": 1521308000,
+          ""energy_krw"": 0.0,
+          ""installation_krw"": 1521308000,
+          ""om_krw"": 0.0,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 0
+        },
+        {
+          ""cost_krw"": 58236175.2,
+          ""cost_pv_krw"": 55728397.32057417,
+          ""energy_krw"": 36500195.2,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 21735980.0,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 1
+        },
+        {
+          ""cost_krw"": 59150483.15064001,
+          ""cost_pv_krw"": 54165869.05120306,
+          ""energy_krw"": 37073248.26464,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 22077234.886000004,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 2
+        },
+        {
+          ""cost_krw"": 60079145.736105055,
+          ""cost_pv_krw"": 52647151.383068845,
+          ""energy_krw"": 37655298.26239485,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 22423847.4737102,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 3
+        },
+        {
+          ""cost_krw"": 61022388.32416192,
+          ""cost_pv_krw"": 51171015.942376114,
+          ""energy_krw"": 38246486.445114456,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 22775901.879047457,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 4
+        },
+        {
+          ""cost_krw"": 61980439.82085125,
+          ""cost_pv_krw"": 49736268.796814755,
+          ""energy_krw"": 38846956.28230275,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 23133483.5385485,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 5
+        },
+        {
+          ""cost_krw"": 62953532.72603862,
+          ""cost_pv_krw"": 48341749.489880145,
+          ""energy_krw"": 39456853.4959349,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 23496679.230103713,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 6
+        },
+        {
+          ""cost_krw"": 63941903.189837426,
+          ""cost_pv_krw"": 46986330.10226916,
+          ""energy_krw"": 40076326.09582108,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 23865577.09401634,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 7
+        },
+        {
+          ""cost_krw"": 64945791.06991789,
+          ""cost_pv_krw"": 45668914.33959311,
+          ""energy_krw"": 40705524.41552548,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 24240266.654392403,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 8
+        },
+        {
+          ""cost_krw"": 65965439.98971559,
+          ""cost_pv_krw"": 44388436.64566959,
+          ""energy_krw"": 41344601.148849234,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 24620838.84086636,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 9
+        },
+        {
+          ""cost_krw"": 1306628907.6407628,
+          ""cost_pv_krw"": 841374523.7705635,
+          ""energy_krw"": 41993711.386886165,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 25007386.010667965,
+          ""replacement_items"": [
+            {
+              ""base_cost_krw"": 243608000,
+              ""item"": ""가스보일러"",
+              ""lifetime_years"": 10
+            },
+            {
+              ""base_cost_krw"": 136200000,
+              ""item"": ""실내배관"",
+              ""lifetime_years"": 10
+            },
+            {
+              ""base_cost_krw"": 681000000,
+              ""item"": ""에어컨"",
+              ""lifetime_years"": 10
+            }
+          ],
+          ""replacement_krw"": 1239627810.2432086,
+          ""year"": 10
+        },
+        {
+          ""cost_krw"": 68053014.62669574,
+          ""cost_pv_krw"": 41934181.78346871,
+          ""energy_krw"": 42653012.65566029,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 25400001.971035454,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 11
+        },
+        {
+          ""cost_krw"": 69121446.95633486,
+          ""cost_pv_krw"": 40758419.55738676,
+          ""energy_krw"": 43322664.95435415,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 25798782.00198071,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 12
+        },
+        {
+          ""cost_krw"": 70206653.67354932,
+          ""cost_pv_krw"": 39615623.67888779,
+          ""energy_krw"": 44002830.794137515,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 26203822.87941181,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 13
+        },
+        {
+          ""cost_krw"": 71308898.13622405,
+          ""cost_pv_krw"": 38504869.8283697,
+          ""energy_krw"": 44693675.237605475,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 26615222.898618575,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 14
+        },
+        {
+          ""cost_krw"": 72428447.83696277,
+          ""cost_pv_krw"": 37425259.60255991,
+          ""energy_krw"": 45395365.93883588,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 27033081.89812689,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 15
+        },
+        {
+          ""cost_krw"": 73565574.4680031,
+          ""cost_pv_krw"": 36375919.78786613,
+          ""energy_krw"": 46108073.18407561,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 27457501.283927485,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 16
+        },
+        {
+          ""cost_krw"": 74720553.98715073,
+          ""cost_pv_krw"": 35356001.65410108,
+          ""energy_krw"": 46831969.93306559,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 27888584.054085143,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 17
+        },
+        {
+          ""cost_krw"": 75893666.68474902,
+          ""cost_pv_krw"": 34364680.26801003,
+          ""energy_krw"": 47567231.86101473,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 28326434.823734287,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 18
+        },
+        {
+          ""cost_krw"": 77085197.25169957,
+          ""cost_pv_krw"": 33401153.826045725,
+          ""energy_krw"": 48314037.40123266,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 28771159.85046691,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 19
+        },
+        {
+          ""cost_krw"": 1526886610.5640173,
+          ""cost_pv_krw"": 633112630.618366,
+          ""energy_krw"": 49072567.78843202,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 29222867.060119245,
+          ""replacement_items"": [
+            {
+              ""base_cost_krw"": 243608000,
+              ""item"": ""가스보일러"",
+              ""lifetime_years"": 10
+            },
+            {
+              ""base_cost_krw"": 136200000,
+              ""item"": ""실내배관"",
+              ""lifetime_years"": 10
+            },
+            {
+              ""base_cost_krw"": 681000000,
+              ""item"": ""에어컨"",
+              ""lifetime_years"": 10
+            }
+          ],
+          ""replacement_krw"": 1448591175.715466,
+          ""year"": 20
+        },
+        {
+          ""cost_krw"": 79524673.17567351,
+          ""cost_pv_krw"": 31554390.33592651,
+          ""energy_krw"": 49843007.102710396,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 29681666.072963115,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 21
+        },
+        {
+          ""cost_krw"": 80773210.5445316,
+          ""cost_pv_krw"": 30669659.582967047,
+          ""energy_krw"": 50625542.31422296,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 30147668.23030864,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 22
+        },
+        {
+          ""cost_krw"": 82041349.95008075,
+          ""cost_pv_krw"": 29809735.156382427,
+          ""energy_krw"": 51420363.32855626,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 30620986.621524487,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 23
+        },
+        {
+          ""cost_krw"": 83329399.14429702,
+          ""cost_pv_krw"": 28973921.529509697,
+          ""energy_krw"": 52227663.03281459,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 31101736.111482423,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 24
+        },
+        {
+          ""cost_krw"": 84637670.71086249,
+          ""cost_pv_krw"": 28161542.677055504,
+          ""energy_krw"": 53047637.34242979,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 31590033.368432697,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 25
+        },
+        {
+          ""cost_krw"": 85966482.14102304,
+          ""cost_pv_krw"": 27371941.52831127,
+          ""energy_krw"": 53880485.24870594,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 32085996.892317094,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 26
+        },
+        {
+          ""cost_krw"": 87316155.9106371,
+          ""cost_pv_krw"": 26604479.435699295,
+          ""energy_krw"": 54726408.867110625,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 32589747.043526474,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 27
+        },
+        {
+          ""cost_krw"": 88687019.5584341,
+          ""cost_pv_krw"": 25858535.65821988,
+          ""energy_krw"": 55585613.486324266,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 33101406.07210984,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 28
+        },
+        {
+          ""cost_krw"": 90079405.76550153,
+          ""cost_pv_krw"": 25133506.859381758,
+          ""energy_krw"": 56458307.61805956,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 33621098.14744197,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 29
+        },
+        {
+          ""cost_krw"": 91493652.4360199,
+          ""cost_pv_krw"": 24428806.619209617,
+          ""energy_krw"": 57344703.04766309,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 34148949.388356805,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 30
+        }
+      ],
+      ""total_cost_pv_krw"": 4060931916.829737
+    },
+    ""comparison"": [
+      {
+        ""baseline_cost_pv_krw"": 1521308000,
+        ""benefit_pv_krw"": -657192000,
+        ""cumulative_benefit_pv_krw"": -657192000.0,
+        ""project_cost_pv_krw"": 2178500000,
+        ""year"": 0
+      },
+      {
+        ""baseline_cost_pv_krw"": 55728397.32057417,
+        ""benefit_pv_krw"": 16971423.63636364,
+        ""cumulative_benefit_pv_krw"": -640220576.3636364,
+        ""project_cost_pv_krw"": 38756973.68421053,
+        ""year"": 1
+      },
+      {
+        ""baseline_cost_pv_krw"": 54165869.05120306,
+        ""benefit_pv_krw"": 16495574.150674209,
+        ""cumulative_benefit_pv_krw"": -623725002.2129622,
+        ""project_cost_pv_krw"": 37670294.90052885,
+        ""year"": 2
+      },
+      {
+        ""baseline_cost_pv_krw"": 52647151.383068845,
+        ""benefit_pv_krw"": 16033066.664918467,
+        ""cumulative_benefit_pv_krw"": -607691935.5480437,
+        ""project_cost_pv_krw"": 36614084.71815038,
+        ""year"": 3
+      },
+      {
+        ""baseline_cost_pv_krw"": 51171015.942376114,
+        ""benefit_pv_krw"": 15583527.092399701,
+        ""cumulative_benefit_pv_krw"": -592108408.455644,
+        ""project_cost_pv_krw"": 35587488.84997641,
+        ""year"": 4
+      },
+      {
+        ""baseline_cost_pv_krw"": 49736268.796814755,
+        ""benefit_pv_krw"": 15146591.835167833,
+        ""cumulative_benefit_pv_krw"": -576961816.6204761,
+        ""project_cost_pv_krw"": 34589676.96164692,
+        ""year"": 5
+      },
+      {
+        ""baseline_cost_pv_krw"": 48341749.489880145,
+        ""benefit_pv_krw"": 14721907.489932977,
+        ""cumulative_benefit_pv_krw"": -562239909.1305431,
+        ""project_cost_pv_krw"": 33619841.99994717,
+        ""year"": 6
+      },
+      {
+        ""baseline_cost_pv_krw"": 46986330.10226916,
+        ""benefit_pv_krw"": 14309130.56222481,
+        ""cumulative_benefit_pv_krw"": -547930778.5683182,
+        ""project_cost_pv_krw"": 32677199.54004435,
+        ""year"": 7
+      },
+      {
+        ""baseline_cost_pv_krw"": 45668914.33959311,
+        ""benefit_pv_krw"": 13907927.188566267,
+        ""cumulative_benefit_pv_krw"": -534022851.379752,
+        ""project_cost_pv_krw"": 31760987.151026845,
+        ""year"": 8
+      },
+      {
+        ""baseline_cost_pv_krw"": 44388436.64566959,
+        ""benefit_pv_krw"": 13517972.866437085,
+        ""cumulative_benefit_pv_krw"": -520504878.5133149,
+        ""project_cost_pv_krw"": 30870463.779232502,
+        ""year"": 9
+      },
+      {
+        ""baseline_cost_pv_krw"": 841374523.7705635,
+        ""benefit_pv_krw"": 249271379.28115773,
+        ""cumulative_benefit_pv_krw"": -271233499.2321572,
+        ""project_cost_pv_krw"": 592103144.4894058,
+        ""year"": 10
+      },
+      {
+        ""baseline_cost_pv_krw"": 41934181.78346871,
+        ""benefit_pv_krw"": 12770558.604038429,
+        ""cumulative_benefit_pv_krw"": -258462940.62811875,
+        ""project_cost_pv_krw"": 29163623.17943028,
+        ""year"": 11
+      },
+      {
+        ""baseline_cost_pv_krw"": 40758419.55738676,
+        ""benefit_pv_krw"": 12412494.137915619,
+        ""cumulative_benefit_pv_krw"": -246050446.49020314,
+        ""project_cost_pv_krw"": 28345925.419471145,
+        ""year"": 12
+      },
+      {
+        ""baseline_cost_pv_krw"": 39615623.67888779,
+        ""benefit_pv_krw"": 12064469.18266115,
+        ""cumulative_benefit_pv_krw"": -233985977.307542,
+        ""project_cost_pv_krw"": 27551154.496226642,
+        ""year"": 13
+      },
+      {
+        ""baseline_cost_pv_krw"": 38504869.8283697,
+        ""benefit_pv_krw"": 11726202.24768319,
+        ""cumulative_benefit_pv_krw"": -222259775.0598588,
+        ""project_cost_pv_krw"": 26778667.58068651,
+        ""year"": 14
+      },
+      {
+        ""baseline_cost_pv_krw"": 37425259.60255991,
+        ""benefit_pv_krw"": 11397419.734901257,
+        ""cumulative_benefit_pv_krw"": -210862355.32495755,
+        ""project_cost_pv_krw"": 26027839.867658652,
+        ""year"": 15
+      },
+      {
+        ""baseline_cost_pv_krw"": 36375919.78786613,
+        ""benefit_pv_krw"": 11077855.717453785,
+        ""cumulative_benefit_pv_krw"": -199784499.60750377,
+        ""project_cost_pv_krw"": 25298064.070412345,
+        ""year"": 16
+      },
+      {
+        ""baseline_cost_pv_krw"": 35356001.65410108,
+        ""benefit_pv_krw"": 10767251.724610347,
+        ""cumulative_benefit_pv_krw"": -189017247.8828934,
+        ""project_cost_pv_krw"": 24588749.929490734,
+        ""year"": 17
+      },
+      {
+        ""baseline_cost_pv_krw"": 34364680.26801003,
+        ""benefit_pv_krw"": 10465356.53271458,
+        ""cumulative_benefit_pv_krw"": -178551891.35017884,
+        ""project_cost_pv_krw"": 23899323.73529545,
+        ""year"": 18
+      },
+      {
+        ""baseline_cost_pv_krw"": 33401153.826045725,
+        ""benefit_pv_krw"": 10171925.961988702,
+        ""cumulative_benefit_pv_krw"": -168379965.38819015,
+        ""project_cost_pv_krw"": 23229227.864057023,
+        ""year"": 19
+      },
+      {
+        ""baseline_cost_pv_krw"": 633112630.618366,
+        ""benefit_pv_krw"": 187570284.35721642,
+        ""cumulative_benefit_pv_krw"": 19190318.969026268,
+        ""project_cost_pv_krw"": 445542346.2611496,
+        ""year"": 20
+      },
+      {
+        ""baseline_cost_pv_krw"": 31554390.33592651,
+        ""benefit_pv_krw"": 9609516.00487674,
+        ""cumulative_benefit_pv_krw"": 28799834.973903008,
+        ""project_cost_pv_krw"": 21944874.33104977,
+        ""year"": 21
+      },
+      {
+        ""baseline_cost_pv_krw"": 30669659.582967047,
+        ""benefit_pv_krw"": 9340081.728376374,
+        ""cumulative_benefit_pv_krw"": 38139916.70227938,
+        ""project_cost_pv_krw"": 21329577.854590673,
+        ""year"": 22
+      },
+      {
+        ""baseline_cost_pv_krw"": 29809735.156382427,
+        ""benefit_pv_krw"": 9078201.924891755,
+        ""cumulative_benefit_pv_krw"": 47218118.62717114,
+        ""project_cost_pv_krw"": 20731533.23149067,
+        ""year"": 23
+      },
+      {
+        ""baseline_cost_pv_krw"": 28973921.529509697,
+        ""benefit_pv_krw"": 8823664.780012015,
+        ""cumulative_benefit_pv_krw"": 56041783.407183155,
+        ""project_cost_pv_krw"": 20150256.74949768,
+        ""year"": 24
+      },
+      {
+        ""baseline_cost_pv_krw"": 28161542.677055504,
+        ""benefit_pv_krw"": 8576264.418237515,
+        ""cumulative_benefit_pv_krw"": 64618047.82542067,
+        ""project_cost_pv_krw"": 19585278.25881799,
+        ""year"": 25
+      },
+      {
+        ""baseline_cost_pv_krw"": 27371941.52831127,
+        ""benefit_pv_krw"": 8335800.736463007,
+        ""cumulative_benefit_pv_krw"": 72953848.56188367,
+        ""project_cost_pv_krw"": 19036140.791848265,
+        ""year"": 26
+      },
+      {
+        ""baseline_cost_pv_krw"": 26604479.435699295,
+        ""benefit_pv_krw"": 8102079.242129646,
+        ""cumulative_benefit_pv_krw"": 81055927.80401331,
+        ""project_cost_pv_krw"": 18502400.19356965,
+        ""year"": 27
+      },
+      {
+        ""baseline_cost_pv_krw"": 25858535.65821988,
+        ""benefit_pv_krw"": 7874910.895914912,
+        ""cumulative_benefit_pv_krw"": 88930838.69992822,
+        ""project_cost_pv_krw"": 17983624.76230497,
+        ""year"": 28
+      },
+      {
+        ""baseline_cost_pv_krw"": 25133506.859381758,
+        ""benefit_pv_krw"": 7654111.958833281,
+        ""cumulative_benefit_pv_krw"": 96584950.6587615,
+        ""project_cost_pv_krw"": 17479394.900548477,
+        ""year"": 29
+      },
+      {
+        ""baseline_cost_pv_krw"": 24428806.619209617,
+        ""benefit_pv_krw"": 7439503.843623884,
+        ""cumulative_benefit_pv_krw"": 104024454.50238538,
+        ""project_cost_pv_krw"": 16989302.775585733,
+        ""year"": 30
+      }
+    ],
+    ""cost_benefit_pv_krw"": 104024454.50238514,
+    ""endpoint_convention"": ""분석 종료연도에 설비를 신규 교체하지 않음. 잔존가치 공제 없음"",
+    ""first_nonnegative_cumulative_year"": 20,
+    ""omissions"": [
+      ""실제 지급·요금 정산"",
+      ""이자·대출·보조금·세금·VAT 조정"",
+      ""잔존가치·철거비"",
+      ""외부 비용·건강편익"",
+      ""소유자/입주자/공용/상가 비용 분리""
+    ],
+    ""project"": {
+      ""rows"": [
+        {
+          ""cost_krw"": 2178500000,
+          ""cost_pv_krw"": 2178500000,
+          ""energy_krw"": 0.0,
+          ""installation_krw"": 2178500000,
+          ""om_krw"": 0.0,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 0
+        },
+        {
+          ""cost_krw"": 40501037.5,
+          ""cost_pv_krw"": 38756973.68421053,
+          ""energy_krw"": 16835227.5,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 23665810.0,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 1
+        },
+        {
+          ""cost_krw"": 41136903.78875001,
+          ""cost_pv_krw"": 37670294.90052885,
+          ""energy_krw"": 17099540.571750004,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 24037363.217000004,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 2
+        },
+        {
+          ""cost_krw"": 41782753.17823338,
+          ""cost_pv_krw"": 36614084.71815038,
+          ""energy_krw"": 17368003.358726475,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 24414749.819506902,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 3
+        },
+        {
+          ""cost_krw"": 42438742.40313165,
+          ""cost_pv_krw"": 35587488.84997641,
+          ""energy_krw"": 17640681.011458486,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 24798061.391673166,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 4
+        },
+        {
+          ""cost_krw"": 43105030.65886081,
+          ""cost_pv_krw"": 34589676.96164692,
+          ""energy_krw"": 17917639.70333838,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 25187390.95552243,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 5
+        },
+        {
+          ""cost_krw"": 43781779.64020493,
+          ""cost_pv_krw"": 33619841.99994717,
+          ""energy_krw"": 18198946.646680795,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 25582832.993524134,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 6
+        },
+        {
+          ""cost_krw"": 44469153.580556154,
+          ""cost_pv_krw"": 32677199.54004435,
+          ""energy_krw"": 18484670.109033685,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 25984483.471522465,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 7
+        },
+        {
+          ""cost_krw"": 45167319.29177089,
+          ""cost_pv_krw"": 31760987.151026845,
+          ""energy_krw"": 18774879.429745518,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 26392439.862025373,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 8
+        },
+        {
+          ""cost_krw"": 45876446.20465168,
+          ""cost_pv_krw"": 30870463.779232502,
+          ""energy_krw"": 19069645.03679252,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 26806801.167859167,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 9
+        },
+        {
+          ""cost_krw"": 919518077.9039418,
+          ""cost_pv_krw"": 592103144.4894058,
+          ""energy_krw"": 19369038.463870164,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 27227667.94619456,
+          ""replacement_items"": [
+            {
+              ""base_cost_krw"": 300000000,
+              ""item"": ""히트펌프"",
+              ""lifetime_years"": 10
+            },
+            {
+              ""base_cost_krw"": 31500000,
+              ""item"": ""심정펌프"",
+              ""lifetime_years"": 10
+            },
+            {
+              ""base_cost_krw"": 415500000,
+              ""item"": ""바닥코일·FCU 배관"",
+              ""lifetime_years"": 10
+            }
+          ],
+          ""replacement_krw"": 872921371.493877,
+          ""year"": 10
+        },
+        {
+          ""cost_krw"": 47328274.70070274,
+          ""cost_pv_krw"": 29163623.17943028,
+          ""energy_krw"": 19673132.36775293,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 27655142.332949817,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 11
+        },
+        {
+          ""cost_krw"": 48071328.613503784,
+          ""cost_pv_krw"": 28345925.419471145,
+          ""energy_krw"": 19982000.54592665,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 28089328.06757713,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 12
+        },
+        {
+          ""cost_krw"": 48826048.47273579,
+          ""cost_pv_krw"": 27551154.496226642,
+          ""energy_krw"": 20295717.9544977,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 28530330.51823809,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 13
+        },
+        {
+          ""cost_krw"": 49592617.433757745,
+          ""cost_pv_krw"": 26778667.58068651,
+          ""energy_krw"": 20614360.726383314,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 28978256.70737443,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 14
+        },
+        {
+          ""cost_krw"": 50371221.52746774,
+          ""cost_pv_krw"": 26027839.867658652,
+          ""energy_krw"": 20938006.18978753,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 29433215.33768021,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 15
+        },
+        {
+          ""cost_krw"": 51162049.705449,
+          ""cost_pv_krw"": 25298064.070412345,
+          ""energy_krw"": 21266732.8869672,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 29895316.818481795,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 16
+        },
+        {
+          ""cost_krw"": 51965293.88582454,
+          ""cost_pv_krw"": 24588749.929490734,
+          ""energy_krw"": 21600620.593292583,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 30364673.292531956,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 17
+        },
+        {
+          ""cost_krw"": 52781148.99983199,
+          ""cost_pv_krw"": 23899323.73529545,
+          ""energy_krw"": 21939750.33660728,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 30841398.663224712,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 18
+        },
+        {
+          ""cost_krw"": 53609813.039129354,
+          ""cost_pv_krw"": 23229227.864057023,
+          ""energy_krw"": 22284204.416892014,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 31325608.62223734,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 19
+        },
+        {
+          ""cost_krw"": 1074520725.1369781,
+          ""cost_pv_krw"": 445542346.2611496,
+          ""energy_krw"": 22634066.426237218,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 31817420.677606467,
+          ""replacement_items"": [
+            {
+              ""base_cost_krw"": 300000000,
+              ""item"": ""히트펌프"",
+              ""lifetime_years"": 10
+            },
+            {
+              ""base_cost_krw"": 31500000,
+              ""item"": ""심정펌프"",
+              ""lifetime_years"": 10
+            },
+            {
+              ""base_cost_krw"": 415500000,
+              ""item"": ""바닥코일·FCU 배관"",
+              ""lifetime_years"": 10
+            }
+          ],
+          ""replacement_krw"": 1020069238.0331343,
+          ""year"": 20
+        },
+        {
+          ""cost_krw"": 55306375.45137403,
+          ""cost_pv_krw"": 21944874.33104977,
+          ""energy_krw"": 22989421.269129142,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 32316954.18224489,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 21
+        },
+        {
+          ""cost_krw"": 56174685.545960605,
+          ""cost_pv_krw"": 21329577.854590673,
+          ""energy_krw"": 23350355.183054473,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 32824330.362906136,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 22
+        },
+        {
+          ""cost_krw"": 57056628.10903219,
+          ""cost_pv_krw"": 20731533.23149067,
+          ""energy_krw"": 23716955.759428427,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 33339672.349603765,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 23
+        },
+        {
+          ""cost_krw"": 57952417.170343995,
+          ""cost_pv_krw"": 20150256.74949768,
+          ""energy_krw"": 24089311.964851458,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 33863105.20549254,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 24
+        },
+        {
+          ""cost_krw"": 58862270.119918406,
+          ""cost_pv_krw"": 19585278.25881799,
+          ""energy_krw"": 24467514.162699625,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 34394755.95721878,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 25
+        },
+        {
+          ""cost_krw"": 59786407.76080114,
+          ""cost_pv_krw"": 19036140.791848265,
+          ""energy_krw"": 24851654.13505401,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 34934753.62574712,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 26
+        },
+        {
+          ""cost_krw"": 60725054.36264571,
+          ""cost_pv_krw"": 18502400.19356965,
+          ""energy_krw"": 25241825.10497436,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 35483229.25767135,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 27
+        },
+        {
+          ""cost_krw"": 61678437.71613924,
+          ""cost_pv_krw"": 17983624.76230497,
+          ""energy_krw"": 25638121.759122457,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 36040315.95701679,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 28
+        },
+        {
+          ""cost_krw"": 62646789.18828264,
+          ""cost_pv_krw"": 17479394.900548477,
+          ""energy_krw"": 26040640.270740684,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 36606148.91754196,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 29
+        },
+        {
+          ""cost_krw"": 63630343.778538674,
+          ""cost_pv_krw"": 16989302.775585733,
+          ""energy_krw"": 26449478.32299131,
+          ""installation_krw"": 0.0,
+          ""om_krw"": 37180865.45554736,
+          ""replacement_items"": [],
+          ""replacement_krw"": 0.0,
+          ""year"": 30
+        }
+      ],
+      ""total_cost_pv_krw"": 3956907462.327352
+    },
+    ""status"": ""과거 보고·대용·가정에 따른 신축 대안 LCC (실현 수익 아님)"",
+    ""sustained_nonnegative_within_horizon_year"": 20
+  },
+  ""schema"": 1,
+  ""social_bcr"": null,
+  ""source_versions"": {
+    ""geothermal.json"": ""9f94f405ffa28612a00cd48a9ace561524377dd9c11493b02d7d6f5c115581f8"",
+    ""investment_review.json"": ""c4c5d08f66d3c7f4abbaaac2d97c603606b047447d7a8adb390a86ab45e0ce66"",
+    ""planning/site_energy.py"": ""88792374eac89eaa2028e16a41b5373882dc0274e876ffcb8f436447ec66c186"",
+    ""reporting/site_energy.py"": ""47b6c9732c4c68be0a04ea460a998816f7d0deadf01b46bc495872f6cb642971"",
+    ""source_manifest.json"": ""6388ffc8772a76c10d14007bc01f48d3c891d1c60e735fb698a5214c1d52e859""
+  },
+  ""title"": ""부산 감전동: 월별 실측 성능과 조건부 신축 비용 비교"",
+  ""verified_policy_causal_effect"": false
+}"
+measurement,0,"{""auxiliary_electric_kwh"": 2030.0, ""evidence"": ""보고서가 게재한 실측 집계"", ""heat_pump_cop"": 3.4058504624126633, ""heat_pump_electric_kwh"": 34493, ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 1월"", ""mode"": ""heating"", ""month"": 1, ""produced_thermal_kwh"": 117478, ""reported_heat_pump_cop"": 3.41, ""reported_system_cop"": 3.22, ""source_id"": ""keei_geothermal_2022.pdf"", ""system_cop"": 3.216548476302604, ""system_electric_kwh"": 36523}"
+measurement,1,"{""auxiliary_electric_kwh"": 23199.0, ""evidence"": ""보고서가 게재한 실측 집계"", ""heat_pump_cop"": 4.780730897009967, ""heat_pump_electric_kwh"": 33712, ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 2월"", ""mode"": ""heating"", ""month"": 2, ""produced_thermal_kwh"": 161168, ""reported_heat_pump_cop"": 4.78, ""reported_system_cop"": 2.83, ""source_id"": ""keei_geothermal_2022.pdf"", ""system_cop"": 2.831930558240059, ""system_electric_kwh"": 56911}"
+measurement,2,"{""auxiliary_electric_kwh"": 36919.0, ""evidence"": ""보고서가 게재한 실측 집계"", ""heat_pump_cop"": 7.034852248711579, ""heat_pump_electric_kwh"": 26971, ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 3월"", ""mode"": ""heating"", ""month"": 3, ""produced_thermal_kwh"": 189737, ""reported_heat_pump_cop"": 7.03, ""reported_system_cop"": 2.97, ""source_id"": ""keei_geothermal_2022.pdf"", ""system_cop"": 2.9697448740021914, ""system_electric_kwh"": 63890}"
+measurement,3,"{""auxiliary_electric_kwh"": 13762.0, ""evidence"": ""보고서가 게재한 실측 집계"", ""heat_pump_cop"": 6.206477732793522, ""heat_pump_electric_kwh"": 7410, ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 4월"", ""mode"": ""heating"", ""month"": 4, ""produced_thermal_kwh"": 45990, ""reported_heat_pump_cop"": 6.21, ""reported_system_cop"": 2.17, ""source_id"": ""keei_geothermal_2022.pdf"", ""system_cop"": 2.172208577366333, ""system_electric_kwh"": 21172}"
+measurement,4,"{""auxiliary_electric_kwh"": 1809.0, ""evidence"": ""보고서가 게재한 실측 집계"", ""heat_pump_cop"": 4.80456710563183, ""heat_pump_electric_kwh"": 7138, ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 5월"", ""mode"": ""cooling"", ""month"": 5, ""produced_thermal_kwh"": 34295, ""reported_heat_pump_cop"": 4.8, ""reported_system_cop"": 3.83, ""source_id"": ""keei_geothermal_2022.pdf"", ""system_cop"": 3.833128422935062, ""system_electric_kwh"": 8947}"
+measurement,5,"{""auxiliary_electric_kwh"": 1648.0, ""evidence"": ""보고서가 게재한 실측 집계"", ""heat_pump_cop"": 3.4071130650434, ""heat_pump_electric_kwh"": 17742, ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 6월"", ""mode"": ""cooling"", ""month"": 6, ""produced_thermal_kwh"": 60449, ""reported_heat_pump_cop"": 3.41, ""reported_system_cop"": 3.12, ""source_id"": ""keei_geothermal_2022.pdf"", ""system_cop"": 3.1175348117586386, ""system_electric_kwh"": 19390}"
+measurement,6,"{""auxiliary_electric_kwh"": 3893.0, ""evidence"": ""보고서가 게재한 실측 집계"", ""heat_pump_cop"": 3.317358540454786, ""heat_pump_electric_kwh"": 45384, ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 7월"", ""mode"": ""cooling"", ""month"": 7, ""produced_thermal_kwh"": 150555, ""reported_heat_pump_cop"": 3.32, ""reported_system_cop"": 3.06, ""source_id"": ""keei_geothermal_2022.pdf"", ""system_cop"": 3.05527933924549, ""system_electric_kwh"": 49277}"
+measurement,7,"{""auxiliary_electric_kwh"": 5518.0, ""evidence"": ""보고서가 게재한 실측 집계"", ""heat_pump_cop"": 3.2704648492985426, ""heat_pump_electric_kwh"": 51393, ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 8월"", ""mode"": ""cooling"", ""month"": 8, ""produced_thermal_kwh"": 168079, ""reported_heat_pump_cop"": 3.27, ""reported_system_cop"": 2.95, ""source_id"": ""keei_geothermal_2022.pdf"", ""system_cop"": 2.9533657816590817, ""system_electric_kwh"": 56911}"
+measurement,8,"{""auxiliary_electric_kwh"": 4746.0, ""evidence"": ""보고서가 게재한 실측 집계"", ""heat_pump_cop"": 3.8848625942608432, ""heat_pump_electric_kwh"": 19759, ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 9월"", ""mode"": ""cooling"", ""month"": 9, ""produced_thermal_kwh"": 76761, ""reported_heat_pump_cop"": 3.88, ""reported_system_cop"": 3.13, ""source_id"": ""keei_geothermal_2022.pdf"", ""system_cop"": 3.1324627627014894, ""system_electric_kwh"": 24505}"
+measurement,9,"{""auxiliary_electric_kwh"": 4001.0, ""evidence"": ""보고서가 게재한 실측 집계"", ""heat_pump_cop"": 4.729237288135593, ""heat_pump_electric_kwh"": 11800, ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 10월"", ""mode"": ""heating"", ""month"": 10, ""produced_thermal_kwh"": 55805, ""reported_heat_pump_cop"": 4.73, ""reported_system_cop"": 3.53, ""source_id"": ""keei_geothermal_2022.pdf"", ""system_cop"": 3.5317384975634454, ""system_electric_kwh"": 15801}"
+measurement,10,"{""auxiliary_electric_kwh"": 2370.0, ""evidence"": ""보고서가 게재한 실측 집계"", ""heat_pump_cop"": 4.130682663229389, ""heat_pump_electric_kwh"": 20171, ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 11월"", ""mode"": ""heating"", ""month"": 11, ""produced_thermal_kwh"": 83320, ""reported_heat_pump_cop"": 4.13, ""reported_system_cop"": 3.7, ""source_id"": ""keei_geothermal_2022.pdf"", ""system_cop"": 3.6963754935450956, ""system_electric_kwh"": 22541}"
+measurement,11,"{""auxiliary_electric_kwh"": 4429.0, ""evidence"": ""보고서가 게재한 실측 집계"", ""heat_pump_cop"": 5.241499841118525, ""heat_pump_electric_kwh"": 28323, ""locator"": ""PDF56쪽/인쇄39쪽 표4-5 12월"", ""mode"": ""heating"", ""month"": 12, ""produced_thermal_kwh"": 148455, ""reported_heat_pump_cop"": 5.24, ""reported_system_cop"": 4.53, ""source_id"": ""keei_geothermal_2022.pdf"", ""system_cop"": 4.532700293111871, ""system_electric_kwh"": 32752}"
+household_estimation,0,"{""estimated_load_mwh"": 104.1, ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"", ""locator"": ""표4-6/4-10/4-11/4-12"", ""modeled_baseline_electric_kwh"": null, ""modeled_baseline_energy_cost_krw"": 6319000, ""modeled_baseline_gas_mj"": 405847, ""modeled_day_kwh"": 10004, ""modeled_geo_electric_kwh"": 26958, ""modeled_geo_energy_cost_krw"": 2627000, ""modeled_night_kwh"": 16954, ""month"": 1, ""source_id"": ""keei_geothermal_2022.pdf""}"
+household_estimation,1,"{""estimated_load_mwh"": 65.8, ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"", ""locator"": ""표4-6/4-10/4-11/4-12"", ""modeled_baseline_electric_kwh"": null, ""modeled_baseline_energy_cost_krw"": 3994000, ""modeled_baseline_gas_mj"": 256486, ""modeled_day_kwh"": 3941, ""modeled_geo_electric_kwh"": 17037, ""modeled_geo_energy_cost_krw"": 1592000, ""modeled_night_kwh"": 13096, ""month"": 2, ""source_id"": ""keei_geothermal_2022.pdf""}"
+household_estimation,2,"{""estimated_load_mwh"": 37.2, ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"", ""locator"": ""표4-6/4-10/4-11/4-12"", ""modeled_baseline_electric_kwh"": null, ""modeled_baseline_energy_cost_krw"": 2260000, ""modeled_baseline_gas_mj"": 145132, ""modeled_day_kwh"": null, ""modeled_geo_electric_kwh"": 9640, ""modeled_geo_energy_cost_krw"": 619000, ""modeled_night_kwh"": 9640, ""month"": 3, ""source_id"": ""keei_geothermal_2022.pdf""}"
+household_estimation,3,"{""estimated_load_mwh"": 15.8, ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"", ""locator"": ""표4-6/4-10/4-11/4-12"", ""modeled_baseline_electric_kwh"": null, ""modeled_baseline_energy_cost_krw"": 959000, ""modeled_baseline_gas_mj"": 61609, ""modeled_day_kwh"": null, ""modeled_geo_electric_kwh"": 4092, ""modeled_geo_energy_cost_krw"": 369000, ""modeled_night_kwh"": 4092, ""month"": 4, ""source_id"": ""keei_geothermal_2022.pdf""}"
+household_estimation,4,"{""estimated_load_mwh"": 4.2, ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"", ""locator"": ""표4-6/4-10/4-11/4-12"", ""modeled_baseline_electric_kwh"": 1394, ""modeled_baseline_energy_cost_krw"": 554000, ""modeled_baseline_gas_mj"": null, ""modeled_day_kwh"": null, ""modeled_geo_electric_kwh"": 1378, ""modeled_geo_energy_cost_krw"": 246000, ""modeled_night_kwh"": 1378, ""month"": 5, ""source_id"": ""keei_geothermal_2022.pdf""}"
+household_estimation,5,"{""estimated_load_mwh"": 37.4, ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"", ""locator"": ""표4-6/4-10/4-11/4-12"", ""modeled_baseline_electric_kwh"": 12455, ""modeled_baseline_energy_cost_krw"": 2182000, ""modeled_baseline_gas_mj"": null, ""modeled_day_kwh"": 3486, ""modeled_geo_electric_kwh"": 12316, ""modeled_geo_energy_cost_krw"": 1232000, ""modeled_night_kwh"": 8830, ""month"": 6, ""source_id"": ""keei_geothermal_2022.pdf""}"
+household_estimation,6,"{""estimated_load_mwh"": 109.0, ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"", ""locator"": ""표4-6/4-10/4-11/4-12"", ""modeled_baseline_electric_kwh"": 36342, ""modeled_baseline_energy_cost_krw"": 5698000, ""modeled_baseline_gas_mj"": null, ""modeled_day_kwh"": 18044, ""modeled_geo_electric_kwh"": 35935, ""modeled_geo_energy_cost_krw"": 3333000, ""modeled_night_kwh"": 17891, ""month"": 7, ""source_id"": ""keei_geothermal_2022.pdf""}"
+household_estimation,7,"{""estimated_load_mwh"": 107.0, ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"", ""locator"": ""표4-6/4-10/4-11/4-12"", ""modeled_baseline_electric_kwh"": 35659, ""modeled_baseline_energy_cost_krw"": 5598000, ""modeled_baseline_gas_mj"": null, ""modeled_day_kwh"": 16941, ""modeled_geo_electric_kwh"": 35259, ""modeled_geo_energy_cost_krw"": 3214000, ""modeled_night_kwh"": 18318, ""month"": 8, ""source_id"": ""keei_geothermal_2022.pdf""}"
+household_estimation,8,"{""estimated_load_mwh"": 20.2, ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"", ""locator"": ""표4-6/4-10/4-11/4-12"", ""modeled_baseline_electric_kwh"": 6722, ""modeled_baseline_energy_cost_krw"": 1338000, ""modeled_baseline_gas_mj"": null, ""modeled_day_kwh"": 1352, ""modeled_geo_electric_kwh"": 6646, ""modeled_geo_energy_cost_krw"": 736000, ""modeled_night_kwh"": 5295, ""month"": 9, ""source_id"": ""keei_geothermal_2022.pdf""}"
+household_estimation,9,"{""estimated_load_mwh"": 24.5, ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"", ""locator"": ""표4-6/4-10/4-11/4-12"", ""modeled_baseline_electric_kwh"": null, ""modeled_baseline_energy_cost_krw"": 1485000, ""modeled_baseline_gas_mj"": 95349, ""modeled_day_kwh"": null, ""modeled_geo_electric_kwh"": 6334, ""modeled_geo_energy_cost_krw"": 470000, ""modeled_night_kwh"": 6334, ""month"": 10, ""source_id"": ""keei_geothermal_2022.pdf""}"
+household_estimation,10,"{""estimated_load_mwh"": 26.3, ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"", ""locator"": ""표4-6/4-10/4-11/4-12"", ""modeled_baseline_electric_kwh"": null, ""modeled_baseline_energy_cost_krw"": 1600000, ""modeled_baseline_gas_mj"": 102748, ""modeled_day_kwh"": null, ""modeled_geo_electric_kwh"": 6825, ""modeled_geo_energy_cost_krw"": 609000, ""modeled_night_kwh"": 6825, ""month"": 11, ""source_id"": ""keei_geothermal_2022.pdf""}"
+household_estimation,11,"{""estimated_load_mwh"": 65.0, ""evidence"": ""연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)"", ""locator"": ""표4-6/4-10/4-11/4-12"", ""modeled_baseline_electric_kwh"": null, ""modeled_baseline_energy_cost_krw"": 3949000, ""modeled_baseline_gas_mj"": 253601, ""modeled_day_kwh"": 3527, ""modeled_geo_electric_kwh"": 16845, ""modeled_geo_energy_cost_krw"": 1529000, ""modeled_night_kwh"": 13318, ""month"": 12, ""source_id"": ""keei_geothermal_2022.pdf""}"
+projection,0,"{""baseline_cost_pv_krw"": 1521308000, ""benefit_pv_krw"": -657192000, ""cumulative_benefit_pv_krw"": -657192000.0, ""project_cost_pv_krw"": 2178500000, ""year"": 0}"
+projection,1,"{""baseline_cost_pv_krw"": 55728397.32057417, ""benefit_pv_krw"": 16971423.63636364, ""cumulative_benefit_pv_krw"": -640220576.3636364, ""project_cost_pv_krw"": 38756973.68421053, ""year"": 1}"
+projection,2,"{""baseline_cost_pv_krw"": 54165869.05120306, ""benefit_pv_krw"": 16495574.150674209, ""cumulative_benefit_pv_krw"": -623725002.2129622, ""project_cost_pv_krw"": 37670294.90052885, ""year"": 2}"
+projection,3,"{""baseline_cost_pv_krw"": 52647151.383068845, ""benefit_pv_krw"": 16033066.664918467, ""cumulative_benefit_pv_krw"": -607691935.5480437, ""project_cost_pv_krw"": 36614084.71815038, ""year"": 3}"
+projection,4,"{""baseline_cost_pv_krw"": 51171015.942376114, ""benefit_pv_krw"": 15583527.092399701, ""cumulative_benefit_pv_krw"": -592108408.455644, ""project_cost_pv_krw"": 35587488.84997641, ""year"": 4}"
+projection,5,"{""baseline_cost_pv_krw"": 49736268.796814755, ""benefit_pv_krw"": 15146591.835167833, ""cumulative_benefit_pv_krw"": -576961816.6204761, ""project_cost_pv_krw"": 34589676.96164692, ""year"": 5}"
+projection,6,"{""baseline_cost_pv_krw"": 48341749.489880145, ""benefit_pv_krw"": 14721907.489932977, ""cumulative_benefit_pv_krw"": -562239909.1305431, ""project_cost_pv_krw"": 33619841.99994717, ""year"": 6}"
+projection,7,"{""baseline_cost_pv_krw"": 46986330.10226916, ""benefit_pv_krw"": 14309130.56222481, ""cumulative_benefit_pv_krw"": -547930778.5683182, ""project_cost_pv_krw"": 32677199.54004435, ""year"": 7}"
+projection,8,"{""baseline_cost_pv_krw"": 45668914.33959311, ""benefit_pv_krw"": 13907927.188566267, ""cumulative_benefit_pv_krw"": -534022851.379752, ""project_cost_pv_krw"": 31760987.151026845, ""year"": 8}"
+projection,9,"{""baseline_cost_pv_krw"": 44388436.64566959, ""benefit_pv_krw"": 13517972.866437085, ""cumulative_benefit_pv_krw"": -520504878.5133149, ""project_cost_pv_krw"": 30870463.779232502, ""year"": 9}"
+projection,10,"{""baseline_cost_pv_krw"": 841374523.7705635, ""benefit_pv_krw"": 249271379.28115773, ""cumulative_benefit_pv_krw"": -271233499.2321572, ""project_cost_pv_krw"": 592103144.4894058, ""year"": 10}"
+projection,11,"{""baseline_cost_pv_krw"": 41934181.78346871, ""benefit_pv_krw"": 12770558.604038429, ""cumulative_benefit_pv_krw"": -258462940.62811875, ""project_cost_pv_krw"": 29163623.17943028, ""year"": 11}"
+projection,12,"{""baseline_cost_pv_krw"": 40758419.55738676, ""benefit_pv_krw"": 12412494.137915619, ""cumulative_benefit_pv_krw"": -246050446.49020314, ""project_cost_pv_krw"": 28345925.419471145, ""year"": 12}"
+projection,13,"{""baseline_cost_pv_krw"": 39615623.67888779, ""benefit_pv_krw"": 12064469.18266115, ""cumulative_benefit_pv_krw"": -233985977.307542, ""project_cost_pv_krw"": 27551154.496226642, ""year"": 13}"
+projection,14,"{""baseline_cost_pv_krw"": 38504869.8283697, ""benefit_pv_krw"": 11726202.24768319, ""cumulative_benefit_pv_krw"": -222259775.0598588, ""project_cost_pv_krw"": 26778667.58068651, ""year"": 14}"
+projection,15,"{""baseline_cost_pv_krw"": 37425259.60255991, ""benefit_pv_krw"": 11397419.734901257, ""cumulative_benefit_pv_krw"": -210862355.32495755, ""project_cost_pv_krw"": 26027839.867658652, ""year"": 15}"
+projection,16,"{""baseline_cost_pv_krw"": 36375919.78786613, ""benefit_pv_krw"": 11077855.717453785, ""cumulative_benefit_pv_krw"": -199784499.60750377, ""project_cost_pv_krw"": 25298064.070412345, ""year"": 16}"
+projection,17,"{""baseline_cost_pv_krw"": 35356001.65410108, ""benefit_pv_krw"": 10767251.724610347, ""cumulative_benefit_pv_krw"": -189017247.8828934, ""project_cost_pv_krw"": 24588749.929490734, ""year"": 17}"
+projection,18,"{""baseline_cost_pv_krw"": 34364680.26801003, ""benefit_pv_krw"": 10465356.53271458, ""cumulative_benefit_pv_krw"": -178551891.35017884, ""project_cost_pv_krw"": 23899323.73529545, ""year"": 18}"
+projection,19,"{""baseline_cost_pv_krw"": 33401153.826045725, ""benefit_pv_krw"": 10171925.961988702, ""cumulative_benefit_pv_krw"": -168379965.38819015, ""project_cost_pv_krw"": 23229227.864057023, ""year"": 19}"
+projection,20,"{""baseline_cost_pv_krw"": 633112630.618366, ""benefit_pv_krw"": 187570284.35721642, ""cumulative_benefit_pv_krw"": 19190318.969026268, ""project_cost_pv_krw"": 445542346.2611496, ""year"": 20}"
+projection,21,"{""baseline_cost_pv_krw"": 31554390.33592651, ""benefit_pv_krw"": 9609516.00487674, ""cumulative_benefit_pv_krw"": 28799834.973903008, ""project_cost_pv_krw"": 21944874.33104977, ""year"": 21}"
+projection,22,"{""baseline_cost_pv_krw"": 30669659.582967047, ""benefit_pv_krw"": 9340081.728376374, ""cumulative_benefit_pv_krw"": 38139916.70227938, ""project_cost_pv_krw"": 21329577.854590673, ""year"": 22}"
+projection,23,"{""baseline_cost_pv_krw"": 29809735.156382427, ""benefit_pv_krw"": 9078201.924891755, ""cumulative_benefit_pv_krw"": 47218118.62717114, ""project_cost_pv_krw"": 20731533.23149067, ""year"": 23}"
+projection,24,"{""baseline_cost_pv_krw"": 28973921.529509697, ""benefit_pv_krw"": 8823664.780012015, ""cumulative_benefit_pv_krw"": 56041783.407183155, ""project_cost_pv_krw"": 20150256.74949768, ""year"": 24}"
+projection,25,"{""baseline_cost_pv_krw"": 28161542.677055504, ""benefit_pv_krw"": 8576264.418237515, ""cumulative_benefit_pv_krw"": 64618047.82542067, ""project_cost_pv_krw"": 19585278.25881799, ""year"": 25}"
+projection,26,"{""baseline_cost_pv_krw"": 27371941.52831127, ""benefit_pv_krw"": 8335800.736463007, ""cumulative_benefit_pv_krw"": 72953848.56188367, ""project_cost_pv_krw"": 19036140.791848265, ""year"": 26}"
+projection,27,"{""baseline_cost_pv_krw"": 26604479.435699295, ""benefit_pv_krw"": 8102079.242129646, ""cumulative_benefit_pv_krw"": 81055927.80401331, ""project_cost_pv_krw"": 18502400.19356965, ""year"": 27}"
+projection,28,"{""baseline_cost_pv_krw"": 25858535.65821988, ""benefit_pv_krw"": 7874910.895914912, ""cumulative_benefit_pv_krw"": 88930838.69992822, ""project_cost_pv_krw"": 17983624.76230497, ""year"": 28}"
+projection,29,"{""baseline_cost_pv_krw"": 25133506.859381758, ""benefit_pv_krw"": 7654111.958833281, ""cumulative_benefit_pv_krw"": 96584950.6587615, ""project_cost_pv_krw"": 17479394.900548477, ""year"": 29}"
+projection,30,"{""baseline_cost_pv_krw"": 24428806.619209617, ""benefit_pv_krw"": 7439503.843623884, ""cumulative_benefit_pv_krw"": 104024454.50238538, ""project_cost_pv_krw"": 16989302.775585733, ""year"": 30}"
+investment_review,0,"{""actual_om_krw_year"": null, ""energy_only_simple_ratio_years"": 7.363636363636363, ""id"": ""esco_city_led"", ""investment_krw"": 810000000, ""label"": ""△△시청 LED"", ""locator"": ""PDF143쪽/인쇄137쪽"", ""net_nox_kg"": null, ""net_pm25_kg"": null, ""reported_payback_years"": 7.4, ""reported_saved_energy_krw_year"": 110000000, ""reported_saved_toe_year"": 217.1, ""saved_kwh_year"": null, ""saved_toe_discrepancy"": 0.0, ""source_id"": ""kea_esco_2022_guide.pdf"", ""status"": ""공공기관 대표사업 보고값; 계약 유형만으로 실측·정산 입증 불가"", ""subtracted_saved_toe_year"": 217.1}"
+investment_review,1,"{""actual_om_krw_year"": null, ""energy_only_simple_ratio_years"": 4.072727272727272, ""id"": ""esco_army_led"", ""investment_krw"": 672000000, ""label"": ""육군▽▽▽▽부대 LED"", ""locator"": ""PDF143쪽/인쇄137쪽"", ""net_nox_kg"": null, ""net_pm25_kg"": null, ""reported_payback_years"": 4.1, ""reported_saved_energy_krw_year"": 165000000, ""reported_saved_toe_year"": 348.2, ""saved_kwh_year"": null, ""saved_toe_discrepancy"": 0.0, ""source_id"": ""kea_esco_2022_guide.pdf"", ""status"": ""공공기관 대표사업 보고값; 계약 유형만으로 실측·정산 입증 불가"", ""subtracted_saved_toe_year"": 348.2}"
+investment_review,2,"{""actual_om_krw_year"": null, ""energy_only_simple_ratio_years"": 2.583465818759936, ""id"": ""esco_cement_package"", ""investment_krw"": 6500000000, ""label"": ""□□양회 폐열·공정개선 묶음"", ""locator"": ""PDF144쪽/인쇄138쪽"", ""net_nox_kg"": null, ""net_pm25_kg"": null, ""reported_payback_years"": 2.6, ""reported_saved_energy_krw_year"": 2516000000, ""reported_saved_toe_year"": 4874, ""saved_kwh_year"": null, ""saved_toe_discrepancy"": 0.0, ""source_id"": ""kea_esco_2022_guide.pdf"", ""status"": ""공공기관 대표사업 보고값; 계약 유형만으로 실측·정산 입증 불가"", ""subtracted_saved_toe_year"": 4874.0}"
+investment_review,3,"{""actual_om_krw_year"": null, ""energy_only_simple_ratio_years"": 2.8634361233480177, ""id"": ""esco_food_compressor"", ""investment_krw"": 650000000, ""label"": ""OO식품 압축기·통합제어"", ""locator"": ""PDF145쪽/인쇄139쪽"", ""net_nox_kg"": null, ""net_pm25_kg"": null, ""reported_payback_years"": 2.9, ""reported_saved_energy_krw_year"": 227000000, ""reported_saved_toe_year"": 397.75, ""saved_kwh_year"": null, ""saved_toe_discrepancy"": 1.0, ""source_id"": ""kea_esco_2022_guide.pdf"", ""status"": ""공공기관 대표사업 보고값; 계약 유형만으로 실측·정산 입증 불가"", ""subtracted_saved_toe_year"": 396.75}"
+investment_review,4,"{""actual_om_krw_year"": null, ""additional_electric_kwh_year"": 132000, ""energy_and_reported_material_simple_ratio_years"": 1.602566909068404, ""energy_cost_discrepancy_krw"": 682.0, ""energy_only_simple_ratio_years"": 5.037244276331658, ""formula_energy_saving_krw_year"": 57769682.0, ""gas_avoided_nm3_year"": 74378, ""id"": ""sejin_ir_drying"", ""investment_krw"": 291000000, ""label"": ""부산 세진이앤드티 원적외선 건조"", ""locator"": ""개선효과/에너지·경제적 효과 표"", ""net_nox_kg"": null, ""net_pm25_kg"": null, ""reported_energy_saving_krw_year"": 57769000, ""reported_material_saving_krw_year"": 123814000, ""reported_payback_years"": 1.6, ""reported_saved_toe_year"": 45.56, ""source_id"": ""kncpc_ir_drying_289.html"", ""status"": ""도입 우수사례의 연간 활동·가격 보고값. 사업연도·원계량·지급원장·전체O&M 미공개"", ""subtracted_saved_toe_year"": 45.53}"
+investment_review,5,"{""actual_om_krw_year"": null, ""energy_only_simple_ratio_years"": 0.34376397671957976, ""formula_energy_saving_krw_year"": 60797528.0, ""formula_saved_nm3_year"": 70694.8, ""id"": ""cp_heat_recovery"", ""investment_krw"": 20900000, ""label"": ""광주 씨피코리아 냉각수 열회수"", ""locator"": ""개선효과/에너지·경제적 효과 표"", ""net_nox_kg"": null, ""net_pm25_kg"": null, ""raw_conflicting_price_unit"": ""860.00원/kWh"", ""reported_energy_saving_krw_year"": 60797528, ""reported_payback_years"": 0.3, ""reported_saved_nm3_year"": 70694, ""source_id"": ""kncpc_heat_recovery_185.html"", ""status"": ""열회수 도입 보고·2% 절감률 계산. 전후 연료 계량 차이 미공개""}"
+investment_review,6,"{""actual_om_krw_year"": null, ""id"": ""hd23_0"", ""intervention_count"": 4, ""investment_krw"": 70000000, ""label"": ""설비교체·보완"", ""locator"": ""PDF28쪽 2023년 에너지 절감활동 및 실적"", ""net_nox_kg"": null, ""net_pm25_kg"": null, ""saved_electric_kwh_year"": 916666.6666666666, ""source_id"": ""hd_infracore_2023_report.pdf"", ""status"": ""회사 사업군별 실적 보고, 개별 현장·설비 단독 성과 아님""}"
+investment_review,7,"{""actual_om_krw_year"": null, ""id"": ""hd23_1"", ""intervention_count"": 3, ""investment_krw"": 36000000, ""label"": ""운전관리 합리화"", ""locator"": ""PDF28쪽 2023년 에너지 절감활동 및 실적"", ""net_nox_kg"": null, ""net_pm25_kg"": null, ""saved_electric_kwh_year"": 833333.3333333333, ""source_id"": ""hd_infracore_2023_report.pdf"", ""status"": ""회사 사업군별 실적 보고, 개별 현장·설비 단독 성과 아님""}"
+investment_review,8,"{""actual_om_krw_year"": null, ""id"": ""hd23_2"", ""intervention_count"": 7, ""investment_krw"": 47000000, ""label"": ""조명 개선"", ""locator"": ""PDF28쪽 2023년 에너지 절감활동 및 실적"", ""net_nox_kg"": null, ""net_pm25_kg"": null, ""saved_electric_kwh_year"": 638888.8888888889, ""source_id"": ""hd_infracore_2023_report.pdf"", ""status"": ""회사 사업군별 실적 보고, 개별 현장·설비 단독 성과 아님""}"
+investment_review,9,"{""actual_om_krw_year"": null, ""id"": ""hd23_3"", ""intervention_count"": 3, ""investment_krw"": 4000000, ""label"": ""조업·공정개선"", ""locator"": ""PDF28쪽 2023년 에너지 절감활동 및 실적"", ""net_nox_kg"": null, ""net_pm25_kg"": null, ""saved_electric_kwh_year"": 55555.555555555555, ""source_id"": ""hd_infracore_2023_report.pdf"", ""status"": ""회사 사업군별 실적 보고, 개별 현장·설비 단독 성과 아님""}"

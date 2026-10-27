@@ -1,0 +1,434 @@
+﻿section,index,value_json
+document,0,"{
+  ""data_versions"": {
+    ""planning/farm_flux.py"": ""c3ce6545a1501fddbf7781ad1033785922853c6fb33218e3b9de8f0d92aae8e9"",
+    ""records.json"": ""c5939d299ac7668b4b3a8190ebd192d12377882ba877243ef91b793c56295b4d"",
+    ""reporting/farm_flux.py"": ""c5d9f7bbef4b159a064816b0ee462dffe8ef1f956cf9ce6162a8a19689d9793f"",
+    ""source_manifest.json"": ""53089192b88004fa4ba7e6dd6be1223dd7c2ba86f3d993483a7e64c363dcb9df""
+  },
+  ""limitations"": [
+    ""순배출은 같은 체적·수분 기준의 유량과 유입/배기 농도를 결합한 수지입니다. 유입 공기는 외기 대표값과 다를 수 있습니다. 바이패스·누설·다른 배출구가 빠지면 농장 전체 배출이 아닙니다."",
+    ""NH3는 ppm(부피분율), 직접 PM은 µg/m³입니다. NH3의 온도·압력은 체적유량과 같은 기준이어야 합니다. 건식/습식·표준/실제 상태의 불일치는 자동 보정하지 않습니다."",
+    ""장성 공개 자료는39회 측정의 회차 평균입니다. 시간별 원시 관측·회차별 정확한 측정시간은 확보되지 않았습니다. 회차 안의 평균유량×평균농도와 동시 곱의 평균은 다를 수 있습니다."",
+    ""원문 NH3 환산식의 T는 측정 공기온도로만 설명되어 위치가 불명확합니다. 선택한 실내/외기 온도 기준과 고도 기반100.4436kPa 적용은 재계산 가정입니다. 공표 EF를 덮어쓰지 않습니다."",
+    ""발표된 kg/두/년 계수는 표본 배출속도의 연환산입니다. 실제 연간 총배출 관측·대한민국 평균·현재 농장 계수가 아닙니다. 겨울 측정은 자돈/육성비육 각1회입니다."",
+    ""계절·사육군·돈사·기상·분뇨 조건이 다릅니다. 두 조건의 순배출 차이는 사료·환기·설비 정책의 인과효과가 아닙니다. 저단백 실험의 ppm 감소율을 질량 감축률로 적용하지 않습니다."",
+    ""TSP·PM10·PM2.5는 중첩 입경입니다. 서로 더하지 않습니다. 일부 원문 분획의 크기 역전과 n/a를 보존하며 임의로 정렬·보정·0 대체하지 않습니다."",
+    ""NH3와 직접 PM의 결과는2차 PM2.5 농도·지역 배출 감축·건강편익·전체 순편익으로 자동 전환되지 않습니다. 같은 사업의 실제 설치·운영 지급액은 미확보입니다.""
+  ],
+  ""method"": ""동일 기준의 유량×(배기−유입 농도) 수지. 구간별 곱을 시간 적분하며 음수 순흡수를 보존합니다. 농도에는 선형, 유량·농도를 함께 바꾸면 곱 관계입니다. 축분 질소 생성·휘산·기상 반응을 예측하는 학습·CFD 모형은 아닙니다."",
+  ""reference_snapshot"": {
+    ""age_days"": 23,
+    ""animals"": 313,
+    ""concentrations"": {
+      ""NH3"": {
+        ""background"": 0.0,
+        ""outlet"": 13.87,
+        ""reported_annualized_ef_kg_head_year"": 0.91,
+        ""reported_net"": 13.87,
+        ""unit"": ""ppm""
+      },
+      ""PM10"": {
+        ""background"": 20.63,
+        ""outlet"": 184.27,
+        ""reported_annualized_ef_kg_head_year"": 0.02,
+        ""reported_net"": 163.65,
+        ""unit"": ""µg/m³""
+      },
+      ""PM2.5"": {
+        ""background"": 10.88,
+        ""outlet"": 134.68,
+        ""reported_annualized_ef_kg_head_year"": 0.01,
+        ""reported_net"": 123.81,
+        ""unit"": ""µg/m³""
+      },
+      ""TSP"": {
+        ""background"": 35.03,
+        ""outlet"": 322.72,
+        ""reported_annualized_ef_kg_head_year"": 0.03,
+        ""reported_net"": 287.69,
+        ""unit"": ""µg/m³""
+      }
+    },
+    ""date"": ""2020-05-21"",
+    ""exact_measurement_hours"": null,
+    ""group"": ""piglet"",
+    ""group_label"": ""자돈"",
+    ""id"": ""piglet-2020-05-21"",
+    ""indoor_relative_humidity_pct"": 60.0,
+    ""indoor_temperature_c"": 27.9,
+    ""locator"": {
+      ""data_row_on_page"": 1,
+      ""pdf_page"": 2,
+      ""table"": ""S1""
+    },
+    ""measured_pressure_kpa"": null,
+    ""outdoor_relative_humidity_pct"": 54.5,
+    ""outdoor_temperature_c"": 23.6,
+    ""quality_flags"": [
+      ""PM10: 표시 반올림값의 차분과 공표EC 차이;원문값 보존"",
+      ""PM2.5: 표시 반올림값의 차분과 공표EC 차이;원문값 보존""
+    ],
+    ""raw_cells"": [
+      ""20.05.21"",
+      ""313"",
+      ""23"",
+      ""3394"",
+      ""23.6"",
+      ""54.5"",
+      ""27.9"",
+      ""60.0"",
+      ""0.00"",
+      ""35.03"",
+      ""20.63"",
+      ""10.88"",
+      ""13.87"",
+      ""322.72"",
+      ""184.27"",
+      ""134.68"",
+      ""13.87"",
+      ""0.91"",
+      ""287.69"",
+      ""0.03"",
+      ""163.65"",
+      ""0.02"",
+      ""123.81"",
+      ""0.01""
+    ],
+    ""source_assumed_pressure_kpa"": 100.4436,
+    ""source_id"": ""animals-13-03347-s001.zip"",
+    ""status"": ""공개 논문 회차 평균;원시 시간별 관측 아님"",
+    ""ventilation_m3_h"": 3394.0
+  },
+  ""request"": {
+    ""confirmed"": true,
+    ""hours"": null,
+    ""mode"": ""public"",
+    ""observation_id"": ""piglet-2020-05-21"",
+    ""period_note"": """",
+    ""pollutant"": ""NH3"",
+    ""question"": ""장성 돈사 공개 측정자료로 암모니아 시간당 배출량을 확인해줘"",
+    ""temperature_basis"": ""indoor""
+  },
+  ""research_snapshot"": {
+    ""intervention_references"": [
+      {
+        ""actual_feed_paid_krw"": null,
+        ""arithmetic_mean_phase_reduction_pct"": 44.35333333333333,
+        ""days"": 83,
+        ""head_per_room"": 48,
+        ""id"": ""nias-low-protein-2024"",
+        ""nh3_mass_reduction_kg"": null,
+        ""note"": ""47%의 가중 정의·각 단계 시간 미확보. 세 단계 단순평균과 다르며 임의로 고치지 않음. 농도효율을 질량효율로 전용 금지."",
+        ""outlet_nh3_ppm_control"": [
+          9.35,
+          10.3,
+          8.48
+        ],
+        ""outlet_nh3_ppm_treatment"": [
+          4.07,
+          6.08,
+          5.46
+        ],
+        ""reported_overall_reduction_pct"": 47,
+        ""reported_phase_reduction_pct"": [
+          56.48,
+          40.94,
+          35.64
+        ],
+        ""reuse"": ""공공누리2유형:출처표시·상업적 이용금지. 원문/이미지 외부 재배포 없음. 로컬 검토 사실·조건만 보존."",
+        ""room_count"": 2,
+        ""source_id"": ""nias_lowprotein_2024.hwpx"",
+        ""treatment_protein_change_percentage_points"": -4,
+        ""ventilation_m3_h"": null
+      },
+      {
+        ""actual_feed_paid_krw"": null,
+        ""cost_basis"": ""당시 실험사료 비용 산정;현재가격·실제지급 검증 아님"",
+        ""groups"": [
+          ""CON"",
+          ""P4"",
+          ""P5"",
+          ""LP5""
+        ],
+        ""id"": ""snu-phase-feed-2016"",
+        ""locator"": ""Table8 protein main effects"",
+        ""nh3_emissions_measured"": false,
+        ""note"": ""단백질 주효과 평균,에너지×단백질8개 조합 셀값 아님. 비용차이 통계적 유의성 미확인. 질소배설 Table6는 별도24두시험;NIAS2024농도시험과 같은 현장/돼지로 결합하지 않음."",
+        ""reported_13_week_feed_cost_krw_head"": [
+          87585,
+          84230,
+          87326,
+          82023
+        ],
+        ""reported_p_value"": 0.55,
+        ""source_id"": ""snu_phasefeed_2016.html""
+      }
+    ],
+    ""missing_fields"": [
+      ""회차별 정확한 측정시간"",
+      ""회차 안 동시 시간별 유량·농도 원시값"",
+      ""NH3환산T위치·유량 기준상태·수분 보정 상세"",
+      ""실제 돈방유입 농도(본문 외기언덕 대용)"",
+      ""같은현장 개입 전후·비교군"",
+      ""같은현장 실제 설치·운영 지급액"",
+      ""NH3→2차PM 농도반응·건강자료""
+    ],
+    ""seasonal_reference"": {
+      ""au_live_mass_kg"": 500,
+      ""days"": [
+        14,
+        16,
+        16
+      ],
+      ""head"": [
+        171,
+        161,
+        176
+      ],
+      ""intervention_control"": false,
+      ""labels"": [
+        ""여름2020"",
+        ""늦가을2019"",
+        ""겨울2019""
+      ],
+      ""locator"": ""Table1/3;Methods2.1;SupplementS4/S5"",
+      ""note"": ""같은 방의 다른 계절·사육군. 공표계절평균 곱으로 일별 배출을 재생하지 않음. 설치/운영 지급액 미확보."",
+      ""reported_nh3_g_day_au"": [
+        111.0,
+        125.0,
+        107.1
+      ],
+      ""reported_nh3_ppm"": [
+        11.0,
+        24.2,
+        26.8
+      ],
+      ""reported_ventilation_m3_h_head"": [
+        87.1,
+        44.3,
+        31.5
+      ],
+      ""same_animals"": false,
+      ""same_room"": true,
+      ""source_id"": ""groundchannel_2025.xml""
+    }
+  },
+  ""result"": {
+    ""actual_incremental_om_paid_krw"": null,
+    ""actual_installation_paid_krw"": null,
+    ""causal_policy_reduction_kg"": null,
+    ""diagnostic_annualized_ef_kg_head_year"": 0.9004033036467848,
+    ""full_net_benefit_krw"": null,
+    ""g_head_h"": 0.10278576525648228,
+    ""health_benefit_krw"": null,
+    ""kg_h"": 0.03217194452527895,
+    ""missing"": [],
+    ""period_mass_kg"": null,
+    ""published_annualized_ef_kg_head_year"": 0.91,
+    ""secondary_pm25_reduction_kg"": null
+  },
+  ""rows"": [
+    {
+      ""kg_h"": 0.03217194452527895,
+      ""missing"": [],
+      ""net_concentration"": 13.87,
+      ""observation_id"": ""piglet-2020-05-21""
+    }
+  ],
+  ""schema"": ""farm-flux-v1"",
+  ""source_snapshot"": {
+    ""archive_member"": {
+      ""bytes"": 222380,
+      ""name"": ""animals-2669095-SI.pdf"",
+      ""sha256"": ""4e8523e264ce90621905ca88347f929df32f30db592c6c39b6b59d0d07f2164c"",
+      ""source_id"": ""animals-13-03347-s001.zip""
+    },
+    ""as_of"": ""2026-10-24"",
+    ""attribution"": ""NIH NLM NCBI PMC Article Datasets와 원저자/학술지에 출처 표시.2026-10-24 수집시점 보존본;최신값 보장·기관 보증 아님."",
+    ""no_paid_cost_or_causal_join"": true,
+    ""schema"": ""farm-flux-manifest-v1"",
+    ""sources"": [
+      {
+        ""bytes"": 150906,
+        ""content_type"": ""application/xml"",
+        ""final_url"": ""https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10649674/fullTextXML"",
+        ""id"": ""commercial_2023.xml"",
+        ""method"": ""GET"",
+        ""path"": ""clicomap/data/raw/agri_followup_2026-10-24/commercial_2023.xml"",
+        ""retrieved_at_utc"": ""2026-10-23T15:45:16.399590+00:00"",
+        ""sha256"": ""e30d96065f87a0b3c411da00b4661a2eea3dff56c5bc217ed81b726eb538a10c"",
+        ""status_code"": 200,
+        ""title"": ""장성 상업돈사 관측 연구 (2023)"",
+        ""url"": ""https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10649674/fullTextXML""
+      },
+      {
+        ""bytes"": 206971,
+        ""declared_md5"": ""77412467c7cb2a48fc2c2a2aae96135a"",
+        ""id"": ""animals-13-03347-s001.zip"",
+        ""license_code"": ""CC BY"",
+        ""metadata_file"": ""PMC10649674.1-metadata.json"",
+        ""method"": ""GET"",
+        ""path"": ""clicomap/data/raw/agri_followup_2026-10-24/animals-13-03347-s001.zip"",
+        ""repository"": ""NIH NLM NCBI PMC Article Datasets, current public Cloud Service"",
+        ""retrieved_at_utc"": ""2026-10-23T15:51:13.534168+00:00"",
+        ""sha256"": ""ea2f47719dea26824325c05cb407935e2c762f05293fe07bf6e26ca919a0d0ac"",
+        ""source_article_id"": ""PMC10649674"",
+        ""status_code"": 200,
+        ""title"": ""장성 측정별 보충자료 (공개 NLM,2023)"",
+        ""url"": ""https://pmc-oa-opendata.s3.amazonaws.com/PMC10649674.1/animals-13-03347-s001.zip?md5=77412467c7cb2a48fc2c2a2aae96135a""
+      },
+      {
+        ""bytes"": 1150,
+        ""id"": ""PMC10649674.1-metadata.json"",
+        ""method"": ""GET"",
+        ""path"": ""clicomap/data/raw/agri_followup_2026-10-24/PMC10649674.1-metadata.json"",
+        ""retrieved_at_utc"": ""2026-10-23T15:50:51.602672+00:00"",
+        ""sha256"": ""1515ac68e86f8d30a0b658a76e101df6b9f85733f62e134724ac54324eef1dac"",
+        ""status_code"": 200,
+        ""title"": ""NLM 공개자료 버전·이용조건 메타데이터"",
+        ""url"": ""https://pmc-oa-opendata.s3.amazonaws.com/PMC10649674.1/PMC10649674.1.json""
+      },
+      {
+        ""bytes"": 131626,
+        ""content_type"": ""application/xml"",
+        ""final_url"": ""https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12248801/fullTextXML"",
+        ""id"": ""groundchannel_2025.xml"",
+        ""method"": ""GET"",
+        ""path"": ""clicomap/data/raw/agri_followup_2026-10-24/groundchannel_2025.xml"",
+        ""retrieved_at_utc"": ""2026-10-23T15:45:16.296321+00:00"",
+        ""sha256"": ""43f6eb011909f31aebd390d0f029907002d79f1d9d6e8da7291e4ce1de963672"",
+        ""status_code"": 200,
+        ""title"": ""국내 지하채널 돈사 계절 관측 (2025)"",
+        ""url"": ""https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12248801/fullTextXML""
+      },
+      {
+        ""bytes"": 819309,
+        ""declared_md5"": ""d622ca7254897e635fe325ecafce90fc"",
+        ""id"": ""animals-15-01892-s001.zip"",
+        ""license_code"": ""CC BY"",
+        ""metadata_file"": ""PMC12248801.1-metadata.json"",
+        ""method"": ""GET"",
+        ""path"": ""clicomap/data/raw/agri_followup_2026-10-24/animals-15-01892-s001.zip"",
+        ""repository"": ""NIH NLM NCBI PMC Article Datasets, current public Cloud Service"",
+        ""retrieved_at_utc"": ""2026-10-23T15:51:14.018309+00:00"",
+        ""sha256"": ""6d42791ee1216324f3e51feb53f4e376503aa18eab028774029ffddaa2f880dc"",
+        ""source_article_id"": ""PMC12248801"",
+        ""status_code"": 200,
+        ""title"": ""지하채널 돈사 보충자료 (공개 NLM,2025)"",
+        ""url"": ""https://pmc-oa-opendata.s3.amazonaws.com/PMC12248801.1/animals-15-01892-s001.zip?md5=d622ca7254897e635fe325ecafce90fc""
+      },
+      {
+        ""bytes"": 101067,
+        ""content_type"": ""text/html;charset=utf-8"",
+        ""final_url"": ""https://www.nias.go.kr/front/atis_FarmingApply_view.do?cmCode=M091023194037455&otptCode=CIEA014383"",
+        ""id"": ""nias_lowprotein_2024.html"",
+        ""method"": ""GET"",
+        ""path"": ""clicomap/data/raw/agri_followup_2026-10-23/nias_lowprotein_2024.html"",
+        ""retrieved_at_utc"": ""2026-10-23T11:33:04.639186+00:00"",
+        ""sha256"": ""021221803d561217b2d8558fc6964ed75108c8e973613808396d0b7a8052cdf6"",
+        ""status_code"": 200,
+        ""title"": ""국립축산과학원 저단백 사료 공식 안내 (2024)"",
+        ""url"": ""https://www.nias.go.kr/front/atis_FarmingApply_view.do?cmCode=M091023194037455&otptCode=CIEA014383""
+      },
+      {
+        ""bytes"": 259234,
+        ""content_type"": ""application/octet-stream;charset=UTF-8"",
+        ""final_url"": ""https://atis.rda.go.kr/sys/file/extrlDownloadFile.do?extrlAtchFileId=c0a4cd3f-637a-46c4-8824-ab9e63d0ef9f&fileNmOpt=N"",
+        ""id"": ""nias_lowprotein_2024.hwpx"",
+        ""method"": ""GET"",
+        ""path"": ""clicomap/data/raw/agri_followup_2026-10-23/nias_lowprotein_2024.hwpx"",
+        ""retrieved_at_utc"": ""2026-10-23T11:33:05.291044+00:00"",
+        ""sha256"": ""3a77b3626f698fb272289257d3c12202359f8c960475512375b00014d13393f4"",
+        ""status_code"": 200,
+        ""title"": ""국립축산과학원 저단백 사료 실험 (2024)"",
+        ""url"": ""https://atis.rda.go.kr/sys/file/extrlDownloadFile.do?extrlAtchFileId=c0a4cd3f-637a-46c4-8824-ab9e63d0ef9f&fileNmOpt=N""
+      },
+      {
+        ""bytes"": 232746,
+        ""content_type"": ""text/html; charset=UTF-8"",
+        ""final_url"": ""https://www.ejast.org/archive/view_article?pid=jast-58-0-37"",
+        ""id"": ""snu_phasefeed_2016.html"",
+        ""method"": ""GET"",
+        ""path"": ""clicomap/data/raw/agri_followup_2026-10-23/snu_phasefeed_2016.html"",
+        ""retrieved_at_utc"": ""2026-10-23T11:33:04.675185+00:00"",
+        ""sha256"": ""ce70f883eba036580d46a268d4515f6a25efb76a15374923a65599076b65c704"",
+        ""status_code"": 200,
+        ""title"": ""국내 단계별 사료·질소수지·비용 실험 (2016)"",
+        ""url"": ""https://www.ejast.org/archive/view_article?pid=jast-58-0-37""
+      }
+    ]
+  }
+}"
+metric,0,"{
+  ""값"": ""0.0321719"",
+  ""구분"": ""공개 회차 평균+기준상태 가정"",
+  ""단위"": ""kg/h"",
+  ""항목"": ""회차 평균의 순배출속도""
+}"
+metric,1,"{
+  ""값"": ""0.102786"",
+  ""구분"": ""당일 보고 두수 사용"",
+  ""단위"": ""g/두/h"",
+  ""항목"": ""두당 순배출속도""
+}"
+metric,2,"{
+  ""값"": ""미산출"",
+  ""구분"": ""시간 입력 시에만 가상 기간 적분"",
+  ""단위"": ""kg"",
+  ""항목"": ""명시한 시간 전용 질량""
+}"
+metric,3,"{
+  ""값"": ""0.91"",
+  ""구분"": ""실제 연간 총배출 아님"",
+  ""단위"": ""kg/두/년"",
+  ""항목"": ""원문 공표 연환산 계수""
+}"
+metric,4,"{
+  ""값"": ""0.900403"",
+  ""구분"": ""공표값을 대체하지 않음"",
+  ""단위"": ""kg/두/년"",
+  ""항목"": ""재계산 연환산 감사값""
+}"
+metric,5,"{
+  ""값"": ""미산출"",
+  ""구분"": ""미확보"",
+  ""단위"": ""원"",
+  ""항목"": ""같은 사업 실제 설치 지급액""
+}"
+metric,6,"{
+  ""값"": ""미산출"",
+  ""구분"": ""미확보"",
+  ""단위"": ""원"",
+  ""항목"": ""같은 사업 실제 증분운영 지급액""
+}"
+metric,7,"{
+  ""값"": ""미산출"",
+  ""구분"": ""수지 차이와 구분"",
+  ""단위"": ""kg"",
+  ""항목"": ""정책 인과 감축량""
+}"
+metric,8,"{
+  ""값"": ""미산출"",
+  ""구분"": ""대기화학 미연결"",
+  ""단위"": ""kg"",
+  ""항목"": ""2차 PM2.5 감축""
+}"
+metric,9,"{
+  ""값"": ""미산출"",
+  ""구분"": ""노출·역학 미연결"",
+  ""단위"": ""원"",
+  ""항목"": ""건강편익""
+}"
+metric,10,"{
+  ""값"": ""미산출"",
+  ""구분"": ""미산출"",
+  ""단위"": ""원"",
+  ""항목"": ""전체 순편익""
+}"
+interval,0,"{
+  ""kg_h"": 0.03217194452527895,
+  ""missing"": [],
+  ""net_concentration"": 13.87,
+  ""observation_id"": ""piglet-2020-05-21""
+}"

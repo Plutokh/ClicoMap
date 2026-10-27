@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "source_count": 14,
+  "regions": [
+    {
+      "region_code": "26",
+      "region": "부산",
+      "volume_records": 18672,
+      "speed_records": 2112,
+      "volume_locations": 108,
+      "speed_locations": 66,
+      "volume_site_numbers": 98,
+      "location_note": "부산 명칭은 본선·램프 포함, 대구 속도 명칭은 방향·구간 포함. 행 수를 독립 지점 수로 합산하지 않음.",
+      "fuel_matched": false,
+      "model_month_matched": false,
+      "fleet_vkt_observed": false,
+      "point_link_time_join_verified": false,
+      "status": "observed_roads_conditional_transfer_only"
+    },
+    {
+      "region_code": "27",
+      "region": "대구",
+      "volume_records": 132,
+      "speed_records": 2880,
+      "volume_locations": 21,
+      "speed_locations": 120,
+      "volume_site_numbers": "",
+      "location_note": "부산 명칭은 본선·램프 포함, 대구 속도 명칭은 방향·구간 포함. 행 수를 독립 지점 수로 합산하지 않음.",
+      "fuel_matched": false,
+      "model_month_matched": false,
+      "fleet_vkt_observed": false,
+      "point_link_time_join_verified": false,
+      "status": "observed_roads_conditional_transfer_only"
+    },
+    {
+      "region_code": "28",
+      "region": "인천",
+      "volume_records": 51,
+      "speed_records": 684,
+      "volume_locations": 51,
+      "speed_locations": 57,
+      "volume_site_numbers": "",
+      "location_note": "부산 명칭은 본선·램프 포함, 대구 속도 명칭은 방향·구간 포함. 행 수를 독립 지점 수로 합산하지 않음.",
+      "fuel_matched": false,
+      "model_month_matched": false,
+      "fleet_vkt_observed": false,
+      "point_link_time_join_verified": false,
+      "status": "observed_roads_conditional_transfer_only"
+    }
+  ],
+  "class_total_mismatches": [],
+  "busan_empty_hourly_speed_cells": 18672,
+  "volume_missing_total": 0,
+  "volume_observed_zero": 49,
+  "busan_outside_or_unverified_hours": 4848,
+  "speed_missing": 1,
+  "speed_nonpositive": 37,
+  "source_hashes": {
+    "incheon_2024_part1.pdf": "0f7ed0edc235ab3d5cad9a3e1d653a0e9c58583b5ffc7f528c82f4f7e7a4ca06",
+    "incheon_2024_part2.pdf": "2cea3b531a62f379c0bb2a7e9a412414345fee88687706d830796a62d5786c38",
+    "daegu_2024_report.pdf": "2773df38e3b952174d9a0d315dffd6d712b158a0b06c67d2b55a5ac1f3e1211c",
+    "daegu_speed_page.html": "8e12eade0b7f4cac290e5a1a10e34bee96dc6e390b018e95fd5bc0b8c79a7960",
+    "daegu_volume_page.html": "52be7e2abf799ff2d37c156a1ecda539125421674ecc2931a388f15bf398a634",
+    "busan_2024_volume.pdf": "d0f860f3befe6c6d1776a8521515fe46bcfa6a63f92dca481f7aab2e92428b54",
+    "busan_2024_volume.xlsx": "10439bc663ce80d0bf091f4dff15d78c8da6e50401bf34b25e979ef7dbad6d98",
+    "busan_2024_speed.pdf": "842c86c56e38e71de526da28cb6e4ce78d374b9aa46570649d0d03e781d0f70f",
+    "daegu_speed_20241024.json": "cc4875aaa2c2068805dcdeedbd2515d15d316c4b2531a3d470327fca067aded4",
+    "daegu_vds7_20241024.json": "2131d34f8e8de73b97f766fd94147f1246be96b702519d82512feb03d06cd823",
+    "busan_2024_page.html": "45766f0baa834ac51eb06c1b0db26ab145cf0d25d8dee4bd72681525ce9b17a4",
+    "incheon_2024_page.html": "d71f1d7b5a5db8811e21064d790ac2a6df599752ecd6fb68b0ab9fbcaea52320",
+    "daegu_intro.html": "68d04515dca7202ae65f35864dc09e2421b05a713e1b63d8983da862b5c1d6a4",
+    "daegu_traffic_page.html": "d3fc926f798afad4586cb4bfedc8b5f926de2119e4bbac7452c027c60539dd38"
+  },
+  "outputs": {
+    "busan_survey_windows.csv": "4ed12f94b8a52530de2a9e217edc92652e212ed8890526bea40a14553b810895",
+    "coverage.csv": "5b4682acdec6069c42cff7b64f55a4d0f004ed363dbb3c590d39c3d8b3eed302",
+    "join_assessment.json": "4453b3fcb08590a185b6dfc9b4d07580e3487f1e168f69f702cee82751a74af6",
+    "source_catalog.json": "258179177c7b2c0347516b820ff7f840617b5dadbf58437f73a5fe1ab878c96e",
+    "source_manifest.json": "d58b3f8946db797ec7278827b328cce6edf23474f1241e75bf0caa2fca70217d",
+    "speed_records.csv": "96012ea2796c65a0b4563e4398b5322b3e49db1351f750c9b55681a2239afe54",
+    "volume_records.csv": "a2cf793f90bd95b42c86940da458b0999e27d2cc2c8e7aed745ab8a0d3606ecd"
+  }
+}

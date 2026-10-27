@@ -1,0 +1,2391 @@
+{
+  "actual_policy_effect_verified": false,
+  "conditional_effect": null,
+  "context": {
+    "boundary": "현장·사업 미선정",
+    "period": "미정",
+    "pollutant": "정책별 대상은 검토표 참조",
+    "region": "미정 (전국 공통 자료 요건)"
+  },
+  "costs_to_review": [
+    "설계·인허가·설치 수량×단가",
+    "설비·배전·토목·연계 공사",
+    "에너지·용수·약품",
+    "운영 인력·측정·이행 점검",
+    "정비·필터·촉매 교체와 폐기",
+    "휴업·대체운송·생산 손실",
+    "교체 연도·잔존가치·해체",
+    "수입·절감액·보조금·요금의 부담 주체와 중복"
+  ],
+  "finance": null,
+  "issues": [
+    "모든 현장 자료는 미확보 상태. 방법론 원문 확보와 지역 정책효과 검증은 별개입니다.",
+    "효과·비용 비교 순위 미산출; 동일 사업·기간 원장과 검증된 입력 필요."
+  ],
+  "kind": "policy_assessment",
+  "limitation": "지역 대기농도·2차 생성·건강편익은 미산출입니다. 검증된 배출-농도 연결, 인구·기저발생률·평가기간에 맞는 건강반응이 추가로 필요합니다.",
+  "local_data": [
+    {
+      "pathway": "단기 차량 통행규제·저배출구역",
+      "pathway_id": "vehicle_restriction",
+      "reference": "",
+      "requirement": "링크별 차종·연료·제작연월 VKT와 속도분포",
+      "status": "미확보"
+    },
+    {
+      "pathway": "단기 차량 통행규제·저배출구역",
+      "pathway_id": "vehicle_restriction",
+      "reference": "",
+      "requirement": "규제대상·면제·준수·우회량",
+      "status": "미확보"
+    },
+    {
+      "pathway": "전기·수소 차량 전환과 조기폐차 투자",
+      "pathway_id": "fleet_transition",
+      "reference": "",
+      "requirement": "대체·잔존 차량군 연도별 VKT",
+      "status": "미확보"
+    },
+    {
+      "pathway": "전기·수소 차량 전환과 조기폐차 투자",
+      "pathway_id": "fleet_transition",
+      "reference": "",
+      "requirement": "자연교체율",
+      "status": "미확보"
+    },
+    {
+      "pathway": "전기·수소 차량 전환과 조기폐차 투자",
+      "pathway_id": "fleet_transition",
+      "reference": "",
+      "requirement": "구매·유지비",
+      "status": "미확보"
+    },
+    {
+      "pathway": "전기·수소 차량 전환과 조기폐차 투자",
+      "pathway_id": "fleet_transition",
+      "reference": "",
+      "requirement": "충전 이용·전력계수",
+      "status": "미확보"
+    },
+    {
+      "pathway": "혼잡통행료·주차요금 조정",
+      "pathway_id": "demand_pricing",
+      "reference": "",
+      "requirement": "OD·시간가치·요금탄력성",
+      "status": "미확보"
+    },
+    {
+      "pathway": "혼잡통행료·주차요금 조정",
+      "pathway_id": "demand_pricing",
+      "reference": "",
+      "requirement": "대체수단·노선별 용량",
+      "status": "미확보"
+    },
+    {
+      "pathway": "혼잡통행료·주차요금 조정",
+      "pathway_id": "demand_pricing",
+      "reference": "",
+      "requirement": "우회경로·형평성",
+      "status": "미확보"
+    },
+    {
+      "pathway": "대중교통 증편·환승·보행·자전거 전환",
+      "pathway_id": "mode_shift",
+      "reference": "",
+      "requirement": "수단별 승객km·점유율·신규승객의 이전 수단",
+      "status": "미확보"
+    },
+    {
+      "pathway": "대중교통 증편·환승·보행·자전거 전환",
+      "pathway_id": "mode_shift",
+      "reference": "",
+      "requirement": "증편 차량km·에너지",
+      "status": "미확보"
+    },
+    {
+      "pathway": "재택·공동배송·화물 시간조정",
+      "pathway_id": "telework_logistics",
+      "reference": "",
+      "requirement": "통근·배송 OD·적재율·공차율·재배송·추가 비업무 이동",
+      "status": "미확보"
+    },
+    {
+      "pathway": "신호 최적화·공회전 제한·친환경 운전",
+      "pathway_id": "traffic_operations",
+      "reference": "",
+      "requirement": "초단위 속도·가속·정지·엔진부하",
+      "status": "미확보"
+    },
+    {
+      "pathway": "신호 최적화·공회전 제한·친환경 운전",
+      "pathway_id": "traffic_operations",
+      "reference": "",
+      "requirement": "공회전 시간",
+      "status": "미확보"
+    },
+    {
+      "pathway": "신호 최적화·공회전 제한·친환경 운전",
+      "pathway_id": "traffic_operations",
+      "reference": "",
+      "requirement": "재혼잡·유발수요",
+      "status": "미확보"
+    },
+    {
+      "pathway": "고배출 차량 선별·정비·DPF/SCR",
+      "pathway_id": "inspection_repair",
+      "reference": "",
+      "requirement": "고배출 분포·장치 정상가동·정비 전후 실주행",
+      "status": "미확보"
+    },
+    {
+      "pathway": "고배출 차량 선별·정비·DPF/SCR",
+      "pathway_id": "inspection_repair",
+      "reference": "",
+      "requirement": "검사 선택편향",
+      "status": "미확보"
+    },
+    {
+      "pathway": "도로 진공청소·세척·재비산먼지 관리",
+      "pathway_id": "road_cleaning",
+      "reference": "",
+      "requirement": "구간별 미사부하량·차량중량·VKT·강우·청소 전후 재축적",
+      "status": "미확보"
+    },
+    {
+      "pathway": "도로 진공청소·세척·재비산먼지 관리",
+      "pathway_id": "road_cleaning",
+      "reference": "",
+      "requirement": "장비 운행·물",
+      "status": "미확보"
+    },
+    {
+      "pathway": "공사장 살수·세륜·방진막·공정조정",
+      "pathway_id": "construction_dust",
+      "reference": "",
+      "requirement": "토공면적·토사량·토양수분·풍속·공정시간",
+      "status": "미확보"
+    },
+    {
+      "pathway": "공사장 살수·세륜·방진막·공정조정",
+      "pathway_id": "construction_dust",
+      "reference": "",
+      "requirement": "세륜수·살수 빈도·실측효율",
+      "status": "미확보"
+    },
+    {
+      "pathway": "야적장·항만 분진 화물 밀폐·방풍·이송 개선",
+      "pathway_id": "stockpiles",
+      "reference": "",
+      "requirement": "저장면적·취급톤수·입도·풍속·수분·하역방식·포집풍량",
+      "status": "미확보"
+    },
+    {
+      "pathway": "비포장 도로 포장·노면 안정화·속도관리",
+      "pathway_id": "unpaved_surfaces",
+      "reference": "",
+      "requirement": "비포장 구간 길이·교통량·차량중량·토양입도·습윤일",
+      "status": "미확보"
+    },
+    {
+      "pathway": "타이어·브레이크·차량중량 관리",
+      "pathway_id": "nonexhaust",
+      "reference": "",
+      "requirement": "중량·제동패턴·회생제동·타이어 종류별 마모·입경분율",
+      "status": "미확보"
+    },
+    {
+      "pathway": "건설기계 엔진교체·전동화",
+      "pathway_id": "construction_equipment",
+      "reference": "",
+      "requirement": "장비별 출력kW·연식·가동시간·부하율·배기등급",
+      "status": "미확보"
+    },
+    {
+      "pathway": "건설기계 엔진교체·전동화",
+      "pathway_id": "construction_equipment",
+      "reference": "",
+      "requirement": "충전·배터리",
+      "status": "미확보"
+    },
+    {
+      "pathway": "노후 농업기계 교체·전동화",
+      "pathway_id": "farm_machinery",
+      "reference": "",
+      "requirement": "기종·출력·연식별 경작일·가동시간·부하",
+      "status": "미확보"
+    },
+    {
+      "pathway": "노후 농업기계 교체·전동화",
+      "pathway_id": "farm_machinery",
+      "reference": "",
+      "requirement": "공동 이용률",
+      "status": "미확보"
+    },
+    {
+      "pathway": "정박 선박 육상전원 AMP 투자",
+      "pathway_id": "shore_power",
+      "reference": "",
+      "requirement": "선박별 접안시간·보조엔진 부하·연료·전원 호환성·실이용률·시간대 전력계수",
+      "status": "미확보"
+    },
+    {
+      "pathway": "선박 저속운항·입출항 대기 최적화",
+      "pathway_id": "vessel_speed",
+      "reference": "",
+      "requirement": "AIS 궤적·속력·엔진 출력·설계속도·저부하 보정·정박/대기시간",
+      "status": "미확보"
+    },
+    {
+      "pathway": "저유황 연료·선박 엔진/후처리 전환",
+      "pathway_id": "clean_marine_fuel",
+      "reference": "",
+      "requirement": "연료 황함량·소비량·엔진등급·운항시간·장치가동·슬립",
+      "status": "미확보"
+    },
+    {
+      "pathway": "항만 하역장비·야드트랙터 전동화",
+      "pathway_id": "cargo_equipment",
+      "reference": "",
+      "requirement": "장비별 시간·부하·엔진출력·연식",
+      "status": "미확보"
+    },
+    {
+      "pathway": "항만 하역장비·야드트랙터 전동화",
+      "pathway_id": "cargo_equipment",
+      "reference": "",
+      "requirement": "충전패턴·인프라 가동률",
+      "status": "미확보"
+    },
+    {
+      "pathway": "공항 지상장비 전동화·항공기 지상전원·철도 저감",
+      "pathway_id": "airport_rail",
+      "reference": "",
+      "requirement": "GSE 가동·APU 이용시간·항공 LTO·철도 연료/전력·운송 대체량",
+      "status": "미확보"
+    },
+    {
+      "pathway": "여과집진·전기집진·습식집진 개선",
+      "pathway_id": "stack_particle_control",
+      "reference": "",
+      "requirement": "굴뚝별 유량·입경별 입/출구 농도·가동시간·기존 제어율·차압·전력",
+      "status": "미확보"
+    },
+    {
+      "pathway": "저NOx 버너·SCR·SNCR",
+      "pathway_id": "low_nox_scr",
+      "reference": "",
+      "requirement": "시설·연료·부하별 NOx·가동시간·온도창·촉매수명·암모니아 슬립",
+      "status": "미확보"
+    },
+    {
+      "pathway": "탈황·저유황 연료 전환",
+      "pathway_id": "desulfurization",
+      "reference": "",
+      "requirement": "연료 소비·황함량·회분·탈황 전후 배출·석회석/폐수·전력",
+      "status": "미확보"
+    },
+    {
+      "pathway": "산업 보일러·공정열 청정연료·전기 전환",
+      "pathway_id": "industrial_fuel_switch",
+      "reference": "",
+      "requirement": "동일 생산량의 열수요·효율·연료/전력계수·계통부하·설비수명",
+      "status": "미확보"
+    },
+    {
+      "pathway": "사업장 단기 가동조정·계절관리",
+      "pathway_id": "industrial_operation",
+      "reference": "",
+      "requirement": "시설별 시간별 생산·연료·배출·기동정지·재고·대체생산",
+      "status": "미확보"
+    },
+    {
+      "pathway": "석탄발전 감축·청정전원·효율 투자",
+      "pathway_id": "power_dispatch",
+      "reference": "",
+      "requirement": "시간별 발전·수요·급전·송전제약·연료·배출·한계발전 대체",
+      "status": "미확보"
+    },
+    {
+      "pathway": "공정 밀폐·국소 포집·원료/공정 전환",
+      "pathway_id": "process_capture",
+      "reference": "",
+      "requirement": "시설별 생산톤·원료성상·공정 배출계수·포집률·압력·제어기",
+      "status": "미확보"
+    },
+    {
+      "pathway": "가정용 친환경 보일러·히트펌프",
+      "pathway_id": "clean_boiler",
+      "reference": "",
+      "requirement": "건물별 열수요·연료·보일러 효율·부하별 EF·히트펌프 COP·전력",
+      "status": "미확보"
+    },
+    {
+      "pathway": "단열·창호·냉난방 효율·열수요 관리",
+      "pathway_id": "building_efficiency",
+      "reference": "",
+      "requirement": "건물 용도·면적·기온·점유·연료별 에너지·개보수 전후 사용",
+      "status": "미확보"
+    },
+    {
+      "pathway": "가스열펌프 GHP 후처리·전기 전환",
+      "pathway_id": "ghp_control",
+      "reference": "",
+      "requirement": "가스엔진 출력·시간·부하별 배출·장치 내구·교체 전력수요",
+      "status": "미확보"
+    },
+    {
+      "pathway": "화목난로·보일러 교체·사용 개선",
+      "pathway_id": "wood_heating",
+      "reference": "",
+      "requirement": "연료 질량·수분·난방일·기종·연소조건·교체·사용 지속률",
+      "status": "미확보"
+    },
+    {
+      "pathway": "음식점·급식실 조리매연 포집·정화",
+      "pathway_id": "cooking_fumes",
+      "reference": "",
+      "requirement": "조리량·메뉴·연료·조리방법·덕트풍량·포집률·장치 입/출구·필터 유지",
+      "status": "미확보"
+    },
+    {
+      "pathway": "저VOC 도료·접착제·수성/분체 공정",
+      "pathway_id": "low_voc_products",
+      "reference": "",
+      "requirement": "제품 사용량·VOC 함량·도장면적·전이효율·고형분·화학종·방지시설",
+      "status": "미확보"
+    },
+    {
+      "pathway": "석유화학 누출검사·수리 LDAR",
+      "pathway_id": "ldar",
+      "reference": "",
+      "requirement": "밸브·플랜지 수·누출율/농도·수리기간·재발·화학종·기기 검출한계",
+      "status": "미확보"
+    },
+    {
+      "pathway": "인쇄·세탁 용제 회수·흡착/산화 설비",
+      "pathway_id": "solvent_recovery",
+      "reference": "",
+      "requirement": "용제 투입/회수/폐기량·포집풍량·파과·재생/교체주기·조업시간",
+      "status": "미확보"
+    },
+    {
+      "pathway": "주유소·저유소 유증기 회수",
+      "pathway_id": "vapor_recovery",
+      "reference": "",
+      "requirement": "취급연료량·온도·증기압·탱크형식·회수설비 시험·고장/점검",
+      "status": "미확보"
+    },
+    {
+      "pathway": "비료 최적 시비·깊이 거름주기",
+      "pathway_id": "fertilizer_management",
+      "reference": "",
+      "requirement": "작물·면적·질소 투입·비종·시기·깊이·토양pH/수분·기온",
+      "status": "미확보"
+    },
+    {
+      "pathway": "축분 저장 덮개·신속처리·살포 개선",
+      "pathway_id": "manure_management",
+      "reference": "",
+      "requirement": "축종·사육두수·배설 질소·주거/저장/처리/살포 경로·기간·온도·pH",
+      "status": "미확보"
+    },
+    {
+      "pathway": "질소저감 사료·사육방식 개선",
+      "pathway_id": "low_nitrogen_feed",
+      "reference": "",
+      "requirement": "축종·성장단계·섭취 단백질/아미노산·질소 배설·출하량",
+      "status": "미확보"
+    },
+    {
+      "pathway": "가축분뇨 바이오가스·공동처리 투자",
+      "pathway_id": "biogas",
+      "reference": "",
+      "requirement": "투입 분뇨·공정 질소/탄소수지·누출·소화액 저장/살포·연소배출·열전력 판매",
+      "status": "미확보"
+    },
+    {
+      "pathway": "영농잔재물 파쇄·수거·불법소각 대체",
+      "pathway_id": "open_burning",
+      "reference": "",
+      "requirement": "작물별 잔재물량·실제 소각비율·수분·수거 참여·대체처리·장비연료",
+      "status": "미확보"
+    },
+    {
+      "pathway": "소각시설 연소·후처리 개선·폐기물 감량",
+      "pathway_id": "waste_control",
+      "reference": "",
+      "requirement": "폐기물 성상·투입톤수·발열량·운전조건·굴뚝유량·장치 전후·대체처리",
+      "status": "미확보"
+    },
+    {
+      "pathway": "공기정화·환기·필터 성능 개선",
+      "pathway_id": "indoor_filtration",
+      "reference": "",
+      "requirement": "실내외 동시농도·침기·환기량·실체적·CADR·사용시간·점유·필터교체",
+      "status": "미확보"
+    },
+    {
+      "pathway": "지하역사·터널·철도 마모먼지 관리",
+      "pathway_id": "subway_air",
+      "reference": "",
+      "requirement": "열차 운행·마모·터널/승강장 농도·풍량·스크린도어·이용자 체류",
+      "status": "미확보"
+    },
+    {
+      "pathway": "취약계층 알림·쉼터·마스크·활동시간 조정",
+      "pathway_id": "alerts_shelters",
+      "reference": "",
+      "requirement": "개인 시간활동·기저 노출·실제 참여/착용·실내 농도·취약성",
+      "status": "미확보"
+    },
+    {
+      "pathway": "도시숲·완충녹지·바람길·배치 개선",
+      "pathway_id": "green_barriers",
+      "reference": "",
+      "requirement": "거리 협곡 형상·풍향풍속·수관/공극률·침착·꽃가루·생물 VOC·사람 위치",
+      "status": "미확보"
+    },
+    {
+      "pathway": "측정망·센서·사업장 점검 투자",
+      "pathway_id": "monitor_enforce",
+      "reference": "",
+      "requirement": "교정·검출한계·가동률·위치·적발→수리→준수 변화·대조군",
+      "status": "미확보"
+    },
+    {
+      "pathway": "지역별 복합정책·비상저감·산업입지 계획",
+      "pathway_id": "regional_package",
+      "reference": "",
+      "requirement": "모든 조치의 시설/차량 대상·같은 기준선·시행순서·이전·누출·기상·배경농도",
+      "status": "미확보"
+    }
+  ],
+  "method_sources": [
+    {
+      "bytes": 843225,
+      "content_type": "application/pdf",
+      "form": null,
+      "method": "GET",
+      "name": "epa_stack_mass.pdf",
+      "retrieved_at_utc": "2026-10-22T17:21:02.681961+00:00",
+      "role": "공개 기술식 근거; 지역 실측·사업 단가 아님",
+      "sha256": "e8092611a1909a2c566ad1404aaf0b327297acc7ba68d2ebc0a7f18b33e88588",
+      "source_page": "https://www.epa.gov/sites/production/files/2015-05/documents/plain_english_guide_to_the_part_75_rule.pdf",
+      "status_code": 200,
+      "url": "https://www.epa.gov/sites/production/files/2015-05/documents/plain_english_guide_to_the_part_75_rule.pdf"
+    },
+    {
+      "bytes": 356775,
+      "content_type": "application/pdf; charset=ISO-8859-1",
+      "form": null,
+      "method": "GET",
+      "name": "epa_indoor_model.pdf",
+      "retrieved_at_utc": "2026-10-22T17:21:34.272076+00:00",
+      "role": "공개 기술식 근거; 지역 실측·사업 단가 아님",
+      "sha256": "9a3d08605a13f7a8ba634d086a7928c9740f95102b99b95ec24198f20defbadc",
+      "source_page": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P100LTIP.pdf",
+      "status_code": 200,
+      "url": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P100LTIP.pdf"
+    },
+    {
+      "bytes": 1832486,
+      "content_type": "application/pdf; charset=ISO-8859-1",
+      "form": null,
+      "method": "GET",
+      "name": "epa_shore_assessment.pdf",
+      "retrieved_at_utc": "2026-10-22T17:21:04.321190+00:00",
+      "role": "공개 기술식 근거; 지역 실측·사업 단가 아님",
+      "sha256": "7e7a9c7eb425114972ed92e40d569ea951f50c75276d855fb3124e7ab8b2006e",
+      "source_page": "https://www.epa.gov/ports-initiative/shore-power-technology-assessment-us-ports",
+      "status_code": 200,
+      "url": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P1016C86.pdf"
+    },
+    {
+      "bytes": 621665,
+      "content_type": "application/pdf",
+      "form": null,
+      "method": "GET",
+      "name": "doe_heat_pump.pdf",
+      "retrieved_at_utc": "2026-10-22T17:21:03.471973+00:00",
+      "role": "공개 기술식 근거; 지역 실측·사업 단가 아님",
+      "sha256": "f8261c534fc570fdd047d1f7f4a43601725a12fa898f2056fa2561a567a0821b",
+      "source_page": "https://www.energy.gov/sites/default/files/2022-11/Calculating%205F%20Heat%20Pump%20Performance.pdf",
+      "status_code": 200,
+      "url": "https://www.energy.gov/sites/default/files/2022-11/Calculating%205F%20Heat%20Pump%20Performance.pdf"
+    },
+    {
+      "bytes": 967373,
+      "content_type": "application/pdf",
+      "form": null,
+      "method": "GET",
+      "name": "epa_discounting.pdf",
+      "retrieved_at_utc": "2026-10-22T17:21:04.243419+00:00",
+      "role": "공개 기술식 근거; 지역 실측·사업 단가 아님",
+      "sha256": "105969a5164462eed15e6ecb259613970bc9f4fb01741606a293ef4cf3854b6d",
+      "source_page": "https://www.epa.gov/system/files/documents/2024-12/chapter-6-guidelines-for-preparing-economic-analyses_final_508-compliant.pdf",
+      "status_code": 200,
+      "url": "https://www.epa.gov/system/files/documents/2024-12/chapter-6-guidelines-for-preparing-economic-analyses_final_508-compliant.pdf"
+    }
+  ],
+  "model_version": "policy-workspace-v1",
+  "package_rule": "동일 배출원·기준선·기간 원장으로 중복 제거 후 결합; 효과·비용 단순 합산 금지",
+  "research": {
+    "common_inputs": [
+      "지역·기간·공간경계와 기존 조치 포함 기준선",
+      "대상 배출원 원장·시설/차량 중복 ID",
+      "활동량·물질별 EF·기존 제어·실제 가동·준수의 시계열",
+      "배출 질량과 농도·노출을 연결하는 검증된 모형",
+      "설치·운영·에너지·정비·교체·폐기·행정·민간 기회비용의 수량/단가/가격연도/출처",
+      "투자기간·할인율·잔존가치·실제 수익/보조금과 사회적 이전지출 구분",
+      "영향권 인구·시간활동·연령별 기저 건강발생률·적합한 역학함수·화폐평가"
+    ],
+    "interpretation": [
+      "목록 일치는 검색 후보이며 사용자가 의도한 정책의 확정·인과효과 검증이 아님",
+      "어떤 정책이든 수치 답변 가능하다는 의미가 아님; 미지원 정책은 자료요건과 모델 경로 제공",
+      "PM2.5 배출 kg, 대기 농도 µg/m³, 개인 노출, 건강사건, 재무수익은 별도 지표",
+      "NH3/NOx/SOx/VOC 2차 입자 반응은 계절·지역·화학종에 의존; 고정 전환율 사용 금지",
+      "공식 계획은 의도/사례 근거; 추진 목표와 검증된 실현효과를 구분",
+      "13개 과거 CAPSS 분류와 2026 개편 분류의 교차표 미확보; 자동 재분류/합산 안 함"
+    ],
+    "kind": "policy_research_plan",
+    "package_rule": "동일 배출원·기준선·기간 원장으로 중복 제거 후 결합; 효과·비용 단순 합산 금지",
+    "pathways": [
+      {
+        "aliases": [
+          "차량규제",
+          "운행제한",
+          "통행규제",
+          "저배출구역",
+          "2부제"
+        ],
+        "caveat": "현행 차량군 계산은 조건부 가능; 혼잡·우회·농도 반응의 인과 예측은 미구현",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "일~계절",
+        "id": "vehicle_restriction",
+        "implementation_status": "conditional_existing_path",
+        "model_extension": "지원 차량군의 열간 배기관 EF(속도·기온·연월) 회계 + 교통망 수요배정",
+        "name": "단기 차량 통행규제·저배출구역",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "링크별 차종·연료·제작연월 VKT와 속도분포",
+          "규제대상·면제·준수·우회량"
+        ],
+        "sector": "도로수송",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              39,
+              61
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "전기차",
+          "수소차",
+          "차량전환",
+          "조기폐차",
+          "전기버스"
+        ],
+        "caveat": "기존 EV 비율 시나리오는 예비회계; 보조금 지급대수가 실제 추가 전환대수와 같지 않음",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "년~차량수명",
+        "id": "fleet_transition",
+        "implementation_status": "conditional_existing_path",
+        "model_extension": "차량 생존·교체 코호트 + 배기관/비배기/전력 배출을 분리한 수명주기 현금흐름",
+        "name": "전기·수소 차량 전환과 조기폐차 투자",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "대체·잔존 차량군 연도별 VKT",
+          "자연교체율",
+          "구매·유지비",
+          "충전 이용·전력계수"
+        ],
+        "sector": "도로수송",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              36,
+              37,
+              38,
+              41
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "혼잡통행료",
+          "주차요금",
+          "도로가격"
+        ],
+        "caveat": "요금 인상률을 배출 감소율로 치환 불가; 세입은 사회적 순편익과 구분",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "demand_pricing",
+        "implementation_status": "research_only",
+        "model_extension": "수요선택/교통망 배정 후 링크 VKT·속도 EF 회계",
+        "name": "혼잡통행료·주차요금 조정",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "OD·시간가치·요금탄력성",
+          "대체수단·노선별 용량",
+          "우회경로·형평성"
+        ],
+        "sector": "도로수송",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              42
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "대중교통",
+          "증편",
+          "환승",
+          "자전거",
+          "보행",
+          "BRT"
+        ],
+        "caveat": "승객 증가 전부를 승용차 통행 감소로 가정하지 않음",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "mode_shift",
+        "implementation_status": "research_only",
+        "model_extension": "수단전환 선택모형 + 추가 운행/대체 운행 순배출",
+        "name": "대중교통 증편·환승·보행·자전거 전환",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "수단별 승객km·점유율·신규승객의 이전 수단",
+          "증편 차량km·에너지"
+        ],
+        "sector": "도로수송",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              42,
+              43
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "재택근무",
+          "공동배송",
+          "배송최적화",
+          "화물차시간"
+        ],
+        "caveat": "이동 시각 변경은 총량 감소와 다르며 인접 시간대 전가를 포함",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "일~년",
+        "id": "telework_logistics",
+        "implementation_status": "research_only",
+        "model_extension": "투어/배송 경로 최적화 + 시간대 교통배정",
+        "name": "재택·공동배송·화물 시간조정",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "통근·배송 OD·적재율·공차율·재배송·추가 비업무 이동"
+        ],
+        "sector": "도로수송",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              42
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "신호최적화",
+          "공회전",
+          "에코드라이빙",
+          "경제운전"
+        ],
+        "caveat": "평균속도 개선만으로 급가속·정지 효과를 모두 표현할 수 없음",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "일~년",
+        "id": "traffic_operations",
+        "implementation_status": "research_only",
+        "model_extension": "모달/미시교통 배출 모형; 평균속도 EF 경로와 별도 검증",
+        "name": "신호 최적화·공회전 제한·친환경 운전",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "초단위 속도·가속·정지·엔진부하",
+          "공회전 시간",
+          "재혼잡·유발수요"
+        ],
+        "sector": "도로수송",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              43
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "배출가스점검",
+          "고배출차",
+          "DPF",
+          "SCR",
+          "차량정비"
+        ],
+        "caveat": "검사 부적합률은 곧 배출 기여율이 아님; PM 장치효율을 NOx에 전용 금지",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "inspection_repair",
+        "implementation_status": "research_only",
+        "model_extension": "고배출 확률 혼합모형 + 물질별 장치 효율·열화",
+        "name": "고배출 차량 선별·정비·DPF/SCR",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "고배출 분포·장치 정상가동·정비 전후 실주행",
+          "검사 선택편향"
+        ],
+        "sector": "도로수송",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              40,
+              41
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "도로청소",
+          "진공청소",
+          "도로세척",
+          "살수차",
+          "재비산"
+        ],
+        "caveat": "배기관 EF에서 빼지 않음; 살수의 지속시간·수자원·결빙 조건 필요",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "일~계절",
+        "id": "road_cleaning",
+        "implementation_status": "research_only",
+        "model_extension": "재비산 EF(silt,weight,weather) + 재축적 동역학",
+        "name": "도로 진공청소·세척·재비산먼지 관리",
+        "pollutants": [
+          "PM10",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "구간별 미사부하량·차량중량·VKT·강우·청소 전후 재축적",
+          "장비 운행·물"
+        ],
+        "sector": "비산먼지",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              58
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/system/files/documents/2022-02/fugitive-dust-control-best-practices.pdf"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "공사장",
+          "건설먼지",
+          "세륜",
+          "방진막",
+          "분진억제"
+        ],
+        "caveat": "작업 중단 효과와 방진시설 효과 대상 중복 제거; PM10 저감률을 PM2.5에 그대로 적용 금지",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "일~공사기간",
+        "id": "construction_dust",
+        "implementation_status": "research_only",
+        "model_extension": "공정별 비산 EF + 풍속/수분 조건별 제어",
+        "name": "공사장 살수·세륜·방진막·공정조정",
+        "pollutants": [
+          "PM10",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "토공면적·토사량·토양수분·풍속·공정시간",
+          "세륜수·살수 빈도·실측효율"
+        ],
+        "sector": "비산먼지",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              58
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/system/files/documents/2022-02/fugitive-dust-control-best-practices.pdf"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "야적",
+          "저탄장",
+          "방풍",
+          "분진화물",
+          "밀폐컨베이어"
+        ],
+        "caveat": "재고량과 취급량은 다른 활동량; 흡입·포집 누락 고려",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "stockpiles",
+        "implementation_status": "research_only",
+        "model_extension": "풍식/취급 배출 EF + 포집·집진 조합",
+        "name": "야적장·항만 분진 화물 밀폐·방풍·이송 개선",
+        "pollutants": [
+          "PM10",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "저장면적·취급톤수·입도·풍속·수분·하역방식·포집풍량"
+        ],
+        "sector": "비산먼지",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              45,
+              58
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/system/files/documents/2022-02/fugitive-dust-control-best-practices.pdf"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "비포장",
+          "나대지",
+          "노면안정화"
+        ],
+        "caveat": "포장 공사 중 배출·배수·유지비·장기 교통 유발 포함",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "unpaved_surfaces",
+        "implementation_status": "research_only",
+        "model_extension": "비포장 EF와 유지관리 수명·강우 조건 시나리오",
+        "name": "비포장 도로 포장·노면 안정화·속도관리",
+        "pollutants": [
+          "PM10",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "비포장 구간 길이·교통량·차량중량·토양입도·습윤일"
+        ],
+        "sector": "비산먼지",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              58
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/system/files/documents/2022-02/fugitive-dust-control-best-practices.pdf"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "타이어",
+          "브레이크",
+          "비배기",
+          "차량경량화"
+        ],
+        "caveat": "전기차 전환이 비배기 배출 0을 뜻하지 않음",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "년",
+        "id": "nonexhaust",
+        "implementation_status": "research_only",
+        "model_extension": "비배기 마모 EF 및 도로 재비산과 구분한 질량 회계",
+        "name": "타이어·브레이크·차량중량 관리",
+        "pollutants": [
+          "PM10",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "중량·제동패턴·회생제동·타이어 종류별 마모·입경분율"
+        ],
+        "sector": "비산먼지",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              41,
+              58
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "굴착기",
+          "지게차",
+          "건설기계",
+          "엔진교체"
+        ],
+        "caveat": "도로 차량 g/km 계수 적용 금지; 동일 장비 조기폐차와 전동화 중복 제거",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "construction_equipment",
+        "implementation_status": "research_only",
+        "model_extension": "kW×시간×부하율×g/kWh 계수·열화·전력 배출",
+        "name": "건설기계 엔진교체·전동화",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "장비별 출력kW·연식·가동시간·부하율·배기등급",
+          "충전·배터리"
+        ],
+        "sector": "비도로",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              46,
+              47
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "트랙터",
+          "콤바인",
+          "농업기계"
+        ],
+        "caveat": "등록대수×자동차 일평균 거리 사용 금지; 휴경·대여 장비 이동 포함",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "계절~년",
+        "id": "farm_machinery",
+        "implementation_status": "research_only",
+        "model_extension": "계절 작업별 비도로 엔진 회계",
+        "name": "노후 농업기계 교체·전동화",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "기종·출력·연식별 경작일·가동시간·부하",
+          "공동 이용률"
+        ],
+        "sector": "비도로",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              46,
+              47
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "육상전원",
+          "AMP",
+          "정박전원"
+        ],
+        "caveat": "보일러·주기관 등 남는 배출 포함; 설치용량과 실제 이용량 구분",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "년~설비수명",
+        "id": "shore_power",
+        "implementation_status": "research_only",
+        "model_extension": "보조엔진 kWh 대체와 공급전력 배출을 분리한 회계·투자 현금흐름",
+        "name": "정박 선박 육상전원 AMP 투자",
+        "pollutants": [
+          "NOx",
+          "SOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "선박별 접안시간·보조엔진 부하·연료·전원 호환성·실이용률·시간대 전력계수"
+        ],
+        "sector": "항만",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              44
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/ports-initiative/shore-power-technology-assessment-us-ports"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "선박저속",
+          "선박속도",
+          "입출항대기",
+          "저속운항"
+        ],
+        "caveat": "감속으로 늘어난 항해시간·대기 및 저부하 EF 반영; 도로 속도식 적용 금지",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "일~년",
+        "id": "vessel_speed",
+        "implementation_status": "research_only",
+        "model_extension": "속력-엔진부하 비선형 관계 + 모드별 엔진 회계",
+        "name": "선박 저속운항·입출항 대기 최적화",
+        "pollutants": [
+          "NOx",
+          "SOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "AIS 궤적·속력·엔진 출력·설계속도·저부하 보정·정박/대기시간"
+        ],
+        "sector": "항만",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              45
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/ports-initiative/ocean-going-vessel-ogv-best-practices-improve-air-quality"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "저유황",
+          "선박연료",
+          "친환경선박",
+          "선박SCR"
+        ],
+        "caveat": "LNG·암모니아 등 연료 이름만으로 모든 오염물질 감소 단정 금지",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "clean_marine_fuel",
+        "implementation_status": "research_only",
+        "model_extension": "연료별 황 질량수지 + 엔진별 계수·후처리",
+        "name": "저유황 연료·선박 엔진/후처리 전환",
+        "pollutants": [
+          "SOx",
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "연료 황함량·소비량·엔진등급·운항시간·장치가동·슬립"
+        ],
+        "sector": "항만",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              44,
+              45
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/ports-initiative/ocean-going-vessel-ogv-best-practices-improve-air-quality"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "야드트랙터",
+          "하역장비",
+          "항만전동화"
+        ],
+        "caveat": "선박 AMP와 배출 대상 구분; 충전 대기·물류처리 지연 비용 필요",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "년",
+        "id": "cargo_equipment",
+        "implementation_status": "research_only",
+        "model_extension": "작업량을 고정한 엔진 kWh 대체 회계",
+        "name": "항만 하역장비·야드트랙터 전동화",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "장비별 시간·부하·엔진출력·연식",
+          "충전패턴·인프라 가동률"
+        ],
+        "sector": "항만",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              44
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "공항",
+          "지상조업",
+          "항공기지상전원",
+          "철도",
+          "디젤기관차"
+        ],
+        "caveat": "항공 지상배출과 순항 배출 경계 구분; 이동수단 전환은 순변화 평가",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "airport_rail",
+        "implementation_status": "research_only",
+        "model_extension": "장비·운항모드별 비도로 회계; 철도 마모는 별도",
+        "name": "공항 지상장비 전동화·항공기 지상전원·철도 저감",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "GSE 가동·APU 이용시간·항공 LTO·철도 연료/전력·운송 대체량"
+        ],
+        "sector": "비도로",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              47
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "집진기",
+          "백필터",
+          "전기집진",
+          "집진시설"
+        ],
+        "caveat": "이미 처리된 CAPSS 배출량에 총효율을 재적용하지 않음; 응축성 먼지 경계 필요",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~설비수명",
+        "id": "stack_particle_control",
+        "implementation_status": "research_only",
+        "model_extension": "시설별 유량×농도 질량 회계 + 포집률·제거율",
+        "name": "여과집진·전기집진·습식집진 개선",
+        "pollutants": [
+          "PM2.5",
+          "PM10"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "굴뚝별 유량·입경별 입/출구 농도·가동시간·기존 제어율·차압·전력"
+        ],
+        "sector": "산업·발전",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              33,
+              34,
+              55,
+              56
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "저녹스",
+          "저NOx",
+          "탈질",
+          "SNCR"
+        ],
+        "caveat": "NOx 감소와 NH3 슬립/2차 PM 영향 함께 평가",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "low_nox_scr",
+        "implementation_status": "research_only",
+        "model_extension": "부하·온도별 효율 + 기존 제어 대비 추가 저감",
+        "name": "저NOx 버너·SCR·SNCR",
+        "pollutants": [
+          "NOx",
+          "NH3"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "시설·연료·부하별 NOx·가동시간·온도창·촉매수명·암모니아 슬립"
+        ],
+        "sector": "산업·발전",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              33,
+              34
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "탈황",
+          "저유황연료",
+          "황산화물"
+        ],
+        "caveat": "연료 공급조건·폐기물·부산물 포함; SOx 톤을 PM2.5 농도로 직접 치환 금지",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "desulfurization",
+        "implementation_status": "research_only",
+        "model_extension": "황 질량수지 + 처리 공정 효율",
+        "name": "탈황·저유황 연료 전환",
+        "pollutants": [
+          "SOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "연료 소비·황함량·회분·탈황 전후 배출·석회석/폐수·전력"
+        ],
+        "sector": "산업·발전",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              33,
+              35
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "연료전환",
+          "공정열",
+          "전기보일러",
+          "산업보일러"
+        ],
+        "caveat": "전기화·가스 전환의 국내 전력·공급망 계수 필요; 비용·가동 신뢰성 고려",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "년",
+        "id": "industrial_fuel_switch",
+        "implementation_status": "research_only",
+        "model_extension": "유효열 기준 에너지 수지 + 현장/상류 배출 분리",
+        "name": "산업 보일러·공정열 청정연료·전기 전환",
+        "pollutants": [
+          "NOx",
+          "SOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "동일 생산량의 열수요·효율·연료/전력계수·계통부하·설비수명"
+        ],
+        "sector": "산업·발전",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              35,
+              48
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "사업장가동",
+          "공장가동",
+          "가동조정",
+          "계절관리"
+        ],
+        "caveat": "기존 부문 비율 경로는 조건부 회계; 타 시설/지역/시기 이전은 순감축 아님",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "일~계절",
+        "id": "industrial_operation",
+        "implementation_status": "conditional_existing_path",
+        "model_extension": "시설별 기준/정책 운전계획 + 기동정지·추후 생산 보정",
+        "name": "사업장 단기 가동조정·계절관리",
+        "pollutants": [
+          "NOx",
+          "SOx",
+          "PM2.5",
+          "VOC"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "시설별 시간별 생산·연료·배출·기동정지·재고·대체생산"
+        ],
+        "sector": "산업·발전",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              33,
+              64,
+              65
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "석탄발전",
+          "발전소",
+          "재생에너지",
+          "태양광",
+          "에너지효율"
+        ],
+        "caveat": "재생 전력kWh에 연평균 배출계수만 적용한 값은 대용 시나리오; 이중 인증/중복 감축 제거",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "일~년",
+        "id": "power_dispatch",
+        "implementation_status": "research_only",
+        "model_extension": "전력급전/한계발전 배출 + 수요·저장 시간대 모형",
+        "name": "석탄발전 감축·청정전원·효율 투자",
+        "pollutants": [
+          "NOx",
+          "SOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "시간별 발전·수요·급전·송전제약·연료·배출·한계발전 대체"
+        ],
+        "sector": "산업·발전",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              48
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "공정밀폐",
+          "국소포집",
+          "제철",
+          "시멘트",
+          "원료전환"
+        ],
+        "caveat": "연소 배출과 공정 배출 분리; 생산량 감소와 설비 효율 중복 방지",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "년",
+        "id": "process_capture",
+        "implementation_status": "research_only",
+        "model_extension": "생산공정 질량수지 + 비산/덕트 포집·처리 회계",
+        "name": "공정 밀폐·국소 포집·원료/공정 전환",
+        "pollutants": [
+          "PM2.5",
+          "PM10",
+          "NOx",
+          "SOx",
+          "VOC"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "시설별 생산톤·원료성상·공정 배출계수·포집률·압력·제어기"
+        ],
+        "sector": "산업·발전",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              33,
+              35
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "가정보일러",
+          "친환경보일러",
+          "히트펌프",
+          "난방전환"
+        ],
+        "caveat": "정격 인증농도를 실운전 배출량으로 간주 금지; 지역 난방기간 적용",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "년~설비수명",
+        "id": "clean_boiler",
+        "implementation_status": "research_only",
+        "model_extension": "기온별 열수요와 효율/COP + 상류 배출",
+        "name": "가정용 친환경 보일러·히트펌프",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "건물별 열수요·연료·보일러 효율·부하별 EF·히트펌프 COP·전력"
+        ],
+        "sector": "생활·건물",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              58,
+              59
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "단열",
+          "창호",
+          "건물효율",
+          "수요관리",
+          "냉난방"
+        ],
+        "caveat": "에너지 절감률과 대기오염 배출 절감률은 연료/발전 위치에 따라 다름",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "년",
+        "id": "building_efficiency",
+        "implementation_status": "research_only",
+        "model_extension": "기상보정 에너지 기준선 + 절감·반동·한계 전력 배출",
+        "name": "단열·창호·냉난방 효율·열수요 관리",
+        "pollutants": [
+          "NOx",
+          "SOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "건물 용도·면적·기온·점유·연료별 에너지·개보수 전후 사용"
+        ],
+        "sector": "생활·건물",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              35,
+              59
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "GHP",
+          "가스열펌프"
+        ],
+        "caveat": "차량용 엔진의 g/km 계수 적용 금지",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "ghp_control",
+        "implementation_status": "research_only",
+        "model_extension": "정치형 엔진 부하별 EF + 장치 가동·전력 대체",
+        "name": "가스열펌프 GHP 후처리·전기 전환",
+        "pollutants": [
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "가스엔진 출력·시간·부하별 배출·장치 내구·교체 전력수요"
+        ],
+        "sector": "생활·건물",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              59
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "화목",
+          "목재난로",
+          "장작",
+          "펠릿"
+        ],
+        "caveat": "건조연료·적정사용의 지속효과와 신규 설비 성능 별도 검증",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "계절~년",
+        "id": "wood_heating",
+        "implementation_status": "research_only",
+        "model_extension": "연료kg×연소기별 EF + 대체 열원 순배출",
+        "name": "화목난로·보일러 교체·사용 개선",
+        "pollutants": [
+          "PM2.5",
+          "VOC",
+          "NOx"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "연료 질량·수분·난방일·기종·연소조건·교체·사용 지속률"
+        ],
+        "sector": "생물성연소",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              59
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "조리매연",
+          "직화구이",
+          "음식점",
+          "급식실",
+          "주방"
+        ],
+        "caveat": "실외 배출과 조리 노동자 실내 노출은 다른 종점; 악취 제거와 PM 제거 구분",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "cooking_fumes",
+        "implementation_status": "research_only",
+        "model_extension": "조리 활동 EF × 포집률 × 장치 제거율; 실내/외 배출 별도",
+        "name": "음식점·급식실 조리매연 포집·정화",
+        "pollutants": [
+          "PM2.5",
+          "VOC"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "조리량·메뉴·연료·조리방법·덕트풍량·포집률·장치 입/출구·필터 유지"
+        ],
+        "sector": "생활·조리",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              56,
+              57
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "저VOC",
+          "도료",
+          "접착제",
+          "수성도장",
+          "분체도장"
+        ],
+        "caveat": "VOC 총량 감소와 오존/2차 PM 반응은 화학종·NOx 조건에 따라 다름",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "low_voc_products",
+        "implementation_status": "research_only",
+        "model_extension": "제품/용제 질량수지 + 공정별 포집·회수·산화",
+        "name": "저VOC 도료·접착제·수성/분체 공정",
+        "pollutants": [
+          "VOC"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "제품 사용량·VOC 함량·도장면적·전이효율·고형분·화학종·방지시설"
+        ],
+        "sector": "VOC",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              60
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "LDAR",
+          "누출검사",
+          "누출수리",
+          "밸브누출",
+          "펜스라인"
+        ],
+        "caveat": "센서 농도를 질량 배출량으로 바로 사용 불가; 바람·역산·교정 필요",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "ldar",
+        "implementation_status": "research_only",
+        "model_extension": "구성품별 누출 추정 + 수리 후 검증·재발 모델",
+        "name": "석유화학 누출검사·수리 LDAR",
+        "pollutants": [
+          "VOC"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "밸브·플랜지 수·누출율/농도·수리기간·재발·화학종·기기 검출한계"
+        ],
+        "sector": "VOC",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              60,
+              61
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "세탁소",
+          "인쇄",
+          "용제회수",
+          "활성탄",
+          "RTO"
+        ],
+        "caveat": "명목효율보다 실제 가동·누출·필터 교체 중요; 산화 연료의 NOx 추가",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "solvent_recovery",
+        "implementation_status": "research_only",
+        "model_extension": "용제 질량수지 + 포집률·제거율·파과 동역학",
+        "name": "인쇄·세탁 용제 회수·흡착/산화 설비",
+        "pollutants": [
+          "VOC"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "용제 투입/회수/폐기량·포집풍량·파과·재생/교체주기·조업시간"
+        ],
+        "sector": "VOC",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              62
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "유증기",
+          "주유소",
+          "저유소",
+          "저장탱크"
+        ],
+        "caveat": "1단계·2단계 회수의 대상 중복 및 기존 설비를 고려",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "vapor_recovery",
+        "implementation_status": "research_only",
+        "model_extension": "저장·하역·주유 단계별 증발 회계",
+        "name": "주유소·저유소 유증기 회수",
+        "pollutants": [
+          "VOC"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "취급연료량·온도·증기압·탱크형식·회수설비 시험·고장/점검"
+        ],
+        "sector": "VOC",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              62
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "비료",
+          "시비",
+          "깊이거름",
+          "정밀농업"
+        ],
+        "caveat": "NH3 저감이 동일 비율 PM2.5 농도 감소를 뜻하지 않음; 수량·침출·N2O 상충 고려",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "계절~년",
+        "id": "fertilizer_management",
+        "implementation_status": "research_only",
+        "model_extension": "질소 투입·휘산 분율 + 농법별 검증 EF",
+        "name": "비료 최적 시비·깊이 거름주기",
+        "pollutants": [
+          "NH3"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "작물·면적·질소 투입·비종·시기·깊이·토양pH/수분·기온"
+        ],
+        "sector": "농축산",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              50,
+              51
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "축분",
+          "분뇨",
+          "퇴비",
+          "액비",
+          "축사",
+          "축산악취"
+        ],
+        "caveat": "한 단계 포집으로 다른 단계 NH3 증가 가능; 악취 민원건수와 NH3 질량 구분",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "일~년",
+        "id": "manure_management",
+        "implementation_status": "research_only",
+        "model_extension": "가축 질소 흐름 단계별 질량수지; 조치 후 다음 단계 이동 포함",
+        "name": "축분 저장 덮개·신속처리·살포 개선",
+        "pollutants": [
+          "NH3"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "축종·사육두수·배설 질소·주거/저장/처리/살포 경로·기간·온도·pH"
+        ],
+        "sector": "농축산",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              49,
+              50
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "질소저감사료",
+          "저단백사료",
+          "사육방식"
+        ],
+        "caveat": "생산성·동물건강 유지조건; 분뇨처리 조치와 같은 기준 질소를 중복 감축 금지",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "low_nitrogen_feed",
+        "implementation_status": "research_only",
+        "model_extension": "동물 영양 질소수지 + 분뇨 경로 배출",
+        "name": "질소저감 사료·사육방식 개선",
+        "pollutants": [
+          "NH3"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "축종·성장단계·섭취 단백질/아미노산·질소 배설·출하량"
+        ],
+        "sector": "농축산",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              49,
+              50
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "바이오가스",
+          "분뇨에너지화",
+          "공동자원화"
+        ],
+        "caveat": "바이오가스 생산만으로 NH3 감소 확정 불가; 소화액 후속처리 필요",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "년~설비수명",
+        "id": "biogas",
+        "implementation_status": "research_only",
+        "model_extension": "공정·소화액·연소·대체에너지 전과정 수지 + 투자 현금흐름",
+        "name": "가축분뇨 바이오가스·공동처리 투자",
+        "pollutants": [
+          "NH3",
+          "NOx",
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "투입 분뇨·공정 질소/탄소수지·누출·소화액 저장/살포·연소배출·열전력 판매"
+        ],
+        "sector": "농축산",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              49
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "영농잔재물",
+          "농업잔재물",
+          "불법소각",
+          "노천소각",
+          "파쇄수거"
+        ],
+        "caveat": "수거량 전부가 기존 소각량은 아님; 위성 화점 검출 누락·기상 고려",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "계절~년",
+        "id": "open_burning",
+        "implementation_status": "research_only",
+        "model_extension": "잔재물 질량×소각분율×EF - 수거·처리 순증배출",
+        "name": "영농잔재물 파쇄·수거·불법소각 대체",
+        "pollutants": [
+          "PM2.5",
+          "VOC",
+          "NOx"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "작물별 잔재물량·실제 소각비율·수분·수거 참여·대체처리·장비연료"
+        ],
+        "sector": "생물성연소",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              51
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "폐기물",
+          "소각시설",
+          "폐기물감량"
+        ],
+        "caveat": "합법 소각시설과 노천소각의 EF 전용 금지; 감량의 대체 처리 확인",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "waste_control",
+        "implementation_status": "research_only",
+        "model_extension": "처리경로별 물질수지 및 에너지회수 대체",
+        "name": "소각시설 연소·후처리 개선·폐기물 감량",
+        "pollutants": [
+          "PM2.5",
+          "NOx",
+          "SOx",
+          "VOC"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "폐기물 성상·투입톤수·발열량·운전조건·굴뚝유량·장치 전후·대체처리"
+        ],
+        "sector": "폐기물",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              33
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/air-quality-implementation-plans/menu-control-measures-naaqs-implementation"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "공기청정",
+          "HEPA",
+          "필터",
+          "환기설비",
+          "실내공기"
+        ],
+        "caveat": "노출 저감이며 도시 배출량 감축으로 더하지 않음; 기밀화 시 CO2·환기 상충",
+        "endpoint": "exposure",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "일~설비수명",
+        "id": "indoor_filtration",
+        "implementation_status": "research_only",
+        "model_extension": "실내 질량수지/침투·필터 감쇠 + 체류시간 노출",
+        "name": "공기정화·환기·필터 성능 개선",
+        "pollutants": [
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "실내외 동시농도·침기·환기량·실체적·CADR·사용시간·점유·필터교체"
+        ],
+        "sector": "노출·실내",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              52,
+              54
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/indoor-air-quality-iaq/air-cleaners-and-air-filters-home"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "지하역사",
+          "지하철미세먼지",
+          "터널집진"
+        ],
+        "caveat": "야외 도로 CAPSS 감축률 적용 불가; 금속성 입자 성분·실측 성능 필요",
+        "endpoint": "exposure",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "subway_air",
+        "implementation_status": "research_only",
+        "model_extension": "철도 발생원·환기 네트워크·집진 질량수지",
+        "name": "지하역사·터널·철도 마모먼지 관리",
+        "pollutants": [
+          "PM2.5",
+          "PM10"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "열차 운행·마모·터널/승강장 농도·풍량·스크린도어·이용자 체류"
+        ],
+        "sector": "노출·실내",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              53
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/indoor-air-quality-iaq/air-cleaners-and-air-filters-home"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "쉼터",
+          "마스크",
+          "경보",
+          "취약계층",
+          "옥외근로",
+          "활동시간"
+        ],
+        "caveat": "농도나 배출 총량을 감소시키는 조치로 계산하지 않음; 보호구 착용효율 별도",
+        "endpoint": "exposure",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "시간~계절",
+        "id": "alerts_shelters",
+        "implementation_status": "research_only",
+        "model_extension": "시간활동 기반 개인 노출·적합한 건강 위험함수",
+        "name": "취약계층 알림·쉼터·마스크·활동시간 조정",
+        "pollutants": [
+          "PM2.5"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "개인 시간활동·기저 노출·실제 참여/착용·실내 농도·취약성"
+        ],
+        "sector": "노출·보호",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              66,
+              67
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://www.epa.gov/indoor-air-quality-iaq/air-cleaners-and-air-filters-home"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "도시숲",
+          "녹지",
+          "바람길",
+          "가로수",
+          "그린월"
+        ],
+        "caveat": "녹지면적×고정 저감률 사용 금지; 배치에 따라 환기 악화 가능",
+        "endpoint": "exposure",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "년",
+        "id": "green_barriers",
+        "implementation_status": "research_only",
+        "model_extension": "미기상/CFD 분산·침착과 현장 전후·대조지역 검증",
+        "name": "도시숲·완충녹지·바람길·배치 개선",
+        "pollutants": [
+          "PM2.5",
+          "PM10",
+          "VOC"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "거리 협곡 형상·풍향풍속·수관/공극률·침착·꽃가루·생물 VOC·사람 위치"
+        ],
+        "sector": "공간·녹지",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              59
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://cfpub.epa.gov/si/si_public_record_report.cfm?Lab=CEMM&dirEntryId=363811"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "측정망",
+          "센서",
+          "드론",
+          "감시",
+          "IoT",
+          "지도점검"
+        ],
+        "caveat": "센서 설치 자체에 배출 저감률 부여 금지; 실제 후속조치 효과만 계산",
+        "endpoint": "enabling",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "월~년",
+        "id": "monitor_enforce",
+        "implementation_status": "research_only",
+        "model_extension": "관측 품질 + 조치 이행의 매개/인과효과 평가",
+        "name": "측정망·센서·사업장 점검 투자",
+        "pollutants": [
+          "PM2.5",
+          "NOx",
+          "SOx",
+          "VOC",
+          "NH3"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "교정·검출한계·가동률·위치·적발→수리→준수 변화·대조군"
+        ],
+        "sector": "관측·관리",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              32,
+              34,
+              51,
+              61,
+              70,
+              71
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      },
+      {
+        "aliases": [
+          "복합정책",
+          "정책패키지",
+          "비상저감",
+          "입지계획",
+          "도시계획"
+        ],
+        "caveat": "개별 퍼센트·건강편익을 단순 합산하지 않음; 이웃지역 영향과 실현가능성 검토",
+        "endpoint": "emissions",
+        "evidence_role": "official_plan_or_technical_reference; local causal effect not established",
+        "horizon": "일~년",
+        "id": "regional_package",
+        "implementation_status": "research_only",
+        "model_extension": "공통 배출원 원장→기상/화학 수송 모형→인구노출→건강/경제 비교",
+        "name": "지역별 복합정책·비상저감·산업입지 계획",
+        "pollutants": [
+          "PM2.5",
+          "NOx",
+          "SOx",
+          "VOC",
+          "NH3"
+        ],
+        "quantitative_effect_available": false,
+        "required_local_data": [
+          "모든 조치의 시설/차량 대상·같은 기준선·시행순서·이전·누출·기상·배경농도"
+        ],
+        "sector": "정책패키지",
+        "source_refs": [
+          {
+            "file": "korea_plan_2025_2029.pdf",
+            "pdf_pages": [
+              64,
+              65,
+              77
+            ],
+            "url": "https://www.me.go.kr/home/web/policy_data/read.do?menuId=10259&seq=8369"
+          },
+          {
+            "url": "https://air.go.kr/contents/view.do?contentsId=3&menuId=26"
+          }
+        ]
+      }
+    ],
+    "quantitative_effect_available": false,
+    "question": "47개 미세먼지 저감 정책 경로의 자료·모델·비용·한계 검토",
+    "schema": 1,
+    "source_versions": {
+      "fleet_marginals.csv": "532d9d9765bf41f93726d5b7a4b73efb5909cbb8ac0d4d9e237f2e657ae6eb09",
+      "policy_catalog.json": "4f0448d91a5324c42181fe27f598a2dfcfc2bd91739d554b7e94a833eeeb10d8",
+      "road_segments.csv": "f031bb14ce52e9706d2c5b07c5db64f3f8d9294169e3ff019ca66259ee9afe3d",
+      "source_manifest.json": "484b587d8080afa24b4bd6661f0287434e450e760013f36a5b7c49d5dce6f598",
+      "speed_segment_matches.csv": "dcd10880cd891982feeb087dea8525f0a068f3bcc0d58855d7d0687ec8123ed2",
+      "vds_link_candidates.json": "feec6f4a7a9a0afa53d9c32a9c1112f37bf03e5bbc906e478048fd3730863c45"
+    },
+    "status": "needs_local_data_and_model_validation"
+  },
+  "schema": 1,
+  "source_versions": {
+    "method_manifest": "fa48379626e5b430d401f07e9e16ad4e914d938ca2b89f5b04178b530858211e",
+    "planning/policy_workspace.py": "4a415621c408f50b4c67d6b572790967224598246c2ea0f0ae7dde1e0afff75c",
+    "reporting/policy_workspace.py": "7316fb9f7642223a6e387d1e46d24746575fa0cc1edf5b63283dbb7fad73e819"
+  }
+}

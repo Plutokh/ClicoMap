@@ -1,0 +1,1407 @@
+{
+  "concentration": [
+    {
+      "column": 0,
+      "column_span": 2,
+      "row": 0,
+      "row_span": 2,
+      "text": "발전소"
+    },
+    {
+      "column": 2,
+      "column_span": 2,
+      "row": 0,
+      "row_span": 1,
+      "text": "황산화물(SOx, ppm)"
+    },
+    {
+      "column": 4,
+      "column_span": 2,
+      "row": 0,
+      "row_span": 1,
+      "text": "질소산화물(NOx, ppm)"
+    },
+    {
+      "column": 6,
+      "column_span": 2,
+      "row": 0,
+      "row_span": 1,
+      "text": "먼지(TSP, mg/Sm2)"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "기준"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "평균배출농도"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "기준"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "평균배출농도"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "기준"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "평균배출농도"
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 4,
+      "text": "보령기력"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "#3"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "15"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "4.2"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "10"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "2.5"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "5"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "1.8"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 3,
+      "row_span": 1,
+      "text": "#4"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 3,
+      "row_span": 1,
+      "text": "25"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 3,
+      "row_span": 1,
+      "text": "3.7"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 3,
+      "row_span": 1,
+      "text": "15"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 3,
+      "row_span": 1,
+      "text": "5.9"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 3,
+      "row_span": 1,
+      "text": "5"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 3,
+      "row_span": 1,
+      "text": "0.9"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "#5,6"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "48"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "19.5"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "56"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "17.6"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "5"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "2.5"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "#7,8"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "40"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "11.4"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "40"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "8.1"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "9"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "2.1"
+    },
+    {
+      "column": 0,
+      "column_span": 2,
+      "row": 6,
+      "row_span": 1,
+      "text": "보령복합"
+    },
+    {
+      "column": 2,
+      "column_span": 2,
+      "row": 6,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 6,
+      "row_span": 1,
+      "text": "34"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 6,
+      "row_span": 1,
+      "text": "18.0"
+    },
+    {
+      "column": 6,
+      "column_span": 2,
+      "row": 6,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 0,
+      "column_span": 2,
+      "row": 7,
+      "row_span": 1,
+      "text": "신보령"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "25"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "6.7"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "15"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "5.1"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "5"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "0.8"
+    },
+    {
+      "column": 0,
+      "column_span": 2,
+      "row": 8,
+      "row_span": 1,
+      "text": "신서천"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 8,
+      "row_span": 1,
+      "text": "20"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 8,
+      "row_span": 1,
+      "text": "2.7"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 8,
+      "row_span": 1,
+      "text": "12.8"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 8,
+      "row_span": 1,
+      "text": "6.4"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 8,
+      "row_span": 1,
+      "text": "4"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 8,
+      "row_span": 1,
+      "text": "0.1"
+    },
+    {
+      "column": 0,
+      "column_span": 2,
+      "row": 9,
+      "row_span": 1,
+      "text": "제주기력"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 9,
+      "row_span": 1,
+      "text": "78.4"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 9,
+      "row_span": 1,
+      "text": "0.5"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 9,
+      "row_span": 1,
+      "text": "53.6"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 9,
+      "row_span": 1,
+      "text": "24.9"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 9,
+      "row_span": 1,
+      "text": "20"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 9,
+      "row_span": 1,
+      "text": "2.5"
+    },
+    {
+      "column": 0,
+      "column_span": 2,
+      "row": 10,
+      "row_span": 1,
+      "text": "제주내연"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 10,
+      "row_span": 1,
+      "text": "14"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 10,
+      "row_span": 1,
+      "text": "2.5"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 10,
+      "row_span": 1,
+      "text": "119"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 10,
+      "row_span": 1,
+      "text": "141.9"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 10,
+      "row_span": 1,
+      "text": "20"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 10,
+      "row_span": 1,
+      "text": "4.9"
+    },
+    {
+      "column": 0,
+      "column_span": 2,
+      "row": 11,
+      "row_span": 1,
+      "text": "제주복합"
+    },
+    {
+      "column": 2,
+      "column_span": 2,
+      "row": 11,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 11,
+      "row_span": 1,
+      "text": "11.9"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 11,
+      "row_span": 1,
+      "text": "5.1"
+    },
+    {
+      "column": 6,
+      "column_span": 2,
+      "row": 11,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 2,
+      "text": "인천복합"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 1,
+      "text": "#1"
+    },
+    {
+      "column": 2,
+      "column_span": 2,
+      "row": 12,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 1,
+      "text": "25"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 1,
+      "text": "6.9"
+    },
+    {
+      "column": 6,
+      "column_span": 2,
+      "row": 12,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 13,
+      "row_span": 1,
+      "text": "#2,3"
+    },
+    {
+      "column": 2,
+      "column_span": 2,
+      "row": 13,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 13,
+      "row_span": 1,
+      "text": "21.25"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 13,
+      "row_span": 1,
+      "text": "6.7"
+    },
+    {
+      "column": 6,
+      "column_span": 2,
+      "row": 13,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 0,
+      "column_span": 2,
+      "row": 14,
+      "row_span": 1,
+      "text": "서울복합"
+    },
+    {
+      "column": 2,
+      "column_span": 2,
+      "row": 14,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 14,
+      "row_span": 1,
+      "text": "20"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 14,
+      "row_span": 1,
+      "text": "6.5"
+    },
+    {
+      "column": 6,
+      "column_span": 2,
+      "row": 14,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 0,
+      "column_span": 2,
+      "row": 15,
+      "row_span": 1,
+      "text": "세종복합"
+    },
+    {
+      "column": 2,
+      "column_span": 2,
+      "row": 15,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 15,
+      "row_span": 1,
+      "text": "25"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 15,
+      "row_span": 1,
+      "text": "4.0"
+    },
+    {
+      "column": 6,
+      "column_span": 2,
+      "row": 15,
+      "row_span": 1,
+      "text": "-"
+    }
+  ],
+  "coordinate_base": 0,
+  "mass": [
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 0,
+      "row_span": 2,
+      "text": "발전소"
+    },
+    {
+      "column": 1,
+      "column_span": 2,
+      "row": 0,
+      "row_span": 1,
+      "text": "황산화물(SOx)"
+    },
+    {
+      "column": 3,
+      "column_span": 2,
+      "row": 0,
+      "row_span": 1,
+      "text": "질소산화물(NOx)"
+    },
+    {
+      "column": 5,
+      "column_span": 2,
+      "row": 0,
+      "row_span": 1,
+      "text": "먼지(TSP)"
+    },
+    {
+      "column": 7,
+      "column_span": 2,
+      "row": 0,
+      "row_span": 1,
+      "text": "합계"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "배출량(톤)"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "원단위(톤/GWh)"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "배출량(톤)"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "원단위(톤/GWh)"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "배출량(톤)"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "원단위(톤/GWh)"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "배출량(톤)"
+    },
+    {
+      "column": 8,
+      "column_span": 1,
+      "row": 1,
+      "row_span": 1,
+      "text": "원단위(톤/GWh)"
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "보령기력"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "1,807"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "0.115"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "856"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "0.054"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "111"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "0.007"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "2,774"
+    },
+    {
+      "column": 8,
+      "column_span": 1,
+      "row": 2,
+      "row_span": 1,
+      "text": "0.176"
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 3,
+      "row_span": 1,
+      "text": "보령복합"
+    },
+    {
+      "column": 1,
+      "column_span": 2,
+      "row": 3,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 3,
+      "row_span": 1,
+      "text": "124"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 3,
+      "row_span": 1,
+      "text": ""
+    },
+    {
+      "column": 5,
+      "column_span": 2,
+      "row": 3,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 3,
+      "row_span": 1,
+      "text": "124"
+    },
+    {
+      "column": 8,
+      "column_span": 1,
+      "row": 3,
+      "row_span": 1,
+      "text": ""
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "신보령"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "579"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "0.057"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "284"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "0.028"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "24"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "0.002"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "887"
+    },
+    {
+      "column": 8,
+      "column_span": 1,
+      "row": 4,
+      "row_span": 1,
+      "text": "0.087"
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "신서천"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "79"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "0.021"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "97"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "0.026"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "1"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "0.000"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "177"
+    },
+    {
+      "column": 8,
+      "column_span": 1,
+      "row": 5,
+      "row_span": 1,
+      "text": "0.048"
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 6,
+      "row_span": 1,
+      "text": "제주기력"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 6,
+      "row_span": 1,
+      "text": "2"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 6,
+      "row_span": 1,
+      "text": "0.004"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 6,
+      "row_span": 1,
+      "text": "100"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 6,
+      "row_span": 1,
+      "text": "0.215"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 6,
+      "row_span": 1,
+      "text": "6"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 6,
+      "row_span": 1,
+      "text": "0.012"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 6,
+      "row_span": 1,
+      "text": "108"
+    },
+    {
+      "column": 8,
+      "column_span": 1,
+      "row": 6,
+      "row_span": 1,
+      "text": "0.232"
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "제주내연"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "1"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "0.072"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "23"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "1.957"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "1"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "0.06"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "25"
+    },
+    {
+      "column": 8,
+      "column_span": 1,
+      "row": 7,
+      "row_span": 1,
+      "text": "2.089"
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 8,
+      "row_span": 1,
+      "text": "제주복합"
+    },
+    {
+      "column": 1,
+      "column_span": 2,
+      "row": 8,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 8,
+      "row_span": 1,
+      "text": "23"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 8,
+      "row_span": 1,
+      "text": "0.028"
+    },
+    {
+      "column": 5,
+      "column_span": 2,
+      "row": 8,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 8,
+      "row_span": 1,
+      "text": "23"
+    },
+    {
+      "column": 8,
+      "column_span": 1,
+      "row": 8,
+      "row_span": 1,
+      "text": "0.028"
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 9,
+      "row_span": 1,
+      "text": "인천복합"
+    },
+    {
+      "column": 1,
+      "column_span": 2,
+      "row": 9,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 9,
+      "row_span": 1,
+      "text": "249"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 9,
+      "row_span": 1,
+      "text": "0.09"
+    },
+    {
+      "column": 5,
+      "column_span": 2,
+      "row": 9,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 9,
+      "row_span": 1,
+      "text": "249"
+    },
+    {
+      "column": 8,
+      "column_span": 1,
+      "row": 9,
+      "row_span": 1,
+      "text": "0.09"
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 10,
+      "row_span": 1,
+      "text": "서울복합"
+    },
+    {
+      "column": 1,
+      "column_span": 2,
+      "row": 10,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 10,
+      "row_span": 1,
+      "text": "189"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 10,
+      "row_span": 1,
+      "text": "0.07"
+    },
+    {
+      "column": 5,
+      "column_span": 2,
+      "row": 10,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 10,
+      "row_span": 1,
+      "text": "189"
+    },
+    {
+      "column": 8,
+      "column_span": 1,
+      "row": 10,
+      "row_span": 1,
+      "text": "0.07"
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 11,
+      "row_span": 1,
+      "text": "세종복합"
+    },
+    {
+      "column": 1,
+      "column_span": 2,
+      "row": 11,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 11,
+      "row_span": 1,
+      "text": "82"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 11,
+      "row_span": 1,
+      "text": "0.062"
+    },
+    {
+      "column": 5,
+      "column_span": 2,
+      "row": 11,
+      "row_span": 1,
+      "text": "-"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 11,
+      "row_span": 1,
+      "text": "82"
+    },
+    {
+      "column": 8,
+      "column_span": 1,
+      "row": 11,
+      "row_span": 1,
+      "text": "0.062"
+    },
+    {
+      "column": 0,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 1,
+      "text": "합계"
+    },
+    {
+      "column": 1,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 1,
+      "text": "2,468"
+    },
+    {
+      "column": 2,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 1,
+      "text": "0.064"
+    },
+    {
+      "column": 3,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 1,
+      "text": "2,027"
+    },
+    {
+      "column": 4,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 1,
+      "text": "0.053"
+    },
+    {
+      "column": 5,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 1,
+      "text": "143"
+    },
+    {
+      "column": 6,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 1,
+      "text": "0.004"
+    },
+    {
+      "column": 7,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 1,
+      "text": "4,638"
+    },
+    {
+      "column": 8,
+      "column_span": 1,
+      "row": 12,
+      "row_span": 1,
+      "text": "0.121"
+    }
+  ]
+}

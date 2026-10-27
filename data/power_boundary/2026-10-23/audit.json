@@ -1,0 +1,13 @@
+{
+  "complete_site_cost_ledgers": 0,
+  "new_documents": 7,
+  "outputs": {
+    "engine_curve.json": "7d56db14be778e4424c29cfb037582525863433464e4d93309f66a42d439e2f6",
+    "inventory_context.json": "2cae7dce110e4558d80e822a95a1274e6fbadb056705bbb4e809969cacd948db",
+    "power_factors.json": "9ef28e4c7eecb316ea2194fd49ba7869d2692dfa37c7deb344ba0ef09a1629c5",
+    "source_manifest.json": "773a4e8ee837e403425e04648017142716cd1541503e5ba639184f1100ea5aa5"
+  },
+  "raw_preserved": true,
+  "review": "KEI PDF79·58, 제조사 PDF23·24 표·각주를 렌더링하여 수치·단위·범위 대조",
+  "schema": 1
+}

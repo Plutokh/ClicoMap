@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "contract": {
+    "version": 1,
+    "selection": "approved_monthly_originals_not_directory_discovery",
+    "daily_reconciliation": "exact_monthly_and_global_with_explicit_null_calendar",
+    "hour_evidence": {
+      "source_id": "guideline_2016_part1",
+      "pdf_page": 150,
+      "printed_page": 142,
+      "rule": "AirKorea/NAMIS 한 시간 자료의 종료시각 표기 예외;02:00:00~02:59:59는03시 자료"
+    },
+    "physical_history_verified": false,
+    "automatic_numeric_policy_input": false
+  },
+  "sources": [
+    {
+      "id": "airkorea_201912",
+      "month": "2019-12",
+      "path": "airkorea/2019/2019년 12월.xlsx",
+      "sha256": "8c03960422ed7d66e7da16b7af7fc9f47a8817c77532367c0177d0179e17ac0a",
+      "bytes": 21259375,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null
+    },
+    {
+      "id": "airkorea_202001",
+      "month": "2020-01",
+      "path": "airkorea/2020/2020년 1월.xlsx",
+      "sha256": "a7fe7063a4555cfb62cfeb79177237048c633f2c4691b242981e74af97955370",
+      "bytes": 21865680,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null
+    },
+    {
+      "id": "airkorea_202002",
+      "month": "2020-02",
+      "path": "airkorea/2020/2020년 2월.xlsx",
+      "sha256": "f56aefff796f659233b97cf171aaf45a2805a1c62d258fdefdf2d0aa155f280f",
+      "bytes": 20923855,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null
+    },
+    {
+      "id": "airkorea_202012",
+      "month": "2020-12",
+      "path": "airkorea/2020/2020년 12월.xlsx",
+      "sha256": "fe45af1af741aeac3b1a0a97eb4a991eb459489b991e3fe858f7ec13b8e54c55",
+      "bytes": 25996656,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null
+    },
+    {
+      "id": "airkorea_202101",
+      "month": "2021-01",
+      "path": "airkorea/2021/2021년 1월.xlsx",
+      "sha256": "3fbceffe2a9f2272f59d658294120d471f49db47c90b396ab82046acb7ddf1f9",
+      "bytes": 26523288,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null
+    },
+    {
+      "id": "airkorea_202102",
+      "month": "2021-02",
+      "path": "airkorea/2021/2021년 2월.xlsx",
+      "sha256": "0fe1e94c32257d9f08db10494dbdbfb46362a44ad15c089fe90356d31161de6b",
+      "bytes": 24199382,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null
+    },
+    {
+      "id": "airkorea_202112",
+      "month": "2021-12",
+      "path": "airkorea/2021/2021년 12월.xlsx",
+      "sha256": "8b656ee6edbc46570d3e6dd46dddb15a194fbdf3605b4b1cc1a77870f5b5cb96",
+      "bytes": 27885481,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null
+    },
+    {
+      "id": "airkorea_202202",
+      "month": "2022-02",
+      "path": "airkorea/2022/2022년 2월.xlsx",
+      "sha256": "8ebf9f482f92912e1ce396fa3b46807b98bc33f826c02ab1f7bf2e751174afaa",
+      "bytes": 25340361,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null
+    },
+    {
+      "id": "airkorea_202212",
+      "month": "2022-12",
+      "path": "airkorea/2022/2022년 12월.xlsx",
+      "sha256": "fef1b2d6d7b6969a27e5a15b1c126aa5c8379935451706830f1f1090aee654e0",
+      "bytes": 28970357,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null
+    },
+    {
+      "id": "airkorea_202302",
+      "month": "2023-02",
+      "path": "airkorea/2023/2023년 2월.xlsx",
+      "sha256": "bc5e806607afc4f5fc8739bc2fd32c4ad2f19f0e2083bd3b1799d0031cbc8e5c",
+      "bytes": 28424315,
+      "acquisition": "preexisting_local_archive",
+      "request": null,
+      "retrieved_at": null
+    },
+    {
+      "url": "https://www.keco.or.kr/download.do?uuid=201701170510459480",
+      "method": "GET",
+      "status": 200,
+      "final_url": "https://www.keco.or.kr/download.do?uuid=201701170510459480",
+      "retrieved_at": "2026-10-25T22:12:10.921254+00:00",
+      "content_type": "application/pdf;charset=UTF-8",
+      "bytes": 2447973,
+      "sha256": "ad0cd70b11a002a4c7f8b6a5ee7da343bdcd9675a01ca21e5bddd509a87a0d81",
+      "id": "guideline_2016_part1",
+      "path": "data/pm_clock/2026-10-26-months/raw/guideline_2016_part1.pdf",
+      "acquisition": "actual_http_download"
+    },
+    {
+      "url": "https://www.keco.or.kr/group04/lay1/bbs/S299T713C722/A/164/view.do?article_seq=41832&condition=&cpage=1&keyword=&rows=10",
+      "method": "GET",
+      "status": 200,
+      "final_url": "https://www.keco.or.kr/group04/lay1/bbs/S299T713C722/A/164/view.do?article_seq=41832&condition=&cpage=1&keyword=&rows=10",
+      "retrieved_at": "2026-10-25T22:12:10.247327+00:00",
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 53827,
+      "sha256": "64a02c2621a3cffaafd030dc0d16e0357f4bff6f2fcc954ce26571c57595a8a8",
+      "id": "guideline_2016_landing",
+      "path": "data/pm_clock/2026-10-26-months/raw/guideline_2016_landing.html",
+      "acquisition": "actual_http_download"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "geography",
+      "path": "clicomap/data/static/sgg.geojson",
+      "bytes": 783874,
+      "sha256": "df84141e62adadcb8281a74fa7a1d3727606742dd8c2183aa194ad31b3a41df1"
+    },
+    {
+      "id": "station_crosswalk",
+      "path": "clicomap/data/processed/station_boundary_crosswalk.parquet",
+      "bytes": 39498,
+      "sha256": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf"
+    },
+    {
+      "id": "base_pm_daily",
+      "path": "clicomap/data/processed/pm25_sgg_daily.parquet",
+      "bytes": 2955644,
+      "sha256": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71"
+    },
+    {
+      "id": "hour_parser_code",
+      "path": "clicomap/data_access/pm_clock.py",
+      "bytes": 15555,
+      "sha256": "5612b03df72446f5638a3127a8cdbb35e7349bcff564d964250790f2e0faa905"
+    },
+    {
+      "id": "history_manifest",
+      "path": "data/pm_clock/2026-10-26-history/source_manifest.json",
+      "bytes": 6099,
+      "sha256": "6b91b67a03c91413abf0f5ee05baddbdf24f75010b9b7e248fa8f78aa3fcad48"
+    },
+    {
+      "id": "history_validation",
+      "path": "data/pm_clock/2026-10-26-history/validation.json",
+      "bytes": 8580,
+      "sha256": "e457964685c87425bc2317ea544f249ccbc69313e6406d7750ebfa8f776e3362"
+    },
+    {
+      "id": "history_panel",
+      "path": "data/pm_clock/2026-10-26-history/raw/hour-cells.parquet",
+      "bytes": 4724685,
+      "sha256": "83733c1ee57d770bca2e23c3fd687387b3f5fb2e71ecba4ff46d5694faac03fd"
+    },
+    {
+      "id": "monthly_metadata_201912",
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 12월.json",
+      "bytes": 340,
+      "sha256": "9022450c396a0cda4db0f3fe0852a67b2db753b145701baed80e5a86c7fd397d"
+    },
+    {
+      "id": "monthly_daily_201912",
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 12월.parquet",
+      "bytes": 48524,
+      "sha256": "683895f5ea05047cbd570d00672ecc7bc42fce31df61a2b402ddb8f143d7bbb8"
+    },
+    {
+      "id": "monthly_metadata_202001",
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 1월.json",
+      "bytes": 339,
+      "sha256": "7c71a9fbc12a7e1ea6c820320b13bc5eea835d075e47d929a2bcb97a18791c8c"
+    },
+    {
+      "id": "monthly_daily_202001",
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 1월.parquet",
+      "bytes": 49680,
+      "sha256": "b96878ecb902837e4afac01fbf4d42f8be5d070438490f59dd928b3a5c7010e3"
+    },
+    {
+      "id": "monthly_metadata_202002",
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 2월.json",
+      "bytes": 339,
+      "sha256": "574b5c1c114b550aa83874b5e6cb988ef9b3176860adc1bf527ac458cd237df5"
+    },
+    {
+      "id": "monthly_daily_202002",
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 2월.parquet",
+      "bytes": 48516,
+      "sha256": "36c3ff644747feb7828c78b769d5a7366aabdbc844ab184e6d95c892bcf59f9f"
+    },
+    {
+      "id": "monthly_metadata_202012",
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 12월.json",
+      "bytes": 340,
+      "sha256": "db309e7387cc5ed9645a527ba9dbf9fbea6e82261c2f6b2e302de2dcb5d22e96"
+    },
+    {
+      "id": "monthly_daily_202012",
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 12월.parquet",
+      "bytes": 52700,
+      "sha256": "5c9b24b3bb5a017c1ff7485ba511d182a45fe344a946b7c69b4baf7cfe068ad0"
+    },
+    {
+      "id": "monthly_metadata_202101",
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 1월.json",
+      "bytes": 339,
+      "sha256": "59662d475cc440d7829a54fecdacf10a5509496fb8dd84de4c0cb40caafe10ae"
+    },
+    {
+      "id": "monthly_daily_202101",
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 1월.parquet",
+      "bytes": 51060,
+      "sha256": "0af557430cb4aa3ca40e55b818e2843962695a578229a19ac38c48f84e98d81c"
+    },
+    {
+      "id": "monthly_metadata_202102",
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 2월.json",
+      "bytes": 339,
+      "sha256": "d002d47e82c8bed49828cbe084fac969c00a6fcf30c7be937ba5e17fe37c5d6e"
+    },
+    {
+      "id": "monthly_daily_202102",
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 2월.parquet",
+      "bytes": 48666,
+      "sha256": "bb9d204fb237ab37824adebf9ddb8676180cda2e953d1843702bb9d1fa18b09c"
+    },
+    {
+      "id": "monthly_metadata_202112",
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 12월.json",
+      "bytes": 340,
+      "sha256": "8a0886dadfd14b2852ab70f22ebdb3f0eb18ce80f3752d071476674aeea8776c"
+    },
+    {
+      "id": "monthly_daily_202112",
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 12월.parquet",
+      "bytes": 53655,
+      "sha256": "3a8876a2c6afcc69b9cdcc624a6294e7d5bc27db48d3026355fb78f3a2a9bab7"
+    },
+    {
+      "id": "monthly_metadata_202202",
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 2월.json",
+      "bytes": 339,
+      "sha256": "dd2ae434062ff17fa64805b076f1f1bd182c677891934c415b26191087ac9801"
+    },
+    {
+      "id": "monthly_daily_202202",
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 2월.parquet",
+      "bytes": 48333,
+      "sha256": "360007fb6af1f2cb50eb6079d7f18da4c63445bcbccf4af212ba20a2325204a7"
+    },
+    {
+      "id": "monthly_metadata_202212",
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 12월.json",
+      "bytes": 340,
+      "sha256": "2398648debed4fbe99e0506f36cdf324f97288c035dd7b8c7aa9c88f32bd4952"
+    },
+    {
+      "id": "monthly_daily_202212",
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 12월.parquet",
+      "bytes": 54132,
+      "sha256": "9ad9d7a0720e870b113ca3771ccaec4f28b92f203e012480ff69d8427bd6bfd5"
+    },
+    {
+      "id": "monthly_metadata_202302",
+      "path": "clicomap/data/processed/pm_partitions/2023_2023년 2월.json",
+      "bytes": 380,
+      "sha256": "2d9d10e209a90cb181a99086909a435c24e905b56915df57bce66716a49561f1"
+    },
+    {
+      "id": "monthly_daily_202302",
+      "path": "clicomap/data/processed/pm_partitions/2023_2023년 2월.parquet",
+      "bytes": 51411,
+      "sha256": "61ea68e55e29570c162ca2d89448426801ce2659644820099a7e80bee851140d"
+    }
+  ],
+  "panels": [
+    {
+      "id": "airkorea_201912",
+      "path": "data/pm_clock/2026-10-26-months/raw/airkorea_201912.parquet",
+      "bytes": 2192206,
+      "sha256": "d0e9a9458af5eb43964fcc64d785eb18579985b195038606ce9dadd784e567fa",
+      "rows": 12377
+    },
+    {
+      "id": "airkorea_202001",
+      "path": "data/pm_clock/2026-10-26-months/raw/airkorea_202001.parquet",
+      "bytes": 2245230,
+      "sha256": "68b6adf921d7a6ccb001b6860b32d3dd8674ff76927f620466d4a329e1ef787c",
+      "rows": 12788
+    },
+    {
+      "id": "airkorea_202002",
+      "path": "data/pm_clock/2026-10-26-months/raw/airkorea_202002.parquet",
+      "bytes": 2170406,
+      "sha256": "4867e98cb6cd991543d6782498bf2b6f6a9d9be8e8df490edb43219cb2bf638c",
+      "rows": 12257
+    },
+    {
+      "id": "airkorea_202012",
+      "path": "data/pm_clock/2026-10-26-months/raw/airkorea_202012.parquet",
+      "bytes": 2498045,
+      "sha256": "83e2441bedaf86f56a46636341de0b2940b9795e21555f4dda1644f0ae958c42",
+      "rows": 14506
+    },
+    {
+      "id": "airkorea_202101",
+      "path": "data/pm_clock/2026-10-26-months/raw/airkorea_202101.parquet",
+      "bytes": 2481829,
+      "sha256": "f160945970313a3d9b03ef02d54c68e611c9a505ab6b41936d653a34932faaa5",
+      "rows": 14832
+    },
+    {
+      "id": "airkorea_202102",
+      "path": "data/pm_clock/2026-10-26-months/raw/airkorea_202102.parquet",
+      "bytes": 2361932,
+      "sha256": "779782a15a756aa205d0d84c887ff9e3d13f5a918a2cf75eecd4a5805110ef30",
+      "rows": 13456
+    },
+    {
+      "id": "airkorea_202112",
+      "path": "data/pm_clock/2026-10-26-months/raw/airkorea_202112.parquet",
+      "bytes": 2684230,
+      "sha256": "050802800a37dd8b30eeded4c7fc38d54048cbc11ea106734829aefe535e8a18",
+      "rows": 15655
+    },
+    {
+      "id": "airkorea_202202",
+      "path": "data/pm_clock/2026-10-26-months/raw/airkorea_202202.parquet",
+      "bytes": 2474268,
+      "sha256": "beac8ef94a93b17023d13007c8bde64522a5a7bd2d2994b021f29ab5ccab8f7e",
+      "rows": 14205
+    },
+    {
+      "id": "airkorea_202212",
+      "path": "data/pm_clock/2026-10-26-months/raw/airkorea_202212.parquet",
+      "bytes": 2673770,
+      "sha256": "c723c0983a9fb4f194c684c8b41f9d3d22c4e2aff96b0bff362704f0d5a0c6a7",
+      "rows": 16151
+    },
+    {
+      "id": "airkorea_202302",
+      "path": "data/pm_clock/2026-10-26-months/raw/airkorea_202302.parquet",
+      "bytes": 2548181,
+      "sha256": "05667b8531a3c62f02c36559b7c450658b0b4250c5544ec2f1df1d0a45d94973",
+      "rows": 14616
+    }
+  ],
+  "acquisition_note": "월별 PM은 기존 보관 원본을 재사용하며 최초 요청·수집일은 미확인입니다.2016지침의2017년 게시일과2026년 실제 다운로드 기록을 구분합니다.",
+  "validation": {
+    "path": "data/pm_clock/2026-10-26-months/validation.json",
+    "sha256": "ad834f502db79a12976c67789b23a64698efbfb014d488912929bc1ef969fc00",
+    "bytes": 25453
+  }
+}

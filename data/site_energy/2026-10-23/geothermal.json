@@ -1,0 +1,495 @@
+{
+  "actual_annual_om_krw": null,
+  "actual_energy_bill_krw": null,
+  "annual_om_assumption": {
+    "baseline_krw": 21400000,
+    "common_general_krw": 6000000,
+    "common_inspection_krw": 400000,
+    "common_labor_krw": 15000000,
+    "geo_groundwater_annualized_krw": 1800000,
+    "geo_heat_exchanger_annualized_krw": 100000,
+    "locator": "PDF54-55쪽 표4-4",
+    "project_krw": 23300000,
+    "status": "선행연구2019 준용·운영업체 자문에 따른 가정, 실제 지출 아님"
+  },
+  "baseline_capex_components": [
+    {
+      "installation_krw": 243608000,
+      "item": "가스보일러",
+      "lifetime_years": 10,
+      "locator": "PDF54쪽/인쇄37쪽 표4-3",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 340500000,
+      "item": "바닥난방",
+      "lifetime_years": 50,
+      "locator": "PDF54쪽/인쇄37쪽 표4-3",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 136200000,
+      "item": "실내배관",
+      "lifetime_years": 10,
+      "locator": "PDF54쪽/인쇄37쪽 표4-3",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 681000000,
+      "item": "에어컨",
+      "lifetime_years": 10,
+      "locator": "PDF54쪽/인쇄37쪽 표4-3",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 120000000,
+      "item": "에어컨 자동제어",
+      "lifetime_years": 50,
+      "locator": "PDF54쪽/인쇄37쪽 표4-3",
+      "source_id": "keei_geothermal_2022.pdf"
+    }
+  ],
+  "baseline_capex_status": "동일 아파트에 가스보일러+에어컨을 설치한다는 가상 신축 대안",
+  "cost_information_obtained": "2022-04-02",
+  "historical_price_basis": "에너지2022-04-01 요금 적용 추정. 투자 원가격연도·VAT 미확인; 최신견적 아님",
+  "household_months": [
+    {
+      "estimated_load_mwh": 104.1,
+      "evidence": "연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)",
+      "locator": "표4-6/4-10/4-11/4-12",
+      "modeled_baseline_electric_kwh": null,
+      "modeled_baseline_energy_cost_krw": 6319000,
+      "modeled_baseline_gas_mj": 405847,
+      "modeled_day_kwh": 10004,
+      "modeled_geo_electric_kwh": 26958,
+      "modeled_geo_energy_cost_krw": 2627000,
+      "modeled_night_kwh": 16954,
+      "month": 1,
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "estimated_load_mwh": 65.8,
+      "evidence": "연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)",
+      "locator": "표4-6/4-10/4-11/4-12",
+      "modeled_baseline_electric_kwh": null,
+      "modeled_baseline_energy_cost_krw": 3994000,
+      "modeled_baseline_gas_mj": 256486,
+      "modeled_day_kwh": 3941,
+      "modeled_geo_electric_kwh": 17037,
+      "modeled_geo_energy_cost_krw": 1592000,
+      "modeled_night_kwh": 13096,
+      "month": 2,
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "estimated_load_mwh": 37.2,
+      "evidence": "연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)",
+      "locator": "표4-6/4-10/4-11/4-12",
+      "modeled_baseline_electric_kwh": null,
+      "modeled_baseline_energy_cost_krw": 2260000,
+      "modeled_baseline_gas_mj": 145132,
+      "modeled_day_kwh": null,
+      "modeled_geo_electric_kwh": 9640,
+      "modeled_geo_energy_cost_krw": 619000,
+      "modeled_night_kwh": 9640,
+      "month": 3,
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "estimated_load_mwh": 15.8,
+      "evidence": "연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)",
+      "locator": "표4-6/4-10/4-11/4-12",
+      "modeled_baseline_electric_kwh": null,
+      "modeled_baseline_energy_cost_krw": 959000,
+      "modeled_baseline_gas_mj": 61609,
+      "modeled_day_kwh": null,
+      "modeled_geo_electric_kwh": 4092,
+      "modeled_geo_energy_cost_krw": 369000,
+      "modeled_night_kwh": 4092,
+      "month": 4,
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "estimated_load_mwh": 4.2,
+      "evidence": "연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)",
+      "locator": "표4-6/4-10/4-11/4-12",
+      "modeled_baseline_electric_kwh": 1394,
+      "modeled_baseline_energy_cost_krw": 554000,
+      "modeled_baseline_gas_mj": null,
+      "modeled_day_kwh": null,
+      "modeled_geo_electric_kwh": 1378,
+      "modeled_geo_energy_cost_krw": 246000,
+      "modeled_night_kwh": 1378,
+      "month": 5,
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "estimated_load_mwh": 37.4,
+      "evidence": "연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)",
+      "locator": "표4-6/4-10/4-11/4-12",
+      "modeled_baseline_electric_kwh": 12455,
+      "modeled_baseline_energy_cost_krw": 2182000,
+      "modeled_baseline_gas_mj": null,
+      "modeled_day_kwh": 3486,
+      "modeled_geo_electric_kwh": 12316,
+      "modeled_geo_energy_cost_krw": 1232000,
+      "modeled_night_kwh": 8830,
+      "month": 6,
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "estimated_load_mwh": 109.0,
+      "evidence": "연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)",
+      "locator": "표4-6/4-10/4-11/4-12",
+      "modeled_baseline_electric_kwh": 36342,
+      "modeled_baseline_energy_cost_krw": 5698000,
+      "modeled_baseline_gas_mj": null,
+      "modeled_day_kwh": 18044,
+      "modeled_geo_electric_kwh": 35935,
+      "modeled_geo_energy_cost_krw": 3333000,
+      "modeled_night_kwh": 17891,
+      "month": 7,
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "estimated_load_mwh": 107.0,
+      "evidence": "연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)",
+      "locator": "표4-6/4-10/4-11/4-12",
+      "modeled_baseline_electric_kwh": 35659,
+      "modeled_baseline_energy_cost_krw": 5598000,
+      "modeled_baseline_gas_mj": null,
+      "modeled_day_kwh": 16941,
+      "modeled_geo_electric_kwh": 35259,
+      "modeled_geo_energy_cost_krw": 3214000,
+      "modeled_night_kwh": 18318,
+      "month": 8,
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "estimated_load_mwh": 20.2,
+      "evidence": "연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)",
+      "locator": "표4-6/4-10/4-11/4-12",
+      "modeled_baseline_electric_kwh": 6722,
+      "modeled_baseline_energy_cost_krw": 1338000,
+      "modeled_baseline_gas_mj": null,
+      "modeled_day_kwh": 1352,
+      "modeled_geo_electric_kwh": 6646,
+      "modeled_geo_energy_cost_krw": 736000,
+      "modeled_night_kwh": 5295,
+      "month": 9,
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "estimated_load_mwh": 24.5,
+      "evidence": "연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)",
+      "locator": "표4-6/4-10/4-11/4-12",
+      "modeled_baseline_electric_kwh": null,
+      "modeled_baseline_energy_cost_krw": 1485000,
+      "modeled_baseline_gas_mj": 95349,
+      "modeled_day_kwh": null,
+      "modeled_geo_electric_kwh": 6334,
+      "modeled_geo_energy_cost_krw": 470000,
+      "modeled_night_kwh": 6334,
+      "month": 10,
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "estimated_load_mwh": 26.3,
+      "evidence": "연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)",
+      "locator": "표4-6/4-10/4-11/4-12",
+      "modeled_baseline_electric_kwh": null,
+      "modeled_baseline_energy_cost_krw": 1600000,
+      "modeled_baseline_gas_mj": 102748,
+      "modeled_day_kwh": null,
+      "modeled_geo_electric_kwh": 6825,
+      "modeled_geo_energy_cost_krw": 609000,
+      "modeled_night_kwh": 6825,
+      "month": 11,
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "estimated_load_mwh": 65.0,
+      "evidence": "연구자 추정·대안 계산 (가구 냉난방, 급탕·상가·공용 제외)",
+      "locator": "표4-6/4-10/4-11/4-12",
+      "modeled_baseline_electric_kwh": null,
+      "modeled_baseline_energy_cost_krw": 3949000,
+      "modeled_baseline_gas_mj": 253601,
+      "modeled_day_kwh": 3527,
+      "modeled_geo_electric_kwh": 16845,
+      "modeled_geo_energy_cost_krw": 1529000,
+      "modeled_night_kwh": 13318,
+      "month": 12,
+      "source_id": "keei_geothermal_2022.pdf"
+    }
+  ],
+  "household_reported_totals": {
+    "baseline_electric_kwh": 92572,
+    "baseline_energy_cost_krw": 35936000,
+    "baseline_gas_mj": 1320772,
+    "geo_electric_kwh": 179265,
+    "geo_energy_cost_krw": 16575000,
+    "load_mwh": 616.4
+  },
+  "id": "gamjeon_geothermal_2021",
+  "installed_year": 2018,
+  "label": "부산 감전동 277세대 지열 냉난방",
+  "limitations": [
+    "전체 실측408620kWh와 가구부하 추정179265kWh는 다른 경계이며 교차 조합하지 않음.",
+    "실측 합계의 COP는 열합계/전력합계. 월별 COP 산술평균과 구분하며 히트펌프 단독 COP로 시스템 전체 전력을 대신하지 않음.",
+    "계량 리셋 제외 기간·불확실성·공용/상가 부문 분리 원시자료 미확보. 완전한 연간 실측으로 단정하지 않음.",
+    "실측 생산열량은 세대 유효 전달열량이나 난방·급탕 전체가 아님. 급탕 제외.",
+    "표4-6 월별 부하 합계616.5MWh와 원문합계616.4MWh, 표4-10 9월 세부합6647과 총6646kWh, 표4-11 월합16576천원과 연합16575천원을 각각 보존. 반올림 가능성은 있으나 원인 미확인.",
+    "표4-1 실내 기계실 장비 수명30년과 PDF73쪽 본문의10년 설비교체 설명이 다름. 10년 대안은 별도 가정으로 비교.",
+    "가구부하 추정에 전체 설비비를 배정하는 보고서 경계를 따른다는 비용 배분 가정. 공용/상가/소유자별 배분 미확인.",
+    "전통대안은 신축 가상 설치. 이미 설치된 보일러 교체 사업에 그 초기비용을 회피비용으로 자동 적용하지 않음.",
+    "에너지비용은 요금 산정치, 유지관리비는 선행연구 준용치. 실제 청구·정산 원장이 아님.",
+    "냉방 서비스·가동일·기후·요금·노후화가 다른 타 지역에 자동 전용하지 않음.",
+    "NOx·PM2.5 현장계수·송배전·대기반응·건강편익 미확보. CO2eq를 미세먼지로 치환하지 않음."
+  ],
+  "measurement_information_obtained": "2022-04-05",
+  "measurement_scope": "설비 전체 생산열량·시스템/히트펌프 소비전력; 가구별 청구·유효 전달열량 아님",
+  "measurements": [
+    {
+      "evidence": "보고서가 게재한 실측 집계",
+      "heat_pump_electric_kwh": 34493,
+      "locator": "PDF56쪽/인쇄39쪽 표4-5 1월",
+      "mode": "heating",
+      "month": 1,
+      "produced_thermal_kwh": 117478,
+      "reported_heat_pump_cop": 3.41,
+      "reported_system_cop": 3.22,
+      "source_id": "keei_geothermal_2022.pdf",
+      "system_electric_kwh": 36523
+    },
+    {
+      "evidence": "보고서가 게재한 실측 집계",
+      "heat_pump_electric_kwh": 33712,
+      "locator": "PDF56쪽/인쇄39쪽 표4-5 2월",
+      "mode": "heating",
+      "month": 2,
+      "produced_thermal_kwh": 161168,
+      "reported_heat_pump_cop": 4.78,
+      "reported_system_cop": 2.83,
+      "source_id": "keei_geothermal_2022.pdf",
+      "system_electric_kwh": 56911
+    },
+    {
+      "evidence": "보고서가 게재한 실측 집계",
+      "heat_pump_electric_kwh": 26971,
+      "locator": "PDF56쪽/인쇄39쪽 표4-5 3월",
+      "mode": "heating",
+      "month": 3,
+      "produced_thermal_kwh": 189737,
+      "reported_heat_pump_cop": 7.03,
+      "reported_system_cop": 2.97,
+      "source_id": "keei_geothermal_2022.pdf",
+      "system_electric_kwh": 63890
+    },
+    {
+      "evidence": "보고서가 게재한 실측 집계",
+      "heat_pump_electric_kwh": 7410,
+      "locator": "PDF56쪽/인쇄39쪽 표4-5 4월",
+      "mode": "heating",
+      "month": 4,
+      "produced_thermal_kwh": 45990,
+      "reported_heat_pump_cop": 6.21,
+      "reported_system_cop": 2.17,
+      "source_id": "keei_geothermal_2022.pdf",
+      "system_electric_kwh": 21172
+    },
+    {
+      "evidence": "보고서가 게재한 실측 집계",
+      "heat_pump_electric_kwh": 7138,
+      "locator": "PDF56쪽/인쇄39쪽 표4-5 5월",
+      "mode": "cooling",
+      "month": 5,
+      "produced_thermal_kwh": 34295,
+      "reported_heat_pump_cop": 4.8,
+      "reported_system_cop": 3.83,
+      "source_id": "keei_geothermal_2022.pdf",
+      "system_electric_kwh": 8947
+    },
+    {
+      "evidence": "보고서가 게재한 실측 집계",
+      "heat_pump_electric_kwh": 17742,
+      "locator": "PDF56쪽/인쇄39쪽 표4-5 6월",
+      "mode": "cooling",
+      "month": 6,
+      "produced_thermal_kwh": 60449,
+      "reported_heat_pump_cop": 3.41,
+      "reported_system_cop": 3.12,
+      "source_id": "keei_geothermal_2022.pdf",
+      "system_electric_kwh": 19390
+    },
+    {
+      "evidence": "보고서가 게재한 실측 집계",
+      "heat_pump_electric_kwh": 45384,
+      "locator": "PDF56쪽/인쇄39쪽 표4-5 7월",
+      "mode": "cooling",
+      "month": 7,
+      "produced_thermal_kwh": 150555,
+      "reported_heat_pump_cop": 3.32,
+      "reported_system_cop": 3.06,
+      "source_id": "keei_geothermal_2022.pdf",
+      "system_electric_kwh": 49277
+    },
+    {
+      "evidence": "보고서가 게재한 실측 집계",
+      "heat_pump_electric_kwh": 51393,
+      "locator": "PDF56쪽/인쇄39쪽 표4-5 8월",
+      "mode": "cooling",
+      "month": 8,
+      "produced_thermal_kwh": 168079,
+      "reported_heat_pump_cop": 3.27,
+      "reported_system_cop": 2.95,
+      "source_id": "keei_geothermal_2022.pdf",
+      "system_electric_kwh": 56911
+    },
+    {
+      "evidence": "보고서가 게재한 실측 집계",
+      "heat_pump_electric_kwh": 19759,
+      "locator": "PDF56쪽/인쇄39쪽 표4-5 9월",
+      "mode": "cooling",
+      "month": 9,
+      "produced_thermal_kwh": 76761,
+      "reported_heat_pump_cop": 3.88,
+      "reported_system_cop": 3.13,
+      "source_id": "keei_geothermal_2022.pdf",
+      "system_electric_kwh": 24505
+    },
+    {
+      "evidence": "보고서가 게재한 실측 집계",
+      "heat_pump_electric_kwh": 11800,
+      "locator": "PDF56쪽/인쇄39쪽 표4-5 10월",
+      "mode": "heating",
+      "month": 10,
+      "produced_thermal_kwh": 55805,
+      "reported_heat_pump_cop": 4.73,
+      "reported_system_cop": 3.53,
+      "source_id": "keei_geothermal_2022.pdf",
+      "system_electric_kwh": 15801
+    },
+    {
+      "evidence": "보고서가 게재한 실측 집계",
+      "heat_pump_electric_kwh": 20171,
+      "locator": "PDF56쪽/인쇄39쪽 표4-5 11월",
+      "mode": "heating",
+      "month": 11,
+      "produced_thermal_kwh": 83320,
+      "reported_heat_pump_cop": 4.13,
+      "reported_system_cop": 3.7,
+      "source_id": "keei_geothermal_2022.pdf",
+      "system_electric_kwh": 22541
+    },
+    {
+      "evidence": "보고서가 게재한 실측 집계",
+      "heat_pump_electric_kwh": 28323,
+      "locator": "PDF56쪽/인쇄39쪽 표4-5 12월",
+      "mode": "heating",
+      "month": 12,
+      "produced_thermal_kwh": 148455,
+      "reported_heat_pump_cop": 5.24,
+      "reported_system_cop": 4.53,
+      "source_id": "keei_geothermal_2022.pdf",
+      "system_electric_kwh": 32752
+    }
+  ],
+  "onsite_nox_factor": null,
+  "onsite_pm25_factor": null,
+  "operation_year": 2021,
+  "project_capex_components": [
+    {
+      "installation_krw": 300000000,
+      "item": "히트펌프",
+      "lifetime_years": 10,
+      "locator": "PDF51쪽/인쇄34쪽 표4-1",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 31500000,
+      "item": "심정펌프",
+      "lifetime_years": 10,
+      "locator": "PDF51쪽/인쇄34쪽 표4-1",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 210000000,
+      "item": "기타 지열장비",
+      "lifetime_years": 30,
+      "locator": "PDF51쪽/인쇄34쪽 표4-1",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 720000000,
+      "item": "지열 우물공",
+      "lifetime_years": 100,
+      "locator": "PDF51쪽/인쇄34쪽 표4-1",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 31500000,
+      "item": "트렌치 배관",
+      "lifetime_years": 100,
+      "locator": "PDF51쪽/인쇄34쪽 표4-1",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 50000000,
+      "item": "지열 자동제어",
+      "lifetime_years": 50,
+      "locator": "PDF51쪽/인쇄34쪽 표4-1",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 200000000,
+      "item": "축열조 내부공사",
+      "lifetime_years": 50,
+      "locator": "PDF51쪽/인쇄34쪽 표4-1",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 50000000,
+      "item": "축열장비",
+      "lifetime_years": 30,
+      "locator": "PDF51쪽/인쇄34쪽 표4-1",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 50000000,
+      "item": "실내 기계실 장비",
+      "lifetime_years": 30,
+      "locator": "PDF51쪽/인쇄34쪽 표4-1",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 415500000,
+      "item": "바닥코일·FCU 배관",
+      "lifetime_years": 10,
+      "locator": "PDF51쪽/인쇄34쪽 표4-1",
+      "source_id": "keei_geothermal_2022.pdf"
+    },
+    {
+      "installation_krw": 120000000,
+      "item": "실내 자동제어",
+      "lifetime_years": 50,
+      "locator": "PDF51쪽/인쇄34쪽 표4-1",
+      "source_id": "keei_geothermal_2022.pdf"
+    }
+  ],
+  "project_capex_status": "동일 설비 시공비에 대한 운영업체 제공·연구보고 (지급·세금계산서 독립 검증 아님)",
+  "reported_baseline_capex_krw": 1521308000,
+  "reported_measurement_totals": {
+    "heat_pump_electric_kwh": 304296,
+    "produced_thermal_kwh": 1292092,
+    "system_electric_kwh": 408620
+  },
+  "reported_project_capex_krw": 2178500000,
+  "reset_intervals": "계량기 오류로 리셋된 데이터 제외. 제외한 시각·길이·원시10분 자료 미확보",
+  "source_id": "keei_geothermal_2022.pdf",
+  "source_projection_assumptions": {
+    "annual_escalation_rate": 0.0157,
+    "discount_rate": 0.045,
+    "years": 30
+  },
+  "verified_installation_payment_available": false
+}

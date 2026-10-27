@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "trips": 15,
+  "roads": 2,
+  "collection_volume_is_not_observed_pm_mass": true,
+  "actual_costs_available": false,
+  "outputs": {
+    "records.json": "462e5e01017ddd16aefc38b2212eeaffb80ecf91c1b51be96202a31138f7f751",
+    "source_manifest.json": "c026f478a2938af525c8813c4b50cf1bd04f16b73dca504d4ec32ccf90f672f8"
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "as_of": "2026-10-23",
+  "sources": [
+    {
+      "name": "indoor_kict.html",
+      "url": "https://www.kict.re.kr/board.es?act=view&bid=pressrls&list_no=17054&mid=a10501050000&tag=",
+      "source_page": "https://www.kict.re.kr/board.es?act=view&bid=pressrls&list_no=17054&mid=a10501050000&tag=",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:52:04.618945+00:00",
+      "status_code": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 57352,
+      "sha256": "825e1d3210548aafce1aceac45957d3b8b30c8253c16a9b0b03d3319be8c0e3b",
+      "id": "indoor_kict.html",
+      "role": "primary_public_document"
+    },
+    {
+      "name": "amp_cni_2020.pdf",
+      "url": "https://www.cni.re.kr/main/contents/report/down?gcd=AC0000073230&seq=1",
+      "source_page": "https://www.cni.re.kr/main/contents/report/down?gcd=AC0000073230&seq=1",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:52:04.706017+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf",
+      "bytes": 840808,
+      "sha256": "714bd6fc86aba617c8cc45cf1de7f518be78bead9f080b256bb2137c2994556d",
+      "id": "amp_cni_2020.pdf",
+      "role": "primary_public_document"
+    },
+    {
+      "name": "heat_government_2021.pdf",
+      "url": "https://www.evaluation.go.kr/upload2/atch/eval/20220314170151228.pdf",
+      "source_page": "https://www.evaluation.go.kr/upload2/atch/eval/20220314170151228.pdf",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:52:04.715532+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf",
+      "bytes": 5727071,
+      "sha256": "ebb2a034ca1bd0db2dfdd32f820bc22766883dbf333896d7a75b8e5c14c246b9",
+      "id": "heat_government_2021.pdf",
+      "role": "primary_public_document"
+    },
+    {
+      "name": "indoor_ulsan_contract.html",
+      "url": "https://www.ulsan.go.kr/contract/contract_info/private_contract/all?idx=202600210240&mode=view",
+      "source_page": "https://www.ulsan.go.kr/contract/contract_info/private_contract/all?idx=202600210240&mode=view",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:52:06.166388+00:00",
+      "status_code": 200,
+      "content_type": "text/html;charset=utf-8",
+      "bytes": 39768,
+      "sha256": "6652c756eed8a95f0f68edd073388dd906c8baf28d6c131c285b1729fa067597",
+      "id": "indoor_ulsan_contract.html",
+      "role": "primary_public_document"
+    },
+    {
+      "name": "indoor_testbed.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9740050/fullTextXML",
+      "source_page": "https://doi.org/10.3390/ijerph192315666",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:54:18.874906+00:00",
+      "status_code": 200,
+      "content_type": "application/xml",
+      "bytes": 98252,
+      "sha256": "256e45bd3b59010941180b2be9f3c3bd53bce04b38ab0531c18853dfb31736c6",
+      "id": "indoor_testbed.xml",
+      "role": "primary_public_document"
+    },
+    {
+      "name": "heat_house_article.pdf",
+      "url": "https://mdpi-res.com/d_attachment/energies/energies-19-00155/article_deploy/energies-19-00155.pdf",
+      "source_page": "https://doi.org/10.3390/en19010155",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:54:18.264354+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf",
+      "bytes": 3385965,
+      "sha256": "e2212cedf457cbeb76aeca5981ca1c06f6ee09a772d65113ad78339f153e9c74",
+      "id": "heat_house_article.pdf",
+      "role": "primary_public_document"
+    },
+    {
+      "name": "amp_bpa_investment.html",
+      "url": "https://www.busanpa.com/board/view.do?boardId=BBS_0000001&dataSid=27879&menuCd=DOM_000000101002003000&paging=ok&startPage=4",
+      "source_page": "https://www.busanpa.com/board/view.do?boardId=BBS_0000001&dataSid=27879&menuCd=DOM_000000101002003000&paging=ok&startPage=4",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:54:16.930824+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 289235,
+      "sha256": "30e29891d8abff8dabd7a11f318e99fd3e667511de17756624f2075d43268e1d",
+      "id": "amp_bpa_investment.html",
+      "role": "primary_public_document"
+    },
+    {
+      "name": "heat_geumcheon_contract.html",
+      "url": "https://www.geumcheon.go.kr/portal/tcmSummaryAllList.do?key=276&pageIndex=458&pageUnit=10&rep=1&searchCltNm=&searchCtrtKndCd=&searchCtrtTrgtNm=&searchGofNm=",
+      "source_page": "https://www.geumcheon.go.kr/portal/tcmSummaryAllList.do?key=276&pageIndex=458&pageUnit=10&rep=1&searchCltNm=&searchCtrtKndCd=&searchCtrtTrgtNm=&searchGofNm=",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T18:00:14.621132+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 319802,
+      "sha256": "efc0177371fec6ad4ba30dc355d9150174e0999f55462ee28ce788a4b1a9f566",
+      "id": "heat_geumcheon_contract.html",
+      "role": "primary_public_document"
+    },
+    {
+      "name": "heat_jangseong_support.html",
+      "url": "https://www.jangseong.go.kr/home/www/news/jangseong/announcement/show/29567?page=3",
+      "source_page": "https://www.jangseong.go.kr/home/www/news/jangseong/announcement/show/29567?page=3",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T18:00:14.774845+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 67685,
+      "sha256": "0223a5cef57979a7687bf04f6325367e72a47e0a6c28ad4ad657aca7dbac7123",
+      "id": "heat_jangseong_support.html",
+      "role": "primary_public_document"
+    },
+    {
+      "name": "indoor_kindergarten.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10674382/fullTextXML",
+      "source_page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10674382/",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T18:06:50.435234+00:00",
+      "status_code": 200,
+      "content_type": "application/xml",
+      "bytes": 148122,
+      "sha256": "794f170b605d115e8ed1bbff9fee88c7b6b2760ab08db996cf4b7a0fd3c248bb",
+      "id": "indoor_kindergarten.xml",
+      "role": "primary_public_document"
+    },
+    {
+      "id": "annual_panel.csv",
+      "name": "annual_panel.csv",
+      "path": "data/plant_replay/namjeju_bio_2014/annual_panel.csv",
+      "sha256": "0871e25b2e5f9b13f1644da5bd0a46e7bd6eea8bd1edf68580eb881cb3d419a4",
+      "url": "https://www.data.go.kr/data/15099713/fileData.do",
+      "role": "reused_frozen_derived_evidence"
+    },
+    {
+      "id": "emissions_unit_month.csv",
+      "name": "emissions_unit_month.csv",
+      "path": "data/plant_replay/namjeju_bio_2014/emissions_unit_month.csv",
+      "sha256": "35868515c616afea5a90576cc851e6fc6d46bdcb38035a8b8d0099342874f6b5",
+      "url": "https://www.data.go.kr/data/15099713/fileData.do",
+      "role": "reused_frozen_derived_evidence"
+    },
+    {
+      "id": "generation_year.csv",
+      "name": "generation_year.csv",
+      "path": "data/plant_replay/namjeju_bio_2014/generation_year.csv",
+      "sha256": "31ba2ac27dd11b983b041b1bf2d274ca4f1fdcbd568af2addd6bd2bae71d1e77",
+      "url": "https://kind.krx.co.kr/external/2016/11/14/001399/20161114002931/11013.htm",
+      "role": "reused_frozen_derived_evidence"
+    },
+    {
+      "id": "sources.json",
+      "name": "sources.json",
+      "path": "data/plant_replay/namjeju_bio_2014/sources.json",
+      "sha256": "670c6904c1bf0200aacc88cef534554d593c7269948482a410424d4340559203",
+      "url": "https://www.data.go.kr/data/15099713/fileData.do",
+      "role": "reused_frozen_derived_evidence"
+    },
+    {
+      "id": "kospo_2016_q3.html",
+      "name": "kospo_2016_q3.html",
+      "path": "clicomap/data/raw/plant_replay_2026-09-24/kospo_2016_q3.html",
+      "sha256": "8e809642d54d5830512109caf32369a070866860d56d0dfb3e97cc0a3836f456",
+      "url": "https://kind.krx.co.kr/external/2016/11/14/001399/20161114002931/11013.htm",
+      "role": "reused_primary_corporate_disclosure"
+    }
+  ],
+  "unavailable": [
+    {
+      "name": "heat_house_article.html",
+      "url": "https://www.mdpi.com/1996-1073/19/1/155",
+      "status": "unavailable",
+      "error": "403 Client Error: Forbidden for url: https://www.mdpi.com/1996-1073/19/1/155"
+    },
+    {
+      "name": "indoor_testbed_article.html",
+      "url": "https://www.mdpi.com/1660-4601/19/23/15666",
+      "status": "unavailable",
+      "error": "403 Client Error: Forbidden for url: https://www.mdpi.com/1660-4601/19/23/15666"
+    }
+  ],
+  "reused_upstream_sources": [
+    {
+      "id": "emissions",
+      "url": "https://www.data.go.kr/data/15099713/fileData.do",
+      "title": "한국남부발전 월별 대기오염물질 배출량; 기존 고정 원본",
+      "sha256": "8f43fa3b2144d39bb022030d0b768733ea8901275ed9558aa9834c0de854ef8d",
+      "filename": "kospo_emissions_2010_2025.csv",
+      "encoding": "cp949"
+    },
+    {
+      "id": "kospo_2016_q3",
+      "url": "https://kind.krx.co.kr/external/2016/11/14/001399/20161114002931/11013.htm",
+      "title": "한국남부발전 2016년 3분기보고서",
+      "filename": "kospo_2016_q3.html",
+      "encoding": "utf-8",
+      "sha256": "8e809642d54d5830512109caf32369a070866860d56d0dfb3e97cc0a3836f456",
+      "locator": "II. 사업의 내용 / 나. 생산실적 및 가동률 / (1) 생산실적 / 남제주화력 행"
+    },
+    {
+      "id": "kepco_2014_q3",
+      "url": "https://kind.krx.co.kr/external/2014/11/14/001327/20141114002792/11013.htm",
+      "title": "한국전력공사 2014년 3분기보고서",
+      "filename": "kepco_2014_q3.html",
+      "encoding": "utf-8",
+      "sha256": "875500cf371c89d540cc0c72d999f51729a8f829e846320492fece5612cb7a97",
+      "locator": "4. 한국남부발전(주) / 가. 생산실적 / 남제주화력 행"
+    },
+    {
+      "id": "kospo_bio_2014",
+      "url": "https://www.kospo.co.kr/bbs/kospo/95/100646/artclView.do",
+      "title": "남부발전, 청정제주에 세계 최대 바이오발전소 운영 (2014-07-10)",
+      "filename": "kospo_bio_2014.html",
+      "encoding": "utf-8",
+      "sha256": "141f50a309bf0bb6ddd310f67b803ab98d526e68ab6a86aed5ace1d1f522c9d1",
+      "locator": "시험연소(~14.6.27), 사용전 검사(~14.7.1), 100MW 도입"
+    }
+  ],
+  "exclusions": [
+    {
+      "source": "heat_geumcheon_contract.html",
+      "reason": "수집된 동적 목록 페이지에서 검색 색인의 83,495,000원 계약을 재확인하지 못함; 숫자 사용 제외"
+    }
+  ]
+}

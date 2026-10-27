@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "sites": 5,
+  "episodes": 10,
+  "paired_observations": 30,
+  "cost_reference_variants": 5,
+  "actual_paid_costs_available": false,
+  "observed_mass_efficiency_verified": false,
+  "outputs": {
+    "records.json": "05f899449fac3753bdded7432865e82f713e01bcfac8dc975dc6ece407e1ea3f",
+    "source_manifest.json": "28f8b9df67caf1e7d02f29915dfadd8cb7815c57e36593809af1804ceafa23ab"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "segments": 262,
+  "segments_by_region": {
+    "26": 66,
+    "27": 110,
+    "28": 86
+  },
+  "speed_records": 5676,
+  "speed_length_matched": 2880,
+  "speed_length_matches_by_region": {
+    "26": 2112,
+    "28": 336,
+    "27": 432
+  },
+  "spatial_candidates": 4,
+  "verified_point_link_time_joins": 0,
+  "fleet_marginal_cells": 745,
+  "fleet_zero_cells": 212,
+  "fleet_joint_fuel_age_cells": 0,
+  "menu_records": 264,
+  "library_records": 5492,
+  "limitations": [
+    "속도 구간의 실제 길이와 검지기 대표구간 길이는 다름",
+    "도로망은 2026-10-22 공개 지도이며 2024 형상 동일성·검지기 방향 공식 대응 미확보",
+    "실시간 지도 속도는 2024 관측 시간대 속도로 사용하지 않음",
+    "연료 표 연도는 포털 2025-12-31 표기만 확인; 파일 자체 연도 없음",
+    "검사 구성은 등록대수/도로 통행/주행량 구성과 다름; 연료×차령 결합 금지",
+    "미국 효율·단가·규제한계는 기술 탐색용, 한국 자동 입력값 아님"
+  ],
+  "outputs": {
+    "fleet_marginals.csv": "532d9d9765bf41f93726d5b7a4b73efb5909cbb8ac0d4d9e237f2e657ae6eb09",
+    "foreign_control_menu.csv": "ae4ef0afceb57e74d48b01e57df3998257ec87ce060178673b93269d488df45e",
+    "foreign_control_reference_index.csv": "8d8a2a261c2c25f162f55d556f8cc2923c55704b2e496190f82ec1c67ffdca2d",
+    "policy_catalog.json": "4f0448d91a5324c42181fe27f598a2dfcfc2bd91739d554b7e94a833eeeb10d8",
+    "road_segments.csv": "f031bb14ce52e9706d2c5b07c5db64f3f8d9294169e3ff019ca66259ee9afe3d",
+    "source_catalog.json": "c36b939641401b16a206b8924556b28e4fa9713aff0dccf24e1e018ad90fd424",
+    "source_manifest.json": "484b587d8080afa24b4bd6661f0287434e450e760013f36a5b7c49d5dce6f598",
+    "speed_segment_matches.csv": "dcd10880cd891982feeb087dea8525f0a068f3bcc0d58855d7d0687ec8123ed2",
+    "vds_link_candidates.json": "feec6f4a7a9a0afa53d9c32a9c1112f37bf03e5bbc906e478048fd3730863c45"
+  }
+}

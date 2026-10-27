@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "name": "incheon_2024_part1.pdf",
+      "url": "https://www.incheon.go.kr/comm/getFile?fileNo=1&fileTy=ATTACH&srvcId=BBSTY1&upperNo=3008364",
+      "source_page": "https://www.incheon.go.kr/traffic/TR060002/3008364",
+      "retrieved_at_utc": "2026-10-22T09:40:18.650748+00:00",
+      "status_code": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 5426910,
+      "sha256": "0f7ed0edc235ab3d5cad9a3e1d653a0e9c58583b5ffc7f528c82f4f7e7a4ca06"
+    },
+    {
+      "name": "incheon_2024_part2.pdf",
+      "url": "https://www.incheon.go.kr/comm/getFile?fileNo=2&fileTy=ATTACH&srvcId=BBSTY1&upperNo=3008364",
+      "source_page": "https://www.incheon.go.kr/traffic/TR060002/3008364",
+      "retrieved_at_utc": "2026-10-22T09:40:20.924662+00:00",
+      "status_code": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 7846829,
+      "sha256": "2cea3b531a62f379c0bb2a7e9a412414345fee88687706d830796a62d5786c38"
+    },
+    {
+      "name": "daegu_2024_report.pdf",
+      "url": "https://car.daegu.go.kr/download?fileName=%28%EC%B5%9C%EC%A2%85%EB%B3%B4%EA%B3%A0%EC%84%9C%29+2024%EB%85%84+%EA%B5%90%ED%86%B5%EA%B4%80%EB%A0%A8+%EA%B8%B0%EC%B4%88%EC%A1%B0%EC%82%AC_20250520165140.pdf",
+      "source_page": "https://car.daegu.go.kr/board/trafficData/17",
+      "retrieved_at_utc": "2026-10-22T09:40:35.850330+00:00",
+      "status_code": 200,
+      "content_type": null,
+      "bytes": 30134497,
+      "sha256": "2773df38e3b952174d9a0d315dffd6d712b158a0b06c67d2b55a5ac1f3e1211c"
+    },
+    {
+      "name": "daegu_speed_page.html",
+      "url": "https://car.daegu.go.kr/board/speedStat",
+      "source_page": "https://car.daegu.go.kr/board/speedStat",
+      "retrieved_at_utc": "2026-10-22T09:40:19.037135+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 75743,
+      "sha256": "8e12eade0b7f4cac290e5a1a10e34bee96dc6e390b018e95fd5bc0b8c79a7960"
+    },
+    {
+      "name": "daegu_volume_page.html",
+      "url": "https://car.daegu.go.kr/board/speedStat2",
+      "source_page": "https://car.daegu.go.kr/board/speedStat2",
+      "retrieved_at_utc": "2026-10-22T09:40:19.433404+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 44645,
+      "sha256": "52be7e2abf799ff2d37c156a1ecda539125421674ecc2931a388f15bf398a634"
+    },
+    {
+      "name": "busan_2024_volume.pdf",
+      "url": "https://www.busan.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=1671093&fileTy=ATTACH&fileNo=1",
+      "source_page": "https://www.busan.go.kr/depart/trafficcensus0101/1671093",
+      "retrieved_at_utc": "2026-10-22T09:41:45.781569+00:00",
+      "status_code": 200,
+      "content_type": "application/octet-stream;charset=UTF-8",
+      "bytes": 151956434,
+      "sha256": "d0f860f3befe6c6d1776a8521515fe46bcfa6a63f92dca481f7aab2e92428b54"
+    },
+    {
+      "name": "busan_2024_volume.xlsx",
+      "url": "https://www.busan.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=1671093&fileTy=ATTACH&fileNo=2",
+      "source_page": "https://www.busan.go.kr/depart/trafficcensus0101/1671093",
+      "retrieved_at_utc": "2026-10-22T09:41:16.949325+00:00",
+      "status_code": 200,
+      "content_type": "application/octet-stream;charset=UTF-8",
+      "bytes": 63325732,
+      "sha256": "10439bc663ce80d0bf091f4dff15d78c8da6e50401bf34b25e979ef7dbad6d98"
+    },
+    {
+      "name": "busan_2024_speed.pdf",
+      "url": "https://www.busan.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=1671093&fileTy=ATTACH&fileNo=4",
+      "source_page": "https://www.busan.go.kr/depart/trafficcensus0101/1671093",
+      "retrieved_at_utc": "2026-10-22T09:41:30.984456+00:00",
+      "status_code": 200,
+      "content_type": "application/octet-stream;charset=UTF-8",
+      "bytes": 81623229,
+      "sha256": "842c86c56e38e71de526da28cb6e4ce78d374b9aa46570649d0d03e781d0f70f"
+    },
+    {
+      "name": "daegu_speed_20241024.json",
+      "url": "https://car.daegu.go.kr/map/ajax/getYearlyFlowStats1",
+      "source_page": "https://car.daegu.go.kr/board/speedStat",
+      "method": "POST",
+      "form": {
+        "fac_sn": "",
+        "use_yn": "",
+        "cctv_no": "20241024",
+        "module_size": "20241024"
+      },
+      "retrieved_at_utc": "2026-10-22T09:45:04.549660+00:00",
+      "status_code": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 36932,
+      "sha256": "cc4875aaa2c2068805dcdeedbd2515d15d316c4b2531a3d470327fca067aded4"
+    },
+    {
+      "name": "daegu_vds7_20241024.json",
+      "url": "https://car.daegu.go.kr/map/ajax/getVdsStats",
+      "source_page": "https://car.daegu.go.kr/board/speedStat2",
+      "method": "POST",
+      "form": {
+        "fac_sn": "7",
+        "addr": "20241024",
+        "addr_typ": "20241024"
+      },
+      "retrieved_at_utc": "2026-10-22T09:45:04.044422+00:00",
+      "status_code": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 1127,
+      "sha256": "2131d34f8e8de73b97f766fd94147f1246be96b702519d82512feb03d06cd823"
+    },
+    {
+      "name": "busan_2024_page.html",
+      "url": "https://www.busan.go.kr/depart/trafficcensus0101/1671093?curPage=1",
+      "source_page": "https://www.busan.go.kr/depart/trafficcensus0101/1671093?curPage=1",
+      "retrieved_at_utc": "2026-10-22T09:40:30.021005+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 402057,
+      "sha256": "45766f0baa834ac51eb06c1b0db26ab145cf0d25d8dee4bd72681525ce9b17a4"
+    },
+    {
+      "name": "incheon_2024_page.html",
+      "url": "https://www.incheon.go.kr/traffic/TR060002/3008364",
+      "source_page": "https://www.incheon.go.kr/traffic/TR060002/3008364",
+      "retrieved_at_utc": "2026-10-22T09:39:27.804646+00:00",
+      "status_code": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 124160,
+      "sha256": "d71f1d7b5a5db8811e21064d790ac2a6df599752ecd6fb68b0ab9fbcaea52320"
+    },
+    {
+      "name": "daegu_intro.html",
+      "url": "https://car.daegu.go.kr/center/intro",
+      "source_page": "https://car.daegu.go.kr/center/intro",
+      "retrieved_at_utc": "2026-10-22T09:39:27.834153+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 23435,
+      "sha256": "68d04515dca7202ae65f35864dc09e2421b05a713e1b63d8983da862b5c1d6a4"
+    },
+    {
+      "name": "daegu_traffic_page.html",
+      "url": "https://car.daegu.go.kr/board/trafficData",
+      "source_page": "https://car.daegu.go.kr/board/trafficData",
+      "retrieved_at_utc": "2026-10-22T09:39:27.806645+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 20418,
+      "sha256": "d3fc926f798afad4586cb4bfedc8b5f926de2119e4bbac7452c027c60539dd38"
+    }
+  ]
+}

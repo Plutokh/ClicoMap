@@ -1,0 +1,196 @@
+{
+  "activity_report": {
+    "classification_labels": [
+      "사업장 가동조정 의무*",
+      "사업장 가동조정 비의무",
+      "공사장 가동조정 의무*",
+      "공사장 가동조정 비의무",
+      "도로청소 대수",
+      "도로청소 운영거리(km)"
+    ],
+    "end": "2025-01-22",
+    "footnote_raw": "* 자발적협약 체결 사업장 등",
+    "page": 4,
+    "publication_date": "2025-01-23",
+    "rows": [
+      {
+        "application_sido_prefix": "11",
+        "public_vehicle_rotation_mark_reported": "○",
+        "region_name": "서울",
+        "values": {
+          "cleaning_km_reported": 14449,
+          "cleaning_vehicle_count_reported": 261,
+          "construction_mandatory_reported": 1221,
+          "construction_other_reported": null,
+          "industrial_mandatory_reported": 43,
+          "industrial_other_reported": 49
+        },
+        "vehicle_grade5_mark_reported": "○"
+      },
+      {
+        "application_sido_prefix": "28",
+        "public_vehicle_rotation_mark_reported": "○",
+        "region_name": "인천",
+        "values": {
+          "cleaning_km_reported": 9000,
+          "cleaning_vehicle_count_reported": 300,
+          "construction_mandatory_reported": 994,
+          "construction_other_reported": null,
+          "industrial_mandatory_reported": 78,
+          "industrial_other_reported": 86
+        },
+        "vehicle_grade5_mark_reported": "○"
+      },
+      {
+        "application_sido_prefix": "41",
+        "public_vehicle_rotation_mark_reported": "○",
+        "region_name": "경기",
+        "values": {
+          "cleaning_km_reported": 14240,
+          "cleaning_vehicle_count_reported": 408,
+          "construction_mandatory_reported": 11534,
+          "construction_other_reported": 81,
+          "industrial_mandatory_reported": 290,
+          "industrial_other_reported": 133
+        },
+        "vehicle_grade5_mark_reported": "○"
+      },
+      {
+        "application_sido_prefix": null,
+        "public_vehicle_rotation_mark_reported": "○",
+        "region_name": "강원(영서)",
+        "values": {
+          "cleaning_km_reported": 41,
+          "cleaning_vehicle_count_reported": 9,
+          "construction_mandatory_reported": 611,
+          "construction_other_reported": 168,
+          "industrial_mandatory_reported": 11,
+          "industrial_other_reported": 168
+        },
+        "vehicle_grade5_mark_reported": "○"
+      },
+      {
+        "application_sido_prefix": "36",
+        "public_vehicle_rotation_mark_reported": "○",
+        "region_name": "세종",
+        "values": {
+          "cleaning_km_reported": 325,
+          "cleaning_vehicle_count_reported": 13,
+          "construction_mandatory_reported": 50,
+          "construction_other_reported": 8,
+          "industrial_mandatory_reported": 22,
+          "industrial_other_reported": 7
+        },
+        "vehicle_grade5_mark_reported": "○"
+      },
+      {
+        "application_sido_prefix": "43",
+        "public_vehicle_rotation_mark_reported": "○",
+        "region_name": "충북",
+        "values": {
+          "cleaning_km_reported": 373,
+          "cleaning_vehicle_count_reported": 45,
+          "construction_mandatory_reported": 646,
+          "construction_other_reported": 37,
+          "industrial_mandatory_reported": 28,
+          "industrial_other_reported": 5
+        },
+        "vehicle_grade5_mark_reported": "○"
+      },
+      {
+        "application_sido_prefix": "44",
+        "public_vehicle_rotation_mark_reported": "○",
+        "region_name": "충남",
+        "values": {
+          "cleaning_km_reported": 1127,
+          "cleaning_vehicle_count_reported": 43,
+          "construction_mandatory_reported": 692,
+          "construction_other_reported": 1782,
+          "industrial_mandatory_reported": 214,
+          "industrial_other_reported": 92
+        },
+        "vehicle_grade5_mark_reported": "○"
+      },
+      {
+        "application_sido_prefix": "29",
+        "public_vehicle_rotation_mark_reported": "○",
+        "region_name": "광주",
+        "values": {
+          "cleaning_km_reported": 314,
+          "cleaning_vehicle_count_reported": 25,
+          "construction_mandatory_reported": 376,
+          "construction_other_reported": 67,
+          "industrial_mandatory_reported": 13,
+          "industrial_other_reported": 51
+        },
+        "vehicle_grade5_mark_reported": "○"
+      },
+      {
+        "application_sido_prefix": "45",
+        "public_vehicle_rotation_mark_reported": "○",
+        "region_name": "전북",
+        "values": {
+          "cleaning_km_reported": 617,
+          "cleaning_vehicle_count_reported": 60,
+          "construction_mandatory_reported": 603,
+          "construction_other_reported": 162,
+          "industrial_mandatory_reported": 25,
+          "industrial_other_reported": 33
+        },
+        "vehicle_grade5_mark_reported": "○"
+      }
+    ],
+    "scope": "표에 표시된1.21~22의 시도 수준 추진실적. 날짜×지역별 이행량과 고유/누적 집계 방식은 미확인.",
+    "source_id": "me_1721730_pdf",
+    "start": "2025-01-21",
+    "totals_reported": {
+      "cleaning_km_reported": 40486,
+      "cleaning_vehicle_count_reported": 1164,
+      "construction_mandatory_reported": 16727,
+      "construction_other_reported": 2305,
+      "industrial_mandatory_reported": 724,
+      "industrial_other_reported": 622
+    }
+  },
+  "actual_implementation_intensity": null,
+  "automatic_numeric_policy_input": false,
+  "causal_policy_effect": null,
+  "event_date": "2025-01-22",
+  "event_id": "airkorea_1026",
+  "evidence_stage": "official_retrospective_activity_report_not_measured_effect",
+  "limitations": [
+    "Jan21 시행보고는 수도권·충남4개시도에만 연결합니다. 사후 총괄의9개시도 이틀간 표현을 모든 지역의 양일 시행으로 확대하지 않습니다.",
+    "구 단위 질문에는 같은 시도 수준의 집행 맥락만 제공합니다. 해당 구의 실적·활동량·실제 이행강도를 뜻하지 않습니다.",
+    "강원영서 경계는 앱의 도 전체 코드로 자동 매칭하지 않습니다. 부산·다른 연도 사례에 전용하지 않습니다.",
+    "게시일Jan23은 새로운 조치 시행일이 아닙니다. Jan22 21시 종료는 사후 보고된 종료 시각입니다.",
+    "관측·기상·모델 오차를 바꾸거나 배출감축·준수율·비용·건강편익으로 변환하지 않습니다."
+  ],
+  "policy_effect_validated": false,
+  "prior_action": {
+    "application_sido_prefixes": [
+      "11",
+      "28",
+      "41",
+      "44"
+    ],
+    "date": "2025-01-21",
+    "description": "수도권·충남4개시도의 비상저감조치 시행 보고. 직전3일은 정책이 없던 비처리 대조기간이 아닙니다.",
+    "evidence_stage": "government_reported_implementation",
+    "page": 2,
+    "reported_activities": {
+      "cleaning_vehicles": 833,
+      "coal_generation_limited_units": 2,
+      "construction_sites_hours_adjusted": 7285
+    },
+    "reported_scope": "수도권·충남4개시도 합계. 시군구별·시도별 배분과 작성시각·완결 집계 여부 미확인.",
+    "source_id": "me_1721070_pdf"
+  },
+  "release": {
+    "page": 1,
+    "publication_date": "2025-01-23",
+    "reported_end": "2025-01-22T21:00:00+09:00",
+    "source_id": "me_1721730_pdf"
+  },
+  "reviewed_on": "2026-10-25",
+  "version": 1
+}

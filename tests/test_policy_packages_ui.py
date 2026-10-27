@@ -25,6 +25,9 @@ def select_days(app, indices):
     options = list(app.session_state[key + '_options'])
     app.button(key='calendar:' + key + '_none').click().run()
     for i in indices:
+        month_key = key + '_month'
+        if app.session_state[month_key] != options[i][:7]:
+            app.selectbox(key=month_key).set_value(options[i][:7]).run()
         app.button(key='calendar:' + key + '_day_' + options[i]).click().run()
     return [options[i] for i in indices]
 

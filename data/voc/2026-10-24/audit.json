@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source_calculation_rows": 12,
+  "cost_reference_cohorts": 3,
+  "measured_policy_mass_available": false,
+  "actual_paid_costs_available": false,
+  "outputs": {
+    "records.json": "64ec8e80446eb25393060ad27187e1f8e3c94beb3463b3dc7e2e877abd2f386b",
+    "source_manifest.json": "c8e62c3f94ffd040bdec5bc872c36eeccf736c4f4802e0e84c5ee457fb1c32af"
+  }
+}

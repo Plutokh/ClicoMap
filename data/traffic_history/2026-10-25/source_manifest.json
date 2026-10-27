@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "topis_volume_2025_catalogue",
+      "path": "data/traffic_history/2026-10-25/raw/topis_volume_2025_catalogue.json",
+      "url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "method": "POST",
+      "form": {
+        "blbdDivCd": "08",
+        "bdwrDivCd": "2025",
+        "mainBdwrRowNum": "12"
+      },
+      "retrieved_at_utc": "2026-10-25T09:33:42.747060+00:00",
+      "status": "downloaded",
+      "bytes": 4893,
+      "sha256": "bf43e72f6c0a06838abc5e778d5bf4023fec66ebacfa3ad808dcfb5a2cb6d155",
+      "resolved_url": "https://topis.seoul.go.kr/refroom/selectRefRoomList.do",
+      "content_type": "application/json;charset=UTF-8"
+    },
+    {
+      "id": "topis_volume_202501",
+      "path": "data/traffic_history/2026-10-25/raw/topis_volume_202501.xlsx",
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "method": "POST",
+      "form": {
+        "apndFileNm": "01월 서울시 교통량 조사자료(2025).xlsx",
+        "apndFilePathNm": "174055413809421952746758349263.xlsx",
+        "bdwrSeq": "4679",
+        "blbdDivCd": "08"
+      },
+      "retrieved_at_utc": "2026-10-25T09:33:43.121267+00:00",
+      "status": "downloaded",
+      "bytes": 1469628,
+      "sha256": "5d4e7bf5dcee2f9a487cd9a263b1eae8e1b479ab9d4b3bd4351cf3af2e515701",
+      "resolved_url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "content_type": "application/download; charset=utf-8",
+      "publication_date": "2025-02-26",
+      "catalogue_update_date": "2025-02-26",
+      "observation_month": "2025-01",
+      "role": "published_station_hourly_passages_not_vkt_or_compliance"
+    },
+    {
+      "file": "topis_volume_202401.xlsx",
+      "url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "method": "POST",
+      "form": {
+        "apndFileNm": "01월 서울시 교통량 조사자료(2024).xlsx",
+        "apndFilePathNm": "170892923153021002928088432131.xlsx",
+        "bdwrSeq": "3953",
+        "blbdDivCd": "08"
+      },
+      "role": "published_station_hourly_passages_not_vkt_or_compliance",
+      "retrieved_at_utc": "2026-10-22T08:58:39.648214+00:00",
+      "status": "downloaded",
+      "resolved_url": "https://topis.seoul.go.kr/downloadFileRefRoom.do",
+      "content_type": "application/download; charset=utf-8",
+      "content_disposition": "attachment; filename=01%EC%9B%94 %EC%84%9C%EC%9A%B8%EC%8B%9C %EA%B5%90%ED%86%B5%EB%9F%89 %EC%A1%B0%EC%82%AC%EC%9E%90%EB%A3%8C%282024%29.xlsx;",
+      "bytes": 1461721,
+      "sha256": "cac5304a53b6b8647015c92871703d597322759fdc17434542f9b2e850bb5c5d",
+      "path": "clicomap/data/raw/road_expansion_2026-10-22/topis_volume_202401.xlsx",
+      "id": "topis_volume_202401",
+      "observation_month": "2024-01",
+      "reused": true
+    }
+  ],
+  "note": "Downloaded bytes and exact public requests. Body/schema review is separate in validation.json. January 2024 is reused without a new freshness claim."
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "as_of": "2026-10-23",
+  "role": "method_only_not_local_observation",
+  "sources": [
+    {
+      "name": "epa_stack_mass.pdf",
+      "url": "https://www.epa.gov/sites/production/files/2015-05/documents/plain_english_guide_to_the_part_75_rule.pdf",
+      "source_page": "https://www.epa.gov/sites/production/files/2015-05/documents/plain_english_guide_to_the_part_75_rule.pdf",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:21:02.681961+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf",
+      "bytes": 843225,
+      "sha256": "e8092611a1909a2c566ad1404aaf0b327297acc7ba68d2ebc0a7f18b33e88588"
+    },
+    {
+      "name": "epa_indoor_model.txt",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100LTIP.TXT",
+      "source_page": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100LTIP.TXT",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:21:02.162316+00:00",
+      "status_code": 200,
+      "content_type": "text/html; charset=ISO-8859-1",
+      "bytes": 980,
+      "sha256": "6759c05927e51dc85017feadb220e9316a37b49aecb54568456ac9834e72c955"
+    },
+    {
+      "name": "epa_indoor_model.pdf",
+      "url": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P100LTIP.pdf",
+      "source_page": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P100LTIP.pdf",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:21:34.272076+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf; charset=ISO-8859-1",
+      "bytes": 356775,
+      "sha256": "9a3d08605a13f7a8ba634d086a7928c9740f95102b99b95ec24198f20defbadc"
+    },
+    {
+      "name": "epa_shore_assessment.pdf",
+      "url": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P1016C86.pdf",
+      "source_page": "https://www.epa.gov/ports-initiative/shore-power-technology-assessment-us-ports",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:21:04.321190+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf; charset=ISO-8859-1",
+      "bytes": 1832486,
+      "sha256": "7e7a9c7eb425114972ed92e40d569ea951f50c75276d855fb3124e7ab8b2006e"
+    },
+    {
+      "name": "doe_heat_pump.pdf",
+      "url": "https://www.energy.gov/sites/default/files/2022-11/Calculating%205F%20Heat%20Pump%20Performance.pdf",
+      "source_page": "https://www.energy.gov/sites/default/files/2022-11/Calculating%205F%20Heat%20Pump%20Performance.pdf",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:21:03.471973+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf",
+      "bytes": 621665,
+      "sha256": "f8261c534fc570fdd047d1f7f4a43601725a12fa898f2056fa2561a567a0821b"
+    },
+    {
+      "name": "epa_discounting.pdf",
+      "url": "https://www.epa.gov/system/files/documents/2024-12/chapter-6-guidelines-for-preparing-economic-analyses_final_508-compliant.pdf",
+      "source_page": "https://www.epa.gov/system/files/documents/2024-12/chapter-6-guidelines-for-preparing-economic-analyses_final_508-compliant.pdf",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:21:04.243419+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf",
+      "bytes": 967373,
+      "sha256": "105969a5164462eed15e6ecb259613970bc9f4fb01741606a293ef4cf3854b6d"
+    }
+  ]
+}

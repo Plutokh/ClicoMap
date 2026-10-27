@@ -1,0 +1,21 @@
+{
+  "automatic_npv": false,
+  "case_count": 4,
+  "exports": {
+    "domestic-cases.csv": "4feced076c4ae677a178b28654e5a1c21893640a51b5f7ff8bb9e4155e170baa",
+    "domestic-cases.html": "378e1fcc278e699f241e052bf309aaad71d5e38e0b2a59ffba95fa82b3bcbf7c",
+    "domestic-cases.json": "3783a9a66d084926d2638c2e37bb4ff3f3d9b2e08e2cb9c2ed50fd95e3c59f55"
+  },
+  "method": "Source rows, dates, units, scopes, sums and frozen source hashes checked. Missing costs remain null; cross-project costs not allocated.",
+  "new_documents": 10,
+  "notebook_sha256": "df014e2968c032312d93205480df5705c0de52c16309a25482daed306695a781",
+  "observed_policy_effect_validated": false,
+  "outputs": {
+    "cases.json": "3ecca21d8ed19d737240cce1432110fd2a619797b2c9eef37cbbb3467d0ea1ab",
+    "extracted.json": "60c559e9bd363814e8016f9a5b117bd31e99482975fb7de78153b5af37684317",
+    "source_manifest.json": "59e4f43c650aaf7550df30c8a8f685aefdf305aee95c7f6535d2b539b21136ea"
+  },
+  "reused_sources": 5,
+  "same_target_complete_cost_ledgers": 0,
+  "schema": 1
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "aaqr_charbroiling_2020_dnb.pdf",
+      "path": "clicomap/data/raw/cooking_2026-10-24/aaqr_charbroiling_2020_dnb.pdf",
+      "url": "https://d-nb.info/1364906473/34",
+      "bytes": 370733,
+      "sha256": "aefae60fd4fccd37e49e5a9c012b225a5e77ebba8f1d09937576845bfe1354f0",
+      "retrieved_at_utc": "2026-10-23T17:56:05.975735+00:00",
+      "retrieval_client": "PowerShell Invoke-WebRequest, default OS certificate validation",
+      "canonical_doi": "10.4209/aaqr.2019.09.0457",
+      "title": "Kim 등(2020), 국내 직화구이 음식점5곳의 입자·장치 현장시험",
+      "locator": "PDF2 Table1,3 Table2,8 문맥,9 Table7; 인쇄2186/2187/2192/2193쪽",
+      "evidence": "국내 현장 농도 관측; 정책 인과효과 아님"
+    },
+    {
+      "id": "cni_cooking_2024.pdf",
+      "url": "https://www.cni.re.kr/main/contents/report/down?addType=&docId=1024HA0069&gcd=BB0000002235&projectName=%EC%A1%B0%EB%A6%AC%EC%8B%9C%EC%84%A4+%EB%8C%80%EA%B8%B0%EC%98%A4%EC%97%BC%EB%AC%BC%EC%A7%88+%EB%B0%B0%EC%B6%9C%ED%8A%B9%EC%84%B1+%EB%B0%8F+%EC%A0%81%EC%9A%A9%EA%B8%B0%EC%88%A0+%EC%A1%B0%EC%82%AC&projectType=2&seq=1",
+      "retrieved_at_utc": "2026-10-23T17:53:59.475497+00:00",
+      "final_url": "https://www.cni.re.kr/main/contents/report/down?addType=&docId=1024HA0069&gcd=BB0000002235&projectName=%EC%A1%B0%EB%A6%AC%EC%8B%9C%EC%84%A4+%EB%8C%80%EA%B8%B0%EC%98%A4%EC%97%BC%EB%AC%BC%EC%A7%88+%EB%B0%B0%EC%B6%9C%ED%8A%B9%EC%84%B1+%EB%B0%8F+%EC%A0%81%EC%9A%A9%EA%B8%B0%EC%88%A0+%EC%A1%B0%EC%82%AC&projectType=2&seq=1",
+      "status": "secured",
+      "path": "clicomap/data/raw/cooking_2026-10-24/cni_cooking_2024.pdf",
+      "bytes": 2932271,
+      "sha256": "8006aa19f559a7d3206a2ca4d32b423b555a9514a45c6a5f89098d1439f021e5",
+      "title": "충남연구원(김종범·황규철), 조리시설 대기오염물질 배출특성 및 적용기술 조사(2024-10-31)",
+      "locator": "PDF28/인쇄26쪽 Table12, 환경부2024를 인용한 기술·비용 참고표",
+      "evidence": "공개 문헌 비용참고; 같은 현장의 실제 지급액 아님"
+    }
+  ],
+  "visual_review": [
+    {
+      "source_id": "aaqr_charbroiling_2020_dnb.pdf",
+      "pdf_pages": [
+        2,
+        3,
+        8,
+        9
+      ]
+    },
+    {
+      "source_id": "cni_cooking_2024.pdf",
+      "pdf_pages": [
+        28
+      ]
+    }
+  ],
+  "reuse_note": "AAQR 원문CC BY4.0,DOI10.4209/aaqr.2019.09.0457. 공개 DNB 원문 미러 수집URL과 DOI를 분리 보존. CNI는 사실·비용단위 검토이며 원문 이미지를 외부 게시하지 않음."
+}

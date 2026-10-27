@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "checks": {
+    "source_hashes": true,
+    "unique_fact_ids": true,
+    "available_fact_sources": true,
+    "no_missing_to_zero": true,
+    "exact_cost_scope": true,
+    "transfers_excluded_from_resources": true
+  },
+  "facts": 23,
+  "available_originals": 5,
+  "unavailable_originals": 1,
+  "gap_items": 14,
+  "assumption_candidates": 2,
+  "fiscal_outlay_krw": 38955000000.0,
+  "validated_policy_effect": false,
+  "outputs": {
+    "reviewed_facts.json": "5fe84468107c9e1346e7778f3ebe6d5ad02818ad7995fa8dc02e980fda2608ca",
+    "reviewed_facts.csv": "d190a7b433615aac27c7502f1f8ad7fcf530313b2477875bcfc5ef2856fc220d",
+    "source_catalog.json": "bb60654dae7ae097f290b76b172d3373f052eb1d4c48d22bb703fcd0d8fd4bbf",
+    "source_manifest.json": "24a7a7780d5511c16932f0b2823d4891e423ca8cb803c28ca79e511962dbb139",
+    "context_inventory.json": "4fbb62afb3d7d8fe012948523a99606ff81d2acaf0033236acb78fdaa0f0b1d6",
+    "model_connections.json": "8db0557417f4c2f33001eb2ddb47d13cef91780d9dc8da6fcb503a3bc4b37367",
+    "gaps_and_assumptions.csv": "8ff47329e8c762c519c785f499ea18aa593e8dfa96bf361ceba4b1dacef3d7aa"
+  },
+  "builder_sha256": "66b5201a968ae4166b4dde75a2893e5828f0fdf226f070959b478417babbaa0e"
+}

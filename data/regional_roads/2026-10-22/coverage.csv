@@ -1,0 +1,4 @@
+region_code,region,volume_records,speed_records,volume_locations,speed_locations,volume_site_numbers,location_note,fuel_matched,model_month_matched,fleet_vkt_observed,point_link_time_join_verified,status
+26,부산,18672,2112,108,66,98,"부산 명칭은 본선·램프 포함, 대구 속도 명칭은 방향·구간 포함. 행 수를 독립 지점 수로 합산하지 않음.",False,False,False,False,observed_roads_conditional_transfer_only
+27,대구,132,2880,21,120,,"부산 명칭은 본선·램프 포함, 대구 속도 명칭은 방향·구간 포함. 행 수를 독립 지점 수로 합산하지 않음.",False,False,False,False,observed_roads_conditional_transfer_only
+28,인천,51,684,51,57,,"부산 명칭은 본선·램프 포함, 대구 속도 명칭은 방향·구간 포함. 행 수를 독립 지점 수로 합산하지 않음.",False,False,False,False,observed_roads_conditional_transfer_only

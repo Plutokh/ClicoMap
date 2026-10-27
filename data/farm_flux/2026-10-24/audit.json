@@ -1,0 +1,25 @@
+{
+  "schema": "farm-flux-audit-v1",
+  "observations": 39,
+  "group_counts": {
+    "piglet": 20,
+    "growing-finishing": 19
+  },
+  "missing_outlet_counts": {
+    "NH3": 0,
+    "TSP": 4,
+    "PM10": 3,
+    "PM2.5": 4
+  },
+  "pm_fraction_inversions": 2,
+  "source_pdf_visually_reviewed_pages": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "outputs": {
+    "records.json": "c5939d299ac7668b4b3a8190ebd192d12377882ba877243ef91b793c56295b4d",
+    "source_manifest.json": "53089192b88004fa4ba7e6dd6be1223dd7c2ba86f3d993483a7e64c363dcb9df"
+  }
+}

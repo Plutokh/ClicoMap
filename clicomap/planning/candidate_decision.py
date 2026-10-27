@@ -159,6 +159,7 @@ def _case_rows(draft, config, rows, weights, inventory):
 
 def build_decision(draft, config, rows, all_rows, weights, inventory, versions):
     from .road_comparison import activity_weights
+    from .capss_inventory import source_label
     profile = draft.get('road_comparison', {}).get('profile')
     if profile is None:
         from .road_comparison import defaults
@@ -166,7 +167,7 @@ def build_decision(draft, config, rows, all_rows, weights, inventory, versions):
     policy = config['template']
     evidence = [
         dict(item='도로이동 NOx 재고', kind='입력 자료', value=f"{inventory:g} t/년 · {draft['base_year']}년 · {draft['region']}",
-            source=str(versions.get('capss_sector_yearly.parquet', '자료 버전 미제공')),
+            source=source_label(versions,draft['base_year']) or str(versions.get('capss_sector_yearly.parquet', '자료 버전 미제공')),
             limit='현재 계산에 사용한 지역·부문 재고. 자료 버전은 독립 효과 검증이나 원본 전자서명이 아닙니다.'),
         dict(item='일별 활동 배분', kind='사용자 가정', value='균등 배분' if profile['mode'] == 'uniform' else '평일·주말·공휴일·월별 상대 활동',
             source=profile['source'], limit='전체 연도 합계를 1로 정규화합니다. 관측 교통량 연결은 아직 없습니다.'),

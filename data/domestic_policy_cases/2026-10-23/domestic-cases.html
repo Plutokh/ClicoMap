@@ -1,0 +1,941 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>국내 정책 사례 검토</title><style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:24px auto;padding:0 20px;line-height:1.65;color:#173045}table{border-collapse:collapse;width:100%;display:block;overflow:auto;margin:16px 0}td,th{border:1px solid #ccd8df;padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#e8f1f4}pre{white-space:pre-wrap;overflow-wrap:anywhere}section{margin-bottom:60px}a{color:#096c89}@media print{details{display:none}}</style><section><h1>산업·발전 — 남제주 기력 바이오중유 전환 전후</h1><p>제주 서귀포시 남제주 기력 1·2호기 합계; 복합·내연 제외<br>2013년 대 2015년; 전환 혼재 2014년 제외</p><p><strong>공개 보고값 재계산 · 검증된 정책 인과효과 아님</strong></p><h2>공개자료로 계산한 부분</h2><table><thead><tr><th>항목</th><th>값</th><th>단위·범위</th><th>계산</th></tr></thead><tbody><tr><td>NOx 보고 총량 감소</td><td>20,437</td><td>kg/각 연도</td><td>2013년 보고 총량 − 2015년 보고 총량; 음수는 증가</td></tr><tr><td>NOx 배출집약도 감소율</td><td>7.0058254</td><td>%</td><td>1 − (2015 kg/MWh)/(2013 kg/MWh); 인과효과 아님</td></tr><tr><td>SOx 보고 총량 감소</td><td>36,007</td><td>kg/각 연도</td><td>2013년 보고 총량 − 2015년 보고 총량; 음수는 증가</td></tr><tr><td>SOx 배출집약도 감소율</td><td>19.33042</td><td>%</td><td>1 − (2015 kg/MWh)/(2013 kg/MWh); 인과효과 아님</td></tr><tr><td>total_dust 보고 총량 감소</td><td>-31</td><td>kg/각 연도</td><td>2013년 보고 총량 − 2015년 보고 총량; 음수는 증가</td></tr><tr><td>total_dust 배출집약도 감소율</td><td>1.2015847</td><td>%</td><td>1 − (2015 kg/MWh)/(2013 kg/MWh); 인과효과 아님</td></tr><tr><td>기준선 실제 발전량</td><td>1,312,000</td><td>MWh/2013</td><td>동일 기력 발전소 공시 실적</td></tr><tr><td>이후 실제 발전량</td><td>1,332,000</td><td>MWh/2015</td><td>동일 기력 발전소 공시 실적</td></tr></tbody></table><h2>확보한 현장·보고·추정 자료</h2><table><thead><tr><th>자료</th><th>성격</th><th>출처</th><th>위치</th></tr></thead><tbody><tr><td>연도별 NOx·SOx·총먼지</td><td>공개 보고 총량</td><td>annual_panel.csv</td><td>2013/2015 행; 월별 2호기×12개월 재집계</td></tr><tr><td>동일 기력 발전소 실제 발전량</td><td>공개 공시</td><td>generation_year.csv</td><td>2013 1312 GWh, 2015 1332 GWh; GWh×1000</td></tr></tbody></table><h2>실제 비용·계약·지급과 참고 비용</h2><p>아래 금액의 범위는 선택 현장의 전체 비용과 다릅니다. 회사 전체·다른 시설·다른 시점 금액을 이 현장의 설치·운영비로 자동 배분하지 않습니다. 지원 상한은 견적이나 지출 실적이 아닙니다.</p><table><thead><tr><th>항목</th><th>값</th><th>단위</th><th>성격</th><th>대상·가격연도</th><th>원문 위치</th></tr></thead><tbody><tr><td>2015 회사 전체 바이오중유 실제 매입액</td><td>108426000000</td><td>KRW</td><td>회사 매입 실적</td><td>한국남부발전 전체; 남제주 배분 미확인 / 2015</td><td>kospo_2016_q3.html / II. 사업의 내용 / 주요 원재료 매입현황 / 바이오중유 108,426 백만원</td></tr><tr><td>2015 바이오중유 평균 실제 구입단가</td><td>614.06</td><td>원/L</td><td>회사 평균 구입단가</td><td>회사 평균; 발열량·혼합률·대상 연료량 미확보 / 2015</td><td>kospo_2016_q3.html / 주요 원재료 가격변동 추이</td></tr><tr><td>2015 저유황 B.C유 평균 실제 구입단가</td><td>447.84</td><td>원/L</td><td>회사 평균 구입단가</td><td>황분 0.5%; 동등 열량·시설 비용 비교 아님 / 2015</td><td>kospo_2016_q3.html / 주요 원재료 가격변동 추이</td></tr></tbody></table><p>현장별 NPV·운영비 총액 미산출: 대상 사업·기간·부담주체가 일치하는 전체 현금흐름 미확보</p><h2>기존 물리모델에 연결할 입력값</h2><p>미확보 값은 0이 아닙니다. 관측 원단위와 물리모델 입력은 단위·공간·기간이 같을 때 연결합니다. 대용값·가정을 포함한 비교는 별도 선택 사항입니다.</p><table><thead><tr><th>변수</th><th>단위</th><th>값</th><th>구분</th><th>출처·가정</th></tr></thead><tbody><tr><td>기준선 배출가스 유량</td><td>Nm³/h</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>기준선 방지시설 후단 농도</td><td>mg/Nm³</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>기준선 가동시간</td><td>h</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>정책 후 배출가스 유량</td><td>Nm³/h</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>정책 후 방지시설 후단 농도</td><td>mg/Nm³</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>정책 후 가동시간</td><td>h</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr></tbody></table><h2>미확보 자료</h2><ul><li>호기별 농도·유량·표준상태·산소 기준·가동시간의 동시 시계열</li><li>호기별 실제 연료 전환일·혼합률·부하·정비</li><li>이 전환의 시설별 설치·개조비와 연료량·운영·정비 집행액</li></ul><h2>불일치와 해석 한계</h2><ul><li>연도별 배출 변화와 집약도 변화는 회계적 비교이며 정책 인과효과가 아님.</li><li>총먼지는 PM2.5가 아님. NOx·SOx·총먼지를 합해 미세먼지로 표시하지 않음.</li><li>연간 총량을 이용해 Q나 C를 역산해 관측값으로 만들지 않음. 원 Q×C×t 분해 재현은 보류.</li></ul><p>도시 대기농도·건강편익·사회적 BCR 미산출. CO2eq·총먼지·PM2.5·NOx를 서로 치환하지 않습니다.</p><h2>실제 확보한 원문과 재사용 자료</h2><p><a href="https://www.data.go.kr/data/15099713/fileData.do">annual_panel.csv</a> · SHA256 0871e25b2e5f9b13f1644da5bd0a46e7bd6eea8bd1edf68580eb881cb3d419a4</p><p><a href="https://kind.krx.co.kr/external/2016/11/14/001399/20161114002931/11013.htm">generation_year.csv</a> · SHA256 31ba2ac27dd11b983b041b1bf2d274ca4f1fdcbd568af2addd6bd2bae71d1e77</p><p><a href="https://kind.krx.co.kr/external/2016/11/14/001399/20161114002931/11013.htm">kospo_2016_q3.html</a> · SHA256 8e809642d54d5830512109caf32369a070866860d56d0dfb3e97cc0a3836f456</p><p>보고서 지문 42bfeb1582c7e31dbbd2adcfa474a33b6255706d0617171868338b744d9ebd3f</p><details><summary>입력·결과·버전 JSON</summary><pre>{
+  &quot;case&quot;: {
+    &quot;caveats&quot;: [
+      &quot;연도별 배출 변화와 집약도 변화는 회계적 비교이며 정책 인과효과가 아님.&quot;,
+      &quot;총먼지는 PM2.5가 아님. NOx·SOx·총먼지를 합해 미세먼지로 표시하지 않음.&quot;,
+      &quot;연간 총량을 이용해 Q나 C를 역산해 관측값으로 만들지 않음. 원 Q×C×t 분해 재현은 보류.&quot;
+    ],
+    &quot;costs&quot;: [
+      {
+        &quot;item&quot;: &quot;2015 회사 전체 바이오중유 실제 매입액&quot;,
+        &quot;kind&quot;: &quot;회사 매입 실적&quot;,
+        &quot;locator&quot;: &quot;II. 사업의 내용 / 주요 원재료 매입현황 / 바이오중유 108,426 백만원&quot;,
+        &quot;price_year&quot;: 2015,
+        &quot;scope&quot;: &quot;한국남부발전 전체; 남제주 배분 미확인&quot;,
+        &quot;source_id&quot;: &quot;kospo_2016_q3.html&quot;,
+        &quot;target_match&quot;: false,
+        &quot;value_krw&quot;: 108426000000
+      },
+      {
+        &quot;item&quot;: &quot;2015 바이오중유 평균 실제 구입단가&quot;,
+        &quot;kind&quot;: &quot;회사 평균 구입단가&quot;,
+        &quot;locator&quot;: &quot;주요 원재료 가격변동 추이&quot;,
+        &quot;price_year&quot;: 2015,
+        &quot;scope&quot;: &quot;회사 평균; 발열량·혼합률·대상 연료량 미확보&quot;,
+        &quot;source_id&quot;: &quot;kospo_2016_q3.html&quot;,
+        &quot;target_match&quot;: false,
+        &quot;unit&quot;: &quot;원/L&quot;,
+        &quot;value&quot;: 614.06
+      },
+      {
+        &quot;item&quot;: &quot;2015 저유황 B.C유 평균 실제 구입단가&quot;,
+        &quot;kind&quot;: &quot;회사 평균 구입단가&quot;,
+        &quot;locator&quot;: &quot;주요 원재료 가격변동 추이&quot;,
+        &quot;price_year&quot;: 2015,
+        &quot;scope&quot;: &quot;황분 0.5%; 동등 열량·시설 비용 비교 아님&quot;,
+        &quot;source_id&quot;: &quot;kospo_2016_q3.html&quot;,
+        &quot;target_match&quot;: false,
+        &quot;unit&quot;: &quot;원/L&quot;,
+        &quot;value&quot;: 447.84
+      }
+    ],
+    &quot;evidence&quot;: [
+      {
+        &quot;item&quot;: &quot;연도별 NOx·SOx·총먼지&quot;,
+        &quot;locator&quot;: &quot;2013/2015 행; 월별 2호기×12개월 재집계&quot;,
+        &quot;source_id&quot;: &quot;annual_panel.csv&quot;,
+        &quot;status&quot;: &quot;공개 보고 총량&quot;
+      },
+      {
+        &quot;item&quot;: &quot;동일 기력 발전소 실제 발전량&quot;,
+        &quot;locator&quot;: &quot;2013 1312 GWh, 2015 1332 GWh; GWh×1000&quot;,
+        &quot;source_id&quot;: &quot;generation_year.csv&quot;,
+        &quot;status&quot;: &quot;공개 공시&quot;
+      }
+    ],
+    &quot;gaps&quot;: [
+      &quot;호기별 농도·유량·표준상태·산소 기준·가동시간의 동시 시계열&quot;,
+      &quot;호기별 실제 연료 전환일·혼합률·부하·정비&quot;,
+      &quot;이 전환의 시설별 설치·개조비와 연료량·운영·정비 집행액&quot;
+    ],
+    &quot;id&quot;: &quot;namjeju_thermal_2013_2015&quot;,
+    &quot;model&quot;: &quot;stack&quot;,
+    &quot;name&quot;: &quot;산업·발전 — 남제주 기력 바이오중유 전환 전후&quot;,
+    &quot;observations&quot;: {
+      &quot;after&quot;: {
+        &quot;NOx&quot;: 345278.0,
+        &quot;SOx&quot;: 162919.0,
+        &quot;total_dust&quot;: 10212.0
+      },
+      &quot;after_generation_mwh&quot;: 1332000.0,
+      &quot;baseline&quot;: {
+        &quot;NOx&quot;: 365715.0,
+        &quot;SOx&quot;: 198926.0,
+        &quot;total_dust&quot;: 10181.0
+      },
+      &quot;baseline_generation_mwh&quot;: 1312000.0
+    },
+    &quot;pathway_ids&quot;: [
+      &quot;industrial_operation&quot;,
+      &quot;desulfurization&quot;,
+      &quot;low_nox_scr&quot;,
+      &quot;stack_particle_control&quot;,
+      &quot;industrial_fuel_switch&quot;
+    ],
+    &quot;period&quot;: &quot;2013년 대 2015년; 전환 혼재 2014년 제외&quot;,
+    &quot;region&quot;: &quot;제주 서귀포시 남제주 기력 1·2호기 합계; 복합·내연 제외&quot;,
+    &quot;scenario_parameters&quot;: [
+      {
+        &quot;label&quot;: &quot;기준선 배출가스 유량&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;base_flow&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;Nm³/h&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;기준선 방지시설 후단 농도&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;base_conc&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;mg/Nm³&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;기준선 가동시간&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;base_hours&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;h&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;정책 후 배출가스 유량&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;policy_flow&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;Nm³/h&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;정책 후 방지시설 후단 농도&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;policy_conc&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;mg/Nm³&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;정책 후 가동시간&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;policy_hours&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;h&quot;,
+        &quot;value&quot;: null
+      }
+    ]
+  },
+  &quot;conditional_scenario&quot;: null,
+  &quot;interpretation&quot;: &quot;공개 보고·실증값의 재계산이며 인과효과 검증 아님. 비용 원장의 타 사업·연도·범위 금액을 자동 합산하지 않음.&quot;,
+  &quot;kind&quot;: &quot;domestic_policy_case&quot;,
+  &quot;observed_calculation&quot;: {
+    &quot;actual_policy_effect_verified&quot;: false,
+    &quot;ambient_health_effect_available&quot;: false,
+    &quot;case_id&quot;: &quot;namjeju_thermal_2013_2015&quot;,
+    &quot;cost_npv&quot;: null,
+    &quot;cost_reason&quot;: &quot;대상 사업·기간·부담주체가 일치하는 전체 현금흐름 미확보&quot;,
+    &quot;model&quot;: &quot;stack&quot;,
+    &quot;status&quot;: &quot;published_record_calculation_not_causal_effect&quot;,
+    &quot;values&quot;: [
+      {
+        &quot;formula&quot;: &quot;2013년 보고 총량 − 2015년 보고 총량; 음수는 증가&quot;,
+        &quot;label&quot;: &quot;NOx 보고 총량 감소&quot;,
+        &quot;unit&quot;: &quot;kg/각 연도&quot;,
+        &quot;value&quot;: 20437.0
+      },
+      {
+        &quot;formula&quot;: &quot;1 − (2015 kg/MWh)/(2013 kg/MWh); 인과효과 아님&quot;,
+        &quot;label&quot;: &quot;NOx 배출집약도 감소율&quot;,
+        &quot;unit&quot;: &quot;%&quot;,
+        &quot;value&quot;: 7.0058253980160305
+      },
+      {
+        &quot;formula&quot;: &quot;2013년 보고 총량 − 2015년 보고 총량; 음수는 증가&quot;,
+        &quot;label&quot;: &quot;SOx 보고 총량 감소&quot;,
+        &quot;unit&quot;: &quot;kg/각 연도&quot;,
+        &quot;value&quot;: 36007.0
+      },
+      {
+        &quot;formula&quot;: &quot;1 − (2015 kg/MWh)/(2013 kg/MWh); 인과효과 아님&quot;,
+        &quot;label&quot;: &quot;SOx 배출집약도 감소율&quot;,
+        &quot;unit&quot;: &quot;%&quot;,
+        &quot;value&quot;: 19.330419970859136
+      },
+      {
+        &quot;formula&quot;: &quot;2013년 보고 총량 − 2015년 보고 총량; 음수는 증가&quot;,
+        &quot;label&quot;: &quot;total_dust 보고 총량 감소&quot;,
+        &quot;unit&quot;: &quot;kg/각 연도&quot;,
+        &quot;value&quot;: -31.0
+      },
+      {
+        &quot;formula&quot;: &quot;1 − (2015 kg/MWh)/(2013 kg/MWh); 인과효과 아님&quot;,
+        &quot;label&quot;: &quot;total_dust 배출집약도 감소율&quot;,
+        &quot;unit&quot;: &quot;%&quot;,
+        &quot;value&quot;: 1.2015846511475692
+      },
+      {
+        &quot;formula&quot;: &quot;동일 기력 발전소 공시 실적&quot;,
+        &quot;label&quot;: &quot;기준선 실제 발전량&quot;,
+        &quot;unit&quot;: &quot;MWh/2013&quot;,
+        &quot;value&quot;: 1312000.0
+      },
+      {
+        &quot;formula&quot;: &quot;동일 기력 발전소 공시 실적&quot;,
+        &quot;label&quot;: &quot;이후 실제 발전량&quot;,
+        &quot;unit&quot;: &quot;MWh/2015&quot;,
+        &quot;value&quot;: 1332000.0
+      }
+    ]
+  },
+  &quot;schema&quot;: 1,
+  &quot;source_versions&quot;: {
+    &quot;cases.json&quot;: &quot;3ecca21d8ed19d737240cce1432110fd2a619797b2c9eef37cbbb3467d0ea1ab&quot;,
+    &quot;extracted.json&quot;: &quot;60c559e9bd363814e8016f9a5b117bd31e99482975fb7de78153b5af37684317&quot;,
+    &quot;planning/domestic_cases.py&quot;: &quot;c84823c5213b597c2d306276dba230035b47596c5c80f23721ea190b5e8a8690&quot;,
+    &quot;planning/policy_workspace.py&quot;: &quot;4a415621c408f50b4c67d6b572790967224598246c2ea0f0ae7dde1e0afff75c&quot;,
+    &quot;reporting/domestic_cases.py&quot;: &quot;fe702444c4881ddbb482618d05ee41c1521120a627fa5855da4e11b8ba75dac7&quot;,
+    &quot;source_manifest.json&quot;: &quot;59e4f43c650aaf7550df30c8a8f685aefdf305aee95c7f6535d2b539b21136ea&quot;
+  },
+  &quot;version&quot;: &quot;domestic-cases-v1&quot;
+}</pre></details></section><section><h1>난방 — 공주 단독주택 공기열 히트펌프 1년 실측</h1><p>충남 공주 단독주택 1채; 9 kW 공기-물 히트펌프<br>2023-12~2024-11; 공간난방 SH와 급탕 DHW 구분</p><p><strong>공개 보고값 재계산 · 검증된 정책 인과효과 아님</strong></p><h2>공개자료로 계산한 부분</h2><table><thead><tr><th>항목</th><th>값</th><th>단위·범위</th><th>계산</th></tr></thead><tbody><tr><td>공간난방 열량 합계</td><td>5,498.04</td><td>kWh열</td><td>표5 월별 SH 합계</td></tr><tr><td>급탕 열량 합계</td><td>1,621.61</td><td>kWh열</td><td>표5 월별 DHW 합계</td></tr><tr><td>보고 소비전력 합계</td><td>3,880</td><td>kWh전기</td><td>표5 월별 전력 합계; 난방·급탕·대기전력 분리 불가</td></tr><tr><td>총 공급열 / 보고 소비전력</td><td>1.8349613</td><td>열/전기</td><td>(SH + DHW) / 보고 전력; 논문 평균 SH COP와 구별</td></tr><tr><td>월별 COP로 역산한 공간난방 전력</td><td>2,425.5427</td><td>kWh전기</td><td>Σ Q_SH월/COP_SH월; 반올림된 COP 사용; 계량 전력 아님</td></tr><tr><td>논문 표7 열량과 표5 합계 차이</td><td>618.35</td><td>kWh열</td><td>표7 − (표5 SH + DHW); 자동 보정하지 않음</td></tr></tbody></table><h2>확보한 현장·보고·추정 자료</h2><table><thead><tr><th>자료</th><th>성격</th><th>출처</th><th>위치</th></tr></thead><tbody><tr><td>월별 열량·COP·소비전력</td><td>공개 실증 보고값</td><td>heat_house_article.pdf</td><td>PDF 11~12쪽 표5; 저자 분 단위 원시자료 미공개</td></tr><tr><td>가스 보일러 효율 92%</td><td>원연구의 가정</td><td>heat_house_article.pdf</td><td>PDF 15쪽 표7; 현장 기존 보일러 실측 아님</td></tr></tbody></table><h2>실제 비용·계약·지급과 참고 비용</h2><p>아래 금액의 범위는 선택 현장의 전체 비용과 다릅니다. 회사 전체·다른 시설·다른 시점 금액을 이 현장의 설치·운영비로 자동 배분하지 않습니다. 지원 상한은 견적이나 지출 실적이 아닙니다.</p><table><thead><tr><th>항목</th><th>값</th><th>단위</th><th>성격</th><th>대상·가격연도</th><th>원문 위치</th></tr></thead><tbody><tr><td>한강홍수통제소 수열 시범사업 보고 사업비</td><td>900000000</td><td>KRW</td><td>다른 사업의 공식 보고 사업비</td><td>2021년 100RT 공공 수열 사업; 공주 9kW 주택과 설비·규모 상이, 전용 금지 / 2021</td><td>heat_government_2021.pdf / PDF 215쪽; 9억원, 100RT; 정산 내역 미공개</td></tr><tr><td>장성군 2026 공기열 히트펌프 지원 기준 상한</td><td>14000000</td><td>KRW</td><td>지원사업 기준 상한</td><td>1대 설치 최대 1400만원; 지급·견적·공주 실제 설치비 아님 / 2026</td><td>heat_jangseong_support.html / 2026-1062호 공고; 70% 최대980만원, 자부담30%</td></tr></tbody></table><p>현장별 NPV·운영비 총액 미산출: 대상 사업·기간·부담주체가 일치하는 전체 현금흐름 미확보</p><h2>기존 물리모델에 연결할 입력값</h2><p>미확보 값은 0이 아닙니다. 관측 원단위와 물리모델 입력은 단위·공간·기간이 같을 때 연결합니다. 대용값·가정을 포함한 비교는 별도 선택 사항입니다.</p><table><thead><tr><th>변수</th><th>단위</th><th>값</th><th>구분</th><th>출처·가정</th></tr></thead><tbody><tr><td>기준선 유효 열수요</td><td>GJ</td><td>19.792943999999995</td><td>대용값</td><td>표5 월별 SH를 월평균 외기 3℃ 이하/초과로 묶은 열량 가중 조화 COP; 새 시나리오 전용 / heat_house_article.pdf</td></tr><tr><td>정책 후 열수요 / 기준선</td><td>비율</td><td>1.0</td><td>가정</td><td>동일 난방 서비스·열수요 유지 / None</td></tr><tr><td>기존 연소설비 효율 (같은 발열량 기준)</td><td>비율</td><td>0.92</td><td>가정</td><td>표7의 비교 보일러 효율 가정; 실측 아님 / heat_house_article.pdf</td></tr><tr><td>기존 연료 배출계수 (후처리 반영)</td><td>kg/GJ 연료</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>발전단 전력 배출계수</td><td>kg/kWh 발전</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>송배전·설비 전력 전달효율</td><td>비율</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>저온 구간의 정책 열수요 비중</td><td>비율</td><td>0.8107252766440405</td><td>대용값</td><td>표5 월별 SH를 월평균 외기 3℃ 이하/초과로 묶은 열량 가중 조화 COP; 새 시나리오 전용 / heat_house_article.pdf</td></tr><tr><td>저온 구간 시스템 COP (보조전력 포함)</td><td>열/전기</td><td>2.1370306357071573</td><td>대용값</td><td>표5 월별 SH를 월평균 외기 3℃ 이하/초과로 묶은 열량 가중 조화 COP; 새 시나리오 전용 / heat_house_article.pdf</td></tr><tr><td>나머지 구간 시스템 COP (보조전력 포함)</td><td>열/전기</td><td>3.0629458238437746</td><td>대용값</td><td>표5 월별 SH를 월평균 외기 3℃ 이하/초과로 묶은 열량 가중 조화 COP; 새 시나리오 전용 / heat_house_article.pdf</td></tr></tbody></table><h2>미확보 자료</h2><ul><li>공주 대상 주택의 실제 설치 계약·정산과 월별 전기 고지서·수선비</li><li>같은 주택의 기존 연소보일러 연료·효율·NOx/PM2.5 계수</li><li>전력 발전단의 동일 오염물질 국내 계수·손실 기준</li><li>난방·급탕·대기전력 분리 원시 계량값과 표7 열량 불일치에 대한 저자 확인</li></ul><h2>불일치와 해석 한계</h2><ul><li>표5 합계 열량 7119.65kWh와 표7 7738kWh가 다름. 자동으로 한 값을 정답으로 교체하지 않음.</li><li>논문의 1532kgCO2eq와 표5 3880kWh×0.4781의 재계산이 일치하지 않음; 논문 탄소결과를 이 모델 검증값으로 채택하지 않음.</li><li>원문 전력 CO2eq 계수는 소비단 손실 포함이며 발전단 계수에 다시 손실을 곱하지 않음. CO2eq를 PM/NOx로 바꾸지 않음.</li><li>표5 개별 월 COP는 반올림됨. 월별 Q/COP 합은 계량 전력을 대신하지 않으며 급탕·대기 소비를 누락할 수 있음.</li></ul><p>도시 대기농도·건강편익·사회적 BCR 미산출. CO2eq·총먼지·PM2.5·NOx를 서로 치환하지 않습니다.</p><h2>실제 확보한 원문과 재사용 자료</h2><p><a href="https://www.evaluation.go.kr/upload2/atch/eval/20220314170151228.pdf">heat_government_2021.pdf</a> · SHA256 ebb2a034ca1bd0db2dfdd32f820bc22766883dbf333896d7a75b8e5c14c246b9</p><p><a href="https://mdpi-res.com/d_attachment/energies/energies-19-00155/article_deploy/energies-19-00155.pdf">heat_house_article.pdf</a> · SHA256 e2212cedf457cbeb76aeca5981ca1c06f6ee09a772d65113ad78339f153e9c74</p><p><a href="https://www.jangseong.go.kr/home/www/news/jangseong/announcement/show/29567?page=3">heat_jangseong_support.html</a> · SHA256 0223a5cef57979a7687bf04f6325367e72a47e0a6c28ad4ad657aca7dbac7123</p><p>보고서 지문 412f8b4d2d58482509f76ac951f6cc69ecc41b0697e01af8a00ec3f596858c52</p><details><summary>입력·결과·버전 JSON</summary><pre>{
+  &quot;case&quot;: {
+    &quot;caveats&quot;: [
+      &quot;표5 합계 열량 7119.65kWh와 표7 7738kWh가 다름. 자동으로 한 값을 정답으로 교체하지 않음.&quot;,
+      &quot;논문의 1532kgCO2eq와 표5 3880kWh×0.4781의 재계산이 일치하지 않음; 논문 탄소결과를 이 모델 검증값으로 채택하지 않음.&quot;,
+      &quot;원문 전력 CO2eq 계수는 소비단 손실 포함이며 발전단 계수에 다시 손실을 곱하지 않음. CO2eq를 PM/NOx로 바꾸지 않음.&quot;,
+      &quot;표5 개별 월 COP는 반올림됨. 월별 Q/COP 합은 계량 전력을 대신하지 않으며 급탕·대기 소비를 누락할 수 있음.&quot;
+    ],
+    &quot;costs&quot;: [
+      {
+        &quot;item&quot;: &quot;한강홍수통제소 수열 시범사업 보고 사업비&quot;,
+        &quot;kind&quot;: &quot;다른 사업의 공식 보고 사업비&quot;,
+        &quot;locator&quot;: &quot;PDF 215쪽; 9억원, 100RT; 정산 내역 미공개&quot;,
+        &quot;price_year&quot;: 2021,
+        &quot;scope&quot;: &quot;2021년 100RT 공공 수열 사업; 공주 9kW 주택과 설비·규모 상이, 전용 금지&quot;,
+        &quot;source_id&quot;: &quot;heat_government_2021.pdf&quot;,
+        &quot;target_match&quot;: false,
+        &quot;value_krw&quot;: 900000000
+      },
+      {
+        &quot;item&quot;: &quot;장성군 2026 공기열 히트펌프 지원 기준 상한&quot;,
+        &quot;kind&quot;: &quot;지원사업 기준 상한&quot;,
+        &quot;locator&quot;: &quot;2026-1062호 공고; 70% 최대980만원, 자부담30%&quot;,
+        &quot;price_year&quot;: 2026,
+        &quot;scope&quot;: &quot;1대 설치 최대 1400만원; 지급·견적·공주 실제 설치비 아님&quot;,
+        &quot;source_id&quot;: &quot;heat_jangseong_support.html&quot;,
+        &quot;target_match&quot;: false,
+        &quot;value_krw&quot;: 14000000
+      }
+    ],
+    &quot;evidence&quot;: [
+      {
+        &quot;item&quot;: &quot;월별 열량·COP·소비전력&quot;,
+        &quot;locator&quot;: &quot;PDF 11~12쪽 표5; 저자 분 단위 원시자료 미공개&quot;,
+        &quot;source_id&quot;: &quot;heat_house_article.pdf&quot;,
+        &quot;status&quot;: &quot;공개 실증 보고값&quot;
+      },
+      {
+        &quot;item&quot;: &quot;가스 보일러 효율 92%&quot;,
+        &quot;locator&quot;: &quot;PDF 15쪽 표7; 현장 기존 보일러 실측 아님&quot;,
+        &quot;source_id&quot;: &quot;heat_house_article.pdf&quot;,
+        &quot;status&quot;: &quot;원연구의 가정&quot;
+      }
+    ],
+    &quot;gaps&quot;: [
+      &quot;공주 대상 주택의 실제 설치 계약·정산과 월별 전기 고지서·수선비&quot;,
+      &quot;같은 주택의 기존 연소보일러 연료·효율·NOx/PM2.5 계수&quot;,
+      &quot;전력 발전단의 동일 오염물질 국내 계수·손실 기준&quot;,
+      &quot;난방·급탕·대기전력 분리 원시 계량값과 표7 열량 불일치에 대한 저자 확인&quot;
+    ],
+    &quot;id&quot;: &quot;gongju_house_2023_2024&quot;,
+    &quot;model&quot;: &quot;heat&quot;,
+    &quot;name&quot;: &quot;난방 — 공주 단독주택 공기열 히트펌프 1년 실측&quot;,
+    &quot;observations&quot;: {
+      &quot;months&quot;: [
+        {
+          &quot;dhw_cop&quot;: 1.72,
+          &quot;dhw_kwh&quot;: 358.76,
+          &quot;month&quot;: 12,
+          &quot;outdoor_c&quot;: -5.6,
+          &quot;pdf_page&quot;: 11,
+          &quot;power_kwh&quot;: 1024,
+          &quot;sh_cop&quot;: 1.92,
+          &quot;sh_kwh&quot;: 1405.32
+        },
+        {
+          &quot;dhw_cop&quot;: 1.86,
+          &quot;dhw_kwh&quot;: 289.9,
+          &quot;month&quot;: 1,
+          &quot;outdoor_c&quot;: -4.5,
+          &quot;pdf_page&quot;: 11,
+          &quot;power_kwh&quot;: 909,
+          &quot;sh_cop&quot;: 2.03,
+          &quot;sh_kwh&quot;: 1373.08
+        },
+        {
+          &quot;dhw_cop&quot;: 2.03,
+          &quot;dhw_kwh&quot;: 160.97,
+          &quot;month&quot;: 2,
+          &quot;outdoor_c&quot;: -1.4,
+          &quot;pdf_page&quot;: 11,
+          &quot;power_kwh&quot;: 571,
+          &quot;sh_cop&quot;: 2.46,
+          &quot;sh_kwh&quot;: 1054.06
+        },
+        {
+          &quot;dhw_cop&quot;: 2.32,
+          &quot;dhw_kwh&quot;: 155.33,
+          &quot;month&quot;: 3,
+          &quot;outdoor_c&quot;: 5.7,
+          &quot;pdf_page&quot;: 11,
+          &quot;power_kwh&quot;: 321,
+          &quot;sh_cop&quot;: 2.66,
+          &quot;sh_kwh&quot;: 521.41
+        },
+        {
+          &quot;dhw_cop&quot;: 2.93,
+          &quot;dhw_kwh&quot;: 103.43,
+          &quot;month&quot;: 4,
+          &quot;outdoor_c&quot;: 10.0,
+          &quot;pdf_page&quot;: 11,
+          &quot;power_kwh&quot;: 176,
+          &quot;sh_cop&quot;: 3.5,
+          &quot;sh_kwh&quot;: 351.75
+        },
+        {
+          &quot;dhw_cop&quot;: 3.27,
+          &quot;dhw_kwh&quot;: 47.46,
+          &quot;month&quot;: 5,
+          &quot;outdoor_c&quot;: 15.3,
+          &quot;pdf_page&quot;: 11,
+          &quot;power_kwh&quot;: 86,
+          &quot;sh_cop&quot;: 4.12,
+          &quot;sh_kwh&quot;: 80.72
+        },
+        {
+          &quot;dhw_cop&quot;: null,
+          &quot;dhw_kwh&quot;: 0.0,
+          &quot;month&quot;: 6,
+          &quot;outdoor_c&quot;: 20.8,
+          &quot;pdf_page&quot;: 11,
+          &quot;power_kwh&quot;: 61,
+          &quot;sh_cop&quot;: null,
+          &quot;sh_kwh&quot;: 0.0
+        },
+        {
+          &quot;dhw_cop&quot;: null,
+          &quot;dhw_kwh&quot;: 0.0,
+          &quot;month&quot;: 7,
+          &quot;outdoor_c&quot;: 22.9,
+          &quot;pdf_page&quot;: 12,
+          &quot;power_kwh&quot;: 70,
+          &quot;sh_cop&quot;: null,
+          &quot;sh_kwh&quot;: 0.0
+        },
+        {
+          &quot;dhw_cop&quot;: 3.47,
+          &quot;dhw_kwh&quot;: 72.6,
+          &quot;month&quot;: 8,
+          &quot;outdoor_c&quot;: 23.9,
+          &quot;pdf_page&quot;: 12,
+          &quot;power_kwh&quot;: 68,
+          &quot;sh_cop&quot;: null,
+          &quot;sh_kwh&quot;: 0.0
+        },
+        {
+          &quot;dhw_cop&quot;: 3.16,
+          &quot;dhw_kwh&quot;: 95.1,
+          &quot;month&quot;: 9,
+          &quot;outdoor_c&quot;: 19.5,
+          &quot;pdf_page&quot;: 12,
+          &quot;power_kwh&quot;: 76,
+          &quot;sh_cop&quot;: null,
+          &quot;sh_kwh&quot;: 0.0
+        },
+        {
+          &quot;dhw_cop&quot;: 2.58,
+          &quot;dhw_kwh&quot;: 105.34,
+          &quot;month&quot;: 10,
+          &quot;outdoor_c&quot;: 11.2,
+          &quot;pdf_page&quot;: 12,
+          &quot;power_kwh&quot;: 105,
+          &quot;sh_cop&quot;: 3.67,
+          &quot;sh_kwh&quot;: 86.76
+        },
+        {
+          &quot;dhw_cop&quot;: 1.95,
+          &quot;dhw_kwh&quot;: 232.72,
+          &quot;month&quot;: 11,
+          &quot;outdoor_c&quot;: 2.9,
+          &quot;pdf_page&quot;: 12,
+          &quot;power_kwh&quot;: 413,
+          &quot;sh_cop&quot;: 2.51,
+          &quot;sh_kwh&quot;: 624.94
+        }
+      ],
+      &quot;reported_dhw_cop&quot;: 2.06,
+      &quot;reported_sh_cop&quot;: 2.27,
+      &quot;table7_heat_kwh&quot;: 7738
+    },
+    &quot;pathway_ids&quot;: [
+      &quot;clean_boiler&quot;,
+      &quot;building_efficiency&quot;
+    ],
+    &quot;period&quot;: &quot;2023-12~2024-11; 공간난방 SH와 급탕 DHW 구분&quot;,
+    &quot;region&quot;: &quot;충남 공주 단독주택 1채; 9 kW 공기-물 히트펌프&quot;,
+    &quot;scenario_parameters&quot;: [
+      {
+        &quot;label&quot;: &quot;기준선 유효 열수요&quot;,
+        &quot;note&quot;: &quot;표5 월별 SH를 월평균 외기 3℃ 이하/초과로 묶은 열량 가중 조화 COP; 새 시나리오 전용&quot;,
+        &quot;parameter&quot;: &quot;heat&quot;,
+        &quot;source_id&quot;: &quot;heat_house_article.pdf&quot;,
+        &quot;status&quot;: &quot;대용값&quot;,
+        &quot;unit&quot;: &quot;GJ&quot;,
+        &quot;value&quot;: 19.792943999999995
+      },
+      {
+        &quot;label&quot;: &quot;정책 후 열수요 / 기준선&quot;,
+        &quot;note&quot;: &quot;동일 난방 서비스·열수요 유지&quot;,
+        &quot;parameter&quot;: &quot;retained_heat&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;비율&quot;,
+        &quot;value&quot;: 1.0
+      },
+      {
+        &quot;label&quot;: &quot;기존 연소설비 효율 (같은 발열량 기준)&quot;,
+        &quot;note&quot;: &quot;표7의 비교 보일러 효율 가정; 실측 아님&quot;,
+        &quot;parameter&quot;: &quot;efficiency&quot;,
+        &quot;source_id&quot;: &quot;heat_house_article.pdf&quot;,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;비율&quot;,
+        &quot;value&quot;: 0.92
+      },
+      {
+        &quot;label&quot;: &quot;기존 연료 배출계수 (후처리 반영)&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;fuel_factor&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;kg/GJ 연료&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;발전단 전력 배출계수&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;grid_factor&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;kg/kWh 발전&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;송배전·설비 전력 전달효율&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;delivery&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;비율&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;저온 구간의 정책 열수요 비중&quot;,
+        &quot;note&quot;: &quot;표5 월별 SH를 월평균 외기 3℃ 이하/초과로 묶은 열량 가중 조화 COP; 새 시나리오 전용&quot;,
+        &quot;parameter&quot;: &quot;cold_share&quot;,
+        &quot;source_id&quot;: &quot;heat_house_article.pdf&quot;,
+        &quot;status&quot;: &quot;대용값&quot;,
+        &quot;unit&quot;: &quot;비율&quot;,
+        &quot;value&quot;: 0.8107252766440405
+      },
+      {
+        &quot;label&quot;: &quot;저온 구간 시스템 COP (보조전력 포함)&quot;,
+        &quot;note&quot;: &quot;표5 월별 SH를 월평균 외기 3℃ 이하/초과로 묶은 열량 가중 조화 COP; 새 시나리오 전용&quot;,
+        &quot;parameter&quot;: &quot;cold_cop&quot;,
+        &quot;source_id&quot;: &quot;heat_house_article.pdf&quot;,
+        &quot;status&quot;: &quot;대용값&quot;,
+        &quot;unit&quot;: &quot;열/전기&quot;,
+        &quot;value&quot;: 2.1370306357071573
+      },
+      {
+        &quot;label&quot;: &quot;나머지 구간 시스템 COP (보조전력 포함)&quot;,
+        &quot;note&quot;: &quot;표5 월별 SH를 월평균 외기 3℃ 이하/초과로 묶은 열량 가중 조화 COP; 새 시나리오 전용&quot;,
+        &quot;parameter&quot;: &quot;warm_cop&quot;,
+        &quot;source_id&quot;: &quot;heat_house_article.pdf&quot;,
+        &quot;status&quot;: &quot;대용값&quot;,
+        &quot;unit&quot;: &quot;열/전기&quot;,
+        &quot;value&quot;: 3.0629458238437746
+      }
+    ]
+  },
+  &quot;conditional_scenario&quot;: null,
+  &quot;interpretation&quot;: &quot;공개 보고·실증값의 재계산이며 인과효과 검증 아님. 비용 원장의 타 사업·연도·범위 금액을 자동 합산하지 않음.&quot;,
+  &quot;kind&quot;: &quot;domestic_policy_case&quot;,
+  &quot;observed_calculation&quot;: {
+    &quot;actual_policy_effect_verified&quot;: false,
+    &quot;ambient_health_effect_available&quot;: false,
+    &quot;case_id&quot;: &quot;gongju_house_2023_2024&quot;,
+    &quot;cost_npv&quot;: null,
+    &quot;cost_reason&quot;: &quot;대상 사업·기간·부담주체가 일치하는 전체 현금흐름 미확보&quot;,
+    &quot;model&quot;: &quot;heat&quot;,
+    &quot;status&quot;: &quot;published_record_calculation_not_causal_effect&quot;,
+    &quot;values&quot;: [
+      {
+        &quot;formula&quot;: &quot;표5 월별 SH 합계&quot;,
+        &quot;label&quot;: &quot;공간난방 열량 합계&quot;,
+        &quot;unit&quot;: &quot;kWh열&quot;,
+        &quot;value&quot;: 5498.04
+      },
+      {
+        &quot;formula&quot;: &quot;표5 월별 DHW 합계&quot;,
+        &quot;label&quot;: &quot;급탕 열량 합계&quot;,
+        &quot;unit&quot;: &quot;kWh열&quot;,
+        &quot;value&quot;: 1621.61
+      },
+      {
+        &quot;formula&quot;: &quot;표5 월별 전력 합계; 난방·급탕·대기전력 분리 불가&quot;,
+        &quot;label&quot;: &quot;보고 소비전력 합계&quot;,
+        &quot;unit&quot;: &quot;kWh전기&quot;,
+        &quot;value&quot;: 3880
+      },
+      {
+        &quot;formula&quot;: &quot;(SH + DHW) / 보고 전력; 논문 평균 SH COP와 구별&quot;,
+        &quot;label&quot;: &quot;총 공급열 / 보고 소비전력&quot;,
+        &quot;unit&quot;: &quot;열/전기&quot;,
+        &quot;value&quot;: 1.8349613402061855
+      },
+      {
+        &quot;formula&quot;: &quot;Σ Q_SH월/COP_SH월; 반올림된 COP 사용; 계량 전력 아님&quot;,
+        &quot;label&quot;: &quot;월별 COP로 역산한 공간난방 전력&quot;,
+        &quot;unit&quot;: &quot;kWh전기&quot;,
+        &quot;value&quot;: 2425.5427001256403
+      },
+      {
+        &quot;formula&quot;: &quot;표7 − (표5 SH + DHW); 자동 보정하지 않음&quot;,
+        &quot;label&quot;: &quot;논문 표7 열량과 표5 합계 차이&quot;,
+        &quot;unit&quot;: &quot;kWh열&quot;,
+        &quot;value&quot;: 618.3500000000001
+      }
+    ]
+  },
+  &quot;schema&quot;: 1,
+  &quot;source_versions&quot;: {
+    &quot;cases.json&quot;: &quot;3ecca21d8ed19d737240cce1432110fd2a619797b2c9eef37cbbb3467d0ea1ab&quot;,
+    &quot;extracted.json&quot;: &quot;60c559e9bd363814e8016f9a5b117bd31e99482975fb7de78153b5af37684317&quot;,
+    &quot;planning/domestic_cases.py&quot;: &quot;c84823c5213b597c2d306276dba230035b47596c5c80f23721ea190b5e8a8690&quot;,
+    &quot;planning/policy_workspace.py&quot;: &quot;4a415621c408f50b4c67d6b572790967224598246c2ea0f0ae7dde1e0afff75c&quot;,
+    &quot;reporting/domestic_cases.py&quot;: &quot;fe702444c4881ddbb482618d05ee41c1521120a627fa5855da4e11b8ba75dac7&quot;,
+    &quot;source_manifest.json&quot;: &quot;59e4f43c650aaf7550df30c8a8f685aefdf305aee95c7f6535d2b539b21136ea&quot;
+  },
+  &quot;version&quot;: &quot;domestic-cases-v1&quot;
+}</pre></details></section><section><h1>항만 — 대천항 관공서·해경 부두 AMP 이용 보고</h1><p>충남 대천항 관공서 부두·해경 부두 각1개소<br>2020년 충남연구원 보고서의 연간 사용량; 본문 2019/표 2020.9 기준 혼재</p><p><strong>공개 보고값 재계산 · 검증된 정책 인과효과 아님</strong></p><h2>공개자료로 계산한 부분</h2><table><thead><tr><th>항목</th><th>값</th><th>단위·범위</th><th>계산</th></tr></thead><tbody><tr><td>보고 연간 AMP 공급전력</td><td>885,000</td><td>kWh전기</td><td>(관공서 232 + 해경 653) MWh × 1000</td></tr><tr><td>보고서 CO2eq 산정 재현</td><td>411,790.5</td><td>kgCO2eq</td><td>공급전력 × 보고서 계수 0.4653 kgCO2eq/kWh; PM·NOx 효과 아님</td></tr></tbody></table><h2>확보한 현장·보고·추정 자료</h2><table><thead><tr><th>자료</th><th>성격</th><th>출처</th><th>위치</th></tr></thead><tbody><tr><td>부두별 연간 공급전력 232·653 MWh</td><td>공개 기관 보고값</td><td>amp_cni_2020.pdf</td><td>PDF 41~42쪽 표2-13; 충남 해양수산국 내부자료 인용</td></tr><tr><td>CO2eq 계수 0.4653t/MWh</td><td>보고서의 산정계수</td><td>amp_cni_2020.pdf</td><td>PDF 64쪽; NOx·PM 계수 아님</td></tr></tbody></table><h2>실제 비용·계약·지급과 참고 비용</h2><p>아래 금액의 범위는 선택 현장의 전체 비용과 다릅니다. 회사 전체·다른 시설·다른 시점 금액을 이 현장의 설치·운영비로 자동 배분하지 않습니다. 지원 상한은 견적이나 지출 실적이 아닙니다.</p><table><thead><tr><th>항목</th><th>값</th><th>단위</th><th>성격</th><th>대상·가격연도</th><th>원문 위치</th></tr></thead><tbody><tr><td>부산항 AMP 20개소 투자 보고 총액</td><td>21000000000</td><td>KRW</td><td>다른 항만의 보고 투자액</td><td>부산항 20개소 합계; 대천항 2개소 설치비 아님; 자동 나눔·전용 금지 / None</td><td>amp_bpa_investment.html / BPA 게재 CEO 인터뷰; 210억원 투자; 집행기간·전압별 내역 미확인</td></tr></tbody></table><p>현장별 NPV·운영비 총액 미산출: 대상 사업·기간·부담주체가 일치하는 전체 현금흐름 미확보</p><h2>기존 물리모델에 연결할 입력값</h2><p>미확보 값은 0이 아닙니다. 관측 원단위와 물리모델 입력은 단위·공간·기간이 같을 때 연결합니다. 대용값·가정을 포함한 비교는 별도 선택 사항입니다.</p><table><thead><tr><th>변수</th><th>단위</th><th>값</th><th>구분</th><th>출처·가정</th></tr></thead><tbody><tr><td>대상 보조엔진 총 정격 축출력</td><td>kW 기계</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>정박 부하율</td><td>비율</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>평가기간 정박시간 (대상 엔진군)</td><td>h</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>보조엔진 배출계수 (동일 부하·연료)</td><td>g/kWh 기계</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>실제 대체 가능한 엔진 에너지 비중</td><td>비율</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>선박 발전기 기계→전기 효율</td><td>비율</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>육상 송배전·변압 전력 전달효율</td><td>비율</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr><tr><td>발전단 전력 배출계수</td><td>kg/kWh 발전</td><td>미확보</td><td>미확보</td><td>공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함 / None</td></tr></tbody></table><h2>미확보 자료</h2><ul><li>대천항 해당2개소의 설치 계약·정산·전기 청구서·유지보수 집행액</li><li>해당 선박의 보조엔진 배출계수·부하·정박·접속·발전기 효율</li><li>육상 송배전 효율과 국내 전력 NOx·PM2.5 발전단 계수</li><li>보고 사용량의 정확한 달력기간과 보고서의 항만명 정정 확인</li></ul><h2>불일치와 해석 한계</h2><ul><li>표2-13과 앞 본문은 대천항, PDF64쪽은 같은232·653을 대산항이라 표기. 표·앞 본문의 대천항으로 잠정 연결하고 불일치를 보존.</li><li>보고서가 2020.08인데 표는2020.9 기준으로 기재되어 정확한 시간 정합성 미확인.</li><li>885MWh는 설비 용량이 아닌 보고 사용량. 보조엔진 기계 kWh와 같지 않음.</li><li>보고서 CO2eq 재계산은 전력 배출만이며 대체 엔진을 포함한 순감축·PM 효과가 아님.</li></ul><p>도시 대기농도·건강편익·사회적 BCR 미산출. CO2eq·총먼지·PM2.5·NOx를 서로 치환하지 않습니다.</p><h2>실제 확보한 원문과 재사용 자료</h2><p><a href="https://www.busanpa.com/board/view.do?boardId=BBS_0000001&amp;dataSid=27879&amp;menuCd=DOM_000000101002003000&amp;paging=ok&amp;startPage=4">amp_bpa_investment.html</a> · SHA256 30e29891d8abff8dabd7a11f318e99fd3e667511de17756624f2075d43268e1d</p><p><a href="https://www.cni.re.kr/main/contents/report/down?gcd=AC0000073230&amp;seq=1">amp_cni_2020.pdf</a> · SHA256 714bd6fc86aba617c8cc45cf1de7f518be78bead9f080b256bb2137c2994556d</p><p>보고서 지문 8f149e8bd15017d8a59595b760898df21bbc0e272286891941bd44f212dd2db3</p><details><summary>입력·결과·버전 JSON</summary><pre>{
+  &quot;case&quot;: {
+    &quot;caveats&quot;: [
+      &quot;표2-13과 앞 본문은 대천항, PDF64쪽은 같은232·653을 대산항이라 표기. 표·앞 본문의 대천항으로 잠정 연결하고 불일치를 보존.&quot;,
+      &quot;보고서가 2020.08인데 표는2020.9 기준으로 기재되어 정확한 시간 정합성 미확인.&quot;,
+      &quot;885MWh는 설비 용량이 아닌 보고 사용량. 보조엔진 기계 kWh와 같지 않음.&quot;,
+      &quot;보고서 CO2eq 재계산은 전력 배출만이며 대체 엔진을 포함한 순감축·PM 효과가 아님.&quot;
+    ],
+    &quot;costs&quot;: [
+      {
+        &quot;item&quot;: &quot;부산항 AMP 20개소 투자 보고 총액&quot;,
+        &quot;kind&quot;: &quot;다른 항만의 보고 투자액&quot;,
+        &quot;locator&quot;: &quot;BPA 게재 CEO 인터뷰; 210억원 투자; 집행기간·전압별 내역 미확인&quot;,
+        &quot;price_year&quot;: null,
+        &quot;scope&quot;: &quot;부산항 20개소 합계; 대천항 2개소 설치비 아님; 자동 나눔·전용 금지&quot;,
+        &quot;source_id&quot;: &quot;amp_bpa_investment.html&quot;,
+        &quot;target_match&quot;: false,
+        &quot;value_krw&quot;: 21000000000
+      }
+    ],
+    &quot;evidence&quot;: [
+      {
+        &quot;item&quot;: &quot;부두별 연간 공급전력 232·653 MWh&quot;,
+        &quot;locator&quot;: &quot;PDF 41~42쪽 표2-13; 충남 해양수산국 내부자료 인용&quot;,
+        &quot;source_id&quot;: &quot;amp_cni_2020.pdf&quot;,
+        &quot;status&quot;: &quot;공개 기관 보고값&quot;
+      },
+      {
+        &quot;item&quot;: &quot;CO2eq 계수 0.4653t/MWh&quot;,
+        &quot;locator&quot;: &quot;PDF 64쪽; NOx·PM 계수 아님&quot;,
+        &quot;source_id&quot;: &quot;amp_cni_2020.pdf&quot;,
+        &quot;status&quot;: &quot;보고서의 산정계수&quot;
+      }
+    ],
+    &quot;gaps&quot;: [
+      &quot;대천항 해당2개소의 설치 계약·정산·전기 청구서·유지보수 집행액&quot;,
+      &quot;해당 선박의 보조엔진 배출계수·부하·정박·접속·발전기 효율&quot;,
+      &quot;육상 송배전 효율과 국내 전력 NOx·PM2.5 발전단 계수&quot;,
+      &quot;보고 사용량의 정확한 달력기간과 보고서의 항만명 정정 확인&quot;
+    ],
+    &quot;id&quot;: &quot;daecheon_amp_2020_report&quot;,
+    &quot;model&quot;: &quot;shore&quot;,
+    &quot;name&quot;: &quot;항만 — 대천항 관공서·해경 부두 AMP 이용 보고&quot;,
+    &quot;observations&quot;: {
+      &quot;berth_mwh&quot;: {
+        &quot;관공서 부두&quot;: 232,
+        &quot;해경 부두&quot;: 653
+      },
+      &quot;report_co2_factor&quot;: 0.4653
+    },
+    &quot;pathway_ids&quot;: [
+      &quot;shore_power&quot;
+    ],
+    &quot;period&quot;: &quot;2020년 충남연구원 보고서의 연간 사용량; 본문 2019/표 2020.9 기준 혼재&quot;,
+    &quot;region&quot;: &quot;충남 대천항 관공서 부두·해경 부두 각1개소&quot;,
+    &quot;scenario_parameters&quot;: [
+      {
+        &quot;label&quot;: &quot;대상 보조엔진 총 정격 축출력&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;power&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;kW 기계&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;정박 부하율&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;load&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;비율&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;평가기간 정박시간 (대상 엔진군)&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;hours&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;h&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;보조엔진 배출계수 (동일 부하·연료)&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;engine_factor&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;g/kWh 기계&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;실제 대체 가능한 엔진 에너지 비중&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;connected&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;비율&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;선박 발전기 기계→전기 효율&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;generator_eff&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;비율&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;육상 송배전·변압 전력 전달효율&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;delivery&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;비율&quot;,
+        &quot;value&quot;: null
+      },
+      {
+        &quot;label&quot;: &quot;발전단 전력 배출계수&quot;,
+        &quot;note&quot;: &quot;공개자료에서 이 입력의 같은 대상·기간 값을 확인하지 못함&quot;,
+        &quot;parameter&quot;: &quot;grid_factor&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;미확보&quot;,
+        &quot;unit&quot;: &quot;kg/kWh 발전&quot;,
+        &quot;value&quot;: null
+      }
+    ]
+  },
+  &quot;conditional_scenario&quot;: null,
+  &quot;interpretation&quot;: &quot;공개 보고·실증값의 재계산이며 인과효과 검증 아님. 비용 원장의 타 사업·연도·범위 금액을 자동 합산하지 않음.&quot;,
+  &quot;kind&quot;: &quot;domestic_policy_case&quot;,
+  &quot;observed_calculation&quot;: {
+    &quot;actual_policy_effect_verified&quot;: false,
+    &quot;ambient_health_effect_available&quot;: false,
+    &quot;case_id&quot;: &quot;daecheon_amp_2020_report&quot;,
+    &quot;cost_npv&quot;: null,
+    &quot;cost_reason&quot;: &quot;대상 사업·기간·부담주체가 일치하는 전체 현금흐름 미확보&quot;,
+    &quot;model&quot;: &quot;shore&quot;,
+    &quot;status&quot;: &quot;published_record_calculation_not_causal_effect&quot;,
+    &quot;values&quot;: [
+      {
+        &quot;formula&quot;: &quot;(관공서 232 + 해경 653) MWh × 1000&quot;,
+        &quot;label&quot;: &quot;보고 연간 AMP 공급전력&quot;,
+        &quot;unit&quot;: &quot;kWh전기&quot;,
+        &quot;value&quot;: 885000
+      },
+      {
+        &quot;formula&quot;: &quot;공급전력 × 보고서 계수 0.4653 kgCO2eq/kWh; PM·NOx 효과 아님&quot;,
+        &quot;label&quot;: &quot;보고서 CO2eq 산정 재현&quot;,
+        &quot;unit&quot;: &quot;kgCO2eq&quot;,
+        &quot;value&quot;: 411790.5
+      }
+    ]
+  },
+  &quot;schema&quot;: 1,
+  &quot;source_versions&quot;: {
+    &quot;cases.json&quot;: &quot;3ecca21d8ed19d737240cce1432110fd2a619797b2c9eef37cbbb3467d0ea1ab&quot;,
+    &quot;extracted.json&quot;: &quot;60c559e9bd363814e8016f9a5b117bd31e99482975fb7de78153b5af37684317&quot;,
+    &quot;planning/domestic_cases.py&quot;: &quot;c84823c5213b597c2d306276dba230035b47596c5c80f23721ea190b5e8a8690&quot;,
+    &quot;planning/policy_workspace.py&quot;: &quot;4a415621c408f50b4c67d6b572790967224598246c2ea0f0ae7dde1e0afff75c&quot;,
+    &quot;reporting/domestic_cases.py&quot;: &quot;fe702444c4881ddbb482618d05ee41c1521120a627fa5855da4e11b8ba75dac7&quot;,
+    &quot;source_manifest.json&quot;: &quot;59e4f43c650aaf7550df30c8a8f685aefdf305aee95c7f6535d2b539b21136ea&quot;
+  },
+  &quot;version&quot;: &quot;domestic-cases-v1&quot;
+}</pre></details></section><section><h1>실내 정화 — 대전 유치원 실제 교실 환기·청정 운전</h1><p>대전 유치원 실제 교실2; 기관명 익명인 원연구<br>2023-01~03 실측; 2023-01-03 교실2 운전 조건 선택</p><p><strong>공개 보고값 재계산 · 검증된 정책 인과효과 아님</strong></p><h2>공개자료로 계산한 부분</h2><table><thead><tr><th>항목</th><th>값</th><th>단위·범위</th><th>계산</th></tr></thead><tbody><tr><td>실제 교실 면적</td><td>57.42</td><td>m²</td><td>원연구 두 교실 동일 면적; 천장 높이 미확보</td></tr><tr><td>닫힌 창의 침기량 보고값</td><td>16</td><td>m³/h</td><td>CO2 감쇠 측정 기반; 2022-11-07 교실2</td></tr><tr><td>2023-01-03 교실2 기계환기량</td><td>254</td><td>m³/h</td><td>표1(b); 공기청정기 CADR와 합산해 인증 CADR로 표시하지 않음</td></tr><tr><td>챔버 CADR×실 공간 혼합계수</td><td>162</td><td>m³/h</td><td>324 × 0.5; 원연구의 챔버 CADR와 공간 혼합계수 결합; 독립 현장 검증값 아님</td></tr><tr><td>창 개방/폐쇄 침기량 비</td><td>12.9375</td><td>배</td><td>교실2 창 개방207 / 폐쇄16; 동일 기상 측정 조건</td></tr></tbody></table><h2>확보한 현장·보고·추정 자료</h2><table><thead><tr><th>자료</th><th>성격</th><th>출처</th><th>위치</th></tr></thead><tbody><tr><td>교실 면적57.42m²·환기254m³/h·챔버CADR324m³/h</td><td>공개 현장·챔버 측정 보고값</td><td>indoor_kindergarten.xml</td><td>§2.1, §2.3, 표1(b)</td></tr><tr><td>침기16m³/h·창 개방207m³/h·공간 혼합계수0.5</td><td>측정 기반 추정계수</td><td>indoor_kindergarten.xml</td><td>§2.3, 그림3·5; CO2감쇠 측정일2022-11-07</td></tr><tr><td>환기 필터 효율0.35</td><td>원연구 사용계수</td><td>indoor_kindergarten.xml</td><td>§2.3; MERV11. 제품 등급을 모든 입자 크기의 고정 실측효율로 일반화 금지</td></tr></tbody></table><h2>실제 비용·계약·지급과 참고 비용</h2><p>아래 금액의 범위는 선택 현장의 전체 비용과 다릅니다. 회사 전체·다른 시설·다른 시점 금액을 이 현장의 설치·운영비로 자동 배분하지 않습니다. 지원 상한은 견적이나 지출 실적이 아닙니다.</p><table><thead><tr><th>항목</th><th>값</th><th>단위</th><th>성격</th><th>대상·가격연도</th><th>원문 위치</th></tr></thead><tbody><tr><td>울산시청 공기청정기 임차·관리 계약 총액</td><td>1004400</td><td>KRW</td><td>다른 사업의 실제 계약액</td><td>울산 본청 2026-01-05~12-31; 대수·CADR 미공개; 대전 유치원과 다른 대상·사업 / 2026</td><td>indoor_ulsan_contract.html / 계약번호202600210240; 임차+관리 묶음</td></tr><tr><td>동일 울산 계약 공개 누적 지급액</td><td>753300</td><td>KRW</td><td>실제 지급 내역</td><td>2026-01-29~09-22, 83700원×9회; 연간 완료 비용 아님 / 2026</td><td>indoor_ulsan_contract.html / 지급합계753300원; 잔금251100원</td></tr></tbody></table><p>현장별 NPV·운영비 총액 미산출: 대상 사업·기간·부담주체가 일치하는 전체 현금흐름 미확보</p><h2>기존 물리모델에 연결할 입력값</h2><p>미확보 값은 0이 아닙니다. 관측 원단위와 물리모델 입력은 단위·공간·기간이 같을 때 연결합니다. 대용값·가정을 포함한 비교는 별도 선택 사항입니다.</p><table><thead><tr><th>변수</th><th>단위</th><th>값</th><th>구분</th><th>출처·가정</th></tr></thead><tbody><tr><td>대상 실 체적</td><td>m³</td><td>149.292</td><td>가정</td><td>면적57.42m²는 현장 보고; 높이2.6m는 미확보라 가정 / indoor_kindergarten.xml</td></tr><tr><td>연속 평가·체류시간</td><td>h</td><td>8</td><td>가정</td><td>설명용 가상 동일실8시간 비교; 점유·발생원 변화 제외; 현장 관측일 재현 아님 / None</td></tr><tr><td>두 시나리오 시작 실내농도</td><td>µg/m³</td><td>35</td><td>가정</td><td>설명용 가상 동일실8시간 비교; 점유·발생원 변화 제외; 현장 관측일 재현 아님 / None</td></tr><tr><td>기간 중 일정한 외기농도</td><td>µg/m³</td><td>35</td><td>가정</td><td>설명용 가상 동일실8시간 비교; 점유·발생원 변화 제외; 현장 관측일 재현 아님 / None</td></tr><tr><td>실내 발생량</td><td>µg/h</td><td>0</td><td>가정</td><td>설명용 가상 동일실8시간 비교; 점유·발생원 변화 제외; 현장 관측일 재현 아님 / None</td></tr><tr><td>외기 입자 침투율</td><td>비율</td><td>0.6707407407407407</td><td>가정</td><td>침기통과율1 가정; 기계환기필터0.35를 반영한 혼합 통과율 / indoor_kindergarten.xml</td></tr><tr><td>침착 손실률</td><td>1/h</td><td>0.1</td><td>가정</td><td>설명용 가상 동일실8시간 비교; 점유·발생원 변화 제외; 현장 관측일 재현 아님 / None</td></tr><tr><td>기준선 외기 교환율</td><td>1/h</td><td>1.808536291294912</td><td>가정</td><td>현장 침기16+기계환기254를 가정 체적으로 나눔 / indoor_kindergarten.xml</td></tr><tr><td>기준선 실제 운전 CADR</td><td>m³/h</td><td>162.0</td><td>대용값</td><td>표1(b) 챔버CADR324×공간혼합0.5; 시점·시험조건 전용 / indoor_kindergarten.xml</td></tr><tr><td>정책 후 외기 교환율</td><td>1/h</td><td>1.808536291294912</td><td>가정</td><td>청정기만 증설하고 외기교환 유지 가정 / indoor_kindergarten.xml</td></tr><tr><td>정책 후 실제 운전 CADR</td><td>m³/h</td><td>324.0</td><td>가정</td><td>유효 청정유량을 162에서324로 늘리는 가정; 추가 장치의 혼합효과 미검증 / None</td></tr></tbody></table><h2>미확보 자료</h2><ul><li>해당 유치원의 실제 구매·임차·전기·필터교체·관리 집행액</li><li>천장 높이·같은 기간의 시작/외기PM2.5·침착·실내발생 원시 시계열</li><li>추가 장치 설치 후 공간 혼합계수와 실제 CADR; 재부유·점유·변동 운전의 재현</li></ul><h2>불일치와 해석 한계</h2><ul><li>침기량은 현장 CO2감쇠에서 추정했고 CADR는30m³챔버 측정. 같은 실의 독립 정책효과 검증과 구별.</li><li>원문 §2.1과 §2.3은 시험 때 교실별 청정기 대수 설명이 상이함. 표1(b)의 교실2 합계CADR324를 사용하고 대수로 다시 곱하지 않음.</li><li>논문의 환기 개선 시나리오 결과를 관측효과로 입력하지 않음. 아래 일정계수 시나리오는 해당 관측일 재현이 아님.</li><li>KICT토양필터 실증실과 수덕초 적용 사례도 수집했으나 실제 유치원 교실과 합치지 않음.</li><li>울산 임차 비용은 다른 사업이며 구매 설치비·유지보수 단독 가격과 같지 않음. 자동 비용 입력 금지.</li></ul><p>도시 대기농도·건강편익·사회적 BCR 미산출. CO2eq·총먼지·PM2.5·NOx를 서로 치환하지 않습니다.</p><h2>실제 확보한 원문과 재사용 자료</h2><p><a href="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10674382/fullTextXML">indoor_kindergarten.xml</a> · SHA256 794f170b605d115e8ed1bbff9fee88c7b6b2760ab08db996cf4b7a0fd3c248bb</p><p><a href="https://www.ulsan.go.kr/contract/contract_info/private_contract/all?idx=202600210240&amp;mode=view">indoor_ulsan_contract.html</a> · SHA256 6652c756eed8a95f0f68edd073388dd906c8baf28d6c131c285b1729fa067597</p><p>보고서 지문 371231c497b02ae93fa5942f626ea6b6881624fdbeed2b2dae69267ea7b0b7aa</p><details><summary>입력·결과·버전 JSON</summary><pre>{
+  &quot;case&quot;: {
+    &quot;caveats&quot;: [
+      &quot;침기량은 현장 CO2감쇠에서 추정했고 CADR는30m³챔버 측정. 같은 실의 독립 정책효과 검증과 구별.&quot;,
+      &quot;원문 §2.1과 §2.3은 시험 때 교실별 청정기 대수 설명이 상이함. 표1(b)의 교실2 합계CADR324를 사용하고 대수로 다시 곱하지 않음.&quot;,
+      &quot;논문의 환기 개선 시나리오 결과를 관측효과로 입력하지 않음. 아래 일정계수 시나리오는 해당 관측일 재현이 아님.&quot;,
+      &quot;KICT토양필터 실증실과 수덕초 적용 사례도 수집했으나 실제 유치원 교실과 합치지 않음.&quot;,
+      &quot;울산 임차 비용은 다른 사업이며 구매 설치비·유지보수 단독 가격과 같지 않음. 자동 비용 입력 금지.&quot;
+    ],
+    &quot;costs&quot;: [
+      {
+        &quot;item&quot;: &quot;울산시청 공기청정기 임차·관리 계약 총액&quot;,
+        &quot;kind&quot;: &quot;다른 사업의 실제 계약액&quot;,
+        &quot;locator&quot;: &quot;계약번호202600210240; 임차+관리 묶음&quot;,
+        &quot;price_year&quot;: 2026,
+        &quot;scope&quot;: &quot;울산 본청 2026-01-05~12-31; 대수·CADR 미공개; 대전 유치원과 다른 대상·사업&quot;,
+        &quot;source_id&quot;: &quot;indoor_ulsan_contract.html&quot;,
+        &quot;target_match&quot;: false,
+        &quot;value_krw&quot;: 1004400
+      },
+      {
+        &quot;item&quot;: &quot;동일 울산 계약 공개 누적 지급액&quot;,
+        &quot;kind&quot;: &quot;실제 지급 내역&quot;,
+        &quot;locator&quot;: &quot;지급합계753300원; 잔금251100원&quot;,
+        &quot;price_year&quot;: 2026,
+        &quot;scope&quot;: &quot;2026-01-29~09-22, 83700원×9회; 연간 완료 비용 아님&quot;,
+        &quot;source_id&quot;: &quot;indoor_ulsan_contract.html&quot;,
+        &quot;target_match&quot;: false,
+        &quot;value_krw&quot;: 753300
+      }
+    ],
+    &quot;evidence&quot;: [
+      {
+        &quot;item&quot;: &quot;교실 면적57.42m²·환기254m³/h·챔버CADR324m³/h&quot;,
+        &quot;locator&quot;: &quot;§2.1, §2.3, 표1(b)&quot;,
+        &quot;source_id&quot;: &quot;indoor_kindergarten.xml&quot;,
+        &quot;status&quot;: &quot;공개 현장·챔버 측정 보고값&quot;
+      },
+      {
+        &quot;item&quot;: &quot;침기16m³/h·창 개방207m³/h·공간 혼합계수0.5&quot;,
+        &quot;locator&quot;: &quot;§2.3, 그림3·5; CO2감쇠 측정일2022-11-07&quot;,
+        &quot;source_id&quot;: &quot;indoor_kindergarten.xml&quot;,
+        &quot;status&quot;: &quot;측정 기반 추정계수&quot;
+      },
+      {
+        &quot;item&quot;: &quot;환기 필터 효율0.35&quot;,
+        &quot;locator&quot;: &quot;§2.3; MERV11. 제품 등급을 모든 입자 크기의 고정 실측효율로 일반화 금지&quot;,
+        &quot;source_id&quot;: &quot;indoor_kindergarten.xml&quot;,
+        &quot;status&quot;: &quot;원연구 사용계수&quot;
+      }
+    ],
+    &quot;gaps&quot;: [
+      &quot;해당 유치원의 실제 구매·임차·전기·필터교체·관리 집행액&quot;,
+      &quot;천장 높이·같은 기간의 시작/외기PM2.5·침착·실내발생 원시 시계열&quot;,
+      &quot;추가 장치 설치 후 공간 혼합계수와 실제 CADR; 재부유·점유·변동 운전의 재현&quot;
+    ],
+    &quot;id&quot;: &quot;daejeon_kindergarten_2023&quot;,
+    &quot;model&quot;: &quot;indoor&quot;,
+    &quot;name&quot;: &quot;실내 정화 — 대전 유치원 실제 교실 환기·청정 운전&quot;,
+    &quot;observations&quot;: {
+      &quot;area_m2&quot;: 57.42,
+      &quot;closed_infiltration_m3h&quot;: 16,
+      &quot;mixing_factor&quot;: 0.5,
+      &quot;open_infiltration_m3h&quot;: 207,
+      &quot;stated_cadr_m3h&quot;: 324,
+      &quot;vent_filter_efficiency&quot;: 0.35,
+      &quot;ventilation_m3h&quot;: 254
+    },
+    &quot;pathway_ids&quot;: [
+      &quot;indoor_filtration&quot;
+    ],
+    &quot;period&quot;: &quot;2023-01~03 실측; 2023-01-03 교실2 운전 조건 선택&quot;,
+    &quot;region&quot;: &quot;대전 유치원 실제 교실2; 기관명 익명인 원연구&quot;,
+    &quot;scenario_parameters&quot;: [
+      {
+        &quot;label&quot;: &quot;대상 실 체적&quot;,
+        &quot;note&quot;: &quot;면적57.42m²는 현장 보고; 높이2.6m는 미확보라 가정&quot;,
+        &quot;parameter&quot;: &quot;volume&quot;,
+        &quot;source_id&quot;: &quot;indoor_kindergarten.xml&quot;,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;m³&quot;,
+        &quot;value&quot;: 149.292
+      },
+      {
+        &quot;label&quot;: &quot;연속 평가·체류시간&quot;,
+        &quot;note&quot;: &quot;설명용 가상 동일실8시간 비교; 점유·발생원 변화 제외; 현장 관측일 재현 아님&quot;,
+        &quot;parameter&quot;: &quot;hours&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;h&quot;,
+        &quot;value&quot;: 8
+      },
+      {
+        &quot;label&quot;: &quot;두 시나리오 시작 실내농도&quot;,
+        &quot;note&quot;: &quot;설명용 가상 동일실8시간 비교; 점유·발생원 변화 제외; 현장 관측일 재현 아님&quot;,
+        &quot;parameter&quot;: &quot;initial&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;µg/m³&quot;,
+        &quot;value&quot;: 35
+      },
+      {
+        &quot;label&quot;: &quot;기간 중 일정한 외기농도&quot;,
+        &quot;note&quot;: &quot;설명용 가상 동일실8시간 비교; 점유·발생원 변화 제외; 현장 관측일 재현 아님&quot;,
+        &quot;parameter&quot;: &quot;outside&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;µg/m³&quot;,
+        &quot;value&quot;: 35
+      },
+      {
+        &quot;label&quot;: &quot;실내 발생량&quot;,
+        &quot;note&quot;: &quot;설명용 가상 동일실8시간 비교; 점유·발생원 변화 제외; 현장 관측일 재현 아님&quot;,
+        &quot;parameter&quot;: &quot;source&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;µg/h&quot;,
+        &quot;value&quot;: 0
+      },
+      {
+        &quot;label&quot;: &quot;외기 입자 침투율&quot;,
+        &quot;note&quot;: &quot;침기통과율1 가정; 기계환기필터0.35를 반영한 혼합 통과율&quot;,
+        &quot;parameter&quot;: &quot;penetration&quot;,
+        &quot;source_id&quot;: &quot;indoor_kindergarten.xml&quot;,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;비율&quot;,
+        &quot;value&quot;: 0.6707407407407407
+      },
+      {
+        &quot;label&quot;: &quot;침착 손실률&quot;,
+        &quot;note&quot;: &quot;설명용 가상 동일실8시간 비교; 점유·발생원 변화 제외; 현장 관측일 재현 아님&quot;,
+        &quot;parameter&quot;: &quot;deposition&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;1/h&quot;,
+        &quot;value&quot;: 0.1
+      },
+      {
+        &quot;label&quot;: &quot;기준선 외기 교환율&quot;,
+        &quot;note&quot;: &quot;현장 침기16+기계환기254를 가정 체적으로 나눔&quot;,
+        &quot;parameter&quot;: &quot;base_air&quot;,
+        &quot;source_id&quot;: &quot;indoor_kindergarten.xml&quot;,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;1/h&quot;,
+        &quot;value&quot;: 1.808536291294912
+      },
+      {
+        &quot;label&quot;: &quot;기준선 실제 운전 CADR&quot;,
+        &quot;note&quot;: &quot;표1(b) 챔버CADR324×공간혼합0.5; 시점·시험조건 전용&quot;,
+        &quot;parameter&quot;: &quot;base_cadr&quot;,
+        &quot;source_id&quot;: &quot;indoor_kindergarten.xml&quot;,
+        &quot;status&quot;: &quot;대용값&quot;,
+        &quot;unit&quot;: &quot;m³/h&quot;,
+        &quot;value&quot;: 162.0
+      },
+      {
+        &quot;label&quot;: &quot;정책 후 외기 교환율&quot;,
+        &quot;note&quot;: &quot;청정기만 증설하고 외기교환 유지 가정&quot;,
+        &quot;parameter&quot;: &quot;policy_air&quot;,
+        &quot;source_id&quot;: &quot;indoor_kindergarten.xml&quot;,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;1/h&quot;,
+        &quot;value&quot;: 1.808536291294912
+      },
+      {
+        &quot;label&quot;: &quot;정책 후 실제 운전 CADR&quot;,
+        &quot;note&quot;: &quot;유효 청정유량을 162에서324로 늘리는 가정; 추가 장치의 혼합효과 미검증&quot;,
+        &quot;parameter&quot;: &quot;policy_cadr&quot;,
+        &quot;source_id&quot;: null,
+        &quot;status&quot;: &quot;가정&quot;,
+        &quot;unit&quot;: &quot;m³/h&quot;,
+        &quot;value&quot;: 324.0
+      }
+    ]
+  },
+  &quot;conditional_scenario&quot;: null,
+  &quot;interpretation&quot;: &quot;공개 보고·실증값의 재계산이며 인과효과 검증 아님. 비용 원장의 타 사업·연도·범위 금액을 자동 합산하지 않음.&quot;,
+  &quot;kind&quot;: &quot;domestic_policy_case&quot;,
+  &quot;observed_calculation&quot;: {
+    &quot;actual_policy_effect_verified&quot;: false,
+    &quot;ambient_health_effect_available&quot;: false,
+    &quot;case_id&quot;: &quot;daejeon_kindergarten_2023&quot;,
+    &quot;cost_npv&quot;: null,
+    &quot;cost_reason&quot;: &quot;대상 사업·기간·부담주체가 일치하는 전체 현금흐름 미확보&quot;,
+    &quot;model&quot;: &quot;indoor&quot;,
+    &quot;status&quot;: &quot;published_record_calculation_not_causal_effect&quot;,
+    &quot;values&quot;: [
+      {
+        &quot;formula&quot;: &quot;원연구 두 교실 동일 면적; 천장 높이 미확보&quot;,
+        &quot;label&quot;: &quot;실제 교실 면적&quot;,
+        &quot;unit&quot;: &quot;m²&quot;,
+        &quot;value&quot;: 57.42
+      },
+      {
+        &quot;formula&quot;: &quot;CO2 감쇠 측정 기반; 2022-11-07 교실2&quot;,
+        &quot;label&quot;: &quot;닫힌 창의 침기량 보고값&quot;,
+        &quot;unit&quot;: &quot;m³/h&quot;,
+        &quot;value&quot;: 16
+      },
+      {
+        &quot;formula&quot;: &quot;표1(b); 공기청정기 CADR와 합산해 인증 CADR로 표시하지 않음&quot;,
+        &quot;label&quot;: &quot;2023-01-03 교실2 기계환기량&quot;,
+        &quot;unit&quot;: &quot;m³/h&quot;,
+        &quot;value&quot;: 254
+      },
+      {
+        &quot;formula&quot;: &quot;324 × 0.5; 원연구의 챔버 CADR와 공간 혼합계수 결합; 독립 현장 검증값 아님&quot;,
+        &quot;label&quot;: &quot;챔버 CADR×실 공간 혼합계수&quot;,
+        &quot;unit&quot;: &quot;m³/h&quot;,
+        &quot;value&quot;: 162.0
+      },
+      {
+        &quot;formula&quot;: &quot;교실2 창 개방207 / 폐쇄16; 동일 기상 측정 조건&quot;,
+        &quot;label&quot;: &quot;창 개방/폐쇄 침기량 비&quot;,
+        &quot;unit&quot;: &quot;배&quot;,
+        &quot;value&quot;: 12.9375
+      }
+    ]
+  },
+  &quot;schema&quot;: 1,
+  &quot;source_versions&quot;: {
+    &quot;cases.json&quot;: &quot;3ecca21d8ed19d737240cce1432110fd2a619797b2c9eef37cbbb3467d0ea1ab&quot;,
+    &quot;extracted.json&quot;: &quot;60c559e9bd363814e8016f9a5b117bd31e99482975fb7de78153b5af37684317&quot;,
+    &quot;planning/domestic_cases.py&quot;: &quot;c84823c5213b597c2d306276dba230035b47596c5c80f23721ea190b5e8a8690&quot;,
+    &quot;planning/policy_workspace.py&quot;: &quot;4a415621c408f50b4c67d6b572790967224598246c2ea0f0ae7dde1e0afff75c&quot;,
+    &quot;reporting/domestic_cases.py&quot;: &quot;fe702444c4881ddbb482618d05ee41c1521120a627fa5855da4e11b8ba75dac7&quot;,
+    &quot;source_manifest.json&quot;: &quot;59e4f43c650aaf7550df30c8a8f685aefdf305aee95c7f6535d2b539b21136ea&quot;
+  },
+  &quot;version&quot;: &quot;domestic-cases-v1&quot;
+}</pre></details></section></html>

@@ -1,0 +1,37 @@
+{
+  "complete_site_cost_ledgers": 0,
+  "records": [
+    {
+      "actual_dust_reduction_kg": null,
+      "actual_installation_krw": null,
+      "actual_operating_krw_year": null,
+      "complete_site_cost_ledger": false,
+      "evidence_type": "사업계획·예상효과",
+      "expected_dust_reduction_tonnes_year": 154.5,
+      "expected_maintenance_saving_table_krw_year": 347000000,
+      "expected_maintenance_saving_text_krw_year": 340000000,
+      "expected_power_saving_krw_year": 76000000,
+      "facility_id": null,
+      "facility_name_redacted": true,
+      "funding_components_minus_total_krw": -1000,
+      "id": "mps_plan_2024",
+      "limitations": [
+        "사업계획서의 예산·예상효과이며 설치 준공·정산·실제 운영 실적이 아님.",
+        "유지관리비 절감 표347백만원과 본문340백만원 불일치. 임의 선택·평균하지 않음.",
+        "지원금+민간부담이 총사업비보다1000원 적음. 원문 값을 자동 정정하지 않음.",
+        "익명 수요현장을 다른 기업·굴뚝 실적과 매칭하지 않음. 가려진 이름 복원 금지.",
+        "예상 먼지 감축을 PM2.5 감축으로 해석하지 않음. 전력비 절감액을 kWh로 역산할 요금·기간 원장 미확보."
+      ],
+      "locator": "PDF2쪽 / 인쇄1쪽 사업계획요약",
+      "name": "익명 수요공장 MPS 집진설비 사업계획",
+      "paid_receipt_available": false,
+      "period": "협약2024-06-18~11-30; 계획된 시험·사업 기간",
+      "planned_government_krw": 978525000,
+      "planned_private_krw": 419368000,
+      "planned_total_krw": 1397894000,
+      "price_year": 2024,
+      "source_id": "keco_best_practices2.pdf",
+      "vat_included": null
+    }
+  ]
+}

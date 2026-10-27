@@ -23,3 +23,78 @@ clicomap/research_validation/regional_policy.py -text
 data/policy_targets/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 # Preserve exact CSV audit output bytes referenced by the inspection manifest.
 docs/audits/2026-10-15/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# New policy review documents fingerprint these exact executable bytes.
+clicomap/planning/policy_workspace.py text eol=lf
+clicomap/reporting/policy_workspace.py text eol=lf
+clicomap/planning/domestic_cases.py text eol=lf
+clicomap/reporting/domestic_cases.py text eol=lf
+clicomap/planning/matched_cases.py text eol=lf
+clicomap/reporting/matched_cases.py text eol=lf
+data/matched_policy_cases/2026-10-23/** text eol=lf
+clicomap/planning/energy_profiles.py text eol=lf
+clicomap/reporting/energy_profiles.py text eol=lf
+data/power_boundary/2026-10-23/** text eol=lf
+clicomap/planning/power_actuals.py text eol=lf
+clicomap/reporting/power_actuals.py text eol=lf
+data/power_actuals/2026-10-23/** text eol=lf
+clicomap/planning/site_energy.py text eol=lf
+clicomap/reporting/site_energy.py text eol=lf
+data/site_energy/2026-10-23/** text eol=lf
+clicomap/planning/combustion.py text eol=lf
+clicomap/reporting/combustion.py text eol=lf
+data/combustion/2026-10-23/** text eol=lf
+clicomap/planning/burner_profiles.py text eol=lf
+clicomap/reporting/burner_profiles.py text eol=lf
+data/burner_profiles/2026-10-23/** text eol=lf
+clicomap/planning/field_costs.py text eol=lf
+clicomap/reporting/field_costs.py text eol=lf
+data/field_costs/2026-10-23/** text eol=lf
+clicomap/planning/field_settlements.py text eol=lf
+clicomap/reporting/field_settlements.py text eol=lf
+data/field_settlements/2026-10-23/** text eol=lf
+data/field_settlements/2026-10-23/*.csv -text whitespace=cr-at-eol
+clicomap/planning/boiler_load.py text eol=lf
+clicomap/reporting/boiler_load.py text eol=lf
+data/boiler_load/2026-10-23/** text eol=lf
+clicomap/planning/heating_certificates.py text eol=lf
+clicomap/reporting/heating_certificates.py text eol=lf
+data/heating_certificates/2026-10-23/** text eol=lf
+data/heating_certificates/2026-10-23-v2/** text eol=lf
+clicomap/planning/indoor_schedule.py text eol=lf
+clicomap/reporting/indoor_schedule.py text eol=lf
+data/indoor_schedule/2026-10-24/** text eol=lf
+clicomap/planning/farm_flux.py text eol=lf
+clicomap/reporting/farm_flux.py text eol=lf
+data/farm_flux/2026-10-24/** text eol=lf
+clicomap/planning/farm_interventions.py text eol=lf
+clicomap/reporting/farm_interventions.py text eol=lf
+data/farm_interventions/2026-10-24/** text eol=lf
+clicomap/planning/heating_dispatch.py text eol=lf
+clicomap/reporting/heating_dispatch.py text eol=lf
+data/heating_dispatch/2026-10-24/** text eol=lf
+clicomap/planning/road_dust.py text eol=lf
+clicomap/reporting/road_dust.py text eol=lf
+data/road_dust/2026-10-24/** text eol=lf
+clicomap/planning/cooking.py text eol=lf
+clicomap/reporting/cooking.py text eol=lf
+data/cooking/2026-10-24/** text eol=lf
+clicomap/planning/voc.py text eol=lf
+clicomap/reporting/voc.py text eol=lf
+data/voc/2026-10-24/** text eol=lf
+# Preserve JSON byte hashes in the reviewed government activity context receipt.
+data/policy_history/2026-10-25/*.json text eol=lf
+data/policy_history/2026-10-25-busan/*.json text eol=lf
+
+# PM archive receipts and their frozen parser dependency use exact byte hashes.
+data/pm_clock/*/*.json text eol=lf
+clicomap/data_access/pm_clock.py text eol=lf
+
+# Weather archive dependencies and receipts use exact byte hashes.
+data/weather_clock/*/*.json text eol=lf
+clicomap/pipeline/era5_cds.py text eol=lf
+clicomap/pipeline/common.py text eol=lf
+scripts/research/build_weather_clock.py text eol=lf
+data/surface_reference/*/*.json text eol=lf
+data/ghcnh_reference/*/*.json text eol=lf
+clicomap/pipeline/era5_collect.py text eol=lf
+data/capss_inventory/2026-10-27/*.json text eol=lf

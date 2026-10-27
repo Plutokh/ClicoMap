@@ -1,0 +1,454 @@
+{
+  "schema": "farm-intervention-sources-v1",
+  "as_of": "2026-10-24",
+  "common": {
+    "site": "충남 부여 상업양돈장",
+    "rooms_per_arm": 1,
+    "head_per_room": 240,
+    "approximate_live_weight_kg": 80,
+    "housing": "전면 슬랫·독립 환기/피트·처리와 비교 돈방1개씩",
+    "intervention": "호기 처리 액비의 반연속 피트 순환",
+    "recharge_m3_day": 12.0,
+    "actual_installation_paid_krw": null,
+    "actual_incremental_om_paid_krw": null,
+    "whole_chain_n_balance_measured": false,
+    "causal_general_policy_effect": null
+  },
+  "cases": [
+    {
+      "id": "fall-daily",
+      "label": "가을2017 · 일평균 · 감축 관측",
+      "kind": "daily",
+      "context": {
+        "season": "autumn",
+        "dates": [
+          "2017-09-30",
+          "2017-10-13"
+        ],
+        "ambient_temperature_c": 17.3,
+        "room_temperature_c": [
+          25.0,
+          25.1
+        ],
+        "ventilation_m3_h_head": [
+          62.0,
+          47.0
+        ],
+        "feed_cp_pct_dry": 17.48,
+        "recharge_liquid_initial_final": {
+          "pH": [
+            8.6,
+            8.2
+          ],
+          "tn_mg_l": [
+            1175.8,
+            1199.9
+          ],
+          "nh4_n_mg_l": [
+            918.2,
+            216.3
+          ]
+        },
+        "pit_day13_control_treatment": {
+          "pH": [
+            7.7,
+            8.0
+          ],
+          "tn_mg_l": [
+            6037,
+            2207
+          ],
+          "nh4_n_mg_l": [
+            3806,
+            801
+          ]
+        },
+        "nh3_ppm_control_treatment": [
+          14.9,
+          10.3
+        ],
+        "h2s_mg_day_head_control_treatment": [
+          2146,
+          338
+        ],
+        "notes": [
+          "가을 처리 돈방의 일평균 n13,비교 n14. 실제 짝일별 원시자료·1일 결측의 직접 재생 미확보.",
+          "2019 Table5 TN6037과 본문6307을 임의로 통일하지 않음. 분획·깊이·시점이 다른 자료를 자동 결합하지 않음."
+        ]
+      },
+      "source_id": "buyeo_recharge_2019.pdf",
+      "locator": {
+        "pdf_page": 11,
+        "printed_page": 11,
+        "table": "3"
+      },
+      "original_unit": "g/두/일",
+      "original_hours_per_unit": 24.0,
+      "control_mean": 13.8,
+      "treatment_mean": 6.6,
+      "control_sd": 4.5,
+      "treatment_sd": 2.4,
+      "control_n": 14,
+      "treatment_n": 13,
+      "sample_unit": "일평균(독립 농장 반복수 아님)",
+      "published_reduction_pct": 53.3,
+      "published_reduction_sd_pct": 6.6,
+      "other_reported_reduction": {
+        "abstract_mean_pct": 49.0,
+        "abstract_plusminus_pct": 6.0,
+        "table_concentration_pct": 32.6,
+        "narrative_concentration_pct": 37.1
+      }
+    },
+    {
+      "id": "summer-daily",
+      "label": "여름2018 · 일평균 · NH3 증가 관측",
+      "kind": "daily",
+      "context": {
+        "season": "summer",
+        "dates": [
+          "2018-07-17",
+          "2018-07-30"
+        ],
+        "ambient_temperature_c": 29.0,
+        "room_temperature_c": [
+          31.7,
+          31.2
+        ],
+        "ventilation_m3_h_head": [
+          125.0,
+          125.0
+        ],
+        "feed_cp_pct_dry": 18.36,
+        "atad_hrt_days": 30,
+        "recharge_liquid_day7": {
+          "pH": 8.6,
+          "tn_mg_l": 3580,
+          "nh4_n_mg_l": 1860
+        },
+        "pit_day7_control_treatment": {
+          "pH": [
+            7.8,
+            7.9
+          ],
+          "tn_mg_l": [
+            7170,
+            5630
+          ],
+          "nh4_n_mg_l": [
+            4140,
+            2720
+          ]
+        },
+        "nh3_ppm_control_treatment": [
+          14.0,
+          17.3
+        ],
+        "h2s_mg_day_head_control_treatment": [
+          1400,
+          628
+        ],
+        "notes": [
+          "같은 시설이나 다른 계절·사육군·사료·처리액 조건. 온도 하나가 효과 반전의 원인이라고 식별하지 않음.",
+          "2020 Table3 NH3 비교14.0ppm과 본문 일부14.9ppm이 다름. Table3를 본 계산의 출처로 보존."
+        ]
+      },
+      "source_id": "treated_manure_2020.pdf",
+      "locator": {
+        "pdf_page": 10,
+        "printed_page": 7,
+        "table": "3"
+      },
+      "original_unit": "g/두/일",
+      "original_hours_per_unit": 24.0,
+      "control_mean": 25.9,
+      "treatment_mean": 33.7,
+      "control_sd": 2.4,
+      "treatment_sd": 1.4,
+      "control_n": 14,
+      "treatment_n": 14,
+      "sample_unit": "일평균(독립 농장 반복수 아님)",
+      "published_reduction_pct": -31.0,
+      "published_reduction_sd_pct": 14.4,
+      "other_reported_reduction": {
+        "table_concentration_pct": -24.4,
+        "h2s_mass_reduction_pct": 54.6
+      }
+    },
+    {
+      "id": "fall-q20-25",
+      "label": "가을2017 · 환기20~25m³/h/두 관측",
+      "kind": "ventilation_bin",
+      "context": {
+        "season": "autumn",
+        "dates": [
+          "2017-09-30",
+          "2017-10-13"
+        ],
+        "ambient_temperature_c": 17.3,
+        "room_temperature_c": [
+          25.0,
+          25.1
+        ],
+        "ventilation_m3_h_head": [
+          62.0,
+          47.0
+        ],
+        "feed_cp_pct_dry": 17.48,
+        "recharge_liquid_initial_final": {
+          "pH": [
+            8.6,
+            8.2
+          ],
+          "tn_mg_l": [
+            1175.8,
+            1199.9
+          ],
+          "nh4_n_mg_l": [
+            918.2,
+            216.3
+          ]
+        },
+        "pit_day13_control_treatment": {
+          "pH": [
+            7.7,
+            8.0
+          ],
+          "tn_mg_l": [
+            6037,
+            2207
+          ],
+          "nh4_n_mg_l": [
+            3806,
+            801
+          ]
+        },
+        "nh3_ppm_control_treatment": [
+          14.9,
+          10.3
+        ],
+        "h2s_mg_day_head_control_treatment": [
+          2146,
+          338
+        ],
+        "notes": [
+          "가을 처리 돈방의 일평균 n13,비교 n14. 실제 짝일별 원시자료·1일 결측의 직접 재생 미확보.",
+          "2019 Table5 TN6037과 본문6307을 임의로 통일하지 않음. 분획·깊이·시점이 다른 자료를 자동 결합하지 않음."
+        ]
+      },
+      "source_id": "buyeo_recharge_2019.pdf",
+      "locator": {
+        "pdf_page": 11,
+        "printed_page": 11,
+        "table": "4"
+      },
+      "original_unit": "g/두/h",
+      "original_hours_per_unit": 1.0,
+      "ventilation_range_m3_h_head": [
+        20.0,
+        25.0
+      ],
+      "control_mean": 0.21,
+      "treatment_mean": 0.13,
+      "control_sd": 0.16,
+      "treatment_sd": 0.08,
+      "control_n": 40,
+      "treatment_n": 75,
+      "sample_unit": "같은 돈방쌍의 시간별 표본(독립 농장 반복수 아님)",
+      "published_reduction_pct": 40.0,
+      "published_reduction_sd_pct": null,
+      "other_reported_reduction": null
+    },
+    {
+      "id": "fall-q50-55",
+      "label": "가을2017 · 환기50~55m³/h/두 관측",
+      "kind": "ventilation_bin",
+      "context": {
+        "season": "autumn",
+        "dates": [
+          "2017-09-30",
+          "2017-10-13"
+        ],
+        "ambient_temperature_c": 17.3,
+        "room_temperature_c": [
+          25.0,
+          25.1
+        ],
+        "ventilation_m3_h_head": [
+          62.0,
+          47.0
+        ],
+        "feed_cp_pct_dry": 17.48,
+        "recharge_liquid_initial_final": {
+          "pH": [
+            8.6,
+            8.2
+          ],
+          "tn_mg_l": [
+            1175.8,
+            1199.9
+          ],
+          "nh4_n_mg_l": [
+            918.2,
+            216.3
+          ]
+        },
+        "pit_day13_control_treatment": {
+          "pH": [
+            7.7,
+            8.0
+          ],
+          "tn_mg_l": [
+            6037,
+            2207
+          ],
+          "nh4_n_mg_l": [
+            3806,
+            801
+          ]
+        },
+        "nh3_ppm_control_treatment": [
+          14.9,
+          10.3
+        ],
+        "h2s_mg_day_head_control_treatment": [
+          2146,
+          338
+        ],
+        "notes": [
+          "가을 처리 돈방의 일평균 n13,비교 n14. 실제 짝일별 원시자료·1일 결측의 직접 재생 미확보.",
+          "2019 Table5 TN6037과 본문6307을 임의로 통일하지 않음. 분획·깊이·시점이 다른 자료를 자동 결합하지 않음."
+        ]
+      },
+      "source_id": "buyeo_recharge_2019.pdf",
+      "locator": {
+        "pdf_page": 11,
+        "printed_page": 11,
+        "table": "4"
+      },
+      "original_unit": "g/두/h",
+      "original_hours_per_unit": 1.0,
+      "ventilation_range_m3_h_head": [
+        50.0,
+        55.0
+      ],
+      "control_mean": 0.63,
+      "treatment_mean": 0.27,
+      "control_sd": 0.24,
+      "treatment_sd": 0.07,
+      "control_n": 33,
+      "treatment_n": 25,
+      "sample_unit": "같은 돈방쌍의 시간별 표본(독립 농장 반복수 아님)",
+      "published_reduction_pct": 58.0,
+      "published_reduction_sd_pct": null,
+      "other_reported_reduction": null
+    },
+    {
+      "id": "fall-q70-78",
+      "label": "가을2017 · 환기70~78m³/h/두 관측",
+      "kind": "ventilation_bin",
+      "context": {
+        "season": "autumn",
+        "dates": [
+          "2017-09-30",
+          "2017-10-13"
+        ],
+        "ambient_temperature_c": 17.3,
+        "room_temperature_c": [
+          25.0,
+          25.1
+        ],
+        "ventilation_m3_h_head": [
+          62.0,
+          47.0
+        ],
+        "feed_cp_pct_dry": 17.48,
+        "recharge_liquid_initial_final": {
+          "pH": [
+            8.6,
+            8.2
+          ],
+          "tn_mg_l": [
+            1175.8,
+            1199.9
+          ],
+          "nh4_n_mg_l": [
+            918.2,
+            216.3
+          ]
+        },
+        "pit_day13_control_treatment": {
+          "pH": [
+            7.7,
+            8.0
+          ],
+          "tn_mg_l": [
+            6037,
+            2207
+          ],
+          "nh4_n_mg_l": [
+            3806,
+            801
+          ]
+        },
+        "nh3_ppm_control_treatment": [
+          14.9,
+          10.3
+        ],
+        "h2s_mg_day_head_control_treatment": [
+          2146,
+          338
+        ],
+        "notes": [
+          "가을 처리 돈방의 일평균 n13,비교 n14. 실제 짝일별 원시자료·1일 결측의 직접 재생 미확보.",
+          "2019 Table5 TN6037과 본문6307을 임의로 통일하지 않음. 분획·깊이·시점이 다른 자료를 자동 결합하지 않음."
+        ]
+      },
+      "source_id": "buyeo_recharge_2019.pdf",
+      "locator": {
+        "pdf_page": 11,
+        "printed_page": 11,
+        "table": "4"
+      },
+      "original_unit": "g/두/h",
+      "original_hours_per_unit": 1.0,
+      "ventilation_range_m3_h_head": [
+        70.0,
+        78.0
+      ],
+      "control_mean": 0.69,
+      "treatment_mean": 0.51,
+      "control_sd": 0.2,
+      "treatment_sd": 0.23,
+      "control_n": 138,
+      "treatment_n": 46,
+      "sample_unit": "같은 돈방쌍의 시간별 표본(독립 농장 반복수 아님)",
+      "published_reduction_pct": 26.9,
+      "published_reduction_sd_pct": null,
+      "other_reported_reduction": null
+    }
+  ],
+  "limitations": [
+    "서로 다른 계절·사료·액비 질소·pH·환기·미생물 상태를 한 감축률로 합치지 않습니다. 겨울·봄의 같은 시설 실증은 미확보입니다.",
+    "같은 건물의 처리/비교 돈방1개씩입니다. 일평균·시간별 n은 독립 농장 반복수가 아니며 일반 정책 인과효과를 식별하지 않습니다.",
+    "표시된 평균의 비율과 원문 공표 감소율은 다릅니다. 시간별/일별 비율의 평균과 반올림·유효 표본 차이가 있을 수 있어 원문값을 고치지 않습니다.",
+    "원문의 ±와 SD/n은 기술통계로만 보존합니다. 다른 농장 효과의 신뢰구간·확률분포·불확도 범위로 사용하지 않습니다.",
+    "환기 구간 사이 공백과 범위 밖은 미지원입니다. 세 구간 또는 여름/가을2점을 이어 일반 함수·기상 반응곡선으로 보간하지 않습니다.",
+    "활동량 전용은 선택한 관측 평균을 명시한 두수·시간에 일정하게 유지하는 가정입니다. 대상 계절이 다르거나 구간 조건이 맞지 않으면 산출하지 않습니다. 일치해도 전용 타당성이 검증된 것은 아닙니다.",
+    "돈방 배출의 감소는 ATAD 처리·외부 저장·퇴비·살포까지 포함한 전체 NH3/질소·N2O 감소를 뜻하지 않습니다. 전과정 질소수지와 실측 에너지·실제 설치/운영 지급액은 미확보입니다.",
+    "배출 차이를2차PM2.5 농도·건강편익·전체 순편익으로 자동 전환하지 않습니다. 음수 감소량과 증가 사례를 보존합니다."
+  ],
+  "unsupported_seasons": [
+    "spring",
+    "winter"
+  ],
+  "observation_years": [
+    2017,
+    2018
+  ],
+  "source_published_years": [
+    2019,
+    2020
+  ],
+  "note": "논문의 공개 관측 기술통계. 새 일반효과 계수·현장 예측기·현재 설비 추천 아님."
+}

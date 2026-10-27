@@ -1,0 +1,357 @@
+source_file,source_sheet,source_row,pollutant,sector,category,measure_id,measure,foreign_control_efficiency_pct,foreign_cost_2018_usd_per_ton,references,applicability
+epa_menu.xlsx,Point and NonPoint NH3,2,NH3,Agricultural Ammonia,Cattle Feedlots,ACHMADDBFL,Chemical Additives to Waste,50,$330,"Pechan 2006, Axe 1999x, McCubbin et al. 2002",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NH3,3,NH3,Agricultural Ammonia,Poultry Operations,ACHMADDCHK,Chemical Additives to Waste,75,"$1,466","Pechan 2006, Axe 1999x, Moore 1999x, McCubbin et al. 2002",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NH3,4,NH3,Agricultural Ammonia,Hog Operations,ACHMADDHOG,Chemical Additives to Waste,50,$106,"Pechan 2006, Axe 1999x, McCubbin et al. 2002",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NH3,5,NH3,Agricultural Ammonia,Dairy Operations,AEMRGDIARY,Emergent Control,55,"$14,459",EPA 2006e,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NH3,6,NH3,Agricultural Ammonia,Hog Operations,AEMRGHOG,Emergent Control,70,"$14,459",EPA 2006e,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,2,NOx,NonEGU Point,Lean Burn ICE - NG,NAFRCICENG,Air to Fuel Ratio Controller,20,"NOX < 365 tpy: $1,121","CARB 2001, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,3,NOx,NonEGU Point,Internal Combustion Engines - Gas,NAFRICGS,Adjust Air to Fuel Ratio,20,"NOX < 365 tpy: $2,723
+NOX > 365 tpy: $659","EPA 1993c, Pechan 1998a, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,4,NOx,NonEGU Point,Internal Combustion Engines - Gas,NAFRIICGS,Adjust Air to Fuel Ratio and Ignition Retard,30,"NOX < 365 tpy: $2,497
+NOX > 365 tpy: $798","EPA 1993c, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,5,NOx,NonEGU Point,ICI Boilers - Gas,NBFIBG,Flue Gas Recirculation,40,"25tpy < NOX < 50 tpy: $23,290
+50tpy < NOX < 100 tpy: $12,423
+NOX > 100 tpy: $6,602","Bodnarik 2011, MACTEC 2005b, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010, EPA 2000e",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,6,NOx,NonEGU Point,ICI Boilers - Oil,NBFIBO,Flue Gas Recirculation,40,"NOX > 25 tpy: $13,000","Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,7,NOx,NonEGU Point,Glass Manufacturing - Flat,NCATCFGMFT,Catalytic Ceramic Filter,80,"$11,414",ETS 2014,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,8,NOx,NonEGU Point,Gas Turbines - Natural Gas,NCATCGTNG,Catalytic Combustion,98,"NOX < 365 tpy: $1,330
+DC < 26 MW: $969
+DC > 26 MW: $535","BAAQMD 2010, DOE 1999, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,9,NOx,NonEGU Point,Glass Manufacturing - Container or Pressed,NCUPHGMCP,Cullet Preheat,5,"$6,812","EPA 1994c, DOE 2002, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,10,NOx,NonEGU Point,Gas Turbines - Natural Gas,NDLNCGTNG,Dry Low NOx Combustion,84,"NOX < 365 tpy: $434
+NOX > 365 tpy: $188","Pechan 1998a, EPA 2002b, EPA 1993b, DOE 1999, RDC 2001, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,11,NOx,NonEGU Point,In-Process Fuel Use;Bituminous Coal; Gen,NDSCRBCGN,Selective Catalytic Reduction,90,"$4,377",EPA 2007a,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,12,NOx,NonEGU Point,In-Process; Bituminous Coal; Cement and Lime Kilns,NDSCRBCK,Selective Catalytic Reduction,90,"$3,064","EPA 2007a, EPA 2017, EPA 2007h, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,13,NOx,NonEGU Point,Cement Manufacturing - Dry,NDSCRCMDY,Selective Catalytic Reduction,90,"$6,703","EPA 2007a, EPA 2017, EPA 2007h, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,14,NOx,NonEGU Point,Cement Manufacturing - Wet,NDSCRCMWT,Selective Catalytic Reduction,90,"$5,728","EPA 2017, EPA 2007a, EPA 2007h, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,15,NOx,NonEGU Point,Taconite Iron Ore Processing  - Induration - Coal or Gas,NDSCRFEP,Selective Catalytic Reduction,90,"$7,618",EPA 2007a,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,16,NOx,NonEGU Point,Fluid Cat Cracking Units; Cracking Unit,NDSCRFFCCU,Selective Catalytic Reduction,90,"$8,269",EPA 2007a,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,17,NOx,NonEGU Point,In-Process; Process Gas; Coke Oven Gas,NDSCRFPGCO,Selective Catalytic Reduction,90,"$9,212",EPA 2007a,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,18,NOx,NonEGU Point,Industrial Incinerators,NDSCRINDIN,Selective Catalytic Reduction,90,"$4,495",EPA 2007a,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,19,NOx,NonEGU Point,In-Process Fuel Use - Gas,NDSCRIPUG,Selective Catalytic Reduction,90,"$7,161",EPA 2007a,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,20,NOx,NonEGU Point,In-Process Fuel Use; Residual Oil; Gen,NDSCRUROGN,Selective Catalytic Reduction,90,"$6,446",EPA 2007a,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,21,NOx,NonEGU Point,Glass Manufacturing - General,NELBOGMGN,Electric Boost,30,"$9,673",DOE 2002,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,22,NOx,NonEGU Point,Gas Turbines - Natural Gas,NEMXDGTNG,EMx and Dry Low NOx Combustion,99,"NOX > 365 tpy: $2,401","BAAQMD 2010, DOE 1999, EmeraChem Power 2008, CH2MHill 2002a, CARB 2004, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,23,NOx,NonEGU Point,Gas Turbines - Natural Gas,NEMXGTNG,EMx,95,"NOX > 365 tpy: $2,401","BAAQMD 2010, DOE 1999, EmeraChem Power 2008, CH2MHill 2002a, CARB 2004, EPA 2016, ERG 2017",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,24,NOx,NonEGU Point,Gas Turbines - Natural Gas,NEMXWGTNG,EMx and Water Injection,99,"NOX > 365 tpy: $3,467","BAAQMD 2010, EmeraChem Power 2008, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,25,NOx,NonEGU Point,Adipic Acid Manufacturing,NEXABADMF,Extended Absorption,86,$156,"Pechan 1998a, EPA 1991",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,26,NOx,NonEGU Point,Nitric Acid Manufacturing,NEXABNAMF,Extended Absorption,95,$832,"Pechan 1998a, EPA 1991",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,27,NOx,NonEGU Point,IC Engines - Gas/ Diesel/ LPG,NIRICGD,Ignition Retard,25,"NOX < 365 tpy: $1,335
+NOX > 365 tpy: $850","EPA 1993c, Pechan 1998a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,28,NOx,NonEGU Point,Internal Combustion Engines - Gas,NIRICGS,Ignition Retard,20,"NOX < 365 tpy: $1,769
+NOX > 365 tpy: $954","EPA 1993c, Pechan 1998a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,29,NOx,NonEGU Point,Internal Combustion Engines - Oil,NIRICOL,Ignition Retard,25,"NOX < 365 tpy: $1,335
+NOX > 365 tpy: $850","EPA 1993c, Pechan 1998a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,30,NOx,NonEGU Point,Reciprocating IC Engines - Oil,NIRRICOIL,Ignition Retard,25,"$1,335",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,31,NOx,NonEGU Point,Lean Burn ICE - NG,NLCICE2SLBNG,Layered Combustion,97,"NOX < 365 tpy: $43,657
+NOX > 365 tpy: $1,723","OTC 2012, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,32,NOx,NonEGU Point,Lean Burn ICE - NG,NLCICE2SNG,Layered Combustion,97,"$5,695","OTC 2012, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,33,NOx,NonEGU Point,Iron & Steel Mills - Reheating,NLEAISRH,Low Excess Air,13,"$2,289","EPA 1993c, Pechan 1998a, ERG 2000, EPA 1994e",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,34,NOx,NonEGU Point,Lean Burn ICE - NG,NLECICENG,Low Emission Combustion,80,"NOX < 365 tpy: $1,384","RTI 2014, SJVAPCD 2003, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,35,NOx,NonEGU Point,Ammonia Prod; Feedstock Desulfurization,NLNBFAPFD,Low NOx Burner and Flue Gas Recirculation,60,"NOX < 365 tpy: $4,440
+NOX > 365 tpy: $1,023","Pechan 1998a, EPA 1994d",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,36,NOx,NonEGU Point,In-Proc;Process Gas;Coke Oven/Blast Furn,NLNBFCOBF,Low NOx Burner and Flue Gas Recirculation,55,"NOX < 365 tpy: $5,532
+NOX > 365 tpy: $4,284","Pechan 1998a, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,37,NOx,NonEGU Point,Pri Cop Smel; Reverb Smelt Furn,NLNBFCSRS,Low NOx Burner and Flue Gas Recirculation,60,"$1,301",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,38,NOx,NonEGU Point,Fluid Cat Cracking Units; Cracking Unit,NLNBFFCCU,Low NOx Burner and Flue Gas Recirculation,55,"NOX < 365 tpy: $5,532
+NOX > 365 tpy: $4,284","Pechan 1998a, EPA 1993a, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,39,NOx,NonEGU Point,Fuel Fired Equip; Process Htrs; Pro Gas,NLNBFFPHP,Low NOx Burner and Flue Gas Recirculation,55,"NOX < 365 tpy: $5,532
+NOX > 365 tpy: $4,284","Pechan 1998a, EPA 1993a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,40,NOx,NonEGU Point,Ammonia - NG-Fired Reformers,NLNBFFRNG,Low NOx Burner and Flue Gas Recirculation,60,"NOX < 365 tpy: $4,440
+NOX > 365 tpy: $1,023","Pechan 1998a, EPA 1993a, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,41,NOx,NonEGU Point,Ammonia - Oil-Fired Reformers,NLNBFFROL,Low NOx Burner and Flue Gas Recirculation,60,"NOX < 365 tpy: $1,942
+NOX > 365 tpy: $676",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,42,NOx,NonEGU Point,ICI Boilers - Gas,NLNBFIBG,Low NOx Burner and Flue Gas Recirculation,61,"25tpy < NOX < 50 tpy: $25,768
+50tpy < NOX < 100 tpy: $13,798
+NOX > 100 tpy: $7,338","Bodnarik 2011, MACTEC 2005b, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010, EPA 2000e",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,43,NOx,NonEGU Point,ICI Boilers - Oil,NLNBFIBO,Low NOx Burner and Flue Gas Recirculation,61,"NOX > 25 tpy: $14,054","Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,44,NOx,NonEGU Point,Iron & Steel Mills - Galvanizing,NLNBFISGV,Low NOx Burner and Flue Gas Recirculation,60,"$1,006","Pechan 1998a, EPA 1994e, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,45,NOx,NonEGU Point,Iron & Steel - In-Process Combustion - Process Gas -Coke Oven/ Blast Furnace,NLNBFISIPCG,Low NOx Burner and Flue Gas Recirculation,55,"NOX < 365 tpy: $5,532
+NOX > 365 tpy: $4,284","Pechan 1998a, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,46,NOx,NonEGU Point,Iron and Steel Production - Annealing or Soaking Pits,NLNBFISPASP,Low NOx Burner and Flue Gas Recirculation,60,"$1,301","Pechan 1998a, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,47,NOx,NonEGU Point,Iron and Steel Production; Blast Heating or Reheating,NLNBFISPBR,Low NOx Burner and Flue Gas Recirculation,77,$659,"Pechan 1998a, EPA 1994e, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,48,NOx,NonEGU Point,Plastics Prod-Specific; (ABS) Resin,NLNBFPPAR,Low NOx Burner and Flue Gas Recirculation,55,"NOX < 365 tpy: $5,532
+NOX > 365 tpy: $4,284","Pechan 1998a, EPA 1994d",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,49,NOx,NonEGU Point,Sand/Gravel; Dryer,NLNBFSGDR,Low NOx Burner and Flue Gas Recirculation,55,"NOX < 365 tpy: $5,532
+NOX > 365 tpy: $4,284","Pechan 1998a, EPA 1993a, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,50,NOx,NonEGU Point,Space Heaters - Distillate Oil,NLNBFSHDO,Low NOx Burner and Flue Gas Recirculation,60,"NOX < 365 tpy: $4,318
+NOX > 365 tpy: $1,318","Pechan 1998a, EPA 1993a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,51,NOx,NonEGU Point,Space Heaters - Natural Gas,NLNBFSHNG,Low NOx Burner and Flue Gas Recirculation,60,"NOX < 365 tpy: $4,440
+NOX > 365 tpy: $1,023","Pechan 1998a, EPA 1994d",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,52,NOx,NonEGU Point,Starch Mfg; Combined Operations,NLNBFSMCO,Low NOx Burner and Flue Gas Recirculation,55,"NOX < 365 tpy: $5,532
+NOX > 365 tpy: $4,284","Pechan 1998a, EPA 1993a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,53,NOx,NonEGU Point,ICI Boilers - Oil,NLNBIBO,Low NOx Burner,47.5,"NOX > 25 tpy: $1,499","Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,54,NOx,NonEGU Point,Iron & Steel - In-Process Combustion - Natural Gas or Coke Oven Process Gas,NLNBISIPCG,Low NOx Burner,50,"NOX < 365 tpy: $3,815
+NOX > 365 tpy: $3,122","Pechan 1998a, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,55,NOx,NonEGU Point,Iron & Steel Mills - Annealing,NLNBNISAN,Low NOx Burner and Selective Non-Catalytic Reduction,80,"$2,983","Pechan 1998a, EPA 1994e, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,56,NOx,EGU,Utility Boiler - Coal/Wall,NLNBOUBCW,Low NOx Burner and Over Fire Air,72,DC > 25 MW: $698,"EPA 2013, SRA 2016, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,57,NOx,NonEGU Point,Sec Alum Prod; Smelting Furn/Reverb,NLNBSASF,Low NOx Burner,50,$989,"Pechan 1998a, EPA 1994e",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,58,NOx,NonEGU Point,Iron & Steel Mills - Annealing,NLNBSISAN,Low NOx Burner and Selective Catalytic Reduction,90,"$7,076","Pechan 1998a, EPA 1994e, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,59,NOx,NonEGU Point,Asphaltic Conc; Rotary Dryer; Conv Plant,NLNBUACCP,Low NOx Burner,50,"NOX < 365 tpy: $3,815
+NOX > 365 tpy: $3,122","Pechan 1998a, EPA 1993a, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,60,NOx,NonEGU Point,Conv Coating of Prod; Acid Cleaning Bath,NLNBUCCAB,Low NOx Burner,50,"NOX < 365 tpy: $3,815
+NOX > 365 tpy: $3,122","Pechan 1998a, EPA 1993a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,61,NOx,NonEGU Point,Coal Cleaning-Thrml Dryer; Fluidized Bed,NLNBUCCFB,Low NOx Burner,50,"NOX < 365 tpy: $1,338
+NOX > 365 tpy: $268","Pechan 1998a, EPA 1994d, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,62,NOx,NonEGU Point,Ceramic Clay Mfg; Drying,NLNBUCCMD,Low NOx Burner,50,"NOX < 365 tpy: $3,815
+NOX > 365 tpy: $3,122","Pechan 1998a, EPA 1994b, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,63,NOx,NonEGU Point,Surf Coat Oper;Coating Oven Htr;Nat Gas,NLNBUCHNG,Low NOx Burner,50,"NOX < 365 tpy: $3,815
+NOX > 365 tpy: $3,122","Pechan 1998a, EPA 1993a, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,64,NOx,NonEGU Point,Cement Manufacturing - Wet or Dry,NLNBUCMWD,Low NOx Burner,27,$653,"EPA 1994b, ECR 2000",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,65,NOx,NonEGU Point,Fuel Fired Equip; Furnaces; Natural Gas,NLNBUFFNG,Low NOx Burner,50,$989,"Pechan 1998a, EPA 1994e, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,66,NOx,NonEGU Point,Fbrglass Mfg; Txtle-Type Fbr; Recup Furn,NLNBUFMTF,Low NOx Burner,40,"$2,931","Pechan 1998a, EPA 1994c",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,67,NOx,NonEGU Point,Ammonia - NG-Fired Reformers,NLNBUFRNG,Low NOx Burner,50,"NOX < 365 tpy: $1,422
+NOX > 365 tpy: $937","Pechan 1998a, EPA 2002b, EPA 1994d, INCOG 2008, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,68,NOx,NonEGU Point,Ammonia - Oil-Fired Reformers,NLNBUFROL,Low NOx Burner,50,"NOX < 365 tpy: $694
+NOX > 365 tpy: $746",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,69,NOx,NonEGU Point,Glass Manufacturing - Container,NLNBUGMCN,Low NOx Burner,40,"$1,436","Pechan 1998a, EPA 1994c, EC 2013, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,70,NOx,NonEGU Point,Glass Manufacturing - Flat,NLNBUGMFT,Low NOx Burner,40,$573,"Pechan 1998a, EPA 1994c, EC 2013, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,71,NOx,NonEGU Point,Glass Manufacturing - Pressed,NLNBUGMPD,Low NOx Burner,40,"$2,601","Pechan 1998a, EPA 1994c",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,72,NOx,NonEGU Point,Gas Turbines - Natural Gas,NLNBUGTNG,Low NOx Burner,84,"NOX < 365 tpy: $850
+NOX > 365 tpy: $173","Pechan 1998a, EPA 2002b, EPA 1993b, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,73,NOx,NonEGU Point,ICI Boilers - Coal/Wall,NLNBUIBCW,Low NOx Burner,47.5,"25tpy < NOX < 100 tpy: $8,057
+100tpy < NOX < 250 tpy: $2,694
+NOX > 250 tpy: $909","Bodnarik 2011, MACTEC 2005b, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010, EPA 2000e",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,74,NOx,NonEGU Point,ICI Boilers - Gas,NLNBUIBG,Ultra Low NOx Burner,75,"25tpy < NOX < 50 tpy: $8,605
+50tpy < NOX < 100 tpy: $4,603
+NOX > 100 tpy: $2,451","Staudt 2011, Bodnarik 2011, MACTEC 2005b, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010, EPA 2000e",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,75,NOx,NonEGU Point,Iron & Steel Mills - Annealing,NLNBUISAN,Low NOx Burner,50,$989,"Pechan 1998a, EPA 1994e, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,76,NOx,NonEGU Point,Iron & Steel Mills - Galvanizing,NLNBUISGV,Low NOx Burner,50,$850,"Pechan 1998a, EPA 1994e, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,77,NOx,NonEGU Point,Iron & Steel Mills - Reheating,NLNBUISRH,Low NOx Burner,66,$520,"Pechan 1998a, EPA 1994e, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,78,NOx,NonEGU Point,Lime Kilns,NLNBULMKN,Low NOx Burner,30,$971,"Pechan 1998a, EPA 2002b, EPA 1994b, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,79,NOx,NonEGU Point,In-Process Fuel Use; Natural Gas; Gen,NLNBUNGGN,Low NOx Burner,50,"NOX < 365 tpy: $3,815
+NOX > 365 tpy: $3,122","Pechan 1998a, EPA 1993a, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,80,NOx,NonEGU Point,In-Process; Process Gas; Coke Oven Gas,NLNBUPGCO,Low NOx Burner,50,"NOX < 365 tpy: $3,815
+NOX > 365 tpy: $3,122","Pechan 1998a, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,81,NOx,NonEGU Point,In-Process Fuel Use; Residual Oil; Gen,NLNBUROGN,Low NOx Burner,37,"NOX < 365 tpy: $4,370
+NOX > 365 tpy: $1,231","Pechan 1998a, EPA 1993a, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,82,NOx,NonEGU Point,Steel Foundries; Heat Treating Furn,NLNBUSFHT,Low NOx Burner,50,$989,"Pechan 1998a, EPA 1994e, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,83,NOx,NonEGU Point,Space Heaters - Distillate Oil,NLNBUSHDO,Low NOx Burner,50,"NOX < 365 tpy: $2,046
+NOX > 365 tpy: $3,590","Pechan 1998a, EPA 1994d",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,84,NOx,NonEGU Point,Space Heaters - Natural Gas,NLNBUSHNG,Low NOx Burner,50,"NOX < 365 tpy: $1,422
+NOX > 365 tpy: $1,127","Pechan 1998a, EPA 1994d",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,85,NOx,EGU,Utility Boiler - Coal/Wall,NLNBUUBCW,Low NOx Burner,57,DC > 25 MW: $646,"EPA 2013, SRA 2016, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,86,NOx,EGU,Utility Boiler - Coal/Tangential,NLNC1UBCT,Low NOx Coal-and-Air Nozzles with cross-Coupled Overfire Air,42,DC > 25 MW: $440,"EPA 2013, SRA 2016, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,87,NOx,EGU,Utility Boiler - Coal/Tangential,NLNC2UBCT,Low NOx Coal-and-Air Nozzles with separated Overfire Air,47,DC > 25 MW: $549,"EPA 2013, SRA 2016, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,88,NOx,EGU,Utility Boiler - Coal/Tangential,NLNC3UBCT,Low NOx Coal-and-Air Nozzles with Cross-Coupled and Separated Overfire Air,62,DC > 25 MW: $490,"EPA 2013, SRA 2016, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,89,NOx,NonEGU Point,ICI Boilers - Coal/Wall,NLNSCRIBCW,Ultra Low NOx Burner and Selective Catalytic Reduction,91,"25tpy < NOX < 100 tpy: $17,697
+100tpy < NOX < 250 tpy: $6,312
+NOX > 250 tpy: $2,343","Bodnarik 2011, MACTEC 2005b, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010, EPA 2000e",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,90,NOx,NonEGU Point,ICI Boilers - Gas,NLNSCRIBG,Ultra Low NOx Burner and Selective Catalytic Reduction,91,"25tpy < NOX < 50 tpy: $31,198
+50tpy < NOX < 100 tpy: $17,166
+NOX > 100 tpy: $9,300","Bodnarik 2011, MACTEC 2005b, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010, EPA 2000e",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,91,NOx,NonEGU Point,ICI Boilers - Oil,NLNSCRIBO,Ultra Low NOx Burner and Selective Catalytic Reduction,91,"NOX > 25 tpy: $4,076","Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,92,NOx,NonEGU Point,ICI Boilers - Coal/Wall,NLNSNCRIBCW,Ultra Low NOx Burner and Selective Non-Catalytic Reduction,69.5,"25tpy < NOX < 100 tpy: $12,875
+100tpy < NOX < 250 tpy: $4,877
+NOX > 250 tpy: $2,143","Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,93,NOx,NonEGU Point,ICI Boilers - Gas,NLNSNCRIBG,Low NOx Burner and Selective Non-Catalytic Reduction,69.5,"25tpy < NOX < 50 tpy: $21,826
+50tpy < NOX < 100 tpy: $12,047
+NOX > 100 tpy: $6,740","Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,94,NOx,NonEGU Point,ICI Boilers - Oil,NLNSNCRIBO,Low NOx Burner and Selective Non-Catalytic Reduction,69.5,"NOX > 25 tpy: $3,361","Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2010",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,95,NOx,NonEGU Point,Cement Manufacturing - Wet or Dry,NMKFRCMWD,Mid-Kiln Firing,41,$82,ECR 2000,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,96,NOx,NonEGU Point,"External Combustion Boilers, Elec Gen, Nat Gas",NNGRECBNG,Natural Gas Reburn,50,"$2,821",EPA 2007b,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,97,NOx,NonEGU Point,"Industrial NG ICE, SCCs with technology not specified",NNSCRAFRIINGNS,Non-Selective Catalytic Reduction or Adjust Air Fuel Ratio and Ignition Retard,39,"NOX < 365 tpy: $2,219
+NOX > 365 tpy: $772","Pechan 2006, EPA 2007b, INGAA 2014, CSRA 2016",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,98,NOx,NonEGU Point,"Industrial NG ICE, 4cycle (rich)",NNSCRINGI4,Non-Selective Catalytic Reduction,90,$610,"EPA 2007b, NJDEP 2003",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,99,NOx,NonEGU Point,"Industrial NG ICE, SCCs with technology not specified",NNSCRLCNGNS,Non-Selective Catalytic Reduction or Layered Combustion,95.95,"$4,924","EPA 2007b, OTC 2012, INGAA 2014, CSRA 2016",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,100,NOx,NonEGU Point,"Industrial NG ICE, SCCs with technology not specified",NNSCRLECNGNS,Non-Selective Catalytic Reduction or Low Emission Combustion,87.45,$667,"EPA 2007b, CARB 2001, INGAA 2014, CSRA 2016",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,101,NOx,NonEGU Point,Nitric Acid Manufacturing,NNSCRNAMF,Non-Selective Catalytic Reduction,98,$954,"Pechan 2006, NJDEP 2003",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,102,NOx,NonEGU Point,Glass Manufacturing - General,NOEASGMGN,Oxygen Enriched Air Staging,65,$797,"DOE 2002, EPA 2010, EPA 2012",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,103,NOx,NonEGU Point,Petroleum Refinery Gas-Fired Process Heaters,NPRGPHEO2C,Excess O3 Control,37,NOX > 25 tpy: $70,"MACTEC 2005x, CSRA 2017, EPA 2015, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,104,NOx,NonEGU Point,Petroleum Refinery Gas-Fired Process Heaters,NPRGPHSC95,SCR-95%,84,"NOX > 25 tpy: $12,352","MACTEC 2005x, CSRA 2017, EPA 2015, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,105,NOx,NonEGU Point,Petroleum Refinery Gas-Fired Process Heaters,NPRGPHSCR,Selective Catalytic Reduction,71,"NOX > 25 tpy: $10,798","MACTEC 2005x, CSRA 2017, EPA 2015, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,106,NOx,NonEGU Point,Petroleum Refinery Gas-Fired Process Heaters,NPRGPHULNB,Ultra-Low NOx Burner,53,"NOX > 25 tpy: $1,803","MACTEC 2005x, CSRA 2017, EPA 2015, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,107,NOx,NonPoint,Industrial Coal Combustion,NR25COL96,RACT to 25 tpy (Low NOx Burner),21,"NOX > 25 tpy: $2,341","Pechan 2006, Pechan 1998x, Pechan 1996",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,108,NOx,NonPoint,Industrial NG Combustion,NR25NGC96,RACT to 25 tpy (Low NOx Burner),31,"NOX > 25 tpy: $1,335","Pechan 2006, Pechan 1998x, Pechan 1996",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,109,NOx,NonPoint,Industrial Oil Combustion,NR25OIL96,RACT to 25 tpy (Low NOx Burner),36,"NOX > 25 tpy: $2,046","Pechan 2006, Pechan 1998x, Pechan 1996",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,110,NOx,NonPoint,Industrial Coal Combustion,NR50COL96,RACT to 50 tpy (Low NOx Burner),21,"NOX > 50 tpy: $2,341","Pechan 2006, Pechan 1998x, Pechan 1996",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,111,NOx,NonPoint,Industrial NG Combustion,NR50NGC96,RACT to 50 tpy (Low NOx Burner),31,"NOX > 50 tpy: $1,335","Pechan 2006, Pechan 1998x, Pechan 1996",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,112,NOx,NonPoint,Industrial Oil Combustion,NR50OIL96,RACT to 50 tpy (Low NOx Burner),36,"NOX > 50 tpy: $2,046","Pechan 2006, Pechan 1998x, Pechan 1996",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,113,NOx,EGU,Utility Boiler - Coal/Tangential,NSCR_UBCTx,Selective Catalytic Reduction,90,"25 MW < DC < 99 MW: $2,674
+100 MW < DC < 299 MW: $2,269
+300 MW < DC < 499 MW: $2,146
+500 MW < DC < 699 MW: $2,083
+DC > 700 MW: $2,019","EPA 1998c, EPA 2001, EPA 2004, MassDEP 2002, EPA 2017, EPA 2013, SRA 2016, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,114,NOx,EGU,Utility Boiler - Oil-Gas/Tangential,NSCR_UBOT,Selective Catalytic Reduction,80,"DC > 25 MW: $1,621","EPA 2010c, EPA 1998c, EPA 2017, EPA 2013, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,115,NOx,EGU,Utility Boiler - Oil-Gas/Wall,NSCR_UBOW,Selective Catalytic Reduction,80,"DC > 25 MW: $1,621","EPA 2010c, EPA 1998c, EPA 2017, EPA 2013, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,116,NOx,NonEGU Point,Cement Manufacturing - Dry2,NSCRCMDY,Selective Catalytic Reduction,85,"$5,844","Pechan 2006, EPA 2017",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,117,NOx,NonEGU Point,Gas Turbines - Natural Gas,NSCRDGTNG,SCR + DLN Combustion,94.6,"DC > 26 MW: $564
+DC < 26 MW: $2,603
+DC < 26 MW: $1,431","Pechan 1998a, EPA 2002b, EPA 1993b, EPA 2010c, DOE 1999, EmeraChem Power 2008, CH2MHill 2002a, RDC 2001, EPA 2008d, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,118,NOx,NonEGU Point,Ammonia - NG-Fired Reformers,NSCRFRNG,Selective Catalytic Reduction,90,"$3,421","EPA 2007a, Pechan 1998a, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,119,NOx,NonEGU Point,Ammonia - Oil-Fired Reformers,NSCRFROL,Selective Catalytic Reduction,80,"NOX < 365 tpy: $2,567
+NOX > 365 tpy: $1,405",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,120,NOx,NonEGU Point,Glass Manufacturing - Container,NSCRGMCN,Selective Catalytic Reduction,75,"$2,135","Pechan 1998a, EPA 1994c, EC 2013, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,121,NOx,NonEGU Point,Glass Manufacturing - Flat,NSCRGMFT,Selective Catalytic Reduction,75,"$1,055","Pechan 1998a, EPA 1994c, EC 2013, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,122,NOx,NonEGU Point,Glass Manufacturing - Pressed,NSCRGMPD,Selective Catalytic Reduction,75,"$4,388","Pechan 1998a, EPA 1994c",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,123,NOx,NonEGU Point,ICI Boilers - Coal,NSCRICBC,Selective Catalytic Reduction,90,"$8,194","EPA 2017, Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2019",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,124,NOx,NonEGU Point,ICI Boilers - Gas,NSCRICBG,Selective Catalytic Reduction,90,"$11,441","EPA 2017, Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2019",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,125,NOx,NonEGU Point,ICI Boilers - Oil,NSCRICBO,Selective Catalytic Reduction,90,"$8,914","EPA 2017, Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2018, ERG 2019",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,126,NOx,NonEGU Point,Lean Burn ICE - NG,NSCRICE4SNG,Selective Catalytic Reduction,90,"$4,013","OTC 2012, SJVAPCD 2003, CARB 2001, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,127,NOx,NonEGU Point,ICE - Diesel,NSCRICEDS,Selective Catalytic Reduction,90,"NOX < 365 tpy: $11,747","EPA 2010a, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,128,NOx,NonEGU Point,Internal Combustion Engines - Oil,NSCRICOL,Selective Catalytic Reduction,80,"NOX < 365 tpy: $4,058
+NOX > 365 tpy: $1,595","EPA 1993c, Pechan 1998a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,129,NOx,NonEGU Point,Iron & Steel Mills - Annealing2,NSCRISAN,Selective Catalytic Reduction,90,"$7,618","Pechan 1998a, EPA 1993a, EPA 2002b, EPA 2007a, EPA 2007g, EPA 2001",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,130,NOx,NonEGU Point,Iron & Steel - In-Process Combustion -  Bituminous Coal,NSCRISIPCC,Selective Catalytic Reduction,90,"$4,377","EPA 2007a, EPA 2010b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,131,NOx,NonEGU Point,Iron & Steel - In-Process Combustion - Natural Gas and Process Gas - Coke Oven Gas,NSCRISIPCG,Selective Catalytic Reduction,90,"$7,161","EPA 2007a, EPA 2010b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,132,NOx,NonEGU Point,Iron & Steel - In-Process Combustion - Residual Oil,NSCRISIPCO,Selective Catalytic Reduction,90,"$6,446","EPA 2007a, EPA 2010b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,133,NOx,NonEGU Point,Nitric Acid Manufacturing2,NSCRNAMF,Selective Catalytic Reduction,90,"$1,174","Pechan 1998a, EPA 1991, EPA 2002b, EPA 2007a, EPA 2007g, EPA 2001",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,134,NOx,NonEGU Point,Gas Turbines - Natural Gas,NSCRSGTNG,Selective Catalytic Reduction and Steam Injection,95,"DC > 26 MW: $824
+DC < 26 MW: $3,716
+DC < 26 MW: $1,995","Pechan 1998a, EPA 2002b, EPA 1993b, EPA 2010c, DOE 1999, EmeraChem Power 2008, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,135,NOx,NonEGU Point,Space Heaters - Distillate Oil,NSCRSHDO,Selective Catalytic Reduction,80,"NOX < 365 tpy: $4,821
+NOX > 365 tpy: $2,619","Pechan 1998a, EPA 1994d, EPA 2001",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,136,NOx,NonEGU Point,Space Heaters - Natural Gas,NSCRSHNG,Selective Catalytic Reduction,80,"NOX < 365 tpy: $4,960
+NOX > 365 tpy: $2,098","Pechan 1998a, EPA 1994d, EPA 2001",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,137,NOx,NonEGU Point,Gas Turbines - Natural Gas,NSCRWGTNG,Selective Catalytic Reduction and Water Injection,94.1,"DC > 26 MW: $1,547
+DC < 26 MW: $4,034
+DC < 26 MW: $1,981","Pechan 1998a, EPA 2002b, EPA 1993b, EPA 2010c, DOE 1999, EmeraChem Power 2008, EPA 2008d, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,138,NOx,NonEGU Point,Cement Manufacturing - Dry,NSNCNCMDY,Selective Non-Catalytic Reduction - Ammonia,50,"$1,474","EPA 2017, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,139,NOx,NonEGU Point,In-Process; Bituminous Coal; Cement Kiln,NSNCRBCCK,Selective Non-Catalytic Reduction,50,"$1,335",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,140,NOx,NonEGU Point,In-Process Fuel Use;Bituminous Coal; Gen,NSNCRBCGN,Selective Non-Catalytic Reduction,40,"NOX < 365 tpy: $2,185
+NOX > 365 tpy: $1,630","Pechan 1998a, EPA 1994d, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,141,NOx,NonEGU Point,In-Process; Bituminous Coal; Lime Kiln,NSNCRBCLK,Selective Non-Catalytic Reduction,50,"$1,335","Pechan 1998a, EPA 2002b, EPA 1994b, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,142,NOx,NonEGU Point,Comm./Inst. Incinerators,NSNCRCIIN,Selective Non-Catalytic Reduction,45,"$1,960","Pechan 1998a, EPA 2002b, Radian 1994",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,143,NOx,NonEGU Point,Cement Manufacturing - Dry,NSNCRCMDY,Selective Non-Catalytic Reduction,50,"$1,335","EPA 2017, EPA 2016b, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,144,NOx,NonEGU Point,By-Product Coke Mfg; Oven Underfiring,NSNCRCMOU,Selective Non-Catalytic Reduction,60,"$2,844","Pechan 1998a, EPA 1994e",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,145,NOx,NonEGU Point,Cement Manufacturing - Wet,NSNCRCMWT,Selective Non-Catalytic Reduction,50,"$1,335","EPA 2016b, EPA 2017, Pechan 2006",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,146,NOx,NonEGU Point,"External Combustion Boilers, Elec Gen, Coal",NSNCRECBC,Selective Non-Catalytic Reduction,40,"$1,642",EPA 2007b,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,147,NOx,NonEGU Point,"External Combustion Boilers, Elec Gen, Dis Oil",NSNCRECBDO,Selective Non-Catalytic Reduction,50,"$5,838",EPA 2007b,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,148,NOx,NonEGU Point,"External Combustion Boilers, Elec Gen, Res Oil and Solid Waste",NSNCRECBROSW,Selective Non-Catalytic Reduction,50,"$3,231",EPA 2007b,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,149,NOx,NonEGU Point,Ammonia - NG-Fired Reformers,NSNCRFRNG,Selective Non-Catalytic Reduction,50,"NOX < 365 tpy: $6,711
+NOX > 365 tpy: $2,723","Pechan 1998a, EPA 2002b, EPA 1994d",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,150,NOx,NonEGU Point,Ammonia - Oil-Fired Reformers,NSNCRFROL,Selective Non-Catalytic Reduction,50,"NOX < 365 tpy: $4,474
+NOX > 365 tpy: $1,821",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,151,NOx,NonEGU Point,ICI Boilers - Coal,NSNCRICBC,Selective Non-Catalytic Reduction,35,"$8,410","Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2017, EPA 2018, ERG 2019",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,152,NOx,NonEGU Point,ICI Boilers - Gas,NSNCRICBG,Selective Non-Catalytic Reduction,35,"$11,071","Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2017, EPA 2018, ERG 2019",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,153,NOx,NonEGU Point,ICI Boilers - Oil,NSNCRICBO,Selective Non-Catalytic Reduction,35,"$9,537","Bodnarik 2011, MACTEC 2005b, EPA 2000e, OTC-LADCO 2010, NESCAUM 2009, EPA 2017, EPA 2018, ERG 2019",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,154,NOx,NonEGU Point,"Industrial Incinerators, Municipal Waste Combustors",NSNCRIIMWC,Selective Non-Catalytic Reduction,45,"$1,960","Pechan 1998a, EPA 2002b, Radian 1994",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,155,NOx,NonEGU Point,Iron & Steel Mills - Annealing,NSNCRISAN,Selective Non-Catalytic Reduction,60,"$2,844","Pechan 1998a, EPA 1993a, EPA 1994e, EPA 2002b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,156,NOx,NonEGU Point,Medical Waste Incinerators,NSNCRMWIN,Selective Non-Catalytic Reduction,45,"$7,821","Pechan 1998a, EPA 2002b, STAPPA-ALAPCO 1994",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,157,NOx,NonEGU Point,Space Heaters - Distillate Oil,NSNCRSHDO,Selective Non-Catalytic Reduction,50,"NOX < 365 tpy: $8,047
+NOX > 365 tpy: $3,278","Pechan 1998a, EPA 1994d",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,158,NOx,NonEGU Point,Space Heaters - Natural Gas,NSNCRSHNG,Selective Non-Catalytic Reduction,50,"NOX < 365 tpy: $6,711
+NOX > 365 tpy: $2,723","Pechan 1998a, EPA 1994d",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,159,NOx,NonEGU Point,Solid Waste Disp;Gov;Other Incin;Sludge,NSNCRSWIN,Selective Non-Catalytic Reduction,45,"$1,960","Pechan 1998a, EPA 2002b, Radian 1994",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,160,NOx,EGU,Utility Boiler - Coal/Tangential,NSNCRUBCTx,Selective Non-Catalytic Reduction,25,"25 MW < DC < 99 MW: $3,470
+100 MW < DC < 299 MW: $2,821
+300 MW < DC < 499 MW: $2,644
+500 MW < DC < 699 MW: $2,546
+DC > 700 MW: $2,447","EPA 2006g, EPA 2017, EPA 2013, SRA 2016, EPA 2018",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,161,NOx,NonEGU Point,Gas Turbines - Natural Gas,NSTINGTNG,Steam Injection,80,"DC > 26 MW: $723
+DC < 26 MW: $2,443
+DC < 26 MW: $1,186","Pechan 1998a, ERG 2000, EPA 1993b, DOE 1999, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,162,NOx,NonEGU Point,Adipic Acid Manufacturing,NTHRDADMF,Thermal Reduction,81,$728,Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint NOx,163,NOx,NonEGU Point,Gas Turbines - Natural Gas,NWTINGTNG,Water Injection,72,"DC > 34.4 MW: $1,055
+DC < 34.4 MW: $2,588
+DC < 34.4 MW: $1,446","Pechan 1998a, ERG 2000, EPA 1993b, DOE 1999, EPA 2018, RTI 2014",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM10,2,PM10,NonPoint,Beef Cattle Feedlots,PCATFWAT,Watering,50,$532,"Pechan 2006, Pechan 1998x, Peters 1977",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,2,PM2.5,NonPoint,Small Boilers,PANTUSMBLRxx,Annual tune-up at up to 25% RP,34,"$7,747","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,3,PM2.5,NonPoint,Small Boilers,PAUDSMBLRxx,Energy audit at up to 25% RP,15,"$12,215","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,4,PM2.5,NonPoint,"Fireplaces, Hydronic Heaters, Wood Stoves",PBBFPHHWDSxx,"Curtailment Program, aka Burn Ban at up to 25% RP",75,"$9,995","EPA 2013b, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,5,PM2.5,NonPoint,Small Boilers,PBITUSMBLRxx,Biennial tune-up at up to 25% RP,22,"$5,988","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,6,PM2.5,Fires,Household burning,PCHIPHB,Substitute chipping for burning,50,"$5,060",EPA 2007x,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,7,PM2.5,Fires,Open burning,PCHIPOB,Substitute chipping for burning,100,"$5,060",EPA 2007x,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,8,PM2.5,NonPoint,Commercial Cooking,PCOCHRBxx,Catalytic oxidizers at up to 25% RP,83,"$7,601","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,9,PM2.5,NonPoint,Construction Activities,PCSCONSTxx,Chemical Stablizer at up to 25% RP,84,"$2,845,176","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,10,PM2.5,NonPoint,Unpaved Roads,PCSUNPAVEDxx,Chemical Stablizer at up to 25% RP,84,"$31,478","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,11,PM2.5,NonPoint,Fireplaces,PCTGLGFPLxx,Convert to Gas Logs at up to 25% RP,100,"$12,146","EPA 2013b, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,12,PM2.5,NonPoint,Construction Activities,PDCPCONSTxx,Dust Control Plan at up to 25% RP,25,"$379,557","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,13,PM2.5,NonPoint,Unpaved Roads,PDSUNPAVEDxx,Dust Suppressants at up to 25% RP,60,"$43,612","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,14,PM2.5,NonPoint,Wood Stoves,PECWSWDSTVxx,EPA-certified wood stove at up to 25% RP,60,"$11,374","EPA 2013b, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,15,PM2.5,NonPoint,Fireplaces,PEP2QUFPLxx,EPA Phase 2 Qualified Units at up to 25% RP,70,"$10,490","EPA 2013b, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,16,PM2.5,NonPoint,Commercial Cooking,PESPCCxx,Electrostatic Precipitator at up to 25% RP,99,"$12,916","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,17,PM2.5,NonEGU Point,ICI Boilers and Heaters - Solid Fuels,PESPICICOAL,Electrostatic Precipitator-All Types,95,"$1,821",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,18,PM2.5,NonEGU Point,ICI Boilers and Heaters - Gas and Oil,PESPICIGAS,Electrostatic Precipitator-All Types,95,"$17,524",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,19,PM2.5,NonEGU Point,ICI Boilers and Heaters - Wood,PESPICIWOOD,Electrostatic Precipitator-All Types,95,"$1,876",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,20,PM2.5,NonEGU Point,Generic Industrial Processes - MMD of 1.0 microns,PESPIPSIZE1,Electrostatic Precipitator-All Types,95,"$2,756",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,21,PM2.5,NonEGU Point,Generic Industrial Processes - MMD of 10.0 microns,PESPIPSIZE10,Electrostatic Precipitator-All Types,95,"$1,503",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,22,PM2.5,NonEGU Point,Generic Industrial Processes - MMD of 5.0 microns,PESPIPSIZE5,Electrostatic Precipitator-All Types,95,"$1,729",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,23,PM2.5,NonEGU Point,ICI Boilers and Heaters - Solid Fuels,PFFICICOAL,Fabric Filter-All Types,99,"$1,570",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,24,PM2.5,NonEGU Point,ICI Boilers and Heaters - Gas and Oil,PFFICIGAS,Fabric Filter-All Types,99,"$5,366",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,25,PM2.5,NonEGU Point,ICI Boilers and Heaters - Wood,PFFICIWOOD,Fabric Filter-All Types,99,$905,GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,26,PM2.5,NonEGU Point,Generic Industrial Processes - MMD of 1.0 microns,PFFIPSIZE1,Fabric Filter-All Types,99,"$1,091",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,27,PM2.5,NonEGU Point,Generic Industrial Processes - MMD of 10.0 microns,PFFIPSIZE10,Fabric Filter-All Types,99,"$1,168",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,28,PM2.5,NonEGU Point,Generic Industrial Processes - MMD of 5.0 microns,PFFIPSIZE5,Fabric Filter-All Types,99,"$1,139",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,29,PM2.5,EGU,Utility Boilers - Coal,PFFPJUBCx,Fabric Filter (Pulse Jet Type),99,"25 MW < DC < 99 MW: $3,210
+100 MW < DC < 299 MW: $2,608
+300 MW < DC < 499 MW: $2,373
+500 MW < DC < 699 MW: $2,228
+DC > 700 MW: $2,084","EPA 2000c, EPA 1996e, EPA 1998b, EPA 2013, SRA 2016",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,30,PM2.5,NonPoint,Paved Roads,PGBTPAVEDxx,Gravel bed trackout at up to 25% RP,46,"$614,870","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,31,PM2.5,NonPoint,Unpaved Roads,PGVUNPAVEDxx,Apply Gravel at up to 25% RP,40,"$65,418","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,32,PM2.5,NonPoint,Commercial Cooking,PHEPACCxx,HEPA filters at up to 25% RP,90,"$14,093","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,33,PM2.5,NonPoint,Hydronic Heaters,PICHHHHTRxx,Install Cleaner Hydronic Heaters at up to 25% RP,90,$817,"EPA 2013b, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,34,PM2.5,NonPoint,Hydronic Heaters,PIRDSHHTRxx,Install Retrofit Devices at up to 25% RP,60,"$1,082","EPA 2013b, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,35,PM2.5,NonPoint,Fireplaces,PIRDVCFPLxx,Install Retrofit Devices at up to 25% RP,70,"$10,490","EPA 2013b, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,36,PM2.5,NonPoint,Open Burning,PLNDFILBRN,Substitution of landfilling for open burning,75,"$5,060",EPA 2006e,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,37,PM2.5,NonPoint,Cooling Towers,PMPCOOLxx,Implement maintenance plan at up to 25% RP,36.9,"$12,211","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,38,PM2.5,NonPoint,Cooling Towers,PNDECOOLxx,Install new drift eliminator at up to 25% RP,79,"$4,443","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,39,PM2.5,NonPoint,Wood Stoves,PNGSTWDSTVxx,New gas stove or gas logs at up to 25% RP,99,"$8,272","EPA 2013b, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,40,PM2.5,NonPoint,Paved Roads,PPGTPAVEDxx,Pipe grid trackout at up to 25% RP,80,"$985,122","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,41,PM2.5,NonPoint,Paved Roads,PPIPAVEDxx,Pave interior roads at up to 25% RP,42,"$177,259","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,42,PM2.5,Fires,Prescribed Burning,PPRBRNFULM,Increase Fuel Moisture,50,"$5,253","Pechan 2006, EPA 1992a, BLS 1994x, Hardy 1997x",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,43,PM2.5,NonPoint,Paved Roads,PPSPAVEDxx,Pave existing shoulders at up to 25% RP,60,"$159,310","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,44,PM2.5,NonPoint,Unpaved Roads,PPVUNPAVEDxx,Pave Unpaved Roads at up to 25% RP,95,"$91,274","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,45,PM2.5,NonPoint,Cooling Towers,PRDECOOLxx,Replace existing drift eliminator at up to 25% RP,74,"$5,996","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,46,PM2.5,NonPoint,Wood Stoves,PROWSWDSTVxx,Remove old wood stoves at up to 25% RP,70,"$5,889","EPA 2013b, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,47,PM2.5,NonPoint,Commercial Cooking,PSBCCxx,Smokeless Broiler at up to 25% RP,53,"$7,751","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,48,PM2.5,NonPoint,Commercial Cooking,PSCCCxx,Add-on Scrubber at up to 25% RP,85,"$13,274","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,49,PM2.5,NonPoint,Construction Activities,PSPCONSTxx,Sprinkler System for Soil Moisture at up to 25% RP,68.6,"$482,890","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,50,PM2.5,NonPoint,Paved Roads,PTCDPAVEDxx,Trackout control devices at up to 25% RP,46,"$307,082","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,51,PM2.5,NonPoint,Construction Activities,PTRCONSTxx,Truck System for Soil Moisture at up to 25% RP,68.6,"$1,236,807","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,52,PM2.5,NonEGU Point,ICI Boilers and Heaters - Solid Fuels,PVSICICOAL,Venturi Scrubber,90,"$1,234",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,53,PM2.5,NonEGU Point,ICI Boilers and Heaters - Gas and Oil,PVSICIGAS,Venturi Scrubber,90,"$9,684",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,54,PM2.5,NonEGU Point,ICI Boilers and Heaters - Wood,PVSICIWOOD,Venturi Scrubber,90,"$1,279",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,55,PM2.5,NonEGU Point,Generic Industrial Processes - MMD of 1.0 microns,PVSIPSIZE1,Venturi Scrubber,90,"$1,693",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,56,PM2.5,NonEGU Point,Generic Industrial Processes - MMD of 10.0 microns,PVSIPSIZE10,Venturi Scrubber,90,"$1,102",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,57,PM2.5,NonEGU Point,Generic Industrial Processes - MMD of 5.0 microns,PVSIPSIZE5,Venturi Scrubber,90,"$1,161",GDIT 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,58,PM2.5,NonPoint,Unpaved Roads,PWATUNPAVEDxx,Apply Water at up to 25% RP,18.1,"$713,640","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint PM2.5,59,PM2.5,NonPoint,Commercial Cooking,PWSCCxx,Wet scrubber at up to 25% RP,90,"$19,940","HARC 2015, GDIT 2020a",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,2,SO2,NonEGU Point,Petroleum Refinery Catalytic and Thermal Cracking Units,SCATPETCRK,Catalyst Additive,43,"$1,945","MARAMA 2007, Eagleson et al. 2004x",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,3,SO2,NonPoint,Residential Nonpoint Source,SCHMADDHOM,Chemical Additives to Waste,75,"$3,201",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,4,SO2,NonEGU Point,ICI Boilers - Bituminous Coal,SDSICIBBC,Dry Scrubber,95.2,"$1,041","GDIT 2021, EPA 2021",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,5,SO2,NonEGU Point,ICI Boilers - Gas,SDSICIBG,Dry Scrubber,90,"$21,830",ERG 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,6,SO2,NonEGU Point,ICI Boilers - Oil,SDSICIBO,Dry Scrubber,90,"$17,969",ERG 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,7,SO2,NonEGU Point,ICI Boilers - Subbituminous Coal,SDSICIBSBC,Dry Scrubber,83.9,"$2,724","GDIT 2021, EPA 2021",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,8,SO2,NonPoint,Stationary Source Fuel Combusion,SFUELSFC,Fuel Switching,75,"$3,398",EPA 2007x,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,9,SO2,NonEGU Point,ICI Boilers,SICIRIBxx,Increased Caustic Injection Rate for Existing Dry Injection Control,70,Cost per ton varies by flow rate and fuel type. Total cost is estimated using equation.,ERG 2015,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,10,SO2,EGU,Utility Boilers - Bituminous/Subbituminous Coal,SLSDUBCx,Lime Spray Dryer,92,"25 MW < DC < 49 MW: $1,956
+50 MW < DC < 99 MW: $1,956
+100 MW < DC < 299 MW: $1,457
+300 MW < DC < 499 MW: $1,292
+500 MW < DC < 699 MW: $1,236
+DC > 700 MW: $1,229",EPA 2013,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,11,SO2,EGU,Utility Boilers - Bituminous/Subbituminous Coal,SLSFOUBCx,Limestone Forced Oxidation,96,"25 MW < DC < 99 MW: $1,421
+100 MW < DC < 299 MW: $1,022
+300 MW < DC < 499 MW: $894
+500 MW < DC < 699 MW: $831
+DC > 700 MW: $761",EPA 2013,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,12,SO2,NonPoint,Residential Heating,SLSFRESHET,Low Sulfur Fuel,75,"$3,201",NESCAUM 2005,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,13,SO2,NonEGU Point,NonEGUs,SPBSNONEGU,Packed Bed Scrubber,99,$344,GDIT 2021,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,14,SO2,NonEGU Point,Sulfur Recovery Plants - Elemental Sulfur (Claus: 2 Stage w/o control (92-95% removal)),SSRTGSRP95,Sulfur Recovery and/or Tail Gas Treatment,99.8,"$1,115",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,15,SO2,NonEGU Point,Sulfur Recovery Plants - Elemental Sulfur (Claus: 3 Stage w/o control (95-96% removal)),SSRTGSRP96,Sulfur Recovery and/or Tail Gas Treatment,99.8,"$1,115",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,16,SO2,NonEGU Point,Sulfur Recovery Plants - Elemental Sulfur (Claus: 3 Stage w/o control (96-97% removal)),SSRTGSRP97,Sulfur Recovery and/or Tail Gas Treatment,99.5,"$1,115",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,17,SO2,NonEGU Point,ICI Boilers - Bituminous Coal,SWSICIBBC,Wet Scrubber,95.2,"$1,267","GDIT 2021, EPA 2021",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,18,SO2,NonEGU Point,ICI Boilers - Gas,SWSICIBG,Wet Scrubber,95,"$4,825",ERG 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,19,SO2,NonEGU Point,ICI Boilers - Oil,SWSICIBO,Wet Scrubber,95,"$4,184",ERG 2019,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint SO2,20,SO2,NonEGU Point,ICI Boilers - Subbituminous Coal,SWSICIBSBC,Wet Scrubber,83.9,"$3,784","GDIT 2021, EPA 2021",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,2,VOC,NonEGU Point,Flexible Package Printing,VAOCFPP,"Add-on controls, work practices, and material reformulation/substitution",67,"$3,433",EPA 2006c,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,3,VOC,NonEGU Point,Generic NonEGU,VCAGENVOC,Carbon Adsorber,99,"$1,349","GDIT 2020b, EPA 2017",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,4,VOC,NonEGU Point,Generic NonEGU,VCOXGENVOC,Catalytic Oxidizer,99,"$2,335","GDIT 2020b, EPA 2017",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,5,VOC,NonEGU Point,Miscellaneous Metal and Plastic Parts Coatings,VCTRMMPPC,Coating Reformulation,35,"$2,155",EPA 2008a,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,6,VOC,NonEGU Point,Flat Wood Paneling Coatings,VLVMAFWPC,Low-VOC materials coatings and Add-On Controls,90,"$3,188",EPA 2006b,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,7,VOC,NonEGU Point,Paper Film and Foil Coatings,VLVMAPFFC,Low-VOC coating materials and/or add-on controls,90,"$1,471",EPA 2007f,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,8,VOC,NonEGU Point,Flat Wood Paneling Coatings,VLVMFWPC,Low-VOC materials coatings,60,"$2,329",EPA 2006b,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,9,VOC,NonEGU Point,Large Appliance Surface Coating,VLVMLASC,Low-VOC coating materials,30,$613,EPA 2007d,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,10,VOC,NonEGU Point,Metal Furniture Coatings,VLVMMFC,Low-VOC coating materials,35,$245,EPA 2007e,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,11,VOC,NonEGU Point,Miscellaneous Industrial Adhesives,VLVMMIA,Low VOC Adhesives and Improved Application Methods,64,$322,"EPA 2008c, EPA 1995b",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,12,VOC,NonEGU Point,Fabric Printing/ Coating and Dyeing,VPTENFPCD,Permanent Total Enclosure (PTE),97,"$1,992",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,13,VOC,NonEGU Point,Metal Can Surface Coating,VPTENMCSC,Permanent Total Enclosure (PTE),95,"$11,538",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,14,VOC,NonEGU Point,Metal Furniture Surface Coating,VPTENMFSC,Permanent Total Enclosure (PTE),95,"$28,339",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,15,VOC,NonEGU Point,Paper and Other Web Coating,VPTENPOWC,Permanent Total Enclosure (PTE),95,"$2,204",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,16,VOC,NonEGU Point,Product and Package Rotogravure Printing,VPTENPPRS,Permanent Total Enclosure (PTE),96,"$20,459",Pechan 2006,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,17,VOC,NonEGU Point,Generic NonEGU,VRTOGENVOC,Regenerative Thermal Oxidizer,99,"$2,581","GDIT 2020b, EPA 2017",foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,18,VOC,NonEGU Point,Fiberglass Boat Manufacturing,VSOLSFBM,"Solvent substitution, non-atomized resin application methods",35,"$5,149",EPA 2008b,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,19,VOC,NonEGU Point,Miscellaneous Industrial Adhesives,VSOLSMIA,Solvent Substitution,64,$325,EPA 2008c,foreign_reference_only; no Korean automatic defaults
+epa_menu.xlsx,Point and NonPoint VOC,20,VOC,NonEGU Point,Generic NonEGU,VVRUGENVOC,Vapor Recovery Unit,97,"$25,356","GDIT 2020b, EPA 2017",foreign_reference_only; no Korean automatic defaults

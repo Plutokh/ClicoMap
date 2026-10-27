@@ -1,0 +1,16 @@
+{
+  "source_id": "agricultural_ef_2024.html",
+  "locator": "Table7",
+  "unit": "kg/kL",
+  "status": "국내 인벤토리 연구의 분류별 계수; 현장 실측 아님",
+  "factors": {
+    "diesel": {
+      "NOx": 5.46,
+      "PM25": 0.072
+    },
+    "kerosene": {
+      "NOx": 2.4,
+      "PM25": 0.1
+    }
+  }
+}

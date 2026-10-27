@@ -1,0 +1,152 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>부분부하 연료 계산</title><style>body{font:16px/1.65 system-ui;max-width:1200px;margin:36px auto;padding:0 24px;color:#17283b}table{border-collapse:collapse;font-size:13px;width:100%}td,th{padding:9px;border:1px solid #c6d3de;text-align:left}th{background:#eaf0f5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}a{color:#145b89}</style><h1>부분부하 연료 계산</h1><p>대용값·사용자 가정을 포함한 조건부 계산. 실측 정책효과·전국 전력 평균·건강편익으로 확정하지 않습니다.</p><p>사용자 부하별 운전 시나리오</p><p>계산식: Σ[정격 kW축 × 부하율 × 시간 × 구간보간 SFOC g/kWh축 /1000]</p><table><thead><tr><th>가동시간 h</th><th>축부하율</th><th>SFOC g/kWh축</th><th>kWh축</th><th>kWh전기</th><th>연료 kg</th><th>연료 L</th><th>연료비 KRW</th></tr></thead><tbody><tr><td>1</td><td>0.5</td><td>204.4</td><td>402.5</td><td>378.35</td><td>82.271</td><td>96.743885</td><td>150726.97</td></tr><tr><td>1</td><td>0.75</td><td>190.5</td><td>603.75</td><td>567.525</td><td>115.01438</td><td>135.24738</td><td>210715.42</td></tr></tbody></table><h2>합계</h2><pre>{
+  &quot;electric_kwh&quot;: 945.875,
+  &quot;fuel_cost_krw&quot;: 361442.39681326435,
+  &quot;fuel_kg&quot;: 197.285375,
+  &quot;fuel_l&quot;: 231.99126881467544,
+  &quot;hours&quot;: 2.0,
+  &quot;shaft_kwh&quot;: 1006.25
+}</pre><h2>가정·적용 한계</h2><ul><li>ISO3046-1:2002: 공기1bar·흡기25°C·LT냉각수25°C, IMO Tier II, SCR 비작동.</li><li>MDO 저위발열량42700kJ/kg. 엔진 구동 펌프 분리·청정 누유 제외. 현장 보조기 부하는 별도.</li><li>연비 +5% 허용 및 보증은100% 부하에만 명시. 부분부하의 ±5% 오차범위나 통계 신뢰구간으로 확대하지 않음.</li><li>표110% 값은 보존하되 연속 운전의 기본 허용범위는25~100%로 제한. 범위 밖 외삽 금지.</li><li>제조사 공식 사이트의 July2023 다운로드는 HTML 응답으로 미확보. 확보판은 외부 자료실의 제조사 작성 December2022 원문.</li><li>나라호 주기관798kW(2018 논문)·805kW(2024 논문) 차이와 정박용5번째 발전기 사양 미확인. 동일 장비·부하계측 매칭은 미완료.</li><li>연비를 구간별 선형 보간한 뒤 부하와 곱하므로 연료량은 부하의 단순비례식이 아님. NOx·PM 부하반응은 미확보.</li><li>가동시간·부하·효율·밀도·단가는 사용자 가정. 계량된 동일 서비스·연간 운전표가 없으면 실제 연간 절감·전체 운영비로 해석할 수 없음.</li></ul><h2>입력</h2><pre>{
+  &quot;efficiency&quot;: 0.94,
+  &quot;fuel_density_kg_l&quot;: 0.8504,
+  &quot;fuel_price_krw_l&quot;: 1558.0,
+  &quot;rated_shaft_kw&quot;: 805.0,
+  &quot;segments&quot;: [
+    {
+      &quot;hours&quot;: 1.0,
+      &quot;load_fraction&quot;: 0.5
+    },
+    {
+      &quot;hours&quot;: 1.0,
+      &quot;load_fraction&quot;: 0.75
+    }
+  ],
+  &quot;status&quot;: &quot;사용자 운전 시나리오·제조사 기준성능 전용&quot;
+}</pre><h2>원문</h2><ul><li><a href="https://library.kei.re.kr/pyxis-api/1/digital-files/e7b0c28f-9680-4d50-9af6-37caf98cad21">kei_power_2021.pdf</a> · SHA256 b53f6e4d78bddcbb0ec366fc5efd14c08b499f8bd4411466d7a1ca650cb88605</li><li><a href="https://library.kei.re.kr/pyxis-api/1/digital-files/9f785286-1d7e-45b8-91d6-9aa3e10b896f">kei_pm_2022.pdf</a> · SHA256 33f6d538b276f8694d51a0cbabc6b6107c2a66b23f86867da387acab6f2e71b2</li><li><a href="https://air.go.kr/article/view.do?articleId=580&amp;boardId=10&amp;currentPageNo=1&amp;menuId=32">capss_2023_page.html</a> · SHA256 0b78130005d8a57661f213498cb704fa452b08890cadb1aecb6b87d64680ff88</li><li><a href="https://air.go.kr/file/download.do?fileId=887">capss_2023.xlsx</a> · SHA256 bdf13aa612b4629b5e5c0f05d9fbc38c2d12ed710ed0e2171fdc967d3b897e24</li><li><a href="https://www.hyundai-engine.com/ko/products/detail/52">hyundai_h1728_product.html</a> · SHA256 a2616e615251bb22d6a38f4463a6af5a08a395ea24182104560ea85517d007df</li><li><a href="https://www.maritimeinformed.com/datasheets/hyundai-heavy-industries-7h17-28m-prime-mover/co-1623926422-ga/h1728-project-guide-for-marine-dec-2022.pdf">hyundai_h1728_2022_mirror.pdf</a> · SHA256 e3b48ee4d0caf934e8832163c0b984b35d5ed5ecf75f932dc0ba6768cbfe1f15</li><li><a href="https://english.ksfme.or.kr/_common/do.php?a=full&amp;aidx=16423&amp;b=&amp;bidx=1268">nara_engine_2018.html</a> · SHA256 fa57db042f0a6d7ad10f2abbba94922a78c24790fa0239ba5854771fd8564be3</li></ul><details><summary>전체 입력·결과·근거 버전</summary><pre>{
+  &quot;additional_fuel_vs_constant_kg&quot;: 8.110374999999976,
+  &quot;assumptions&quot;: {
+    &quot;efficiency&quot;: 0.94,
+    &quot;fuel_density_kg_l&quot;: 0.8504,
+    &quot;fuel_price_krw_l&quot;: 1558.0,
+    &quot;rated_shaft_kw&quot;: 805.0,
+    &quot;segments&quot;: [
+      {
+        &quot;hours&quot;: 1.0,
+        &quot;load_fraction&quot;: 0.5
+      },
+      {
+        &quot;hours&quot;: 1.0,
+        &quot;load_fraction&quot;: 0.75
+      }
+    ],
+    &quot;status&quot;: &quot;사용자 운전 시나리오·제조사 기준성능 전용&quot;
+  },
+  &quot;causal_effect_verified&quot;: false,
+  &quot;constant_full_load_sfoc_fuel_kg&quot;: 189.175,
+  &quot;curve_source&quot;: {
+    &quot;conditions&quot;: [
+      &quot;ISO3046-1:2002: 공기1bar·흡기25°C·LT냉각수25°C, IMO Tier II, SCR 비작동.&quot;,
+      &quot;MDO 저위발열량42700kJ/kg. 엔진 구동 펌프 분리·청정 누유 제외. 현장 보조기 부하는 별도.&quot;,
+      &quot;연비 +5% 허용 및 보증은100% 부하에만 명시. 부분부하의 ±5% 오차범위나 통계 신뢰구간으로 확대하지 않음.&quot;,
+      &quot;표110% 값은 보존하되 연속 운전의 기본 허용범위는25~100%로 제한. 범위 밖 외삽 금지.&quot;,
+      &quot;제조사 공식 사이트의 July2023 다운로드는 HTML 응답으로 미확보. 확보판은 외부 자료실의 제조사 작성 December2022 원문.&quot;,
+      &quot;나라호 주기관798kW(2018 논문)·805kW(2024 논문) 차이와 정박용5번째 발전기 사양 미확인. 동일 장비·부하계측 매칭은 미완료.&quot;
+    ],
+    &quot;edition&quot;: &quot;2nd Edit. Dec. 2022&quot;,
+    &quot;id&quot;: &quot;h1728_normal_900&quot;,
+    &quot;label&quot;: &quot;H17/28 normal rating 900rpm&quot;,
+    &quot;locator&quot;: &quot;PDF23~24쪽 / 인쇄22~23쪽 표3.4·각주3&quot;,
+    &quot;nox_load_curve&quot;: null,
+    &quot;operating_domain&quot;: [
+      0.25,
+      1.0
+    ],
+    &quot;pm25_load_curve&quot;: null,
+    &quot;points&quot;: [
+      {
+        &quot;load_fraction&quot;: 0.25,
+        &quot;sfoc_g_shaft_kwh&quot;: 236.4
+      },
+      {
+        &quot;load_fraction&quot;: 0.5,
+        &quot;sfoc_g_shaft_kwh&quot;: 204.4
+      },
+      {
+        &quot;load_fraction&quot;: 0.75,
+        &quot;sfoc_g_shaft_kwh&quot;: 190.5
+      },
+      {
+        &quot;load_fraction&quot;: 0.9,
+        &quot;sfoc_g_shaft_kwh&quot;: 188.3
+      },
+      {
+        &quot;load_fraction&quot;: 1.0,
+        &quot;sfoc_g_shaft_kwh&quot;: 188.0
+      },
+      {
+        &quot;load_fraction&quot;: 1.1,
+        &quot;sfoc_g_shaft_kwh&quot;: 191.2
+      }
+    ],
+    &quot;rated_kw_per_cylinder&quot;: 115,
+    &quot;rpm&quot;: 900,
+    &quot;schema&quot;: 1,
+    &quot;source_id&quot;: &quot;hyundai_h1728_2022_mirror.pdf&quot;,
+    &quot;status&quot;: &quot;제조사 기준성능 대용 (현장 부하별 계량 아님)&quot;
+  },
+  &quot;formula&quot;: &quot;Σ[정격 kW축 × 부하율 × 시간 × 구간보간 SFOC g/kWh축 /1000]&quot;,
+  &quot;health_benefit_krw&quot;: null,
+  &quot;kind&quot;: &quot;part_load_fuel&quot;,
+  &quot;limitations&quot;: [
+    &quot;ISO3046-1:2002: 공기1bar·흡기25°C·LT냉각수25°C, IMO Tier II, SCR 비작동.&quot;,
+    &quot;MDO 저위발열량42700kJ/kg. 엔진 구동 펌프 분리·청정 누유 제외. 현장 보조기 부하는 별도.&quot;,
+    &quot;연비 +5% 허용 및 보증은100% 부하에만 명시. 부분부하의 ±5% 오차범위나 통계 신뢰구간으로 확대하지 않음.&quot;,
+    &quot;표110% 값은 보존하되 연속 운전의 기본 허용범위는25~100%로 제한. 범위 밖 외삽 금지.&quot;,
+    &quot;제조사 공식 사이트의 July2023 다운로드는 HTML 응답으로 미확보. 확보판은 외부 자료실의 제조사 작성 December2022 원문.&quot;,
+    &quot;나라호 주기관798kW(2018 논문)·805kW(2024 논문) 차이와 정박용5번째 발전기 사양 미확인. 동일 장비·부하계측 매칭은 미완료.&quot;,
+    &quot;연비를 구간별 선형 보간한 뒤 부하와 곱하므로 연료량은 부하의 단순비례식이 아님. NOx·PM 부하반응은 미확보.&quot;,
+    &quot;가동시간·부하·효율·밀도·단가는 사용자 가정. 계량된 동일 서비스·연간 운전표가 없으면 실제 연간 절감·전체 운영비로 해석할 수 없음.&quot;
+  ],
+  &quot;nox_kg&quot;: null,
+  &quot;npv_krw&quot;: null,
+  &quot;pm25_kg&quot;: null,
+  &quot;rows&quot;: [
+    {
+      &quot;electric_kwh&quot;: 378.34999999999997,
+      &quot;fuel_cost_krw&quot;: 150726.9731890875,
+      &quot;fuel_kg&quot;: 82.271,
+      &quot;fuel_l&quot;: 96.74388523047978,
+      &quot;hours&quot;: 1.0,
+      &quot;load_fraction&quot;: 0.5,
+      &quot;sfoc_g_shaft_kwh&quot;: 204.4,
+      &quot;shaft_kwh&quot;: 402.5
+    },
+    {
+      &quot;electric_kwh&quot;: 567.525,
+      &quot;fuel_cost_krw&quot;: 210715.42362417685,
+      &quot;fuel_kg&quot;: 115.014375,
+      &quot;fuel_l&quot;: 135.24738358419566,
+      &quot;hours&quot;: 1.0,
+      &quot;load_fraction&quot;: 0.75,
+      &quot;sfoc_g_shaft_kwh&quot;: 190.5,
+      &quot;shaft_kwh&quot;: 603.75
+    }
+  ],
+  &quot;schema&quot;: 1,
+  &quot;source_versions&quot;: {
+    &quot;engine_curve.json&quot;: &quot;7d56db14be778e4424c29cfb037582525863433464e4d93309f66a42d439e2f6&quot;,
+    &quot;inventory_context.json&quot;: &quot;2cae7dce110e4558d80e822a95a1274e6fbadb056705bbb4e809969cacd948db&quot;,
+    &quot;planning/energy_profiles.py&quot;: &quot;27937f6592ecff152372dd075843b383c4d300afb50cfbfac4e4460d4b75772c&quot;,
+    &quot;power_factors.json&quot;: &quot;9ef28e4c7eecb316ea2194fd49ba7869d2692dfa37c7deb344ba0ef09a1629c5&quot;,
+    &quot;reporting/energy_profiles.py&quot;: &quot;038e581fee5f8623ffcc6d1103a9191207fe2fedd41cd1f8ea0cecc2801b7a31&quot;,
+    &quot;source_manifest.json&quot;: &quot;773a4e8ee837e403425e04648017142716cd1541503e5ba639184f1100ea5aa5&quot;
+  },
+  &quot;totals&quot;: {
+    &quot;electric_kwh&quot;: 945.875,
+    &quot;fuel_cost_krw&quot;: 361442.39681326435,
+    &quot;fuel_kg&quot;: 197.285375,
+    &quot;fuel_l&quot;: 231.99126881467544,
+    &quot;hours&quot;: 2.0,
+    &quot;shaft_kwh&quot;: 1006.25
+  },
+  &quot;version&quot;: &quot;energy-profiles-v1&quot;
+}</pre></details><p>입력·결과 지문: ec643723dc1f8ee8bf22b93a14b0d95a3d600806d8ab314d2853fad7e4b89fa7</p></html>

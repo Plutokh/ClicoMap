@@ -1,0 +1,123 @@
+{
+  "sources": [
+    {
+      "bytes": 3995965,
+      "content_type": "application/pdf;charset=UTF-8",
+      "form": null,
+      "hosting": "발행기관 원문",
+      "id": "kei_power_2021.pdf",
+      "method": "GET",
+      "name": "kei_power_2021.pdf",
+      "path": "clicomap/data/raw/power_boundary_2026-10-23/kei_power_2021.pdf",
+      "retrieved_at_utc": "2026-10-23T02:30:53.094888+00:00",
+      "sha256": "b53f6e4d78bddcbb0ec366fc5efd14c08b499f8bd4411466d7a1ca650cb88605",
+      "source_page": "https://library.kei.re.kr/pyxis-api/1/digital-files/e7b0c28f-9680-4d50-9af6-37caf98cad21",
+      "status_code": 200,
+      "url": "https://library.kei.re.kr/pyxis-api/1/digital-files/e7b0c28f-9680-4d50-9af6-37caf98cad21"
+    },
+    {
+      "bytes": 7314622,
+      "content_type": "application/pdf;charset=UTF-8",
+      "form": null,
+      "hosting": "발행기관 원문",
+      "id": "kei_pm_2022.pdf",
+      "method": "GET",
+      "name": "kei_pm_2022.pdf",
+      "path": "clicomap/data/raw/power_boundary_2026-10-23/kei_pm_2022.pdf",
+      "retrieved_at_utc": "2026-10-23T02:30:53.386875+00:00",
+      "sha256": "33f6d538b276f8694d51a0cbabc6b6107c2a66b23f86867da387acab6f2e71b2",
+      "source_page": "https://library.kei.re.kr/pyxis-api/1/digital-files/9f785286-1d7e-45b8-91d6-9aa3e10b896f",
+      "status_code": 200,
+      "url": "https://library.kei.re.kr/pyxis-api/1/digital-files/9f785286-1d7e-45b8-91d6-9aa3e10b896f"
+    },
+    {
+      "bytes": 76893,
+      "content_type": "text/html;charset=UTF-8",
+      "form": null,
+      "hosting": "발행기관 원문",
+      "id": "capss_2023_page.html",
+      "method": "GET",
+      "name": "capss_2023_page.html",
+      "path": "clicomap/data/raw/power_boundary_2026-10-23/capss_2023_page.html",
+      "retrieved_at_utc": "2026-10-23T02:30:52.781930+00:00",
+      "sha256": "0b78130005d8a57661f213498cb704fa452b08890cadb1aecb6b87d64680ff88",
+      "source_page": "https://air.go.kr/article/view.do?articleId=580&boardId=10&currentPageNo=1&menuId=32",
+      "status_code": 200,
+      "url": "https://air.go.kr/article/view.do?articleId=580&boardId=10&currentPageNo=1&menuId=32"
+    },
+    {
+      "bytes": 5254933,
+      "content_type": "application/octet-stream",
+      "form": null,
+      "hosting": "발행기관 원문",
+      "id": "capss_2023.xlsx",
+      "method": "GET",
+      "name": "capss_2023.xlsx",
+      "path": "clicomap/data/raw/power_boundary_2026-10-23/capss_2023.xlsx",
+      "retrieved_at_utc": "2026-10-23T02:32:24.941657+00:00",
+      "sha256": "bdf13aa612b4629b5e5c0f05d9fbc38c2d12ed710ed0e2171fdc967d3b897e24",
+      "source_page": "https://air.go.kr/file/download.do?fileId=887",
+      "status_code": 200,
+      "url": "https://air.go.kr/file/download.do?fileId=887"
+    },
+    {
+      "bytes": 125899,
+      "content_type": "text/html; charset=utf-8",
+      "form": null,
+      "hosting": "발행기관 원문",
+      "id": "hyundai_h1728_product.html",
+      "method": "GET",
+      "name": "hyundai_h1728_product.html",
+      "path": "clicomap/data/raw/power_boundary_2026-10-23/hyundai_h1728_product.html",
+      "retrieved_at_utc": "2026-10-23T02:33:11.482828+00:00",
+      "sha256": "a2616e615251bb22d6a38f4463a6af5a08a395ea24182104560ea85517d007df",
+      "source_page": "https://www.hyundai-engine.com/ko/products/detail/52",
+      "status_code": 200,
+      "url": "https://www.hyundai-engine.com/ko/products/detail/52"
+    },
+    {
+      "bytes": 4566284,
+      "content_type": "application/pdf",
+      "form": null,
+      "hosting": "제조사 작성 원문 보관본 (외부 자료실)",
+      "id": "hyundai_h1728_2022_mirror.pdf",
+      "method": "GET",
+      "name": "hyundai_h1728_2022_mirror.pdf",
+      "path": "clicomap/data/raw/power_boundary_2026-10-23/hyundai_h1728_2022_mirror.pdf",
+      "retrieved_at_utc": "2026-10-23T02:39:02.122974+00:00",
+      "sha256": "e3b48ee4d0caf934e8832163c0b984b35d5ed5ecf75f932dc0ba6768cbfe1f15",
+      "source_page": "https://www.hyundai-engine.com/ko/products/detail/52",
+      "status_code": 200,
+      "url": "https://www.maritimeinformed.com/datasheets/hyundai-heavy-industries-7h17-28m-prime-mover/co-1623926422-ga/h1728-project-guide-for-marine-dec-2022.pdf"
+    },
+    {
+      "bytes": 85584,
+      "content_type": "text/html; charset=utf-8",
+      "form": null,
+      "hosting": "발행기관 원문",
+      "id": "nara_engine_2018.html",
+      "method": "GET",
+      "name": "nara_engine_2018.html",
+      "path": "clicomap/data/raw/power_boundary_2026-10-23/nara_engine_2018.html",
+      "retrieved_at_utc": "2026-10-23T02:38:11.285637+00:00",
+      "sha256": "fa57db042f0a6d7ad10f2abbba94922a78c24790fa0239ba5854771fd8564be3",
+      "source_page": "https://english.ksfme.or.kr/_common/do.php?a=full&aidx=16423&b=&bidx=1268",
+      "status_code": 200,
+      "url": "https://english.ksfme.or.kr/_common/do.php?a=full&aidx=16423&b=&bidx=1268"
+    }
+  ],
+  "unavailable": [
+    {
+      "reason": "PDF 대신 HTML 반환; 공식 July2023 판 확보하지 못함",
+      "url": "https://www.hyundai-engine.com/Download/TechnicalData?id=105"
+    },
+    {
+      "item": "동일연도 전국 가중·시간별 한계 전력 NOx·PM2.5 계수",
+      "reason": "동일경계 발전량·CHP 열배분·소내소비 연결 미완료"
+    },
+    {
+      "item": "나라호 정박발전기 ID·25% 미만 부하별 연료·NOx·PM2.5",
+      "reason": "주기관 사양·제조사 성능표와 정박 운전기록을 직접 매칭할 자료 부족"
+    }
+  ]
+}

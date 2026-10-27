@@ -1,0 +1,182 @@
+[
+  {
+    "id": "DG-VDS7-L1550018101",
+    "region_code": "27",
+    "volume_prefix": "DG-VDS7-",
+    "station_name": "노변교(대구방향)",
+    "station_lon": 128.708952,
+    "station_lat": 35.828628,
+    "link_id": "1550018101",
+    "from_node": "1550007100",
+    "to_node": "1550007105",
+    "road_name": "유니버시아드로",
+    "length_km": 0.14711,
+    "lanes": 3,
+    "geometry": {
+      "type": "MultiLineString",
+      "coordinates": [
+        [
+          [
+            128.7091354,
+            35.8285967
+          ],
+          [
+            128.70766885,
+            35.82925015
+          ]
+        ]
+      ]
+    },
+    "direction_candidate": true,
+    "distance_to_geometry_m": 4.92,
+    "source_file": "daegu_vds7_map_buffer.json",
+    "source_sha256": "210323bb34f58d22e4b598af8bfe1cbbd6537e15232853fee4a44a3600e2c304",
+    "source_url": "https://car.daegu.go.kr/map",
+    "retrieved_at_utc": "2026-10-22T11:24:40.339495+00:00",
+    "map_time": "2026-10-22T11:23:39.668Z",
+    "live_map_speed_kmh": 25,
+    "historical_speed_join_verified": false,
+    "status": "spatial_candidate",
+    "direction_review": "대구방향은 서북향 후보; 검지기-링크 공식 대응표 미확보",
+    "topology_2024_verified": false,
+    "all_lanes_coverage_verified": false
+  },
+  {
+    "id": "DG-VDS7-L1550018408",
+    "region_code": "27",
+    "volume_prefix": "DG-VDS7-",
+    "station_name": "노변교(대구방향)",
+    "station_lon": 128.708952,
+    "station_lat": 35.828628,
+    "link_id": "1550018408",
+    "from_node": "1550007104",
+    "to_node": "1550007100",
+    "road_name": "욱수천로",
+    "length_km": 0.37921,
+    "lanes": 1,
+    "geometry": {
+      "type": "MultiLineString",
+      "coordinates": [
+        [
+          [
+            128.71056311,
+            35.83170151
+          ],
+          [
+            128.70949539,
+            35.82918092
+          ],
+          [
+            128.70912444,
+            35.82860136
+          ]
+        ]
+      ]
+    },
+    "direction_candidate": false,
+    "distance_to_geometry_m": 15.84,
+    "source_file": "daegu_vds7_map_buffer.json",
+    "source_sha256": "210323bb34f58d22e4b598af8bfe1cbbd6537e15232853fee4a44a3600e2c304",
+    "source_url": "https://car.daegu.go.kr/map",
+    "retrieved_at_utc": "2026-10-22T11:24:40.339495+00:00",
+    "map_time": "2026-10-22T11:23:39.668Z",
+    "live_map_speed_kmh": 19,
+    "historical_speed_join_verified": false,
+    "status": "spatial_candidate",
+    "direction_review": "대구방향은 서북향 후보; 검지기-링크 공식 대응표 미확보",
+    "topology_2024_verified": false,
+    "all_lanes_coverage_verified": false
+  },
+  {
+    "id": "DG-VDS7-L1550018202",
+    "region_code": "27",
+    "volume_prefix": "DG-VDS7-",
+    "station_name": "노변교(대구방향)",
+    "station_lon": 128.708952,
+    "station_lat": 35.828628,
+    "link_id": "1550018202",
+    "from_node": "1550007105",
+    "to_node": "1550007100",
+    "road_name": "유니버시아드로",
+    "length_km": 0.14887,
+    "lanes": 3,
+    "geometry": {
+      "type": "MultiLineString",
+      "coordinates": [
+        [
+          [
+            128.70756033,
+            35.82903993
+          ],
+          [
+            128.70910364,
+            35.82835385
+          ]
+        ]
+      ]
+    },
+    "direction_candidate": false,
+    "distance_to_geometry_m": 20.18,
+    "source_file": "daegu_vds7_map_buffer.json",
+    "source_sha256": "210323bb34f58d22e4b598af8bfe1cbbd6537e15232853fee4a44a3600e2c304",
+    "source_url": "https://car.daegu.go.kr/map",
+    "retrieved_at_utc": "2026-10-22T11:24:40.339495+00:00",
+    "map_time": "2026-10-22T11:23:39.668Z",
+    "live_map_speed_kmh": 34,
+    "historical_speed_join_verified": false,
+    "status": "spatial_candidate",
+    "direction_review": "대구방향은 서북향 후보; 검지기-링크 공식 대응표 미확보",
+    "topology_2024_verified": false,
+    "all_lanes_coverage_verified": false
+  },
+  {
+    "id": "DG-VDS7-L1550018307",
+    "region_code": "27",
+    "volume_prefix": "DG-VDS7-",
+    "station_name": "노변교(대구방향)",
+    "station_lon": 128.708952,
+    "station_lat": 35.828628,
+    "link_id": "1550018307",
+    "from_node": "1550007100",
+    "to_node": "1550007104",
+    "road_name": "욱수천로",
+    "length_km": 0.38331,
+    "lanes": 1,
+    "geometry": {
+      "type": "MultiLineString",
+      "coordinates": [
+        [
+          [
+            128.70910364,
+            35.82835385
+          ],
+          [
+            128.70962364,
+            35.82912413
+          ],
+          [
+            128.7098422,
+            35.82961484
+          ],
+          [
+            128.71072114,
+            35.83174342
+          ]
+        ]
+      ]
+    },
+    "direction_candidate": false,
+    "distance_to_geometry_m": 26.66,
+    "source_file": "daegu_vds7_map_buffer.json",
+    "source_sha256": "210323bb34f58d22e4b598af8bfe1cbbd6537e15232853fee4a44a3600e2c304",
+    "source_url": "https://car.daegu.go.kr/map",
+    "retrieved_at_utc": "2026-10-22T11:24:40.339495+00:00",
+    "map_time": "2026-10-22T11:23:39.668Z",
+    "live_map_speed_kmh": 24,
+    "historical_speed_join_verified": false,
+    "status": "spatial_candidate",
+    "direction_review": "대구방향은 서북향 후보; 검지기-링크 공식 대응표 미확보",
+    "topology_2024_verified": false,
+    "all_lanes_coverage_verified": false
+  }
+]

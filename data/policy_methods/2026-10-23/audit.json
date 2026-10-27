@@ -1,0 +1,21 @@
+{
+  "acquired_local_observations": 0,
+  "acquired_method_pdfs": 5,
+  "as_of": "2026-10-23",
+  "automatic_project_unit_prices": 0,
+  "claim": "Engineering identities only. No observed Korean project effect; no automatic ambient/health linkage.",
+  "excluded": [
+    {
+      "name": "epa_indoor_model.txt",
+      "reason": "980-byte HTML JavaScript redirect wrapper; not technical text"
+    }
+  ],
+  "exports": {
+    "policy-review-47.csv": "fb16ba5e75748fd57cab02547b9e25dd94e1ed0789e4841b107902c84c5c2459",
+    "policy-review-47.html": "5a06c34eab099e20aae86ba880ecc6de9483a040f8399c1e7284671c487be604",
+    "policy-review-47.json": "d198537ef257f17014bd4e609977d1d2b4a5ecefa010fc9dd2a2e941ab362195"
+  },
+  "reused_bundle": "data/road_policy_expansion/2026-10-22",
+  "schema": 1,
+  "source_manifest_sha256": "fa48379626e5b430d401f07e9e16ad4e914d938ca2b89f5b04178b530858211e"
+}

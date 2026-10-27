@@ -1,0 +1,45 @@
+{
+  "outputs": {
+    "catalog.json": "8f3611e44130112b06636455fc1fd624d77f8772e58af7b8bef540822f26beeb",
+    "validation.json": "e76b4660f6b517b3f65cb9b811c1b9b0e82e7db454fbfe49b8554590b95025da"
+  },
+  "sources": [
+    {
+      "acquired_on": "2026-10-25",
+      "bytes": 57420,
+      "capture_kind": "rendered_dom",
+      "content_review_status": "body_reviewed",
+      "id": "busan_1552493_rendered_html",
+      "license": "공공누리 제4유형: 출처표시+상업적 이용금지+변경금지",
+      "local_path": "data/policy_history/2026-10-25-busan/raw/busan_1552493.rendered.html",
+      "publication_date": "2023-01-06",
+      "sha256": "3206bbc267ee0bd36ab3843a48acc0bbfd7abde7a0b641a86d39bd68de1f1c6a",
+      "url": "https://www.busan.go.kr/nbtnewsBU/1552493"
+    },
+    {
+      "acquired_on": "2026-10-25",
+      "bytes": 5570,
+      "capture_kind": "rendered_visible_text",
+      "content_review_status": "body_reviewed",
+      "id": "busan_1552493_visible_txt",
+      "license": "공공누리 제4유형: 출처표시+상업적 이용금지+변경금지",
+      "local_path": "data/policy_history/2026-10-25-busan/raw/busan_1552493.visible.txt",
+      "publication_date": "2023-01-06",
+      "sha256": "a3d778838dc3998ecbf0028b42ec06cbbd8b60d149fe9f9f86a3f6f66b6d78e0",
+      "url": "https://www.busan.go.kr/nbtnewsBU/1552493"
+    },
+    {
+      "acquired_on": "2026-10-25",
+      "bytes": 844288,
+      "capture_kind": "downloaded_attachment",
+      "content_review_status": "bytes_archived_content_not_reviewed",
+      "id": "busan_1552493_hwp",
+      "license": "공공누리 제4유형: 출처표시+상업적 이용금지+변경금지",
+      "local_path": "data/policy_history/2026-10-25-busan/raw/busan_1552493.hwp",
+      "publication_date": "2023-01-06",
+      "sha256": "52c2d99961e0acd004ea0e0235bf3d91bc1b93c592fa248c975b1aceaf22a655",
+      "url": "https://www.busan.go.kr/comm/getFile?srvcId=BBSTY3&upperNo=1552493&fileTy=ATTACH&fileNo=1"
+    }
+  ],
+  "version": 1
+}

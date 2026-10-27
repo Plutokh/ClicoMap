@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "automatic_app_import": false,
+  "policy_effect_validated": false,
+  "restriction": {
+    "case_id": "seoul_grade5_season5",
+    "suggested_policy_type": "vehicle_restriction",
+    "ready_for_history": [
+      "restriction_start",
+      "restriction_end",
+      "restriction_start_hour",
+      "restriction_end_hour",
+      "restriction_weekdays",
+      "restriction_target",
+      "restriction_exemptions",
+      "detections_season5",
+      "detections_season4"
+    ],
+    "candidate_schedule": {
+      "start": "2023-12-01",
+      "end": "2024-03-31",
+      "daily_start_hour": 6,
+      "daily_end_hour": 21,
+      "target_group": "전국 저공해 미조치 배출가스 5등급 차량",
+      "active_dates": null,
+      "time_activity_fraction": null
+    },
+    "blocked_parameters": [
+      "eligible_fraction/reduction_pct as emissions contribution",
+      "excluded_fraction",
+      "compliance_fraction",
+      "activity_reduction_fraction",
+      "time_activity_fraction",
+      "active_dates",
+      "incremental_costs"
+    ],
+    "blocked_outputs": [
+      "validated_avoided_emissions",
+      "validated_pm25_reduction",
+      "validated_health_benefit",
+      "social_net_benefit"
+    ],
+    "restrictions": [
+      "assistant.engine.validate_spec days 1..30: 전체 계절은 현 도우미 계산 범위 밖; 날짜 분할 또는 별도 연구경로 필요",
+      "assistant.engine.build_request는 연속일을 시행일로 생성하므로 평일·공휴일 달력을 확인한 active_dates 어댑터 필요",
+      "scenarios.policy_schedule는 일반 운행제한 입력을 허용하나 일부 UI·policy_actions는 차량2부제/50%로 표기; 본 사례는 2부제 아님",
+      "과태료는 위반자와 공공 간 이전. 고정/일당 정책비용으로 연결 금지"
+    ]
+  },
+  "bus": {
+    "case_id": "seoul_ebus_2023",
+    "suggested_policy_type": "ev_transition",
+    "supported_vehicles": 347,
+    "supported_count_basis": "당해+이월 지원 실적; 신규투입일·교체 대상·정책 추가성이 확인된 전환 대수는 아님",
+    "ledger_entries": [
+      {
+        "region": "11",
+        "period": "2023-01-01/2023-12-31",
+        "price_year": 2023,
+        "basis": "program_total",
+        "stage": "settlement",
+        "source": "https://ms.smc.seoul.kr/record/appendixDownload.do?download=Y&key=a6df7cf843da9624ed88853d1156858767f3a0d81583ecc6f8afb8b52dae088561b399cdc478d909",
+        "raw_sha256": "c1958d00dbc0b194d890bfae3fab1afa122a791b48891388a6bd324e60d53511",
+        "locator": "PDF 27, 버스 행; 국비 포함 결산. 버스 외 사업비·저상지원·민간투자 미포함.",
+        "id": "bus_current_subsidy",
+        "overlap_group": "bus_current_subsidy",
+        "category": "public_transfer",
+        "amount_krw": 13097000000
+      },
+      {
+        "region": "11",
+        "period": "2023-01-01/2023-12-31",
+        "price_year": 2023,
+        "basis": "program_total",
+        "stage": "settlement",
+        "source": "https://ms.smc.seoul.kr/record/appendixDownload.do?download=Y&key=a6df7cf843da9624ed88853d1156858767f3a0d81583ecc6f8afb8b52dae088561b399cdc478d909",
+        "raw_sha256": "c1958d00dbc0b194d890bfae3fab1afa122a791b48891388a6bd324e60d53511",
+        "locator": "PDF 27, 버스 행; 국비 포함 결산. 버스 외 사업비·저상지원·민간투자 미포함.",
+        "id": "bus_carried_subsidy",
+        "overlap_group": "bus_carried_subsidy",
+        "category": "public_transfer",
+        "amount_krw": 25858000000
+      },
+      {
+        "region": "11",
+        "period": "2023-01-01/2023-12-31",
+        "price_year": 2023,
+        "basis": "program_total",
+        "stage": "settlement",
+        "source": "https://ms.smc.seoul.kr/record/appendixDownload.do?download=Y&key=a6df7cf843da9624ed88853d1156858767f3a0d81583ecc6f8afb8b52dae088561b399cdc478d909",
+        "raw_sha256": "c1958d00dbc0b194d890bfae3fab1afa122a791b48891388a6bd324e60d53511",
+        "locator": "PDF 27, 버스 행; 국비 포함 결산. 버스 외 사업비·저상지원·민간투자 미포함.",
+        "id": "bus_gross_private_resources",
+        "overlap_group": "bus_gross_private_resources",
+        "category": "private_resource",
+        "amount_krw": null,
+        "subsidy_basis": "gross_resource",
+        "missing_reason": "대상 버스·차고지별 구입/운영 및 무정책 대안 자료 미확보"
+      },
+      {
+        "region": "11",
+        "period": "2023-01-01/2023-12-31",
+        "price_year": 2023,
+        "basis": "program_total",
+        "stage": "settlement",
+        "source": "https://ms.smc.seoul.kr/record/appendixDownload.do?download=Y&key=a6df7cf843da9624ed88853d1156858767f3a0d81583ecc6f8afb8b52dae088561b399cdc478d909",
+        "raw_sha256": "c1958d00dbc0b194d890bfae3fab1afa122a791b48891388a6bd324e60d53511",
+        "locator": "PDF 27, 버스 행; 국비 포함 결산. 버스 외 사업비·저상지원·민간투자 미포함.",
+        "id": "bus_operating_resource_savings",
+        "overlap_group": "bus_operating_resource_savings",
+        "category": "resource_saving",
+        "amount_krw": null,
+        "subsidy_basis": "gross_resource",
+        "missing_reason": "대상 버스·차고지별 구입/운영 및 무정책 대안 자료 미확보"
+      }
+    ],
+    "ledger_result": {
+      "basis": "program_total",
+      "fiscal_outlay_krw": 38955000000.0,
+      "covered_resource_cost_krw": null,
+      "health_benefit_krw": null,
+      "social_welfare_total_krw": null,
+      "missing": [
+        "bus_gross_private_resources",
+        "bus_operating_resource_savings",
+        "private_resource",
+        "resource_saving"
+      ],
+      "categories_krw": {
+        "health_benefit": null,
+        "public_transfer": 38955000000.0,
+        "time_loss": null,
+        "private_resource": null,
+        "public_unclassified": null,
+        "production_opportunity": null,
+        "public_resource": null,
+        "resource_saving": null
+      },
+      "complete_declared_scope": false,
+      "actual_public_payment_only": true,
+      "scope": "declared resource ledger, not full general-equilibrium social welfare",
+      "transfers_excluded_from_resource_cost": true
+    },
+    "ready_for_history": [
+      "bus_target_current",
+      "bus_target_carried",
+      "bus_current_count",
+      "bus_carried_count",
+      "bus_current_subsidy",
+      "bus_carried_subsidy",
+      "bus_current_budget",
+      "bus_carried_budget",
+      "bus_allocated_city",
+      "bus_allocated_town",
+      "bus_electric_ceiling",
+      "bus_lowfloor_ceiling",
+      "bus_start_plan"
+    ],
+    "blocked_parameters": [
+      "replaced_fuel_and_age",
+      "cohort_service_start",
+      "counterfactual_natural_replacement",
+      "case_vkt_and_speed",
+      "nox_and_pm_emission_factors",
+      "purchase_charging_and_opex",
+      "discount_rate_and_lifetime"
+    ],
+    "blocked_outputs": [
+      "validated_avoided_emissions",
+      "validated_pm25_reduction",
+      "validated_health_benefit",
+      "investor_npv",
+      "investor_irr"
+    ],
+    "restrictions": [
+      "2024 승용차 보조금 기본값 ev_subsidies.py를 전기버스 실제 단가로 전용 금지",
+      "도입347대를 기존 EV 전환 비율에 넣으려면 동일 대상 차량군의 분모와 배출 가중 필요",
+      "planning의 장기 평가 최대5년은 버스 전 수명 현금흐름 평가 범위와 다를 수 있음",
+      "기존 activity_costs 대표 승용차·인구비례 비용 경로를 버스 실측 투자비로 간주 금지"
+    ]
+  },
+  "next_model_design": {
+    "emissions": "차종×연료×연식×속도×시점별 VKT × EF; 열화·냉간·DPF·비배기와 우회/대체차량을 별도 합산",
+    "concentration": "동일 기상·경계조건의 화학수송모형 정책/기준 쌍 또는 검증된 반응표; 전구물질 간 비선형 상호작용 보존",
+    "bus_deployment": "투입일 코호트별 운행량·차량생존·충전용량·자연교체 기준 비교; 전기차 비배기와 역외 발전 배출 경계 명시",
+    "finance": "사업자 현금흐름 NPV/IRR과 공공 예산·사회 자원비용·건강편익을 다른 원장으로 유지",
+    "current_model": "현재 regional.PolicyScenario.fraction은 비율 곱 기반이다. 급성건강 함수는 지수형이지만 배출→PM2.5 대표 선형 환산은 검증되지 않았다. 이번 자료가 이를 비선형 실증모형으로 바꾸지는 않는다."
+  }
+}

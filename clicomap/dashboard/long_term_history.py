@@ -14,14 +14,19 @@ from . import theme
 
 @st.cache_data(max_entries=12,show_spinner=False)
 def _load(manifest_revision,reviewed_revision,regional_manifest_revision,regional_reviewed_revision,
-          observation_revision,weather_revision,capss_revision,region):
+          observation_revision,weather_revision,capss_revision,region,capss_correction_revision=None):
     bundle=load_combined_bundle()
     obs=pd.read_parquet(observation_revision[0],filters=[('sgg_code','==',region)])
     weather=pd.read_parquet(weather_revision[0],filters=[('sgg_code','==',region)])
     years=range(min(row['year'] for row in bundle['records']),max(row['year'] for row in bundle['records'])+1)
     context=annual_context(obs,weather,region,years)
-    capss=pd.read_parquet(capss_revision[0],filters=[('sgg_code','==',region)])
-    return bundle,pd.concat([context,emission_context(capss,region,years)],ignore_index=True)
+    from clicomap.data_access.capss_inventory import read_inventory
+    capss=read_inventory(capss_revision,capss_correction_revision,region=region)
+    if capss is None:
+        raise ValueError('연도별 배출자료가 없습니다. CAPSS 자료를 준비해 주세요.')
+    result=pd.concat([context,emission_context(capss,region,years)],ignore_index=True)
+    result.attrs['capss_2020']=capss.attrs.get('capss_2020',{})
+    return bundle,result
 
 
 def render(region,names=None):
@@ -34,10 +39,12 @@ def render(region,names=None):
         bundle,context=_load(file_revision(ROOT/'manifest.json'),file_revision(ROOT/'reviewed.json'),
             file_revision(REGIONAL_ROOT/'manifest.json'),file_revision(REGIONAL_ROOT/'reviewed.json'),
             file_revision(paths.processed/'pm25_sgg_daily.parquet'),file_revision(paths.processed/'weather_sgg_daily.parquet'),
-            file_revision(paths.processed/'capss_sector_yearly.parquet'),region)
+            file_revision(paths.processed/'capss_sector_yearly.parquet'),region,file_revision(paths.capss_correction))
     except (OSError,ValueError,KeyError) as exc:
         st.info(f'장기 시행 근거를 확인할 수 없습니다: {exc}');return
     cases=cases_for_region(bundle,region);by_id={row['id']:row for row in cases}
+    if context.attrs.get('capss_2020',{}).get('notice'):
+        st.caption(context.attrs['capss_2020']['notice'])
     key='pw_long_history_case_'+region
     if key not in st.session_state and st.session_state.get('_'+key) in by_id:
         st.session_state[key]=st.session_state['_'+key]

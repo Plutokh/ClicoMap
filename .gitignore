@@ -66,6 +66,9 @@ clicomap/data/earth_engine/
 # Downloaded research inputs and machine-local temporary output.
 /clicomap/data/raw/
 /data/policy_history/*/raw/
+/data/traffic_history/*/raw/
+/data/traffic_speed/*/raw/
+/data/vehicle_activity/*/raw/
 /tmp/
 .env
 .env.*
@@ -87,3 +90,10 @@ clicomap/data/earth_engine/
 /.local-harness/
 /docs/PARALLEL_HARNESS_DESIGN.md
 /docs/harness/
+/data/bus_operations/*/raw/
+/data/operator_finance/*/raw/
+/data/traffic_clock/*/raw/
+/data/pm_clock/*/raw/
+/data/weather_clock/*/raw/
+/data/surface_reference/*/raw/
+/data/ghcnh_reference/*/raw/

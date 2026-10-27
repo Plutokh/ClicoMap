@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "row_count": 338625,
+  "route_count": 449,
+  "first": "2022-11-03",
+  "last": "2025-02-28",
+  "calendar_days": 849,
+  "represented_dates": 849,
+  "duplicate_keys": 0,
+  "missing_cells": 0,
+  "zero_trip_rows": 0,
+  "fractional_trip_rows": 2085,
+  "zero_distance_rows": 0,
+  "positive_trips_zero_distance_rows": 0,
+  "distance_header": "운행거리(m)",
+  "distance_unit_status": "unverified_published_header_m",
+  "example": {
+    "date": "2022-11-03",
+    "route": "0017",
+    "trips": 120.0,
+    "distance_as_published": 1464.0,
+    "published_distance_per_trip": 12.2
+  },
+  "normalized": {
+    "path": "data/bus_operations/2026-10-25/raw/route-days.parquet",
+    "sha256": "2bcc836fdf132382f035205c37a3a037b36d5fa51fea1624972cad513d282659",
+    "bytes": 2600555
+  },
+  "sources": [
+    {
+      "id": "route-page",
+      "url": "https://data.seoul.go.kr/dataList/OA-20921/A/1/datasetView.do",
+      "method": "GET",
+      "body": null,
+      "path": "data/bus_operations/2026-10-25/raw/route-page.html",
+      "sha256": "64dad62884fa36569f58de2f548e24893ca167dcfefa33b773108c4225d086ac",
+      "bytes": 91087,
+      "status": "downloaded",
+      "content_review_status": "body_reviewed",
+      "publication_date": null
+    },
+    {
+      "id": "fleet-page",
+      "url": "https://data.seoul.go.kr/dataList/OA-22358/F/1/datasetView.do",
+      "method": "GET",
+      "body": null,
+      "path": "data/bus_operations/2026-10-25/raw/fleet-page.html",
+      "sha256": "3cfe4894bd31e22cf79e299e009b7e33eaf8475fbba833f0e2c50dec18b9be57",
+      "bytes": 85512,
+      "status": "downloaded",
+      "content_review_status": "body_reviewed",
+      "publication_date": null
+    },
+    {
+      "id": "cost-page",
+      "url": "https://news.seoul.go.kr/traffic/archives/30896",
+      "method": "GET",
+      "body": null,
+      "path": "data/bus_operations/2026-10-25/raw/cost-page.html",
+      "sha256": "dc3ec72edc1aef79093e17d8b65a13b6cd8bd1b3eff5a9bd60061c53d6d94aed",
+      "bytes": 97989,
+      "status": "downloaded",
+      "content_review_status": "body_reviewed",
+      "publication_date": null
+    },
+    {
+      "id": "route-distance",
+      "url": "https://datafile.seoul.go.kr/bigfile/iot/inf/nio_download.do?&useCache=false",
+      "method": "POST",
+      "body": {
+        "infId": "OA-20921",
+        "seqNo": "",
+        "seq": "1",
+        "infSeq": "3"
+      },
+      "path": "data/bus_operations/2026-10-25/raw/route-distance.xlsx",
+      "sha256": "f88d0adf7c9d4191f6150d5f29fd5e2716d0d763156bc47967a11233f2e0a2b3",
+      "bytes": 9509546,
+      "status": "downloaded",
+      "content_review_status": "body_reviewed",
+      "publication_date": null,
+      "file_modified_on": "2025-05-14",
+      "observation_period": "2022-11-03/2025-02-28"
+    },
+    {
+      "id": "fleet-fuel",
+      "url": "https://datafile.seoul.go.kr/bigfile/iot/inf/nio_download.do?&useCache=false",
+      "method": "POST",
+      "body": {
+        "infId": "OA-22358",
+        "seqNo": "",
+        "seq": "2",
+        "infSeq": "1"
+      },
+      "path": "data/bus_operations/2026-10-25/raw/fleet-fuel.xlsx",
+      "sha256": "e464ee24fd8a9160f18f7e93f28ff6bad208d1ae2276cb77866de2ffe346d193",
+      "bytes": 11747,
+      "status": "downloaded",
+      "content_review_status": "body_reviewed",
+      "publication_date": null,
+      "file_modified_on": "2024-11-01",
+      "observation_date": "2024-10-04"
+    },
+    {
+      "id": "cost-2024",
+      "url": "https://news.seoul.go.kr/traffic/files/2016/09/69980304c67f32.65685044.hwpx",
+      "method": "GET",
+      "body": null,
+      "path": "data/bus_operations/2026-10-25/raw/cost-2024.hwpx",
+      "sha256": "d019239b5ffb6e413cacbe73840b30e74b733fc39d334cec403b948c85dd42d1",
+      "bytes": 665767,
+      "status": "downloaded",
+      "content_review_status": "body_reviewed",
+      "publication_date": null
+    },
+    {
+      "id": "cost-2023",
+      "url": "https://news.seoul.go.kr/traffic/files/2016/09/6780682ad22e13.08158791.hwpx",
+      "method": "GET",
+      "body": null,
+      "path": "data/bus_operations/2026-10-25/raw/cost-2023.hwpx",
+      "sha256": "b4c860a3c101086e7bd24bd5c547c2d5c96e1d09bf7e3e23fffa1c7b89c09ee8",
+      "bytes": 663507,
+      "status": "downloaded",
+      "content_review_status": "archived_only",
+      "publication_date": null
+    }
+  ]
+}

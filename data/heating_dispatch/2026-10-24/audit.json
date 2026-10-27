@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "reused_outputs": {
+    "records.json": "2d17de483f0389f82a86da7d9b17c86c342d3c8a6a83fb50752349eee50d8985",
+    "source_manifest.json": "4198d8037b650b4ded08d652d7b9572a32e517fafd82a90cc2998fec38d7a46a",
+    "audit.json": "c4b6505092bd153663e1d03b9a0b2f729a8d3e7359457a1e7629964c68846e98"
+  },
+  "outputs": {
+    "source_review.json": "ced2ff6b2b98bd3cc1530d91c0a51190f75b0ab91733b31e613b3cd62f862274",
+    "source_manifest.json": "53bcfab5e16609fba293de2337230cb19230b5637493e02dfd261116bae2b7b2"
+  }
+}

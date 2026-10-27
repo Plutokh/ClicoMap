@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "ts_reused_bundle": "road_expansion_2026-10-22",
+  "shared_keys": [
+    "시도",
+    "2024 기준연도",
+    "일부 넓은 차종명"
+  ],
+  "blocked_keys": [
+    "등록지 주행통계와 도로 이용지 VKT",
+    "연료별 도로 통과량",
+    "제작연월별 도로 통과량",
+    "소형/분사방식별 도로 통과량",
+    "지점-가로축의 링크·방향 매핑",
+    "같은 조사일·시간대의 차량군별 속도 분포"
+  ],
+  "no_independence_join": true,
+  "no_vehicle_registration_share_as_traffic_share": true,
+  "classifications": {
+    "busan_separate_taxi": "승용차·택시 분리; 승합·버스 중/대·화물 소/중/대·이륜·특수. 연료·연식 없음.",
+    "daegu_combined_taxi": "승용차에 택시 포함; 소형 버스 열은 승합차. 합계는 이륜 제외. PCU·첨두환산 사용 금지.",
+    "incheon_total_only": "일반도로구간 51지점 표의 양방향 통과량만 정규화. 연료·연식·개별 차종 없음.",
+    "vds_unclassified_lane": "검지기 원문 차로별 시간 통과대수. 모든 차로 완전 수록 여부 미확인. 차량군 구분 없음."
+  },
+  "model_connection": {
+    "status": "conditional",
+    "volume": "관측 통과대수 × 별도 대표 구간거리 × 선택 차량군 배분비 × 관측 패턴 반복횟수",
+    "speed": "선택한 도로 집계속도를 한 속도 구간으로 전용하는 명시적 가정",
+    "policy": "정책 후 VKT·속도는 별도 입력, 자동 예측 아님",
+    "exact_fleet_observation": false,
+    "public_fleet_age_fuel_join_available": false
+  },
+  "unsupported": "서울 외 모든 지역의 도로 관측을 확보한 것은 아님. 부산·대구·인천의 명시한 범위만 포함."
+}

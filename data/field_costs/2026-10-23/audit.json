@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "outputs": {
+    "site.json": "9d8733f80c40e4eaf9c7ef4186c036856f4e0f8923e280c2e5ebb6ec2c9f50b1",
+    "projects.json": "8aec42510962af0bd728218eabb11a7225b1ef677e2a93efc35db960a918e2e1",
+    "contracts.json": "85e0e8e9cfd6c2005e7a72bdbe0e9374fee9a8ea74e557a02dcc06d3d5f310ec",
+    "source_manifest.json": "86c112fc34bf709860defc78e00298a38fb92810244648e544703319c999217d"
+  },
+  "profile": {
+    "annual_rows": 5,
+    "unique_site_years": 5,
+    "distinct_projects": 2,
+    "duplicate_section_entries_excluded": 2,
+    "missing_pm25_years": 5,
+    "missing_actual_om_projects": 2,
+    "public_awards": 1
+  },
+  "preserved_source_count": 24,
+  "causal_effect_verified": false
+}

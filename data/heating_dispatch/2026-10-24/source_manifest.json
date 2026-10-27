@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "kimm_p2h_2026.html",
+      "path": "clicomap/data/raw/heating_dispatch_2026-10-24/kimm_p2h_2026.html",
+      "url": "https://www.ksesjournal.co.kr/articles/xml/OqP1/",
+      "final_url": "https://www.ksesjournal.co.kr/articles/xml/OqP1/",
+      "bytes": 126770,
+      "sha256": "de61a5a67e1c20ae279b6c3ea513a42c49f5b85f90e77291157fe582d500f8fc",
+      "content_type": "text/html; charset=utf-8",
+      "retrieved_at_utc": "2026-10-23T16:55:53.862373+00:00",
+      "title": "국내 지역난방 P2H 경제성 분석 (KIMM, 2026)",
+      "canonical_url": "https://doi.org/10.7836/kses.2026.46.2.001",
+      "reuse_license": "CC BY-NC4.0; 원문은 로컬 보존, 사실·계산 적용범위 검토",
+      "status": "연구 시뮬레이션·견적/문헌 입력; 현장 지급·운전 실적 아님"
+    },
+    {
+      "id": "kimm_p2h_2026.pdf",
+      "path": "clicomap/data/raw/heating_dispatch_2026-10-24/kimm_p2h_2026.pdf",
+      "url": "https://www.ksesjournal.co.kr/articles/pdf/OqP1/kses-2026-046-02-1.pdf",
+      "final_url": "https://www.ksesjournal.co.kr/media/sites/kses/2026-046-02/N0600460201/N0600460201.pdf",
+      "bytes": 938808,
+      "sha256": "b95b533189dac0c23958dfec446bbc8af3d78fe8b2e27c199feaac5101d946f7",
+      "retrieved_at_utc": "2026-10-23T16:56:34.627371+00:00",
+      "title": "국내 지역난방 P2H 경제성 분석 (KIMM, 2026)",
+      "canonical_url": "https://doi.org/10.7836/kses.2026.46.2.001",
+      "reuse_license": "CC BY-NC4.0; 원문은 로컬 보존, 사실·계산 적용범위 검토",
+      "status": "연구 시뮬레이션·견적/문헌 입력; 현장 지급·운전 실적 아님"
+    }
+  ],
+  "visual_review": {
+    "source_id": "kimm_p2h_2026.pdf",
+    "pdf_pages": [
+      5,
+      7
+    ],
+    "items": [
+      "식4/Table2",
+      "Table3/4·비용 본문"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "sources": [
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9610078/fullTextXML",
+      "method": "GET via PowerShell Invoke-WebRequest",
+      "retrieved_at_utc": "2026-10-23T11:10:29.374134+00:00",
+      "status_code": null,
+      "status_note": "command completed; response headers were not saved",
+      "bytes": 122352,
+      "sha256": "80395ffcb8c370ba517ab6230ebbe8a5e94fffb5ce1946dd1a074d25780bd27d",
+      "id": "residential_2022.xml",
+      "path": "clicomap/data/raw/indoor_followup_2026-10-23/residential_2022.xml",
+      "role": "public_primary_reference"
+    },
+    {
+      "url": "https://www.kca.go.kr/kca/board/download.do?menukey=5084&fno=10040636&bid=00000013&did=1003586783",
+      "final_url": "https://www.kca.go.kr/kca/board/download.do?menukey=5084&fno=10040636&bid=00000013&did=1003586783",
+      "method": "GET",
+      "retrieved_at_utc": "2026-10-23T11:13:06.844116+00:00",
+      "status_code": 200,
+      "content_type": "application/octet-stream",
+      "bytes": 844539,
+      "sha256": "56fc5c69c7ec44593a2cbcada77265548e8772e718daddda47e895dd0597fc6c",
+      "id": "kca_aircleaner_2023.pdf",
+      "path": "clicomap/data/raw/indoor_followup_2026-10-23/kca_aircleaner_2023.pdf",
+      "role": "public_primary_reference"
+    },
+    {
+      "url": "https://www.kca.go.kr/kca/sub.do?menukey=5084&mode=view&no=1003586783&page=25",
+      "final_url": "https://www.kca.go.kr/kca/sub.do?menukey=5084&mode=view&no=1003586783&page=25",
+      "method": "GET",
+      "retrieved_at_utc": "2026-10-23T11:12:36.229772+00:00",
+      "status_code": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 91325,
+      "sha256": "56b6630a7151e2ee6e60952f5e9c5ebe34fb17a9cad34caaa6e68e73d885510c",
+      "id": "kca_2023_aircleaner.html",
+      "path": "clicomap/data/raw/indoor_followup_2026-10-23/kca_2023_aircleaner.html",
+      "role": "public_primary_reference"
+    },
+    {
+      "name": "epa_indoor_model.pdf",
+      "url": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P100LTIP.pdf",
+      "source_page": "https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P100LTIP.pdf",
+      "method": "GET",
+      "form": null,
+      "retrieved_at_utc": "2026-10-22T17:21:34.272076+00:00",
+      "status_code": 200,
+      "content_type": "application/pdf; charset=ISO-8859-1",
+      "bytes": 356775,
+      "sha256": "9a3d08605a13f7a8ba634d086a7928c9740f95102b99b95ec24198f20defbadc",
+      "id": "epa_indoor_model.pdf",
+      "path": "clicomap/data/raw/policy_methods_2026-10-23/epa_indoor_model.pdf",
+      "role": "reused_method_reference"
+    }
+  ]
+}

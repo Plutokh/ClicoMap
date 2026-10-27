@@ -1,0 +1,852 @@
+{
+  "scenarios": [
+    {
+      "region": "SEOUL",
+      "region_name": "서울",
+      "daily_km_proxy": 31.0,
+      "status": "conditional_scenario",
+      "result": {
+        "version": "vehicle_cohorts_v1",
+        "scope": "hot_tailpipe_only",
+        "status": "conditional",
+        "policy_effect_validated": false,
+        "inventory_year": 2023,
+        "cohorts": [
+          {
+            "id": "SEOUL",
+            "vehicle_type": "passenger_small",
+            "fuel": "diesel",
+            "model_month": "2010-01",
+            "ambient_temperature_c": 15,
+            "reference_total_vkt_km": 6200.0,
+            "policy_total_vkt_km": 3720.0,
+            "reference_speed_bins": [
+              {
+                "speed_kmh": 15,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 40,
+                "vkt_share": 0.6
+              }
+            ],
+            "policy_speed_bins": [
+              {
+                "speed_kmh": 20,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 45,
+                "vkt_share": 0.6
+              }
+            ],
+            "device_reduction_fraction": {
+              "NOx": 0,
+              "PM2.5": 0
+            },
+            "device_basis": "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+            "activity_basis": "공식2023 서울 승용차 경유 전체용도 31km/대/일 시도 조사 평균 대용",
+            "assumption_note": "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님"
+          }
+        ],
+        "rows": [
+          {
+            "id": "SEOUL",
+            "pollutant": "NOx",
+            "reference_kg": 16.934678281671218,
+            "policy_kg": 8.700948880114437,
+            "reduction_kg": 8.233729401556781,
+            "reference_weighted_ef_g_km": 2.354654933491549,
+            "policy_weighted_ef_g_km": 2.016348924757702,
+            "deterioration_multiplier": 1.16,
+            "factor_ids": [
+              "capss7-049"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          },
+          {
+            "id": "SEOUL",
+            "pollutant": "PM2.5",
+            "reference_kg": 0.11012722858513477,
+            "policy_kg": 0.0617388921753846,
+            "reduction_kg": 0.04838833640975017,
+            "reference_weighted_ef_g_km": 0.01268746873100631,
+            "policy_weighted_ef_g_km": 0.011854625993737442,
+            "deterioration_multiplier": 1.4,
+            "factor_ids": [
+              "capss7-060"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          }
+        ],
+        "totals": {
+          "NOx": {
+            "reference_kg": 16.934678281671218,
+            "policy_kg": 8.700948880114437,
+            "reduction_kg": 8.233729401556781
+          },
+          "PM2.5": {
+            "reference_kg": 0.11012722858513477,
+            "policy_kg": 0.0617388921753846,
+            "reduction_kg": 0.04838833640975017
+          }
+        },
+        "assumptions": [
+          "공식2023 서울 승용차 경유 전체용도 31km/대/일 시도 조사 평균 대용",
+          "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님",
+          "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+          "차령은 평가연도−제작연도로 근사했습니다. 열화 규칙: CAPSS VII PDF176~177.",
+          "제작 2000년 이전에는 편람 설명에 따라 추가 열화를 적용하지 않았습니다.",
+          "속도별 비중은 VKT 가중치입니다. 시간·지점 단순 빈도와 다릅니다.",
+          "방법 전용 조건부 계산이며 CAPSS2023 공식 재고 재현·실제 정책 인과효과 검증이 아닙니다."
+        ],
+        "excluded_components": [
+          "냉간 시동 배출",
+          "타이어·브레이크 마모·도로 재비산",
+          "역외 발전·차량 제조 배출",
+          "대기 중 2차 생성·이동·농도 변화",
+          "건강편익·사회적 순편익"
+        ],
+        "ambient_pm25_change": null,
+        "health_benefit": null
+      }
+    },
+    {
+      "region": "BUSAN",
+      "region_name": "부산",
+      "daily_km_proxy": 36.0,
+      "status": "conditional_scenario",
+      "result": {
+        "version": "vehicle_cohorts_v1",
+        "scope": "hot_tailpipe_only",
+        "status": "conditional",
+        "policy_effect_validated": false,
+        "inventory_year": 2023,
+        "cohorts": [
+          {
+            "id": "BUSAN",
+            "vehicle_type": "passenger_small",
+            "fuel": "diesel",
+            "model_month": "2010-01",
+            "ambient_temperature_c": 15,
+            "reference_total_vkt_km": 7200.0,
+            "policy_total_vkt_km": 4320.0,
+            "reference_speed_bins": [
+              {
+                "speed_kmh": 15,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 40,
+                "vkt_share": 0.6
+              }
+            ],
+            "policy_speed_bins": [
+              {
+                "speed_kmh": 20,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 45,
+                "vkt_share": 0.6
+              }
+            ],
+            "device_reduction_fraction": {
+              "NOx": 0,
+              "PM2.5": 0
+            },
+            "device_basis": "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+            "activity_basis": "공식2023 부산 승용차 경유 전체용도 36km/대/일 시도 조사 평균 대용",
+            "assumption_note": "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님"
+          }
+        ],
+        "rows": [
+          {
+            "id": "BUSAN",
+            "pollutant": "NOx",
+            "reference_kg": 19.666078004521417,
+            "policy_kg": 10.104327731745798,
+            "reduction_kg": 9.561750272775619,
+            "reference_weighted_ef_g_km": 2.354654933491549,
+            "policy_weighted_ef_g_km": 2.016348924757702,
+            "deterioration_multiplier": 1.16,
+            "factor_ids": [
+              "capss7-049"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          },
+          {
+            "id": "BUSAN",
+            "pollutant": "PM2.5",
+            "reference_kg": 0.1278896848085436,
+            "policy_kg": 0.07169677801012404,
+            "reduction_kg": 0.056192906798419553,
+            "reference_weighted_ef_g_km": 0.01268746873100631,
+            "policy_weighted_ef_g_km": 0.011854625993737442,
+            "deterioration_multiplier": 1.4,
+            "factor_ids": [
+              "capss7-060"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          }
+        ],
+        "totals": {
+          "NOx": {
+            "reference_kg": 19.666078004521417,
+            "policy_kg": 10.104327731745798,
+            "reduction_kg": 9.561750272775619
+          },
+          "PM2.5": {
+            "reference_kg": 0.1278896848085436,
+            "policy_kg": 0.07169677801012404,
+            "reduction_kg": 0.056192906798419553
+          }
+        },
+        "assumptions": [
+          "공식2023 부산 승용차 경유 전체용도 36km/대/일 시도 조사 평균 대용",
+          "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님",
+          "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+          "차령은 평가연도−제작연도로 근사했습니다. 열화 규칙: CAPSS VII PDF176~177.",
+          "제작 2000년 이전에는 편람 설명에 따라 추가 열화를 적용하지 않았습니다.",
+          "속도별 비중은 VKT 가중치입니다. 시간·지점 단순 빈도와 다릅니다.",
+          "방법 전용 조건부 계산이며 CAPSS2023 공식 재고 재현·실제 정책 인과효과 검증이 아닙니다."
+        ],
+        "excluded_components": [
+          "냉간 시동 배출",
+          "타이어·브레이크 마모·도로 재비산",
+          "역외 발전·차량 제조 배출",
+          "대기 중 2차 생성·이동·농도 변화",
+          "건강편익·사회적 순편익"
+        ],
+        "ambient_pm25_change": null,
+        "health_benefit": null
+      }
+    },
+    {
+      "region": "INCHEON",
+      "region_name": "인천",
+      "daily_km_proxy": 36.0,
+      "status": "conditional_scenario",
+      "result": {
+        "version": "vehicle_cohorts_v1",
+        "scope": "hot_tailpipe_only",
+        "status": "conditional",
+        "policy_effect_validated": false,
+        "inventory_year": 2023,
+        "cohorts": [
+          {
+            "id": "INCHEON",
+            "vehicle_type": "passenger_small",
+            "fuel": "diesel",
+            "model_month": "2010-01",
+            "ambient_temperature_c": 15,
+            "reference_total_vkt_km": 7200.0,
+            "policy_total_vkt_km": 4320.0,
+            "reference_speed_bins": [
+              {
+                "speed_kmh": 15,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 40,
+                "vkt_share": 0.6
+              }
+            ],
+            "policy_speed_bins": [
+              {
+                "speed_kmh": 20,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 45,
+                "vkt_share": 0.6
+              }
+            ],
+            "device_reduction_fraction": {
+              "NOx": 0,
+              "PM2.5": 0
+            },
+            "device_basis": "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+            "activity_basis": "공식2023 인천 승용차 경유 전체용도 36km/대/일 시도 조사 평균 대용",
+            "assumption_note": "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님"
+          }
+        ],
+        "rows": [
+          {
+            "id": "INCHEON",
+            "pollutant": "NOx",
+            "reference_kg": 19.666078004521417,
+            "policy_kg": 10.104327731745798,
+            "reduction_kg": 9.561750272775619,
+            "reference_weighted_ef_g_km": 2.354654933491549,
+            "policy_weighted_ef_g_km": 2.016348924757702,
+            "deterioration_multiplier": 1.16,
+            "factor_ids": [
+              "capss7-049"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          },
+          {
+            "id": "INCHEON",
+            "pollutant": "PM2.5",
+            "reference_kg": 0.1278896848085436,
+            "policy_kg": 0.07169677801012404,
+            "reduction_kg": 0.056192906798419553,
+            "reference_weighted_ef_g_km": 0.01268746873100631,
+            "policy_weighted_ef_g_km": 0.011854625993737442,
+            "deterioration_multiplier": 1.4,
+            "factor_ids": [
+              "capss7-060"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          }
+        ],
+        "totals": {
+          "NOx": {
+            "reference_kg": 19.666078004521417,
+            "policy_kg": 10.104327731745798,
+            "reduction_kg": 9.561750272775619
+          },
+          "PM2.5": {
+            "reference_kg": 0.1278896848085436,
+            "policy_kg": 0.07169677801012404,
+            "reduction_kg": 0.056192906798419553
+          }
+        },
+        "assumptions": [
+          "공식2023 인천 승용차 경유 전체용도 36km/대/일 시도 조사 평균 대용",
+          "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님",
+          "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+          "차령은 평가연도−제작연도로 근사했습니다. 열화 규칙: CAPSS VII PDF176~177.",
+          "제작 2000년 이전에는 편람 설명에 따라 추가 열화를 적용하지 않았습니다.",
+          "속도별 비중은 VKT 가중치입니다. 시간·지점 단순 빈도와 다릅니다.",
+          "방법 전용 조건부 계산이며 CAPSS2023 공식 재고 재현·실제 정책 인과효과 검증이 아닙니다."
+        ],
+        "excluded_components": [
+          "냉간 시동 배출",
+          "타이어·브레이크 마모·도로 재비산",
+          "역외 발전·차량 제조 배출",
+          "대기 중 2차 생성·이동·농도 변화",
+          "건강편익·사회적 순편익"
+        ],
+        "ambient_pm25_change": null,
+        "health_benefit": null
+      }
+    },
+    {
+      "region": "DAEGU",
+      "region_name": "대구",
+      "daily_km_proxy": 35.0,
+      "status": "conditional_scenario",
+      "result": {
+        "version": "vehicle_cohorts_v1",
+        "scope": "hot_tailpipe_only",
+        "status": "conditional",
+        "policy_effect_validated": false,
+        "inventory_year": 2023,
+        "cohorts": [
+          {
+            "id": "DAEGU",
+            "vehicle_type": "passenger_small",
+            "fuel": "diesel",
+            "model_month": "2010-01",
+            "ambient_temperature_c": 15,
+            "reference_total_vkt_km": 7000.0,
+            "policy_total_vkt_km": 4200.0,
+            "reference_speed_bins": [
+              {
+                "speed_kmh": 15,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 40,
+                "vkt_share": 0.6
+              }
+            ],
+            "policy_speed_bins": [
+              {
+                "speed_kmh": 20,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 45,
+                "vkt_share": 0.6
+              }
+            ],
+            "device_reduction_fraction": {
+              "NOx": 0,
+              "PM2.5": 0
+            },
+            "device_basis": "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+            "activity_basis": "공식2023 대구 승용차 경유 전체용도 35km/대/일 시도 조사 평균 대용",
+            "assumption_note": "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님"
+          }
+        ],
+        "rows": [
+          {
+            "id": "DAEGU",
+            "pollutant": "NOx",
+            "reference_kg": 19.11979805995138,
+            "policy_kg": 9.823651961419523,
+            "reduction_kg": 9.296146098531855,
+            "reference_weighted_ef_g_km": 2.354654933491549,
+            "policy_weighted_ef_g_km": 2.016348924757702,
+            "deterioration_multiplier": 1.16,
+            "factor_ids": [
+              "capss7-049"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          },
+          {
+            "id": "DAEGU",
+            "pollutant": "PM2.5",
+            "reference_kg": 0.12433719356386182,
+            "policy_kg": 0.06970520084317616,
+            "reduction_kg": 0.054631992720685654,
+            "reference_weighted_ef_g_km": 0.01268746873100631,
+            "policy_weighted_ef_g_km": 0.011854625993737442,
+            "deterioration_multiplier": 1.4,
+            "factor_ids": [
+              "capss7-060"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          }
+        ],
+        "totals": {
+          "NOx": {
+            "reference_kg": 19.11979805995138,
+            "policy_kg": 9.823651961419523,
+            "reduction_kg": 9.296146098531855
+          },
+          "PM2.5": {
+            "reference_kg": 0.12433719356386182,
+            "policy_kg": 0.06970520084317616,
+            "reduction_kg": 0.054631992720685654
+          }
+        },
+        "assumptions": [
+          "공식2023 대구 승용차 경유 전체용도 35km/대/일 시도 조사 평균 대용",
+          "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님",
+          "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+          "차령은 평가연도−제작연도로 근사했습니다. 열화 규칙: CAPSS VII PDF176~177.",
+          "제작 2000년 이전에는 편람 설명에 따라 추가 열화를 적용하지 않았습니다.",
+          "속도별 비중은 VKT 가중치입니다. 시간·지점 단순 빈도와 다릅니다.",
+          "방법 전용 조건부 계산이며 CAPSS2023 공식 재고 재현·실제 정책 인과효과 검증이 아닙니다."
+        ],
+        "excluded_components": [
+          "냉간 시동 배출",
+          "타이어·브레이크 마모·도로 재비산",
+          "역외 발전·차량 제조 배출",
+          "대기 중 2차 생성·이동·농도 변화",
+          "건강편익·사회적 순편익"
+        ],
+        "ambient_pm25_change": null,
+        "health_benefit": null
+      }
+    },
+    {
+      "region": "DAEJEON",
+      "region_name": "대전",
+      "daily_km_proxy": 35.0,
+      "status": "conditional_scenario",
+      "result": {
+        "version": "vehicle_cohorts_v1",
+        "scope": "hot_tailpipe_only",
+        "status": "conditional",
+        "policy_effect_validated": false,
+        "inventory_year": 2023,
+        "cohorts": [
+          {
+            "id": "DAEJEON",
+            "vehicle_type": "passenger_small",
+            "fuel": "diesel",
+            "model_month": "2010-01",
+            "ambient_temperature_c": 15,
+            "reference_total_vkt_km": 7000.0,
+            "policy_total_vkt_km": 4200.0,
+            "reference_speed_bins": [
+              {
+                "speed_kmh": 15,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 40,
+                "vkt_share": 0.6
+              }
+            ],
+            "policy_speed_bins": [
+              {
+                "speed_kmh": 20,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 45,
+                "vkt_share": 0.6
+              }
+            ],
+            "device_reduction_fraction": {
+              "NOx": 0,
+              "PM2.5": 0
+            },
+            "device_basis": "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+            "activity_basis": "공식2023 대전 승용차 경유 전체용도 35km/대/일 시도 조사 평균 대용",
+            "assumption_note": "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님"
+          }
+        ],
+        "rows": [
+          {
+            "id": "DAEJEON",
+            "pollutant": "NOx",
+            "reference_kg": 19.11979805995138,
+            "policy_kg": 9.823651961419523,
+            "reduction_kg": 9.296146098531855,
+            "reference_weighted_ef_g_km": 2.354654933491549,
+            "policy_weighted_ef_g_km": 2.016348924757702,
+            "deterioration_multiplier": 1.16,
+            "factor_ids": [
+              "capss7-049"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          },
+          {
+            "id": "DAEJEON",
+            "pollutant": "PM2.5",
+            "reference_kg": 0.12433719356386182,
+            "policy_kg": 0.06970520084317616,
+            "reduction_kg": 0.054631992720685654,
+            "reference_weighted_ef_g_km": 0.01268746873100631,
+            "policy_weighted_ef_g_km": 0.011854625993737442,
+            "deterioration_multiplier": 1.4,
+            "factor_ids": [
+              "capss7-060"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          }
+        ],
+        "totals": {
+          "NOx": {
+            "reference_kg": 19.11979805995138,
+            "policy_kg": 9.823651961419523,
+            "reduction_kg": 9.296146098531855
+          },
+          "PM2.5": {
+            "reference_kg": 0.12433719356386182,
+            "policy_kg": 0.06970520084317616,
+            "reduction_kg": 0.054631992720685654
+          }
+        },
+        "assumptions": [
+          "공식2023 대전 승용차 경유 전체용도 35km/대/일 시도 조사 평균 대용",
+          "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님",
+          "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+          "차령은 평가연도−제작연도로 근사했습니다. 열화 규칙: CAPSS VII PDF176~177.",
+          "제작 2000년 이전에는 편람 설명에 따라 추가 열화를 적용하지 않았습니다.",
+          "속도별 비중은 VKT 가중치입니다. 시간·지점 단순 빈도와 다릅니다.",
+          "방법 전용 조건부 계산이며 CAPSS2023 공식 재고 재현·실제 정책 인과효과 검증이 아닙니다."
+        ],
+        "excluded_components": [
+          "냉간 시동 배출",
+          "타이어·브레이크 마모·도로 재비산",
+          "역외 발전·차량 제조 배출",
+          "대기 중 2차 생성·이동·농도 변화",
+          "건강편익·사회적 순편익"
+        ],
+        "ambient_pm25_change": null,
+        "health_benefit": null
+      }
+    },
+    {
+      "region": "GYEONGGI",
+      "region_name": "경기",
+      "daily_km_proxy": 36.0,
+      "status": "conditional_scenario",
+      "result": {
+        "version": "vehicle_cohorts_v1",
+        "scope": "hot_tailpipe_only",
+        "status": "conditional",
+        "policy_effect_validated": false,
+        "inventory_year": 2023,
+        "cohorts": [
+          {
+            "id": "GYEONGGI",
+            "vehicle_type": "passenger_small",
+            "fuel": "diesel",
+            "model_month": "2010-01",
+            "ambient_temperature_c": 15,
+            "reference_total_vkt_km": 7200.0,
+            "policy_total_vkt_km": 4320.0,
+            "reference_speed_bins": [
+              {
+                "speed_kmh": 15,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 40,
+                "vkt_share": 0.6
+              }
+            ],
+            "policy_speed_bins": [
+              {
+                "speed_kmh": 20,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 45,
+                "vkt_share": 0.6
+              }
+            ],
+            "device_reduction_fraction": {
+              "NOx": 0,
+              "PM2.5": 0
+            },
+            "device_basis": "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+            "activity_basis": "공식2023 경기 승용차 경유 전체용도 36km/대/일 시도 조사 평균 대용",
+            "assumption_note": "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님"
+          }
+        ],
+        "rows": [
+          {
+            "id": "GYEONGGI",
+            "pollutant": "NOx",
+            "reference_kg": 19.666078004521417,
+            "policy_kg": 10.104327731745798,
+            "reduction_kg": 9.561750272775619,
+            "reference_weighted_ef_g_km": 2.354654933491549,
+            "policy_weighted_ef_g_km": 2.016348924757702,
+            "deterioration_multiplier": 1.16,
+            "factor_ids": [
+              "capss7-049"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          },
+          {
+            "id": "GYEONGGI",
+            "pollutant": "PM2.5",
+            "reference_kg": 0.1278896848085436,
+            "policy_kg": 0.07169677801012404,
+            "reduction_kg": 0.056192906798419553,
+            "reference_weighted_ef_g_km": 0.01268746873100631,
+            "policy_weighted_ef_g_km": 0.011854625993737442,
+            "deterioration_multiplier": 1.4,
+            "factor_ids": [
+              "capss7-060"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          }
+        ],
+        "totals": {
+          "NOx": {
+            "reference_kg": 19.666078004521417,
+            "policy_kg": 10.104327731745798,
+            "reduction_kg": 9.561750272775619
+          },
+          "PM2.5": {
+            "reference_kg": 0.1278896848085436,
+            "policy_kg": 0.07169677801012404,
+            "reduction_kg": 0.056192906798419553
+          }
+        },
+        "assumptions": [
+          "공식2023 경기 승용차 경유 전체용도 36km/대/일 시도 조사 평균 대용",
+          "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님",
+          "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+          "차령은 평가연도−제작연도로 근사했습니다. 열화 규칙: CAPSS VII PDF176~177.",
+          "제작 2000년 이전에는 편람 설명에 따라 추가 열화를 적용하지 않았습니다.",
+          "속도별 비중은 VKT 가중치입니다. 시간·지점 단순 빈도와 다릅니다.",
+          "방법 전용 조건부 계산이며 CAPSS2023 공식 재고 재현·실제 정책 인과효과 검증이 아닙니다."
+        ],
+        "excluded_components": [
+          "냉간 시동 배출",
+          "타이어·브레이크 마모·도로 재비산",
+          "역외 발전·차량 제조 배출",
+          "대기 중 2차 생성·이동·농도 변화",
+          "건강편익·사회적 순편익"
+        ],
+        "ambient_pm25_change": null,
+        "health_benefit": null
+      }
+    },
+    {
+      "region": "JEJU",
+      "region_name": "제주",
+      "daily_km_proxy": 44.0,
+      "status": "conditional_scenario",
+      "result": {
+        "version": "vehicle_cohorts_v1",
+        "scope": "hot_tailpipe_only",
+        "status": "conditional",
+        "policy_effect_validated": false,
+        "inventory_year": 2023,
+        "cohorts": [
+          {
+            "id": "JEJU",
+            "vehicle_type": "passenger_small",
+            "fuel": "diesel",
+            "model_month": "2010-01",
+            "ambient_temperature_c": 15,
+            "reference_total_vkt_km": 8800.0,
+            "policy_total_vkt_km": 5280.0,
+            "reference_speed_bins": [
+              {
+                "speed_kmh": 15,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 40,
+                "vkt_share": 0.6
+              }
+            ],
+            "policy_speed_bins": [
+              {
+                "speed_kmh": 20,
+                "vkt_share": 0.4
+              },
+              {
+                "speed_kmh": 45,
+                "vkt_share": 0.6
+              }
+            ],
+            "device_reduction_fraction": {
+              "NOx": 0,
+              "PM2.5": 0
+            },
+            "device_basis": "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+            "activity_basis": "공식2023 제주 승용차 경유 전체용도 44km/대/일 시도 조사 평균 대용",
+            "assumption_note": "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님"
+          }
+        ],
+        "rows": [
+          {
+            "id": "JEJU",
+            "pollutant": "NOx",
+            "reference_kg": 24.036317561081727,
+            "policy_kg": 12.349733894355973,
+            "reduction_kg": 11.686583666725754,
+            "reference_weighted_ef_g_km": 2.354654933491549,
+            "policy_weighted_ef_g_km": 2.016348924757702,
+            "deterioration_multiplier": 1.16,
+            "factor_ids": [
+              "capss7-049"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          },
+          {
+            "id": "JEJU",
+            "pollutant": "PM2.5",
+            "reference_kg": 0.15630961476599772,
+            "policy_kg": 0.08762939534570717,
+            "reduction_kg": 0.06868021942029055,
+            "reference_weighted_ef_g_km": 0.01268746873100631,
+            "policy_weighted_ef_g_km": 0.011854625993737442,
+            "deterioration_multiplier": 1.4,
+            "factor_ids": [
+              "capss7-060"
+            ],
+            "source_pages": [
+              366
+            ],
+            "source_sha256": [
+              "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+            ]
+          }
+        ],
+        "totals": {
+          "NOx": {
+            "reference_kg": 24.036317561081727,
+            "policy_kg": 12.349733894355973,
+            "reduction_kg": 11.686583666725754
+          },
+          "PM2.5": {
+            "reference_kg": 0.15630961476599772,
+            "policy_kg": 0.08762939534570717,
+            "reduction_kg": 0.06868021942029055
+          }
+        },
+        "assumptions": [
+          "공식2023 제주 승용차 경유 전체용도 44km/대/일 시도 조사 평균 대용",
+          "비교용 가정: 2010-01 소형 경유100대·2일·주행40% 감소·15도 및 VKT 가중 속도 2구간. 실측 정책 아님",
+          "시나리오: NOx·PM2.5 추가 저감장치 없음 가정",
+          "차령은 평가연도−제작연도로 근사했습니다. 열화 규칙: CAPSS VII PDF176~177.",
+          "제작 2000년 이전에는 편람 설명에 따라 추가 열화를 적용하지 않았습니다.",
+          "속도별 비중은 VKT 가중치입니다. 시간·지점 단순 빈도와 다릅니다.",
+          "방법 전용 조건부 계산이며 CAPSS2023 공식 재고 재현·실제 정책 인과효과 검증이 아닙니다."
+        ],
+        "excluded_components": [
+          "냉간 시동 배출",
+          "타이어·브레이크 마모·도로 재비산",
+          "역외 발전·차량 제조 배출",
+          "대기 중 2차 생성·이동·농도 변화",
+          "건강편익·사회적 순편익"
+        ],
+        "ambient_pm25_change": null,
+        "health_benefit": null
+      }
+    }
+  ],
+  "policy_effect_validated": false
+}

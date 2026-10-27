@@ -1,0 +1,85 @@
+[
+  {
+    "name": "incheon_2024_part1.pdf",
+    "url": "https://www.incheon.go.kr/comm/getFile?fileNo=1&fileTy=ATTACH&srvcId=BBSTY1&upperNo=3008364",
+    "source_page": "https://www.incheon.go.kr/traffic/TR060002/3008364"
+  },
+  {
+    "name": "incheon_2024_part2.pdf",
+    "url": "https://www.incheon.go.kr/comm/getFile?fileNo=2&fileTy=ATTACH&srvcId=BBSTY1&upperNo=3008364",
+    "source_page": "https://www.incheon.go.kr/traffic/TR060002/3008364"
+  },
+  {
+    "name": "daegu_2024_report.pdf",
+    "url": "https://car.daegu.go.kr/download?fileName=%28%EC%B5%9C%EC%A2%85%EB%B3%B4%EA%B3%A0%EC%84%9C%29+2024%EB%85%84+%EA%B5%90%ED%86%B5%EA%B4%80%EB%A0%A8+%EA%B8%B0%EC%B4%88%EC%A1%B0%EC%82%AC_20250520165140.pdf",
+    "source_page": "https://car.daegu.go.kr/board/trafficData/17"
+  },
+  {
+    "name": "daegu_speed_page.html",
+    "url": "https://car.daegu.go.kr/board/speedStat",
+    "source_page": "https://car.daegu.go.kr/board/speedStat"
+  },
+  {
+    "name": "daegu_volume_page.html",
+    "url": "https://car.daegu.go.kr/board/speedStat2",
+    "source_page": "https://car.daegu.go.kr/board/speedStat2"
+  },
+  {
+    "name": "busan_2024_volume.pdf",
+    "url": "https://www.busan.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=1671093&fileTy=ATTACH&fileNo=1",
+    "source_page": "https://www.busan.go.kr/depart/trafficcensus0101/1671093"
+  },
+  {
+    "name": "busan_2024_volume.xlsx",
+    "url": "https://www.busan.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=1671093&fileTy=ATTACH&fileNo=2",
+    "source_page": "https://www.busan.go.kr/depart/trafficcensus0101/1671093"
+  },
+  {
+    "name": "busan_2024_speed.pdf",
+    "url": "https://www.busan.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=1671093&fileTy=ATTACH&fileNo=4",
+    "source_page": "https://www.busan.go.kr/depart/trafficcensus0101/1671093"
+  },
+  {
+    "name": "daegu_speed_20241024.json",
+    "url": "https://car.daegu.go.kr/map/ajax/getYearlyFlowStats1",
+    "method": "POST",
+    "form": {
+      "fac_sn": "",
+      "use_yn": "",
+      "cctv_no": "20241024",
+      "module_size": "20241024"
+    },
+    "source_page": "https://car.daegu.go.kr/board/speedStat"
+  },
+  {
+    "name": "daegu_vds7_20241024.json",
+    "url": "https://car.daegu.go.kr/map/ajax/getVdsStats",
+    "method": "POST",
+    "form": {
+      "fac_sn": "7",
+      "addr": "20241024",
+      "addr_typ": "20241024"
+    },
+    "source_page": "https://car.daegu.go.kr/board/speedStat2"
+  },
+  {
+    "name": "busan_2024_page.html",
+    "url": "https://www.busan.go.kr/depart/trafficcensus0101/1671093?curPage=1",
+    "source_page": "https://www.busan.go.kr/depart/trafficcensus0101/1671093?curPage=1"
+  },
+  {
+    "name": "incheon_2024_page.html",
+    "url": "https://www.incheon.go.kr/traffic/TR060002/3008364",
+    "source_page": "https://www.incheon.go.kr/traffic/TR060002/3008364"
+  },
+  {
+    "name": "daegu_intro.html",
+    "url": "https://car.daegu.go.kr/center/intro",
+    "source_page": "https://car.daegu.go.kr/center/intro"
+  },
+  {
+    "name": "daegu_traffic_page.html",
+    "url": "https://car.daegu.go.kr/board/trafficData",
+    "source_page": "https://car.daegu.go.kr/board/trafficData"
+  }
+]

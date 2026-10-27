@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "seoul_season5_notice",
+      "title": "서울 제5차 미세먼지 계절관리제 시행 안내",
+      "url": "https://news.seoul.go.kr/env/archives/556181?listPage=13",
+      "required_marker": "5차 미세먼지 계절관리제",
+      "evidence_role": "announced_rules_not_compliance",
+      "path": "clicomap/data/raw/vehicle_cases_2026-10-22/seoul_season5_notice.html",
+      "checked_at_utc": "2026-10-22T08:24:57.610524+00:00",
+      "acquisition": "downloaded",
+      "final_url": "https://news.seoul.go.kr/env/archives/556181?listPage=13",
+      "retrieved_at_utc": "2026-10-22T08:24:59.279633+00:00",
+      "status": "available",
+      "sha256": "645851225362d4f607eb75d22fd5fc383443cee96656fb3c958cf280d6b144ff",
+      "bytes": 142752
+    },
+    {
+      "id": "seoul_season5_result",
+      "title": "서울 제6차 시행 안내 중 제5차 실제 단속 실적",
+      "url": "https://news.seoul.go.kr/env/archives/561037",
+      "original_retrieved_on": "2026-10-13",
+      "evidence_role": "reported_enforcement_not_driving_reduction",
+      "path": "clicomap/data/raw/vehicle_cases_2026-10-22/seoul_season5_result.html",
+      "checked_at_utc": "2026-10-22T08:24:57.613527+00:00",
+      "acquisition": "reused",
+      "status": "available",
+      "sha256": "b688fa629f963934b6c350115e3e75794aa40c6b7012e0a16f39f814f9da4295",
+      "bytes": 134850,
+      "original_path": "tmp/planning/policy-research-2026-10-13/sources/seoul_2024.html"
+    },
+    {
+      "id": "seoul_grade5_inspection",
+      "title": "환경부 서울시 5등급 차량 운행제한 단속 상황점검",
+      "url": "https://www.mcee.go.kr/home/web/board/read.do?boardId=1649500&boardMasterId=939&menuId=10598",
+      "required_marker": "58,040",
+      "evidence_role": "registered_stock_not_operating_fleet",
+      "path": "clicomap/data/raw/vehicle_cases_2026-10-22/seoul_grade5_inspection.html",
+      "checked_at_utc": "2026-10-22T08:24:57.613527+00:00",
+      "status": "unavailable",
+      "error": "Expected official article marker missing"
+    },
+    {
+      "id": "seoul_2023_accounts",
+      "title": "2023회계연도 기후환경본부 결산 검토보고서",
+      "url": "https://ms.smc.seoul.kr/record/appendixDownload.do?download=Y&key=a6df7cf843da9624ed88853d1156858767f3a0d81583ecc6f8afb8b52dae088561b399cdc478d909",
+      "original_retrieved_on": "2026-10-15",
+      "evidence_role": "fiscal_outturn_not_vehicle_purchase_price",
+      "path": "clicomap/data/raw/vehicle_cases_2026-10-22/seoul_2023_accounts.pdf",
+      "checked_at_utc": "2026-10-22T08:24:58.484578+00:00",
+      "acquisition": "reused",
+      "status": "available",
+      "sha256": "c1958d00dbc0b194d890bfae3fab1afa122a791b48891388a6bd324e60d53511",
+      "bytes": 915068,
+      "original_path": "tmp/planning/v4-ui/long-evidence/seoul2023.pdf"
+    },
+    {
+      "id": "seoul_bus_2023_workplan",
+      "title": "서울시의회 제320회 임시회 도시교통실 업무보고 친환경 저상버스",
+      "url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0061767.pdf?time=20260525103907",
+      "evidence_role": "plans_and_subsidy_ceilings_not_actual_payments",
+      "path": "clicomap/data/raw/vehicle_cases_2026-10-22/seoul_bus_2023_workplan.pdf",
+      "checked_at_utc": "2026-10-22T08:24:58.517111+00:00",
+      "acquisition": "downloaded",
+      "final_url": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0061767.pdf?time=20260525103907",
+      "retrieved_at_utc": "2026-10-22T08:25:07.171864+00:00",
+      "status": "available",
+      "sha256": "7ec6fcceddc960da015ce686486b9527777d229138b121e7a256a6f3a8fc84e5",
+      "bytes": 2944313
+    },
+    {
+      "id": "seoul_vehicle_stock",
+      "title": "서울시 자동차 등록현황 2021~2025",
+      "url": "https://news.seoul.go.kr/traffic/archives/516115",
+      "original_retrieved_on": "2026-10-15",
+      "evidence_role": "all_type_registration_context_not_bus_replacement",
+      "path": "clicomap/data/raw/vehicle_cases_2026-10-22/seoul_vehicle_stock.html",
+      "checked_at_utc": "2026-10-22T08:24:58.521107+00:00",
+      "acquisition": "reused",
+      "status": "available",
+      "sha256": "c8d65135dbd5af8c6a795bfaaf884cc12eed7ad70b244b8c287c4557197a1f54",
+      "bytes": 116303,
+      "original_path": "tmp/planning/v4-ui/long-evidence/seoul-vehicles.html"
+    }
+  ],
+  "note": "Frozen originals are local and ignored by Git. Reused files retain their original retrieval date. An available source is not a validated policy effect."
+}

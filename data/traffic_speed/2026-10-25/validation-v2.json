@@ -1,0 +1,168 @@
+{
+  "version": 2,
+  "grain": "published_link_KST_calendar_date_with_literal_24_source_slots",
+  "profiles": [
+    {
+      "month": "2025-01",
+      "rows": 157422,
+      "source_blank_rows": 0,
+      "links": 5079,
+      "districts": 25,
+      "unmapped_rows": 0,
+      "hour_labels": [
+        "~01시",
+        "~02시",
+        "~03시",
+        "~04시",
+        "~05시",
+        "~06시",
+        "~07시",
+        "~08시",
+        "~09시",
+        "~10시",
+        "~11시",
+        "~12시",
+        "~13시",
+        "~14시",
+        "~15시",
+        "~16시",
+        "~17시",
+        "~18시",
+        "~19시",
+        "~20시",
+        "~21시",
+        "~22시",
+        "~23시",
+        "~24시"
+      ],
+      "complete_link_days": 157180,
+      "invalid_or_missing_hour_cells": 1886,
+      "unsupported_ef_hour_cells": 1576,
+      "duplicate_records": [],
+      "outside_month": [],
+      "non_numeric_cells": [],
+      "literal_NULL_cells": 1886,
+      "literal_NULL_examples": [
+        {
+          "source_row": 1148,
+          "source_hour": "~11시",
+          "raw": "NULL"
+        },
+        {
+          "source_row": 1148,
+          "source_hour": "~12시",
+          "raw": "NULL"
+        },
+        {
+          "source_row": 1148,
+          "source_hour": "~13시",
+          "raw": "NULL"
+        },
+        {
+          "source_row": 1148,
+          "source_hour": "~14시",
+          "raw": "NULL"
+        },
+        {
+          "source_row": 1148,
+          "source_hour": "~15시",
+          "raw": "NULL"
+        },
+        {
+          "source_row": 1148,
+          "source_hour": "~16시",
+          "raw": "NULL"
+        },
+        {
+          "source_row": 1148,
+          "source_hour": "~17시",
+          "raw": "NULL"
+        },
+        {
+          "source_row": 3879,
+          "source_hour": "~01시",
+          "raw": "NULL"
+        },
+        {
+          "source_row": 3879,
+          "source_hour": "~02시",
+          "raw": "NULL"
+        },
+        {
+          "source_row": 3879,
+          "source_hour": "~03시",
+          "raw": "NULL"
+        }
+      ],
+      "unmapped_district_labels": [],
+      "min_published_positive_speed": 1,
+      "max_published_speed": 117
+    },
+    {
+      "month": "2024-01",
+      "rows": 157216,
+      "source_blank_rows": 0,
+      "links": 5072,
+      "districts": 25,
+      "unmapped_rows": 62,
+      "hour_labels": [
+        "01시",
+        "02시",
+        "03시",
+        "04시",
+        "05시",
+        "06시",
+        "07시",
+        "08시",
+        "09시",
+        "10시",
+        "11시",
+        "12시",
+        "13시",
+        "14시",
+        "15시",
+        "16시",
+        "17시",
+        "18시",
+        "19시",
+        "20시",
+        "21시",
+        "22시",
+        "23시",
+        "24시"
+      ],
+      "complete_link_days": 156944,
+      "invalid_or_missing_hour_cells": 2407,
+      "unsupported_ef_hour_cells": 1095,
+      "duplicate_records": [],
+      "outside_month": [],
+      "non_numeric_cells": [],
+      "literal_NULL_cells": 0,
+      "literal_NULL_examples": [],
+      "unmapped_district_labels": [
+        "None"
+      ],
+      "min_published_positive_speed": 1.08,
+      "max_published_speed": 113.25
+    }
+  ],
+  "source_manifest_sha256": "f85e7f5b237a5b37c92092b7a75ced792363382e75e55f0e390316461f54ad9a",
+  "builder_sha256": "d7a58f9f2bc57e8adc83ea18a4ae6baf85c255a5b83cf716f6f5cb597fe9b451",
+  "hourly_alignment_verified": false,
+  "point_detector_link_join_verified": false,
+  "fleet_vkt_distribution_observed": false,
+  "distance_unit_verified": false,
+  "automatic_numeric_policy_input": false,
+  "note": "Positive published link aggregates are not independently validated vehicle speeds. Unsupported EF values are not clipped; literal labels retained. No point-count hourly join or distance conversion yet.",
+  "structured_panel_ready": true,
+  "panel": {
+    "path": "data/traffic_speed/2026-10-25/raw/link_days-v2.parquet",
+    "sha256": "f7e8d8fe2319e3068abf754c4fa7f4fc98b6b32e9917076f1e570b3734777f9d",
+    "rows": 314638
+  },
+  "index": {
+    "path": "data/traffic_speed/2026-10-25/links-v2.json",
+    "sha256": "fc85c47f6d3cf47c1378a61f4fcdb1fdd9ccabe260f14fb2ea8a80214eae57a8",
+    "rows": 5096
+  }
+}

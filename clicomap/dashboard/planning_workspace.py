@@ -9,7 +9,7 @@ from . import (planning_data as data, planning_inputs as inputs_ui, planning_res
                planning_state as state, policy_editor as editor, planning_navigation as navigation, decision_support)
 from .planning_state import PACKAGES
 from clicomap.planning.documents import dumps, document_for_save
-from clicomap.planning.drafts import evaluation_window
+from clicomap.planning.drafts import evaluation_window, period_label
 from clicomap.planning.validation import validate_draft
 from .policy_presentation import SPECIES_LABELS
 from . import planning_settings
@@ -49,7 +49,7 @@ def render():
             widget = f'pw_{field}'
             st.session_state[widget] = st.session_state.get(widget, deepcopy(value))
     for key in list(st.session_state):
-        if (is_editor_key(key) and not key.endswith(('rp_submit', 'rp_weekdays', 'rp_reset', 'rp_cancel'))) or key.startswith('planning_purpose_'):
+        if (is_editor_key(key) and not key.endswith(('rp_submit', 'rp_weekdays', 'rp_reset', 'rp_cancel'))) or key.startswith(('planning_purpose_', 'planning_step_')):
             st.session_state[key]=st.session_state[key]
     modes = [key for key in MODES if key != 'emissions' or key == mode]
     mode = st.radio('비교할 내용', modes, format_func=MODES.get, horizontal=True, key='pw_mode', label_visibility='collapsed')
@@ -89,14 +89,19 @@ def render():
     draft = deepcopy(document['draft'])
     period_valid = True
     # Region and period are shared by the policy editor and budget search.
-    region_column = st.container()
     budget_tab = None
     project=mode in ('long_term','short_term')
     if project:
-        budget_tab,scenario_tab=st.tabs(['예산 내 정책 찾기','정책 비교'],default='정책 비교',
-            key='planning_purpose_'+mode,on_change='rerun')
-        result_tab=save_tab=scenario_tab
+        step_summary = st.empty()
+        context_step, policy_step, result_tab = navigation.render_steps(mode)
+        with context_step:
+            region_column = st.container()
+        with policy_step:
+            budget_tab,scenario_tab=st.tabs(['예산 내 정책 찾기','정책 비교'],default='정책 비교',
+                key='planning_purpose_'+mode,on_change='rerun')
+        save_tab = result_tab
     else:
+        region_column = st.container()
         if st.session_state.get('planning_view') == '예산 안에서 정책 찾기':
             st.session_state['planning_view'] = '시나리오 설정'
         scenario_tab, result_tab, save_tab = st.tabs(['시나리오 설정', '결과 보기', '저장·공유'],
@@ -160,6 +165,8 @@ def render():
             with load.popover('계획 불러오기',width='stretch'):
                 inputs_ui.render_import_panel(geo,curve,compact=True)
             save_slot=st.container()
+            st.button('② 정책 입력으로 계속', key='pw_context_next',
+                      on_click=navigation.go_to_step, args=(mode, 1), disabled=not period_valid)
     with region_column, st.expander('세부 설정 · 배출·농도·건강·비용', expanded=False):
         if mode != 'research':
             inputs_ui.render_emission_settings(draft, capss, include_pollutant=False)
@@ -171,7 +178,11 @@ def render():
         render_impact_inputs(draft, document.get('calculation'))
         st.text_area('입력 근거 · 주요 가정', max_chars=4000, key='pw_input_note',
                      placeholder='예: 대상 비중의 출처, 아직 확인하지 못한 효율, 비교 목적')
-    if project and budget_tab.open:
+    if project:
+        step_summary.caption(f'{names.get(draft["region"], draft["region"])} · '
+                             f'{SPECIES_LABELS.get(draft["pollutant"], draft["pollutant"])} · '
+                             + (period_label(draft) if period_valid else '평가기간을 확인해 주세요.'))
+    if project and budget_tab.open and not result_tab.open:
         draft['name']=st.session_state.pw_name
         draft['plans']={key:deepcopy(st.session_state[package]) for key,package in PACKAGES.items()}
         draft['b_enabled']=st.session_state.pw_b_enabled
@@ -255,6 +266,10 @@ def render():
             render_acute_inputs(draft)
     with source_summary.container():
         planning_settings.render_summary(draft)
+    if project:
+        with scenario_tab:
+            st.button('③ 효과·근거 비교로 이동', key='pw_policy_next',
+                      on_click=navigation.go_to_step, args=(mode, 2))
     document = update_draft(document, draft)
     st.session_state.planning_documents[mode] = document
     versions = data.data_versions(mode, curve)
@@ -273,7 +288,7 @@ def render():
     if project:
         with save_slot:
             _save_plan(draft,document,mode,geo,curve,editor_pending,period_valid)
-        with scenario_tab:
+        with result_tab:
             results.render_downloads(draft,document,versions,names,geo,curve,inputs,editor_pending or not period_valid,revisions)
         return
     with save_tab, st.container(border=True, key='planning_save'):

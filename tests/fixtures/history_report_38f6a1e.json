@@ -1,0 +1,43 @@
+{
+  "baseline_commit": "38f6a1e00b3ce2dbda1f0576dd64c8e6352552c1",
+  "synthetic_record_hash": "150e3091a6645fb6fd19eab8f9e8f38a8179ac9a30feb5d5c46e701a3ac9a68c",
+  "output_sha256": {
+    "summary": "0b5e4927d2ea933a3e3cfbc5da300d2cb4af05cba33e2a5af76cc03960401d57",
+    "review_answer": "692fdc53b601943214905505c5bba83bbb7953333ae7d34d377fd9b4ce09a4b6",
+    "chart_svg": "5b083d69f5c7a4b2e7f397e077f90d2493844e5df1e4576d6d9382f4a2120797",
+    "model_daily_rows": "8282d14f507b15d968988b3504a6ccf0120a89d4372a33d3dd71bce0358e9f54",
+    "model_chart_svg": "812a3d76e571b687b3292564d3319510ed452a088e247effb1b197b982965fd8",
+    "fragment": "e7a217fa09b6176beb8071507f7c2414325eb378aef314b6d6a1676d65c7c005",
+    "html_report": "332d44f639d761d3382e26fcb85b7bcc78dff0371874b44c66f7c47a9ea9800e",
+    "csv_report": "c2ff522c6526572a63bf861c122989becb90cbe890c4c2a4d63ac55231325d1d"
+  },
+  "bundle": {
+    "record_hash": "150e3091a6645fb6fd19eab8f9e8f38a8179ac9a30feb5d5c46e701a3ac9a68c",
+    "region_name": "합성 서울 강남구",
+    "start": "2025-01-01",
+    "end": "2025-01-02",
+    "files": [
+      {
+        "format": "html",
+        "mime": "text/html",
+        "sha256": "332d44f639d761d3382e26fcb85b7bcc78dff0371874b44c66f7c47a9ea9800e",
+        "file_name": "question-history-11680-2025-01-01-2025-01-02-150e3091a664-332d44f639d761d3382e26fcb85b7bcc78dff0371874b44c66f7c47a9ea9800e.html",
+        "bytes": 25159
+      },
+      {
+        "format": "csv",
+        "mime": "text/csv",
+        "sha256": "c2ff522c6526572a63bf861c122989becb90cbe890c4c2a4d63ac55231325d1d",
+        "file_name": "question-history-11680-2025-01-01-2025-01-02-150e3091a664-c2ff522c6526572a63bf861c122989becb90cbe890c4c2a4d63ac55231325d1d.csv",
+        "bytes": 15272
+      },
+      {
+        "format": "json",
+        "mime": "application/json",
+        "sha256": "44a1a9cd895eeb89224bfff8f7d182191718cade6ae84f285b0dc357a310709b",
+        "file_name": "question-history-11680-2025-01-01-2025-01-02-150e3091a664-44a1a9cd895eeb89224bfff8f7d182191718cade6ae84f285b0dc357a310709b.json",
+        "bytes": 8830
+      }
+    ]
+  }
+}

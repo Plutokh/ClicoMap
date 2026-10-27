@@ -1,0 +1,728 @@
+[
+  {
+    "region": "26",
+    "interpretation": "conditional scenario; not policy outturn or a regional ranking",
+    "result": {
+      "version": "vehicle_cohorts_v1",
+      "scope": "hot_tailpipe_only",
+      "status": "conditional",
+      "policy_effect_validated": false,
+      "inventory_year": 2026,
+      "cohorts": [
+        {
+          "id": "26",
+          "vehicle_type": "passenger_small",
+          "fuel": "diesel",
+          "model_month": "2010-01",
+          "ambient_temperature_c": 15.0,
+          "reference_total_vkt_km": 91.2,
+          "reference_speed_bins": [
+            {
+              "speed_kmh": 30.9,
+              "vkt_share": 1.0
+            }
+          ],
+          "policy_total_vkt_km": 54.72,
+          "policy_speed_bins": [
+            {
+              "speed_kmh": 40.0,
+              "vkt_share": 1.0
+            }
+          ],
+          "device_reduction_fraction": {
+            "NOx": 0.0,
+            "PM2.5": 0.0
+          },
+          "device_basis": "Assumed no additional control",
+          "activity_basis": "도로 관측 기반 조건부 환산: 통과대수×대표 구간거리×차량군 배분비×관측 시간구간 반복횟수. 구간거리·연료/제작연월/규모 배분·반복·집계속도의 차량군 대표성은 확인한 가정입니다. 지점과 가로축의 공간·시간·차량군 결합은 검증되지 않았으며 시군구 전체 실측 VKT가 아닙니다.",
+          "assumption_note": "Reproduction scenario only: assumed segment length, fuel/model-month/size share, repeated observation windows and unmatched road/period average speed transfer.",
+          "road_observation_provenance": {
+            "status": "conditional_road_transfer",
+            "fleet_vkt_observed": false,
+            "fuel_model_month_join_verified": false,
+            "point_link_time_join_verified": false,
+            "speed_usage": "관측 도로 집계속도를 차량군의 단일 속도 구간으로 전용한 대용값",
+            "volume_observation": {
+              "region_code": "26",
+              "region": "부산",
+              "location": "1.연산교차로",
+              "direction": "부산시청→부산교대",
+              "window": "00~01시",
+              "period": "2024 조사일 패턴: 지점별 정확한 날짜 미연결",
+              "year": "2024",
+              "source_file": "busan_2024_volume.xlsx",
+              "source_page": "",
+              "source_row": "8",
+              "source_sheet": "부록1",
+              "id": "BS-8-14",
+              "class_scheme": "busan_separate_taxi",
+              "unit": "vehicles/window",
+              "station_number": "1",
+              "survey_hours": "24",
+              "observation_status": "within_verified_hours",
+              "total": 152.0,
+              "passenger": 53.0,
+              "van": 0.0,
+              "taxi": 81.0,
+              "bus_medium": 1.0,
+              "bus_large": 2.0,
+              "motorcycle": 10.0,
+              "truck_small": 5.0,
+              "truck_medium": 0.0,
+              "truck_large": 0.0,
+              "special": 0.0,
+              "speed_cell": null,
+              "source_sha256": "10439bc663ce80d0bf091f4dff15d78c8da6e50401bf34b25e979ef7dbad6d98",
+              "source_url": "https://www.busan.go.kr/depart/trafficcensus0101/1671093"
+            },
+            "speed_observation": {
+              "region_code": "26",
+              "region": "부산",
+              "location": "중앙대로 · 옛시청교차로~부산종합버스터미널",
+              "direction": "가는방향",
+              "window": "06시",
+              "period": "2024-10-01~2024-10-31 평일 평균",
+              "year": "2024",
+              "source_file": "busan_2024_speed.pdf",
+              "source_page": "42",
+              "source_row": "2",
+              "source_sheet": "",
+              "id": "BS-S42-1-6",
+              "speed_kmh": 30.9,
+              "speed_vehicle_scope": "passenger",
+              "source_length_km": 22.8,
+              "method": "하이패스 검지기·브랜드택시를 활용한 승용차 집계속도",
+              "unit": "km/h",
+              "quality_note": "",
+              "source_sha256": "842c86c56e38e71de526da28cb6e4ce78d374b9aa46570649d0d03e781d0f70f",
+              "source_url": "https://www.busan.go.kr/depart/trafficcensus0101/1671093"
+            },
+            "category": "total",
+            "distance_km": 1.5,
+            "fleet_fraction": 0.2,
+            "repetitions": 2,
+            "reference_total_vkt_km": 91.2,
+            "transfer_note": "Reproduction scenario only: assumed segment length, fuel/model-month/size share, repeated observation windows and unmatched road/period average speed transfer.",
+            "scope": "선택한 관측 지점·방향·시간구간을 가정한 횟수만큼 반복; 시군구 전체나 24시간으로 확대하지 않음"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "id": "26",
+          "pollutant": "NOx",
+          "reference_kg": 0.2194907448003136,
+          "policy_kg": 0.10914182019221846,
+          "reduction_kg": 0.11034892460809514,
+          "reference_weighted_ef_g_km": 2.005580635967778,
+          "policy_weighted_ef_g_km": 1.6621256730052762,
+          "deterioration_multiplier": 1.2,
+          "factor_ids": [
+            "capss7-049"
+          ],
+          "source_pages": [
+            366
+          ],
+          "source_sha256": [
+            "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+          ]
+        },
+        {
+          "id": "26",
+          "pollutant": "PM2.5",
+          "reference_kg": 0.0016351493089779478,
+          "policy_kg": 0.0008981935840062197,
+          "reduction_kg": 0.0007369557249717281,
+          "reference_weighted_ef_g_km": 0.011952845825862191,
+          "policy_weighted_ef_g_km": 0.010942904288574803,
+          "deterioration_multiplier": 1.5,
+          "factor_ids": [
+            "capss7-060"
+          ],
+          "source_pages": [
+            366
+          ],
+          "source_sha256": [
+            "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+          ]
+        }
+      ],
+      "totals": {
+        "NOx": {
+          "reference_kg": 0.2194907448003136,
+          "policy_kg": 0.10914182019221846,
+          "reduction_kg": 0.11034892460809514
+        },
+        "PM2.5": {
+          "reference_kg": 0.0016351493089779478,
+          "policy_kg": 0.0008981935840062197,
+          "reduction_kg": 0.0007369557249717281
+        }
+      },
+      "assumptions": [
+        "도로 관측 기반 조건부 환산: 통과대수×대표 구간거리×차량군 배분비×관측 시간구간 반복횟수. 구간거리·연료/제작연월/규모 배분·반복·집계속도의 차량군 대표성은 확인한 가정입니다. 지점과 가로축의 공간·시간·차량군 결합은 검증되지 않았으며 시군구 전체 실측 VKT가 아닙니다.",
+        "Reproduction scenario only: assumed segment length, fuel/model-month/size share, repeated observation windows and unmatched road/period average speed transfer.",
+        "Assumed no additional control",
+        "차령은 평가연도−제작연도로 근사했습니다. 열화 규칙: CAPSS VII PDF176~177.",
+        "제작 2000년 이전에는 편람 설명에 따라 추가 열화를 적용하지 않았습니다.",
+        "속도별 비중은 VKT 가중치입니다. 시간·지점 단순 빈도와 다릅니다.",
+        "방법 전용 조건부 계산이며 CAPSS2023 공식 재고 재현·실제 정책 인과효과 검증이 아닙니다."
+      ],
+      "excluded_components": [
+        "냉간 시동 배출",
+        "타이어·브레이크 마모·도로 재비산",
+        "역외 발전·차량 제조 배출",
+        "대기 중 2차 생성·이동·농도 변화",
+        "건강편익·사회적 순편익"
+      ],
+      "ambient_pm25_change": null,
+      "health_benefit": null
+    },
+    "factors": [
+      {
+        "id": "capss7-049",
+        "vehicle_type": "passenger_small",
+        "fuel": "diesel",
+        "pollutant": "NOx",
+        "model_start": "2006-01",
+        "model_end": "2010-12",
+        "speed_min_kmh": 5,
+        "speed_max_kmh": 120,
+        "speed_min_inclusive": true,
+        "speed_max_inclusive": true,
+        "temperature_min_c": 10,
+        "temperature_max_c": 20,
+        "formula": {
+          "kind": "power",
+          "a": 24.3491,
+          "b": -0.7277
+        },
+        "pm_scale": 1,
+        "source_page": 366,
+        "source_sha256": "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37",
+        "source_url": "https://www.air.go.kr/article/view.do?articleId=491&boardId=8&currentPageNo=1&menuId=49"
+      },
+      {
+        "id": "capss7-060",
+        "vehicle_type": "passenger_small",
+        "fuel": "diesel",
+        "pollutant": "PM2.5",
+        "model_start": "2006-01",
+        "model_end": "2010-12",
+        "speed_min_kmh": 5,
+        "speed_max_kmh": 120,
+        "speed_min_inclusive": true,
+        "speed_max_inclusive": true,
+        "temperature_min_c": null,
+        "temperature_max_c": null,
+        "formula": {
+          "kind": "power",
+          "a": 0.042,
+          "b": -0.342
+        },
+        "pm_scale": 0.92,
+        "source_page": 366,
+        "source_sha256": "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37",
+        "source_url": "https://www.air.go.kr/article/view.do?articleId=491&boardId=8&currentPageNo=1&menuId=49"
+      }
+    ],
+    "versions": {
+      "existing": {
+        "bundle": "road_expansion_2026-10-22",
+        "factors_sha256": "418092ad983192ecd12c7ca6393a55b34a887fe638f75924697a47030e37f095",
+        "activity_sha256": "3b5f440609d13b7a35217a64f9b258cc5d1ccb96a8dcf026e43b33e5a1ef2562"
+      },
+      "roads": {
+        "bundle": "regional_roads_2026-10-22",
+        "volume_records.csv": "a2cf793f90bd95b42c86940da458b0999e27d2cc2c8e7aed745ab8a0d3606ecd",
+        "speed_records.csv": "96012ea2796c65a0b4563e4398b5322b3e49db1351f750c9b55681a2239afe54",
+        "source_manifest.json": "d58b3f8946db797ec7278827b328cce6edf23474f1241e75bf0caa2fca70217d",
+        "join_assessment.json": "4453b3fcb08590a185b6dfc9b4d07580e3487f1e168f69f702cee82751a74af6"
+      }
+    }
+  },
+  {
+    "region": "27",
+    "interpretation": "conditional scenario; not policy outturn or a regional ranking",
+    "result": {
+      "version": "vehicle_cohorts_v1",
+      "scope": "hot_tailpipe_only",
+      "status": "conditional",
+      "policy_effect_validated": false,
+      "inventory_year": 2026,
+      "cohorts": [
+        {
+          "id": "27",
+          "vehicle_type": "passenger_small",
+          "fuel": "diesel",
+          "model_month": "2010-01",
+          "ambient_temperature_c": 15.0,
+          "reference_total_vkt_km": 43474.8,
+          "reference_speed_bins": [
+            {
+              "speed_kmh": 44.0,
+              "vkt_share": 1.0
+            }
+          ],
+          "policy_total_vkt_km": 26084.88,
+          "policy_speed_bins": [
+            {
+              "speed_kmh": 40.0,
+              "vkt_share": 1.0
+            }
+          ],
+          "device_reduction_fraction": {
+            "NOx": 0.0,
+            "PM2.5": 0.0
+          },
+          "device_basis": "Assumed no additional control",
+          "activity_basis": "도로 관측 기반 조건부 환산: 통과대수×대표 구간거리×차량군 배분비×관측 시간구간 반복횟수. 구간거리·연료/제작연월/규모 배분·반복·집계속도의 차량군 대표성은 확인한 가정입니다. 지점과 가로축의 공간·시간·차량군 결합은 검증되지 않았으며 시군구 전체 실측 VKT가 아닙니다.",
+          "assumption_note": "Reproduction scenario only: assumed segment length, fuel/model-month/size share, repeated observation windows and unmatched road/period average speed transfer.",
+          "road_observation_provenance": {
+            "status": "conditional_road_transfer",
+            "fleet_vkt_observed": false,
+            "fuel_model_month_join_verified": false,
+            "point_link_time_join_verified": false,
+            "speed_usage": "관측 도로 집계속도를 차량군의 단일 속도 구간으로 전용한 대용값",
+            "volume_observation": {
+              "region_code": "27",
+              "region": "대구",
+              "location": "신천대로",
+              "direction": "양방향",
+              "window": "07~19시 (12시간)",
+              "period": "2024-10-24",
+              "year": "2024",
+              "source_file": "daegu_2024_report.pdf",
+              "source_page": "32",
+              "source_row": "3",
+              "source_sheet": "",
+              "id": "DG-V32-2",
+              "class_scheme": "daegu_combined_taxi",
+              "unit": "vehicles/12h",
+              "station_number": "",
+              "survey_hours": "",
+              "observation_status": "",
+              "total": 72458.0,
+              "passenger": 63054.0,
+              "van": 944.0,
+              "taxi": null,
+              "bus_medium": 144.0,
+              "bus_large": 447.0,
+              "motorcycle": 0.0,
+              "truck_small": 6794.0,
+              "truck_medium": 525.0,
+              "truck_large": 550.0,
+              "special": null,
+              "speed_cell": null,
+              "source_sha256": "2773df38e3b952174d9a0d315dffd6d712b158a0b06c67d2b55a5ac1f3e1211c",
+              "source_url": "https://car.daegu.go.kr/board/trafficData/17"
+            },
+            "speed_observation": {
+              "region_code": "27",
+              "region": "대구",
+              "location": "공항로팔공로 · 침산교->파군재",
+              "direction": "정방향",
+              "window": "00시",
+              "period": "2024-10-24",
+              "year": "2024",
+              "source_file": "daegu_speed_20241024.json",
+              "source_page": "",
+              "source_row": "1",
+              "source_sheet": "",
+              "id": "DG-S1-1-R1-0",
+              "speed_kmh": 44.0,
+              "speed_vehicle_scope": "general_vehicle",
+              "source_length_km": null,
+              "method": "공개 가로별 시간대 집계속도: 원문 차량별 분류 없음",
+              "unit": "km/h",
+              "quality_note": "",
+              "source_sha256": "cc4875aaa2c2068805dcdeedbd2515d15d316c4b2531a3d470327fca067aded4",
+              "source_url": "https://car.daegu.go.kr/board/speedStat"
+            },
+            "category": "total",
+            "distance_km": 1.5,
+            "fleet_fraction": 0.2,
+            "repetitions": 2,
+            "reference_total_vkt_km": 43474.8,
+            "transfer_note": "Reproduction scenario only: assumed segment length, fuel/model-month/size share, repeated observation windows and unmatched road/period average speed transfer.",
+            "scope": "선택한 관측 지점·방향·시간구간을 가정한 횟수만큼 반복; 시군구 전체나 24시간으로 확대하지 않음"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "id": "27",
+          "pollutant": "NOx",
+          "reference_kg": 80.90236909991889,
+          "policy_kg": 52.027618470314245,
+          "reduction_kg": 28.87475062960464,
+          "reference_weighted_ef_g_km": 1.5507521809553828,
+          "policy_weighted_ef_g_km": 1.6621256730052762,
+          "deterioration_multiplier": 1.2,
+          "factor_ids": [
+            "capss7-049"
+          ],
+          "source_pages": [
+            366
+          ],
+          "source_sha256": [
+            "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+          ]
+        },
+        {
+          "id": "27",
+          "pollutant": "PM2.5",
+          "reference_kg": 0.6907249667988887,
+          "policy_kg": 0.4281665178284386,
+          "reduction_kg": 0.2625584489704501,
+          "reference_weighted_ef_g_km": 0.010591959277541453,
+          "policy_weighted_ef_g_km": 0.010942904288574803,
+          "deterioration_multiplier": 1.5,
+          "factor_ids": [
+            "capss7-060"
+          ],
+          "source_pages": [
+            366
+          ],
+          "source_sha256": [
+            "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+          ]
+        }
+      ],
+      "totals": {
+        "NOx": {
+          "reference_kg": 80.90236909991889,
+          "policy_kg": 52.027618470314245,
+          "reduction_kg": 28.87475062960464
+        },
+        "PM2.5": {
+          "reference_kg": 0.6907249667988887,
+          "policy_kg": 0.4281665178284386,
+          "reduction_kg": 0.2625584489704501
+        }
+      },
+      "assumptions": [
+        "도로 관측 기반 조건부 환산: 통과대수×대표 구간거리×차량군 배분비×관측 시간구간 반복횟수. 구간거리·연료/제작연월/규모 배분·반복·집계속도의 차량군 대표성은 확인한 가정입니다. 지점과 가로축의 공간·시간·차량군 결합은 검증되지 않았으며 시군구 전체 실측 VKT가 아닙니다.",
+        "Reproduction scenario only: assumed segment length, fuel/model-month/size share, repeated observation windows and unmatched road/period average speed transfer.",
+        "Assumed no additional control",
+        "차령은 평가연도−제작연도로 근사했습니다. 열화 규칙: CAPSS VII PDF176~177.",
+        "제작 2000년 이전에는 편람 설명에 따라 추가 열화를 적용하지 않았습니다.",
+        "속도별 비중은 VKT 가중치입니다. 시간·지점 단순 빈도와 다릅니다.",
+        "방법 전용 조건부 계산이며 CAPSS2023 공식 재고 재현·실제 정책 인과효과 검증이 아닙니다."
+      ],
+      "excluded_components": [
+        "냉간 시동 배출",
+        "타이어·브레이크 마모·도로 재비산",
+        "역외 발전·차량 제조 배출",
+        "대기 중 2차 생성·이동·농도 변화",
+        "건강편익·사회적 순편익"
+      ],
+      "ambient_pm25_change": null,
+      "health_benefit": null
+    },
+    "factors": [
+      {
+        "id": "capss7-049",
+        "vehicle_type": "passenger_small",
+        "fuel": "diesel",
+        "pollutant": "NOx",
+        "model_start": "2006-01",
+        "model_end": "2010-12",
+        "speed_min_kmh": 5,
+        "speed_max_kmh": 120,
+        "speed_min_inclusive": true,
+        "speed_max_inclusive": true,
+        "temperature_min_c": 10,
+        "temperature_max_c": 20,
+        "formula": {
+          "kind": "power",
+          "a": 24.3491,
+          "b": -0.7277
+        },
+        "pm_scale": 1,
+        "source_page": 366,
+        "source_sha256": "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37",
+        "source_url": "https://www.air.go.kr/article/view.do?articleId=491&boardId=8&currentPageNo=1&menuId=49"
+      },
+      {
+        "id": "capss7-060",
+        "vehicle_type": "passenger_small",
+        "fuel": "diesel",
+        "pollutant": "PM2.5",
+        "model_start": "2006-01",
+        "model_end": "2010-12",
+        "speed_min_kmh": 5,
+        "speed_max_kmh": 120,
+        "speed_min_inclusive": true,
+        "speed_max_inclusive": true,
+        "temperature_min_c": null,
+        "temperature_max_c": null,
+        "formula": {
+          "kind": "power",
+          "a": 0.042,
+          "b": -0.342
+        },
+        "pm_scale": 0.92,
+        "source_page": 366,
+        "source_sha256": "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37",
+        "source_url": "https://www.air.go.kr/article/view.do?articleId=491&boardId=8&currentPageNo=1&menuId=49"
+      }
+    ],
+    "versions": {
+      "existing": {
+        "bundle": "road_expansion_2026-10-22",
+        "factors_sha256": "418092ad983192ecd12c7ca6393a55b34a887fe638f75924697a47030e37f095",
+        "activity_sha256": "3b5f440609d13b7a35217a64f9b258cc5d1ccb96a8dcf026e43b33e5a1ef2562"
+      },
+      "roads": {
+        "bundle": "regional_roads_2026-10-22",
+        "volume_records.csv": "a2cf793f90bd95b42c86940da458b0999e27d2cc2c8e7aed745ab8a0d3606ecd",
+        "speed_records.csv": "96012ea2796c65a0b4563e4398b5322b3e49db1351f750c9b55681a2239afe54",
+        "source_manifest.json": "d58b3f8946db797ec7278827b328cce6edf23474f1241e75bf0caa2fca70217d",
+        "join_assessment.json": "4453b3fcb08590a185b6dfc9b4d07580e3487f1e168f69f702cee82751a74af6"
+      }
+    }
+  },
+  {
+    "region": "28",
+    "interpretation": "conditional scenario; not policy outturn or a regional ranking",
+    "result": {
+      "version": "vehicle_cohorts_v1",
+      "scope": "hot_tailpipe_only",
+      "status": "conditional",
+      "policy_effect_validated": false,
+      "inventory_year": 2026,
+      "cohorts": [
+        {
+          "id": "28",
+          "vehicle_type": "passenger_small",
+          "fuel": "diesel",
+          "model_month": "2010-01",
+          "ambient_temperature_c": 15.0,
+          "reference_total_vkt_km": 1873.2,
+          "reference_speed_bins": [
+            {
+              "speed_kmh": 22.0,
+              "vkt_share": 1.0
+            }
+          ],
+          "policy_total_vkt_km": 1123.92,
+          "policy_speed_bins": [
+            {
+              "speed_kmh": 40.0,
+              "vkt_share": 1.0
+            }
+          ],
+          "device_reduction_fraction": {
+            "NOx": 0.0,
+            "PM2.5": 0.0
+          },
+          "device_basis": "Assumed no additional control",
+          "activity_basis": "도로 관측 기반 조건부 환산: 통과대수×대표 구간거리×차량군 배분비×관측 시간구간 반복횟수. 구간거리·연료/제작연월/규모 배분·반복·집계속도의 차량군 대표성은 확인한 가정입니다. 지점과 가로축의 공간·시간·차량군 결합은 검증되지 않았으며 시군구 전체 실측 VKT가 아닙니다.",
+          "assumption_note": "Reproduction scenario only: assumed segment length, fuel/model-month/size share, repeated observation windows and unmatched road/period average speed transfer.",
+          "road_observation_provenance": {
+            "status": "conditional_road_transfer",
+            "fleet_vkt_observed": false,
+            "fuel_model_month_join_verified": false,
+            "point_link_time_join_verified": false,
+            "speed_usage": "관측 도로 집계속도를 차량군의 단일 속도 구간으로 전용한 대용값",
+            "volume_observation": {
+              "region_code": "28",
+              "region": "인천",
+              "location": "부이사거리동측",
+              "direction": "양방향 집계",
+              "window": "07시~익일07시 (24시간)",
+              "period": "2024-10-17/18 본조사·10-31 보완·12-05 추가: 지점별 날짜 미연결",
+              "year": "2024",
+              "source_file": "incheon_2024_part1.pdf",
+              "source_page": "37",
+              "source_row": "1",
+              "source_sheet": "",
+              "id": "IC-V37-0-0",
+              "class_scheme": "incheon_total_only",
+              "unit": "vehicles/survey_day",
+              "station_number": "",
+              "survey_hours": "",
+              "observation_status": "",
+              "total": 3122.0,
+              "passenger": null,
+              "van": null,
+              "taxi": null,
+              "bus_medium": null,
+              "bus_large": null,
+              "motorcycle": null,
+              "truck_small": null,
+              "truck_medium": null,
+              "truck_large": null,
+              "special": null,
+              "speed_cell": null,
+              "source_sha256": "0f7ed0edc235ab3d5cad9a3e1d653a0e9c58583b5ffc7f528c82f4f7e7a4ca06",
+              "source_url": "https://www.incheon.go.kr/traffic/TR060002/3008364"
+            },
+            "speed_observation": {
+              "region_code": "28",
+              "region": "인천",
+              "location": "가정로 · 가현사거리↔가좌삼거리",
+              "direction": "양방향 평균",
+              "window": "07~09시",
+              "period": "2024년: 도로별 시험차량 조사 또는 표준노드링크 집계",
+              "year": "2024",
+              "source_file": "incheon_2024_part1.pdf",
+              "source_page": "55",
+              "source_row": "2",
+              "source_sheet": "",
+              "id": "IC-S55-1-0-0",
+              "speed_kmh": 22.0,
+              "speed_vehicle_scope": "general_vehicle",
+              "source_length_km": null,
+              "method": "시험차량·표준노드링크 혼합: 개별 도로 자료원 미분리",
+              "unit": "km/h",
+              "quality_note": "",
+              "source_sha256": "0f7ed0edc235ab3d5cad9a3e1d653a0e9c58583b5ffc7f528c82f4f7e7a4ca06",
+              "source_url": "https://www.incheon.go.kr/traffic/TR060002/3008364"
+            },
+            "category": "total",
+            "distance_km": 1.5,
+            "fleet_fraction": 0.2,
+            "repetitions": 2,
+            "reference_total_vkt_km": 1873.2,
+            "transfer_note": "Reproduction scenario only: assumed segment length, fuel/model-month/size share, repeated observation windows and unmatched road/period average speed transfer.",
+            "scope": "선택한 관측 지점·방향·시간구간을 가정한 횟수만큼 반복; 시군구 전체나 24시간으로 확대하지 않음"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "id": "28",
+          "pollutant": "NOx",
+          "reference_kg": 5.772544953090135,
+          "policy_kg": 2.2417155436849083,
+          "reduction_kg": 3.5308294094052264,
+          "reference_weighted_ef_g_km": 2.568040853926496,
+          "policy_weighted_ef_g_km": 1.6621256730052762,
+          "deterioration_multiplier": 1.2,
+          "factor_ids": [
+            "capss7-049"
+          ],
+          "source_pages": [
+            366
+          ],
+          "source_sha256": [
+            "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+          ]
+        },
+        {
+          "id": "28",
+          "pollutant": "PM2.5",
+          "reference_kg": 0.03772280417002316,
+          "policy_kg": 0.01844842348202249,
+          "reduction_kg": 0.01927438068800067,
+          "reference_weighted_ef_g_km": 0.013425441017162488,
+          "policy_weighted_ef_g_km": 0.010942904288574803,
+          "deterioration_multiplier": 1.5,
+          "factor_ids": [
+            "capss7-060"
+          ],
+          "source_pages": [
+            366
+          ],
+          "source_sha256": [
+            "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37"
+          ]
+        }
+      ],
+      "totals": {
+        "NOx": {
+          "reference_kg": 5.772544953090135,
+          "policy_kg": 2.2417155436849083,
+          "reduction_kg": 3.5308294094052264
+        },
+        "PM2.5": {
+          "reference_kg": 0.03772280417002316,
+          "policy_kg": 0.01844842348202249,
+          "reduction_kg": 0.01927438068800067
+        }
+      },
+      "assumptions": [
+        "도로 관측 기반 조건부 환산: 통과대수×대표 구간거리×차량군 배분비×관측 시간구간 반복횟수. 구간거리·연료/제작연월/규모 배분·반복·집계속도의 차량군 대표성은 확인한 가정입니다. 지점과 가로축의 공간·시간·차량군 결합은 검증되지 않았으며 시군구 전체 실측 VKT가 아닙니다.",
+        "Reproduction scenario only: assumed segment length, fuel/model-month/size share, repeated observation windows and unmatched road/period average speed transfer.",
+        "Assumed no additional control",
+        "차령은 평가연도−제작연도로 근사했습니다. 열화 규칙: CAPSS VII PDF176~177.",
+        "제작 2000년 이전에는 편람 설명에 따라 추가 열화를 적용하지 않았습니다.",
+        "속도별 비중은 VKT 가중치입니다. 시간·지점 단순 빈도와 다릅니다.",
+        "방법 전용 조건부 계산이며 CAPSS2023 공식 재고 재현·실제 정책 인과효과 검증이 아닙니다."
+      ],
+      "excluded_components": [
+        "냉간 시동 배출",
+        "타이어·브레이크 마모·도로 재비산",
+        "역외 발전·차량 제조 배출",
+        "대기 중 2차 생성·이동·농도 변화",
+        "건강편익·사회적 순편익"
+      ],
+      "ambient_pm25_change": null,
+      "health_benefit": null
+    },
+    "factors": [
+      {
+        "id": "capss7-049",
+        "vehicle_type": "passenger_small",
+        "fuel": "diesel",
+        "pollutant": "NOx",
+        "model_start": "2006-01",
+        "model_end": "2010-12",
+        "speed_min_kmh": 5,
+        "speed_max_kmh": 120,
+        "speed_min_inclusive": true,
+        "speed_max_inclusive": true,
+        "temperature_min_c": 10,
+        "temperature_max_c": 20,
+        "formula": {
+          "kind": "power",
+          "a": 24.3491,
+          "b": -0.7277
+        },
+        "pm_scale": 1,
+        "source_page": 366,
+        "source_sha256": "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37",
+        "source_url": "https://www.air.go.kr/article/view.do?articleId=491&boardId=8&currentPageNo=1&menuId=49"
+      },
+      {
+        "id": "capss7-060",
+        "vehicle_type": "passenger_small",
+        "fuel": "diesel",
+        "pollutant": "PM2.5",
+        "model_start": "2006-01",
+        "model_end": "2010-12",
+        "speed_min_kmh": 5,
+        "speed_max_kmh": 120,
+        "speed_min_inclusive": true,
+        "speed_max_inclusive": true,
+        "temperature_min_c": null,
+        "temperature_max_c": null,
+        "formula": {
+          "kind": "power",
+          "a": 0.042,
+          "b": -0.342
+        },
+        "pm_scale": 0.92,
+        "source_page": 366,
+        "source_sha256": "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37",
+        "source_url": "https://www.air.go.kr/article/view.do?articleId=491&boardId=8&currentPageNo=1&menuId=49"
+      }
+    ],
+    "versions": {
+      "existing": {
+        "bundle": "road_expansion_2026-10-22",
+        "factors_sha256": "418092ad983192ecd12c7ca6393a55b34a887fe638f75924697a47030e37f095",
+        "activity_sha256": "3b5f440609d13b7a35217a64f9b258cc5d1ccb96a8dcf026e43b33e5a1ef2562"
+      },
+      "roads": {
+        "bundle": "regional_roads_2026-10-22",
+        "volume_records.csv": "a2cf793f90bd95b42c86940da458b0999e27d2cc2c8e7aed745ab8a0d3606ecd",
+        "speed_records.csv": "96012ea2796c65a0b4563e4398b5322b3e49db1351f750c9b55681a2239afe54",
+        "source_manifest.json": "d58b3f8946db797ec7278827b328cce6edf23474f1241e75bf0caa2fca70217d",
+        "join_assessment.json": "4453b3fcb08590a185b6dfc9b4d07580e3487f1e168f69f702cee82751a74af6"
+      }
+    }
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "venturi_lnb_KR101745427B1.pdf",
+      "title": "KR101745427B1 등록특허 첨부 저녹스버너 검사결과서 사본",
+      "locator": "PDF18쪽 도면8, 결과서15A-10의 1~3절",
+      "status": "특허 첨부 검사결과서 사본; KECO 직접 배포 원본 미확보",
+      "path": "clicomap/data/raw/field_costs_2026-10-23/venturi_lnb_KR101745427B1.pdf",
+      "sha256": "43f694a6cd578188781faff19306cb23ff98f15100d9a99ab9f57ace12ece1ab",
+      "bytes": 832543,
+      "url": "https://patentimages.storage.googleapis.com/44/d2/e4/db71cc1c5427bc/KR101745427B1.pdf",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-10-23T07:50:33.734815+00:00"
+    },
+    {
+      "id": "keco_lnb_models_2026-02-13.xlsx",
+      "title": "KECO 저녹스버너 인정모델 현황 2026.2.",
+      "locator": "저녹스버너 설치지원사업 인정모델!A230:Z230",
+      "status": "공식 목록의 2026-02-13 스냅샷; 현재 재검사 성능표 아님",
+      "path": "clicomap/data/raw/field_costs_2026-10-23/keco_lnb_models_2026-02-13.xlsx",
+      "sha256": "a5dcbe756723aa20535b2d7739fdf310f7ef36be14535ddc4645d34eac93a2ec",
+      "bytes": 156034,
+      "url": "https://www.keco.or.kr/download.do?uuid=7ef7c3a4-0d37-4e1e-b126-c5ba37bcdf33.xlsx",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-10-23T07:45:51.780790+00:00"
+    },
+    {
+      "id": "keco_lnb_2026_page.html",
+      "title": "한국환경공단 저녹스버너 인정모델 현황 공지",
+      "locator": "article_seq=99079; 게시일2026-02-13, 첨부 XLSX 링크",
+      "status": "공식 공지; 목록의 게시 시점과 출처 확인",
+      "path": "clicomap/data/raw/field_costs_2026-10-23/keco_lnb_2026_page.html",
+      "sha256": "7862d85da0b862584944082878427688646952fb480ff406d2a58d4c850251fa",
+      "bytes": 172547,
+      "url": "https://www.keco.or.kr/web/lay1/bbs/S1T197C1136/A/101/view.do?article_seq=99079&condition=&cpage=1&keyword=&rows=10",
+      "request_method": "GET",
+      "retrieved_at_utc": "2026-10-23T07:45:22.539645+00:00"
+    }
+  ]
+}
