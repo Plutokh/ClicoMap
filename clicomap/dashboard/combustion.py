@@ -51,9 +51,12 @@ def render():
             value=float(Decimal(str(percent))/100)
         controls[pollutant]=value
     st.caption('미입력 효율을0으로 채우지 않습니다. 효율0%도 명시적 가정입니다. 저녹스 버너·연식·용량·기동별 현장 계수는 아직 없습니다.')
+    from clicomap.dashboard.joint_stationary import controls as joint_controls
+    extra_controls,particle_boundary=joint_controls()
     catalog=grid_catalog(power,actuals)
     pids=st.multiselect('전력 상류 배출 시나리오',list(catalog),
-        default=['kei21_coal_0','kei21_lng_cc_6','komipo25_0'],format_func=lambda x:catalog[x]['label'],key='cb_grid')
+        default=['kei21_coal_0','kei21_lng_cc_6'],format_func=lambda x:catalog[x]['label'],key='cb_grid')
+    st.caption('기본은8종 계수가 같은 표에 있는2018 연구 시나리오입니다. 최신2025 발전사 실적도 선택할 수 있으며, 공개되지 않은 물질은 과거 계수로 채우지 않습니다.')
     transfer=st.checkbox('발전원·연도의 전용은 대용 시나리오이며 전국 평균·한계계수가 아님을 확인합니다',key='cb_transfer')
     ratio=st.number_input('연소 비교 발전량→현장 공급비 (사용자 가정)',min_value=.01,max_value=1.,value=.94,step=.01,key='cb_ratio')
     if st.checkbox('공개 보고·대용계수·사용자 가정과 미산출 경계를 확인했습니다',key='cb_confirm'):
@@ -65,6 +68,9 @@ def render():
         except ValueError as exc:st.info(str(exc))
         else:
             st.warning('조건부 질량 비교입니다. 양수는 순감축, 음수는 증가. 방지 전 잠재대체를 배출구 감축량으로 해석하지 않습니다.')
+            from clicomap.dashboard.joint_stationary import render as render_joint
+            render_joint(data,site,power,actuals,doc,extra_controls,particle_boundary)
+            st.subheader('기존 NOx·PM2.5 상세 계산')
             cols={'profile':'발전원 대용','pollutant':'물질','uncontrolled_potential_replaced_kg':'방지 전 잠재 kg',
                 'conditional_outlet_replaced_kg':'조건부 배출구 kg','upstream_change_kg':'상류 증감 kg',
                 'conditional_net_replaced_kg':'조건부 순감축 kg'}

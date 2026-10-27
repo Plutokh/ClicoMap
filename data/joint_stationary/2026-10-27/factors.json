@@ -1,0 +1,353 @@
+{
+  "bc": {
+    "coefficient": null,
+    "evidence": "BC는 입자상 연소성분. 편람의 해당 부문·연료별 수치 질량분율 미제공. BC⊆PM2.5인 배출 경계 가정 아래 0≤BC≤PM2.5의 부분식별 범위만 계산.",
+    "locator": "PDF325~326/인쇄297~298",
+    "source_id": "capss_manual_vii.pdf"
+  },
+  "fuel_factors": {
+    "industrial_lng_boiler": {
+      "basis": "국내 인벤토리 편람 계수 전용; 현장 실측 계수 아님",
+      "coefficients": {
+        "CO": 1.344,
+        "NH3": 0.051,
+        "NOx": 3.7,
+        "PM10": 0.03,
+        "PM2.5": 0.03,
+        "SOx": 0.01,
+        "TSP": 0.03,
+        "VOC": 0.18
+      },
+      "controlled": false,
+      "edition_year": 2025,
+      "field_measurement_year": null,
+      "id": "industrial_lng_boiler",
+      "label": "제조업 1·2·3종 LNG 보일러",
+      "locator": "PDF66/인쇄38",
+      "source_id": "capss_manual_vii.pdf",
+      "unit": "kg/1000m3"
+    },
+    "industrial_lng_furnace": {
+      "basis": "국내 인벤토리 편람 계수 전용; 현장 실측 계수 아님",
+      "coefficients": {
+        "CO": 1.344,
+        "NH3": 0.051,
+        "NOx": 3.7,
+        "PM10": 0.03,
+        "PM2.5": 0.03,
+        "SOx": 0.01,
+        "TSP": 0.03,
+        "VOC": 0.18
+      },
+      "controlled": false,
+      "edition_year": 2025,
+      "field_measurement_year": null,
+      "id": "industrial_lng_furnace",
+      "label": "제조업 LNG 공정로",
+      "locator": "PDF70/인쇄42",
+      "source_id": "capss_manual_vii.pdf",
+      "unit": "kg/1000m3"
+    },
+    "residential_lng_boiler": {
+      "basis": "국내 인벤토리 편람 계수 전용; 현장 실측 계수 아님",
+      "coefficients": {
+        "CO": 1.344,
+        "NH3": 0.051,
+        "NOx": 3.7,
+        "PM10": 0.03,
+        "PM2.5": 0.03,
+        "SOx": 0.01,
+        "TSP": 0.03,
+        "VOC": 0.18
+      },
+      "controlled": false,
+      "edition_year": 2025,
+      "field_measurement_year": null,
+      "id": "residential_lng_boiler",
+      "label": "주거용 1·2·3종 LNG 보일러",
+      "locator": "PDF54/인쇄26",
+      "source_id": "capss_manual_vii.pdf",
+      "unit": "kg/1000m3"
+    }
+  },
+  "grid_factors": {
+    "kei21_biomass_14": {
+      "activity_year": 2018,
+      "basis": "2018 실적 기반 연구 산정·발전원별 대용 포함; 전국 한계계수 아님",
+      "coefficients": {
+        "CO": 0.001,
+        "NH3": 0.0,
+        "NOx": 0.548,
+        "PM10": 0.018,
+        "PM2.5": 0.007,
+        "SOx": 0.043,
+        "TSP": 0.022,
+        "VOC": 0.0
+      },
+      "fuel": "biomass",
+      "id": "kei21_biomass_14",
+      "label": "바이오매스 준공2011~2018",
+      "locator": "PDF79/인쇄49 표3-10·각주40~41",
+      "rounding_quantum_kg_mwh": 0.001,
+      "source_id": "kei_power_2021.pdf",
+      "unit": "kg/MWh"
+    },
+    "kei21_coal_0": {
+      "activity_year": 2018,
+      "basis": "2018 실적 기반 연구 산정·발전원별 대용 포함; 전국 한계계수 아님",
+      "coefficients": {
+        "CO": 0.101,
+        "NH3": 0.0,
+        "NOx": 0.462,
+        "PM10": 0.014,
+        "PM2.5": 0.011,
+        "SOx": 0.317,
+        "TSP": 0.015,
+        "VOC": 0.015
+      },
+      "fuel": "coal",
+      "id": "kei21_coal_0",
+      "label": "석탄 준공~1990",
+      "locator": "PDF79/인쇄49 표3-10·각주40~41",
+      "rounding_quantum_kg_mwh": 0.001,
+      "source_id": "kei_power_2021.pdf",
+      "unit": "kg/MWh"
+    },
+    "kei21_coal_1": {
+      "activity_year": 2018,
+      "basis": "2018 실적 기반 연구 산정·발전원별 대용 포함; 전국 한계계수 아님",
+      "coefficients": {
+        "CO": 0.103,
+        "NH3": 0.0,
+        "NOx": 0.253,
+        "PM10": 0.014,
+        "PM2.5": 0.011,
+        "SOx": 0.326,
+        "TSP": 0.015,
+        "VOC": 0.016
+      },
+      "fuel": "coal",
+      "id": "kei21_coal_1",
+      "label": "석탄 준공1991~2000",
+      "locator": "PDF79/인쇄49 표3-10·각주40~41",
+      "rounding_quantum_kg_mwh": 0.001,
+      "source_id": "kei_power_2021.pdf",
+      "unit": "kg/MWh"
+    },
+    "kei21_coal_2": {
+      "activity_year": 2018,
+      "basis": "2018 실적 기반 연구 산정·발전원별 대용 포함; 전국 한계계수 아님",
+      "coefficients": {
+        "CO": 0.098,
+        "NH3": 0.0,
+        "NOx": 0.185,
+        "PM10": 0.012,
+        "PM2.5": 0.01,
+        "SOx": 0.183,
+        "TSP": 0.012,
+        "VOC": 0.012
+      },
+      "fuel": "coal",
+      "id": "kei21_coal_2",
+      "label": "석탄 준공2001~2010",
+      "locator": "PDF79/인쇄49 표3-10·각주40~41",
+      "rounding_quantum_kg_mwh": 0.001,
+      "source_id": "kei_power_2021.pdf",
+      "unit": "kg/MWh"
+    },
+    "kei21_coal_3": {
+      "activity_year": 2018,
+      "basis": "2018 실적 기반 연구 산정·발전원별 대용 포함; 전국 한계계수 아님",
+      "coefficients": {
+        "CO": 0.107,
+        "NH3": 0.0,
+        "NOx": 0.156,
+        "PM10": 0.008,
+        "PM2.5": 0.006,
+        "SOx": 0.128,
+        "TSP": 0.008,
+        "VOC": 0.013
+      },
+      "fuel": "coal",
+      "id": "kei21_coal_3",
+      "label": "석탄 준공2011~2018",
+      "locator": "PDF79/인쇄49 표3-10·각주40~41",
+      "rounding_quantum_kg_mwh": 0.001,
+      "source_id": "kei_power_2021.pdf",
+      "unit": "kg/MWh"
+    },
+    "kei21_igcc_15": {
+      "activity_year": 2018,
+      "basis": "2018 실적 기반 연구 산정·발전원별 대용 포함; 전국 한계계수 아님",
+      "coefficients": {
+        "CO": 0.0,
+        "NH3": 0.0,
+        "NOx": 0.219,
+        "PM10": 0.0,
+        "PM2.5": 0.0,
+        "SOx": 0.018,
+        "TSP": 0.002,
+        "VOC": 0.0
+      },
+      "fuel": "igcc",
+      "id": "kei21_igcc_15",
+      "label": "IGCC 준공2011~2018",
+      "locator": "PDF79/인쇄49 표3-10·각주40~41",
+      "rounding_quantum_kg_mwh": 0.001,
+      "source_id": "kei_power_2021.pdf",
+      "unit": "kg/MWh"
+    },
+    "kei21_lng_cc_4": {
+      "activity_year": 2018,
+      "basis": "2018 실적 기반 연구 산정·발전원별 대용 포함; 전국 한계계수 아님",
+      "coefficients": {
+        "CO": 0.288,
+        "NH3": 0.009,
+        "NOx": 0.263,
+        "PM10": 0.007,
+        "PM2.5": 0.007,
+        "SOx": 0.002,
+        "TSP": 0.007,
+        "VOC": 0.039
+      },
+      "fuel": "lng_cc",
+      "id": "kei21_lng_cc_4",
+      "label": "LNG 복합 준공1991~2000",
+      "locator": "PDF79/인쇄49 표3-10·각주40~41",
+      "rounding_quantum_kg_mwh": 0.001,
+      "source_id": "kei_power_2021.pdf",
+      "unit": "kg/MWh"
+    },
+    "kei21_lng_cc_5": {
+      "activity_year": 2018,
+      "basis": "2018 실적 기반 연구 산정·발전원별 대용 포함; 전국 한계계수 아님",
+      "coefficients": {
+        "CO": 0.28,
+        "NH3": 0.009,
+        "NOx": 0.267,
+        "PM10": 0.006,
+        "PM2.5": 0.006,
+        "SOx": 0.002,
+        "TSP": 0.006,
+        "VOC": 0.038
+      },
+      "fuel": "lng_cc",
+      "id": "kei21_lng_cc_5",
+      "label": "LNG 복합 준공2001~2010",
+      "locator": "PDF79/인쇄49 표3-10·각주40~41",
+      "rounding_quantum_kg_mwh": 0.001,
+      "source_id": "kei_power_2021.pdf",
+      "unit": "kg/MWh"
+    },
+    "kei21_lng_cc_6": {
+      "activity_year": 2018,
+      "basis": "2018 실적 기반 연구 산정·발전원별 대용 포함; 전국 한계계수 아님",
+      "coefficients": {
+        "CO": 0.217,
+        "NH3": 0.008,
+        "NOx": 0.131,
+        "PM10": 0.005,
+        "PM2.5": 0.005,
+        "SOx": 0.002,
+        "TSP": 0.005,
+        "VOC": 0.03
+      },
+      "fuel": "lng_cc",
+      "id": "kei21_lng_cc_6",
+      "label": "LNG 복합 준공2011~2018",
+      "locator": "PDF79/인쇄49 표3-10·각주40~41",
+      "rounding_quantum_kg_mwh": 0.001,
+      "source_id": "kei_power_2021.pdf",
+      "unit": "kg/MWh"
+    },
+    "kei21_oil_11": {
+      "activity_year": 2018,
+      "basis": "2018 실적 기반 연구 산정·발전원별 대용 포함; 전국 한계계수 아님",
+      "coefficients": {
+        "CO": 0.121,
+        "NH3": 0.019,
+        "NOx": 0.504,
+        "PM10": 0.006,
+        "PM2.5": 0.004,
+        "SOx": 0.276,
+        "TSP": 0.008,
+        "VOC": 0.025
+      },
+      "fuel": "oil",
+      "id": "kei21_oil_11",
+      "label": "유류 준공~1990",
+      "locator": "PDF79/인쇄49 표3-10·각주40~41",
+      "rounding_quantum_kg_mwh": 0.001,
+      "source_id": "kei_power_2021.pdf",
+      "unit": "kg/MWh"
+    },
+    "kei21_oil_12": {
+      "activity_year": 2018,
+      "basis": "2018 실적 기반 연구 산정·발전원별 대용 포함; 전국 한계계수 아님",
+      "coefficients": {
+        "CO": 0.258,
+        "NH3": 0.032,
+        "NOx": 1.466,
+        "PM10": 0.023,
+        "PM2.5": 0.012,
+        "SOx": 0.569,
+        "TSP": 0.029,
+        "VOC": 0.048
+      },
+      "fuel": "oil",
+      "id": "kei21_oil_12",
+      "label": "유류 준공1991~2000",
+      "locator": "PDF79/인쇄49 표3-10·각주40~41",
+      "rounding_quantum_kg_mwh": 0.001,
+      "source_id": "kei_power_2021.pdf",
+      "unit": "kg/MWh"
+    },
+    "kei21_oil_13": {
+      "activity_year": 2018,
+      "basis": "2018 실적 기반 연구 산정·발전원별 대용 포함; 전국 한계계수 아님",
+      "coefficients": {
+        "CO": 0.069,
+        "NH3": 0.011,
+        "NOx": 0.286,
+        "PM10": 0.005,
+        "PM2.5": 0.003,
+        "SOx": 0.125,
+        "TSP": 0.013,
+        "VOC": 0.014
+      },
+      "fuel": "oil",
+      "id": "kei21_oil_13",
+      "label": "유류 준공2001~2010",
+      "locator": "PDF79/인쇄49 표3-10·각주40~41",
+      "rounding_quantum_kg_mwh": 0.001,
+      "source_id": "kei_power_2021.pdf",
+      "unit": "kg/MWh"
+    }
+  },
+  "limitations": [
+    "8종 계수는 일반 인벤토리·연구 대용값이며 현장·연식·부하·기동별 실측 계수가 아닙니다.",
+    "CAPSS 2025 발행은 계수의 현장 측정연도를 뜻하지 않습니다. 각 표의 과거 국내·US EPA 출처가 혼재합니다.",
+    "발전소 표의 0.000은 무배출이 아닙니다. 표시 반올림의 비음수 구간만 보존합니다.",
+    "반올림·미확보 방지효율·입자상 성분 경계의 범위는 통계적 신뢰구간이 아닙니다. 계수 전용·활동량의 전체 오차를 포함하지 않습니다.",
+    "CHP 전력·열 배분 미해결 4개 구간은 제외합니다. 기존2025 실적의 공란을2018 대용값으로 채우지 않습니다.",
+    "공통 물질수지는 고정 계수 아래 조건부 계산이며 비선형 대기화학·농도·건강 인과효과가 아닙니다."
+  ],
+  "schema": 1,
+  "sources": {
+    "capss_manual_vii.pdf": {
+      "id": "capss_manual_vii.pdf",
+      "path": "clicomap/data/raw/road_update_2026-10-07/capss_manual_vii.pdf",
+      "reused": true,
+      "sha256": "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37",
+      "url": "https://www.air.go.kr/file/download.do?fileId=699"
+    },
+    "kei_power_2021.pdf": {
+      "id": "kei_power_2021.pdf",
+      "path": "clicomap/data/raw/power_boundary_2026-10-23/kei_power_2021.pdf",
+      "reused": true,
+      "sha256": "b53f6e4d78bddcbb0ec366fc5efd14c08b499f8bd4411466d7a1ca650cb88605",
+      "url": "https://library.kei.re.kr/pyxis-api/1/digital-files/e7b0c28f-9680-4d50-9af6-37caf98cad21"
+    }
+  },
+  "version": "stationary_joint_factors_v1"
+}
