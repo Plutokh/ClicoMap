@@ -12,6 +12,7 @@ from . import planning_data as data
 
 EXAMPLE = '서울 강남구에서 차량통행을 이틀 간 규제한다고 했을 때 드는 비용과 건강 편익 알려줘'
 MODEL_NOTES = [
+    '육상전력: 나라호2019~2023년 전력·요금 기록을 먼저 확인합니다. 같은 전력량의 발전기 비교는 저부하점·정격연비·제조사 부분부하곡선 전용 가정을 분리합니다. 연료율은 출력×구간보간 연비로 부하에 단순 비례하지 않지만,NOx는 별도 고정계수이며 PM2.5·건강편익·전체 운영비는 미연결입니다.',
     'VOC 용제 전환: 공개 사업의 연도·코호트별 산정값과 표시 입력 재계산을 구분합니다. 별도 시나리오는 L×g/L 또는kg×함유질량%로 구한 VOC량에 명시한 공기배출분율을 곱하는 선형 물질수지입니다. VOC총량을 비선형 대기화학·PM2.5/오존·건강 반응으로 자동 변환하지 않습니다.',
     '조리매연: 국내5음식점의 장치 전후 농도쌍과 발표 제거율을 회차별로 보존합니다. 별도 물질수지는 발생량×후드포집×덕트전달×장치제거의 분율 곱셈이며,일반 비선형 조리·유지관리 반응모델이 아닙니다. 연결 식탁 수를 포집률로 쓰지 않고 실외농도·건강·실제비용은 미확보로 둡니다.',
     '도로 청소: 국내 수거 관측의 미사·청소차거리·부피입도와 재비산 배출을 구분합니다. 별도 건조 포장도로 시나리오는 노면미사^0.91×전체통행 평균중량^1.02의 미국 경험식 전용 가정이며, 수거량을 배출감축으로 자동 변환하거나 살수·재축적·국내 인과효과를 추정하지 않습니다.',
@@ -44,7 +45,7 @@ def _accept_question(question, regions, use_llm,context_mode='new'):
     intake = interpret(question, regions, previous=prior, use_llm=use_llm,context_mode=context_mode)
     context=intake['context']
     if context['resolved_mode']=='new' or context['scope_changed'] or context['calendar_unresolved']:
-        prefixes=('as_','vc_','bl_','hc_','hd_','du_','ck_','vl_','iq_','ff_','fi_','proposal_','qh_')
+        prefixes=('as_','vc_','bl_','hc_','hd_','du_','ck_','vl_','iq_','ff_','fi_','sp_','proposal_','qh_')
         for key in list(st.session_state):
             if key.startswith(prefixes):del st.session_state[key]
         if context['resolved_mode']=='new':st.session_state.pop('assistant_emissions_method',None)
@@ -70,6 +71,8 @@ def _accept_question(question, regions, use_llm,context_mode='new'):
     st.session_state['ff_confirmed'] = False
     st.session_state['fi_record'] = None
     st.session_state['fi_confirmed'] = False
+    st.session_state['sp_record'] = None
+    st.session_state['sp_confirmed'] = False
     for field in ('region', 'start', 'days', 'target_group', 'target_share', 'restriction', 'compliance'):
         if field not in intake['fields']:
             st.session_state['as_' + field] = '' if field == 'target_group' else None
@@ -233,6 +236,9 @@ def render():
     if st.button('VOC 도료·용제 전환 예시',key='assistant_voc_example'):
         from clicomap.assistant.voc import EXAMPLE as voc_example
         _accept_question(voc_example,regions,use_llm)
+    if st.button('선박 육상전력 기록·비교 예시', key='assistant_shore_example'):
+        from clicomap.assistant.shore_power import EXAMPLE as shore_example
+        _accept_question(shore_example, regions, use_llm)
     with st.form('assistant_question_form', clear_on_submit=True):
         question = st.text_area('정책 질문 또는 조건 변경', placeholder=EXAMPLE, max_chars=4000, key='assistant_question_text')
         context_mode='auto'
@@ -268,9 +274,9 @@ def render():
     intake['question_goal']=goal
     st.caption('공고·발령의 과거 검토가 명확한 표현은 관측 검토를 추천합니다. 목적을 직접 바꿀 수 있으며 수치나 정책 조건을 자동 설정하지 않습니다.')
     # Preserve hidden values and re-send them before widgets mount again.
-    prefixes=('as_','vc_','bl_','hc_','hd_','du_','ck_','vl_','iq_','ff_','fi_','proposal_',
+    prefixes=('as_','vc_','bl_','hc_','hd_','du_','ck_','vl_','iq_','ff_','fi_','sp_','proposal_',
         'assistant_boiler_route_','assistant_cooking_route_','assistant_voc_route_',
-        'assistant_dust_route_','assistant_farm_route_','assistant_indoor_route_','answer_targets_')
+        'assistant_dust_route_','assistant_farm_route_','assistant_indoor_route_','assistant_shore_route_','answer_targets_')
     if goal=='historical_review':
         # Keep the editor's returned rows as new input data, never assign its widget state.
         for snapshot,rows,revision in [('ff_snapshot_rows','ff_rows','ff_revision'),
@@ -283,6 +289,12 @@ def render():
                    (key.startswith(('ff_editor_','iq_editor_')) and key.rsplit('_',1)[-1].isdigit()))
         if not ephemeral and (key.startswith(prefixes) or key=='assistant_emissions_method'):
             st.session_state[key]=st.session_state[key]
+    from clicomap.assistant.shore_power import is_candidate as shore_candidate
+    if goal == 'historical_review' and shore_candidate(st.session_state['assistant_question']):
+        st.session_state['assistant_record'] = None
+        from .shore_power import render as render_shore
+        render_shore(st.session_state['assistant_question'], observations_only=True)
+        return
     from .question_history import render as render_history
     from .question_requirements import select_targets,render as render_scope
     review_targets=select_targets(st.session_state['assistant_question'],'historical_review') if goal=='historical_review' else None
@@ -317,6 +329,15 @@ def render():
             render_road_dust(st.session_state['assistant_question'])
             return
     if intake['policy_kind'] != 'vehicle_restriction':
+        from clicomap.assistant.shore_power import is_candidate as shore_candidate
+        if shore_candidate(st.session_state['assistant_question']):
+            st.caption('이 경로는 질문 중 선박 육상전력 부분을 다룹니다. 항만 하역·차량·다른 정책의 효과를 함께 합산하지 않습니다.')
+            shore_route = st.radio('육상전력 질문의 분석 경로', ['선박 전력·요금 기록과 발전기 비교', '다른 항만 정책 검토'],
+                key='assistant_shore_route_'+fingerprint(st.session_state['assistant_question']), horizontal=True)
+            if shore_route == '선박 전력·요금 기록과 발전기 비교':
+                from .shore_power import render as render_shore
+                render_shore(st.session_state['assistant_question'])
+                return
         from clicomap.assistant.farm_flux import is_candidate as farm_candidate
         if farm_candidate(st.session_state['assistant_question']):
             farm_route=st.radio('돈사 질문의 분석 경로',['관측·조건별 배출 수지','다른 정책·필요자료 검토'],
