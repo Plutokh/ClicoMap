@@ -103,6 +103,9 @@ def test_curve_same_service_and_independent_fuel_check(evidence):
                                          dict(load_fraction=.625, energy_share=.6)])
     doc = assess(evidence, r)
     sfoc_mid = (204.4 + 190.5) / 2
+    reopened = json.loads(json.dumps(doc, sort_keys=True))
+    assert html_report(reopened) == html_report(doc)
+    assert csv_report(reopened) == csv_report(doc)
     expected = 1000/.9*(.4*236.4+.6*sfoc_mid)/1000
     assert doc['results']['fuel_kg'] == pytest.approx(expected)
     assert sum(x['electric_kwh'] for x in doc['segments']) == pytest.approx(1000)
@@ -157,6 +160,9 @@ def test_frozen_export_replays_and_rejects_resealed_promotions(evidence):
     assert html_report(doc) == text
     cloned = json.loads(json.dumps(doc))
     assert validate(cloned) == doc
+    sorted_clone = json.loads(json.dumps(doc, sort_keys=True))
+    assert html_report(sorted_clone) == text
+    assert csv_report(sorted_clone) == csv_report(doc)
     for mutate in [lambda d: d['results'].update(health_benefit_krw=123),
                    lambda d: d['results'].update(net_nox_kg=123),
                    lambda d: d.update(causal_effect_verified=True),

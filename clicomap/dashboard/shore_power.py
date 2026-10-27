@@ -66,6 +66,7 @@ def render(question, *, observations_only=False):
     grid_note = price_note = ''
     if method != 'none':
         st.caption('동일한 전력량을 공급하는 조건부 비교입니다. 실제 발전기 지출이나 검증된 정책 감축량이 아닙니다.')
+        st.caption('원문 사양표의900rpm과 정격연비 설명의720rpm이 다릅니다. 이를 임의로 고치거나 정격연비·제조사 곡선을 동일 정박 장치의 실측 성능으로 확정하지 않습니다.')
         a, b = st.columns(2)
         eta = a.number_input('축→전기 효율 가정 (0 초과~1)', min_value=0., max_value=1., value=None, key='sp_eta')
         density = b.number_input('연료 밀도 가정 kg/L (체적 온도 일치)', min_value=0., value=None, format='%.4f', key='sp_density')

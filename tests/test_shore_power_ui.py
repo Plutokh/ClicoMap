@@ -123,8 +123,19 @@ def test_source_version_change_hides_downloads(app, monkeypatch):
 def test_candidate_and_year_are_bounded():
     for question in ('부산항 육상전원 비용', '선박 AMP를 도입', '나라호 육상 전력', 'shore power for a ship'):
         assert is_candidate(question)
-    for question in ('항만 하역장비 전환', '샴푸', 'example stamp', '도로 차량규제'):
+    for question in ('항만 하역장비 전환', '샴푸', 'example stamp', '도로 차량규제',
+                     '선박 전기추진 전환 투자비', '선박 전기 추진선 도입'):
         assert not is_candidate(question)
     assert suggested_year('나라호2020년') == 2020
     for question in ('2020~2023년', '2025년', '이틀 간', '120230'):
         assert suggested_year(question) is None
+
+
+def test_electric_propulsion_is_not_silently_replaced_with_shore_power(app):
+    app.text_area(key='assistant_question_text').set_value('선박 전기추진 전환 투자비가 얼마나 들까?')
+    app.selectbox(key='assistant_context_mode').select('new')
+    next(b for b in app.button if b.label == '질문 해석하기').click().run()
+    assert not app.exception
+    assert not any(w.key == 'sp_use' for w in app.selectbox)
+    assert any(w.key == 'proposal_mechanism' for w in app.text_area)
+    assert not {'sp_html', 'sp_csv', 'sp_json'} & {b.key for b in app.get('download_button')}
