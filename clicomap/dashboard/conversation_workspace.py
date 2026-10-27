@@ -266,4 +266,9 @@ def render():
             _examples();_capabilities()
         st.markdown('<div class="cw-footnote">'+('AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.')+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
-            st.html(RESULT_FOCUS_SCRIPT,unsafe_allow_javascript=True)
+            revision=state.get('revision',0)
+            revision=revision if type(revision) is int else 0
+            # Change only a trusted integer marker so Streamlit reruns this
+            # script for consecutive calculations in the same result view.
+            marker=f'// cw revision {revision}, view {int(transition=="조건·근거")}\n'
+            st.html(RESULT_FOCUS_SCRIPT.replace('requestAnimationFrame(',marker+'requestAnimationFrame(',1),unsafe_allow_javascript=True)
