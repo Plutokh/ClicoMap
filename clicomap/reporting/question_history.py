@@ -14,6 +14,9 @@ ACTIVITY_LABELS=dict(industrial_mandatory_reported='사업장 가동조정 · �
     construction_mandatory_reported='공사장 가동조정 · 의무*',construction_other_reported='공사장 가동조정 · 비의무',
     cleaning_vehicle_count_reported='도로청소 보고대수',cleaning_km_reported='도로청소 운영거리')
 
+# Public document renderers validate at entry. Private formatting helpers below
+# reuse that validation only within the same call; no validation cache or token.
+
 
 def display(value):
     if value is None:return '미산출'
@@ -23,7 +26,12 @@ def display(value):
 
 
 def summary(doc):
-    checked(doc);r=doc['request'];w=doc['windows'][0];a=doc['availability']
+    checked(doc)
+    return _summary(doc)
+
+
+def _summary(doc):
+    r=doc['request'];w=doc['windows'][0];a=doc['availability']
     available='유효 관측 없음' if a['first_valid'] is None else f"{a['first_valid']}부터 {a['last_valid']}까지"
     mean='미산출' if w['observed_full_mean'] is None else display(w['observed_full_mean'])+'µg/m³'
     text=f"{r['region_name']}의 보유 관측은 {available}입니다. 조회한 {w['start']}부터 {w['end']}까지의 유효 관측은 {w['valid_days']}/{w['expected_days']}일, 전기간 평균은 {mean}입니다."
@@ -36,7 +44,12 @@ def summary(doc):
 
 def review_answer(doc):
     """A short factual answer from this frozen record; no new effect inference."""
-    checked(doc);r=doc['request'];window=doc['windows'][0];case=doc.get('policy_case_comparison')
+    checked(doc)
+    return _review_answer(doc)
+
+
+def _review_answer(doc):
+    r=doc['request'];window=doc['windows'][0];case=doc.get('policy_case_comparison')
     if case:
         event=case['announcement'];value=case['after_minus_before_observed_mean']
         change='직전·직후3일의 완비 관측이 부족해 전후 평균 차이는 미산출입니다.' if value is None else f'직후3일과 직전3일의 관측 평균 차이(직후−직전,24시간 일평균 자료)는 {value:+,.4f}µg/m³입니다.'
@@ -234,7 +247,12 @@ def case_fragment(doc):
 
 
 def chart_svg(doc):
-    checked(doc);width,height=900,280;left,top,plot_w,plot_h=65,20,800,190
+    checked(doc)
+    return _chart_svg(doc)
+
+
+def _chart_svg(doc):
+    width,height=900,280;left,top,plot_w,plot_h=65,20,800,190
     days=doc['request']['days'];peak=max([r['pm25'] for r in doc['daily'] if r['pm25'] is not None]+[1.])
     colors=['#12617d','#a14c20','#537035','#8062a0']
     parts=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="같은 시기 일별 PM2.5 관측 비교">',
@@ -262,6 +280,10 @@ def chart_svg(doc):
 
 def model_daily_rows(doc,window_id='requested'):
     checked(doc)
+    return _model_daily_rows(doc,window_id)
+
+
+def _model_daily_rows(doc,window_id='requested'):
     if window_id not in {w['id'] for w in doc['windows']}:raise ValueError('대조할 관측 창을 확인하세요.')
     result=[]
     for row in sorted((r for r in doc['daily'] if r['window']==window_id),key=lambda r:r['relative_day']):
@@ -277,6 +299,10 @@ def model_daily_rows(doc,window_id='requested'):
 def model_chart_svg(doc,window_id='requested'):
     """Plot only frozen daily values. Missing days break each trace independently."""
     checked(doc)
+    return _model_chart_svg(doc,window_id)
+
+
+def _model_chart_svg(doc,window_id='requested'):
     windows={w['id']:w for w in doc['windows']}
     if window_id not in windows:raise ValueError('대조할 관측 창을 확인하세요.')
     window=windows[window_id]
@@ -328,6 +354,10 @@ def _table(rows):
 
 def fragment(doc):
     checked(doc)
+    return _fragment(doc)
+
+
+def _fragment(doc):
     from .question_requirements import fragment as scope_fragment
     from .question_context import fragment as context_fragment
     from .traffic_history import fragment as traffic_fragment
@@ -341,12 +371,12 @@ def fragment(doc):
     from .operator_finance import fragment as finance_fragment
     from .history_comparability import fragment as comparability_fragment
     coverage=scope_fragment(doc['answer_scope']) if 'answer_scope' in doc else ''
-    return ('<h2>질문의 과거 관측·시계열 근거</h2><h3>현재 자료로 답할 수 있는 범위</h3><p>'+escape(review_answer(doc))+'</p>'+context_fragment(doc['source_snapshot'].get('question_context'))+coverage+pm_clock_fragment(doc)+weather_clock_fragment(doc)+clock_fragment(doc)+'<p>'+escape(summary(doc))+'</p>'+case_fragment(doc)+chart_svg(doc)+
+    return ('<h2>질문의 과거 관측·시계열 근거</h2><h3>현재 자료로 답할 수 있는 범위</h3><p>'+escape(_review_answer(doc))+'</p>'+context_fragment(doc['source_snapshot'].get('question_context'))+coverage+pm_clock_fragment(doc)+weather_clock_fragment(doc)+clock_fragment(doc)+'<p>'+escape(_summary(doc))+'</p>'+case_fragment(doc)+_chart_svg(doc)+
         comparability_fragment(doc)+'<p>농도 단위 µg/m³. 부분평균은 유효일만 집계하며 전기간 평균과 구분합니다. 평균 차이의 부호는 조회기간−과거입니다.</p>'+_table(window_rows(doc))+
         '<h3>동일 날짜의 관측·모델 오차</h3><p>모두 µg/m³. 같은 날짜 쌍으로 대조한 회고 오차이며 신뢰도 점수·정책 검증이 아닙니다.</p>'+_table(model_rows(doc))+
         '<h3>일별 관측과 모델 곡선</h3><p>각 창의 동결 일별 값만 대조합니다. 결측 구간을 연결하거나 미래 값을 만들지 않습니다. 관측만 있는 창은 모델 원장 미확보를 뜻합니다.</p>'+
-        ''.join('<h4>'+escape(w['start']+'부터 '+w['end']+'까지')+'</h4>'+model_chart_svg(doc,w['id'])+
-        '<details><summary>날짜별 농도·잔차 표 (µg/m³)</summary>'+_table(model_daily_rows(doc,w['id']))+'</details>' for w in doc['windows'])+
+        ''.join('<h4>'+escape(w['start']+'부터 '+w['end']+'까지')+'</h4>'+_model_chart_svg(doc,w['id'])+
+        '<details><summary>날짜별 농도·잔차 표 (µg/m³)</summary>'+_table(_model_daily_rows(doc,w['id']))+'</details>' for w in doc['windows'])+
         (surface_reference_fragment(doc) if doc.get('surface_reference_context') or not doc.get('ghcnh_reference_context') else '')+ghcnh_reference_fragment(doc)+
         traffic_fragment(doc)+speed_fragment(doc)+bus_fragment(doc)+finance_fragment(doc)+'<h3>동시 기상 배경</h3><p>부분평균이며 기상보정·원인 기여도가 아닙니다.</p>'+_table(weather_rows(doc))+
         '<h3>답변의 적용 범위와 다음 확인</h3><ul>'+''.join('<li>'+escape(v)+'</li>' for v in doc['limitations'])+'</ul>'+
@@ -356,9 +386,14 @@ def fragment(doc):
 
 
 def html_report(doc):
+    checked(doc)
+    return _html_report(doc)
+
+
+def _html_report(doc):
     return ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>ClicoMap 과거 관측 근거</title><style>body{font:16px/1.65 system-ui;max-width:1100px;margin:32px auto;padding:0 24px;color:#183442}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cfd8df;padding:8px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}.scroll{overflow:auto}svg{max-width:100%;height:auto}h2,h3{color:#12617d}</style>'+
-        fragment(doc)+'<details><summary>전체 일별 기록</summary><pre>'+escape(dumps(doc))+'</pre></details></html>')
+        _fragment(doc)+'<details><summary>전체 일별 기록</summary><pre>'+escape(dumps(doc))+'</pre></details></html>')
 
 
 def download_artifacts(doc):
@@ -369,6 +404,7 @@ def download_artifacts(doc):
     Renderer changes are covered even when the record itself is unchanged.
     """
     snapshot=deepcopy(doc)
+    checked(snapshot)
     payloads=(('html',html_report(snapshot),'text/html'),
               ('csv',csv_report(snapshot),'text/csv'),
               ('json',dumps(snapshot)+'\n','application/json'))
@@ -385,7 +421,12 @@ def download_artifacts(doc):
 
 
 def csv_report(doc):
-    checked(doc);out=io.StringIO(newline='');writer=csv.writer(out,lineterminator='\n')
+    checked(doc)
+    return _csv_report(doc)
+
+
+def _csv_report(doc):
+    out=io.StringIO(newline='');writer=csv.writer(out,lineterminator='\n')
     writer.writerow(['section','index','value_json'])
     snapshot=dumps(doc)
     if ('operator_finance_context' in doc or 'traffic_clock_context' in doc or 'traffic_clock_status' in doc['source_snapshot'] or
