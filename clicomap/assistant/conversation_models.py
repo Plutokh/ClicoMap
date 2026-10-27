@@ -115,7 +115,13 @@ def comparison(f,r,question,today):
     from clicomap.reporting.integrated_policy import summary,species_rows,candidate_rows,matrix_rows
     from clicomap.scenarios.emission_inventory import SPECIES
     from .conversation_parse import SPECIES_KEYS
-    request,inputs=_comparison_request(f,r,question,today,require_effect=False)
+    joint=r.get('joint');prepared=r
+    if joint is not None:
+        import pandas as pd
+        prepared=dict(r)
+        old=r['capss'].loc[r['capss'].year.ne(joint['version']['year'])] if 'year' in r['capss'] else pd.DataFrame()
+        prepared['capss']=pd.concat([old,joint['inventory']],ignore_index=True)
+    request,inputs=_comparison_request(f,prepared,question,today,require_effect=False)
     inputs=[x for x in inputs if not x['label'].endswith(' 순감축 목표')]
     primary=f.get('primary_pollutant','NOx')
     from .conversation_parse import RATE_FIELDS
@@ -149,8 +155,7 @@ def comparison(f,r,question,today):
             inputs.append(_input(row['name']+' '+species+' 순감축률',entry.get('reduction_pct'),'%','미평가' if entry['method']=='unassessed' else '명시한 가정',entry['source']))
         row['effects']=effects
         row.pop('reduction_pct',None)  # Only the species evidence is operative in this contract.
-    stock=r['capss'];versions=dict(r.get('versions',{}))
-    joint=r.get('joint')
+    stock=prepared['capss'];versions=dict(r.get('versions',{}))
     if joint is not None and request['base_year']==joint['version']['year']:
         stock=joint['inventory'];versions['integrated_inventory']=joint['version']
     doc=assess(stock,request,versions);metrics=[]

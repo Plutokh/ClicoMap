@@ -112,9 +112,21 @@ def test_missing_other_year_inventory_species_are_never_borrowed_from_2023_bundl
     from clicomap.data_access.integrated_inventory import load_integrated_inventory
     r['joint']=load_integrated_inventory()
     s=base(r)
+    s=ask(s,'배출 기준연도 2022',r)
     s=ask(s,'공통 활동량 10% 감소',r)
     assert s['result']['document']['candidates'][0]['reductions']['CO'] is None
     assert s['result']['document']['request']['base_year']==2022
+
+
+def test_shipped_joint_inventory_is_used_when_legacy_years_are_older():
+    r=resources();r['capss']=r['capss'].assign(year=2020)
+    from clicomap.data_access.integrated_inventory import load_integrated_inventory
+    r['joint']=load_integrated_inventory()
+    s=ask(base(r),'공통 활동량 10% 감소',r)
+    doc=s['result']['document']
+    assert doc['request']['base_year']==2023
+    assert doc['candidates'][0]['reductions']['CO']>0
+    assert 'integrated_inventory' in doc['versions']
 
 
 def test_real_ui_puts_joint_species_before_primary_indicator_and_cost_table(monkeypatch):
