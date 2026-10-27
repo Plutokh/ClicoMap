@@ -114,9 +114,13 @@ def evaluate_request(spec, inputs):
         return dict(key=key, label=label, value=value, unit=unit,
                     status='missing' if value is None else 'data' if data else 'conditional',
                     basis=basis, source=source)
+    from clicomap.planning.capss_inventory import source_label
     metrics = [
         metric('road_inventory', '도로 NOx 연간 배출 인벤토리', annual, 't/년',
-               '보유 공식 인벤토리 추정치 · 정책 실측 효과 아님', f'CAPSS {spec["base_year"]} · capss_sector_yearly.parquet', data=True),
+               ('공식 상세자료 보고값 소계 · 빈칸 원인 미확인 · 정책 실측 효과 아님'
+                if spec['base_year']==2020 and inputs.capss.attrs.get('capss_2020',{}).get('status')=='reported_subtotals'
+                else '보유 공식 인벤토리 추정치 · 정책 실측 효과 아님'),
+               source_label(inputs.versions,spec['base_year']) or f'CAPSS {spec["base_year"]} · capss_sector_yearly.parquet', data=True),
         metric('emission_reduction', '기간 NOx 배출 감축량', selected['reduction_tonnes'], 't',
                '일별 균등 배분 재고 × 대상·제외·준수·주행감소·활동 비중', spec['source_note']),
         metric('public_cost', '추가 공공 집행비', costs, '백만원',

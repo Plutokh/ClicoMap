@@ -41,7 +41,7 @@ def annual_actual_rows(bundle,case_id):
 def emission_context(capss,region,years):
     local=capss.loc[capss.sgg_code.astype(str).eq(str(region))].copy()
     if local.duplicated(['year','sector']).any():raise ValueError('CAPSS 부문·연도 중복')
-    local=local.loc[local.quality_flag.eq('observed') & ~local.is_interpolated]
+    local=local.loc[local.quality_flag.isin(['observed','reported_inventory_subtotal']) & local.is_interpolated.eq(False)]
     specifications={'road_nox_tpy':(['도로이동오염원'],'nox_tpy'),
         'industry_nox_tpy':(['에너지산업 연소','제조업 연소','생산공정'],'nox_tpy'),
         'primary_pm25_tpy':(None,'pm25_tpy')}
@@ -53,5 +53,10 @@ def emission_context(capss,region,years):
             expected=len(sectors) if sectors else 13
             values=pd.to_numeric(data[column],errors='coerce').where(lambda v:v.ge(0))
             value=float(values.sum()) if values.notna().sum()==expected else None
-            rows.append(dict(year=int(year),field=field,value=value,scope=str(region),status='inventory_context'))
+            row=dict(year=int(year),field=field,value=value,scope=str(region),status='inventory_context')
+            if not data.empty and data.quality_flag.eq('reported_inventory_subtotal').all():
+                row.update(status='reported_inventory_subtotal',physical_inventory_complete=False,
+                    detail_blank_cells=int(data[column+'_blank_cells'].sum()),
+                    source_sha256=sorted(data.source_sha256.unique().tolist()))
+            rows.append(row)
     return pd.DataFrame(rows)

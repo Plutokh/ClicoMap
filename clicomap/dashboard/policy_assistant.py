@@ -119,7 +119,7 @@ def _conditions(intake, geo, capss):
                              restriction=None, compliance=None, excluded=0., daily_start_hour=0,
                              daily_end_hour=24, time_share=100.).items():
         st.session_state.setdefault('as_' + key, fields.get(key, default))
-    with st.form('assistant_conditions'):
+    with st.container(border=True,key='assistant_conditions'):
         a, b, c = st.columns(3)
         region = a.selectbox('시군구', list(names), index=None, format_func=names.get,
                              placeholder='지역을 선택하세요', key='as_region')
@@ -142,7 +142,8 @@ def _conditions(intake, geo, capss):
             base_year = st.selectbox('CAPSS 재고 기준연도', years, key='as_base_year')
             st.caption('미래 시행일에도 위 재고를 기준으로 비교합니다. 최신 실시간 배출량 또는 미래 농도 예보가 아닙니다. 연간 재고는 일별 균등 배분입니다.')
             if base_year == 2020:
-                st.warning('보유 기본 2020년 CAPSS는 2019년 중복 오류가 확인된 자료입니다. 별도 보정본은 기본 입력에 연결되지 않았습니다. 다른 검수 연도를 선택해 주세요.')
+                notice=capss.attrs.get('capss_2020',{}).get('notice')
+                if notice:st.caption(notice)
         source_note = st.text_area('대상 비중·주행 감소·준수율의 근거 또는 가정', max_chars=3000, key='as_source_note')
         with st.expander('공공 집행비 입력 · 실제 지출과 구분', expanded=True):
             a, b, c = st.columns(3)
@@ -164,7 +165,7 @@ def _conditions(intake, geo, capss):
             st.caption('선택 지역의 인구자료가 없으면 건강 참고값을 계산하지 않습니다.')
         transfer = st.number_input('배출 1,000 t/년 상당 감축당 PM2.5 감소 가정 (µg/m³)', 0., 100., value=1., key='as_pm_transfer')
         confirmed = st.checkbox('입력한 비율·비용·농도 환산이 적용 가정이며 실제 정책효과 검증과 다름을 확인했습니다.', key='as_confirmed')
-        submitted = st.form_submit_button('이 조건으로 계산하기', type='primary')
+        submitted = st.button('이 조건으로 계산하기', type='primary',key='assistant_calculate')
     spec = dict(region=region, region_name=names.get(region, ''), start=start.isoformat() if start else None,
                 days=days, base_year=base_year, target_group=target, target_share=share,
                 restriction=restriction, compliance=compliance, excluded=excluded, daily_start_hour=hour_start,
@@ -367,8 +368,6 @@ def render():
             render_scope(road_preflight(spec,requested_targets,historical_context))
     if submitted:
         try:
-            if spec['base_year'] == 2020:
-                raise ValueError('중복 오류가 확인된 2020년 기본 재고로는 도우미 계산을 실행하지 않습니다. 다른 기준연도를 선택해 주세요.')
             from clicomap.assistant.engine import evaluate_request
             with st.spinner('조건과 자료를 검증하고 계산합니다…'):
                 versions = data.data_versions('emissions', None)

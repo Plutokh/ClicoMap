@@ -41,6 +41,12 @@ class DataPaths:
             return REPOSITORY / 'data/policy_targets/2026-10-15/regional_context.json'
         return self.processed / 'policy_targets/regional_context.json'
 
+    @property
+    def capss_correction(self):
+        if self.data_root == (REPOSITORY / 'clicomap/data').resolve():
+            return REPOSITORY / 'data/capss_inventory/2026-10-27/inventory_2020.json'
+        return self.processed / 'capss_inventory_2020.json'
+
     def output_path(self, relative):
         """Resolve an output inside this job's root without creating or writing it."""
         relative = Path(relative)
