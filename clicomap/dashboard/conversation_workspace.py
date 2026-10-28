@@ -16,9 +16,9 @@ from .conversation_style import inject
 from .theme import palette,style_fig
 
 EXAMPLES=[
-    ('예산 안에서 정책 비교','울산 남구에서 예산 2천만원으로 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘'),
-    ('공간에 맞는 실내 정화','실내 50m2, 높이 3m에서 공기청정기를 쓰면 농도가 어떻게 바뀔까?'),
-    ('공개 기록에서 근거 찾기','나라호 2023년 육상전력 사용량과 전력당 보고 요금을 알려줘')]
+    ('단기 고농도 대응','울산 남구에서 예산 2천만원으로 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘'),
+    ('중장기 투자 대안','서울 강남구에서 향후 3년간 예산 30억원으로 전기차 전환과 산업 저감시설을 비교해줘'),
+    ('여러 물질 함께 검토','울산 남구에서 이틀 동안 차량 운행제한과 사업장 가동조정을 할 때 NOx와 SOx를 함께 비교해줘')]
 
 # Trusted, static UI code only. No question, model output or connection setting
 # is interpolated here. A new result must be visible and announced to keyboard
@@ -27,7 +27,7 @@ RESULT_FOCUS_SCRIPT='''<script>
 requestAnimationFrame(() => {
   const input = document.activeElement;
   if (input?.getAttribute('data-testid') === 'stChatInputTextArea') input.blur();
-  const title = document.querySelector('.cw-answer h2, .st-key-cw_shell h3');
+  const title = document.querySelector('.cw-board-title, .cw-answer h2, .st-key-cw_shell h3');
   if (title) { title.setAttribute('tabindex', '-1'); title.focus({preventScroll: true}); }
   const main = document.querySelector('[data-testid="stMain"]');
   if (main) main.scrollTo({top: 0, behavior: 'auto'});
@@ -64,8 +64,34 @@ def _send(text,resources,config,use_ai):
         state=respond(st.session_state.get('cw_state'),text,resources,config=config,use_llm=use_ai,
             today=datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat())
     st.session_state['cw_state']=state
+    if state.get('result') and state['result']['kind']=='comparison':
+        reviews=st.session_state.setdefault('cw_reviews',{})
+        reviews[str(state['revision'])]=_capture_review(state['result'])
+        keep={str(state['revision']),*(str(h['revision']) for h in state['history'])}
+        st.session_state['cw_reviews']={k:v for k,v in reviews.items() if k in keep}
     st.session_state['cw_next_view']='결과' if state.get('result') else '대화'
     st.rerun()
+
+
+@st.cache_data(max_entries=12,show_spinner=False)
+def _observed_context(region,dataset_revision,boundary_revision):
+    from pathlib import Path
+    from clicomap.data_access.paths import DataPaths
+    from clicomap.data_access.municipal_context import load_context
+    paths=DataPaths(Path(dataset_revision[0]).parent.parent,DataPaths.from_environment().output_root)
+    return load_context(region,paths)
+
+
+def _capture_review(result):
+    from clicomap.data_access.paths import DataPaths
+    from clicomap.utils.file_revision import file_revision
+    from clicomap.planning.municipal_context import unavailable
+    from clicomap.reporting.municipal_brief import create
+    region=result['document']['request']['region'];paths=DataPaths.from_environment()
+    try:context=_observed_context(region,file_revision(paths.processed/'pm25_sgg_daily.parquet'),file_revision(paths.boundary))
+    except (OSError,ValueError,KeyError,TypeError):
+        context=unavailable(region,'과거 관측 자료의 형식·완결성을 확인하지 못했습니다. 정책 계산과 별도로 자료 점검이 필요합니다.')
+    return create(result,context)
 
 
 def _display(value):
@@ -90,7 +116,7 @@ def _settings():
 
 
 def _welcome():
-    st.markdown('<div class="cw-hero"><div class="cw-kicker">ClicoMap · 정책 작업실</div><h1>정책의 가능성을,<br>대화로 검토하세요.</h1><p>검토 중인 아이디어와 제약을 편하게 적어주세요.<br>필요한 조건은 함께 정리하고, 계산 결과와 근거를 한곳에서 확인합니다.</p></div>',unsafe_allow_html=True)
+    st.markdown('<div class="cw-hero"><div class="cw-kicker">ClicoMap · 지자체 정책 작업실</div><h1>우리 지역의 미세먼지 정책,<br>대화로 검토하세요.</h1><p>지역과 예산, 시행기간을 알려주세요.<br>정책 대안의 비용·공동 배출 변화와 판단 근거를 한 보드에서 비교합니다.</p></div>',unsafe_allow_html=True)
 def _examples():
     with st.container(key='cw_welcome'):
         cols=st.columns(3)
@@ -130,15 +156,30 @@ def _open_specialist():
     st.session_state['cw_expert_prepare']=bool(st.session_state.get('cw_state',{}).get('question'))
 
 
-def _downloads(result,prefix='cw'):
-    bundle=exports(result)
+def _downloads(result,prefix='cw',review=None):
+    if review is not None:
+        from clicomap.reporting.municipal_brief import exports as brief_exports
+        if review['result']!=result:raise ValueError('현재 계산과 종합 검토 기록이 다릅니다.')
+        bundle=brief_exports(review)
+    else:bundle=exports(result)
     cols=st.columns(3)
     cols[0].download_button('보고서 받기',bundle['html'],'policy-review.html','text/html',key=prefix+'_html',icon=':material/download:',width='stretch')
     cols[1].download_button('결과 표 저장',bundle['csv'],'policy-results.csv','text/csv',key=prefix+'_csv',width='stretch')
     cols[2].download_button('계산 조건 저장',bundle['json'],'policy-calculation.json','application/json',key=prefix+'_json',width='stretch')
 
 
-def _result(result):
+def _result(result,review=None):
+    if result['kind']=='comparison':
+        from .municipal_result_board import render as render_board
+        if review is None:review=_capture_review(result)
+        if review['result']!=result:raise ValueError('현재 계산과 종합 검토 기록이 다릅니다.')
+        render_board(review)
+        st.caption('이번 비교 결과와 입력 가정·과거 관측 근거를 함께 저장합니다.')
+        _downloads(result,review=review)
+        left,right=st.columns(2)
+        left.button('사용한 조건·근거 확인',key='cw_to_conditions',on_click=lambda:st.session_state.update(cw_next_view='조건·근거'),width='stretch')
+        right.button('조건을 바꿔 다시 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        return
     validate_result(result)
     st.markdown('<div class="cw-answer"><span class="cw-basis">'+('공개 기록과 산술 유도' if result['kind']=='shore' else '명시한 조건의 계산')+'</span><h2>'+escape(result['title'])+'</h2><p>'+escape(result['summary'])+'</p></div>',unsafe_allow_html=True)
     metrics=result['metrics']
@@ -237,7 +278,7 @@ def render():
         with left:st.markdown('<div class="cw-intro">정책 작업실 · 대화에서 결과까지</div>',unsafe_allow_html=True)
         with middle:
             if st.button('새 대화',key='cw_new',icon=':material/add:',width='stretch'):
-                st.session_state['cw_state']=new_state();st.session_state['cw_next_view']='대화';st.session_state.pop('cw_pending',None);st.rerun()
+                st.session_state['cw_state']=new_state();st.session_state['cw_next_view']='대화';st.session_state.pop('cw_pending',None);st.session_state.pop('cw_reviews',None);st.rerun()
         with right:config,use_ai=_settings()
         resources,errors=_resources()
         for err in errors:st.caption(err)
@@ -250,7 +291,12 @@ def render():
         st.segmented_control('작업공간',['대화','결과','조건·근거'],required=True,key='cw_view',label_visibility='collapsed',width='stretch')
         view=st.session_state['cw_view']
         if view=='결과':
-            if state.get('result'):_result(state['result'])
+            if state.get('result'):
+                review=st.session_state.get('cw_reviews',{}).get(str(state['revision']))
+                if state['result']['kind']=='comparison' and review is None:
+                    review=_capture_review(state['result'])
+                    st.session_state.setdefault('cw_reviews',{})[str(state['revision'])]=review
+                _result(state['result'],review)
             else:st.info('아직 이 질문의 계산 결과가 없습니다. 대화에서 필요한 조건을 정리해 주세요.')
         elif view=='조건·근거':_conditions(state)
         else:_chat(state)
@@ -259,7 +305,8 @@ def render():
                 selected=st.selectbox('이전 계산 선택',range(len(state['history'])),format_func=lambda i:f"계산 {state['history'][i]['revision']} · {state['history'][i]['result']['title']}",key='cw_history_select')
                 old=state['history'][selected]['result']
                 st.caption('이전 입력으로 계산한 기록입니다. 현재 질문의 결과와 구분합니다.')
-                st.write(old['summary']);_downloads(old,'cw_past_'+str(state['history'][selected]['revision']))
+                old_revision=state['history'][selected]['revision']
+                st.write(old['summary']);_downloads(old,'cw_past_'+str(old_revision),st.session_state.get('cw_reviews',{}).get(str(old_revision)))
         prompt=st.chat_input('정책을 설명하거나, 바꾸고 싶은 조건을 알려주세요',key='cw_message',max_chars=4000)
         if prompt:_send(prompt,resources,config,use_ai)
         if not state['messages']:

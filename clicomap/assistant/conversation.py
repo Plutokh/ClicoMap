@@ -117,8 +117,8 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         return _say(s,prompt)
     if route=='help' or route is None:
         s['clarification']=dict(prompt='어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.',
-            choices=['정책 후보 비교를 하고 싶어요','실내 공기청정 효과를 알고 싶어요','VOC 공개 자료를 보고 싶어요','나라호 2023년 공개 기록 보기'],reason='지원 분야에 맞는 모델로 연결합니다.')
-        return _say(s,note+'정책 후보의 9종 공동 배출·비용 비교, 실내 정화의 농도·전력비, VOC 물질수지, 육상전력 공개 기록을 대화로 검토할 수 있습니다. 농도·건강은 추가 근거가 필요한 별도 단계입니다. 보일러·히트펌프·차량군 등은 세부 모델로 이어갈 수 있습니다. '+s['clarification']['prompt'])
+            choices=['정책 후보 비교를 하고 싶어요','VOC 공개 자료를 보고 싶어요','나라호 2023년 공개 기록 보기','공공시설 실내 노출 보호를 검토할게요'],reason='지원 분야에 맞는 모델로 연결합니다.')
+        return _say(s,note+'지자체의 정책 후보별 9종 공동 배출·비용과 제약을 비교하고 VOC·육상전력 공개 근거를 검토할 수 있습니다. 공공시설의 실내 정화는 이용자 노출 보호의 보완 검토입니다. 지역 대기농도·건강편익은 추가 근거가 필요한 별도 단계이며 보일러·히트펌프·차량군 등은 세부 모델로 이어갑니다. '+s['clarification']['prompt'])
     if route=='specialist':
         s['clarification']=dict(prompt='이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.',
             choices=[],reason='서로 다른 물리량을 NOx 후보 순위로 자동 치환하지 않습니다.')

@@ -138,5 +138,5 @@ def test_real_ui_puts_joint_species_before_primary_indicator_and_cost_table(monk
     next(b for b in app.button if b.label=='설명용 목표·비용 가정 사용').click().run()
     assert not app.exception and app.session_state['cw_view']=='결과'
     assert len(app.dataframe[0].value)==9 and len(app.dataframe[1].value)==2
-    assert '미산출' in app.dataframe[0].value.to_string()
+    assert '효과 근거 필요' in app.dataframe[0].value.to_string()
     assert not app.metric  # The first result view gives all species equal visibility.

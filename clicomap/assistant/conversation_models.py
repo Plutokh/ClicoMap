@@ -8,7 +8,7 @@ from .conversation_parse import LABELS
 
 CAPABILITIES = [
     dict(id='comparison', label='정책 후보 통합 비교', description='차량 운행제한·사업장 가동조정·전기차 전환·산업 저감시설', outputs=['9종 공동 배출 원장','물질별 목표·예산','정책별 순현재비용'],mode='auto'),
-    dict(id='indoor', label='실내 정화',description='공간·환기·청정기 운전 조건의 농도 변화',outputs=['체적','농도 시계열','전력비 차이'],mode='auto'),
+    dict(id='indoor', label='보완 검토 · 공공시설 실내 노출 보호',description='취약계층 이용시설 등의 환기·정화 운전 조건 비교. 지역 대기배출 저감과 다른 지표',outputs=['체적','조건부 실내 농도 시계열','전력비 차이'],mode='auto'),
     dict(id='voc', label='도료·용제 VOC',description='함유량·공기배출 물질수지와 국내 사업 산정자료',outputs=['함유 VOC','조건부 방출량','공개 산정'],mode='auto'),
     dict(id='shore', label='육상전력 공개 기록',description='나라호 2019~2023년 전력·요금 기록',outputs=['사용 전력','보고 요금','전력당 보고 요금'],mode='auto'),
     dict(id='specialist',label='세부 정책 모델',description='보일러·히트펌프·차량군·도로 먼지·조리매연·농축산·과거 관측',outputs=['분야별 모델과 근거','입력 조건에 따른 계산'],mode='specialist')]
