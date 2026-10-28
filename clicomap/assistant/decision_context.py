@@ -4,10 +4,15 @@ import re
 
 def extract(text):
     if re.search(r'배출량(?:만|\s*기준으로만)|배출\s*감축량만',text):return 'emissions_only'
+    def positive(pattern):
+        return any(not re.match(r'\s*(?:은|는|을|를)?\s*(?:빼|제외|말고|계산하지\s*말)',text[m.end():m.end()+40]) for m in re.finditer(pattern,text))
     if re.search(r'불평등|형평성|지역\s*간\s*격차',text):return 'equity'
-    if re.search(r'건강\s*(?:편익|피해|효과)|주민\s*건강|(?:병원|요양시설).{0,20}보호|노출.{0,15}(?:최소|줄|우선)|고령자.{0,20}우선',text):return 'health'
+    health=positive(r'건강\s*(?:편익|피해|효과)|주민\s*건강|(?:병원|요양시설).{0,20}보호|고령자.{0,20}우선')
+    exposure=positive(r'노출.{0,15}(?:최소|줄|우선)') and not re.search(r'실내|공기청정|CADR|환기',text,re.I)
+    if health or exposure:return 'health'
     if re.search(r'사회\s*전체.{0,20}(?:비용|이득|입장)|사회적\s*(?:비용|편익|경제성)|보조금.{0,30}이중\s*계산',text):return 'social_cost'
     if re.search(r'지난\s*\d+\s*년|작년.{0,20}효과|지난겨울|사업\s*전후|실제\s*효과.{0,10}검증|기온.{0,15}풍향.{0,10}보정|대조군',text):return 'observations'
+    if re.search(r'건강\s*(?:편익|피해|효과)\s*(?:은|는|을|를)?\s*(?:빼|제외|말고)',text) and re.search(r'NOx|질소산화물|PM2.5|배출',text,re.I):return 'emissions_only'
     return None
 
 

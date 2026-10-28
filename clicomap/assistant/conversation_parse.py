@@ -11,7 +11,9 @@ NUMBERS = {'days', 'years', 'budget_million', 'minimum_tonnes', 'discount_pct', 
     'air_h', 'penetration', 'deposition_h', 'source_ug_h', 'base_cadr', 'policy_cadr',
     'base_power_w', 'policy_power_w', 'tariff', 'quantity', 'base_content', 'policy_content',
     'base_airborne', 'policy_airborne'}
-TEXT = {'region', 'start', 'group', 'objective', 'policy', 'specialist_kind', 'voc_basis', 'voc_program','excluded_policies','included_policies','decision_context'}
+TEXT = {'region', 'start', 'group', 'objective', 'policy', 'specialist_kind', 'voc_basis', 'voc_program','excluded_policies','included_policies','decision_context','unmodeled_conditions','released_conditions'}
+TEXT.add('waived_conditions')
+TEXT.add('support_mode')
 FIELDS = NUMBERS | TEXT
 SPECIES_KEYS={'NOx':'nox','SOx':'sox','PM2.5':'pm25','VOC':'voc','NH3':'nh3','CO':'co','PM10':'pm10','TSP':'tsp','BC':'bc'}
 SPECIES_PATTERNS={'NOx':r'NOx|질소산화물','SOx':r'SOx|황산화물','PM2.5':r'PM[- ]?2\.5|초미세먼지',
@@ -36,6 +38,8 @@ SPECIALISTS = [
 LABELS.update({prefix+key+'_pct':({'industrial_':'산업 ','vehicle_':'차량 '}.get(prefix,''))+species+' 순감축률' for species,key in SPECIES_KEYS.items() for prefix in ('','industrial_','vehicle_')})
 LABELS.update({key+'_minimum_tonnes':species+' 최소 감축량' for species,key in SPECIES_KEYS.items()})
 LABELS.update(primary_pollutant='추천 대표 물질',activity_pct='공통 활동 감소율',industrial_activity_pct='산업 공통 활동 감소율',excluded_policies='비교에서 제외한 정책',included_policies='다시 포함할 정책',decision_context='원래 질문의 평가 관점')
+LABELS.update(unmodeled_conditions='계산에 아직 연결되지 않은 제약',released_conditions='이번 계산에서 명시적으로 제외할 제약')
+LABELS['waived_conditions']='사용자가 이번 계산 범위에서 제외한 제약'
 from .portfolio_parse import NUMBERS as PORTFOLIO_NUMBERS,TEXT as PORTFOLIO_TEXT,LABELS as PORTFOLIO_LABELS
 NUMBERS.update(PORTFOLIO_NUMBERS);TEXT.update(PORTFOLIO_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(PORTFOLIO_LABELS)
 
@@ -178,7 +182,8 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
                 fields.pop(key+'_minimum_tonnes',None)
                 issues.append('감축 목표를 제외한 뒤 새 목표량이 확인되지 않습니다. 목표 물질과 kg 또는 톤 단위를 함께 알려주세요.')
             else:fields[key+'_minimum_tonnes']=corrected
-        if re.search(alias+r'\s*(?:은|는|이|가|을|를)?\s*(?:늘(?:어나)?지|증가하지)\s*않(?:게|도록)',t,re.I):fields[key+'_minimum_tonnes']=0.
+        nonincrease=r'(?:(?:늘(?:어나)?지|증가하지)\s*않(?:게|도록|아야)|(?:늘(?:어나)?면|증가하면)\s*안\s*(?:돼|되))'
+        if re.search(alias+r'\s*(?:은|는|이|가|을|를|도)?\s*'+nonincrease,t,re.I):fields[key+'_minimum_tonnes']=0.
         if re.search(alias+r'\s*(?:을|를)?\s*(?:대표|기준|우선|감축량\s*최대)|(?:대표|기준|우선)\s*(?:물질\s*)?'+alias,t,re.I):fields['primary_pollutant']=species
     n=_num(t,r'(?:공통\s*활동량|모든\s*물질의?\s*활동량)\s*(?:을|은|:)?\s*(?:감축|감소)?\s*(\d+(?:\.\d+)?)\s*%')
     if n is not None:fields['activity_pct']=n
@@ -249,6 +254,10 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         if portfolio_fields.get('portfolio_goal')=='tradeoffs' and named and named!={'NOx','PM2.5'}:
             issues.append('자동 대표 절충안은 현재 NOx와 직접 PM2.5를 비교합니다. 말씀하신 물질들의 효과를 각각 볼지, 어떤 물질을 우선할지 알려주세요.')
     from .decision_context import extract as decision_context
+    from .constraint_intake import actions as condition_actions
+    pending,released=condition_actions(t)
+    if pending:fields['unmodeled_conditions']='|'.join(sorted(pending))
+    if released:fields['released_conditions']='|'.join(sorted(released))
     context=decision_context(t)
     if context:
         fields['decision_context']=context
@@ -276,6 +285,9 @@ def validate(fields, regions):
     from .policy_constraints import unpack,POLICIES
     for key in ('excluded_policies','included_policies'):
         if key in fields and (not isinstance(fields[key],str) or unpack(fields[key])-POLICIES.keys()):raise ValueError('제외·포함할 정책을 다시 알려주세요.')
+    from .constraint_intake import CONDITIONS
+    for key in ('unmodeled_conditions','released_conditions','waived_conditions'):
+        if key in fields and (not isinstance(fields[key],str) or unpack(fields[key])-CONDITIONS.keys()):raise ValueError('아직 연결되지 않은 제약과 명시적 해제를 확인하세요.')
     for key,allowed in [('portfolio_goal',set(SPECIES_KEYS)|{'tradeoffs'}),('mix_mode',{'single','allow'}),
         ('portfolio_basis',{'references_confirmed'}),('budget_scope',{'public_support_reserve','local_only','total_project_cost'}),
         ('portfolio_menu',{'supported'}),('capacity_mode',{'site'}),('execution_mode',{'fixed','optimize'}),
@@ -283,6 +295,7 @@ def validate(fields, regions):
         ('uptake_basis',{'needs_recheck','planned_scenario','confirmed_execution'}),('cost_detail',{'total_project_breakdown'}),
         ('view_purpose',{'budget','effects','target','comparison','evidence'})]:
         if key in fields and fields[key] not in allowed:raise ValueError('실행 정책의 비교 조건을 확인해 주세요.')
+    if fields.get('support_mode') not in (None,'requirements_v1'):raise ValueError('필요 지원규모의 계산 버전을 확인하세요.')
 
 
 def llm_patch(text, context, regions, config):
@@ -297,7 +310,7 @@ def llm_patch(text, context, regions, config):
     named_region=local_fields.get('region')
     candidate_regions=[r for r in regions if r['code']==named_region]
     portfolio_intent=local_route=='portfolio' or local_route is None and bool({'portfolio_goal','execution_mode','bus_capacity','boiler_capacity'}&context.keys())
-    intake_fields=FIELDS
+    intake_fields=FIELDS-{'support_mode'}
     if portfolio_intent:
         intake_fields=(PORTFOLIO_NUMBERS|PORTFOLIO_TEXT|{'region','start','years','days','budget_million','objective','minimum_tonnes','primary_pollutant'}|
             {key+'_minimum_tonnes' for key in SPECIES_KEYS.values()})-{'portfolio_basis','portfolio_menu','budget_scope','capacity_mode','uptake_basis','boiler_applicants','cost_detail'}
@@ -322,6 +335,7 @@ def llm_patch(text, context, regions, config):
     protected.update({'excluded_policies','included_policies'})
     protected.update({'uptake_basis','boiler_applicants','cost_detail'})
     protected.add('decision_context')
+    protected.update({'unmodeled_conditions','released_conditions','waived_conditions','support_mode'})
     for item in result['updates']:
         if not isinstance(item,dict) or set(item)!={'key','value','quote'}:
             record('unsupported',status='rejected',reason='AI 입력 형식 오류');raise ValueError('AI 입력 형식 오류')

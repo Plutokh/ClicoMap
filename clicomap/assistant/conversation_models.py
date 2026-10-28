@@ -29,6 +29,14 @@ def _metric(label,value,unit,basis='입력 조건의 모델 계산'):
 
 
 def _envelope(kind,title,summary,metrics,rows,inputs,document,limitations,curve=None,*,adapter_request,tables=None,stages=None):
+    from .policy_constraints import unpack
+    from .constraint_intake import CONDITIONS
+    waived=unpack(adapter_request['fields'].get('waived_conditions'))
+    if waived:
+        labels=', '.join(CONDITIONS[k][0] for k in sorted(waived))
+        summary='이번 산정은 '+labels+'을 제외한 범위입니다. '+summary
+        inputs=[*inputs,_input('사용자가 이번 계산 범위에서 제외한 제약',labels,'','명시적 범위 변경 · 제약을 충족했다는 뜻이 아님')]
+        limitations=[*limitations,'이번 산정 범위에서 사용자가 제외한 조건: '+labels+'. 해당 조건까지 만족하는 실행 가능안으로 해석하지 않습니다.']
     result=dict(kind=kind,title=title,summary=summary,metrics=metrics,rows=rows,inputs=inputs,
         document=document,limitations=list(limitations),curve=curve or [],adapter_request=deepcopy(adapter_request))
     if tables is not None:result['tables']=tables
@@ -259,11 +267,14 @@ def shore(f,r,question,today):
 
 
 from .portfolio import portfolio
-MODELS={'comparison':comparison,'portfolio':portfolio,'indoor':indoor,'voc':voc,'shore':shore}
+from .support_requirements import evaluate as support_requirements
+MODELS={'comparison':comparison,'portfolio':portfolio,'indoor':indoor,'voc':voc,'shore':shore,'requirements':support_requirements}
 
 
 def validate_result(result):
     if not isinstance(result,dict):raise ValueError('계산 결과를 확인하세요.')
+    if result.get('adapter_request',{}).get('fields',{}).get('unmodeled_conditions'):
+        raise ValueError('미연결 제약이 남은 요청을 조건 충족 수치 결과로 표시할 수 없습니다.')
     unsigned=deepcopy(result);seal=unsigned.pop('seal',None)
     if fingerprint(unsigned)!=seal:raise ValueError('계산 기록이 변경되었습니다. 다시 계산해 주세요.')
     doc=result['document'];kind=result['kind']
@@ -273,6 +284,9 @@ def validate_result(result):
         validate(doc)
     elif kind=='shore':
         from clicomap.planning.shore_power import validate
+        validate(doc)
+    elif kind=='requirements':
+        from clicomap.planning.support_requirements import validate
         validate(doc)
     elif kind=='portfolio':
         if doc.get('model')=='fixed_execution_effects_v1':from clicomap.planning.fixed_policy import validate
@@ -292,7 +306,7 @@ def validate_result(result):
         columns=None if doc['kind']=='integrated_policy_comparison' else ['sgg_code','year','sector','nox_tpy']
         resources=dict(capss=pd.DataFrame(doc['baseline'],columns=columns),
             regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])],versions=doc['versions'])
-    elif kind=='portfolio':resources=dict(portfolio=doc['source_snapshot'],regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])])
+    elif kind in ('portfolio','requirements'):resources=dict(portfolio=doc['source_snapshot'],regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])])
     elif kind=='shore':resources={'shore':doc['source_snapshot']}
     else:resources={kind:dict(records=doc['reference_snapshot'],manifest=doc['source_snapshot'],versions=doc['data_versions'])}
     gateway=result['adapter_request']

@@ -145,10 +145,17 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
             s['extraction']['failure_code']=safe_error.code if safe_error else 'condition_grounding'
             reason=str(safe_error) if safe_error else 'AI가 제안한 조건의 원문·숫자·단위 대응을 확인하지 못했습니다.'
             note=reason+' 로컬에서 확인한 문장 조건으로 이어서 검토합니다. '
+    fresh=bool(re.search(r'새\s*질문|처음부터',text))
+    constraint_only=bool({'unmodeled_conditions','released_conditions'}&patch.keys()) and set(patch)<={'policy','unmodeled_conditions','released_conditions'}
+    if old_route and constraint_only and not fresh:
+        route=old_route;patch.pop('policy',None)
+    unparsed_followup=bool(old_route and route is None and not patch and not fresh and text not in choices)
+    if unparsed_followup:route=old_route
     changed=(old_route is not None and route!=old_route) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
     if patch.get('region') and old_fields.get('region') and patch['region']!=old_fields['region'] and not re.search(r'같은\s*조건|지역만|지역을.*바',text):changed=True
     if changed:
-        old_fields={};s.pop('pending_cost',None);s.pop('pending_fixed_quantity',None)
+        pending_scope={k:old_fields[k] for k in ('unmodeled_conditions','waived_conditions') if k in old_fields} if not fresh else {}
+        old_fields=pending_scope;s.pop('pending_cost',None);s.pop('pending_fixed_quantity',None)
         s['extraction_history']=[];s['extraction']['prior_steps']=[]
     from .policy_constraints import unpack
     excluded=unpack(old_fields.get('excluded_policies'))|unpack(patch.get('excluded_policies'))
@@ -165,6 +172,15 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         s['extraction']['ai_updates'].pop('policy',None)
         for proposal in s['extraction']['proposals']:
             if proposal.get('key')=='policy':proposal.update(status='ignored',reason='사용자가 명시적으로 제외한 정책')
+    pending_conditions=unpack(old_fields.get('unmodeled_conditions'))|unpack(patch.get('unmodeled_conditions'))
+    released=unpack(patch.pop('released_conditions',None));pending_conditions-=released
+    waived=(unpack(old_fields.get('waived_conditions'))|released)-pending_conditions
+    if waived or released or 'waived_conditions' in old_fields:
+        patch['waived_conditions']='|'.join(sorted(waived));s['extraction']['local_updates']['waived_conditions']=patch['waived_conditions']
+    if pending_conditions or released or 'unmodeled_conditions' in old_fields:
+        patch['unmodeled_conditions']='|'.join(sorted(pending_conditions))
+        s['extraction']['local_updates'].pop('released_conditions',None)
+        s['extraction']['local_updates']['unmodeled_conditions']=patch['unmodeled_conditions']
     s.update(route=route,clarification=None,interpreter='local')
     if issues:
         unresolved_region=any('시군구' in issue or '대상 지역' in issue for issue in issues)
@@ -219,6 +235,9 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         for key in ('bus_quantity','boiler_quantity'):f.pop(key,None)
         if old_fields.get('execution_mode')=='fixed' and (f.get('bus_capacity') is None or f.get('boiler_capacity') is None):f.pop('portfolio_basis',None)
     if route=='portfolio' and 'days' in patch and 'years' not in patch:f.pop('years',None)
+    if route=='portfolio':
+        if f.get('execution_mode')=='fixed' or f.get('objective')!='min_cost':f.pop('support_mode',None)
+        elif f.get('budget_million') is None:f['support_mode']='requirements_v1'
     # A new period type must never inherit a different mechanism.
     if patch.get('group') and old_fields.get('group')!=patch['group'] and not patch.get('policy'):f.pop('policy',None)
     s['fields']=f
@@ -250,11 +269,20 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         prompt='평가할 연수를 알려주세요.' if f.get('group')=='long' else '시행 일수를 알려주세요.'
         s['clarification']=dict(prompt=prompt,choices=[],reason='새 기간을 입력하면 다른 조건을 유지해 다시 계산합니다.')
         return _say(s,prompt)
+    from .constraint_intake import clarification as condition_clarification
+    condition=condition_clarification(unpack(f.get('unmodeled_conditions')))
+    if condition:
+        s['clarification']=condition
+        return _say(s,note+condition['prompt'])
     from .decision_context import clarification as decision_clarification
     decision=decision_clarification(f)
     if decision:
         s['clarification']=decision
         return _say(s,note+decision['prompt'])
+    if unparsed_followup and not patch:
+        prompt=prior_prompt or '현재 조건은 유지했습니다. 바꾸려는 조건이나 확인할 결과를 조금 더 구체적으로 알려주세요.'
+        s['clarification']=dict(prompt=prompt,choices=prior_choices,reason='뜻이 분명하지 않은 후속 문장 때문에 이전 조건을 지우거나 같은 결과를 새로 계산하지 않습니다.')
+        return _say(s,note+prompt)
     if route=='help' or route is None:
         s['clarification']=dict(prompt='어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.',
             choices=['예산에 맞는 정책 조합을 추천해줘','NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘','차량 운행제한과 사업장 가동조정을 비교해줘','정책 효과의 근거와 과거 관측을 확인하고 싶어요'],reason='검토 목적에 맞춰 지역·기간·예산부터 확인합니다.')

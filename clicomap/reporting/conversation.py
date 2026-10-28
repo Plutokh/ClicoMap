@@ -8,6 +8,9 @@ import json
 def exports(result):
     from clicomap.assistant.conversation_models import validate_result
     validate_result(result)
+    if result['kind']=='requirements':
+        from .support_requirements import exports_result
+        return exports_result(result)
     if result['kind']=='portfolio':
         from .policy_portfolio import exports_result
         return exports_result(result)

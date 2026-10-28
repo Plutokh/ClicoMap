@@ -27,7 +27,8 @@
       "problem": "나라호 기록 말고 부산항 전체를 물었는데 나라호 수치를 반환하는 후속 상황 재현",
       "required_fix": "거절한 출처와 다른 현장을 수치 답변으로 대체하지 않음; 해당 현장의 에너지·비용 입력과 범위를 확인",
       "status": "repaired_with_regressions",
-      "verification": "tests/test_novice_policy_constraints.py; tests/test_novice_policy_intake.py; actual-resource round2"
+      "verification": "tests/test_novice_policy_constraints.py; tests/test_novice_policy_intake.py; actual-resource round2; tests/test_unmodeled_conditions.py; targeted H01-H04",
+      "remaining": "추가 표현의 경계 재현을 계속 확인; 건강·인과 평가 및 실제 항만 현장 자료는 별도 필요"
     },
     {
       "id": "S03",
@@ -254,8 +255,8 @@
       "problem": "건강·형평성·사회적 비용·과거 관측 요구를 후속 대화에서 총 배출량 최대화로 대체",
       "required_fix": "원래 평가 관점을 유지하고 관련 모형·자료가 없으면 범위 변경에 명시적으로 동의하기 전 수치 추천을 차단",
       "status": "repaired_with_regressions",
-      "verification": "test_non_emission_objectives_are_not_silently_replaced_by_maximum_tonnes; actual-resource round2",
-      "remaining": "각 목적을 실제로 계산하는 노출·형평성·사회적 비용·인과 추정 모형 연결은 여전히 필요"
+      "verification": "test_non_emission_objectives_are_not_silently_replaced_by_maximum_tonnes; actual-resource round2; tests/test_unmodeled_conditions.py; targeted H01-H04",
+      "remaining": "추가 표현의 경계 재현을 계속 확인; 건강·인과 평가 및 실제 항만 현장 자료는 별도 필요"
     },
     {
       "id": "M07",
@@ -268,7 +269,46 @@
       ],
       "problem": "목표 달성 최소 예산을 묻는데 먼저 예산 상한을 요구하므로 임의 상한에서의 불가능과 필요한 최소 예산을 혼동할 수 있음",
       "required_fix": "현장 가용 물량과 모델 유효 범위로 유한 탐색을 구성하고 예산 한도 없는 최소비용 모드를 별도 버전으로 연결; 실제 상한의 불가능과 필요비용 산정을 구분",
-      "status": "open"
+      "status": "partially_improved",
+      "verification": "tests/test_support_requirements.py (80 independent brute-force cases); tests/test_support_requirements_flow.py; actual-resource round3 N109/N110",
+      "remaining": "두 연결 후보에서 예산 상한 없는 정수 필요 규모 역산·예산 부족액·기록 재생 구현. 현재 적격 재고·실제 총사업비·전체 정책의 최소비용은 검증 전"
+    },
+    {
+      "id": "S06",
+      "priority": "P0",
+      "kind": "constraint_loss",
+      "cases": [
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12",
+        "H13",
+        "H14",
+        "H17",
+        "H18",
+        "H20"
+      ],
+      "problem": "오존·탄소·SO2 동시 조건과 인력·조례·소음·소유·민간부담·공간·차량지원 제약이 누락돼 무조건 수치 추천됨",
+      "required_fix": "미연결 제약을 대화 원장에 보존하고 일반 대용값 동의로 해제하지 않음; 명시적 개별 제외는 결과 범위에 표시",
+      "status": "partially_improved",
+      "verification": "tests/test_unmodeled_conditions.py; targeted_holdouts.json before/after",
+      "remaining": "10종 명시 표현의 제약 보존·잘못된 충족 판정 차단 구현; 각 제약을 만족하는 실행 모형 및 모든 자유 문장의 완전한 인식은 미구현"
+    },
+    {
+      "id": "S07",
+      "priority": "P0",
+      "kind": "policy_substitution",
+      "cases": [
+        "H05",
+        "H06",
+        "H07"
+      ],
+      "problem": "화목 보일러 교체를 기존 LNG 보일러 효율 개선 계수로 바꾸어 계산",
+      "required_fix": "연료·장치와 같은 열서비스의 기준안을 먼저 구분하고 공개 계수 없는 연료 전환을 자동 대체하지 않음",
+      "status": "partially_improved",
+      "verification": "tests/test_unmodeled_conditions.py; targeted H05-H07",
+      "remaining": "등유·화목·전기 전환 범위 확인·자동 대입 차단; 해당 연료의 실제 현장 전후 효과·비용 계산은 별도 필요"
     }
   ],
   "latest_evaluation": "round2/summary.json",

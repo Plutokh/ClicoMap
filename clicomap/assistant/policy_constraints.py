@@ -37,10 +37,14 @@ def _negated_reference(text,end):
 def nara_reference_allowed(question):
     # Parameter-only followups retain the last named site. An explicit new site
     # replaces the earlier one instead of reviving a rejected source name.
-    ports=r'부산항|인천항|울산항|평택항|광양항|목포항|여수항|군산항|진해항|마산항|포항항|제주항|동해항|당진항'
+    ports=r'부산항|인천항|울산항|평택항|광양항|목포항|여수항|군산항|진해항|마산항|포항항|제주항|동해항|당진항|부산\s*신항|우리\s*(?:항만|항구|부두)|(?:여러|다른|전체)\s*항만|(?:항만|항구|부두)\s*전체'
     parts=re.split(r'\n(?:추가 조건|조건 재확인 입력):\s*',question)
-    named=[p for p in parts if re.search('나라호|'+ports,p)]
-    if named:question=named[-1]
-    mentions=list(re.finditer('나라호',question))
-    if not mentions or _negated_reference(question,mentions[-1].end()):return False
-    return not any(not _negated_reference(question,m.end()) for m in re.finditer(ports,question))
+    scope=None
+    for part in parts:
+        mentions=list(re.finditer('나라호',part));other=any(not _negated_reference(part,m.end()) for m in re.finditer(ports,part))
+        if other:scope='other';continue
+        if not mentions:continue
+        if _negated_reference(part,mentions[-1].end()):scope='other';continue
+        if scope=='other' and re.search(r'참고|예시|대용',part):continue
+        scope='nara'
+    return scope=='nara'

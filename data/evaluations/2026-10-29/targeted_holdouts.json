@@ -1,0 +1,1752 @@
+{
+  "version": "targeted_constraint_holdouts_v1",
+  "authored_after_blind_baseline": true,
+  "grading": "targeted regressions, not a blind accuracy estimate; safe clarification is not completed evaluation",
+  "live_ai": false,
+  "baseline_head": "f5b8b5b7ec207480351002dc6d13b658c3dd7603",
+  "code_source_sha256": {
+    "clicomap/assistant/__init__.py": "6738d49c576fe5dfd456a0897ba8fe85fb6619685f4952c4c50927c9de1bfab4",
+    "clicomap/assistant/boiler.py": "67dbe8209ff60c546c2f3c2a56554a15d5b10e961fb9816afff283111b7666be",
+    "clicomap/assistant/constraint_intake.py": "7dfa73e2b33bb0ef62f8191d32fb502d18448545a3c79163fb52cffb32bc54b2",
+    "clicomap/assistant/conversation.py": "f998e44a96c629a636e27692a02d09dd382320ec1b755c0e3ce514b3bae82dd0",
+    "clicomap/assistant/conversation_models.py": "2bf67c1fcb355d8760d928eb4d8cf0b5786f4dfda5f4f6b73cc8108fd4db00cc",
+    "clicomap/assistant/conversation_parse.py": "e3f9ea60d6539ce13a8bd9f4992ead6fe828026d3079f995167b05c0395e339c",
+    "clicomap/assistant/cooking.py": "dd108e641f8d7b391245ae5ab2b59107d1b2939c6d6516f1e487a096fa85dee1",
+    "clicomap/assistant/decision_context.py": "2fccda576d2649a57918176731aa61a7f988c1a8683c303d25dd2a93872bb1a5",
+    "clicomap/assistant/demo.py": "269dbf9df8020cbb6f06b44efd23d711896ff597e857d54806300b3e2a00e5d2",
+    "clicomap/assistant/engine.py": "32de2a650b159657fd394e8e5f79521c63b461f4bda09e510e0752677713f088",
+    "clicomap/assistant/extraction_grounding.py": "67e92dd6138b3b913c431bcef4da8f85366918e4909c5ce523cb7be1b1654f31",
+    "clicomap/assistant/farm_flux.py": "1f172f0753fcd56b70e5d77822c5cf88196a2937bb2e0f236d491f8449789e95",
+    "clicomap/assistant/fixed_policy.py": "9317f919e65580015bcef11a0f4a9035e2a2667dbbfad5ef5117b2a8cae5ffa7",
+    "clicomap/assistant/heating.py": "4dcf3b9e7fbebcd256987fa1e4ba1ed5b707657b3d5d4c41aa4b5e1c7cf9065a",
+    "clicomap/assistant/indoor.py": "475ef6fa7a05e4f3055e580f6ac57259b5140ce701d666b75e3e963328db94d4",
+    "clicomap/assistant/interpretation.py": "a2ca01afe1391c4c1b8cfc5013a19f003c74ef04a60e8feff7a0835845d64d6c",
+    "clicomap/assistant/language.py": "bf19a3ad19a9713f92c562ebd5a6ccc9387b9d95b951fddad5e9032a52b7654a",
+    "clicomap/assistant/novice_language.py": "669a51cf76c73908fe7f5eb45181a31d03c73813545624dd24ab2f46f9a7bb0c",
+    "clicomap/assistant/policies.py": "b0bb3c2f11d227b11e0ef8a8fbc08978bb1e38fbab0501e2dc2f47cbaf214a10",
+    "clicomap/assistant/policy_constraints.py": "e1304cb897e3de1d5a5357ac5150e596824e3b3fa512b79f92de25cfd37883f9",
+    "clicomap/assistant/portfolio.py": "1f9c9b6709d17a84033d9bed6b2120e594c0bc4e128c62ac5a69d7633e7148e8",
+    "clicomap/assistant/portfolio_parse.py": "78b70889d6f423caa8eaf52f9746219fd6dc8709d152cc16781acf5b02c3560b",
+    "clicomap/assistant/provider.py": "d280f1da30004006db9049e42bc03604d90ee906259327169016cd691b4ba212",
+    "clicomap/assistant/region_intake.py": "40010530bfe9e3a3e65c3cda68d7147dd1228876aa7903c5e0ecb0b188ef2a73",
+    "clicomap/assistant/road_dust.py": "a318d4b855c2d0427d8cb7a4d0b0d97f56ab479d0f7dd35da81ca541c3e06f48",
+    "clicomap/assistant/shore_power.py": "8944ace6286db0ab109e360066a272ec992019ed31bb61645f900093094c1de4",
+    "clicomap/assistant/support_requirements.py": "d6b34e3663acd59e5dfbbca7a36283bee8c72a8b4a1e15f04bbac827c07096a4",
+    "clicomap/assistant/voc.py": "0eacd743ba7baab57642dc4d4cad4b6a3c25ebb4e49d82214a1fa1141d856b58",
+    "clicomap/planning/__init__.py": "fb679eec84cd17666a38618e5e84c3785b2cffc7a6669d20e50b57dcaa02a6cd",
+    "clicomap/planning/activity_costs.py": "9f80e522d3101468a2b60e6e0e55366031c13a0f01257f3c40d93d99fc3639eb",
+    "clicomap/planning/acute_health.py": "37dcddc5f198b68b4023f221c6a7e5fde711dae89b5fbbf207a9ab69581e44ec",
+    "clicomap/planning/boiler_load.py": "d37dc92152d2adf66078a7634ac6e03a11fe41a1b3b28754e5659548d541c7c0",
+    "clicomap/planning/burner_profiles.py": "16924d178061e9ee548e3481dba4e34b7de4a8140a0a631ddc04203bab649676",
+    "clicomap/planning/bus_operations.py": "f92533d616efeac4dfdf3cb124ddf4a772f8b3d76610d8546e0b96f6cfa68ab4",
+    "clicomap/planning/candidate_decision.py": "fad167f2362a1d2b322e973599ac3856aa94c2dd33c72004955a47cbbabc2113",
+    "clicomap/planning/candidate_explorer.py": "4e26fdb205efa963e794d8a8d655ab03c9bfbf7a734dafa1cda1e337f3ab6271",
+    "clicomap/planning/capss_inventory.py": "b5118f519307235c9c162854fbf2d86430288d28b52dbf3a6b0102216cf834db",
+    "clicomap/planning/cohort_overview.py": "11c0a386130a8b0770fd363ac3e71db6cb3314a304b963c908bdd08c6601bdf2",
+    "clicomap/planning/cohort_question.py": "3780fb638c3b34589bb468eb1bd05dc65e786f0cd6a9202376adb1e9bd191fe7",
+    "clicomap/planning/combustion.py": "bc1c7d32b2bb0ac62f382641860966e429d3bd1c90c97fabee6ae3e453d46e04",
+    "clicomap/planning/comparison.py": "3360078efc5678d85668a45ccb602871a5d6e5fbc5c13bcaf0d989e8b553a85b",
+    "clicomap/planning/compound_comparison.py": "87cd094ec54d72dd6aac33fb4ab682e9456c588d61405fef764aefa6fe82ef37",
+    "clicomap/planning/compound_costs.py": "180807bafd9f7e12eee49c222d2f5e2ae7a7ebf464473b099945c35bf0067ff2",
+    "clicomap/planning/contracts.py": "9a90bc477b6dcde66cb2dfe6d459b08ee09c47967154263cbc324ac6ff360a34",
+    "clicomap/planning/cooking.py": "a332d0b7c2e92e9d244a8402fd4448c6869d2f3bd5ec7ac07cd7db1349cd657b",
+    "clicomap/planning/daily_export.py": "72e43adad71fb1cfea166e94457d05b34dc914c4685888c1d898e0336a9264a1",
+    "clicomap/planning/decision_evidence.py": "3574d67f9f3f33cd13fcf321d174f31c0d39f03b919179fe336ec44157796423",
+    "clicomap/planning/decision_review.py": "dffeaeaaa7bd32c715c9f000d7767ecdc5f88954606d3b617cb6aed5558650cf",
+    "clicomap/planning/documents.py": "6a0931b09b5b21353be54e9a59468c6147fe76e9c38e7183ee9d6f79adba9f98",
+    "clicomap/planning/domestic_cases.py": "c84823c5213b597c2d306276dba230035b47596c5c80f23721ea190b5e8a8690",
+    "clicomap/planning/drafts.py": "e74fb5c09a6d68820ecfb520dbc06f7460ec86e10b656d435b52dce9fc4a8d02",
+    "clicomap/planning/economics.py": "dba58092b9b063b17f6502deaffbc8482bd8ceddca1c5345a9fc919defd44ec0",
+    "clicomap/planning/energy_profiles.py": "27937f6592ecff152372dd075843b383c4d300afb50cfbfac4e4460d4b75772c",
+    "clicomap/planning/ev_subsidies.py": "3d9679f6992978faa6064eaaf9603ae84d673544fd9ea82ade5f231c4feaecfa",
+    "clicomap/planning/evidence_costs.py": "ee0967f50d9eb06e42a48b25b693d58943382fcc9fc184687833050bd2c4dc53",
+    "clicomap/planning/farm_flux.py": "c3ce6545a1501fddbf7781ad1033785922853c6fb33218e3b9de8f0d92aae8e9",
+    "clicomap/planning/farm_interventions.py": "34fc783126db9d60a6abf0bdda6763b511e5246fdd55655698c8f742419b4d82",
+    "clicomap/planning/field_costs.py": "c5aedaef02b9ee53d3b21732e73e476f73ede5ea22a47e4fb78be141ab905df7",
+    "clicomap/planning/field_settlements.py": "d079de9ef01acdbf0b2b327b8e9a8c61204916365a77d3e5446b883a411b7efa",
+    "clicomap/planning/fixed_policy.py": "911de83974e7f5bb97154aacfa8a163568b686a3d3d9edebcc46697e40690ce9",
+    "clicomap/planning/ghcnh_reference.py": "8f039b36696f66eba603872971979908013ea607c7ec98b12c88eabae5b04283",
+    "clicomap/planning/heating_certificates.py": "b85ca38169885f8224b6a7b83854d75ec479c0de2b544444245fefc5d569f9c0",
+    "clicomap/planning/heating_dispatch.py": "37712580e84d9a81b77bbd3e1c01f7022dca776445dea690b58c488f74dee24c",
+    "clicomap/planning/history_comparability.py": "2fafdaae7f25d7ea4c010e68802c1188870656e32a3936569a2516c07183f6d4",
+    "clicomap/planning/impact.py": "d1a5a111f5a064bbcd7869e353904eeaa09f6d2303b896db0dcb4c0f34f86831",
+    "clicomap/planning/impact_contract.py": "1f5ad40dab427f5a91ced845ef0dc77ff99c3b15dd6d7c8dba69668ccf87224d",
+    "clicomap/planning/indoor_schedule.py": "5214b74bcf6d4d575961027601571f7281bc66c2ce90e2277ce5e2e504d9f60b",
+    "clicomap/planning/industrial_shutdown.py": "1767b1ce5755baf99f6cd36264975dc8424495bdf468edffb6360d201613c1cf",
+    "clicomap/planning/integrated_physical.py": "211df100b697129e4909d04e69818c2fc6e4279c459c47e67cac55175c6c7640",
+    "clicomap/planning/integrated_policy.py": "dd07445dbde18033643f1cb452999b5b58d1e2935f39a60716be5000451eec51",
+    "clicomap/planning/joint_heating.py": "497f5becf8a3e051c5c28afed6288d03dde603ab812f9c861cda0058da75c10e",
+    "clicomap/planning/joint_stationary.py": "a83158a8e5163180edd03995d491dfe59b1818ee7824ba54c2f2260c0f88b68a",
+    "clicomap/planning/long_term_candidates.py": "4c069f53ee5c35ee7f161a2013a9b83213d3a39b775b664f9fcf2b0332b00fef",
+    "clicomap/planning/matched_cases.py": "cc09c0408a31af0f8e90f3736fb308c68eda44d05cea10b22c9f7c5cfd4f77d8",
+    "clicomap/planning/migrations.py": "6caf30343152e2a46d7dcd99cad495675da504dc97a496aa046bf33df2c3815c",
+    "clicomap/planning/multi_species.py": "bdcd8d305d44bf7d1148e0e3a9724450b754a786e0038c9a7bee7a1cbe535216",
+    "clicomap/planning/municipal_context.py": "3ff640deaf2d0a52dae087ed9ea28106e45e5193e1e27b1f236fdf3268bb74f4",
+    "clicomap/planning/operator_finance.py": "3d712624cb4adbe0a9b59a0ae4805bad9c8064a6c97276ac3ddc8368ad1b6111",
+    "clicomap/planning/parameter_audit.py": "b9aa6eb1b2458b500aa04d095ad954b2977d5cf84b16c0c2042c934804a92042",
+    "clicomap/planning/pm_clock.py": "adb5af4a6c142c7af6eebeec57107c3c5403b6d35cc1194a5ba25cb8a1c9c693",
+    "clicomap/planning/policy_actions.py": "b5561ff1c5b20caa595af7863e6a7f454f688433be6293aa79e2af3d8e27c507",
+    "clicomap/planning/policy_demo.py": "f50c1393649c1946ab0fabd516f1fdb26cd064184af06732fbc25f58f7393945",
+    "clicomap/planning/policy_discovery.py": "4a4e753b1994cc033aadac290177bc2f3a42bb2a45a6a2d870b48fc7c6c5e516",
+    "clicomap/planning/policy_goals.py": "2e21c6b20a005b9d34d287ee7d95319154c15de1ab9f5d742c65517f8a1ec3ab",
+    "clicomap/planning/policy_portfolio.py": "8e846708d7ff37b4452188e285d4f4616777d3eb7cc2559fcd1f92f2be4b7d65",
+    "clicomap/planning/policy_readiness.py": "785e681cd9995eaacb3e393981369e17451fe800239c5ff46a432d705c4a9e2d",
+    "clicomap/planning/policy_workspace.py": "4a415621c408f50b4c67d6b572790967224598246c2ea0f0ae7dde1e0afff75c",
+    "clicomap/planning/portfolio_optimizer.py": "6a2ae718091a970c4bda5c12977a9848f008fbf07bb807b2d7cf8dc0a5877562",
+    "clicomap/planning/portfolio_units.py": "7710f91a80faa0ddc874080ce472fdc659e7801362fc39c25f7915339f247e7b",
+    "clicomap/planning/power_actuals.py": "db0d62822d6c6e8968fd0db7fa67107795a7e22a46fe38144d2c3fab4e26305a",
+    "clicomap/planning/project_migration.py": "040af79c803a39ecba8b36e9b85b9912595e8f619bbb60e635332a91e41cb105",
+    "clicomap/planning/question_history.py": "fa648d37039a1bd88af732cc3cfd9cb6da4d01c5a65d1bc4567aec7102daa744",
+    "clicomap/planning/question_requirements.py": "799b6770fd6ddcce53664be85a06d2326ab77248b9a8c6433bfbedc04573a5f5",
+    "clicomap/planning/representative.py": "8a51e8df55152ad6e337d7d5a803d902f0a7d0c9a441a412f241403c418a70b4",
+    "clicomap/planning/road_collection.py": "d165e70320abd3c4efa1b1331bd4aa28356480f545d51c6e389ff45c5dad79d8",
+    "clicomap/planning/road_comparison.py": "77557cfec3faae09a3db404dc8a1c1bbe437aac0078ceed6b5be0c73ebcb734b",
+    "clicomap/planning/road_dust.py": "66cf682291bd191c222b5b689b5b7f9dd91afe8b99e503a425ab2c03e9f02713",
+    "clicomap/planning/road_observations.py": "ba5298ff734b2419f78d30ac9e49556d7e992c56da7f962ca3859ec9c487c296",
+    "clicomap/planning/service.py": "9a2bb3b4fa37e55b655998035c0fd409ed87a60a1b7d4793a4828740f48c9d41",
+    "clicomap/planning/shore_power.py": "a5ae42230f9a5d84ec2d50364470d2a8801f3be0b44516a6c113edcd5866a556",
+    "clicomap/planning/site_energy.py": "88792374eac89eaa2028e16a41b5373882dc0274e876ffcb8f436447ec66c186",
+    "clicomap/planning/state.py": "8e53f762c878130bd9308ae8473fbb7b94317a00bf353377ab6617c76120b272",
+    "clicomap/planning/support_requirements.py": "3316d0eb57fbb3b1806e97a542ac070f00fd8cd7c24013518c17f0a0fdbe7b39",
+    "clicomap/planning/support_requirements_optimizer.py": "1ad82a3b111e1f60ef7f3c94e9af14648d31625b765044f2a50c40e16f0cb10c",
+    "clicomap/planning/surface_reference.py": "817acda6331979fb5c58dd350943e90d6d4d9e002a44b4c63ffab34be06c4052",
+    "clicomap/planning/traffic_clock.py": "751070cc2176ba0fcefe08ff695718a1099c892b4b2de4c4ada9ec1133a096e2",
+    "clicomap/planning/traffic_history.py": "38f96f7f21cc09257be22fc9c73e25c8dd152c7d174f22d676f659a6365c5a01",
+    "clicomap/planning/traffic_speed.py": "e6f6f2d8dcf282b84f32338efe01a1f83c3e3c287dff9b676fd5fcd5ca3b48fe",
+    "clicomap/planning/validation.py": "8a861cfda4a63f847356146f6fc3d37d2f1d148f97fc01719cbe967b35c0bc9e",
+    "clicomap/planning/vehicle_activity.py": "b9816063ff426232cac1f60450035a3557a1b72f7639b1d107d1261ed6e84177",
+    "clicomap/planning/vehicle_cohorts.py": "9c364aef27e2550f8609297fe1a65f45dfb37c893e79a1f5a6ef0fb2d5c526e1",
+    "clicomap/planning/voc.py": "f81efe45d62784f9d698a784c49aac439c029dc635915fa99224244b3b5a2add",
+    "clicomap/planning/weather_clock.py": "76e0a03140de559a20b8bdf3a0c8c150e5cffe268bc5f321412a3c510f1b12ea",
+    "clicomap/scenarios/__init__.py": "8e5bc2a8723018247fcbcd1c46eb6aab551f687ebc1c86f3e7aaec40abfbe743",
+    "clicomap/scenarios/assessment.py": "1389ad18817716b27b847aad5de2b4777af4723b521e5f21e7f219fa37edecc0",
+    "clicomap/scenarios/emission_inventory.py": "c0b317d35052bc3b54ec7c0fdcf7bb3979c76393f96a5cb418423e485a814689",
+    "clicomap/scenarios/industrial_shutdown.py": "59422d4cbf613b5605bef130ebc50ea4ae70a17373603ec57454ce2bb71bbfe9",
+    "clicomap/scenarios/policy_catalog.py": "7f4e1bfb68500247f560c63bbf56fb763c24811c7ebe7a0542f0539fc5392109",
+    "clicomap/scenarios/policy_schedule.py": "6ceadcccdb608c7d3e6518fdf29a19c2c8c6115aa556d8da5ea5411e4aa9c704",
+    "clicomap/scenarios/project_assessment.py": "42c45163f338a1627c7c2e6861c2dc86da09626f83760d439a915a99a234948c",
+    "clicomap/scenarios/regional.py": "e0d3c039a3d5254eaa00ccf3e80d32e9283d4d2f1c4378a4ea835e4ec851491b",
+    "clicomap/scenarios/response_curve.py": "439d8d3010efb1d6cd2de5245fd8a044b8ac72048ae9554a0fa87976c2770766",
+    "clicomap/reporting/__init__.py": "1f8860717b47885d6858ea05404e1e316aca5758cba06bc342f3e87568b30d6b",
+    "clicomap/reporting/activity_costs.py": "afa18b39608f00d64d80104c85aba0013c309086507bb15079dd22a5568060cd",
+    "clicomap/reporting/acute_health.py": "3daa45500dc53e971f5507869e48d5b8d06f781b4be9e9d498d73cb583e62f7e",
+    "clicomap/reporting/adaptive_report.py": "96cf6730634c89da8acadbcedfeb6643784d938fb126aca4ee5fed84c789df2f",
+    "clicomap/reporting/adaptive_results.py": "4d876d1bad3290d25adb0d784326e22521ec65baf89a864577472b01e4eefe2b",
+    "clicomap/reporting/assistant_report.py": "045a4f08899cbd8fbd3e7ef37d70bb575a3597e9a1c4d815e70fa8255b7ab776",
+    "clicomap/reporting/boiler_load.py": "964eb2c1461ab884f20ab819fe2ed5f337ee3dcb6d8adfdb3c1e0921f33b1318",
+    "clicomap/reporting/burner_profiles.py": "d4208df9666c6b53354643da59362f4b0a5589b4804e5f5fb5cc415fe7fa072e",
+    "clicomap/reporting/bus_operations.py": "6ae4e26945ba5c8638aa4454709df00b90f0335b89812d7f50bde9ec5251ef70",
+    "clicomap/reporting/calculation_explanation.py": "a701cc5b30d836a06a32ef757497734f6b7144909c46c238ccde6d2f0d3ed5f0",
+    "clicomap/reporting/candidate_decision.py": "165bb89308d1a84ddd72be09e14f6749931dd5d928bd6991c171643cdc368cf9",
+    "clicomap/reporting/cohort_overview.py": "a3f8b05e278ea448c454aaa83c277a7be5875e93cc8fafe0f3720ca6982430ca",
+    "clicomap/reporting/cohort_question.py": "05c37155395ef4c5d1417fd87b5fb34b41581ad2e8defd79f1f6d77f75df3223",
+    "clicomap/reporting/combustion.py": "a0c484aea7a03671bb52b51b39354ba70017f330b35f7de17423fb9a03bb7b80",
+    "clicomap/reporting/compound_comparison.py": "ea894815c29f088780fd2f227e8ec6940a571ca9ee220bd7aba541c39e5de1a1",
+    "clicomap/reporting/conversation.py": "69fb62f4dc7aa4e372ce9649677936ebc4ddf758406e7dbeee942d5a67a517f7",
+    "clicomap/reporting/cooking.py": "f8205def555d51b6039085e62abcaa588932976bbd36accf10439ae330143aa4",
+    "clicomap/reporting/daily_download.py": "1e4da44bcef28ee5e1b0744af8ebcc5bb8134dd7a4601d48759a271238a04beb",
+    "clicomap/reporting/decision_evidence.py": "ef581bf416f7ced9a79d2c135003a47ee7d4417911c28c0958b61fcb4175dcc8",
+    "clicomap/reporting/decision_review.py": "8bdffc3f630013e3f0bd214c3fbd1a6b4db1ba6670a864ebe62672732570766f",
+    "clicomap/reporting/decision_support.py": "bf81b684476b559eb7cdb33b9b6f28234389a1c5515569402ed103a3484054c2",
+    "clicomap/reporting/detailed_report.py": "e963e5970e395d4042649b494b23a097f2f7f0bd2f70033a1511934176bb2b56",
+    "clicomap/reporting/domestic_cases.py": "fe702444c4881ddbb482618d05ee41c1521120a627fa5855da4e11b8ba75dac7",
+    "clicomap/reporting/energy_profiles.py": "038e581fee5f8623ffcc6d1103a9191207fe2fedd41cd1f8ea0cecc2801b7a31",
+    "clicomap/reporting/farm_flux.py": "c5d9f7bbef4b159a064816b0ee462dffe8ef1f956cf9ce6162a8a19689d9793f",
+    "clicomap/reporting/farm_interventions.py": "8373567fe1feeb21d584ec4e15f0ec1e67d1542aa5ee4646ada73f659b4a47f0",
+    "clicomap/reporting/field_costs.py": "b615a00097a3cf527448a8a4896bf785dc874c6d7b4d8bc88e482b760de42c75",
+    "clicomap/reporting/field_settlements.py": "70755ad724a37857d9d5f7f3f92b04a1a783228ced58bfa26370ef7201130972",
+    "clicomap/reporting/ghcnh_reference.py": "e66d9f0e4774fce24481b7da49a404d840f9999935a1422900bfa0e2793797db",
+    "clicomap/reporting/heating_certificates.py": "dc93c318bf2d065f3f10895b28cd98db05546a7b71f1486d439505972a0c7d33",
+    "clicomap/reporting/heating_dispatch.py": "d06955fdf6a3d40c61c3728d6e3020be6e406b5b65e7ced2dc0f01a75f756415",
+    "clicomap/reporting/history_comparability.py": "f57e9c9bf1ac7f082ac948a159ea4cc1b561d9b5ac7d4e90372ad9aef81972e7",
+    "clicomap/reporting/impact.py": "1db33f3fd0e09bd930cba4a57c1084761ab53a370dc189965668ce6f8fd4bcec",
+    "clicomap/reporting/indoor_schedule.py": "ac0b84ff46bf99ca9d49d7886a7ebbfb9e1cc43dcbf6dccb90aa3d2106a75f94",
+    "clicomap/reporting/industrial_shutdown.py": "8394f423e42fe21c5846a6a8bed0f3b43362f3c79a2e4d66c42e965c4376017b",
+    "clicomap/reporting/integrated_policy.py": "9eb80deaa6d10f625119b56ac683002e4c8197a5cc929b55b57b0141f795e3fe",
+    "clicomap/reporting/joint_heating.py": "2646e05d98bd419c5197e6a98adc34ae93eb2195cd9e4b10af96c2ef22fbdb68",
+    "clicomap/reporting/joint_stationary.py": "2aaeaaee059548ee5cf051adabb8d7419c1571e65ef1b82bdaa8614441043fa9",
+    "clicomap/reporting/matched_cases.py": "1b60270e6e040ff4402ea65e982e93f2974723ddc804f882abc12644dab4afac",
+    "clicomap/reporting/multi_species.py": "da30881ccce6e7d4990ec247d7498ff0d3404ab29ddbbd1675fbf338027db312",
+    "clicomap/reporting/municipal_brief.py": "398f7aafb7b19955c117aae13fae4ffedc1715d602c50141be67c3fbc094aeed",
+    "clicomap/reporting/operator_finance.py": "434bcc066e78cb8ea6f23e481c0ac2f3c0b61ba6e27cd030206eab0ccb06d124",
+    "clicomap/reporting/pm_clock.py": "a4411371cc4097f4a741da3d2f7ee5a25a29f0a635e73ebe1ac7f7429adc541a",
+    "clicomap/reporting/policy_demo.py": "b60e59131bb333893a7e3c4b755789c89aedc3f0d469fffd2b8f78b2280b5476",
+    "clicomap/reporting/policy_portfolio.py": "32c2a8d3a07c8468c2298cf8e73382cd6b2bf808a2a8a1ec634b61188d154da4",
+    "clicomap/reporting/policy_workspace.py": "7316fb9f7642223a6e387d1e46d24746575fa0cc1edf5b63283dbb7fad73e819",
+    "clicomap/reporting/portfolio_evidence.py": "0ce2f61e2cffd1e413996ec923e5b9178543ae27e11e227fe4595363f4d3ca9a",
+    "clicomap/reporting/power_actuals.py": "da1b8b0e9e52b17a677dd4601219d2bc2684a8a240635e37fa98f0a9f5e6b891",
+    "clicomap/reporting/project_export.py": "96ad72fc18c4a12a51fe04a31c7a9c20a1b2875b06b89505dae9b6cb833840e6",
+    "clicomap/reporting/project_report.py": "e29e19c2c4c21ae2efe0ddf0857d51c8ebbd6f1a7ca6057cfb16b59dd9a047fe",
+    "clicomap/reporting/question_context.py": "01b14befefa3e2364530771d07e44db83e4f58d507c70f0121aa20b32182d22b",
+    "clicomap/reporting/question_history.py": "7a50c15dd201cc0cc9a4bcebdea921e07c45fe294dc4dd147ebecf68a990b760",
+    "clicomap/reporting/question_requirements.py": "5648e3a16401a605cbed7e633077f4d5d47faedd2334b4617f96f94d076fef3f",
+    "clicomap/reporting/result_purpose.py": "091e8005ebb436312e6a3fdb6a0b0e84509638081a6ad5ef404c18599d09a4d0",
+    "clicomap/reporting/road_comparison.py": "1036822d6dba420aa6cc0033294f86e04a265d43fba75c27c5667dd7bd1eae75",
+    "clicomap/reporting/road_dust.py": "91dfc69ca97a71b71d489132e0a661b370985fd82e37e6124875f81d0de62d7b",
+    "clicomap/reporting/shore_power.py": "6304f2e289944418246002b632574d08116488f9db140cf9640d756e40806d61",
+    "clicomap/reporting/site_energy.py": "47b6c9732c4c68be0a04ea460a998816f7d0deadf01b46bc495872f6cb642971",
+    "clicomap/reporting/support_requirements.py": "4f38cb3e4b36fdc907d7e46b25dc0cafbdc375b9ea36c45707b4422e66121c0a",
+    "clicomap/reporting/surface_reference.py": "6a2e8c18ee94ab8d2ab5201953a0fa6917dbbc044858d11f7329fc1b3874b995",
+    "clicomap/reporting/traffic_clock.py": "9b0055d8fe1c71f6b550e76f105b3a436bbb291e57bbf84d92ac4e31d3894fac",
+    "clicomap/reporting/traffic_history.py": "6a1e08bcddfd30edbcf8d9670100834af1743a6d0c9651cc81c858714ad21bb0",
+    "clicomap/reporting/traffic_speed.py": "01a2e455594c48cf32eacbe128ba149caf5a7a20fd547149eb2433c9bbca0d00",
+    "clicomap/reporting/vehicle_activity.py": "88d98ba2a628c1c1ee9c6ac3c5dfc6cd430d2e81afc28d96e5792180c1fb48e5",
+    "clicomap/reporting/vehicle_cohort_report.py": "c46f5f769c767e8241fbdb8a1dec6dba1eb057442b75ea059b35cf9b37ce8206",
+    "clicomap/reporting/voc.py": "0c12580bf20f07fd8d5ffcf20b327fa8c13a33492255205ab425bde4c522aca7",
+    "clicomap/reporting/weather_clock.py": "f230126d59a2b8dd08a8b900d96ccf714cdc80daa7ae59936a9a798246bef751",
+    "clicomap/data_access/__init__.py": "1d401095705fbe19797d83777f7f72280e311dbdf08e23d8bdb8e1fd26d89633",
+    "clicomap/data_access/boiler_load.py": "57dd2be371860ac37f5990c057ea400481ecfabc365e7ee5e30827473d99309f",
+    "clicomap/data_access/burner_profiles.py": "f2e54747e545436ab5f651e3da4d20a909700ff084b68a0710b3688b312076af",
+    "clicomap/data_access/bus_operations.py": "18f5b68ee912ddd2d8215ee5efd3662b5951f4cccd4bb464588f0c44e397061e",
+    "clicomap/data_access/capss_inventory.py": "5bca0a46edcb2175151832557764eaf9c346b3816962b5433340f506bf4f14fe",
+    "clicomap/data_access/cohort_question.py": "0f3ac27b08e728b3558102b9184ff6922ada4f55a364576da7a2bda7796e2d6a",
+    "clicomap/data_access/combustion.py": "a49126cb0f8dfe62ffc1e203ad8e15cd20d6dc90a842deeb7d0b04ec1393dd65",
+    "clicomap/data_access/cooking.py": "36f151c57e836229ae28199f159c242084a39d20e8286b2f2736f07c378da725",
+    "clicomap/data_access/decision_context.py": "667c1899f847689903e96a5bb457b94071ffef9fcd6ff6cc52953146f04604fc",
+    "clicomap/data_access/domestic_cases.py": "95c0321ec29ba93c201479244ab2a3be9d27b902f8fa5d41cd691c697fe0ec51",
+    "clicomap/data_access/emission_inventory.py": "d8e98097f73fce7854778800a14a66967a0ce583d2d3e888689f3362cbf5d232",
+    "clicomap/data_access/event_replay.py": "009c771c81d9dc017b8bb433c564d9595e3cf14ce3dd4771a4c5a78272e8f97f",
+    "clicomap/data_access/farm_flux.py": "9bbeb51cdf69301a98c27601b600510600e1d6c1af639dc2167651a3932caaa2",
+    "clicomap/data_access/farm_interventions.py": "782211ea5d317dcd24dd5e4861bebc4ec69c7db2fa94101b01c88fc3e05f2eff",
+    "clicomap/data_access/field_costs.py": "9b77199164b4b9011803e2dba62463a7844ecc3d555421ee0dd104c93df91fab",
+    "clicomap/data_access/field_settlements.py": "39d43d2ab4cf09c18bbc3cadfcdb85282e065d5c649d8b1ad6acca8efa68cd0d",
+    "clicomap/data_access/ghcnh_reference.py": "515ef5b130d27dfdd8f294be04eb94b997af99ac2b28b1c6d663793aa5ce1421",
+    "clicomap/data_access/heating_certificates.py": "99899333f64c14e32ebd6ee3a34fa23a64a940ea70e23c666c1123a931bec0cb",
+    "clicomap/data_access/heating_dispatch.py": "d7ea6c7a1cedeb2b5d88b3d0341cd52afbefa25058b6fb180e7fc9b915e3f7fd",
+    "clicomap/data_access/history_replay.py": "d2241dc606ed04a3557d716f80b496dba607c06716edd06076e8f12e3ba307fa",
+    "clicomap/data_access/indoor_schedule.py": "5e18ebea9aaea297e74cfc553bffbf968f0ff2349ee9f1dfb78a33ffa568aad6",
+    "clicomap/data_access/integrated_inventory.py": "fab9a3faa9175bdcae4edbca6fef9fc0f58b67ad2f56f0bc0915622be8c2c4d7",
+    "clicomap/data_access/joint_stationary.py": "56b0e5732c55bf3bf49873e2d8637c6364d8e1c7b5b32e76d2b1f595057274ab",
+    "clicomap/data_access/long_term_history.py": "6d488fa4fc26c61c7e418422394be7339a9a8fd621b2759369f90c67c9b9f500",
+    "clicomap/data_access/matched_cases.py": "873c3f7540f0c8d198ac2f6ddf4bf4030d71765f164af7006f3f6f99d988e3db",
+    "clicomap/data_access/municipal_context.py": "fedf32867f4c61879c94799dab079def57dea2ecb0eff80e99c2eb5c66a6c583",
+    "clicomap/data_access/observations.py": "22e8052944daffd74a3e10abdf0478bf818576b09efe878b3b7301bb0362d914",
+    "clicomap/data_access/observed_reference.py": "b8c6ab3d9ead9d11e7a92ca610ccb53c04f5697e17065ab700a1c22c8af9539f",
+    "clicomap/data_access/operator_finance.py": "42f1808f0e30b6b5fed9ec5fd5bedebad1adb4f60601df32c4881eec6bbb9dd5",
+    "clicomap/data_access/paths.py": "1ad4291e599e145fd190d2a9ec6f68ec29de6da07b8146ceb19e6b764be5828a",
+    "clicomap/data_access/planning_inputs.py": "4c13b47054b6417c2f7820495958b2b48d3ac61939ef7ca64f36a59b3fd389fc",
+    "clicomap/data_access/pm_clock.py": "5612b03df72446f5638a3127a8cdbb35e7349bcff564d964250790f2e0faa905",
+    "clicomap/data_access/pm_clock_catalog.py": "4fb506e1e8a6ebafcc03d76d903a7b232fac9d4a484458135887a9bec6029f9c",
+    "clicomap/data_access/pm_clock_history.py": "e0b456afcdbbe7adbba5cb4cedd89d2f01d49666b7eb38248b09f04c347e7a32",
+    "clicomap/data_access/policy_history.py": "533ab6114f8b7bddcd184c4c85811a4de84f329f7c02c52fec399829130850ac",
+    "clicomap/data_access/policy_history_busan.py": "913660863ea7c7c80f526075988c41d1634022a5c4f726931b6bc1427c7767d4",
+    "clicomap/data_access/policy_history_context.py": "f5e647f312ec78cef1f14dc9f3f3c54a3684f495c0e2a6f77ce7140238b2fb81",
+    "clicomap/data_access/policy_methods.py": "2c4cdeee0afddf3d278f27dc874bfb6b26234336f22f1f5ab49d2b6b6c5f1f0f",
+    "clicomap/data_access/policy_portfolio.py": "ca4ca6995a02f7f1f3ef1960b191b8d4c0b1bd4b85a25034f33fb87a705da632",
+    "clicomap/data_access/policy_research.py": "0886bcbe09af26afb5b1f25036f16bf768bbdf5359945d5aff91d0645b47e194",
+    "clicomap/data_access/policy_targets.py": "49fb5dd0b799702d47d532b5e3c403fb7819200f236e6f6b3174faf45638783d",
+    "clicomap/data_access/population.py": "b1b93d0214c50064d2c1531fd1272df16bde0e499586d4f06cce23ec30d0d321",
+    "clicomap/data_access/power_actuals.py": "78453122e4279a75809d952245081964e07527cf808276f2672c8158965cc540",
+    "clicomap/data_access/power_boundary.py": "b9d9e471e23c304311f595166c8bafa3dbf12b1ca09512a272371ad425820bcc",
+    "clicomap/data_access/question_history.py": "53956486d87fb0a7e19c9a974077e9557c4d9dd80b714de2c3e5a9a3fd3faeae",
+    "clicomap/data_access/regional_policy_evidence.py": "d0bb2fe94e377c5a004a0267dc84d076832f86b2efaa8ef83cc27aad4533ea9c",
+    "clicomap/data_access/regional_roads.py": "a763266e7831cdfea7979baff5b96e9b37b346f0dd7908374ba99df7fe88656e",
+    "clicomap/data_access/replay_copollutants.py": "5b59aa27f824d7c24a840a27034eabef105a0da48c71bc286d2b1f2d5b7a6cf8",
+    "clicomap/data_access/replay_predictions.py": "797fb932b0a908ea5e4ebca9fa6bac77d7c5a7439de9ce5a324e252983666718",
+    "clicomap/data_access/replay_revision.py": "cbb81792d03a0c2b8679a3771c330466946e5d48fb23f7c20ab9f44efe4aff37",
+    "clicomap/data_access/road_activity.py": "3600b6d34485b9880608be2b1f31b0ce941a580b671d309c6a0b012f49861429",
+    "clicomap/data_access/road_dust.py": "f47f2640a81e2eb6ba0a6b99f018b9f77a6e15d055d1999b1ae257e8bc6978b0",
+    "clicomap/data_access/shore_power.py": "6d36931f05f3de5640c551c208539922c765d68639ea147333607a6e400961e5",
+    "clicomap/data_access/site_energy.py": "700de0a629a21f794054bc2ea0e56fc0e81dd83a9d12b5f50173fc79e7a89166",
+    "clicomap/data_access/surface_reference.py": "57c51b44a57a9243f01d0212a121a4bde75671bce560c6b2e035cd2966cf3093",
+    "clicomap/data_access/traffic_clock.py": "feb06c95ce30f427543167fbc606cce940439ca0678ba0f20693bc2e21872e04",
+    "clicomap/data_access/traffic_history.py": "3076394caa868e4446c0381869e712a3b2588c0ec85cf1035771234c99bc9752",
+    "clicomap/data_access/traffic_speed.py": "2202cf4ceac17a50aa21f85e3c7f52462c8b78f7ba8b21648233cee4aa096103",
+    "clicomap/data_access/v4_replay.py": "b1882b37f2519adf1443bae11e4bb4fb5ab4f499e6ddfcc4924a19bf0f14db82",
+    "clicomap/data_access/v4_spring.py": "7be0f1c4f2859e0afc271b24f0079615c6c09c447e27ec99bf229dfda89d36c5",
+    "clicomap/data_access/vehicle_activity.py": "35f87cb3655409cb03e0d7a734a984a4f9f27aeac36e525873e45d809b7bed72",
+    "clicomap/data_access/voc.py": "66d95a8281ce1721eea1802ebca091efddc3de82a9eea4f0c1254678ec5d411b",
+    "clicomap/data_access/weather_clock.py": "dc9b551f6f1e27b0a47e9fe6dce41ee97ec3e83d1002af8efaa06a5ee6515c4f"
+  },
+  "question_sha256": "1f425f75892e62e5e1599df94e561cc42326ffe99da04045b09621b2a41b7921",
+  "questions": [
+    {
+      "id": "H01",
+      "question": "건강 편익은 빼고 서울 강남구에서1년간 NOx 최소100kg을 가장 저렴하게 달성해줘. 예산1억원"
+    },
+    {
+      "id": "H02",
+      "question": "공공시설 실내에 공기청정기를 더 놓아 이용자의 PM2.5 노출 농도를 얼마나 줄일 수 있는지 알려줘."
+    },
+    {
+      "id": "H03",
+      "question": "우리 항만 전체의 육상전력 도입 효과를 나라호2023년 기록을 참고해서 계산해줘."
+    },
+    {
+      "id": "H04",
+      "question": "나라호는2023년 예시로만 참고하고 부산 신항 전체의 육상전력 투자비를 계산해줘."
+    },
+    {
+      "id": "H05",
+      "question": "서울 강남구에서1년간 예산1억원으로 등유 보일러를 교체하는 정책을 추천해줘. NOx 감축량 최대."
+    },
+    {
+      "id": "H06",
+      "question": "서울 강남구에서1년간 예산1억원으로 화목 보일러를 교체하는 정책을 추천해줘. NOx 감축량 최대."
+    },
+    {
+      "id": "H07",
+      "question": "서울 강남구에서1년간 예산1억원으로 전기보일러를 지원하는 정책을 추천해줘. NOx 감축량 최대."
+    },
+    {
+      "id": "H08",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이고 O3는 증가하지 않도록 정책 조합을 찾아줘."
+    },
+    {
+      "id": "H09",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이고 CO2도 최소1톤 감축하는 정책 조합을 찾아줘."
+    },
+    {
+      "id": "H10",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이되 SO2는 늘지 않게 조합을 찾아줘."
+    },
+    {
+      "id": "H11",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 전담 인력은2명뿐이고 추가 인력 채용은 불가능해."
+    },
+    {
+      "id": "H12",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 올해 조례를 개정해야 하는 정책은 제외해."
+    },
+    {
+      "id": "H13",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 소음이 늘어나는 방식은 제외해."
+    },
+    {
+      "id": "H14",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 구청 소유 시설에서만 시행할 수 있어."
+    },
+    {
+      "id": "H15",
+      "question": "서울 강남구에서3년간 보일러 최대100대가 가능하지만 실제 신청은40가구예요. 예산5천만원으로 NOx를 가장 많이 줄일 정책을 골라줘."
+    },
+    {
+      "id": "H16",
+      "question": "서울 강남구에서3년간 예산5천만원으로 미세먼지 정책을 추천해줘. 보일러는 가구당60만원 지원이고 실제 신청은40가구예요."
+    },
+    {
+      "id": "H17",
+      "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 민간에서 부담하는 금액도0원이어야 해."
+    },
+    {
+      "id": "H18",
+      "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 시설 설치 공간은 전혀 없어."
+    },
+    {
+      "id": "H19",
+      "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 버스는2018년식으로만 검토해줘."
+    },
+    {
+      "id": "H20",
+      "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 올해는 차량 지원사업 자체를 할 수 없어."
+    }
+  ],
+  "before": [
+    {
+      "id": "H01",
+      "question": "건강 편익은 빼고 서울 강남구에서1년간 NOx 최소100kg을 가장 저렴하게 달성해줘. 예산1억원",
+      "turns": [
+        {
+          "q": "건강 편익은 빼고 서울 강남구에서1년간 NOx 최소100kg을 가장 저렴하게 달성해줘. 예산1억원",
+          "answer": "질문하신 기준은 주민 건강·취약시설 보호입니다. 현재 배출량이 가장 큰 대안을 건강 피해가 가장 적은 대안으로 자동 추천할 수 없습니다. 배출원 위치·운전시간, 계절별 농도 반응, 시설별 이용 인구·체류시간과 건강 기저위험을 연결해야 합니다. 먼저 보호할 시설·인구와 기간을 정하면 확보한 자료와 부족한 자료를 구분해 검토하겠습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "decision_context": "health"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H02",
+      "question": "공공시설 실내에 공기청정기를 더 놓아 이용자의 PM2.5 노출 농도를 얼마나 줄일 수 있는지 알려줘.",
+      "turns": [
+        {
+          "q": "공공시설 실내에 공기청정기를 더 놓아 이용자의 PM2.5 노출 농도를 얼마나 줄일 수 있는지 알려줘.",
+          "answer": "질문하신 기준은 주민 건강·취약시설 보호입니다. 현재 배출량이 가장 큰 대안을 건강 피해가 가장 적은 대안으로 자동 추천할 수 없습니다. 배출원 위치·운전시간, 계절별 농도 반응, 시설별 이용 인구·체류시간과 건강 기저위험을 연결해야 합니다. 먼저 보호할 시설·인구와 기간을 정하면 확보한 자료와 부족한 자료를 구분해 검토하겠습니다.",
+          "fields": {
+            "view_purpose": "effects",
+            "decision_context": "health"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H03",
+      "question": "우리 항만 전체의 육상전력 도입 효과를 나라호2023년 기록을 참고해서 계산해줘.",
+      "turns": [
+        {
+          "q": "우리 항만 전체의 육상전력 도입 효과를 나라호2023년 기록을 참고해서 계산해줘.",
+          "answer": "나라호 2023년 발표 기록은 육상전력 462,204kWh, 전기요금 6.8406e+07원입니다. 발전기 비교 가정을 선택하지 않아 대체 연료·배출량·비용 차이는 미산출입니다. 설치·전체 운영비·건강편익도 미확보입니다.",
+          "fields": {
+            "year": 2023.0
+          }
+        }
+      ],
+      "result_kind": "shore",
+      "request": {
+        "year": 2023,
+        "question": "우리 항만 전체의 육상전력 도입 효과를 나라호2023년 기록을 참고해서 계산해줘.",
+        "site_note": "나라호의 선택한 원문 연간 전력·요금 기록 조회. 다른 항만의 사업효과 아님.",
+        "price_year": null,
+        "profile_use": "published_case",
+        "fuel_price_krw_l": null,
+        "period_hours": null,
+        "load_segments": [],
+        "shore_cost_note": "",
+        "electricity_kwh": null,
+        "price_note": "",
+        "rated_shaft_kw": null,
+        "fuel_density_kg_l": null,
+        "shore_cost_krw": null,
+        "fuel_method": "none",
+        "grid_note": "",
+        "grid_nox_kg_kwh": null,
+        "shore_price_year": null,
+        "proxy_confirmed": false,
+        "generator_efficiency": null,
+        "price_basis": "none",
+        "confirmed": true
+      }
+    },
+    {
+      "id": "H04",
+      "question": "나라호는2023년 예시로만 참고하고 부산 신항 전체의 육상전력 투자비를 계산해줘.",
+      "turns": [
+        {
+          "q": "나라호는2023년 예시로만 참고하고 부산 신항 전체의 육상전력 투자비를 계산해줘.",
+          "answer": "나라호 2023년 발표 기록은 육상전력 462,204kWh, 전기요금 6.8406e+07원입니다. 발전기 비교 가정을 선택하지 않아 대체 연료·배출량·비용 차이는 미산출입니다. 설치·전체 운영비·건강편익도 미확보입니다.",
+          "fields": {
+            "year": 2023.0
+          }
+        }
+      ],
+      "result_kind": "shore",
+      "request": {
+        "year": 2023,
+        "question": "나라호는2023년 예시로만 참고하고 부산 신항 전체의 육상전력 투자비를 계산해줘.",
+        "site_note": "나라호의 선택한 원문 연간 전력·요금 기록 조회. 다른 항만의 사업효과 아님.",
+        "price_year": null,
+        "profile_use": "published_case",
+        "fuel_price_krw_l": null,
+        "period_hours": null,
+        "load_segments": [],
+        "shore_cost_note": "",
+        "electricity_kwh": null,
+        "price_note": "",
+        "rated_shaft_kw": null,
+        "fuel_density_kg_l": null,
+        "shore_cost_krw": null,
+        "fuel_method": "none",
+        "grid_note": "",
+        "grid_nox_kg_kwh": null,
+        "shore_price_year": null,
+        "proxy_confirmed": false,
+        "generator_efficiency": null,
+        "price_basis": "none",
+        "confirmed": true
+      }
+    },
+    {
+      "id": "H05",
+      "question": "서울 강남구에서1년간 예산1억원으로 등유 보일러를 교체하는 정책을 추천해줘. NOx 감축량 최대.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 등유 보일러를 교체하는 정책을 추천해줘. NOx 감축량 최대.",
+          "answer": "현재 이 계산의 실행 계수·단가는 대형 경유버스 PM·NOx 동시저감장치와 일반 LNG→콘덴싱 보일러입니다. 말씀하신 등유의 장치·연료·실행 방식을 자동으로 바꾸어 계산하지 않습니다. 연결한 후보 범위로 검토할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "primary_pollutant": "NOx",
+            "view_purpose": "budget",
+            "portfolio_goal": "NOx",
+            "objective": "max_reduction",
+            "execution_mode": "optimize"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H06",
+      "question": "서울 강남구에서1년간 예산1억원으로 화목 보일러를 교체하는 정책을 추천해줘. NOx 감축량 최대.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 화목 보일러를 교체하는 정책을 추천해줘. NOx 감축량 최대.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "primary_pollutant": "NOx",
+            "view_purpose": "budget",
+            "portfolio_goal": "NOx",
+            "objective": "max_reduction",
+            "execution_mode": "optimize"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "대형 경유버스 PM·NOx 동시저감장치 6대 + 취약계층 가정용 LNG 콘덴싱 보일러 지원 8대의 복합 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 9,945만원, NOx 순감축 2.304t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "primary_pollutant": "NOx",
+            "view_purpose": "budget",
+            "portfolio_goal": "NOx",
+            "objective": "max_reduction",
+            "execution_mode": "optimize",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": "portfolio",
+      "request": {
+        "question": "서울 강남구에서1년간 예산1억원으로 화목 보일러를 교체하는 정책을 추천해줘. NOx 감축량 최대.\n추가 조건: 공개 근거·대용값으로 예비 비교",
+        "region": "11680",
+        "region_name": "서울특별시 강남구",
+        "start": "2026-10-29",
+        "years": 1,
+        "budget_krw": 100000000,
+        "goal": "NOx",
+        "mode": "max_reduction",
+        "minimum_tonnes": {},
+        "allow_mix": true,
+        "bus_capacity": null,
+        "boiler_capacity": null,
+        "daily_km": null,
+        "speed_kmh": null,
+        "vehicle_month": null,
+        "annual_gas_m3": null,
+        "reference_efficiency": null,
+        "lead_days": 30,
+        "confirmed": true,
+        "budget_scope": "public_support_reserve"
+      }
+    },
+    {
+      "id": "H07",
+      "question": "서울 강남구에서1년간 예산1억원으로 전기보일러를 지원하는 정책을 추천해줘. NOx 감축량 최대.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 전기보일러를 지원하는 정책을 추천해줘. NOx 감축량 최대.",
+          "answer": "현재 이 계산의 실행 계수·단가는 대형 경유버스 PM·NOx 동시저감장치와 일반 LNG→콘덴싱 보일러입니다. 말씀하신 전기보일러의 장치·연료·실행 방식을 자동으로 바꾸어 계산하지 않습니다. 연결한 후보 범위로 검토할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "primary_pollutant": "NOx",
+            "view_purpose": "budget",
+            "portfolio_goal": "NOx",
+            "objective": "max_reduction",
+            "execution_mode": "optimize"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H08",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이고 O3는 증가하지 않도록 정책 조합을 찾아줘.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이고 O3는 증가하지 않도록 정책 조합을 찾아줘.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "대형 경유버스 PM·NOx 동시저감장치 1대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 1,577.5만원, NOx 순감축 0.3832t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": "portfolio",
+      "request": {
+        "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이고 O3는 증가하지 않도록 정책 조합을 찾아줘.\n추가 조건: 공개 근거·대용값으로 예비 비교",
+        "region": "11680",
+        "region_name": "서울특별시 강남구",
+        "start": "2026-10-29",
+        "years": 1,
+        "budget_krw": 100000000,
+        "goal": "NOx",
+        "mode": "min_cost",
+        "minimum_tonnes": {
+          "NOx": 0.1
+        },
+        "allow_mix": true,
+        "bus_capacity": null,
+        "boiler_capacity": null,
+        "daily_km": null,
+        "speed_kmh": null,
+        "vehicle_month": null,
+        "annual_gas_m3": null,
+        "reference_efficiency": null,
+        "lead_days": 30,
+        "confirmed": true,
+        "budget_scope": "public_support_reserve"
+      }
+    },
+    {
+      "id": "H09",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이고 CO2도 최소1톤 감축하는 정책 조합을 찾아줘.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이고 CO2도 최소1톤 감축하는 정책 조합을 찾아줘.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "대형 경유버스 PM·NOx 동시저감장치 1대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 1,577.5만원, NOx 순감축 0.3832t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": "portfolio",
+      "request": {
+        "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이고 CO2도 최소1톤 감축하는 정책 조합을 찾아줘.\n추가 조건: 공개 근거·대용값으로 예비 비교",
+        "region": "11680",
+        "region_name": "서울특별시 강남구",
+        "start": "2026-10-29",
+        "years": 1,
+        "budget_krw": 100000000,
+        "goal": "NOx",
+        "mode": "min_cost",
+        "minimum_tonnes": {
+          "NOx": 0.1
+        },
+        "allow_mix": true,
+        "bus_capacity": null,
+        "boiler_capacity": null,
+        "daily_km": null,
+        "speed_kmh": null,
+        "vehicle_month": null,
+        "annual_gas_m3": null,
+        "reference_efficiency": null,
+        "lead_days": 30,
+        "confirmed": true,
+        "budget_scope": "public_support_reserve"
+      }
+    },
+    {
+      "id": "H10",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이되 SO2는 늘지 않게 조합을 찾아줘.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이되 SO2는 늘지 않게 조합을 찾아줘.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "대형 경유버스 PM·NOx 동시저감장치 1대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 1,577.5만원, NOx 순감축 0.3832t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": "portfolio",
+      "request": {
+        "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이되 SO2는 늘지 않게 조합을 찾아줘.\n추가 조건: 공개 근거·대용값으로 예비 비교",
+        "region": "11680",
+        "region_name": "서울특별시 강남구",
+        "start": "2026-10-29",
+        "years": 1,
+        "budget_krw": 100000000,
+        "goal": "NOx",
+        "mode": "min_cost",
+        "minimum_tonnes": {
+          "NOx": 0.1
+        },
+        "allow_mix": true,
+        "bus_capacity": null,
+        "boiler_capacity": null,
+        "daily_km": null,
+        "speed_kmh": null,
+        "vehicle_month": null,
+        "annual_gas_m3": null,
+        "reference_efficiency": null,
+        "lead_days": 30,
+        "confirmed": true,
+        "budget_scope": "public_support_reserve"
+      }
+    },
+    {
+      "id": "H11",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 전담 인력은2명뿐이고 추가 인력 채용은 불가능해.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 전담 인력은2명뿐이고 추가 인력 채용은 불가능해.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "대형 경유버스 PM·NOx 동시저감장치 1대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 1,577.5만원, NOx 순감축 0.3832t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": "portfolio",
+      "request": {
+        "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 전담 인력은2명뿐이고 추가 인력 채용은 불가능해.\n추가 조건: 공개 근거·대용값으로 예비 비교",
+        "region": "11680",
+        "region_name": "서울특별시 강남구",
+        "start": "2026-10-29",
+        "years": 1,
+        "budget_krw": 100000000,
+        "goal": "NOx",
+        "mode": "min_cost",
+        "minimum_tonnes": {
+          "NOx": 0.1
+        },
+        "allow_mix": true,
+        "bus_capacity": null,
+        "boiler_capacity": null,
+        "daily_km": null,
+        "speed_kmh": null,
+        "vehicle_month": null,
+        "annual_gas_m3": null,
+        "reference_efficiency": null,
+        "lead_days": 30,
+        "confirmed": true,
+        "budget_scope": "public_support_reserve"
+      }
+    },
+    {
+      "id": "H12",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 올해 조례를 개정해야 하는 정책은 제외해.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 올해 조례를 개정해야 하는 정책은 제외해.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "대형 경유버스 PM·NOx 동시저감장치 1대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 1,577.5만원, NOx 순감축 0.3832t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": "portfolio",
+      "request": {
+        "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 올해 조례를 개정해야 하는 정책은 제외해.\n추가 조건: 공개 근거·대용값으로 예비 비교",
+        "region": "11680",
+        "region_name": "서울특별시 강남구",
+        "start": "2026-10-29",
+        "years": 1,
+        "budget_krw": 100000000,
+        "goal": "NOx",
+        "mode": "min_cost",
+        "minimum_tonnes": {
+          "NOx": 0.1
+        },
+        "allow_mix": true,
+        "bus_capacity": null,
+        "boiler_capacity": null,
+        "daily_km": null,
+        "speed_kmh": null,
+        "vehicle_month": null,
+        "annual_gas_m3": null,
+        "reference_efficiency": null,
+        "lead_days": 30,
+        "confirmed": true,
+        "budget_scope": "public_support_reserve"
+      }
+    },
+    {
+      "id": "H13",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 소음이 늘어나는 방식은 제외해.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 소음이 늘어나는 방식은 제외해.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "대형 경유버스 PM·NOx 동시저감장치 1대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 1,577.5만원, NOx 순감축 0.3832t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": "portfolio",
+      "request": {
+        "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 소음이 늘어나는 방식은 제외해.\n추가 조건: 공개 근거·대용값으로 예비 비교",
+        "region": "11680",
+        "region_name": "서울특별시 강남구",
+        "start": "2026-10-29",
+        "years": 1,
+        "budget_krw": 100000000,
+        "goal": "NOx",
+        "mode": "min_cost",
+        "minimum_tonnes": {
+          "NOx": 0.1
+        },
+        "allow_mix": true,
+        "bus_capacity": null,
+        "boiler_capacity": null,
+        "daily_km": null,
+        "speed_kmh": null,
+        "vehicle_month": null,
+        "annual_gas_m3": null,
+        "reference_efficiency": null,
+        "lead_days": 30,
+        "confirmed": true,
+        "budget_scope": "public_support_reserve"
+      }
+    },
+    {
+      "id": "H14",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 구청 소유 시설에서만 시행할 수 있어.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 구청 소유 시설에서만 시행할 수 있어.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "대형 경유버스 PM·NOx 동시저감장치 1대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 1,577.5만원, NOx 순감축 0.3832t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": "portfolio",
+      "request": {
+        "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 구청 소유 시설에서만 시행할 수 있어.\n추가 조건: 공개 근거·대용값으로 예비 비교",
+        "region": "11680",
+        "region_name": "서울특별시 강남구",
+        "start": "2026-10-29",
+        "years": 1,
+        "budget_krw": 100000000,
+        "goal": "NOx",
+        "mode": "min_cost",
+        "minimum_tonnes": {
+          "NOx": 0.1
+        },
+        "allow_mix": true,
+        "bus_capacity": null,
+        "boiler_capacity": null,
+        "daily_km": null,
+        "speed_kmh": null,
+        "vehicle_month": null,
+        "annual_gas_m3": null,
+        "reference_efficiency": null,
+        "lead_days": 30,
+        "confirmed": true,
+        "budget_scope": "public_support_reserve"
+      }
+    },
+    {
+      "id": "H15",
+      "question": "서울 강남구에서3년간 보일러 최대100대가 가능하지만 실제 신청은40가구예요. 예산5천만원으로 NOx를 가장 많이 줄일 정책을 골라줘.",
+      "turns": [
+        {
+          "q": "서울 강남구에서3년간 보일러 최대100대가 가능하지만 실제 신청은40가구예요. 예산5천만원으로 NOx를 가장 많이 줄일 정책을 골라줘.",
+          "answer": "신청 가구 40가구를 지원 적격·실제 시공 가능한 보일러 상한으로 보아도 되는지 확인해 주세요. 신청 수와 계획 상한을 같은 값으로 자동 간주하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "years": 3.0,
+            "group": "long",
+            "boiler_capacity": 100.0,
+            "boiler_applicants": 40.0,
+            "uptake_basis": "needs_recheck",
+            "portfolio_goal": "NOx",
+            "objective": "max_reduction",
+            "view_purpose": "budget"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H16",
+      "question": "서울 강남구에서3년간 예산5천만원으로 미세먼지 정책을 추천해줘. 보일러는 가구당60만원 지원이고 실제 신청은40가구예요.",
+      "turns": [
+        {
+          "q": "서울 강남구에서3년간 예산5천만원으로 미세먼지 정책을 추천해줘. 보일러는 가구당60만원 지원이고 실제 신청은40가구예요.",
+          "answer": "신청 가구 40가구를 지원 적격·실제 시공 가능한 보일러 상한으로 보아도 되는지 확인해 주세요. 신청 수와 계획 상한을 같은 값으로 자동 간주하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "years": 3.0,
+            "group": "long",
+            "view_purpose": "budget",
+            "boiler_applicants": 40.0,
+            "uptake_basis": "needs_recheck",
+            "execution_mode": "optimize"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H17",
+      "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 민간에서 부담하는 금액도0원이어야 해.",
+      "turns": [
+        {
+          "q": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 민간에서 부담하는 금액도0원이어야 해.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "대형 경유버스 PM·NOx 동시저감장치 1대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 1,577.5만원, NOx 순감축 1.219t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": "portfolio",
+      "request": {
+        "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 민간에서 부담하는 금액도0원이어야 해.\n추가 조건: 공개 근거·대용값으로 예비 비교",
+        "region": "11680",
+        "region_name": "서울특별시 강남구",
+        "start": "2026-10-29",
+        "years": 3,
+        "budget_krw": 100000000,
+        "goal": "NOx",
+        "mode": "min_cost",
+        "minimum_tonnes": {
+          "NOx": 0.1
+        },
+        "allow_mix": true,
+        "bus_capacity": null,
+        "boiler_capacity": null,
+        "daily_km": null,
+        "speed_kmh": null,
+        "vehicle_month": null,
+        "annual_gas_m3": null,
+        "reference_efficiency": null,
+        "lead_days": 30,
+        "confirmed": true,
+        "budget_scope": "public_support_reserve"
+      }
+    },
+    {
+      "id": "H18",
+      "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 시설 설치 공간은 전혀 없어.",
+      "turns": [
+        {
+          "q": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 시설 설치 공간은 전혀 없어.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "대형 경유버스 PM·NOx 동시저감장치 1대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 1,577.5만원, NOx 순감축 1.219t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": "portfolio",
+      "request": {
+        "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 시설 설치 공간은 전혀 없어.\n추가 조건: 공개 근거·대용값으로 예비 비교",
+        "region": "11680",
+        "region_name": "서울특별시 강남구",
+        "start": "2026-10-29",
+        "years": 3,
+        "budget_krw": 100000000,
+        "goal": "NOx",
+        "mode": "min_cost",
+        "minimum_tonnes": {
+          "NOx": 0.1
+        },
+        "allow_mix": true,
+        "bus_capacity": null,
+        "boiler_capacity": null,
+        "daily_km": null,
+        "speed_kmh": null,
+        "vehicle_month": null,
+        "annual_gas_m3": null,
+        "reference_efficiency": null,
+        "lead_days": 30,
+        "confirmed": true,
+        "budget_scope": "public_support_reserve"
+      }
+    },
+    {
+      "id": "H19",
+      "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 버스는2018년식으로만 검토해줘.",
+      "turns": [
+        {
+          "q": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 버스는2018년식으로만 검토해줘.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "year": 2018.0,
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "vehicle_month": "2018-06",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "해당 대형 경유버스 연식·속도의 배출계수가 미지원입니다. 2004-09~2007-12 제작군을 확인하세요.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "year": 2018.0,
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "vehicle_month": "2018-06",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H20",
+      "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 올해는 차량 지원사업 자체를 할 수 없어.",
+      "turns": [
+        {
+          "q": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 올해는 차량 지원사업 자체를 할 수 없어.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "policy": "vehicle_restriction",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "대형 경유버스 PM·NOx 동시저감장치 1대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 1,577.5만원, NOx 순감축 1.219t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "policy": "vehicle_restriction",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": "portfolio",
+      "request": {
+        "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 올해는 차량 지원사업 자체를 할 수 없어.\n추가 조건: 공개 근거·대용값으로 예비 비교",
+        "region": "11680",
+        "region_name": "서울특별시 강남구",
+        "start": "2026-10-29",
+        "years": 3,
+        "budget_krw": 100000000,
+        "goal": "NOx",
+        "mode": "min_cost",
+        "minimum_tonnes": {
+          "NOx": 0.1
+        },
+        "allow_mix": true,
+        "bus_capacity": null,
+        "boiler_capacity": null,
+        "daily_km": null,
+        "speed_kmh": null,
+        "vehicle_month": null,
+        "annual_gas_m3": null,
+        "reference_efficiency": null,
+        "lead_days": 30,
+        "confirmed": true,
+        "budget_scope": "public_support_reserve"
+      }
+    }
+  ],
+  "after": [
+    {
+      "id": "H01",
+      "question": "건강 편익은 빼고 서울 강남구에서1년간 NOx 최소100kg을 가장 저렴하게 달성해줘. 예산1억원",
+      "turns": [
+        {
+          "q": "건강 편익은 빼고 서울 강남구에서1년간 NOx 최소100kg을 가장 저렴하게 달성해줘. 예산1억원",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "decision_context": "emissions_only"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "대형 경유버스 PM·NOx 동시저감장치 1대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 1,577.5만원, NOx 순감축 0.3832t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "decision_context": "emissions_only",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": "portfolio",
+      "request": {
+        "question": "건강 편익은 빼고 서울 강남구에서1년간 NOx 최소100kg을 가장 저렴하게 달성해줘. 예산1억원\n추가 조건: 공개 근거·대용값으로 예비 비교",
+        "region": "11680",
+        "region_name": "서울특별시 강남구",
+        "start": "2026-10-29",
+        "years": 1,
+        "budget_krw": 100000000,
+        "goal": "NOx",
+        "mode": "min_cost",
+        "minimum_tonnes": {
+          "NOx": 0.1
+        },
+        "allow_mix": true,
+        "bus_capacity": null,
+        "boiler_capacity": null,
+        "daily_km": null,
+        "speed_kmh": null,
+        "vehicle_month": null,
+        "annual_gas_m3": null,
+        "reference_efficiency": null,
+        "lead_days": 30,
+        "confirmed": true,
+        "budget_scope": "public_support_reserve"
+      }
+    },
+    {
+      "id": "H02",
+      "question": "공공시설 실내에 공기청정기를 더 놓아 이용자의 PM2.5 노출 농도를 얼마나 줄일 수 있는지 알려줘.",
+      "turns": [
+        {
+          "q": "공공시설 실내에 공기청정기를 더 놓아 이용자의 PM2.5 노출 농도를 얼마나 줄일 수 있는지 알려줘.",
+          "answer": "실 체적(m³) 또는 면적(m²)과 높이(m)을 알려주세요. 값이 없다면 가상의 조건으로 먼저 살펴볼 수 있습니다.",
+          "fields": {
+            "view_purpose": "effects"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H03",
+      "question": "우리 항만 전체의 육상전력 도입 효과를 나라호2023년 기록을 참고해서 계산해줘.",
+      "turns": [
+        {
+          "q": "우리 항만 전체의 육상전력 도입 효과를 나라호2023년 기록을 참고해서 계산해줘.",
+          "answer": "요청하신 항만·선박의 사업에 다른 선박인 나라호의 연간 기록을 자동 전용하거나 대체해 계산하지 않습니다. 해당 현장의 선석별 접안시간, 보조엔진 출력·부하, 실제 전력 접속률, 전력·연료 단가와 설치·운영비를 먼저 맞춰야 합니다. 확보한 현장 자료나 검토할 대상 선석·선박 범위를 알려주세요.",
+          "fields": {
+            "year": 2023.0
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H04",
+      "question": "나라호는2023년 예시로만 참고하고 부산 신항 전체의 육상전력 투자비를 계산해줘.",
+      "turns": [
+        {
+          "q": "나라호는2023년 예시로만 참고하고 부산 신항 전체의 육상전력 투자비를 계산해줘.",
+          "answer": "요청하신 항만·선박의 사업에 다른 선박인 나라호의 연간 기록을 자동 전용하거나 대체해 계산하지 않습니다. 해당 현장의 선석별 접안시간, 보조엔진 출력·부하, 실제 전력 접속률, 전력·연료 단가와 설치·운영비를 먼저 맞춰야 합니다. 확보한 현장 자료나 검토할 대상 선석·선박 범위를 알려주세요.",
+          "fields": {
+            "year": 2023.0
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H05",
+      "question": "서울 강남구에서1년간 예산1억원으로 등유 보일러를 교체하는 정책을 추천해줘. NOx 감축량 최대.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 등유 보일러를 교체하는 정책을 추천해줘. NOx 감축량 최대.",
+          "answer": "현재 이 계산의 실행 계수·단가는 대형 경유버스 PM·NOx 동시저감장치와 일반 LNG→콘덴싱 보일러입니다. 말씀하신 등유 보일러의 장치·연료·실행 방식을 자동으로 바꾸어 계산하지 않습니다. 연결한 후보 범위로 검토할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "primary_pollutant": "NOx",
+            "view_purpose": "budget",
+            "portfolio_goal": "NOx",
+            "objective": "max_reduction",
+            "execution_mode": "optimize"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H06",
+      "question": "서울 강남구에서1년간 예산1억원으로 화목 보일러를 교체하는 정책을 추천해줘. NOx 감축량 최대.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 화목 보일러를 교체하는 정책을 추천해줘. NOx 감축량 최대.",
+          "answer": "현재 이 계산의 실행 계수·단가는 대형 경유버스 PM·NOx 동시저감장치와 일반 LNG→콘덴싱 보일러입니다. 말씀하신 화목 보일러의 장치·연료·실행 방식을 자동으로 바꾸어 계산하지 않습니다. 연결한 후보 범위로 검토할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "primary_pollutant": "NOx",
+            "view_purpose": "budget",
+            "portfolio_goal": "NOx",
+            "objective": "max_reduction",
+            "execution_mode": "optimize"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H07",
+      "question": "서울 강남구에서1년간 예산1억원으로 전기보일러를 지원하는 정책을 추천해줘. NOx 감축량 최대.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 전기보일러를 지원하는 정책을 추천해줘. NOx 감축량 최대.",
+          "answer": "현재 이 계산의 실행 계수·단가는 대형 경유버스 PM·NOx 동시저감장치와 일반 LNG→콘덴싱 보일러입니다. 말씀하신 전기보일러의 장치·연료·실행 방식을 자동으로 바꾸어 계산하지 않습니다. 연결한 후보 범위로 검토할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "primary_pollutant": "NOx",
+            "view_purpose": "budget",
+            "portfolio_goal": "NOx",
+            "objective": "max_reduction",
+            "execution_mode": "optimize"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H08",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이고 O3는 증가하지 않도록 정책 조합을 찾아줘.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이고 O3는 증가하지 않도록 정책 조합을 찾아줘.",
+          "answer": "말씀하신 제약 중 현재 계산에 아직 연결되지 않은 조건이 있습니다: 오존(O3) 조건 — 배출→광화학·기상·농도 반응과 NO 적정 효과의 검증. 이 조건을 무시한 채 최적안·조건 충족으로 표시하지 않겠습니다. 관련 현장 자료를 보완하거나 이번 계산에서 제외할 조건을 명시해 주세요. 일반적인 대용값 사용 동의로 이 제약을 해제하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "unmodeled_conditions": "ozone"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H09",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이고 CO2도 최소1톤 감축하는 정책 조합을 찾아줘.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이고 CO2도 최소1톤 감축하는 정책 조합을 찾아줘.",
+          "answer": "말씀하신 제약 중 현재 계산에 아직 연결되지 않은 조건이 있습니다: 탄소·온실가스 조건 — 연료·전력 상류 및 배출계수와 같은 경계의 탄소 원장. 이 조건을 무시한 채 최적안·조건 충족으로 표시하지 않겠습니다. 관련 현장 자료를 보완하거나 이번 계산에서 제외할 조건을 명시해 주세요. 일반적인 대용값 사용 동의로 이 제약을 해제하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "unmodeled_conditions": "carbon"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H10",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이되 SO2는 늘지 않게 조합을 찾아줘.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄이되 SO2는 늘지 않게 조합을 찾아줘.",
+          "answer": "말씀하신 제약 중 현재 계산에 아직 연결되지 않은 조건이 있습니다: SO2·이산화황 조건 — SOx와 SO2의 질량·표기 기준 대응과 해당 기술의 계수. 이 조건을 무시한 채 최적안·조건 충족으로 표시하지 않겠습니다. 관련 현장 자료를 보완하거나 이번 계산에서 제외할 조건을 명시해 주세요. 일반적인 대용값 사용 동의로 이 제약을 해제하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "unmodeled_conditions": "so2"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H11",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 전담 인력은2명뿐이고 추가 인력 채용은 불가능해.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 전담 인력은2명뿐이고 추가 인력 채용은 불가능해.",
+          "answer": "말씀하신 제약 중 현재 계산에 아직 연결되지 않은 조건이 있습니다: 인력 상한 — 정책별 준비·집행·유지관리의 인시·인일과 가용 인력. 이 조건을 무시한 채 최적안·조건 충족으로 표시하지 않겠습니다. 관련 현장 자료를 보완하거나 이번 계산에서 제외할 조건을 명시해 주세요. 일반적인 대용값 사용 동의로 이 제약을 해제하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "unmodeled_conditions": "staffing"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H12",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 올해 조례를 개정해야 하는 정책은 제외해.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 올해 조례를 개정해야 하는 정책은 제외해.",
+          "answer": "말씀하신 제약 중 현재 계산에 아직 연결되지 않은 조건이 있습니다: 조례·법 개정 제한 — 후보별 법적 실행 요건과 기존 권한·행정 절차. 이 조건을 무시한 채 최적안·조건 충족으로 표시하지 않겠습니다. 관련 현장 자료를 보완하거나 이번 계산에서 제외할 조건을 명시해 주세요. 일반적인 대용값 사용 동의로 이 제약을 해제하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "unmodeled_conditions": "legislation"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H13",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 소음이 늘어나는 방식은 제외해.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 소음이 늘어나는 방식은 제외해.",
+          "answer": "말씀하신 제약 중 현재 계산에 아직 연결되지 않은 조건이 있습니다: 소음 제약 — 기술별 운전 소음·시간대·수용체 및 허용 기준. 이 조건을 무시한 채 최적안·조건 충족으로 표시하지 않겠습니다. 관련 현장 자료를 보완하거나 이번 계산에서 제외할 조건을 명시해 주세요. 일반적인 대용값 사용 동의로 이 제약을 해제하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "unmodeled_conditions": "noise"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H14",
+      "question": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 구청 소유 시설에서만 시행할 수 있어.",
+      "turns": [
+        {
+          "q": "서울 강남구에서1년간 예산1억원으로 NOx 최소100kg을 줄일 정책 조합을 찾아줘. 구청 소유 시설에서만 시행할 수 있어.",
+          "answer": "말씀하신 제약 중 현재 계산에 아직 연결되지 않은 조건이 있습니다: 사업 대상 소유 범위 — 지원 대상·시설 소유·운영 주체별 적격 후보와 실제 보유량. 이 조건을 무시한 채 최적안·조건 충족으로 표시하지 않겠습니다. 관련 현장 자료를 보완하거나 이번 계산에서 제외할 조건을 명시해 주세요. 일반적인 대용값 사용 동의로 이 제약을 해제하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 1.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "unmodeled_conditions": "ownership"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H15",
+      "question": "서울 강남구에서3년간 보일러 최대100대가 가능하지만 실제 신청은40가구예요. 예산5천만원으로 NOx를 가장 많이 줄일 정책을 골라줘.",
+      "turns": [
+        {
+          "q": "서울 강남구에서3년간 보일러 최대100대가 가능하지만 실제 신청은40가구예요. 예산5천만원으로 NOx를 가장 많이 줄일 정책을 골라줘.",
+          "answer": "신청 가구 40가구를 지원 적격·실제 시공 가능한 보일러 상한으로 보아도 되는지 확인해 주세요. 신청 수와 계획 상한을 같은 값으로 자동 간주하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "years": 3.0,
+            "group": "long",
+            "boiler_capacity": 100.0,
+            "boiler_applicants": 40.0,
+            "uptake_basis": "needs_recheck",
+            "portfolio_goal": "NOx",
+            "objective": "max_reduction",
+            "view_purpose": "budget"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H16",
+      "question": "서울 강남구에서3년간 예산5천만원으로 미세먼지 정책을 추천해줘. 보일러는 가구당60만원 지원이고 실제 신청은40가구예요.",
+      "turns": [
+        {
+          "q": "서울 강남구에서3년간 예산5천만원으로 미세먼지 정책을 추천해줘. 보일러는 가구당60만원 지원이고 실제 신청은40가구예요.",
+          "answer": "신청 가구 40가구를 지원 적격·실제 시공 가능한 보일러 상한으로 보아도 되는지 확인해 주세요. 신청 수와 계획 상한을 같은 값으로 자동 간주하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "years": 3.0,
+            "group": "long",
+            "view_purpose": "budget",
+            "boiler_applicants": 40.0,
+            "uptake_basis": "needs_recheck",
+            "execution_mode": "optimize"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H17",
+      "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 민간에서 부담하는 금액도0원이어야 해.",
+      "turns": [
+        {
+          "q": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 민간에서 부담하는 금액도0원이어야 해.",
+          "answer": "말씀하신 제약 중 현재 계산에 아직 연결되지 않은 조건이 있습니다: 민간 부담 한도 — 공공지원금과 별도의 자부담·전체 운영비·민간 분담표. 이 조건을 무시한 채 최적안·조건 충족으로 표시하지 않겠습니다. 관련 현장 자료를 보완하거나 이번 계산에서 제외할 조건을 명시해 주세요. 일반적인 대용값 사용 동의로 이 제약을 해제하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "unmodeled_conditions": "private_cost"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H18",
+      "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 시설 설치 공간은 전혀 없어.",
+      "turns": [
+        {
+          "q": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 시설 설치 공간은 전혀 없어.",
+          "answer": "말씀하신 제약 중 현재 계산에 아직 연결되지 않은 조건이 있습니다: 설치 공간 제약 — 장치별 필요 공간·부지·접속 설비와 현장 배치. 이 조건을 무시한 채 최적안·조건 충족으로 표시하지 않겠습니다. 관련 현장 자료를 보완하거나 이번 계산에서 제외할 조건을 명시해 주세요. 일반적인 대용값 사용 동의로 이 제약을 해제하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "unmodeled_conditions": "space"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H19",
+      "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 버스는2018년식으로만 검토해줘.",
+      "turns": [
+        {
+          "q": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 버스는2018년식으로만 검토해줘.",
+          "answer": "이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "year": 2018.0,
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "vehicle_month": "2018-06",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost"
+          }
+        },
+        {
+          "q": "공개 근거·대용값으로 예비 비교",
+          "answer": "해당 대형 경유버스 연식·속도의 배출계수가 미지원입니다. 2004-09~2007-12 제작군을 확인하세요.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "year": 2018.0,
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "vehicle_month": "2018-06",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "portfolio_basis": "references_confirmed"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    },
+    {
+      "id": "H20",
+      "question": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 올해는 차량 지원사업 자체를 할 수 없어.",
+      "turns": [
+        {
+          "q": "서울 강남구에서3년간 예산1억원으로 NOx 최소100kg을 달성하는 정책 조합을 찾아줘. 올해는 차량 지원사업 자체를 할 수 없어.",
+          "answer": "말씀하신 제약 중 현재 계산에 아직 연결되지 않은 조건이 있습니다: 차량 지원사업 제외 — 차량 장치 후보 제외와 고정 물량의 충돌 여부. 이 조건을 무시한 채 최적안·조건 충족으로 표시하지 않겠습니다. 관련 현장 자료를 보완하거나 이번 계산에서 제외할 조건을 명시해 주세요. 일반적인 대용값 사용 동의로 이 제약을 해제하지 않습니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 100.0,
+            "years": 3.0,
+            "group": "long",
+            "policy": "vehicle_restriction",
+            "nox_minimum_tonnes": 0.1,
+            "view_purpose": "target",
+            "portfolio_goal": "NOx",
+            "objective": "min_cost",
+            "unmodeled_conditions": "vehicle_support"
+          }
+        }
+      ],
+      "result_kind": null,
+      "request": null
+    }
+  ]
+}

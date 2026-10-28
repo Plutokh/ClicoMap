@@ -61,6 +61,9 @@ def run(output):
         code_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         working_tree_diff_sha256=hashlib.sha256(subprocess.check_output(['git','diff','--','clicomap/assistant'],cwd=ROOT)).hexdigest(),
         assistant_source_sha256={p.name:hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in sorted((ROOT/'clicomap/assistant').glob('*.py'))},
+        model_source_sha256={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+            for folder in ('assistant','planning','scenarios','reporting','data_access') for p in sorted((ROOT/'clicomap'/folder).glob('*.py'))},
+        evaluator_sha256=hashlib.sha256(Path(__file__).read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
         regions=len(r['regions']),capss_rows=len(r['capss']),warnings=warnings,
         grading='dispositions only; no automatic final success/accuracy rate',max_followups=6)
     rows=[]

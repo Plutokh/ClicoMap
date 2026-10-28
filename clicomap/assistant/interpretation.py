@@ -47,7 +47,7 @@ def _rows(result,trace):
         'vehicle_month':('vehicle_month','제작월'),'lead_days':('lead_days','일')}
     for key in sorted(fields):
         value=fields[key]
-        if key in ('portfolio_basis','portfolio_menu','capacity_mode','illustrative','reference_period','specialist_kind'):continue
+        if key in ('portfolio_basis','portfolio_menu','capacity_mode','illustrative','reference_period','specialist_kind','support_mode'):continue
         source=trace;past=False
         if key not in trace['local_updates'] and key not in trace['ai_updates']:
             for step in reversed(trace.get('steps',[])[:-1]):

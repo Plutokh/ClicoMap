@@ -11,7 +11,7 @@ COST_INPUTS={'investment','operating','savings','industrial_investment','industr
 
 def _check_policy_scope(fields,question):
     if fields.get('portfolio_menu')=='supported':return
-    pattern=r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스|전기\s*전환|공사장|항만|조리매연|히트펌프|전기\s*보일러|LPG|등유|집진시설|저녹스\s*버너|발전소'
+    pattern=r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스|전기\s*전환|공사장|항만|조리매연|히트펌프|전기\s*보일러|(?:LPG|등유|화목|펠릿|연탄|중유|기름)\s*(?:난방|보일러)?|도시가스\s*미공급|집진시설|저녹스\s*버너|발전소'
     active=[]
     for match in re.finditer(pattern,question,re.I):
         after=question[match.end():match.end()+18]
@@ -139,5 +139,8 @@ def portfolio(fields,resources,question,today):
         _check_policy_scope(fields,question);_check_cost_inputs(fields)
     if fields.get('execution_mode')=='fixed':
         from .fixed_policy import evaluate
+        return evaluate(fields,resources,question,today)
+    if fields.get('support_mode')=='requirements_v1':
+        from .support_requirements import evaluate
         return evaluate(fields,resources,question,today)
     return _portfolio_v1(fields,resources,question,today)
