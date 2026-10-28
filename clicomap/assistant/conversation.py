@@ -35,6 +35,11 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     s['messages'].append(dict(role='user',content=text))
     prior_prompt=(s.get('clarification') or {}).get('prompt','')
     old_fields=deepcopy(s.get('fields',{}));old_route=s.get('route')
+    steps=deepcopy(s.get('extraction_history',[]))
+    if s.get('extraction'):steps.append({k:deepcopy(v) for k,v in s['extraction'].items() if k!='prior_steps'})
+    s['extraction_history']=steps[-12:]
+    s['extraction']=dict(message=text,interpreter='local',local_updates={},ai_updates={},proposals=[],conflicts=[],applied_fields={},prior_steps=deepcopy(steps[-12:]))
+    previous_recheck=s.pop('pending_recheck',None)
     route,patch,issues=local(text,resources['regions'],None,today,portfolio_context=old_route=='portfolio')
     if (old_route=='comparison' and not old_fields.get('policy') and RATE_FIELDS&patch.keys()
             and not re.search(r'새\s*질문|처음부터|다른\s*정책|(?:사업장|차량|정책)만|단독|하나만',text)):
@@ -45,8 +50,25 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         issues.append('대상 시도와 시군구를 함께 알려주세요. 지역만으로 기존 계산을 다시 실행하지 않습니다.')
         route=old_route
     pending=_pending_field(prior_prompt)
+    if s.get('pending_fixed_quantity'):pending=s['pending_fixed_quantity']+'_quantity'
+    if previous_recheck and len(previous_recheck['keys'])==1:pending=previous_recheck['keys'][0]
     simple=re.fullmatch(r'\s*(-?\d+(?:\.\d+)?)\s*%?\s*',text)
+    if simple and pending=='budget_million':
+        s['fields']=old_fields;s['route']=old_route
+        prompt='금액 단위를 함께 알려주세요. 예: 예산50만원, 예산5천만원. 숫자만으로 백만원·만원을 정하지 않습니다.'
+        s['clarification']=dict(prompt=prompt,choices=[],reason='예산 단위를 임의로 추정하지 않습니다.')
+        s['pending_recheck']=dict(keys=['budget_million'],prompt=prompt);return _say(s,prompt)
+    if pending=='budget_million' and re.fullmatch(r'[\d,.영공일이삼사오육칠팔구십백천만억조\s]+(?:원)?',text):
+        _,money_patch,money_issues=local('예산 '+text,resources['regions'],None,today,portfolio_context=old_route=='portfolio')
+        if 'budget_million' in money_patch:patch['budget_million']=money_patch['budget_million'];issues.extend(money_issues)
+        else:
+            s['fields']=old_fields;s['route']=old_route
+            prompt='금액 단위를 함께 알려주세요. 예: 예산50만원, 예산5천만원. 숫자만으로 백만원·만원을 정하지 않습니다.'
+            s['clarification']=dict(prompt=prompt,choices=[],reason='미확인 금액 때문에 이전 지역·기간·후보 조건을 지우지 않습니다.')
+            s['pending_recheck']=dict(keys=['budget_million'],prompt=prompt);return _say(s,prompt)
     if simple and pending in NUMBERS:patch[pending]=float(simple[1])
+    if old_route in ('comparison','portfolio') and patch.get('view_purpose') and route in (None,'specialist') and not re.search(r'새\s*질문|처음부터|다른\s*정책',text):
+        if route is None or patch.get('specialist_kind')=='history':route=old_route;patch.pop('specialist_kind',None)
     choices={'설명용 목표·비용 가정 사용','설명용 실내 조건 사용','보조 실내 조건을 가정해 계산','자료 기준 기간으로 비교',
         '보유 배출 기준연도로 검토','연단위로 비교','효과만 먼저 보기','감축 목표를 직접 입력할게요',
         '차량 후보 비용에 적용','사업장 후보 비용에 적용','두 후보에 같은 비용 적용'}
@@ -65,39 +87,97 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if text=='자료 기준 기간으로 비교':patch['reference_period']=True
     if text=='보유 배출 기준연도로 검토':patch['base_year']=int(max(resources['capss'].year))
     if text=='연단위로 비교':patch['start']=(old_fields.get('start') or today)[:4]+'-01-01'
+    if text=='합산 공공지원금 예산으로 검토':
+        from .portfolio import COST_INPUTS
+        for key in COST_INPUTS:old_fields.pop(key,None)
     if text=='효과만 먼저 보기':
         old_fields.pop('budget_million',None);patch['objective']='max_reduction'
+        if old_route=='portfolio':patch['execution_mode']='fixed'
     if text in ('차량 후보 비용에 적용','사업장 후보 비용에 적용','두 후보에 같은 비용 적용'):
         patch.pop('policy',None)
         pending_cost=s.pop('pending_cost',{})
         if text!='사업장 후보 비용에 적용':patch.update(pending_cost)
         if text!='차량 후보 비용에 적용':patch.update({'industrial_'+k:v for k,v in pending_cost.items()})
     if re.search(r'가정.*(?:빼|지워|제외)',text):old_fields.pop('illustrative',None)
+    s['extraction']['local_updates']=deepcopy(patch)
+    note=''
+    if use_llm and config is not None and text not in choices and not issues:
+        try:
+            from .extraction_grounding import capture_audit
+            with capture_audit() as audit:
+                ai_route,ai=llm_patch(text,old_fields,resources['regions'],config)
+            s['extraction'].update(ai_updates=deepcopy(ai),proposals=deepcopy(audit),interpreter='compatible_llm')
+            for key in patch.keys()&ai.keys():
+                same=patch[key]==ai[key]
+                if isinstance(patch[key],(int,float)) and isinstance(ai[key],(int,float)):
+                    import math
+                    same=math.isclose(patch[key],ai[key],rel_tol=1e-9,abs_tol=1e-9)
+                if not same:s['extraction']['conflicts'].append(dict(field=key,local=patch[key],ai=ai[key],used='local'))
+            patch={**ai,**patch}
+            if route is None:route=ai_route
+            elif route=='comparison' and ai_route=='portfolio' and not re.search(r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스',text):route=ai_route
+        except (ValueError,OSError,TypeError,KeyError):
+            s['extraction']['interpreter']='local_fallback'
+            s['extraction']['proposals']=deepcopy(audit) if 'audit' in locals() else []
+            note='AI 해석을 사용할 수 없어 로컬에서 확인한 조건을 사용했습니다. '
     changed=(old_route is not None and route!=old_route) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
     if patch.get('region') and old_fields.get('region') and patch['region']!=old_fields['region'] and not re.search(r'같은\s*조건|지역만|지역을.*바',text):changed=True
-    if changed:old_fields={};s.pop('pending_cost',None)
+    if changed:
+        old_fields={};s.pop('pending_cost',None);s.pop('pending_fixed_quantity',None)
+        s['extraction_history']=[];s['extraction']['prior_steps']=[]
     s.update(route=route,clarification=None,interpreter='local')
     if issues:
         if any('시군구' in issue or '대상 지역' in issue for issue in issues):old_fields.pop('region',None)
         s['fields']=old_fields
         s['clarification']=dict(prompt=issues[0],choices=['지원되는 분석을 볼게요'] if len(issues)>1 else [],reason='모호하거나 충돌하는 조건을 먼저 확인합니다.')
+        keys=['years'] if re.search(r'개월|개월|분기|연수|기간',issues[0]) else ['region'] if '시군구' in issues[0] else []
+        if keys:s['pending_recheck']=dict(keys=keys,prompt=issues[0])
         return _say(s,issues[0])
     try:validate(patch,resources['regions'])
     except (ValueError,TypeError,OverflowError) as exc:
         s['fields']=old_fields
         s['clarification']=dict(prompt=str(exc),choices=[],reason='범위를 벗어난 값을 자동 보정하지 않습니다.')
+        invalid=[]
+        for key,value in patch.items():
+            try:validate({key:value},resources['regions'])
+            except (ValueError,TypeError,OverflowError):invalid.append(key)
+        if invalid:s['pending_recheck']=dict(keys=invalid,prompt=str(exc))
         return _say(s,str(exc))
-    note=''
-    if use_llm and config is not None and text not in choices:
-        try:
-            ai_route,ai=llm_patch(text,old_fields,resources['regions'],config)
-            patch={**ai,**patch};route=route or ai_route;s['route']=route;s['interpreter']='compatible_llm'
-        except (ValueError,OSError,TypeError,KeyError):note='AI 해석을 사용할 수 없어 로컬에서 확인한 조건을 사용했습니다. '
+    s['interpreter']='compatible_llm' if s['extraction']['interpreter']=='compatible_llm' else 'local'
+    if previous_recheck and not changed and not set(previous_recheck['keys'])&patch.keys() and not re.search(r'기존\s*(?:값|조건)(?:으로)?\s*(?:돌|복|계산|검토)|변경\s*취소',text):
+        s['pending_recheck']=previous_recheck;s['fields']={**old_fields,**patch}
+        s['extraction']['applied_fields']=deepcopy(s['fields'])
+        s['question']=(s.get('question','')+'\n추가 조건: '+text)[-4000:]
+        s['clarification']=dict(prompt=previous_recheck['prompt'],choices=[],reason='앞선 미확인 조건을 기존 값으로 자동 되돌리지 않습니다.')
+        return _say(s,previous_recheck['prompt'])
     f={**old_fields,**patch}
+    if route=='portfolio' and not f.get('view_purpose'):
+        f['view_purpose']='target' if f.get('objective')=='min_cost' else 'effects' if f.get('execution_mode')=='fixed' else 'budget'
+        s['extraction']['local_updates']['view_purpose']=f['view_purpose']
+    action=f.pop('constraint_action',None)
+    if action in ('include_bus','include_boiler'):
+        key='bus' if action=='include_bus' else 'boiler'
+        if key+'_capacity' not in patch:f.pop(key+'_capacity',None)
+        if f.get('execution_mode')=='fixed' and key+'_quantity' not in patch:
+            f.pop(key+'_quantity',None);s['pending_fixed_quantity']=key
+        f.pop('portfolio_basis',None)
+    elif action=='allow_mix':f['mix_mode']='allow'
+    if patch.get('execution_mode')=='optimize':
+        s.pop('pending_fixed_quantity',None)
+        for key in ('bus_quantity','boiler_quantity'):f.pop(key,None)
+        if old_fields.get('execution_mode')=='fixed' and (f.get('bus_capacity') is None or f.get('boiler_capacity') is None):f.pop('portfolio_basis',None)
     if route=='portfolio' and 'days' in patch and 'years' not in patch:f.pop('years',None)
     # A new period type must never inherit a different mechanism.
     if patch.get('group') and old_fields.get('group')!=patch['group'] and not patch.get('policy'):f.pop('policy',None)
     s['fields']=f
+    s['extraction']['applied_fields']=deepcopy(f)
+    missing_fixed=s.get('pending_fixed_quantity')
+    if missing_fixed and f.get('execution_mode')=='fixed':
+        if f.get(missing_fixed+'_quantity') is not None:s.pop('pending_fixed_quantity',None)
+        else:
+            label='버스' if missing_fixed=='bus' else '보일러'
+            prompt='다시 포함할 '+label+'의 실제 계산 대수를 알려주세요. 이전 상한이나 제외 전 대수를 임의로 되살리지 않습니다.'
+            s['clarification']=dict(prompt=prompt,choices=[],reason='포함 여부와 지정 물량을 구분합니다.');return _say(s,prompt)
     s['question']=text if changed or not s.get('question') else (s['question']+'\n추가 조건: '+text)[-4000:]
     cost_keys={'investment','operating','savings'}
     if route=='comparison' and not f.get('policy') and cost_keys&patch.keys() and text not in choices:
@@ -110,7 +190,7 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         prompt='말씀하신 비용은 어느 후보에 적용할까요? 단기 반복액은 일당, 장기 반복액은 연간 금액으로 계산합니다.'
         s['clarification']=dict(prompt=prompt,choices=['차량 후보 비용에 적용','사업장 후보 비용에 적용','두 후보에 같은 비용 적용'],reason='비용을 다른 정책에 임의로 전용하지 않습니다.')
         return _say(s,prompt)
-    if re.search(r'예산.*바꾸|예산.*바꿔',text) and 'budget_million' not in patch:
+    if re.search(r'예산(?:을|은|는|이|금액|한도)?\s*(?:(?:조금|좀|더|절반으로|두\s*배로)\s*)?(?:바꾸|바꿔|줄여|줄이|늘려|늘리|낮춰|높여|감액|증액|변경)',text) and 'budget_million' not in patch:
         prompt='총지출 예산을 얼마로 바꿀까요? 예: 예산 3천만원.'
         s['clarification']=dict(prompt=prompt,choices=[],reason='기존 예산으로 다시 계산하기 전에 새 값을 확인합니다.')
         return _say(s,prompt)

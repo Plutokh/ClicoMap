@@ -19,12 +19,15 @@ REFERENCES=[
 STATUS={'pass':'충족','fail':'미충족','unknown':'근거 확인 필요','not_set':'한도 없음'}
 
 
-def create(result,context):
+def create(result,context,interpretation=None):
     from clicomap.assistant.conversation_models import validate_result
     validate_result(result)
     if result['kind'] not in ('comparison','portfolio'):raise ValueError('지역 정책 비교 결과가 필요합니다.')
     validate_context(context,result['document']['request']['region'])
     review=dict(version=VERSION,result=deepcopy(result),observations=deepcopy(context))
+    if interpretation is not None:
+        from clicomap.assistant.interpretation import validate as validate_interpretation
+        validate_interpretation(interpretation,result);review['interpretation']=deepcopy(interpretation)
     review['seal']=fingerprint(review)
     return review
 
@@ -33,7 +36,7 @@ def validate(review):
     unsigned=deepcopy(review);seal=unsigned.pop('seal',None)
     if fingerprint(unsigned)!=seal or review.get('version')!=VERSION:
         raise ValueError('종합 검토 기록이 변경되었습니다.')
-    if create(review['result'],review['observations'])!=review:
+    if create(review['result'],review['observations'],review.get('interpretation'))!=review:
         raise ValueError('종합 검토 기록과 계산·관측 근거가 다릅니다.')
     return review
 
@@ -158,4 +161,11 @@ def exports(review):
     safe=lambda v:json.dumps({'text':v},ensure_ascii=False) if isinstance(v,str) else v
     for m in history['monthly']:
         writer.writerow([safe('과거 관측·정책효과 아님'),safe(board['region']),'PM2.5',safe(m['month']+' 관측 일값 평균'),m['pm25'],'µg/m³',safe(f"유효 {m['valid_days']}/{m['expected_days']}일"),safe(history['source'].get('dataset','보관 관측'))])
-    return dict(html=html,csv=buf.getvalue().encode('utf-8-sig'),json=payload)
+    bundle=dict(html=html,csv=buf.getvalue().encode('utf-8-sig'),json=payload)
+    if review.get('interpretation') or review['result']['adapter_request']['fields'].get('view_purpose'):
+        from .adaptive_report import render
+        bundle['html']=render(review)
+    if review.get('interpretation'):
+        from clicomap.assistant.interpretation import append_csv
+        bundle['csv']=append_csv(bundle['csv'],review['interpretation'])
+    return bundle

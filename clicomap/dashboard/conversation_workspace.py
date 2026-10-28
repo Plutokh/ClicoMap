@@ -69,7 +69,7 @@ def _send(text,resources,config,use_ai):
     st.session_state['cw_state']=state
     if state.get('result') and state['result']['kind'] in ('comparison','portfolio'):
         reviews=st.session_state.setdefault('cw_reviews',{})
-        reviews[str(state['revision'])]=_capture_review(state['result'])
+        reviews[str(state['revision'])]=_capture_review(state['result'],state.get('extraction'))
         keep={str(state['revision']),*(str(h['revision']) for h in state['history'])}
         st.session_state['cw_reviews']={k:v for k,v in reviews.items() if k in keep}
     st.session_state['cw_next_view']='결과' if state.get('result') else '대화'
@@ -85,7 +85,7 @@ def _observed_context(region,dataset_revision,boundary_revision):
     return load_context(region,paths)
 
 
-def _capture_review(result):
+def _capture_review(result,extraction=None):
     from clicomap.data_access.paths import DataPaths
     from clicomap.utils.file_revision import file_revision
     from clicomap.planning.municipal_context import unavailable
@@ -94,7 +94,8 @@ def _capture_review(result):
     try:context=_observed_context(region,file_revision(paths.processed/'pm25_sgg_daily.parquet'),file_revision(paths.boundary))
     except (OSError,ValueError,KeyError,TypeError):
         context=unavailable(region,'과거 관측 자료의 형식·완결성을 확인하지 못했습니다. 정책 계산과 별도로 자료 점검이 필요합니다.')
-    return create(result,context)
+    from clicomap.assistant.interpretation import create as create_interpretation
+    return create(result,context,create_interpretation(result,extraction))
 
 
 def _display(value):
@@ -173,8 +174,8 @@ def _downloads(result,prefix='cw',review=None):
 
 def _result(result,review=None):
     if result['kind']=='portfolio':
-        from .portfolio_result_board import render as render_portfolio
-        if review is None:review=_capture_review(result)
+        from .adaptive_result_board import render as render_portfolio
+        if review is None:review=_capture_review(result,st.session_state.get('cw_state',{}).get('extraction'))
         if review['result']!=result:raise ValueError('현재 실행 정책 계산과 검토 기록이 다릅니다.')
         render_portfolio(review)
         st.caption('실행 대수·단일/복합 안·지원예약액·물질별 효과와 과거 관측을 함께 저장합니다.')
@@ -184,8 +185,8 @@ def _result(result,review=None):
         right.button('조건을 바꿔 다시 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
         return
     if result['kind']=='comparison':
-        from .municipal_result_board import render as render_board
-        if review is None:review=_capture_review(result)
+        from .adaptive_result_board import render as render_board
+        if review is None:review=_capture_review(result,st.session_state.get('cw_state',{}).get('extraction'))
         if review['result']!=result:raise ValueError('현재 계산과 종합 검토 기록이 다릅니다.')
         render_board(review)
         st.caption('이번 비교 결과와 입력 가정·과거 관측 근거를 함께 저장합니다.')
@@ -252,7 +253,7 @@ def _conditions(state):
         st.subheader('해석할 때 확인할 점')
         for note in result['limitations']:st.markdown('- '+note)
         doc=result['document']
-        sources=doc.get('source_snapshot',{}).get('sources',[])
+        sources=doc.get('source_snapshot',{}).get('sources',doc.get('source_snapshot',{}).get('catalog',{}).get('sources',[]))
         if sources or result['kind']=='comparison':
             st.subheader('출처 확인')
             if result['kind']=='comparison':st.link_button('CAPSS 공식 배출 통계 안내','https://www.air.go.kr/capss/emission/year.do?menuId=29')
@@ -308,7 +309,7 @@ def render():
             if state.get('result'):
                 review=st.session_state.get('cw_reviews',{}).get(str(state['revision']))
                 if state['result']['kind'] in ('comparison','portfolio') and review is None:
-                    review=_capture_review(state['result'])
+                    review=_capture_review(state['result'],state.get('extraction'))
                     st.session_state.setdefault('cw_reviews',{})[str(state['revision'])]=review
                 _result(state['result'],review)
             else:st.info('아직 이 질문의 계산 결과가 없습니다. 대화에서 필요한 조건을 정리해 주세요.')

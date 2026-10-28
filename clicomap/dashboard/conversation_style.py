@@ -54,6 +54,8 @@ def inject():
     .cw-fact b {{display:block;font-size:10px;font-weight:650;margin-bottom:4px;color:{p['accent']};}}
     .cw-fact span {{color:{p['text_muted']};}}
     .st-key-cw_board [data-testid="stCaptionContainer"] {{font-size:10px;line-height:1.6;}}
+    .st-key-cw_adaptive_board [class*="st-key-cw_adaptive_panel_"] {{border-radius:4px!important;background:{p['surface']};padding:12px!important;}}
+    .st-key-cw_adaptive_board [data-testid="stHorizontalBlock"] {{gap:12px;}}
     @media(max-width:1000px){{.cw-board-tiles{{grid-template-columns:repeat(2,minmax(0,1fr));}}.cw-board-top{{flex-wrap:wrap;}}}}
     @media(max-width:600px){{.cw-board-title{{font-size:21px;}}.cw-board-title span{{display:block;margin:4px 0 0;}}.cw-board-tiles strong{{font-size:21px;}}.cw-context-strip{{gap:7px 14px;}}}}
     @media(max-width:700px){{.cw-hero{{padding:22px 0 12px;}}.cw-hero h1{{font-size:33px;}}.cw-hero p{{font-size:14px;}}.cw-answer{{padding:20px;}}}}

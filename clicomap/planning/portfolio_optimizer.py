@@ -24,7 +24,7 @@ def solve(actions,scenarios,*,budget_krw,primary,minimum_kg=None,pool_caps=None,
         raise ValueError('동시에 실행할 정책 수를 확인하세요.')
     if any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in minimum_kg.values()):
         raise ValueError('물질별 최소 순감축 목표를 확인하세요.')
-    needed=set(minimum_kg)|{primary};cost=[];caps=[];excluded=[]
+    needed=set(minimum_kg)|{primary};prices=[];caps=[];excluded=[]
     for a in actions:
         cap=a['capacity'];price=a['public_cost_krw']
         if type(cap) is not int or not 0<=cap<=1_000_000 or type(price) is not int or price<=0:
@@ -40,14 +40,40 @@ def solve(actions,scenarios,*,budget_krw,primary,minimum_kg=None,pool_caps=None,
             excluded.append(dict(id=a['id'],reason='목적/제약 물질 효과 미확보',species=sorted(set(missing))))
             cap=0
         if allowed is not None and a['id'] not in allowed:cap=0
-        caps.append(cap);cost.append(price/1e6)
+        caps.append(cap);prices.append(price)
     if any(type(v) is not int or v<0 for v in pool_caps.values()):raise ValueError('중복 대상군의 상한을 확인하세요.')
+    # Integer money and per-species physical units prevent a fixed 1e6 scale
+    # from swallowing small effects or a one-won budget boundary.
+    cost_unit=math.gcd(*prices);cost=[price//cost_unit for price in prices]
+    scales={s:min((abs(a['effects_kg'][case].get(s) or 0) for a,cap in zip(actions,caps) if cap
+        for case in scenarios if a['effects_kg'][case].get(s)),default=1.) for s in needed}
+    def roundoff(*values):
+        return 64*math.ulp(max((abs(v) for v in values),default=0.))
+    def quantities_of(outcome):
+        q=[int(round(value)) for value in outcome.x[:n]]
+        if any(abs(raw-value)>1e-5 or not 0<=value<=cap for raw,value,cap in zip(outcome.x[:n],q,caps)):
+            raise ValueError('정책 대수의 정수·상한 검증이 실패했습니다.')
+        if sum(value*price for value,price in zip(q,prices))>budget_krw:
+            raise ValueError('정수화 후 예산을 초과했습니다.')
+        if not min_policies<=sum(value>0 for value in q)<=(n if max_policies is None else max_policies):
+            raise ValueError('정수화 후 동시 실행 정책 수가 맞지 않습니다.')
+        for pool,cap in pool_caps.items():
+            if sum(value for value,a in zip(q,actions) if a.get('pool')==pool)>cap:
+                raise ValueError('같은 대상군의 실행량이 중복됐습니다.')
+        for case in scenarios:
+            for species,target in minimum_kg.items():
+                value=math.fsum(value*(a['effects_kg'][case].get(species) or 0) for value,a in zip(q,actions))
+                if value<target-roundoff(value,target):raise ValueError('정수화 후 물질별 목표를 만족하지 않습니다.')
+        return q
+    def score(q):
+        return min(math.fsum(value*(a['effects_kg'][case].get(primary) or 0) for value,a in zip(q,actions)) for case in scenarios)
+    def money(q):return sum(value*price for value,price in zip(q,prices))
     # x: integer quantities, y: active-policy binaries, z: worst-case primary kg.
     size=2*n+1;rows=[];lo=[];hi=[]
     def constraint(coeff,lower=-np.inf,upper=np.inf):
         rows.append(coeff);lo.append(lower);hi.append(upper)
     def vector():return np.zeros(size)
-    v=vector();v[:n]=cost;constraint(v,upper=budget_krw/1e6)
+    v=vector();v[:n]=cost;constraint(v,upper=budget_krw//cost_unit)
     for i,cap in enumerate(caps):
         v=vector();v[i]=1;v[n+i]=-cap;constraint(v,upper=0)
         v=vector();v[i]=1;v[n+i]=-1;constraint(v,lower=0)
@@ -57,45 +83,58 @@ def solve(actions,scenarios,*,budget_krw,primary,minimum_kg=None,pool_caps=None,
         v=vector();v[:n]=[int(a.get('pool')==pool) for a in actions];constraint(v,upper=cap)
     for case in scenarios:
         v=vector();v[-1]=1
-        v[:n]=[-(a['effects_kg'][case].get(primary) or 0) for a in actions]
+        v[:n]=[-(a['effects_kg'][case].get(primary) or 0)/scales[primary] for a in actions]
         constraint(v,upper=0)
         for species,target in minimum_kg.items():
-            v=vector();v[:n]=[a['effects_kg'][case].get(species) or 0 for a in actions]
-            constraint(v,lower=target)
-    bound=math.fsum(max(abs(a['effects_kg'][s].get(primary) or 0) for s in scenarios)*cap for a,cap in zip(actions,caps))
+            v=vector();v[:n]=[(a['effects_kg'][case].get(species) or 0)/scales[species] for a in actions]
+            constraint(v,lower=target/scales[species])
+    bound=math.fsum(max(abs(a['effects_kg'][s].get(primary) or 0)/scales[primary] for s in scenarios)*cap for a,cap in zip(actions,caps))
+    if not math.isfinite(bound):raise ValueError('물질별 효과의 수치 범위를 줄여 다시 검토하세요.')
     bounds=Bounds([0.]*(2*n)+[-bound-1],[*caps,*[1 if c else 0 for c in caps],bound+1])
     integers=np.array([1]*(2*n)+[0])
     def run(c):
-        outcome=milp(c=c,integrality=integers,bounds=bounds,
-            constraints=LinearConstraint(np.array(rows),np.array(lo),np.array(hi)),
-            options=dict(mip_rel_gap=0.,time_limit=20.))
-        if outcome.status==2:return None
-        if outcome.status!=0:raise ValueError('정책 조합 탐색의 최적 종료를 확인하지 못했습니다. 규모·조건을 줄여 다시 검토하세요.')
-        return outcome
+        for presolve in (True,False):
+            outcome=milp(c=c,integrality=integers,bounds=bounds,
+                constraints=LinearConstraint(np.array(rows),np.array(lo),np.array(hi)),
+                options=dict(mip_rel_gap=0.,time_limit=20.,presolve=presolve))
+            if outcome.status==2:
+                if presolve:continue
+                return None
+            if outcome.status!=0:raise ValueError('정책 조합 탐색의 최적 종료를 확인하지 못했습니다. 규모·조건을 줄여 다시 검토하세요.')
+            try:quantities_of(outcome)
+            except ValueError:
+                if presolve:continue
+                raise
+            return outcome
     objective=vector();objective[:n]=cost if minimize_cost else [0]*n
     if not minimize_cost:objective[-1]=-1
     first=run(objective)
     if first is None:return dict(feasible=False,quantities=None,excluded=excluded)
+    first_q=quantities_of(first);first_score=score(first_q)
     if minimize_cost:
-        v=vector();v[:n]=cost;constraint(v,upper=float(np.dot(cost,first.x[:n]))+1e-9)
+        v=vector();v[:n]=cost;constraint(v,upper=money(first_q)//cost_unit)
         c=vector();c[-1]=-1
         second=run(c)
     else:
-        v=vector();v[-1]=1;constraint(v,lower=float(first.x[-1])-max(1e-9,abs(first.x[-1])*1e-10))
+        anchor=first_score/scales[primary]
+        v=vector();v[-1]=1;constraint(v,lower=anchor-roundoff(anchor))
         c=vector();c[:n]=cost
         second=run(c)
     if second is None:raise ValueError('정책 조합의 후속 비용 검증이 성립하지 않았습니다.')
-    v=vector();v[:n]=cost;constraint(v,upper=float(np.dot(cost,second.x[:n]))+1e-9)
+    second_q=quantities_of(second);second_score=score(second_q)
+    v=vector();v[:n]=cost;constraint(v,upper=money(second_q)//cost_unit)
     if minimize_cost:
-        v=vector();v[-1]=1;constraint(v,lower=float(second.x[-1])-max(1e-9,abs(second.x[-1])*1e-10))
+        anchor=second_score/scales[primary]
+        v=vector();v[-1]=1;constraint(v,lower=anchor-roundoff(anchor))
     c=vector();c[:n]=[1+(i+1)/(n+1) for i in range(n)]
     last=run(c)
     if last is None:raise ValueError('정책 조합의 정수 실행량을 확인하지 못했습니다.')
-    quantities=[int(round(v)) for v in last.x[:n]]
-    if any(abs(raw-q)>1e-5 or not 0<=q<=cap for raw,q,cap in zip(last.x[:n],quantities,caps)):
-        raise ValueError('정책 대수의 정수·상한 검증이 실패했습니다.')
+    quantities=quantities_of(last)
+    protected_score=second_score if minimize_cost else first_score
+    if score(quantities)<protected_score-roundoff(score(quantities),protected_score):
+        raise ValueError('후속 정수 선택이 우선 감축 목표를 유지하지 못했습니다.')
     actual_cost=sum(q*a['public_cost_krw'] for q,a in zip(quantities,actions))
-    if actual_cost>budget_krw+0.01:raise ValueError('정수화 후 예산을 초과했습니다.')
+    if actual_cost>budget_krw:raise ValueError('정수화 후 예산을 초과했습니다.')
     for pool,cap in pool_caps.items():
         if sum(q for q,a in zip(quantities,actions) if a.get('pool')==pool)>cap:raise ValueError('같은 대상군의 실행량이 중복됐습니다.')
     effects={}
@@ -107,7 +146,7 @@ def solve(actions,scenarios,*,budget_krw,primary,minimum_kg=None,pool_caps=None,
             effects[case][s]=None if any(value is None for _,value in used) else math.fsum(q*value for q,value in used)
         for species,target in minimum_kg.items():
             value=effects[case][species]
-            if value is None or value<target-max(1e-8,abs(target)*1e-9):raise ValueError('정수화 후 물질별 목표를 만족하지 않습니다.')
+            if value is None or value<target-roundoff(value,target):raise ValueError('정수화 후 물질별 목표를 만족하지 않습니다.')
     worst=min(effects[s][primary] for s in scenarios)
     return dict(feasible=True,quantities=quantities,public_cost_krw=actual_cost,
         effects_kg=effects,worst_primary_kg=worst,active_policies=sum(q>0 for q in quantities),

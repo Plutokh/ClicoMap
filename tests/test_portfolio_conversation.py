@@ -60,9 +60,10 @@ def test_exports_keep_partial_effects_gaps_replay_and_unavailable_history():
     assert validate(json.loads(json.dumps(review)))==review
     b=brief_exports(review);assert json.loads(b['json'])==review
     assert brief_exports(json.loads(b['json']))==b
-    assert '버스 (대)' in b['html'] and '표는 읽기 위해 반올림' in b['html']
+    assert '지정 실행량' in b['html'] or '실행량' in b['html']
+    assert '표시 수치는 읽기 위해 반올림' in b['html']
     assert '3.7629098180953715' not in b['html'].split('<details>')[0]
-    assert '관측 자료 없음' in b['html'] and '알려진구성' in b['html']
+    assert '관측 자료 없음' in b['html'] and '알려진 구성' in b['html']
     assert 'NH3' in b['csv'].decode('utf-8-sig')
 
 

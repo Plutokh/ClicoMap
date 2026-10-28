@@ -18,6 +18,15 @@ def number(value):
 
 def summary(doc):
     r=doc['request']
+    if doc.get('model')=='fixed_execution_effects_v1':
+        p=next(p for p in doc['candidates'] if p['id']==doc['requested_plan_id'])
+        text=p['name']+'를 지정한 대수 그대로 계산했습니다. 계획 공공지원예약액 '+number(p['public_cost_krw']/10000)+'만원입니다. '
+        focus=r['goal'] if r['goal'] in SPECIES else 'NOx'
+        value=p['minimum_reductions'][focus]
+        text+=(focus+' 전체 효과는 추가 근거가 필요합니다. ' if value is None else focus+' 순감축 '+number(value)+'t(설정한 경우 중 최소)입니다. ')
+        budget=p['constraint_statuses']['budget']
+        if budget['status']=='fail':text+='입력 예산을 '+number(budget['overrun_krw']/10000)+'만원 초과하며 수량을 줄여 계산하지 않았습니다. '
+        return text+'현장 효과·지원 적합성을 검증한 값이 아니며 정책 추천 순위와 구분합니다.'
     if r['goal']=='tradeoffs':
         return '공개 단가·계수와 명시한 가정으로 단일·복합 실행의 대표 대안을 계산했습니다. NOx와 직접 PM2.5의 우선순위에 따라 대안이 달라지므로 한 안을 종합 최적으로 정하지 않습니다.'
     winner=next((p for p in doc['candidates'] if p['id'] in doc['best_ids']),None)
@@ -33,9 +42,9 @@ def plan_rows(doc):
     actions=doc['unit_response']['actions']
     return [dict(검토역할=' / '.join(p['roles']),구성=KINDS[p['kind']],
         **{a['name']+' (대)':q for a,q in zip(actions,p['quantities'])},
-        공공지원예약액_만원=p['public_cost_krw']/10000,예산잔액_만원=p['remaining_budget_krw']/10000,
+        공공지원예약액_만원=p['public_cost_krw']/10000,예산잔액_만원=None if p['remaining_budget_krw'] is None else p['remaining_budget_krw']/10000,
         NOx_최소경우_t=p['minimum_reductions']['NOx'],직접_PM25_최소경우_t=p['minimum_reductions']['PM2.5'],
-        목표='충족 · 입력 조건 내' if p['feasible'] else '미충족',우선안=p['id'] in doc['best_ids']) for p in doc['candidates']]
+        목표='근거 확인 필요' if p['feasible'] is None else '충족 · 입력 조건 내' if p['feasible'] else '미충족',우선안=p['id'] in doc['best_ids']) for p in doc['candidates']]
 
 
 def effect_rows(doc):
@@ -52,7 +61,8 @@ def effect_rows(doc):
 
 def present_review(review):
     doc=review['result']['document'];r=doc['request'];units=doc['unit_response']
-    best=next((p for p in doc['candidates'] if p['id'] in doc['best_ids']),None)
+    fixed=doc.get('model')=='fixed_execution_effects_v1'
+    best=next((p for p in doc['candidates'] if p['id']==doc.get('requested_plan_id')),None) if fixed else next((p for p in doc['candidates'] if p['id'] in doc['best_ids']),None)
     alternatives=[p for p in doc['candidates'] if p['kind']!='baseline']
     months=review['observations']['monthly']
     from clicomap.planning.portfolio_units import window
@@ -62,14 +72,14 @@ def present_review(review):
         row={'물질':species}
         for i,p in enumerate(doc['candidates']):
             value=p['minimum_reductions'][species]
-            label=('우선안 · ' if p['id'] in doc['best_ids'] else '')+KINDS[p['kind']]+f' {i+1}'
+            label=('지정안 · ' if fixed and p['id']==doc.get('requested_plan_id') else '우선안 · ' if p['id'] in doc['best_ids'] else '')+KINDS[p['kind']]+f' {i+1}'
             row[label]='효과 근거 필요' if value is None else ('↑ 증가 ' if value<0 else '↓ 감축 ' if value>0 else '변화 없음 ')+number(abs(value))
         matrix.append(row)
     known=sum(sum(v is not None for v in a['effects_kg'][units['scenarios'][0]['id']].values()) for a in units['actions'])
     return dict(title=r['region_name']+' 정책 실행·조합 보드',region=r['region_name'],
-        period=start.isoformat()+' – '+end.isoformat(),budget_label=number(r['budget_krw']/10000)+'만원',
-        goal='NOx·직접 PM2.5 대표 대안' if r['goal']=='tradeoffs' else r['goal']+(' 목표의 최소 공공지원금' if r['mode']=='min_cost' else ' 최소 경우 순감축 최대'),
-        headline='효과별 대표 대안을 확인하세요' if r['goal']=='tradeoffs' else '충족하는 실행안 없음' if best is None else best['name'],
+        period=start.isoformat()+' – '+end.isoformat(),budget_label='한도 미입력' if r['budget_krw'] is None else number(r['budget_krw']/10000)+'만원',
+        goal='지정 물량의 물질별 효과' if fixed else 'NOx·직접 PM2.5 대표 대안' if r['goal']=='tradeoffs' else r['goal']+(' 목표의 최소 공공지원금' if r['mode']=='min_cost' else ' 최소 경우 순감축 최대'),
+        headline=best['name'] if fixed else '효과별 대표 대안을 확인하세요' if r['goal']=='tradeoffs' else '충족하는 실행안 없음' if best is None else best['name'],
         best=best,summary=summary(doc),matrix=matrix,plans=plan_rows(doc),alternatives=alternatives,
         coverage=f'{known} / {len(units["actions"])*len(SPECIES)}',
         history_days=sum(m['valid_days'] for m in months),history_expected=sum(m['expected_days'] for m in months),
@@ -95,7 +105,7 @@ def _render(result,history,packet):
     panel=lambda title,body:'<section><h2>'+esc(title)+'</h2>'+body+'</section>'
     compact=[dict(대안=('우선 · ' if p['id'] in doc['best_ids'] else '')+KINDS[p['kind']]+f' {i+1}',
         **{'버스 (대)':p['quantities'][0],'보일러 (대)':p['quantities'][1],
-           '지원예약액 (만원)':p['public_cost_krw']/10000,'잔액 (만원)':p['remaining_budget_krw']/10000,
+           '지원예약액 (만원)':p['public_cost_krw']/10000,'잔액 (만원)':None if p['remaining_budget_krw'] is None else p['remaining_budget_krw']/10000,
            'NOx 순감축 (t)':p['minimum_reductions']['NOx'],'직접 PM2.5 순감축 (t)':p['minimum_reductions']['PM2.5'],
            '목표':'충족 · 조건 내' if p['feasible'] else '미충족'}) for i,p in enumerate(doc['candidates'])]
     body=panel('실행 정책과 조합',table(compact)+'<p>차량 장치와 취약계층 LNG 보일러 지원의 정수 실행 대수입니다. 표는 읽기 위해 반올림하며 JSON·CSV에 계산 정밀도를 보존합니다.</p>')
@@ -118,7 +128,7 @@ def _render(result,history,packet):
     source_links=''.join('<p><a href="'+esc(s['url'])+'">'+esc(s['title'])+'</a><br><small>SHA256 '+esc(s['sha256'])+'</small></p>'
         for s in doc['source_snapshot']['catalog']['sources'] if urlsplit(s['url']).scheme in ('http','https'))
     body+=panel('공개자료 출처',source_links)
-    html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>정책 실행·조합 검토</title><style>body{max-width:1440px;margin:30px auto;padding:0 24px;font:14px/1.7 system-ui;background:#f3f6f8;color:#182f3c}h1{font-size:26px}h2{font-size:16px;margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}section{background:white;border:1px solid #d6e0e6;border-top:3px solid #247eaa;padding:18px;min-width:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}td,th{padding:7px;border-bottom:1px solid #d6e0e6;text-align:left}th{background:#edf3f6}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{overflow-wrap:anywhere}@media(max-width:780px){.grid{grid-template-columns:1fr}}@media print{.grid{display:block}section{break-inside:avoid}}</style><h1>'+esc(r['region_name'])+' · 정책 실행·조합 검토</h1><p>'+esc(result['summary'])+'</p><p>공공지원 예약액 예산 '+esc(number(r['budget_krw']/10000))+'만원 · 목표 '+esc(r['goal'])+' · 현장 적합성·효과 검증 전</p><main class="grid">'+body+'</main><details><summary>계산·관측의 전체 재현 기록</summary><pre>'+esc(payload)+'</pre></details></html>'
+    html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>정책 실행·조합 검토</title><style>body{max-width:1440px;margin:30px auto;padding:0 24px;font:14px/1.7 system-ui;background:#f3f6f8;color:#182f3c}h1{font-size:26px}h2{font-size:16px;margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}section{background:white;border:1px solid #d6e0e6;border-top:3px solid #247eaa;padding:18px;min-width:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}td,th{padding:7px;border-bottom:1px solid #d6e0e6;text-align:left}th{background:#edf3f6}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{overflow-wrap:anywhere}@media(max-width:780px){.grid{grid-template-columns:1fr}}@media print{.grid{display:block}section{break-inside:avoid}}</style><h1>'+esc(r['region_name'])+' · 정책 실행·조합 검토</h1><p>'+esc(result['summary'])+'</p><p>공공지원 예약액 예산 '+esc('한도 미입력' if r['budget_krw'] is None else number(r['budget_krw']/10000))+'만원 · 목표 '+esc(r['goal'])+' · 현장 적합성·효과 검증 전</p><main class="grid">'+body+'</main><details><summary>계산·관측의 전체 재현 기록</summary><pre>'+esc(payload)+'</pre></details></html>'
     # Give the decision table full width; prevent one-letter Korean headers.
     html=html.replace('</style>','.grid>section:first-child{grid-column:1/-1}th{word-break:keep-all}</style>',1)
     buf=io.StringIO(newline='');writer=csv.writer(buf)
@@ -145,10 +155,24 @@ def _render(result,history,packet):
 def exports_result(result):
     from clicomap.assistant.conversation_models import validate_result
     validate_result(result)
-    return _render(result,None,result)
+    bundle=_render(result,None,result)
+    if result['document'].get('model')=='fixed_execution_effects_v1' or result['adapter_request']['fields'].get('view_purpose'):
+        from .municipal_brief import create
+        from clicomap.planning.municipal_context import unavailable
+        from .adaptive_report import render
+        bridge=create(result,unavailable(result['document']['request']['region'],'개별 계산 기록에는 과거 관측을 첨부하지 않았습니다.'))
+        bundle['html']=render(bridge,packet=result)
+    return bundle
 
 
 def exports_review(review):
     from .municipal_brief import validate
     validate(review)
-    return _render(review['result'],review['observations'],review)
+    bundle=_render(review['result'],review['observations'],review)
+    if review.get('interpretation') or review['result']['document'].get('model')=='fixed_execution_effects_v1' or review['result']['adapter_request']['fields'].get('view_purpose'):
+        from .adaptive_report import render
+        bundle['html']=render(review)
+    if review.get('interpretation'):
+        from clicomap.assistant.interpretation import append_csv
+        bundle['csv']=append_csv(bundle['csv'],review['interpretation'])
+    return bundle

@@ -46,9 +46,8 @@ def _num(text, pattern):
 
 
 def _money(text, label):
-    m = re.search(label + r'\s*(?:은|이|을|는|:|=)?\s*(-?[\d,]+(?:\.\d+)?)\s*(억원|천만원|백만원|만원|원|억)', text)
-    if not m:return None
-    return float(m[1].replace(',', '')) * {'억원':100, '억':100, '천만원':10, '백만원':1, '만원':.01, '원':.000001}[m[2]]
+    from .extraction_grounding import find_money
+    return find_money(text,label)
 
 
 def local(text, regions, previous_route=None, today=None,*,portfolio_context=False):
@@ -83,7 +82,9 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
     n=_num(t,r'(-?\d+)\s*일\s*(?:간|동안|시행|규제|평가|로|으로|만|$)')
     if n is not None:fields['days']=n
     for word,n in [('하루',1),('이틀',2),('사흘',3),('나흘',4),('닷새',5),('일주일',7)]:
-        if word in t:fields['days']=n
+        if word in t:
+            if word=='하루' and re.search(r'하루(?:에)?\s*[\d,]+(?:\.\d+)?\s*km',t,re.I) and not re.search(r'하루\s*(?:동안|간|시행|규제|평가)',t):continue
+            fields['days']=n
     n=_num(t,r'(?:향후\s*|앞으로\s*|기간\s*)?(-?\d+)\s*년\s*(?:간|동안|비교|투자|계획|예산|으로|$)')
     if n is None:n=_num(t,r'(?:향후|앞으로|기간)\s*(-?\d+)\s*년')
     if n is not None and abs(n)<100:fields['years']=n
@@ -107,6 +108,11 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         except ValueError:issues.append('달력에 없는 날짜입니다. 시작일과 종료일을 다시 알려주세요.')
     if today and re.search(r'내일|오늘|향후|앞으로',t):
         fields.setdefault('start',(date.fromisoformat(today)+timedelta(days=1 if '내일' in t else 0)).isoformat())
+    if today and not dates:
+        relative=re.search(r'(내년|올해)\s*(?:(\d{1,2})\s*월\s*)?부터',t)
+        if relative:
+            try:fields['start']=date(date.fromisoformat(today).year+(relative[1]=='내년'),int(relative[2] or 1),1).isoformat()
+            except ValueError:issues.append('달력에 없는 월입니다. 시작일을 다시 알려주세요.')
     year=_num(t,r'(20\d{2})\s*년')
     if year is not None:fields['year']=year
     inventory_text=re.sub(r'가격\s*(?:기준)?연도\s*20\d{2}','',t)
@@ -118,13 +124,13 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
     if n is not None:fields['discount_pct']=n
     n=_num(t,r'최소\s*(?:NOx\s*)?(?:감축\s*)?(?:목표\s*)?(-?\d+(?:\.\d+)?)\s*(?:t|톤)')
     if n is not None:fields['minimum_tonnes']=n
-    n=_num(t,r'(?:NOx|배출량|배출|순감축\s*목표)[^%\n]{0,24}?(-?\d+(?:\.\d+)?)\s*%')
+    n=_num(t,r'(?:NOx|배출량|배출|순감축\s*목표)(?:(?!효율|준비기간|신뢰구간)[^%\n;,]){0,24}?(-?\d+(?:\.\d+)?)\s*%(?!\s*(?:신뢰|확률))')
     if n is not None:fields['reduction_pct']=n
     n=_num(t,r'(?:산업|사업장)[^%\n]{0,18}?(?:NOx|배출|목표)[^%\n]{0,15}?(-?\d+(?:\.\d+)?)\s*%')
     if n is not None:fields['industrial_reduction_pct']=n
     for species,key in SPECIES_KEYS.items():
         alias='(?:'+SPECIES_PATTERNS[species]+')'
-        for match in re.finditer(r'(?<![A-Za-z])(?:(산업|사업장|차량|도로)\s*(?:후보\s*)?)?'+alias+r'\s*(?:순감축률|순감축\s*목표|감축|감소|증가|은|는|을|를|:|=)?\s*(-?\d+(?:\.\d+)?)\s*%\s*(감축|감소|증가)?',t,re.I):
+        for match in re.finditer(r'(?<![A-Za-z])(?:(산업|사업장|차량|도로)\s*(?:후보\s*)?)?'+alias+r'\s*(?:순감축률|순감축\s*목표|감축|감소|증가|은|는|을|를|:|=)?\s*(-?\d+(?:\.\d+)?)\s*%(?!\s*(?:신뢰|확률))\s*(감축|감소|증가)?',t,re.I):
             scope=match[1]
             if scope is None:
                 clause=re.split(r'[;\n]',t[:match.start()])[-1]
@@ -139,6 +145,16 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         n=_num(t,alias+r'\s*(?:최소\s*(?:감축\s*)?(?:목표\s*)?|감축\s*목표\s*|목표\s*)(-?\d+(?:\.\d+)?)\s*(?:t|톤)')
         if n is None:n=_num(t,r'최소\s*'+alias+r'\s*(?:감축\s*)?(?:목표\s*)?(-?\d+(?:\.\d+)?)\s*(?:t|톤)')
         if n is not None:fields[key+'_minimum_tonnes']=n
+        mass=re.search(alias+r'\s*(?:을|를)?\s*(?:최소\s*(?:감축\s*)?(?:목표\s*)?|감축\s*목표\s*|목표\s*)(-?\d+(?:\.\d+)?)\s*(kg|t(?![a-z])|톤)',t,re.I)
+        if mass is None:mass=re.search(r'최소\s*'+alias+r'\s*(?:감축\s*)?(?:목표\s*)?(-?\d+(?:\.\d+)?)\s*(kg|t(?![a-z])|톤)',t,re.I)
+        if mass is None:mass=re.search(alias+r'\s*(?:을|를)?\s*(-?\d+(?:\.\d+)?)\s*(kg|t(?![a-z])|톤)\s*이상',t,re.I)
+        if mass is not None:
+            from .extraction_grounding import corrected_mass
+            corrected=corrected_mass(t,mass)
+            if corrected is None:
+                fields.pop(key+'_minimum_tonnes',None)
+                issues.append('감축 목표를 제외한 뒤 새 목표량이 확인되지 않습니다. 목표 물질과 kg 또는 톤 단위를 함께 알려주세요.')
+            else:fields[key+'_minimum_tonnes']=corrected
         if re.search(alias+r'\s*(?:을|를)?\s*(?:대표|기준|우선|감축량\s*최대)|(?:대표|기준|우선)\s*(?:물질\s*)?'+alias,t,re.I):fields['primary_pollutant']=species
     n=_num(t,r'(?:공통\s*활동량|모든\s*물질의?\s*활동량)\s*(?:을|은|:)?\s*(?:감축|감소)?\s*(\d+(?:\.\d+)?)\s*%')
     if n is not None:fields['activity_pct']=n
@@ -183,11 +199,30 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         fields['volume_m3']=fields['area_m2']*fields['height_m']
     from .portfolio_parse import extract
     portfolio_route,portfolio_fields=extract(t,continue_portfolio=portfolio_context)
+    if 'view_purpose' in portfolio_fields:fields['view_purpose']=portfolio_fields['view_purpose']
     if portfolio_route=='portfolio' or portfolio_context:
         fields.update(portfolio_fields)
         if portfolio_route:route=portfolio_route
         if 'annual_gas_m3' in portfolio_fields:fields.pop('volume_m3',None)
         if 'lead_days' in portfolio_fields and not re.search(r'평가기간|평가\s*일수|시행\s*일수',t):fields.pop('days',None)
+        if 'daily_km' in portfolio_fields and not re.search(r'평가기간|시행\s*일수|하루\s*(?:동안|간|시행|규제|평가)',t):fields.pop('days',None)
+        if re.search(r'(?:기간(?:을|은)?\s*|향후\s*|앞으로\s*)\d+\s*개월|\d+\s*개월\s*(?:간|동안|로|만|평가|비교)|반\s*년|\d+\s*년\s*\d+\s*개월',t):
+            issues.append('현재 자동 실행 정책은1~3년의 정수 연수로 평가합니다. 월 단위 기간을 연수로 임의 환산하지 않습니다. 평가기간을 다시 알려주세요.')
+        if dates and len(dates)>1 and 'start' in fields and not any('달력' in x or '날짜 범위' in x for x in issues):
+            from calendar import monthrange
+            start=date.fromisoformat(fields['start']);end=date(*map(int,dates[1]))
+            matches=[n for n in (1,2,3) if date(start.year+n,start.month,min(start.day,monthrange(start.year+n,start.month)[1]))-timedelta(days=1)==end]
+            if matches:
+                if 'years' in fields and fields['years']!=matches[0]:issues.append('날짜 범위와 평가 연수가 다릅니다. 어느 기간을 사용할까요?')
+                fields.update(years=float(matches[0]),group='long');fields.pop('days',None)
+            elif fields.get('days',0)>30:issues.append('이 날짜 범위는1~3년의 정수 평가기간과 일치하지 않습니다. 평가 연수와 시작일을 확인해 주세요.')
+        from .extraction_grounding import positive_species
+        named=set(positive_species(t))
+        from .extraction_grounding import priority_species
+        if len(set(priority_species(t)))>1 and portfolio_fields.get('portfolio_goal')!='tradeoffs':
+            issues.append('우선 감축할 물질이 여러 개로 지정되었습니다. 한 물질을 우선할지, 대표 절충안을 비교할지 알려주세요.')
+        if portfolio_fields.get('portfolio_goal')=='tradeoffs' and named and named!={'NOx','PM2.5'}:
+            issues.append('자동 대표 절충안은 현재 NOx와 직접 PM2.5를 비교합니다. 말씀하신 물질들의 효과를 각각 볼지, 어떤 물질을 우선할지 알려주세요.')
     return route,fields,issues
 
 
@@ -199,7 +234,7 @@ def validate(fields, regions):
             upper=100 if key.endswith('_pct') or key in ('base_airborne','policy_airborne') else 1 if key=='penetration' else 1e12
             lower=-1000 if key in RATE_FIELDS else 0
             if not lower<=value<=upper:raise ValueError(f'{LABELS.get(key,key)}: 허용 범위({lower:g}~{upper:g})를 벗어났습니다. 의도한 값을 다시 알려주세요.')
-            if key in ('days','years','year','base_year','price_year','bus_capacity','boiler_capacity','lead_days') and not float(value).is_integer():raise ValueError('기간·연도·실행 대수는 정수로 알려주세요.')
+            if key in ('days','years','year','base_year','price_year','bus_capacity','boiler_capacity','bus_quantity','boiler_quantity','lead_days') and not float(value).is_integer():raise ValueError('기간·연도·실행 대수는 정수로 알려주세요.')
     if 'days' in fields and not 1<=fields['days']<=30:raise ValueError('단기 계산은 1~30일입니다. 기간을 나누거나 장기 투자로 검토할까요?')
     if 'years' in fields and not 1<=fields['years']<=5:raise ValueError('현재 장기 비교는 1~5년입니다. 평가 연수를 다시 알려주세요.')
     if 'region' in fields and fields['region'] not in {r['code'] for r in regions}:raise ValueError('대상 시도·시군구를 다시 알려주세요.')
@@ -208,14 +243,17 @@ def validate(fields, regions):
         ('policy',{'vehicle_restriction','industrial_operation','ev_transition','industrial_control'}),('voc_basis',{'volume','mass'})]:
         if key in fields and fields[key] not in allowed:raise ValueError('지원하는 정책·단위 범위를 다시 확인해 주세요.')
     if 'start' in fields and date.fromisoformat(fields['start']).isoformat()!=fields['start']:raise ValueError('시작일을 YYYY-MM-DD로 알려주세요.')
-    for key,allowed in [('portfolio_goal',{'NOx','PM2.5','CO','PM10','tradeoffs'}),('mix_mode',{'single','allow'}),
-        ('portfolio_basis',{'references_confirmed'}),('budget_scope',{'public_support_reserve','local_only'}),
-        ('portfolio_menu',{'supported'}),('capacity_mode',{'site'})]:
+    for key,allowed in [('portfolio_goal',set(SPECIES_KEYS)|{'tradeoffs'}),('mix_mode',{'single','allow'}),
+        ('portfolio_basis',{'references_confirmed'}),('budget_scope',{'public_support_reserve','local_only','total_project_cost'}),
+        ('portfolio_menu',{'supported'}),('capacity_mode',{'site'}),('execution_mode',{'fixed','optimize'}),
+        ('constraint_action',{'include_bus','include_boiler','allow_mix'}),
+        ('view_purpose',{'budget','effects','target','comparison','evidence'})]:
         if key in fields and fields[key] not in allowed:raise ValueError('실행 정책의 비교 조건을 확인해 주세요.')
 
 
 def llm_patch(text, context, regions, config):
     from .provider import request_json
+    from .extraction_grounding import record,grounded_numeric,grounded_goal
     schema={'type':'object','properties':{'route':{'type':['string','null']},'updates':{'type':'array','items':{'type':'object',
         'properties':{'key':{'type':'string'},'value':{'type':['number','string','null']},'quote':{'type':'string'}},
         'required':['key','value','quote'],'additionalProperties':False}}},'required':['route','updates'],'additionalProperties':False}
@@ -226,19 +264,48 @@ def llm_patch(text, context, regions, config):
         {'question':text,'previous_conditions':context,'regions':regions},schema,config=config)
     if result['route'] is not None and result['route'] not in ROUTES:raise ValueError('지원하지 않는 AI 해석 분야')
     if not isinstance(result['updates'],list) or len(result['updates'])>len(FIELDS):raise ValueError('AI 입력 개수 오류')
-    values={}
+    values={};seen=set()
     # Cost and declared policy effect stay grounded in explicit local expressions.
     protected={'reduction_pct','industrial_reduction_pct','investment','operating','savings','industrial_investment','industrial_operating','industrial_savings'}
     protected.update(RATE_FIELDS|{'activity_pct','industrial_activity_pct','vehicle_activity_pct'})
-    protected.update(PORTFOLIO_NUMBERS|{'portfolio_basis','portfolio_menu','budget_scope'})
+    protected.update({'portfolio_basis','portfolio_menu','budget_scope'})
     for item in result['updates']:
-        if not isinstance(item,dict) or set(item)!={'key','value','quote'}:raise ValueError('AI 입력 형식 오류')
+        if not isinstance(item,dict) or set(item)!={'key','value','quote'}:
+            record('unsupported',status='rejected',reason='AI 입력 형식 오류');raise ValueError('AI 입력 형식 오류')
         k=item['key'];v=item['value'];q=item['quote']
-        if k not in FIELDS or not isinstance(q,str) or not q.strip() or q not in text:raise ValueError('AI 입력 근거 오류')
-        if k in values:raise ValueError('AI 입력 중복')
+        if not isinstance(k,str) or k not in FIELDS:
+            record('unsupported',status='rejected',reason='지원하지 않는 AI 입력 키');raise ValueError('AI 입력 근거 오류')
+        if not isinstance(q,str) or not q.strip() or q not in text:
+            record(k,v,q,'rejected','이번 사용자 원문에서 인용 구간을 찾지 못함',known=True);raise ValueError('AI 입력 근거 오류')
+        if k in seen:
+            record(k,v,q,'rejected','중복 입력 키',known=True);raise ValueError('AI 입력 중복')
+        seen.add(k)
+        if v is None:
+            record(k,v,q,'ignored','명시 값이 없음',known=True);continue
+        if k in protected:
+            record(k,v,q,'ignored','감축률·비용·근거 사용 동의는 전용 로컬 확인이 필요함',known=True);continue
         if k=='region' and v is not None:
             matched=next((r for r in regions if r['code']==v),None)
-            if not matched or matched['name'].split()[-1] not in q:raise ValueError('AI 지역 대응 근거 오류')
-        if v is not None and k not in protected:values[k]=v
+            resolved=local(q,regions)[1].get('region')
+            if not matched or resolved!=v:
+                record(k,v,q,'rejected','시도·시군구의 고유 대응을 확인하지 못함',known=True);raise ValueError('AI 지역 대응 근거 오류')
+        if k in NUMBERS:
+            agrees=grounded_numeric(k,v,q,text)
+            if agrees is None:
+                record(k,v,q,'ignored','해당 물리량의 숫자·단위 근거가 인용 구간에 없음',known=True);continue
+            if not agrees:
+                record(k,v,q,'rejected','인용한 숫자·단위와 정규화 값이 다름',known=True);raise ValueError('AI 숫자·단위 대응 근거 오류')
+        if k in ('portfolio_goal','primary_pollutant') and not grounded_goal(v,q,text):
+            record(k,v,q,'rejected','인용한 물질 또는 부정 표현과 선택한 물질이 다름',known=True);raise ValueError('AI 목표 물질 대응 근거 오류')
+        if k=='constraint_action':
+            from .portfolio_parse import extract
+            if extract(q)[1].get(k)!=v:
+                record(k,v,q,'rejected','인용한 정책 제한 해제의 대상이 다름',known=True);raise ValueError('AI 제한 해제 대응 근거 오류')
+        if k=='execution_mode' and (v=='fixed' and not re.search(r'정확히|확정|고정|(?:설치|교체|부착).{0,8}(?:하면|했을\s*때|할\s*때)',q) or v=='optimize' and not re.search(r'추천|최적|어떤\s*정책|배분|최대|가장',q)):
+            record(k,v,q,'rejected','고정 물량과 최적화 선택의 명시 근거가 부족함',known=True);raise ValueError('AI 실행 방식 대응 근거 오류')
+        try:validate({k:v},regions)
+        except (ValueError,TypeError,OverflowError):
+            record(k,None,q,'rejected','지원 범위 또는 입력 형식이 맞지 않음',known=True);raise
+        values[k]=v;record(k,v,q,'accepted','원문·단위·지원 범위를 확인함',known=True)
     validate(values,regions)
     return result['route'],values

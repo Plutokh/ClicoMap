@@ -267,7 +267,8 @@ def validate_result(result):
         from clicomap.planning.shore_power import validate
         validate(doc)
     elif kind=='portfolio':
-        from clicomap.planning.policy_portfolio import validate
+        if doc.get('model')=='fixed_execution_effects_v1':from clicomap.planning.fixed_policy import validate
+        else:from clicomap.planning.policy_portfolio import validate
         validate(doc)
     elif kind in ('indoor','voc'):
         if kind=='indoor':from clicomap.planning.indoor_schedule import assess

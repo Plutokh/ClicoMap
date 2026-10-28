@@ -20,7 +20,7 @@ def test_natural_portfolio_flow_results_and_history_exports(monkeypatch):
     assert {'cw_portfolio_tradeoffs','cw_portfolio_history_chart'}<={p.key for p in app.get('plotly_chart')}
     assert len(app.get('download_button'))==3
     text='\n'.join(m.value for m in app.markdown)
-    assert all(t in text for t in ('정책 실행·조합 보드','동반 물질','결과 영향','정수계획'))
+    assert all(t in text for t in ('예산 배분과 실행 대수','공동 배출 변화','질문 해석·효과 근거·가정'))
     app.session_state['dark_mode']=True;app.run();assert not app.exception
     for chart in app.get('plotly_chart'):
         assert chart.proto.theme=='' and json.loads(chart.proto.spec)['layout']['font']['color']=='#e8eaed'

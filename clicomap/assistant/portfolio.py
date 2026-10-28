@@ -6,8 +6,30 @@ import re
 
 from .portfolio_parse import CONFIRM,MENU
 
+COST_INPUTS={'investment','operating','savings','industrial_investment','industrial_operating','industrial_savings','discount_pct','price_year','tariff'}
 
-def portfolio(fields,resources,question,today):
+
+def _check_policy_scope(fields,question):
+    if fields.get('portfolio_menu')=='supported':return
+    pattern=r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스|전기\s*전환|공사장|항만|조리매연|히트펌프|전기\s*보일러|LPG|등유|집진시설|저녹스\s*버너|발전소'
+    active=[]
+    for match in re.finditer(pattern,question,re.I):
+        after=question[match.end():match.end()+18]
+        if re.match(r'\s*(?:은|는|을|를|이|가)?\s*(?:제외|말고|아니라|아니고|빼고|하지\s*말)',after):continue
+        active.append(match[0])
+    if active:
+        from .conversation_models import NeedInput
+        raise NeedInput('현재 이 계산의 실행 계수·단가는 대형 경유버스 PM·NOx 동시저감장치와 일반 LNG→콘덴싱 보일러입니다. 말씀하신 '+', '.join(dict.fromkeys(active))+'의 장치·연료·실행 방식을 자동으로 바꾸어 계산하지 않습니다. 연결한 후보 범위로 검토할까요?',[MENU],reason='정책 이름·연료·기술이 다른 경우 같은 대수라도 효과 계수를 전용하지 않습니다.')
+
+
+def _check_cost_inputs(fields):
+    if COST_INPUTS&fields.keys():
+        from .conversation_models import NeedInput
+        raise NeedInput('말씀하신 설치비·운영비·절감액·할인 또는 가격 기준은 현재 두 실행 후보의 공공지원 단가 계산에 연결되지 않았습니다. 전체 사업비와 지원금 단가를 구분해야 합니다. 공개 지원표 기준으로 비교하려면 아래에서 선택해 주세요.',
+            ['합산 공공지원금 예산으로 검토'],reason='입력한 비용 조건을 무시한 채 적용된 것처럼 계산하지 않습니다.')
+
+
+def _portfolio_v1(fields,resources,question,today):
     from .conversation_models import NeedInput,_envelope,_input,_metric
     from .conversation_parse import SPECIES_KEYS,RATE_FIELDS
     from clicomap.planning.policy_portfolio import assess
@@ -17,6 +39,9 @@ def portfolio(fields,resources,question,today):
     if material is None:raise NeedInput('실행 정책의 공개 근거를 읽지 못했습니다. 자료를 준비한 뒤 다시 검토해 주세요.')
     if not f.get('region'):raise NeedInput('어느 시도·시군구의 정책을 검토할까요?',['서울 강남구','부산 해운대구','울산 남구'])
     if f.get('budget_million') is None:raise NeedInput('공공지원금 합계 예산은 얼마인가요?',['예산 3천만원','예산 1억원'])
+    if f.get('budget_scope')=='total_project_cost':
+        raise NeedInput('말씀하신 전체 사업비에는 설치·자부담·전체 운영비가 필요하지만 현재 연결 단가는 공공지원금과 일부 유지관리 예약액입니다. 이 예산으로 총사업비 충족을 판정할 수 없습니다. 공공지원금 범위로 예비 비교할까요?',
+            ['합산 공공지원금 예산으로 검토'],reason='전체 사업비 한도를 보조금 한도로 바꾸어 계산하지 않습니다.')
     if f.get('budget_scope')=='local_only':
         raise NeedInput('현재 단가는 국비·시도비·구비를 나누지 않은 지원금 합계입니다. 자체재원 분담표가 없어 시비·구비 한도를 판정할 수 없습니다. 합산 공공지원금으로 예비 검토할까요?',
             ['합산 공공지원금 예산으로 검토'],reason='국비와 지방비를 임의로 배분하지 않습니다.')
@@ -33,8 +58,12 @@ def portfolio(fields,resources,question,today):
             [MENU],reason='조사한47개 경로와 자동 계산할 실행 후보를 구분합니다.')
     goal=f.get('portfolio_goal') or f.get('primary_pollutant')
     if goal is None:
+        if f.get('objective')=='min_cost':
+            declared=[s for s,key in SPECIES_KEYS.items() if f.get(key+'_minimum_tonnes') is not None]
+            if len(declared)==1:goal=declared[0]
+    if goal is None:
         raise NeedInput('무엇을 우선해서 줄일까요? NOx와 직접 PM2.5의 순위는 다를 수 있습니다.',
-            ['NOx 감축량 최대','직접 PM2.5 감축량 최대','둘 다 대표 대안 비교'],reason='다른 물질의 톤수를 더한 임의 종합점수를 만들지 않습니다.')
+            ['NOx 우선','직접 PM2.5 우선'] if f.get('objective')=='min_cost' else ['NOx 감축량 최대','직접 PM2.5 감축량 최대','둘 다 대표 대안 비교'],reason='다른 물질의 톤수를 더한 임의 종합점수를 만들지 않습니다.')
     if goal not in ('NOx','PM2.5','CO','PM10','tradeoffs'):
         raise NeedInput('연결한 실행 후보의 '+str(goal)+' 효과 근거가 없어 우선안을 계산할 수 없습니다. NOx·직접 PM2.5 또는 대표 대안으로 검토할까요?',
             ['NOx 감축량 최대','직접 PM2.5 감축량 최대','둘 다 대표 대안 비교'])
@@ -97,3 +126,12 @@ def portfolio(fields,resources,question,today):
     return _envelope('portfolio','예산별 실행 정책·조합 검토',summary(doc),metrics,effect_rows(doc),inputs,doc,doc['conditions'],
         adapter_request=dict(fields=deepcopy(fields),question=question,today=today),
         tables={'실행 정책 비교':plan_rows(doc)},stages=stages)
+
+
+def portfolio(fields,resources,question,today):
+    if fields.get('view_purpose') or fields.get('execution_mode'):
+        _check_policy_scope(fields,question);_check_cost_inputs(fields)
+    if fields.get('execution_mode')=='fixed':
+        from .fixed_policy import evaluate
+        return evaluate(fields,resources,question,today)
+    return _portfolio_v1(fields,resources,question,today)

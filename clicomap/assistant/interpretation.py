@@ -1,0 +1,151 @@
+"""Portable extraction-to-calculation lineage, without connection credentials."""
+from copy import deepcopy
+import math
+from clicomap.planning.documents import fingerprint
+
+VERSION='question_input_lineage_v1'
+
+
+def _equal(a,b):
+    if type(a) in (int,float) and type(b) in (int,float):return math.isclose(a,b,rel_tol=1e-9,abs_tol=1e-9)
+    return a==b
+
+
+def _conflicts(local,ai):
+    return [dict(field=k,local=local[k],ai=ai[k],used='local') for k in sorted(local.keys()&ai.keys()) if not _equal(local[k],ai[k])]
+
+
+def _validate_proposals(step):
+    from .conversation_parse import NUMBERS
+    from .extraction_grounding import grounded_numeric,grounded_goal
+    accepted=[p for p in step['proposals'] if p.get('status')=='accepted']
+    if len({p['key'] for p in accepted})!=len(accepted):raise ValueError('AI 채택 기록의 키가 중복됩니다.')
+    for proposal in accepted:
+        key,value,quote=proposal['key'],proposal.get('value'),proposal.get('quote')
+        if not isinstance(quote,str) or not quote.strip() or quote not in step['message']:raise ValueError('AI 채택 근거가 해당 질문 원문과 다릅니다.')
+        if key in NUMBERS and grounded_numeric(key,value,quote,step['message']) is not True:raise ValueError('AI 채택 근거의 숫자·단위가 다릅니다.')
+        if key in ('portfolio_goal','primary_pollutant') and not grounded_goal(value,quote,step['message']):raise ValueError('AI 채택 근거의 목표 물질이 다릅니다.')
+
+
+def _rows(result,trace):
+    from .conversation_parse import LABELS,SPECIES_KEYS
+    fields=result['adapter_request']['fields'];r=result['document']['request'];u=result['document'].get('unit_response',{})
+    resolved=u.get('resolved',{});rows=[]
+    mapping={'budget_million':('budget_krw','원'),'years':('years','년'),'days':('days','일'),
+        'region':('region','지역 코드'),'start':('start','날짜'),'objective':('mode','기준'),
+        'bus_quantity':('bus_quantity','대'),'boiler_quantity':('boiler_quantity','대'),
+        'bus_capacity':('bus_capacity','대 상한'),'boiler_capacity':('boiler_capacity','대 상한'),
+        'daily_km':('daily_km','km/대/일'),'speed_kmh':('speed_kmh','km/h'),
+        'annual_gas_m3':('annual_gas_m3','m³/대/년'),'reference_efficiency':('reference_efficiency','비율'),
+        'vehicle_month':('vehicle_month','제작월'),'lead_days':('lead_days','일')}
+    for key in sorted(fields):
+        value=fields[key]
+        if key in ('portfolio_basis','portfolio_menu','capacity_mode','illustrative','reference_period','specialist_kind'):continue
+        source=trace;past=False
+        if key not in trace['local_updates'] and key not in trace['ai_updates']:
+            for step in reversed(trace.get('steps',[])[:-1]):
+                if key in step.get('applied_fields',{}) and _equal(step['applied_fields'][key],value) and (key in step['local_updates'] or key in step['ai_updates']):source=step;past=True;break
+        origin='이전 대화에서 유지 · 개별 대조 기록 없음'
+        if key in source['local_updates'] and key in source['ai_updates'] and _equal(source['local_updates'][key],source['ai_updates'][key]):origin='AI·문장 대조 일치'
+        elif key in source['local_updates']:origin='문장 해석·단위 환산'
+        elif key in source['ai_updates']:origin='AI 추출·원문 대조'
+        if past:origin='앞선 대화의 '+origin
+        target,unit=mapping.get(key,(key,''));actual=r.get(target)
+        if key=='budget_million' and 'budget_million' in r:actual=None if r['budget_million'] is None else r['budget_million']*1_000_000
+        if key=='objective':actual=r.get('mode',r.get('objective'))
+        if key in ('portfolio_goal','primary_pollutant'):actual=r.get('goal',r.get('primary_pollutant',result['document'].get('primary_pollutant')))
+        if key=='execution_mode':actual='지정량 고정' if r.get('mode')=='fixed_effect' else '제약하 대안 선택'
+        if key=='mix_mode':actual=r.get('allow_mix')
+        if key=='view_purpose':actual='화면 우선순위 · 수치 목표와 별도'
+        for species,short in SPECIES_KEYS.items():
+            if key==short+'_minimum_tonnes':
+                actual=(r.get('minimum_tonnes_by_pollutant') or (r.get('minimum_tonnes') if isinstance(r.get('minimum_tonnes'),dict) else {})).get(species);unit='t'
+        candidates=[c for c in r.get('candidates',[]) if c['id']!='baseline']
+        if candidates:
+            industrial=key.startswith('industrial_');vehicle=key.startswith('vehicle_')
+            bare=key[len('industrial_'):] if industrial else key[len('vehicle_'):] if vehicle else key
+            relevant=[c for c in candidates if (not industrial and not vehicle) or c['policy'].startswith('industrial')==industrial]
+            if bare in ('investment','operating','savings'):
+                actual={c['name']:c.get(bare) for c in relevant};unit='백만원'
+            if bare.endswith('_pct'):
+                species='NOx' if bare=='reduction_pct' else next((s for s,k in SPECIES_KEYS.items() if bare==k+'_pct'),None)
+                if species:
+                    actual={c['name']:c.get('effects',{}).get(species,{}).get('reduction_pct',c.get('reduction_pct')) for c in relevant};unit='%'
+                elif bare=='activity_pct':
+                    actual={c['name']:{s:e['reduction_pct'] for s,e in c.get('effects',{}).items() if e.get('method')=='shared_activity'} for c in relevant};unit='%'
+        if any(v['field']==key for v in result['document'].get('unused_inputs',[])):origin+=' · 지정 실행량0으로 효과 계산에 미사용'
+        rows.append(dict(항목=LABELS.get(key,key),해석값=deepcopy(value),해석단위='백만원' if key=='budget_million' else unit,
+            계산전달값=deepcopy(actual),계산단위=unit,입력근거=origin))
+    for key,label,used,unit,basis in [
+        ('daily_km','차량 일평균 주행거리',resolved.get('daily_km'),'km/대/일',resolved.get('daily_basis','')),
+        ('speed_kmh','속도 경우',resolved.get('speeds_kmh'),'km/h','고정속도 경우 · 관측 분포 아님'),
+        ('annual_gas_m3','보일러 기준 연료량',resolved.get('annual_reference_gas_m3'),'m³/대/년','명시한 검토 가정'),
+        ('reference_efficiency','기존 효율',resolved.get('reference_efficiency'),'비율','명시한 검토 가정')]:
+        inactive=(result['document'].get('model')=='fixed_execution_effects_v1' and
+            (r['bus_quantity']==0 if key in ('daily_km','speed_kmh') else r['boiler_quantity']==0))
+        if key not in fields and used is not None and not inactive:
+            rows.append(dict(항목=label,해석값='질문에 미입력',해석단위=unit,계산전달값=deepcopy(used),계산단위=unit,입력근거=basis))
+    return rows
+
+
+def create(result,extraction):
+    if extraction is None:return None
+    fields=result['adapter_request']['fields']
+    if extraction.get('applied_fields')!=fields:raise ValueError('질문 해석 기록과 실제 계산 입력이 다릅니다.')
+    trace=dict(version=VERSION,result_seal=result['seal'],message=extraction['message'],interpreter=extraction['interpreter'],
+        input_fields=deepcopy(fields),calculation_request=deepcopy(result['document']['request']),
+        local_updates=deepcopy(extraction.get('local_updates',{})),ai_updates=deepcopy(extraction.get('ai_updates',{})),
+        proposals=deepcopy(extraction.get('proposals',[])),conflicts=_conflicts(extraction.get('local_updates',{}),extraction.get('ai_updates',{})))
+    steps=[]
+    for step in [*extraction.get('prior_steps',[]),extraction]:
+        item={k:deepcopy(step.get(k,{} if k in ('local_updates','ai_updates','applied_fields') else [] if k=='proposals' else 'local' if k=='interpreter' else '')) for k in ('message','interpreter','local_updates','ai_updates','applied_fields','proposals')}
+        item['conflicts']=_conflicts(item['local_updates'],item['ai_updates']);steps.append(item)
+    trace['steps']=steps[-13:]
+    trace['rows']=_rows(result,trace);trace['seal']=fingerprint(trace)
+    return trace
+
+
+def validate(trace,result):
+    unsigned=deepcopy(trace);seal=unsigned.pop('seal',None)
+    if fingerprint(unsigned)!=seal or trace.get('version')!=VERSION:raise ValueError('질문 해석 전달 기록이 변경되었습니다.')
+    if trace.get('result_seal')!=result['seal'] or trace.get('input_fields')!=result['adapter_request']['fields'] or trace.get('calculation_request')!=result['document']['request']:
+        raise ValueError('해석된 조건과 계산에 전달된 값이 일치하지 않습니다.')
+    if trace.get('rows')!=_rows(result,trace):raise ValueError('입력 전달 표와 원래 조건이 다릅니다.')
+    if trace.get('conflicts')!=_conflicts(trace['local_updates'],trace['ai_updates']):raise ValueError('AI·문장 대조 충돌 기록이 원래 값과 다릅니다.')
+    _validate_proposals(trace)
+    accepted={p['key']:p.get('value') for p in trace['proposals'] if p.get('status')=='accepted'}
+    for key,value in trace['ai_updates'].items():
+        if key not in accepted or not _equal(accepted[key],value):raise ValueError('AI 제안 대조 기록과 채택한 값이 다릅니다.')
+    for key,value in trace['input_fields'].items():
+        update=trace['local_updates'] if key in trace['local_updates'] else trace['ai_updates']
+        if key in update and not _equal(update[key],value):raise ValueError('질문 해석값과 실제 적용 필드가 다릅니다.')
+    if trace.get('steps'):
+        if len(trace['steps'])>13:raise ValueError('질문 해석 이력의 보존 범위를 초과했습니다.')
+        for step in trace['steps']:
+            if step.get('interpreter') not in ('local','compatible_llm','local_fallback'):raise ValueError('앞선 대화의 해석 경로를 확인하세요.')
+            _validate_proposals(step)
+            if step['conflicts']!=_conflicts(step['local_updates'],step['ai_updates']):raise ValueError('앞선 대화의 대조 기록이 다릅니다.')
+            proposed={p['key']:p.get('value') for p in step['proposals'] if p.get('status')=='accepted'}
+            for key,value in step['ai_updates'].items():
+                if key not in proposed or not _equal(proposed[key],value):raise ValueError('앞선 AI 제안과 채택한 값이 다릅니다.')
+            for key,value in step['applied_fields'].items():
+                updates=step['local_updates'] if key in step['local_updates'] else step['ai_updates']
+                if key in updates and not _equal(updates[key],value):raise ValueError('앞선 대화의 적용 값이 다릅니다.')
+        last=trace['steps'][-1]
+        if last['applied_fields']!=trace['input_fields'] or any(last[k]!=trace[k] for k in ('message','interpreter','local_updates','ai_updates','proposals','conflicts')):raise ValueError('마지막 입력 전달 단계가 현재 기록과 다릅니다.')
+    if trace.get('interpreter') not in ('local','compatible_llm','local_fallback'):raise ValueError('해석 경로를 확인하세요.')
+    return trace
+
+
+def append_csv(content,trace):
+    import csv,io,json
+    buf=io.StringIO(newline='');writer=csv.writer(buf)
+    writer.writerows(csv.reader(io.StringIO(content.decode('utf-8-sig'))))
+    def safe(value):
+        if isinstance(value,str):return json.dumps({'text':value},ensure_ascii=False)
+        if isinstance(value,(dict,list)):return json.dumps(value,ensure_ascii=False,sort_keys=True)
+        return value
+    for row in trace['rows']:
+        writer.writerow([safe(v) for v in ['질문해석·계산전달',trace['interpreter'],'',row['항목'],
+            '해석: '+str(row['해석값'])+' '+row.get('해석단위',''),row['계산전달값'],row['계산단위'],row['입력근거']]])
+    return buf.getvalue().encode('utf-8-sig')
