@@ -1,0 +1,99 @@
+"""Conversation adapter over public execution-unit evidence and integer plans."""
+from copy import deepcopy
+from datetime import date
+import math
+import re
+
+from .portfolio_parse import CONFIRM,MENU
+
+
+def portfolio(fields,resources,question,today):
+    from .conversation_models import NeedInput,_envelope,_input,_metric
+    from .conversation_parse import SPECIES_KEYS,RATE_FIELDS
+    from clicomap.planning.policy_portfolio import assess
+    from clicomap.reporting.policy_portfolio import summary,plan_rows,effect_rows
+    f=deepcopy(fields)
+    material=resources.get('portfolio')
+    if material is None:raise NeedInput('실행 정책의 공개 근거를 읽지 못했습니다. 자료를 준비한 뒤 다시 검토해 주세요.')
+    if not f.get('region'):raise NeedInput('어느 시도·시군구의 정책을 검토할까요?',['서울 강남구','부산 해운대구','울산 남구'])
+    if f.get('budget_million') is None:raise NeedInput('공공지원금 합계 예산은 얼마인가요?',['예산 3천만원','예산 1억원'])
+    if f.get('budget_scope')=='local_only':
+        raise NeedInput('현재 단가는 국비·시도비·구비를 나누지 않은 지원금 합계입니다. 자체재원 분담표가 없어 시비·구비 한도를 판정할 수 없습니다. 합산 공공지원금으로 예비 검토할까요?',
+            ['합산 공공지원금 예산으로 검토'],reason='국비와 지방비를 임의로 배분하지 않습니다.')
+    years=f.get('years')
+    if years is None:
+        if f.get('days') is not None:
+            raise NeedInput('연결된 두 정책은 장치·보일러를 설치하는 투자입니다. 이틀 같은 긴급 규제의 대체안으로 바로 시행된다고 가정하지 않습니다. 1~3년 투자로 검토할까요?',
+                ['1년 투자로 검토','3년 투자로 검토'])
+        raise NeedInput('평가할 연수(1~3년)를 알려주세요. 설치 후 같은 기간의 효과를 비교합니다.',['1년 투자로 검토','3년 투자로 검토'])
+    if not 1<=years<=3:raise NeedInput('현재 장치 성능 근거는3년 또는16만km까지입니다. 3년 이내로 비교할까요?',['3년 투자로 검토'])
+    unsupported=bool(re.search(r'운행\s*제한|가동\s*조정|전기차|전기버스|공사장|항만|조리매연',question))
+    if unsupported and f.get('portfolio_menu')!='supported':
+        raise NeedInput('실행 대수와 예산을 자동 연결한 후보는 현재 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원입니다. 말씀하신 다른 정책은 이 조합의 계산 후보로 대체하지 않습니다. 연결된 후보로 범위를 정해 검토할까요?',
+            [MENU],reason='조사한47개 경로와 자동 계산할 실행 후보를 구분합니다.')
+    goal=f.get('portfolio_goal') or f.get('primary_pollutant')
+    if goal is None:
+        raise NeedInput('무엇을 우선해서 줄일까요? NOx와 직접 PM2.5의 순위는 다를 수 있습니다.',
+            ['NOx 감축량 최대','직접 PM2.5 감축량 최대','둘 다 대표 대안 비교'],reason='다른 물질의 톤수를 더한 임의 종합점수를 만들지 않습니다.')
+    if goal not in ('NOx','PM2.5','CO','PM10','tradeoffs'):
+        raise NeedInput('연결한 실행 후보의 '+str(goal)+' 효과 근거가 없어 우선안을 계산할 수 없습니다. NOx·직접 PM2.5 또는 대표 대안으로 검토할까요?',
+            ['NOx 감축량 최대','직접 PM2.5 감축량 최대','둘 다 대표 대안 비교'])
+    if RATE_FIELDS&f.keys() or {'reduction_pct','industrial_reduction_pct'}&f.keys():
+        raise NeedInput('이 비교는 공개 계수·장치 기준과 실행 대수로 효과를 계산합니다. 감축률을 덮어쓰려면 기존 순감축 목표 비교를 사용하거나, 실제 주행량·연료량·물량 근거를 알려주세요.')
+    if f.get('portfolio_basis')!='references_confirmed':
+        if f.get('capacity_mode')=='site' and (f.get('bus_capacity') is None or f.get('boiler_capacity') is None):
+            raise NeedInput('지원·시공 가능한 대수를 알려주세요. 예: 버스3대, 보일러60대. 대상이 없으면0대라고 적어주세요. 감축률은 입력하지 않아도 됩니다.',reason='가구 수·차량 수를 지원 적합 대수로 간주하지 않습니다.')
+        missing=[]
+        if f.get('bus_capacity') is None or f.get('boiler_capacity') is None:missing.append('관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다')
+        if f.get('daily_km') is None:missing.append('버스 주행량은2025 시도 경유 승합차 평균을 전용합니다')
+        if f.get('speed_kmh') is None:missing.append('차량 속도20·30·40km/h를 가정해 비교합니다')
+        if f.get('annual_gas_m3') is None:missing.append('보일러 연료량은연1000m³/대 검토 가정입니다')
+        raise NeedInput('공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. '+'. '.join(missing)+
+            '. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?',
+            [CONFIRM,'현장 물량을 입력할게요'],reason='실제 자료·연구 대용·현장 미확보 가정을 먼저 표시합니다. 공공지원금 합계이며 실제 집행·전체 사업비는 아닙니다.')
+    raw=f['budget_million']*1_000_000
+    if not math.isclose(raw,round(raw),abs_tol=1e-4,rel_tol=0):raise NeedInput('예산을 정수 원 단위로 알려주세요.')
+    minima={s:float(f[key+'_minimum_tonnes']) for s,key in SPECIES_KEYS.items() if f.get(key+'_minimum_tonnes') is not None}
+    if f.get('minimum_tonnes') is not None:
+        if goal=='tradeoffs':raise NeedInput('최소 감축 목표는 어느 물질인가요? 예: NOx 최소0.1톤 또는 PM2.5 최소0.01톤.')
+        minima[goal]=float(f['minimum_tonnes'])
+    mode=f.get('objective','max_reduction')
+    if mode=='min_unit_cost':raise NeedInput('현재 자동 조합은 예산 내 최대 감축 또는 정해진 목표의 최소 공공지원금을 계산합니다. 어느 기준으로 볼까요?',
+        ['NOx 감축량 최대','직접 PM2.5 감축량 최대','최소비용 목표를 입력할게요'])
+    if mode=='min_cost' and not minima:raise NeedInput('최소 공공지원금으로 달성할 물질별 목표를 알려주세요. 예: NOx 최소0.1톤, PM2.5 최소0톤.')
+    names={r['code']:r['name'] for r in resources['regions']}
+    request=dict(question=question,region=f['region'],region_name=names[f['region']],start=f.get('start') or today,
+        years=int(years),budget_krw=int(round(raw)),goal=goal,mode=mode,minimum_tonnes=minima,
+        allow_mix=f.get('mix_mode')!='single',bus_capacity=None if f.get('bus_capacity') is None else int(f['bus_capacity']),
+        boiler_capacity=None if f.get('boiler_capacity') is None else int(f['boiler_capacity']),
+        daily_km=f.get('daily_km'),speed_kmh=f.get('speed_kmh'),vehicle_month=f.get('vehicle_month'),
+        annual_gas_m3=f.get('annual_gas_m3'),reference_efficiency=f.get('reference_efficiency'),
+        lead_days=int(f.get('lead_days',30)),confirmed=True,budget_scope='public_support_reserve')
+    doc=assess(material,request);resolved=doc['unit_response']['resolved']
+    inputs=[_input('지역',request['region_name']),_input('예산',request['budget_krw'],'원','사용자 제약 · 공공지원금 합계'),
+        _input('평가기간',request['years'],'년'),_input('시작일',request['start'],'','질문 입력' if f.get('start') else '계산일을 출발점으로 둔 달력 기본값'),
+        _input('목표',goal,'','사용자 우선순위'),_input('동시 실행',request['allow_mix'],'','사용자 조건 또는 조합 허용 기본'),
+        _input('설치 준비기간',request['lead_days'],'일','사용자 입력(검증 전)' if 'lead_days' in f else '명시한 검토 가정'),
+        _input('버스 일평균 주행거리',resolved['daily_km'],'km/대/일',resolved['daily_basis']),
+        _input('버스 속도 경우',','.join(str(v) for v in resolved['speeds_kmh']),'km/h','사용자 입력(검증 전)' if f.get('speed_kmh') is not None else '명시한 스트레스 가정 · 확률/신뢰구간 아님'),
+        _input('버스 제작군',resolved['vehicle_month'],'','사용자 입력' if f.get('vehicle_month') else '2005-06 제작군 검토 가정'),
+        _input('보일러 연간 기준 연료량',resolved['annual_reference_gas_m3'],'m³/대/년','사용자 입력(검증 전)' if f.get('annual_gas_m3') is not None else '명시한 검토 가정'),
+        _input('기존 보일러 효율',resolved['reference_efficiency'],'비율','사용자 입력' if f.get('reference_efficiency') is not None else '명시한 검토 가정'),
+        _input('대안 보일러 효율',resolved['policy_efficiency'],'비율','KEEI 연구 적용값 · 해당 가구 실측 아님'),
+        _input('장치 시험기준',80,'%','공개 제1종 시험기준 시나리오 · 해당 제품/도로의 실제 효율 아님','device_efficiency_annex')]
+    for action in doc['unit_response']['actions']:
+        inputs.extend([_input(action['name']+' 상한',action['capacity'],'대',action['capacity_basis']),
+            _input(action['name']+' 계획 지원예약액',action['public_cost_krw'],'원/대','공개표를 적용한 설계 지원단가 · 실제 지급액 아님')])
+    inputs.extend(_input(s+' 최소 순감축 목표',v,'t','사용자 동시 제약') for s,v in minima.items())
+    stages=[dict(stage='emissions',status='partial',reason='실행량×공개 물리계수·시험조건; 미평가 물질과 입경 한계 보존')]
+    stages.extend(dict(stage=s,status='missing',reason=reason) for s,reason in [
+        ('concentration','지역·계절·공동 화학반응에 맞는 검증된 농도모형 연결 필요'),('exposure','같은 농도 경계의 수용 인구·노출자료 필요'),
+        ('health','같은 노출·기간·연령의 역학계수·기저 발생률 필요'),('welfare','지출 주체·사회적 자원비용·건강 가치평가의 추가 연결 필요')])
+    selected=[p for p in doc['candidates'] if p['id'] in doc['best_ids']]
+    metrics=[_metric('공공지원 예산',request['budget_krw'],'원','국비·시도비·구비 미분리, 표시 범위의 예약액')]
+    if selected:
+        best=selected[0];metrics.extend([_metric('우선안 지원예약액',best['public_cost_krw'],'원'),
+            _metric('우선안 '+doc['primary_pollutant']+' 최소 경우',best['minimum_reductions'][doc['primary_pollutant']],'t','명시한 속도 경우 중 최소 · 통계적 하한 아님')])
+    return _envelope('portfolio','예산별 실행 정책·조합 검토',summary(doc),metrics,effect_rows(doc),inputs,doc,doc['conditions'],
+        adapter_request=dict(fields=deepcopy(fields),question=question,today=today),
+        tables={'실행 정책 비교':plan_rows(doc)},stages=stages)

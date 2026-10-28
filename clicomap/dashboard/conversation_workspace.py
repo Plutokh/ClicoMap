@@ -17,7 +17,7 @@ from .theme import palette,style_fig
 
 EXAMPLES=[
     ('단기 고농도 대응','울산 남구에서 예산 2천만원으로 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘'),
-    ('중장기 투자 대안','서울 강남구에서 향후 3년간 예산 30억원으로 전기차 전환과 산업 저감시설을 비교해줘'),
+    ('예산별 단일·복합 대안','서울 강남구에서 예산 1억원으로 향후 3년간 어떤 정책을 실행하면 NOx를 가장 많이 줄일 수 있어? 단일 정책과 조합을 비교해줘'),
     ('여러 물질 함께 검토','울산 남구에서 이틀 동안 차량 운행제한과 사업장 가동조정을 할 때 NOx와 SOx를 함께 비교해줘')]
 
 # Trusted, static UI code only. No question, model output or connection setting
@@ -52,6 +52,9 @@ def _resources():
     from clicomap.data_access.integrated_inventory import load_integrated_inventory
     try:resources['joint']=load_integrated_inventory()
     except (OSError,ValueError,KeyError):errors.append('9종 공동 재고를 준비하지 못해 기본 재고의 확보 물질만 사용합니다.')
+    from clicomap.data_access.policy_portfolio import load_portfolio
+    try:resources['portfolio']=load_portfolio()
+    except (OSError,ValueError,KeyError):errors.append('실행 정책의 공개 단가·계수 자료를 준비하지 못했습니다.')
     return resources,errors
 
 
@@ -64,7 +67,7 @@ def _send(text,resources,config,use_ai):
         state=respond(st.session_state.get('cw_state'),text,resources,config=config,use_llm=use_ai,
             today=datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat())
     st.session_state['cw_state']=state
-    if state.get('result') and state['result']['kind']=='comparison':
+    if state.get('result') and state['result']['kind'] in ('comparison','portfolio'):
         reviews=st.session_state.setdefault('cw_reviews',{})
         reviews[str(state['revision'])]=_capture_review(state['result'])
         keep={str(state['revision']),*(str(h['revision']) for h in state['history'])}
@@ -169,6 +172,17 @@ def _downloads(result,prefix='cw',review=None):
 
 
 def _result(result,review=None):
+    if result['kind']=='portfolio':
+        from .portfolio_result_board import render as render_portfolio
+        if review is None:review=_capture_review(result)
+        if review['result']!=result:raise ValueError('현재 실행 정책 계산과 검토 기록이 다릅니다.')
+        render_portfolio(review)
+        st.caption('실행 대수·단일/복합 안·지원예약액·물질별 효과와 과거 관측을 함께 저장합니다.')
+        _downloads(result,review=review)
+        left,right=st.columns(2)
+        left.button('사용한 조건·근거 확인',key='cw_to_conditions',on_click=lambda:st.session_state.update(cw_next_view='조건·근거'),width='stretch')
+        right.button('조건을 바꿔 다시 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        return
     if result['kind']=='comparison':
         from .municipal_result_board import render as render_board
         if review is None:review=_capture_review(result)
@@ -293,7 +307,7 @@ def render():
         if view=='결과':
             if state.get('result'):
                 review=st.session_state.get('cw_reviews',{}).get(str(state['revision']))
-                if state['result']['kind']=='comparison' and review is None:
+                if state['result']['kind'] in ('comparison','portfolio') and review is None:
                     review=_capture_review(state['result'])
                     st.session_state.setdefault('cw_reviews',{})[str(state['revision'])]=review
                 _result(state['result'],review)

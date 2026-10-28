@@ -35,13 +35,13 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     s['messages'].append(dict(role='user',content=text))
     prior_prompt=(s.get('clarification') or {}).get('prompt','')
     old_fields=deepcopy(s.get('fields',{}));old_route=s.get('route')
-    route,patch,issues=local(text,resources['regions'],None,today)
+    route,patch,issues=local(text,resources['regions'],None,today,portfolio_context=old_route=='portfolio')
     if (old_route=='comparison' and not old_fields.get('policy') and RATE_FIELDS&patch.keys()
             and not re.search(r'새\s*질문|처음부터|다른\s*정책|(?:사업장|차량|정책)만|단독|하나만',text)):
         patch.pop('policy',None)  # A named candidate's rate update keeps the comparison roster.
     if re.search(r'새\s*질문|처음부터|다른\s*정책',text):
         route,patch,issues=local(text,resources['regions'],None,today)
-    if old_route=='comparison' and route is None and not patch.get('region') and re.search(r'서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주|뉴욕|런던|도쿄',text):
+    if old_route in ('comparison','portfolio') and route in (None,old_route) and not patch.get('region') and re.search(r'서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주|뉴욕|런던|도쿄',text):
         issues.append('대상 시도와 시군구를 함께 알려주세요. 지역만으로 기존 계산을 다시 실행하지 않습니다.')
         route=old_route
     pending=_pending_field(prior_prompt)
@@ -50,6 +50,8 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     choices={'설명용 목표·비용 가정 사용','설명용 실내 조건 사용','보조 실내 조건을 가정해 계산','자료 기준 기간으로 비교',
         '보유 배출 기준연도로 검토','연단위로 비교','효과만 먼저 보기','감축 목표를 직접 입력할게요',
         '차량 후보 비용에 적용','사업장 후보 비용에 적용','두 후보에 같은 비용 적용'}
+    choices.update({'공개 근거·대용값으로 예비 비교','현장 물량을 입력할게요','연결된 차량 장치·LNG 보일러로 검토',
+        '합산 공공지원금 예산으로 검토','1년 투자로 검토','3년 투자로 검토'})
     if route is None and old_route and (patch or simple or text in choices or re.search(r'같은\s*조건|다시\s*계산|조건.*바|기간.*바',text)):
         route=old_route
     if re.search(r'날씨.*(?:어때|알려)|주식|코인|맛집|레시피',text):route='help';patch={}
@@ -92,6 +94,7 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
             patch={**ai,**patch};route=route or ai_route;s['route']=route;s['interpreter']='compatible_llm'
         except (ValueError,OSError,TypeError,KeyError):note='AI 해석을 사용할 수 없어 로컬에서 확인한 조건을 사용했습니다. '
     f={**old_fields,**patch}
+    if route=='portfolio' and 'days' in patch and 'years' not in patch:f.pop('years',None)
     # A new period type must never inherit a different mechanism.
     if patch.get('group') and old_fields.get('group')!=patch['group'] and not patch.get('policy'):f.pop('policy',None)
     s['fields']=f
@@ -117,7 +120,7 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         return _say(s,prompt)
     if route=='help' or route is None:
         s['clarification']=dict(prompt='어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.',
-            choices=['정책 후보 비교를 하고 싶어요','VOC 공개 자료를 보고 싶어요','나라호 2023년 공개 기록 보기','공공시설 실내 노출 보호를 검토할게요'],reason='지원 분야에 맞는 모델로 연결합니다.')
+            choices=['예산에 맞는 정책 조합을 추천해줘','정책 후보 비교를 하고 싶어요','VOC 공개 자료를 보고 싶어요','나라호 2023년 공개 기록 보기'],reason='지원 분야에 맞는 모델로 연결합니다.')
         return _say(s,note+'지자체의 정책 후보별 9종 공동 배출·비용과 제약을 비교하고 VOC·육상전력 공개 근거를 검토할 수 있습니다. 공공시설의 실내 정화는 이용자 노출 보호의 보완 검토입니다. 지역 대기농도·건강편익은 추가 근거가 필요한 별도 단계이며 보일러·히트펌프·차량군 등은 세부 모델로 이어갑니다. '+s['clarification']['prompt'])
     if route=='specialist':
         s['clarification']=dict(prompt='이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.',

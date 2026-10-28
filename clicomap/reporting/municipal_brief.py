@@ -22,7 +22,7 @@ STATUS={'pass':'충족','fail':'미충족','unknown':'근거 확인 필요','not
 def create(result,context):
     from clicomap.assistant.conversation_models import validate_result
     validate_result(result)
-    if result['kind']!='comparison':raise ValueError('지역 정책 비교 결과가 필요합니다.')
+    if result['kind'] not in ('comparison','portfolio'):raise ValueError('지역 정책 비교 결과가 필요합니다.')
     validate_context(context,result['document']['request']['region'])
     review=dict(version=VERSION,result=deepcopy(result),observations=deepcopy(context))
     review['seal']=fingerprint(review)
@@ -47,6 +47,9 @@ def number(value):
 def present(review):
     """Derive every board label from the same stored record; never rank new effects."""
     validate(review)
+    if review['result']['kind']=='portfolio':
+        from .policy_portfolio import present_review
+        return present_review(review)
     result=review['result'];doc=result['document'];request=doc['request']
     candidates=doc['candidates'];policies=[c for c in candidates if c['id']!='baseline']
     primary=doc.get('primary_pollutant','NOx')
@@ -120,6 +123,9 @@ def present(review):
 
 
 def exports(review):
+    if review['result']['kind']=='portfolio':
+        from .policy_portfolio import exports_review
+        return exports_review(review)
     board=present(review)
     from .conversation import exports as native_exports
     native=native_exports(review['result'])

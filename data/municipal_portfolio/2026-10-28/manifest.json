@@ -1,0 +1,13 @@
+{
+  "catalog_sha256": "928c71440f9eb2991769dea0612245955cc198328b6c374a514f54d764e5522f",
+  "raw_originals_in_product": false,
+  "reused_count": 5,
+  "review_date": "2026-10-28",
+  "reviewed_by": "local implementation source review",
+  "source_count": 5,
+  "version": 1,
+  "visual_evidence": [
+    "Kim2021 Table8 PDF9",
+    "device efficiency annex PDF1"
+  ]
+}

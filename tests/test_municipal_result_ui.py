@@ -13,9 +13,9 @@ def test_municipal_welcome_examples_and_result_board_followup_history_reset(monk
     monkeypatch.setattr(ui,'_observed_context',lambda *args:context())
     app=AppTest.from_string('from clicomap.dashboard.conversation_workspace import render\nrender()',default_timeout=60).run()
     assert not app.exception and all('공간에 맞는' not in title for title,_ in ui.EXAMPLES)
-    for _,question in ui.EXAMPLES:
+    for (_,question),expected in zip(ui.EXAMPLES,('comparison','portfolio','comparison')):
         route,_,_=local(question,[dict(code='11680',name='서울특별시 강남구'),dict(code='31140',name='울산광역시 남구')])
-        assert route=='comparison'
+        assert route==expected
     app.chat_input(key='cw_message').set_value('서울 강남구에서 이틀 동안 예산 2천만원으로 차량 운행제한과 사업장 가동조정을 비교해줘').run()
     assert app.session_state['cw_view']=='대화' and not app.session_state['cw_state']['result']
     next(b for b in app.button if b.label=='설명용 목표·비용 가정 사용').click().run()
