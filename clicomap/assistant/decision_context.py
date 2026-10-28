@@ -11,7 +11,7 @@ def extract(text):
     exposure=positive(r'노출.{0,15}(?:최소|줄|우선)') and not re.search(r'실내|공기청정|CADR|환기',text,re.I)
     if health or exposure:return 'health'
     if positive(r'사회\s*전체.{0,20}(?:비용|이득|입장)|사회적\s*(?:비용|편익|경제성)|보조금.{0,30}이중\s*계산'):return 'social_cost'
-    if positive(r'지난\s*\d+\s*년|작년.{0,20}효과|지난겨울|사업\s*전후|실제\s*효과.{0,10}검증|기온.{0,15}풍향.{0,10}보정|대조군'):return 'observations'
+    if positive(r'지난\s*\d+\s*년|작년[^.!?\n]{0,120}효과|지난겨울|사업\s*전후|실제\s*효과.{0,10}검증|기온.{0,15}풍향.{0,10}보정|대조군|인과\s*(?:효과|기여|검증)|사업[^.!?\n]{0,80}(?:때문|효과라고)'):return 'observations'
     emission=re.search(r'배출량(?:만|\s*기준으로만)|배출\s*감축량만',text)
     if emission:
         if re.search(r'하지\s*말|아니|부족|안\s*(?:돼|되)|않',text[emission.end():emission.end()+45]):return 'criteria_recheck'

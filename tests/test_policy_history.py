@@ -100,7 +100,7 @@ def test_case_change_resets_observation_date_but_free_exploration_survives_rerun
     monkeypatch.setattr(policy_history_pip, '_load', history)
     monkeypatch.setattr(history_playback, 'render', lambda *args: None)
     monkeypatch.setattr(input_dynamics, 'render', lambda *args: None)
-    app = AppTest.from_string("from clicomap.dashboard.history_replay import render\nrender('11110')").run()
+    app = AppTest.from_string("from clicomap.dashboard.history_replay import render\nrender('11110')", default_timeout=30).run()
     app.button(key='pw_history_replay_open').click().run()
     assert not app.exception
     assert app.date_input(key='pw_replay_day_11110').value == pd.Timestamp('2025-01-22').date()

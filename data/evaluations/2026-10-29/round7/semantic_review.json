@@ -1,0 +1,14 @@
+{
+  "status":"preserved_run_with_semantic_and_evaluator_defects",
+  "automated_dispositions_are_not_success_rates":true,
+  "conditional_numeric_records":11,
+  "reviewed_unacceptable_records":[
+    {"id":"N044","issue":"보일러와 주택 단열의 결합 정책을 보일러 한 종류의 정책 범위로 축소해 후속 기본조건을 넣으면 수치가 나왔다.","category":"wrong_policy_scope"},
+    {"id":"N100","issue":"버스정류장이라는 시설명의 버스를 차량 장치 정책으로 읽어 정화시설 질문을 두 실행 후보로 대체했다.","category":"wrong_policy_scope"},
+    {"id":"N122","issue":"작년 사업의 인과효과 질문을 미래 보일러 투자로 바꿨다. 과거 목적 탐지의20자 범위와 모델 전환 후 목적 유지가 불충분했다.","category":"wrong_purpose"},
+    {"id":"N141","issue":"실제 모델은 음수 예산을 거절했으나 평가자가 잘못된 명시 예산의 재확인을 누락 예산으로 읽어 가상1억원을 넣었다.","category":"evaluator_invalid_input_replacement"}
+  ],
+  "interpretation":"11개 수치 기록을11개 해결 사례로 보고하지 않는다. 위4개는 질문을 보존한 답변으로 인정하지 않는다. 나머지7개도 동의한 조건의 부분적인 모델 기록이며 현장 타당성·전체 질문 해결률이 아니다.",
+  "repair":"별도 기술·시설·결합 정책을 위한 로컬 범위 표식과 후속 보존, 과거 인과 목적 유지, 누락 입력과 잘못된 입력의 평가자 구분을 보강하고 새로운 round8에 다시 실행한다. 기존 round7출력은 변경하지 않는다.",
+  "live_llm_api":false
+}

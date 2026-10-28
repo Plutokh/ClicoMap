@@ -16,6 +16,9 @@ def selected(doc):return next((p for p in doc['candidates'] if p['id']==doc['dis
 
 
 def summary(doc):
+    if doc.get('model')=='earmarked_calendar_policy_v1':
+        from .fiscal_ledger import summary as fiscal_summary
+        return fiscal_summary(doc)
     p=selected(doc);r=doc['request']
     if p is None:return ('필수 물질의 효과 근거가 부족해 판정을 보류합니다. 미평가 물질을0으로 두지 않습니다.' if doc['status']=='required_effect_unknown' else '선언한 예산·물량·목표와 연결 후보 범위에서는 조건을 만족하는 안을 찾지 못했습니다. 다른 정책 전체가 불가능하다는 뜻은 아닙니다.')
     label={'fixed_effect':'지정한 실행안','min_cost':'계수 확보 후보 안의 최소 지원규모 안','max_reduction':'예산 안의 조건부 우선안'}[r['mode']]
@@ -27,9 +30,13 @@ def summary(doc):
 
 
 def plans(doc):
-    return [dict(대안=p['name'],구성=KINDS[p['kind']],버스_대=p['quantities'][0],보일러_대=p['quantities'][1],공공지원예약액_원=p['public_cost_krw'],
+    rows=[dict(대안=p['name'],구성=KINDS[p['kind']],버스_대=p['quantities'][0],보일러_대=p['quantities'][1],공공지원예약액_원=p['public_cost_krw'],
         예산=STATUS[p['constraint_flags']['budget']],물량상한=STATUS[p['constraint_flags']['quantity']],물질목표=STATUS[p['constraint_flags']['targets']],
         표시안=p['id']==doc['display_plan_id'],실행적격='현재 현장 확인 전') for p in doc['candidates']]
+    if doc.get('model')=='earmarked_calendar_policy_v1':
+        from .fiscal_ledger import supplement_plans
+        return supplement_plans(doc,rows)
+    return rows
 
 
 def effects(doc):
@@ -46,15 +53,19 @@ def energy(doc):
 
 def targets(doc):
     p=selected(doc)
-    return [dict(물질=s,최소목표_t=v,계산_최소경우_t=None if p is None else p['minimum_reductions'][s],
+    rows=[dict(물질=s,최소목표_t=v,계산_최소경우_t=None if p is None else p['minimum_reductions'][s],
         판정='판정 보류' if p is None or p['minimum_reductions'][s] is None else '설계 조건 내 충족' if p['minimum_reductions'][s]>=v-1e-12 else '미충족') for s,v in doc['request']['minimum_tonnes'].items()]
+    if doc.get('model')=='earmarked_calendar_policy_v1':
+        for row in rows:row['부족량_t']=None if row['계산_최소경우_t'] is None else max(0,row['최소목표_t']-row['계산_최소경우_t'])
+    return rows
 
 
 def present_review(review):
     from .municipal_brief import validate
     validate(review);doc=review['result']['document'];r=doc['request']
     purpose={'fixed_effect':'지정 실행량의 효과','min_cost':'목표의 필요 지원규모','max_reduction':'예산 안의 실행 조합'}[r['mode']]
-    return dict(title=r['region_name']+' · '+purpose,purpose=purpose,best=selected(doc),summary=review['result']['summary'],plans=plans(doc),effects=effects(doc),
+    from .fiscal_ledger import funds
+    return dict(title=r['region_name']+' · '+purpose,purpose=purpose,best=selected(doc),summary=review['result']['summary'],plans=plans(doc),effects=effects(doc),funds=funds(doc),
         targets=targets(doc),energy=energy(doc),monthly=doc['unit_response']['monthly_unit_activity'],record_id=review['result']['seal'][:12])
 
 
@@ -71,6 +82,9 @@ def _render(result,history,packet,trace=None):
     section=lambda title,body:'<section><h2>'+esc(title)+'</h2>'+body+'</section>'
     from .portfolio_evidence import cost_components,diagnostics,components
     body=section('실제 평가 일정과 실행 대안',table(plans(doc)))
+    if doc.get('model')=='earmarked_calendar_policy_v1':
+        from .fiscal_ledger import funds
+        body+=section('목적별 재원 한도·사용예약액·부족액',table(funds(doc)))
     body+=section('물질별 목표와9종 공동 배출 변화',table(targets(doc))+table(effects(doc)))
     body+=section('연료량·변동비 절감 · 공공지원금과 별도',table(energy(doc)))
     body+=section('월별 대당 활동량 · 측정값이 아닌 계산',table(doc['unit_response']['monthly_unit_activity']))
@@ -88,6 +102,8 @@ def _render(result,history,packet,trace=None):
     def emit(values):writer.writerow([json.dumps({'text':v},ensure_ascii=False) if isinstance(v,str) else json.dumps(v,ensure_ascii=False,sort_keys=True) if isinstance(v,(dict,list)) else v for v in values])
     for p in doc['candidates']:
         emit(['실행안',p['name'],'','','지원예약액',p['public_cost_krw'],'원','일회 반영 · 실제 총사업비 아님'])
+        for item in p.get('resource_ledger',[]):
+            for key in ('limit','amount','gap'):emit(['목적별 재원',p['name'],'','',item['id']+' '+key,item[key],'원','입력한 한도와 지원예약액의 별도 판정 · 실제 잔여 재원 확인 전'])
         for a,q in zip(doc['unit_response']['actions'],p['quantities']):emit(['실행 대수',p['name'],a['name'],'','대수',q,'대',a['capacity_basis']])
         for case,values in p['scenario_effects_kg'].items():
             for s,v in values.items():emit(['공동 배출 변화',p['name'],'',s,case,'효과 근거 필요' if v is None else v,'kg','공개 계수·활동 가정의 계산 · 미평가 물질은0 아님'])

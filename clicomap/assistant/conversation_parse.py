@@ -46,6 +46,9 @@ NUMBERS.update(PORTFOLIO_NUMBERS);TEXT.update(PORTFOLIO_TEXT);FIELDS=NUMBERS|TEX
 from .calendar_intake import NUMBERS as CALENDAR_NUMBERS,TEXT as CALENDAR_TEXT,LABELS as CALENDAR_LABELS
 NUMBERS.update(CALENDAR_NUMBERS);TEXT.update(CALENDAR_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(CALENDAR_LABELS)
 LABELS['evidence_preference']='사용자가 요구한 자료의 범위'
+from .funding_intake import NUMBERS as FUND_NUMBERS,TEXT as FUND_TEXT,LABELS as FUND_LABELS
+from .policy_focus import TEXT as FOCUS_TEXT,LABELS as FOCUS_LABELS
+NUMBERS.update(FUND_NUMBERS);TEXT.update(FUND_TEXT|FOCUS_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(FUND_LABELS|FOCUS_LABELS)
 
 
 def _num(text, pattern):
@@ -233,6 +236,24 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         fields['volume_m3']=fields['area_m2']*fields['height_m']
     from .portfolio_parse import extract
     portfolio_route,portfolio_fields=extract(t,continue_portfolio=portfolio_context)
+    from .funding_intake import extract as fiscal_extract
+    from .policy_focus import extract as focus_extract,vehicle as named_vehicle,outside_menu
+    fiscal_fields,fiscal_meta=fiscal_extract(t)
+    focus=focus_extract(t)
+    if named_vehicle(t):fields['execution_vehicle']='truck'
+    if outside_menu(t):fields['execution_scope']='outside_supported_menu'
+    count_only=bool(re.search(r'몇\s*(?:가구|대|집)|지원.{0,12}가구\s*수',t))
+    legacy_mechanism=outside_menu(t) or bool(re.search(r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스|산업|사업장|공사장',t))
+    if focus and (focus!='both' or fiscal_fields) and not legacy_mechanism and not count_only and portfolio_fields.get('execution_mode')!='fixed':
+        fiscal_fields.update(execution_focus=focus,funding_mode='earmarked_calendar_v1')
+    if fiscal_fields:
+        fields.update(fiscal_fields)
+        if fiscal_meta['money_roles'] and not fiscal_meta['aggregate_present']:fields.pop('budget_million',None)
+        if not legacy_mechanism and route not in ('indoor','voc','shore') and not count_only:
+            portfolio_route='portfolio';fields.pop('policy',None);fields.pop('specialist_kind',None)
+            from .extraction_grounding import positive_species
+            named_fiscal=set(positive_species(t))
+            if len(named_fiscal)==1 and re.search(r'줄이|줄일|줄여|저감|감축|낮추',t):portfolio_fields.setdefault('portfolio_goal',next(iter(named_fiscal)))
     if 'view_purpose' in portfolio_fields:fields['view_purpose']=portfolio_fields['view_purpose']
     from .calendar_intake import extract as calendar_extract
     calendar_fields,calendar_issues,calendar_meta=calendar_extract(t)
@@ -251,7 +272,7 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
             from calendar import monthrange
             first=date(*map(int,dates[0]));last=date(*map(int,dates[1]))
             annual_matches=[n for n in (1,2,3) if date(first.year+n,first.month,min(first.day,monthrange(first.year+n,first.month)[1]))-timedelta(days=1)==last]
-        new_calendar=bool({'period_months','lead_months','calendar_season','installed_context','energy_detail','gas_price_krw_m3'}&calendar_fields.keys() or calendar_issues or calendar_meta.get('end_only') or 'calendar_end' in calendar_fields and not annual_matches)
+        new_calendar=bool(fiscal_fields or {'period_months','lead_months','calendar_season','installed_context','energy_detail','gas_price_krw_m3'}&calendar_fields.keys() or calendar_issues or calendar_meta.get('end_only') or 'calendar_end' in calendar_fields and not annual_matches)
         if new_calendar:
             fields.update(calendar_fields);fields['calendar_mode']='execution_v1'
             if calendar_meta.get('end_only') and 'start' not in calendar_fields:fields.pop('start',None)
@@ -331,6 +352,9 @@ def validate(fields, regions):
     if fields.get('installed_context') not in (None,'needs_cost_and_remaining_life_scope'):raise ValueError('설치 완료 사업의 범위를 확인하세요.')
     if 'calendar_recheck' in fields and (not isinstance(fields['calendar_recheck'],str) or not 1<=len(fields['calendar_recheck'])<=1000):raise ValueError('평가 일정의 재확인 내용을 확인하세요.')
     if 'gas_price_krw_m3' in fields and not 0<=fields['gas_price_krw_m3']<=1_000_000:raise ValueError('가스 변동단가는0~100만원/m³입니다.')
+    from .funding_intake import validate_fields
+    from .policy_focus import validate as validate_focus
+    validate_fields(fields);validate_focus(fields)
 
 
 def llm_patch(text, context, regions, config):
@@ -372,6 +396,8 @@ def llm_patch(text, context, regions, config):
     protected.add('decision_context')
     protected.update({'unmodeled_conditions','released_conditions','waived_conditions','support_mode'})
     protected.update(CALENDAR_NUMBERS|CALENDAR_TEXT|{'evidence_preference'})
+    protected.update(FUND_NUMBERS|FUND_TEXT|FOCUS_TEXT)
+    if local_fields.get('funding_mode'):protected.add('budget_million')
     if local_fields.get('calendar_mode') and {'period_months','calendar_end','calendar_recheck'}&local_fields.keys():protected.update({'years','days'})
     for item in result['updates']:
         if not isinstance(item,dict) or set(item)!={'key','value','quote'}:

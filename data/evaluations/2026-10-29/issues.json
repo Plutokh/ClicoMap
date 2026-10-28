@@ -255,12 +255,13 @@
         "N104",
         "N108",
         "N118",
-        "N121"
+        "N121",
+        "N122"
       ],
       "problem": "건강·형평성·사회적 비용·과거 관측 요구를 후속 대화에서 총 배출량 최대화로 대체",
       "required_fix": "원래 평가 관점을 유지하고 관련 모형·자료가 없으면 범위 변경에 명시적으로 동의하기 전 수치 추천을 차단",
       "status": "repaired_with_regressions",
-      "verification": "test_non_emission_objectives_are_not_silently_replaced_by_maximum_tonnes; actual-resource round2; tests/test_unmodeled_conditions.py; targeted H01-H04; tests/test_scope_waivers.py; withdrawal_holdouts.json24actual conversation followups",
+      "verification": "test_non_emission_objectives_are_not_silently_replaced_by_maximum_tonnes; actual-resource round2; tests/test_unmodeled_conditions.py; targeted H01-H04; tests/test_scope_waivers.py; withdrawal_holdouts.json24actual conversation followups; round7N122 exposed a new long-phrase/scope-switch regression, then tests/test_requested_policy_scope.py and round8 verified the repair",
       "remaining": "추가 표현의 경계 재현을 계속 확인; 건강·인과 평가 및 실제 항만 현장 자료는 별도 필요"
     },
     {
@@ -361,8 +362,104 @@
       "required_fix": "명시 기간과 미입력 기간을 구분하고 모호한 원래 기간은 유지",
       "status": "repaired_with_regressions",
       "verification": "test_novice_audit_continuations; preserve round5 and run round6 with the changed evaluator hash"
+    },
+    {
+      "id": "S10",
+      "priority": "P0",
+      "kind": "fiscal_constraint_loss",
+      "cases": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F08",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F20"
+      ],
+      "problem": "차량·보일러 목적별 재원 또는 국비·구비 한도를 총예산으로 합치거나 무시하고, 여러 사업의 통합 공고 금액을 무관한 후보에 배분할 수 있음",
+      "required_fix": "금액 역할·전용 의사·연도별 지출·매칭·사업 배정의 범위를 보존하고 실제 단가와 일치하는 재원별 제약을 최적화·표시·저장에 적용",
+      "status": "partially_repaired_with_explicit_guards",
+      "verification": "funding-baseline/cases.jsonl → funding-round1/cases.jsonl20actual conversations;42transfer and12amount-role holdouts;test_funding_intake/test_fiscal_conversations/test_funded_calendar_policy/test_resource_policy_optimizer/test_fiscal_reports_ui",
+      "remaining": "목적별 공공지원 한도는 자동 계산. 국비·지방비 실제 분담표, 연도별 현금 지급, 전체 운영비·민간 부담·현재 공고 잔액은 미확보 상태를 유지하며 조건 충족 수치로 표시하지 않음"
+    },
+    {
+      "id": "S11",
+      "priority": "P0",
+      "kind": "requested_technology_scope",
+      "cases": [
+        "B01",
+        "B03",
+        "B04",
+        "N044",
+        "N100"
+      ],
+      "problem": "보일러만 또는 버스 장치를 물어도 다른 정책을 추천하고, 단열 결합이나 버스정류장 정화를 두 실행 후보로 대체할 수 있음",
+      "required_fix": "긍정적인 정책 범위·시설명·별도 기술을 구분하고 일반 동의로 다른 기술을 대신 계산하지 않음. 비교 제외를 실제 적격 재고0으로 기록하지 않음",
+      "status": "repaired_with_targeted_regressions",
+      "verification": "positive policy before probes;test_funding_intake/test_fiscal_conversations/test_requested_policy_scope;round7semantic_review.json preserves failures and round8 reruns all144",
+      "remaining": "모든 자유 문장의 완전한 의미 해석 보증은 아님. 화물차·단열·정화 등 별도 기술을 실제 계산에 연결하는 개발은 계속 필요"
+    },
+    {
+      "id": "U05",
+      "priority": "P1",
+      "kind": "conversation_missing_input",
+      "cases": [
+        "calendar_bare_budget_reply"
+      ],
+      "problem": "6개월 정책 질문에서 예산을 묻고5천만원이라고 답하면 금액을 받지 못해 같은 질문을 반복",
+      "required_fix": "문구 추정 대신 모델의 누락 입력 항목을 명시하고 단위가 있는 짧은 답변을 원래 기간·지역과 함께 전달",
+      "status": "repaired_with_regressions",
+      "verification": "test_fiscal_conversations.test_a_short_budget_answer_keeps_the_six_month_question_and_reaches_calculation;owned keyless browser before/after flow",
+      "remaining": "단위가 없는 숫자는 금액 단위를 다시 확인"
+    },
+    {
+      "id": "M08",
+      "priority": "P1",
+      "kind": "program_currentness",
+      "cases": [
+        "Gyeyang2026boiler",
+        "Gangnam2026energy_welfare",
+        "N040"
+      ],
+      "problem": "과거 지원표 단가가 현재 신청 가능한 공고·잔여 재원으로 오해될 수 있음",
+      "required_fix": "설계 단가·현재 사업 존재·지원 적격·잔여 재원·물리 효과를 별도 속성으로 관리",
+      "status": "partially_mitigated_research_collected",
+      "verification": "data/policy_program_reviews/2026-10-29/source_manifest.json and reviewed_facts.json;new fiscal confirmation/limitations explicitly label2025reference",
+      "remaining": "현재 사업 상태를 자동 조회·판정하는 런타임에는 미연결. 계양구2026-03-09회 답변을 전국 전체 사업의 법적 종료로 확대하지 않음"
+    },
+    {
+      "id": "U06",
+      "priority": "P1",
+      "kind": "purpose_specific_capacity",
+      "cases": [
+        "N040",
+        "B06"
+      ],
+      "problem": "몇 가구를 지원할 수 있느냐는 물량 질문이 세부 화면으로 넘어가거나 불필요한 배출 목표·기간 확인을 요구",
+      "required_fix": "단가·재원·실제 적격 상한의 지원 물량을 평가기간·배출 목표 없는 별도 목적 경로로 제공",
+      "status": "candidate_checked_not_service_connected",
+      "remaining": "2025참고60만원의 신규 사업 설계 시나리오로5천만원이면예산상83가구·잔액20만원 계산 초안을 확인했으나 실제 대화·결과·저장 연결이 남음. 현재 신청 가능·적격 가구83을 뜻하지 않음"
+    },
+    {
+      "id": "E04",
+      "priority": "P1",
+      "kind": "audit_invalid_input_replacement",
+      "cases": [
+        "N141"
+      ],
+      "problem": "평가자가 잘못 입력한 음수 예산의 재확인을 누락 예산으로 읽어 가상1억원으로 바꾸고 수치 답변을 완료 사례처럼 셀 수 있음",
+      "required_fix": "모델이 명시한 누락 입력과 잘못된 명시 입력을 구분하고 부적절한 수치 결과는 의미 검토로 표시",
+      "status": "repaired_with_regressions",
+      "verification": "round7/semantic_review.json;test_novice_audit_continuations;bounded_context_v3_missing_budget_origin and round8",
+      "remaining": "자동 분류는 최종 해결률이 아님. 질문 목적·조건 보존의 개별 의미 검토가 계속 필요"
     }
   ],
-  "latest_evaluation": "round2/summary.json",
+  "latest_evaluation": "round8/summary.json",
   "not_a_solution_rate": true
 }

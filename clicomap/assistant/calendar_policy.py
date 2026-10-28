@@ -11,9 +11,15 @@ def evaluate(fields,resources,question,today):
     from .conversation_models import NeedInput,_envelope,_input,_metric
     from .conversation_parse import SPECIES_KEYS,RATE_FIELDS
     from .portfolio import _check_policy_scope,_check_cost_inputs
-    from clicomap.planning.calendar_policy import assess,unit_response
+    fiscal=fields.get('funding_mode')=='earmarked_calendar_v1'
+    if fiscal:from clicomap.planning.funded_calendar_policy import assess,unit_response
+    else:from clicomap.planning.calendar_policy import assess,unit_response
+    from .funding_intake import policy_caps,clarification as fiscal_clarification
+    pending=fiscal_clarification(fields)
+    if pending:raise NeedInput(pending['prompt'],reason=pending['reason'])
     from clicomap.reporting.calendar_policy import summary,plans,effects
     f=deepcopy(fields);_check_policy_scope(f,question);_check_cost_inputs(f)
+    if fiscal and '화물차' in question and f.get('portfolio_menu')!='supported':raise NeedInput('화물차 계수·지원 자격은 버스와 다릅니다. 화물차 실행 경로 연결을 확인하며 버스 계수로 대체하지 않습니다.')
     if not resources.get('portfolio') or not resources.get('seasonal'):raise NeedInput('실행 정책 또는 월별 가스 이용의 공개 근거를 읽지 못했습니다.')
     if not f.get('region'):raise NeedInput('어느 시도·시군구의 실행 계획을 검토할까요?',['서울 강남구','울산 남구'])
     if f.get('calendar_recheck'):raise NeedInput(f['calendar_recheck'],reason='모호한 평가창을 이전 기간이나 연수로 자동 대체하지 않습니다.')
@@ -52,7 +58,7 @@ def evaluate(fields,resources,question,today):
     if mode=='min_cost' and not minima:raise NeedInput('역산할 물질과 최소 감축량을 함께 알려주세요. 예: NOx 최소100kg.')
     raw=None if f.get('budget_million') is None else f['budget_million']*1_000_000
     if raw is not None and not math.isclose(raw,round(raw),rel_tol=0,abs_tol=1e-4):raise NeedInput('예산 상한은 정수 원 단위로 알려주세요.')
-    if mode=='max_reduction' and raw is None:raise NeedInput('공공지원 합계 예산의 한도를 알려주세요. 목표의 최소 지원규모나 지정량 효과 계산에는 예산 상한이 필요하지 않습니다.')
+    if mode=='max_reduction' and raw is None and not (fiscal and policy_caps(f)):raise NeedInput('공공지원 합계 예산의 한도를 알려주세요. 목표의 최소 지원규모나 지정량 효과 계산에는 예산 상한이 필요하지 않습니다.',field='budget_million')
     if f.get('capacity_mode')=='site' and any(f.get(k) is None for k in ('bus_capacity','boiler_capacity')):raise NeedInput('현장 지원·시공 상한을 버스와 보일러별로 알려주세요. 대상이 없으면0대라고 적어주세요.')
     names={row['code']:row['name'] for row in resources['regions']}
     r=dict(question=question,region=f['region'],region_name=names[f['region']],start=start,end=end,
@@ -62,6 +68,7 @@ def evaluate(fields,resources,question,today):
         reference_efficiency=f.get('reference_efficiency'),lead_days=None if f.get('lead_months') is not None else int(f.get('lead_days',30)),
         lead_months=None if f.get('lead_months') is None else int(f['lead_months']),confirmed=True,budget_scope='public_support_reserve',gas_price_krw_m3=f.get('gas_price_krw_m3'),**quantities)
     material=deepcopy(resources['portfolio'])|dict(profile=deepcopy(resources['seasonal']['profile']),seasonal_versions=deepcopy(resources['seasonal']['versions']))
+    if fiscal:r.update(policy_fund_caps_krw=policy_caps(f),policy_focus=f.get('execution_focus'))
     if f.get('portfolio_basis')!='references_confirmed':
         preview,_=unit_response(material,r);resolved=preview['resolved']
         if not fixed:
@@ -70,8 +77,11 @@ def evaluate(fields,resources,question,today):
             if active and all(missing(a) for a in active) and (not minima or any(minima.values())):
                 raise NeedInput('현재 연결 후보에는 요청한 우선·동시 목표의 효과 계수가 부족합니다. '+('; '.join(a['name']+': '+', '.join(sorted(missing(a))) for a in active))+'. 원래 지역·기간·목표는 유지하며 미평가 물질을0으로 두지 않습니다.',reason='효과 근거가 없는 요청에 대용값 사용 동의를 먼저 반복하지 않습니다.')
         assumptions=[]
-        if not fixed or r['bus_quantity']:assumptions.append('차량 제작군'+resolved['vehicle_month']+'·주행량'+str(resolved['daily_km'])+'km/일('+resolved['daily_basis']+')·속도'+str(resolved['speeds_kmh'])+'km/h 경우이며 현재 적격 재고·잔여 운행기간은 미검증입니다')
-        if not fixed or r['boiler_quantity']:assumptions.append('보일러는 연'+str(resolved['annual_reference_gas_m3'])+'m³·효율'+format(resolved['reference_efficiency']*100,'g')+'%→'+format(resolved['policy_efficiency']*100,'g')+'%의 입력·명시 가정을 사용하며2025전국 가정용 월별 비중과 일별 균등 사용을 대조합니다. 관내 실측·순수 난방 수요·신뢰구간이 아닙니다')
+        if (not fiscal or r['policy_focus']!='boiler') and (not fixed or r['bus_quantity']):assumptions.append('차량 제작군'+resolved['vehicle_month']+'·주행량'+str(resolved['daily_km'])+'km/일('+resolved['daily_basis']+')·속도'+str(resolved['speeds_kmh'])+'km/h 경우이며 현재 적격 재고·잔여 운행기간은 미검증입니다')
+        if (not fiscal or r['policy_focus']!='vehicle') and (not fixed or r['boiler_quantity']):assumptions.append('보일러는 연'+str(resolved['annual_reference_gas_m3'])+'m³·효율'+format(resolved['reference_efficiency']*100,'g')+'%→'+format(resolved['policy_efficiency']*100,'g')+'%의 입력·명시 가정을 사용하며2025전국 가정용 월별 비중과 일별 균등 사용을 대조합니다. 관내 실측·순수 난방 수요·신뢰구간이 아닙니다')
+        if fiscal:
+            assumptions.append('질문에서 지정한 정책 종류에 한정하며 넓은 비교도 현재 연결한 대형 경유버스 장치·LNG 보일러 두 후보만 다룹니다')
+            assumptions.append('목적별 재원 한도는 공개 지원금과 표시된 유지관리 예약액에 각각 적용합니다. 실제 잔여 재원·분담표·전체 운영비 확인값은 아닙니다. 보일러는2025년 강남구 지원표를 신규 사업 설계에 전용하는 참고 시나리오이며 현재 신청 가능한 사업 확인과 구분합니다')
         lead=str(r['lead_months'])+'달력 개월' if r['lead_months'] is not None else str(r['lead_days'])+'일'
         raise NeedInput('실제 평가창 '+start+'~'+end+'에서 준비기간 '+lead+' 전 효과는0으로 두고 계산합니다. '+'. '.join(assumptions)+'. 지원예약액은 한 번 반영하며 실제 설치·운영 총비용과 구분합니다. 이 가정으로 예비 계산할까요?',[CONFIRM,'현장 물량을 입력할게요'],reason='계절·설치 시차·관내 적격 재고·실제 지출을 구분합니다.')
     doc=assess(material,r);chosen=next((p for p in doc['candidates'] if p['id']==doc['display_plan_id']),None);v=doc['unit_response']['resolved']
@@ -83,6 +93,12 @@ def evaluate(fields,resources,question,today):
         _input('가스 변동단가',r['gas_price_krw_m3'],'원/m³','사용자 입력의 일치 부피 단위 · 미입력 시 임의 요금 적용 없음'),
         _input('차량 주행거리',v['daily_km'],'km/대/일',v['daily_basis']),_input('차량 속도 경우',v['speeds_kmh'],'km/h','사용자 입력 또는20/30/40 고정속도 가정'),_input('차량 제작군',v['vehicle_month'],'','사용자 입력 또는2005-06 가정 · 현재 지원적격 미검증')]
     inputs.extend(_input(a['name']+' 실행 상한',a['capacity'],'대',a['capacity_basis']) for a in doc['unit_response']['actions'])
+    if fiscal:
+        inputs.extend(_input(('차량' if name=='vehicle' else '보일러')+' 전용 재원 한도',amount,'원','사용자 선언 · 공개 지원금·유지관리 예약액에 적용 · 현재 잔여 재원 확인 전') for name,amount in r['policy_fund_caps_krw'].items())
+        inputs.append(_input('비교할 정책 종류',{'vehicle':'대형 경유버스 장치','boiler':'LNG 보일러','both':'두 연결 후보',None:'현재 연결 후보'}[r['policy_focus']],'','사용자가 요청한 기술 범위 · 제외를 적격 재고0으로 보지 않음'))
+        for name in ('vehicle','boiler'):
+            key='advisory_'+name+'_fund_krw'
+            if key in f:inputs.append(_input(('차량' if name=='vehicle' else '보일러')+' 참고 배분액',f[key],'원','사용자 명시 전용 허용으로 한도 적용에서 제외 · 실제 전용 권한 검증 아님'))
     if fixed:inputs.extend(_input(label,r[key],'대','사용자가 지정한 실행량 · 최적화로 변경하지 않음') for key,label in [('bus_quantity','버스 지정 대수'),('boiler_quantity','보일러 지정 대수')])
     inputs.extend(_input(s+' 최소 순감축 목표',v,'t','사용자 동시 제약') for s,v in minima.items())
     metrics=[_metric('평가창',start+'~'+end,'','실제 날짜·월별 활동량')]

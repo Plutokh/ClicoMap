@@ -48,7 +48,7 @@ def _rows(result,trace):
         'calendar_end':('end','날짜'),'lead_months':('lead_months','달력 개월'),'gas_price_krw_m3':('gas_price_krw_m3','원/m³')}
     for key in sorted(fields):
         value=fields[key]
-        if key in ('portfolio_basis','portfolio_menu','capacity_mode','illustrative','reference_period','specialist_kind','support_mode','calendar_mode','calendar_recheck'):continue
+        if key in ('portfolio_basis','portfolio_menu','capacity_mode','illustrative','reference_period','specialist_kind','support_mode','calendar_mode','calendar_recheck','funding_mode','funding_pending','execution_scope'):continue
         source=trace;past=False
         if key not in trace['local_updates'] and key not in trace['ai_updates']:
             for step in reversed(trace.get('steps',[])[:-1]):
@@ -68,10 +68,16 @@ def _rows(result,trace):
         if key in ('period_months','years') and result['kind']=='calendar':actual={'start':r['start'],'end':r['end']};unit='달력 평가창'
         if key=='evidence_preference':actual='공개자료·대용값·가정을 구분한 시나리오 허용'
         if key=='energy_detail':actual='연료량·변동비를 지원금과 별도 표시'
+        if key in ('vehicle_fund_krw','boiler_fund_krw'):
+            actual=r.get('policy_fund_caps_krw',{}).get(key.removesuffix('_fund_krw'));unit='원 한도'
+        if key.startswith('advisory_') and key.endswith('_fund_krw'):actual='참고 배분 · 명시적 전용 허용으로 한도 적용 제외';unit='원 참고액'
+        if key=='execution_focus':actual=r.get('policy_focus');unit='비교 정책 범위'
+        if key=='fund_transfer':actual='목적별 한도 해제 사용자 시나리오 · 실제 전용 권한 확인 전' if value=='allowed' else '목적별 재원 한도 유지'
         display_value=value
         if result['kind']=='calendar':
             if key=='group':actual='실제 달력의 평가창'
             translations={'evidence_preference':{'scenario_allowed':'공개자료·대용값 구분 예비 비교 허용'},'energy_detail':{'fuel':'연료량·변동비'},
+                'execution_focus':{'vehicle':'차량 장치','boiler':'LNG 보일러','both':'두 연결 후보'},'fund_transfer':{'allowed':'사용자가 전용 허용','forbidden':'목적별 한도 유지','recheck':'재확인 필요'},
                 'execution_mode':{'fixed':'지정 대수 고정','optimize':'제약 안의 실행 대수 선택'},'group':{'long':'설비 투자'},
                 'view_purpose':{'effects':'감축 효과','budget':'예산 내 대안','target':'목표 달성','comparison':'대안 비교','evidence':'판단 근거'}}
             display_value=translations.get(key,{}).get(value,value) if isinstance(value,str) else value

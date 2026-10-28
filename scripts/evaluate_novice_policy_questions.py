@@ -46,7 +46,7 @@ def continuation(state,original,used):
     elif choices and choices[0] in ('서울 강남구','울산 남구') and 'region' not in state['fields']:action='서울 강남구'
     elif '평가할 연수' in prompt and not {'years','period_months','calendar_end'}&state['fields'].keys():action='1년 동안 검토합니다.'
     elif '시행 일수' in prompt and 'days' not in state['fields']:action='이틀 동안 검토합니다.'
-    elif '공공지원금 합계 예산은' in prompt and 'budget_million' not in state['fields']:action='공공지원금 합계 예산1억원'
+    elif ('공공지원금 합계 예산은' in prompt or (state.get('pending_recheck') or {}).get('keys')==['budget_million'] and (state.get('pending_recheck') or {}).get('origin')=='model_missing_input') and 'budget_million' not in state['fields']:action='공공지원금 합계 예산1억원'
     elif '무엇을 우선해서' in prompt:
         action='직접 PM2.5 감축량 최대' if state['fields'].get('objective')!='min_cost' else '직접 PM2.5 우선'
     if action and action not in used:return action,'평가자가 재확인에 추가한 가상 조건; 원문·실측 사실과 구분'
@@ -62,7 +62,7 @@ def run(output):
     if output.exists():raise ValueError('기존 평가 결과를 덮어쓰지 않습니다. 새 출력 폴더를 지정하세요.')
     output.mkdir(parents=True)
     r,warnings=_resources()
-    metadata=dict(corpus_sha256=HASH,today=TODAY,live_ai=False,
+    metadata=dict(corpus_sha256=HASH,today=TODAY,live_ai=False,continuation_version='bounded_context_v3_missing_budget_origin',
         code_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         working_tree_diff_sha256=hashlib.sha256(subprocess.check_output(['git','diff','--','clicomap/assistant'],cwd=ROOT)).hexdigest(),
         assistant_source_sha256={p.name:hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in sorted((ROOT/'clicomap/assistant').glob('*.py'))},

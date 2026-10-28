@@ -292,7 +292,8 @@ def validate_result(result):
         from clicomap.planning.support_requirements import validate
         validate(doc)
     elif kind=='calendar':
-        from clicomap.planning.calendar_policy import validate
+        if doc.get('model')=='earmarked_calendar_policy_v1':from clicomap.planning.funded_calendar_policy import validate
+        else:from clicomap.planning.calendar_policy import validate
         validate(doc)
     elif kind=='portfolio':
         if doc.get('model')=='fixed_execution_effects_v1':from clicomap.planning.fixed_policy import validate

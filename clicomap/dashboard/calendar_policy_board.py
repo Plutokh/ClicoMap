@@ -15,12 +15,16 @@ def render(review):
     with st.container(key='cw_board'):
         st.markdown('<div class="cw-board-top"><div role="heading" aria-level="2" class="cw-board-title">'+escape(b['title'])+'</div><span class="cw-record">계산 기록 '+escape(b['record_id'])+'</span></div>',unsafe_allow_html=True)
         st.info(b['summary']);st.caption(r['start']+'~'+r['end']+' · 활동 시작 '+doc['unit_response']['calendar']['active_start']+' · 실제 달력의 월별 활동량')
+        diagnostic=bool(best and doc.get('diagnostic_plan_id')==best['id'])
         cols=st.columns(3)
-        cols[0].metric('최소 필요 지원예약액' if r['mode']=='min_cost' else '지정 실행안 지원예약액' if r['mode']=='fixed_effect' else '우선안 지원예약액','판정 보류' if best is None else number(best['public_cost_krw']/10000)+'만원')
-        cols[1].metric('공공지원 예산 상한','미입력' if r['budget_krw'] is None else number(r['budget_krw']/10000)+'만원')
+        cols[0].metric('목표 미달 참고안 지원예약액' if diagnostic else '최소 필요 지원예약액' if r['mode']=='min_cost' else '지정 실행안 지원예약액' if r['mode']=='fixed_effect' else '우선안 지원예약액','판정 보류' if best is None else number(best['public_cost_krw']/10000)+'만원')
+        cols[1].metric('공공지원 예산 상한','목적별 한도로 검토' if r['budget_krw'] is None and b['funds'] else '미입력' if r['budget_krw'] is None else number(r['budget_krw']/10000)+'만원')
         third='예산 부족액' if r['mode']=='min_cost' else '예산 잔액'
         amount=None if best is None or r['budget_krw'] is None else best['budget_gap_krw'] if r['mode']=='min_cost' else r['budget_krw']-best['public_cost_krw']
-        cols[2].metric(third,'한도 미입력' if r['budget_krw'] is None else '판정 보류' if amount is None else number(amount/10000)+'만원')
+        if diagnostic:
+            missed=next((row for row in b['targets'] if row['판정']=='미충족'),None)
+            cols[2].metric('목표 부족량' if missed is None else missed['물질']+' 목표 부족량','판정 보류' if missed is None else number(missed['부족량_t']*1000)+'kg')
+        else:cols[2].metric(third,'한도 미입력' if r['budget_krw'] is None else '판정 보류' if amount is None else number(amount/10000)+'만원')
         if best and 'fail' in best['constraint_flags'].values():st.warning('입력 제약을 충족하지 않는 항목이 있습니다. 지정한 실행 대수를 임의로 줄이거나 예산 부족을 숨기지 않았습니다.')
         with st.container(border=True,key='cw_calendar_plans'):
             _heading('A',b['purpose'],'연결한 기술·단가 안의 설계 비교 · 현재 지원 적격 재고와 총사업비 확인 전')
@@ -28,6 +32,12 @@ def render(review):
             _table(b['plans'])
             if doc['complete_menu_optimal'] is False:st.warning('필수 물질의 효과가 없는 후보가 있어 계산 가능한 일부 후보만 비교했습니다. 전체 연결 후보의 최적해를 검증한 결과가 아닙니다.')
             st.caption('지원금은 일회 반영하며6개월이라고 절반으로 나누지 않습니다. 표시된 유지관리 예약액은 전체 운영비가 아닙니다. 기본2005-06 차량군의 현재 차령·등록·장착 적합성과 관내 재고를 확인해야 합니다.')
+        if b['funds']:
+            with st.container(border=True,key='cw_calendar_funds'):
+                _heading('A2','목적별 재원 한도와 사용예약액','총예산과 별도 충족 · 서로 전용하지 않은 계산 · 실제 잔여 재원 확인 전')
+                _table([row for row in b['funds'] if best and row['대안']==best['name']] or b['funds'])
+                with st.expander('다른 대안의 재원별 한도·부족액'):_table(b['funds'])
+        if diagnostic:st.warning('현재 재원으로는 요청한 목표를 충족하지 못했습니다. 표시안은 가능한 감축량을 확인하는 참고안이며 최소 필요 지원규모가 아닙니다.')
         left,right=st.columns([3,2])
         with left,st.container(border=True,key='cw_calendar_effects'):
             _heading('B','9종 물질의 공동 배출 변화','계절별 이용 분포·속도 경우의 대조 · 통계적 신뢰구간 아님')

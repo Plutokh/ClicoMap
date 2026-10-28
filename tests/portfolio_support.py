@@ -3,7 +3,8 @@ from clicomap.data_access.policy_portfolio import load_portfolio
 
 
 def resources():
-    return dict(portfolio=load_portfolio(),regions=[dict(code='11680',name='서울특별시 강남구'),dict(code='31140',name='울산광역시 남구')])
+    from clicomap.data_access.seasonal_activity import load_seasonal_activity
+    return dict(portfolio=load_portfolio(),seasonal=load_seasonal_activity(),regions=[dict(code='11680',name='서울특별시 강남구'),dict(code='31140',name='울산광역시 남구')])
 
 
 def request(**updates):

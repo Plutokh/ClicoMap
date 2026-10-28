@@ -107,6 +107,8 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if text=='합산 공공지원금 예산으로 검토':
         from .portfolio import COST_INPUTS
         for key in COST_INPUTS:old_fields.pop(key,None)
+    if text=='연결된 차량 장치·LNG 보일러로 검토':
+        old_fields.pop('execution_vehicle',None);old_fields.pop('execution_scope',None)
     if text=='효과만 먼저 보기':
         old_fields.pop('budget_million',None);patch['objective']='max_reduction'
         if old_route=='portfolio':patch['execution_mode']='fixed'
@@ -146,6 +148,9 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
             reason=str(safe_error) if safe_error else 'AI가 제안한 조건의 원문·숫자·단위 대응을 확인하지 못했습니다.'
             note=reason+' 로컬에서 확인한 문장 조건으로 이어서 검토합니다. '
     fresh=bool(re.search(r'새\s*질문|처음부터',text))
+    from .funding_intake import NUMBERS as FUND_NUMBERS,TEXT as FUND_TEXT,adjust_context as fiscal_adjust
+    financial_only=bool((FUND_NUMBERS|FUND_TEXT)&patch.keys()) and set(patch)<=(FUND_NUMBERS|FUND_TEXT|{'budget_million','calendar_mode'})
+    if old_route and financial_only and not fresh:route=old_route
     constraint_only=bool({'unmodeled_conditions','released_conditions'}&patch.keys()) and set(patch)<={'policy','unmodeled_conditions','released_conditions'}
     if old_route and constraint_only and not fresh:
         route=old_route;patch.pop('policy',None)
@@ -154,11 +159,12 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     changed=(old_route is not None and route!=old_route) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
     if patch.get('region') and old_fields.get('region') and patch['region']!=old_fields['region'] and not re.search(r'같은\s*조건|지역만|지역을.*바',text):changed=True
     if changed:
-        pending_scope={k:old_fields[k] for k in ('unmodeled_conditions','waived_conditions','evidence_preference') if k in old_fields} if not fresh else {}
+        pending_scope={k:old_fields[k] for k in {'unmodeled_conditions','waived_conditions','evidence_preference','decision_context','execution_vehicle','execution_scope',*FUND_NUMBERS,*FUND_TEXT} if k in old_fields} if not fresh else {}
         old_fields=pending_scope;s.pop('pending_cost',None);s.pop('pending_fixed_quantity',None)
         s['extraction_history']=[];s['extraction']['prior_steps']=[]
     from .calendar_intake import adjust_context
     old_fields,patch=adjust_context(old_fields,patch,text)
+    old_fields,patch=fiscal_adjust(old_fields,patch,text)
     if patch.get('evidence_preference')=='observed_only':
         old_fields.pop('portfolio_basis',None);old_fields.pop('illustrative',None)
     if patch.get('evidence_preference')=='scenario_allowed':patch['portfolio_basis']='references_confirmed'
@@ -230,6 +236,8 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     action=f.pop('constraint_action',None)
     if action in ('include_bus','include_boiler'):
         key='bus' if action=='include_bus' else 'boiler'
+        if f.get('execution_focus') in ('vehicle','boiler') and f['execution_focus']!=('vehicle' if key=='bus' else 'boiler'):
+            f['execution_focus']='both';s['extraction']['local_updates']['execution_focus']='both'
         if key+'_capacity' not in patch:f.pop(key+'_capacity',None)
         if f.get('execution_mode')=='fixed' and key+'_quantity' not in patch:
             f.pop(key+'_quantity',None);s['pending_fixed_quantity']=key
@@ -279,6 +287,15 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if condition:
         s['clarification']=condition
         return _say(s,note+condition['prompt'])
+    from .funding_intake import clarification as fiscal_clarification,policy_caps
+    fiscal=fiscal_clarification(f)
+    if fiscal:
+        s['clarification']=fiscal
+        return _say(s,note+fiscal['prompt'])
+    if policy_caps(f) and route not in ('portfolio','help',None) and not (route=='specialist' and f.get('specialist_kind')=='history'):
+        prompt='입력한 목적별 재원 조건은 유지했습니다. 현재 정책 경로는 이 재원별 실제 지출을 판정하지 못하므로 비용 분담표와 적용할 정책 범위를 먼저 확인해야 합니다.'
+        s['clarification']=dict(prompt=prompt,choices=[],reason='재원 조건을 무시하거나 원래 정책을 다른 기술로 바꾸어 계산하지 않습니다.')
+        return _say(s,note+prompt)
     from .evidence_intake import clarification as evidence_clarification
     evidence=evidence_clarification(f) if route!='shore' and not (route=='specialist' and f.get('specialist_kind')=='history') else None
     if evidence:
@@ -309,7 +326,7 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         return _say(s,note+result['summary'])
     except NeedInput as need:
         s['clarification']=dict(prompt=need.prompt,choices=need.choices[:4],reason=need.reason)
-        if need.field:s['pending_recheck']=dict(keys=[need.field],prompt=need.prompt)
+        if need.field:s['pending_recheck']=dict(keys=[need.field],prompt=need.prompt,origin='model_missing_input')
         return _say(s,note+need.prompt)
     except (ValueError,TypeError,KeyError,OverflowError) as exc:
         message='조건을 다시 확인해 주세요.'

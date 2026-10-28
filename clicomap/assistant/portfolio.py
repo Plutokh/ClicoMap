@@ -9,7 +9,17 @@ from .portfolio_parse import CONFIRM,MENU
 COST_INPUTS={'investment','operating','savings','industrial_investment','industrial_operating','industrial_savings','discount_pct','price_year','tariff'}
 
 
+def _check_requested_scope(fields):
+    from .conversation_models import NeedInput
+    if fields.get('portfolio_menu')=='supported':return
+    if fields.get('execution_vehicle')=='truck':
+        raise NeedInput('화물차 계수·지원 자격과 버스 장치 계수는 다릅니다. 말씀하신 화물차를 버스로 바꾸어 계산하지 않습니다. 화물차 실행 경로를 보완하거나 비교할 기술 범위를 명시해 주세요.',[MENU],reason='차종을 밝힌 새 질문은 기존 두 후보에 자동 대체하지 않습니다.')
+    if fields.get('execution_scope')=='outside_supported_menu':
+        raise NeedInput('질문한 기술·시설 또는 결합 정책을 경유버스 장치와 가정용 LNG 보일러로 자동으로 바꾸어 계산하지 않습니다. 원래 기술의 효과·비용과 범위를 보완하거나 연결된 두 후보로 범위를 명시해 주세요.',[MENU],reason='일반적인 대용값 동의는 정책 종류를 바꾸는 동의가 아닙니다.')
+
+
 def _check_policy_scope(fields,question):
+    _check_requested_scope(fields)
     if fields.get('portfolio_menu')=='supported':return
     pattern=r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스|전기\s*전환|공사장|항만|조리매연|히트펌프|전기\s*보일러|(?:LPG|등유|화목|펠릿|연탄|중유|기름)\s*(?:난방|보일러)?|도시가스\s*미공급|집진시설|저녹스\s*버너|발전소'
     active=[]
@@ -135,9 +145,10 @@ def _portfolio_v1(fields,resources,question,today):
 
 
 def portfolio(fields,resources,question,today):
+    _check_requested_scope(fields)
     if fields.get('view_purpose') or fields.get('execution_mode'):
         _check_policy_scope(fields,question);_check_cost_inputs(fields)
-    if fields.get('calendar_mode')=='execution_v1':
+    if fields.get('calendar_mode')=='execution_v1' or fields.get('funding_mode')=='earmarked_calendar_v1':
         from .calendar_policy import evaluate
         return evaluate(fields,resources,question,today)
     if fields.get('execution_mode')=='fixed':

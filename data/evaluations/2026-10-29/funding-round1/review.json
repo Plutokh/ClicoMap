@@ -1,0 +1,47 @@
+{
+  "targeted_not_blind": true,
+  "live_llm_api": false,
+  "total": 20,
+  "conditional_records": [
+    "F01",
+    "F02",
+    "F03",
+    "F10",
+    "F11",
+    "F14",
+    "F19"
+  ],
+  "unresolved_or_guarded": [
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F12",
+    "F13",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F20"
+  ],
+  "exact_cases": {
+    "F01": {
+      "quantities": [
+        1,
+        33
+      ],
+      "public_support_reserve_krw": 35575000,
+      "vehicle_fund_krw": 30000000,
+      "boiler_fund_krw": 20000000
+    },
+    "F02": {
+      "aggregate_budget": null,
+      "same_separate_funds": true
+    }
+  },
+  "interpretation": "수치 기록 수를 성공률로 해석하지 않는다. 현재 두 실행 후보의 명시된 예산·계수·대용 가정 안의 결과이며 실제 적격·현재 잔여 재원·운영비·건강편익 검증과 구분한다.",
+  "protocol": "각 문장을 새 상태에서 실행하고 화면이 실제 제시한 대용값 동의만 최대1회 추가했다. 원래 정책을 바꾸는 메뉴나 임의 감축률을 수락하지 않았다.",
+  "source_question_sha256": "b25d74573b07fd572ab0d36815910ded4b34281358ed1caa12858119e016dbba"
+}
