@@ -25,14 +25,17 @@ def test_incomplete_ai_output_recovers_short_question_through_visible_dialogue(m
     assert state['extraction']['failure_code']=='output_incomplete'
     assert '완료되기 전에 종료' in state['messages'][-1]['content']
     assert '시군구' in state['clarification']['prompt']
-    for answer,required in [('서울 강남구','연수'),('3년','예산'),('1억원','예비 비교')]:
+    for answer,required in [('서울 강남구','연수'),('3년','예산 상한은 필요하지')]:
         app.chat_input(key='cw_message').set_value(answer).run()
         assert not app.exception and not app.session_state['cw_state']['result']
         assert required in app.session_state['cw_state']['clarification']['prompt']
+    assert 'budget_million' not in app.session_state['cw_state']['fields']
     next(b for b in app.button if b.label==CONFIRM).click().run()
     state=app.session_state['cw_state'];assert not app.exception and app.session_state['cw_view']=='결과'
     assert state['result']['document']['request']['minimum_tonnes']=={'NOx':.1}
     assert state['result']['document']['request']['mode']=='min_cost'
+    assert state['result']['kind']=='requirements'
+    assert state['result']['document']['request']['budget_krw'] is None
     review=app.session_state['cw_reviews'][str(state['revision'])]
     assert review['interpretation']['steps'][0]['failure_code']=='output_incomplete'
     assert calls==[True]  # Explicit clarification replies do not wait on the same server again.
