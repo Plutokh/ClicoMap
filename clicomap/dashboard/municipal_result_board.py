@@ -46,7 +46,7 @@ def render(review):
             if b['budget'] is not None:fig.add_vline(x=b['budget'],line_dash='dot',line_color='#c18432',annotation_text='비교 예산')
             if fig.data:
                 fig.update_layout(height=178,barmode='group',margin=dict(l=0,r=10,t=20,b=5),legend=dict(orientation='h',y=1.25),xaxis_title='백만원',yaxis=dict(autorange='reversed'))
-                st.plotly_chart(style_fig(fig),width='stretch',key='cw_board_cost_chart',config={'displayModeBar':False})
+                st.plotly_chart(style_fig(fig),theme=None,width='stretch',key='cw_board_cost_chart',config={'displayModeBar':False})
             else:st.info('후보별 초기비·운영비·절감액 근거를 입력하면 비용 비교가 표시됩니다.')
             table=pd.DataFrame(b['candidates']).drop(columns=['대표물질','감축_t'])
             for col in ('총지출_백만원','순현재비용_백만원'):table[col]=table[col].map(lambda v:'비용 근거 필요' if pd.isna(v) else number(v))
@@ -63,7 +63,7 @@ def render(review):
                     customdata=[[m['valid_days'],m['expected_days'],m['station_min'],m['station_max']] for m in months],
                     hovertemplate='%{x|%Y-%m}<br>PM2.5 %{y:,.2f} µg/m³<br>유효일 %{customdata[0]} / %{customdata[1]}<br>집계 측정소 %{customdata[2]}–%{customdata[3]}<extra></extra>'))
                 fig.update_layout(height=212,margin=dict(l=5,r=10,t=10,b=8),yaxis_title='PM2.5 (µg/m³)',xaxis_title=None)
-                st.plotly_chart(style_fig(fig),width='stretch',key='cw_board_history_chart',config={'displayModeBar':False})
+                st.plotly_chart(style_fig(fig),theme=None,width='stretch',key='cw_board_history_chart',config={'displayModeBar':False})
                 st.caption(f"{b['history_period']} · 유효 {b['history_days']:,}/{b['history_expected']:,}일 · 결측은 보간하지 않음. 측정소 구성·완결성과 기상이 달라질 수 있어 단순 전후 차이를 정책효과로 해석할 수 없습니다.")
                 with st.expander('관측 완결성·원본 출처'):
                     st.dataframe([dict(월=m['month'],PM25_ug_m3='유효 관측일 없음' if m['pm25'] is None else number(m['pm25']),유효일=m['valid_days'],달력일=m['expected_days'],유효측정소_최소='집계 근거 없음' if m['station_min'] is None else str(m['station_min']),유효측정소_최대='집계 근거 없음' if m['station_max'] is None else str(m['station_max']),전체보고소_최소='집계 근거 없음' if m['reporting_min'] is None else str(m['reporting_min']),전체보고소_최대='집계 근거 없음' if m['reporting_max'] is None else str(m['reporting_max'])) for m in months],hide_index=True,width='stretch')

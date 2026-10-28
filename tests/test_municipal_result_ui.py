@@ -27,6 +27,13 @@ def test_municipal_welcome_examples_and_result_board_followup_history_reset(monk
     assert {'cw_board_cost_chart','cw_board_history_chart'}<={p.key for p in app.get('plotly_chart')}
     text='\n'.join(m.value for m in app.markdown)
     assert all(label in text for label in ('공동 배출 변화','정책별 비용과 제약','지역의 과거 관측','실행 전 확인할 쟁점','사회적 B/C'))
+    app.session_state['dark_mode']=True
+    app.run()
+    assert not app.exception
+    for chart in app.get('plotly_chart'):
+        assert chart.proto.theme==''
+        assert json.loads(chart.proto.spec)['layout']['font']['color']=='#e8eaed'
+    assert app.session_state['cw_reviews'][str(revision)]==review
     app.chat_input(key='cw_message').set_value('예산 5천만원').run()
     assert not app.exception
     new=app.session_state['cw_state'];latest=app.session_state['cw_reviews'][str(new['revision'])]
