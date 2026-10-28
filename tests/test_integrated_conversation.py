@@ -129,7 +129,7 @@ def test_shipped_joint_inventory_is_used_when_legacy_years_are_older():
     assert 'integrated_inventory' in doc['versions']
 
 
-def test_real_ui_puts_joint_species_before_primary_indicator_and_cost_table(monkeypatch):
+def test_real_ui_prioritizes_budget_without_hiding_joint_species(monkeypatch):
     from streamlit.testing.v1 import AppTest
     from clicomap.dashboard import conversation_workspace as ui
     monkeypatch.setattr(ui,'_settings',lambda:(None,False))
@@ -137,6 +137,7 @@ def test_real_ui_puts_joint_species_before_primary_indicator_and_cost_table(monk
     app.chat_input(key='cw_message').set_value('울산 남구에서 이틀 동안 예산 2천만원으로 차량 운행제한과 사업장 가동조정을 비교해줘').run()
     next(b for b in app.button if b.label=='설명용 목표·비용 가정 사용').click().run()
     assert not app.exception and app.session_state['cw_view']=='결과'
-    assert len(app.dataframe[0].value)==9 and len(app.dataframe[1].value)==2
-    assert '효과 근거 필요' in app.dataframe[0].value.to_string()
-    assert not app.metric  # The first result view gives all species equal visibility.
+    assert len(app.dataframe[0].value)==2  # The budget question leads with feasible alternatives.
+    joint=next(d.value for d in app.dataframe if '물질' in d.value.columns and len(d.value)==9)
+    assert '근거 확인 필요' in joint.to_string()
+    assert not app.metric  # All nine species remain together beside the purpose-specific lead.
