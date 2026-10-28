@@ -62,7 +62,7 @@ def _nested_direct(direct):
         direct[s]=(potential,point,bounds)
 
 
-def _grid(profile,species,bundle,native):
+def _grid(profile,species,bundle,plants):
     """Point, finite factor range, source, and the range's actual meaning."""
     catalog=bundle['catalog']
     known=catalog['grid_factors'].get(profile['id'])
@@ -70,7 +70,6 @@ def _grid(profile,species,bundle,native):
         value=_finite(known['coefficients'][species],'발전원 계수',0)
         interval=list(precision_bounds(value,known['rounding_quantum_kg_mwh']))
         return (None if value==0 else value),interval,known['source_id']+' · '+known['locator'],'표시 반올림 경계'
-    plants=native['source_snapshot']['actuals']['plants']['records']
     plant=next((p for p in plants if p['id']==profile['id']),None)
     if plant is not None:
         key=species if species in ('NOx','SOx','TSP') else 'TSP' if species in ('PM2.5','PM10') else None
@@ -89,29 +88,28 @@ def _grid(profile,species,bundle,native):
     return None,None,'해당 발전원·물질 계수 미확보','필수 자료 부족'
 
 
-def assess(data,site,power,actuals,joint_factors,request):
-    r=deepcopy(request)
-    extras=r.pop('joint_control_efficiencies',{})
-    nested=r.pop('fine_particle_boundary_confirmed',False)
-    if type(nested) is not bool:raise ValueError('입경·성분 경계 확인이 필요합니다.')
-    if not isinstance(extras,dict) or set(extras)-set(MASS_SPECIES)-{'NOx','PM2.5'}:
-        raise ValueError('공동 방지효율의 물질을 확인하세요.')
-    # Existing NOx/PM controls remain authoritative and replay unchanged.
-    if set(extras)&{'NOx','PM2.5'}:
-        raise ValueError('NOx·PM2.5 효율은 기존 입력에서 한 번만 지정하세요.')
-    native=assess_combustion_joint(data,site,power,actuals,r)
-    original=native['native_result'];activity=original['activity']
-    controls={**original['inputs']['control_efficiencies'],**extras}
+def flow_ledger(joint_factors,fuel,profiles,plant_records,*,gas_nm3,additional_electric_kwh,
+                controls,delivery_ratio,grid_transfer_confirmed,fine_particle_boundary_confirmed):
+    """Pure shared mass boundary; callers supply their own validated activities.
+
+    The gas quantity is displaced LNG in Nm3, never a fabricated site record.
+    Profiles are alternative upstream scenarios, not separate installations.
+    """
+    if type(grid_transfer_confirmed) is not bool or type(fine_particle_boundary_confirmed) is not bool:
+        raise ValueError('공동 배출 경계 확인은 참·거짓으로 지정하세요.')
+    if not isinstance(controls,dict) or set(controls)-set(MASS_SPECIES):
+        raise ValueError('8종의 방지효율 입력을 확인하세요.')
     for value in controls.values():
         if value is not None:_finite(value,'물질별 방지효율',0,1)
-    catalog=joint_factors['catalog']
-    if catalog['version']!='stationary_joint_factors_v1':raise ValueError('공동 계수 판본 불일치')
-    fuel=catalog['fuel_factors'].get(activity['factor_id'])
+    _finite(delivery_ratio,'발전량→공급비',0,1)
+    if delivery_ratio==0:raise ValueError('발전량→공급비는0보다 커야 합니다.')
+    if joint_factors['catalog']['version']!='stationary_joint_factors_v1':
+        raise ValueError('공동 계수 판본 불일치')
     if fuel is None or fuel['unit']!='kg/1000m3' or fuel['controlled']:
         raise ValueError('지원하는 LNG 보일러·공정로 공동 계수가 필요합니다.')
     if set(fuel['coefficients'])!=set(MASS_SPECIES):raise ValueError('8종 연료 계수 구성 불일치')
-    can_direct=all(x['uncontrolled_potential_replaced_kg'] is not None for x in original['rows'])
-    gas=None if not can_direct else _finite(activity['gas_nm3'],'LNG 활동량',0)/1000
+    nested=fine_particle_boundary_confirmed
+    gas=None if gas_nm3 is None else _finite(gas_nm3,'대체 LNG 활동량',0)/1000
     direct={}
     for species in MASS_SPECIES:
         ef=_finite(fuel['coefficients'][species],'연료 계수',0)
@@ -121,15 +119,15 @@ def assess(data,site,power,actuals,joint_factors,request):
         interval=None if potential is None else [0.,potential] if control is None else [outlet,outlet]
         direct[species]=(potential,outlet,interval)
     if nested:_nested_direct(direct)
-    delta=activity['additional_electric_kwh']
+    delta=additional_electric_kwh
     if delta is not None:delta=_finite(delta,'추가 전력')
-    ratio=original['inputs']['delivery_ratio']
-    transfer=original['inputs']['grid_transfer_confirmed']
+    ratio=delivery_ratio
+    transfer=grid_transfer_confirmed
     ledger=[]
-    for profile in original['selected_grid']:
+    for profile in profiles:
         rowset={}
         for species in MASS_SPECIES:
-            point,factor_bounds,grid_source,basis=_grid(profile,species,joint_factors,native)
+            point,factor_bounds,grid_source,basis=_grid(profile,species,joint_factors,plant_records)
             if species in ('PM10','PM2.5') and '성분' in basis and not nested:
                 factor_bounds=None
             potential,outlet,direct_bounds=direct[species]
@@ -161,7 +159,7 @@ def assess(data,site,power,actuals,joint_factors,request):
         pm=rowset['PM2.5']
         onsite=None if not nested or pm['onsite_outlet_bounds_kg'] is None else [0.,pm['onsite_outlet_bounds_kg'][1]]
         # Signed electricity change must be applied after the nonnegative BC factor bound.
-        _,pm_factor_bounds,grid_source,_=_grid(profile,'PM2.5',joint_factors,native)
+        _,pm_factor_bounds,grid_source,_=_grid(profile,'PM2.5',joint_factors,plant_records)
         bc_factor=None if not nested or pm_factor_bounds is None else [0.,pm_factor_bounds[1]]
         up=[0.,0.] if delta==0 else _scale(bc_factor,delta/1000/ratio) if transfer and delta is not None else None
         bounds=_difference(onsite,up)
@@ -173,6 +171,37 @@ def assess(data,site,power,actuals,joint_factors,request):
             onsite_factor_source='CAPSS VII 부록I: 수치 BC 분율 미제공',grid_factor_source=grid_source,
             bounds_basis='명시한 BC⊆PM2.5의 성분 경계만 적용; BC 점값·성분 분율 추정 아님',
             missing=['BC 수치 분율 미확보']+([] if nested else ['동일 경계 BC⊆PM2.5·PM2.5≤PM10≤TSP 확인 필요'])))
+    return ledger
+
+
+def assess(data,site,power,actuals,joint_factors,request):
+    r=deepcopy(request)
+    extras=r.pop('joint_control_efficiencies',{})
+    nested=r.pop('fine_particle_boundary_confirmed',False)
+    if type(nested) is not bool:raise ValueError('입경·성분 경계 확인이 필요합니다.')
+    if not isinstance(extras,dict) or set(extras)-set(MASS_SPECIES)-{'NOx','PM2.5'}:
+        raise ValueError('공동 방지효율의 물질을 확인하세요.')
+    # Existing NOx/PM controls remain authoritative and replay unchanged.
+    if set(extras)&{'NOx','PM2.5'}:
+        raise ValueError('NOx·PM2.5 효율은 기존 입력에서 한 번만 지정하세요.')
+    native=assess_combustion_joint(data,site,power,actuals,r)
+    original=native['native_result'];activity=original['activity']
+    controls={**original['inputs']['control_efficiencies'],**extras}
+    for value in controls.values():
+        if value is not None:_finite(value,'물질별 방지효율',0,1)
+    catalog=joint_factors['catalog']
+    if catalog['version']!='stationary_joint_factors_v1':raise ValueError('공동 계수 판본 불일치')
+    fuel=catalog['fuel_factors'].get(activity['factor_id'])
+    if fuel is None or fuel['unit']!='kg/1000m3' or fuel['controlled']:
+        raise ValueError('지원하는 LNG 보일러·공정로 공동 계수가 필요합니다.')
+    if set(fuel['coefficients'])!=set(MASS_SPECIES):raise ValueError('8종 연료 계수 구성 불일치')
+    can_direct=all(x['uncontrolled_potential_replaced_kg'] is not None for x in original['rows'])
+    ledger=flow_ledger(joint_factors,fuel,original['selected_grid'],native['source_snapshot']['actuals']['plants']['records'],
+        gas_nm3=None if not can_direct else activity['gas_nm3'],
+        additional_electric_kwh=activity['additional_electric_kwh'],controls=controls,
+        delivery_ratio=original['inputs']['delivery_ratio'],
+        grid_transfer_confirmed=original['inputs']['grid_transfer_confirmed'],
+        fine_particle_boundary_confirmed=nested)
     counts=dict(point_estimates=sum(x['reduction_kg'] is not None for x in ledger),
                 finite_bounds=sum(x['reduction_bounds_kg'] is not None for x in ledger),total=len(ledger))
     doc=dict(schema=1,kind='joint_stationary_case',model=VERSION,title=native['title'],
