@@ -229,8 +229,8 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         return _say(s,prompt)
     if route=='help' or route is None:
         s['clarification']=dict(prompt='어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.',
-            choices=['예산에 맞는 정책 조합을 추천해줘','정책 후보 비교를 하고 싶어요','VOC 공개 자료를 보고 싶어요','나라호 2023년 공개 기록 보기'],reason='지원 분야에 맞는 모델로 연결합니다.')
-        return _say(s,note+'지자체의 정책 후보별 9종 공동 배출·비용과 제약을 비교하고 VOC·육상전력 공개 근거를 검토할 수 있습니다. 공공시설의 실내 정화는 이용자 노출 보호의 보완 검토입니다. 지역 대기농도·건강편익은 추가 근거가 필요한 별도 단계이며 보일러·히트펌프·차량군 등은 세부 모델로 이어갑니다. '+s['clarification']['prompt'])
+            choices=['예산에 맞는 정책 조합을 추천해줘','NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘','차량 운행제한과 사업장 가동조정을 비교해줘','정책 효과의 근거와 과거 관측을 확인하고 싶어요'],reason='검토 목적에 맞춰 지역·기간·예산부터 확인합니다.')
+        return _say(s,note+'예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. '+s['clarification']['prompt'])
     if route=='specialist':
         s['clarification']=dict(prompt='이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.',
             choices=[],reason='서로 다른 물리량을 NOx 후보 순위로 자동 치환하지 않습니다.')

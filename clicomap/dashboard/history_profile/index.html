@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script>
+// Only an anonymous identifier lives in browser storage. No key or chat text.
+const key='clicomap.history.browser.v1';
+let sent=false;
+function send(type,data={}){parent.postMessage({isStreamlitMessage:true,type,...data},'*');}
+window.addEventListener('message',event=>{
+  if(event.source!==parent || event.data?.type!=='streamlit:render' || sent)return;
+  sent=true;
+  let id,persistent=true;
+  const makeId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+  try{
+    id=localStorage.getItem(key);
+    if(!/^[a-f0-9]{32}$/.test(id||'')){id=makeId();localStorage.setItem(key,id);}
+  }catch(_){id=makeId();persistent=false;}
+  send('streamlit:setComponentValue',{value:{id,persistent},dataType:'json'});
+  send('streamlit:setFrameHeight',{height:0});
+});
+send('streamlit:componentReady',{apiVersion:1});
+</script></body></html>

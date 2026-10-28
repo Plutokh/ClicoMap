@@ -1,9 +1,11 @@
 """Everyday policy UX: a short conversation opens a reproducible result workspace."""
 from datetime import datetime
+from copy import deepcopy
 from html import escape
 from zoneinfo import ZoneInfo
 from urllib.parse import urlsplit
 import math
+import sqlite3
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -14,11 +16,12 @@ from clicomap.assistant.conversation_models import validate_result
 from . import planning_data as data
 from .conversation_style import inject
 from .theme import palette,style_fig
+from .conversation_history import HistoryStore,browser_profile,new_id,copy_history
 
 EXAMPLES=[
-    ('단기 고농도 대응','울산 남구에서 예산 2천만원으로 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘'),
-    ('예산별 단일·복합 대안','서울 강남구에서 예산 1억원으로 향후 3년간 어떤 정책을 실행하면 NOx를 가장 많이 줄일 수 있어? 단일 정책과 조합을 비교해줘'),
-    ('여러 물질 함께 검토','울산 남구에서 이틀 동안 차량 운행제한과 사업장 가동조정을 할 때 NOx와 SOx를 함께 비교해줘')]
+    ('예산 안에서 정책 조합 찾기','서울 강남구에서 예산 1억원으로 향후 3년간 어떤 정책을 실행하면 NOx를 가장 많이 줄일 수 있어? 단일 정책과 조합을 비교해줘'),
+    ('감축 목표의 최소 지원금','NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘'),
+    ('고농도 기간의 대응책 비교','울산 남구에서 예산 2천만원으로 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘')]
 
 # Trusted, static UI code only. No question, model output or connection setting
 # is interpolated here. A new result must be visible and announced to keyboard
@@ -29,7 +32,7 @@ requestAnimationFrame(() => {
   if (input?.getAttribute('data-testid') === 'stChatInputTextArea') input.blur();
   const title = document.querySelector('.cw-board-title, .cw-answer h2, .st-key-cw_shell h3');
   if (title) { title.setAttribute('tabindex', '-1'); title.focus({preventScroll: true}); }
-  const main = document.querySelector('[data-testid="stMain"]');
+  const main = document.querySelector('[data-testid="stAppScrollToBottomContainer"], [data-testid="stMain"]');
   if (main) main.scrollTo({top: 0, behavior: 'auto'});
 });
 </script>'''
@@ -62,16 +65,143 @@ def _queue(text):
     st.session_state['cw_pending']=text
 
 
+def _history_ready():
+    """Keep the current session usable while its browser identity arrives."""
+    from clicomap.data_access.paths import DataPaths
+    st.session_state.setdefault('cw_thread_id',new_id())
+    st.session_state.setdefault('cw_transcript',deepcopy(st.session_state['cw_state']['messages']))
+    if 'cw_history_store' not in st.session_state:
+        st.session_state['cw_history_store']=HistoryStore()
+        st.session_state['cw_history_owner']=new_id()
+    elif type(st.session_state['cw_history_store']) is not HistoryStore:
+        # A Streamlit code reload retains session objects from the old class.
+        # Reopen durable data with the current API instead of retaining methods
+        # from the previous module. Preserve ephemeral sessions as well.
+        previous=st.session_state['cw_history_store'];owner=st.session_state['cw_history_owner']
+        try:
+            refreshed=HistoryStore(previous.path)
+            if previous.path is None:
+                copy_history(previous,refreshed,owner)
+            st.session_state['cw_history_store']=refreshed
+        except (OSError,sqlite3.Error,ValueError):
+            st.session_state['cw_history_error']='기록 연결을 새로 준비하지 못했습니다. 현재 대화는 유지했습니다.'
+    profile=browser_profile()
+    if profile and profile['persistent'] and st.session_state.get('cw_history_owner')!=profile['id']:
+        previous=st.session_state['cw_history_store'];owner=st.session_state['cw_history_owner']
+        try:
+            store=HistoryStore(DataPaths.from_environment().output_path('conversation-history/history.sqlite3'))
+            if previous.path is None:copy_history(previous,store,owner,profile['id'])
+            st.session_state.update(cw_history_store=store,cw_history_owner=profile['id'],cw_history_durable=True)
+            st.session_state.pop('cw_history_saved',None)
+            st.session_state.pop('cw_history_error',None)
+        except (OSError,sqlite3.Error,ValueError):
+            st.session_state['cw_history_error']='자동 저장을 준비하지 못해 현재 탭의 기록을 유지하고 있습니다.'
+    elif profile and not profile['persistent']:
+        st.session_state['cw_history_error']='브라우저 저장을 사용할 수 없어 현재 탭에서만 기록을 유지합니다.'
+    # Also retain the conversation already open before this feature was loaded.
+    _save_history()
+
+
+def _save_history():
+    if st.session_state.get('cw_open_analysis'):return
+    state=st.session_state['cw_state']
+    if not st.session_state.get('cw_transcript'):return
+    from clicomap.planning.documents import fingerprint
+    signature=fingerprint(dict(thread=st.session_state['cw_thread_id'],state=state,reviews=st.session_state.get('cw_reviews',{})))
+    if st.session_state.get('cw_history_saved')==signature:return
+    try:
+        st.session_state['cw_history_store'].save(st.session_state['cw_history_owner'],st.session_state['cw_thread_id'],
+            state,st.session_state.get('cw_reviews',{}),st.session_state['cw_transcript'])
+        st.session_state['cw_history_saved']=signature
+        if st.session_state.get('cw_history_durable'):st.session_state.pop('cw_history_error',None)
+    except (OSError,sqlite3.Error,ValueError,TypeError,KeyError):
+        st.session_state['cw_history_error']='기록의 자동 저장을 완료하지 못했습니다. 현재 대화는 유지되며 결과를 파일로 내려받을 수 있습니다.'
+
+
+def _reset_chat():
+    _save_history()
+    st.session_state.update(cw_state=new_state(),cw_thread_id=new_id(),cw_transcript=[],cw_next_view='대화')
+    for key in ('cw_pending','cw_reviews','cw_open_analysis','cw_history_saved','cw_history_select'):
+        st.session_state.pop(key,None)
+
+
+def _open_history(record_id,analysis=False):
+    _save_history()
+    try:
+        saved=st.session_state['cw_history_store'].load(st.session_state['cw_history_owner'],record_id,analysis=analysis)
+    except (OSError,sqlite3.Error,ValueError,KeyError,TypeError):
+        st.session_state['cw_history_error']='이 기록을 열지 못했습니다. 현재 대화는 유지했습니다.';return
+    st.session_state.pop('cw_pending',None)
+    st.session_state.pop('cw_history_select',None)
+    if analysis:
+        st.session_state['cw_open_analysis']=saved
+        st.session_state['cw_next_view']='결과'
+    else:
+        st.session_state.update(cw_state=saved['state'],cw_reviews=saved['reviews'],cw_transcript=saved['transcript'],
+            cw_thread_id=record_id,cw_next_view='대화')
+        st.session_state.pop('cw_open_analysis',None)
+
+
+def _history_page(page=0):
+    st.session_state['cw_history_page']=max(0,page)
+    for key in ('cw_thread_choice','cw_analysis_choice'):st.session_state.pop(key,None)
+
+
+def _history_menu():
+    with st.popover('기록',icon=':material/history:',width='stretch'):
+        st.markdown('**지난 대화와 분석**')
+        st.caption('새 대화를 시작해도 기록은 남습니다. 같은 브라우저와 실행 환경에서 다시 열 수 있습니다.' if st.session_state.get('cw_history_durable') else '현재 탭의 기록입니다. 브라우저 저장이 준비되면 자동으로 보관합니다.')
+        query=st.text_input('기록 검색',placeholder='지역이나 질문으로 찾기',key='cw_history_query',on_change=_history_page)
+        store=st.session_state['cw_history_store'];owner=st.session_state['cw_history_owner']
+        page=st.session_state.get('cw_history_page',0)
+        try:threads=store.threads(owner,query,page*100);analyses=store.analyses(owner,query,page*100)
+        except (OSError,sqlite3.Error,ValueError,TypeError):
+            st.caption('기록 목록을 읽지 못했습니다. 현재 대화는 계속 사용할 수 있습니다.');return
+        if threads:
+            choices={t['id']:t for t in threads}
+            selected=st.selectbox('과거 대화',list(choices),format_func=lambda x,items=choices:items[x]['title']+' · '+items[x]['updated'][5:16].replace('T',' '),key='cw_thread_choice')
+            st.button('대화 이어보기',key='cw_load_thread',on_click=_open_history,args=(selected,),width='stretch')
+        else:st.caption('이 페이지에 표시할 대화가 없습니다.' if page else '아직 저장한 대화가 없습니다.' if not query else '일치하는 대화가 없습니다.')
+        if analyses:
+            choices={a['id']:a for a in analyses}
+            selected=st.selectbox('과거 분석',list(choices),format_func=lambda x,items=choices:items[x]['question'][:38]+' · '+items[x]['saved'][5:16].replace('T',' ')+' · 계산 '+str(choices[x]['revision']),key='cw_analysis_choice')
+            st.button('분석 결과 다시 보기',key='cw_load_analysis',on_click=_open_history,args=(selected,True),width='stretch')
+        else:st.caption('계산을 마친 분석이 여기에 모입니다.')
+        if page or len(threads)==100 or len(analyses)==100:
+            st.caption(f'기록 목록 {page+1}페이지')
+            left,right=st.columns(2)
+            left.button('이전 기록 목록',key='cw_history_previous',disabled=page==0,on_click=_history_page,args=(page-1,),width='stretch')
+            right.button('다음 기록 목록',key='cw_history_next',disabled=len(threads)<100 and len(analyses)<100,on_click=_history_page,args=(page+1,),width='stretch')
+        st.caption('연결 키와 AI 설정은 기록에 포함하지 않습니다.')
+
+
+def _recent_threads():
+    try:threads=st.session_state['cw_history_store'].threads(st.session_state['cw_history_owner'])[:3]
+    except (OSError,sqlite3.Error,ValueError):return
+    if not threads:return
+    st.markdown('**이전 검토 이어가기**')
+    for thread in threads:
+        st.button(thread['title'],key='cw_recent_'+thread['id'],on_click=_open_history,args=(thread['id'],),icon=':material/chat_bubble_outline:',width='stretch')
+
+
 def _send(text,resources,config,use_ai):
+    archived=st.session_state.pop('cw_open_analysis',None)
+    if archived:
+        st.session_state.update(cw_state=deepcopy(archived['state']),cw_reviews=deepcopy(archived['reviews']),
+            cw_transcript=deepcopy(archived['transcript']),cw_thread_id=new_id())
+        if not st.session_state['cw_transcript']:
+            st.session_state['cw_transcript']=[dict(role='user',content=archived['state']['question']),dict(role='assistant',content=archived['state']['result']['summary'])]
     with st.spinner('질문과 자료를 확인하고 있습니다…'):
         state=respond(st.session_state.get('cw_state'),text,resources,config=config,use_llm=use_ai,
             today=datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat())
     st.session_state['cw_state']=state
+    st.session_state['cw_transcript'].extend(deepcopy(state['messages'][-2:]))
     if state.get('result') and state['result']['kind'] in ('comparison','portfolio'):
         reviews=st.session_state.setdefault('cw_reviews',{})
         reviews[str(state['revision'])]=_capture_review(state['result'],state.get('extraction'))
         keep={str(state['revision']),*(str(h['revision']) for h in state['history'])}
         st.session_state['cw_reviews']={k:v for k,v in reviews.items() if k in keep}
+    _save_history()
     st.session_state['cw_next_view']='결과' if state.get('result') else '대화'
     st.rerun()
 
@@ -120,12 +250,13 @@ def _settings():
 
 
 def _welcome():
-    st.markdown('<div class="cw-hero"><div class="cw-kicker">ClicoMap · 지자체 정책 작업실</div><h1>우리 지역의 미세먼지 정책,<br>대화로 검토하세요.</h1><p>지역과 예산, 시행기간을 알려주세요.<br>정책 대안의 비용·공동 배출 변화와 판단 근거를 한 보드에서 비교합니다.</p></div>',unsafe_allow_html=True)
+    st.markdown('<div class="cw-hero"><div class="cw-kicker">ClicoMap · 지자체 정책 작업실</div><h1>어떤 미세먼지 정책을 검토할까요?</h1><p>지역과 예산, 시행기간 또는 감축 목표를 알려주세요.<br>필요한 조건을 함께 확인하고 정책 대안을 비교합니다.</p></div>',unsafe_allow_html=True)
 def _examples():
     with st.container(key='cw_welcome'):
         cols=st.columns(3)
         for i,(title,question) in enumerate(EXAMPLES):
             cols[i].button(title,key=f'cw_example_{i}',help=question,on_click=_queue,args=(question,),width='stretch')
+    st.caption('자동 예산 배분은 경유버스 저감장치·LNG 보일러 지원을 비교합니다. 다른 정책도 질문하면 연결 가능한 모델과 필요한 조건을 안내합니다.')
     st.markdown('<div class="cw-footnote">모르는 값은 비워 두세요. 공개자료·계산값·가정·미확보 항목을 구분해 안내합니다.</div>',unsafe_allow_html=True)
 
 
@@ -139,8 +270,9 @@ def _capabilities():
 
 def _chat(state):
     if not state['messages']:_welcome();return
-    with st.container(height=440,border=False,key='cw_chat_feed',autoscroll=True):
-        for m in state['messages']:
+    with st.container(height=320,border=False,key='cw_chat_feed',autoscroll=True):
+        transcript=st.session_state.get('cw_open_analysis',{}).get('transcript') if st.session_state.get('cw_open_analysis') else st.session_state.get('cw_transcript')
+        for m in (transcript or state['messages']):
             with st.chat_message(m['role'],avatar=':material/eco:' if m['role']=='assistant' else None):st.markdown(m['content'])
     clarification=state.get('clarification')
     if clarification:
@@ -149,6 +281,13 @@ def _chat(state):
             choices=clarification.get('choices',[])
             cols=st.columns(min(2,len(choices))) if choices else []
             for i,choice in enumerate(choices):cols[i%len(cols)].button(choice,key=f'cw_choice_{state["revision"]}_{i}',on_click=_queue,args=(choice,),width='stretch')
+    if state.get('route')=='specialist':
+        st.button('같은 질문으로 세부 모델 열기',key='cw_specialist',type='primary',on_click=_open_specialist)
+    if state.get('result'):
+        st.button('계산 결과 보기',key='cw_show_result',on_click=lambda:st.session_state.update(cw_next_view='결과'))
+
+
+def _interpretation(state):
     extraction=state.get('extraction',{})
     if extraction.get('interpreter') in ('compatible_llm','local_fallback'):
         with st.expander('해석된 조건과 원문 보기'):
@@ -161,10 +300,6 @@ def _chat(state):
             if not extraction.get('ai_updates'):
                 st.caption('이번 AI 응답에서 채택한 조건은 없습니다. 현재 확인된 조건은 로컬 문장 해석으로 유지합니다.')
             st.caption('AI 응답 수신과 조건 채택은 별개입니다. 원문·단위 대조를 통과한 값과 사용자가 확인한 조건만 계산에 연결합니다.')
-    if state.get('route')=='specialist':
-        st.button('같은 질문으로 세부 모델 열기',key='cw_specialist',type='primary',on_click=_open_specialist)
-    if state.get('result'):
-        st.button('계산 결과 보기',key='cw_show_result',on_click=lambda:st.session_state.update(cw_next_view='결과'))
 
 
 def _open_specialist():
@@ -292,6 +427,7 @@ def _conditions(state):
 def render():
     inject()
     st.session_state.setdefault('cw_state',new_state())
+    _history_ready()
     if st.session_state.get('cw_expert'):
         if st.button('대화 작업실로 돌아가기',key='cw_back'):
             st.session_state['cw_expert']=False;st.rerun()
@@ -302,12 +438,14 @@ def render():
             st.session_state['assistant_workflow']='기존 정책 분석'
         legacy();return
     with st.container(key='cw_shell'):
-        left,middle,right=st.columns([6,1.5,1.5],vertical_alignment='center')
+        left,middle,history,right=st.columns([4.5,1.5,1.5,1.5],vertical_alignment='center')
         with left:st.markdown('<div class="cw-intro">정책 작업실 · 대화에서 결과까지</div>',unsafe_allow_html=True)
         with middle:
             if st.button('새 대화',key='cw_new',icon=':material/add:',width='stretch'):
-                st.session_state['cw_state']=new_state();st.session_state['cw_next_view']='대화';st.session_state.pop('cw_pending',None);st.session_state.pop('cw_reviews',None);st.rerun()
+                _reset_chat();st.rerun()
+        with history:_history_menu()
         with right:config,use_ai=_settings()
+        if st.session_state.get('cw_history_error'):st.caption(st.session_state['cw_history_error'])
         resources,errors=_resources()
         for err in errors:st.caption(err)
         pending=st.session_state.pop('cw_pending',None)
@@ -315,19 +453,25 @@ def render():
         transition=st.session_state.pop('cw_next_view',None)
         if transition:st.session_state['cw_view']=transition
         st.session_state.setdefault('cw_view','대화')
-        state=st.session_state['cw_state']
+        archived=st.session_state.get('cw_open_analysis')
+        state=archived['state'] if archived else st.session_state['cw_state']
+        if archived:
+            st.info('과거 분석 기록을 보고 있습니다. 질문을 보내면 이 분석의 조건으로 새 대화를 시작하며 원래 기록은 유지합니다.')
         st.segmented_control('작업공간',['대화','결과','조건·근거'],required=True,key='cw_view',label_visibility='collapsed',width='stretch')
         view=st.session_state['cw_view']
         if view=='결과':
             if state.get('result'):
-                review=st.session_state.get('cw_reviews',{}).get(str(state['revision']))
+                reviews=archived['reviews'] if archived else st.session_state.get('cw_reviews',{})
+                review=reviews.get(str(state['revision']))
                 if state['result']['kind'] in ('comparison','portfolio') and review is None:
                     review=_capture_review(state['result'],state.get('extraction'))
-                    st.session_state.setdefault('cw_reviews',{})[str(state['revision'])]=review
+                    if not archived:st.session_state.setdefault('cw_reviews',{})[str(state['revision'])]=review
                 _result(state['result'],review)
             else:st.info('아직 이 질문의 계산 결과가 없습니다. 대화에서 필요한 조건을 정리해 주세요.')
         elif view=='조건·근거':_conditions(state)
         else:_chat(state)
+        if not state['messages'] and not archived:
+            _examples();_recent_threads();_capabilities()
         if state.get('history'):
             with st.expander('이전 계산 기록'):
                 selected=st.selectbox('이전 계산 선택',range(len(state['history'])),format_func=lambda i:f"계산 {state['history'][i]['revision']} · {state['history'][i]['result']['title']}",key='cw_history_select')
@@ -335,10 +479,7 @@ def render():
                 st.caption('이전 입력으로 계산한 기록입니다. 현재 질문의 결과와 구분합니다.')
                 old_revision=state['history'][selected]['revision']
                 st.write(old['summary']);_downloads(old,'cw_past_'+str(old_revision),st.session_state.get('cw_reviews',{}).get(str(old_revision)))
-        prompt=st.chat_input('정책을 설명하거나, 바꾸고 싶은 조건을 알려주세요',key='cw_message',max_chars=4000)
-        if prompt:_send(prompt,resources,config,use_ai)
-        if not state['messages']:
-            _examples();_capabilities()
+        if view=='대화':_interpretation(state)
         st.markdown('<div class="cw-footnote">'+('AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.')+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)
@@ -347,3 +488,7 @@ def render():
             # script for consecutive calculations in the same result view.
             marker=f'// cw revision {revision}, view {int(transition=="조건·근거")}\n'
             st.html(RESULT_FOCUS_SCRIPT.replace('requestAnimationFrame(',marker+'requestAnimationFrame(',1),unsafe_allow_javascript=True)
+    # Root-level Streamlit chat input is pinned to the viewport. Evidence and
+    # long reports can grow without pushing the composer out of reach.
+    prompt=st.chat_input('지역·예산·기간을 적어주세요. 결과를 본 뒤 조건을 바꿔도 됩니다.',key='cw_message',max_chars=4000)
+    if prompt:_send(prompt,resources,config,use_ai)

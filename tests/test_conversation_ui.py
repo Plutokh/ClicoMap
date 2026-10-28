@@ -1,6 +1,7 @@
 import pytest
 from pathlib import Path
 from streamlit.testing.v1 import AppTest
+from streamlit.proto.RootContainer_pb2 import RootContainer
 from clicomap.dashboard import conversation_workspace as ui
 
 
@@ -16,9 +17,10 @@ def submit(a,text):return a.chat_input(key='cw_message').set_value(text).run()
 
 def test_welcome_chat_auto_results_conditions_and_downloads(app):
     assert not app.exception and len(app.chat_input)==1
-    assert any('대화로 검토' in m.value for m in app.markdown)
-    nodes=list(app)
-    assert nodes.index(app.chat_input[0])<nodes.index(app.button(key='cw_example_0'))
+    assert any('어떤 미세먼지 정책' in m.value for m in app.markdown)
+    # Root-level input is rendered in Streamlit's pinned bottom block.
+    bottom=app._tree.children[RootContainer.BOTTOM]
+    assert app.chat_input[0] in list(bottom)
     submit(app,'나라호 2023년 공개 기록의 전력당 보고 요금은?')
     assert not app.exception and app.session_state['cw_view']=='결과'
     result=app.session_state['cw_state']['result'];assert result['kind']=='shore'
