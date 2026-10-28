@@ -128,5 +128,21 @@ def test_standalone_catalog_and_digest_integrity(tmp_path):
     assert material['versions']['raw_originals_required_for_runtime'] is False
     assert len(material['versions']['reused_derivatives_absent'])==5
     assert assess(material,request())['best_ids']
+    for name in ('catalog.json','manifest.json'):
+        path=target/name;path.write_bytes(path.read_bytes().replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))
+    assert load_portfolio(tmp_path)==material
     (target/'catalog.json').write_bytes((target/'catalog.json').read_bytes()+b' ')
     with pytest.raises(ValueError,match='해시'):load_portfolio(tmp_path)
+
+
+def test_reused_derived_json_allows_verified_line_endings_but_rejects_content_change(tmp_path):
+    from clicomap.data_access.paths import REPOSITORY
+    target=tmp_path/FOLDER;target.mkdir(parents=True)
+    for name in ('catalog.json','manifest.json'):(target/name).write_bytes((REPOSITORY/FOLDER/name).read_bytes())
+    item=next(i for i in load_portfolio()['catalog']['reused'] if 'vehicle_activity' in i['path'])
+    path=tmp_path/item['path'];path.parent.mkdir(parents=True)
+    raw=(REPOSITORY/item['path']).read_bytes().replace(b'\r\n',b'\n')
+    path.write_bytes(raw);assert len(load_portfolio(tmp_path)['versions']['reused_derivatives_absent'])==4
+    path.write_bytes(raw.replace(b'\n',b'\r\n'));assert load_portfolio(tmp_path)['catalog']
+    path.write_bytes(raw+b' ')
+    with pytest.raises(ValueError,match='변경'):load_portfolio(tmp_path)

@@ -52,22 +52,27 @@
   ],
   "reused": [
     {
+      "lf_normalized_sha256": "418092ad983192ecd12c7ca6393a55b34a887fe638f75924697a47030e37f095",
       "path": "data/road_expansion/2026-10-22/reviewed_factors.json",
       "sha256": "418092ad983192ecd12c7ca6393a55b34a887fe638f75924697a47030e37f095"
     },
     {
+      "lf_normalized_sha256": "f7406b273981d24ce4ad177fe0a7e61c43e0ec8b455720b5f64f6ef1abf75908",
       "path": "data/vehicle_activity/2026-10-25/reviewed_activity.json",
       "sha256": "f7406b273981d24ce4ad177fe0a7e61c43e0ec8b455720b5f64f6ef1abf75908"
     },
     {
+      "lf_normalized_sha256": "ba1ab174c6991943429ba9a6ccccbe0548c660fe036d8ae53ad5e818065ea3c0",
       "path": "data/burner_profiles/2026-10-23/source_manifest.json",
       "sha256": "ba1ab174c6991943429ba9a6ccccbe0548c660fe036d8ae53ad5e818065ea3c0"
     },
     {
+      "lf_normalized_sha256": "ab1eda2ef5bdd32ba1ac0f6b28b7d9902ec3245eda003b3587fb726bbd5f2b5b",
       "path": "data/burner_profiles/2026-10-23/profiles.json",
       "sha256": "ab1eda2ef5bdd32ba1ac0f6b28b7d9902ec3245eda003b3587fb726bbd5f2b5b"
     },
     {
+      "lf_normalized_sha256": "c04f7940aa567d6c1d33b9b6b75796cadcbf7d171b39111cbd747834529e884b",
       "path": "data/burner_profiles/2026-10-23/heating_context.json",
       "sha256": "c04f7940aa567d6c1d33b9b6b75796cadcbf7d171b39111cbd747834529e884b"
     }
