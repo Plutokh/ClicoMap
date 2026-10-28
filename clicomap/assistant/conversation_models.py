@@ -268,13 +268,16 @@ def shore(f,r,question,today):
 
 from .portfolio import portfolio
 from .support_requirements import evaluate as support_requirements
-MODELS={'comparison':comparison,'portfolio':portfolio,'indoor':indoor,'voc':voc,'shore':shore,'requirements':support_requirements}
+from .calendar_policy import evaluate as calendar_policy
+MODELS={'comparison':comparison,'portfolio':portfolio,'indoor':indoor,'voc':voc,'shore':shore,'requirements':support_requirements,'calendar':calendar_policy}
 
 
 def validate_result(result):
     if not isinstance(result,dict):raise ValueError('계산 결과를 확인하세요.')
     if result.get('adapter_request',{}).get('fields',{}).get('unmodeled_conditions'):
         raise ValueError('미연결 제약이 남은 요청을 조건 충족 수치 결과로 표시할 수 없습니다.')
+    if result.get('kind')!='shore' and result.get('adapter_request',{}).get('fields',{}).get('evidence_preference')=='observed_only':
+        raise ValueError('실측만 사용 요청을 대용 가정의 정책효과 계산으로 표시할 수 없습니다.')
     unsigned=deepcopy(result);seal=unsigned.pop('seal',None)
     if fingerprint(unsigned)!=seal:raise ValueError('계산 기록이 변경되었습니다. 다시 계산해 주세요.')
     doc=result['document'];kind=result['kind']
@@ -287,6 +290,9 @@ def validate_result(result):
         validate(doc)
     elif kind=='requirements':
         from clicomap.planning.support_requirements import validate
+        validate(doc)
+    elif kind=='calendar':
+        from clicomap.planning.calendar_policy import validate
         validate(doc)
     elif kind=='portfolio':
         if doc.get('model')=='fixed_execution_effects_v1':from clicomap.planning.fixed_policy import validate
@@ -306,7 +312,9 @@ def validate_result(result):
         columns=None if doc['kind']=='integrated_policy_comparison' else ['sgg_code','year','sector','nox_tpy']
         resources=dict(capss=pd.DataFrame(doc['baseline'],columns=columns),
             regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])],versions=doc['versions'])
-    elif kind in ('portfolio','requirements'):resources=dict(portfolio=doc['source_snapshot'],regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])])
+    elif kind in ('portfolio','requirements','calendar'):
+        resources=dict(portfolio=doc['source_snapshot'],regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])])
+        if kind=='calendar':resources['seasonal']=dict(profile=doc['source_snapshot']['profile'],versions=doc['source_snapshot']['seasonal_versions'])
     elif kind=='shore':resources={'shore':doc['source_snapshot']}
     else:resources={kind:dict(records=doc['reference_snapshot'],manifest=doc['source_snapshot'],versions=doc['data_versions'])}
     gateway=result['adapter_request']

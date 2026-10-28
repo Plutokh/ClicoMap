@@ -58,6 +58,9 @@ def _resources():
     from clicomap.data_access.policy_portfolio import load_portfolio
     try:resources['portfolio']=load_portfolio()
     except (OSError,ValueError,KeyError):errors.append('실행 정책의 공개 단가·계수 자료를 준비하지 못했습니다.')
+    from clicomap.data_access.seasonal_activity import load_seasonal_activity
+    try:resources['seasonal']=load_seasonal_activity()
+    except (OSError,ValueError,KeyError):errors.append('달력 평가의 월별 가스 이용 자료를 준비하지 못했습니다.')
     return resources,errors
 
 
@@ -196,7 +199,7 @@ def _send(text,resources,config,use_ai):
             today=datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat())
     st.session_state['cw_state']=state
     st.session_state['cw_transcript'].extend(deepcopy(state['messages'][-2:]))
-    if state.get('result') and state['result']['kind'] in ('comparison','portfolio','requirements'):
+    if state.get('result') and state['result']['kind'] in ('comparison','portfolio','requirements','calendar'):
         reviews=st.session_state.setdefault('cw_reviews',{})
         reviews[str(state['revision'])]=_capture_review(state['result'],state.get('extraction'))
         keep={str(state['revision']),*(str(h['revision']) for h in state['history'])}
@@ -320,6 +323,13 @@ def _downloads(result,prefix='cw',review=None):
 
 
 def _result(result,review=None):
+    if result['kind']=='calendar':
+        from .calendar_policy_board import render
+        if review is None:review=_capture_review(result,st.session_state.get('cw_state',{}).get('extraction'))
+        if review['result']!=result:raise ValueError('달력 평가와 검토 기록이 다릅니다.')
+        render(review);_downloads(result,review=review)
+        st.button('조건을 바꿔 다시 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        return
     if result['kind']=='requirements':
         from .support_requirements_board import render
         if review is None:review=_capture_review(result,st.session_state.get('cw_state',{}).get('extraction'))
@@ -470,7 +480,7 @@ def render():
             if state.get('result'):
                 reviews=archived['reviews'] if archived else st.session_state.get('cw_reviews',{})
                 review=reviews.get(str(state['revision']))
-                if state['result']['kind'] in ('comparison','portfolio','requirements') and review is None:
+                if state['result']['kind'] in ('comparison','portfolio','requirements','calendar') and review is None:
                     review=_capture_review(state['result'],state.get('extraction'))
                     if not archived:st.session_state.setdefault('cw_reviews',{})[str(state['revision'])]=review
                 _result(state['result'],review)

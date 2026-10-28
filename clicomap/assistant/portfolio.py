@@ -137,6 +137,9 @@ def _portfolio_v1(fields,resources,question,today):
 def portfolio(fields,resources,question,today):
     if fields.get('view_purpose') or fields.get('execution_mode'):
         _check_policy_scope(fields,question);_check_cost_inputs(fields)
+    if fields.get('calendar_mode')=='execution_v1':
+        from .calendar_policy import evaluate
+        return evaluate(fields,resources,question,today)
     if fields.get('execution_mode')=='fixed':
         from .fixed_policy import evaluate
         return evaluate(fields,resources,question,today)

@@ -101,7 +101,7 @@ def physical_values(key,text,context=''):
         values=[number_value(m[1])*factor for p in patterns for m in re.finditer(p,t,re.I)]
         values.extend(number_value(m[1]) for m in re.finditer(r'(?:기존|기준)\s*(?:보일러\s*)?(?:열)?효율\s*'+n+r'(?![\d.%])',t,re.I) if number_value(m[1])<=1)
         return values
-    elif key=='lead_days':patterns=[r'(?:설치\s*)?(?:준비기간|준비|소요기간|착수지연)\s*'+n+r'\s*일']
+    elif key=='lead_days':patterns=[r'(?:설치\s*)?(?:준비\s*(?:기간)?|소요\s*기간|착수\s*지연)\s*(?:는|은|이|가|:)?\s*'+n+r'\s*일']
     return [number_value(m[1])*factor for p in patterns for m in re.finditer(p,t,re.I)]
 
 

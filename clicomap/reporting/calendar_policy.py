@@ -1,0 +1,114 @@
+"""One source of calendar-board and portable-report values; no model recomputation."""
+import csv
+from html import escape
+import io
+import json
+from urllib.parse import urlsplit
+
+from clicomap.scenarios.emission_inventory import SPECIES
+from .policy_portfolio import number,KINDS
+
+STATUS={'pass':'조건 내 충족','fail':'미충족','unknown':'근거 확인 필요','not_set':'미설정'}
+SHAPES={'national_monthly':'전국2025 가정용 월별 비중 전용','uniform_daily':'연간 연료의 일별 균등 사용 가정'}
+
+
+def selected(doc):return next((p for p in doc['candidates'] if p['id']==doc['display_plan_id']),None)
+
+
+def summary(doc):
+    p=selected(doc);r=doc['request']
+    if p is None:return ('필수 물질의 효과 근거가 부족해 판정을 보류합니다. 미평가 물질을0으로 두지 않습니다.' if doc['status']=='required_effect_unknown' else '선언한 예산·물량·목표와 연결 후보 범위에서는 조건을 만족하는 안을 찾지 못했습니다. 다른 정책 전체가 불가능하다는 뜻은 아닙니다.')
+    label={'fixed_effect':'지정한 실행안','min_cost':'계수 확보 후보 안의 최소 지원규모 안','max_reduction':'예산 안의 조건부 우선안'}[r['mode']]
+    text=label+'은 '+p['name']+'이며 지원예약액은 '+number(p['public_cost_krw']/10000)+'만원입니다. '
+    failed=[k for k,v in p['constraint_flags'].items() if v=='fail']
+    if failed:text+='입력한 '+', '.join({'budget':'예산','quantity':'물량 상한','mix':'조합 제한','targets':'물질 목표'}[k] for k in failed)+'을 충족하지 않습니다. '
+    if doc.get('complete_menu_optimal') is False:text+='필수 효과가 미평가인 후보는 산정에서 제외되어 전체 연결 후보의 최적해는 확인 전입니다. '
+    return text+'평가창 '+r['start']+'~'+r['end']+'의 준비 시차·계절별 연료 이용을 반영한 조건부 계산입니다. 현재 관내 지원자격·재고·시공 가능성과 실제 전체 사업비는 확인 전입니다.'
+
+
+def plans(doc):
+    return [dict(대안=p['name'],구성=KINDS[p['kind']],버스_대=p['quantities'][0],보일러_대=p['quantities'][1],공공지원예약액_원=p['public_cost_krw'],
+        예산=STATUS[p['constraint_flags']['budget']],물량상한=STATUS[p['constraint_flags']['quantity']],물질목표=STATUS[p['constraint_flags']['targets']],
+        표시안=p['id']==doc['display_plan_id'],실행적격='현재 현장 확인 전') for p in doc['candidates']]
+
+
+def effects(doc):
+    return [dict(대안=p['name'],물질=s,최소경우_순감축_t=p['minimum_reductions'][s],최대경우_순감축_t=p['maximum_reductions'][s],
+        상태='추가 효과 근거 필요' if p['minimum_reductions'][s] is None else '조건부 증가' if p['minimum_reductions'][s]<0 else '조건부 산정',
+        기준='월별 이용 분포·고정속도 경우의 대조 · 통계적 신뢰구간 아님') for p in doc['candidates'] for s in SPECIES]
+
+
+def energy(doc):
+    return [dict(대안=p['name'],연료분포=SHAPES[shape],기준_가스_m3=v['reference_gas_m3'],대안_가스_m3=v['policy_gas_m3'],
+        절감_가스_m3=v['gas_reduction_m3'],연료_변동비절감_원=v['variable_cost_reduction_krw'],단가_원_m3=doc['request']['gas_price_krw_m3'],비용범위=v['price_basis'])
+        for p in doc['candidates'] for shape,v in p['energy_by_shape'].items()]
+
+
+def targets(doc):
+    p=selected(doc)
+    return [dict(물질=s,최소목표_t=v,계산_최소경우_t=None if p is None else p['minimum_reductions'][s],
+        판정='판정 보류' if p is None or p['minimum_reductions'][s] is None else '설계 조건 내 충족' if p['minimum_reductions'][s]>=v-1e-12 else '미충족') for s,v in doc['request']['minimum_tonnes'].items()]
+
+
+def present_review(review):
+    from .municipal_brief import validate
+    validate(review);doc=review['result']['document'];r=doc['request']
+    purpose={'fixed_effect':'지정 실행량의 효과','min_cost':'목표의 필요 지원규모','max_reduction':'예산 안의 실행 조합'}[r['mode']]
+    return dict(title=r['region_name']+' · '+purpose,purpose=purpose,best=selected(doc),summary=review['result']['summary'],plans=plans(doc),effects=effects(doc),
+        targets=targets(doc),energy=energy(doc),monthly=doc['unit_response']['monthly_unit_activity'],record_id=review['result']['seal'][:12])
+
+
+def _render(result,history,packet,trace=None):
+    doc=result['document'];r=doc['request'];esc=lambda v:escape(str(v),quote=True)
+    def table(rows):
+        if not rows:return '<p>설정한 항목 없음</p>'
+        keys=list(rows[0])
+        def cell(v):
+            if v is None:return '미입력·추가 근거 필요'
+            if type(v) is bool:return '예' if v else '아니오'
+            return json.dumps(v,ensure_ascii=False,sort_keys=True) if isinstance(v,(dict,list)) else str(v)
+        return '<div class="scroll"><table><tr>'+''.join('<th>'+esc(k)+'</th>' for k in keys)+'</tr>'+''.join('<tr>'+''.join('<td>'+esc(cell(row.get(k)))+'</td>' for k in keys)+'</tr>' for row in rows)+'</table></div>'
+    section=lambda title,body:'<section><h2>'+esc(title)+'</h2>'+body+'</section>'
+    from .portfolio_evidence import cost_components,diagnostics,components
+    body=section('실제 평가 일정과 실행 대안',table(plans(doc)))
+    body+=section('물질별 목표와9종 공동 배출 변화',table(targets(doc))+table(effects(doc)))
+    body+=section('연료량·변동비 절감 · 공공지원금과 별도',table(energy(doc)))
+    body+=section('월별 대당 활동량 · 측정값이 아닌 계산',table(doc['unit_response']['monthly_unit_activity']))
+    body+=section('비용의 부담주체와 공개 지원표 범위',table(cost_components(doc)))
+    body+=section('알려진 부분 효과·추가 근거',table(components(doc))+table(diagnostics(doc)))
+    body+=section('입력·자료·가정',table(result['inputs']))
+    body+=section('적용 범위와 한계','<ul>'+''.join('<li>'+esc(x)+'</li>' for x in result['limitations'])+'</ul>')
+    if trace:body+=section('원문 해석과 계산 전달',table(trace['rows']))
+    if history:body+=section('과거 PM2.5 관측 · 이번 정책효과와 별도',table([dict(월=m['month'],PM25_ug_m3=m['pm25'],유효일=m['valid_days'],달력일=m['expected_days']) for m in history['monthly']])+'<p>'+esc(history['reason'])+'</p>'+'<p>'+esc(' · '.join(history['notes']))+'</p>')
+    sources=[*doc['source_snapshot']['catalog']['sources'],doc['source_snapshot']['profile']['source']]
+    body+=section('공개 출처와 자료 해시',''.join('<p><a href="'+esc(s['url'])+'">'+esc(s['title'])+'</a><br>SHA256 '+esc(s['sha256'])+'</p>' for s in sources if urlsplit(s['url']).scheme in ('http','https')))
+    payload=json.dumps(packet,ensure_ascii=False,indent=2,sort_keys=True,allow_nan=False)
+    html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>실제 일정의 정책 검토</title><style>body{max-width:1440px;margin:30px auto;padding:0 24px;font:14px/1.7 system-ui;background:#f3f6f8;color:#182f3c}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}section{background:white;border:1px solid #d6e0e6;border-top:3px solid #247eaa;padding:18px;min-width:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}td,th{padding:7px;border-bottom:1px solid #d6e0e6;text-align:left}pre,p{overflow-wrap:anywhere}pre{white-space:pre-wrap}@media(max-width:780px){.grid{grid-template-columns:1fr}}@media print{.grid{display:block}section{break-inside:avoid}}</style><h1>'+esc(r['region_name'])+' · 실제 일정의 정책 검토</h1><p>'+esc(result['summary'])+'</p><main class="grid">'+body+'</main><details><summary>전체 재현 기록</summary><pre>'+esc(payload)+'</pre></details></html>'
+    buf=io.StringIO(newline='');writer=csv.writer(buf);writer.writerow(['구분','안','정책','물질','지표','값','단위','근거'])
+    def emit(values):writer.writerow([json.dumps({'text':v},ensure_ascii=False) if isinstance(v,str) else json.dumps(v,ensure_ascii=False,sort_keys=True) if isinstance(v,(dict,list)) else v for v in values])
+    for p in doc['candidates']:
+        emit(['실행안',p['name'],'','','지원예약액',p['public_cost_krw'],'원','일회 반영 · 실제 총사업비 아님'])
+        for a,q in zip(doc['unit_response']['actions'],p['quantities']):emit(['실행 대수',p['name'],a['name'],'','대수',q,'대',a['capacity_basis']])
+        for case,values in p['scenario_effects_kg'].items():
+            for s,v in values.items():emit(['공동 배출 변화',p['name'],'',s,case,'효과 근거 필요' if v is None else v,'kg','공개 계수·활동 가정의 계산 · 미평가 물질은0 아님'])
+        for shape,v in p['energy_by_shape'].items():
+            for key,unit in [('reference_gas_m3','m³'),('policy_gas_m3','m³'),('gas_reduction_m3','m³'),('variable_cost_reduction_krw','원')]:emit(['연료량·변동비',p['name'],'','',SHAPES[shape]+' '+key,v[key],unit,v['price_basis']])
+    for row in doc['unit_response']['monthly_unit_activity']:emit(['월별 대당 활동','','','',str(row['year'])+'-'+str(row['month']),row,'','계산 활동량 · 관내 실측 아님'])
+    for item in result['inputs']:emit(['입력·가정','','','',item['label'],item['value'],item['unit'],item['basis']+'; '+item['source']])
+    if history:
+        for m in history['monthly']:emit(['과거 관측·정책효과 아님',r['region_name'],'','PM2.5',m['month'],m['pm25'],'µg/m³',f"유효{m['valid_days']}/{m['expected_days']}일"])
+    content=buf.getvalue().encode('utf-8-sig')
+    if trace:
+        from clicomap.assistant.interpretation import append_csv
+        content=append_csv(content,trace)
+    return dict(html=html,csv=content,json=payload)
+
+
+def exports_result(result):
+    from clicomap.assistant.conversation_models import validate_result
+    validate_result(result);return _render(result,None,result)
+
+
+def exports_review(review):
+    from .municipal_brief import validate
+    validate(review);return _render(review['result'],review['observations'],review,review.get('interpretation'))

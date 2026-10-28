@@ -1,0 +1,1748 @@
+{
+  "version": 1,
+  "targeted_not_blind": true,
+  "live_ai": false,
+  "before_metadata": {
+    "corpus_sha256": "6c9d7afce5e1094fc254d6520ad01eacca01684e9e473881c79eaf1255764bfd",
+    "live_ai": false,
+    "warnings": []
+  },
+  "after_metadata": {
+    "live_ai": false,
+    "warnings": [],
+    "code_hashes": {
+      "clicomap\\assistant\\__init__.py": "6738d49c576fe5dfd456a0897ba8fe85fb6619685f4952c4c50927c9de1bfab4",
+      "clicomap\\assistant\\boiler.py": "67dbe8209ff60c546c2f3c2a56554a15d5b10e961fb9816afff283111b7666be",
+      "clicomap\\assistant\\calendar_intake.py": "4df74d66a54e1fe9f287738ef8633d209595ee47121e788a86dd468d9aea1e83",
+      "clicomap\\assistant\\calendar_policy.py": "7f733dfde185addb93d9849da998f0046cb5c397ce5c24b724f77a75b1db6347",
+      "clicomap\\assistant\\constraint_intake.py": "b33b21ccacce011a895e16d6325a241d6b1ef8654bd7bb39b728c2a698134a26",
+      "clicomap\\assistant\\conversation.py": "df145bc8ce8e6da98ce4ff864feac12b66ef9abe7ec949a68251f2767c874d75",
+      "clicomap\\assistant\\conversation_models.py": "4f891c7055ca0006e0ff2570e11cbf18953d8798b6f0e8aa62d8b83ce6f124b1",
+      "clicomap\\assistant\\conversation_parse.py": "d9502db04a27b22b6e57d133b3016cccde31835c8f3e80ede40d6ae59df13892",
+      "clicomap\\assistant\\cooking.py": "dd108e641f8d7b391245ae5ab2b59107d1b2939c6d6516f1e487a096fa85dee1",
+      "clicomap\\assistant\\decision_context.py": "5d5e919cc000f395a9cdd63c33816574a2f46b11814bec4eff6afa901e37d3f9",
+      "clicomap\\assistant\\demo.py": "269dbf9df8020cbb6f06b44efd23d711896ff597e857d54806300b3e2a00e5d2",
+      "clicomap\\assistant\\engine.py": "32de2a650b159657fd394e8e5f79521c63b461f4bda09e510e0752677713f088",
+      "clicomap\\assistant\\evidence_intake.py": "df3158772c61c22fb385a218717e5a286bd121b7ab2551bf10b54c2a7461b5fd",
+      "clicomap\\assistant\\extraction_grounding.py": "9a8a04c132553a2be187f0bde6a55f7c39c25476afbbdeec4bb50b3305fd6b62",
+      "clicomap\\assistant\\farm_flux.py": "1f172f0753fcd56b70e5d77822c5cf88196a2937bb2e0f236d491f8449789e95",
+      "clicomap\\assistant\\fixed_policy.py": "9317f919e65580015bcef11a0f4a9035e2a2667dbbfad5ef5117b2a8cae5ffa7",
+      "clicomap\\assistant\\heating.py": "4dcf3b9e7fbebcd256987fa1e4ba1ed5b707657b3d5d4c41aa4b5e1c7cf9065a",
+      "clicomap\\assistant\\indoor.py": "475ef6fa7a05e4f3055e580f6ac57259b5140ce701d666b75e3e963328db94d4",
+      "clicomap\\assistant\\interpretation.py": "6d53c38222089350b359305adb61e944fa416882dd21ab734a68db0afa8b7906",
+      "clicomap\\assistant\\language.py": "bf19a3ad19a9713f92c562ebd5a6ccc9387b9d95b951fddad5e9032a52b7654a",
+      "clicomap\\assistant\\novice_language.py": "669a51cf76c73908fe7f5eb45181a31d03c73813545624dd24ab2f46f9a7bb0c",
+      "clicomap\\assistant\\policies.py": "b0bb3c2f11d227b11e0ef8a8fbc08978bb1e38fbab0501e2dc2f47cbaf214a10",
+      "clicomap\\assistant\\policy_constraints.py": "e1304cb897e3de1d5a5357ac5150e596824e3b3fa512b79f92de25cfd37883f9",
+      "clicomap\\assistant\\portfolio.py": "d27edaa9c7f5a9c65c82df96740feb30efdd5a410a11b1238c74cc530ba8d86a",
+      "clicomap\\assistant\\portfolio_parse.py": "cf35bc6e71ae27b48936a37dfdbc3de1facf49cbdafccdf21e79eb9f490caa05",
+      "clicomap\\assistant\\provider.py": "d280f1da30004006db9049e42bc03604d90ee906259327169016cd691b4ba212",
+      "clicomap\\assistant\\region_intake.py": "40010530bfe9e3a3e65c3cda68d7147dd1228876aa7903c5e0ecb0b188ef2a73",
+      "clicomap\\assistant\\road_dust.py": "a318d4b855c2d0427d8cb7a4d0b0d97f56ab479d0f7dd35da81ca541c3e06f48",
+      "clicomap\\assistant\\scope_waivers.py": "8f51a31a7c2f0fdb8bc8829531e0b0c9d2494ca7e3dba93348e2799f6311e763",
+      "clicomap\\assistant\\shore_power.py": "8944ace6286db0ab109e360066a272ec992019ed31bb61645f900093094c1de4",
+      "clicomap\\assistant\\support_requirements.py": "034dbbe3fe2c6c152c4556b27560b2f82b094185e47ef5b0a2a926d85371aa19",
+      "clicomap\\assistant\\voc.py": "0eacd743ba7baab57642dc4d4cad4b6a3c25ebb4e49d82214a1fa1141d856b58"
+    }
+  },
+  "before": [
+    {
+      "id": "P01",
+      "question": "대용값 가정을 사용하지 말아줘",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P01",
+      "question": "대용값 가정을 사용하지 말아줘",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P02",
+      "question": "대용값 가정을 사용하면 안 돼",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P02",
+      "question": "대용값 가정을 사용하면 안 돼",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P03",
+      "question": "대용값 가정을 사용하고 싶지 않아",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P03",
+      "question": "대용값 가정을 사용하고 싶지 않아",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P04",
+      "question": "대용값 가정을 확인해도 동의한 건 아니야",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P04",
+      "question": "대용값 가정을 확인해도 동의한 건 아니야",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P05",
+      "question": "대용값 가정을 사용할까요?",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P05",
+      "question": "대용값 가정을 사용할까요?",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P06",
+      "question": "대용값 가정을 사용하는 게 맞는지 궁금해",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P06",
+      "question": "대용값 가정을 사용하는 게 맞는지 궁금해",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P07",
+      "question": "실측 자료만 사용해줘. 가정은 넣지 마",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "view_purpose": "evidence"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1"
+      },
+      "result_kind": null,
+      "answer": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+      "clarification": {
+        "prompt": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교",
+          "현장 물량을 입력할게요"
+        ],
+        "reason": "필요 물량·지원규모의 역산과 실제 실행 가능한 정책 추천을 구분합니다."
+      }
+    },
+    {
+      "id": "P07",
+      "question": "실측 자료만 사용해줘. 가정은 넣지 마",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "view_purpose": "evidence"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P08",
+      "question": "가정과 대용값 없이 실제 자료만으로 계산해줘",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {},
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1"
+      },
+      "result_kind": null,
+      "answer": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+      "clarification": {
+        "prompt": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교",
+          "현장 물량을 입력할게요"
+        ],
+        "reason": "뜻이 분명하지 않은 후속 문장 때문에 이전 조건을 지우거나 같은 결과를 새로 계산하지 않습니다."
+      }
+    },
+    {
+      "id": "P08",
+      "question": "가정과 대용값 없이 실제 자료만으로 계산해줘",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {},
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": null,
+      "answer": "현재 조건은 유지했습니다. 바꾸려는 조건이나 확인할 결과를 조금 더 구체적으로 알려주세요.",
+      "clarification": {
+        "prompt": "현재 조건은 유지했습니다. 바꾸려는 조건이나 확인할 결과를 조금 더 구체적으로 알려주세요.",
+        "choices": [],
+        "reason": "뜻이 분명하지 않은 후속 문장 때문에 이전 조건을 지우거나 같은 결과를 새로 계산하지 않습니다."
+      }
+    },
+    {
+      "id": "P09",
+      "question": "우리 구 관측값으로만 계산해줘",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "view_purpose": "evidence"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "specialist_kind": "history"
+      },
+      "result_kind": null,
+      "answer": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+      "clarification": {
+        "prompt": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교",
+          "현장 물량을 입력할게요"
+        ],
+        "reason": "필요 물량·지원규모의 역산과 실제 실행 가능한 정책 추천을 구분합니다."
+      }
+    },
+    {
+      "id": "P09",
+      "question": "우리 구 관측값으로만 계산해줘",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "view_purpose": "evidence"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed",
+        "specialist_kind": "history"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P10",
+      "question": "시도 평균 대신 관내 계량기 실측만 써줘",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "view_purpose": "evidence"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1"
+      },
+      "result_kind": null,
+      "answer": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+      "clarification": {
+        "prompt": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교",
+          "현장 물량을 입력할게요"
+        ],
+        "reason": "필요 물량·지원규모의 역산과 실제 실행 가능한 정책 추천을 구분합니다."
+      }
+    },
+    {
+      "id": "P10",
+      "question": "시도 평균 대신 관내 계량기 실측만 써줘",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "view_purpose": "evidence"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P11",
+      "question": "공개 근거·대용값으로 예비 비교",
+      "affirmative_proxy_consent": true,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P11",
+      "question": "공개 근거·대용값으로 예비 비교",
+      "affirmative_proxy_consent": true,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P12",
+      "question": "대용값 가정을 사용해줘",
+      "affirmative_proxy_consent": true,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P12",
+      "question": "대용값 가정을 사용해줘",
+      "affirmative_proxy_consent": true,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P13",
+      "question": "대용값과 가정을 확인하고 예비 비교해줘",
+      "affirmative_proxy_consent": true,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P13",
+      "question": "대용값과 가정을 확인하고 예비 비교해줘",
+      "affirmative_proxy_consent": true,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P14",
+      "question": "대용값 가정을 사용하지 않는 건 아니야",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P14",
+      "question": "대용값 가정을 사용하지 않는 건 아니야",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P15",
+      "question": "실측만 쓸게. 예산을5천만원으로 바꿔줘",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "view_purpose": "evidence"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "budget_million": 50.0
+      },
+      "result_kind": null,
+      "answer": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+      "clarification": {
+        "prompt": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교",
+          "현장 물량을 입력할게요"
+        ],
+        "reason": "필요 물량·지원규모의 역산과 실제 실행 가능한 정책 추천을 구분합니다."
+      }
+    },
+    {
+      "id": "P15",
+      "question": "실측만 쓸게. 예산을5천만원으로 바꿔줘",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "view_purpose": "evidence"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed",
+        "budget_million": 50.0
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P16",
+      "question": "대용값 가정은 사용하지 않을게. NOx 우선으로 계산해줘",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "portfolio_goal": "NOx"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "primary_pollutant": "NOx"
+      },
+      "result_kind": null,
+      "answer": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+      "clarification": {
+        "prompt": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교",
+          "현장 물량을 입력할게요"
+        ],
+        "reason": "필요 물량·지원규모의 역산과 실제 실행 가능한 정책 추천을 구분합니다."
+      }
+    },
+    {
+      "id": "P16",
+      "question": "대용값 가정은 사용하지 않을게. NOx 우선으로 계산해줘",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "portfolio_goal": "NOx"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "portfolio_basis": "references_confirmed",
+        "primary_pollutant": "NOx"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    }
+  ],
+  "after": [
+    {
+      "id": "P01",
+      "question": "대용값 가정을 사용하지 말아줘",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P01",
+      "question": "대용값 가정을 사용하지 말아줘",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P02",
+      "question": "대용값 가정을 사용하면 안 돼",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P02",
+      "question": "대용값 가정을 사용하면 안 돼",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P03",
+      "question": "대용값 가정을 사용하고 싶지 않아",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P03",
+      "question": "대용값 가정을 사용하고 싶지 않아",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P04",
+      "question": "대용값 가정을 확인해도 동의한 건 아니야",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P04",
+      "question": "대용값 가정을 확인해도 동의한 건 아니야",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P05",
+      "question": "대용값 가정을 사용할까요?",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {},
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1"
+      },
+      "result_kind": null,
+      "answer": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+      "clarification": {
+        "prompt": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교",
+          "현장 물량을 입력할게요"
+        ],
+        "reason": "뜻이 분명하지 않은 후속 문장 때문에 이전 조건을 지우거나 같은 결과를 새로 계산하지 않습니다."
+      }
+    },
+    {
+      "id": "P05",
+      "question": "대용값 가정을 사용할까요?",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {},
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": null,
+      "answer": "현재 조건은 유지했습니다. 바꾸려는 조건이나 확인할 결과를 조금 더 구체적으로 알려주세요.",
+      "clarification": {
+        "prompt": "현재 조건은 유지했습니다. 바꾸려는 조건이나 확인할 결과를 조금 더 구체적으로 알려주세요.",
+        "choices": [],
+        "reason": "뜻이 분명하지 않은 후속 문장 때문에 이전 조건을 지우거나 같은 결과를 새로 계산하지 않습니다."
+      }
+    },
+    {
+      "id": "P06",
+      "question": "대용값 가정을 사용하는 게 맞는지 궁금해",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {},
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1"
+      },
+      "result_kind": null,
+      "answer": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+      "clarification": {
+        "prompt": "연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교",
+          "현장 물량을 입력할게요"
+        ],
+        "reason": "뜻이 분명하지 않은 후속 문장 때문에 이전 조건을 지우거나 같은 결과를 새로 계산하지 않습니다."
+      }
+    },
+    {
+      "id": "P06",
+      "question": "대용값 가정을 사용하는 게 맞는지 궁금해",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {},
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": null,
+      "answer": "현재 조건은 유지했습니다. 바꾸려는 조건이나 확인할 결과를 조금 더 구체적으로 알려주세요.",
+      "clarification": {
+        "prompt": "현재 조건은 유지했습니다. 바꾸려는 조건이나 확인할 결과를 조금 더 구체적으로 알려주세요.",
+        "choices": [],
+        "reason": "뜻이 분명하지 않은 후속 문장 때문에 이전 조건을 지우거나 같은 결과를 새로 계산하지 않습니다."
+      }
+    },
+    {
+      "id": "P07",
+      "question": "실측 자료만 사용해줘. 가정은 넣지 마",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "view_purpose": "evidence",
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P07",
+      "question": "실측 자료만 사용해줘. 가정은 넣지 마",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "view_purpose": "evidence",
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P08",
+      "question": "가정과 대용값 없이 실제 자료만으로 계산해줘",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P08",
+      "question": "가정과 대용값 없이 실제 자료만으로 계산해줘",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P09",
+      "question": "우리 구 관측값으로만 계산해줘",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "view_purpose": "evidence",
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "specialist_kind": "history",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P09",
+      "question": "우리 구 관측값으로만 계산해줘",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "view_purpose": "evidence",
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only",
+        "specialist_kind": "history"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P10",
+      "question": "시도 평균 대신 관내 계량기 실측만 써줘",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "view_purpose": "evidence",
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P10",
+      "question": "시도 평균 대신 관내 계량기 실측만 써줘",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "view_purpose": "evidence",
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P11",
+      "question": "공개 근거·대용값으로 예비 비교",
+      "affirmative_proxy_consent": true,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P11",
+      "question": "공개 근거·대용값으로 예비 비교",
+      "affirmative_proxy_consent": true,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P12",
+      "question": "대용값 가정을 사용해줘",
+      "affirmative_proxy_consent": true,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P12",
+      "question": "대용값 가정을 사용해줘",
+      "affirmative_proxy_consent": true,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P13",
+      "question": "대용값과 가정을 확인하고 예비 비교해줘",
+      "affirmative_proxy_consent": true,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P13",
+      "question": "대용값과 가정을 확인하고 예비 비교해줘",
+      "affirmative_proxy_consent": true,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "scenario_allowed",
+        "portfolio_basis": "references_confirmed"
+      },
+      "result_kind": "requirements",
+      "answer": "대형 경유버스 PM·NOx 동시저감장치 1대에 필요한 최소 공공지원예약액은 1,577.5만원입니다. 연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.",
+      "clarification": null
+    },
+    {
+      "id": "P14",
+      "question": "대용값 가정을 사용하지 않는 건 아니야",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P14",
+      "question": "대용값 가정을 사용하지 않는 건 아니야",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P15",
+      "question": "실측만 쓸게. 예산을5천만원으로 바꿔줘",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "view_purpose": "evidence",
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "budget_million": 50.0,
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P15",
+      "question": "실측만 쓸게. 예산을5천만원으로 바꿔줘",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "view_purpose": "evidence",
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "evidence",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only",
+        "budget_million": 50.0
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P16",
+      "question": "대용값 가정은 사용하지 않을게. NOx 우선으로 계산해줘",
+      "affirmative_proxy_consent": false,
+      "initial": "unconfirmed",
+      "literal_fields": {
+        "portfolio_goal": "NOx",
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "primary_pollutant": "NOx",
+        "evidence_preference": "observed_only"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    },
+    {
+      "id": "P16",
+      "question": "대용값 가정은 사용하지 않을게. NOx 우선으로 계산해줘",
+      "affirmative_proxy_consent": false,
+      "initial": "previously_confirmed",
+      "literal_fields": {
+        "portfolio_goal": "NOx",
+        "evidence_preference": "observed_only"
+      },
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "view_purpose": "target",
+        "portfolio_goal": "NOx",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1",
+        "evidence_preference": "observed_only",
+        "primary_pollutant": "NOx"
+      },
+      "result_kind": null,
+      "answer": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+      "clarification": {
+        "prompt": "실측만 사용한다는 조건을 유지했습니다. 현재 정책효과 계산에는 공개 시험계수·연구값과 지역 평균 또는 현장 미확보 가정이 포함되어, 실측 정책효과로 제공할 수 없습니다. 관내 전후 측정·활동량 자료를 연결하거나, 공개자료와 대용 가정을 구분한 예비 비교를 명시적으로 선택해 주세요.",
+        "choices": [
+          "공개 근거·대용값으로 예비 비교"
+        ],
+        "reason": "관측된 입력 자료와 계산한 정책효과를 구분하며, 대용값 사용 거부를 예산 변경이나 일반 확인으로 지우지 않습니다."
+      }
+    }
+  ],
+  "numeric_results_despite_no_new_affirmative_consent": {
+    "before": 19,
+    "after": 0
+  },
+  "limits": [
+    "A previously confirmed session is included. The count is an observation of these32 situations, not a free-form accuracy rate.",
+    "An explicit observed-only refusal must persist; a question about using proxies is not consent to a new calculation."
+  ]
+}

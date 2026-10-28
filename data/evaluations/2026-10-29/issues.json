@@ -159,7 +159,9 @@
       ],
       "problem": "6개월·이번 겨울·착수 지연 등 실제 기간 요구를 정수 연수로만 검토",
       "required_fix": "설치·운전 일정과 부분 연도 활동량·일회 비용의 경계를 보존하는 기간 모형을 검토",
-      "status": "open"
+      "status": "partially_repaired_calendar_model",
+      "verification": "24 temporal holdouts; test_calendar_activity/policy/user_flows/reports_ui",
+      "remaining": "National2025 gas-shape transfer, assumed annual per-unit fuel and regional VKT; already-installed/sunk-cost/remaining-warranty scope, staged deployments and local weather/load metering still require work."
     },
     {
       "id": "M04",
@@ -172,11 +174,14 @@
         "N116",
         "N117",
         "N118",
-        "N119"
+        "N119",
+        "N037"
       ],
       "problem": "공공지원금·민간부담·전체 사업비·재무성·사회적 경제성의 서로 다른 요구",
       "required_fix": "지출 주체별 현금흐름·실제 설치운영비·기회비용·건강 및 탄소 가치의 가용 여부를 구분",
-      "status": "open"
+      "status": "partially_connected_fuel_ledger",
+      "verification": "Separate physical gas reduction and optional user constant variable-price ledger; support cost never prorated or netted against household savings.",
+      "remaining": "Current site-installed cost, full operating cost, time-varying matched tariffs, fiscal earmarks, remaining-life costs, cashflows/discount/payback/social BCR not interchangeable with grants."
     },
     {
       "id": "M05",
@@ -332,6 +337,30 @@
       "status": "partially_improved",
       "verification": "withdrawal_holdouts.json:before literal parser24/9false releases;after actual-resource conversation24; tests/test_scope_waivers.py",
       "remaining": "확인한 명시 표현과 회귀 사례를 보강. 모든 복합 문장의 완전한 의미 해석 또는 실제 제약을 만족하는 물리 모형의 구현과 구분"
+    },
+    {
+      "id": "S09",
+      "priority": "P0",
+      "kind": "bug",
+      "cases": [
+        "proxy_P01-P16"
+      ],
+      "problem": "대용값 가정을 사용하지 말라는 표현·질문을 동의로 읽고, 이전 동의 뒤 실측만 요청을 잊고 수치 산정",
+      "required_fix": "명확한 긍정 동의와 실측 전용 요구를 구분·보존하고 실제 공개 기록 조회는 허용",
+      "status": "repaired_with_targeted_regressions",
+      "verification": "32 production consent situations before/after; test_calendar_user_flows"
+    },
+    {
+      "id": "E03",
+      "priority": "P2",
+      "kind": "audit_methodology",
+      "cases": [
+        "N037"
+      ],
+      "problem": "평가 스크립트가 지원기간 안내의1~36개월을6개월 미지원으로 잘못 읽어 누락 기간의 재확인을 중단",
+      "required_fix": "명시 기간과 미입력 기간을 구분하고 모호한 원래 기간은 유지",
+      "status": "repaired_with_regressions",
+      "verification": "test_novice_audit_continuations; preserve round5 and run round6 with the changed evaluator hash"
     }
   ],
   "latest_evaluation": "round2/summary.json",

@@ -154,9 +154,14 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     changed=(old_route is not None and route!=old_route) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
     if patch.get('region') and old_fields.get('region') and patch['region']!=old_fields['region'] and not re.search(r'같은\s*조건|지역만|지역을.*바',text):changed=True
     if changed:
-        pending_scope={k:old_fields[k] for k in ('unmodeled_conditions','waived_conditions') if k in old_fields} if not fresh else {}
+        pending_scope={k:old_fields[k] for k in ('unmodeled_conditions','waived_conditions','evidence_preference') if k in old_fields} if not fresh else {}
         old_fields=pending_scope;s.pop('pending_cost',None);s.pop('pending_fixed_quantity',None)
         s['extraction_history']=[];s['extraction']['prior_steps']=[]
+    from .calendar_intake import adjust_context
+    old_fields,patch=adjust_context(old_fields,patch,text)
+    if patch.get('evidence_preference')=='observed_only':
+        old_fields.pop('portfolio_basis',None);old_fields.pop('illustrative',None)
+    if patch.get('evidence_preference')=='scenario_allowed':patch['portfolio_basis']='references_confirmed'
     from .policy_constraints import unpack
     excluded=unpack(old_fields.get('excluded_policies'))|unpack(patch.get('excluded_policies'))
     included=unpack(patch.pop('included_policies',None))
@@ -265,7 +270,7 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         prompt='총지출 예산을 얼마로 바꿀까요? 예: 예산 3천만원.'
         s['clarification']=dict(prompt=prompt,choices=[],reason='기존 예산으로 다시 계산하기 전에 새 값을 확인합니다.')
         return _say(s,prompt)
-    if re.search(r'(?:평가)?기간.*바꾸|기간.*바꿔',text) and not {'days','years'}&patch.keys():
+    if re.search(r'(?:평가)?기간.*바꾸|기간.*바꿔',text) and not {'days','years','period_months','calendar_end'}&patch.keys():
         prompt='평가할 연수를 알려주세요.' if f.get('group')=='long' else '시행 일수를 알려주세요.'
         s['clarification']=dict(prompt=prompt,choices=[],reason='새 기간을 입력하면 다른 조건을 유지해 다시 계산합니다.')
         return _say(s,prompt)
@@ -274,6 +279,11 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if condition:
         s['clarification']=condition
         return _say(s,note+condition['prompt'])
+    from .evidence_intake import clarification as evidence_clarification
+    evidence=evidence_clarification(f) if route!='shore' and not (route=='specialist' and f.get('specialist_kind')=='history') else None
+    if evidence:
+        s['clarification']=evidence
+        return _say(s,note+evidence['prompt'])
     from .decision_context import clarification as decision_clarification
     decision=decision_clarification(f)
     if decision:

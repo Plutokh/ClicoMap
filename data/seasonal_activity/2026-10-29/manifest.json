@@ -1,0 +1,25 @@
+{
+  "hash_basis": "UTF-8 bytes with LF line endings",
+  "original_redistributed": false,
+  "profile_sha256": "248a0ef7f0add3d07e13c5f405fcc4d95a472d7dd6bd31450d640765220ae2e3",
+  "raw_original_required_for_runtime": false,
+  "source": {
+    "board": "https://kesis.keei.re.kr/board.es?act=view&bid=0013&list_no=2572&mid=a10301010000&tag=",
+    "bytes": 1806154,
+    "id": "keei_2026_10_city_gas",
+    "name": "keei_monthly_2026_10.pdf",
+    "original_redistributed": false,
+    "pdf_page": 64,
+    "printed_page": 52,
+    "sha256": "b329ed653e24e03347b4267154cd4672bbe3a08b2a83c6df6a00b6036fe4eec7",
+    "title": "에너지통계월보2026년10월호 ·2025잠정 가정용 도시가스",
+    "url": "https://kesis.keei.re.kr/pdfOpen.es?bid=0013&list_no=2572&seq=1"
+  },
+  "verified": {
+    "pdf_page64_visually_reviewed": true,
+    "rounding_discrepancy_preserved": true,
+    "source_pdf_hash": true,
+    "twelve_months": true
+  },
+  "version": 1
+}

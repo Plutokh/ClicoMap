@@ -1,0 +1,140 @@
+{
+  "limits": [
+    "전국2025잠정 가정용 도시가스 에너지 비중입니다. 해당 지자체·지원 가구의 계량기 측정값이나 순수 난방 수요가 아닙니다.",
+    "가정용 자료에는 난방·급탕·조리가 포함됩니다. 보일러의 연간 가스 부피에 전용할 때 월별 발열량/부피 환산과 이용 구성의 일치를 가정합니다.",
+    "월 내부의 가스 사용은 유효 활동일수에 균등 배분합니다. 일별 기상·난방 부하·실내 온도·가구별 성능의 측정 모형이 아닙니다.",
+    "공표12개월 합445500TJ와 연간 표445499TJ의1TJ 반올림 차이를 보존합니다. 비중은12개월 합으로 정규화했습니다.",
+    "일별 균등 가스 사용과의 대조는 명시한 시나리오 비교입니다. 두 경우가 현장 결과의 통계적 신뢰구간 또는 보장된 물리적 상한·하한은 아닙니다."
+  ],
+  "monthly_minus_reported_annual_tj": 1,
+  "monthly_sum_tj": 445500,
+  "normalization": "Normalize the12 published monthly values by their own sum, preserving1TJ rounding discrepancy",
+  "reported_annual_tj": 445499,
+  "rows": [
+    {
+      "commercial_public_tj": 17941,
+      "month": 1,
+      "residential_tj": 86330,
+      "share_of_12_month_sum": 0.19378226711560045,
+      "source_pdf_page": 64,
+      "source_printed_page": 52,
+      "year": 2025
+    },
+    {
+      "commercial_public_tj": 17775,
+      "month": 2,
+      "residential_tj": 83852,
+      "share_of_12_month_sum": 0.18821997755331088,
+      "source_pdf_page": 64,
+      "source_printed_page": 52,
+      "year": 2025
+    },
+    {
+      "commercial_public_tj": 14091,
+      "month": 3,
+      "residential_tj": 59739,
+      "share_of_12_month_sum": 0.1340942760942761,
+      "source_pdf_page": 64,
+      "source_printed_page": 52,
+      "year": 2025
+    },
+    {
+      "commercial_public_tj": 11045,
+      "month": 4,
+      "residential_tj": 36473,
+      "share_of_12_month_sum": 0.08186980920314253,
+      "source_pdf_page": 64,
+      "source_printed_page": 52,
+      "year": 2025
+    },
+    {
+      "commercial_public_tj": 9390,
+      "month": 5,
+      "residential_tj": 22041,
+      "share_of_12_month_sum": 0.04947474747474748,
+      "source_pdf_page": 64,
+      "source_printed_page": 52,
+      "year": 2025
+    },
+    {
+      "commercial_public_tj": 10125,
+      "month": 6,
+      "residential_tj": 12539,
+      "share_of_12_month_sum": 0.028145903479236813,
+      "source_pdf_page": 64,
+      "source_printed_page": 52,
+      "year": 2025
+    },
+    {
+      "commercial_public_tj": 11635,
+      "month": 7,
+      "residential_tj": 10049,
+      "share_of_12_month_sum": 0.02255667789001122,
+      "source_pdf_page": 64,
+      "source_printed_page": 52,
+      "year": 2025
+    },
+    {
+      "commercial_public_tj": 11447,
+      "month": 8,
+      "residential_tj": 8053,
+      "share_of_12_month_sum": 0.01807631874298541,
+      "source_pdf_page": 64,
+      "source_printed_page": 52,
+      "year": 2025
+    },
+    {
+      "commercial_public_tj": 10644,
+      "month": 9,
+      "residential_tj": 7843,
+      "share_of_12_month_sum": 0.017604938271604937,
+      "source_pdf_page": 64,
+      "source_printed_page": 52,
+      "year": 2025
+    },
+    {
+      "commercial_public_tj": 9410,
+      "month": 10,
+      "residential_tj": 14269,
+      "share_of_12_month_sum": 0.03202918069584736,
+      "source_pdf_page": 64,
+      "source_printed_page": 52,
+      "year": 2025
+    },
+    {
+      "commercial_public_tj": 11577,
+      "month": 11,
+      "residential_tj": 37060,
+      "share_of_12_month_sum": 0.08318742985409652,
+      "source_pdf_page": 64,
+      "source_printed_page": 52,
+      "year": 2025
+    },
+    {
+      "commercial_public_tj": 17062,
+      "month": 12,
+      "residential_tj": 67252,
+      "share_of_12_month_sum": 0.15095847362514028,
+      "source_pdf_page": 64,
+      "source_printed_page": 52,
+      "year": 2025
+    }
+  ],
+  "scope": "National household gas including cooking/DHW/heating; not municipal boiler metering or a pure space-heating profile",
+  "source": {
+    "board": "https://kesis.keei.re.kr/board.es?act=view&bid=0013&list_no=2572&mid=a10301010000&tag=",
+    "bytes": 1806154,
+    "id": "keei_2026_10_city_gas",
+    "name": "keei_monthly_2026_10.pdf",
+    "original_redistributed": false,
+    "pdf_page": 64,
+    "printed_page": 52,
+    "sha256": "b329ed653e24e03347b4267154cd4672bbe3a08b2a83c6df6a00b6036fe4eec7",
+    "title": "에너지통계월보2026년10월호 ·2025잠정 가정용 도시가스",
+    "url": "https://kesis.keei.re.kr/pdfOpen.es?bid=0013&list_no=2572&seq=1"
+  },
+  "status": "2025 preliminary as published in2026-10",
+  "table": "4.4 City Gas Overview; Residential",
+  "unit": "TJ",
+  "version": "domestic_monthly_residential_gas_v1"
+}

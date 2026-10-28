@@ -14,6 +14,7 @@ NUMBERS = {'days', 'years', 'budget_million', 'minimum_tonnes', 'discount_pct', 
 TEXT = {'region', 'start', 'group', 'objective', 'policy', 'specialist_kind', 'voc_basis', 'voc_program','excluded_policies','included_policies','decision_context','unmodeled_conditions','released_conditions'}
 TEXT.add('waived_conditions')
 TEXT.add('support_mode')
+TEXT.add('evidence_preference')
 FIELDS = NUMBERS | TEXT
 SPECIES_KEYS={'NOx':'nox','SOx':'sox','PM2.5':'pm25','VOC':'voc','NH3':'nh3','CO':'co','PM10':'pm10','TSP':'tsp','BC':'bc'}
 SPECIES_PATTERNS={'NOx':r'NOx|질소산화물','SOx':r'SOx|황산화물','PM2.5':r'PM[- ]?2\.5|초미세먼지',
@@ -42,6 +43,9 @@ LABELS.update(unmodeled_conditions='계산에 아직 연결되지 않은 제약'
 LABELS['waived_conditions']='사용자가 이번 계산 범위에서 제외한 제약'
 from .portfolio_parse import NUMBERS as PORTFOLIO_NUMBERS,TEXT as PORTFOLIO_TEXT,LABELS as PORTFOLIO_LABELS
 NUMBERS.update(PORTFOLIO_NUMBERS);TEXT.update(PORTFOLIO_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(PORTFOLIO_LABELS)
+from .calendar_intake import NUMBERS as CALENDAR_NUMBERS,TEXT as CALENDAR_TEXT,LABELS as CALENDAR_LABELS
+NUMBERS.update(CALENDAR_NUMBERS);TEXT.update(CALENDAR_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(CALENDAR_LABELS)
+LABELS['evidence_preference']='사용자가 요구한 자료의 범위'
 
 
 def _num(text, pattern):
@@ -230,15 +234,37 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
     from .portfolio_parse import extract
     portfolio_route,portfolio_fields=extract(t,continue_portfolio=portfolio_context)
     if 'view_purpose' in portfolio_fields:fields['view_purpose']=portfolio_fields['view_purpose']
+    from .calendar_intake import extract as calendar_extract
+    calendar_fields,calendar_issues,calendar_meta=calendar_extract(t)
+    if not portfolio_route and route=='specialist' and fields.get('specialist_kind') in ('boiler','heating') and '보일러' in t and (calendar_meta.get('period_explicit') or calendar_fields.get('calendar_season')):
+        portfolio_route='portfolio';fields.pop('specialist_kind',None)
+        portfolio_fields.setdefault('execution_mode','optimize' if re.search(r'추천|최적|어떤\s*정책|정책\s*조합',t) else 'fixed')
     if portfolio_route=='portfolio' or portfolio_context:
         fields.update(portfolio_fields)
         if portfolio_route:route=portfolio_route
         if 'annual_gas_m3' in portfolio_fields:fields.pop('volume_m3',None)
         if 'lead_days' in portfolio_fields and not re.search(r'평가기간|평가\s*일수|시행\s*일수',t):fields.pop('days',None)
         if 'daily_km' in portfolio_fields and not re.search(r'평가기간|시행\s*일수|하루\s*(?:동안|간|시행|규제|평가)',t):fields.pop('days',None)
-        if re.search(r'(?:기간(?:을|은)?\s*|향후\s*|앞으로\s*)\d+\s*개월|\d+\s*개월\s*(?:간|동안|로|만|평가|비교)|반\s*년|\d+\s*년\s*\d+\s*개월',t):
-            issues.append('현재 자동 실행 정책은1~3년의 정수 연수로 평가합니다. 월 단위 기간을 연수로 임의 환산하지 않습니다. 평가기간을 다시 알려주세요.')
-        if dates and len(dates)>1 and 'start' in fields and not any('달력' in x or '날짜 범위' in x for x in issues):
+        from .novice_language import InputIssue
+        annual_matches=[]
+        if dates and len(dates)==2 and not calendar_issues:
+            from calendar import monthrange
+            first=date(*map(int,dates[0]));last=date(*map(int,dates[1]))
+            annual_matches=[n for n in (1,2,3) if date(first.year+n,first.month,min(first.day,monthrange(first.year+n,first.month)[1]))-timedelta(days=1)==last]
+        new_calendar=bool({'period_months','lead_months','calendar_season','installed_context','energy_detail','gas_price_krw_m3'}&calendar_fields.keys() or calendar_issues or calendar_meta.get('end_only') or 'calendar_end' in calendar_fields and not annual_matches)
+        if new_calendar:
+            fields.update(calendar_fields);fields['calendar_mode']='execution_v1'
+            if calendar_meta.get('end_only') and 'start' not in calendar_fields:fields.pop('start',None)
+            if calendar_meta.get('period_explicit'):
+                fields.pop('years',None);fields.pop('days',None);fields['group']='long'
+                issues=[x for x in issues if x is not ambiguous_period]
+            if calendar_issues:
+                fields['calendar_recheck']=calendar_issues[0]
+                keys=('lead_days','lead_months') if '준비' in calendar_issues[0] else ('period_months','calendar_end','years','start')
+                issues=[InputIssue(calendar_issues[0],*keys),*issues]
+            if 'gas_price_krw_m3' in calendar_fields and not re.search(r'전기요금|전력단가',t):fields.pop('tariff',None)
+            if text=='LNG 보일러1대당 효과부터 보기':fields.update(boiler_quantity=1.,bus_quantity=0.,execution_mode='fixed',view_purpose='effects')
+        elif dates and len(dates)>1 and 'start' in fields and not any('달력' in x or '날짜 범위' in x for x in issues):
             from calendar import monthrange
             start=date.fromisoformat(fields['start']);end=date(*map(int,dates[1]))
             matches=[n for n in (1,2,3) if date(start.year+n,start.month,min(start.day,monthrange(start.year+n,start.month)[1]))-timedelta(days=1)==end]
@@ -296,6 +322,15 @@ def validate(fields, regions):
         ('view_purpose',{'budget','effects','target','comparison','evidence'})]:
         if key in fields and fields[key] not in allowed:raise ValueError('실행 정책의 비교 조건을 확인해 주세요.')
     if fields.get('support_mode') not in (None,'requirements_v1'):raise ValueError('필요 지원규모의 계산 버전을 확인하세요.')
+    if fields.get('evidence_preference') not in (None,'observed_only','scenario_allowed'):raise ValueError('자료의 사용 범위를 확인하세요.')
+    if fields.get('calendar_mode') not in (None,'execution_v1'):raise ValueError('달력 평가의 버전을 확인하세요.')
+    for key,lower,upper in [('period_months',1,36),('lead_months',0,12)]:
+        if key in fields and (not float(fields[key]).is_integer() or not lower<=fields[key]<=upper):raise ValueError('평가·준비의 달력 개월 수를 확인하세요.')
+    if 'calendar_end' in fields and date.fromisoformat(fields['calendar_end']).isoformat()!=fields['calendar_end']:raise ValueError('종료일은 YYYY-MM-DD 형식입니다.')
+    if fields.get('calendar_season') not in (None,'winter','summer') or fields.get('energy_detail') not in (None,'fuel'):raise ValueError('계절·연료 검토 항목을 확인하세요.')
+    if fields.get('installed_context') not in (None,'needs_cost_and_remaining_life_scope'):raise ValueError('설치 완료 사업의 범위를 확인하세요.')
+    if 'calendar_recheck' in fields and (not isinstance(fields['calendar_recheck'],str) or not 1<=len(fields['calendar_recheck'])<=1000):raise ValueError('평가 일정의 재확인 내용을 확인하세요.')
+    if 'gas_price_krw_m3' in fields and not 0<=fields['gas_price_krw_m3']<=1_000_000:raise ValueError('가스 변동단가는0~100만원/m³입니다.')
 
 
 def llm_patch(text, context, regions, config):
@@ -310,7 +345,7 @@ def llm_patch(text, context, regions, config):
     named_region=local_fields.get('region')
     candidate_regions=[r for r in regions if r['code']==named_region]
     portfolio_intent=local_route=='portfolio' or local_route is None and bool({'portfolio_goal','execution_mode','bus_capacity','boiler_capacity'}&context.keys())
-    intake_fields=FIELDS-{'support_mode'}
+    intake_fields=FIELDS-{'support_mode','evidence_preference'}-CALENDAR_NUMBERS-CALENDAR_TEXT
     if portfolio_intent:
         intake_fields=(PORTFOLIO_NUMBERS|PORTFOLIO_TEXT|{'region','start','years','days','budget_million','objective','minimum_tonnes','primary_pollutant'}|
             {key+'_minimum_tonnes' for key in SPECIES_KEYS.values()})-{'portfolio_basis','portfolio_menu','budget_scope','capacity_mode','uptake_basis','boiler_applicants','cost_detail'}
@@ -336,6 +371,8 @@ def llm_patch(text, context, regions, config):
     protected.update({'uptake_basis','boiler_applicants','cost_detail'})
     protected.add('decision_context')
     protected.update({'unmodeled_conditions','released_conditions','waived_conditions','support_mode'})
+    protected.update(CALENDAR_NUMBERS|CALENDAR_TEXT|{'evidence_preference'})
+    if local_fields.get('calendar_mode') and {'period_months','calendar_end','calendar_recheck'}&local_fields.keys():protected.update({'years','days'})
     for item in result['updates']:
         if not isinstance(item,dict) or set(item)!={'key','value','quote'}:
             record('unsupported',status='rejected',reason='AI 입력 형식 오류');raise ValueError('AI 입력 형식 오류')

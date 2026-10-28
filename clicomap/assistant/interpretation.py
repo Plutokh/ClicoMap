@@ -44,10 +44,11 @@ def _rows(result,trace):
         'bus_capacity':('bus_capacity','대 상한'),'boiler_capacity':('boiler_capacity','대 상한'),
         'daily_km':('daily_km','km/대/일'),'speed_kmh':('speed_kmh','km/h'),
         'annual_gas_m3':('annual_gas_m3','m³/대/년'),'reference_efficiency':('reference_efficiency','비율'),
-        'vehicle_month':('vehicle_month','제작월'),'lead_days':('lead_days','일')}
+        'vehicle_month':('vehicle_month','제작월'),'lead_days':('lead_days','일'),
+        'calendar_end':('end','날짜'),'lead_months':('lead_months','달력 개월'),'gas_price_krw_m3':('gas_price_krw_m3','원/m³')}
     for key in sorted(fields):
         value=fields[key]
-        if key in ('portfolio_basis','portfolio_menu','capacity_mode','illustrative','reference_period','specialist_kind','support_mode'):continue
+        if key in ('portfolio_basis','portfolio_menu','capacity_mode','illustrative','reference_period','specialist_kind','support_mode','calendar_mode','calendar_recheck'):continue
         source=trace;past=False
         if key not in trace['local_updates'] and key not in trace['ai_updates']:
             for step in reversed(trace.get('steps',[])[:-1]):
@@ -64,6 +65,16 @@ def _rows(result,trace):
         if key=='execution_mode':actual='지정량 고정' if r.get('mode')=='fixed_effect' else '제약하 대안 선택'
         if key=='mix_mode':actual=r.get('allow_mix')
         if key=='view_purpose':actual='화면 우선순위 · 수치 목표와 별도'
+        if key in ('period_months','years') and result['kind']=='calendar':actual={'start':r['start'],'end':r['end']};unit='달력 평가창'
+        if key=='evidence_preference':actual='공개자료·대용값·가정을 구분한 시나리오 허용'
+        if key=='energy_detail':actual='연료량·변동비를 지원금과 별도 표시'
+        display_value=value
+        if result['kind']=='calendar':
+            if key=='group':actual='실제 달력의 평가창'
+            translations={'evidence_preference':{'scenario_allowed':'공개자료·대용값 구분 예비 비교 허용'},'energy_detail':{'fuel':'연료량·변동비'},
+                'execution_mode':{'fixed':'지정 대수 고정','optimize':'제약 안의 실행 대수 선택'},'group':{'long':'설비 투자'},
+                'view_purpose':{'effects':'감축 효과','budget':'예산 내 대안','target':'목표 달성','comparison':'대안 비교','evidence':'판단 근거'}}
+            display_value=translations.get(key,{}).get(value,value) if isinstance(value,str) else value
         for species,short in SPECIES_KEYS.items():
             if key==short+'_minimum_tonnes':
                 actual=(r.get('minimum_tonnes_by_pollutant') or (r.get('minimum_tonnes') if isinstance(r.get('minimum_tonnes'),dict) else {})).get(species);unit='t'
@@ -81,14 +92,14 @@ def _rows(result,trace):
                 elif bare=='activity_pct':
                     actual={c['name']:{s:e['reduction_pct'] for s,e in c.get('effects',{}).items() if e.get('method')=='shared_activity'} for c in relevant};unit='%'
         if any(v['field']==key for v in result['document'].get('unused_inputs',[])):origin+=' · 지정 실행량0으로 효과 계산에 미사용'
-        rows.append(dict(항목=LABELS.get(key,key),해석값=deepcopy(value),해석단위='백만원' if key=='budget_million' else unit,
+        rows.append(dict(항목=LABELS.get(key,key),해석값=deepcopy(display_value),해석단위='백만원' if key=='budget_million' else unit,
             계산전달값=deepcopy(actual),계산단위=unit,입력근거=origin))
     for key,label,used,unit,basis in [
         ('daily_km','차량 일평균 주행거리',resolved.get('daily_km'),'km/대/일',resolved.get('daily_basis','')),
         ('speed_kmh','속도 경우',resolved.get('speeds_kmh'),'km/h','고정속도 경우 · 관측 분포 아님'),
         ('annual_gas_m3','보일러 기준 연료량',resolved.get('annual_reference_gas_m3'),'m³/대/년','명시한 검토 가정'),
         ('reference_efficiency','기존 효율',resolved.get('reference_efficiency'),'비율','명시한 검토 가정')]:
-        inactive=(result['document'].get('model')=='fixed_execution_effects_v1' and
+        inactive=((result['document'].get('model')=='fixed_execution_effects_v1' or result['kind']=='calendar' and r.get('mode')=='fixed_effect') and
             (r['bus_quantity']==0 if key in ('daily_km','speed_kmh') else r['boiler_quantity']==0))
         if key not in fields and used is not None and not inactive:
             rows.append(dict(항목=label,해석값='질문에 미입력',해석단위=unit,계산전달값=deepcopy(used),계산단위=unit,입력근거=basis))

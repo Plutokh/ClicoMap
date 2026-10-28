@@ -30,16 +30,21 @@ def continuation(state,original,used):
     choices=(state.get('clarification') or {}).get('choices',[])
     from clicomap.assistant.portfolio_parse import CONFIRM
     if state.get('route')=='specialist':return None,'세부 모형의 대화 연결 필요'
+    if state['fields'].get('calendar_recheck'):return None,'원래 평가 일정의 모호성·모순을 사용자가 확인해야 함'
     if any(x in prompt for x in ('동명 지역','시 전체 집계','여러 곳으로','여러 개로')):return None,'지역·목적 범위의 사용자 결정 필요'
     if '설명용 목표·비용 가정 사용' in choices:return None,'실제 정책 효과·비용 근거 필요; 임의 감축률로 대체하지 않음'
     if '연결된 차량 장치·LNG 보일러로 검토' in choices:return None,'원래 정책을 다른 두 정책으로 대체해야 하므로 중단'
     if any(x in prompt for x in ('전체 사업비','자체재원')) and '합산 공공지원금 예산으로 검토' in choices:return None,'원래 지출 주체·총사업비 조건의 근거 필요'
-    if any(x in prompt for x in ('소수 부분','1년 반','6개월','3년 이내','1~3년입니다','현재 장치 근거','현재 장치 성능')):return None,'원래 기간을 유지하는 계산 연결 필요'
+    period_guard=any(x in prompt for x in ('소수 부분','1년 반','3년 이내','1~3년입니다','현재 장치 근거','현재 장치 성능'))
+    # Earlier adapters rejected six-month requests. The calendar adapter now
+    # supports them, and "1~36개월" must not be read as an unsupported "6개월".
+    period_guard=period_guard or '6개월' in prompt and not state['fields'].get('calendar_mode')
+    if period_guard:return None,'원래 기간을 유지하는 계산 연결 필요'
     if any(x in prompt for x in ('신청 가구','범위로 말씀')):return None,'실제 참여·예산 범위의 사용자 결정 필요'
     action=None
     if CONFIRM in choices:action=CONFIRM
     elif choices and choices[0] in ('서울 강남구','울산 남구') and 'region' not in state['fields']:action='서울 강남구'
-    elif '평가할 연수' in prompt and 'years' not in state['fields']:action='1년 동안 검토합니다.'
+    elif '평가할 연수' in prompt and not {'years','period_months','calendar_end'}&state['fields'].keys():action='1년 동안 검토합니다.'
     elif '시행 일수' in prompt and 'days' not in state['fields']:action='이틀 동안 검토합니다.'
     elif '공공지원금 합계 예산은' in prompt and 'budget_million' not in state['fields']:action='공공지원금 합계 예산1억원'
     elif '무엇을 우선해서' in prompt:

@@ -18,12 +18,12 @@ MENU='연결된 차량 장치·LNG 보일러로 검토'
 
 def extract(text,continue_portfolio=False):
     fields={}
-    explicit=bool(re.search(r'정책\s*조합|포트폴리오|어떤\s*정책|어느\s*정책|무슨\s*정책|정책[^.\n]{0,20}(?:추천|최적|최고|가장\s*좋)|동시\s*저감|(?:예산|지원금).{0,50}보일러|보일러.{0,50}(?:예산|조합|비교)',text,re.I))
+    explicit=bool(re.search(r'정책\s*조합|포트폴리오|어떤\s*정책|어느\s*정책|무슨\s*정책|정책[^.\n]{0,20}(?:추천|최적|최고|가장\s*좋|골라)|효과적인\s*정책|동시\s*저감|(?:예산|지원금).{0,50}보일러|보일러.{0,50}(?:예산|조합|비교)',text,re.I))
     from .novice_language import broad_budget_policy
     explicit=explicit or broad_budget_policy(text)
     if re.search(r'운행\s*제한|가동\s*조정|전기차.*산업|산업.*전기차',text) and not re.search(r'정책\s*조합|포트폴리오|보일러|동시저감',text):explicit=False
-    fixed_event=bool(re.search(r'확정|물량\s*고정|정해진\s*(?:물량|대수)|(?:설치|부착|교체|도입|지원).{0,8}(?:하면|했을\s*때|할\s*때)',text))
-    effect_cue=bool(re.search(r'감축량|효과|얼마나|몇\s*(?:kg|톤)|계산',text,re.I))
+    fixed_event=bool(re.search(r'확정|물량\s*고정|정해진\s*(?:물량|대수)|(?:설치|부착|교체|도입|지원).{0,8}(?:하면|했을\s*때|할\s*때|할게|하겠습니다)',text))
+    effect_cue=bool(re.search(r'감축량|효과|얼마나|몇\s*(?:kg|톤)|계산|성과|지원액|지원금은',text,re.I))
     for key in ('bus_capacity','boiler_capacity'):
         noun=r'(?:버스|차량\s*장치)' if key.startswith('bus') else '보일러'
         pattern=noun+r'\s*(?P<qual>(?:(?:는|은|가|를|을|최대|상한|가능|대수|지원가능|정확히|총|:|까지)\s*)*)('+NUM+r')\s*대'
@@ -34,7 +34,8 @@ def extract(text,continue_portfolio=False):
             exact='정확히' in m['qual'] or bool(re.search(r'각각|전량|정확히',text))
             fixed_count=bool(re.match(r'\s*(?:로|가|를)?\s*(?:물량\s*)?(?:고정|확정)',tail))
             effect_only=effect_cue and not re.search(r'최대|가장|추천|최적|어떤\s*정책|정책\s*조합',text)
-            is_fixed=not cap and (exact or fixed_count or fixed_event and effect_cue or effect_only)
+            declared=bool(re.match(r'\s*(?:를|을)?\s*(?:교체|설치|지원|부착|도입)(?:할게|하겠습니다)',tail))
+            is_fixed=not cap and (exact or fixed_count or fixed_event and effect_cue or effect_only or declared)
             fields[key.replace('_capacity','_quantity') if is_fixed else key]=value
             if is_fixed:fields['execution_mode']='fixed';fields['view_purpose']='effects'
     for key in ('daily_km','speed_kmh','annual_gas_m3','reference_efficiency','lead_days'):
@@ -45,6 +46,8 @@ def extract(text,continue_portfolio=False):
         m=re.search(r'주행거리\s*('+NUM+r')\s*km(?:/일|/대/일)?',text,re.I)
         if m:fields['daily_km']=number_value(m[1])
     if {'bus_capacity','boiler_capacity','bus_quantity','boiler_quantity'}&fields.keys():explicit=True
+    zero_pair=re.search(r'(?:버스\s*(?:와|하고|·|,|및)\s*보일러|보일러\s*(?:와|하고|·|,|및)\s*버스)\s*(?:는|은|를|을)?\s*(?:모두|각각)\s*(?:최대|상한)?\s*0\s*대(?!\s*(?:가\s*)?아니)',text)
+    if zero_pair:fields.update(bus_capacity=0.,boiler_capacity=0.);explicit=True
     applicants=re.search(r'(?:신청|참여)\s*(?:가구|대수)?\s*(?:이|가|은|는)?\s*(\d+)\s*가구',text)
     if applicants and ('보일러' in text or continue_portfolio):
         fields.update(boiler_applicants=float(applicants[1]),uptake_basis='needs_recheck');explicit=True
@@ -80,6 +83,7 @@ def extract(text,continue_portfolio=False):
     if len(set(priorities))==1:fields['portfolio_goal']=priorities[0]
     elif len(set(named))==1 and (fields.get('execution_mode')=='fixed' or re.search(r'최소\s*(?:비용|지원금)',text)):
         fields['portfolio_goal']=named[0]
+    elif explicit and len(set(named))==1 and re.search(r'성과|줄이|줄일|저감|감축|낮추',text):fields['portfolio_goal']=named[0]
     tradeoff=bool(re.search(r'절충|트레이드오프|공동\s*목표|효과별\s*비교|대표\s*대안',text))
     tradeoff=tradeoff or len(set(named))>1 and bool(re.search(r'둘\s*다\s*(?:최대|우선|감축|저감)|(?:최대|우선).{0,12}둘\s*다',text))
     if tradeoff:
@@ -91,6 +95,7 @@ def extract(text,continue_portfolio=False):
     legacy=bool(re.search(r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스|산업\s*저감시설',text))
     target_mass=bool(re.search(r'(?:NOx|질소산화물|PM[- ]?2\.5|초미세먼지|황산화물|SOx).{0,14}\d+(?:\.\d+)?\s*(?:kg|톤|t\b)',text,re.I))
     minimum_budget=bool(re.search(r'가장\s*저렴|최저\s*(?:비용|예산)|(?:공공\s*)?(?:예산|지원금|비용).{0,12}최소|최소.{0,12}(?:필요|예산|지원금)',text))
+    minimum_budget=minimum_budget or bool(re.search(r'필요(?:한|할)?\s*(?:공공\s*)?(?:지원금|예산)|(?:지원금|예산).{0,8}(?:얼마|필요)',text))
     if not legacy and target_mass and (minimum_cost or minimum_budget):
         explicit=True;fields.update(objective='min_cost',view_purpose='target')
         if len(set(named))==1:fields['portfolio_goal']=named[0]
@@ -105,8 +110,10 @@ def extract(text,continue_portfolio=False):
     if re.search(r'왜.{0,24}(?:더\s*(?:나|좋)|유리|정책|대안)|(?:이|그)\s*정책.{0,16}(?:더\s*나|유리)',text):fields['view_purpose']='comparison'
     if re.search(r'실제\s*관측|근거|출처|실측|검증|신뢰구간|불확실|과거|관측|시계열|왜.{0,30}(?:추천|선택)',text):fields['view_purpose']='evidence'
     if re.search(r'(?:어떤|어느|무슨)\s*정책|정책.{0,15}(?:추천|최적)|최적화',text) and not fields.get('execution_mode')=='fixed':fields['execution_mode']='optimize'
-    if text==CONFIRM or re.search(r'대용값(?:과|·)?\s*가정(?:을|으로)?\s*(?:확인|사용|비교)',text):
-        fields['portfolio_basis']='references_confirmed';fields.pop('view_purpose',None);explicit=True
+    from .evidence_intake import extract as evidence_preference
+    evidence=evidence_preference(text);fields.update(evidence)
+    if evidence.get('portfolio_basis')=='references_confirmed':
+        fields.pop('view_purpose',None);explicit=True
     if text=='현장 물량을 입력할게요':fields['capacity_mode']='site';explicit=True
     if text==MENU:fields['portfolio_menu']='supported';explicit=True
     if re.search(r'전체\s*사업비|총\s*사업비|전체\s*(?:설치비|투자비|비용)|초기비.{0,10}운영비.{0,10}(?:모두|전부|함께|포함)|설치비.{0,10}운영비.{0,10}(?:모두|전부|함께|포함)',text):fields['budget_scope']='total_project_cost'

@@ -103,3 +103,5 @@ data/joint_stationary/2026-10-27/*.json text eol=lf
 
 # Freeze the blind policy-question bytes across Windows checkouts.
 data/evaluations/2026-10-29/** text eol=lf
+# Reviewed monthly-profile hashes use normalized UTF-8 LF bytes.
+data/seasonal_activity/2026-10-29/** text eol=lf

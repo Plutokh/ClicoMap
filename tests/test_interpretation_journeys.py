@@ -67,8 +67,8 @@ def test_initial_ai_quotes_survive_local_confirmation_and_purpose_followup(monke
 
 
 def test_ai_only_goal_has_previous_ai_origin_after_local_confirmation(monkeypatch):
-    question='서울 강남구에서 예산1억원으로3년 어떤 정책을 할까? 버스3대 보일러60대까지 가능. NOx를 중점으로 줄이고 싶어'
-    state,_=start(monkeypatch,question=question,updates=[dict(key='portfolio_goal',value='NOx',quote='NOx를 중점으로 줄이고 싶어')])
+    question='서울 강남구에서 예산1억원으로3년 어떤 정책을 할까? 버스3대 보일러60대까지 가능. NOx를 중점으로 살펴보고 싶어'
+    state,_=start(monkeypatch,question=question,updates=[dict(key='portfolio_goal',value='NOx',quote='NOx를 중점으로 살펴보고 싶어')])
     trace=lineage(state);first=trace['steps'][0]
     assert 'portfolio_goal' not in first['local_updates'] and first['ai_updates']['portfolio_goal']=='NOx'
     row=next(row for row in trace['rows'] if row['항목']=='정책 효과의 우선순위')
