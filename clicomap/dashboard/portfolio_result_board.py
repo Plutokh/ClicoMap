@@ -44,7 +44,17 @@ def render(review):
             st.caption('단위 t · ↓ 감축 / ↑ 증가. 알려진 효과도 현장 인과효과로 검증 전입니다. PM2.5·PM10·BC는 중첩될 수 있어 합산하지 않습니다.')
             st.warning('보일러 실험계수에서는 NOx·CO가 줄어도 여과성 PM2.5·PM10이 늘 수 있습니다. 이 증가를 그대로 반영합니다.')
             with st.expander('일부만 알려진 구성요소의 효과'):
-                st.dataframe(pd.DataFrame(components(doc)).fillna('추가 근거 필요'),hide_index=True,width='stretch')
+                plans=[a for a in doc['candidates'] if a['kind']!='baseline']
+                if plans:
+                    labels={a['id']:f"대안 {doc['candidates'].index(a)+1} · 버스{a['quantities'][0]}대 / 보일러{a['quantities'][1]}대" for a in plans}
+                    chosen=st.selectbox('구성요소를 확인할 대안',[a['id'] for a in plans],format_func=lambda key:labels[key],key='cw_portfolio_components_'+result['seal'][:12])
+                    name=next(a['name'] for a in plans if a['id']==chosen)
+                    partial=pd.DataFrame([row for row in components(doc) if row['대안']==name]).drop(columns=['대안'])
+                    partial=partial.rename(columns={'알려진구성_최소_kg':'산정 최소 (kg)','알려진구성_최대_kg':'산정 최대 (kg)'})
+                    for col in ('산정한정책','추가필요정책'):
+                        for action,label in zip(u['actions'],('차량 장치','보일러')):partial[col]=partial[col].str.replace(action['name'],label,regex=False)
+                    st.dataframe(partial.fillna('추가 근거 필요'),hide_index=True,width='stretch')
+                else:st.info('현재 조건에서 추가 실행하는 대안이 없습니다.')
                 st.caption('부분 합계는 포트폴리오 전체 효과나 하한이 아닙니다. 미평가 효과의 부호·크기를 모르므로 목표 충족·최적화에 사용하지 않습니다.')
         left,right=st.columns([1.3,1],gap='small')
         with left,st.container(border=True,key='cw_portfolio_history'):

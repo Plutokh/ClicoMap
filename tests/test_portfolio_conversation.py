@@ -59,6 +59,7 @@ def test_exports_keep_partial_effects_gaps_replay_and_unavailable_history():
     review=create(result,unavailable('11680','합성 시험: 관측 자료 없음'))
     assert validate(json.loads(json.dumps(review)))==review
     b=brief_exports(review);assert json.loads(b['json'])==review
+    assert brief_exports(json.loads(b['json']))==b
     assert '관측 자료 없음' in b['html'] and '알려진구성' in b['html']
     assert 'NH3' in b['csv'].decode('utf-8-sig')
 

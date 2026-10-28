@@ -83,6 +83,8 @@ def _render(result,history,packet):
     def table(rows):
         if not rows:return '<p>해당 기록 없음</p>'
         keys=list(rows[0])
+        for order in [('year','active_days','vehicle_km','reference_gas_m3'),('label','value','unit','basis','source'),('stage','status','reason')]:
+            if set(keys)==set(order):keys=list(order);break
         return '<div class="scroll"><table><tr>'+''.join('<th>'+esc(k)+'</th>' for k in keys)+'</tr>'+''.join('<tr>'+''.join('<td>'+esc('효과 근거 필요' if x.get(k) is None else x[k])+'</td>' for k in keys)+'</tr>' for x in rows)+'</table></div>'
     payload=json.dumps(packet,ensure_ascii=False,indent=2,sort_keys=True,allow_nan=False)
     panel=lambda title,body:'<section><h2>'+esc(title)+'</h2>'+body+'</section>'
