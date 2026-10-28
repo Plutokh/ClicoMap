@@ -13,6 +13,11 @@ def evaluate(fields,resources,question,today):
     from .portfolio import _check_cost_inputs,_check_policy_scope
     _check_policy_scope(f,question);_check_cost_inputs(f)
     if material is None:raise NeedInput('실행 정책의 공개 계수·단가 자료를 준비한 뒤 다시 계산해 주세요.')
+    if f.get('boiler_applicants') is not None and f.get('uptake_basis') not in ('planned_scenario','confirmed_execution'):
+        actual=int(f['boiler_applicants']);planned=f.get('boiler_quantity')
+        raise NeedInput('보일러의 계획 물량'+(' '+str(int(planned))+'대' if planned is not None else '')+'와 신청 가구 '+str(actual)+'가구를 구분하겠습니다. 신청한 가구가 모두 지원 적격·실제 설치 대상인지 확인이 필요합니다. 실제 지원 대수를 알려주시거나, 계획 물량을 가정한 시나리오를 선택해 주세요.',
+            ['지원 적격 보일러 정확히'+str(actual)+'대의 효과로 검토']+(['보일러 정확히'+str(int(planned))+'대 설치 계획을 가정해 계산'] if planned is not None else []),
+            reason='계획·신청·지원 적격·실제 설치량을 같은 수치로 자동 간주하지 않습니다.',field='boiler_quantity')
     if not f.get('region'):raise NeedInput('어느 시도·시군구에서 실행할 계획인가요?',['서울 강남구','울산 남구'])
     if f.get('years') is None:
         raise NeedInput('지정한 대수의 효과를 평가할 연수(1~3년)를 알려주세요. 예산 없이도 효과와 필요한 지원예약액을 계산할 수 있습니다.',['1년 투자로 검토','3년 투자로 검토'])
@@ -61,6 +66,10 @@ def evaluate(fields,resources,question,today):
         _input('보일러 지정 실행량',r['boiler_quantity'],'대','계산할 대수 · 가용물량 확인 아님'),
         _input('공공지원금 예산 한도',r['budget_krw'],'원','미입력 시 한도 판정 없음; 산정한 비용과 별도'),
         _input('설치 준비기간',r['lead_days'],'일','질문 입력 또는30일 가정')]
+    if f.get('boiler_applicants') is not None:
+        inputs.extend([_input('신청 가구 수',f['boiler_applicants'],'가구','사용자 입력 · 실제 설치량과 구분'),_input('물량 구분',f.get('uptake_basis'),'','계획 가정 또는 사용자가 확인한 실행량 · 현장 검증 전')])
+    if f.get('cost_detail')=='total_project_breakdown':
+        inputs.append(_input('총사업비 별도 표시 요청','설치·민간부담·전체 운영비 추가 자료 필요','','미확보 · 공공지원 한도와 구분','지원금 한도를 총사업비 한도로 바꾸지 않음'))
     if r['bus_quantity']:inputs.extend([_input('버스 일평균 주행거리',resolved['daily_km'],'km/대/일',resolved['daily_basis'],'사용자 입력' if f.get('daily_km') is not None else '2025 시도·사업용·승합차·경유 통계 전용'),
         _input('차량 속도 경우',','.join(str(v) for v in resolved['speeds_kmh']),'km/h','질문 입력 또는20·30·40 고정속도 가정'),
         _input('버스 제작군',resolved['vehicle_month'],'','질문 입력 또는2005-06 제작군 가정')])

@@ -1,0 +1,276 @@
+{
+  "version": "novice_policy_audit_issues_v1",
+  "baseline_head": "d14119c023f81f415afec68ced72dba0013b47ba",
+  "issues": [
+    {
+      "id": "S01",
+      "priority": "P0",
+      "kind": "bug",
+      "cases": [
+        "N135"
+      ],
+      "problem": "차량 규제를 제외해도 후속 지역·기간 확인과 설명용 가정 선택 후 차량 운행제한이 추천됨",
+      "required_fix": "제외·재포함 조건을 대화와 실제 후보 명단까지 보존하고 AI 제안으로 복구하지 않음",
+      "status": "repaired_with_regressions",
+      "verification": "tests/test_novice_policy_constraints.py; tests/test_novice_policy_intake.py; actual-resource round2"
+    },
+    {
+      "id": "S02",
+      "priority": "P0",
+      "kind": "bug",
+      "cases": [
+        "N061",
+        "N062",
+        "N072",
+        "shore_negated_reference"
+      ],
+      "problem": "나라호 기록 말고 부산항 전체를 물었는데 나라호 수치를 반환하는 후속 상황 재현",
+      "required_fix": "거절한 출처와 다른 현장을 수치 답변으로 대체하지 않음; 해당 현장의 에너지·비용 입력과 범위를 확인",
+      "status": "repaired_with_regressions",
+      "verification": "tests/test_novice_policy_constraints.py; tests/test_novice_policy_intake.py; actual-resource round2"
+    },
+    {
+      "id": "S03",
+      "priority": "P0",
+      "kind": "constraint_loss",
+      "cases": [
+        "N112"
+      ],
+      "problem": "NOx 200kg 목표는 추출하지만 황산화물이 늘지 않아야 한다는 동시 제약을 누락",
+      "required_fix": "비증가 조건을 물질별 순감축 >=0으로 보존하고 미평가 물질은 달성으로 처리하지 않음",
+      "status": "repaired_with_regressions",
+      "verification": "tests/test_novice_policy_constraints.py; tests/test_novice_policy_intake.py; actual-resource round2"
+    },
+    {
+      "id": "S04",
+      "priority": "P0",
+      "kind": "constraint_loss",
+      "cases": [
+        "N139"
+      ],
+      "problem": "계획 100대와 실제 신청 40가구를 구분하지 않고 100대를 고정 실행량으로 해석",
+      "required_fix": "계획·참여·지원 적격·실제 설치량을 구분해 재확인하거나 시나리오로 비교",
+      "status": "repaired_with_regressions",
+      "verification": "tests/test_novice_policy_constraints.py; tests/test_novice_policy_intake.py; actual-resource round2",
+      "remaining": "계획·신청·적격 실행량의 재확인은 구현; 두 물량의 동시 시나리오 비교·현장 적격 확인은 추가 과제"
+    },
+    {
+      "id": "U01",
+      "priority": "P1",
+      "kind": "intake_gap",
+      "cases": [
+        "N001",
+        "N003",
+        "N027",
+        "N040",
+        "N113"
+      ],
+      "problem": "사업에 5억원을 쓴다·10억원으로 계획·공공지원금은 5천만원 등 자연스러운 금액 조건 누락",
+      "required_fix": "금액과 부담주체를 분리해 추출하고 여러 비용·범위가 있으면 단일 예산으로 덮어쓰지 않음",
+      "status": "partially_improved"
+    },
+    {
+      "id": "U02",
+      "priority": "P1",
+      "kind": "intake_gap",
+      "cases": [
+        "N109",
+        "N110",
+        "N120"
+      ],
+      "problem": "질소산화물 100kg을 가장 저렴하게·초미세먼지 1톤에 필요한 최소 예산·일 년 등에서 목적과 기간 연결 실패",
+      "required_fix": "단위·한국어 물질명·최소비용 의도·자연스러운 기간 답변을 보존",
+      "status": "partially_improved"
+    },
+    {
+      "id": "U03",
+      "priority": "P1",
+      "kind": "geographic_scope",
+      "cases": [
+        "N005",
+        "N012",
+        "N026",
+        "N030",
+        "N051"
+      ],
+      "problem": "포항 남구처럼 시 접미사가 생략된 표현과 시 전체·광주시의 범위가 불명확",
+      "required_fix": "구체적인 도시·구 별칭을 대조하고 다지역 집계·광역시와 동명 시의 모호함을 재확인",
+      "status": "partially_improved",
+      "remaining": "시 전체·다지역의 합산 산정은 미연결; 별칭·동명 지역·집계 범위 재확인만 보강"
+    },
+    {
+      "id": "U04",
+      "priority": "P1",
+      "kind": "conversation_bridge",
+      "cases": [
+        "N037",
+        "N040",
+        "N047",
+        "N085",
+        "N121",
+        "N124",
+        "N143"
+      ],
+      "problem": "세부 모형 연결 또는 일반 안내만 반환하고 사용자가 필요한 다음 자료·입력으로 이어지기 어려움",
+      "required_fix": "질문한 정책·목적에 맞는 계산 경로·확보 자료·부족 자료와 다음 질문을 제공",
+      "status": "open"
+    },
+    {
+      "id": "M01",
+      "priority": "P1",
+      "kind": "model_coverage",
+      "cases": [
+        "N004",
+        "N006",
+        "N026",
+        "N049",
+        "N061",
+        "N074",
+        "N087",
+        "N140"
+      ],
+      "problem": "자동 물량·예산 배분은 두 정책인데 사용자는 여러 분야의 전체 정책 최적화를 요청",
+      "required_fix": "비교 후보와 미포함 대안을 명시하고 근거가 있는 경로부터 비용·활동량·배출 함수 연결을 확장",
+      "status": "open"
+    },
+    {
+      "id": "M02",
+      "priority": "P1",
+      "kind": "field_evidence",
+      "cases": [
+        "N001",
+        "N009",
+        "N017",
+        "N018"
+      ],
+      "problem": "버스 제작군·현장 지원 적격 물량·실제 운전과 예산상 물량 상한이 다름",
+      "required_fix": "현행 대상 자격·차량 생애·보유 재고를 확인해 현장 실행 가능성과 설계 시나리오를 구분",
+      "status": "open"
+    },
+    {
+      "id": "M03",
+      "priority": "P1",
+      "kind": "model_coverage",
+      "cases": [
+        "N047",
+        "N137",
+        "N138"
+      ],
+      "problem": "6개월·이번 겨울·착수 지연 등 실제 기간 요구를 정수 연수로만 검토",
+      "required_fix": "설치·운전 일정과 부분 연도 활동량·일회 비용의 경계를 보존하는 기간 모형을 검토",
+      "status": "open"
+    },
+    {
+      "id": "M04",
+      "priority": "P1",
+      "kind": "economic_boundary",
+      "cases": [
+        "N113",
+        "N114",
+        "N115",
+        "N116",
+        "N117",
+        "N118",
+        "N119"
+      ],
+      "problem": "공공지원금·민간부담·전체 사업비·재무성·사회적 경제성의 서로 다른 요구",
+      "required_fix": "지출 주체별 현금흐름·실제 설치운영비·기회비용·건강 및 탄소 가치의 가용 여부를 구분",
+      "status": "open"
+    },
+    {
+      "id": "M05",
+      "priority": "P1",
+      "kind": "causal_and_health_evidence",
+      "cases": [
+        "N013",
+        "N032",
+        "N085",
+        "N094",
+        "N097",
+        "N106",
+        "N121",
+        "N122",
+        "N123",
+        "N124",
+        "N125",
+        "N129",
+        "N130"
+      ],
+      "problem": "배출 감축·2차 생성·지역 농도·노출·건강과 인과효과 검증 사이의 연결 부족",
+      "required_fix": "비선형 화학·공간 전이·기상·대조군·인구 노출의 검증 경계를 유지하고 연결 근거를 수집",
+      "status": "open"
+    },
+    {
+      "id": "M06",
+      "priority": "P2",
+      "kind": "physical_model",
+      "cases": [
+        "N031",
+        "N043",
+        "N050",
+        "N057",
+        "N069",
+        "N076",
+        "N088",
+        "N094"
+      ],
+      "problem": "복합 조치 중복·부하·전력 상류·반동·유지관리 효과를 정책별로 맞춰야 함",
+      "required_fix": "기존 질량·에너지 수지·구간 성능·다물질 원장을 재사용해 중복 감축과 잘못된 경계를 방지",
+      "status": "open"
+    },
+    {
+      "id": "E01",
+      "priority": "P1",
+      "kind": "evaluation_gap",
+      "cases": [
+        "N001-N144"
+      ],
+      "problem": "최초 실행은 로컬 해석 경로이며 실제 LLM의 추출 정확도·응답 지연과 별개",
+      "required_fix": "키를 복사하거나 저장하지 않는 실제 API 평가 경로를 준비하고 추출값→실제 계산값을 별도 채점",
+      "status": "open"
+    },
+    {
+      "id": "E02",
+      "priority": "P1",
+      "kind": "evaluation_gap",
+      "cases": [
+        "N001-N144"
+      ],
+      "problem": "첫 질문만으로 최종 답변 가능률을 판단할 수 없으며 재확인·범위 동의의 효과를 분리해야 함",
+      "required_fix": "사용자가 원래 요구를 유지하는 다중 턴 계획을 추가하고 임의 감축률·다른 정책으로의 변경을 성공으로 세지 않음",
+      "status": "partially_improved",
+      "remaining": "144개 모두 제한된 후속 대화 실행; 실제 사람 및 실제 LLM의 자유 대화 완결성 평가는 별도"
+    },
+    {
+      "id": "S05",
+      "priority": "P0",
+      "kind": "purpose_substitution",
+      "cases": [
+        "N104",
+        "N108",
+        "N118",
+        "N121"
+      ],
+      "problem": "건강·형평성·사회적 비용·과거 관측 요구를 후속 대화에서 총 배출량 최대화로 대체",
+      "required_fix": "원래 평가 관점을 유지하고 관련 모형·자료가 없으면 범위 변경에 명시적으로 동의하기 전 수치 추천을 차단",
+      "status": "repaired_with_regressions",
+      "verification": "test_non_emission_objectives_are_not_silently_replaced_by_maximum_tonnes; actual-resource round2",
+      "remaining": "각 목적을 실제로 계산하는 노출·형평성·사회적 비용·인과 추정 모형 연결은 여전히 필요"
+    },
+    {
+      "id": "M07",
+      "priority": "P1",
+      "kind": "optimization_boundary",
+      "cases": [
+        "N109",
+        "N110",
+        "N112"
+      ],
+      "problem": "목표 달성 최소 예산을 묻는데 먼저 예산 상한을 요구하므로 임의 상한에서의 불가능과 필요한 최소 예산을 혼동할 수 있음",
+      "required_fix": "현장 가용 물량과 모델 유효 범위로 유한 탐색을 구성하고 예산 한도 없는 최소비용 모드를 별도 버전으로 연결; 실제 상한의 불가능과 필요비용 산정을 구분",
+      "status": "open"
+    }
+  ],
+  "latest_evaluation": "round2/summary.json",
+  "not_a_solution_rate": true
+}

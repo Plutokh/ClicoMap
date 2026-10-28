@@ -77,7 +77,13 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
             prompt='금액 단위를 함께 알려주세요. 예: 예산50만원, 예산5천만원. 숫자만으로 백만원·만원을 정하지 않습니다.'
             s['clarification']=dict(prompt=prompt,choices=[],reason='미확인 금액 때문에 이전 지역·기간·후보 조건을 지우지 않습니다.')
             s['pending_recheck']=dict(keys=['budget_million'],prompt=prompt);return _say(s,prompt)
+    if pending=='budget_million' and 'budget_million' not in patch:
+        from .novice_language import budget_reply
+        value=budget_reply(text)
+        if value is not None:patch['budget_million']=value
     if simple and pending in NUMBERS:patch[pending]=float(simple[1])
+    if previous_recheck and previous_recheck['keys']==['boiler_quantity'] and '신청 가구' in previous_recheck['prompt'] and 'boiler_quantity' in patch:
+        patch.setdefault('uptake_basis','confirmed_execution')
     if old_route in ('comparison','portfolio') and patch.get('view_purpose') and route in (None,'specialist') and not re.search(r'새\s*질문|처음부터|다른\s*정책',text):
         if route is None or patch.get('specialist_kind')=='history':route=old_route;patch.pop('specialist_kind',None)
     choices={'설명용 목표·비용 가정 사용','설명용 실내 조건 사용','보조 실내 조건을 가정해 계산','자료 기준 기간으로 비교',
@@ -144,18 +150,35 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if changed:
         old_fields={};s.pop('pending_cost',None);s.pop('pending_fixed_quantity',None)
         s['extraction_history']=[];s['extraction']['prior_steps']=[]
+    from .policy_constraints import unpack
+    excluded=unpack(old_fields.get('excluded_policies'))|unpack(patch.get('excluded_policies'))
+    included=unpack(patch.pop('included_policies',None))
+    excluded-=included
+    if included:old_fields.pop('policy',None)
+    if excluded or included or 'excluded_policies' in patch or 'excluded_policies' in old_fields:
+        patch['excluded_policies']='|'.join(sorted(excluded))
+        s['extraction']['local_updates'].pop('included_policies',None)
+        s['extraction']['local_updates']['excluded_policies']=patch['excluded_policies']
+    for values in (old_fields,patch):
+        if values.get('policy') in excluded:values.pop('policy',None)
+    if s['extraction']['ai_updates'].get('policy') in excluded:
+        s['extraction']['ai_updates'].pop('policy',None)
+        for proposal in s['extraction']['proposals']:
+            if proposal.get('key')=='policy':proposal.update(status='ignored',reason='사용자가 명시적으로 제외한 정책')
     s.update(route=route,clarification=None,interpreter='local')
     if issues:
         unresolved_region=any('시군구' in issue or '대상 지역' in issue for issue in issues)
         unresolved_period=bool(re.search(r'개월|분기|연수|기간',issues[0]))
+        issue_keys=list(getattr(issues[0],'input_keys',()))
+        if not issue_keys and not unresolved_region and not unresolved_period and re.search(r'우선.*물질|물질.*우선|절충안',issues[0]):issue_keys=['portfolio_goal','primary_pollutant']
         if unresolved_region:old_fields.pop('region',None)
-        blocked=({'years','days','start','group'} if unresolved_period else set())|({'region'} if unresolved_region else set())
-        kept=_valid_updates(patch,resources['regions'],blocked) if blocked else {}
+        blocked=({'years','days','start','group'} if unresolved_period else set())|({'region'} if unresolved_region else set())|set(issue_keys)
+        kept=_valid_updates(patch,resources['regions'],blocked)
         s['fields']={**old_fields,**kept}
         if kept:s['question']=text if changed or not s.get('question') else (s['question']+'\n조건 재확인 입력: '+text)[-4000:]
         s['extraction']['local_updates']=deepcopy(kept);s['extraction']['applied_fields']=deepcopy(s['fields'])
         s['clarification']=dict(prompt=issues[0],choices=['지원되는 분석을 볼게요'] if len(issues)>1 else [],reason='모호한 조건은 재확인하고, 유효한 다른 조건은 유지합니다.')
-        keys=['years'] if unresolved_period else ['region'] if unresolved_region else []
+        keys=issue_keys or (['years'] if unresolved_period else ['region'] if unresolved_region else [])
         if keys:s['pending_recheck']=dict(keys=keys,prompt=issues[0])
         return _say(s,issues[0])
     try:validate(patch,resources['regions'])
@@ -227,6 +250,11 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         prompt='평가할 연수를 알려주세요.' if f.get('group')=='long' else '시행 일수를 알려주세요.'
         s['clarification']=dict(prompt=prompt,choices=[],reason='새 기간을 입력하면 다른 조건을 유지해 다시 계산합니다.')
         return _say(s,prompt)
+    from .decision_context import clarification as decision_clarification
+    decision=decision_clarification(f)
+    if decision:
+        s['clarification']=decision
+        return _say(s,note+decision['prompt'])
     if route=='help' or route is None:
         s['clarification']=dict(prompt='어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.',
             choices=['예산에 맞는 정책 조합을 추천해줘','NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘','차량 운행제한과 사업장 가동조정을 비교해줘','정책 효과의 근거와 과거 관측을 확인하고 싶어요'],reason='검토 목적에 맞춰 지역·기간·예산부터 확인합니다.')
@@ -243,6 +271,7 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         return _say(s,note+result['summary'])
     except NeedInput as need:
         s['clarification']=dict(prompt=need.prompt,choices=need.choices[:4],reason=need.reason)
+        if need.field:s['pending_recheck']=dict(keys=[need.field],prompt=need.prompt)
         return _say(s,note+need.prompt)
     except (ValueError,TypeError,KeyError,OverflowError) as exc:
         message='조건을 다시 확인해 주세요.'

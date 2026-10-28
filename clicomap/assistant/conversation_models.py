@@ -16,8 +16,8 @@ CAPABILITIES = [
 
 
 class NeedInput(ValueError):
-    def __init__(self,prompt,choices=(),reason='계산에 필요한 조건을 확인합니다.'):
-        super().__init__(prompt);self.prompt=prompt;self.choices=list(choices);self.reason=reason
+    def __init__(self,prompt,choices=(),reason='계산에 필요한 조건을 확인합니다.',field=None):
+        super().__init__(prompt);self.prompt=prompt;self.choices=list(choices);self.reason=reason;self.field=field
 
 
 def _input(label,value,unit='',basis='사용자 입력(미검증)',source='질문·후속 응답'):
@@ -66,21 +66,25 @@ def _comparison_request(f,r,question,today,*,require_effect=True):
         raise NeedInput('어느 정도의 NOx 순감축 목표를 가정할까요? 운행제한 비율과 실제 배출 감축률은 다릅니다. 설명용 가정을 선택하면 목표 10%·20%, 초기비 5·10백만원, 반복 운영비 5·8백만원, 절감액 0으로 비교합니다.',
             ['설명용 목표·비용 가정 사용','감축 목표를 직접 입력할게요'])
     policy=f.get('policy');kinds=[k for k,v in SERVICES.items() if v['group']==f['group']]
+    from .policy_constraints import unpack,LABELS as POLICY_LABELS
+    excluded=unpack(f.get('excluded_policies'))
     if policy and SERVICES[policy]['group']!=f['group']:raise NeedInput('선택한 정책과 단기·장기 기간이 맞지 않습니다. 검토할 유형을 다시 알려주세요.',['단기 실행으로 검토','장기 투자로 검토'])
-    selected=[policy] if policy else kinds
+    selected=[kind for kind in ([policy] if policy else kinds) if kind not in excluded]
+    if not selected:raise NeedInput('현재 비교에 연결된 정책 후보를 모두 제외했습니다. 제외 조건을 유지한 채 다른 분야의 자료·모형을 검토하거나 포함할 정책을 알려주세요.',reason='제외한 정책을 우선안으로 다시 선택하지 않습니다.')
     names={x['code']:x['name'] for x in r['regions']};candidates=[]
     if len(selected)==1:
-        candidates.append(dict(id='baseline',name='추가 조치 없음',policy=policy,reduction_pct=0.,
+        candidates.append(dict(id='baseline',name='추가 조치 없음',policy=selected[0],reduction_pct=0.,
             active_days=int(period) if short else 1,investment=0.,operating=0.,savings=0.,source='기준안 정의: 추가 정책·추가 집행비 없음. 기존 운영비가 0이라는 뜻은 아님.'))
     for i,kind in enumerate(selected):
-        industry=kind.startswith('industrial');prefix='industrial_' if industry and len(selected)>1 else ''
+        industry=kind.startswith('industrial');prefix='industrial_' if industry and (len(selected)>1 or excluded) else ''
+        example_index=kinds.index(kind) if excluded else i
         pct=f.get(prefix+'reduction_pct',f.get('reduction_pct'))
         example=bool(f.get('illustrative'))
-        if example and pct is None:pct=[10.,20.][i]
+        if example and pct is None:pct=[10.,20.][example_index]
         row=dict(id=kind,name=SERVICES[kind]['label'],policy=kind,reduction_pct=pct,
             active_days=int(period) if short else 1,source='사용자가 선택한 설명용 목표·비용 가정. 실제 효과/집행비 아님.' if example else '질문에서 명시한 순감축 목표·비용. 사용자 입력(미검증).')
         for key,vals in [('investment',[5.,10.]),('operating',[5.,8.]),('savings',[0.,0.])]:
-            row[key]=f.get(prefix+key,vals[i] if example else None)
+            row[key]=f.get(prefix+key,vals[example_index] if example else None)
         candidates.append(row)
     request=dict(question=question,group=f['group'],region=f['region'],region_name=names[f['region']],base_year=base,
         start=start,days=int(period) if short else 1,years=1 if short else int(period),discount_pct=float(f.get('discount_pct',3)),
@@ -92,6 +96,9 @@ def _comparison_request(f,r,question,today,*,require_effect=True):
         _input('할인율',request['discount_pct'],'%','사용자 입력' if 'discount_pct' in f else '표시한 기본 가정'),
         _input('가격 기준연도',request['price_year'],'년','사용자 입력' if 'price_year' in f else '표시한 기본 가정'),
         _input('총지출 예산',f.get('budget_million'),'백만원','미설정' if f.get('budget_million') is None else '사용자 입력')]
+    if excluded:
+        inputs.append(_input('비교에서 제외한 정책',', '.join(POLICY_LABELS[k] for k in sorted(excluded)),'','사용자 제외 조건 · 현재 연결 후보 안에서 비교'))
+        request['source_note']+=' 사용자 제외 정책: '+', '.join(POLICY_LABELS[k] for k in sorted(excluded))+'. 다른 분야 전체를 최적화한 결과가 아닙니다.'
     for row in candidates:
         for k,label,unit in [('reduction_pct','순감축 목표','%'),('investment','초기비','백만원'),('operating','반복 운영비','백만원/일' if short else '백만원/년'),('savings','반복 절감액','백만원/일' if short else '백만원/년')]:
             inputs.append(_input(row['name']+' '+label,row[k],unit,'미확보' if row[k] is None else '명시한 가정',row['source']))
@@ -235,7 +242,8 @@ def shore(f,r,question,today):
     from clicomap.planning.shore_power import assess,FIELDS
     from clicomap.reporting.shore_power import summary
     if 'shore' not in r:raise NeedInput('항만 공개 근거를 읽지 못했습니다.')
-    if '나라호' not in question:raise NeedInput('현재 바로 조회할 수 있는 자료는 나라호 2019~2023년 기록입니다. 다른 항만으로 자동 전용하지 않습니다.',['나라호 2023년 공개 기록 보기'])
+    from .policy_constraints import nara_reference_allowed
+    if not nara_reference_allowed(question):raise NeedInput('요청하신 항만·선박의 사업에 다른 선박인 나라호의 연간 기록을 자동 전용하거나 대체해 계산하지 않습니다. 해당 현장의 선석별 접안시간, 보조엔진 출력·부하, 실제 전력 접속률, 전력·연료 단가와 설치·운영비를 먼저 맞춰야 합니다. 확보한 현장 자료나 검토할 대상 선석·선박 범위를 알려주세요.',reason='개별 선박의 공개 기록 조회와 다른 항만 전체의 정책 효과를 구분합니다.')
     if not f.get('year'):raise NeedInput('나라호 공개 기록의 연도를 선택해 주세요.',['나라호 2023년 공개 기록 보기','나라호 2022년 공개 기록 보기','나라호 2019년 공개 기록 보기'])
     year=int(f['year'])
     if not 2019<=year<=2023:raise NeedInput('확보된 나라호 기록은 2019~2023년입니다. 어느 연도로 볼까요?',['나라호 2023년 공개 기록 보기','나라호 2022년 공개 기록 보기'])

@@ -37,6 +37,10 @@ def _portfolio_v1(fields,resources,question,today):
     f=deepcopy(fields)
     material=resources.get('portfolio')
     if material is None:raise NeedInput('실행 정책의 공개 근거를 읽지 못했습니다. 자료를 준비한 뒤 다시 검토해 주세요.')
+    if f.get('boiler_applicants') is not None and f.get('uptake_basis') not in ('planned_scenario','confirmed_execution'):
+        count=int(f['boiler_applicants'])
+        raise NeedInput('신청 가구 '+str(count)+'가구를 지원 적격·실제 시공 가능한 보일러 상한으로 보아도 되는지 확인해 주세요. 신청 수와 계획 상한을 같은 값으로 자동 간주하지 않습니다.',
+            ['지원 적격 보일러 최대'+str(count)+'대까지만 비교'],field='boiler_capacity',reason='지원 적격성과 실제 참여 상한을 사용자에게 확인하며 현장 검증으로 간주하지 않습니다.')
     if not f.get('region'):raise NeedInput('어느 시도·시군구의 정책을 검토할까요?',['서울 강남구','부산 해운대구','울산 남구'])
     years=f.get('years')
     if years is None:
@@ -77,7 +81,7 @@ def _portfolio_v1(fields,resources,question,today):
         if f.get('daily_km') is None:missing.append('버스 주행량은2025 시도 경유 승합차 평균을 전용합니다')
         if f.get('speed_kmh') is None:missing.append('차량 속도20·30·40km/h를 가정해 비교합니다')
         if f.get('annual_gas_m3') is None:missing.append('보일러 연료량은연1000m³/대 검토 가정입니다')
-        raise NeedInput('공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. '+'. '.join(missing)+
+        raise NeedInput('이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. '+'. '.join(missing)+
             '. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?',
             [CONFIRM,'현장 물량을 입력할게요'],reason='실제 자료·연구 대용·현장 미확보 가정을 먼저 표시합니다. 공공지원금 합계이며 실제 집행·전체 사업비는 아닙니다.')
     raw=f['budget_million']*1_000_000
@@ -114,6 +118,8 @@ def _portfolio_v1(fields,resources,question,today):
         inputs.extend([_input(action['name']+' 상한',action['capacity'],'대',action['capacity_basis']),
             _input(action['name']+' 계획 지원예약액',action['public_cost_krw'],'원/대','공개표를 적용한 설계 지원단가 · 실제 지급액 아님')])
     inputs.extend(_input(s+' 최소 순감축 목표',v,'t','사용자 동시 제약') for s,v in minima.items())
+    if f.get('cost_detail')=='total_project_breakdown':
+        inputs.append(_input('총사업비 별도 표시 요청','설치·민간부담·전체 운영비 추가 자료 필요','','미확보 · 공공지원 한도와 구분','지원금 한도를 총사업비 한도로 바꾸지 않음'))
     stages=[dict(stage='emissions',status='partial',reason='실행량×공개 물리계수·시험조건; 미평가 물질과 입경 한계 보존')]
     stages.extend(dict(stage=s,status='missing',reason=reason) for s,reason in [
         ('concentration','지역·계절·공동 화학반응에 맞는 검증된 농도모형 연결 필요'),('exposure','같은 농도 경계의 수용 인구·노출자료 필요'),
