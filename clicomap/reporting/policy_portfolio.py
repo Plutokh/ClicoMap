@@ -85,10 +85,20 @@ def _render(result,history,packet):
         keys=list(rows[0])
         for order in [('year','active_days','vehicle_km','reference_gas_m3'),('label','value','unit','basis','source'),('stage','status','reason')]:
             if set(keys)==set(order):keys=list(order);break
-        return '<div class="scroll"><table><tr>'+''.join('<th>'+esc(k)+'</th>' for k in keys)+'</tr>'+''.join('<tr>'+''.join('<td>'+esc('효과 근거 필요' if x.get(k) is None else x[k])+'</td>' for k in keys)+'</tr>' for x in rows)+'</table></div>'
+        def cell(value):
+            if value is None:return '효과 근거 필요'
+            if type(value) is bool:return '예' if value else '아니오'
+            if type(value) in (int,float):return number(value)
+            return str(value)
+        return '<div class="scroll"><table><tr>'+''.join('<th>'+esc(k)+'</th>' for k in keys)+'</tr>'+''.join('<tr>'+''.join('<td>'+esc(cell(x.get(k)))+'</td>' for k in keys)+'</tr>' for x in rows)+'</table></div>'
     payload=json.dumps(packet,ensure_ascii=False,indent=2,sort_keys=True,allow_nan=False)
     panel=lambda title,body:'<section><h2>'+esc(title)+'</h2>'+body+'</section>'
-    body=panel('실행 정책과 조합',table(plan_rows(doc)))
+    compact=[dict(대안=('우선 · ' if p['id'] in doc['best_ids'] else '')+KINDS[p['kind']]+f' {i+1}',
+        **{'버스 (대)':p['quantities'][0],'보일러 (대)':p['quantities'][1],
+           '지원예약액 (만원)':p['public_cost_krw']/10000,'잔액 (만원)':p['remaining_budget_krw']/10000,
+           'NOx 순감축 (t)':p['minimum_reductions']['NOx'],'직접 PM2.5 순감축 (t)':p['minimum_reductions']['PM2.5'],
+           '목표':'충족 · 조건 내' if p['feasible'] else '미충족'}) for i,p in enumerate(doc['candidates'])]
+    body=panel('실행 정책과 조합',table(compact)+'<p>차량 장치와 취약계층 LNG 보일러 지원의 정수 실행 대수입니다. 표는 읽기 위해 반올림하며 JSON·CSV에 계산 정밀도를 보존합니다.</p>')
     vectors=[dict(안=p['name'],물질=s,최소경우_순감축_t=p['minimum_reductions'][s],최대경우_순감축_t=p['maximum_reductions'][s],
                  상태='추가 근거 필요' if p['minimum_reductions'][s] is None else '조건부 증가' if p['minimum_reductions'][s]<0 else '조건부 산정') for p in doc['candidates'] for s in SPECIES]
     body+=panel('물질별 변화 · 경우 범위',table(vectors))
@@ -109,6 +119,8 @@ def _render(result,history,packet):
         for s in doc['source_snapshot']['catalog']['sources'] if urlsplit(s['url']).scheme in ('http','https'))
     body+=panel('공개자료 출처',source_links)
     html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>정책 실행·조합 검토</title><style>body{max-width:1440px;margin:30px auto;padding:0 24px;font:14px/1.7 system-ui;background:#f3f6f8;color:#182f3c}h1{font-size:26px}h2{font-size:16px;margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}section{background:white;border:1px solid #d6e0e6;border-top:3px solid #247eaa;padding:18px;min-width:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}td,th{padding:7px;border-bottom:1px solid #d6e0e6;text-align:left}th{background:#edf3f6}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{overflow-wrap:anywhere}@media(max-width:780px){.grid{grid-template-columns:1fr}}@media print{.grid{display:block}section{break-inside:avoid}}</style><h1>'+esc(r['region_name'])+' · 정책 실행·조합 검토</h1><p>'+esc(result['summary'])+'</p><p>공공지원 예약액 예산 '+esc(number(r['budget_krw']/10000))+'만원 · 목표 '+esc(r['goal'])+' · 현장 적합성·효과 검증 전</p><main class="grid">'+body+'</main><details><summary>계산·관측의 전체 재현 기록</summary><pre>'+esc(payload)+'</pre></details></html>'
+    # Give the decision table full width; prevent one-letter Korean headers.
+    html=html.replace('</style>','.grid>section:first-child{grid-column:1/-1}th{word-break:keep-all}</style>',1)
     buf=io.StringIO(newline='');writer=csv.writer(buf)
     safe=lambda values:[json.dumps({'text':v},ensure_ascii=False) if isinstance(v,str) else v for v in values]
     writer.writerow(['구분','안','정책','물질','지표','값','단위','근거'])
