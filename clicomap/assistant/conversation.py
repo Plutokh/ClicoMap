@@ -18,11 +18,21 @@ def _say(state,text):
 
 
 def _pending_field(prompt):
-    for field,pattern in [('reduction_pct','NOx 순감축|감축 목표를'),('budget_million','총지출 예산'),('days','시행 일수'),('years','평가할 연수'),
+    for field,pattern in [('reduction_pct','NOx 순감축|감축 목표를'),('budget_million','총지출 예산|공공지원금 합계 예산'),('days','시행 일수'),('years','평가할 연수'),
         ('initial_ug_m3','시작 실내'),('outside_ug_m3','실외 PM'),('hours','평가할 시간'),('base_cadr','기준 유효'),
         ('policy_cadr','대안 유효'),('volume_m3','실 체적'),('quantity','사용량'),('base_content','기준 제품'),('policy_content','대안 제품')]:
         if re.search(pattern,prompt):return field
     return None
+
+
+def _valid_updates(patch,regions,blocked=()):
+    kept={}
+    for key,value in patch.items():
+        if key in blocked:continue
+        try:validate({key:value},regions)
+        except (ValueError,TypeError,OverflowError):continue
+        kept[key]=value
+    return kept
 
 
 def respond(state,text,resources,*,use_llm=False,config=None,today=None):
@@ -34,6 +44,7 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     s['result']=None;s['revision']+=1
     s['messages'].append(dict(role='user',content=text))
     prior_prompt=(s.get('clarification') or {}).get('prompt','')
+    prior_choices=(s.get('clarification') or {}).get('choices',[])
     old_fields=deepcopy(s.get('fields',{}));old_route=s.get('route')
     steps=deepcopy(s.get('extraction_history',[]))
     if s.get('extraction'):steps.append({k:deepcopy(v) for k,v in s['extraction'].items() if k!='prior_steps'})
@@ -101,7 +112,11 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if re.search(r'가정.*(?:빼|지워|제외)',text):old_fields.pop('illustrative',None)
     s['extraction']['local_updates']=deepcopy(patch)
     note=''
-    if use_llm and config is not None and text not in choices and not issues:
+    direct_reply=text in prior_choices
+    if pending=='years' and set(patch)<={'years','group'} and patch.get('years') is not None and re.fullmatch(r'\d+\s*년(?:으로|동안|투자로)?',text):direct_reply=True
+    if pending=='budget_million' and set(patch)=={'budget_million'} and re.fullmatch(r'[\d,.영공일이삼사오육칠팔구십백천만억조\s]+원',re.sub(r'^(?:예산|한도)\s*','',text)):direct_reply=True
+    if pending in ('bus_quantity','boiler_quantity') and simple and set(patch)=={pending}:direct_reply=True
+    if use_llm and config is not None and text not in choices and not direct_reply and not issues:
         try:
             from .extraction_grounding import capture_audit
             with capture_audit() as audit:
@@ -116,10 +131,14 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
             patch={**ai,**patch}
             if route is None:route=ai_route
             elif route=='comparison' and ai_route=='portfolio' and not re.search(r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스',text):route=ai_route
-        except (ValueError,OSError,TypeError,KeyError):
+        except (ValueError,OSError,TypeError,KeyError) as exc:
+            from .provider import ProviderError
             s['extraction']['interpreter']='local_fallback'
             s['extraction']['proposals']=deepcopy(audit) if 'audit' in locals() else []
-            note='AI 해석을 사용할 수 없어 로컬에서 확인한 조건을 사용했습니다. '
+            safe_error=exc if isinstance(exc,ProviderError) else ProviderError('timeout') if isinstance(exc,TimeoutError) else ProviderError('connection') if isinstance(exc,OSError) else None
+            s['extraction']['failure_code']=safe_error.code if safe_error else 'condition_grounding'
+            reason=str(safe_error) if safe_error else 'AI가 제안한 조건의 원문·숫자·단위 대응을 확인하지 못했습니다.'
+            note=reason+' 로컬에서 확인한 문장 조건으로 이어서 검토합니다. '
     changed=(old_route is not None and route!=old_route) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
     if patch.get('region') and old_fields.get('region') and patch['region']!=old_fields['region'] and not re.search(r'같은\s*조건|지역만|지역을.*바',text):changed=True
     if changed:
@@ -127,20 +146,30 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         s['extraction_history']=[];s['extraction']['prior_steps']=[]
     s.update(route=route,clarification=None,interpreter='local')
     if issues:
-        if any('시군구' in issue or '대상 지역' in issue for issue in issues):old_fields.pop('region',None)
-        s['fields']=old_fields
-        s['clarification']=dict(prompt=issues[0],choices=['지원되는 분석을 볼게요'] if len(issues)>1 else [],reason='모호하거나 충돌하는 조건을 먼저 확인합니다.')
-        keys=['years'] if re.search(r'개월|개월|분기|연수|기간',issues[0]) else ['region'] if '시군구' in issues[0] else []
+        unresolved_region=any('시군구' in issue or '대상 지역' in issue for issue in issues)
+        unresolved_period=bool(re.search(r'개월|분기|연수|기간',issues[0]))
+        if unresolved_region:old_fields.pop('region',None)
+        blocked=({'years','days','start','group'} if unresolved_period else set())|({'region'} if unresolved_region else set())
+        kept=_valid_updates(patch,resources['regions'],blocked) if blocked else {}
+        s['fields']={**old_fields,**kept}
+        if kept:s['question']=text if changed or not s.get('question') else (s['question']+'\n조건 재확인 입력: '+text)[-4000:]
+        s['extraction']['local_updates']=deepcopy(kept);s['extraction']['applied_fields']=deepcopy(s['fields'])
+        s['clarification']=dict(prompt=issues[0],choices=['지원되는 분석을 볼게요'] if len(issues)>1 else [],reason='모호한 조건은 재확인하고, 유효한 다른 조건은 유지합니다.')
+        keys=['years'] if unresolved_period else ['region'] if unresolved_region else []
         if keys:s['pending_recheck']=dict(keys=keys,prompt=issues[0])
         return _say(s,issues[0])
     try:validate(patch,resources['regions'])
     except (ValueError,TypeError,OverflowError) as exc:
-        s['fields']=old_fields
-        s['clarification']=dict(prompt=str(exc),choices=[],reason='범위를 벗어난 값을 자동 보정하지 않습니다.')
         invalid=[]
         for key,value in patch.items():
             try:validate({key:value},resources['regions'])
             except (ValueError,TypeError,OverflowError):invalid.append(key)
+        blocked={'years','days','start','group'} if {'years','days','start'}&set(invalid) else set()
+        kept=_valid_updates(patch,resources['regions'],blocked)
+        s['fields']={**old_fields,**kept}
+        if kept:s['question']=text if changed or not s.get('question') else (s['question']+'\n조건 재확인 입력: '+text)[-4000:]
+        s['extraction']['local_updates']=deepcopy(kept);s['extraction']['applied_fields']=deepcopy(s['fields'])
+        s['clarification']=dict(prompt=str(exc),choices=[],reason='범위를 벗어난 값은 재확인하고, 유효한 다른 조건은 유지합니다.')
         if invalid:s['pending_recheck']=dict(keys=invalid,prompt=str(exc))
         return _say(s,str(exc))
     s['interpreter']='compatible_llm' if s['extraction']['interpreter']=='compatible_llm' else 'local'

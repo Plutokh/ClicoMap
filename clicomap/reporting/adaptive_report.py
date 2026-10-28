@@ -85,6 +85,8 @@ def render(review,packet=None):
         clean=_safe_interpretation(interpretation)
         evidence+='<h3>질문 해석과 계산 입력의 연결</h3><p>AI 제안·로컬 확인·계산에 실제 사용한 값을 구분합니다. 해석 제안은 계산값이나 공개 관측이 아닙니다.</p>'
         if isinstance(clean,dict):
+            if any(s.get('interpreter')=='compatible_llm' for s in clean.get('steps',[])) and not any(s.get('ai_updates') for s in clean.get('steps',[])):
+                evidence+='<p>AI 응답은 수신했지만 채택한 조건이 없습니다. 이번 계산에는 문장에서 로컬로 확인한 조건을 사용했습니다.</p>'
             if clean.get('steps'):
                 clean['proposals']=[p for step in clean['steps'] for p in step.get('proposals',[])]
             for key,title in [('rows','입력별 해석 근거'),('proposals','AI 제안'),('conflicts','재확인이 필요한 해석 충돌')]:

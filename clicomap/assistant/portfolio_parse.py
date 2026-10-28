@@ -78,6 +78,9 @@ def extract(text,continue_portfolio=False):
     minimum_cost=bool(re.search(r'최소\s*(?:비용|(?:공공)?지원금)|(?:비용|지원금).{0,5}(?:가장\s*적|최소)|가장\s*적은\s*(?:비용|(?:공공)?지원금)|가장\s*저렴',text))
     if minimum_cost:fields.update(objective='min_cost',view_purpose='target')
     elif re.search(r'최대\s*감축|감축량\s*최대|가장\s*많이|가장\s*큰\s*감축',text):fields['objective']='max_reduction'
+    legacy=bool(re.search(r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스|산업\s*저감시설',text))
+    if not legacy and (minimum_cost and re.search(r'공공\s*지원금',text) or named and fields.get('objective')=='max_reduction' and re.search(r'예산|지원금',text)):
+        explicit=True
     if re.search(r'최적|추천|어떤\s*정책|배분|예산.{0,18}(?:최대|줄이면|줄여|늘려|바꿔)',text) and not fields.get('execution_mode')=='fixed':
         fields.setdefault('view_purpose','budget')
     if re.search(r'효과만|감축량만|정확한\s*감축량|얼마나\s*(?:줄|감축)|몇\s*(?:kg|톤)',text,re.I):fields.setdefault('view_purpose','effects')

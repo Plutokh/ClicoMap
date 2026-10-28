@@ -26,6 +26,7 @@ def render():
             try:
                 with st.spinner('LLM 연결 확인 중…'):provider.probe(config)
                 st.success('연결과 JSON 응답 형식을 확인했습니다.')
+                st.caption('짧은 연결 점검 결과입니다. 실제 질문의 조건 추출은 질문을 보내면 별도로 확인합니다.')
             except ValueError as exc:st.error(str(exc))
         if st.button('입력한 API 키 지우기',key='llm_clear_key'):
             st.session_state['llm_clear_pending']=True

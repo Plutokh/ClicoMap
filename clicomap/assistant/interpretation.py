@@ -27,6 +27,13 @@ def _validate_proposals(step):
         if key in ('portfolio_goal','primary_pollutant') and not grounded_goal(value,quote,step['message']):raise ValueError('AI 채택 근거의 목표 물질이 다릅니다.')
 
 
+def _validate_failure(step):
+    from .provider import ProviderErrorCode
+    code=step.get('failure_code')
+    if code is not None and (code not in {c.value for c in ProviderErrorCode}|{'condition_grounding'} or step.get('interpreter')!='local_fallback'):
+        raise ValueError('AI 해석 실패 단계의 기록을 확인하세요.')
+
+
 def _rows(result,trace):
     from .conversation_parse import LABELS,SPECIES_KEYS
     fields=result['adapter_request']['fields'];r=result['document']['request'];u=result['document'].get('unit_response',{})
@@ -96,9 +103,11 @@ def create(result,extraction):
         input_fields=deepcopy(fields),calculation_request=deepcopy(result['document']['request']),
         local_updates=deepcopy(extraction.get('local_updates',{})),ai_updates=deepcopy(extraction.get('ai_updates',{})),
         proposals=deepcopy(extraction.get('proposals',[])),conflicts=_conflicts(extraction.get('local_updates',{}),extraction.get('ai_updates',{})))
+    if extraction.get('failure_code') is not None:trace['failure_code']=extraction['failure_code']
     steps=[]
     for step in [*extraction.get('prior_steps',[]),extraction]:
         item={k:deepcopy(step.get(k,{} if k in ('local_updates','ai_updates','applied_fields') else [] if k=='proposals' else 'local' if k=='interpreter' else '')) for k in ('message','interpreter','local_updates','ai_updates','applied_fields','proposals')}
+        if step.get('failure_code') is not None:item['failure_code']=step['failure_code']
         item['conflicts']=_conflicts(item['local_updates'],item['ai_updates']);steps.append(item)
     trace['steps']=steps[-13:]
     trace['rows']=_rows(result,trace);trace['seal']=fingerprint(trace)
@@ -112,6 +121,7 @@ def validate(trace,result):
         raise ValueError('해석된 조건과 계산에 전달된 값이 일치하지 않습니다.')
     if trace.get('rows')!=_rows(result,trace):raise ValueError('입력 전달 표와 원래 조건이 다릅니다.')
     if trace.get('conflicts')!=_conflicts(trace['local_updates'],trace['ai_updates']):raise ValueError('AI·문장 대조 충돌 기록이 원래 값과 다릅니다.')
+    _validate_failure(trace)
     _validate_proposals(trace)
     accepted={p['key']:p.get('value') for p in trace['proposals'] if p.get('status')=='accepted'}
     for key,value in trace['ai_updates'].items():
@@ -122,6 +132,7 @@ def validate(trace,result):
     if trace.get('steps'):
         if len(trace['steps'])>13:raise ValueError('질문 해석 이력의 보존 범위를 초과했습니다.')
         for step in trace['steps']:
+            _validate_failure(step)
             if step.get('interpreter') not in ('local','compatible_llm','local_fallback'):raise ValueError('앞선 대화의 해석 경로를 확인하세요.')
             _validate_proposals(step)
             if step['conflicts']!=_conflicts(step['local_updates'],step['ai_updates']):raise ValueError('앞선 대화의 대조 기록이 다릅니다.')
@@ -133,6 +144,7 @@ def validate(trace,result):
                 if key in updates and not _equal(updates[key],value):raise ValueError('앞선 대화의 적용 값이 다릅니다.')
         last=trace['steps'][-1]
         if last['applied_fields']!=trace['input_fields'] or any(last[k]!=trace[k] for k in ('message','interpreter','local_updates','ai_updates','proposals','conflicts')):raise ValueError('마지막 입력 전달 단계가 현재 기록과 다릅니다.')
+        if last.get('failure_code')!=trace.get('failure_code'):raise ValueError('마지막 AI 해석 실패 단계의 기록이 다릅니다.')
     if trace.get('interpreter') not in ('local','compatible_llm','local_fallback'):raise ValueError('해석 경로를 확인하세요.')
     return trace
 

@@ -50,6 +50,28 @@ def test_invalid_period_retains_new_budget_but_never_reuses_old_period_silently(
     assert s['result']['document']['request']['budget_krw']==50_000_000
 
 
+@pytest.mark.parametrize('invalid_period',['6개월','1년6개월'])
+def test_same_sentence_valid_budget_survives_invalid_period_and_replays(invalid_period):
+    s,r=ready();s=ask(s,f'예산5천만원으로 기간{invalid_period}로 바꿔줘',r)
+    assert not s['result'] and s['fields']['budget_million']==50
+    assert s['pending_recheck']['keys']==['years']
+    s=ask(s,'3년',r);result=s['result'];assert result,s['clarification']
+    assert result['document']['request']['budget_krw']==50_000_000
+    assert '예산5천만원' in result['adapter_request']['question']
+    assert result['document']['candidates'][0]['quantities']==[3,4]
+    review=create(result,unavailable('11680','합성 관측 없음'),trace_create(result,s['extraction']))
+    assert validate(json.loads(exports(review)['json']))==review
+
+
+def test_valid_budget_survives_same_sentence_invalid_count_until_repaired():
+    s,r=ready();s=ask(s,'예산5천만원으로 바꾸고 버스 최대-3대',r)
+    assert not s['result'] and s['fields']['budget_million']==50 and s['pending_recheck']
+    s=ask(s,'버스 최대3대',r)
+    assert s['result']['document']['request']['budget_krw']==50_000_000
+    review=create(s['result'],unavailable('11680','합성 관측 없음'),trace_create(s['result'],s['extraction']))
+    assert validate(json.loads(exports(review)['json']))==review
+
+
 def test_secondary_species_display_keeps_primary_optimization_objective():
     s,r=ready();before=s['result']['document']['candidates'][0]['quantities']
     s=ask(s,'NOx를 가장 많이 줄이는 것이 중요하고 CO 효과도 함께 알려줘',r)

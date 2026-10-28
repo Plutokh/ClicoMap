@@ -28,7 +28,11 @@ def _lineage(review):
     if not trace:
         st.caption('이전 기록에는 별도 AI 전달 기록이 없습니다. 아래의 실제 계산 입력·근거를 확인하세요.');return
     method={'local':'문장 해석','compatible_llm':'AI 추출 + 원문 대조','local_fallback':'AI 대조 실패 후 문장 해석'}[trace['interpreter']]
-    if trace['interpreter']=='local' and any(s.get('interpreter')=='compatible_llm' for s in trace.get('steps',[])[:-1]):method='앞선 AI 추출 + 후속 조건 확인'
+    previous=trace.get('steps',[])[:-1]
+    if trace['interpreter']=='compatible_llm' and not trace.get('ai_updates'):method='AI 응답 수신 · 채택할 조건 없음 · 문장 해석 사용'
+    if trace['interpreter']=='local' and any(s.get('ai_updates') for s in previous):method='앞선 AI 추출 + 후속 조건 확인'
+    elif trace['interpreter']=='local' and any(s.get('interpreter')=='compatible_llm' for s in previous):method='AI 응답 수신 · 채택할 조건 없음 · 로컬 조건 확인'
+    elif trace['interpreter']=='local' and any(s.get('interpreter')=='local_fallback' for s in trace.get('steps',[])[:-1]):method='앞선 AI 해석 실패 + 로컬 문장·조건 확인'
     st.caption(method+' → 해석값·단위 환산 → 모델 전달값 → 이 계산 기록의 결과. AI 신뢰도 점수가 아닙니다.')
     _table([dict(항목=r['항목'],질문해석=_display(r['해석값'])+' '+r.get('해석단위',''),
         모델에전달=_display(r['계산전달값'])+' '+r['계산단위'],근거=r['입력근거']) for r in trace['rows']])

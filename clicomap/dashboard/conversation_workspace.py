@@ -149,6 +149,18 @@ def _chat(state):
             choices=clarification.get('choices',[])
             cols=st.columns(min(2,len(choices))) if choices else []
             for i,choice in enumerate(choices):cols[i%len(cols)].button(choice,key=f'cw_choice_{state["revision"]}_{i}',on_click=_queue,args=(choice,),width='stretch')
+    extraction=state.get('extraction',{})
+    if extraction.get('interpreter') in ('compatible_llm','local_fallback'):
+        with st.expander('해석된 조건과 원문 보기'):
+            from clicomap.assistant.conversation_parse import LABELS
+            proposals=extraction.get('proposals',[])
+            if proposals:
+                labels={'accepted':'원문 대조 통과','ignored':'적용하지 않음','rejected':'대조 불일치'}
+                st.dataframe([dict(항목=LABELS.get(p.get('key'), '지원 범위 밖 항목'),제안값=_display(p.get('value')),
+                    근거문구=p.get('quote',''),검토결과=labels.get(p.get('status'),''),이유=p.get('reason','')) for p in proposals],hide_index=True,width='stretch')
+            if not extraction.get('ai_updates'):
+                st.caption('이번 AI 응답에서 채택한 조건은 없습니다. 현재 확인된 조건은 로컬 문장 해석으로 유지합니다.')
+            st.caption('AI 응답 수신과 조건 채택은 별개입니다. 원문·단위 대조를 통과한 값과 사용자가 확인한 조건만 계산에 연결합니다.')
     if state.get('route')=='specialist':
         st.button('같은 질문으로 세부 모델 열기',key='cw_specialist',type='primary',on_click=_open_specialist)
     if state.get('result'):
@@ -167,9 +179,9 @@ def _downloads(result,prefix='cw',review=None):
         bundle=brief_exports(review)
     else:bundle=exports(result)
     cols=st.columns(3)
-    cols[0].download_button('보고서 받기',bundle['html'],'policy-review.html','text/html',key=prefix+'_html',icon=':material/download:',width='stretch')
-    cols[1].download_button('결과 표 저장',bundle['csv'],'policy-results.csv','text/csv',key=prefix+'_csv',width='stretch')
-    cols[2].download_button('계산 조건 저장',bundle['json'],'policy-calculation.json','application/json',key=prefix+'_json',width='stretch')
+    cols[0].download_button('보고서 받기',bundle['html'],'policy-review.html','text/html',key=prefix+'_html',icon=':material/download:',width='stretch',on_click='ignore')
+    cols[1].download_button('결과 표 저장',bundle['csv'],'policy-results.csv','text/csv',key=prefix+'_csv',width='stretch',on_click='ignore')
+    cols[2].download_button('계산 조건 저장',bundle['json'],'policy-calculation.json','application/json',key=prefix+'_json',width='stretch',on_click='ignore')
 
 
 def _result(result,review=None):
@@ -269,7 +281,8 @@ def _conditions(state):
     elif state.get('fields'):
         st.info('조건을 정리하고 있습니다. 계산이 성립하면 결과와 근거가 여기에 함께 나타납니다.')
         from clicomap.assistant.conversation_parse import LABELS
-        st.dataframe([dict(항목=LABELS.get(k,k),값=_display(v)) for k,v in state['fields'].items() if k not in ('illustrative','reference_period')],hide_index=True)
+        pending=set((state.get('pending_recheck') or {}).get('keys',[]))
+        st.dataframe([dict(항목=LABELS.get(k,k),값='재확인 중 · 계산에 사용 보류' if k in pending else _display(v)) for k,v in state['fields'].items() if k not in ('illustrative','reference_period')],hide_index=True)
     else:st.info('먼저 검토할 정책을 대화창에 적어주세요.')
     cols=st.columns(2)
     cols[0].button('예산 변경하기',key='cw_edit_budget',on_click=_queue,args=('예산을 바꾸고 싶어요',),width='stretch')
