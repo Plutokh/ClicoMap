@@ -8,6 +8,19 @@ from clicomap.planning.joint_stationary import MASS_SPECIES
 from clicomap.reporting.joint_heating import exports
 
 
+def _frame(rows):
+    # Evidence explanations and numeric values can share a display column.
+    # Format object columns explicitly instead of relying on Arrow's repair.
+    frame=pd.DataFrame(rows)
+    def text(value):
+        if value is None:return '필수 입력 확인 필요'
+        if isinstance(value,float):return f'{value:,.6f}'.rstrip('0').rstrip('.')
+        return str(value)
+    for column in frame.columns:
+        if frame[column].dtype=='object':frame[column]=frame[column].map(text)
+    return frame
+
+
 def _compute(data,request,search=None):
     key='hd_joint_sizing_record' if search is not None else 'hd_joint_basic_record'
     signature=fingerprint(dict(request=request,search=search,model=VERSION,versions=[x['versions'] if 'versions' in x else x['version'] for x in data]))
@@ -23,17 +36,17 @@ def _show(saved,prefix):
     output=saved['output'];doc=saved['doc']
     st.write(output['summary'])
     if output['candidates']:
-        st.dataframe(output['candidates'],hide_index=True,width='stretch')
+        st.dataframe(_frame(output['candidates']),hide_index=True,width='stretch')
         if doc['engineering_pareto_unit_counts']:
             st.caption('같은 열수요의 대수·가스·전력 사용량에서 비교할 후보: '+', '.join(map(str,doc['engineering_pareto_unit_counts']))+'대. 물질·비용 제약 충족이나 투자수익률의 순위와 구분합니다.')
             if not doc['engineering_frontier_complete']:st.caption('미확인 운전·전력 경계가 있어 전체 후보의 사용량 비교는 아직 확정하지 않았습니다.')
         if output['transitions']:
             with st.expander('단가가 없을 때 보는 대수·에너지의 절충관계'):
-                st.dataframe(output['transitions'],hide_index=True,width='stretch')
+                st.dataframe(_frame(output['transitions']),hide_index=True,width='stretch')
     if output['metrics']:
-        st.dataframe(output['metrics'],hide_index=True,width='stretch')
+        st.dataframe(_frame(output['metrics']),hide_index=True,width='stretch')
     if output['emissions']:
-        frame=pd.DataFrame(output['emissions'])
+        frame=_frame(output['emissions'])
         usable=doc['selected_assessment']['coverage'] if doc['kind']=='joint_heating_sizing' else doc['coverage']
         if usable['finite_bounds']:
             st.dataframe(frame[['물질','발전원','순감축_kg','방향']],hide_index=True,width='stretch')
@@ -44,7 +57,7 @@ def _show(saved,prefix):
             st.dataframe(frame,hide_index=True,width='stretch')
     if output['costs']:
         with st.expander('선택 경계의 에너지비와 비용 범위'):
-            st.dataframe(output['costs'],hide_index=True,width='stretch')
+            st.dataframe(_frame(output['costs']),hide_index=True,width='stretch')
             st.caption('설치비·완전한 유지운영비·건강편익을 포함한 경제성 또는 실제 청구액이 아닙니다.')
     a,b,c=st.columns(3)
     a.download_button('공동 난방 보고서 HTML',output['html'],prefix+'.html','text/html',key=prefix+'_html')
@@ -109,7 +122,7 @@ def render(heating_data,heat_request):
     search=dict(unit_counts=list(range(first,last+1)) if range_valid else [],objective=objective,
         minimum_reduction_kg=targets,maximum_energy_cost_krw=budget)
     signature=fingerprint(dict(request=request,search=search,model=VERSION,versions=[x['versions'] if 'versions' in x else x['version'] for x in data]))
-    if st.button('입력한 대수 후보를 모두 비교하기',key='hd_joint_size',disabled=not range_valid):
+    if st.button('입력한 대수 후보를 모두 비교하기',key='hd_joint_size_calculate',disabled=not range_valid):
         try:_compute(data,request,search)
         except (ValueError,TypeError,KeyError) as error:
             st.session_state.pop('hd_joint_sizing_record',None);st.info(str(error))

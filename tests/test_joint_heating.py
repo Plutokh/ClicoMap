@@ -274,19 +274,49 @@ render(q)
     app.button(key='hd_calculate').click().run()
     assert not app.exception
     app.checkbox(key='hd_joint_proxy').check().run()
-    app.button(key='hd_joint_size').click().run()
+    app.button(key='hd_joint_size_calculate').click().run()
     assert not app.exception
     assert any('최소 대수: 2대' in p.value for p in app.markdown)
     assert any('유한한 범위 18개' in c.value for c in app.caption)
     assert any(b.key=='hd_joint_sizing_json' for b in app.get('download_button'))
     app.radio(key='hd_joint_objective').set_value('minimum_energy_cost').run()
     assert not any(b.key=='hd_joint_sizing_json' for b in app.get('download_button'))
-    app.button(key='hd_joint_size').click().run()
+    app.button(key='hd_joint_size_calculate').click().run()
     assert any('최적 대수를 확정하지 않았습니다' in p.value for p in app.markdown)
     app.number_input(key='hd_joint_first').set_value(10)
     app.number_input(key='hd_joint_last').set_value(2).run()
-    assert app.button(key='hd_joint_size').disabled
+    assert app.button(key='hd_joint_size_calculate').disabled
     assert not any(b.key=='hd_joint_sizing_json' for b in app.get('download_button'))
     app.text_input(key='test_question').set_value('새 건물의 히트펌프를 검토해줘').run()
     assert not app.exception
     assert not any(b.key.startswith('hd_joint_') for b in app.get('download_button'))
+
+
+def test_parent_assistant_preserves_inputs_without_assigning_joint_action_buttons(monkeypatch):
+    """The real parent reassigns persistent inputs before remounting each widget."""
+    from streamlit.testing.v1 import AppTest
+    from clicomap.dashboard import planning_data
+    from clicomap.assistant import provider
+    def missing():raise OSError('지역 자료 없이 난방 근거만 사용하는 경로')
+    monkeypatch.setattr(planning_data,'load_inputs',missing)
+    monkeypatch.setattr(provider,'configured',lambda:False)
+    app=AppTest.from_string('from clicomap.dashboard.policy_assistant import render\nrender()',default_timeout=60).run()
+    app.button(key='assistant_heating_example').click().run()
+    app.selectbox(key='hc_analysis_mode').set_value('구간별 용량·보조열원 검토').run()
+    app.selectbox(key='hd_hp').set_value('hp-26-5')
+    app.selectbox(key='hd_boiler').set_value('boiler-26-20')
+    app.selectbox(key='hd_heat_value').set_value('energy2022')
+    app.button(key='hd_example').click().run()
+    app.checkbox(key='hd_confirmed').check().run()
+    app.button(key='hd_calculate').click().run()
+    assert not app.exception
+    app.checkbox(key='hd_joint_proxy').check().run()
+    assert not app.exception  # Previously failed on this second mount in the real app.
+    app.button(key='hd_joint_size_calculate').click().run()
+    assert not app.exception
+    assert app.session_state['hd_joint_sizing_record']['doc']['selected_units']==2
+    app.number_input(key='hd_joint_last').set_value(4).run()
+    assert not app.exception
+    assert not any(b.key=='hd_joint_sizing_json' for b in app.get('download_button'))
+    app.button(key='hd_joint_size_calculate').click().run()
+    assert any(b.key=='hd_joint_sizing_json' for b in app.get('download_button'))
