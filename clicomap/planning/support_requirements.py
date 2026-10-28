@@ -19,8 +19,9 @@ def _validate(r):
     validate_physical_request(check)
 
 
-def assess(material,request):
-    r=deepcopy(request);_validate(r)
+def unit_response(material,request):
+    """Read-only unit preview, without asserting user confirmation or stock."""
+    r=deepcopy(request)
     bridge=deepcopy(r);bridge['budget_krw']=0
     # These zeroes only stop build() deriving capacity from a fiscal budget.
     # All per-unit responses are independent of quantity. Restore the declared
@@ -31,6 +32,12 @@ def assess(material,request):
         action['capacity']=r[key]
         action['capacity_basis']=('필요 대수를 역산하는 수학적 설계 범위 · 관내 적격 재고·시공 상한 미확보' if r[key] is None else
             '사용자가 제시한 지원·시공 상한 · 현장 및 법적 적격성 검증 전')
+    return units
+
+
+def assess(material,request):
+    r=deepcopy(request);_validate(r)
+    units=unit_response(material,r)
     cases=[c['id'] for c in units['scenarios']]
     out=requirements(units['actions'],cases,primary=r['goal'],minimum_kg={s:v*1000 for s,v in r['minimum_tonnes'].items()},
         allow_mix=r['allow_mix'],budget_limit=r['budget_krw'])

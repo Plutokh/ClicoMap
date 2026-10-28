@@ -1,5 +1,6 @@
 """Pending-constraint ledger: literal requirements are not proxy consent."""
 import re
+from .scope_waivers import has_waiver
 
 CONDITIONS={
  'ozone':('오존(O3) 조건',r'(?<![A-Za-z0-9])O3(?![A-Za-z0-9])|오존','배출→광화학·기상·농도 반응과 NO 적정 효과의 검증'),
@@ -9,7 +10,7 @@ CONDITIONS={
  'legislation':('조례·법 개정 제한',r'조례.{0,25}개정.{0,15}(?:어렵|불가|제외)|개정.{0,12}조례.{0,12}(?:어렵|불가|제외)','후보별 법적 실행 요건과 기존 권한·행정 절차'),
  'noise':('소음 제약',r'소음.{0,25}(?:늘|증가|기준|한도|제외|금지)','기술별 운전 소음·시간대·수용체 및 허용 기준'),
  'ownership':('사업 대상 소유 범위',r'(?:구청|시청|지자체|공공기관).{0,12}소유.{0,15}(?:만|한정)|공공\s*시설\s*만','지원 대상·시설 소유·운영 주체별 적격 후보와 실제 보유량'),
- 'private_cost':('민간 부담 한도',r'민간.{0,18}부담.{0,18}(?:0\s*원|없어야|없이|이하|한도)','공공지원금과 별도의 자부담·전체 운영비·민간 분담표'),
+ 'private_cost':('민간 부담 한도',r'(?:민간.{0,18}부담|자부담).{0,18}(?:0\s*원|없어야|없이|이하|한도)','공공지원금과 별도의 자부담·전체 운영비·민간 분담표'),
  'space':('설치 공간 제약',r'(?:설치\s*)?공간.{0,16}(?:전혀\s*없|없어|없습|불가|제한)','장치별 필요 공간·부지·접속 설비와 현장 배치'),
  'vehicle_support':('차량 지원사업 제외',r'차량\s*지원\s*사업.{0,18}(?:할\s*수\s*없|불가|제외)|차량\s*지원.{0,15}불가능','차량 장치 후보 제외와 고정 물량의 충돌 여부'),
 }
@@ -17,24 +18,20 @@ CONDITIONS={
 RELEASE_ALIASES={'ozone':r'O3|오존','carbon':r'CO2|이산화탄소|온실가스','so2':r'SO2|이산화황',
  'staffing':'인력','legislation':'조례','noise':'소음','ownership':'소유','private_cost':r'민간\s*부담',
  'space':r'설치\s*공간|공간','vehicle_support':r'차량\s*지원\s*제약'}
-REMOVE=r'(?:제외(?!\s*(?:하지|하면|할\s*수|해선|해서는|하시면|말고|안|못|는\s*안))|빼(?!\s*(?:지|면|서는|선))|적용하지\s*않(?!으면))'
 
 
 def actions(text):
     text=text.translate(str.maketrans('₀₁₂₃₄₅₆₇₈₉','0123456789'))
     pending=set();removed=set()
     for key,(label,pattern,need) in CONDITIONS.items():
-        release=r'(?:'+RELEASE_ALIASES[key]+r')\s*(?:조건|제약|상한|제한|목표)?\s*(?:은|는|을|를|만)?\s*이번\s*(?:검토|계산)(?:에서|에서는)?\s*'+REMOVE
-        if re.search(release,text,re.I):removed.add(key);continue
+        if has_waiver(text,RELEASE_ALIASES[key]):removed.add(key);continue
         matches=list(re.finditer(pattern,text,re.I))
         if not matches:continue
         if key in ('ozone','carbon','so2'):
             # A display request alone is not a binding feasibility condition.
             binding=any(re.search(r'최소|이상|이하|늘(?:어나)?지|늘(?:어나)?면|증가하지|증가하면|금지|제약|조건|감축|줄',text[max(0,m.start()-10):m.end()+45]) for m in matches)
             if not binding:continue
-        explicit_remove=any(re.match(r'\s*(?:조건|제약|목표)?\s*(?:은|는|을|를)?\s*(?:이번\s*(?:검토|계산)(?:에서|에서는)?\s*)?'+REMOVE,text[m.end():m.end()+55]) for m in matches)
-        if explicit_remove:removed.add(key)
-        else:pending.add(key)
+        pending.add(key)
     return pending,removed
 
 

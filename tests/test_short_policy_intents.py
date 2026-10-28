@@ -98,12 +98,12 @@ def test_short_minimum_funding_with_missing_target_can_complete_the_target_later
     state = ask(state, '서울 강남구', material)
     prompt(state, '연수')
     state = ask(state, '3년', material)
-    prompt(state, '예산')
-    state = ask(state, '예산1억원', material)
+    prompt(state, '우선 물질')
     assert not state['result'] and state['route'] == 'portfolio', diagnostic(state)
     state = confirm(ask(state, 'NOx 최소100kg', material), material)
     assert state['result']['document']['request']['mode'] == 'min_cost'
     assert state['result']['document']['request']['minimum_tonnes'] == {'NOx': pytest.approx(.1)}
+    assert state['result']['document']['request']['budget_krw'] is None
 
 
 def test_existing_context_retains_region_period_budget_for_short_target_followup():

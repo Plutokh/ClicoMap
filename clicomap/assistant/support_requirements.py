@@ -8,7 +8,7 @@ def evaluate(fields,resources,question,today):
     from .conversation_models import NeedInput,_envelope,_input,_metric
     from .conversation_parse import SPECIES_KEYS,RATE_FIELDS
     from .portfolio import _check_policy_scope,_check_cost_inputs
-    from clicomap.planning.support_requirements import assess
+    from clicomap.planning.support_requirements import assess,unit_response
     from clicomap.reporting.support_requirements import summary,plans,effects
     f=deepcopy(fields);_check_policy_scope(f,question);_check_cost_inputs(f)
     if not resources.get('portfolio'):raise NeedInput('실행 단위의 공개 근거를 읽지 못했습니다.')
@@ -25,9 +25,6 @@ def evaluate(fields,resources,question,today):
     if goal not in SPECIES_KEYS:raise NeedInput('필요 지원규모를 비교할 우선 물질을 알려주세요. 물질별 톤수를 임의로 합산하지 않습니다.',['NOx 우선','직접 PM2.5 우선'])
     if f.get('minimum_tonnes') is not None:minima[goal]=float(f['minimum_tonnes'])
     if not minima:raise NeedInput('목표 물질과 최소 감축량을 함께 알려주세요. 예: NOx 최소100kg.')
-    if f.get('portfolio_basis')!='references_confirmed':
-        raise NeedInput('연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?',
-            [CONFIRM,'현장 물량을 입력할게요'],reason='필요 물량·지원규모의 역산과 실제 실행 가능한 정책 추천을 구분합니다.')
     if f.get('capacity_mode')=='site' and (f.get('bus_capacity') is None or f.get('boiler_capacity') is None):
         raise NeedInput('현장 지원·시공 상한을 알려주세요. 예: 버스 최대3대, 보일러 최대60대. 해당 대상이 없으면0대라고 적어주세요.')
     raw=None if f.get('budget_million') is None else f['budget_million']*1_000_000
@@ -37,7 +34,20 @@ def evaluate(fields,resources,question,today):
         budget_krw=None if raw is None else int(round(raw)),goal=goal,mode='min_cost',minimum_tonnes=minima,allow_mix=f.get('mix_mode')!='single',
         bus_capacity=None if f.get('bus_capacity') is None else int(f['bus_capacity']),boiler_capacity=None if f.get('boiler_capacity') is None else int(f['boiler_capacity']),
         daily_km=f.get('daily_km'),speed_kmh=f.get('speed_kmh'),vehicle_month=f.get('vehicle_month'),annual_gas_m3=f.get('annual_gas_m3'),
-        reference_efficiency=f.get('reference_efficiency'),lead_days=int(f.get('lead_days',30)),confirmed=True,budget_scope='public_support_reserve')
+        reference_efficiency=f.get('reference_efficiency'),lead_days=int(f.get('lead_days',30)),confirmed=f.get('portfolio_basis')=='references_confirmed',budget_scope='public_support_reserve')
+    if not request['confirmed']:
+        # Inspect exactly the native model's unit responses before asking for
+        # consent to defaults that cannot establish the requested constraint.
+        preview=unit_response(resources['portfolio'],request)
+        active=[a for a in preview['actions'] if a['capacity']!=0]
+        needed={goal,*minima}
+        missing=lambda a:{s for s in needed if any(values.get(s) is None for values in a['effects_kg'].values())}
+        if active and any(minima.values()) and all(missing(a) for a in active):
+            detail='; '.join(a['name']+': '+', '.join(sorted(missing(a))) for a in active)
+            raise NeedInput('현재 연결한 후보에는 동시 목표·우선 물질의 효과 근거가 부족합니다. '+detail+'. 미평가 물질을0으로 보아 목표를 통과시키지 않습니다. 입력한 지역·기간·목표는 유지하며, 해당 기술의 전후 질량 계수를 보완해야 합니다.',
+                reason='필요한 효과 계수가 없는 상태에서 대용값 사용 동의를 먼저 반복하지 않습니다.')
+        raise NeedInput('연결된 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원 두 경로 안에서 목표 달성에 필요한 대수·지원예약액을 역산합니다. 예산 상한은 필요하지 않습니다. 기본 차량은2005-06 제작군이며 현행 사업용 차령·장착·잔여 운행기간 및 관내 적격 재고는 확인되지 않았습니다. 차량 시도 평균 주행량·20/30/40km/h 경우, 보일러 연1000m³·효율80%→92.3%, 설치 준비30일과 공개 지원표를 사용합니다. 미입력한 상한은 가용 재고로 보지 않습니다. 이 설계 시나리오로 필요한 규모를 살펴볼까요?',
+            [CONFIRM,'현장 물량을 입력할게요'],reason='필요 물량·지원규모의 역산과 실제 실행 가능한 정책 추천을 구분합니다.')
     doc=assess(resources['portfolio'],request);selected=next((p for p in doc['candidates'] if p['id']==doc['best_id']),None)
     inputs=[_input('지역',request['region_name']),_input('평가 시작일',request['start'],'','질문 입력 또는 계산일을 출발점으로 둔 가정'),
         _input('평가기간',request['years'],'년'),_input('공공지원 예산 상한',request['budget_krw'],'원','미입력 시 필요한 지원규모를 상한 없이 역산'),

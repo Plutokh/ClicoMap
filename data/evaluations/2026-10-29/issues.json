@@ -255,7 +255,7 @@
       "problem": "건강·형평성·사회적 비용·과거 관측 요구를 후속 대화에서 총 배출량 최대화로 대체",
       "required_fix": "원래 평가 관점을 유지하고 관련 모형·자료가 없으면 범위 변경에 명시적으로 동의하기 전 수치 추천을 차단",
       "status": "repaired_with_regressions",
-      "verification": "test_non_emission_objectives_are_not_silently_replaced_by_maximum_tonnes; actual-resource round2; tests/test_unmodeled_conditions.py; targeted H01-H04",
+      "verification": "test_non_emission_objectives_are_not_silently_replaced_by_maximum_tonnes; actual-resource round2; tests/test_unmodeled_conditions.py; targeted H01-H04; tests/test_scope_waivers.py; withdrawal_holdouts.json24actual conversation followups",
       "remaining": "추가 표현의 경계 재현을 계속 확인; 건강·인과 평가 및 실제 항만 현장 자료는 별도 필요"
     },
     {
@@ -271,7 +271,7 @@
       "required_fix": "현장 가용 물량과 모델 유효 범위로 유한 탐색을 구성하고 예산 한도 없는 최소비용 모드를 별도 버전으로 연결; 실제 상한의 불가능과 필요비용 산정을 구분",
       "status": "partially_improved",
       "verification": "tests/test_support_requirements.py (80 independent brute-force cases); tests/test_support_requirements_flow.py; actual-resource round3 N109/N110",
-      "remaining": "두 연결 후보에서 예산 상한 없는 정수 필요 규모 역산·예산 부족액·기록 재생 구현. 현재 적격 재고·실제 총사업비·전체 정책의 최소비용은 검증 전"
+      "remaining": "두 연결 후보에서 예산 상한 없는 정수 필요 규모 역산·예산 부족액·기록 재생 구현. 현재 적격 재고·실제 총사업비·전체 정책의 최소비용은 검증 전; 최초 미연결 물질은 동의 전 동일 단위모형으로 효과 근거 부족을 안내하며 현장 물량 입력 단계의 확인 반복을 줄임"
     },
     {
       "id": "S06",
@@ -292,7 +292,7 @@
       "problem": "오존·탄소·SO2 동시 조건과 인력·조례·소음·소유·민간부담·공간·차량지원 제약이 누락돼 무조건 수치 추천됨",
       "required_fix": "미연결 제약을 대화 원장에 보존하고 일반 대용값 동의로 해제하지 않음; 명시적 개별 제외는 결과 범위에 표시",
       "status": "partially_improved",
-      "verification": "tests/test_unmodeled_conditions.py; targeted_holdouts.json before/after",
+      "verification": "tests/test_unmodeled_conditions.py; targeted_holdouts.json before/after; tests/test_scope_waivers.py; withdrawal_holdouts.json24actual conversation followups",
       "remaining": "10종 명시 표현의 제약 보존·잘못된 충족 판정 차단 구현; 각 제약을 만족하는 실행 모형 및 모든 자유 문장의 완전한 인식은 미구현"
     },
     {
@@ -309,6 +309,29 @@
       "status": "partially_improved",
       "verification": "tests/test_unmodeled_conditions.py; targeted H05-H07",
       "remaining": "등유·화목·전기 전환 범위 확인·자동 대입 차단; 해당 연료의 실제 현장 전후 효과·비용 계산은 별도 필요"
+    },
+    {
+      "id": "S08",
+      "priority": "P0",
+      "kind": "negated_scope_withdrawal",
+      "cases": [
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "W15",
+        "W18",
+        "W22",
+        "W23",
+        "W24",
+        "health_negated_scope",
+        "emissions_only_rejected"
+      ],
+      "problem": "제외할 생각은 없다·제외할까요 같은 부정/질문이 조건 해제로 인식되며, 건강편익을 빼지 말라는 요청도 배출량 기준으로 바뀔 수 있음",
+      "required_fix": "명확한 긍정 해제 표현만 적용하고, 검토 기준을 거절하면 다른 기준 재확인을 유지; 물질명 및 정책 속성의 부분 문자열을 해제 대상으로 오인하지 않음",
+      "status": "partially_improved",
+      "verification": "withdrawal_holdouts.json:before literal parser24/9false releases;after actual-resource conversation24; tests/test_scope_waivers.py",
+      "remaining": "확인한 명시 표현과 회귀 사례를 보강. 모든 복합 문장의 완전한 의미 해석 또는 실제 제약을 만족하는 물리 모형의 구현과 구분"
     }
   ],
   "latest_evaluation": "round2/summary.json",

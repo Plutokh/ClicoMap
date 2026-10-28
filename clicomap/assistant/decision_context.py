@@ -1,22 +1,28 @@
 """Keep welfare, distribution and historical questions distinct from tonne goals."""
 import re
+from .scope_waivers import affirmative_tail,has_waiver
 
 
 def extract(text):
-    if re.search(r'배출량(?:만|\s*기준으로만)|배출\s*감축량만',text):return 'emissions_only'
     def positive(pattern):
-        return any(not re.match(r'\s*(?:은|는|을|를)?\s*(?:빼|제외|말고|계산하지\s*말)',text[m.end():m.end()+40]) for m in re.finditer(pattern,text))
-    if re.search(r'불평등|형평성|지역\s*간\s*격차',text):return 'equity'
+        return any(not affirmative_tail(text,m.end()) for m in re.finditer(pattern,text))
+    if positive(r'불평등|형평성|지역\s*간\s*격차'):return 'equity'
     health=positive(r'건강\s*(?:편익|피해|효과)|주민\s*건강|(?:병원|요양시설).{0,20}보호|고령자.{0,20}우선')
     exposure=positive(r'노출.{0,15}(?:최소|줄|우선)') and not re.search(r'실내|공기청정|CADR|환기',text,re.I)
     if health or exposure:return 'health'
-    if re.search(r'사회\s*전체.{0,20}(?:비용|이득|입장)|사회적\s*(?:비용|편익|경제성)|보조금.{0,30}이중\s*계산',text):return 'social_cost'
-    if re.search(r'지난\s*\d+\s*년|작년.{0,20}효과|지난겨울|사업\s*전후|실제\s*효과.{0,10}검증|기온.{0,15}풍향.{0,10}보정|대조군',text):return 'observations'
-    if re.search(r'건강\s*(?:편익|피해|효과)\s*(?:은|는|을|를)?\s*(?:빼|제외|말고)',text) and re.search(r'NOx|질소산화물|PM2.5|배출',text,re.I):return 'emissions_only'
+    if positive(r'사회\s*전체.{0,20}(?:비용|이득|입장)|사회적\s*(?:비용|편익|경제성)|보조금.{0,30}이중\s*계산'):return 'social_cost'
+    if positive(r'지난\s*\d+\s*년|작년.{0,20}효과|지난겨울|사업\s*전후|실제\s*효과.{0,10}검증|기온.{0,15}풍향.{0,10}보정|대조군'):return 'observations'
+    emission=re.search(r'배출량(?:만|\s*기준으로만)|배출\s*감축량만',text)
+    if emission:
+        if re.search(r'하지\s*말|아니|부족|안\s*(?:돼|되)|않',text[emission.end():emission.end()+45]):return 'criteria_recheck'
+        return 'emissions_only'
+    if has_waiver(text,r'건강\s*(?:편익|피해|효과)') and re.search(r'NOx|질소산화물|PM2.5|배출',text,re.I):return 'emissions_only'
     return None
 
 
 PROMPTS={
+ 'criteria_recheck':('배출량만으로 판단하지 않겠다는 요청을 유지하겠습니다. 함께 평가할 기준이 건강편익·사회적 비용·지역 간 형평성·관측 검증 중 무엇인지 알려주세요. 기준이 확인되기 전에는 이전의 배출량 순위를 다시 추천하지 않습니다.',
+                    '단일 배출량 기준을 거절한 뒤 예산을 바꾸어도 그 거절을 지우지 않습니다.'),
  'health':('질문하신 기준은 주민 건강·취약시설 보호입니다. 현재 배출량이 가장 큰 대안을 건강 피해가 가장 적은 대안으로 자동 추천할 수 없습니다. 배출원 위치·운전시간, 계절별 농도 반응, 시설별 이용 인구·체류시간과 건강 기저위험을 연결해야 합니다. 먼저 보호할 시설·인구와 기간을 정하면 확보한 자료와 부족한 자료를 구분해 검토하겠습니다.',
            '배출량→농도→노출→건강의 연결 근거가 필요하며, 감축 톤수를 건강 최적화로 대체하지 않습니다.'),
  'equity':('질문하신 지역 간 형평성은 총 감축 톤수와 다른 의사결정 기준입니다. 동네별 인구·취약도·기저 노출과 정책별 수혜·부담 분포, 지역별 최소 보호 기준 또는 격차 목표가 필요합니다. 현재 연결된 두 정책의 총량 순위를 형평성 우선안으로 제시하지 않겠습니다. 비교할 동네와 우선 보호할 집단을 알려주세요.',
@@ -30,5 +36,5 @@ PROMPTS={
 
 def clarification(fields):
     item=PROMPTS.get(fields.get('decision_context'))
-    if item:return dict(prompt=item[0],choices=['배출량 기준으로만 별도 검토할게요'],reason=item[1])
+    if item:return dict(prompt=item[0],choices=['주민 건강편익을 우선할게요','사회적 비용·편익을 비교할게요','지역 간 형평성을 우선할게요'] if fields.get('decision_context')=='criteria_recheck' else ['배출량 기준으로만 별도 검토할게요'],reason=item[1])
     return None

@@ -278,7 +278,7 @@ def validate(fields, regions):
     if 'years' in fields and not 1<=fields['years']<=5:raise ValueError('현재 장기 비교는 1~5년입니다. 평가 연수를 다시 알려주세요.')
     if 'region' in fields and fields['region'] not in {r['code'] for r in regions}:raise ValueError('대상 시도·시군구를 다시 알려주세요.')
     for key,allowed in [('group',{'short','long'}),('objective',{'max_reduction','min_cost','min_unit_cost'}),
-        ('primary_pollutant',set(SPECIES_KEYS)),('decision_context',{'health','equity','social_cost','observations','emissions_only'}),
+        ('primary_pollutant',set(SPECIES_KEYS)),('decision_context',{'health','equity','social_cost','observations','emissions_only','criteria_recheck'}),
         ('policy',{'vehicle_restriction','industrial_operation','ev_transition','industrial_control'}),('voc_basis',{'volume','mass'})]:
         if key in fields and fields[key] not in allowed:raise ValueError('지원하는 정책·단위 범위를 다시 확인해 주세요.')
     if 'start' in fields and date.fromisoformat(fields['start']).isoformat()!=fields['start']:raise ValueError('시작일을 YYYY-MM-DD로 알려주세요.')
