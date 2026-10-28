@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import sys
 import threading
+from time import sleep
 
 import numpy as np
 import pandas as pd
@@ -60,7 +61,16 @@ def verify_archive(path, request):
 def atomic_json(path, value):
     temporary = path.with_suffix(path.suffix + '.part')
     write_json(temporary, value)
-    temporary.replace(path)
+    # Windows can briefly deny rename while another process inspects the file.
+    # Retry only the same local atomic replace, never a remote CDS submission.
+    for attempt in range(4):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError as exc:
+            if getattr(exc, 'winerror', None) not in (5, 32, 33) or attempt == 3:
+                raise
+            sleep(.05 * 2**attempt)
 
 
 def fetch_job(job, client):

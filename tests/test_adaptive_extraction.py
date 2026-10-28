@@ -135,10 +135,12 @@ def test_evidence_and_confidence_followup_does_not_become_reduction_rate():
     assert evidence['view_purpose']=='evidence' and 'portfolio_goal' not in evidence
 
 
-def test_yearly_calendar_and_unsupported_month_period_are_explicit():
+def test_yearly_calendar_and_supported_month_period_are_explicit():
     _,f,issues=local('서울 강남구 3년 정책조합 평가기간2026-11-01부터2029-10-31까지',REGIONS,today='2026-10-28')
     assert not issues and f['years']==3 and f['start']=='2026-11-01' and 'days' not in f
-    assert local('기간을6개월로 바꿔줘',REGIONS,portfolio_context=True)[2]
+    _,months,issues=local('기간을6개월로 바꿔줘',REGIONS,portfolio_context=True)
+    assert not issues and months['period_months']==6 and months['calendar_mode']=='execution_v1'
+    assert 'years' not in months and 'days' not in months
     _,f,_=local('서울 강남구 내년부터3년 정책조합',REGIONS,today='2026-10-28')
     assert f['start']=='2027-01-01'
 

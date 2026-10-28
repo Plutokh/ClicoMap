@@ -9,7 +9,7 @@ from clicomap.assistant.interpretation import create as trace_create
 from clicomap.reporting.municipal_brief import create,validate,exports
 from clicomap.reporting.result_purpose import resolve
 from clicomap.planning.municipal_context import unavailable
-from portfolio_support import resources
+from calendar_support import resources
 
 TODAY='2026-10-28'
 Q='서울 강남구에서 예산1억원으로 3년 NOx를 가장 많이 줄이는 정책을 추천해줘. 버스최대3대, 보일러최대60대'
@@ -40,27 +40,36 @@ def test_fixed_requested_quantity_is_not_an_optimized_affordable_subset():
 
 
 def test_invalid_period_retains_new_budget_but_never_reuses_old_period_silently():
-    s,r=ready();s=ask(s,'기간6개월로 바꿔',r)
-    assert not s['result'] and s['pending_recheck']['keys']==['years']
+    s,r=ready();s=ask(s,'기간1.3년으로 바꿔',r)
+    assert not s['result'] and 'years' in s['pending_recheck']['keys']
     s=ask(s,'예산5천만원',r)
     assert not s['result'] and s['fields']['budget_million']==50
     s=ask(s,'같은 조건으로 다시 계산해줘',r);assert not s['result']
     s=ask(s,'기간1년으로',r)
-    assert s['result'] and s['result']['document']['request']['years']==1
+    assert s['result'] and s['result']['document']['request']['end']=='2027-10-27'
     assert s['result']['document']['request']['budget_krw']==50_000_000
 
 
-@pytest.mark.parametrize('invalid_period',['6개월','1년6개월'])
+@pytest.mark.parametrize('invalid_period',['1.3년','6~12개월'])
 def test_same_sentence_valid_budget_survives_invalid_period_and_replays(invalid_period):
     s,r=ready();s=ask(s,f'예산5천만원으로 기간{invalid_period}로 바꿔줘',r)
     assert not s['result'] and s['fields']['budget_million']==50
-    assert s['pending_recheck']['keys']==['years']
+    assert 'years' in s['pending_recheck']['keys']
     s=ask(s,'3년',r);result=s['result'];assert result,s['clarification']
     assert result['document']['request']['budget_krw']==50_000_000
     assert '예산5천만원' in result['adapter_request']['question']
     assert result['document']['candidates'][0]['quantities']==[3,4]
     review=create(result,unavailable('11680','합성 관측 없음'),trace_create(result,s['extraction']))
     assert validate(json.loads(exports(review)['json']))==review
+
+
+@pytest.mark.parametrize('period,expected_end',[('6개월','2027-04-27'),('1년6개월','2028-04-27')])
+def test_new_budget_and_supported_month_period_recalculate_without_reusing_the_old_year(period,expected_end):
+    s,r=ready();s=ask(s,f'예산5천만원으로 기간{period}로 바꿔줘',r)
+    assert s['result'],s['clarification']
+    req=s['result']['document']['request']
+    assert req['end']==expected_end and req['budget_krw']==50_000_000
+    assert not {'years','days'}&s['fields'].keys()
 
 
 def test_valid_budget_survives_same_sentence_invalid_count_until_repaired():
