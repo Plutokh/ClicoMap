@@ -93,13 +93,16 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         ('operating',r'(?:일당|매일|연간)?\s*운영비'),('savings',r'(?:일당|연간)?\s*절감액')]:
         val=_money(t,'(?:'+label+')')
         if val is not None:fields[key]=val
-    from .novice_language import budget,budget_range_issue,period_issue,years as natural_years
+    from .novice_language import budget,budget_range_issue,negative_budget_issue,period_issue,years as natural_years
     if 'budget_million' not in fields:
         value=budget(t)
         if value is not None:fields['budget_million']=value
     ambiguous_budget=budget_range_issue(t)
     if ambiguous_budget:
         fields.pop('budget_million',None);issues.append(ambiguous_budget)
+    negative_budget=negative_budget_issue(t)
+    if negative_budget:
+        fields.pop('budget_million',None);issues.insert(0,negative_budget)
     ambiguous_period=period_issue(t)
     if ambiguous_period:issues.append(ambiguous_period)
     if re.search(r'절감(?:액|은|이)?\s*(?:없|0)|절감액\s*0',t):fields['savings']=0.

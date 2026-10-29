@@ -18,6 +18,24 @@ def test_korean_compound_budget_not_truncated(phrase,value):
     assert local(phrase,REGIONS)[1]['budget_million']==value
 
 
+@pytest.mark.parametrize('expression',['예산 마이너스 1억원','예산은 -1억원','예산 −5000만원','마이너스 1억원 예산'])
+def test_negative_budget_requires_confirmation_without_calling_ai(monkeypatch,expression):
+    from clicomap.assistant.conversation import new_state,respond
+    from portfolio_support import resources
+    monkeypatch.setattr(provider,'request_json',lambda *a,**k:pytest.fail('invalid budget must not call AI'))
+    text='서울 강남구 1년 '+expression+'으로 NOx를 줄이는 정책을 추천해줘'
+    s=respond(new_state(),text,resources(),use_llm=True,config=object(),today='2026-10-29')
+    assert s['result'] is None and '음수' in s['clarification']['prompt']
+    assert s.get('pending_recheck',{}).get('keys')==['budget_million']
+    assert 'budget_million' not in s['fields']
+
+
+def test_revised_budget_is_not_mistaken_for_a_negative_budget():
+    _,fields,issues=local('서울 강남구 예산 1억원에서 5천만원으로 줄여줘',REGIONS)
+    assert not any('음수' in str(issue) for issue in issues)
+    assert fields['budget_million']==50
+
+
 @pytest.mark.parametrize('phrase,value',[
     ('예산 1억 5천만원',150.),('예산 일억 오천만원',150.),('예산1억 5천 2백만원',152.),
     ('예산1억원 말고5천만원으로',50.),('예산1억 대신 예산5천만원으로',50.),

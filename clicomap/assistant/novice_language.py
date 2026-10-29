@@ -27,6 +27,14 @@ def budget_range_issue(text):
     return None
 
 
+def negative_budget_issue(text):
+    amount=r'(?:\d[\d,.]*|[영공일이삼사오육칠팔구십백천만억조]+)(?:\s*[영공일이삼사오육칠팔구십백천만억조\d,.]*)\s*(?:원|억)'
+    negative=r'(?:마이너스|음수|[-−])\s*'+amount
+    if re.search(r'(?:예산|총지출\s*한도)\s*(?:은|는|이|가|을|를|:)?\s*'+negative,text) or re.search(negative+r'\s*(?:의\s*)?(?:예산|총지출\s*한도)',text):
+        return InputIssue('예산이 음수로 입력되었습니다. 실제로 사용할 0 이상의 예산 상한을 알려주세요.','budget_million')
+    return None
+
+
 def years(text):
     if re.search(r'\d+\.\d+\s*(?:년|일)|년\s*반(?=\s|동안|간|만|으로|로|기준|입니다|$)',text):return None
     m=re.search(r'(?<![\d.])('+NUM+r'|한|두|세|네|다섯)\s*년(?=\s|간|동안|입니다|이에요|예요|이고|기준|으로|로|짜리|투자|평가|안에|내에|$)',text)
