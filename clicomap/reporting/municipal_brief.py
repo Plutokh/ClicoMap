@@ -22,7 +22,7 @@ STATUS={'pass':'충족','fail':'미충족','unknown':'근거 확인 필요','not
 def create(result,context,interpretation=None):
     from clicomap.assistant.conversation_models import validate_result
     validate_result(result)
-    if result['kind'] not in ('comparison','portfolio','requirements','calendar'):raise ValueError('지역 정책 비교 결과가 필요합니다.')
+    if result['kind'] not in ('comparison','portfolio','requirements','calendar','capacity'):raise ValueError('지역 정책 비교 결과가 필요합니다.')
     validate_context(context,result['document']['request']['region'])
     review=dict(version=VERSION,result=deepcopy(result),observations=deepcopy(context))
     if interpretation is not None:
@@ -50,6 +50,9 @@ def number(value):
 def present(review):
     """Derive every board label from the same stored record; never rank new effects."""
     validate(review)
+    if review['result']['kind']=='capacity':
+        from .support_capacity import present_review
+        return present_review(review)
     if review['result']['kind']=='calendar':
         from .calendar_policy import present_review
         return present_review(review)
@@ -132,6 +135,9 @@ def present(review):
 
 
 def exports(review):
+    if review['result']['kind']=='capacity':
+        from .support_capacity import exports_review
+        return exports_review(review)
     if review['result']['kind']=='calendar':
         from .calendar_policy import exports_review
         return exports_review(review)

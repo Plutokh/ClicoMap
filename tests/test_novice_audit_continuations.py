@@ -10,6 +10,29 @@ audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
 def state(fields,prompt):return dict(route='portfolio',fields=fields,clarification=dict(prompt=prompt,choices=[]))
 
 
+def test_support_count_design_confirmation_adds_no_arbitrary_period_or_emission_goal():
+    from clicomap.assistant.capacity_intake import REFERENCE
+    s=state(dict(quantity_mode='support_count_v1',region='11680',budget_million=50),'과거 단가를 신규 설계에 참고할까요?')
+    s['clarification']['choices']=[REFERENCE]
+    action,reason=audit.continuation(s,'강남구 보일러5천만원으로 몇 가구 지원하나요?',[])
+    assert action==REFERENCE and '가상 조건' in reason
+    assert audit.continuation(s,'같은 질문',[REFERENCE])[0] is None
+
+
+@pytest.mark.parametrize('question',['지금 신청 가능한 사업으로 몇 가구 지원하나요?','현재 공고의 잔여 물량이 몇 가구인가요?','지난해 실제로 몇 가구 지원했나요?'])
+def test_evaluator_does_not_change_actual_program_query_to_a_new_design(question):
+    from clicomap.assistant.capacity_intake import REFERENCE
+    s=state(dict(quantity_mode='support_count_v1'),'신규 설계에 참고할까요?');s['clarification']['choices']=[REFERENCE]
+    assert audit.continuation(s,question,[])[0] is None
+
+
+def test_financial_only_scope_is_a_user_decision_not_an_evaluator_default():
+    from clicomap.assistant.capacity_intake import FINANCIAL_ONLY
+    s=state(dict(quantity_mode='support_count_v1',decision_context='health'),'건강 기준과 별도로 물량만 볼까요?')
+    s['clarification']['choices']=[FINANCIAL_ONLY]
+    assert audit.continuation(s,'건강편익을 우선한 정책의 지원 가구 수',[])[0] is None
+
+
 def test_supported_month_range_in_a_missing_period_prompt_is_not_a_rejected_six_month_request():
     q='평가할 연수(1~3년),1~36개월 또는 실제 시작·종료일을 알려주세요.'
     s=state(dict(calendar_mode='execution_v1'),q)

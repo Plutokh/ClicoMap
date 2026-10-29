@@ -6,7 +6,7 @@ import re
 
 from .portfolio_parse import CONFIRM,MENU
 
-COST_INPUTS={'investment','operating','savings','industrial_investment','industrial_operating','industrial_savings','discount_pct','price_year','tariff'}
+COST_INPUTS={'investment','operating','savings','industrial_investment','industrial_operating','industrial_savings','discount_pct','price_year','tariff','unit_support_krw'}
 
 
 def _check_requested_scope(fields):
@@ -33,6 +33,10 @@ def _check_policy_scope(fields,question):
 
 
 def _check_cost_inputs(fields):
+    if 'unit_support_krw' in fields:
+        from .conversation_models import NeedInput
+        from .capacity_intake import PUBLIC_EFFECT_COST
+        raise NeedInput('앞서 정한 대당 지원금은 사용자 신규 사업 설계입니다. 현재 효과 모형의 지원금 표는 별도 공개 참고 단가를 사용하므로 같은 지출로 자동 취급하지 않습니다. 효과와 공개 지원표의 참고 비용을 별도 조건으로 검토할까요?',[PUBLIC_EFFECT_COST],reason='이전 설계 단가를 숨기거나 효과 모형의 공개 지원단가로 몰래 바꾸지 않습니다.')
     if COST_INPUTS&fields.keys():
         from .conversation_models import NeedInput
         raise NeedInput('말씀하신 설치비·운영비·절감액·할인 또는 가격 기준은 현재 두 실행 후보의 공공지원 단가 계산에 연결되지 않았습니다. 전체 사업비와 지원금 단가를 구분해야 합니다. 공개 지원표 기준으로 비교하려면 아래에서 선택해 주세요.',
@@ -145,6 +149,9 @@ def _portfolio_v1(fields,resources,question,today):
 
 
 def portfolio(fields,resources,question,today):
+    if fields.get('quantity_mode')=='support_count_v1':
+        from .support_capacity import evaluate
+        return evaluate(fields,resources,question,today)
     _check_requested_scope(fields)
     if fields.get('view_purpose') or fields.get('execution_mode'):
         _check_policy_scope(fields,question);_check_cost_inputs(fields)

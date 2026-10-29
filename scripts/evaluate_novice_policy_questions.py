@@ -42,7 +42,13 @@ def continuation(state,original,used):
     if period_guard:return None,'원래 기간을 유지하는 계산 연결 필요'
     if any(x in prompt for x in ('신청 가구','범위로 말씀')):return None,'실제 참여·예산 범위의 사용자 결정 필요'
     action=None
-    if CONFIRM in choices:action=CONFIRM
+    from clicomap.assistant.capacity_intake import REFERENCE,DESIGN_UNIT,FINANCIAL_ONLY
+    if FINANCIAL_ONLY in choices:return None,'원래 평가 기준과 별도 재정상 물량 검토의 사용자 결정 필요'
+    if any(x in choices for x in (REFERENCE,DESIGN_UNIT)):
+        import re
+        if re.search(r'지금\s*신청|현재\s*(?:신청|공고)|잔여\s*(?:재원|물량)|실제로?\s*몇|지난해|작년',original):return None,'현재·실제·과거 사업의 질문을 신규 설계 물량으로 자동 변경하지 않음'
+        action=next(x for x in choices if x in (REFERENCE,DESIGN_UNIT))
+    elif CONFIRM in choices:action=CONFIRM
     elif choices and choices[0] in ('서울 강남구','울산 남구') and 'region' not in state['fields']:action='서울 강남구'
     elif '평가할 연수' in prompt and not {'years','period_months','calendar_end'}&state['fields'].keys():action='1년 동안 검토합니다.'
     elif '시행 일수' in prompt and 'days' not in state['fields']:action='이틀 동안 검토합니다.'
@@ -62,7 +68,7 @@ def run(output):
     if output.exists():raise ValueError('기존 평가 결과를 덮어쓰지 않습니다. 새 출력 폴더를 지정하세요.')
     output.mkdir(parents=True)
     r,warnings=_resources()
-    metadata=dict(corpus_sha256=HASH,today=TODAY,live_ai=False,continuation_version='bounded_context_v3_missing_budget_origin',
+    metadata=dict(corpus_sha256=HASH,today=TODAY,live_ai=False,continuation_version='bounded_context_v4_support_count_design_confirmation',
         code_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         working_tree_diff_sha256=hashlib.sha256(subprocess.check_output(['git','diff','--','clicomap/assistant'],cwd=ROOT)).hexdigest(),
         assistant_source_sha256={p.name:hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in sorted((ROOT/'clicomap/assistant').glob('*.py'))},

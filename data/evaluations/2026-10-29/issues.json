@@ -429,8 +429,8 @@
       ],
       "problem": "과거 지원표 단가가 현재 신청 가능한 공고·잔여 재원으로 오해될 수 있음",
       "required_fix": "설계 단가·현재 사업 존재·지원 적격·잔여 재원·물리 효과를 별도 속성으로 관리",
-      "status": "partially_mitigated_research_collected",
-      "verification": "data/policy_program_reviews/2026-10-29/source_manifest.json and reviewed_facts.json;new fiscal confirmation/limitations explicitly label2025reference",
+      "status": "partially_mitigated_current_query_reconfirmed",
+      "verification": "data/policy_program_reviews/2026-10-29/source_manifest.json and reviewed_facts.json;new fiscal confirmation/limitations explicitly label2025reference;support_capacity current_program_verified=False and current followup resets prior design consent;capacity-review C17;test_capacity_conversations.py",
       "remaining": "현재 사업 상태를 자동 조회·판정하는 런타임에는 미연결. 계양구2026-03-09회 답변을 전국 전체 사업의 법적 종료로 확대하지 않음"
     },
     {
@@ -443,8 +443,9 @@
       ],
       "problem": "몇 가구를 지원할 수 있느냐는 물량 질문이 세부 화면으로 넘어가거나 불필요한 배출 목표·기간 확인을 요구",
       "required_fix": "단가·재원·실제 적격 상한의 지원 물량을 평가기간·배출 목표 없는 별도 목적 경로로 제공",
-      "status": "candidate_checked_not_service_connected",
-      "remaining": "2025참고60만원의 신규 사업 설계 시나리오로5천만원이면예산상83가구·잔액20만원 계산 초안을 확인했으나 실제 대화·결과·저장 연결이 남음. 현재 신청 가능·적격 가구83을 뜻하지 않음"
+      "status": "service_connected_conditional_design_with_regressions",
+      "remaining": "현재 공고·잔여 재원·현장 적격·실제 수혜 확인은 미연결.2025참고단가 또는 명시한 설계단가와1가구1대 가정의 재정상 상한이며 감축량·총사업비를 대신하지 않음. 다른 기술과 복수 설치 지원 설계는 별도 필요",
+      "verification": "round9 N040; capacity-review32actual-resource probes; tests/test_support_capacity.py; test_capacity_conversations.py; test_capacity_ai_grounding.py; test_capacity_reports_ui.py; actual8782history seal c335baea0a09"
     },
     {
       "id": "E04",
@@ -456,10 +457,10 @@
       "problem": "평가자가 잘못 입력한 음수 예산의 재확인을 누락 예산으로 읽어 가상1억원으로 바꾸고 수치 답변을 완료 사례처럼 셀 수 있음",
       "required_fix": "모델이 명시한 누락 입력과 잘못된 명시 입력을 구분하고 부적절한 수치 결과는 의미 검토로 표시",
       "status": "repaired_with_regressions",
-      "verification": "round7/semantic_review.json;test_novice_audit_continuations;bounded_context_v3_missing_budget_origin and round8",
+      "verification": "round7/semantic_review.json;test_novice_audit_continuations;bounded_context_v3_missing_budget_origin and round8;bounded_context_v4_support_count_design_confirmation round9 and semantic_review.json",
       "remaining": "자동 분류는 최종 해결률이 아님. 질문 목적·조건 보존의 개별 의미 검토가 계속 필요"
     }
   ],
-  "latest_evaluation": "round8/summary.json",
+  "latest_evaluation": "round9/summary.json",
   "not_a_solution_rate": true
 }

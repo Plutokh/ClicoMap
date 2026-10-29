@@ -7,6 +7,7 @@ from clicomap.planning.documents import fingerprint
 from .conversation_parse import LABELS
 
 CAPABILITIES = [
+    dict(id='capacity',label='예산으로 지원할 수 있는 가구 수',description='가정용 LNG 보일러 지원금의 예산상 상한. 신청·적격·당초 계획과 부족액을 구분',outputs=['지원 물량 상한','재원별 잔액·부족액','공개 참고 단가와 사용자 설계 단가'],mode='auto'),
     dict(id='portfolio',label='예산별 실행 정책·조합',description='대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원. 공개 단가·물리계수로 실행 대수를 선택',outputs=['단일·복합 대안','정수 실행량·지원예산','물질별 목표·대표 절충안'],mode='auto'),
     dict(id='comparison', label='정책 후보 통합 비교', description='차량 운행제한·사업장 가동조정·전기차 전환·산업 저감시설', outputs=['9종 공동 배출 원장','물질별 목표·예산','정책별 순현재비용'],mode='auto'),
     dict(id='indoor', label='보완 검토 · 공공시설 실내 노출 보호',description='취약계층 이용시설 등의 환기·정화 운전 조건 비교. 지역 대기배출 저감과 다른 지표',outputs=['체적','조건부 실내 농도 시계열','전력비 차이'],mode='auto'),
@@ -269,7 +270,8 @@ def shore(f,r,question,today):
 from .portfolio import portfolio
 from .support_requirements import evaluate as support_requirements
 from .calendar_policy import evaluate as calendar_policy
-MODELS={'comparison':comparison,'portfolio':portfolio,'indoor':indoor,'voc':voc,'shore':shore,'requirements':support_requirements,'calendar':calendar_policy}
+from .support_capacity import evaluate as support_capacity
+MODELS={'comparison':comparison,'portfolio':portfolio,'indoor':indoor,'voc':voc,'shore':shore,'requirements':support_requirements,'calendar':calendar_policy,'capacity':support_capacity}
 
 
 def validate_result(result):
@@ -290,6 +292,9 @@ def validate_result(result):
         validate(doc)
     elif kind=='requirements':
         from clicomap.planning.support_requirements import validate
+        validate(doc)
+    elif kind=='capacity':
+        from clicomap.planning.support_capacity import validate
         validate(doc)
     elif kind=='calendar':
         if doc.get('model')=='earmarked_calendar_policy_v1':from clicomap.planning.funded_calendar_policy import validate
@@ -313,7 +318,7 @@ def validate_result(result):
         columns=None if doc['kind']=='integrated_policy_comparison' else ['sgg_code','year','sector','nox_tpy']
         resources=dict(capss=pd.DataFrame(doc['baseline'],columns=columns),
             regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])],versions=doc['versions'])
-    elif kind in ('portfolio','requirements','calendar'):
+    elif kind in ('portfolio','requirements','calendar','capacity'):
         resources=dict(portfolio=doc['source_snapshot'],regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])])
         if kind=='calendar':resources['seasonal']=dict(profile=doc['source_snapshot']['profile'],versions=doc['source_snapshot']['seasonal_versions'])
     elif kind=='shore':resources={'shore':doc['source_snapshot']}

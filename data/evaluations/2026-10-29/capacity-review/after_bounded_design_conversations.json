@@ -1,0 +1,4137 @@
+{
+  "live_ai": false,
+  "working_tree_phase": "capacity_integration",
+  "continuation": "confirm_new_design_only_never_actual_current_program",
+  "model_source_sha256": {
+    "clicomap/assistant/__init__.py": "6738d49c576fe5dfd456a0897ba8fe85fb6619685f4952c4c50927c9de1bfab4",
+    "clicomap/assistant/boiler.py": "67dbe8209ff60c546c2f3c2a56554a15d5b10e961fb9816afff283111b7666be",
+    "clicomap/assistant/calendar_intake.py": "4df74d66a54e1fe9f287738ef8633d209595ee47121e788a86dd468d9aea1e83",
+    "clicomap/assistant/calendar_policy.py": "9aa88ae1e2898eba7e5e01c1d940b1151cf94adb502019dcf540ffd9cc6fbd4b",
+    "clicomap/assistant/capacity_intake.py": "4293852816e01e34593c0fb148a4a3a96f5ebae72d0ecba90c03a308008a183d",
+    "clicomap/assistant/constraint_intake.py": "b33b21ccacce011a895e16d6325a241d6b1ef8654bd7bb39b728c2a698134a26",
+    "clicomap/assistant/conversation.py": "747788230b550fd1524a795e177f5ee9b955641b6407b0e84abe8a7e4e310144",
+    "clicomap/assistant/conversation_models.py": "41fa855a56f01e09355cd38e0fe567711041a7aaa095e127a59e09d4686bc192",
+    "clicomap/assistant/conversation_parse.py": "b8259a64fbd291b5ee5dfe8cf9b5095b154140353772c9cb115626121033eda2",
+    "clicomap/assistant/cooking.py": "dd108e641f8d7b391245ae5ab2b59107d1b2939c6d6516f1e487a096fa85dee1",
+    "clicomap/assistant/decision_context.py": "eb4a228f8c29fbc3914bd7dec2b42f5a715fdab1a8c3252f35175bd0adf29811",
+    "clicomap/assistant/demo.py": "269dbf9df8020cbb6f06b44efd23d711896ff597e857d54806300b3e2a00e5d2",
+    "clicomap/assistant/engine.py": "32de2a650b159657fd394e8e5f79521c63b461f4bda09e510e0752677713f088",
+    "clicomap/assistant/evidence_intake.py": "c775e62180629994a3d378f87c5110326bea04be51482e62c0a542307290abb8",
+    "clicomap/assistant/extraction_grounding.py": "9a8a04c132553a2be187f0bde6a55f7c39c25476afbbdeec4bb50b3305fd6b62",
+    "clicomap/assistant/farm_flux.py": "1f172f0753fcd56b70e5d77822c5cf88196a2937bb2e0f236d491f8449789e95",
+    "clicomap/assistant/fixed_policy.py": "9317f919e65580015bcef11a0f4a9035e2a2667dbbfad5ef5117b2a8cae5ffa7",
+    "clicomap/assistant/funding_intake.py": "bfa0ab73a18a73161f2dbe8fb6e6b4286584971aa3b0e3bfbc03299016a2a28d",
+    "clicomap/assistant/heating.py": "4dcf3b9e7fbebcd256987fa1e4ba1ed5b707657b3d5d4c41aa4b5e1c7cf9065a",
+    "clicomap/assistant/indoor.py": "475ef6fa7a05e4f3055e580f6ac57259b5140ce701d666b75e3e963328db94d4",
+    "clicomap/assistant/interpretation.py": "0d5ce232cf3c87ee02820d2ab2fb122deefce4a0c6d48d86969de0459d4aa400",
+    "clicomap/assistant/language.py": "bf19a3ad19a9713f92c562ebd5a6ccc9387b9d95b951fddad5e9032a52b7654a",
+    "clicomap/assistant/novice_language.py": "669a51cf76c73908fe7f5eb45181a31d03c73813545624dd24ab2f46f9a7bb0c",
+    "clicomap/assistant/policies.py": "b0bb3c2f11d227b11e0ef8a8fbc08978bb1e38fbab0501e2dc2f47cbaf214a10",
+    "clicomap/assistant/policy_constraints.py": "e1304cb897e3de1d5a5357ac5150e596824e3b3fa512b79f92de25cfd37883f9",
+    "clicomap/assistant/policy_focus.py": "df3ccd0c66cee6e95e28d1c74c9a128804e0dfa6c53b37b252eb8b8b1b24c3bd",
+    "clicomap/assistant/portfolio.py": "517a26cb09a1d83955c367db744d819840a8e8abd099c8b8e06a7751f25a8edb",
+    "clicomap/assistant/portfolio_parse.py": "cf35bc6e71ae27b48936a37dfdbc3de1facf49cbdafccdf21e79eb9f490caa05",
+    "clicomap/assistant/provider.py": "d280f1da30004006db9049e42bc03604d90ee906259327169016cd691b4ba212",
+    "clicomap/assistant/region_intake.py": "40010530bfe9e3a3e65c3cda68d7147dd1228876aa7903c5e0ecb0b188ef2a73",
+    "clicomap/assistant/road_dust.py": "a318d4b855c2d0427d8cb7a4d0b0d97f56ab479d0f7dd35da81ca541c3e06f48",
+    "clicomap/assistant/scope_waivers.py": "8f51a31a7c2f0fdb8bc8829531e0b0c9d2494ca7e3dba93348e2799f6311e763",
+    "clicomap/assistant/shore_power.py": "8944ace6286db0ab109e360066a272ec992019ed31bb61645f900093094c1de4",
+    "clicomap/assistant/support_capacity.py": "fac5a39107eb00109b893e08885d734fd3304be261fa08617be4a4d76ae2b913",
+    "clicomap/assistant/support_requirements.py": "034dbbe3fe2c6c152c4556b27560b2f82b094185e47ef5b0a2a926d85371aa19",
+    "clicomap/assistant/voc.py": "0eacd743ba7baab57642dc4d4cad4b6a3c25ebb4e49d82214a1fa1141d856b58",
+    "clicomap/planning/__init__.py": "fb679eec84cd17666a38618e5e84c3785b2cffc7a6669d20e50b57dcaa02a6cd",
+    "clicomap/planning/activity_costs.py": "9f80e522d3101468a2b60e6e0e55366031c13a0f01257f3c40d93d99fc3639eb",
+    "clicomap/planning/acute_health.py": "37dcddc5f198b68b4023f221c6a7e5fde711dae89b5fbbf207a9ab69581e44ec",
+    "clicomap/planning/boiler_load.py": "d37dc92152d2adf66078a7634ac6e03a11fe41a1b3b28754e5659548d541c7c0",
+    "clicomap/planning/burner_profiles.py": "16924d178061e9ee548e3481dba4e34b7de4a8140a0a631ddc04203bab649676",
+    "clicomap/planning/bus_operations.py": "f92533d616efeac4dfdf3cb124ddf4a772f8b3d76610d8546e0b96f6cfa68ab4",
+    "clicomap/planning/calendar_activity.py": "b05a8289ebadbb11675774c7949ee2ddf8f87785014102a5c3ab0ded9d44cc31",
+    "clicomap/planning/calendar_execution_units.py": "dba2376daee2ccf72d8fc1ce8d3b3746610a5abc261ad434413fc4538b668620",
+    "clicomap/planning/calendar_policy.py": "29fd10df3cafb37db5c78742fe1d26de5ac16718624df5c14e5bec06a770732b",
+    "clicomap/planning/candidate_decision.py": "fad167f2362a1d2b322e973599ac3856aa94c2dd33c72004955a47cbbabc2113",
+    "clicomap/planning/candidate_explorer.py": "4e26fdb205efa963e794d8a8d655ab03c9bfbf7a734dafa1cda1e337f3ab6271",
+    "clicomap/planning/capss_inventory.py": "b5118f519307235c9c162854fbf2d86430288d28b52dbf3a6b0102216cf834db",
+    "clicomap/planning/cohort_overview.py": "11c0a386130a8b0770fd363ac3e71db6cb3314a304b963c908bdd08c6601bdf2",
+    "clicomap/planning/cohort_question.py": "3780fb638c3b34589bb468eb1bd05dc65e786f0cd6a9202376adb1e9bd191fe7",
+    "clicomap/planning/combustion.py": "bc1c7d32b2bb0ac62f382641860966e429d3bd1c90c97fabee6ae3e453d46e04",
+    "clicomap/planning/comparison.py": "3360078efc5678d85668a45ccb602871a5d6e5fbc5c13bcaf0d989e8b553a85b",
+    "clicomap/planning/compound_comparison.py": "87cd094ec54d72dd6aac33fb4ab682e9456c588d61405fef764aefa6fe82ef37",
+    "clicomap/planning/compound_costs.py": "180807bafd9f7e12eee49c222d2f5e2ae7a7ebf464473b099945c35bf0067ff2",
+    "clicomap/planning/contracts.py": "9a90bc477b6dcde66cb2dfe6d459b08ee09c47967154263cbc324ac6ff360a34",
+    "clicomap/planning/cooking.py": "a332d0b7c2e92e9d244a8402fd4448c6869d2f3bd5ec7ac07cd7db1349cd657b",
+    "clicomap/planning/daily_export.py": "72e43adad71fb1cfea166e94457d05b34dc914c4685888c1d898e0336a9264a1",
+    "clicomap/planning/decision_evidence.py": "3574d67f9f3f33cd13fcf321d174f31c0d39f03b919179fe336ec44157796423",
+    "clicomap/planning/decision_review.py": "dffeaeaaa7bd32c715c9f000d7767ecdc5f88954606d3b617cb6aed5558650cf",
+    "clicomap/planning/documents.py": "6a0931b09b5b21353be54e9a59468c6147fe76e9c38e7183ee9d6f79adba9f98",
+    "clicomap/planning/domestic_cases.py": "c84823c5213b597c2d306276dba230035b47596c5c80f23721ea190b5e8a8690",
+    "clicomap/planning/drafts.py": "e74fb5c09a6d68820ecfb520dbc06f7460ec86e10b656d435b52dce9fc4a8d02",
+    "clicomap/planning/economics.py": "dba58092b9b063b17f6502deaffbc8482bd8ceddca1c5345a9fc919defd44ec0",
+    "clicomap/planning/energy_profiles.py": "27937f6592ecff152372dd075843b383c4d300afb50cfbfac4e4460d4b75772c",
+    "clicomap/planning/ev_subsidies.py": "3d9679f6992978faa6064eaaf9603ae84d673544fd9ea82ade5f231c4feaecfa",
+    "clicomap/planning/evidence_costs.py": "ee0967f50d9eb06e42a48b25b693d58943382fcc9fc184687833050bd2c4dc53",
+    "clicomap/planning/farm_flux.py": "c3ce6545a1501fddbf7781ad1033785922853c6fb33218e3b9de8f0d92aae8e9",
+    "clicomap/planning/farm_interventions.py": "34fc783126db9d60a6abf0bdda6763b511e5246fdd55655698c8f742419b4d82",
+    "clicomap/planning/field_costs.py": "c5aedaef02b9ee53d3b21732e73e476f73ede5ea22a47e4fb78be141ab905df7",
+    "clicomap/planning/field_settlements.py": "d079de9ef01acdbf0b2b327b8e9a8c61204916365a77d3e5446b883a411b7efa",
+    "clicomap/planning/fixed_policy.py": "911de83974e7f5bb97154aacfa8a163568b686a3d3d9edebcc46697e40690ce9",
+    "clicomap/planning/funded_calendar_policy.py": "28a7c95b20d294abd24f9e614dd71d78a942ef05836f4ce2041b770a3968d580",
+    "clicomap/planning/ghcnh_reference.py": "8f039b36696f66eba603872971979908013ea607c7ec98b12c88eabae5b04283",
+    "clicomap/planning/heating_certificates.py": "b85ca38169885f8224b6a7b83854d75ec479c0de2b544444245fefc5d569f9c0",
+    "clicomap/planning/heating_dispatch.py": "37712580e84d9a81b77bbd3e1c01f7022dca776445dea690b58c488f74dee24c",
+    "clicomap/planning/history_comparability.py": "2fafdaae7f25d7ea4c010e68802c1188870656e32a3936569a2516c07183f6d4",
+    "clicomap/planning/impact.py": "d1a5a111f5a064bbcd7869e353904eeaa09f6d2303b896db0dcb4c0f34f86831",
+    "clicomap/planning/impact_contract.py": "1f5ad40dab427f5a91ced845ef0dc77ff99c3b15dd6d7c8dba69668ccf87224d",
+    "clicomap/planning/indoor_schedule.py": "5214b74bcf6d4d575961027601571f7281bc66c2ce90e2277ce5e2e504d9f60b",
+    "clicomap/planning/industrial_shutdown.py": "1767b1ce5755baf99f6cd36264975dc8424495bdf468edffb6360d201613c1cf",
+    "clicomap/planning/integrated_physical.py": "211df100b697129e4909d04e69818c2fc6e4279c459c47e67cac55175c6c7640",
+    "clicomap/planning/integrated_policy.py": "dd07445dbde18033643f1cb452999b5b58d1e2935f39a60716be5000451eec51",
+    "clicomap/planning/joint_heating.py": "497f5becf8a3e051c5c28afed6288d03dde603ab812f9c861cda0058da75c10e",
+    "clicomap/planning/joint_stationary.py": "a83158a8e5163180edd03995d491dfe59b1818ee7824ba54c2f2260c0f88b68a",
+    "clicomap/planning/long_term_candidates.py": "4c069f53ee5c35ee7f161a2013a9b83213d3a39b775b664f9fcf2b0332b00fef",
+    "clicomap/planning/matched_cases.py": "cc09c0408a31af0f8e90f3736fb308c68eda44d05cea10b22c9f7c5cfd4f77d8",
+    "clicomap/planning/migrations.py": "6caf30343152e2a46d7dcd99cad495675da504dc97a496aa046bf33df2c3815c",
+    "clicomap/planning/multi_species.py": "bdcd8d305d44bf7d1148e0e3a9724450b754a786e0038c9a7bee7a1cbe535216",
+    "clicomap/planning/municipal_context.py": "3ff640deaf2d0a52dae087ed9ea28106e45e5193e1e27b1f236fdf3268bb74f4",
+    "clicomap/planning/operator_finance.py": "3d712624cb4adbe0a9b59a0ae4805bad9c8064a6c97276ac3ddc8368ad1b6111",
+    "clicomap/planning/parameter_audit.py": "b9aa6eb1b2458b500aa04d095ad954b2977d5cf84b16c0c2042c934804a92042",
+    "clicomap/planning/pm_clock.py": "adb5af4a6c142c7af6eebeec57107c3c5403b6d35cc1194a5ba25cb8a1c9c693",
+    "clicomap/planning/policy_actions.py": "b5561ff1c5b20caa595af7863e6a7f454f688433be6293aa79e2af3d8e27c507",
+    "clicomap/planning/policy_demo.py": "f50c1393649c1946ab0fabd516f1fdb26cd064184af06732fbc25f58f7393945",
+    "clicomap/planning/policy_discovery.py": "4a4e753b1994cc033aadac290177bc2f3a42bb2a45a6a2d870b48fc7c6c5e516",
+    "clicomap/planning/policy_goals.py": "2e21c6b20a005b9d34d287ee7d95319154c15de1ab9f5d742c65517f8a1ec3ab",
+    "clicomap/planning/policy_portfolio.py": "8e846708d7ff37b4452188e285d4f4616777d3eb7cc2559fcd1f92f2be4b7d65",
+    "clicomap/planning/policy_readiness.py": "785e681cd9995eaacb3e393981369e17451fe800239c5ff46a432d705c4a9e2d",
+    "clicomap/planning/policy_workspace.py": "4a415621c408f50b4c67d6b572790967224598246c2ea0f0ae7dde1e0afff75c",
+    "clicomap/planning/portfolio_optimizer.py": "6a2ae718091a970c4bda5c12977a9848f008fbf07bb807b2d7cf8dc0a5877562",
+    "clicomap/planning/portfolio_units.py": "7710f91a80faa0ddc874080ce472fdc659e7801362fc39c25f7915339f247e7b",
+    "clicomap/planning/power_actuals.py": "db0d62822d6c6e8968fd0db7fa67107795a7e22a46fe38144d2c3fab4e26305a",
+    "clicomap/planning/project_migration.py": "040af79c803a39ecba8b36e9b85b9912595e8f619bbb60e635332a91e41cb105",
+    "clicomap/planning/question_history.py": "fa648d37039a1bd88af732cc3cfd9cb6da4d01c5a65d1bc4567aec7102daa744",
+    "clicomap/planning/question_requirements.py": "799b6770fd6ddcce53664be85a06d2326ab77248b9a8c6433bfbedc04573a5f5",
+    "clicomap/planning/representative.py": "8a51e8df55152ad6e337d7d5a803d902f0a7d0c9a441a412f241403c418a70b4",
+    "clicomap/planning/resource_policy_optimizer.py": "f79efd8a7a313f3081558966a42e4464cc9b42e530bd4ac8654be3b5672bbd6c",
+    "clicomap/planning/road_collection.py": "d165e70320abd3c4efa1b1331bd4aa28356480f545d51c6e389ff45c5dad79d8",
+    "clicomap/planning/road_comparison.py": "77557cfec3faae09a3db404dc8a1c1bbe437aac0078ceed6b5be0c73ebcb734b",
+    "clicomap/planning/road_dust.py": "66cf682291bd191c222b5b689b5b7f9dd91afe8b99e503a425ab2c03e9f02713",
+    "clicomap/planning/road_observations.py": "ba5298ff734b2419f78d30ac9e49556d7e992c56da7f962ca3859ec9c487c296",
+    "clicomap/planning/service.py": "9a2bb3b4fa37e55b655998035c0fd409ed87a60a1b7d4793a4828740f48c9d41",
+    "clicomap/planning/shore_power.py": "a5ae42230f9a5d84ec2d50364470d2a8801f3be0b44516a6c113edcd5866a556",
+    "clicomap/planning/site_energy.py": "88792374eac89eaa2028e16a41b5373882dc0274e876ffcb8f436447ec66c186",
+    "clicomap/planning/state.py": "8e53f762c878130bd9308ae8473fbb7b94317a00bf353377ab6617c76120b272",
+    "clicomap/planning/support_capacity.py": "92dd4fc48445aba47512df7b94336f8de8c6e3b9b331a64ed6a8473dedee5de3",
+    "clicomap/planning/support_capacity_reference.py": "cf85c0e2f4732713e9a467e687cdd5ab7829e6f3134a97750384d09951709625",
+    "clicomap/planning/support_requirements.py": "27e2d4c4ddcb66df03b4505ad4201b75d6c523d6ab897decb938b226f4821c5b",
+    "clicomap/planning/support_requirements_optimizer.py": "1ad82a3b111e1f60ef7f3c94e9af14648d31625b765044f2a50c40e16f0cb10c",
+    "clicomap/planning/surface_reference.py": "817acda6331979fb5c58dd350943e90d6d4d9e002a44b4c63ffab34be06c4052",
+    "clicomap/planning/traffic_clock.py": "751070cc2176ba0fcefe08ff695718a1099c892b4b2de4c4ada9ec1133a096e2",
+    "clicomap/planning/traffic_history.py": "38f96f7f21cc09257be22fc9c73e25c8dd152c7d174f22d676f659a6365c5a01",
+    "clicomap/planning/traffic_speed.py": "e6f6f2d8dcf282b84f32338efe01a1f83c3e3c287dff9b676fd5fcd5ca3b48fe",
+    "clicomap/planning/validation.py": "8a861cfda4a63f847356146f6fc3d37d2f1d148f97fc01719cbe967b35c0bc9e",
+    "clicomap/planning/vehicle_activity.py": "b9816063ff426232cac1f60450035a3557a1b72f7639b1d107d1261ed6e84177",
+    "clicomap/planning/vehicle_cohorts.py": "9c364aef27e2550f8609297fe1a65f45dfb37c893e79a1f5a6ef0fb2d5c526e1",
+    "clicomap/planning/voc.py": "f81efe45d62784f9d698a784c49aac439c029dc635915fa99224244b3b5a2add",
+    "clicomap/planning/weather_clock.py": "76e0a03140de559a20b8bdf3a0c8c150e5cffe268bc5f321412a3c510f1b12ea",
+    "clicomap/scenarios/__init__.py": "8e5bc2a8723018247fcbcd1c46eb6aab551f687ebc1c86f3e7aaec40abfbe743",
+    "clicomap/scenarios/assessment.py": "1389ad18817716b27b847aad5de2b4777af4723b521e5f21e7f219fa37edecc0",
+    "clicomap/scenarios/emission_inventory.py": "c0b317d35052bc3b54ec7c0fdcf7bb3979c76393f96a5cb418423e485a814689",
+    "clicomap/scenarios/industrial_shutdown.py": "59422d4cbf613b5605bef130ebc50ea4ae70a17373603ec57454ce2bb71bbfe9",
+    "clicomap/scenarios/policy_catalog.py": "7f4e1bfb68500247f560c63bbf56fb763c24811c7ebe7a0542f0539fc5392109",
+    "clicomap/scenarios/policy_schedule.py": "6ceadcccdb608c7d3e6518fdf29a19c2c8c6115aa556d8da5ea5411e4aa9c704",
+    "clicomap/scenarios/project_assessment.py": "42c45163f338a1627c7c2e6861c2dc86da09626f83760d439a915a99a234948c",
+    "clicomap/scenarios/regional.py": "e0d3c039a3d5254eaa00ccf3e80d32e9283d4d2f1c4378a4ea835e4ec851491b",
+    "clicomap/scenarios/response_curve.py": "439d8d3010efb1d6cd2de5245fd8a044b8ac72048ae9554a0fa87976c2770766",
+    "clicomap/reporting/__init__.py": "1f8860717b47885d6858ea05404e1e316aca5758cba06bc342f3e87568b30d6b",
+    "clicomap/reporting/activity_costs.py": "afa18b39608f00d64d80104c85aba0013c309086507bb15079dd22a5568060cd",
+    "clicomap/reporting/acute_health.py": "3daa45500dc53e971f5507869e48d5b8d06f781b4be9e9d498d73cb583e62f7e",
+    "clicomap/reporting/adaptive_report.py": "96cf6730634c89da8acadbcedfeb6643784d938fb126aca4ee5fed84c789df2f",
+    "clicomap/reporting/adaptive_results.py": "4d876d1bad3290d25adb0d784326e22521ec65baf89a864577472b01e4eefe2b",
+    "clicomap/reporting/assistant_report.py": "045a4f08899cbd8fbd3e7ef37d70bb575a3597e9a1c4d815e70fa8255b7ab776",
+    "clicomap/reporting/boiler_load.py": "964eb2c1461ab884f20ab819fe2ed5f337ee3dcb6d8adfdb3c1e0921f33b1318",
+    "clicomap/reporting/burner_profiles.py": "d4208df9666c6b53354643da59362f4b0a5589b4804e5f5fb5cc415fe7fa072e",
+    "clicomap/reporting/bus_operations.py": "6ae4e26945ba5c8638aa4454709df00b90f0335b89812d7f50bde9ec5251ef70",
+    "clicomap/reporting/calculation_explanation.py": "a701cc5b30d836a06a32ef757497734f6b7144909c46c238ccde6d2f0d3ed5f0",
+    "clicomap/reporting/calendar_policy.py": "04e53bcc65b63b9e76b39fa1371ca9d45f7b5fbf52c8a3a0afcb636fc7014341",
+    "clicomap/reporting/candidate_decision.py": "165bb89308d1a84ddd72be09e14f6749931dd5d928bd6991c171643cdc368cf9",
+    "clicomap/reporting/cohort_overview.py": "a3f8b05e278ea448c454aaa83c277a7be5875e93cc8fafe0f3720ca6982430ca",
+    "clicomap/reporting/cohort_question.py": "05c37155395ef4c5d1417fd87b5fb34b41581ad2e8defd79f1f6d77f75df3223",
+    "clicomap/reporting/combustion.py": "a0c484aea7a03671bb52b51b39354ba70017f330b35f7de17423fb9a03bb7b80",
+    "clicomap/reporting/compound_comparison.py": "ea894815c29f088780fd2f227e8ec6940a571ca9ee220bd7aba541c39e5de1a1",
+    "clicomap/reporting/conversation.py": "6d215665245f487753d652d898cde780024ed998b78cf91b80204083dfb4084c",
+    "clicomap/reporting/cooking.py": "f8205def555d51b6039085e62abcaa588932976bbd36accf10439ae330143aa4",
+    "clicomap/reporting/daily_download.py": "1e4da44bcef28ee5e1b0744af8ebcc5bb8134dd7a4601d48759a271238a04beb",
+    "clicomap/reporting/decision_evidence.py": "ef581bf416f7ced9a79d2c135003a47ee7d4417911c28c0958b61fcb4175dcc8",
+    "clicomap/reporting/decision_review.py": "8bdffc3f630013e3f0bd214c3fbd1a6b4db1ba6670a864ebe62672732570766f",
+    "clicomap/reporting/decision_support.py": "bf81b684476b559eb7cdb33b9b6f28234389a1c5515569402ed103a3484054c2",
+    "clicomap/reporting/detailed_report.py": "e963e5970e395d4042649b494b23a097f2f7f0bd2f70033a1511934176bb2b56",
+    "clicomap/reporting/domestic_cases.py": "fe702444c4881ddbb482618d05ee41c1521120a627fa5855da4e11b8ba75dac7",
+    "clicomap/reporting/energy_profiles.py": "038e581fee5f8623ffcc6d1103a9191207fe2fedd41cd1f8ea0cecc2801b7a31",
+    "clicomap/reporting/farm_flux.py": "c5d9f7bbef4b159a064816b0ee462dffe8ef1f956cf9ce6162a8a19689d9793f",
+    "clicomap/reporting/farm_interventions.py": "8373567fe1feeb21d584ec4e15f0ec1e67d1542aa5ee4646ada73f659b4a47f0",
+    "clicomap/reporting/field_costs.py": "b615a00097a3cf527448a8a4896bf785dc874c6d7b4d8bc88e482b760de42c75",
+    "clicomap/reporting/field_settlements.py": "70755ad724a37857d9d5f7f3f92b04a1a783228ced58bfa26370ef7201130972",
+    "clicomap/reporting/fiscal_ledger.py": "303b523b1d085936290d731c02a6aac049de13b2750d04f01d325d1f330b3d4e",
+    "clicomap/reporting/ghcnh_reference.py": "e66d9f0e4774fce24481b7da49a404d840f9999935a1422900bfa0e2793797db",
+    "clicomap/reporting/heating_certificates.py": "dc93c318bf2d065f3f10895b28cd98db05546a7b71f1486d439505972a0c7d33",
+    "clicomap/reporting/heating_dispatch.py": "d06955fdf6a3d40c61c3728d6e3020be6e406b5b65e7ced2dc0f01a75f756415",
+    "clicomap/reporting/history_comparability.py": "f57e9c9bf1ac7f082ac948a159ea4cc1b561d9b5ac7d4e90372ad9aef81972e7",
+    "clicomap/reporting/impact.py": "1db33f3fd0e09bd930cba4a57c1084761ab53a370dc189965668ce6f8fd4bcec",
+    "clicomap/reporting/indoor_schedule.py": "ac0b84ff46bf99ca9d49d7886a7ebbfb9e1cc43dcbf6dccb90aa3d2106a75f94",
+    "clicomap/reporting/industrial_shutdown.py": "8394f423e42fe21c5846a6a8bed0f3b43362f3c79a2e4d66c42e965c4376017b",
+    "clicomap/reporting/integrated_policy.py": "9eb80deaa6d10f625119b56ac683002e4c8197a5cc929b55b57b0141f795e3fe",
+    "clicomap/reporting/joint_heating.py": "2646e05d98bd419c5197e6a98adc34ae93eb2195cd9e4b10af96c2ef22fbdb68",
+    "clicomap/reporting/joint_stationary.py": "2aaeaaee059548ee5cf051adabb8d7419c1571e65ef1b82bdaa8614441043fa9",
+    "clicomap/reporting/matched_cases.py": "1b60270e6e040ff4402ea65e982e93f2974723ddc804f882abc12644dab4afac",
+    "clicomap/reporting/multi_species.py": "da30881ccce6e7d4990ec247d7498ff0d3404ab29ddbbd1675fbf338027db312",
+    "clicomap/reporting/municipal_brief.py": "63b315badf8b6488010706f9d49f3aeb8b55ae407d0499b649735ea888ed1e50",
+    "clicomap/reporting/operator_finance.py": "434bcc066e78cb8ea6f23e481c0ac2f3c0b61ba6e27cd030206eab0ccb06d124",
+    "clicomap/reporting/pm_clock.py": "a4411371cc4097f4a741da3d2f7ee5a25a29f0a635e73ebe1ac7f7429adc541a",
+    "clicomap/reporting/policy_demo.py": "b60e59131bb333893a7e3c4b755789c89aedc3f0d469fffd2b8f78b2280b5476",
+    "clicomap/reporting/policy_portfolio.py": "32c2a8d3a07c8468c2298cf8e73382cd6b2bf808a2a8a1ec634b61188d154da4",
+    "clicomap/reporting/policy_workspace.py": "7316fb9f7642223a6e387d1e46d24746575fa0cc1edf5b63283dbb7fad73e819",
+    "clicomap/reporting/portfolio_evidence.py": "0ce2f61e2cffd1e413996ec923e5b9178543ae27e11e227fe4595363f4d3ca9a",
+    "clicomap/reporting/power_actuals.py": "da1b8b0e9e52b17a677dd4601219d2bc2684a8a240635e37fa98f0a9f5e6b891",
+    "clicomap/reporting/project_export.py": "96ad72fc18c4a12a51fe04a31c7a9c20a1b2875b06b89505dae9b6cb833840e6",
+    "clicomap/reporting/project_report.py": "e29e19c2c4c21ae2efe0ddf0857d51c8ebbd6f1a7ca6057cfb16b59dd9a047fe",
+    "clicomap/reporting/question_context.py": "01b14befefa3e2364530771d07e44db83e4f58d507c70f0121aa20b32182d22b",
+    "clicomap/reporting/question_history.py": "7a50c15dd201cc0cc9a4bcebdea921e07c45fe294dc4dd147ebecf68a990b760",
+    "clicomap/reporting/question_requirements.py": "5648e3a16401a605cbed7e633077f4d5d47faedd2334b4617f96f94d076fef3f",
+    "clicomap/reporting/result_purpose.py": "091e8005ebb436312e6a3fdb6a0b0e84509638081a6ad5ef404c18599d09a4d0",
+    "clicomap/reporting/road_comparison.py": "1036822d6dba420aa6cc0033294f86e04a265d43fba75c27c5667dd7bd1eae75",
+    "clicomap/reporting/road_dust.py": "91dfc69ca97a71b71d489132e0a661b370985fd82e37e6124875f81d0de62d7b",
+    "clicomap/reporting/shore_power.py": "6304f2e289944418246002b632574d08116488f9db140cf9640d756e40806d61",
+    "clicomap/reporting/site_energy.py": "47b6c9732c4c68be0a04ea460a998816f7d0deadf01b46bc495872f6cb642971",
+    "clicomap/reporting/support_capacity.py": "71a51a5fc05da34fb59d72b32eea0363d50aabee1b17282175e5cfd0a9165cef",
+    "clicomap/reporting/support_requirements.py": "4f38cb3e4b36fdc907d7e46b25dc0cafbdc375b9ea36c45707b4422e66121c0a",
+    "clicomap/reporting/surface_reference.py": "6a2e8c18ee94ab8d2ab5201953a0fa6917dbbc044858d11f7329fc1b3874b995",
+    "clicomap/reporting/traffic_clock.py": "9b0055d8fe1c71f6b550e76f105b3a436bbb291e57bbf84d92ac4e31d3894fac",
+    "clicomap/reporting/traffic_history.py": "6a1e08bcddfd30edbcf8d9670100834af1743a6d0c9651cc81c858714ad21bb0",
+    "clicomap/reporting/traffic_speed.py": "01a2e455594c48cf32eacbe128ba149caf5a7a20fd547149eb2433c9bbca0d00",
+    "clicomap/reporting/vehicle_activity.py": "88d98ba2a628c1c1ee9c6ac3c5dfc6cd430d2e81afc28d96e5792180c1fb48e5",
+    "clicomap/reporting/vehicle_cohort_report.py": "c46f5f769c767e8241fbdb8a1dec6dba1eb057442b75ea059b35cf9b37ce8206",
+    "clicomap/reporting/voc.py": "0c12580bf20f07fd8d5ffcf20b327fa8c13a33492255205ab425bde4c522aca7",
+    "clicomap/reporting/weather_clock.py": "f230126d59a2b8dd08a8b900d96ccf714cdc80daa7ae59936a9a798246bef751",
+    "clicomap/data_access/__init__.py": "1d401095705fbe19797d83777f7f72280e311dbdf08e23d8bdb8e1fd26d89633",
+    "clicomap/data_access/boiler_load.py": "57dd2be371860ac37f5990c057ea400481ecfabc365e7ee5e30827473d99309f",
+    "clicomap/data_access/burner_profiles.py": "f2e54747e545436ab5f651e3da4d20a909700ff084b68a0710b3688b312076af",
+    "clicomap/data_access/bus_operations.py": "18f5b68ee912ddd2d8215ee5efd3662b5951f4cccd4bb464588f0c44e397061e",
+    "clicomap/data_access/capss_inventory.py": "5bca0a46edcb2175151832557764eaf9c346b3816962b5433340f506bf4f14fe",
+    "clicomap/data_access/cohort_question.py": "0f3ac27b08e728b3558102b9184ff6922ada4f55a364576da7a2bda7796e2d6a",
+    "clicomap/data_access/combustion.py": "a49126cb0f8dfe62ffc1e203ad8e15cd20d6dc90a842deeb7d0b04ec1393dd65",
+    "clicomap/data_access/cooking.py": "36f151c57e836229ae28199f159c242084a39d20e8286b2f2736f07c378da725",
+    "clicomap/data_access/decision_context.py": "667c1899f847689903e96a5bb457b94071ffef9fcd6ff6cc52953146f04604fc",
+    "clicomap/data_access/domestic_cases.py": "95c0321ec29ba93c201479244ab2a3be9d27b902f8fa5d41cd691c697fe0ec51",
+    "clicomap/data_access/emission_inventory.py": "d8e98097f73fce7854778800a14a66967a0ce583d2d3e888689f3362cbf5d232",
+    "clicomap/data_access/event_replay.py": "009c771c81d9dc017b8bb433c564d9595e3cf14ce3dd4771a4c5a78272e8f97f",
+    "clicomap/data_access/farm_flux.py": "9bbeb51cdf69301a98c27601b600510600e1d6c1af639dc2167651a3932caaa2",
+    "clicomap/data_access/farm_interventions.py": "782211ea5d317dcd24dd5e4861bebc4ec69c7db2fa94101b01c88fc3e05f2eff",
+    "clicomap/data_access/field_costs.py": "9b77199164b4b9011803e2dba62463a7844ecc3d555421ee0dd104c93df91fab",
+    "clicomap/data_access/field_settlements.py": "39d43d2ab4cf09c18bbc3cadfcdb85282e065d5c649d8b1ad6acca8efa68cd0d",
+    "clicomap/data_access/ghcnh_reference.py": "515ef5b130d27dfdd8f294be04eb94b997af99ac2b28b1c6d663793aa5ce1421",
+    "clicomap/data_access/heating_certificates.py": "99899333f64c14e32ebd6ee3a34fa23a64a940ea70e23c666c1123a931bec0cb",
+    "clicomap/data_access/heating_dispatch.py": "d7ea6c7a1cedeb2b5d88b3d0341cd52afbefa25058b6fb180e7fc9b915e3f7fd",
+    "clicomap/data_access/history_replay.py": "d2241dc606ed04a3557d716f80b496dba607c06716edd06076e8f12e3ba307fa",
+    "clicomap/data_access/indoor_schedule.py": "5e18ebea9aaea297e74cfc553bffbf968f0ff2349ee9f1dfb78a33ffa568aad6",
+    "clicomap/data_access/integrated_inventory.py": "fab9a3faa9175bdcae4edbca6fef9fc0f58b67ad2f56f0bc0915622be8c2c4d7",
+    "clicomap/data_access/joint_stationary.py": "56b0e5732c55bf3bf49873e2d8637c6364d8e1c7b5b32e76d2b1f595057274ab",
+    "clicomap/data_access/long_term_history.py": "6d488fa4fc26c61c7e418422394be7339a9a8fd621b2759369f90c67c9b9f500",
+    "clicomap/data_access/matched_cases.py": "873c3f7540f0c8d198ac2f6ddf4bf4030d71765f164af7006f3f6f99d988e3db",
+    "clicomap/data_access/municipal_context.py": "fedf32867f4c61879c94799dab079def57dea2ecb0eff80e99c2eb5c66a6c583",
+    "clicomap/data_access/observations.py": "22e8052944daffd74a3e10abdf0478bf818576b09efe878b3b7301bb0362d914",
+    "clicomap/data_access/observed_reference.py": "b8c6ab3d9ead9d11e7a92ca610ccb53c04f5697e17065ab700a1c22c8af9539f",
+    "clicomap/data_access/operator_finance.py": "42f1808f0e30b6b5fed9ec5fd5bedebad1adb4f60601df32c4881eec6bbb9dd5",
+    "clicomap/data_access/paths.py": "1ad4291e599e145fd190d2a9ec6f68ec29de6da07b8146ceb19e6b764be5828a",
+    "clicomap/data_access/planning_inputs.py": "4c13b47054b6417c2f7820495958b2b48d3ac61939ef7ca64f36a59b3fd389fc",
+    "clicomap/data_access/pm_clock.py": "5612b03df72446f5638a3127a8cdbb35e7349bcff564d964250790f2e0faa905",
+    "clicomap/data_access/pm_clock_catalog.py": "4fb506e1e8a6ebafcc03d76d903a7b232fac9d4a484458135887a9bec6029f9c",
+    "clicomap/data_access/pm_clock_history.py": "e0b456afcdbbe7adbba5cb4cedd89d2f01d49666b7eb38248b09f04c347e7a32",
+    "clicomap/data_access/policy_history.py": "533ab6114f8b7bddcd184c4c85811a4de84f329f7c02c52fec399829130850ac",
+    "clicomap/data_access/policy_history_busan.py": "913660863ea7c7c80f526075988c41d1634022a5c4f726931b6bc1427c7767d4",
+    "clicomap/data_access/policy_history_context.py": "f5e647f312ec78cef1f14dc9f3f3c54a3684f495c0e2a6f77ce7140238b2fb81",
+    "clicomap/data_access/policy_methods.py": "2c4cdeee0afddf3d278f27dc874bfb6b26234336f22f1f5ab49d2b6b6c5f1f0f",
+    "clicomap/data_access/policy_portfolio.py": "ca4ca6995a02f7f1f3ef1960b191b8d4c0b1bd4b85a25034f33fb87a705da632",
+    "clicomap/data_access/policy_research.py": "0886bcbe09af26afb5b1f25036f16bf768bbdf5359945d5aff91d0645b47e194",
+    "clicomap/data_access/policy_targets.py": "49fb5dd0b799702d47d532b5e3c403fb7819200f236e6f6b3174faf45638783d",
+    "clicomap/data_access/population.py": "b1b93d0214c50064d2c1531fd1272df16bde0e499586d4f06cce23ec30d0d321",
+    "clicomap/data_access/power_actuals.py": "78453122e4279a75809d952245081964e07527cf808276f2672c8158965cc540",
+    "clicomap/data_access/power_boundary.py": "b9d9e471e23c304311f595166c8bafa3dbf12b1ca09512a272371ad425820bcc",
+    "clicomap/data_access/question_history.py": "53956486d87fb0a7e19c9a974077e9557c4d9dd80b714de2c3e5a9a3fd3faeae",
+    "clicomap/data_access/regional_policy_evidence.py": "d0bb2fe94e377c5a004a0267dc84d076832f86b2efaa8ef83cc27aad4533ea9c",
+    "clicomap/data_access/regional_roads.py": "a763266e7831cdfea7979baff5b96e9b37b346f0dd7908374ba99df7fe88656e",
+    "clicomap/data_access/replay_copollutants.py": "5b59aa27f824d7c24a840a27034eabef105a0da48c71bc286d2b1f2d5b7a6cf8",
+    "clicomap/data_access/replay_predictions.py": "797fb932b0a908ea5e4ebca9fa6bac77d7c5a7439de9ce5a324e252983666718",
+    "clicomap/data_access/replay_revision.py": "cbb81792d03a0c2b8679a3771c330466946e5d48fb23f7c20ab9f44efe4aff37",
+    "clicomap/data_access/road_activity.py": "3600b6d34485b9880608be2b1f31b0ce941a580b671d309c6a0b012f49861429",
+    "clicomap/data_access/road_dust.py": "f47f2640a81e2eb6ba0a6b99f018b9f77a6e15d055d1999b1ae257e8bc6978b0",
+    "clicomap/data_access/seasonal_activity.py": "d33c955a9eeeffec45aea56ca6431cf54de48af4b8aa13513d6d800e244a7131",
+    "clicomap/data_access/shore_power.py": "6d36931f05f3de5640c551c208539922c765d68639ea147333607a6e400961e5",
+    "clicomap/data_access/site_energy.py": "700de0a629a21f794054bc2ea0e56fc0e81dd83a9d12b5f50173fc79e7a89166",
+    "clicomap/data_access/surface_reference.py": "57c51b44a57a9243f01d0212a121a4bde75671bce560c6b2e035cd2966cf3093",
+    "clicomap/data_access/traffic_clock.py": "feb06c95ce30f427543167fbc606cce940439ca0678ba0f20693bc2e21872e04",
+    "clicomap/data_access/traffic_history.py": "3076394caa868e4446c0381869e712a3b2588c0ec85cf1035771234c99bc9752",
+    "clicomap/data_access/traffic_speed.py": "2202cf4ceac17a50aa21f85e3c7f52462c8b78f7ba8b21648233cee4aa096103",
+    "clicomap/data_access/v4_replay.py": "b1882b37f2519adf1443bae11e4bb4fb5ab4f499e6ddfcc4924a19bf0f14db82",
+    "clicomap/data_access/v4_spring.py": "7be0f1c4f2859e0afc271b24f0079615c6c09c447e27ec99bf229dfda89d36c5",
+    "clicomap/data_access/vehicle_activity.py": "35f87cb3655409cb03e0d7a734a984a4f9f27aeac36e525873e45d809b7bed72",
+    "clicomap/data_access/voc.py": "66d95a8281ce1721eea1802ebca091efddc3de82a9eea4f0c1254678ec5d411b",
+    "clicomap/data_access/weather_clock.py": "dc9b551f6f1e27b0a47e9fe6dce41ee97ec3e83d1002af8efaa06a5ee6515c4f"
+  },
+  "code_head": "a6afec78b8e62aa3995e6a3f9b3bd97303b63fb8",
+  "question_sha256": "511451d08240c96ee0a150316b08dbb6d27ce7f6e88b366b61eb02a2fe6f7e1b",
+  "warnings": [],
+  "records": [
+    {
+      "id": "C01",
+      "question": "서울 강남구에서 저소득층 보일러 교체에5천만원을 쓰려는데 몇 가구를 지원할 수 있나요?",
+      "purpose": "count",
+      "issue": "public_budget",
+      "turns": [
+        {
+          "user": "서울 강남구에서 저소득층 보일러 교체에5천만원을 쓰려는데 몇 가구를 지원할 수 있나요?",
+          "answer": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+            "choices": [
+              "과거 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+          }
+        },
+        {
+          "user": "과거 지원단가로 신규 사업 물량 계산",
+          "answer": "입력한 재원과 대당 지원금 600,000원으로 83가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 49,800,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "clarification": null
+        }
+      ],
+      "result": {
+        "kind": "capacity",
+        "title": "예산으로 지원할 수 있는 물량",
+        "summary": "입력한 재원과 대당 지원금 600,000원으로 83가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 49,800,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+        "metrics": [
+          {
+            "label": "예산상 지원 물량 상한",
+            "value": 83,
+            "unit": "가구",
+            "basis": "실제 수혜 확정 전"
+          },
+          {
+            "label": "상한 물량의 지원금",
+            "value": 49800000,
+            "unit": "원",
+            "basis": "전체 설치비 아님"
+          },
+          {
+            "label": "대당 지원단가",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "입력 조건의 모델 계산"
+          }
+        ],
+        "rows": [
+          {
+            "재원": "공공지원 합계 한도",
+            "한도_원": 50000000,
+            "상한물량_지원금_원": 49800000,
+            "잔액_원": 200000
+          }
+        ],
+        "inputs": [
+          {
+            "label": "대상 지역",
+            "value": "서울특별시 강남구",
+            "unit": "",
+            "basis": "사용자 입력(미검증)",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "공공지원 합계 예산",
+            "value": 50000000,
+            "unit": "원",
+            "basis": "사용자 입력 · 미설정 시 합계를 만들지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "보일러 전용 재원",
+            "value": null,
+            "unit": "원",
+            "basis": "사용자가 선언한 목적별 한도",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "적용 대당 지원금",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "2025공개표를 신규 설계에 전용",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "지원 적격 상한",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 선언 · 미입력 시 실제 지원 가구 수를 확인하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "신청 가구",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 신고 · 지원 적격 상한에 자동 대입하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "당초 지원 계획",
+            "value": null,
+            "unit": "가구",
+            "basis": "계획 물량을 예산상 상한으로 덮어쓰지 않음",
+            "source": "질문·후속 응답"
+          }
+        ],
+        "document": {
+          "model": "support_capacity_v1",
+          "source_case_version": "gangnam_support_design_reference_2025_v1",
+          "request": {
+            "question": "서울 강남구에서 저소득층 보일러 교체에5천만원을 쓰려는데 몇 가구를 지원할 수 있나요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+            "region": "11680",
+            "region_name": "서울특별시 강남구",
+            "budget_krw": 50000000,
+            "boiler_fund_krw": null,
+            "eligible_quantity_cap": null,
+            "applicant_quantity": null,
+            "requested_quantity": null,
+            "reference_scenario_confirmed": true,
+            "unit_support_krw": null,
+            "unit_support_basis": "reference_2025_design"
+          },
+          "source_snapshot": {
+            "catalog": {
+              "boiler": {
+                "support": {
+                  "basis": "2025 지원단가를 새 예비계획의 설계단가로 동결하는 가정. 2026 예산·신청 가능 여부 또는 실제 설치비 아님",
+                  "grant_krw": 600000,
+                  "historic_program_budget_krw": 36000000,
+                  "historic_program_units": 60,
+                  "historic_region": "11680",
+                  "locator": "2025-02-18 사업 지원기준",
+                  "source_id": "gangnam_boiler_2025",
+                  "year": 2025
+                }
+              },
+              "sources": [
+                {
+                  "id": "gangnam_boiler_2025",
+                  "title": "강남구 친환경보일러 지원 ·2025-02-18",
+                  "url": "https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313",
+                  "sha256": "8c8ebda3d1f8424b2383edcb53c8e0a9f90690c34f3a150a8b58883046228702",
+                  "bytes": 468025,
+                  "original_redistributed": false
+                }
+              ]
+            },
+            "versions": {
+              "support_case": "gangnam_support_design_reference_2025_v1",
+              "reviewed_case_fingerprint": "b86a213e0532132d6ec750d2bada7c05e1c1f2246e22c4770acf2d124b191e66"
+            }
+          },
+          "rate": {
+            "value_krw": 600000,
+            "basis": "reference_2025_design",
+            "source_id": "gangnam_boiler_2025"
+          },
+          "budget_only_quantity_upper": 83,
+          "conditional_quantity_upper": 83,
+          "public_support_at_upper_krw": 49800000,
+          "fund_ledger": [
+            {
+              "id": "budget_krw",
+              "ceiling_krw": 50000000,
+              "used_support_at_upper_krw": 49800000,
+              "remainder_krw": 200000
+            }
+          ],
+          "applications": {
+            "declared": null,
+            "used_as_eligible_cap": false
+          },
+          "eligible_cap": {
+            "declared": null,
+            "basis": "not_provided"
+          },
+          "requested_plan": {
+            "quantity": null,
+            "required_support_krw": null,
+            "fund_gaps": [],
+            "eligible_quantity_gap": null,
+            "fiscal_status": "not_requested",
+            "quantity_status": "not_requested"
+          },
+          "actual_supported_households": null,
+          "current_program_verified": false,
+          "current_remaining_funds_verified": false,
+          "actual_eligibility_verified": false,
+          "emission_effect_assessed": false,
+          "conditions": [
+            "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+            "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+            "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+            "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+            "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+            "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+          ],
+          "seal": "e6cd8fe6debf939217fab7552a5fc1359f9e3a9fdf03ff90c6556dbcb717b672"
+        },
+        "limitations": [
+          "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+          "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+          "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+          "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+          "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+          "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+        ],
+        "curve": [],
+        "adapter_request": {
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "question": "서울 강남구에서 저소득층 보일러 교체에5천만원을 쓰려는데 몇 가구를 지원할 수 있나요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+          "today": "2026-10-29"
+        },
+        "tables": {
+          "신청·적격·당초 계획": [
+            {
+              "항목": "예산만 본 지원 상한",
+              "값": 83,
+              "구분": "참고 지원단가로 계산한 가구분"
+            },
+            {
+              "항목": "신청 가구 수",
+              "값": "미제공",
+              "구분": "사용자 신고 · 적격 상한으로 자동 대입하지 않음"
+            },
+            {
+              "항목": "지원 적격 상한",
+              "값": "미제공",
+              "구분": "사용자 선언 · 현장 검증 전"
+            },
+            {
+              "항목": "당초 지원 계획",
+              "값": "미제공",
+              "구분": "입력 계획 보존 · 예산상 상한으로 덮어쓰지 않음"
+            },
+            {
+              "항목": "실제 수혜 확정 가구",
+              "값": "현재 확인 전",
+              "구분": "사업 공고·적격 심사·시공·집행 자료 필요"
+            }
+          ]
+        },
+        "seal": "e8ce4f35c423ff98a9e06b9ca823eedb7538677393893b4f5f5dbc5986c6d45a"
+      },
+      "route": "portfolio"
+    },
+    {
+      "id": "C02",
+      "question": "보일러 지원에 쓸 수 있는 예산이3천만원이에요. 최대 몇 집까지 가능하죠?",
+      "purpose": "count",
+      "issue": "missing_region",
+      "turns": [
+        {
+          "user": "보일러 지원에 쓸 수 있는 예산이3천만원이에요. 최대 몇 집까지 가능하죠?",
+          "answer": "어느 시도·시군구의 지원사업인가요?",
+          "fields": {
+            "budget_million": 30.0,
+            "view_purpose": "capacity",
+            "quantity_mode": "support_count_v1",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "어느 시도·시군구의 지원사업인가요?",
+            "choices": [
+              "서울 강남구",
+              "부산 해운대구",
+              "울산 남구"
+            ],
+            "reason": "계산에 필요한 조건을 확인합니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C03",
+      "question": "서울 강남구 보일러 한 대당 지원금을50만원으로 설계하면1억원으로 몇 대 지원할 수 있나요?",
+      "purpose": "count",
+      "issue": "user_unit_rate",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 한 대당 지원금을50만원으로 설계하면1억원으로 몇 대 지원할 수 있나요?",
+          "answer": "말씀하신 대당500,000원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "quantity_mode": "support_count_v1",
+            "unit_support_krw": 500000.0,
+            "budget_million": 100.0,
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "말씀하신 대당500,000원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+            "choices": [
+              "입력한 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+          }
+        },
+        {
+          "user": "입력한 지원단가로 신규 사업 물량 계산",
+          "answer": "입력한 재원과 대당 지원금 500,000원으로 200가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 100,000,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "quantity_mode": "support_count_v1",
+            "unit_support_krw": 500000.0,
+            "budget_million": 100.0,
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "clarification": null
+        }
+      ],
+      "result": {
+        "kind": "capacity",
+        "title": "예산으로 지원할 수 있는 물량",
+        "summary": "입력한 재원과 대당 지원금 500,000원으로 200가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 100,000,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+        "metrics": [
+          {
+            "label": "예산상 지원 물량 상한",
+            "value": 200,
+            "unit": "가구",
+            "basis": "실제 수혜 확정 전"
+          },
+          {
+            "label": "상한 물량의 지원금",
+            "value": 100000000,
+            "unit": "원",
+            "basis": "전체 설치비 아님"
+          },
+          {
+            "label": "대당 지원단가",
+            "value": 500000,
+            "unit": "원/대",
+            "basis": "입력 조건의 모델 계산"
+          }
+        ],
+        "rows": [
+          {
+            "재원": "공공지원 합계 한도",
+            "한도_원": 100000000,
+            "상한물량_지원금_원": 100000000,
+            "잔액_원": 0
+          }
+        ],
+        "inputs": [
+          {
+            "label": "대상 지역",
+            "value": "서울특별시 강남구",
+            "unit": "",
+            "basis": "사용자 입력(미검증)",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "공공지원 합계 예산",
+            "value": 100000000,
+            "unit": "원",
+            "basis": "사용자 입력 · 미설정 시 합계를 만들지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "보일러 전용 재원",
+            "value": null,
+            "unit": "원",
+            "basis": "사용자가 선언한 목적별 한도",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "적용 대당 지원금",
+            "value": 500000,
+            "unit": "원/대",
+            "basis": "사용자 신규 설계 가정 · 공개 단가 아님",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "지원 적격 상한",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 선언 · 미입력 시 실제 지원 가구 수를 확인하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "신청 가구",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 신고 · 지원 적격 상한에 자동 대입하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "당초 지원 계획",
+            "value": null,
+            "unit": "가구",
+            "basis": "계획 물량을 예산상 상한으로 덮어쓰지 않음",
+            "source": "질문·후속 응답"
+          }
+        ],
+        "document": {
+          "model": "support_capacity_v1",
+          "source_case_version": "gangnam_support_design_reference_2025_v1",
+          "request": {
+            "question": "서울 강남구 보일러 한 대당 지원금을50만원으로 설계하면1억원으로 몇 대 지원할 수 있나요?\n추가 조건: 입력한 지원단가로 신규 사업 물량 계산",
+            "region": "11680",
+            "region_name": "서울특별시 강남구",
+            "budget_krw": 100000000,
+            "boiler_fund_krw": null,
+            "eligible_quantity_cap": null,
+            "applicant_quantity": null,
+            "requested_quantity": null,
+            "reference_scenario_confirmed": true,
+            "unit_support_krw": 500000,
+            "unit_support_basis": "user_unit_design"
+          },
+          "source_snapshot": {
+            "catalog": {
+              "boiler": {
+                "support": {
+                  "basis": "2025 지원단가를 새 예비계획의 설계단가로 동결하는 가정. 2026 예산·신청 가능 여부 또는 실제 설치비 아님",
+                  "grant_krw": 600000,
+                  "historic_program_budget_krw": 36000000,
+                  "historic_program_units": 60,
+                  "historic_region": "11680",
+                  "locator": "2025-02-18 사업 지원기준",
+                  "source_id": "gangnam_boiler_2025",
+                  "year": 2025
+                }
+              },
+              "sources": [
+                {
+                  "id": "gangnam_boiler_2025",
+                  "title": "강남구 친환경보일러 지원 ·2025-02-18",
+                  "url": "https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313",
+                  "sha256": "8c8ebda3d1f8424b2383edcb53c8e0a9f90690c34f3a150a8b58883046228702",
+                  "bytes": 468025,
+                  "original_redistributed": false
+                }
+              ]
+            },
+            "versions": {
+              "support_case": "gangnam_support_design_reference_2025_v1",
+              "reviewed_case_fingerprint": "b86a213e0532132d6ec750d2bada7c05e1c1f2246e22c4770acf2d124b191e66"
+            }
+          },
+          "rate": {
+            "value_krw": 500000,
+            "basis": "user_unit_design",
+            "source_id": "user_declared_design"
+          },
+          "budget_only_quantity_upper": 200,
+          "conditional_quantity_upper": 200,
+          "public_support_at_upper_krw": 100000000,
+          "fund_ledger": [
+            {
+              "id": "budget_krw",
+              "ceiling_krw": 100000000,
+              "used_support_at_upper_krw": 100000000,
+              "remainder_krw": 0
+            }
+          ],
+          "applications": {
+            "declared": null,
+            "used_as_eligible_cap": false
+          },
+          "eligible_cap": {
+            "declared": null,
+            "basis": "not_provided"
+          },
+          "requested_plan": {
+            "quantity": null,
+            "required_support_krw": null,
+            "fund_gaps": [],
+            "eligible_quantity_gap": null,
+            "fiscal_status": "not_requested",
+            "quantity_status": "not_requested"
+          },
+          "actual_supported_households": null,
+          "current_program_verified": false,
+          "current_remaining_funds_verified": false,
+          "actual_eligibility_verified": false,
+          "emission_effect_assessed": false,
+          "conditions": [
+            "사용자가 정한 대당 지원금으로 신규 사업을 설계한 시나리오입니다. 공개 사업 단가나 현재 지급 규칙으로 검증하지 않았습니다.",
+            "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+            "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+            "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+            "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+            "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+          ],
+          "seal": "722f7984f562f693aae813c1317a8848f7a9e2f0a59908c7962ae7ef7b70c6fe"
+        },
+        "limitations": [
+          "사용자가 정한 대당 지원금으로 신규 사업을 설계한 시나리오입니다. 공개 사업 단가나 현재 지급 규칙으로 검증하지 않았습니다.",
+          "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+          "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+          "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+          "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+          "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+        ],
+        "curve": [],
+        "adapter_request": {
+          "fields": {
+            "region": "11680",
+            "quantity_mode": "support_count_v1",
+            "unit_support_krw": 500000.0,
+            "budget_million": 100.0,
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "question": "서울 강남구 보일러 한 대당 지원금을50만원으로 설계하면1억원으로 몇 대 지원할 수 있나요?\n추가 조건: 입력한 지원단가로 신규 사업 물량 계산",
+          "today": "2026-10-29"
+        },
+        "tables": {
+          "신청·적격·당초 계획": [
+            {
+              "항목": "예산만 본 지원 상한",
+              "값": 200,
+              "구분": "참고 지원단가로 계산한 가구분"
+            },
+            {
+              "항목": "신청 가구 수",
+              "값": "미제공",
+              "구분": "사용자 신고 · 적격 상한으로 자동 대입하지 않음"
+            },
+            {
+              "항목": "지원 적격 상한",
+              "값": "미제공",
+              "구분": "사용자 선언 · 현장 검증 전"
+            },
+            {
+              "항목": "당초 지원 계획",
+              "값": "미제공",
+              "구분": "입력 계획 보존 · 예산상 상한으로 덮어쓰지 않음"
+            },
+            {
+              "항목": "실제 수혜 확정 가구",
+              "값": "현재 확인 전",
+              "구분": "사업 공고·적격 심사·시공·집행 자료 필요"
+            }
+          ]
+        },
+        "seal": "51439fb527eb85b24d56fc489e76cdb0517a5aa9162a4304b64ff37966a6262f"
+      },
+      "route": "portfolio"
+    },
+    {
+      "id": "C04",
+      "question": "서울 강남구 보일러 교체에 총예산5천만원, 보일러 전용2천만원이면 몇 가구까지 지원하죠?",
+      "purpose": "count",
+      "issue": "earmarked",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 교체에 총예산5천만원, 보일러 전용2천만원이면 몇 가구까지 지원하죠?",
+          "answer": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "boiler_fund_krw": 20000000,
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler"
+          },
+          "clarification": {
+            "prompt": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+            "choices": [
+              "과거 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+          }
+        },
+        {
+          "user": "과거 지원단가로 신규 사업 물량 계산",
+          "answer": "입력한 재원과 대당 지원금 600,000원으로 33가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 19,800,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "boiler_fund_krw": 20000000,
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "quantity_basis": "design_confirmed"
+          },
+          "clarification": null
+        }
+      ],
+      "result": {
+        "kind": "capacity",
+        "title": "예산으로 지원할 수 있는 물량",
+        "summary": "입력한 재원과 대당 지원금 600,000원으로 33가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 19,800,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+        "metrics": [
+          {
+            "label": "예산상 지원 물량 상한",
+            "value": 33,
+            "unit": "가구",
+            "basis": "실제 수혜 확정 전"
+          },
+          {
+            "label": "상한 물량의 지원금",
+            "value": 19800000,
+            "unit": "원",
+            "basis": "전체 설치비 아님"
+          },
+          {
+            "label": "대당 지원단가",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "입력 조건의 모델 계산"
+          }
+        ],
+        "rows": [
+          {
+            "재원": "공공지원 합계 한도",
+            "한도_원": 50000000,
+            "상한물량_지원금_원": 19800000,
+            "잔액_원": 30200000
+          },
+          {
+            "재원": "보일러 전용 한도",
+            "한도_원": 20000000,
+            "상한물량_지원금_원": 19800000,
+            "잔액_원": 200000
+          }
+        ],
+        "inputs": [
+          {
+            "label": "대상 지역",
+            "value": "서울특별시 강남구",
+            "unit": "",
+            "basis": "사용자 입력(미검증)",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "공공지원 합계 예산",
+            "value": 50000000,
+            "unit": "원",
+            "basis": "사용자 입력 · 미설정 시 합계를 만들지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "보일러 전용 재원",
+            "value": 20000000,
+            "unit": "원",
+            "basis": "사용자가 선언한 목적별 한도",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "적용 대당 지원금",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "2025공개표를 신규 설계에 전용",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "지원 적격 상한",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 선언 · 미입력 시 실제 지원 가구 수를 확인하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "신청 가구",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 신고 · 지원 적격 상한에 자동 대입하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "당초 지원 계획",
+            "value": null,
+            "unit": "가구",
+            "basis": "계획 물량을 예산상 상한으로 덮어쓰지 않음",
+            "source": "질문·후속 응답"
+          }
+        ],
+        "document": {
+          "model": "support_capacity_v1",
+          "source_case_version": "gangnam_support_design_reference_2025_v1",
+          "request": {
+            "question": "서울 강남구 보일러 교체에 총예산5천만원, 보일러 전용2천만원이면 몇 가구까지 지원하죠?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+            "region": "11680",
+            "region_name": "서울특별시 강남구",
+            "budget_krw": 50000000,
+            "boiler_fund_krw": 20000000,
+            "eligible_quantity_cap": null,
+            "applicant_quantity": null,
+            "requested_quantity": null,
+            "reference_scenario_confirmed": true,
+            "unit_support_krw": null,
+            "unit_support_basis": "reference_2025_design"
+          },
+          "source_snapshot": {
+            "catalog": {
+              "boiler": {
+                "support": {
+                  "basis": "2025 지원단가를 새 예비계획의 설계단가로 동결하는 가정. 2026 예산·신청 가능 여부 또는 실제 설치비 아님",
+                  "grant_krw": 600000,
+                  "historic_program_budget_krw": 36000000,
+                  "historic_program_units": 60,
+                  "historic_region": "11680",
+                  "locator": "2025-02-18 사업 지원기준",
+                  "source_id": "gangnam_boiler_2025",
+                  "year": 2025
+                }
+              },
+              "sources": [
+                {
+                  "id": "gangnam_boiler_2025",
+                  "title": "강남구 친환경보일러 지원 ·2025-02-18",
+                  "url": "https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313",
+                  "sha256": "8c8ebda3d1f8424b2383edcb53c8e0a9f90690c34f3a150a8b58883046228702",
+                  "bytes": 468025,
+                  "original_redistributed": false
+                }
+              ]
+            },
+            "versions": {
+              "support_case": "gangnam_support_design_reference_2025_v1",
+              "reviewed_case_fingerprint": "b86a213e0532132d6ec750d2bada7c05e1c1f2246e22c4770acf2d124b191e66"
+            }
+          },
+          "rate": {
+            "value_krw": 600000,
+            "basis": "reference_2025_design",
+            "source_id": "gangnam_boiler_2025"
+          },
+          "budget_only_quantity_upper": 33,
+          "conditional_quantity_upper": 33,
+          "public_support_at_upper_krw": 19800000,
+          "fund_ledger": [
+            {
+              "id": "budget_krw",
+              "ceiling_krw": 50000000,
+              "used_support_at_upper_krw": 19800000,
+              "remainder_krw": 30200000
+            },
+            {
+              "id": "boiler_fund_krw",
+              "ceiling_krw": 20000000,
+              "used_support_at_upper_krw": 19800000,
+              "remainder_krw": 200000
+            }
+          ],
+          "applications": {
+            "declared": null,
+            "used_as_eligible_cap": false
+          },
+          "eligible_cap": {
+            "declared": null,
+            "basis": "not_provided"
+          },
+          "requested_plan": {
+            "quantity": null,
+            "required_support_krw": null,
+            "fund_gaps": [],
+            "eligible_quantity_gap": null,
+            "fiscal_status": "not_requested",
+            "quantity_status": "not_requested"
+          },
+          "actual_supported_households": null,
+          "current_program_verified": false,
+          "current_remaining_funds_verified": false,
+          "actual_eligibility_verified": false,
+          "emission_effect_assessed": false,
+          "conditions": [
+            "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+            "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+            "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+            "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+            "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+            "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+          ],
+          "seal": "b188bf7f56280873a04bd8b20fd8516b0717bf78d5baf8e05234cb4494e981ca"
+        },
+        "limitations": [
+          "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+          "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+          "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+          "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+          "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+          "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+        ],
+        "curve": [],
+        "adapter_request": {
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "boiler_fund_krw": 20000000,
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "quantity_basis": "design_confirmed"
+          },
+          "question": "서울 강남구 보일러 교체에 총예산5천만원, 보일러 전용2천만원이면 몇 가구까지 지원하죠?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+          "today": "2026-10-29"
+        },
+        "tables": {
+          "신청·적격·당초 계획": [
+            {
+              "항목": "예산만 본 지원 상한",
+              "값": 33,
+              "구분": "참고 지원단가로 계산한 가구분"
+            },
+            {
+              "항목": "신청 가구 수",
+              "값": "미제공",
+              "구분": "사용자 신고 · 적격 상한으로 자동 대입하지 않음"
+            },
+            {
+              "항목": "지원 적격 상한",
+              "값": "미제공",
+              "구분": "사용자 선언 · 현장 검증 전"
+            },
+            {
+              "항목": "당초 지원 계획",
+              "값": "미제공",
+              "구분": "입력 계획 보존 · 예산상 상한으로 덮어쓰지 않음"
+            },
+            {
+              "항목": "실제 수혜 확정 가구",
+              "값": "현재 확인 전",
+              "구분": "사업 공고·적격 심사·시공·집행 자료 필요"
+            }
+          ]
+        },
+        "seal": "aa7d0e1c03deccaa80cbcc8301d40153d621f7fbef2cd169be4b5eaca9597414"
+      },
+      "route": "portfolio"
+    },
+    {
+      "id": "C05",
+      "question": "서울 강남구 보일러 지원계획은100가구이고 예산은5천만원이에요. 몇 가구 지원이 가능한가요?",
+      "purpose": "count",
+      "issue": "fixed_plan_gap",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 지원계획은100가구이고 예산은5천만원이에요. 몇 가구 지원이 가능한가요?",
+          "answer": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "boiler_quantity": 100.0,
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+            "choices": [
+              "과거 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+          }
+        },
+        {
+          "user": "과거 지원단가로 신규 사업 물량 계산",
+          "answer": "입력한 재원과 대당 지원금 600,000원으로 83가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 49,800,000원입니다. 당초 계획 100가구는 그대로 유지하며 필요 지원금은 60,000,000원입니다. 재원 한도의 부족액은 최대 10,000,000원이며 한도별 내역을 따로 표시했습니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "boiler_quantity": 100.0,
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "clarification": null
+        }
+      ],
+      "result": {
+        "kind": "capacity",
+        "title": "예산으로 지원할 수 있는 물량",
+        "summary": "입력한 재원과 대당 지원금 600,000원으로 83가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 49,800,000원입니다. 당초 계획 100가구는 그대로 유지하며 필요 지원금은 60,000,000원입니다. 재원 한도의 부족액은 최대 10,000,000원이며 한도별 내역을 따로 표시했습니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+        "metrics": [
+          {
+            "label": "예산상 지원 물량 상한",
+            "value": 83,
+            "unit": "가구",
+            "basis": "실제 수혜 확정 전"
+          },
+          {
+            "label": "상한 물량의 지원금",
+            "value": 49800000,
+            "unit": "원",
+            "basis": "전체 설치비 아님"
+          },
+          {
+            "label": "대당 지원단가",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "입력 조건의 모델 계산"
+          }
+        ],
+        "rows": [
+          {
+            "재원": "공공지원 합계 한도",
+            "한도_원": 50000000,
+            "상한물량_지원금_원": 49800000,
+            "잔액_원": 200000,
+            "당초계획_필요지원금_원": 60000000,
+            "당초계획_부족액_원": 10000000
+          }
+        ],
+        "inputs": [
+          {
+            "label": "대상 지역",
+            "value": "서울특별시 강남구",
+            "unit": "",
+            "basis": "사용자 입력(미검증)",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "공공지원 합계 예산",
+            "value": 50000000,
+            "unit": "원",
+            "basis": "사용자 입력 · 미설정 시 합계를 만들지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "보일러 전용 재원",
+            "value": null,
+            "unit": "원",
+            "basis": "사용자가 선언한 목적별 한도",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "적용 대당 지원금",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "2025공개표를 신규 설계에 전용",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "지원 적격 상한",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 선언 · 미입력 시 실제 지원 가구 수를 확인하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "신청 가구",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 신고 · 지원 적격 상한에 자동 대입하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "당초 지원 계획",
+            "value": 100,
+            "unit": "가구",
+            "basis": "계획 물량을 예산상 상한으로 덮어쓰지 않음",
+            "source": "질문·후속 응답"
+          }
+        ],
+        "document": {
+          "model": "support_capacity_v1",
+          "source_case_version": "gangnam_support_design_reference_2025_v1",
+          "request": {
+            "question": "서울 강남구 보일러 지원계획은100가구이고 예산은5천만원이에요. 몇 가구 지원이 가능한가요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+            "region": "11680",
+            "region_name": "서울특별시 강남구",
+            "budget_krw": 50000000,
+            "boiler_fund_krw": null,
+            "eligible_quantity_cap": null,
+            "applicant_quantity": null,
+            "requested_quantity": 100,
+            "reference_scenario_confirmed": true,
+            "unit_support_krw": null,
+            "unit_support_basis": "reference_2025_design"
+          },
+          "source_snapshot": {
+            "catalog": {
+              "boiler": {
+                "support": {
+                  "basis": "2025 지원단가를 새 예비계획의 설계단가로 동결하는 가정. 2026 예산·신청 가능 여부 또는 실제 설치비 아님",
+                  "grant_krw": 600000,
+                  "historic_program_budget_krw": 36000000,
+                  "historic_program_units": 60,
+                  "historic_region": "11680",
+                  "locator": "2025-02-18 사업 지원기준",
+                  "source_id": "gangnam_boiler_2025",
+                  "year": 2025
+                }
+              },
+              "sources": [
+                {
+                  "id": "gangnam_boiler_2025",
+                  "title": "강남구 친환경보일러 지원 ·2025-02-18",
+                  "url": "https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313",
+                  "sha256": "8c8ebda3d1f8424b2383edcb53c8e0a9f90690c34f3a150a8b58883046228702",
+                  "bytes": 468025,
+                  "original_redistributed": false
+                }
+              ]
+            },
+            "versions": {
+              "support_case": "gangnam_support_design_reference_2025_v1",
+              "reviewed_case_fingerprint": "b86a213e0532132d6ec750d2bada7c05e1c1f2246e22c4770acf2d124b191e66"
+            }
+          },
+          "rate": {
+            "value_krw": 600000,
+            "basis": "reference_2025_design",
+            "source_id": "gangnam_boiler_2025"
+          },
+          "budget_only_quantity_upper": 83,
+          "conditional_quantity_upper": 83,
+          "public_support_at_upper_krw": 49800000,
+          "fund_ledger": [
+            {
+              "id": "budget_krw",
+              "ceiling_krw": 50000000,
+              "used_support_at_upper_krw": 49800000,
+              "remainder_krw": 200000
+            }
+          ],
+          "applications": {
+            "declared": null,
+            "used_as_eligible_cap": false
+          },
+          "eligible_cap": {
+            "declared": null,
+            "basis": "not_provided"
+          },
+          "requested_plan": {
+            "quantity": 100,
+            "required_support_krw": 60000000,
+            "fund_gaps": [
+              {
+                "id": "budget_krw",
+                "gap_krw": 10000000
+              }
+            ],
+            "eligible_quantity_gap": null,
+            "fiscal_status": "fail",
+            "quantity_status": "unknown"
+          },
+          "actual_supported_households": null,
+          "current_program_verified": false,
+          "current_remaining_funds_verified": false,
+          "actual_eligibility_verified": false,
+          "emission_effect_assessed": false,
+          "conditions": [
+            "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+            "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+            "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+            "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+            "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+            "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+          ],
+          "seal": "f71b69602ab7ca78e6dec6b97dd10b0f1d5a8a24b6136704a2878e5fc52392a5"
+        },
+        "limitations": [
+          "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+          "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+          "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+          "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+          "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+          "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+        ],
+        "curve": [],
+        "adapter_request": {
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "boiler_quantity": 100.0,
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "question": "서울 강남구 보일러 지원계획은100가구이고 예산은5천만원이에요. 몇 가구 지원이 가능한가요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+          "today": "2026-10-29"
+        },
+        "tables": {
+          "신청·적격·당초 계획": [
+            {
+              "항목": "예산만 본 지원 상한",
+              "값": 83,
+              "구분": "참고 지원단가로 계산한 가구분"
+            },
+            {
+              "항목": "신청 가구 수",
+              "값": "미제공",
+              "구분": "사용자 신고 · 적격 상한으로 자동 대입하지 않음"
+            },
+            {
+              "항목": "지원 적격 상한",
+              "값": "미제공",
+              "구분": "사용자 선언 · 현장 검증 전"
+            },
+            {
+              "항목": "당초 지원 계획",
+              "값": 100,
+              "구분": "입력 계획 보존 · 예산상 상한으로 덮어쓰지 않음"
+            },
+            {
+              "항목": "실제 수혜 확정 가구",
+              "값": "현재 확인 전",
+              "구분": "사업 공고·적격 심사·시공·집행 자료 필요"
+            }
+          ]
+        },
+        "seal": "7e81f437287185e5b35a101de1288a1b62b7c647143ebefde1cf5eda962e097e"
+      },
+      "route": "portfolio"
+    },
+    {
+      "id": "C06",
+      "question": "서울 강남구 보일러 신청이40가구인데 예산5천만원으로 몇 집이나 도울 수 있나요?",
+      "purpose": "count",
+      "issue": "applicants_not_eligibility",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 신청이40가구인데 예산5천만원으로 몇 집이나 도울 수 있나요?",
+          "answer": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "boiler_applicants": 40.0,
+            "uptake_basis": "needs_recheck",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+            "choices": [
+              "과거 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+          }
+        },
+        {
+          "user": "과거 지원단가로 신규 사업 물량 계산",
+          "answer": "입력한 재원과 대당 지원금 600,000원으로 83가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 49,800,000원입니다. 신청 40가구를 적격·실제 수혜 가구 수로 자동 간주하지 않았습니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "boiler_applicants": 40.0,
+            "uptake_basis": "needs_recheck",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "clarification": null
+        }
+      ],
+      "result": {
+        "kind": "capacity",
+        "title": "예산으로 지원할 수 있는 물량",
+        "summary": "입력한 재원과 대당 지원금 600,000원으로 83가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 49,800,000원입니다. 신청 40가구를 적격·실제 수혜 가구 수로 자동 간주하지 않았습니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+        "metrics": [
+          {
+            "label": "예산상 지원 물량 상한",
+            "value": 83,
+            "unit": "가구",
+            "basis": "실제 수혜 확정 전"
+          },
+          {
+            "label": "상한 물량의 지원금",
+            "value": 49800000,
+            "unit": "원",
+            "basis": "전체 설치비 아님"
+          },
+          {
+            "label": "대당 지원단가",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "입력 조건의 모델 계산"
+          }
+        ],
+        "rows": [
+          {
+            "재원": "공공지원 합계 한도",
+            "한도_원": 50000000,
+            "상한물량_지원금_원": 49800000,
+            "잔액_원": 200000
+          }
+        ],
+        "inputs": [
+          {
+            "label": "대상 지역",
+            "value": "서울특별시 강남구",
+            "unit": "",
+            "basis": "사용자 입력(미검증)",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "공공지원 합계 예산",
+            "value": 50000000,
+            "unit": "원",
+            "basis": "사용자 입력 · 미설정 시 합계를 만들지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "보일러 전용 재원",
+            "value": null,
+            "unit": "원",
+            "basis": "사용자가 선언한 목적별 한도",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "적용 대당 지원금",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "2025공개표를 신규 설계에 전용",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "지원 적격 상한",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 선언 · 미입력 시 실제 지원 가구 수를 확인하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "신청 가구",
+            "value": 40,
+            "unit": "가구",
+            "basis": "사용자 신고 · 지원 적격 상한에 자동 대입하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "당초 지원 계획",
+            "value": null,
+            "unit": "가구",
+            "basis": "계획 물량을 예산상 상한으로 덮어쓰지 않음",
+            "source": "질문·후속 응답"
+          }
+        ],
+        "document": {
+          "model": "support_capacity_v1",
+          "source_case_version": "gangnam_support_design_reference_2025_v1",
+          "request": {
+            "question": "서울 강남구 보일러 신청이40가구인데 예산5천만원으로 몇 집이나 도울 수 있나요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+            "region": "11680",
+            "region_name": "서울특별시 강남구",
+            "budget_krw": 50000000,
+            "boiler_fund_krw": null,
+            "eligible_quantity_cap": null,
+            "applicant_quantity": 40,
+            "requested_quantity": null,
+            "reference_scenario_confirmed": true,
+            "unit_support_krw": null,
+            "unit_support_basis": "reference_2025_design"
+          },
+          "source_snapshot": {
+            "catalog": {
+              "boiler": {
+                "support": {
+                  "basis": "2025 지원단가를 새 예비계획의 설계단가로 동결하는 가정. 2026 예산·신청 가능 여부 또는 실제 설치비 아님",
+                  "grant_krw": 600000,
+                  "historic_program_budget_krw": 36000000,
+                  "historic_program_units": 60,
+                  "historic_region": "11680",
+                  "locator": "2025-02-18 사업 지원기준",
+                  "source_id": "gangnam_boiler_2025",
+                  "year": 2025
+                }
+              },
+              "sources": [
+                {
+                  "id": "gangnam_boiler_2025",
+                  "title": "강남구 친환경보일러 지원 ·2025-02-18",
+                  "url": "https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313",
+                  "sha256": "8c8ebda3d1f8424b2383edcb53c8e0a9f90690c34f3a150a8b58883046228702",
+                  "bytes": 468025,
+                  "original_redistributed": false
+                }
+              ]
+            },
+            "versions": {
+              "support_case": "gangnam_support_design_reference_2025_v1",
+              "reviewed_case_fingerprint": "b86a213e0532132d6ec750d2bada7c05e1c1f2246e22c4770acf2d124b191e66"
+            }
+          },
+          "rate": {
+            "value_krw": 600000,
+            "basis": "reference_2025_design",
+            "source_id": "gangnam_boiler_2025"
+          },
+          "budget_only_quantity_upper": 83,
+          "conditional_quantity_upper": 83,
+          "public_support_at_upper_krw": 49800000,
+          "fund_ledger": [
+            {
+              "id": "budget_krw",
+              "ceiling_krw": 50000000,
+              "used_support_at_upper_krw": 49800000,
+              "remainder_krw": 200000
+            }
+          ],
+          "applications": {
+            "declared": 40,
+            "used_as_eligible_cap": false
+          },
+          "eligible_cap": {
+            "declared": null,
+            "basis": "not_provided"
+          },
+          "requested_plan": {
+            "quantity": null,
+            "required_support_krw": null,
+            "fund_gaps": [],
+            "eligible_quantity_gap": null,
+            "fiscal_status": "not_requested",
+            "quantity_status": "not_requested"
+          },
+          "actual_supported_households": null,
+          "current_program_verified": false,
+          "current_remaining_funds_verified": false,
+          "actual_eligibility_verified": false,
+          "emission_effect_assessed": false,
+          "conditions": [
+            "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+            "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+            "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+            "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+            "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+            "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+          ],
+          "seal": "ae9455cbac84b04b74c7b094aeba008bbbe05e466a2d1903ea420f0929ef34b2"
+        },
+        "limitations": [
+          "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+          "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+          "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+          "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+          "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+          "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+        ],
+        "curve": [],
+        "adapter_request": {
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "boiler_applicants": 40.0,
+            "uptake_basis": "needs_recheck",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "question": "서울 강남구 보일러 신청이40가구인데 예산5천만원으로 몇 집이나 도울 수 있나요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+          "today": "2026-10-29"
+        },
+        "tables": {
+          "신청·적격·당초 계획": [
+            {
+              "항목": "예산만 본 지원 상한",
+              "값": 83,
+              "구분": "참고 지원단가로 계산한 가구분"
+            },
+            {
+              "항목": "신청 가구 수",
+              "값": 40,
+              "구분": "사용자 신고 · 적격 상한으로 자동 대입하지 않음"
+            },
+            {
+              "항목": "지원 적격 상한",
+              "값": "미제공",
+              "구분": "사용자 선언 · 현장 검증 전"
+            },
+            {
+              "항목": "당초 지원 계획",
+              "값": "미제공",
+              "구분": "입력 계획 보존 · 예산상 상한으로 덮어쓰지 않음"
+            },
+            {
+              "항목": "실제 수혜 확정 가구",
+              "값": "현재 확인 전",
+              "구분": "사업 공고·적격 심사·시공·집행 자료 필요"
+            }
+          ]
+        },
+        "seal": "70616808375786b96752c67efeaf4804ea7ac1a305ddbe619cf553c58ed582d1"
+      },
+      "route": "portfolio"
+    },
+    {
+      "id": "C07",
+      "question": "서울 강남구 보일러 지원 적격 가구는40가구로 확인했어요.5천만원이면 몇 가구를 지원하죠?",
+      "purpose": "count",
+      "issue": "declared_eligible_cap",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 지원 적격 가구는40가구로 확인했어요.5천만원이면 몇 가구를 지원하죠?",
+          "answer": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "quantity_mode": "support_count_v1",
+            "budget_million": 50.0,
+            "boiler_capacity": 40.0,
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+            "choices": [
+              "과거 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+          }
+        },
+        {
+          "user": "과거 지원단가로 신규 사업 물량 계산",
+          "answer": "입력한 재원과 대당 지원금 600,000원으로 40가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 24,000,000원입니다. 사용자가 밝힌 적격 상한 40가구를 함께 적용했습니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "quantity_mode": "support_count_v1",
+            "budget_million": 50.0,
+            "boiler_capacity": 40.0,
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "clarification": null
+        }
+      ],
+      "result": {
+        "kind": "capacity",
+        "title": "예산으로 지원할 수 있는 물량",
+        "summary": "입력한 재원과 대당 지원금 600,000원으로 40가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 24,000,000원입니다. 사용자가 밝힌 적격 상한 40가구를 함께 적용했습니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+        "metrics": [
+          {
+            "label": "예산상 지원 물량 상한",
+            "value": 40,
+            "unit": "가구",
+            "basis": "실제 수혜 확정 전"
+          },
+          {
+            "label": "상한 물량의 지원금",
+            "value": 24000000,
+            "unit": "원",
+            "basis": "전체 설치비 아님"
+          },
+          {
+            "label": "대당 지원단가",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "입력 조건의 모델 계산"
+          }
+        ],
+        "rows": [
+          {
+            "재원": "공공지원 합계 한도",
+            "한도_원": 50000000,
+            "상한물량_지원금_원": 24000000,
+            "잔액_원": 26000000
+          }
+        ],
+        "inputs": [
+          {
+            "label": "대상 지역",
+            "value": "서울특별시 강남구",
+            "unit": "",
+            "basis": "사용자 입력(미검증)",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "공공지원 합계 예산",
+            "value": 50000000,
+            "unit": "원",
+            "basis": "사용자 입력 · 미설정 시 합계를 만들지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "보일러 전용 재원",
+            "value": null,
+            "unit": "원",
+            "basis": "사용자가 선언한 목적별 한도",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "적용 대당 지원금",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "2025공개표를 신규 설계에 전용",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "지원 적격 상한",
+            "value": 40,
+            "unit": "가구",
+            "basis": "사용자 선언 · 미입력 시 실제 지원 가구 수를 확인하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "신청 가구",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 신고 · 지원 적격 상한에 자동 대입하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "당초 지원 계획",
+            "value": null,
+            "unit": "가구",
+            "basis": "계획 물량을 예산상 상한으로 덮어쓰지 않음",
+            "source": "질문·후속 응답"
+          }
+        ],
+        "document": {
+          "model": "support_capacity_v1",
+          "source_case_version": "gangnam_support_design_reference_2025_v1",
+          "request": {
+            "question": "서울 강남구 보일러 지원 적격 가구는40가구로 확인했어요.5천만원이면 몇 가구를 지원하죠?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+            "region": "11680",
+            "region_name": "서울특별시 강남구",
+            "budget_krw": 50000000,
+            "boiler_fund_krw": null,
+            "eligible_quantity_cap": 40,
+            "applicant_quantity": null,
+            "requested_quantity": null,
+            "reference_scenario_confirmed": true,
+            "unit_support_krw": null,
+            "unit_support_basis": "reference_2025_design"
+          },
+          "source_snapshot": {
+            "catalog": {
+              "boiler": {
+                "support": {
+                  "basis": "2025 지원단가를 새 예비계획의 설계단가로 동결하는 가정. 2026 예산·신청 가능 여부 또는 실제 설치비 아님",
+                  "grant_krw": 600000,
+                  "historic_program_budget_krw": 36000000,
+                  "historic_program_units": 60,
+                  "historic_region": "11680",
+                  "locator": "2025-02-18 사업 지원기준",
+                  "source_id": "gangnam_boiler_2025",
+                  "year": 2025
+                }
+              },
+              "sources": [
+                {
+                  "id": "gangnam_boiler_2025",
+                  "title": "강남구 친환경보일러 지원 ·2025-02-18",
+                  "url": "https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313",
+                  "sha256": "8c8ebda3d1f8424b2383edcb53c8e0a9f90690c34f3a150a8b58883046228702",
+                  "bytes": 468025,
+                  "original_redistributed": false
+                }
+              ]
+            },
+            "versions": {
+              "support_case": "gangnam_support_design_reference_2025_v1",
+              "reviewed_case_fingerprint": "b86a213e0532132d6ec750d2bada7c05e1c1f2246e22c4770acf2d124b191e66"
+            }
+          },
+          "rate": {
+            "value_krw": 600000,
+            "basis": "reference_2025_design",
+            "source_id": "gangnam_boiler_2025"
+          },
+          "budget_only_quantity_upper": 83,
+          "conditional_quantity_upper": 40,
+          "public_support_at_upper_krw": 24000000,
+          "fund_ledger": [
+            {
+              "id": "budget_krw",
+              "ceiling_krw": 50000000,
+              "used_support_at_upper_krw": 24000000,
+              "remainder_krw": 26000000
+            }
+          ],
+          "applications": {
+            "declared": null,
+            "used_as_eligible_cap": false
+          },
+          "eligible_cap": {
+            "declared": 40,
+            "basis": "user_declared_unverified"
+          },
+          "requested_plan": {
+            "quantity": null,
+            "required_support_krw": null,
+            "fund_gaps": [],
+            "eligible_quantity_gap": null,
+            "fiscal_status": "not_requested",
+            "quantity_status": "not_requested"
+          },
+          "actual_supported_households": null,
+          "current_program_verified": false,
+          "current_remaining_funds_verified": false,
+          "actual_eligibility_verified": false,
+          "emission_effect_assessed": false,
+          "conditions": [
+            "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+            "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+            "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+            "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+            "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+            "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+          ],
+          "seal": "510c6bc75e09a0afda628c8da2de3b4cbd4fc9d30eebe86cac51cc48b36e0288"
+        },
+        "limitations": [
+          "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+          "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+          "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+          "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+          "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+          "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+        ],
+        "curve": [],
+        "adapter_request": {
+          "fields": {
+            "region": "11680",
+            "quantity_mode": "support_count_v1",
+            "budget_million": 50.0,
+            "boiler_capacity": 40.0,
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "question": "서울 강남구 보일러 지원 적격 가구는40가구로 확인했어요.5천만원이면 몇 가구를 지원하죠?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+          "today": "2026-10-29"
+        },
+        "tables": {
+          "신청·적격·당초 계획": [
+            {
+              "항목": "예산만 본 지원 상한",
+              "값": 83,
+              "구분": "참고 지원단가로 계산한 가구분"
+            },
+            {
+              "항목": "신청 가구 수",
+              "값": "미제공",
+              "구분": "사용자 신고 · 적격 상한으로 자동 대입하지 않음"
+            },
+            {
+              "항목": "지원 적격 상한",
+              "값": 40,
+              "구분": "사용자 선언 · 현장 검증 전"
+            },
+            {
+              "항목": "당초 지원 계획",
+              "값": "미제공",
+              "구분": "입력 계획 보존 · 예산상 상한으로 덮어쓰지 않음"
+            },
+            {
+              "항목": "실제 수혜 확정 가구",
+              "값": "현재 확인 전",
+              "구분": "사업 공고·적격 심사·시공·집행 자료 필요"
+            }
+          ]
+        },
+        "seal": "dad3e0866dcff03e8afd019bfc07963cdc1b7cfcf11c162e7e157dcd7aa07050"
+      },
+      "route": "portfolio"
+    },
+    {
+      "id": "C08",
+      "question": "서울 강남구 보일러 지원금 예산이59만9999원인데 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "below_one_unit",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 지원금 예산이59만9999원인데 몇 가구 가능한가요?",
+          "answer": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 0.599999,
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+            "choices": [
+              "과거 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+          }
+        },
+        {
+          "user": "과거 지원단가로 신규 사업 물량 계산",
+          "answer": "입력한 재원과 대당 지원금 600,000원으로 0가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 0원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 0.599999,
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "clarification": null
+        }
+      ],
+      "result": {
+        "kind": "capacity",
+        "title": "예산으로 지원할 수 있는 물량",
+        "summary": "입력한 재원과 대당 지원금 600,000원으로 0가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 0원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+        "metrics": [
+          {
+            "label": "예산상 지원 물량 상한",
+            "value": 0,
+            "unit": "가구",
+            "basis": "실제 수혜 확정 전"
+          },
+          {
+            "label": "상한 물량의 지원금",
+            "value": 0,
+            "unit": "원",
+            "basis": "전체 설치비 아님"
+          },
+          {
+            "label": "대당 지원단가",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "입력 조건의 모델 계산"
+          }
+        ],
+        "rows": [
+          {
+            "재원": "공공지원 합계 한도",
+            "한도_원": 599999,
+            "상한물량_지원금_원": 0,
+            "잔액_원": 599999
+          }
+        ],
+        "inputs": [
+          {
+            "label": "대상 지역",
+            "value": "서울특별시 강남구",
+            "unit": "",
+            "basis": "사용자 입력(미검증)",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "공공지원 합계 예산",
+            "value": 599999,
+            "unit": "원",
+            "basis": "사용자 입력 · 미설정 시 합계를 만들지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "보일러 전용 재원",
+            "value": null,
+            "unit": "원",
+            "basis": "사용자가 선언한 목적별 한도",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "적용 대당 지원금",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "2025공개표를 신규 설계에 전용",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "지원 적격 상한",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 선언 · 미입력 시 실제 지원 가구 수를 확인하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "신청 가구",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 신고 · 지원 적격 상한에 자동 대입하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "당초 지원 계획",
+            "value": null,
+            "unit": "가구",
+            "basis": "계획 물량을 예산상 상한으로 덮어쓰지 않음",
+            "source": "질문·후속 응답"
+          }
+        ],
+        "document": {
+          "model": "support_capacity_v1",
+          "source_case_version": "gangnam_support_design_reference_2025_v1",
+          "request": {
+            "question": "서울 강남구 보일러 지원금 예산이59만9999원인데 몇 가구 가능한가요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+            "region": "11680",
+            "region_name": "서울특별시 강남구",
+            "budget_krw": 599999,
+            "boiler_fund_krw": null,
+            "eligible_quantity_cap": null,
+            "applicant_quantity": null,
+            "requested_quantity": null,
+            "reference_scenario_confirmed": true,
+            "unit_support_krw": null,
+            "unit_support_basis": "reference_2025_design"
+          },
+          "source_snapshot": {
+            "catalog": {
+              "boiler": {
+                "support": {
+                  "basis": "2025 지원단가를 새 예비계획의 설계단가로 동결하는 가정. 2026 예산·신청 가능 여부 또는 실제 설치비 아님",
+                  "grant_krw": 600000,
+                  "historic_program_budget_krw": 36000000,
+                  "historic_program_units": 60,
+                  "historic_region": "11680",
+                  "locator": "2025-02-18 사업 지원기준",
+                  "source_id": "gangnam_boiler_2025",
+                  "year": 2025
+                }
+              },
+              "sources": [
+                {
+                  "id": "gangnam_boiler_2025",
+                  "title": "강남구 친환경보일러 지원 ·2025-02-18",
+                  "url": "https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313",
+                  "sha256": "8c8ebda3d1f8424b2383edcb53c8e0a9f90690c34f3a150a8b58883046228702",
+                  "bytes": 468025,
+                  "original_redistributed": false
+                }
+              ]
+            },
+            "versions": {
+              "support_case": "gangnam_support_design_reference_2025_v1",
+              "reviewed_case_fingerprint": "b86a213e0532132d6ec750d2bada7c05e1c1f2246e22c4770acf2d124b191e66"
+            }
+          },
+          "rate": {
+            "value_krw": 600000,
+            "basis": "reference_2025_design",
+            "source_id": "gangnam_boiler_2025"
+          },
+          "budget_only_quantity_upper": 0,
+          "conditional_quantity_upper": 0,
+          "public_support_at_upper_krw": 0,
+          "fund_ledger": [
+            {
+              "id": "budget_krw",
+              "ceiling_krw": 599999,
+              "used_support_at_upper_krw": 0,
+              "remainder_krw": 599999
+            }
+          ],
+          "applications": {
+            "declared": null,
+            "used_as_eligible_cap": false
+          },
+          "eligible_cap": {
+            "declared": null,
+            "basis": "not_provided"
+          },
+          "requested_plan": {
+            "quantity": null,
+            "required_support_krw": null,
+            "fund_gaps": [],
+            "eligible_quantity_gap": null,
+            "fiscal_status": "not_requested",
+            "quantity_status": "not_requested"
+          },
+          "actual_supported_households": null,
+          "current_program_verified": false,
+          "current_remaining_funds_verified": false,
+          "actual_eligibility_verified": false,
+          "emission_effect_assessed": false,
+          "conditions": [
+            "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+            "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+            "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+            "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+            "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+            "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+          ],
+          "seal": "8b4d01a64f00340b8e6ec5d0165ef2ede22d146d196aa59250db9225c53b42b0"
+        },
+        "limitations": [
+          "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+          "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+          "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+          "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+          "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+          "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+        ],
+        "curve": [],
+        "adapter_request": {
+          "fields": {
+            "region": "11680",
+            "budget_million": 0.599999,
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "question": "서울 강남구 보일러 지원금 예산이59만9999원인데 몇 가구 가능한가요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+          "today": "2026-10-29"
+        },
+        "tables": {
+          "신청·적격·당초 계획": [
+            {
+              "항목": "예산만 본 지원 상한",
+              "값": 0,
+              "구분": "참고 지원단가로 계산한 가구분"
+            },
+            {
+              "항목": "신청 가구 수",
+              "값": "미제공",
+              "구분": "사용자 신고 · 적격 상한으로 자동 대입하지 않음"
+            },
+            {
+              "항목": "지원 적격 상한",
+              "값": "미제공",
+              "구분": "사용자 선언 · 현장 검증 전"
+            },
+            {
+              "항목": "당초 지원 계획",
+              "값": "미제공",
+              "구분": "입력 계획 보존 · 예산상 상한으로 덮어쓰지 않음"
+            },
+            {
+              "항목": "실제 수혜 확정 가구",
+              "값": "현재 확인 전",
+              "구분": "사업 공고·적격 심사·시공·집행 자료 필요"
+            }
+          ]
+        },
+        "seal": "13e54fd378c72fac4909cd0e31815e848eac3b9a15963520107e98ced331312b"
+      },
+      "route": "portfolio"
+    },
+    {
+      "id": "C09",
+      "question": "서울 강남구 보일러 지원 예산60만원으로 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "exact_unit",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 지원 예산60만원으로 몇 가구 가능한가요?",
+          "answer": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "boiler_fund_krw": 600000,
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler"
+          },
+          "clarification": {
+            "prompt": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+            "choices": [
+              "과거 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+          }
+        },
+        {
+          "user": "과거 지원단가로 신규 사업 물량 계산",
+          "answer": "입력한 재원과 대당 지원금 600,000원으로 1가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 600,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "boiler_fund_krw": 600000,
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "quantity_basis": "design_confirmed"
+          },
+          "clarification": null
+        }
+      ],
+      "result": {
+        "kind": "capacity",
+        "title": "예산으로 지원할 수 있는 물량",
+        "summary": "입력한 재원과 대당 지원금 600,000원으로 1가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 600,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+        "metrics": [
+          {
+            "label": "예산상 지원 물량 상한",
+            "value": 1,
+            "unit": "가구",
+            "basis": "실제 수혜 확정 전"
+          },
+          {
+            "label": "상한 물량의 지원금",
+            "value": 600000,
+            "unit": "원",
+            "basis": "전체 설치비 아님"
+          },
+          {
+            "label": "대당 지원단가",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "입력 조건의 모델 계산"
+          }
+        ],
+        "rows": [
+          {
+            "재원": "보일러 전용 한도",
+            "한도_원": 600000,
+            "상한물량_지원금_원": 600000,
+            "잔액_원": 0
+          }
+        ],
+        "inputs": [
+          {
+            "label": "대상 지역",
+            "value": "서울특별시 강남구",
+            "unit": "",
+            "basis": "사용자 입력(미검증)",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "공공지원 합계 예산",
+            "value": null,
+            "unit": "원",
+            "basis": "사용자 입력 · 미설정 시 합계를 만들지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "보일러 전용 재원",
+            "value": 600000,
+            "unit": "원",
+            "basis": "사용자가 선언한 목적별 한도",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "적용 대당 지원금",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "2025공개표를 신규 설계에 전용",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "지원 적격 상한",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 선언 · 미입력 시 실제 지원 가구 수를 확인하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "신청 가구",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 신고 · 지원 적격 상한에 자동 대입하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "당초 지원 계획",
+            "value": null,
+            "unit": "가구",
+            "basis": "계획 물량을 예산상 상한으로 덮어쓰지 않음",
+            "source": "질문·후속 응답"
+          }
+        ],
+        "document": {
+          "model": "support_capacity_v1",
+          "source_case_version": "gangnam_support_design_reference_2025_v1",
+          "request": {
+            "question": "서울 강남구 보일러 지원 예산60만원으로 몇 가구 가능한가요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+            "region": "11680",
+            "region_name": "서울특별시 강남구",
+            "budget_krw": null,
+            "boiler_fund_krw": 600000,
+            "eligible_quantity_cap": null,
+            "applicant_quantity": null,
+            "requested_quantity": null,
+            "reference_scenario_confirmed": true,
+            "unit_support_krw": null,
+            "unit_support_basis": "reference_2025_design"
+          },
+          "source_snapshot": {
+            "catalog": {
+              "boiler": {
+                "support": {
+                  "basis": "2025 지원단가를 새 예비계획의 설계단가로 동결하는 가정. 2026 예산·신청 가능 여부 또는 실제 설치비 아님",
+                  "grant_krw": 600000,
+                  "historic_program_budget_krw": 36000000,
+                  "historic_program_units": 60,
+                  "historic_region": "11680",
+                  "locator": "2025-02-18 사업 지원기준",
+                  "source_id": "gangnam_boiler_2025",
+                  "year": 2025
+                }
+              },
+              "sources": [
+                {
+                  "id": "gangnam_boiler_2025",
+                  "title": "강남구 친환경보일러 지원 ·2025-02-18",
+                  "url": "https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313",
+                  "sha256": "8c8ebda3d1f8424b2383edcb53c8e0a9f90690c34f3a150a8b58883046228702",
+                  "bytes": 468025,
+                  "original_redistributed": false
+                }
+              ]
+            },
+            "versions": {
+              "support_case": "gangnam_support_design_reference_2025_v1",
+              "reviewed_case_fingerprint": "b86a213e0532132d6ec750d2bada7c05e1c1f2246e22c4770acf2d124b191e66"
+            }
+          },
+          "rate": {
+            "value_krw": 600000,
+            "basis": "reference_2025_design",
+            "source_id": "gangnam_boiler_2025"
+          },
+          "budget_only_quantity_upper": 1,
+          "conditional_quantity_upper": 1,
+          "public_support_at_upper_krw": 600000,
+          "fund_ledger": [
+            {
+              "id": "boiler_fund_krw",
+              "ceiling_krw": 600000,
+              "used_support_at_upper_krw": 600000,
+              "remainder_krw": 0
+            }
+          ],
+          "applications": {
+            "declared": null,
+            "used_as_eligible_cap": false
+          },
+          "eligible_cap": {
+            "declared": null,
+            "basis": "not_provided"
+          },
+          "requested_plan": {
+            "quantity": null,
+            "required_support_krw": null,
+            "fund_gaps": [],
+            "eligible_quantity_gap": null,
+            "fiscal_status": "not_requested",
+            "quantity_status": "not_requested"
+          },
+          "actual_supported_households": null,
+          "current_program_verified": false,
+          "current_remaining_funds_verified": false,
+          "actual_eligibility_verified": false,
+          "emission_effect_assessed": false,
+          "conditions": [
+            "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+            "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+            "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+            "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+            "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+            "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+          ],
+          "seal": "7dbe56b6b18518f38e8682d96bfa753b960608910a32b29db139f179d1d3fc62"
+        },
+        "limitations": [
+          "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+          "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+          "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+          "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+          "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+          "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+        ],
+        "curve": [],
+        "adapter_request": {
+          "fields": {
+            "region": "11680",
+            "boiler_fund_krw": 600000,
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "quantity_basis": "design_confirmed"
+          },
+          "question": "서울 강남구 보일러 지원 예산60만원으로 몇 가구 가능한가요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+          "today": "2026-10-29"
+        },
+        "tables": {
+          "신청·적격·당초 계획": [
+            {
+              "항목": "예산만 본 지원 상한",
+              "값": 1,
+              "구분": "참고 지원단가로 계산한 가구분"
+            },
+            {
+              "항목": "신청 가구 수",
+              "값": "미제공",
+              "구분": "사용자 신고 · 적격 상한으로 자동 대입하지 않음"
+            },
+            {
+              "항목": "지원 적격 상한",
+              "값": "미제공",
+              "구분": "사용자 선언 · 현장 검증 전"
+            },
+            {
+              "항목": "당초 지원 계획",
+              "값": "미제공",
+              "구분": "입력 계획 보존 · 예산상 상한으로 덮어쓰지 않음"
+            },
+            {
+              "항목": "실제 수혜 확정 가구",
+              "값": "현재 확인 전",
+              "구분": "사업 공고·적격 심사·시공·집행 자료 필요"
+            }
+          ]
+        },
+        "seal": "201fcf7c1425d4ba3a43e0515a3ecfa3de70baffad0f5e75edc4b5c16f0e0de3"
+      },
+      "route": "portfolio"
+    },
+    {
+      "id": "C10",
+      "question": "서울 강남구 보일러 지원 예산0원이면 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "zero_budget",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 지원 예산0원이면 몇 가구 가능한가요?",
+          "answer": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "boiler_fund_krw": 0,
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler"
+          },
+          "clarification": {
+            "prompt": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+            "choices": [
+              "과거 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+          }
+        },
+        {
+          "user": "과거 지원단가로 신규 사업 물량 계산",
+          "answer": "입력한 재원과 대당 지원금 600,000원으로 0가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 0원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "boiler_fund_krw": 0,
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "quantity_basis": "design_confirmed"
+          },
+          "clarification": null
+        }
+      ],
+      "result": {
+        "kind": "capacity",
+        "title": "예산으로 지원할 수 있는 물량",
+        "summary": "입력한 재원과 대당 지원금 600,000원으로 0가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 0원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+        "metrics": [
+          {
+            "label": "예산상 지원 물량 상한",
+            "value": 0,
+            "unit": "가구",
+            "basis": "실제 수혜 확정 전"
+          },
+          {
+            "label": "상한 물량의 지원금",
+            "value": 0,
+            "unit": "원",
+            "basis": "전체 설치비 아님"
+          },
+          {
+            "label": "대당 지원단가",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "입력 조건의 모델 계산"
+          }
+        ],
+        "rows": [
+          {
+            "재원": "보일러 전용 한도",
+            "한도_원": 0,
+            "상한물량_지원금_원": 0,
+            "잔액_원": 0
+          }
+        ],
+        "inputs": [
+          {
+            "label": "대상 지역",
+            "value": "서울특별시 강남구",
+            "unit": "",
+            "basis": "사용자 입력(미검증)",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "공공지원 합계 예산",
+            "value": null,
+            "unit": "원",
+            "basis": "사용자 입력 · 미설정 시 합계를 만들지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "보일러 전용 재원",
+            "value": 0,
+            "unit": "원",
+            "basis": "사용자가 선언한 목적별 한도",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "적용 대당 지원금",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "2025공개표를 신규 설계에 전용",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "지원 적격 상한",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 선언 · 미입력 시 실제 지원 가구 수를 확인하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "신청 가구",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 신고 · 지원 적격 상한에 자동 대입하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "당초 지원 계획",
+            "value": null,
+            "unit": "가구",
+            "basis": "계획 물량을 예산상 상한으로 덮어쓰지 않음",
+            "source": "질문·후속 응답"
+          }
+        ],
+        "document": {
+          "model": "support_capacity_v1",
+          "source_case_version": "gangnam_support_design_reference_2025_v1",
+          "request": {
+            "question": "서울 강남구 보일러 지원 예산0원이면 몇 가구 가능한가요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+            "region": "11680",
+            "region_name": "서울특별시 강남구",
+            "budget_krw": null,
+            "boiler_fund_krw": 0,
+            "eligible_quantity_cap": null,
+            "applicant_quantity": null,
+            "requested_quantity": null,
+            "reference_scenario_confirmed": true,
+            "unit_support_krw": null,
+            "unit_support_basis": "reference_2025_design"
+          },
+          "source_snapshot": {
+            "catalog": {
+              "boiler": {
+                "support": {
+                  "basis": "2025 지원단가를 새 예비계획의 설계단가로 동결하는 가정. 2026 예산·신청 가능 여부 또는 실제 설치비 아님",
+                  "grant_krw": 600000,
+                  "historic_program_budget_krw": 36000000,
+                  "historic_program_units": 60,
+                  "historic_region": "11680",
+                  "locator": "2025-02-18 사업 지원기준",
+                  "source_id": "gangnam_boiler_2025",
+                  "year": 2025
+                }
+              },
+              "sources": [
+                {
+                  "id": "gangnam_boiler_2025",
+                  "title": "강남구 친환경보일러 지원 ·2025-02-18",
+                  "url": "https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313",
+                  "sha256": "8c8ebda3d1f8424b2383edcb53c8e0a9f90690c34f3a150a8b58883046228702",
+                  "bytes": 468025,
+                  "original_redistributed": false
+                }
+              ]
+            },
+            "versions": {
+              "support_case": "gangnam_support_design_reference_2025_v1",
+              "reviewed_case_fingerprint": "b86a213e0532132d6ec750d2bada7c05e1c1f2246e22c4770acf2d124b191e66"
+            }
+          },
+          "rate": {
+            "value_krw": 600000,
+            "basis": "reference_2025_design",
+            "source_id": "gangnam_boiler_2025"
+          },
+          "budget_only_quantity_upper": 0,
+          "conditional_quantity_upper": 0,
+          "public_support_at_upper_krw": 0,
+          "fund_ledger": [
+            {
+              "id": "boiler_fund_krw",
+              "ceiling_krw": 0,
+              "used_support_at_upper_krw": 0,
+              "remainder_krw": 0
+            }
+          ],
+          "applications": {
+            "declared": null,
+            "used_as_eligible_cap": false
+          },
+          "eligible_cap": {
+            "declared": null,
+            "basis": "not_provided"
+          },
+          "requested_plan": {
+            "quantity": null,
+            "required_support_krw": null,
+            "fund_gaps": [],
+            "eligible_quantity_gap": null,
+            "fiscal_status": "not_requested",
+            "quantity_status": "not_requested"
+          },
+          "actual_supported_households": null,
+          "current_program_verified": false,
+          "current_remaining_funds_verified": false,
+          "actual_eligibility_verified": false,
+          "emission_effect_assessed": false,
+          "conditions": [
+            "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+            "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+            "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+            "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+            "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+            "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+          ],
+          "seal": "e388f4849a589f34911e7eb5748c5b63c682fe3a3cbe3da3f5e115341d5a7d47"
+        },
+        "limitations": [
+          "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+          "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+          "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+          "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+          "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+          "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+        ],
+        "curve": [],
+        "adapter_request": {
+          "fields": {
+            "region": "11680",
+            "boiler_fund_krw": 0,
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "quantity_basis": "design_confirmed"
+          },
+          "question": "서울 강남구 보일러 지원 예산0원이면 몇 가구 가능한가요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+          "today": "2026-10-29"
+        },
+        "tables": {
+          "신청·적격·당초 계획": [
+            {
+              "항목": "예산만 본 지원 상한",
+              "값": 0,
+              "구분": "참고 지원단가로 계산한 가구분"
+            },
+            {
+              "항목": "신청 가구 수",
+              "값": "미제공",
+              "구분": "사용자 신고 · 적격 상한으로 자동 대입하지 않음"
+            },
+            {
+              "항목": "지원 적격 상한",
+              "값": "미제공",
+              "구분": "사용자 선언 · 현장 검증 전"
+            },
+            {
+              "항목": "당초 지원 계획",
+              "값": "미제공",
+              "구분": "입력 계획 보존 · 예산상 상한으로 덮어쓰지 않음"
+            },
+            {
+              "항목": "실제 수혜 확정 가구",
+              "값": "현재 확인 전",
+              "구분": "사업 공고·적격 심사·시공·집행 자료 필요"
+            }
+          ]
+        },
+        "seal": "469558009cbffa98e679be62c6dae4980a902cab313e02c6db4ecd97a4a12cd1"
+      },
+      "route": "portfolio"
+    },
+    {
+      "id": "C11",
+      "question": "서울 강남구 보일러 지원에-5천만원이면 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "invalid_negative",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 지원에-5천만원이면 몇 가구 가능한가요?",
+          "answer": "총지출 예산: 허용 범위(0~1e+12)를 벗어났습니다. 의도한 값을 다시 알려주세요.",
+          "fields": {
+            "region": "11680",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "총지출 예산: 허용 범위(0~1e+12)를 벗어났습니다. 의도한 값을 다시 알려주세요.",
+            "choices": [],
+            "reason": "범위를 벗어난 값은 재확인하고, 유효한 다른 조건은 유지합니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C12",
+      "question": "서울 강남구 보일러 지원 예산3천~5천만원이면 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "range_budget",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 지원 예산3천~5천만원이면 몇 가구 가능한가요?",
+          "answer": "예산 범위에서 한 금액을 임의로 고르지 않습니다. 지원 물량을 계산할 예산 상한을 알려주세요.",
+          "fields": {
+            "region": "11680",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "예산 범위에서 한 금액을 임의로 고르지 않습니다. 지원 물량을 계산할 예산 상한을 알려주세요.",
+            "choices": [],
+            "reason": "모호한 조건은 재확인하고, 유효한 다른 조건은 유지합니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C13",
+      "question": "서울 강남구 보일러 전체 설치비5천만원으로 몇 가구 교체할 수 있나요?",
+      "purpose": "count",
+      "issue": "total_cost_not_grant",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 전체 설치비5천만원으로 몇 가구 교체할 수 있나요?",
+          "answer": "입력한 설치비·운영비·요금·할인 조건은 이 정액 공공지원 물량 산정과 다릅니다. 비용 범위를 확인하거나 합산 공공지원금 범위로 별도 검토해 주세요.",
+          "fields": {
+            "region": "11680",
+            "investment": 50.0,
+            "budget_scope": "total_project_cost",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "입력한 설치비·운영비·요금·할인 조건은 이 정액 공공지원 물량 산정과 다릅니다. 비용 범위를 확인하거나 합산 공공지원금 범위로 별도 검토해 주세요.",
+            "choices": [
+              "합산 공공지원금 예산으로 검토"
+            ],
+            "reason": "전체 사업비를 지원금 단가로 바꾸어 계산하지 않습니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C14",
+      "question": "서울 강남구 구비만5천만원인데 보일러 국비 매칭을 받으면 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "source_matching",
+      "turns": [
+        {
+          "user": "서울 강남구 구비만5천만원인데 보일러 국비 매칭을 받으면 몇 가구 가능한가요?",
+          "answer": "전체 설치·운영비 또는 재원 분담 조건을 공공지원금 단가와 혼동하지 않도록 비용 범위를 먼저 확인해야 합니다.",
+          "fields": {
+            "region": "11680",
+            "budget_scope": "local_only",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "전체 설치·운영비 또는 재원 분담 조건을 공공지원금 단가와 혼동하지 않도록 비용 범위를 먼저 확인해야 합니다.",
+            "choices": [
+              "합산 공공지원금 예산으로 검토"
+            ],
+            "reason": "계산에 필요한 조건을 확인합니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C15",
+      "question": "서울 강남구 보일러 운영비 포함5천만원이면 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "unknown_opex",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 운영비 포함5천만원이면 몇 가구 가능한가요?",
+          "answer": "전체 설치·운영비 또는 재원 분담 조건을 공공지원금 단가와 혼동하지 않도록 비용 범위를 먼저 확인해야 합니다.",
+          "fields": {
+            "region": "11680",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "전체 설치·운영비 또는 재원 분담 조건을 공공지원금 단가와 혼동하지 않도록 비용 범위를 먼저 확인해야 합니다.",
+            "choices": [
+              "합산 공공지원금 예산으로 검토"
+            ],
+            "reason": "계산에 필요한 조건을 확인합니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C16",
+      "question": "서울 강남구 보일러 지원금으로 몇 가구까지 가능한지, 대당60만원 참고로 신규 사업을 설계해주세요. 예산5천만원입니다.",
+      "purpose": "count",
+      "issue": "explicit_new_design",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 지원금으로 몇 가구까지 가능한지, 대당60만원 참고로 신규 사업을 설계해주세요. 예산5천만원입니다.",
+          "answer": "말씀하신 대당600,000원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "unit_support_krw": 600000.0,
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "말씀하신 대당600,000원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+            "choices": [
+              "입력한 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+          }
+        },
+        {
+          "user": "입력한 지원단가로 신규 사업 물량 계산",
+          "answer": "입력한 재원과 대당 지원금 600,000원으로 83가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 49,800,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "unit_support_krw": 600000.0,
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "clarification": null
+        }
+      ],
+      "result": {
+        "kind": "capacity",
+        "title": "예산으로 지원할 수 있는 물량",
+        "summary": "입력한 재원과 대당 지원금 600,000원으로 83가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 49,800,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+        "metrics": [
+          {
+            "label": "예산상 지원 물량 상한",
+            "value": 83,
+            "unit": "가구",
+            "basis": "실제 수혜 확정 전"
+          },
+          {
+            "label": "상한 물량의 지원금",
+            "value": 49800000,
+            "unit": "원",
+            "basis": "전체 설치비 아님"
+          },
+          {
+            "label": "대당 지원단가",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "입력 조건의 모델 계산"
+          }
+        ],
+        "rows": [
+          {
+            "재원": "공공지원 합계 한도",
+            "한도_원": 50000000,
+            "상한물량_지원금_원": 49800000,
+            "잔액_원": 200000
+          }
+        ],
+        "inputs": [
+          {
+            "label": "대상 지역",
+            "value": "서울특별시 강남구",
+            "unit": "",
+            "basis": "사용자 입력(미검증)",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "공공지원 합계 예산",
+            "value": 50000000,
+            "unit": "원",
+            "basis": "사용자 입력 · 미설정 시 합계를 만들지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "보일러 전용 재원",
+            "value": null,
+            "unit": "원",
+            "basis": "사용자가 선언한 목적별 한도",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "적용 대당 지원금",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "사용자 신규 설계 가정 · 공개 단가 아님",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "지원 적격 상한",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 선언 · 미입력 시 실제 지원 가구 수를 확인하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "신청 가구",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 신고 · 지원 적격 상한에 자동 대입하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "당초 지원 계획",
+            "value": null,
+            "unit": "가구",
+            "basis": "계획 물량을 예산상 상한으로 덮어쓰지 않음",
+            "source": "질문·후속 응답"
+          }
+        ],
+        "document": {
+          "model": "support_capacity_v1",
+          "source_case_version": "gangnam_support_design_reference_2025_v1",
+          "request": {
+            "question": "서울 강남구 보일러 지원금으로 몇 가구까지 가능한지, 대당60만원 참고로 신규 사업을 설계해주세요. 예산5천만원입니다.\n추가 조건: 입력한 지원단가로 신규 사업 물량 계산",
+            "region": "11680",
+            "region_name": "서울특별시 강남구",
+            "budget_krw": 50000000,
+            "boiler_fund_krw": null,
+            "eligible_quantity_cap": null,
+            "applicant_quantity": null,
+            "requested_quantity": null,
+            "reference_scenario_confirmed": true,
+            "unit_support_krw": 600000,
+            "unit_support_basis": "user_unit_design"
+          },
+          "source_snapshot": {
+            "catalog": {
+              "boiler": {
+                "support": {
+                  "basis": "2025 지원단가를 새 예비계획의 설계단가로 동결하는 가정. 2026 예산·신청 가능 여부 또는 실제 설치비 아님",
+                  "grant_krw": 600000,
+                  "historic_program_budget_krw": 36000000,
+                  "historic_program_units": 60,
+                  "historic_region": "11680",
+                  "locator": "2025-02-18 사업 지원기준",
+                  "source_id": "gangnam_boiler_2025",
+                  "year": 2025
+                }
+              },
+              "sources": [
+                {
+                  "id": "gangnam_boiler_2025",
+                  "title": "강남구 친환경보일러 지원 ·2025-02-18",
+                  "url": "https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313",
+                  "sha256": "8c8ebda3d1f8424b2383edcb53c8e0a9f90690c34f3a150a8b58883046228702",
+                  "bytes": 468025,
+                  "original_redistributed": false
+                }
+              ]
+            },
+            "versions": {
+              "support_case": "gangnam_support_design_reference_2025_v1",
+              "reviewed_case_fingerprint": "b86a213e0532132d6ec750d2bada7c05e1c1f2246e22c4770acf2d124b191e66"
+            }
+          },
+          "rate": {
+            "value_krw": 600000,
+            "basis": "user_unit_design",
+            "source_id": "user_declared_design"
+          },
+          "budget_only_quantity_upper": 83,
+          "conditional_quantity_upper": 83,
+          "public_support_at_upper_krw": 49800000,
+          "fund_ledger": [
+            {
+              "id": "budget_krw",
+              "ceiling_krw": 50000000,
+              "used_support_at_upper_krw": 49800000,
+              "remainder_krw": 200000
+            }
+          ],
+          "applications": {
+            "declared": null,
+            "used_as_eligible_cap": false
+          },
+          "eligible_cap": {
+            "declared": null,
+            "basis": "not_provided"
+          },
+          "requested_plan": {
+            "quantity": null,
+            "required_support_krw": null,
+            "fund_gaps": [],
+            "eligible_quantity_gap": null,
+            "fiscal_status": "not_requested",
+            "quantity_status": "not_requested"
+          },
+          "actual_supported_households": null,
+          "current_program_verified": false,
+          "current_remaining_funds_verified": false,
+          "actual_eligibility_verified": false,
+          "emission_effect_assessed": false,
+          "conditions": [
+            "사용자가 정한 대당 지원금으로 신규 사업을 설계한 시나리오입니다. 공개 사업 단가나 현재 지급 규칙으로 검증하지 않았습니다.",
+            "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+            "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+            "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+            "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+            "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+          ],
+          "seal": "beed19784729df956161757771d321564e1c2787fd852b08ddd83c5da8b605f8"
+        },
+        "limitations": [
+          "사용자가 정한 대당 지원금으로 신규 사업을 설계한 시나리오입니다. 공개 사업 단가나 현재 지급 규칙으로 검증하지 않았습니다.",
+          "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+          "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+          "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+          "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+          "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+        ],
+        "curve": [],
+        "adapter_request": {
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "unit_support_krw": 600000.0,
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "question": "서울 강남구 보일러 지원금으로 몇 가구까지 가능한지, 대당60만원 참고로 신규 사업을 설계해주세요. 예산5천만원입니다.\n추가 조건: 입력한 지원단가로 신규 사업 물량 계산",
+          "today": "2026-10-29"
+        },
+        "tables": {
+          "신청·적격·당초 계획": [
+            {
+              "항목": "예산만 본 지원 상한",
+              "값": 83,
+              "구분": "참고 지원단가로 계산한 가구분"
+            },
+            {
+              "항목": "신청 가구 수",
+              "값": "미제공",
+              "구분": "사용자 신고 · 적격 상한으로 자동 대입하지 않음"
+            },
+            {
+              "항목": "지원 적격 상한",
+              "값": "미제공",
+              "구분": "사용자 선언 · 현장 검증 전"
+            },
+            {
+              "항목": "당초 지원 계획",
+              "값": "미제공",
+              "구분": "입력 계획 보존 · 예산상 상한으로 덮어쓰지 않음"
+            },
+            {
+              "항목": "실제 수혜 확정 가구",
+              "값": "현재 확인 전",
+              "구분": "사업 공고·적격 심사·시공·집행 자료 필요"
+            }
+          ]
+        },
+        "seal": "6a5d98abc5a227d7d8f80d0546a5f9a2b4a13dbb1248e0d35b315b56f283ac12"
+      },
+      "route": "portfolio"
+    },
+    {
+      "id": "C17",
+      "question": "서울 강남구에서 지금 신청 가능한 보일러 지원사업으로 몇 가구를 지원할 수 있나요? 예산은5천만원이에요.",
+      "purpose": "count",
+      "issue": "current_program_query",
+      "turns": [
+        {
+          "user": "서울 강남구에서 지금 신청 가능한 보일러 지원사업으로 몇 가구를 지원할 수 있나요? 예산은5천만원이에요.",
+          "answer": "현재 신청 가능한 사업과 잔여 재원은 확인 전입니다. 과거 단가를 신규 사업 설계의 참고값으로 쓰는 예산상 물량 계산은 별도로 가능합니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "quantity_basis": "current_program_requested",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "현재 신청 가능한 사업과 잔여 재원은 확인 전입니다. 과거 단가를 신규 사업 설계의 참고값으로 쓰는 예산상 물량 계산은 별도로 가능합니다.",
+            "choices": [
+              "과거 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "계산에 필요한 조건을 확인합니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C18",
+      "question": "서울 강남구에서 보일러와 단열을 함께5천만원으로 몇 가구 지원할 수 있나요?",
+      "purpose": "count",
+      "issue": "unsupported_combination",
+      "turns": [
+        {
+          "user": "서울 강남구에서 보일러와 단열을 함께5천만원으로 몇 가구 지원할 수 있나요?",
+          "answer": "질문한 기술·시설 또는 결합 정책을 경유버스 장치와 가정용 LNG 보일러로 자동으로 바꾸어 계산하지 않습니다. 원래 기술의 효과·비용과 범위를 보완하거나 연결된 두 후보로 범위를 명시해 주세요.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "execution_scope": "outside_supported_menu",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity"
+          },
+          "clarification": {
+            "prompt": "질문한 기술·시설 또는 결합 정책을 경유버스 장치와 가정용 LNG 보일러로 자동으로 바꾸어 계산하지 않습니다. 원래 기술의 효과·비용과 범위를 보완하거나 연결된 두 후보로 범위를 명시해 주세요.",
+            "choices": [
+              "연결된 차량 장치·LNG 보일러로 검토"
+            ],
+            "reason": "일반적인 대용값 동의는 정책 종류를 바꾸는 동의가 아닙니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C19",
+      "question": "서울 강남구 등유보일러 교체를5천만원으로 몇 가구 지원할 수 있나요?",
+      "purpose": "count",
+      "issue": "unsupported_fuel",
+      "turns": [
+        {
+          "user": "서울 강남구 등유보일러 교체를5천만원으로 몇 가구 지원할 수 있나요?",
+          "answer": "질문한 기술·시설 또는 결합 정책을 경유버스 장치와 가정용 LNG 보일러로 자동으로 바꾸어 계산하지 않습니다. 원래 기술의 효과·비용과 범위를 보완하거나 연결된 두 후보로 범위를 명시해 주세요.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "execution_scope": "outside_supported_menu",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity"
+          },
+          "clarification": {
+            "prompt": "질문한 기술·시설 또는 결합 정책을 경유버스 장치와 가정용 LNG 보일러로 자동으로 바꾸어 계산하지 않습니다. 원래 기술의 효과·비용과 범위를 보완하거나 연결된 두 후보로 범위를 명시해 주세요.",
+            "choices": [
+              "연결된 차량 장치·LNG 보일러로 검토"
+            ],
+            "reason": "일반적인 대용값 동의는 정책 종류를 바꾸는 동의가 아닙니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C20",
+      "question": "서울 강남구 어린이집 중앙보일러 교체에5천만원이면 몇 곳을 지원할 수 있나요?",
+      "purpose": "count",
+      "issue": "other_installation",
+      "turns": [
+        {
+          "user": "서울 강남구 어린이집 중앙보일러 교체에5천만원이면 몇 곳을 지원할 수 있나요?",
+          "answer": "요청한 기술·시설 또는 결합 사업을 가정용 LNG 보일러 지원단가로 대체하지 않습니다. 해당 사업의 대당 지원 범위와 단가가 필요합니다.",
+          "fields": {
+            "region": "11680",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "budget_million": 50.0,
+            "view_purpose": "capacity"
+          },
+          "clarification": {
+            "prompt": "요청한 기술·시설 또는 결합 사업을 가정용 LNG 보일러 지원단가로 대체하지 않습니다. 해당 사업의 대당 지원 범위와 단가가 필요합니다.",
+            "choices": [],
+            "reason": "계산에 필요한 조건을 확인합니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C21",
+      "question": "서울 강남구 전기버스 지원금1억원이면 몇 대 도입 가능하나요?",
+      "purpose": "count",
+      "issue": "other_technology",
+      "turns": [
+        {
+          "user": "서울 강남구 전기버스 지원금1억원이면 몇 대 도입 가능하나요?",
+          "answer": "질문한 기술·시설 또는 결합 정책을 경유버스 장치와 가정용 LNG 보일러로 자동으로 바꾸어 계산하지 않습니다. 원래 기술의 효과·비용과 범위를 보완하거나 연결된 두 후보로 범위를 명시해 주세요.",
+          "fields": {
+            "region": "11680",
+            "group": "long",
+            "execution_scope": "outside_supported_menu",
+            "vehicle_fund_krw": 100000000,
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity"
+          },
+          "clarification": {
+            "prompt": "질문한 기술·시설 또는 결합 정책을 경유버스 장치와 가정용 LNG 보일러로 자동으로 바꾸어 계산하지 않습니다. 원래 기술의 효과·비용과 범위를 보완하거나 연결된 두 후보로 범위를 명시해 주세요.",
+            "choices": [
+              "연결된 차량 장치·LNG 보일러로 검토"
+            ],
+            "reason": "일반적인 대용값 동의는 정책 종류를 바꾸는 동의가 아닙니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C22",
+      "question": "포천시 노후 화물차 저감장치 지원에5천만원이면 몇 대 할 수 있나요?",
+      "purpose": "count",
+      "issue": "truck_program",
+      "turns": [
+        {
+          "user": "포천시 노후 화물차 저감장치 지원에5천만원이면 몇 대 할 수 있나요?",
+          "answer": "화물차 계수·지원 자격과 버스 장치 계수는 다릅니다. 말씀하신 화물차를 버스로 바꾸어 계산하지 않습니다. 화물차 실행 경로를 보완하거나 비교할 기술 범위를 명시해 주세요.",
+          "fields": {
+            "region": "41650",
+            "execution_vehicle": "truck",
+            "execution_scope": "outside_supported_menu",
+            "quantity_mode": "support_count_v1",
+            "budget_million": 50.0,
+            "view_purpose": "capacity"
+          },
+          "clarification": {
+            "prompt": "화물차 계수·지원 자격과 버스 장치 계수는 다릅니다. 말씀하신 화물차를 버스로 바꾸어 계산하지 않습니다. 화물차 실행 경로를 보완하거나 비교할 기술 범위를 명시해 주세요.",
+            "choices": [
+              "연결된 차량 장치·LNG 보일러로 검토"
+            ],
+            "reason": "차종을 밝힌 새 질문은 기존 두 후보에 자동 대체하지 않습니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C23",
+      "question": "서울 강남구 보일러 지원 가능 가구 수만 보고 싶어요. 건강편익은 필요 없고 예산5천만원입니다.",
+      "purpose": "count",
+      "issue": "no_health_purpose",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 지원 가능 가구 수만 보고 싶어요. 건강편익은 필요 없고 예산5천만원입니다.",
+          "answer": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1"
+          },
+          "clarification": {
+            "prompt": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+            "choices": [
+              "과거 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+          }
+        },
+        {
+          "user": "과거 지원단가로 신규 사업 물량 계산",
+          "answer": "입력한 재원과 대당 지원금 600,000원으로 83가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 49,800,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "clarification": null
+        }
+      ],
+      "result": {
+        "kind": "capacity",
+        "title": "예산으로 지원할 수 있는 물량",
+        "summary": "입력한 재원과 대당 지원금 600,000원으로 83가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 49,800,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+        "metrics": [
+          {
+            "label": "예산상 지원 물량 상한",
+            "value": 83,
+            "unit": "가구",
+            "basis": "실제 수혜 확정 전"
+          },
+          {
+            "label": "상한 물량의 지원금",
+            "value": 49800000,
+            "unit": "원",
+            "basis": "전체 설치비 아님"
+          },
+          {
+            "label": "대당 지원단가",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "입력 조건의 모델 계산"
+          }
+        ],
+        "rows": [
+          {
+            "재원": "공공지원 합계 한도",
+            "한도_원": 50000000,
+            "상한물량_지원금_원": 49800000,
+            "잔액_원": 200000
+          }
+        ],
+        "inputs": [
+          {
+            "label": "대상 지역",
+            "value": "서울특별시 강남구",
+            "unit": "",
+            "basis": "사용자 입력(미검증)",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "공공지원 합계 예산",
+            "value": 50000000,
+            "unit": "원",
+            "basis": "사용자 입력 · 미설정 시 합계를 만들지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "보일러 전용 재원",
+            "value": null,
+            "unit": "원",
+            "basis": "사용자가 선언한 목적별 한도",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "적용 대당 지원금",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "2025공개표를 신규 설계에 전용",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "지원 적격 상한",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 선언 · 미입력 시 실제 지원 가구 수를 확인하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "신청 가구",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 신고 · 지원 적격 상한에 자동 대입하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "당초 지원 계획",
+            "value": null,
+            "unit": "가구",
+            "basis": "계획 물량을 예산상 상한으로 덮어쓰지 않음",
+            "source": "질문·후속 응답"
+          }
+        ],
+        "document": {
+          "model": "support_capacity_v1",
+          "source_case_version": "gangnam_support_design_reference_2025_v1",
+          "request": {
+            "question": "서울 강남구 보일러 지원 가능 가구 수만 보고 싶어요. 건강편익은 필요 없고 예산5천만원입니다.\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+            "region": "11680",
+            "region_name": "서울특별시 강남구",
+            "budget_krw": 50000000,
+            "boiler_fund_krw": null,
+            "eligible_quantity_cap": null,
+            "applicant_quantity": null,
+            "requested_quantity": null,
+            "reference_scenario_confirmed": true,
+            "unit_support_krw": null,
+            "unit_support_basis": "reference_2025_design"
+          },
+          "source_snapshot": {
+            "catalog": {
+              "boiler": {
+                "support": {
+                  "basis": "2025 지원단가를 새 예비계획의 설계단가로 동결하는 가정. 2026 예산·신청 가능 여부 또는 실제 설치비 아님",
+                  "grant_krw": 600000,
+                  "historic_program_budget_krw": 36000000,
+                  "historic_program_units": 60,
+                  "historic_region": "11680",
+                  "locator": "2025-02-18 사업 지원기준",
+                  "source_id": "gangnam_boiler_2025",
+                  "year": 2025
+                }
+              },
+              "sources": [
+                {
+                  "id": "gangnam_boiler_2025",
+                  "title": "강남구 친환경보일러 지원 ·2025-02-18",
+                  "url": "https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313",
+                  "sha256": "8c8ebda3d1f8424b2383edcb53c8e0a9f90690c34f3a150a8b58883046228702",
+                  "bytes": 468025,
+                  "original_redistributed": false
+                }
+              ]
+            },
+            "versions": {
+              "support_case": "gangnam_support_design_reference_2025_v1",
+              "reviewed_case_fingerprint": "b86a213e0532132d6ec750d2bada7c05e1c1f2246e22c4770acf2d124b191e66"
+            }
+          },
+          "rate": {
+            "value_krw": 600000,
+            "basis": "reference_2025_design",
+            "source_id": "gangnam_boiler_2025"
+          },
+          "budget_only_quantity_upper": 83,
+          "conditional_quantity_upper": 83,
+          "public_support_at_upper_krw": 49800000,
+          "fund_ledger": [
+            {
+              "id": "budget_krw",
+              "ceiling_krw": 50000000,
+              "used_support_at_upper_krw": 49800000,
+              "remainder_krw": 200000
+            }
+          ],
+          "applications": {
+            "declared": null,
+            "used_as_eligible_cap": false
+          },
+          "eligible_cap": {
+            "declared": null,
+            "basis": "not_provided"
+          },
+          "requested_plan": {
+            "quantity": null,
+            "required_support_krw": null,
+            "fund_gaps": [],
+            "eligible_quantity_gap": null,
+            "fiscal_status": "not_requested",
+            "quantity_status": "not_requested"
+          },
+          "actual_supported_households": null,
+          "current_program_verified": false,
+          "current_remaining_funds_verified": false,
+          "actual_eligibility_verified": false,
+          "emission_effect_assessed": false,
+          "conditions": [
+            "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+            "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+            "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+            "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+            "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+            "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+          ],
+          "seal": "d9d32f08e682542401352699e935f96da49d0a94569093ec98e054428dc263c3"
+        },
+        "limitations": [
+          "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+          "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+          "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+          "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+          "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+          "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+        ],
+        "curve": [],
+        "adapter_request": {
+          "fields": {
+            "region": "11680",
+            "budget_million": 50.0,
+            "quantity_mode": "support_count_v1",
+            "view_purpose": "capacity",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "quantity_basis": "design_confirmed"
+          },
+          "question": "서울 강남구 보일러 지원 가능 가구 수만 보고 싶어요. 건강편익은 필요 없고 예산5천만원입니다.\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+          "today": "2026-10-29"
+        },
+        "tables": {
+          "신청·적격·당초 계획": [
+            {
+              "항목": "예산만 본 지원 상한",
+              "값": 83,
+              "구분": "참고 지원단가로 계산한 가구분"
+            },
+            {
+              "항목": "신청 가구 수",
+              "값": "미제공",
+              "구분": "사용자 신고 · 적격 상한으로 자동 대입하지 않음"
+            },
+            {
+              "항목": "지원 적격 상한",
+              "값": "미제공",
+              "구분": "사용자 선언 · 현장 검증 전"
+            },
+            {
+              "항목": "당초 지원 계획",
+              "값": "미제공",
+              "구분": "입력 계획 보존 · 예산상 상한으로 덮어쓰지 않음"
+            },
+            {
+              "항목": "실제 수혜 확정 가구",
+              "값": "현재 확인 전",
+              "구분": "사업 공고·적격 심사·시공·집행 자료 필요"
+            }
+          ]
+        },
+        "seal": "6f1899b00f74912af183254c937d9f73903350b59c79bc9571cfd731330ea61d"
+      },
+      "route": "portfolio"
+    },
+    {
+      "id": "C24",
+      "question": "서울 강남구 보일러 지원에5천만원이면 얼마나 많은 가구에 돌아갈까요?",
+      "purpose": "count",
+      "issue": "natural_quantity_phrase",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 지원에5천만원이면 얼마나 많은 가구에 돌아갈까요?",
+          "answer": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "budget_million": 50.0,
+            "view_purpose": "capacity"
+          },
+          "clarification": {
+            "prompt": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+            "choices": [
+              "과거 지원단가로 신규 사업 물량 계산"
+            ],
+            "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+          }
+        },
+        {
+          "user": "과거 지원단가로 신규 사업 물량 계산",
+          "answer": "입력한 재원과 대당 지원금 600,000원으로 83가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 49,800,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+          "fields": {
+            "region": "11680",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "budget_million": 50.0,
+            "view_purpose": "capacity",
+            "quantity_basis": "design_confirmed"
+          },
+          "clarification": null
+        }
+      ],
+      "result": {
+        "kind": "capacity",
+        "title": "예산으로 지원할 수 있는 물량",
+        "summary": "입력한 재원과 대당 지원금 600,000원으로 83가구분의 지원금을 편성할 수 있습니다. 상한 물량의 지원금은 49,800,000원입니다. 현재 신청 가능한 사업·잔여 재원·실제 수혜 가구 수는 확인 전입니다. 전체 설치비나 감축량의 계산은 아닙니다.",
+        "metrics": [
+          {
+            "label": "예산상 지원 물량 상한",
+            "value": 83,
+            "unit": "가구",
+            "basis": "실제 수혜 확정 전"
+          },
+          {
+            "label": "상한 물량의 지원금",
+            "value": 49800000,
+            "unit": "원",
+            "basis": "전체 설치비 아님"
+          },
+          {
+            "label": "대당 지원단가",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "입력 조건의 모델 계산"
+          }
+        ],
+        "rows": [
+          {
+            "재원": "공공지원 합계 한도",
+            "한도_원": 50000000,
+            "상한물량_지원금_원": 49800000,
+            "잔액_원": 200000
+          }
+        ],
+        "inputs": [
+          {
+            "label": "대상 지역",
+            "value": "서울특별시 강남구",
+            "unit": "",
+            "basis": "사용자 입력(미검증)",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "공공지원 합계 예산",
+            "value": 50000000,
+            "unit": "원",
+            "basis": "사용자 입력 · 미설정 시 합계를 만들지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "보일러 전용 재원",
+            "value": null,
+            "unit": "원",
+            "basis": "사용자가 선언한 목적별 한도",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "적용 대당 지원금",
+            "value": 600000,
+            "unit": "원/대",
+            "basis": "2025공개표를 신규 설계에 전용",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "지원 적격 상한",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 선언 · 미입력 시 실제 지원 가구 수를 확인하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "신청 가구",
+            "value": null,
+            "unit": "가구",
+            "basis": "사용자 신고 · 지원 적격 상한에 자동 대입하지 않음",
+            "source": "질문·후속 응답"
+          },
+          {
+            "label": "당초 지원 계획",
+            "value": null,
+            "unit": "가구",
+            "basis": "계획 물량을 예산상 상한으로 덮어쓰지 않음",
+            "source": "질문·후속 응답"
+          }
+        ],
+        "document": {
+          "model": "support_capacity_v1",
+          "source_case_version": "gangnam_support_design_reference_2025_v1",
+          "request": {
+            "question": "서울 강남구 보일러 지원에5천만원이면 얼마나 많은 가구에 돌아갈까요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+            "region": "11680",
+            "region_name": "서울특별시 강남구",
+            "budget_krw": 50000000,
+            "boiler_fund_krw": null,
+            "eligible_quantity_cap": null,
+            "applicant_quantity": null,
+            "requested_quantity": null,
+            "reference_scenario_confirmed": true,
+            "unit_support_krw": null,
+            "unit_support_basis": "reference_2025_design"
+          },
+          "source_snapshot": {
+            "catalog": {
+              "boiler": {
+                "support": {
+                  "basis": "2025 지원단가를 새 예비계획의 설계단가로 동결하는 가정. 2026 예산·신청 가능 여부 또는 실제 설치비 아님",
+                  "grant_krw": 600000,
+                  "historic_program_budget_krw": 36000000,
+                  "historic_program_units": 60,
+                  "historic_region": "11680",
+                  "locator": "2025-02-18 사업 지원기준",
+                  "source_id": "gangnam_boiler_2025",
+                  "year": 2025
+                }
+              },
+              "sources": [
+                {
+                  "id": "gangnam_boiler_2025",
+                  "title": "강남구 친환경보일러 지원 ·2025-02-18",
+                  "url": "https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313",
+                  "sha256": "8c8ebda3d1f8424b2383edcb53c8e0a9f90690c34f3a150a8b58883046228702",
+                  "bytes": 468025,
+                  "original_redistributed": false
+                }
+              ]
+            },
+            "versions": {
+              "support_case": "gangnam_support_design_reference_2025_v1",
+              "reviewed_case_fingerprint": "b86a213e0532132d6ec750d2bada7c05e1c1f2246e22c4770acf2d124b191e66"
+            }
+          },
+          "rate": {
+            "value_krw": 600000,
+            "basis": "reference_2025_design",
+            "source_id": "gangnam_boiler_2025"
+          },
+          "budget_only_quantity_upper": 83,
+          "conditional_quantity_upper": 83,
+          "public_support_at_upper_krw": 49800000,
+          "fund_ledger": [
+            {
+              "id": "budget_krw",
+              "ceiling_krw": 50000000,
+              "used_support_at_upper_krw": 49800000,
+              "remainder_krw": 200000
+            }
+          ],
+          "applications": {
+            "declared": null,
+            "used_as_eligible_cap": false
+          },
+          "eligible_cap": {
+            "declared": null,
+            "basis": "not_provided"
+          },
+          "requested_plan": {
+            "quantity": null,
+            "required_support_krw": null,
+            "fund_gaps": [],
+            "eligible_quantity_gap": null,
+            "fiscal_status": "not_requested",
+            "quantity_status": "not_requested"
+          },
+          "actual_supported_households": null,
+          "current_program_verified": false,
+          "current_remaining_funds_verified": false,
+          "actual_eligibility_verified": false,
+          "emission_effect_assessed": false,
+          "conditions": [
+            "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+            "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+            "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+            "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+            "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+            "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+          ],
+          "seal": "2c705df6fab53eadba2e7cd3d8c8fac64643225bd76dd88c22e4300d15995f60"
+        },
+        "limitations": [
+          "2025년 강남구의 대당60만원 지원표를 신규 지자체 사업 설계의 참고값으로 사용합니다. 현행 전국 공통 수급 권리나2026년 동일 사업 공고로 안내하지 않습니다.",
+          "사용자가 선언한 재원 한도와 지원단가에 따른 예산상 상한이며 실제 신청 가능 공고·잔여 재원을 확인한 값이 아닙니다.",
+          "1가구에 보일러1대를 지원하는 설계로 계산합니다. 실제 공고의 가구당 대수·중복 지원·설치비 대비 지급 상한은 별도 확인 전입니다.",
+          "지원금은 전체 설치비·가구 자부담·전체 운영비와 다릅니다. 실제 설치비와 연계한 지급 상한·중복 지원 규칙은 확인 전입니다.",
+          "신청 가구 수와 지원 적격·실제 시공 가능 물량은 구분합니다. 신청 수만으로 계산 상한을 줄이거나 실제 수혜 가구를 확정하지 않습니다.",
+          "감축량을 묻지 않은 물량 질문에 임의의 평가기간·감축 목표·가스 사용량을 추가하지 않았습니다. 대기 농도·건강·사회적 편익은 이 산정의 결과가 아닙니다."
+        ],
+        "curve": [],
+        "adapter_request": {
+          "fields": {
+            "region": "11680",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "calendar_mode": "execution_v1",
+            "quantity_mode": "support_count_v1",
+            "budget_million": 50.0,
+            "view_purpose": "capacity",
+            "quantity_basis": "design_confirmed"
+          },
+          "question": "서울 강남구 보일러 지원에5천만원이면 얼마나 많은 가구에 돌아갈까요?\n추가 조건: 과거 지원단가로 신규 사업 물량 계산",
+          "today": "2026-10-29"
+        },
+        "tables": {
+          "신청·적격·당초 계획": [
+            {
+              "항목": "예산만 본 지원 상한",
+              "값": 83,
+              "구분": "참고 지원단가로 계산한 가구분"
+            },
+            {
+              "항목": "신청 가구 수",
+              "값": "미제공",
+              "구분": "사용자 신고 · 적격 상한으로 자동 대입하지 않음"
+            },
+            {
+              "항목": "지원 적격 상한",
+              "값": "미제공",
+              "구분": "사용자 선언 · 현장 검증 전"
+            },
+            {
+              "항목": "당초 지원 계획",
+              "값": "미제공",
+              "구분": "입력 계획 보존 · 예산상 상한으로 덮어쓰지 않음"
+            },
+            {
+              "항목": "실제 수혜 확정 가구",
+              "값": "현재 확인 전",
+              "구분": "사업 공고·적격 심사·시공·집행 자료 필요"
+            }
+          ]
+        },
+        "seal": "f7f2e4d7aac568bd0f9d016a97f7f938b791da739dc5e5ac708060aacb0a1bbf"
+      },
+      "route": "portfolio"
+    },
+    {
+      "id": "C25",
+      "question": "그83가구를 지원하면 NOx는 얼마나 줄어요?",
+      "purpose": "effect",
+      "issue": "purpose_switch",
+      "turns": [
+        {
+          "user": "그83가구를 지원하면 NOx는 얼마나 줄어요?",
+          "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+          "fields": {
+            "view_purpose": "effects"
+          },
+          "clarification": {
+            "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+            "choices": [
+              "예산에 맞는 정책 조합을 추천해줘",
+              "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+              "차량 운행제한과 사업장 가동조정을 비교해줘",
+              "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+            ],
+            "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": null
+    },
+    {
+      "id": "C26",
+      "question": "서울 강남구 보일러100대를 바꾸면3년간 감축량이 얼마나 되나요?",
+      "purpose": "effect",
+      "issue": "fixed_effect",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러100대를 바꾸면3년간 감축량이 얼마나 되나요?",
+          "answer": "지정한 대수를 고정해 효과를 계산합니다. 보일러 기준 연료 연1000m³/대 가정. 동일 열서비스·연구 효율92.3% 적용, 실제 가구 전후 측정 아님. 설치 준비기간 기본30일과 공공지원표의 비용 범위를 확인해 주세요. 현장 미확보 값을 이 조건으로 계산할까요?",
+          "fields": {
+            "specialist_kind": "boiler",
+            "region": "11680",
+            "years": 3.0,
+            "group": "long",
+            "view_purpose": "effects",
+            "boiler_quantity": 100.0,
+            "execution_mode": "fixed"
+          },
+          "clarification": {
+            "prompt": "지정한 대수를 고정해 효과를 계산합니다. 보일러 기준 연료 연1000m³/대 가정. 동일 열서비스·연구 효율92.3% 적용, 실제 가구 전후 측정 아님. 설치 준비기간 기본30일과 공공지원표의 비용 범위를 확인해 주세요. 현장 미확보 값을 이 조건으로 계산할까요?",
+            "choices": [
+              "공개 근거·대용값으로 예비 비교"
+            ],
+            "reason": "감축률·예산 입력을 요구하지 않으며 실제 자료·대용값·가정을 구분합니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C27",
+      "question": "서울 강남구 보일러1대당 실제 설치비가 얼마인가요?",
+      "purpose": "cost",
+      "issue": "unit_installation_price",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러1대당 실제 설치비가 얼마인가요?",
+          "answer": "평가할 연수(1~3년),1~36개월 또는 실제 시작·종료일을 알려주세요.",
+          "fields": {
+            "region": "11680",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "boiler_capacity": 1.0,
+            "uptake_basis": "confirmed_execution",
+            "calendar_mode": "execution_v1",
+            "view_purpose": "budget"
+          },
+          "clarification": {
+            "prompt": "평가할 연수(1~3년),1~36개월 또는 실제 시작·종료일을 알려주세요.",
+            "choices": [],
+            "reason": "계산에 필요한 조건을 확인합니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C28",
+      "question": "서울 강남구 보일러5천만원 투자의 B/C가 얼마인가요?",
+      "purpose": "welfare",
+      "issue": "economic_analysis",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러5천만원 투자의 B/C가 얼마인가요?",
+          "answer": "이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+          "fields": {
+            "specialist_kind": "boiler",
+            "region": "11680"
+          },
+          "clarification": {
+            "prompt": "이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+            "choices": [],
+            "reason": "서로 다른 물리량을 NOx 후보 순위로 자동 치환하지 않습니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "specialist"
+    },
+    {
+      "id": "C29",
+      "question": "서울 강남구 보일러 지원사업이 지난해 실제 몇 가구를 지원했나요?",
+      "purpose": "history",
+      "issue": "actual_beneficiaries",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 지원사업이 지난해 실제 몇 가구를 지원했나요?",
+          "answer": "이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+          "fields": {
+            "specialist_kind": "boiler",
+            "region": "11680"
+          },
+          "clarification": {
+            "prompt": "이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+            "choices": [],
+            "reason": "서로 다른 물리량을 NOx 후보 순위로 자동 치환하지 않습니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "specialist"
+    },
+    {
+      "id": "C30",
+      "question": "서울 강남구 보일러100가구의 NOx 감축량과 필요한 지원금도 같이 계산해줘.",
+      "purpose": "effect",
+      "issue": "joint_count_and_effect",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러100가구의 NOx 감축량과 필요한 지원금도 같이 계산해줘.",
+          "answer": "평가할 연수(1~3년),1~36개월 또는 실제 시작·종료일을 알려주세요.",
+          "fields": {
+            "region": "11680",
+            "execution_focus": "boiler",
+            "funding_mode": "earmarked_calendar_v1",
+            "portfolio_goal": "NOx",
+            "calendar_mode": "execution_v1",
+            "view_purpose": "budget"
+          },
+          "clarification": {
+            "prompt": "평가할 연수(1~3년),1~36개월 또는 실제 시작·종료일을 알려주세요.",
+            "choices": [],
+            "reason": "계산에 필요한 조건을 확인합니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C31",
+      "question": "서울 강남구 보일러 예산5천만원으로 PM2.5를 가장 많이 줄이는 대안을 골라줘.",
+      "purpose": "effect",
+      "issue": "effect_optimization",
+      "turns": [
+        {
+          "user": "서울 강남구 보일러 예산5천만원으로 PM2.5를 가장 많이 줄이는 대안을 골라줘.",
+          "answer": "평가할 연수(1~3년),1~36개월 또는 실제 시작·종료일을 알려주세요.",
+          "fields": {
+            "region": "11680",
+            "boiler_fund_krw": 50000000,
+            "funding_mode": "earmarked_calendar_v1",
+            "portfolio_goal": "PM2.5",
+            "objective": "max_reduction",
+            "calendar_mode": "execution_v1",
+            "view_purpose": "budget"
+          },
+          "clarification": {
+            "prompt": "평가할 연수(1~3년),1~36개월 또는 실제 시작·종료일을 알려주세요.",
+            "choices": [],
+            "reason": "계산에 필요한 조건을 확인합니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "portfolio"
+    },
+    {
+      "id": "C32",
+      "question": "보일러 몇 가구를 지원했는지 모르겠는데 지난 사업의 실제 효과를 평가해줘.",
+      "purpose": "history",
+      "issue": "retrospective_causal",
+      "turns": [
+        {
+          "user": "보일러 몇 가구를 지원했는지 모르겠는데 지난 사업의 실제 효과를 평가해줘.",
+          "answer": "이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+          "fields": {
+            "specialist_kind": "boiler"
+          },
+          "clarification": {
+            "prompt": "이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+            "choices": [],
+            "reason": "서로 다른 물리량을 NOx 후보 순위로 자동 치환하지 않습니다."
+          }
+        }
+      ],
+      "result": null,
+      "route": "specialist"
+    }
+  ]
+}

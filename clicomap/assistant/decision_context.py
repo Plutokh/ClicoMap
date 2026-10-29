@@ -5,7 +5,12 @@ from .scope_waivers import affirmative_tail,has_waiver
 
 def extract(text):
     def positive(pattern):
-        return any(not affirmative_tail(text,m.end()) for m in re.finditer(pattern,text))
+        def declined(end):
+            tail=text[end:]
+            direct=re.match(r'\s*(?:은|는|을|를)?\s*(?:필요\s*없(?:고|어요|습니다|으니)|묻지\s*않(?:고|을게요|겠습니다))',tail)
+            if not direct or re.search(r'["“”「」『』]',text):return False
+            return not re.search(r'아니|단정|취소|동의하지|말아',tail[direct.end():direct.end()+60])
+        return any(not affirmative_tail(text,m.end()) and not declined(m.end()) for m in re.finditer(pattern,text))
     if positive(r'불평등|형평성|지역\s*간\s*격차'):return 'equity'
     health=positive(r'건강\s*(?:편익|피해|효과)|주민\s*건강|(?:병원|요양시설).{0,20}보호|고령자.{0,20}우선')
     exposure=positive(r'노출.{0,15}(?:최소|줄|우선)') and not re.search(r'실내|공기청정|CADR|환기',text,re.I)

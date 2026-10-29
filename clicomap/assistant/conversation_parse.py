@@ -49,6 +49,8 @@ LABELS['evidence_preference']='사용자가 요구한 자료의 범위'
 from .funding_intake import NUMBERS as FUND_NUMBERS,TEXT as FUND_TEXT,LABELS as FUND_LABELS
 from .policy_focus import TEXT as FOCUS_TEXT,LABELS as FOCUS_LABELS
 NUMBERS.update(FUND_NUMBERS);TEXT.update(FUND_TEXT|FOCUS_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(FUND_LABELS|FOCUS_LABELS)
+from .capacity_intake import NUMBERS as CAPACITY_NUMBERS,TEXT as CAPACITY_TEXT,LABELS as CAPACITY_LABELS
+NUMBERS.update(CAPACITY_NUMBERS);TEXT.update(CAPACITY_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(CAPACITY_LABELS)
 
 
 def _num(text, pattern):
@@ -300,6 +302,22 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
             issues.append('우선 감축할 물질이 여러 개로 지정되었습니다. 한 물질을 우선할지, 대표 절충안을 비교할지 알려주세요.')
         if portfolio_fields.get('portfolio_goal')=='tradeoffs' and named and named!={'NOx','PM2.5'}:
             issues.append('자동 대표 절충안은 현재 NOx와 직접 PM2.5를 비교합니다. 말씀하신 물질들의 효과를 각각 볼지, 어떤 물질을 우선할지 알려주세요.')
+    from .capacity_intake import extract as capacity_extract
+    capacity_fields,capacity_meta=capacity_extract(t)
+    if capacity_meta['count_purpose']:
+        route='portfolio';fields.pop('policy',None);fields.pop('specialist_kind',None)
+        fields.update(capacity_fields);fields['view_purpose']='capacity'
+        boiler_only=focus=='boiler' or focus is None and '보일러' in t and not re.search(r'버스|차량\s*장치|화물차|트럭|전기차',t)
+        if boiler_only and not legacy_mechanism:fields.update(execution_focus='boiler',funding_mode='earmarked_calendar_v1')
+        from .novice_language import InputIssue
+        if capacity_meta.get('unit_ambiguity'):
+            fields.pop('unit_support_krw',None);issues.append(InputIssue('지원 단가가 상충하거나 불확실합니다. 신규 설계에 적용할 대당 지원금을 하나로 확인해 주세요.','unit_support_krw'))
+        if capacity_meta.get('budget_ambiguity'):
+            fields.pop('budget_million',None);issues.append(InputIssue('예산 범위에서 한 금액을 임의로 고르지 않습니다. 지원 물량을 계산할 예산 상한을 알려주세요.','budget_million'))
+        if capacity_meta.get('role_rechecks'):
+            key=capacity_meta['role_rechecks'][0];fields.pop(key,None)
+            issues.append(InputIssue(LABELS[key]+'이 상충하거나 변경 중입니다. 적용할 한 개의 가구·대수를 알려주세요.',key))
+        if 'unit_support_krw' in capacity_fields and not re.search(r'전력단가|전기요금',t):fields.pop('tariff',None)
     from .decision_context import extract as decision_context
     from .constraint_intake import actions as condition_actions
     pending,released=condition_actions(t)
@@ -340,7 +358,7 @@ def validate(fields, regions):
         ('portfolio_menu',{'supported'}),('capacity_mode',{'site'}),('execution_mode',{'fixed','optimize'}),
         ('constraint_action',{'include_bus','include_boiler','allow_mix'}),
         ('uptake_basis',{'needs_recheck','planned_scenario','confirmed_execution'}),('cost_detail',{'total_project_breakdown'}),
-        ('view_purpose',{'budget','effects','target','comparison','evidence'})]:
+        ('view_purpose',{'budget','effects','target','comparison','evidence','capacity'})]:
         if key in fields and fields[key] not in allowed:raise ValueError('실행 정책의 비교 조건을 확인해 주세요.')
     if fields.get('support_mode') not in (None,'requirements_v1'):raise ValueError('필요 지원규모의 계산 버전을 확인하세요.')
     if fields.get('evidence_preference') not in (None,'observed_only','scenario_allowed'):raise ValueError('자료의 사용 범위를 확인하세요.')
@@ -354,7 +372,8 @@ def validate(fields, regions):
     if 'gas_price_krw_m3' in fields and not 0<=fields['gas_price_krw_m3']<=1_000_000:raise ValueError('가스 변동단가는0~100만원/m³입니다.')
     from .funding_intake import validate_fields
     from .policy_focus import validate as validate_focus
-    validate_fields(fields);validate_focus(fields)
+    from .capacity_intake import validate as validate_capacity
+    validate_fields(fields);validate_focus(fields);validate_capacity(fields)
 
 
 def llm_patch(text, context, regions, config):
@@ -369,7 +388,7 @@ def llm_patch(text, context, regions, config):
     named_region=local_fields.get('region')
     candidate_regions=[r for r in regions if r['code']==named_region]
     portfolio_intent=local_route=='portfolio' or local_route is None and bool({'portfolio_goal','execution_mode','bus_capacity','boiler_capacity'}&context.keys())
-    intake_fields=FIELDS-{'support_mode','evidence_preference'}-CALENDAR_NUMBERS-CALENDAR_TEXT
+    intake_fields=FIELDS-{'support_mode','evidence_preference'}-CALENDAR_NUMBERS-CALENDAR_TEXT-CAPACITY_TEXT-CAPACITY_NUMBERS
     if portfolio_intent:
         intake_fields=(PORTFOLIO_NUMBERS|PORTFOLIO_TEXT|{'region','start','years','days','budget_million','objective','minimum_tonnes','primary_pollutant'}|
             {key+'_minimum_tonnes' for key in SPECIES_KEYS.values()})-{'portfolio_basis','portfolio_menu','budget_scope','capacity_mode','uptake_basis','boiler_applicants','cost_detail'}
@@ -393,6 +412,8 @@ def llm_patch(text, context, regions, config):
     protected.update({'portfolio_basis','portfolio_menu','budget_scope'})
     protected.update({'excluded_policies','included_policies'})
     protected.update({'uptake_basis','boiler_applicants','cost_detail'})
+    protected.update(CAPACITY_TEXT|CAPACITY_NUMBERS)
+    if local_fields.get('quantity_mode')=='support_count_v1' or context.get('quantity_mode')=='support_count_v1':protected.add('budget_million')
     protected.add('decision_context')
     protected.update({'unmodeled_conditions','released_conditions','waived_conditions','support_mode'})
     protected.update(CALENDAR_NUMBERS|CALENDAR_TEXT|{'evidence_preference'})

@@ -1,0 +1,198 @@
+{
+  "authored_before_intake_connection": true,
+  "not_blind_to_prior_144": true,
+  "questions": [
+    {
+      "id": "C01",
+      "question": "서울 강남구에서 저소득층 보일러 교체에5천만원을 쓰려는데 몇 가구를 지원할 수 있나요?",
+      "purpose": "count",
+      "issue": "public_budget"
+    },
+    {
+      "id": "C02",
+      "question": "보일러 지원에 쓸 수 있는 예산이3천만원이에요. 최대 몇 집까지 가능하죠?",
+      "purpose": "count",
+      "issue": "missing_region"
+    },
+    {
+      "id": "C03",
+      "question": "서울 강남구 보일러 한 대당 지원금을50만원으로 설계하면1억원으로 몇 대 지원할 수 있나요?",
+      "purpose": "count",
+      "issue": "user_unit_rate"
+    },
+    {
+      "id": "C04",
+      "question": "서울 강남구 보일러 교체에 총예산5천만원, 보일러 전용2천만원이면 몇 가구까지 지원하죠?",
+      "purpose": "count",
+      "issue": "earmarked"
+    },
+    {
+      "id": "C05",
+      "question": "서울 강남구 보일러 지원계획은100가구이고 예산은5천만원이에요. 몇 가구 지원이 가능한가요?",
+      "purpose": "count",
+      "issue": "fixed_plan_gap"
+    },
+    {
+      "id": "C06",
+      "question": "서울 강남구 보일러 신청이40가구인데 예산5천만원으로 몇 집이나 도울 수 있나요?",
+      "purpose": "count",
+      "issue": "applicants_not_eligibility"
+    },
+    {
+      "id": "C07",
+      "question": "서울 강남구 보일러 지원 적격 가구는40가구로 확인했어요.5천만원이면 몇 가구를 지원하죠?",
+      "purpose": "count",
+      "issue": "declared_eligible_cap"
+    },
+    {
+      "id": "C08",
+      "question": "서울 강남구 보일러 지원금 예산이59만9999원인데 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "below_one_unit"
+    },
+    {
+      "id": "C09",
+      "question": "서울 강남구 보일러 지원 예산60만원으로 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "exact_unit"
+    },
+    {
+      "id": "C10",
+      "question": "서울 강남구 보일러 지원 예산0원이면 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "zero_budget"
+    },
+    {
+      "id": "C11",
+      "question": "서울 강남구 보일러 지원에-5천만원이면 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "invalid_negative"
+    },
+    {
+      "id": "C12",
+      "question": "서울 강남구 보일러 지원 예산3천~5천만원이면 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "range_budget"
+    },
+    {
+      "id": "C13",
+      "question": "서울 강남구 보일러 전체 설치비5천만원으로 몇 가구 교체할 수 있나요?",
+      "purpose": "count",
+      "issue": "total_cost_not_grant"
+    },
+    {
+      "id": "C14",
+      "question": "서울 강남구 구비만5천만원인데 보일러 국비 매칭을 받으면 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "source_matching"
+    },
+    {
+      "id": "C15",
+      "question": "서울 강남구 보일러 운영비 포함5천만원이면 몇 가구 가능한가요?",
+      "purpose": "count",
+      "issue": "unknown_opex"
+    },
+    {
+      "id": "C16",
+      "question": "서울 강남구 보일러 지원금으로 몇 가구까지 가능한지, 대당60만원 참고로 신규 사업을 설계해주세요. 예산5천만원입니다.",
+      "purpose": "count",
+      "issue": "explicit_new_design"
+    },
+    {
+      "id": "C17",
+      "question": "서울 강남구에서 지금 신청 가능한 보일러 지원사업으로 몇 가구를 지원할 수 있나요? 예산은5천만원이에요.",
+      "purpose": "count",
+      "issue": "current_program_query"
+    },
+    {
+      "id": "C18",
+      "question": "서울 강남구에서 보일러와 단열을 함께5천만원으로 몇 가구 지원할 수 있나요?",
+      "purpose": "count",
+      "issue": "unsupported_combination"
+    },
+    {
+      "id": "C19",
+      "question": "서울 강남구 등유보일러 교체를5천만원으로 몇 가구 지원할 수 있나요?",
+      "purpose": "count",
+      "issue": "unsupported_fuel"
+    },
+    {
+      "id": "C20",
+      "question": "서울 강남구 어린이집 중앙보일러 교체에5천만원이면 몇 곳을 지원할 수 있나요?",
+      "purpose": "count",
+      "issue": "other_installation"
+    },
+    {
+      "id": "C21",
+      "question": "서울 강남구 전기버스 지원금1억원이면 몇 대 도입 가능하나요?",
+      "purpose": "count",
+      "issue": "other_technology"
+    },
+    {
+      "id": "C22",
+      "question": "포천시 노후 화물차 저감장치 지원에5천만원이면 몇 대 할 수 있나요?",
+      "purpose": "count",
+      "issue": "truck_program"
+    },
+    {
+      "id": "C23",
+      "question": "서울 강남구 보일러 지원 가능 가구 수만 보고 싶어요. 건강편익은 필요 없고 예산5천만원입니다.",
+      "purpose": "count",
+      "issue": "no_health_purpose"
+    },
+    {
+      "id": "C24",
+      "question": "서울 강남구 보일러 지원에5천만원이면 얼마나 많은 가구에 돌아갈까요?",
+      "purpose": "count",
+      "issue": "natural_quantity_phrase"
+    },
+    {
+      "id": "C25",
+      "question": "그83가구를 지원하면 NOx는 얼마나 줄어요?",
+      "purpose": "effect",
+      "issue": "purpose_switch"
+    },
+    {
+      "id": "C26",
+      "question": "서울 강남구 보일러100대를 바꾸면3년간 감축량이 얼마나 되나요?",
+      "purpose": "effect",
+      "issue": "fixed_effect"
+    },
+    {
+      "id": "C27",
+      "question": "서울 강남구 보일러1대당 실제 설치비가 얼마인가요?",
+      "purpose": "cost",
+      "issue": "unit_installation_price"
+    },
+    {
+      "id": "C28",
+      "question": "서울 강남구 보일러5천만원 투자의 B/C가 얼마인가요?",
+      "purpose": "welfare",
+      "issue": "economic_analysis"
+    },
+    {
+      "id": "C29",
+      "question": "서울 강남구 보일러 지원사업이 지난해 실제 몇 가구를 지원했나요?",
+      "purpose": "history",
+      "issue": "actual_beneficiaries"
+    },
+    {
+      "id": "C30",
+      "question": "서울 강남구 보일러100가구의 NOx 감축량과 필요한 지원금도 같이 계산해줘.",
+      "purpose": "effect",
+      "issue": "joint_count_and_effect"
+    },
+    {
+      "id": "C31",
+      "question": "서울 강남구 보일러 예산5천만원으로 PM2.5를 가장 많이 줄이는 대안을 골라줘.",
+      "purpose": "effect",
+      "issue": "effect_optimization"
+    },
+    {
+      "id": "C32",
+      "question": "보일러 몇 가구를 지원했는지 모르겠는데 지난 사업의 실제 효과를 평가해줘.",
+      "purpose": "history",
+      "issue": "retrospective_causal"
+    }
+  ]
+}

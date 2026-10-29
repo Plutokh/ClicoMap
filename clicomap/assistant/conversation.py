@@ -81,7 +81,28 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         from .novice_language import budget_reply
         value=budget_reply(text)
         if value is not None:patch['budget_million']=value
+    if pending=='unit_support_krw' and 'unit_support_krw' not in patch:
+        from .capacity_intake import unit_reply
+        value=unit_reply(text)
+        if value is not None:
+            patch['unit_support_krw']=value
+            if not re.search(r'예산|합계|총액',text):patch.pop('budget_million',None);patch.pop('tariff',None)
+    if simple and '%' in text and pending in ('boiler_quantity','boiler_capacity','bus_quantity','bus_capacity','boiler_applicants'):
+        prompt='신청 비율과 설치·지원 대수를 구분해야 합니다. 실제 효과를 계산할 가구·대수를 숫자로 알려주세요.'
+        s['fields']=old_fields;s['route']=old_route;s['clarification']=dict(prompt=prompt,choices=[],reason='비율 숫자를 실제 가구·대수로 자동 대입하지 않습니다.')
+        s['pending_recheck']=dict(keys=[pending],prompt=prompt,origin=(previous_recheck or {}).get('origin','model_missing_input'))
+        return _say(s,prompt)
     if simple and pending in NUMBERS:patch[pending]=float(simple[1])
+    from .capacity_intake import transition as capacity_transition
+    old_fields,patch,capacity_question=capacity_transition(old_fields,patch,text,previous_recheck,old)
+    if patch.get('quantity_mode') in ('effects_requested','support_count_v1'):route='portfolio'
+    if capacity_question:
+        capacity_question=deepcopy(capacity_question);capacity_field=capacity_question.pop('field','boiler_quantity');capacity_origin=capacity_question.pop('origin','capacity_effect_quantity')
+        s['fields']=old_fields|patch;s['route']='portfolio';s['question']=(s.get('question','')+'\n추가 조건: '+text)[-4000:]
+        s['extraction'].update(local_updates=deepcopy(patch),applied_fields=deepcopy(s['fields']))
+        s['clarification']=capacity_question
+        s['pending_recheck']=dict(keys=[capacity_field],prompt=capacity_question['prompt'],origin=capacity_origin)
+        return _say(s,capacity_question['prompt'])
     if previous_recheck and '신청 가구' in previous_recheck['prompt']:
         for uptake_key in ('boiler_quantity','boiler_capacity'):
             if previous_recheck['keys']==[uptake_key] and uptake_key in patch:
@@ -108,7 +129,12 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if text=='연단위로 비교':patch['start']=(old_fields.get('start') or today)[:4]+'-01-01'
     if text=='합산 공공지원금 예산으로 검토':
         from .portfolio import COST_INPUTS
-        for key in COST_INPUTS:old_fields.pop(key,None)
+        for key in COST_INPUTS:
+            if key!='unit_support_krw' or old_fields.get('quantity_mode')!='support_count_v1':old_fields.pop(key,None)
+    from .capacity_intake import PUBLIC_EFFECT_COST
+    if text==PUBLIC_EFFECT_COST:
+        old_fields.pop('unit_support_krw',None);patch.update(quantity_mode='effects_requested',budget_scope='public_support_reserve')
+        route='portfolio'
     if text=='연결된 차량 장치·LNG 보일러로 검토':
         old_fields.pop('execution_vehicle',None);old_fields.pop('execution_scope',None)
     if text=='효과만 먼저 보기':
@@ -123,6 +149,10 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     s['extraction']['local_updates']=deepcopy(patch)
     note=''
     direct_reply=text in prior_choices
+    if simple and pending in NUMBERS and pending!='budget_million':direct_reply=True
+    if pending=='unit_support_krw':
+        from .capacity_intake import unit_reply
+        if unit_reply(text) is not None:direct_reply=True
     if pending=='years' and set(patch)<={'years','group'} and patch.get('years') is not None and re.fullmatch(r'\d+\s*년(?:으로|동안|투자로)?',text):direct_reply=True
     if pending=='budget_million' and set(patch)=={'budget_million'} and re.fullmatch(r'[\d,.영공일이삼사오육칠팔구십백천만억조\s]+원',re.sub(r'^(?:예산|한도)\s*','',text)):direct_reply=True
     if pending in ('bus_quantity','boiler_quantity') and simple and set(patch)=={pending}:direct_reply=True
@@ -305,7 +335,12 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         return _say(s,note+evidence['prompt'])
     from .decision_context import clarification as decision_clarification
     decision=decision_clarification(f)
-    if decision:
+    quantity_only=f.get('quantity_mode')=='support_count_v1'
+    if decision and not (quantity_only and f.get('quantity_scope')=='financial_only_confirmed'):
+        if quantity_only:
+            from .capacity_intake import FINANCIAL_ONLY
+            decision=deepcopy(decision);decision['choices']=[FINANCIAL_ONLY]
+            decision['prompt']+=' 원래 기준의 판정과 별도로 재정상 지원 물량만 검토할 수도 있습니다.'
         s['clarification']=decision
         return _say(s,note+decision['prompt'])
     if unparsed_followup and not patch:

@@ -48,7 +48,7 @@ def _rows(result,trace):
         'calendar_end':('end','날짜'),'lead_months':('lead_months','달력 개월'),'gas_price_krw_m3':('gas_price_krw_m3','원/m³')}
     for key in sorted(fields):
         value=fields[key]
-        if key in ('portfolio_basis','portfolio_menu','capacity_mode','illustrative','reference_period','specialist_kind','support_mode','calendar_mode','calendar_recheck','funding_mode','funding_pending','execution_scope'):continue
+        if key in ('portfolio_basis','portfolio_menu','capacity_mode','illustrative','reference_period','specialist_kind','support_mode','calendar_mode','calendar_recheck','funding_mode','funding_pending','execution_scope','quantity_mode','quantity_basis','quantity_scope'):continue
         source=trace;past=False
         if key not in trace['local_updates'] and key not in trace['ai_updates']:
             for step in reversed(trace.get('steps',[])[:-1]):
@@ -73,6 +73,12 @@ def _rows(result,trace):
         if key.startswith('advisory_') and key.endswith('_fund_krw'):actual='참고 배분 · 명시적 전용 허용으로 한도 적용 제외';unit='원 참고액'
         if key=='execution_focus':actual=r.get('policy_focus');unit='비교 정책 범위'
         if key=='fund_transfer':actual='목적별 한도 해제 사용자 시나리오 · 실제 전용 권한 확인 전' if value=='allowed' else '목적별 재원 한도 유지'
+        if result['kind']=='capacity':
+            capacity_mapping={'boiler_capacity':'eligible_quantity_cap','boiler_quantity':'requested_quantity','boiler_applicants':'applicant_quantity','boiler_fund_krw':'boiler_fund_krw','unit_support_krw':'unit_support_krw'}
+            if key in capacity_mapping:actual=r[capacity_mapping[key]]
+            if key in ('boiler_capacity','boiler_quantity','boiler_applicants'):unit='가구 ·1가구1대 설계'
+            if key=='execution_focus':actual='가정용 LNG 보일러 지원금의 물량 산정'
+            if key in ('years','days','start','period_months','calendar_end','lead_days','lead_months','daily_km','speed_kmh','annual_gas_m3','reference_efficiency','vehicle_month','portfolio_goal','primary_pollutant','objective','execution_mode','vehicle_fund_krw'):actual='이번 재정상 지원 물량 산정에 미사용'
         display_value=value
         if result['kind']=='calendar':
             if key=='group':actual='실제 달력의 평가창'
