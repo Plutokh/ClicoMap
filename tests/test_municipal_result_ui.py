@@ -46,3 +46,28 @@ def test_municipal_welcome_examples_and_result_board_followup_history_reset(monk
     app.button(key='cw_new').click().run()
     assert not app.exception and 'cw_reviews' not in app.session_state
     assert app.session_state['llm_api_key']=='synthetic-session-key' and not app.get('download_button')
+
+
+def test_result_history_opens_for_calculated_region_and_does_not_change_result(monkeypatch):
+    from clicomap.dashboard import history_replay
+    import streamlit as st
+    seen=[]
+    def replay(region,names,project_kind):
+        seen.append(region)
+        st.write('과거 근거 지역 '+region)
+    monkeypatch.setattr(history_replay,'_dialog',replay)
+    monkeypatch.setattr(ui,'_settings',lambda:(None,False))
+    monkeypatch.setattr(ui,'_resources',lambda:(resources(),[]))
+    monkeypatch.setattr(ui,'_observed_context',lambda *args:context())
+    app=AppTest.from_string('from clicomap.dashboard.conversation_workspace import render\nrender()',default_timeout=60).run()
+    app.chat_input(key='cw_message').set_value('서울 강남구에서 이틀 동안 예산 2천만원으로 차량 운행제한과 사업장 가동조정을 비교해줘').run()
+    next(b for b in app.button if b.label=='설명용 목표·비용 가정 사용').click().run()
+    assert not app.exception
+    before=app.session_state['cw_state']['result']['seal']
+    app.button(key='pw_history_replay_open').click().run()
+    assert not app.exception and seen[-1]=='11680'
+    assert app.session_state['cw_state']['result']['seal']==before
+    app.chat_input(key='cw_message').set_value('예산 5천만원').run()
+    assert not app.exception
+    assert not app.session_state['_past_evidence_open']
+    assert app.session_state['cw_state']['result']['seal']!=before

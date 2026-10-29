@@ -120,6 +120,17 @@ def render(review):
             st.caption(f"유효 {sum(m['valid_days'] for m in months):,}/{sum(m['expected_days'] for m in months):,}일. 결측을 보간하지 않으며 기상·측정소 차이를 정책 인과효과로 해석하지 않습니다.")
             with st.expander('관측 완결성·출처'):_table(months);st.json(h.get('source',{}),expanded=False)
         else:st.info(h.get('reason') or '해당 지역의 관측 자료를 확인하세요.')
+        # The detailed replay is an independent exploration of the same region.
+        # Never carry an open dialog into a different frozen calculation.
+        region=h.get('region')
+        if region:
+            identity=(result['seal'],region)
+            if st.session_state.get('_cw_history_replay_identity')!=identity:
+                st.session_state['_past_evidence_open']=False
+                st.session_state['_cw_history_replay_identity']=identity
+            st.caption('과거 사례·농도·기상·모델 재현을 별도로 살펴볼 수 있습니다. 현재 정책의 효과나 미래 농도를 검증한 결과는 아닙니다.')
+            from .history_replay import render as render_history_replay
+            render_history_replay(region,{region:b['region']})
     def evidence():
         _heading('E','질문 해석·효과 근거·가정','AI 추출값과 계산 전달값을 구분하고 미확보 자료의 영향을 확인')
         _lineage(review)
