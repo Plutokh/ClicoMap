@@ -28,7 +28,7 @@ def test_spaced_and_revised_money_is_one_current_budget(monkeypatch,phrase,value
     assert llm_patch(phrase,{},REGIONS,object())[1]['budget_million']==value
     if '말고' in phrase or '대신' in phrase:
         stub(monkeypatch,[dict(key='budget_million',value=100,quote=phrase)])
-        with pytest.raises(ValueError):llm_patch(phrase,{},REGIONS,object())
+        assert 'budget_million' not in llm_patch(phrase,{},REGIONS,object())[1]
 
 
 def test_corrected_minimum_uses_latest_mass_and_ai_cannot_restore_negated_target(monkeypatch):
@@ -149,12 +149,44 @@ def stub(monkeypatch,updates):
     monkeypatch.setattr(provider,'request_json',lambda *a,**k:dict(route='portfolio',updates=updates))
 
 
+@pytest.mark.parametrize('value',['서울 강남구','서울특별시 강남구','11680'])
+def test_ai_region_names_are_resolved_against_grounded_quote(monkeypatch,value):
+    text='서울 강남구 1년 예산 5천만원으로 NOx를 최대한 줄여줘'
+    stub(monkeypatch,[dict(key='region',value=value,quote='서울 강남구')])
+    with capture_audit() as trace:_,fields=llm_patch(text,{},REGIONS,object())
+    assert fields['region']=='11680' and trace[-1]['status']=='accepted'
+
+
+@pytest.mark.parametrize('value,quote,text',[
+    ('부산 남구','울산 남구','울산 남구의 정책'),
+    ('남구','남구','남구의 정책'),
+    ('서울 강남구','서울특별시 강남구','서울특별시 강남구와 부산광역시 남구 비교'),
+])
+def test_ai_region_names_do_not_bypass_ambiguous_or_conflicting_grounding(monkeypatch,value,quote,text):
+    stub(monkeypatch,[dict(key='region',value=value,quote=quote)])
+    with pytest.raises(ValueError):llm_patch(text,{},REGIONS,object())
+
+
 def test_grounded_ai_physical_data_enters_fields_with_audit(monkeypatch):
     text='버스가 하루에80km씩 운행한다는 걸 적용해줘'
     stub(monkeypatch,[dict(key='daily_km',value=80,quote='하루에80km씩')])
     with capture_audit() as trace:route,f=llm_patch(text,{},REGIONS,object())
     assert route=='portfolio' and f['daily_km']==80
     assert trace==[dict(key='daily_km',value=80,quote='하루에80km씩',status='accepted',reason='원문·단위·지원 범위를 확인함')]
+
+
+def test_ai_wrong_budget_is_rejected_while_confirmed_local_budget_and_other_ai_fields_survive(monkeypatch):
+    from clicomap.assistant.conversation import new_state,respond
+    from portfolio_support import resources
+    text='서울 강남구 1년 예산 5천만원으로 NOx를 최대한 줄여줘'
+    stub(monkeypatch,[dict(key='region',value='서울 강남구',quote='서울 강남구'),
+        dict(key='years',value=1,quote='1년'),dict(key='budget_million',value=5,quote='5천만원'),
+        dict(key='portfolio_goal',value='NOx',quote='NOx')])
+    s=respond(new_state(),text,resources(),use_llm=True,config=object(),today='2026-10-29')
+    assert s['fields']['region']=='11680' and s['fields']['budget_million']==50
+    assert s['extraction']['interpreter']=='compatible_llm'
+    assert any(p['key']=='budget_million' and p['status']=='rejected' for p in s['extraction']['proposals'])
+    assert s['clarification'] and not s['result']
 
 
 @pytest.mark.parametrize('text,key,value,quote',[
@@ -166,7 +198,9 @@ def test_grounded_ai_physical_data_enters_fields_with_audit(monkeypatch):
 def test_ai_quoted_span_must_support_value_units_and_goal(monkeypatch,text,key,value,quote):
     stub(monkeypatch,[dict(key=key,value=value,quote=quote)])
     with capture_audit() as trace:
-        with pytest.raises(ValueError):llm_patch(text,{},REGIONS,object())
+        if key=='budget_million':assert key not in llm_patch(text,{},REGIONS,object())[1]
+        else:
+            with pytest.raises(ValueError):llm_patch(text,{},REGIONS,object())
     assert trace[-1]['status']=='rejected'
 
 
