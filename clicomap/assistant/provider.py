@@ -4,13 +4,16 @@ from enum import Enum
 import json
 import math
 import os
+from pathlib import Path
 import re
+import tempfile
 from urllib.error import HTTPError,URLError
 from urllib.parse import urlsplit,urlunsplit
 from urllib.request import Request,HTTPRedirectHandler,build_opener
 
 CAMPUS_BASE_URL='http://chat.융인.서버.한국/api'
 CAMPUS_MODEL='Qwen3.8-Flash-Next-NVFP4'
+LOCAL_CONFIG_PATH=Path(__file__).resolve().parents[2]/'.streamlit'/'assistant.local.json'
 
 
 class ProviderErrorCode(str,Enum):
@@ -103,6 +106,38 @@ def environment_connection():
 def configured():
     try:environment_connection();return True
     except ValueError:return False
+
+
+def local_connection():
+    """Read only the dedicated machine-local configuration, never log its contents."""
+    try:
+        data=json.loads(LOCAL_CONFIG_PATH.read_text(encoding='utf-8'))
+        if not isinstance(data,dict) or set(data)!={'base_url','model','api_key','protocol'}:return None
+        return connection(data['base_url'],data['model'],data['api_key'],data['protocol'])
+    except (OSError,ValueError,TypeError,KeyError):return None
+
+
+def default_connection():
+    """An explicitly configured server environment takes precedence over local setup."""
+    if configured():return environment_connection()
+    return local_connection()
+
+
+def save_local_connection(config):
+    config=connection(config.base_url,config.model,config.api_key,config.protocol)
+    LOCAL_CONFIG_PATH.parent.mkdir(parents=True,exist_ok=True)
+    name=None
+    try:
+        fd,name=tempfile.mkstemp(prefix='.assistant-',suffix='.tmp',dir=LOCAL_CONFIG_PATH.parent)
+        with os.fdopen(fd,'w',encoding='utf-8') as stream:
+            json.dump(dict(base_url=config.base_url,model=config.model,api_key=config.api_key,protocol=config.protocol),stream,ensure_ascii=False)
+        os.replace(name,LOCAL_CONFIG_PATH)
+    finally:
+        if name and os.path.exists(name):os.unlink(name)
+
+
+def delete_local_connection():
+    LOCAL_CONFIG_PATH.unlink(missing_ok=True)
 
 def _loads(text):
     def reject(value):raise ValueError('Invalid number')

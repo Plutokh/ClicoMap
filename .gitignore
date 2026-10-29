@@ -26,6 +26,8 @@ desktop.ini
 **/secrets.toml
 .streamlit/secrets.toml
 clicomap/.streamlit/secrets.toml
+.streamlit/assistant.local.json
+.streamlit/.assistant-*.tmp
 
 # Generated databases (recreated by DB/06_verify_catalogs.py)
 *.duckdb
