@@ -38,17 +38,18 @@ def intake(text):
         if year is None:
             digits=re.search(r'\d+',name);year=int(digits[0])-1 if digits else None
         if year is not None:stage[year]=int(round(number_value(m[2])))
-    timing={};issues=[]
+    timing={};issues=[];timing_spans=[]
     patterns={
       'lead_months':r'(?:설치\s*준비|준비\s*기간|준공까지|납품까지)\s*(?:은|는|이|가|:)?\s*(\d+)\s*개월',
       'lag_months':r'(?:효과\s*지연\s*(?:기간)?\s*(?:은|는|이|가|:)?|효과가?\s*나타나기까지)\s*(\d+)\s*개월',
       'ramp_months':r'(?:상승\s*시간상수|반응\s*시간상수)\s*(?:은|는|이|가|:)?\s*(\d+(?:\.\d+)?)\s*개월',
       'life_months':r'수명\s*(?:은|는|이|가|을|:)?\s*(\d+)\s*(개월|년)'}
     for key,pattern in patterns.items():
-        values=[float(m[1])*(12 if key=='life_months' and m[2]=='년' else 1) for m in re.finditer(pattern,text)]
+        matches=list(re.finditer(pattern,text));timing_spans.extend(m.span() for m in matches)
+        values=[float(m[1])*(12 if key=='life_months' and m[2]=='년' else 1) for m in matches]
         if len(set(values))>1:issues.append('여러 사업의 '+key+' 값을 정책별 계획표에서 구분해 주세요.')
         elif values:timing[key]=values[0] if key=='ramp_months' else int(values[0])
-    return dict(annual_budgets=stage,features=features(text),timing=timing,issues=issues)
+    return dict(annual_budgets=stage,features=features(text),timing=timing,issues=issues,timing_spans=timing_spans)
 
 def try_respond(state,text,resources,*,today):
     old=state or {};active=old.get('route')=='pathway'
@@ -60,7 +61,11 @@ def try_respond(state,text,resources,*,today):
     if prior:s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=prior)])[-10:]
     s['result']=None;s['revision']+=1;s['route']='pathway';s['question']=(s.get('question','')+'\n'+text).strip()[-4000:]
     s['messages'].append(dict(role='user',content=text))
-    _,patch,issues=local(text,resources.get('regions',[]));inputs=intake(text)
+    inputs=intake(text);period_text=list(text)
+    # Labeled lead/response/lifetime durations are not competing evaluation
+    # windows. The original text and explicit clocks remain in the audit.
+    for a,b in inputs['timing_spans']:period_text[a:b]=' '*(b-a)
+    _,patch,issues=local(''.join(period_text),resources.get('regions',[]))
     previous_fields=s.get('fields',{})
     draft=deepcopy(previous_fields.get('pathway_draft',{}));draft.setdefault('annual_budgets',{});draft['annual_budgets'].update(inputs['annual_budgets'])
     for source,target in [('region','region'),('years','years'),('portfolio_goal','goal'),('primary_pollutant','goal')]:
@@ -88,10 +93,12 @@ def try_respond(state,text,resources,*,today):
 def calculate(state,request):
     from clicomap.planning.policy_pathways import assess
     from clicomap.reporting.policy_pathways import result
+    from clicomap.planning.pathway_comparison import build
+    original=deepcopy(request);request=deepcopy(request);options=request.pop('comparisons',[])
     s=deepcopy(state);previous=s.get('result')
     if previous:s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=previous)])[-10:]
-    s['revision']+=1;s['route']='pathway';s['result']=result(assess(request),s.get('question','기간별 정책 실행계획'))
-    s['fields']={'pathway_request':deepcopy(request),'pathway_draft':deepcopy(s.get('fields',{}).get('pathway_draft',{}))}
+    s['revision']+=1;s['route']='pathway';s['result']=result(assess(request),s.get('question','기간별 정책 실행계획'),build(request,options),options)
+    s['fields']={'pathway_request':original,'pathway_draft':deepcopy(s.get('fields',{}).get('pathway_draft',{}))}
     s['fields']['pathway_draft'].update(region=request['region'],goal=request['goal'],years=max(1,(request['months']+11)//12),annual_budgets={y:sum(request['budget_krw'][y*12:(y+1)*12]) for y in range((request['months']+11)//12)})
     s['clarification']=None;s['messages'].extend([dict(role='user',content='표에 정리한 실행 조건으로 계산해줘.'),dict(role='assistant',content=s['result']['summary'])]);s['messages']=s['messages'][-40:]
     return s

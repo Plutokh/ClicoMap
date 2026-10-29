@@ -3,7 +3,7 @@ from clicomap.dashboard import conversation_workspace as ui
 from calendar_support import resources
 from clicomap.dashboard.conversation_history import HistoryStore,new_id
 
-QUESTION='서울 강남구 보일러 지원을 3년간 첫해 3천만원, 둘째 해 6천만원, 셋째 해 1억원으로 단계적으로 확대하면 비용과 효과가 어떻게 달라져?'
+QUESTION='서울 강남구 보일러 지원을 3년간 첫해 3천만원, 둘째 해 6천만원, 셋째 해 1억원으로 단계적으로 확대해줘. 설치 준비1개월, 효과 지연6개월, 상승 시간상수3개월, 수명5년으로 검토해줘.'
 
 def app(monkeypatch):
     monkeypatch.setattr(ui,'_settings',lambda:(None,False))
@@ -14,12 +14,17 @@ def test_staged_question_review_calculation_downloads_and_reopened_history(monke
     a=app(monkeypatch);a.chat_input(key='cw_message').set_value(QUESTION).run()
     assert not a.exception
     assert a.session_state['cw_state']['route']=='pathway'
+    assert '평가 개월 수가 여러' not in a.session_state['cw_state']['clarification']['prompt']
     assert a.session_state['cw_state']['fields']['pathway_draft']['annual_budgets']=={0:30000000,1:60000000,2:100000000}
     a.selectbox(key='pathway_focus_1').select('boiler').run();assert not a.exception
+    a.multiselect(key='pathway_comparisons_1').select('zero_lag').run();assert not a.exception
     a.button(key='pathway_run_1').click().run()
     assert not a.exception and a.session_state['cw_view']=='결과'
     state=a.session_state['cw_state'];result=state['result'];assert result['kind']=='pathway'
+    assert len(result['comparison_documents'])==1
     assert result['document']['request']['budget_krw'][::12]==[30000000,60000000,100000000]
+    p=result['document']['request']['policies'][0]
+    assert (p['lead_months'],p['lag_months'],p['ramp_months'],p['life_months'])==(1,6,3.,60)
     assert len(a.get('download_button'))==3
     store=HistoryStore(tmp_path/'pathway.sqlite3');owner,thread=new_id(),new_id();store.save(owner,thread,state,{},state['messages'])
     analysis=store.analyses(owner)[0];reopened=store.load(owner,analysis['id'],analysis=True)

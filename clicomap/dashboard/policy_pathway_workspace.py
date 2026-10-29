@@ -15,7 +15,7 @@ def _display_frame(rows):
     frame=pd.DataFrame(rows)
     for col in frame:
         vals=frame[col].dropna()
-        if any(isinstance(x,str) for x in vals) and any(type(x) in (int,float) for x in vals):frame[col]=frame[col].map(lambda x:'' if _empty(x) else str(x))
+        if any(isinstance(x,str) for x in vals) and any(type(x) in (int,float) for x in vals):frame[col]=frame[col].map(lambda x:'' if _empty(x) else f'{x:,.3f}' if type(x) in (int,float) else str(x))
     return frame
 def _empty(v):return v is None or isinstance(v,float) and math.isnan(v)
 def _int(v,label):
@@ -183,6 +183,9 @@ def _render_inputs(state,resources,on_ready):
             observed=st.data_editor(pd.DataFrame(orows,columns=['판단월차','지표','값','구분','출처']),num_rows='dynamic',hide_index=True,key='pathway_observations_'+suffix,column_config={'구분':st.column_config.SelectboxColumn(options=['observed','scenario'])},width='stretch')
             req['observations']=[dict(month=_int(e['판단월차'],'판단 월')-1,indicator=str(e['지표']),value=float(e['값']),basis=e['구분'],source=str(e['출처'])) for e in observed.to_dict('records')]
         req['mode']={'예산 내 누적 감축 최대':'max_reduction','목표 달성 최소 지출':'min_cost','지정한 설치계획 평가':'evaluate'}[mode]
+        from clicomap.planning.pathway_comparison import OPTIONS
+        req['comparisons']=st.multiselect('추가 실행 경로·민감도 비교(최대3개)',list(OPTIONS),default=saved.get('comparisons',[]) if saved else [],format_func=lambda x:OPTIONS[x][0],max_selections=3,key='pathway_comparisons_'+suffix)
+        for flag in req['comparisons']:st.caption(OPTIONS[flag][1])
         st.caption('상승개월은 지수 반응의 시간상수입니다. 0이면 지연 이후 즉시 반응합니다. 전체 사업비는 공개 지원금보다 넓은 범위입니다. 효과 미확보 물질을0으로 간주하지 않습니다.')
         for p in req['policies']:st.caption(p['name']+' · '+p['effect_basis']+' '+p['cost_basis'])
         st.download_button('현재 사업 입력 저장',json.dumps(req,ensure_ascii=False,indent=2),'policy-pathway-input.json','application/json',key='pathway_draft_export_'+suffix)
@@ -192,12 +195,22 @@ def _render_inputs(state,resources,on_ready):
 
 def render_result(result):
     from clicomap.assistant.conversation_models import validate_result
-    validate_result(result);d=result['document'];tab=tables(d);goal=d['request']['goal']
+    validate_result(result);d=result['document'];tab=result['tables'];goal=d['request']['goal']
     st.subheader(result['title']);st.info(result['summary'])
     a,b,c=st.columns(3);a.metric('평가창 지출',f'{d["nominal_spend_krw"]:,.0f}원');b.metric('할인 지출',f'{d["discounted_spend_krw"]:,.0f}원');c.metric('평가창 밖 관리비 참고',f'{d["tail_operation_krw"]:,.0f}원')
     if d['request']['cost_scope']=='public_support':st.caption('위 금액은 공공지원 지출 범위입니다. 공개 참고의 추가 월 관리지원0원은 실제 설비 운영비가0원이라는 뜻이 아닙니다. 전체 설치·민간 부담·운영비는 별도입니다.')
     increases=[s for s,v in d['totals'].items() if v['low_kg'] is not None and v['low_kg']<0]
     if increases:st.warning('함께 확인할 배출 증가 가능 물질: '+', '.join(increases)+'. 음수 순감축량은 배출 증가이며 NOx 감축과 상쇄해 숨기지 않았습니다.')
+    if result.get('comparison_documents'):
+        with st.container(border=True):
+            rows=tab['실행 경로·민감도 비교']
+            goal_column=st.column_config.TextColumn('누적 최소 (kg)') if any(isinstance(x['누적최소_kg'],str) for x in rows) else st.column_config.NumberColumn('누적 최소 (kg)',format='%.3f')
+            st.markdown('**실행 경로·민감도 비교**');st.dataframe(_display_frame(rows),hide_index=True,width='stretch',column_config={'누적최소_kg':goal_column,'지출_원':st.column_config.NumberColumn('지출 (원)',format='%.0f'),'할인지출_원':st.column_config.NumberColumn('할인 지출 (원)',format='%.0f')})
+            fig=go.Figure()
+            for label,doc in [('현재 입력 계획',d),*((x['name'],x['document']) for x in result['comparison_documents'])]:
+                if doc['totals'][goal]['low_kg'] is not None:fig.add_trace(go.Scatter(x=[m['month'] for m in doc['monthly']],y=[m['cumulative_low_kg'][goal] for m in doc['monthly']],mode='lines',name=label))
+            fig.update_layout(height=280,yaxis_title=goal+' 누적 직접 순감축 kg');st.plotly_chart(style_fig(fig),theme=None,width='stretch',key='pathway_comparison_chart')
+            st.caption('참고안은 표시한 교부·시차 가정을 바꾼 별도 조건입니다. 원래 재원 조건에서 실행할 수 있는 안이나 실제 미래 예측으로 해석하지 않습니다.')
     left,right=st.columns(2)
     with left,st.container(border=True):
         st.markdown('**월별 신규 설치와 예산**');st.dataframe(tab['연차별 재정·설치 원장'],hide_index=True,width='stretch')
