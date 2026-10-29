@@ -586,8 +586,68 @@
       "status": "partially_improved",
       "verification": "round18;explanation-purpose-review;tests/test_policy_explanations.py;tests/test_policy_explanations_ui.py;actual8782 mixed question",
       "remaining": "규칙 기반으로 지원되는 설명은 제한적이며 임의의 자연어와 실제 LLM의 정확도는 입증되지 않음. 설명에서 수치 계산이나 현장 인과효과를 만들어 내지 않는다."
+    },
+    {
+      "id": "S15",
+      "priority": "P0",
+      "kind": "explanation_scope_loss",
+      "cases": [
+        "N044",
+        "combined_heat_scope"
+      ],
+      "problem": "보일러와 단열의 단독 설명 뒤 추가 조건을 입력하면 요청하지 않은 두 후보로 대체될 수 있음",
+      "required_fix": "복합 정책 설명의 범위를 후속 대화와 복원된 이력에서 보존하고 명시적 새 정책에서만 전환",
+      "status": "repaired_with_regressions",
+      "verification": "test_requested_policy_scope.py;test_policy_explanations.py;full f0d4f1b pytest 발견 후 회귀 재검사",
+      "remaining": "단열 결합의 효과와 비용은 현장 자료를 확보해야 계산할 수 있음."
+    },
+    {
+      "id": "S16",
+      "priority": "P0",
+      "kind": "vehicle_mechanism_substitution",
+      "cases": [
+        "T19",
+        "V01",
+        "V02",
+        "V04",
+        "V08",
+        "V15",
+        "V16"
+      ],
+      "problem": "일반 차량 개선, 조기폐차나 장치 개조를 차량 운행제한으로 치환하거나 통행 감소 금지를 놓침",
+      "required_fix": "명시적 제한만 선택하고 모호한 수단·차종을 재확인; 조기폐차는 다른 모형으로 대체하지 않음; 제외와 이중 부정을 구분",
+      "status": "partially_improved",
+      "verification": "vehicle-and-context-review;test_vehicle_policy_semantics.py;test_novice_policy_constraints.py;actual8782 conditions review",
+      "remaining": "규칙 기반 한국어 표현은 모든 표현을 포괄하지 않음. 조기폐차·공공 보유 차량 적격성 모형과 실제 현장 자료는 미연결."
+    },
+    {
+      "id": "S17",
+      "priority": "P0",
+      "kind": "ungrounded_ai_policy",
+      "cases": [
+        "vehicle_ai_policy_quote"
+      ],
+      "problem": "AI가 차량이라는 단어만 인용해 원문에 없는 차량 운행제한을 제안해도 정책 필드로 수용될 수 있음",
+      "required_fix": "정책 필드는 로컬의 명시적 원문 근거로만 설정하고 AI 단독 제안은 기록 후 미적용",
+      "status": "repaired_with_regressions",
+      "verification": "test_vehicle_policy_semantics.py::test_policy_proposals_need_local_grounding;test_novice_policy_constraints.py",
+      "remaining": "모의 응답 검사이며 실제 LLM API의 모든 표현·모델에 대한 정확도 검증은 아님."
+    },
+    {
+      "id": "S18",
+      "priority": "P1",
+      "kind": "fiscal_and_ownership_constraint",
+      "cases": [
+        "T19",
+        "V12"
+      ],
+      "problem": "특정 연도에만 집행할 예산과 공공 차량 보유·적격 대상이 일반 예산·차량군과 혼동될 수 있음",
+      "required_fix": "연도별 집행·이월과 소유·적격 물량 미확인을 조건으로 유지",
+      "status": "partially_improved",
+      "verification": "test_vehicle_policy_semantics.py;test_funding_intake.py;actual8782 region11680 budget100 year1",
+      "remaining": "실제 회계연도별 지출·이월, 공공 차량 잔여 물량과 보조 대상 여부를 수집해야 정책 가능성을 판단할 수 있음."
     }
   ],
-  "latest_evaluation": "round18/summary.json",
+  "latest_evaluation": "round20/summary.json",
   "not_a_solution_rate": true
 }

@@ -47,6 +47,14 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     prior_prompt=(s.get('clarification') or {}).get('prompt','')
     prior_choices=(s.get('clarification') or {}).get('choices',[])
     old_fields=deepcopy(s.get('fields',{}));old_route=s.get('route')
+    if 'vehicle_scope' in old_fields.get('unmodeled_conditions','').split('|') and text=='공개 근거·대용값으로 예비 비교':
+        prompt='차량을 어떤 방식으로 개선하려고 하나요? 차량 교체, 배출저감장치 설치, 운행제한 중 검토할 수단과 대상 차종을 알려주세요.'
+        s['clarification']=dict(prompt=prompt,choices=[],reason='대용값 동의로 미확인 정책 수단을 결정하지 않습니다.')
+        return _say(s,prompt)
+    if s.get('explanation_only_scope') and (re.search(r'새\s*질문|처음부터',text) or
+            re.search(r'차량\s*(?:운행)?\s*(?:제한|규제)|통행\s*규제|사업장\s*가동\s*조정',text)
+            and not re.search(r'단열|창호|같이|함께|추가',text)):
+        old_fields.pop('execution_scope',None);s.pop('explanation_only_scope',None)
     steps=deepcopy(s.get('extraction_history',[]))
     if s.get('extraction'):steps.append({k:deepcopy(v) for k,v in s['extraction'].items() if k!='prior_steps'})
     s['extraction_history']=steps[-12:]
@@ -214,7 +222,9 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
         route=old_route;patch.pop('policy',None)
     unparsed_followup=bool(old_route and route is None and not patch and not fresh and text not in choices)
     if unparsed_followup:route=old_route
-    changed=(old_route is not None and route!=old_route) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
+    from .vehicle_policy_intake import explicit_selection
+    resolving_vehicle_scope=('vehicle_scope' in old_fields.get('unmodeled_conditions','').split('|') and explicit_selection(text))
+    changed=(old_route is not None and route!=old_route and not resolving_vehicle_scope) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
     if patch.get('region') and old_fields.get('region') and patch['region']!=old_fields['region'] and not re.search(r'같은\s*조건|지역만|지역을.*바',text):changed=True
     if changed:
         pending_scope={k:old_fields[k] for k in {'unmodeled_conditions','waived_conditions','evidence_preference','decision_context','execution_vehicle','execution_scope',*FUND_NUMBERS,*FUND_TEXT} if k in old_fields} if not fresh else {}
@@ -257,6 +267,7 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
         for proposal in s['extraction']['proposals']:
             if proposal.get('key')=='policy':proposal.update(status='ignored',reason='사용자가 명시적으로 제외한 정책')
     pending_conditions=unpack(old_fields.get('unmodeled_conditions'))|unpack(patch.get('unmodeled_conditions'))
+    if explicit_selection(text):pending_conditions.discard('vehicle_scope')
     released=unpack(patch.pop('released_conditions',None));pending_conditions-=released
     waived=(unpack(old_fields.get('waived_conditions'))|released)-pending_conditions
     if waived or released or 'waived_conditions' in old_fields:
@@ -363,6 +374,12 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
         return _say(s,prompt)
     from .constraint_intake import clarification as condition_clarification
     condition=condition_clarification(unpack(f.get('unmodeled_conditions')))
+    pending_for_question=unpack(f.get('unmodeled_conditions'))
+    if condition and 'vehicle_scope' in pending_for_question:
+        prompt='차량을 어떤 방식으로 개선하려고 하나요? 차량 교체, 배출저감장치 설치, 운행제한 중 검토할 수단과 대상 차종을 알려주세요.'
+        other_conditions=condition_clarification(pending_for_question-{'vehicle_scope'})
+        if other_conditions:prompt+=' '+other_conditions['prompt']
+        condition=dict(prompt=prompt,choices=[],reason='원문에 없는 차량 정책을 임의로 선택하지 않습니다.')
     if condition:
         s['clarification']=condition
         return _say(s,note+condition['prompt'])

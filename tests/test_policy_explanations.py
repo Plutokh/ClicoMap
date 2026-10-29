@@ -97,6 +97,20 @@ def test_new_numeric_request_after_standalone_explanation_starts_with_its_own_sc
     assert '공사장' not in s['question']
 
 
+def test_combined_heat_explanation_scope_survives_history_and_new_policy_can_replace_it():
+    from clicomap.dashboard.conversation_history import snapshot
+    r=resources();s=respond(new_state(),'보일러 교체와 주택 단열 보강을 같이 하면 효과를 두 번 계산하게 되나요?',r,today='2026-10-29')
+    assert s['explanation_only_scope']=='combined_heat_measures'
+    restored=snapshot(s,{},s['messages'])['state']
+    assert restored['fields']['execution_scope']=='outside_supported_menu'
+    for q in ('서울 강남구','3년 동안','예산 5천만원'):
+        restored=respond(restored,q,r,today='2026-10-29')
+        assert not restored['result'] and restored['fields']['execution_scope']=='outside_supported_menu'
+    restored=respond(restored,'새 질문입니다. 서울 강남구에서 차량 운행제한을 이틀 시행해줘.',r,today='2026-10-29')
+    assert not restored['fields'].get('execution_scope') and not restored.get('explanation_only_scope')
+    assert restored['fields']['policy']=='vehicle_restriction'
+
+
 def test_pure_explanation_never_calls_provider(monkeypatch):
     from clicomap.assistant import provider
     def fail(*args,**kwargs):raise AssertionError('provider should not be called for sourced explanation')

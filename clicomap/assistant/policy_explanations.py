@@ -8,7 +8,7 @@ SOURCES={
     'epa':('EPA · PM2.5 전구물질 지침(2019)','https://www.epa.gov/sites/default/files/2019-05/documents/transmittal_memo_and_pm25_precursor_demo_guidance_5_30_19.pdf'),
     'epa_roads':('US EPA · 포장도로 배출계수','https://www.epa.gov/sites/default/files/2020-10/documents/13.2.1_paved_roads.pdf'),
     'kdi':('KDI · 이전비용·경제성 용어','https://infrainfo.kdi.re.kr/pv/intrcn/termIntrcn.do'),
-    'seoul_road':('서울연구원 · 미세먼지 저감 위한 도로청소 개선방안(2018)','https://www.codil.or.kr/filebank/original/RK/OTKCRK190797/OTKCRK190797.pdf?stream=T'),
+    'seoul_road':('서울연구원 · 미세먼지 저감 위한 도로청소 개선방안(2019)','https://www.si.re.kr/bbs/view.do?key=2024100039&pstSn=1904230008'),
 }
 CARDS={
     'precursor_conversion':dict(
@@ -75,6 +75,10 @@ def explain_only(state,text,card):
     s=deepcopy(state or new_state());old=s.get('result')
     if old:s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=old)])[-10:]
     s['result']=None;s['revision']+=1
+    if card=='combined_heat_measures' and not s.get('route') and not s.get('question'):
+        # Preserve this combined-policy scope through parameter-only followups.
+        s['fields']['execution_scope']='outside_supported_menu'
+        s['explanation_only_scope']='combined_heat_measures'
     s['messages'].extend([dict(role='user',content=text),dict(role='assistant',content=render(card))]);s['messages']=s['messages'][-40:]
     s['explanation']=dict(version=VERSION,card=card,numeric_request_preserved=False)
     if s.get('clarification'):s['clarification']['reason']='위 설명은 기존 계산 조건을 변경하지 않았습니다. 이전 확인을 이어서 선택할 수 있습니다.'

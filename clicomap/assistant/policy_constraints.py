@@ -22,6 +22,8 @@ def policy_actions(text):
             elif re.match(prefix+r'(?:빼(?:고|줘|주세요|자)|제외|하지\s*말|시행하지\s*말|실행하지\s*말)',tail):action='exclude'
         if action=='exclude':excluded.add(key)
         elif action=='include':included.add(key)
+    from .vehicle_policy_intake import forbids_reduction
+    if 'vehicle_restriction' not in included and forbids_reduction(text):excluded.add('vehicle_restriction')
     return excluded,included
 
 

@@ -111,6 +111,7 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
             fields['days']=n
     n=_num(t,r'(?:향후\s*|앞으로\s*|기간\s*)?(-?\d+)\s*년\s*(?:간|동안|비교|투자|계획|예산|으로|$)')
     if n is None:n=_num(t,r'(?:향후|앞으로|기간)\s*(-?\d+)\s*년')
+    if n is None:n=_num(t,r'기간\s*(?:은|는|이|가|을|를)?\s*(-?\d+)\s*년(?:이야|입니다|이에요|예요|이요|으로|간|동안|$)')
     if n is not None and abs(n)<100:fields['years']=n
     if 'years' not in fields:
         value=natural_years(t)
@@ -118,7 +119,8 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
     if re.search(r'장기|전기차|전기버스|산업\s*저감시설|시설\s*투자',t):fields['group']='long'
     elif re.search(r'단기|차량.*(?:규제|제한)|통행.*규제|가동\s*조정|이틀|사흘',t):fields['group']='short'
     if 'years' in fields:fields['group']='long'
-    if re.search(r'차량|통행',t) and not re.search(r'사업장|산업|가동',t):fields['policy']='vehicle_restriction'
+    from .vehicle_policy_intake import explicit_restriction
+    if explicit_restriction(t) and not re.search(r'사업장|산업|가동',t):fields['policy']='vehicle_restriction'
     elif re.search(r'전기차|전기버스',t) and not re.search(r'산업|시설',t):fields['policy']='ev_transition'
     elif re.search(r'사업장|산업|가동',t) and not re.search(r'차량|통행|전기차',t):fields['policy']='industrial_control' if fields.get('group')=='long' else 'industrial_operation'
     from .policy_constraints import policy_actions
@@ -453,7 +455,7 @@ def llm_patch(text, context, regions, config):
     protected.update(CAPACITY_TEXT|CAPACITY_NUMBERS)
     protected.update(INVENTORY_PROXY_TEXT|FEASIBILITY_TEXT)
     if local_fields.get('quantity_mode')=='support_count_v1' or context.get('quantity_mode')=='support_count_v1':protected.add('budget_million')
-    protected.add('decision_context')
+    protected.update({'decision_context','policy'})
     protected.update({'unmodeled_conditions','released_conditions','waived_conditions','support_mode'})
     protected.update(CALENDAR_NUMBERS|CALENDAR_TEXT|{'evidence_preference'})
     protected.update(FUND_NUMBERS|FUND_TEXT|FOCUS_TEXT)
@@ -473,7 +475,7 @@ def llm_patch(text, context, regions, config):
         if v is None:
             record(k,v,q,'ignored','명시 값이 없음',known=True);continue
         if k in protected:
-            record(k,v,q,'ignored','감축률·비용·근거 사용 동의는 전용 로컬 확인이 필요함',known=True);continue
+            record(k,v,q,'ignored','해당 항목은 원문에 대한 로컬 확인이 필요함',known=True);continue
         if k=='region' and v is not None:
             matched=next((r for r in regions if r['code']==v),None)
             resolved=local(q,regions)[1].get('region')

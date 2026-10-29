@@ -135,7 +135,8 @@ def extract(text):
  if raw.get('aggregate_recheck') and specific:pending.append('aggregate')
  pending.extend(name+'_amount' for name in raw.get('amount_recheck',[]))
  annual=r'(?:예산|재원|지원금)\s*(?:은|는|이|가)?\s*(?:매년|연간)\s*'+MONEY_NUM+r'\s*(?:원|억)|(?:매년|연간)\s*(?:(?:차량|버스|보일러|운영|설치|공공|지원)\s*){0,3}(?:예산|재원|지원금)\s*(?:은|는|이|가)?\s*'+MONEY_NUM+r'\s*(?:원|억)'
- if re.search(annual,text):pending.append('annual_funds')
+ specific_year=r'20\d{2}\s*년(?:에|도에는|도에)?\s*(?:만|까지만|한해만).{0,25}(?:쓰|쓸|사용|집행|지출)'
+ if re.search(annual,text) or re.search(specific_year,text):pending.append('annual_funds')
  if pending:patch['funding_pending']='|'.join(sorted(set(pending)))
  if patch:
   patch['funding_mode']='earmarked_calendar_v1'
