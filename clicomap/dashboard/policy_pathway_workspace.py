@@ -223,6 +223,21 @@ def render_result(result):
             if d['totals'][s]['low_kg'] is not None:fig.add_trace(go.Scatter(x=[m['month'] for m in d['monthly']],y=[m['cumulative_low_kg'][s] for m in d['monthly']],name=s+' 경우 중 최소',mode='lines'))
         fig.update_layout(height=270,yaxis_title='누적 직접 순감축 kg');st.plotly_chart(style_fig(fig),theme=None,width='stretch',key='pathway_effect_chart')
         st.caption('준공·효과 지연 전에는 효과가 없고, 기존 설비는 신규 예산 중단 후에도 수명·가동률에 따라 작동합니다. 경우의 범위는 통계적 신뢰구간이 아닙니다.')
+    context=result.get('observation_context')
+    if context is not None:
+        with st.container(border=True):
+            st.markdown('**지역의 과거 관측**')
+            if context['monthly']:
+                fig=go.Figure(go.Scatter(x=[r['month'] for r in context['monthly']],y=[r['pm25'] for r in context['monthly']],mode='lines+markers',connectgaps=False))
+                fig.update_layout(height=240,yaxis_title='관측 PM2.5 (µg/m³)',margin=dict(l=5,r=5,t=10,b=5));st.plotly_chart(style_fig(fig),theme=None,width='stretch',key='pathway_observation_chart')
+                st.caption(f"유효 일값 {sum(r['valid_days'] for r in context['monthly']):,} / {sum(r['expected_days'] for r in context['monthly']):,}일")
+            if context['reason']:st.caption(context['reason'])
+            st.caption('과거 관측은 지역 대기농도의 배경 정보입니다. 입력한 정책의 미래 직접 배출 변화나 정책 인과효과로 사용하지 않습니다.')
+            with st.expander('관측의 출처와 완결성'):
+                st.dataframe(tab['지역의 과거 관측'],hide_index=True,width='stretch')
+                for note in context['notes']:st.write('• '+note)
+                source=context.get('source',{});url=source.get('url') if isinstance(source,dict) else None
+                if isinstance(url,str) and urlsplit(url).scheme in ('http','https'):st.link_button('과거 관측 출처 안내',url)
     st.markdown('**공동 물질·목표·성과 분기**');st.dataframe(_display_frame(tab['9종 공동 배출 변화']),hide_index=True,width='stretch')
     st.dataframe(tab['효과 발생 시점'],hide_index=True,width='stretch')
     for title in ('시점별 목표','성과 분기'):

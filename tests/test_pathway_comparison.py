@@ -30,6 +30,15 @@ def test_zero_lag_sensitivity_preserves_cost_scope_and_does_not_mutate_original(
     assert other['totals']['NOx']['low_kg']>result['document']['totals']['NOx']['low_kg']
     assert other['nominal_spend_krw']==result['document']['nominal_spend_krw']
 
+def test_observed_history_is_frozen_and_never_treated_as_policy_effect():
+    from municipal_support import context
+    r=request(12);observed=context();s=calculate(new_state(),r,observed);result=s['result']
+    assert result['observation_context']==observed and observed['policy_effect'] is False
+    assert '지역의 과거 관측' in exports(result)['html']
+    altered=deepcopy(result);altered['observation_context']['region']='31140'
+    altered.pop('seal');altered['seal']=fingerprint(altered)
+    with pytest.raises(ValueError):validate_result(altered)
+
 def test_funding_sensitivity_cannot_rewrite_frozen_history_or_conditional_funding():
     r=request(frozen_months=1);r['policies'][0]['orders'][0]=0
     with pytest.raises(ValueError,match='확정 과거'):requests(r,['front_budget'])

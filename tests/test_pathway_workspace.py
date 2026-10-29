@@ -2,12 +2,14 @@ from streamlit.testing.v1 import AppTest
 from clicomap.dashboard import conversation_workspace as ui
 from calendar_support import resources
 from clicomap.dashboard.conversation_history import HistoryStore,new_id
+from municipal_support import context
 
 QUESTION='서울 강남구 보일러 지원을 3년간 첫해 3천만원, 둘째 해 6천만원, 셋째 해 1억원으로 단계적으로 확대해줘. 설치 준비1개월, 효과 지연6개월, 상승 시간상수3개월, 수명5년으로 검토해줘.'
 
 def app(monkeypatch):
     monkeypatch.setattr(ui,'_settings',lambda:(None,False))
     monkeypatch.setattr(ui,'_resources',lambda:(resources(),[]))
+    monkeypatch.setattr(ui,'_observed_context',lambda *args:context())
     return AppTest.from_string('from clicomap.dashboard.conversation_workspace import render\nrender()',default_timeout=60).run()
 
 def test_staged_question_review_calculation_downloads_and_reopened_history(monkeypatch,tmp_path):
@@ -21,6 +23,8 @@ def test_staged_question_review_calculation_downloads_and_reopened_history(monke
     a.button(key='pathway_run_1').click().run()
     assert not a.exception and a.session_state['cw_view']=='결과'
     state=a.session_state['cw_state'];result=state['result'];assert result['kind']=='pathway'
+    assert result['observation_context']['available'] and result['observation_context']['policy_effect'] is False
+    assert 'pathway_observation_chart' in {c.key for c in a.get('plotly_chart')}
     assert len(result['comparison_documents'])==1
     assert result['document']['request']['budget_krw'][::12]==[30000000,60000000,100000000]
     p=result['document']['request']['policies'][0]

@@ -18,7 +18,7 @@ def tables(doc):
     timing=[dict(정책=p['name'],준비개월=p['lead_months'],효과지연개월=p['lag_months'],상승시간상수개월=p['ramp_months'],상승함수만90퍼센트_준공후월=p['lag_months']+max(0,math.ceil(p['ramp_months']*math.log(10))-1),수명개월=p['life_months'],구분='상승함수의 이론상 시점. 가동률·저하·계절·보장거리·실측 성과와 별도') for p in doc['request']['policies']]
     return {'연차별 재정·설치 원장':list(annual.values()),'9종 공동 배출 변화':effects,'월별 실행·효과':timeline,'효과 발생 시점':timing,'시점별 목표':deepcopy(doc['targets']),'성과 분기':deepcopy(doc['branch_events'])}
 
-def result(doc,question,comparisons=None,comparison_options=None):
+def result(doc,question,comparisons=None,comparison_options=None,observation_context=None):
     from clicomap.planning.policy_pathways import VERSION
     goal=doc['request']['goal'];effect=doc['totals'][goal]['low_kg'];status=doc['status'];q=sum(sum(v) for v in doc['orders'].values())
     intro='입력 제약 안에서 실행 가능한 계획을 찾지 못했습니다. 아래 원장은 고정 실적을 유지한 진단안입니다.' if status=='diagnostic_no_feasible_plan' else '지정한 실행 계획에 예산·시공·목표 위반이 있습니다.' if doc['violations'] else '입력한 예산·재고·시공·효과 경우 안의 조건부 실행 계획입니다.'
@@ -31,17 +31,22 @@ def result(doc,question,comparisons=None,comparison_options=None):
         all_plans=[dict(name='현재 입력 계획',basis='원래 입력 조건',document=doc),*comparisons]
         labels={'conditional_plan':'입력 조건 충족','specified_plan_violates_constraints':'입력 제약 위반','diagnostic_no_feasible_plan':'실행 불가·진단'}
         tabs['실행 경로·민감도 비교']=[dict(비교안=x['name'],변경가정=x['basis'],상태=labels[x['document']['status']],지출_원=x['document']['nominal_spend_krw'],할인지출_원=x['document']['discounted_spend_krw'],목표물질=goal,누적최소_kg=x['document']['totals'][goal]['low_kg'] if x['document']['totals'][goal]['low_kg'] is not None else '추가 근거 필요') for x in all_plans]
+    if observation_context is not None:
+        from clicomap.planning.municipal_context import validate as validate_context
+        validate_context(observation_context,doc['request']['region'])
+        tabs['지역의 과거 관측']=[dict(월=x['month'],PM2_5_평균=x['pm25'],유효일=x['valid_days'],기대일=x['expected_days']) for x in observation_context['monthly']]
     adapter=deepcopy(doc['request'])
     if comparison_options:adapter['comparisons']=deepcopy(comparison_options)
     r=dict(kind='pathway',title='기간별 정책 실행계획과 비용·효과 경로',summary=summary,metrics=metrics,rows=tabs['월별 실행·효과'],inputs=inputs,document=doc,
       limitations=doc['conditions'],curve=[],tables=tabs,adapter_request=dict(fields={'pathway_request':adapter},question=question,today=doc['request']['start']+'-01'),model_version=VERSION)
     if comparisons:r.update(comparison_documents=deepcopy(comparisons),comparison_options=deepcopy(comparison_options))
+    if observation_context is not None:r['observation_context']=deepcopy(observation_context)
     r['seal']=fingerprint(r);return r
 
 def validate_result(r):
     from clicomap.planning.policy_pathways import validate
     validate(r['document']);plain=deepcopy(r);seal=plain.pop('seal',None)
-    comparisons=r.get('comparison_documents');options=r.get('comparison_options')
+    comparisons=r.get('comparison_documents');options=r.get('comparison_options');context=r.get('observation_context')
     if comparisons:
         from clicomap.planning.pathway_comparison import requests
         expected=requests(r['document']['request'],options)
@@ -49,7 +54,7 @@ def validate_result(r):
         for e,x in zip(expected,comparisons):
             if {k:x[k] for k in ('id','name','basis')}!={k:e[k] for k in ('id','name','basis')} or x['document']['request']!=e['request']:raise ValueError('비교안의 조건·재원 변경이 다릅니다.')
             validate(x['document'])
-    if fingerprint(plain)!=seal or result(r['document'],r['adapter_request']['question'],comparisons,options)!=r:raise ValueError('기간별 결과 표시와 입력·원장이 다릅니다.')
+    if fingerprint(plain)!=seal or result(r['document'],r['adapter_request']['question'],comparisons,options,context)!=r:raise ValueError('기간별 결과 표시와 입력·원장이 다릅니다.')
     return r
 
 def exports(r):
@@ -59,6 +64,8 @@ def exports(r):
         columns=list(rows[0]);return '<table><tr>'+''.join('<th>'+esc(k)+'</th>' for k in columns)+'</tr>'+''.join('<tr>'+''.join('<td>'+esc(row.get(k,''))+'</td>' for k in columns)+'</tr>' for row in rows)+'</table>'
     body='<h1>'+esc(r['title'])+'</h1><p>'+esc(r['summary'])+'</p>'+''.join('<h2>'+esc(name)+'</h2>'+table(rows) for name,rows in tabs.items())
     body+='<h2>입력과 근거</h2>'+table(r['inputs'])+'<h2>제약 위반·진단</h2>'+table(doc['violations'])+'<h2>해석 범위</h2><ul>'+''.join('<li>'+esc(s)+'</li>' for s in r['limitations'])+'</ul>'
+    if r.get('observation_context') is not None:
+        ctx=r['observation_context'];body+='<h2>과거 관측의 해석과 출처</h2><p>'+esc(ctx['reason'])+'</p><ul>'+''.join('<li>'+esc(s)+'</li>' for s in ctx['notes'])+'</ul><p>'+esc(ctx['source'])+'</p>'
     payload=json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False);body+='<details><summary>재현 입력·월별 원장</summary><pre>'+esc(payload)+'</pre></details>'
     html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>'+esc(r['title'])+'</title><style>body{max-width:1250px;margin:40px auto;font:14px/1.7 system-ui;padding:24px;color:#183c40}table{border-collapse:collapse;width:100%}td,th{border:1px solid #dbe6e5;padding:8px;text-align:left}th{background:#eaf5f1}pre{white-space:pre-wrap}</style>'+body+'</html>'
     buf=io.StringIO(newline='');rows=tabs['월별 실행·효과'];writer=csv.DictWriter(buf,fieldnames=list(rows[0]));writer.writeheader()

@@ -510,7 +510,13 @@ def render():
                 from .policy_pathway_workspace import render_inputs
                 def accept_pathway(request):
                     from clicomap.assistant.pathway_conversation import calculate
-                    updated=calculate(st.session_state['cw_state'],request)
+                    from clicomap.data_access.paths import DataPaths
+                    from clicomap.utils.file_revision import file_revision
+                    from clicomap.planning.municipal_context import unavailable
+                    paths=DataPaths.from_environment();region=request['region']
+                    try:context=_observed_context(region,file_revision(paths.processed/'pm25_sgg_daily.parquet'),file_revision(paths.boundary))
+                    except (OSError,ValueError,KeyError,TypeError):context=unavailable(region,'과거 관측 자료의 형식·완결성을 확인하지 못했습니다. 정책 계산과 별도로 자료 점검이 필요합니다.')
+                    updated=calculate(st.session_state['cw_state'],request,context)
                     st.session_state['cw_state']=updated
                     st.session_state['cw_transcript'].extend(deepcopy(updated['messages'][-2:]))
                     _save_history();st.session_state['cw_next_view']='결과';st.rerun()

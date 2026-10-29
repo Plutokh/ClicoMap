@@ -90,14 +90,14 @@ def try_respond(state,text,resources,*,today):
     s['messages'].append(dict(role='assistant',content=prompt));s['messages']=s['messages'][-40:]
     return s
 
-def calculate(state,request):
+def calculate(state,request,observation_context=None):
     from clicomap.planning.policy_pathways import assess
     from clicomap.reporting.policy_pathways import result
     from clicomap.planning.pathway_comparison import build
     original=deepcopy(request);request=deepcopy(request);options=request.pop('comparisons',[])
     s=deepcopy(state);previous=s.get('result')
     if previous:s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=previous)])[-10:]
-    s['revision']+=1;s['route']='pathway';s['result']=result(assess(request),s.get('question','기간별 정책 실행계획'),build(request,options),options)
+    s['revision']+=1;s['route']='pathway';s['result']=result(assess(request),s.get('question','기간별 정책 실행계획'),build(request,options),options,observation_context)
     s['fields']={'pathway_request':original,'pathway_draft':deepcopy(s.get('fields',{}).get('pathway_draft',{}))}
     s['fields']['pathway_draft'].update(region=request['region'],goal=request['goal'],years=max(1,(request['months']+11)//12),annual_budgets={y:sum(request['budget_krw'][y*12:(y+1)*12]) for y in range((request['months']+11)//12)})
     s['clarification']=None;s['messages'].extend([dict(role='user',content='표에 정리한 실행 조건으로 계산해줘.'),dict(role='assistant',content=s['result']['summary'])]);s['messages']=s['messages'][-40:]
