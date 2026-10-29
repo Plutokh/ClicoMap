@@ -646,8 +646,21 @@
       "status": "partially_improved",
       "verification": "test_vehicle_policy_semantics.py;test_funding_intake.py;actual8782 region11680 budget100 year1",
       "remaining": "실제 회계연도별 지출·이월, 공공 차량 잔여 물량과 보조 대상 여부를 수집해야 정책 가능성을 판단할 수 있음."
+    },
+    {
+      "id": "S19",
+      "priority": "P1",
+      "kind": "explicit_choice_misread",
+      "cases": [
+        "truck_supported_menu"
+      ],
+      "problem": "화물차 범위 안내 후 사용자가 직접 선택한 지원 후보 메뉴를 모호한 차량 개선으로 다시 분류해 물량 범위 확인을 막음",
+      "required_fix": "명시적 후보 선택을 인식하되 화물차의 효과나 지원 단가를 버스·보일러로 자동 대체하지 않음",
+      "status": "repaired_with_regressions",
+      "verification": "test_capacity_conversations.py::test_generic_supported_menu_does_not_choose_boiler_count_for_a_truck_question;vehicle-menu-scope-repair;actual8782 truck-menu-uat",
+      "remaining": "화물차 실제 지원 자격·단가와 효과는 별도 자료와 모형 필요."
     }
   ],
-  "latest_evaluation": "round20/summary.json",
+  "latest_evaluation": "round21/summary.json",
   "not_a_solution_rate": true
 }

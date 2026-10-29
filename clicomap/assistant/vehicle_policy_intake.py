@@ -23,6 +23,8 @@ def explicit_restriction(text):
 
 
 def unspecified_improvement(text):
+    from .portfolio_parse import MENU
+    if text==MENU:return False
     negated=re.search(r'(?:차량|자동차|관용차|공용차).{0,12}(?:개선|전환|교체|개조)(?:은|는|을|를)?\s*(?:빼|제외|말고|하지\s*말)',text)
     generic_device=bool(re.search(r'(?:차량|자동차|관용차|공용차).{0,35}(?:배출가스\s*)?(?:저감\s*)?(?:장치|설비)',text) and
         not re.search(r'버스|화물차|트럭|경유|디젤|전기차|수소',text))
@@ -32,6 +34,8 @@ def unspecified_improvement(text):
 
 def explicit_selection(text):
     from .scope_waivers import affirmative_tail
+    from .portfolio_parse import MENU
+    if text==MENU:return True
     if unspecified_improvement(text):return False
     if explicit_restriction(text):return True
     return any(not affirmative_tail(text,m.end()) for m in re.finditer(OTHER,text,re.I))
