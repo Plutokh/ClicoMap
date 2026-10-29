@@ -28,7 +28,9 @@ def test_public_case_routes_and_replays_every_receptor(name):
     '서울 공개 연간 사례 건강편익', '수도권 공개 사례를 이틀로 계산',
     '수도권 공개 사례로 3년 건강편익', '수도권 공개 사례에서 어린이 건강편익',
     '수도권 공개 사례 전체 주민 건강편익', '수도권 공개 사례 40세 이상 건강편익',
-    '제주 공개 사례의 건강편익', '수도권 공개 사례 O3 건강편익'])
+    '제주 공개 사례의 건강편익', '수도권 공개 사례 O3 건강편익',
+    '수도권 공개 연간 사례에 예산 5억원 적용해서 건강편익',
+    '수도권 공개 연간 사례에서 감축률 10%의 최대 건강편익'])
 def test_incompatible_scope_needs_explicit_selection(question):
     s=ask(None,question)
     assert not s['result'] and '권역' in s['clarification']['prompt']

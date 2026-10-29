@@ -165,6 +165,7 @@ def try_respond(state,text,resources,*,use_llm=False,config=None):
         ages=re.findall(r'(\d+)\s*세\s*(이상|이하|미만)?',text)
         if any(age!='65' or suffix!='이상' for age,suffix in ages):restricted=True
         if any(place in text for place in ('서울','강남','부산','제주','울산','인천','대구','대전','광주','세종')):restricted=True
+        if re.search(r'예산|지원금|억원|만원|\d+\s*%|B/C|최적|최대|최소',text,re.I):restricted=True
         if len(matches)==1 and not restricted:context['selected_region']=matches[0]
         elif explicit_public or restricted:context.pop('selected_region',None)
         if not context.get('selected_region'):

@@ -342,7 +342,9 @@ def _result(result,review=None):
         if result['metrics']:
             cols=st.columns(len(result['metrics']))
             for col,m in zip(cols,result['metrics']):col.metric(m['label'],f"{m['value']:,.2f} {m['unit']}",help=m['basis'])
-        st.dataframe(result['inputs'],hide_index=True,width='stretch')
+        inputs=pd.DataFrame(result['inputs']).rename(columns=dict(label='항목',value='입력 내용',unit='단위',basis='구분',source='근거'))
+        if not inputs['단위'].any():inputs=inputs.drop(columns='단위')
+        st.dataframe(inputs,hide_index=True,width='stretch')
         for title,rows in result['tables'].items():
             st.markdown('**'+title+'**');st.dataframe(rows,hide_index=True,width='stretch')
         with st.expander('가정과 적용 범위',expanded=True):
