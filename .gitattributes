@@ -108,3 +108,5 @@ data/seasonal_activity/2026-10-29/** text eol=lf
 
 # Keep the reviewed policy-program reference metadata portable.
 data/policy_program_reviews/2026-10-29/** text eol=lf
+
+data/residential_inventory_proxy/2026-10-29/** text eol=lf

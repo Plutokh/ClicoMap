@@ -155,6 +155,14 @@ def portfolio(fields,resources,question,today):
     _check_requested_scope(fields)
     if fields.get('view_purpose') or fields.get('execution_mode'):
         _check_policy_scope(fields,question);_check_cost_inputs(fields)
+    from .inventory_proxy_intake import offer,CONFIRMED
+    proxy=offer(fields,resources)
+    if proxy:
+        from .conversation_models import NeedInput
+        raise NeedInput(**proxy)
+    if fields.get('inventory_proxy_basis')==CONFIRMED:
+        from .calendar_policy import evaluate
+        return evaluate(fields,resources,question,today)
     if fields.get('calendar_mode')=='execution_v1' or fields.get('funding_mode')=='earmarked_calendar_v1':
         from .calendar_policy import evaluate
         return evaluate(fields,resources,question,today)

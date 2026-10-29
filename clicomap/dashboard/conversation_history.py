@@ -109,7 +109,7 @@ class HistoryStore:
                     from clicomap.assistant.conversation import new_state
                     old=new_state();request=result['adapter_request']
                     old.update(result=deepcopy(result),revision=revision,fields=deepcopy(request['fields']),
-                        route='portfolio' if result['kind'] in ('requirements','calendar') else result['kind'],question=request['question'])
+                        route='portfolio' if result['kind'] in ('requirements','calendar','capacity') else result['kind'],question=request['question'])
                     old['messages']=[dict(role='user',content=request['question']),dict(role='assistant',content=result['summary'])]
                     analysis=dict(state=old,reviews={str(revision):deepcopy(review)} if review else {},transcript=deepcopy(old['messages']))
                 # Never replace an earlier frozen calculation with a later context.

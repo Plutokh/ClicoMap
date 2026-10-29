@@ -61,6 +61,9 @@ def _resources():
     from clicomap.data_access.seasonal_activity import load_seasonal_activity
     try:resources['seasonal']=load_seasonal_activity()
     except (OSError,ValueError,KeyError):errors.append('달력 평가의 월별 가스 이용 자료를 준비하지 못했습니다.')
+    from clicomap.data_access.inventory_fuel_proxy import load_inventory_fuel_proxy
+    try:resources['inventory_fuel_proxy']=load_inventory_fuel_proxy()
+    except (OSError,ValueError,KeyError):errors.append('선택형 공동 물질 대용 시나리오의 검수 자료를 준비하지 못했습니다.')
     return resources,errors
 
 

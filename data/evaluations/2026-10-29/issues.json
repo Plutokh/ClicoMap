@@ -40,7 +40,7 @@
       "problem": "NOx 200kg 목표는 추출하지만 황산화물이 늘지 않아야 한다는 동시 제약을 누락",
       "required_fix": "비증가 조건을 물질별 순감축 >=0으로 보존하고 미평가 물질은 달성으로 처리하지 않음",
       "status": "repaired_with_regressions",
-      "verification": "tests/test_novice_policy_constraints.py; tests/test_novice_policy_intake.py; actual-resource round2"
+      "verification": "tests/test_novice_policy_constraints.py; tests/test_novice_policy_intake.py; actual-resource round2;attributive nonincrease regression; inventory-proxy joint scenario and round11 N112 retained"
     },
     {
       "id": "S04",
@@ -457,10 +457,61 @@
       "problem": "평가자가 잘못 입력한 음수 예산의 재확인을 누락 예산으로 읽어 가상1억원으로 바꾸고 수치 답변을 완료 사례처럼 셀 수 있음",
       "required_fix": "모델이 명시한 누락 입력과 잘못된 명시 입력을 구분하고 부적절한 수치 결과는 의미 검토로 표시",
       "status": "repaired_with_regressions",
-      "verification": "round7/semantic_review.json;test_novice_audit_continuations;bounded_context_v3_missing_budget_origin and round8;bounded_context_v4_support_count_design_confirmation round9 and semantic_review.json",
+      "verification": "round7/semantic_review.json;test_novice_audit_continuations;bounded_context_v3_missing_budget_origin and round8;bounded_context_v4_support_count_design_confirmation round9 and semantic_review.json;v6 keeps invalid explicit values and does not invent a joint-objective priority",
       "remaining": "자동 분류는 최종 해결률이 아님. 질문 목적·조건 보존의 개별 의미 검토가 계속 필요"
+    },
+    {
+      "id": "S12",
+      "priority": "P1",
+      "kind": "history_and_amount_role",
+      "cases": [
+        "capacity_archive_followup"
+      ],
+      "problem": "이전 지원 물량 기록을 대화 상태로 재구성하면 다음 단가 변경에서 지역·예산이 사라졌고 지원 단가를50만원으로 바꾼다는 조사를 놓칠 수 있음",
+      "required_fix": "과거 계산의 대화 라우트를 보존하고 조사 포함 단가 변경을 총예산과 구분",
+      "status": "repaired_with_regressions",
+      "verification": "test_capacity_reports_ui::test_earlier_reconstructed_capacity_analysis_preserves_region_and_budget_on_followup;capacity-archive-rate-particle-repair"
+    },
+    {
+      "id": "M09",
+      "priority": "P1",
+      "kind": "copollutant_evidence_gap",
+      "cases": [
+        "N112",
+        "CAPSS_residential_other_LNG"
+      ],
+      "problem": "SOx·VOC·NH3의 보일러 전후 현장 계수와 차량 장치의 해당 물질 효과가 부족",
+      "required_fix": "공개 인벤토리 계수를 현장 실측과 분리한 선택형 연료 대용 시나리오로 제공하고 미확보 차량·BC/TSP·농도 효과는 유지",
+      "status": "partially_connected_inventory_proxy",
+      "verification": "data/residential_inventory_proxy/2026-10-29;test_inventory_fuel_proxy.py;test_inventory_calendar_policy.py;test_inventory_proxy_conversations.py;actual8782 seal9c2429615923",
+      "remaining": "동일 계수·부피 기준·방지처리0은 가정. 실제 장치/가구 전후 실측·차량 SOx/VOC/NH3·2차 입자와 농도/건강은 미확보."
+    },
+    {
+      "id": "U07",
+      "priority": "P1",
+      "kind": "feasibility_purpose_gap",
+      "cases": [
+        "N112"
+      ],
+      "problem": "두 물질 조건을 만족하는 조합이 가능한지만 물어도 우선 물질과 예산을 별도로 요구",
+      "required_fix": "우선순위나 예산을 임의로 만들지 않는 가능안 탐색과 실제 적격·미평가 후보의 구분",
+      "status": "open",
+      "verification": "round10/semantic_review.json;round11/semantic_review.json;test_novice_audit_continuations.py",
+      "remaining": "조건을 만족하는 평가 후보의 가능성, 지원규모 참고값, 미확보 후보의 불확실성을 함께 보여주는 목적 경로 필요."
+    },
+    {
+      "id": "E05",
+      "priority": "P1",
+      "kind": "audit_invented_joint_priority",
+      "cases": [
+        "N112"
+      ],
+      "problem": "v5 평가자가 동시 목표의 가능성 질문에 원문에 없는 PM2.5 우선순위와 예산을 추가",
+      "required_fix": "사용자가 정하지 않은 동시 목표의 추가 우선순위를 자동 선택하지 않음",
+      "status": "repaired_with_regressions",
+      "verification": "round10/semantic_review.json;bounded_context_v6_no_invented_joint_priority;round11;test_novice_audit_continuations.py"
     }
   ],
-  "latest_evaluation": "round9/summary.json",
+  "latest_evaluation": "round11/summary.json",
   "not_a_solution_rate": true
 }

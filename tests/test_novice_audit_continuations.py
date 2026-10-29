@@ -33,6 +33,25 @@ def test_financial_only_scope_is_a_user_decision_not_an_evaluator_default():
     assert audit.continuation(s,'건강편익을 우선한 정책의 지원 가구 수',[])[0] is None
 
 
+def test_inventory_proxy_is_an_explicit_added_scenario_and_never_overrides_observed_only():
+    from clicomap.assistant.inventory_proxy_intake import CONFIRM
+    s=state(dict(region='11680',years=3),'공통 계수·부피 기준과 방지처리0의 별도 시나리오를 선택할까요?')
+    s['clarification']['choices']=[CONFIRM]
+    action,reason=audit.continuation(s,'NOx와 SOx를 함께 평가해주세요.',[])
+    assert action==CONFIRM and '가상 조건' in reason
+    assert audit.continuation(s,'NOx와 SOx를 함께 평가해주세요.',[CONFIRM])[0] is None
+    s['fields']['evidence_preference']='observed_only'
+    assert audit.continuation(s,'실측 자료만 사용해주세요.',[])[0] is None
+
+
+def test_joint_feasibility_question_does_not_invent_a_primary_pollutant():
+    s=state(dict(nox_minimum_tonnes=.2,sox_minimum_tonnes=0,region='11680',years=1),
+        '무엇을 우선해서 줄일까요? 서로 다른 물질의 톤수를 더하지 않습니다.')
+    s['clarification']['choices']=['NOx 우선','직접 PM2.5 우선']
+    action,reason=audit.continuation(s,'NOx를200kg 줄이면서 SOx가 늘지 않는 조합이 가능한가요?',[])
+    assert action is None and '우선순위' in reason
+
+
 def test_supported_month_range_in_a_missing_period_prompt_is_not_a_rejected_six_month_request():
     q='평가할 연수(1~3년),1~36개월 또는 실제 시작·종료일을 알려주세요.'
     s=state(dict(calendar_mode='execution_v1'),q)

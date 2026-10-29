@@ -43,8 +43,12 @@ def continuation(state,original,used):
     if any(x in prompt for x in ('신청 가구','범위로 말씀')):return None,'실제 참여·예산 범위의 사용자 결정 필요'
     action=None
     from clicomap.assistant.capacity_intake import REFERENCE,DESIGN_UNIT,FINANCIAL_ONLY
+    from clicomap.assistant.inventory_proxy_intake import CONFIRM as INVENTORY_CONFIRM
     if FINANCIAL_ONLY in choices:return None,'원래 평가 기준과 별도 재정상 물량 검토의 사용자 결정 필요'
-    if any(x in choices for x in (REFERENCE,DESIGN_UNIT)):
+    if INVENTORY_CONFIRM in choices:
+        if state['fields'].get('evidence_preference')=='observed_only':return None,'실측 전용 요청은 공동 연료계수 대용 시나리오로 변경하지 않음'
+        action=INVENTORY_CONFIRM
+    elif any(x in choices for x in (REFERENCE,DESIGN_UNIT)):
         import re
         if re.search(r'지금\s*신청|현재\s*(?:신청|공고)|잔여\s*(?:재원|물량)|실제로?\s*몇|지난해|작년',original):return None,'현재·실제·과거 사업의 질문을 신규 설계 물량으로 자동 변경하지 않음'
         action=next(x for x in choices if x in (REFERENCE,DESIGN_UNIT))
@@ -54,6 +58,9 @@ def continuation(state,original,used):
     elif '시행 일수' in prompt and 'days' not in state['fields']:action='이틀 동안 검토합니다.'
     elif ('공공지원금 합계 예산은' in prompt or (state.get('pending_recheck') or {}).get('keys')==['budget_million'] and (state.get('pending_recheck') or {}).get('origin')=='model_missing_input') and 'budget_million' not in state['fields']:action='공공지원금 합계 예산1억원'
     elif '무엇을 우선해서' in prompt:
+        declared=[k for k,v in state['fields'].items() if k.endswith('_minimum_tonnes') and v is not None]
+        if len(declared)>1 and not state['fields'].get('objective') and not state['fields'].get('portfolio_goal'):
+            return None,'동시 목표의 가능성 질문에 없는 추가 우선순위는 사용자 결정 필요'
         action='직접 PM2.5 감축량 최대' if state['fields'].get('objective')!='min_cost' else '직접 PM2.5 우선'
     if action and action not in used:return action,'평가자가 재확인에 추가한 가상 조건; 원문·실측 사실과 구분'
     return None,'추가 자료·사용자 결정 또는 모형 연결 필요'
@@ -68,7 +75,7 @@ def run(output):
     if output.exists():raise ValueError('기존 평가 결과를 덮어쓰지 않습니다. 새 출력 폴더를 지정하세요.')
     output.mkdir(parents=True)
     r,warnings=_resources()
-    metadata=dict(corpus_sha256=HASH,today=TODAY,live_ai=False,continuation_version='bounded_context_v4_support_count_design_confirmation',
+    metadata=dict(corpus_sha256=HASH,today=TODAY,live_ai=False,continuation_version='bounded_context_v6_no_invented_joint_priority',
         code_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         working_tree_diff_sha256=hashlib.sha256(subprocess.check_output(['git','diff','--','clicomap/assistant'],cwd=ROOT)).hexdigest(),
         assistant_source_sha256={p.name:hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in sorted((ROOT/'clicomap/assistant').glob('*.py'))},

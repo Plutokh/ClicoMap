@@ -45,6 +45,9 @@ def render(review):
             else:_table(b['effects'])
             with st.expander('다른 대안의 모든 물질 보기'):_table(b['effects'])
             st.caption('직접 NOx 감축을 지역 PM2.5 농도·건강편익으로 자동 환산하지 않습니다. 알려지지 않은 물질은0이 아닙니다.')
+            if b.get('inventory_components'):
+                st.info('SOx·VOC·NH3는 전후 같은 기본계수·부피 기준 일치·추가 방지처리0을 별도 동의한 연료량 기반 시나리오입니다. 실제 교체 전후 효과와 구분합니다.')
+                with st.expander('추가한3종 물질의 대당 계수와 질량수지'):_table(b['inventory_components'])
         with right,st.container(border=True,key='cw_calendar_history'):
             _heading('C','과거 관측과 자료 완결성','정책 후 예측과 분리한 지역 농도의 배경 자료')
             months=history['monthly']
@@ -76,3 +79,5 @@ def render(review):
                 _table(components(doc));_table(review['result']['inputs'])
                 for line in review['result']['limitations']:st.write('• '+line)
                 for source in [*doc['source_snapshot']['catalog']['sources'],doc['source_snapshot']['profile']['source']]:st.link_button(source['title'],source['url'])
+                if b.get('inventory_components'):
+                    source=doc['source_snapshot']['inventory_fuel_facts']['source'];st.link_button(source['title']+' · 주거용 LNG 표2-5',source['url'])

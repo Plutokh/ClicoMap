@@ -76,7 +76,12 @@ def _ledger(q,limits):
 
 
 def assess(material,request):
-    r,units,unused,limits=_prepare(material,request);fixed=r['mode']=='fixed_effect';actions=units['actions'];cases=[c['id'] for c in units['scenarios']]
+    return _assess_prepared(material,request,_prepare(material,request))
+
+
+def _assess_prepared(material,request,prepared):
+    """Shared pure plan kernel; callers validate and version their unit responses."""
+    r,units,unused,limits=prepared;fixed=r['mode']=='fixed_effect';actions=units['actions'];cases=[c['id'] for c in units['scenarios']]
     computational=None if fixed or any(a['capacity'] is None for a in actions) else sum(a['capacity']*a['public_cost_krw'] for a in actions)
     solver_budget=r['budget_krw'] if r['budget_krw'] is not None else computational
     plans=[];trials=[];best=None

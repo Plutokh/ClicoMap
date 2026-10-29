@@ -199,6 +199,7 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     old_fields,patch=fiscal_adjust(old_fields,patch,text)
     if patch.get('evidence_preference')=='observed_only':
         old_fields.pop('portfolio_basis',None);old_fields.pop('illustrative',None)
+        old_fields.pop('inventory_proxy_basis',None);patch.pop('inventory_proxy_basis',None)
     if patch.get('evidence_preference')=='scenario_allowed':patch['portfolio_basis']='references_confirmed'
     from .policy_constraints import unpack
     excluded=unpack(old_fields.get('excluded_policies'))|unpack(patch.get('excluded_policies'))

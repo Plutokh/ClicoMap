@@ -11,8 +11,11 @@ def evaluate(fields,resources,question,today):
     from .conversation_models import NeedInput,_envelope,_input,_metric
     from .conversation_parse import SPECIES_KEYS,RATE_FIELDS
     from .portfolio import _check_policy_scope,_check_cost_inputs
-    fiscal=fields.get('funding_mode')=='earmarked_calendar_v1'
-    if fiscal:from clicomap.planning.funded_calendar_policy import assess,unit_response
+    from .inventory_proxy_intake import CONFIRMED
+    proxy=fields.get('inventory_proxy_basis')==CONFIRMED
+    fiscal=fields.get('funding_mode')=='earmarked_calendar_v1' or proxy
+    if proxy:from clicomap.planning.inventory_calendar_policy import assess,unit_response
+    elif fiscal:from clicomap.planning.funded_calendar_policy import assess,unit_response
     else:from clicomap.planning.calendar_policy import assess,unit_response
     from .funding_intake import policy_caps,clarification as fiscal_clarification
     pending=fiscal_clarification(fields)
@@ -76,6 +79,12 @@ def evaluate(fields,resources,question,today):
         lead_months=None if f.get('lead_months') is None else int(f['lead_months']),confirmed=True,budget_scope='public_support_reserve',gas_price_krw_m3=f.get('gas_price_krw_m3'),**quantities)
     material=deepcopy(resources['portfolio'])|dict(profile=deepcopy(resources['seasonal']['profile']),seasonal_versions=deepcopy(resources['seasonal']['versions']))
     if fiscal:r.update(policy_fund_caps_krw=policy_caps(f),policy_focus=f.get('execution_focus'))
+    if proxy:
+        if not resources.get('inventory_fuel_proxy'):raise NeedInput('검수한 CAPSS 가정용 LNG 기본계수 자료를 읽지 못했습니다. 대용 효과를 임의로 채우지 않습니다.')
+        packet=resources['inventory_fuel_proxy']
+        material.update(inventory_fuel_facts=deepcopy(packet['facts']),inventory_fuel_versions=deepcopy(packet['versions']))
+        from clicomap.planning.inventory_fuel_proxy import PERMISSIONS
+        r['inventory_fuel_permissions']={key:True for key in sorted(PERMISSIONS)}
     if f.get('portfolio_basis')!='references_confirmed':
         preview,_=unit_response(material,r);resolved=preview['resolved']
         if not fixed:
@@ -100,6 +109,10 @@ def evaluate(fields,resources,question,today):
         _input('가스 변동단가',r['gas_price_krw_m3'],'원/m³','사용자 입력의 일치 부피 단위 · 미입력 시 임의 요금 적용 없음'),
         _input('차량 주행거리',v['daily_km'],'km/대/일',v['daily_basis']),_input('차량 속도 경우',v['speeds_kmh'],'km/h','사용자 입력 또는20/30/40 고정속도 가정'),_input('차량 제작군',v['vehicle_month'],'','사용자 입력 또는2005-06 가정 · 현재 지원적격 미검증')]
     inputs.extend(_input(a['name']+' 실행 상한',a['capacity'],'대',a['capacity_basis']) for a in doc['unit_response']['actions'])
+    if proxy:
+        facts=material['inventory_fuel_facts']
+        inputs.extend(_input(s+' 공통 연료 배출계수',value,'kg/1000m³ LNG','CAPSS주거용 기타/LNG 기본계수 · 실제 장치 전후 측정 아님',facts['source']['id']) for s,value in facts['factors_kg_per_1000m3'].items())
+        inputs.append(_input('공동 물질의 별도 시나리오 동의','전후 같은 계수 · 같은 인벤토리 부피 기준 · 세 물질 추가 방지처리효율0','','사용자 별도 동의 · 현장 검증 아님'))
     if fiscal:
         inputs.extend(_input(('차량' if name=='vehicle' else '보일러')+' 전용 재원 한도',amount,'원','사용자 선언 · 공개 지원금·유지관리 예약액에 적용 · 현재 잔여 재원 확인 전') for name,amount in r['policy_fund_caps_krw'].items())
         inputs.append(_input('비교할 정책 종류',{'vehicle':'대형 경유버스 장치','boiler':'LNG 보일러','both':'두 연결 후보',None:'현재 연결 후보'}[r['policy_focus']],'','사용자가 요청한 기술 범위 · 제외를 적격 재고0으로 보지 않음'))

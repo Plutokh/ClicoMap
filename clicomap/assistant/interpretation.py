@@ -80,6 +80,9 @@ def _rows(result,trace):
             if key=='execution_focus':actual='가정용 LNG 보일러 지원금의 물량 산정'
             if key in ('years','days','start','period_months','calendar_end','lead_days','lead_months','daily_km','speed_kmh','annual_gas_m3','reference_efficiency','vehicle_month','portfolio_goal','primary_pollutant','objective','execution_mode','vehicle_fund_krw'):actual='이번 재정상 지원 물량 산정에 미사용'
         display_value=value
+        if key=='inventory_proxy_basis':
+            display_value='CAPSS 연료 대용 시나리오 별도 확인'
+            actual='전후 같은 계수 · 인벤토리 부피 기준 일치 · 세 물질 추가 방지처리0 가정' if r.get('inventory_fuel_permissions') else '이번 산정에 미사용'
         if result['kind']=='calendar':
             if key=='group':actual='실제 달력의 평가창'
             translations={'evidence_preference':{'scenario_allowed':'공개자료·대용값 구분 예비 비교 허용'},'energy_detail':{'fuel':'연료량·변동비'},

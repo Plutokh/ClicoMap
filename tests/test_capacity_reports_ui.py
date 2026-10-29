@@ -46,6 +46,24 @@ def test_report_escapes_question_and_rehashed_display_tampering_is_rejected():
     with pytest.raises(ValueError):validate_result(changed)
 
 
+def test_earlier_reconstructed_capacity_analysis_preserves_region_and_budget_on_followup(tmp_path):
+    s,r=calculation('서울 강남구 보일러 지원에5천만원이면 몇 가구를 지원할 수 있나요?')
+    earlier_seal=s['result']['seal']
+    s=respond(s,'신청40가구이고 계획100가구예요',r,today='2026-10-29')
+    store=HistoryStore(tmp_path/'earlier-capacity.sqlite3');owner,thread=new_id(),new_id()
+    # Save only the later state, exercising reconstruction from state.history.
+    store.save(owner,thread,s,{},s['messages'])
+    analyses=[store.load(owner,row['id'],analysis=True)['state'] for row in store.analyses(owner)]
+    restored=next(state for state in analyses if state['result']['seal']==earlier_seal)
+    assert restored['route']=='portfolio'
+    updated=respond(restored,'지원 단가를50만원으로 바꾸면 몇 가구를 지원하나요?',r,today='2026-10-29')
+    assert updated['result'],updated['clarification']
+    request=updated['result']['document']['request']
+    assert request['region']=='11680' and request['budget_krw']==50_000_000
+    assert request['applicant_quantity'] is None and request['requested_quantity'] is None
+    assert updated['result']['document']['conditional_quantity_upper']==100
+
+
 def test_real_chat_auto_results_downloads_and_reopen_count_record(monkeypatch,tmp_path):
     owner=new_id();path=tmp_path/'capacity-history.sqlite3'
     monkeypatch.setattr(ui,'_settings',lambda:(None,False));monkeypatch.setattr(ui,'_resources',lambda:(resources(),[]))

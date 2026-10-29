@@ -51,6 +51,8 @@ from .policy_focus import TEXT as FOCUS_TEXT,LABELS as FOCUS_LABELS
 NUMBERS.update(FUND_NUMBERS);TEXT.update(FUND_TEXT|FOCUS_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(FUND_LABELS|FOCUS_LABELS)
 from .capacity_intake import NUMBERS as CAPACITY_NUMBERS,TEXT as CAPACITY_TEXT,LABELS as CAPACITY_LABELS
 NUMBERS.update(CAPACITY_NUMBERS);TEXT.update(CAPACITY_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(CAPACITY_LABELS)
+from .inventory_proxy_intake import TEXT as INVENTORY_PROXY_TEXT,LABELS as INVENTORY_PROXY_LABELS
+TEXT.update(INVENTORY_PROXY_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(INVENTORY_PROXY_LABELS)
 
 
 def _num(text, pattern):
@@ -191,7 +193,7 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
                 fields.pop(key+'_minimum_tonnes',None)
                 issues.append('감축 목표를 제외한 뒤 새 목표량이 확인되지 않습니다. 목표 물질과 kg 또는 톤 단위를 함께 알려주세요.')
             else:fields[key+'_minimum_tonnes']=corrected
-        nonincrease=r'(?:(?:늘(?:어나)?지|증가하지)\s*않(?:게|도록|아야)|(?:늘(?:어나)?면|증가하면)\s*안\s*(?:돼|되))'
+        nonincrease=r'(?:(?:늘(?:어나)?지|증가하지)\s*않(?:게|도록|아야|는(?=\s*(?:정책|조합|대안|방법|사업|최소|조건|안|계획)))|(?:늘(?:어나)?면|증가하면)\s*안\s*(?:돼|되))'
         if re.search(alias+r'\s*(?:은|는|이|가|을|를|도)?\s*'+nonincrease,t,re.I):fields[key+'_minimum_tonnes']=0.
         if re.search(alias+r'\s*(?:을|를)?\s*(?:대표|기준|우선|감축량\s*최대)|(?:대표|기준|우선)\s*(?:물질\s*)?'+alias,t,re.I):fields['primary_pollutant']=species
     n=_num(t,r'(?:공통\s*활동량|모든\s*물질의?\s*활동량)\s*(?:을|은|:)?\s*(?:감축|감소)?\s*(\d+(?:\.\d+)?)\s*%')
@@ -318,6 +320,12 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
             key=capacity_meta['role_rechecks'][0];fields.pop(key,None)
             issues.append(InputIssue(LABELS[key]+'이 상충하거나 변경 중입니다. 적용할 한 개의 가구·대수를 알려주세요.',key))
         if 'unit_support_krw' in capacity_fields and not re.search(r'전력단가|전기요금',t):fields.pop('tariff',None)
+    from .inventory_proxy_intake import extract as inventory_proxy_extract
+    inventory_fields=inventory_proxy_extract(t)
+    if inventory_fields:
+        fields.update(inventory_fields);route='portfolio'
+        if inventory_fields.get('inventory_proxy_basis')=='declined' and not re.search(r'실측|모든\s*가정|전체\s*가정|가정(?:과|·)\s*대용값|대용값(?:과|·)\s*가정',t):
+            fields.pop('evidence_preference',None)
     from .decision_context import extract as decision_context
     from .constraint_intake import actions as condition_actions
     pending,released=condition_actions(t)
@@ -373,7 +381,8 @@ def validate(fields, regions):
     from .funding_intake import validate_fields
     from .policy_focus import validate as validate_focus
     from .capacity_intake import validate as validate_capacity
-    validate_fields(fields);validate_focus(fields);validate_capacity(fields)
+    from .inventory_proxy_intake import validate as validate_inventory_proxy
+    validate_fields(fields);validate_focus(fields);validate_capacity(fields);validate_inventory_proxy(fields)
 
 
 def llm_patch(text, context, regions, config):
@@ -388,7 +397,7 @@ def llm_patch(text, context, regions, config):
     named_region=local_fields.get('region')
     candidate_regions=[r for r in regions if r['code']==named_region]
     portfolio_intent=local_route=='portfolio' or local_route is None and bool({'portfolio_goal','execution_mode','bus_capacity','boiler_capacity'}&context.keys())
-    intake_fields=FIELDS-{'support_mode','evidence_preference'}-CALENDAR_NUMBERS-CALENDAR_TEXT-CAPACITY_TEXT-CAPACITY_NUMBERS
+    intake_fields=FIELDS-{'support_mode','evidence_preference'}-CALENDAR_NUMBERS-CALENDAR_TEXT-CAPACITY_TEXT-CAPACITY_NUMBERS-INVENTORY_PROXY_TEXT
     if portfolio_intent:
         intake_fields=(PORTFOLIO_NUMBERS|PORTFOLIO_TEXT|{'region','start','years','days','budget_million','objective','minimum_tonnes','primary_pollutant'}|
             {key+'_minimum_tonnes' for key in SPECIES_KEYS.values()})-{'portfolio_basis','portfolio_menu','budget_scope','capacity_mode','uptake_basis','boiler_applicants','cost_detail'}
@@ -413,6 +422,7 @@ def llm_patch(text, context, regions, config):
     protected.update({'excluded_policies','included_policies'})
     protected.update({'uptake_basis','boiler_applicants','cost_detail'})
     protected.update(CAPACITY_TEXT|CAPACITY_NUMBERS)
+    protected.update(INVENTORY_PROXY_TEXT)
     if local_fields.get('quantity_mode')=='support_count_v1' or context.get('quantity_mode')=='support_count_v1':protected.add('budget_million')
     protected.add('decision_context')
     protected.update({'unmodeled_conditions','released_conditions','waived_conditions','support_mode'})

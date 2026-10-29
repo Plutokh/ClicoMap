@@ -56,7 +56,7 @@ def extract(text,*,context=False):
     if current_program_query(text):fields['quantity_basis']='current_program_requested'
     # These are user-designed public support amounts; an installation price
     # and an existing program entitlement are never inferred from them.
-    matches=list(re.finditer(r'(?:한\s*대당|대당|가구당|(?:공공\s*)?지원\s*단가)\s*(?:공공\s*)?(?:지원금(?:을|은|이)?|보조금(?:을|은|이)?)?\s*('+NUM+r')\s*(만|천)?\s*원',text))
+    matches=list(re.finditer(r'(?:한\s*대당|대당|가구당|(?:공공\s*)?지원\s*단가)\s*(?:를|을|은|는|이|가)?\s*(?:공공\s*)?(?:지원금(?:을|은|이)?|보조금(?:을|은|이)?)?\s*('+NUM+r')\s*(만|천)?\s*원',text))
     values=[number_value(m[1])*({'만':10000,'천':1000}.get(m[2],1)) for m in matches]
     ambiguous=len(set(values))>1 or any(re.match(r'\s*(?:이|가)?\s*(?:아니고|아니라|대신|말고|→)',text[m.end():m.end()+16]) or re.search(r'모르|맞는지|맞나요|불확실',text[m.end():m.end()+22]) for m in matches)
     if values and not ambiguous:fields['unit_support_krw']=values[0]

@@ -297,7 +297,8 @@ def validate_result(result):
         from clicomap.planning.support_capacity import validate
         validate(doc)
     elif kind=='calendar':
-        if doc.get('model')=='earmarked_calendar_policy_v1':from clicomap.planning.funded_calendar_policy import validate
+        if doc.get('model')=='inventory_calendar_policy_v1':from clicomap.planning.inventory_calendar_policy import validate
+        elif doc.get('model')=='earmarked_calendar_policy_v1':from clicomap.planning.funded_calendar_policy import validate
         else:from clicomap.planning.calendar_policy import validate
         validate(doc)
     elif kind=='portfolio':
@@ -320,7 +321,9 @@ def validate_result(result):
             regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])],versions=doc['versions'])
     elif kind in ('portfolio','requirements','calendar','capacity'):
         resources=dict(portfolio=doc['source_snapshot'],regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])])
-        if kind=='calendar':resources['seasonal']=dict(profile=doc['source_snapshot']['profile'],versions=doc['source_snapshot']['seasonal_versions'])
+        if kind=='calendar':
+            resources['seasonal']=dict(profile=doc['source_snapshot']['profile'],versions=doc['source_snapshot']['seasonal_versions'])
+            if doc.get('model')=='inventory_calendar_policy_v1':resources['inventory_fuel_proxy']=dict(facts=doc['source_snapshot']['inventory_fuel_facts'],versions=doc['source_snapshot']['inventory_fuel_versions'])
     elif kind=='shore':resources={'shore':doc['source_snapshot']}
     else:resources={kind:dict(records=doc['reference_snapshot'],manifest=doc['source_snapshot'],versions=doc['data_versions'])}
     gateway=result['adapter_request']
