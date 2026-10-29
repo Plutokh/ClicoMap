@@ -18,6 +18,18 @@ def calculated():
     return s,r
 
 
+def test_revised_budget_example_uses_declared_budget_and_marks_capacity_as_assumed():
+    from clicomap.dashboard.conversation_workspace import EXAMPLES
+    r=resources();s=respond(new_state(),EXAMPLES[0][1],r,today='2026-10-28')
+    assert CONFIRM in s['clarification']['choices']
+    s=respond(s,CONFIRM,r,today='2026-10-28')
+    assert s['result'],s['clarification']
+    d=s['result']['document']
+    assert d['request']['budget_krw']==500_000_000
+    assert d['request']['bus_capacity'] is None and d['request']['boiler_capacity'] is None
+    assert all('가정' in p['capacity_basis'] for p in d['unit_response']['actions'])
+
+
 def test_open_question_no_reduction_rate_and_followup_single_mix_budget():
     s,r=calculated();result=s['result'];assert validate_result(result)==result
     assert not any('reduction_pct' in k for k in s['fields'])

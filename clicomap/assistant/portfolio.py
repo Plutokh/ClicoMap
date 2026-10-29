@@ -63,7 +63,7 @@ def _portfolio_v1(fields,resources,question,today):
                 ['1년 투자로 검토','3년 투자로 검토'])
         raise NeedInput('평가할 연수(1~3년)를 알려주세요. 설치 후 같은 기간의 효과를 비교합니다.',['1년 투자로 검토','3년 투자로 검토'])
     if not 1<=years<=3:raise NeedInput('현재 장치 성능 근거는3년 또는16만km까지입니다. 3년 이내로 비교할까요?',['3년 투자로 검토'])
-    if f.get('budget_million') is None:raise NeedInput('공공지원금 합계 예산은 얼마인가요?',['예산 3천만원','예산 1억원'])
+    if f.get('budget_million') is None:raise NeedInput('공공지원금 합계 예산은 얼마인가요? 예시 금액은 가정이며 사업 규모에 맞게 입력해 주세요.',['예산 1억원','예산 5억원'])
     if f.get('budget_scope')=='total_project_cost':
         raise NeedInput('말씀하신 전체 사업비에는 설치·자부담·전체 운영비가 필요하지만 현재 연결 단가는 공공지원금과 일부 유지관리 예약액입니다. 이 예산으로 총사업비 충족을 판정할 수 없습니다. 공공지원금 범위로 예비 비교할까요?',
             ['합산 공공지원금 예산으로 검토'],reason='전체 사업비 한도를 보조금 한도로 바꾸어 계산하지 않습니다.')

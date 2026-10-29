@@ -43,7 +43,7 @@ def validate_request(request):
     required={'schema','region','region_name','start','months','mode','goal','budget_krw','carryover','budget_period_months','discount_rate','policies','targets','rules','observations','frozen_months','cost_scope','source_limits','provenance'}
     if not isinstance(r,dict) or set(r)!=required or r['schema']!=1:raise ValueError('기간별 실행계획 입력 버전·항목을 확인하세요.')
     if not isinstance(r['region'],str) or len(r['region'])!=5 or not r['region'].isdigit() or not isinstance(r['region_name'],str) or not r['region_name'].strip():raise ValueError('대상 지역 코드와 이름을 명시하세요. 지역 입력만으로 현장 근거를 확보한 것은 아닙니다.')
-    if not isinstance(r['provenance'],dict) or r['provenance'].get('kind') not in ('synthetic','public_proxy','user_declared'):raise ValueError('공개자료 대용·사용자 입력·합성 시험의 근거 구분이 필요합니다.')
+    if not isinstance(r['provenance'],dict) or r['provenance'].get('kind') not in ('synthetic','public_proxy','user_declared','mixed_public_and_declared'):raise ValueError('공개자료 대용·사용자 입력·합성 시험의 근거 구분이 필요합니다.')
     n=int(_num(r['months'],'기간',1,120,True));months(r['start'],n)
     if r['mode'] not in ('evaluate','max_reduction','min_cost') or r['goal'] not in SPECIES:raise ValueError('평가 방식과 우선 물질을 확인하세요.')
     _series(r['budget_krw'],n,'월별 가용 예산',integer=True)

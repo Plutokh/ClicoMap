@@ -21,7 +21,7 @@ def test_staged_question_review_calculation_downloads_and_reopened_history(monke
     a.selectbox(key='pathway_focus_1').select('boiler').run();assert not a.exception
     a.multiselect(key='pathway_comparisons_1').select('zero_lag').run();assert not a.exception
     a.button(key='pathway_run_1').click().run()
-    assert not a.exception and a.session_state['cw_view']=='결과'
+    assert not a.exception and a.session_state['cw_view']=='결과', [e.value for e in a.error]+[e.value for e in a.warning]+[e.value for e in a.caption]
     state=a.session_state['cw_state'];result=state['result'];assert result['kind']=='pathway'
     assert result['observation_context']['available'] and result['observation_context']['policy_effect'] is False
     assert 'pathway_observation_chart' in {c.key for c in a.get('plotly_chart')}
@@ -41,6 +41,53 @@ def test_industry_context_does_not_substitute_public_bus_or_boiler(monkeypatch):
     a.chat_input(key='cw_message').set_value('산업단지 집진기 사업을 첫해 시범사업으로 시작하고 둘째 해 예산을 확대해줘').run()
     assert not a.exception and a.radio(key='pathway_basis_1').value=='직접 사업 설계'
     assert a.button(key='pathway_run_1').disabled and a.session_state['cw_state']['result'] is None
+
+
+def test_industry_question_can_choose_mixed_candidates_without_fabricating_values(monkeypatch):
+    a=app(monkeypatch)
+    question=ui.EXAMPLES[4][1]
+    a.chat_input(key='cw_message').set_value(question).run()
+    assert a.radio(key='pathway_basis_1').value=='직접 사업 설계'
+    a.radio(key='pathway_basis_1').set_value('공개 참고와 직접 설계 함께').run()
+    assert not a.exception and a.selectbox(key='pathway_focus_1').value=='boiler'
+    assert a.button(key='pathway_run_1').disabled
+    assert any('공공지원 지출만' in x.value for x in a.warning)
+    assert a.session_state['cw_state']['fields']['pathway_draft']['annual_budgets']=={0:100000000,1:200000000}
+    assert a.number_input(key='pathway_years_1').value==2
+    import streamlit as st
+    editor=st.data_editor
+    def with_declared_row(frame,*args,**kwargs):
+        if kwargs.get('key')=='pathway_custom_1':
+            result=frame.copy()
+            for key,value in {'사업':'산업 방지시설','적격 재고':5,'월 설치 상한':5,'대당 설치비_원':10000000,'대당 월운영비_원':0,'NOx_kg/년':120.,'효과 근거':'검토 가정','비용 근거':'지원금 가정'}.items():result.loc[0,key]=value
+            return result
+        return editor(frame,*args,**kwargs)
+    monkeypatch.setattr(st,'data_editor',with_declared_row)
+    a.run()
+    assert a.selectbox(key='pathway_scope_public_1').value=='public_support'
+    assert not a.exception and not a.button(key='pathway_run_1').disabled
+    a.button(key='pathway_run_1').click().run()
+    assert not a.exception and a.session_state['cw_view']=='결과', [e.value for e in a.error]+[e.value for e in a.warning]+[e.value for e in a.caption]
+    result=a.session_state['cw_state']['result']['document']
+    assert result['request']['provenance']['kind']=='mixed_public_and_declared'
+    assert {p['name'] for p in result['request']['policies']}=={'가정용 LNG 콘덴싱 보일러','산업 방지시설'}
+    assert sum(result['orders']['custom_1'])==5
+    assert result['nominal_spend_krw']<=300000000
+    a.button(key='cw_to_chat').click().run()
+    assert not a.exception and a.radio(key='pathway_basis_2').value=='공개 참고와 직접 설계 함께'
+    assert a.selectbox(key='pathway_scope_public_2').value=='public_support'
+
+
+def test_expanded_budget_example_runs_as_declared_scenario(monkeypatch):
+    a=app(monkeypatch)
+    a.chat_input(key='cw_message').set_value(ui.EXAMPLES[3][1]).run()
+    assert not a.exception and not a.button(key='pathway_run_1').disabled
+    a.button(key='pathway_run_1').click().run()
+    assert not a.exception and a.session_state['cw_view']=='결과'
+    d=a.session_state['cw_state']['result']['document']
+    assert d['request']['budget_krw'][::12]==[100000000,200000000,300000000]
+    assert d['request']['cost_scope']=='public_support'
+    assert d['nominal_spend_krw']<=600000000
 
 def test_custom_edit_preserves_monthly_conditions_existing_assets_and_rules():
     from pathway_support import request

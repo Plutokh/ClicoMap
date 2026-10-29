@@ -36,7 +36,7 @@ def public_request(resources,region,start,annual_budgets,*,focus='both',goal='NO
           capex_krw=[cost]*n,opex_krw=[0]*n,duty=[1.]*n,orders=[None]*n,existing=[],lead_months=1,lag_months=0,ramp_months=0.,life_months=life,decay_annual=0.,
           seasonal_weights=[1/12]*12,effects_annual_kg={c:{s:sum(values[:12]) for s,values in es.items()} for c,es in kernels.items()},monthly_effects_kg=kernels,
           monthly_activity=vkt if pid=='bus' else [1.]*n,activity_limit=vehicle['warranty_km'] if pid=='bus' else 1e15,
-          effect_basis=basis,cost_basis='공개 공공지원 참고단가. 버스 포함 관리 예약액은 일회 반영. 추가 월 관리지원액0원은 검토 가정이며 전체 설치·민간 운영비가0이라는 뜻이 아님. 현재 지원 자격·예산 공고 미확인. 정책 근거: '+str(vehicle.get('source_id','')) if pid=='bus' else '공개2025강남구 보일러 지원단가를 전용한 공공지원 시나리오. 월 관리지원액0원 가정. 실제 총사업비·현재 자격 미확인.')
+          effect_basis=basis+' 기본 적격 재고와 월 시공 상한은 총예산/대당 지원액에서 산출한 계산상 가정이며 실제 적격 대상·시공능력은 미확인.',cost_basis='공개 공공지원 참고단가. 버스 포함 관리 예약액은 일회 반영. 추가 월 관리지원액0원은 검토 가정이며 전체 설치·민간 운영비가0이라는 뜻이 아님. 현재 지원 자격·예산 공고 미확인. 정책 근거: '+str(vehicle.get('source_id','')) if pid=='bus' else '공개2025강남구 보일러 지원단가를 전용한 공공지원 시나리오. 월 관리지원액0원 가정. 실제 총사업비·현재 자격 미확인.')
         p.append(item)
     names={x['code']:x['name'] for x in resources['regions']}
     return dict(schema=1,region=region,region_name=names[region],start=start,months=n,mode='max_reduction',goal=goal,budget_krw=[annual_budgets[t//12] if t%12==0 else 0 for t in range(n)],

@@ -19,10 +19,11 @@ from .theme import palette,style_fig
 from .conversation_history import HistoryStore,browser_profile,new_id,copy_history
 
 EXAMPLES=[
-    ('예산 안에서 정책 조합 찾기','서울 강남구에서 예산 1억원으로 향후 3년간 어떤 정책을 실행하면 NOx를 가장 많이 줄일 수 있어? 단일 정책과 조합을 비교해줘'),
+    ('예산 안에서 정책 조합 찾기','서울 강남구에서 공공지원금 예산 5억원으로 향후 3년간 어떤 정책을 실행하면 NOx를 가장 많이 줄일 수 있어? 단일 정책과 조합을 비교해줘'),
     ('감축 목표의 최소 지원금','NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘'),
-    ('고농도 기간의 대응책 비교','울산 남구에서 예산 2천만원으로 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘'),
-    ('연차별 예산과 효과 시차 검토','서울 강남구 보일러 지원을 3년간 첫해 3천만원, 둘째 해 6천만원, 셋째 해 1억원으로 단계적으로 확대하면 비용과 효과가 어떻게 달라져?')]
+    ('고농도 기간의 대응책 비교','울산 남구에서 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘. 필요한 비용 자료도 알려줘'),
+    ('연차별 예산과 효과 시차 검토','서울 강남구 보일러 지원을 3년간 첫해 1억원, 둘째 해 2억원, 셋째 해 3억원으로 단계적으로 확대하면 비용과 효과가 어떻게 달라져?'),
+    ('산업과 난방 정책 함께 설계','서울 강남구에서 2년 동안 첫해 1억원, 둘째 해 2억원으로 사업장 방지시설과 친환경 보일러를 함께 검토해줘. NOx와 PM2.5 목표 및 시공 가능 물량을 고려해줘.')]
 
 # Trusted, static UI code only. No question, model output or connection setting
 # is interpolated here. A new result must be visible and announced to keyboard
@@ -263,7 +264,12 @@ def _examples():
         cols=st.columns(2)
         for i,(title,question) in enumerate(EXAMPLES):
             cols[i%len(cols)].button(title,key=f'cw_example_{i}',help=question,on_click=_queue,args=(question,),width='stretch')
-    st.caption('자동 예산 배분은 경유버스 저감장치·LNG 보일러 지원을 비교합니다. 다른 정책도 질문하면 연결 가능한 모델과 필요한 조건을 안내합니다.')
+    st.caption('공개 단가를 연결한 자동 배분은 경유버스 장치·LNG 보일러를 비교합니다. 기간별 실행계획에서는 산업·항만 등 직접 입력한 후보도 함께 비교할 수 있습니다.')
+    with st.expander('예시 예산의 참고 자료'):
+        st.markdown('[강남구 2025년 저소득층 보일러 지원](https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313): 확보 예산 3,600만 원, 가구당 지원 60만 원. 교체비 약 90만 원은 별도 총비용 참고치입니다.')
+        st.markdown('[서울시 2025년 운행경유차 배출가스 저감 예산](https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0069927.pdf?time=20260621093830): 서울시 전체 여러 세부사업을 합친 편성액 323억 9,600만 원, 10월 실적 249억 6,300만 원. 특정 자치구·버스 사업비가 아닙니다.')
+        st.markdown('[서울시 2025년 소규모 세탁소 VOC 저감시설](https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0069927.pdf?time=20260621093830): 사업비 4억 8,000만 원 편성(시비 80%·자부담 20%). 지원사업 범위와 실제 집행액은 구분해야 합니다.')
+        st.caption('예시의 5억 원과 연차별 1·2·3억 원은 사업 확대를 검토하기 위한 가상 공공지원 예산입니다. 실제 배정·집행액이 아닙니다. 고농도 이틀 대응에는 연간 예산을 임의 배분하지 않습니다.')
     st.markdown('<div class="cw-footnote">모르는 값은 비워 두세요. 공개자료·계산값·가정·미확보 항목을 구분해 안내합니다.</div>',unsafe_allow_html=True)
 
 

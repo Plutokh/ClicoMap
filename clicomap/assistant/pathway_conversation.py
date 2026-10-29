@@ -85,7 +85,7 @@ def try_respond(state,text,resources,*,today):
     if inputs['issues']:prompt+=' '+inputs['issues'][0]
     if not draft.get('region'):prompt+=' 대상 지역도 선택해 주세요.'
     if re.search(FEATURES['성과 확인 후 분기'],text):prompt+=' 성과 확인 후 증감액은 규칙과 판단 월의 관측값 또는 미래 성공/실패 가정값을 따로 입력합니다.'
-    if re.search(r'산업|집진|항만|육상전원|도로|물청소|음식점|조리매연|농가|암모니아',text):prompt+=' 요청한 정책을 버스·보일러로 대체하지 않습니다. 해당 사업의 효과·단가와 월별 계획은 「사업 입력 파일」로 연결할 수 있습니다.'
+    if re.search(r'산업|집진|방지시설|항만|육상전원|도로|물청소|음식점|조리매연|농가|암모니아',text):prompt+=' 요청한 정책을 버스·보일러로 대체하지 않습니다. 해당 사업의 효과·단가와 월별 계획을 직접 입력하거나 공개 참고 후보와 함께 비교할 수 있습니다.'
     s['clarification']=dict(prompt=prompt,choices=[],reason='원문에 없는 미래 예산·성능·실적을 만들지 않고 계획표 확인 후 계산합니다.')
     s['messages'].append(dict(role='assistant',content=prompt));s['messages']=s['messages'][-40:]
     return s

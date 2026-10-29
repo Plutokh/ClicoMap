@@ -41,10 +41,10 @@ def _base_custom(n,rows):
     if not policies:raise ValueError('후보 사업을 하나 이상 입력해 주세요.')
     return policies
 
-def _custom_rows(saved):
+def _custom_rows(saved,*,only_declared=False):
     return [dict(사업ID=p['id'],사업=p['name'],배출원=p['pool'],**{'적격 재고':p['stock'],'월 설치 상한':p['capacity'][0],'대당 설치비_원':p['capex_krw'][0],'대당 월운영비_원':p['opex_krw'][0],
       '준비_개월':p['lead_months'],'효과지연_개월':p['lag_months'],'상승시간상수_개월':p['ramp_months'],'수명_개월':p['life_months'],'연성능저하_%':p['decay_annual']*100,
-      **{s+'_kg/년':next(iter(p['effects_annual_kg'].values())).get(s) for s in SPECIES},'효과 근거':p['effect_basis'],'비용 근거':p['cost_basis']}) for p in saved['policies']]
+      **{s+'_kg/년':next(iter(p['effects_annual_kg'].values())).get(s) for s in SPECIES},'효과 근거':p['effect_basis'],'비용 근거':p['cost_basis']}) for p in saved['policies'] if not only_declared or p['domain']=='user_design']
 
 def _merge_custom(req,saved):
     """Editing a header must preserve detailed schedules, existing stock and rules."""
@@ -62,8 +62,23 @@ def _merge_custom(req,saved):
         first=next(iter(p['effects_annual_kg']));values=updated['effects_annual_kg']['declared']
         old={s:p['effects_annual_kg'][first].get(s) for s in SPECIES}
         if old!=values:
-            if len(p['effects_annual_kg'])>1 or 'monthly_effects_kg' in p:raise ValueError('여러 효과 경우·월별 물리계수가 있는 사업의 효과값 변경은 사업 입력 파일에서 경우별로 해 주세요.')
-            p['effects_annual_kg'][first]=values
+            cases=p['effects_annual_kg']
+            if 'monthly_effects_kg' in p or any({s:effect.get(s) for s in SPECIES}!=old for effect in cases.values()):raise ValueError('여러 효과 경우·월별 물리계수가 있는 사업의 효과값 변경은 사업 입력 파일에서 경우별로 해 주세요.')
+            for case in cases:p['effects_annual_kg'][case]=deepcopy(values)
+    return merged
+
+
+def _merge_mixed(req,saved):
+    """Keep detailed schedules while applying edits to declared candidates."""
+    old=deepcopy(saved);new=deepcopy(req)
+    old['policies']=[p for p in old['policies'] if p['domain']=='user_design']
+    new['policies']=[p for p in new['policies'] if p['domain']=='user_design']
+    edited=_merge_custom(new,old)
+    byid={p['id']:p for p in edited['policies']}
+    merged=deepcopy(saved)
+    merged.update(region=req['region'],region_name=req['region_name'],goal=req['goal'])
+    merged['budget_krw']=edited['budget_krw']
+    merged['policies']=[byid.get(p['id'],p) for p in merged['policies']]
     return merged
 
 def render_inputs(state,resources,on_ready):
@@ -101,27 +116,36 @@ def _render_inputs(state,resources,on_ready):
     st.caption('각 연차의 시작 월에 예산이 들어오는 계획입니다. 월별 표에서 교부 시점을 바꿀 수 있습니다. 빈 예산은 임의로 채우지 않습니다.')
     carry=st.checkbox('남는 예산을 다음 연차로 이월',value=saved['carryover'] if saved else True,key='pathway_carry_'+suffix)
     policy_text=state.get('question','')
-    other=bool(__import__('re').search(r'산업|집진|항만|육상전원|도로|물청소|음식점|조리매연|농가|암모니아',policy_text))
-    basis=st.radio('사업 근거 연결',['공개 참고 후보','직접 사업 설계'],index=int(other or bool(saved and saved['provenance']['kind']=='user_declared')),horizontal=True,key='pathway_basis_'+suffix)
+    other=bool(__import__('re').search(r'산업|집진|방지시설|항만|육상전원|도로|물청소|음식점|조리매연|농가|암모니아',policy_text))
+    kind=saved['provenance']['kind'] if saved else None
+    basis_options=['공개 참고 후보','직접 사업 설계','공개 참고와 직접 설계 함께']
+    basis_index=2 if kind=='mixed_public_and_declared' else 1 if other or kind=='user_declared' else 0
+    basis=st.radio('사업 근거 연결',basis_options,index=basis_index,horizontal=True,key='pathway_basis_'+suffix)
     goal=st.selectbox('우선 감축 물질',list(SPECIES),index=list(SPECIES).index(draft.get('goal','NOx')) if draft.get('goal','NOx') in SPECIES else 0,key='pathway_goal_'+suffix)
     mode_options=['예산 내 누적 감축 최대','목표 달성 최소 지출','지정한 설치계획 평가']
     mode=st.selectbox('계획 방식',mode_options,index=['max_reduction','min_cost','evaluate'].index(saved['mode']) if saved else 0,key='pathway_mode_'+suffix)
     discount=st.number_input('연 할인율(검토 가정 %)',0.,100.,saved['discount_rate']*100 if saved else 4.5,step=.1,key='pathway_discount_'+suffix)
     ready=True
-    if basis=='공개 참고 후보':
+    if basis!='직접 사업 설계':
         st.info('공개 계수·공공지원 참고단가가 연결된 후보는 경유버스 장치와 LNG 보일러입니다. 원래 질문의 다른 기술을 자동 대체하지 않습니다. 선택한 후보에 대한 예비 설계입니다.')
-        saved_ids={p['id'] for p in saved['policies']} if saved else set()
+        saved_ids={p['id'] for p in saved['policies'] if p['domain']!='user_design'} if saved else set()
         initial_focus='boiler' if saved_ids=={'boiler'} or not saved and '보일러' in policy_text and '버스' not in policy_text else 'bus' if saved_ids=={'bus'} or not saved and '버스' in policy_text and '보일러' not in policy_text else 'both'
         focus=st.selectbox('비교할 공개 참고 후보',['both','boiler','bus'],index=['both','boiler','bus'].index(initial_focus),format_func=lambda x:dict(both='버스 장치 + LNG 보일러',boiler='LNG 보일러 지원',bus='경유버스 PM·NOx 장치')[x],key='pathway_focus_'+suffix)
-    else:
-        custom=_custom_rows(saved) if saved and saved['provenance']['kind']=='user_declared' else [dict(사업ID='custom_1',사업='입력할 사업',배출원='독립 배출원1',**{'적격 재고':None,'월 설치 상한':None,'대당 설치비_원':None,'대당 월운영비_원':None,'준비_개월':0,'효과지연_개월':0,'상승시간상수_개월':0.,'수명_개월':36,'연성능저하_%':0.,**{s+'_kg/년':None for s in SPECIES},'효과 근거':'','비용 근거':''})]
+    if basis!='공개 참고 후보':
+        custom=_custom_rows(saved,only_declared=kind=='mixed_public_and_declared') if saved and kind in ('user_declared','mixed_public_and_declared') else [dict(사업ID='custom_1',사업='입력할 사업',배출원='독립 배출원1',**{'적격 재고':None,'월 설치 상한':None,'대당 설치비_원':None,'대당 월운영비_원':None,'준비_개월':0,'효과지연_개월':0,'상승시간상수_개월':0.,'수명_개월':36,'연성능저하_%':0.,**{s+'_kg/년':None for s in SPECIES},'효과 근거':'','비용 근거':''})]
         custom=st.data_editor(_rows(custom),num_rows='dynamic',hide_index=True,disabled=['사업ID'],key='pathway_custom_'+suffix,width='stretch').to_dict('records')
         st.caption('효과는 시설·대수 한 단위의 연간 순감축 kg입니다. 계수 미확보 물질은 비워 두세요. 계절별 비중은 입력 파일로 바꿀 수 있으며 표의 기본은 월별 균등 가정입니다.')
-    scope=st.selectbox('계산 비용 범위',['public_support','project_cost'],index=0 if basis=='공개 참고 후보' else 1,format_func=lambda x:'공공지원 지출' if x=='public_support' else '입력한 설치·운영 사업비',key='pathway_scope_'+suffix,disabled=basis=='공개 참고 후보')
+        if basis=='공개 참고와 직접 설계 함께':st.warning('직접 입력 후보의 설치비·월운영비 칸에는 동일한 공공지원 지출만 입력하세요. 전체 사업비나 민간부담과 합산하지 않습니다. 입력 효과는 공개 후보의 각 속도·계절 경우에서 같은 값으로 유지하며 자체 불확실성은 미평가입니다.')
+    scope_index=0 if basis!='직접 사업 설계' or saved and kind=='user_declared' and saved['cost_scope']=='public_support' else 1
+    scope=st.selectbox('계산 비용 범위',['public_support','project_cost'],index=scope_index,format_func=lambda x:'공공지원 지출' if x=='public_support' else '입력한 설치·운영 사업비',key='pathway_scope_'+('public_' if basis!='직접 사업 설계' else 'custom_')+suffix,disabled=basis!='직접 사업 설계')
     try:
         values=[_int(x,'연차별 예산') for x in annual_frame['가용예산_원']]
         from clicomap.planning.pathway_evidence import public_request
-        if basis=='공개 참고 후보':req=public_request(resources,region,start,values,focus=focus,goal=goal)
+        if basis!='직접 사업 설계':
+            req=public_request(resources,region,start,values,focus=focus,goal=goal)
+            if basis=='공개 참고와 직접 설계 함께':
+                from clicomap.planning.mixed_pathways import combine
+                req=combine(req,_base_custom(int(years)*12,custom))
         else:
             req=dict(schema=1,region=region,region_name=names[region],start=start,months=int(years)*12,mode='max_reduction',goal=goal,budget_krw=[values[t//12] if t%12==0 else 0 for t in range(int(years)*12)],carryover=carry,budget_period_months=12,discount_rate=.045,policies=_base_custom(int(years)*12,custom),targets=[],rules=[],observations=[],frozen_months=0,cost_scope=scope,source_limits=[],provenance={'kind':'user_declared','sources':[]})
         if saved and saved['region']==region and saved['start']==start and saved['months']==int(years)*12 and basis=='공개 참고 후보' and {p['id'] for p in saved['policies']}=={p['id'] for p in req['policies']}:
@@ -131,6 +155,8 @@ def _render_inputs(state,resources,on_ready):
                 if sum(req['budget_krw'][a:b])!=value:req['budget_krw'][a:b]=staged_budget[a:b]
         elif saved and saved['start']==start and saved['months']==int(years)*12 and basis=='직접 사업 설계' and {p['id'] for p in saved['policies']}=={p['id'] for p in req['policies']}:
             req=_merge_custom(req,saved)
+        elif saved and saved['region']==region and saved['start']==start and saved['months']==int(years)*12 and basis=='공개 참고와 직접 설계 함께' and saved['provenance']['kind']=='mixed_public_and_declared' and {p['id'] for p in saved['policies']}=={p['id'] for p in req['policies']}:
+            req=_merge_mixed(req,saved)
         elif len(req['policies'])==1:
             req['policies'][0].update(draft.get('timing',{}))
         req['carryover']=carry
@@ -138,6 +164,8 @@ def _render_inputs(state,resources,on_ready):
     except (ValueError,TypeError,KeyError):
         req=None;ready=False;st.caption('연차별 예산과 필수 사업 입력을 채우면 월별 세부 계획을 열 수 있습니다.')
     if ready:
+        if any(p['domain']!='user_design' for p in req['policies']):
+            st.warning('공개 참고 후보의 기본 재고와 월 시공 상한은 총예산을 단가로 나눈 계산상 상한입니다. 관내 적격 대상이나 실제 시공 능력의 관측치가 아니므로 현장에 맞게 수정하세요.')
         key='pathway_detail_'+suffix
         policy_rows=[]
         for p in req['policies']:policy_rows.append(dict(정책=p['id'],이름=p['name'],재고=p['stock'],월시공=p['capacity'][0],준비개월=p['lead_months'],효과지연개월=p['lag_months'],상승개월=p['ramp_months'],수명개월=p['life_months'],연저하율=p['decay_annual'],대당월관리원=p['opex_krw'][0]))
@@ -164,6 +192,21 @@ def _render_inputs(state,resources,on_ready):
             target_rows=[dict(마감월차=x['month']+1,물질=x['species'],목표kg=x['minimum_kg'],누적또는당월=x['kind']) for x in req['targets']]
             targets=st.data_editor(pd.DataFrame(target_rows,columns=['마감월차','물질','목표kg','누적또는당월']),num_rows='dynamic',hide_index=True,key='pathway_targets_'+suffix,width='stretch',column_config={'마감월차':st.column_config.NumberColumn(min_value=1,max_value=req['months'],step=1),'물질':st.column_config.SelectboxColumn(options=list(SPECIES)),'목표kg':st.column_config.NumberColumn(min_value=0),'누적또는당월':st.column_config.SelectboxColumn(options=['cumulative','monthly'])})
             req['targets']=[dict(month=_int(x['마감월차'],'마감 월차')-1,species=x['물질'],minimum_kg=float(x['목표kg']),kind=x['누적또는당월']) for x in targets.to_dict('records')]
+        with st.expander('같은 배출원에 적용되는 정책의 중복 상한'):
+            st.caption('같은 배출원 이름을 사용하는 정책은 알려진 모든 물질에 대해 월별 감축 합계 상한이 필요합니다. 이 상한은 물질별 중복을 제한하는 입력 가정이며 시설 간 상호작용이나 화학반응을 계산하지 않습니다. 독립 배출원이라면 서로 다른 이름을 사용하세요.')
+            existing_bounds=[dict(배출원=b['pool'],물질=b['species'],월=m,상한kg=value) for b in req['source_limits'] for m,value in zip(months(req['start'],req['months']),b['monthly_kg'])]
+            bounds=st.data_editor(pd.DataFrame(existing_bounds,columns=['배출원','물질','월','상한kg']),num_rows='dynamic',hide_index=True,key='pathway_source_limits_'+suffix,
+                column_config={'배출원':st.column_config.SelectboxColumn(options=sorted({p['pool'] for p in req['policies']})),'물질':st.column_config.SelectboxColumn(options=list(SPECIES)),'월':st.column_config.SelectboxColumn(options=months(req['start'],req['months'])),'상한kg':st.column_config.NumberColumn(min_value=0)},width='stretch')
+            grouped={}
+            for b in bounds.to_dict('records'):
+                key=(b['배출원'],b['물질']);month=b['월']
+                if month not in months(req['start'],req['months']) or month in grouped.setdefault(key,{}):raise ValueError('배출원·물질별 월이 빠졌거나 중복됐습니다.')
+                if _empty(b['상한kg']):raise ValueError('배출원 상한을 입력하세요.')
+                grouped[key][month]=float(b['상한kg'])
+            req['source_limits']=[]
+            for (pool,species),values in grouped.items():
+                if set(values)!=set(months(req['start'],req['months'])):raise ValueError('각 배출원·물질의 모든 평가 월 상한을 입력하세요.')
+                req['source_limits'].append(dict(pool=pool,species=species,monthly_kg=[values[m] for m in months(req['start'],req['months'])]))
         with st.expander('기존 설비와 확정된 과거 실적'):
             req['frozen_months']=int(st.number_input('이미 확정된 과거 월수',0,req['months'],req['frozen_months'],key='pathway_frozen_'+suffix))
             st.caption('과거 월의 발주량은 월별 표에서 반드시 숫자로 입력해야 합니다. 신규 재고는 기존 설치분을 제외한 추가 설치 상한입니다. 준공 후 경과월과 기사용 주행량을 확인하세요.')
@@ -199,6 +242,7 @@ def render_result(result):
     st.subheader(result['title']);st.info(result['summary'])
     a,b,c=st.columns(3);a.metric('평가창 지출',f'{d["nominal_spend_krw"]:,.0f}원');b.metric('할인 지출',f'{d["discounted_spend_krw"]:,.0f}원');c.metric('평가창 밖 관리비 참고',f'{d["tail_operation_krw"]:,.0f}원')
     if d['request']['cost_scope']=='public_support':st.caption('위 금액은 공공지원 지출 범위입니다. 공개 참고의 추가 월 관리지원0원은 실제 설비 운영비가0원이라는 뜻이 아닙니다. 전체 설치·민간 부담·운영비는 별도입니다.')
+    if any('총예산/대당 지원액' in p['effect_basis'] for p in d['request']['policies']):st.warning('공개 참고 후보의 기본 적격 재고와 시공 상한은 예산에서 계산한 가정입니다. 이 계획의 대상 물량이 실제로 존재하거나 시행 가능하다는 뜻은 아닙니다.')
     increases=[s for s,v in d['totals'].items() if v['low_kg'] is not None and v['low_kg']<0]
     if increases:st.warning('함께 확인할 배출 증가 가능 물질: '+', '.join(increases)+'. 음수 순감축량은 배출 증가이며 NOx 감축과 상쇄해 숨기지 않았습니다.')
     if result.get('comparison_documents'):
