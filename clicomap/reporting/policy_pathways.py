@@ -1,0 +1,52 @@
+"""Timeline views and portable reports, derived from the same frozen ledger."""
+from copy import deepcopy
+import csv
+from html import escape
+import io,json
+import math
+from clicomap.planning.documents import fingerprint
+
+def tables(doc):
+    annual={}
+    for m in doc['monthly']:
+        year=m['month'][:4];row=annual.setdefault(year,dict(연도=year,가용예산_원=0.,설치지출_원=0.,운영지출_원=0.,합계지출_원=0.,기말잔액_원=0.,누적불용_원=0.))
+        for name,key in [('가용예산_원','budget_krw'),('설치지출_원','installation_krw'),('운영지출_원','operation_krw'),('합계지출_원','spend_krw')]:row[name]+=m[key]
+        row['기말잔액_원']=m['cash_krw'];row['누적불용_원']=m['expired_krw']
+        for pid,q in m['new_units'].items():row[pid+'_신규대수']=row.get(pid+'_신규대수',0)+q
+    effects=[dict(물질=s,누적최소_kg=v['low_kg'] if v['low_kg'] is not None else '전체 판정 보류',누적최대_kg=v['high_kg'] if v['high_kg'] is not None else '전체 판정 보류',확보부분최소_kg=v['known_component_low_kg'],추가근거필요=', '.join(v['unknown_policies']) or '입력 범위 연결') for s,v in doc['totals'].items()]
+    timeline=[dict(월=m['month'],가용예산_원=m['budget_krw'],설치지출_원=m['installation_krw'],운영지출_원=m['operation_krw'],기말잔액_원=m['cash_krw'],**{p+'_신규대수':q for p,q in m['new_units'].items()},**{s+'_누적kg':v if v is not None else '추가 근거 필요' for s,v in m['cumulative_low_kg'].items()}) for m in doc['monthly']]
+    timing=[dict(정책=p['name'],준비개월=p['lead_months'],효과지연개월=p['lag_months'],상승시간상수개월=p['ramp_months'],상승함수만90퍼센트_준공후월=p['lag_months']+max(0,math.ceil(p['ramp_months']*math.log(10))-1),수명개월=p['life_months'],구분='상승함수의 이론상 시점. 가동률·저하·계절·보장거리·실측 성과와 별도') for p in doc['request']['policies']]
+    return {'연차별 재정·설치 원장':list(annual.values()),'9종 공동 배출 변화':effects,'월별 실행·효과':timeline,'효과 발생 시점':timing,'시점별 목표':deepcopy(doc['targets']),'성과 분기':deepcopy(doc['branch_events'])}
+
+def result(doc,question):
+    from clicomap.planning.policy_pathways import VERSION
+    goal=doc['request']['goal'];effect=doc['totals'][goal]['low_kg'];status=doc['status'];q=sum(sum(v) for v in doc['orders'].values())
+    intro='입력 제약 안에서 실행 가능한 계획을 찾지 못했습니다. 아래 원장은 고정 실적을 유지한 진단안입니다.' if status=='diagnostic_no_feasible_plan' else '지정한 실행 계획에 예산·시공·목표 위반이 있습니다.' if doc['violations'] else '입력한 예산·재고·시공·효과 경우 안의 조건부 실행 계획입니다.'
+    summary=intro+f' 신규 {q:,}대/개소, 평가창 지출 {doc["nominal_spend_krw"]:,.0f}원. '+(f'{goal} 누적 순감축은 입력 경우 중 최소 {effect:,.3f}kg입니다.' if effect is not None else goal+' 전체 효과는 추가 근거가 필요합니다.')
+    metrics=[dict(label='평가창 지출',value=doc['nominal_spend_krw'],unit='원',basis=doc['request']['cost_scope']),dict(label='할인 지출',value=doc['discounted_spend_krw'],unit='원',basis='입력 연 할인율을 월 지출시점에 적용'),dict(label='평가창 밖 관리비 참고',value=doc['tail_operation_krw'],unit='원',basis='마지막 단가·가동률 연장 가정')]
+    inputs=[dict(label='대상 지역·기간',value=doc['request']['region_name']+' / '+doc['request']['start']+'부터 '+str(doc['request']['months'])+'개월',unit='',basis='입력한 정책 적용 범위. 지역 입력만으로 현장 계수 확보를 뜻하지 않음',source='사용자 확인 계획')]+[dict(label=p['name'],value='준비 '+str(p['lead_months'])+'개월 / 효과지연 '+str(p['lag_months'])+'개월 / 상승 시간상수 '+str(p['ramp_months'])+'개월 / 수명 '+str(p['life_months'])+'개월',unit='',basis=p['effect_basis'],source=p['cost_basis']) for p in doc['request']['policies']]
+    inputs.extend(dict(label=p['name']+' 월별 단가 범위',value='설치 '+str(min(p['capex_krw']))+'~'+str(max(p['capex_krw']))+'원 / 월 운영 '+str(min(p['opex_krw']))+'~'+str(max(p['opex_krw']))+'원',unit='대·개소당',basis='최종 계획표 값. 변경한 값은 사용자 시나리오이며 공개 기본 단가와 다를 수 있음',source='월별 입력 원장') for p in doc['request']['policies'])
+    tabs=tables(doc);r=dict(kind='pathway',title='기간별 정책 실행계획과 비용·효과 경로',summary=summary,metrics=metrics,rows=tabs['월별 실행·효과'],inputs=inputs,document=doc,
+      limitations=doc['conditions'],curve=[],tables=tabs,adapter_request=dict(fields={'pathway_request':deepcopy(doc['request'])},question=question,today=doc['request']['start']+'-01'),model_version=VERSION)
+    r['seal']=fingerprint(r);return r
+
+def validate_result(r):
+    from clicomap.planning.policy_pathways import validate
+    validate(r['document']);plain=deepcopy(r);seal=plain.pop('seal',None)
+    if fingerprint(plain)!=seal or result(r['document'],r['adapter_request']['question'])!=r:raise ValueError('기간별 결과 표시와 입력·원장이 다릅니다.')
+    return r
+
+def exports(r):
+    validate_result(r);doc=r['document'];tabs=tables(doc);esc=lambda x:escape(str(x),quote=True)
+    def table(rows):
+        if not rows:return '<p>해당 항목 입력 없음</p>'
+        columns=list(rows[0]);return '<table><tr>'+''.join('<th>'+esc(k)+'</th>' for k in columns)+'</tr>'+''.join('<tr>'+''.join('<td>'+esc(row.get(k,''))+'</td>' for k in columns)+'</tr>' for row in rows)+'</table>'
+    body='<h1>'+esc(r['title'])+'</h1><p>'+esc(r['summary'])+'</p>'+''.join('<h2>'+esc(name)+'</h2>'+table(rows) for name,rows in tabs.items())
+    body+='<h2>입력과 근거</h2>'+table(r['inputs'])+'<h2>제약 위반·진단</h2>'+table(doc['violations'])+'<h2>해석 범위</h2><ul>'+''.join('<li>'+esc(s)+'</li>' for s in r['limitations'])+'</ul>'
+    payload=json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False);body+='<details><summary>재현 입력·월별 원장</summary><pre>'+esc(payload)+'</pre></details>'
+    html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>'+esc(r['title'])+'</title><style>body{max-width:1250px;margin:40px auto;font:14px/1.7 system-ui;padding:24px;color:#183c40}table{border-collapse:collapse;width:100%}td,th{border:1px solid #dbe6e5;padding:8px;text-align:left}th{background:#eaf5f1}pre{white-space:pre-wrap}</style>'+body+'</html>'
+    buf=io.StringIO(newline='');rows=tabs['월별 실행·효과'];writer=csv.DictWriter(buf,fieldnames=list(rows[0]));writer.writeheader()
+    # Formula-looking strings are data, including uploaded policy IDs.
+    safe=lambda v:"'"+v if isinstance(v,str) and v[:1] in '=+-@' else v
+    writer.writerows({k:safe(v) for k,v in row.items()} for row in rows)
+    return dict(html=html,csv=buf.getvalue().encode('utf-8-sig'),json=payload)

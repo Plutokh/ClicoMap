@@ -21,7 +21,8 @@ from .conversation_history import HistoryStore,browser_profile,new_id,copy_histo
 EXAMPLES=[
     ('예산 안에서 정책 조합 찾기','서울 강남구에서 예산 1억원으로 향후 3년간 어떤 정책을 실행하면 NOx를 가장 많이 줄일 수 있어? 단일 정책과 조합을 비교해줘'),
     ('감축 목표의 최소 지원금','NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘'),
-    ('고농도 기간의 대응책 비교','울산 남구에서 예산 2천만원으로 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘')]
+    ('고농도 기간의 대응책 비교','울산 남구에서 예산 2천만원으로 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘'),
+    ('연차별 예산과 효과 시차 검토','서울 강남구 보일러 지원을 3년간 첫해 3천만원, 둘째 해 6천만원, 셋째 해 1억원으로 단계적으로 확대하면 비용과 효과가 어떻게 달라져?')]
 
 # Trusted, static UI code only. No question, model output or connection setting
 # is interpolated here. A new result must be visible and announced to keyboard
@@ -259,9 +260,9 @@ def _welcome():
     st.markdown('<div class="cw-hero"><div class="cw-kicker">ClicoMap · 지자체 정책 작업실</div><h1>어떤 미세먼지 정책을 검토할까요?</h1><p>지역과 예산, 시행기간 또는 감축 목표를 알려주세요.<br>필요한 조건을 함께 확인하고 정책 대안을 비교합니다.</p></div>',unsafe_allow_html=True)
 def _examples():
     with st.container(key='cw_welcome'):
-        cols=st.columns(3)
+        cols=st.columns(2)
         for i,(title,question) in enumerate(EXAMPLES):
-            cols[i].button(title,key=f'cw_example_{i}',help=question,on_click=_queue,args=(question,),width='stretch')
+            cols[i%len(cols)].button(title,key=f'cw_example_{i}',help=question,on_click=_queue,args=(question,),width='stretch')
     st.caption('자동 예산 배분은 경유버스 저감장치·LNG 보일러 지원을 비교합니다. 다른 정책도 질문하면 연결 가능한 모델과 필요한 조건을 안내합니다.')
     st.markdown('<div class="cw-footnote">모르는 값은 비워 두세요. 공개자료·계산값·가정·미확보 항목을 구분해 안내합니다.</div>',unsafe_allow_html=True)
 
@@ -289,6 +290,8 @@ def _chat(state):
             for i,choice in enumerate(choices):cols[i%len(cols)].button(choice,key=f'cw_choice_{state["revision"]}_{i}',on_click=_queue,args=(choice,),width='stretch')
     if state.get('route')=='specialist':
         st.button('같은 질문으로 세부 모델 열기',key='cw_specialist',type='primary',on_click=_open_specialist)
+    if state.get('route')!='pathway':
+        st.button('예산·실행 시점을 나눠 검토',key='cw_open_pathway',on_click=_queue,args=('기간별 실행계획 열기',))
     if state.get('result'):
         st.button('계산 결과 보기',key='cw_show_result',on_click=lambda:st.session_state.update(cw_next_view='결과'))
 
@@ -326,6 +329,11 @@ def _downloads(result,prefix='cw',review=None):
 
 
 def _result(result,review=None):
+    if result['kind']=='pathway':
+        from .policy_pathway_workspace import render_result
+        render_result(result);_downloads(result)
+        st.button('실행계획을 바꿔 다시 검토',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        return
     if result['kind']=='capacity':
         from .support_capacity_board import render
         if review is None:review=_capture_review(result,st.session_state.get('cw_state',{}).get('extraction'))
@@ -496,7 +504,17 @@ def render():
                 _result(state['result'],review)
             else:st.info('아직 이 질문의 계산 결과가 없습니다. 대화에서 필요한 조건을 정리해 주세요.')
         elif view=='조건·근거':_conditions(state)
-        else:_chat(state)
+        else:
+            _chat(state)
+            if state.get('route')=='pathway' and not archived:
+                from .policy_pathway_workspace import render_inputs
+                def accept_pathway(request):
+                    from clicomap.assistant.pathway_conversation import calculate
+                    updated=calculate(st.session_state['cw_state'],request)
+                    st.session_state['cw_state']=updated
+                    st.session_state['cw_transcript'].extend(deepcopy(updated['messages'][-2:]))
+                    _save_history();st.session_state['cw_next_view']='결과';st.rerun()
+                render_inputs(state,resources,accept_pathway)
         if not state['messages'] and not archived:
             _examples();_recent_threads();_capabilities()
         if state.get('history'):
@@ -507,7 +525,8 @@ def render():
                 old_revision=state['history'][selected]['revision']
                 st.write(old['summary']);_downloads(old,'cw_past_'+str(old_revision),st.session_state.get('cw_reviews',{}).get(str(old_revision)))
         if view=='대화':_interpretation(state)
-        st.markdown('<div class="cw-footnote">'+('AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.')+'</div>',unsafe_allow_html=True)
+        footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else 'AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.'
+        st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)
             revision=revision if type(revision) is int else 0

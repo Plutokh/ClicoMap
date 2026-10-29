@@ -441,6 +441,9 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
 def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
     date.fromisoformat(today or date.today().isoformat())
+    from .pathway_conversation import try_respond
+    pathway=try_respond(state,text.strip(),resources,today=today or date.today().isoformat())
+    if pathway is not None:return pathway
     from .policy_explanations import classify,mixed,render,explain_only,VERSION
     text=text.strip();card=classify(text)
     if card and not mixed(text):return explain_only(state,text,card)

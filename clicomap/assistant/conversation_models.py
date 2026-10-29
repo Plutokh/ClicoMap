@@ -7,6 +7,7 @@ from clicomap.planning.documents import fingerprint
 from .conversation_parse import LABELS
 
 CAPABILITIES = [
+    dict(id='pathway',label='기간별 정책 실행계획',description='연차별 예산·월별 설치·효과 지연·관리비·수명·성과 확인 후 분기. 공개 참고 또는 명시한 사업 입력으로 계산',outputs=['월별 비용·설치·공동 감축','시점별 목표·제약','입력 경우 안의 정수 최적화'],mode='auto'),
     dict(id='capacity',label='예산으로 지원할 수 있는 가구 수',description='가정용 LNG 보일러 지원금의 예산상 상한. 신청·적격·당초 계획과 부족액을 구분',outputs=['지원 물량 상한','재원별 잔액·부족액','공개 참고 단가와 사용자 설계 단가'],mode='auto'),
     dict(id='portfolio',label='예산별 실행 정책·조합',description='대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원. 공개 단가·물리계수로 실행 대수를 선택',outputs=['단일·복합 대안','정수 실행량·지원예산','물질별 목표·대표 절충안'],mode='auto'),
     dict(id='comparison', label='정책 후보 통합 비교', description='차량 운행제한·사업장 가동조정·전기차 전환·산업 저감시설', outputs=['9종 공동 배출 원장','물질별 목표·예산','정책별 순현재비용'],mode='auto'),
@@ -282,6 +283,9 @@ MODELS={'comparison':comparison,'portfolio':portfolio,'indoor':indoor,'voc':voc,
 
 def validate_result(result):
     if not isinstance(result,dict):raise ValueError('계산 결과를 확인하세요.')
+    if result.get('kind')=='pathway':
+        from clicomap.reporting.policy_pathways import validate_result as check_pathway
+        return check_pathway(result)
     if result.get('adapter_request',{}).get('fields',{}).get('unmodeled_conditions'):
         raise ValueError('미연결 제약이 남은 요청을 조건 충족 수치 결과로 표시할 수 없습니다.')
     if result.get('kind')!='shore' and result.get('adapter_request',{}).get('fields',{}).get('evidence_preference')=='observed_only':

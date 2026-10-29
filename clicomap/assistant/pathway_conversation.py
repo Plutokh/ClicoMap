@@ -1,0 +1,97 @@
+"""Prepare staged-plan inputs without interpreting future observations as facts."""
+from copy import deepcopy
+import re
+from .extraction_grounding import MONEY_NUM,number_value
+
+FEATURES={
+ '예산 경로':r'년차|연차|첫해|첫\s*해|둘째|셋째|해마다|매년|이월|불용|반납|천천히|단계적|예산.*(?:늘|줄|삭감|확대)',
+ '설치·효과 시차':r'준공|납품|인허가|늦|지연|안정|천천히|시운전|개월.*(?:뒤|후)|효과.*(?:시차|나타|올라)|언제부터|따라잡|마무리|앞당',
+ '참여·시공 상한':r'참여|접속률|신청률|적격|시공|인력|물량\s*상한|설치\s*가능|실제\s*가능',
+ '수명·반복 관리':r'수명|기존|이미|매몰|잔존|유지|운영비|관리비|필터\s*교체|가동|폐기|고장|성능.*떨어|효과.*낮아|추가\s*공모',
+ '계절·달력 배분':r'월별|분기|상반기|하반기|계절|겨울|여름|동절기|영농철|성수기|방학|난방기|첫\s*겨울|봄철|지출시점',
+ '성과 확인 후 분기':r'실측.*(?:미만|넘|따라)|시범|실적.*(?:목표|낮)|성과.*확인|성공|실패|관측값|시나리오\s*트리|본사업',
+ '공동 효과·중복':r'공동|동시|중복|겹치|배출원\s*상한|SOx|NH3|암모니아|VOC|다른\s*물질|물질별',
+ '목표·불확실성':r'마감|중간\s*목표|누적|저조|확률|기대값|효과.*범위|부족|목표.*불가능|저하|현재가치|단가.*(?:오르|올라|인하|내려)|가격표|B/C'
+}
+STRONG=r'년차|연차별|첫해|첫\s*해|둘째|셋째|천천히|단계적|이월|불용|매몰|잔존|시나리오\s*트리|성과.*확인|시범|예산.*삭감|효과.*시차|기간별\s*실행계획'
+DYNAMIC=(r'수명|반복.{0,6}운영비|참여율|신청률|접속률|납품|인허가|시운전|준공|정기보수|영농철|성수기|방학|동절기|'
+ r'연말|마감일|중간.{0,5}목표|상반기.*하반기|같은.{0,8}(?:굴뚝|배출원)|감축량.{0,8}겹치|'
+ r'월별.{0,8}(?:사용량|실적|가동)|계절.{0,8}(?:사용|지출)|설치까지.{0,8}개월|공사가?.{0,5}개월|'
+ r'효과.{0,20}(?:지연|나타|안정|올라|개선|늦)|성과.{0,10}올라|기존.*(?:유지|추가|신규)|이미.*(?:설치|샀|발주)|'
+ r'다음\s*연도|예산.{0,10}(?:모아서|나중)|시점|기간.*다르|지속.*기간|전기료.*오르|연료비.*상승|'
+ r'단가.*(?:상승|내려|오르|올라)|가격표|현재가치|관측값|월\s*\d+\s*곳|실제\s*적격|운영률|가동률|'
+ r'매년|해마다|분기마다|참여.{0,8}(?:저조|절반)|유지관리비|고장|폐기|난방기|추가\s*선석|병행')
+OPEN='기간별 실행계획 열기'
+
+def features(text):return [name for name,pattern in FEATURES.items() if re.search(pattern,text,re.I)]
+
+def recognizes(text):
+    f=features(text)
+    return bool(re.search(STRONG+'|'+DYNAMIC,text,re.I) or len(f)>=3 and re.search(r'사업|정책|설비|집진|항만|보일러|버스|농가|음식점|청소|조리매연|장치',text))
+
+def intake(text):
+    """Literal annual money schedule only; no hidden allocation of multiple amounts."""
+    stage={};labels={'첫해':0,'첫 해':0,'둘째 해':1,'둘째해':1,'셋째 해':2,'셋째해':2}
+    pattern=r'(첫\s*해|둘째\s*해|셋째\s*해|\d+\s*년차)\s*(?:예산(?:은|는|이|을)?\s*)?('+MONEY_NUM+r')\s*원'
+    for m in re.finditer(pattern,text):
+        name=m[1];year=labels.get(name)
+        if year is None:
+            digits=re.search(r'\d+',name);year=int(digits[0])-1 if digits else None
+        if year is not None:stage[year]=int(round(number_value(m[2])))
+    timing={};issues=[]
+    patterns={
+      'lead_months':r'(?:설치\s*준비|준비\s*기간|준공까지|납품까지)\s*(?:은|는|이|가|:)?\s*(\d+)\s*개월',
+      'lag_months':r'(?:효과\s*지연\s*(?:기간)?\s*(?:은|는|이|가|:)?|효과가?\s*나타나기까지)\s*(\d+)\s*개월',
+      'ramp_months':r'(?:상승\s*시간상수|반응\s*시간상수)\s*(?:은|는|이|가|:)?\s*(\d+(?:\.\d+)?)\s*개월',
+      'life_months':r'수명\s*(?:은|는|이|가|을|:)?\s*(\d+)\s*(개월|년)'}
+    for key,pattern in patterns.items():
+        values=[float(m[1])*(12 if key=='life_months' and m[2]=='년' else 1) for m in re.finditer(pattern,text)]
+        if len(set(values))>1:issues.append('여러 사업의 '+key+' 값을 정책별 계획표에서 구분해 주세요.')
+        elif values:timing[key]=values[0] if key=='ramp_months' else int(values[0])
+    return dict(annual_budgets=stage,features=features(text),timing=timing,issues=issues)
+
+def try_respond(state,text,resources,*,today):
+    old=state or {};active=old.get('route')=='pathway'
+    if re.search(r'새\s*질문|처음부터',text) and not recognizes(text):return None
+    if not active and text!=OPEN and not recognizes(text):return None
+    from .conversation import new_state
+    from .conversation_parse import local
+    s=deepcopy(old or new_state());prior=s.get('result')
+    if prior:s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=prior)])[-10:]
+    s['result']=None;s['revision']+=1;s['route']='pathway';s['question']=(s.get('question','')+'\n'+text).strip()[-4000:]
+    s['messages'].append(dict(role='user',content=text))
+    _,patch,issues=local(text,resources.get('regions',[]));inputs=intake(text)
+    previous_fields=s.get('fields',{})
+    draft=deepcopy(previous_fields.get('pathway_draft',{}));draft.setdefault('annual_budgets',{});draft['annual_budgets'].update(inputs['annual_budgets'])
+    for source,target in [('region','region'),('years','years'),('portfolio_goal','goal'),('primary_pollutant','goal')]:
+        if source in previous_fields and target not in draft:draft[target]=previous_fields[source]
+    draft.setdefault('timing',{});draft['timing'].update(inputs['timing'])
+    draft['features']=sorted(set(draft.get('features',[]))|set(inputs['features']))
+    if patch.get('region'):draft['region']=patch['region']
+    if patch.get('years'):draft['years']=int(patch['years'])
+    if patch.get('portfolio_goal') or patch.get('primary_pollutant'):draft['goal']=patch.get('portfolio_goal') or patch['primary_pollutant']
+    preserved=deepcopy(s.get('fields',{}).get('pathway_request'))
+    s['fields']={'pathway_draft':draft}
+    if preserved:s['fields']['pathway_request']=preserved
+    s['extraction']=dict(interpreter='local_pathway',applied_fields=deepcopy(s['fields']),local_updates=inputs,ai_updates={},conflicts=[],proposals=[])
+    detail=' · '.join(draft['features']) or '예산·설치·효과의 시간 경로'
+    prompt='이 질문은 '+detail+'를 함께 확인해야 합니다. 아래 「기간별 실행계획」에서 연차별 예산, 설치 상한, 준비기간, 효과 지연·상승, 수명·관리비를 확인하면 월별 비용과 공동 감축량을 계산합니다.'
+    if issues:prompt+=' 원문 확인: '+str(issues[0])
+    if inputs['issues']:prompt+=' '+inputs['issues'][0]
+    if not draft.get('region'):prompt+=' 대상 지역도 선택해 주세요.'
+    if re.search(FEATURES['성과 확인 후 분기'],text):prompt+=' 성과 확인 후 증감액은 규칙과 판단 월의 관측값 또는 미래 성공/실패 가정값을 따로 입력합니다.'
+    if re.search(r'산업|집진|항만|육상전원|도로|물청소|음식점|조리매연|농가|암모니아',text):prompt+=' 요청한 정책을 버스·보일러로 대체하지 않습니다. 해당 사업의 효과·단가와 월별 계획은 「사업 입력 파일」로 연결할 수 있습니다.'
+    s['clarification']=dict(prompt=prompt,choices=[],reason='원문에 없는 미래 예산·성능·실적을 만들지 않고 계획표 확인 후 계산합니다.')
+    s['messages'].append(dict(role='assistant',content=prompt));s['messages']=s['messages'][-40:]
+    return s
+
+def calculate(state,request):
+    from clicomap.planning.policy_pathways import assess
+    from clicomap.reporting.policy_pathways import result
+    s=deepcopy(state);previous=s.get('result')
+    if previous:s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=previous)])[-10:]
+    s['revision']+=1;s['route']='pathway';s['result']=result(assess(request),s.get('question','기간별 정책 실행계획'))
+    s['fields']={'pathway_request':deepcopy(request),'pathway_draft':deepcopy(s.get('fields',{}).get('pathway_draft',{}))}
+    s['fields']['pathway_draft'].update(region=request['region'],goal=request['goal'],years=max(1,(request['months']+11)//12),annual_budgets={y:sum(request['budget_krw'][y*12:(y+1)*12]) for y in range((request['months']+11)//12)})
+    s['clarification']=None;s['messages'].extend([dict(role='user',content='표에 정리한 실행 조건으로 계산해줘.'),dict(role='assistant',content=s['result']['summary'])]);s['messages']=s['messages'][-40:]
+    return s
