@@ -1,6 +1,7 @@
 """A conversation is an editable calculation request, never an executable prompt."""
 from copy import deepcopy
 from datetime import date
+import json
 import re
 
 from .conversation_models import CAPABILITIES,MODELS,NeedInput,validate_result
@@ -63,6 +64,31 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     pending=_pending_field(prior_prompt)
     if s.get('pending_fixed_quantity'):pending=s['pending_fixed_quantity']+'_quantity'
     if previous_recheck and len(previous_recheck['keys'])==1:pending=previous_recheck['keys'][0]
+    from .feasibility_intake import choices as feasibility_choices,nonincrease,resolve_mass_role,INTENT
+    if previous_recheck and previous_recheck.get('origin')=='feasibility_recheck':
+        item=previous_recheck['context'];resolved=False
+        if item['kind'] in ('ambiguous_mass_role','invalid_mass'):
+            answer=resolve_mass_role(item,text)
+            if answer['status']=='confirmed_reduction':patch[item['field']]=answer['tonnes'];resolved=True
+            elif answer['status']=='absolute_emission_cap_unavailable':
+                previous_recheck['prompt']='배출량 상한은 기준 배출량과 평가 범위가 필요합니다. 현재 감축 목표로 바꾸지 않습니다. 감축 목표라면 물질·양·단위를 명시해 주세요.'
+        elif item['kind'].startswith('nonincrease_'):
+            positive,_,released=nonincrease(text)
+            if item['field'] in positive:patch[item['field']]=0.;resolved=True
+            elif item['species'] in released:
+                old_fields.pop(item['field'],None);patch['released_nonincrease']='|'.join(sorted(set(filter(None,old_fields.get('released_nonincrease','').split('|')))|set(released)));resolved=True
+        if resolved:
+            route=old_route or 'portfolio';patch.pop('policy',None);patch.pop('specialist_kind',None)
+            remaining=[x for x in json.loads(old_fields.get('feasibility_recheck','[]')) if x!=item]
+            if remaining:old_fields['feasibility_recheck']=json.dumps(remaining,ensure_ascii=False,separators=(',',':'))
+            else:old_fields.pop('feasibility_recheck',None)
+            patch.pop('feasibility_recheck',None)
+            issues=[i for i in issues if getattr(i,'feasibility_context',None)!=item]
+            previous_recheck=None;pending=None
+        else:
+            s['fields']=old_fields;s['route']=old_route;s['pending_recheck']=previous_recheck
+            prompt=previous_recheck['prompt'];s['clarification']=dict(prompt=prompt,choices=feasibility_choices(item),reason='감축량과 배출상한 또는 제약의 적용 여부를 임의로 정하지 않습니다.')
+            return _say(s,prompt)
     simple=re.fullmatch(r'\s*(-?\d+(?:\.\d+)?)\s*%?\s*',text)
     if simple and pending=='budget_million':
         s['fields']=old_fields;s['route']=old_route
@@ -197,6 +223,20 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     from .calendar_intake import adjust_context
     old_fields,patch=adjust_context(old_fields,patch,text)
     old_fields,patch=fiscal_adjust(old_fields,patch,text)
+    explicit_priority=bool(patch.get('portfolio_goal') and re.search(r'우선|최우선|최대화|가장\s*(?:많이|큰)',text))
+    if old_fields.get('feasibility_mode')==INTENT and (patch.get('objective') or patch.get('execution_mode')=='fixed' or explicit_priority):
+        for key in ('feasibility_mode','feasibility_evidence','feasibility_scope'):old_fields.pop(key,None)
+        if old_fields.get('view_purpose')=='feasibility':old_fields.pop('view_purpose',None)
+    if patch.get('feasibility_evidence')=='site_required':old_fields.pop('feasibility_scope',None)
+    from .conversation_parse import SPECIES_KEYS
+    removed=set(filter(None,old_fields.get('released_nonincrease','').split('|')))|set(filter(None,patch.get('released_nonincrease','').split('|')))
+    explicit_positive,_,_=nonincrease(text)
+    for species,key in SPECIES_KEYS.items():
+        field=key+'_minimum_tonnes'
+        if species in removed and species in patch.get('released_nonincrease','').split('|'):old_fields.pop(field,None)
+        if field in explicit_positive:removed.discard(species)
+    if removed:patch['released_nonincrease']='|'.join(sorted(removed))
+    elif 'released_nonincrease' in old_fields:old_fields.pop('released_nonincrease',None);patch.pop('released_nonincrease',None)
     if patch.get('evidence_preference')=='observed_only':
         old_fields.pop('portfolio_basis',None);old_fields.pop('illustrative',None)
         old_fields.pop('inventory_proxy_basis',None);patch.pop('inventory_proxy_basis',None)
@@ -237,9 +277,10 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         s['fields']={**old_fields,**kept}
         if kept:s['question']=text if changed or not s.get('question') else (s['question']+'\n조건 재확인 입력: '+text)[-4000:]
         s['extraction']['local_updates']=deepcopy(kept);s['extraction']['applied_fields']=deepcopy(s['fields'])
-        s['clarification']=dict(prompt=issues[0],choices=['지원되는 분석을 볼게요'] if len(issues)>1 else [],reason='모호한 조건은 재확인하고, 유효한 다른 조건은 유지합니다.')
+        context=getattr(issues[0],'feasibility_context',None)
+        s['clarification']=dict(prompt=issues[0],choices=feasibility_choices(context) if context else ['지원되는 분석을 볼게요'] if len(issues)>1 else [],reason='모호한 조건은 재확인하고, 유효한 다른 조건은 유지합니다.')
         keys=issue_keys or (['years'] if unresolved_period else ['region'] if unresolved_region else [])
-        if keys:s['pending_recheck']=dict(keys=keys,prompt=issues[0])
+        if keys:s['pending_recheck']=dict(keys=keys,prompt=issues[0],**({'origin':'feasibility_recheck','context':context} if context else {}))
         return _say(s,issues[0])
     try:validate(patch,resources['regions'])
     except (ValueError,TypeError,OverflowError) as exc:
@@ -288,6 +329,11 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if patch.get('group') and old_fields.get('group')!=patch['group'] and not patch.get('policy'):f.pop('policy',None)
     s['fields']=f
     s['extraction']['applied_fields']=deepcopy(f)
+    if f.get('feasibility_recheck'):
+        item=json.loads(f['feasibility_recheck'])[0];prompt=item['prompt']
+        s['pending_recheck']=dict(keys=[item['field']],prompt=prompt,origin='feasibility_recheck',context=item)
+        s['clarification']=dict(prompt=prompt,choices=feasibility_choices(item),reason='앞서 모호했던 물질 조건을 임의로 해석하지 않습니다.')
+        return _say(s,prompt)
     missing_fixed=s.get('pending_fixed_quantity')
     if missing_fixed and f.get('execution_mode')=='fixed':
         if f.get(missing_fixed+'_quantity') is not None:s.pop('pending_fixed_quantity',None)

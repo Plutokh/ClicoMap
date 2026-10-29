@@ -53,6 +53,8 @@ from .capacity_intake import NUMBERS as CAPACITY_NUMBERS,TEXT as CAPACITY_TEXT,L
 NUMBERS.update(CAPACITY_NUMBERS);TEXT.update(CAPACITY_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(CAPACITY_LABELS)
 from .inventory_proxy_intake import TEXT as INVENTORY_PROXY_TEXT,LABELS as INVENTORY_PROXY_LABELS
 TEXT.update(INVENTORY_PROXY_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(INVENTORY_PROXY_LABELS)
+from .feasibility_intake import TEXT as FEASIBILITY_TEXT,LABELS as FEASIBILITY_LABELS
+TEXT.update(FEASIBILITY_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(FEASIBILITY_LABELS)
 
 
 def _num(text, pattern):
@@ -261,6 +263,11 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
     if 'view_purpose' in portfolio_fields:fields['view_purpose']=portfolio_fields['view_purpose']
     from .calendar_intake import extract as calendar_extract
     calendar_fields,calendar_issues,calendar_meta=calendar_extract(t)
+    # Feasibility language may not contain the legacy optimization keywords.
+    # Route it before attaching explicit dates and physical inputs, otherwise
+    # a stated installation delay could silently fall back to 30 days.
+    from .feasibility_intake import classify as feasibility_classify
+    if feasibility_classify(t,local_fields=fields):portfolio_route='portfolio'
     if not portfolio_route and route=='specialist' and fields.get('specialist_kind') in ('boiler','heating') and '보일러' in t and (calendar_meta.get('period_explicit') or calendar_fields.get('calendar_season')):
         portfolio_route='portfolio';fields.pop('specialist_kind',None)
         portfolio_fields.setdefault('execution_mode','optimize' if re.search(r'추천|최적|어떤\s*정책|정책\s*조합',t) else 'fixed')
@@ -326,6 +333,27 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         fields.update(inventory_fields);route='portfolio'
         if inventory_fields.get('inventory_proxy_basis')=='declined' and not re.search(r'실측|모든\s*가정|전체\s*가정|가정(?:과|·)\s*대용값|대용값(?:과|·)\s*가정',t):
             fields.pop('evidence_preference',None)
+    from .feasibility_intake import classify as feasibility_classify,nonincrease as explicit_nonincrease,SITE_DESIGN
+    extra,nonincrease_issues,released=explicit_nonincrease(t)
+    for key,value in extra.items():fields[key]=max(fields.get(key,0),value)
+    if released:fields['released_nonincrease']='|'.join(sorted(set(released)))
+    feasibility=feasibility_classify(t,local_fields=fields)
+    pending=list(nonincrease_issues)
+    if feasibility:
+        fields.update(feasibility['fields']);fields['view_purpose']='feasibility';route='portfolio';fields.pop('policy',None);fields.pop('specialist_kind',None)
+        pending.extend(x for x in feasibility['issues'] if x not in pending)
+    elif fields.get('objective')=='min_cost':
+        mass_check=feasibility_classify(t,local_fields=fields,check_mass_only=True)
+        if mass_check:
+            pending.extend(x for x in mass_check['issues'] if x not in pending)
+            if mass_check['issues'] and not re.search(r'우선|최우선|주요\s*목표',t):fields.pop('portfolio_goal',None)
+    if t==SITE_DESIGN:fields['feasibility_scope']='scenario_confirmed';route='portfolio'
+    if pending:
+        import json
+        from .novice_language import InputIssue
+        fields['feasibility_recheck']=json.dumps(pending,ensure_ascii=False,separators=(',',':'))
+        for item in pending:
+            issue=InputIssue(item['prompt'],item['field']);issue.feasibility_context=item;issues.append(issue)
     from .decision_context import extract as decision_context
     from .constraint_intake import actions as condition_actions
     pending,released=condition_actions(t)
@@ -366,7 +394,7 @@ def validate(fields, regions):
         ('portfolio_menu',{'supported'}),('capacity_mode',{'site'}),('execution_mode',{'fixed','optimize'}),
         ('constraint_action',{'include_bus','include_boiler','allow_mix'}),
         ('uptake_basis',{'needs_recheck','planned_scenario','confirmed_execution'}),('cost_detail',{'total_project_breakdown'}),
-        ('view_purpose',{'budget','effects','target','comparison','evidence','capacity'})]:
+        ('view_purpose',{'budget','effects','target','comparison','evidence','capacity','feasibility'})]:
         if key in fields and fields[key] not in allowed:raise ValueError('실행 정책의 비교 조건을 확인해 주세요.')
     if fields.get('support_mode') not in (None,'requirements_v1'):raise ValueError('필요 지원규모의 계산 버전을 확인하세요.')
     if fields.get('evidence_preference') not in (None,'observed_only','scenario_allowed'):raise ValueError('자료의 사용 범위를 확인하세요.')
@@ -382,7 +410,8 @@ def validate(fields, regions):
     from .policy_focus import validate as validate_focus
     from .capacity_intake import validate as validate_capacity
     from .inventory_proxy_intake import validate as validate_inventory_proxy
-    validate_fields(fields);validate_focus(fields);validate_capacity(fields);validate_inventory_proxy(fields)
+    from .feasibility_intake import validate as validate_feasibility
+    validate_fields(fields);validate_focus(fields);validate_capacity(fields);validate_inventory_proxy(fields);validate_feasibility(fields)
 
 
 def llm_patch(text, context, regions, config):
@@ -397,7 +426,7 @@ def llm_patch(text, context, regions, config):
     named_region=local_fields.get('region')
     candidate_regions=[r for r in regions if r['code']==named_region]
     portfolio_intent=local_route=='portfolio' or local_route is None and bool({'portfolio_goal','execution_mode','bus_capacity','boiler_capacity'}&context.keys())
-    intake_fields=FIELDS-{'support_mode','evidence_preference'}-CALENDAR_NUMBERS-CALENDAR_TEXT-CAPACITY_TEXT-CAPACITY_NUMBERS-INVENTORY_PROXY_TEXT
+    intake_fields=FIELDS-{'support_mode','evidence_preference'}-CALENDAR_NUMBERS-CALENDAR_TEXT-CAPACITY_TEXT-CAPACITY_NUMBERS-INVENTORY_PROXY_TEXT-FEASIBILITY_TEXT
     if portfolio_intent:
         intake_fields=(PORTFOLIO_NUMBERS|PORTFOLIO_TEXT|{'region','start','years','days','budget_million','objective','minimum_tonnes','primary_pollutant'}|
             {key+'_minimum_tonnes' for key in SPECIES_KEYS.values()})-{'portfolio_basis','portfolio_menu','budget_scope','capacity_mode','uptake_basis','boiler_applicants','cost_detail'}
@@ -422,7 +451,7 @@ def llm_patch(text, context, regions, config):
     protected.update({'excluded_policies','included_policies'})
     protected.update({'uptake_basis','boiler_applicants','cost_detail'})
     protected.update(CAPACITY_TEXT|CAPACITY_NUMBERS)
-    protected.update(INVENTORY_PROXY_TEXT)
+    protected.update(INVENTORY_PROXY_TEXT|FEASIBILITY_TEXT)
     if local_fields.get('quantity_mode')=='support_count_v1' or context.get('quantity_mode')=='support_count_v1':protected.add('budget_million')
     protected.add('decision_context')
     protected.update({'unmodeled_conditions','released_conditions','waived_conditions','support_mode'})

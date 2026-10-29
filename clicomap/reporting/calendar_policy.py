@@ -10,13 +10,25 @@ from .policy_portfolio import number,KINDS
 
 STATUS={'pass':'조건 내 충족','fail':'미충족','unknown':'근거 확인 필요','not_set':'미설정'}
 SHAPES={'national_monthly':'전국2025 가정용 월별 비중 전용','uniform_daily':'연간 연료의 일별 균등 사용 가정'}
-FISCAL_MODELS={'earmarked_calendar_policy_v1','inventory_calendar_policy_v1'}
+FISCAL_MODELS={'earmarked_calendar_policy_v1','inventory_calendar_policy_v1','feasibility_calendar_policy_v1'}
+
+
+def has_inventory(doc):return 'inventory_fuel_facts' in doc.get('source_snapshot',{})
 
 
 def selected(doc):return next((p for p in doc['candidates'] if p['id']==doc['display_plan_id']),None)
 
 
 def summary(doc):
+    if doc.get('model')=='feasibility_calendar_policy_v1':
+        p=selected(doc)
+        if p is not None:
+            text='입력 조건을 만족하는 조건부 대표안은 '+p['name']+'이며 공공지원 예약액은 '+number(p['public_cost_krw']/10000)+'만원입니다. 가능한 모든 구성이나 전체 정책의 최적안은 아닙니다. '
+        elif doc['status']=='required_effect_unknown':text='일부 후보의 필수 효과가 없어 조건 충족 가능성을 판정할 수 없습니다. 미평가 효과는 0이 아닙니다. '
+        else:text='평가한 후보와 입력된 상한·가정 아래에서는 조건을 만족하는 안을 찾지 못했습니다. 다른 정책 전체가 불가능하다는 뜻은 아닙니다. '
+        if doc['unassessed_actions']:text+='미평가 후보의 가능성은 확인 전입니다. '
+        if has_inventory(doc):text+='SOx·VOC·NH3는 별도 동의한 공통 연료계수 대용 시나리오입니다. '
+        return text+'실제 관내 적격 물량·재원과 현장 효과 및 전체 사업비는 확인 전입니다.'
     if doc.get('model') in FISCAL_MODELS:
         from .fiscal_ledger import summary as fiscal_summary
         text=fiscal_summary(doc)
@@ -38,7 +50,11 @@ def plans(doc):
         표시안=p['id']==doc['display_plan_id'],실행적격='현재 현장 확인 전') for p in doc['candidates']]
     if doc.get('model') in FISCAL_MODELS:
         from .fiscal_ledger import supplement_plans
-        return supplement_plans(doc,rows)
+        rows=supplement_plans(doc,rows)
+        if doc.get('model')=='feasibility_calendar_policy_v1':
+            for p,row in zip(doc['candidates'],rows):
+                row['결과역할']='조건부 가능 대표안' if p['id'] in doc['feasible_plan_ids'] else '기준안' if p['kind']=='baseline' else '비교 대안'
+        return rows
     return rows
 
 
@@ -46,7 +62,7 @@ def effects(doc):
     rows=[dict(대안=p['name'],물질=s,최소경우_순감축_t=p['minimum_reductions'][s],최대경우_순감축_t=p['maximum_reductions'][s],
         상태='추가 효과 근거 필요' if p['minimum_reductions'][s] is None else '조건부 증가' if p['minimum_reductions'][s]<0 else '조건부 산정',
         기준='월별 이용 분포·고정속도 경우의 대조 · 통계적 신뢰구간 아님') for p in doc['candidates'] for s in SPECIES]
-    if doc.get('model')=='inventory_calendar_policy_v1':
+    if has_inventory(doc):
         for p in doc['candidates']:
             for row in (r for r in rows if r['대안']==p['name']):
                 s=row['물질'];boiler=p['quantities'][1]>0;vehicle=p['quantities'][0]>0
@@ -55,7 +71,7 @@ def effects(doc):
 
 
 def inventory_components(doc):
-    if doc.get('model')!='inventory_calendar_policy_v1':return []
+    if not has_inventory(doc):return []
     return [dict(물질=row['pollutant'],연료분포=SHAPES[row['activity_shape']],기본계수_kg_천m3=row['factor_kg_per_1000m3'],
         대당_기준_kg=row['reference_kg'],대당_대안_kg=row['scenario_kg'],대당_순감축_kg=row['reduction_kg'],
         방지처리효율_가정=0,근거='주거용 기타/LNG · CAPSS편람VII 표2-5 · PDF54쪽',
@@ -80,11 +96,11 @@ def targets(doc):
 def present_review(review):
     from .municipal_brief import validate
     validate(review);doc=review['result']['document'];r=doc['request']
-    purpose={'fixed_effect':'지정 실행량의 효과','min_cost':'목표의 필요 지원규모','max_reduction':'예산 안의 실행 조합'}[r['mode']]
+    purpose={'fixed_effect':'지정 실행량의 효과','min_cost':'목표의 필요 지원규모','max_reduction':'예산 안의 실행 조합','feasibility':'조건을 만족하는 대표 가능안'}[r['mode']]
     from .fiscal_ledger import funds
     board=dict(title=r['region_name']+' · '+purpose,purpose=purpose,best=selected(doc),summary=review['result']['summary'],plans=plans(doc),effects=effects(doc),funds=funds(doc),
         targets=targets(doc),energy=energy(doc),monthly=doc['unit_response']['monthly_unit_activity'],record_id=review['result']['seal'][:12])
-    if doc.get('model')=='inventory_calendar_policy_v1':board['inventory_components']=inventory_components(doc)
+    if has_inventory(doc):board['inventory_components']=inventory_components(doc)
     return board
 
 
@@ -105,7 +121,7 @@ def _render(result,history,packet,trace=None):
         from .fiscal_ledger import funds
         body+=section('목적별 재원 한도·사용예약액·부족액',table(funds(doc)))
     body+=section('물질별 목표와9종 공동 배출 변화',table(targets(doc))+table(effects(doc)))
-    if doc.get('model')=='inventory_calendar_policy_v1':body+=section('별도 동의한 CAPSS공통 연료계수의 대용 시나리오',table(inventory_components(doc)))
+    if has_inventory(doc):body+=section('별도 동의한 CAPSS공통 연료계수의 대용 시나리오',table(inventory_components(doc)))
     body+=section('연료량·변동비 절감 · 공공지원금과 별도',table(energy(doc)))
     body+=section('월별 대당 활동량 · 측정값이 아닌 계산',table(doc['unit_response']['monthly_unit_activity']))
     body+=section('비용의 부담주체와 공개 지원표 범위',table(cost_components(doc)))
@@ -115,7 +131,7 @@ def _render(result,history,packet,trace=None):
     if trace:body+=section('원문 해석과 계산 전달',table(trace['rows']))
     if history:body+=section('과거 PM2.5 관측 · 이번 정책효과와 별도',table([dict(월=m['month'],PM25_ug_m3=m['pm25'],유효일=m['valid_days'],달력일=m['expected_days']) for m in history['monthly']])+'<p>'+esc(history['reason'])+'</p>'+'<p>'+esc(' · '.join(history['notes']))+'</p>')
     sources=[*doc['source_snapshot']['catalog']['sources'],doc['source_snapshot']['profile']['source']]
-    if doc.get('model')=='inventory_calendar_policy_v1':sources.append(doc['source_snapshot']['inventory_fuel_facts']['source'])
+    if has_inventory(doc):sources.append(doc['source_snapshot']['inventory_fuel_facts']['source'])
     body+=section('공개 출처와 자료 해시',''.join('<p><a href="'+esc(s['url'])+'">'+esc(s['title'])+'</a><br>SHA256 '+esc(s['sha256'])+'</p>' for s in sources if urlsplit(s['url']).scheme in ('http','https')))
     payload=json.dumps(packet,ensure_ascii=False,indent=2,sort_keys=True,allow_nan=False)
     html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>실제 일정의 정책 검토</title><style>body{max-width:1440px;margin:30px auto;padding:0 24px;font:14px/1.7 system-ui;background:#f3f6f8;color:#182f3c}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}section{background:white;border:1px solid #d6e0e6;border-top:3px solid #247eaa;padding:18px;min-width:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}td,th{padding:7px;border-bottom:1px solid #d6e0e6;text-align:left}pre,p{overflow-wrap:anywhere}pre{white-space:pre-wrap}@media(max-width:780px){.grid{grid-template-columns:1fr}}@media print{.grid{display:block}section{break-inside:avoid}}</style><h1>'+esc(r['region_name'])+' · 실제 일정의 정책 검토</h1><p>'+esc(result['summary'])+'</p><main class="grid">'+body+'</main><details><summary>전체 재현 기록</summary><pre>'+esc(payload)+'</pre></details></html>'
@@ -131,7 +147,7 @@ def _render(result,history,packet,trace=None):
         for shape,v in p['energy_by_shape'].items():
             for key,unit in [('reference_gas_m3','m³'),('policy_gas_m3','m³'),('gas_reduction_m3','m³'),('variable_cost_reduction_krw','원')]:emit(['연료량·변동비',p['name'],'','',SHAPES[shape]+' '+key,v[key],unit,v['price_basis']])
     for row in doc['unit_response']['monthly_unit_activity']:emit(['월별 대당 활동','','','',str(row['year'])+'-'+str(row['month']),row,'','계산 활동량 · 관내 실측 아님'])
-    if doc.get('model')=='inventory_calendar_policy_v1':
+    if has_inventory(doc):
         for row in doc['inventory_proxy_components']:
             for key,unit in [('factor_kg_per_1000m3','kg/1000m³ LNG'),('reference_kg','kg'),('scenario_kg','kg'),('reduction_kg','kg')]:
                 emit(['CAPSS 연료 대용 시나리오','대당',doc['unit_response']['actions'][1]['name'],row['pollutant'],row['activity_shape']+' '+key,row[key],unit,'전후 같은 계수·인벤토리 부피 기준·추가 방지처리0 가정 · 현장 전후 효과 아님'])

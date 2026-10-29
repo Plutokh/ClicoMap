@@ -12,9 +12,12 @@ def evaluate(fields,resources,question,today):
     from .conversation_parse import SPECIES_KEYS,RATE_FIELDS
     from .portfolio import _check_policy_scope,_check_cost_inputs
     from .inventory_proxy_intake import CONFIRMED
+    from .feasibility_intake import INTENT
     proxy=fields.get('inventory_proxy_basis')==CONFIRMED
-    fiscal=fields.get('funding_mode')=='earmarked_calendar_v1' or proxy
-    if proxy:from clicomap.planning.inventory_calendar_policy import assess,unit_response
+    feasibility=fields.get('feasibility_mode')==INTENT
+    fiscal=fields.get('funding_mode')=='earmarked_calendar_v1' or proxy or feasibility
+    if feasibility:from clicomap.planning.feasibility_calendar_policy import assess,unit_response
+    elif proxy:from clicomap.planning.inventory_calendar_policy import assess,unit_response
     elif fiscal:from clicomap.planning.funded_calendar_policy import assess,unit_response
     else:from clicomap.planning.calendar_policy import assess,unit_response
     from .funding_intake import policy_caps,clarification as fiscal_clarification
@@ -58,13 +61,14 @@ def evaluate(fields,resources,question,today):
         if all(q is None for q in quantities.values()):raise NeedInput('계산할 버스 장치·LNG 보일러의 대수를 알려주세요. 대당 효과만 먼저 볼 수도 있습니다.',['LNG 보일러1대당 효과부터 보기'])
         quantities={k:0 if q is None else int(q) for k,q in quantities.items()}
     else:quantities=dict(bus_quantity=None,boiler_quantity=None)
-    mode='fixed_effect' if fixed else 'min_cost' if f.get('objective')=='min_cost' else 'max_reduction'
+    mode='feasibility' if feasibility else 'fixed_effect' if fixed else 'min_cost' if f.get('objective')=='min_cost' else 'max_reduction'
     minima={s:float(f[k+'_minimum_tonnes']) for s,k in SPECIES_KEYS.items() if f.get(k+'_minimum_tonnes') is not None}
-    goal=f.get('portfolio_goal') or f.get('primary_pollutant') or ('all' if fixed else next(iter(minima)) if len(minima)==1 else None)
-    if goal not in {*SPECIES_KEYS,'all' if fixed else ''}:raise NeedInput('무엇을 우선해서 줄일까요? 서로 다른 물질의 톤수를 더하지 않습니다.',['NOx 우선','직접 PM2.5 우선'])
+    goal=None if feasibility else f.get('portfolio_goal') or f.get('primary_pollutant') or ('all' if fixed else next(iter(minima)) if len(minima)==1 else None)
+    if not feasibility and goal not in {*SPECIES_KEYS,'all' if fixed else ''}:raise NeedInput('무엇을 우선해서 줄일까요? 서로 다른 물질의 톤수를 더하지 않습니다.',['NOx 우선','직접 PM2.5 우선'])
     if f.get('minimum_tonnes') is not None:
-        if goal=='all':raise NeedInput('최소 목표량이 어느 물질인지 알려주세요. 예: NOx 최소100kg.')
+        if goal in ('all',None):raise NeedInput('최소 목표량이 어느 물질인지 알려주세요. 예: NOx 최소100kg.')
         minima[goal]=float(f['minimum_tonnes'])
+    if feasibility and not minima:raise NeedInput('확인할 물질별 감축 조건을 알려주세요. 예: NOx 100kg 이상 감축.')
     if mode=='min_cost' and not minima:raise NeedInput('역산할 물질과 최소 감축량을 함께 알려주세요. 예: NOx 최소100kg.')
     raw=None if f.get('budget_million') is None else f['budget_million']*1_000_000
     if raw is not None and not math.isclose(raw,round(raw),rel_tol=0,abs_tol=1e-4):raise NeedInput('예산 상한은 정수 원 단위로 알려주세요.')
@@ -89,7 +93,7 @@ def evaluate(fields,resources,question,today):
         preview,_=unit_response(material,r);resolved=preview['resolved']
         if not fixed:
             active=[a for a in preview['actions'] if a['capacity']!=0]
-            missing=lambda a:{s for s in {goal,*minima} if any(v.get(s) is None for v in a['effects_kg'].values())}
+            missing=lambda a:{s for s in {goal,*minima} if s is not None and any(v.get(s) is None for v in a['effects_kg'].values())}
             if active and all(missing(a) for a in active) and (not minima or any(minima.values())):
                 raise NeedInput('현재 연결 후보에는 요청한 우선·동시 목표의 효과 계수가 부족합니다. '+('; '.join(a['name']+': '+', '.join(sorted(missing(a))) for a in active))+'. 원래 지역·기간·목표는 유지하며 미평가 물질을0으로 두지 않습니다.',reason='효과 근거가 없는 요청에 대용값 사용 동의를 먼저 반복하지 않습니다.')
         assumptions=[]
@@ -121,6 +125,7 @@ def evaluate(fields,resources,question,today):
             if key in f:inputs.append(_input(('차량' if name=='vehicle' else '보일러')+' 참고 배분액',f[key],'원','사용자 명시 전용 허용으로 한도 적용에서 제외 · 실제 전용 권한 검증 아님'))
     if fixed:inputs.extend(_input(label,r[key],'대','사용자가 지정한 실행량 · 최적화로 변경하지 않음') for key,label in [('bus_quantity','버스 지정 대수'),('boiler_quantity','보일러 지정 대수')])
     inputs.extend(_input(s+' 최소 순감축 목표',v,'t','사용자 동시 제약') for s,v in minima.items())
+    if feasibility:inputs.append(_input('검토 목적','조건을 충족하는 대표 가능안','','우선 물질이나 미입력 예산을 임의로 정하지 않음 · 실제 현장 적격성과 재원은 확인 전'))
     metrics=[_metric('평가창',start+'~'+end,'','실제 날짜·월별 활동량')]
     if chosen:metrics.append(_metric('계획 공공지원예약액',chosen['public_cost_krw'],'원','일회 반영 · 기간에 비례해 나누지 않음 · 총사업비 아님'))
     return _envelope('calendar','실제 일정의 정책 효과·지원규모',summary(doc),metrics,effects(doc),inputs,doc,doc['conditions'],

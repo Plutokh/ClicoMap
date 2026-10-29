@@ -38,6 +38,12 @@ def _envelope(kind,title,summary,metrics,rows,inputs,document,limitations,curve=
         summary='이번 산정은 '+labels+'을 제외한 범위입니다. '+summary
         inputs=[*inputs,_input('사용자가 이번 계산 범위에서 제외한 제약',labels,'','명시적 범위 변경 · 제약을 충족했다는 뜻이 아님')]
         limitations=[*limitations,'이번 산정 범위에서 사용자가 제외한 조건: '+labels+'. 해당 조건까지 만족하는 실행 가능안으로 해석하지 않습니다.']
+    released=unpack(adapter_request['fields'].get('released_nonincrease'))
+    if released:
+        labels=', '.join(sorted(released))+' 비증가 조건'
+        summary='이번 산정은 '+labels+'을 제외한 범위입니다. '+summary
+        inputs=[*inputs,_input('사용자가 제외한 물질 조건',labels,'','명시적 범위 변경 · 조건 충족 판정 아님')]
+        limitations=[*limitations,'사용자가 제외한 '+labels+'은 이번 계산에서 충족 여부를 판정하지 않습니다.']
     result=dict(kind=kind,title=title,summary=summary,metrics=metrics,rows=rows,inputs=inputs,
         document=document,limitations=list(limitations),curve=curve or [],adapter_request=deepcopy(adapter_request))
     if tables is not None:result['tables']=tables
@@ -297,7 +303,8 @@ def validate_result(result):
         from clicomap.planning.support_capacity import validate
         validate(doc)
     elif kind=='calendar':
-        if doc.get('model')=='inventory_calendar_policy_v1':from clicomap.planning.inventory_calendar_policy import validate
+        if doc.get('model')=='feasibility_calendar_policy_v1':from clicomap.planning.feasibility_calendar_policy import validate
+        elif doc.get('model')=='inventory_calendar_policy_v1':from clicomap.planning.inventory_calendar_policy import validate
         elif doc.get('model')=='earmarked_calendar_policy_v1':from clicomap.planning.funded_calendar_policy import validate
         else:from clicomap.planning.calendar_policy import validate
         validate(doc)
@@ -323,7 +330,7 @@ def validate_result(result):
         resources=dict(portfolio=doc['source_snapshot'],regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])])
         if kind=='calendar':
             resources['seasonal']=dict(profile=doc['source_snapshot']['profile'],versions=doc['source_snapshot']['seasonal_versions'])
-            if doc.get('model')=='inventory_calendar_policy_v1':resources['inventory_fuel_proxy']=dict(facts=doc['source_snapshot']['inventory_fuel_facts'],versions=doc['source_snapshot']['inventory_fuel_versions'])
+            if 'inventory_fuel_facts' in doc['source_snapshot']:resources['inventory_fuel_proxy']=dict(facts=doc['source_snapshot']['inventory_fuel_facts'],versions=doc['source_snapshot']['inventory_fuel_versions'])
     elif kind=='shore':resources={'shore':doc['source_snapshot']}
     else:resources={kind:dict(records=doc['reference_snapshot'],manifest=doc['source_snapshot'],versions=doc['data_versions'])}
     gateway=result['adapter_request']

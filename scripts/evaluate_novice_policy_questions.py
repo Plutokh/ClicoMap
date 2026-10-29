@@ -12,6 +12,7 @@ import csv
 import hashlib
 from html import escape
 import json
+import re
 import subprocess
 import sys
 import time
@@ -38,7 +39,7 @@ def continuation(state,original,used):
     period_guard=any(x in prompt for x in ('소수 부분','1년 반','3년 이내','1~3년입니다','현재 장치 근거','현재 장치 성능'))
     # Earlier adapters rejected six-month requests. The calendar adapter now
     # supports them, and "1~36개월" must not be read as an unsupported "6개월".
-    period_guard=period_guard or '6개월' in prompt and not state['fields'].get('calendar_mode')
+    period_guard=period_guard or bool(re.search(r'(?<!\d)6\s*개월',prompt)) and not (state['fields'].get('calendar_mode') or state['fields'].get('feasibility_mode'))
     if period_guard:return None,'원래 기간을 유지하는 계산 연결 필요'
     if any(x in prompt for x in ('신청 가구','범위로 말씀')):return None,'실제 참여·예산 범위의 사용자 결정 필요'
     action=None
@@ -49,7 +50,6 @@ def continuation(state,original,used):
         if state['fields'].get('evidence_preference')=='observed_only':return None,'실측 전용 요청은 공동 연료계수 대용 시나리오로 변경하지 않음'
         action=INVENTORY_CONFIRM
     elif any(x in choices for x in (REFERENCE,DESIGN_UNIT)):
-        import re
         if re.search(r'지금\s*신청|현재\s*(?:신청|공고)|잔여\s*(?:재원|물량)|실제로?\s*몇|지난해|작년',original):return None,'현재·실제·과거 사업의 질문을 신규 설계 물량으로 자동 변경하지 않음'
         action=next(x for x in choices if x in (REFERENCE,DESIGN_UNIT))
     elif CONFIRM in choices:action=CONFIRM
@@ -75,7 +75,7 @@ def run(output):
     if output.exists():raise ValueError('기존 평가 결과를 덮어쓰지 않습니다. 새 출력 폴더를 지정하세요.')
     output.mkdir(parents=True)
     r,warnings=_resources()
-    metadata=dict(corpus_sha256=HASH,today=TODAY,live_ai=False,continuation_version='bounded_context_v6_no_invented_joint_priority',
+    metadata=dict(corpus_sha256=HASH,today=TODAY,live_ai=False,continuation_version='bounded_context_v7_distinct_six_month_guard',
         code_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         working_tree_diff_sha256=hashlib.sha256(subprocess.check_output(['git','diff','--','clicomap/assistant'],cwd=ROOT)).hexdigest(),
         assistant_source_sha256={p.name:hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in sorted((ROOT/'clicomap/assistant').glob('*.py'))},

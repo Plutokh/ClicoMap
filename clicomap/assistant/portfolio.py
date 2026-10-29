@@ -153,6 +153,10 @@ def portfolio(fields,resources,question,today):
         from .support_capacity import evaluate
         return evaluate(fields,resources,question,today)
     _check_requested_scope(fields)
+    from .feasibility_intake import INTENT,SITE_DESIGN
+    if fields.get('feasibility_mode')==INTENT and fields.get('feasibility_evidence')=='site_required' and fields.get('feasibility_scope')!='scenario_confirmed':
+        from .conversation_models import NeedInput
+        raise NeedInput('실제 집행 가능성은 관내 지원 적격 물량과 현재 재원·시공 여건 확인이 필요합니다. 별도로 가정에 따른 조건부 설계 가능안을 검토할 수 있습니다.',[SITE_DESIGN],reason='계산상 가능과 현장 집행 가능을 구분합니다.')
     if fields.get('view_purpose') or fields.get('execution_mode'):
         _check_policy_scope(fields,question);_check_cost_inputs(fields)
     from .inventory_proxy_intake import offer,CONFIRMED
@@ -161,6 +165,9 @@ def portfolio(fields,resources,question,today):
         from .conversation_models import NeedInput
         raise NeedInput(**proxy)
     if fields.get('inventory_proxy_basis')==CONFIRMED:
+        from .calendar_policy import evaluate
+        return evaluate(fields,resources,question,today)
+    if fields.get('feasibility_mode')==INTENT:
         from .calendar_policy import evaluate
         return evaluate(fields,resources,question,today)
     if fields.get('calendar_mode')=='execution_v1' or fields.get('funding_mode')=='earmarked_calendar_v1':

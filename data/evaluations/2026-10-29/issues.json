@@ -495,9 +495,9 @@
       ],
       "problem": "두 물질 조건을 만족하는 조합이 가능한지만 물어도 우선 물질과 예산을 별도로 요구",
       "required_fix": "우선순위나 예산을 임의로 만들지 않는 가능안 탐색과 실제 적격·미평가 후보의 구분",
-      "status": "open",
-      "verification": "round10/semantic_review.json;round11/semantic_review.json;test_novice_audit_continuations.py",
-      "remaining": "조건을 만족하는 평가 후보의 가능성, 지원규모 참고값, 미확보 후보의 불확실성을 함께 보여주는 목적 경로 필요."
+      "status": "partially_improved",
+      "verification": "round16/semantic_review.json;test_feasibility_policy.py;test_feasibility_conversations.py;test_feasibility_ui.py; actual8782 seal e71dad51f1ed",
+      "remaining": "조건부 대표안은 현재 두 후보의 각 부분집합 대표안이며 전체 가능한 조합, 실제 적격·재원 또는 현장 효과를 확인한 결과가 아님."
     },
     {
       "id": "E05",
@@ -510,8 +510,29 @@
       "required_fix": "사용자가 정하지 않은 동시 목표의 추가 우선순위를 자동 선택하지 않음",
       "status": "repaired_with_regressions",
       "verification": "round10/semantic_review.json;bounded_context_v6_no_invented_joint_priority;round11;test_novice_audit_continuations.py"
+    },
+    {
+      "id": "S13",
+      "priority": "P0",
+      "kind": "feasibility_input_loss",
+      "cases": ["feasibility-zero-delay-ui", "F17"],
+      "problem": "가능성 질문에서 명시한 설치 준비기간을 기본값으로 덮고, 최소비용 질문의 불명확한 NOx 질량을 다른 물질의 목표로 잘못 해석할 수 있음",
+      "required_fix": "물리적 입력을 계산에 전달하고 감축량과 배출상한을 분리해 확인한다.",
+      "status": "repaired_with_regressions",
+      "verification": "test_feasibility_conversations.py;test_feasibility_ui.py;actual8782 seal e71dad51f1ed",
+      "remaining": "다른 자연어 표현과 AI의 제안이 미확인 조건을 변경하지 않는지 계속 검토."
+    },
+    {
+      "id": "E06",
+      "priority": "P1",
+      "kind": "audit_runner_error",
+      "cases": ["round12", "round13", "round14"],
+      "problem": "기간 선택 안내의 1~36개월이 6개월로 오인됐고 수정 중 평가 스크립트의 지역 변수 오류가 발생함",
+      "required_fix": "범위 안내와 실제 6개월 제한을 구분하고 독립 테스트를 추가한다. 실패한 round13은 성공 결과로 집계하지 않는다.",
+      "status": "repaired_with_regressions",
+      "verification": "bounded_context_v7_distinct_six_month_guard;test_novice_audit_continuations.py;round14"
     }
   ],
-  "latest_evaluation": "round11/summary.json",
+  "latest_evaluation": "round16/summary.json",
   "not_a_solution_rate": true
 }

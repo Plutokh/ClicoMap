@@ -65,6 +65,10 @@ def _rows(result,trace):
         if key=='execution_mode':actual='지정량 고정' if r.get('mode')=='fixed_effect' else '제약하 대안 선택'
         if key=='mix_mode':actual=r.get('allow_mix')
         if key=='view_purpose':actual='화면 우선순위 · 수치 목표와 별도'
+        if key=='feasibility_mode':actual='우선 물질·미입력 예산 없이 조건부 대표안 검토'
+        if key=='feasibility_evidence':actual='실제 현장 집행 가능성은 별도 검증 필요'
+        if key=='feasibility_scope':actual='현장 검증과 별도로 조건부 설계 검토'
+        if key=='released_nonincrease':actual='사용자가 명시적으로 제외한 물질 비증가 조건 · 충족 판정 아님'
         if key in ('period_months','years') and result['kind']=='calendar':actual={'start':r['start'],'end':r['end']};unit='달력 평가창'
         if key=='evidence_preference':actual='공개자료·대용값·가정을 구분한 시나리오 허용'
         if key=='energy_detail':actual='연료량·변동비를 지원금과 별도 표시'
@@ -88,7 +92,8 @@ def _rows(result,trace):
             translations={'evidence_preference':{'scenario_allowed':'공개자료·대용값 구분 예비 비교 허용'},'energy_detail':{'fuel':'연료량·변동비'},
                 'execution_focus':{'vehicle':'차량 장치','boiler':'LNG 보일러','both':'두 연결 후보'},'fund_transfer':{'allowed':'사용자가 전용 허용','forbidden':'목적별 한도 유지','recheck':'재확인 필요'},
                 'execution_mode':{'fixed':'지정 대수 고정','optimize':'제약 안의 실행 대수 선택'},'group':{'long':'설비 투자'},
-                'view_purpose':{'effects':'감축 효과','budget':'예산 내 대안','target':'목표 달성','comparison':'대안 비교','evidence':'판단 근거'}}
+                'view_purpose':{'effects':'감축 효과','budget':'예산 내 대안','target':'목표 달성','comparison':'대안 비교','evidence':'판단 근거','feasibility':'조건 충족 가능안'}}
+            translations.update({'feasibility_mode':{'conditional_feasibility_v1':'조건 충족 가능안'},'feasibility_evidence':{'site_required':'현장 집행 가능성 요청'},'feasibility_scope':{'scenario_confirmed':'조건부 설계 별도 검토'}})
             display_value=translations.get(key,{}).get(value,value) if isinstance(value,str) else value
         for species,short in SPECIES_KEYS.items():
             if key==short+'_minimum_tonnes':

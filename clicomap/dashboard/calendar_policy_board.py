@@ -17,7 +17,7 @@ def render(review):
         st.info(b['summary']);st.caption(r['start']+'~'+r['end']+' · 활동 시작 '+doc['unit_response']['calendar']['active_start']+' · 실제 달력의 월별 활동량')
         diagnostic=bool(best and doc.get('diagnostic_plan_id')==best['id'])
         cols=st.columns(3)
-        cols[0].metric('목표 미달 참고안 지원예약액' if diagnostic else '최소 필요 지원예약액' if r['mode']=='min_cost' else '지정 실행안 지원예약액' if r['mode']=='fixed_effect' else '우선안 지원예약액','판정 보류' if best is None else number(best['public_cost_krw']/10000)+'만원')
+        cols[0].metric('목표 미달 참고안 지원예약액' if diagnostic else '조건부 대표안 지원예약액' if r['mode']=='feasibility' else '최소 필요 지원예약액' if r['mode']=='min_cost' else '지정 실행안 지원예약액' if r['mode']=='fixed_effect' else '우선안 지원예약액','판정 보류' if best is None else number(best['public_cost_krw']/10000)+'만원')
         cols[1].metric('공공지원 예산 상한','목적별 한도로 검토' if r['budget_krw'] is None and b['funds'] else '미입력' if r['budget_krw'] is None else number(r['budget_krw']/10000)+'만원')
         third='예산 부족액' if r['mode']=='min_cost' else '예산 잔액'
         amount=None if best is None or r['budget_krw'] is None else best['budget_gap_krw'] if r['mode']=='min_cost' else r['budget_krw']-best['public_cost_krw']
@@ -30,7 +30,7 @@ def render(review):
             _heading('A',b['purpose'],'연결한 기술·단가 안의 설계 비교 · 현재 지원 적격 재고와 총사업비 확인 전')
             if b['targets']:_table(b['targets'])
             _table(b['plans'])
-            if doc['complete_menu_optimal'] is False:st.warning('필수 물질의 효과가 없는 후보가 있어 계산 가능한 일부 후보만 비교했습니다. 전체 연결 후보의 최적해를 검증한 결과가 아닙니다.')
+            if doc['complete_menu_optimal'] is False:st.warning('필수 물질의 효과가 없는 후보가 있어 계산 가능한 일부 후보만 비교했습니다. 미평가 후보의 가능성은 확인 전입니다.' if r['mode']=='feasibility' else '필수 물질의 효과가 없는 후보가 있어 계산 가능한 일부 후보만 비교했습니다. 전체 연결 후보의 최적해를 검증한 결과가 아닙니다.')
             st.caption('지원금은 일회 반영하며6개월이라고 절반으로 나누지 않습니다. 표시된 유지관리 예약액은 전체 운영비가 아닙니다. 기본2005-06 차량군의 현재 차령·등록·장착 적합성과 관내 재고를 확인해야 합니다.')
         if b['funds']:
             with st.container(border=True,key='cw_calendar_funds'):
