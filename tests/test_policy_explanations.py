@@ -21,7 +21,11 @@ def test_prior_purpose_cases_are_source_bound_and_do_not_hijack_numeric_question
     assert card==question['expected']
     r=resources();s=respond(new_state(),text,r,today='2026-10-29')
     if card is None:
-        assert s==_respond(new_state(),text,r,today='2026-10-29')
+        if question['id']=='X31':
+            # Regional concentration prediction now has a dedicated bounded intake.
+            assert s['route']=='regional_iam' and not s['result']
+            assert '공개 연구의 연간 사례' in s['clarification']['prompt']
+        else:assert s==_respond(new_state(),text,r,today='2026-10-29')
     else:
         assert s['explanation']['card']==card and not s['result']
         assert '근거:' in s['messages'][-1]['content'] or card=='combined_heat_measures'

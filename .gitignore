@@ -99,3 +99,7 @@ clicomap/data/earth_engine/
 /data/weather_clock/*/raw/
 /data/surface_reference/*/raw/
 /data/ghcnh_reference/*/raw/
+
+# Regional IAM primary-source snapshots stay local; normalized facts are versioned.
+/data/regional_iam/*/*.html
+/data/regional_iam/*/*.jpg

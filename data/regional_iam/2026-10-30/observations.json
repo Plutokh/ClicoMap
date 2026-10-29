@@ -1,0 +1,2378 @@
+{
+  "period": [
+    "2019-01",
+    "2022-12"
+  ],
+  "monthly": [
+    {
+      "region": "SMA",
+      "month": "2019-01",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 39.94859757476144,
+      "observed_station_days": 2521,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2019-02",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 36.51753791340753,
+      "observed_station_days": 2266,
+      "expected_station_days": 2296
+    },
+    {
+      "region": "SMA",
+      "month": "2019-03",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 45.63736707900768,
+      "observed_station_days": 2507,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2019-04",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 20.4082601396805,
+      "observed_station_days": 2414,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2019-05",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 27.67581363064752,
+      "observed_station_days": 2488,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2019-06",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 18.424694876502052,
+      "observed_station_days": 2413,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2019-07",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 18.03174585130885,
+      "observed_station_days": 2422,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2019-08",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 16.25659562196158,
+      "observed_station_days": 2480,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2019-09",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 12.549506801554807,
+      "observed_station_days": 2379,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2019-10",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 16.24778862257509,
+      "observed_station_days": 2453,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2019-11",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 21.635453527427686,
+      "observed_station_days": 2335,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2019-12",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 29.557352094003907,
+      "observed_station_days": 2470,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2020-01",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 30.112122316379732,
+      "observed_station_days": 2511,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2020-02",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 27.848318899826797,
+      "observed_station_days": 2314,
+      "expected_station_days": 2378
+    },
+    {
+      "region": "SMA",
+      "month": "2020-03",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 24.86372224594264,
+      "observed_station_days": 2513,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2020-04",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 19.567621705918626,
+      "observed_station_days": 2425,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2020-05",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 18.050931233795502,
+      "observed_station_days": 2483,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2020-06",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 20.097438004444893,
+      "observed_station_days": 2409,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2020-07",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 12.97431333157141,
+      "observed_station_days": 2385,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2020-08",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 13.127145780157532,
+      "observed_station_days": 2465,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2020-09",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 10.587833040490382,
+      "observed_station_days": 2387,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2020-10",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 17.39762699363193,
+      "observed_station_days": 2492,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2020-11",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 24.277145519149173,
+      "observed_station_days": 2363,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2020-12",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 27.5925800295972,
+      "observed_station_days": 2500,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2021-01",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 21.685528149068258,
+      "observed_station_days": 2492,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2021-02",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 29.85958950498768,
+      "observed_station_days": 2270,
+      "expected_station_days": 2296
+    },
+    {
+      "region": "SMA",
+      "month": "2021-03",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 33.28678311366752,
+      "observed_station_days": 2501,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2021-04",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 18.43630715311802,
+      "observed_station_days": 2407,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2021-05",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 20.226453198983833,
+      "observed_station_days": 2483,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2021-06",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 20.18042967339776,
+      "observed_station_days": 2356,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2021-07",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 14.872453541334636,
+      "observed_station_days": 2476,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2021-08",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 12.574048723167849,
+      "observed_station_days": 2476,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2021-09",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 7.532247248514384,
+      "observed_station_days": 2407,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2021-10",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 13.98666014313119,
+      "observed_station_days": 2486,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2021-11",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 26.61432919838182,
+      "observed_station_days": 2397,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2021-12",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 24.18388688290671,
+      "observed_station_days": 2509,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2022-01",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 29.85447197023634,
+      "observed_station_days": 2511,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2022-02",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 26.181758473840766,
+      "observed_station_days": 2274,
+      "expected_station_days": 2296
+    },
+    {
+      "region": "SMA",
+      "month": "2022-03",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 22.85448263037225,
+      "observed_station_days": 2493,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2022-04",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 21.719691925503238,
+      "observed_station_days": 2408,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2022-05",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 16.56541992953958,
+      "observed_station_days": 2474,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2022-06",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 12.060957855055607,
+      "observed_station_days": 2380,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2022-07",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 15.306436034487477,
+      "observed_station_days": 2440,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2022-08",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 10.496716484692467,
+      "observed_station_days": 2473,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2022-09",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 11.918085055920889,
+      "observed_station_days": 2402,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2022-10",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 15.588462789188076,
+      "observed_station_days": 2494,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "SMA",
+      "month": "2022-11",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 24.04153788105865,
+      "observed_station_days": 2410,
+      "expected_station_days": 2460
+    },
+    {
+      "region": "SMA",
+      "month": "2022-12",
+      "station_count": 82,
+      "observed_pm25_ug_m3": 20.716173470224096,
+      "observed_station_days": 2498,
+      "expected_station_days": 2542
+    },
+    {
+      "region": "KW",
+      "month": "2019-01",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 31.60871340985988,
+      "observed_station_days": 148,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2019-02",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 30.893708358085195,
+      "observed_station_days": 138,
+      "expected_station_days": 140
+    },
+    {
+      "region": "KW",
+      "month": "2019-03",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 38.67964723270664,
+      "observed_station_days": 151,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2019-04",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 17.667470806462795,
+      "observed_station_days": 148,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2019-05",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 22.7965487169835,
+      "observed_station_days": 155,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2019-06",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 16.975130315757884,
+      "observed_station_days": 145,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2019-07",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 13.350937839371761,
+      "observed_station_days": 144,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2019-08",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 13.687435747961743,
+      "observed_station_days": 149,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2019-09",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 8.891925563004765,
+      "observed_station_days": 147,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2019-10",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 13.208423856735319,
+      "observed_station_days": 145,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2019-11",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 18.56965558870957,
+      "observed_station_days": 146,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2019-12",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 26.247687117027766,
+      "observed_station_days": 136,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2020-01",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 26.97659500747949,
+      "observed_station_days": 132,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2020-02",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 27.699030690360598,
+      "observed_station_days": 121,
+      "expected_station_days": 145
+    },
+    {
+      "region": "KW",
+      "month": "2020-03",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 21.863846723531744,
+      "observed_station_days": 147,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2020-04",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 18.9516039558162,
+      "observed_station_days": 148,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2020-05",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 14.377541427942495,
+      "observed_station_days": 152,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2020-06",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 17.647915343915344,
+      "observed_station_days": 148,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2020-07",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 8.185354112489382,
+      "observed_station_days": 144,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2020-08",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 10.365021743077524,
+      "observed_station_days": 149,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2020-09",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 9.891015288097936,
+      "observed_station_days": 130,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2020-10",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 16.718602647506042,
+      "observed_station_days": 140,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2020-11",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 19.417793265603745,
+      "observed_station_days": 110,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2020-12",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 22.81810303653085,
+      "observed_station_days": 135,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2021-01",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 17.86646672751393,
+      "observed_station_days": 142,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2021-02",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 22.461283781167534,
+      "observed_station_days": 129,
+      "expected_station_days": 140
+    },
+    {
+      "region": "KW",
+      "month": "2021-03",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 20.279496847648467,
+      "observed_station_days": 146,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2021-04",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 14.596281448020576,
+      "observed_station_days": 150,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2021-05",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 15.191960377163742,
+      "observed_station_days": 155,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2021-06",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 13.719363197189285,
+      "observed_station_days": 150,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2021-07",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 8.933138892430616,
+      "observed_station_days": 155,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2021-08",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 8.8510540020452,
+      "observed_station_days": 152,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2021-09",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 5.6627881745583615,
+      "observed_station_days": 148,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2021-10",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 9.58110738723642,
+      "observed_station_days": 155,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2021-11",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 19.69907789743038,
+      "observed_station_days": 148,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2021-12",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 18.161860591488924,
+      "observed_station_days": 155,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2022-01",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 24.594379569745918,
+      "observed_station_days": 153,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2022-02",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 22.46512277836036,
+      "observed_station_days": 140,
+      "expected_station_days": 140
+    },
+    {
+      "region": "KW",
+      "month": "2022-03",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 19.949193093021982,
+      "observed_station_days": 155,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2022-04",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 17.376989086625517,
+      "observed_station_days": 149,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2022-05",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 15.005655103428595,
+      "observed_station_days": 152,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2022-06",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 10.954778432057937,
+      "observed_station_days": 146,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2022-07",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 7.7864369501466255,
+      "observed_station_days": 155,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2022-08",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 7.2779787714019,
+      "observed_station_days": 153,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2022-09",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 6.908125980299893,
+      "observed_station_days": 150,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2022-10",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 9.06600309344699,
+      "observed_station_days": 154,
+      "expected_station_days": 155
+    },
+    {
+      "region": "KW",
+      "month": "2022-11",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 17.465934813978294,
+      "observed_station_days": 139,
+      "expected_station_days": 150
+    },
+    {
+      "region": "KW",
+      "month": "2022-12",
+      "station_count": 5,
+      "observed_pm25_ug_m3": 18.343684662695882,
+      "observed_station_days": 155,
+      "expected_station_days": 155
+    },
+    {
+      "region": "CC",
+      "month": "2019-01",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 38.2977798556881,
+      "observed_station_days": 1137,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2019-02",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 37.97676750132336,
+      "observed_station_days": 994,
+      "expected_station_days": 1036
+    },
+    {
+      "region": "CC",
+      "month": "2019-03",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 43.984734289273334,
+      "observed_station_days": 1110,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2019-04",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 20.846236096356687,
+      "observed_station_days": 1063,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2019-05",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 25.95913060008703,
+      "observed_station_days": 1101,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2019-06",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 21.74297611213892,
+      "observed_station_days": 1049,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2019-07",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 15.630014619895036,
+      "observed_station_days": 1057,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2019-08",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 16.49883479628631,
+      "observed_station_days": 1095,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2019-09",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 13.232698462681393,
+      "observed_station_days": 1059,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2019-10",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 18.48512694302505,
+      "observed_station_days": 1114,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2019-11",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 24.972777077982574,
+      "observed_station_days": 1077,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2019-12",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 29.739736790482514,
+      "observed_station_days": 1118,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2020-01",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 31.210903222914272,
+      "observed_station_days": 1090,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2020-02",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 28.89231003009781,
+      "observed_station_days": 1019,
+      "expected_station_days": 1073
+    },
+    {
+      "region": "CC",
+      "month": "2020-03",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 24.742303838478694,
+      "observed_station_days": 1103,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2020-04",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 19.566312367064267,
+      "observed_station_days": 1049,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2020-05",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 18.08049165237088,
+      "observed_station_days": 1100,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2020-06",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 19.033896064386,
+      "observed_station_days": 1083,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2020-07",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 10.922455469232998,
+      "observed_station_days": 1069,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2020-08",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 12.265102730707317,
+      "observed_station_days": 1113,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2020-09",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 12.192797835702024,
+      "observed_station_days": 1065,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2020-10",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 19.538714829224325,
+      "observed_station_days": 1116,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2020-11",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 23.9279792926503,
+      "observed_station_days": 1082,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2020-12",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 26.581408949393637,
+      "observed_station_days": 1127,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2021-01",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 23.799970263253403,
+      "observed_station_days": 1129,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2021-02",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 29.071200216471187,
+      "observed_station_days": 1017,
+      "expected_station_days": 1036
+    },
+    {
+      "region": "CC",
+      "month": "2021-03",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 30.273757093608126,
+      "observed_station_days": 1116,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2021-04",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 18.38881090305759,
+      "observed_station_days": 1063,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2021-05",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 20.082941912391483,
+      "observed_station_days": 1121,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2021-06",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 19.34125286136239,
+      "observed_station_days": 1029,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2021-07",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 11.458131031211161,
+      "observed_station_days": 1064,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2021-08",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 11.619308806775864,
+      "observed_station_days": 1067,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2021-09",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 8.313674961884965,
+      "observed_station_days": 1078,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2021-10",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 16.399089362869972,
+      "observed_station_days": 1103,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2021-11",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 23.77971039217831,
+      "observed_station_days": 1066,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2021-12",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 24.679309756880514,
+      "observed_station_days": 1127,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2022-01",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 29.199538345465733,
+      "observed_station_days": 1119,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2022-02",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 26.26675890792389,
+      "observed_station_days": 1016,
+      "expected_station_days": 1036
+    },
+    {
+      "region": "CC",
+      "month": "2022-03",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 24.684893827328636,
+      "observed_station_days": 1109,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2022-04",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 19.840038482296826,
+      "observed_station_days": 1080,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2022-05",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 16.174626826331632,
+      "observed_station_days": 1133,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2022-06",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 11.253312015684108,
+      "observed_station_days": 1073,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2022-07",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 13.845873633649337,
+      "observed_station_days": 1112,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2022-08",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 9.13459967701982,
+      "observed_station_days": 1071,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2022-09",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 12.4361231076298,
+      "observed_station_days": 1054,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2022-10",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 16.823412017522966,
+      "observed_station_days": 1109,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "CC",
+      "month": "2022-11",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 25.643167101153313,
+      "observed_station_days": 1070,
+      "expected_station_days": 1110
+    },
+    {
+      "region": "CC",
+      "month": "2022-12",
+      "station_count": 37,
+      "observed_pm25_ug_m3": 22.350064343695685,
+      "observed_station_days": 1122,
+      "expected_station_days": 1147
+    },
+    {
+      "region": "HN",
+      "month": "2019-01",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 30.362732134451978,
+      "observed_station_days": 1190,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2019-02",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 32.696161593692054,
+      "observed_station_days": 1063,
+      "expected_station_days": 1092
+    },
+    {
+      "region": "HN",
+      "month": "2019-03",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 35.5579866229897,
+      "observed_station_days": 1191,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2019-04",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 19.34883888165835,
+      "observed_station_days": 1133,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2019-05",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 22.667347954922782,
+      "observed_station_days": 1125,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2019-06",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 22.198398950471425,
+      "observed_station_days": 1156,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2019-07",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 14.954884871889407,
+      "observed_station_days": 1114,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2019-08",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 16.516612566139973,
+      "observed_station_days": 1141,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2019-09",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 13.246923659202366,
+      "observed_station_days": 1095,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2019-10",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 15.059468571474858,
+      "observed_station_days": 1147,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2019-11",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 19.131596463616688,
+      "observed_station_days": 1131,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2019-12",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 20.348030690144277,
+      "observed_station_days": 1188,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2020-01",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 23.773773564069504,
+      "observed_station_days": 1162,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2020-02",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 20.497797557144544,
+      "observed_station_days": 1110,
+      "expected_station_days": 1131
+    },
+    {
+      "region": "HN",
+      "month": "2020-03",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 17.3951751483313,
+      "observed_station_days": 1179,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2020-04",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 16.394289220022355,
+      "observed_station_days": 1156,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2020-05",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 16.899819863531643,
+      "observed_station_days": 1109,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2020-06",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 17.81550573151547,
+      "observed_station_days": 1093,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2020-07",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 10.342886194279304,
+      "observed_station_days": 1143,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2020-08",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 14.952977506075777,
+      "observed_station_days": 1113,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2020-09",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 12.586233641483947,
+      "observed_station_days": 1011,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2020-10",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 15.917127089054446,
+      "observed_station_days": 1161,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2020-11",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 17.58392355074411,
+      "observed_station_days": 1132,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2020-12",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 19.42940368870814,
+      "observed_station_days": 1179,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2021-01",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 18.8794995819663,
+      "observed_station_days": 1170,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2021-02",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 21.937469015525384,
+      "observed_station_days": 1078,
+      "expected_station_days": 1092
+    },
+    {
+      "region": "HN",
+      "month": "2021-03",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 24.3214042591116,
+      "observed_station_days": 1177,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2021-04",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 15.80613730699568,
+      "observed_station_days": 1153,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2021-05",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 17.943938838851896,
+      "observed_station_days": 1147,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2021-06",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 18.061933271306724,
+      "observed_station_days": 1107,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2021-07",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 10.649070986966455,
+      "observed_station_days": 1159,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2021-08",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 10.054294926801369,
+      "observed_station_days": 1163,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2021-09",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 8.532906380671852,
+      "observed_station_days": 1150,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2021-10",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 13.896590400633901,
+      "observed_station_days": 1181,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2021-11",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 19.01260430231198,
+      "observed_station_days": 1128,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2021-12",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 19.83621183478425,
+      "observed_station_days": 1172,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2022-01",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 22.42675863589015,
+      "observed_station_days": 1175,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2022-02",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 21.986275299457287,
+      "observed_station_days": 1075,
+      "expected_station_days": 1092
+    },
+    {
+      "region": "HN",
+      "month": "2022-03",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 19.607199220666182,
+      "observed_station_days": 1187,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2022-04",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 16.735739570576932,
+      "observed_station_days": 1111,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2022-05",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 15.881596119915248,
+      "observed_station_days": 1182,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2022-06",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 11.418760128906849,
+      "observed_station_days": 1124,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2022-07",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 12.630170853591187,
+      "observed_station_days": 1149,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2022-08",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 8.981058058593039,
+      "observed_station_days": 1161,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2022-09",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 11.867063071487681,
+      "observed_station_days": 1116,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2022-10",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 13.812276109851314,
+      "observed_station_days": 1168,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "HN",
+      "month": "2022-11",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 20.952840232582556,
+      "observed_station_days": 1133,
+      "expected_station_days": 1170
+    },
+    {
+      "region": "HN",
+      "month": "2022-12",
+      "station_count": 39,
+      "observed_pm25_ug_m3": 18.231950831030698,
+      "observed_station_days": 1171,
+      "expected_station_days": 1209
+    },
+    {
+      "region": "YN",
+      "month": "2019-01",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 27.78319537648576,
+      "observed_station_days": 1547,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2019-02",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 27.890606242645514,
+      "observed_station_days": 1342,
+      "expected_station_days": 1400
+    },
+    {
+      "region": "YN",
+      "month": "2019-03",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 29.293527152052484,
+      "observed_station_days": 1537,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2019-04",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 18.448018458358487,
+      "observed_station_days": 1432,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2019-05",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 23.525259928999247,
+      "observed_station_days": 1485,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2019-06",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 20.321861388385067,
+      "observed_station_days": 1476,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2019-07",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 16.725176490981962,
+      "observed_station_days": 1505,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2019-08",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 17.438544727520828,
+      "observed_station_days": 1538,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2019-09",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 12.478028177633002,
+      "observed_station_days": 1470,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2019-10",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 12.243683480526327,
+      "observed_station_days": 1514,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2019-11",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 17.477257885066923,
+      "observed_station_days": 1493,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2019-12",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 22.631646587255954,
+      "observed_station_days": 1541,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2020-01",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 21.11696295262856,
+      "observed_station_days": 1544,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2020-02",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 21.74114846383041,
+      "observed_station_days": 1439,
+      "expected_station_days": 1450
+    },
+    {
+      "region": "YN",
+      "month": "2020-03",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 17.285096228930072,
+      "observed_station_days": 1533,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2020-04",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 16.766417317882723,
+      "observed_station_days": 1491,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2020-05",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 17.72822489631958,
+      "observed_station_days": 1503,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2020-06",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 16.93819918269045,
+      "observed_station_days": 1477,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2020-07",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 11.471562609555358,
+      "observed_station_days": 1486,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2020-08",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 17.227234951095394,
+      "observed_station_days": 1482,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2020-09",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 13.438737729873171,
+      "observed_station_days": 1413,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2020-10",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 15.492106120595233,
+      "observed_station_days": 1511,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2020-11",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 17.901470173370875,
+      "observed_station_days": 1492,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2020-12",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 20.546584000133567,
+      "observed_station_days": 1535,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2021-01",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 18.466139674789776,
+      "observed_station_days": 1538,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2021-02",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 21.086200738945237,
+      "observed_station_days": 1391,
+      "expected_station_days": 1400
+    },
+    {
+      "region": "YN",
+      "month": "2021-03",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 21.08161332491165,
+      "observed_station_days": 1547,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2021-04",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 16.152126705581757,
+      "observed_station_days": 1466,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2021-05",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 16.791327356813024,
+      "observed_station_days": 1514,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2021-06",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 17.22806068416269,
+      "observed_station_days": 1469,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2021-07",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 10.825707975102487,
+      "observed_station_days": 1504,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2021-08",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 11.01959605534412,
+      "observed_station_days": 1486,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2021-09",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 8.548414864991843,
+      "observed_station_days": 1448,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2021-10",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 12.83221578648484,
+      "observed_station_days": 1524,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2021-11",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 18.392409620227138,
+      "observed_station_days": 1481,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2021-12",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 18.270163207971184,
+      "observed_station_days": 1530,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2022-01",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 20.35434475076966,
+      "observed_station_days": 1536,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2022-02",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 18.988284240918198,
+      "observed_station_days": 1385,
+      "expected_station_days": 1400
+    },
+    {
+      "region": "YN",
+      "month": "2022-03",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 20.303934279636184,
+      "observed_station_days": 1536,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2022-04",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 15.662654792421277,
+      "observed_station_days": 1449,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2022-05",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 17.3341714016933,
+      "observed_station_days": 1516,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2022-06",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 11.452545561610794,
+      "observed_station_days": 1439,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2022-07",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 12.07222936945901,
+      "observed_station_days": 1494,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2022-08",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 10.953011411943862,
+      "observed_station_days": 1499,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2022-09",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 10.327021289543334,
+      "observed_station_days": 1473,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2022-10",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 11.81387744508115,
+      "observed_station_days": 1509,
+      "expected_station_days": 1550
+    },
+    {
+      "region": "YN",
+      "month": "2022-11",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 19.56314663752942,
+      "observed_station_days": 1464,
+      "expected_station_days": 1500
+    },
+    {
+      "region": "YN",
+      "month": "2022-12",
+      "station_count": 50,
+      "observed_pm25_ug_m3": 17.46473130563891,
+      "observed_station_days": 1520,
+      "expected_station_days": 1550
+    }
+  ],
+  "coverage": [
+    {
+      "region": "SMA",
+      "station_count": 82,
+      "station_codes": [
+        "111121",
+        "111123",
+        "111131",
+        "111141",
+        "111142",
+        "111161",
+        "111171",
+        "111181",
+        "111191",
+        "111212",
+        "111221",
+        "111231",
+        "111241",
+        "111261",
+        "111262",
+        "111273",
+        "111274",
+        "111281",
+        "111291",
+        "111301",
+        "111311",
+        "131111",
+        "131112",
+        "131113",
+        "131115",
+        "131117",
+        "131121",
+        "131123",
+        "131124",
+        "131126",
+        "131129",
+        "131131",
+        "131132",
+        "131145",
+        "131161",
+        "131163",
+        "131191",
+        "131192",
+        "131195",
+        "131196",
+        "131197",
+        "131202",
+        "131212",
+        "131223",
+        "131231",
+        "131233",
+        "131242",
+        "131341",
+        "131342",
+        "131344",
+        "131371",
+        "131372",
+        "131382",
+        "131384",
+        "131392",
+        "131412",
+        "131413",
+        "131442",
+        "131453",
+        "131454",
+        "131473",
+        "131531",
+        "131541",
+        "131551",
+        "131552",
+        "131554",
+        "131555",
+        "131561",
+        "131562",
+        "131571",
+        "131581",
+        "823611",
+        "823621",
+        "823632",
+        "823641",
+        "823651",
+        "823662",
+        "823701",
+        "823702",
+        "823801",
+        "831151",
+        "831152"
+      ]
+    },
+    {
+      "region": "KW",
+      "station_count": 5,
+      "station_codes": [
+        "132113",
+        "632161",
+        "632432",
+        "632441",
+        "632491"
+      ]
+    },
+    {
+      "region": "CC",
+      "station_count": 37,
+      "station_codes": [
+        "525111",
+        "525121",
+        "525141",
+        "525143",
+        "525162",
+        "525171",
+        "525172",
+        "533113",
+        "533115",
+        "534115",
+        "534342",
+        "534411",
+        "534421",
+        "534423",
+        "534433",
+        "534441",
+        "534443",
+        "534445",
+        "534451",
+        "534462",
+        "534471",
+        "534481",
+        "534482",
+        "534491",
+        "534501",
+        "534502",
+        "541111",
+        "541112",
+        "541113",
+        "541114",
+        "633123",
+        "633311",
+        "633411",
+        "633471",
+        "634111",
+        "735520",
+        "735521"
+      ]
+    },
+    {
+      "region": "HN",
+      "station_count": 39,
+      "station_codes": [
+        "324115",
+        "324121",
+        "324133",
+        "324135",
+        "324142",
+        "324155",
+        "336111",
+        "336112",
+        "336121",
+        "336124",
+        "336127",
+        "336128",
+        "336131",
+        "336132",
+        "336135",
+        "336141",
+        "336151",
+        "336161",
+        "336221",
+        "336222",
+        "336223",
+        "336353",
+        "336355",
+        "336361",
+        "336461",
+        "735111",
+        "735121",
+        "735133",
+        "735141",
+        "735142",
+        "735151",
+        "735161",
+        "735162",
+        "735171",
+        "735181",
+        "735191",
+        "735201",
+        "735371",
+        "735381"
+      ]
+    },
+    {
+      "region": "YN",
+      "station_count": 50,
+      "station_codes": [
+        "221141",
+        "221163",
+        "221172",
+        "221181",
+        "221182",
+        "221191",
+        "221192",
+        "221202",
+        "221212",
+        "221231",
+        "221233",
+        "221241",
+        "221271",
+        "221281",
+        "221282",
+        "238111",
+        "238112",
+        "238121",
+        "238122",
+        "238123",
+        "238124",
+        "238127",
+        "238130",
+        "238144",
+        "238182",
+        "238183",
+        "238211",
+        "238362",
+        "238371",
+        "238373",
+        "238375",
+        "238376",
+        "238381",
+        "238401",
+        "238411",
+        "238421",
+        "238441",
+        "238451",
+        "422114",
+        "422115",
+        "422132",
+        "422141",
+        "422154",
+        "422155",
+        "422203",
+        "437112",
+        "437116",
+        "437122",
+        "437152",
+        "437154"
+      ]
+    }
+  ],
+  "aggregation": "equal_station_weighted_monthly_means_common_station_codes",
+  "selection": "each year >=75% and each month >=50% valid days; each valid day >=18 hours; all 48 months; stable sgg code",
+  "policy_effect": false,
+  "independently_validates_ctm": false,
+  "notes": [
+    "동일 측정소 코드·동일 행정구역을 유지한 관측 맥락입니다. 측정소 이전·기기 변경 이력은 미확보입니다.",
+    "매년 유효일 75%·매월 50% 이상인 공통 코드를 선택한 설명용 집계입니다. 공식 월평균·연평균 산출 또는 정책효과 검정이 아닙니다.",
+    "공개 연구의 462개 측정소와 동일한 집합이 아닙니다. 연구 모사값과 빼서 편향이나 RMSE를 계산하지 않습니다.",
+    "기상·국외유입·활동 변화가 섞인 관측 추세이며 국내 정책의 인과효과로 해석하지 않습니다."
+  ],
+  "sources": [
+    {
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 01월_stations.parquet",
+      "sha256": "70c58cc75120a236e0ad0e4b5ec6808d76ee7c214f71194fd8784c5df1b0a533"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 02월_stations.parquet",
+      "sha256": "ed138d20d146534d91ede3bc0496a0f234b80d7820b5d049b3dff9d7159f4fda"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 03월_stations.parquet",
+      "sha256": "57d52bdf933749978ce34b1941405b44ef2d429a097b7689fc8b5d1087df530d"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 04월_stations.parquet",
+      "sha256": "bf24d5b81e9ee32753f5a2fdaa8797620a984a2418016c368764064d0d91f10a"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 05월_stations.parquet",
+      "sha256": "8e016d552e1c172e72452e93aa53fa112d93c72f9977b92abc3102c0f7ce9cdf"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 06월_stations.parquet",
+      "sha256": "d5632fa6cac2a76fce4a786b581e18b3b3c797d4cd8ac3efac1cd24fd318907c"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 07월_stations.parquet",
+      "sha256": "bce6afbdd0b6a13a77ebda5b9979a80cf7ecc1568136100916b64c0d7821628f"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 08월_stations.parquet",
+      "sha256": "5ad77dc9006557a32e417023b7a863392e167d844d0b90b46b5c89dc5ea6d2c8"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 09월_stations.parquet",
+      "sha256": "c771cb8e3d260e85fb140a059790bc96ecec0ad87512645c10d13ae5cb2ea88c"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 10월_stations.parquet",
+      "sha256": "908cc26d1f549e62659e661a7bf4118da327aa944e54907f52a710034d5318aa"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 11월_stations.parquet",
+      "sha256": "0285e82baae2198d1680c1b7cf56c54b382f863a29fb9c4c2ee561d852d11ff0"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2019_2019년 12월_stations.parquet",
+      "sha256": "2a60c962dc8b5c01f87be3793cd64fc47acea80945baf845d578c01d081e0448"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 10월_stations.parquet",
+      "sha256": "9b7f2b4a3aaedcb9521699d57a3f5e3707f72eb582aefb518aab5236aa5faae2"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 11월_stations.parquet",
+      "sha256": "483bc878edb982bde1fcf87c0ee369184be99bdfa6a1a7deb70ac728f6440b09"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 12월_stations.parquet",
+      "sha256": "f4a56374a38f1985fcc2adff2bc39d9123bb3e44ffcef4c1de7e1df3a29a1f82"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 1월_stations.parquet",
+      "sha256": "4e5454194f18920000bbd950c151d77b95c4fb2eba39a980b0c406a33dc20961"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 2월_stations.parquet",
+      "sha256": "803aad5a500e8aa9e22420965ac1caff47a85c156c09b14043c29c3af936b514"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 3월_stations.parquet",
+      "sha256": "1a75d32fafadb557464cb83aaf11dcbd2b5ba2e3fa458959e64f0646956d292c"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 4월_stations.parquet",
+      "sha256": "1eee7b7d85c650ab7695e53949186b913c7211232760b290afca8b96ae0c60ac"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 5월_stations.parquet",
+      "sha256": "bf67bb1ae1082799615840486abbd990703eca1f1a504d7b3ac30657e2127bf9"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 6월_stations.parquet",
+      "sha256": "fe94afc5748772632739f04af9a088e84c873dc0ca03a6987516cd146defe9b7"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 7월_stations.parquet",
+      "sha256": "33ade1d145b7d22256e4c83b001fd9f8bf5c459ce492fbb7afb8c5d494233a8f"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 8월_stations.parquet",
+      "sha256": "999370f6ce2016d922c4825b00cc7c451a82343430da04443f4591bde05448af"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2020_2020년 9월_stations.parquet",
+      "sha256": "e64a5518337f4e9b196c41ab9142e0984fb19240f17f1dd25c69ba73205dfce5"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 10월_stations.parquet",
+      "sha256": "02aa8cca8db6c4f1cf7c94bbf7e737c34335dd5a60a7b7850aa918dcb3d9223f"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 11월_stations.parquet",
+      "sha256": "53d57f7f2982c6e17839d31ca237b107d0f042c56e3e031ef5e3a4b7c2fe33e5"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 12월_stations.parquet",
+      "sha256": "4ec9d573542c34bd5852f1569f414fbbc6cdc2aa20d384ad946e7b6db43b8c72"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 1월_stations.parquet",
+      "sha256": "47597108be3d822fbc0a924f931cd5899f1fac8a7e315054fb71aab32540633f"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 2월_stations.parquet",
+      "sha256": "bbf3ec6586b86558d9afe31867e1d364351e68fb00ed9fdc5ab8eb2918ddcb24"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 3월_stations.parquet",
+      "sha256": "47cdc12315e22e4a2354a4918cbc3a0832fde734f039b28ebbbec347f48757af"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 4월_stations.parquet",
+      "sha256": "ed88bcda0cf09739da4226e7de93d7f26f9db4eda6dc4cfd027d1aa54fd5a2d9"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 5월_stations.parquet",
+      "sha256": "7177b9d7df3012e03f320ad686c44a69113e430c6bd023c8c338d318bd331e69"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 6월_stations.parquet",
+      "sha256": "c4af7de6e42fbdb1491c88ad4cc1b30a4ecce16cbdf7bf9ea842d3f798827d71"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 7월_stations.parquet",
+      "sha256": "b303b0d7e28bfc76dbff40919030f488034e034941e0296035c30255f76b0cab"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 8월_stations.parquet",
+      "sha256": "a0c243f1df6a9a4a8142bd68ba4b8021bf45206514c99d409bcaa711a6e565b7"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2021_2021년 9월_stations.parquet",
+      "sha256": "5e4710bca6d9c02b92e61597dbfb6be4e3e2b164ca6f4e960046055d654b42e4"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 10월_stations.parquet",
+      "sha256": "005263c66d1a38bdaf9c141d57c0f4b4a23f452e2b0887c0d64758aa7e07389b"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 11월_stations.parquet",
+      "sha256": "2074c8a185ebeed146888e5da5e19213431fa3e2b004bfbe673a639f6a631294"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 12월_stations.parquet",
+      "sha256": "e33502cedbd1bb3db37f4f12fe1af0196f9444d861dcd75f90e12c2ec5fccacb"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 1월_stations.parquet",
+      "sha256": "d1aeaffa5bc7debf6c99f493f52148f274263097addd57db7dfcb813ea940c1a"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 2월_stations.parquet",
+      "sha256": "562a6ec5f505342d9cbcf1129d228eaeb8a90edb42fe5d866dad007d103578f8"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 3월_stations.parquet",
+      "sha256": "2d6aca308c7e53c8036f966f3d0124cf86c433d997855a7a5ef6c01ef3a55175"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 4월_stations.parquet",
+      "sha256": "6efc64bffcae9f4627f7be85ee5bb7c475ca35081fdb00e43b0cd3b496c5a805"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 5월_stations.parquet",
+      "sha256": "16d3bae5ae6726e4e4076689ead4b849259b83f7e0982c231e01751fe515dd6e"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 6월_stations.parquet",
+      "sha256": "0001de5e5e7948e446b048777d85ebda37ff77d67e8e7112ade09709de88e6b7"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 7월_stations.parquet",
+      "sha256": "f04038ff88305e0e1b39c6bb4621335967a7dfb095e007ca1e799210a4d4f29f"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 8월_stations.parquet",
+      "sha256": "87d0b42dddd93803dd07c03c6b636da89878bd80fa0452f518d4518e489af1d6"
+    },
+    {
+      "path": "clicomap/data/processed/pm_partitions/2022_2022년 9월_stations.parquet",
+      "sha256": "5dd54f6074967c9df97c3109f469d8217a83ef8b21ecb9bc753c02f57d29ab82"
+    }
+  ],
+  "url": "https://www.airkorea.or.kr/web/last_amb_hour_data?pMENU_NO=123"
+}

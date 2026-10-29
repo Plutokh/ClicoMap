@@ -1,0 +1,46 @@
+[
+  {
+    "id": "jeong2026",
+    "url": "https://www.jekosae.or.kr/_common/do.php?a=current&aidx=49828&b=42&bidx=4474",
+    "resolved_url": "https://www.jekosae.or.kr/_common/do.php?a=current&aidx=49828&b=42&bidx=4474",
+    "status": 200,
+    "retrieved_at": "2026-10-29T16:12:04.114533+00:00",
+    "bytes": 181555,
+    "sha256": "7c48d57a696fe099c56b9601e6b3f0f4521680db52d987337a0e3c6977ceb717",
+    "file": "jeong2026.html",
+    "method": "public_GET"
+  },
+  {
+    "id": "oak2025",
+    "url": "https://acp.copernicus.org/articles/25/3233/2025/",
+    "resolved_url": "https://acp.copernicus.org/articles/25/3233/2025/",
+    "status": 200,
+    "retrieved_at": "2026-10-29T16:12:05.836630+00:00",
+    "bytes": 397567,
+    "sha256": "49781f9c2623d90f52641fa5dbb560583cc0cf1de75b8b6ec4a1d1d192149d85",
+    "file": "oak2025.html",
+    "method": "public_GET"
+  },
+  {
+    "id": "benmap",
+    "url": "https://www.epa.gov/benmap/how-benmap-ce-estimates-health-and-economic-effects-air-pollution",
+    "resolved_url": "https://www.epa.gov/benmap/how-benmap-ce-estimates-health-and-economic-effects-air-pollution",
+    "status": 200,
+    "retrieved_at": "2026-10-29T16:12:07.334387+00:00",
+    "bytes": 60236,
+    "sha256": "59fc2b3126c237fd0f19fe00fcc02091723327030a738886febddea450a17808",
+    "file": "benmap.html",
+    "method": "public_GET"
+  },
+  {
+    "id": "jeong2026_figure6",
+    "url": "https://www.jekosae.or.kr/xml/49828/KOSAE_2026_v42n2_306_f006.jpg",
+    "resolved_url": "https://www.jekosae.or.kr/xml/49828/KOSAE_2026_v42n2_306_f006.jpg",
+    "status": 200,
+    "retrieved_at": "2026-10-29T16:15:00.449367+00:00",
+    "bytes": 290960,
+    "sha256": "6135786a17697283e3af83965e806585ce86a7ca5cd4940961cdef7144909fa7",
+    "file": "jeong2026_figure6.jpg",
+    "method": "public_GET"
+  }
+]

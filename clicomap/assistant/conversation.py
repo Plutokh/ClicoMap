@@ -441,10 +441,18 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
 def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
     date.fromisoformat(today or date.today().isoformat())
+    from .policy_explanations import classify,mixed,render,explain_only,VERSION
+    card=classify(text.strip())
+    if card and not mixed(text) and (state or {}).get('route')!='regional_iam' and not re.search(r'공개.{0,15}사례',text):
+        return explain_only(state,text.strip(),card)
+    from .regional_iam_conversation import try_respond as iam_respond
+    iam=iam_respond(state,text.strip(),resources,use_llm=use_llm,config=config)
+    if iam is not None:return iam
+    if (state or {}).get('route')=='regional_iam':
+        state=deepcopy(state);state.update(fields={},route=None,clarification=None)
     from .pathway_conversation import try_respond
     pathway=try_respond(state,text.strip(),resources,today=today or date.today().isoformat())
     if pathway is not None:return pathway
-    from .policy_explanations import classify,mixed,render,explain_only,VERSION
     text=text.strip();card=classify(text)
     if card and not mixed(text):return explain_only(state,text,card)
     s=_respond(state,text,resources,use_llm=use_llm,config=config,today=today)

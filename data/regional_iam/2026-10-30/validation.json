@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "new_primary_files": 4,
+  "reused_station_month_files": 48,
+  "common_station_codes": 213,
+  "regional_observation_months": 240,
+  "public_annual_case_regions": 5,
+  "annual_case_observations": "published_462_station_metrics_only_no_raw_pairs",
+  "older_curve_recheck": {
+    "pairs": 51,
+    "mae_ug_m3": 0.00019928918711294635,
+    "max_abs_error_ug_m3": 0.0012005201104017538,
+    "scope": "same_emulator_heldout_reductions_not_observed_policy_effect"
+  },
+  "curve_input_sha256": {
+    "response_bundle.json": "559f75ddd37f07b49c83898c642cd26fbdbcde74bd5c485e0bfe72d02f5fdc62",
+    "heldout_validation.csv": "975288b0e40ad26d9461387f64d792165482635a077e6834bbb4b4761cee58a8"
+  },
+  "conditional_stroke_avoided": {
+    "low": 11.969655188445284,
+    "central": 90.68948607928628,
+    "high": 167.59168749337357
+  },
+  "policy_causal_validation": false,
+  "health_outcome_validation": false,
+  "independently_reproduced_annual_ctm_observation_validation": false
+}

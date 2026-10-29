@@ -1,0 +1,11 @@
+{
+  "id": "benmap",
+  "url": "https://www.epa.gov/benmap/how-benmap-ce-estimates-health-and-economic-effects-air-pollution",
+  "resolved_url": "https://www.epa.gov/benmap/how-benmap-ce-estimates-health-and-economic-effects-air-pollution",
+  "status": 200,
+  "retrieved_at": "2026-10-29T16:12:07.334387+00:00",
+  "bytes": 60236,
+  "sha256": "59fc2b3126c237fd0f19fe00fcc02091723327030a738886febddea450a17808",
+  "file": "benmap.html",
+  "method": "public_GET"
+}

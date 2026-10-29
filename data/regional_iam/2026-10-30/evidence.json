@@ -1,0 +1,457 @@
+{
+  "schema": 1,
+  "id": "jeong2026_annual_bundle_with_korea_health_transfer_v1",
+  "title": "2019–2022 국내 배출 저감 묶음 · 2022 기상 연간 사례",
+  "chemistry": {
+    "source": "jeong2026",
+    "doi": "10.5572/KOSAE.2026.42.2.306",
+    "model": "CAMx 7.1 / SAPRC07 / CF 2-mode / BFM + PSAT",
+    "grid_km": 9,
+    "inventory_year": 2019,
+    "meteorology_year": 2022,
+    "period_kind": "annual_mean",
+    "boundary": "shared_2022_upper_domain_with_observation_adjusted_foreign_emissions",
+    "application": "published_joint_policy_only_no_scaling_no_single_precursor_decomposition",
+    "source_location": "Section 2.2; Table 1; Figure 6 (printed labels)",
+    "emission_reduction_tonnes": {
+      "NOx": 409871,
+      "SOx": 143054,
+      "NH3": 32114,
+      "VOC": 313578,
+      "primary_PM2.5": 28750
+    },
+    "national_area_delta_ug_m3": -1.6,
+    "national_pwc_delta_ug_m3": -1.9,
+    "nitrate_share_pct": 50,
+    "sna_share_pct": 82,
+    "rounding_ug_m3": 0.1,
+    "raw_ctm_pairs_available": false,
+    "observation_evaluation": "published_aggregate_metrics_not_independently_reproduced",
+    "policy_causal_validation": false
+  },
+  "regions": [
+    {
+      "id": "SMA",
+      "name": "수도권",
+      "provinces": [
+        "서울",
+        "인천",
+        "경기"
+      ],
+      "sgg_prefixes": [
+        "11",
+        "28",
+        "41"
+      ],
+      "delta_pm25_area_ug_m3": -1.8,
+      "delta_pm25_pwc_ug_m3": -2.0,
+      "population_65_plus": 4500000,
+      "population_components": [
+        {
+          "region": "서울",
+          "year": 2024,
+          "population": 1769000,
+          "source_value_thousand": 1769,
+          "rounding_persons": 1000
+        },
+        {
+          "region": "인천",
+          "year": 2024,
+          "population": 517000,
+          "source_value_thousand": 517,
+          "rounding_persons": 1000
+        },
+        {
+          "region": "경기",
+          "year": 2024,
+          "population": 2214000,
+          "source_value_thousand": 2214,
+          "rounding_persons": 1000
+        }
+      ]
+    },
+    {
+      "id": "KW",
+      "name": "강원권",
+      "provinces": [
+        "강원"
+      ],
+      "sgg_prefixes": [
+        "42",
+        "51"
+      ],
+      "delta_pm25_area_ug_m3": -1.0,
+      "delta_pm25_pwc_ug_m3": -1.2,
+      "population_65_plus": 369000,
+      "population_components": [
+        {
+          "region": "강원",
+          "year": 2024,
+          "population": 369000,
+          "source_value_thousand": 369,
+          "rounding_persons": 1000
+        }
+      ]
+    },
+    {
+      "id": "CC",
+      "name": "충청권",
+      "provinces": [
+        "대전",
+        "세종",
+        "충북",
+        "충남"
+      ],
+      "sgg_prefixes": [
+        "30",
+        "36",
+        "43",
+        "44"
+      ],
+      "delta_pm25_area_ug_m3": -2.1,
+      "delta_pm25_pwc_ug_m3": -2.3,
+      "population_65_plus": 1095000,
+      "population_components": [
+        {
+          "region": "대전",
+          "year": 2024,
+          "population": 253000,
+          "source_value_thousand": 253,
+          "rounding_persons": 1000
+        },
+        {
+          "region": "세종",
+          "year": 2024,
+          "population": 43000,
+          "source_value_thousand": 43,
+          "rounding_persons": 1000
+        },
+        {
+          "region": "충북",
+          "year": 2024,
+          "population": 338000,
+          "source_value_thousand": 338,
+          "rounding_persons": 1000
+        },
+        {
+          "region": "충남",
+          "year": 2024,
+          "population": 461000,
+          "source_value_thousand": 461,
+          "rounding_persons": 1000
+        }
+      ]
+    },
+    {
+      "id": "HN",
+      "name": "호남권",
+      "provinces": [
+        "광주",
+        "전북",
+        "전남"
+      ],
+      "sgg_prefixes": [
+        "29",
+        "45",
+        "46",
+        "52"
+      ],
+      "delta_pm25_area_ug_m3": -1.5,
+      "delta_pm25_pwc_ug_m3": -1.8,
+      "population_65_plus": 1128000,
+      "population_components": [
+        {
+          "region": "광주",
+          "year": 2024,
+          "population": 245000,
+          "source_value_thousand": 245,
+          "rounding_persons": 1000
+        },
+        {
+          "region": "전북",
+          "year": 2024,
+          "population": 423000,
+          "source_value_thousand": 423,
+          "rounding_persons": 1000
+        },
+        {
+          "region": "전남",
+          "year": 2024,
+          "population": 460000,
+          "source_value_thousand": 460,
+          "rounding_persons": 1000
+        }
+      ]
+    },
+    {
+      "id": "YN",
+      "name": "영남권",
+      "provinces": [
+        "부산",
+        "대구",
+        "울산",
+        "경북",
+        "경남"
+      ],
+      "sgg_prefixes": [
+        "26",
+        "27",
+        "31",
+        "47",
+        "48"
+      ],
+      "delta_pm25_area_ug_m3": -1.6,
+      "delta_pm25_pwc_ug_m3": -1.8,
+      "population_65_plus": 2726000,
+      "population_components": [
+        {
+          "region": "부산",
+          "year": 2024,
+          "population": 756000,
+          "source_value_thousand": 756,
+          "rounding_persons": 1000
+        },
+        {
+          "region": "대구",
+          "year": 2024,
+          "population": 469000,
+          "source_value_thousand": 469,
+          "rounding_persons": 1000
+        },
+        {
+          "region": "울산",
+          "year": 2024,
+          "population": 181000,
+          "source_value_thousand": 181,
+          "rounding_persons": 1000
+        },
+        {
+          "region": "경북",
+          "year": 2024,
+          "population": 643000,
+          "source_value_thousand": 643,
+          "rounding_persons": 1000
+        },
+        {
+          "region": "경남",
+          "year": 2024,
+          "population": 677000,
+          "source_value_thousand": 677,
+          "rounding_persons": 1000
+        }
+      ]
+    }
+  ],
+  "published_performance": [
+    {
+      "region": "SMA",
+      "sites": 151,
+      "observed_ug_m3": 19.2,
+      "modeled_ug_m3": 23.1,
+      "mean_bias": 3.9,
+      "rmse": 9.6,
+      "nmb_pct": 20.6,
+      "nme_pct": 34.5,
+      "r": 0.84
+    },
+    {
+      "region": "KW",
+      "sites": 22,
+      "observed_ug_m3": 14.5,
+      "modeled_ug_m3": 16.6,
+      "mean_bias": 2.1,
+      "rmse": 7.4,
+      "nmb_pct": 14.6,
+      "nme_pct": 43.7,
+      "r": 0.75
+    },
+    {
+      "region": "CC",
+      "sites": 76,
+      "observed_ug_m3": 19.2,
+      "modeled_ug_m3": 20.9,
+      "mean_bias": 1.7,
+      "rmse": 8.3,
+      "nmb_pct": 8.5,
+      "nme_pct": 30.2,
+      "r": 0.82
+    },
+    {
+      "region": "HN",
+      "sites": 83,
+      "observed_ug_m3": 16.2,
+      "modeled_ug_m3": 17.4,
+      "mean_bias": 1.2,
+      "rmse": 5.8,
+      "nmb_pct": 7.9,
+      "nme_pct": 26.0,
+      "r": 0.87
+    },
+    {
+      "region": "YN",
+      "sites": 130,
+      "observed_ug_m3": 15.6,
+      "modeled_ug_m3": 17.0,
+      "mean_bias": 1.4,
+      "rmse": 5.6,
+      "nmb_pct": 8.7,
+      "nme_pct": 25.6,
+      "r": 0.89
+    },
+    {
+      "region": "South Korea",
+      "sites": 462,
+      "observed_ug_m3": 17.4,
+      "modeled_ug_m3": 19.7,
+      "mean_bias": 2.3,
+      "rmse": 6.6,
+      "nmb_pct": 13.0,
+      "nme_pct": 26.8,
+      "r": 0.88
+    }
+  ],
+  "health": {
+    "endpoint": "stroke",
+    "icd10": "I60-I69",
+    "age_min": 65,
+    "age_max": 130,
+    "rr_per_10_ug_m3": {
+      "central": 1.023,
+      "low": 1.003,
+      "high": 1.043
+    },
+    "baseline_per_100000_year": 211.5,
+    "demographic_year": 2024,
+    "baseline_geography": "national_rate_transferred_to_regions",
+    "population_kind": "rounded_provincial_projection",
+    "exposure": "all_age_population_weighted_delta_transferred_to_age65_plus",
+    "time_assumption": "sustained_annual_steady_state_no_lag",
+    "status": "conditional_health_transfer_not_observed_policy_outcomes"
+  },
+  "valuation": {
+    "price_year": 2024,
+    "central": 842.5591128071599,
+    "lower": 710.1569665088919,
+    "upper": 1073.6610408914096,
+    "unit": "million_KRW_per_statistical_death",
+    "status": "older_VSL_benefit_transfer_CPI_only_not_official_default"
+  },
+  "sources": [
+    {
+      "id": "jeong2026",
+      "url": "https://www.jekosae.or.kr/_common/do.php?a=current&aidx=49828&b=42&bidx=4474",
+      "resolved_url": "https://www.jekosae.or.kr/_common/do.php?a=current&aidx=49828&b=42&bidx=4474",
+      "status": 200,
+      "retrieved_at": "2026-10-29T16:12:04.114533+00:00",
+      "bytes": 181555,
+      "sha256": "7c48d57a696fe099c56b9601e6b3f0f4521680db52d987337a0e3c6977ceb717",
+      "file": "jeong2026.html",
+      "method": "public_GET"
+    },
+    {
+      "id": "oak2025",
+      "url": "https://acp.copernicus.org/articles/25/3233/2025/",
+      "resolved_url": "https://acp.copernicus.org/articles/25/3233/2025/",
+      "status": 200,
+      "retrieved_at": "2026-10-29T16:12:05.836630+00:00",
+      "bytes": 397567,
+      "sha256": "49781f9c2623d90f52641fa5dbb560583cc0cf1de75b8b6ec4a1d1d192149d85",
+      "file": "oak2025.html",
+      "method": "public_GET"
+    },
+    {
+      "id": "benmap",
+      "url": "https://www.epa.gov/benmap/how-benmap-ce-estimates-health-and-economic-effects-air-pollution",
+      "resolved_url": "https://www.epa.gov/benmap/how-benmap-ce-estimates-health-and-economic-effects-air-pollution",
+      "status": 200,
+      "retrieved_at": "2026-10-29T16:12:07.334387+00:00",
+      "bytes": 60236,
+      "sha256": "59fc2b3126c237fd0f19fe00fcc02091723327030a738886febddea450a17808",
+      "file": "benmap.html",
+      "method": "public_GET"
+    },
+    {
+      "id": "jeong2026_figure6",
+      "url": "https://www.jekosae.or.kr/xml/49828/KOSAE_2026_v42n2_306_f006.jpg",
+      "resolved_url": "https://www.jekosae.or.kr/xml/49828/KOSAE_2026_v42n2_306_f006.jpg",
+      "status": 200,
+      "retrieved_at": "2026-10-29T16:15:00.449367+00:00",
+      "bytes": 290960,
+      "sha256": "6135786a17697283e3af83965e806585ce86a7ca5cd4940961cdef7144909fa7",
+      "file": "jeong2026_figure6.jpg",
+      "method": "public_GET"
+    }
+  ],
+  "reused_sources": [
+    {
+      "url": "https://www.e-epih.org/upload/pdf/epih-47-e2025028.pdf",
+      "retrieved_at": "2026-09-28",
+      "bytes": 2499570,
+      "sha256": "227a100c974bd70ee148a143977dc676bc51860aeb2ed4e2ac2a8b6a5e10e69c",
+      "id": "oh2025",
+      "title": "Oh et al. (2025), Mortality burden attributable to long-term exposure to fine particulate matter among older adults in Korea",
+      "doi": "10.4178/epih.e2025028",
+      "location": "Table 3, Model 4; PDF page 6, printed page 5",
+      "verification": "full_text_and_table_checked"
+    },
+    {
+      "url": "https://www.eaht.org/upload/pdf/eht-32-e2017020.pdf",
+      "retrieved_at": "2026-09-28",
+      "bytes": 206868,
+      "sha256": "65b3c7d7cf7aca3e1ae2c39267915f3929c8eda92f9fbbf806e354c6c2291b21",
+      "id": "shin2017",
+      "title": "Shin (2017), Economic evaluation of environmental epidemiological projects in national industrial complexes",
+      "doi": "10.5620/eht.e2017020",
+      "location": "Table 6; PDF page 4",
+      "verification": "full_text_and_table_checked"
+    },
+    {
+      "url": "https://mods.go.kr/boardDownload.es?bid=213&list_no=434615&seq=2",
+      "retrieved_at": "2026-09-28",
+      "bytes": 3762116,
+      "sha256": "920f898c87113d32239c544eea41aa983105a4bc36d9c4c4aca3e617ee84c9d8",
+      "id": "cpi2024",
+      "title": "통계청, 2024년 12월 및 연간 소비자물가동향",
+      "doi": null,
+      "location": "소비자물가지수 추이 (5-1); PDF page 21, printed page 17",
+      "verification": "full_text_and_table_checked"
+    },
+    {
+      "url": "https://mods.go.kr/boardDownload.es?bid=10820&list_no=432917&seq=6",
+      "retrieved_at": "2026-09-28",
+      "bytes": 10181587,
+      "sha256": "b19e7c0afe6c9bd3666f1d2843aee12762c93cf08bdcf873c217eaa884d86ff5",
+      "id": "aged2024",
+      "title": "통계청, 2024 고령자 통계",
+      "doi": null,
+      "location": "전국: PDF page 61 / printed 55; 시도: PDF page 64 / printed 58",
+      "verification": "full_text_and_table_checked"
+    },
+    {
+      "url": "https://sri.kostat.go.kr/boardDownload.es?bid=10820&list_no=438832&seq=1",
+      "retrieved_at": "2026-09-28",
+      "bytes": 3581512,
+      "sha256": "d75a8398c106b2e8cf069e55007381a5226179c82d64f8fad5a64d2b4370c1b6",
+      "id": "aged2025",
+      "title": "통계청, 2025 고령자 통계",
+      "doi": null,
+      "location": "2024 사망원인별 사망률; PDF page 39 / printed 32; 분모 설명: 통계표 사망원인별 사망률",
+      "verification": "full_text_and_table_checked"
+    }
+  ],
+  "reused_catalog": {
+    "path": "data/korea_impact/catalog.json",
+    "sha256": "8bd940f6fd3e729d1e4c23ab9ad75597e393dc08c6cea54b02d085218c833ad2"
+  },
+  "limitations": [
+    "농도는 공개 CAMx 모사 결과이며 실측 정책효과가 아닙니다. 2019–2022 전체 국내 정책 묶음에 한정합니다.",
+    "비용·한계반응·추가 감축 실험이 없어 예산 비례 환산, 개별 정책 분리, 정책 조합 최적화에는 이 사례를 사용하지 않습니다.",
+    "2022 기상 하의 노출 변화가 2024 인구에서도 1년 이상 지속된다는 조건부 이전 계산입니다. 실제 2022 사망 감소를 추정한 것이 아닙니다.",
+    "전 연령 인구가중 노출을 65세 이상 노출에 대용하고, 전국 사망률을 권역에 이전합니다. 인구는 천 명 단위로 반올림된 추계입니다.",
+    "65세 이상 뇌혈관질환 사망만 계산합니다. 다른 사망원인·질환·수명 증가·실내 노출·O3/NO2 건강영향은 포함되지 않습니다.",
+    "편익은 통계적 사망위험 변화의 화폐 환산입니다. 실제 지급액·재정 절감·사회적 순편익·B/C가 아닙니다.",
+    "지역 합계는 제주를 제외한 16개 시도의 5개 권역입니다. 전국 대표 PWC나 인구를 중복 합산하지 않습니다.",
+    "원문 2.2절과 3.3절의 일부 감축률 표기, 수도권 자체 기여의 본문·그림 수치가 다릅니다. 비율/자체기여 환산은 제외하고 총 감축량과 Figure 6 전체 노출변화만 사용합니다.",
+    "연구의 462개 측정소 비교는 원 연구 보고값입니다. 원시 모사·관측 쌍이 없어 자체 재검증이나 정책 인과효과 검증으로 표시하지 않습니다."
+  ]
+}

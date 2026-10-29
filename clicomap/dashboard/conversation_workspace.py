@@ -23,7 +23,8 @@ EXAMPLES=[
     ('감축 목표의 최소 지원금','NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘'),
     ('고농도 기간의 대응책 비교','울산 남구에서 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘. 필요한 비용 자료도 알려줘'),
     ('연차별 예산과 효과 시차 검토','서울 강남구 보일러 지원을 3년간 첫해 1억원, 둘째 해 2억원, 셋째 해 3억원으로 단계적으로 확대하면 비용과 효과가 어떻게 달라져?'),
-    ('산업과 난방 정책 함께 설계','서울 강남구에서 2년 동안 첫해 1억원, 둘째 해 2억원으로 사업장 방지시설과 친환경 보일러를 함께 검토해줘. NOx와 PM2.5 목표 및 시공 가능 물량을 고려해줘.')]
+    ('산업과 난방 정책 함께 설계','서울 강남구에서 2년 동안 첫해 1억원, 둘째 해 2억원으로 사업장 방지시설과 친환경 보일러를 함께 검토해줘. NOx와 PM2.5 목표 및 시공 가능 물량을 고려해줘.'),
+    ('정책의 건강영향까지 검토','서울 강남구에서 보일러 지원에 3년간 5억원을 쓰면 주민 건강편익까지 알 수 있어? 어떤 근거가 더 필요한지도 알려줘')]
 
 # Trusted, static UI code only. No question, model output or connection setting
 # is interpolated here. A new result must be visible and announced to keyboard
@@ -310,7 +311,7 @@ def _interpretation(state):
             proposals=extraction.get('proposals',[])
             if proposals:
                 labels={'accepted':'원문 대조 통과','ignored':'적용하지 않음','rejected':'대조 불일치'}
-                st.dataframe([dict(항목=LABELS.get(p.get('key'), '지원 범위 밖 항목'),제안값=_display(p.get('value')),
+                st.dataframe([dict(항목=LABELS.get(p.get('key'),p.get('key') if state.get('route')=='regional_iam' else '지원 범위 밖 항목'),제안값=_display(p.get('value')),
                     근거문구=p.get('quote',''),검토결과=labels.get(p.get('status'),''),이유=p.get('reason','')) for p in proposals],hide_index=True,width='stretch')
             if not extraction.get('ai_updates'):
                 st.caption('이번 AI 응답에서 채택한 조건은 없습니다. 현재 확인된 조건은 로컬 문장 해석으로 유지합니다.')
@@ -335,6 +336,25 @@ def _downloads(result,prefix='cw',review=None):
 
 
 def _result(result,review=None):
+    if result['kind']=='regional_iam':
+        validate_result(result)
+        st.subheader(result['title']);st.write(result['summary'])
+        if result['metrics']:
+            cols=st.columns(len(result['metrics']))
+            for col,m in zip(cols,result['metrics']):col.metric(m['label'],f"{m['value']:,.2f} {m['unit']}",help=m['basis'])
+        st.dataframe(result['inputs'],hide_index=True,width='stretch')
+        for title,rows in result['tables'].items():
+            st.markdown('**'+title+'**');st.dataframe(rows,hide_index=True,width='stretch')
+        with st.expander('가정과 적용 범위',expanded=True):
+            for note in result['limitations']:st.write('• '+note)
+        doc=result['document']
+        if doc['context'].get('mode')=='public_case':
+            from .regional_iam import render as render_iam
+            with st.expander('과거 관측·대기모형·건강 근거 상세'):
+                render_iam(bundle=(doc['evidence'],doc['observations']))
+        _downloads(result)
+        st.button('추가로 질문하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        return
     if result['kind']=='pathway':
         from .policy_pathway_workspace import render_result
         render_result(result);_downloads(result)
@@ -441,7 +461,7 @@ def _conditions(state):
         st.subheader('해석할 때 확인할 점')
         for note in result['limitations']:st.markdown('- '+note)
         doc=result['document']
-        sources=doc.get('source_snapshot',{}).get('sources',doc.get('source_snapshot',{}).get('catalog',{}).get('sources',[]))
+        sources=(doc['evidence']['sources']+doc['evidence']['reused_sources']) if result['kind']=='regional_iam' else doc.get('source_snapshot',{}).get('sources',doc.get('source_snapshot',{}).get('catalog',{}).get('sources',[]))
         if sources or result['kind']=='comparison':
             st.subheader('출처 확인')
             if result['kind']=='comparison':st.link_button('CAPSS 공식 배출 통계 안내','https://www.air.go.kr/capss/emission/year.do?menuId=29')
@@ -498,7 +518,7 @@ def render():
         state=archived['state'] if archived else st.session_state['cw_state']
         if archived:
             st.info('과거 분석 기록을 보고 있습니다. 질문을 보내면 이 분석의 조건으로 새 대화를 시작하며 원래 기록은 유지합니다.')
-        st.segmented_control('작업공간',['대화','결과','조건·근거'],required=True,key='cw_view',label_visibility='collapsed',width='stretch')
+        st.segmented_control('작업공간',['대화','결과','조건·근거','대기·건강'],required=True,key='cw_view',label_visibility='collapsed',width='stretch')
         view=st.session_state['cw_view']
         if view=='결과':
             if state.get('result'):
@@ -510,6 +530,9 @@ def render():
                 _result(state['result'],review)
             else:st.info('아직 이 질문의 계산 결과가 없습니다. 대화에서 필요한 조건을 정리해 주세요.')
         elif view=='조건·근거':_conditions(state)
+        elif view=='대기·건강':
+            from .regional_iam import render as render_iam
+            render_iam(state)
         else:
             _chat(state)
             if state.get('route')=='pathway' and not archived:
@@ -527,7 +550,7 @@ def render():
                     st.session_state['cw_transcript'].extend(deepcopy(updated['messages'][-2:]))
                     _save_history();st.session_state['cw_next_view']='결과';st.rerun()
                 render_inputs(state,resources,accept_pathway)
-        if not state['messages'] and not archived:
+        if not state['messages'] and not archived and view=='대화':
             _examples();_recent_threads();_capabilities()
         if state.get('history'):
             with st.expander('이전 계산 기록'):
@@ -538,6 +561,7 @@ def render():
                 st.write(old['summary']);_downloads(old,'cw_past_'+str(old_revision),st.session_state.get('cw_reviews',{}).get(str(old_revision)))
         if view=='대화':_interpretation(state)
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else 'AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.'
+        if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
         st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)

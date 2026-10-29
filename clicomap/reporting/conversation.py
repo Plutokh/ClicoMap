@@ -23,6 +23,9 @@ def exports(result):
     if result['kind']=='portfolio':
         from .policy_portfolio import exports_result
         return exports_result(result)
+    if result['kind']=='regional_iam':
+        from .regional_iam_conversation import exports as iam_exports
+        return iam_exports(result)
     esc=lambda v:escape('미산출' if v is None else str(v),quote=True)
     def table(rows,keys):
         return '<table><tr>'+''.join('<th>'+esc(k)+'</th>' for k in keys)+'</tr>'+''.join('<tr>'+''.join('<td>'+esc(r.get(k))+'</td>' for k in keys)+'</tr>' for r in rows)+'</table>'
