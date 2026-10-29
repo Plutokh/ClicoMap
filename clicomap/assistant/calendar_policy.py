@@ -40,9 +40,16 @@ def evaluate(fields,resources,question,today):
     if f.get('budget_scope') in ('local_only','total_project_cost'):
         raise NeedInput('현재 단가는 국비·지방비 합계 지원액과 표시된 유지관리 예약액입니다. 자체재원 또는 전체 사업비 한도를 같은 값으로 판정할 수 없습니다. 실제 부담주체별 비용을 보완하거나 공공지원 합계 범위로 검토해 주세요.',['합산 공공지원금 예산으로 검토'])
     if RATE_FIELDS&f.keys() or {'reduction_pct','industrial_reduction_pct'}&f.keys():raise NeedInput('이 계산은 실제 평가창의 활동량과 실행 대수로 감축량을 계산합니다. 감축률 입력의 적용 방식을 먼저 확인해 주세요.')
-    if f.get('boiler_applicants') is not None and f.get('uptake_basis') not in ('planned_scenario','confirmed_execution'):
-        raise NeedInput('신청 수와 실제 시공할 대수 또는 지원 적격 상한을 구분해야 합니다. 계획 실행 대수인지 실제 상한인지 알려주세요.')
     fixed=f.get('execution_mode')=='fixed'
+    boiler_active=not (fiscal and f.get('execution_focus')=='vehicle') and (not fixed or f.get('boiler_quantity') not in (None,0))
+    if boiler_active and f.get('boiler_applicants') is not None and f.get('uptake_basis') not in ('planned_scenario','confirmed_execution'):
+        count=int(f['boiler_applicants'])
+        if fixed:
+            planned=f.get('boiler_quantity')
+            choices=['지원 적격 보일러 정확히'+str(count)+'대의 효과로 검토']
+            if planned is not None:choices.append('보일러 정확히'+str(int(planned))+'대 설치 계획을 가정해 계산')
+            raise NeedInput('보일러의 계획 물량'+(' '+str(int(planned))+'대' if planned is not None else '')+'와 신청 가구 '+str(count)+'가구를 구분하겠습니다. 신청한 가구가 지원 적격·실제 설치 대상인지 확인해 주세요. 실제 지원 대수 또는 계획 물량의 시나리오를 알려주세요.',choices,field='boiler_quantity',reason='계획·신청·적격·실제 설치량을 같은 수치로 자동 간주하지 않습니다.')
+        raise NeedInput('신청 가구 '+str(count)+'가구를 지원 적격·실제 시공 가능한 보일러 상한으로 보아도 되는지 확인해 주세요. 기존 계획 상한과 신청 수를 자동으로 같은 값으로 두지 않습니다.',['지원 적격 보일러 최대'+str(count)+'대까지만 비교'],field='boiler_capacity',reason='실제 참여 상한을 사용자에게 확인하며 현장 검증값으로 간주하지 않습니다.')
     quantities={key:f.get(key) for key in ('bus_quantity','boiler_quantity')}
     if fixed:
         if all(q is None for q in quantities.values()):raise NeedInput('계산할 버스 장치·LNG 보일러의 대수를 알려주세요. 대당 효과만 먼저 볼 수도 있습니다.',['LNG 보일러1대당 효과부터 보기'])

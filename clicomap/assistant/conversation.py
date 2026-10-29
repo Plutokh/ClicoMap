@@ -82,8 +82,10 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         value=budget_reply(text)
         if value is not None:patch['budget_million']=value
     if simple and pending in NUMBERS:patch[pending]=float(simple[1])
-    if previous_recheck and previous_recheck['keys']==['boiler_quantity'] and '신청 가구' in previous_recheck['prompt'] and 'boiler_quantity' in patch:
-        patch.setdefault('uptake_basis','confirmed_execution')
+    if previous_recheck and '신청 가구' in previous_recheck['prompt']:
+        for uptake_key in ('boiler_quantity','boiler_capacity'):
+            if previous_recheck['keys']==[uptake_key] and uptake_key in patch:
+                patch.setdefault('uptake_basis','confirmed_execution')
     if old_route in ('comparison','portfolio') and patch.get('view_purpose') and route in (None,'specialist') and not re.search(r'새\s*질문|처음부터|다른\s*정책',text):
         if route is None or patch.get('specialist_kind')=='history':route=old_route;patch.pop('specialist_kind',None)
     choices={'설명용 목표·비용 가정 사용','설명용 실내 조건 사용','보조 실내 조건을 가정해 계산','자료 기준 기간으로 비교',
