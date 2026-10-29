@@ -36,7 +36,7 @@ def _valid_updates(patch,regions,blocked=()):
     return kept
 
 
-def respond(state,text,resources,*,use_llm=False,config=None,today=None):
+def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     s=deepcopy(state or new_state())
     if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
     text=text.strip();today=today or date.today().isoformat();date.fromisoformat(today)
@@ -419,6 +419,20 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
         # Show a bounded, non-provider diagnostic; no model/server configuration is stored here.
         s['clarification']=dict(prompt=message,choices=[],reason='계산이 성립하지 않아 이전 결과를 새 결과로 표시하지 않습니다.')
         return _say(s,note+message)
+
+
+def respond(state,text,resources,*,use_llm=False,config=None,today=None):
+    if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
+    date.fromisoformat(today or date.today().isoformat())
+    from .policy_explanations import classify,mixed,render,explain_only,VERSION
+    text=text.strip();card=classify(text)
+    if card and not mixed(text):return explain_only(state,text,card)
+    s=_respond(state,text,resources,use_llm=use_llm,config=config,today=today)
+    if card:
+        s['messages'][-1]['content']=render(card)+'\n\n이어지는 계산·확인: '+s['messages'][-1]['content']
+        s['explanation']=dict(version=VERSION,card=card,numeric_request_preserved=True)
+    else:s.pop('explanation',None)
+    return s
 
 
 def exports(result):

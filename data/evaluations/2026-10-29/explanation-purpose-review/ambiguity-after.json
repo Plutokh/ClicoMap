@@ -1,0 +1,286 @@
+{
+  "metadata": {
+    "today": "2026-10-29",
+    "live_ai": false,
+    "scope": "실제 연결 자료와 로컬 문장 해석의 첫 응답; 정확도나 최종 답변 성공률이 아님",
+    "assistant_sha256": "1cad829d418fc16454d09a91cbebcfc9a77dff620578bb4716a5497f1d9f84e5",
+    "warnings": []
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "question": "NOx와 VOC를 줄이면 PM2.5도 같은 비율인가요? 서울 강남구 1억원을 쓸 최선의 정책을 골라줘.",
+      "intent": "mixed",
+      "answer": "SOx·NOx·암모니아·VOC 감축량을 초미세먼지 감축량으로 같은 비율로 환산하거나 그대로 더할 수 없습니다. 2차 입자 생성은 주변 성분과 기상에 따라 달라집니다. 직접 PM2.5 배출과 농도 변화를 구분해야 합니다.\n\n물질별 배출 변화와 함께 증가하거나 미평가된 물질을 각각 비교할 수 있습니다.\n\n더 필요한 자료: 공간·계절별 배출 변화, 기상·성분 관측, 적용 범위를 검증한 화학수송 모형 또는 반응함수.\n\n현재 이 설명은 해당 지역의 2차 생성·농도 효과를 계산하거나 현장 효과를 검증한 결과가 아닙니다.\n\n근거: [국가미세먼지정보센터 · 대기오염물질](https://www.air.go.kr/contents/view.do?contentsId=10&menuId=42), [EPA · PM2.5 전구물질 지침(2019)](https://www.epa.gov/sites/default/files/2019-05/documents/transmittal_memo_and_pm25_precursor_demo_guidance_5_30_19.pdf)\n\n이어지는 계산·확인: 평가할 연수(1~3년)를 알려주세요. 설치 후 같은 기간의 효과를 비교합니다.",
+      "fields": {
+        "region": "11680",
+        "budget_million": 100.0,
+        "view_purpose": "budget"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "평가할 연수(1~3년)를 알려주세요. 설치 후 같은 기간의 효과를 비교합니다.",
+        "choices": [
+          "1년 투자로 검토",
+          "3년 투자로 검토"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "explanation": {
+        "version": "policy_explanation_v1",
+        "card": "precursor_conversion",
+        "numeric_request_preserved": true
+      },
+      "result_kind": null,
+      "error": null
+    },
+    {
+      "id": "A02",
+      "question": "보일러와 단열을 합하면 두 번 계산하나요? 강남구 100대 교체 효과를 추정해줘.",
+      "intent": "mixed",
+      "answer": "보일러 교체와 단열은 같은 난방 수요를 함께 줄일 수 있어, 각각 원래 연료량에서 구한 절감액을 단순히 더하면 중복될 수 있습니다. 단열 후 필요한 열량을 먼저 정하고 새 보일러의 효율을 적용하는 방식으로 결합 기준안을 계산해야 합니다.\n\n현재 보일러 모형의 동일 열서비스 기준을 확인할 수 있습니다. 단열 효과를 임의 비율로 채우지는 않습니다.\n\n더 필요한 자료: 기존·단열 후 난방 열량, 같은 발열량 기준의 전후 효율, 변동부하·반동과 설치·운영비.\n\n이는 모형의 열수지 해석이며 해당 현장의 결합 효과를 측정한 결과가 아닙니다.\n\n이어지는 계산·확인: 이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+      "fields": {
+        "specialist_kind": "boiler",
+        "region": "11680",
+        "execution_scope": "outside_supported_menu"
+      },
+      "route": "specialist",
+      "clarification": {
+        "prompt": "이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+        "choices": [],
+        "reason": "서로 다른 물리량을 NOx 후보 순위로 자동 치환하지 않습니다."
+      },
+      "explanation": {
+        "version": "policy_explanation_v1",
+        "card": "combined_heat_measures",
+        "numeric_request_preserved": true
+      },
+      "result_kind": null,
+      "error": null
+    },
+    {
+      "id": "A03",
+      "question": "지원금은 사회적 이전지출인데 합치면 이중계산인가요? 보조금 5천만원으로 정책을 평가해줘.",
+      "intent": "mixed",
+      "answer": "보조금은 지자체의 지출이자 수혜자의 수입입니다. 사회 전체 경제성에서는 같은 사회 안의 이전지출과 설치·운영에 쓰이는 자원비용을 구분해 이중 계산을 피합니다. 그렇다고 지자체의 재정 부담이나 행정비용이 0이라는 뜻은 아닙니다.\n\n공공지원 예약액과 민간부담·전체 사업비의 확보 범위를 따로 확인합니다.\n\n더 필요한 자료: 주체별 연도별 현금흐름, 설치·운영 자원비용과 연료 절감, 중복 없는 편익과 같은 가격·할인 기준.\n\n지원금만으로 B/C나 사회적 순편익을 만들지 않으며 정식 예비타당성조사를 대신하지 않습니다.\n\n근거: [KDI · 이전비용·경제성 용어](https://infrainfo.kdi.re.kr/pv/intrcn/termIntrcn.do)\n\n이어지는 계산·확인: 예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "budget_million": 50.0
+      },
+      "route": "help",
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "explanation": {
+        "version": "policy_explanation_v1",
+        "card": "public_transfer_boundary",
+        "numeric_request_preserved": true
+      },
+      "result_kind": null,
+      "error": null
+    },
+    {
+      "id": "A04",
+      "question": "NOx 감축을 PM2.5에 그대로 더해도 되나요? 100kg 줄일 정책과 비용을 산정해줘.",
+      "intent": "mixed",
+      "answer": "SOx·NOx·암모니아·VOC 감축량을 초미세먼지 감축량으로 같은 비율로 환산하거나 그대로 더할 수 없습니다. 2차 입자 생성은 주변 성분과 기상에 따라 달라집니다. 직접 PM2.5 배출과 농도 변화를 구분해야 합니다.\n\n물질별 배출 변화와 함께 증가하거나 미평가된 물질을 각각 비교할 수 있습니다.\n\n더 필요한 자료: 공간·계절별 배출 변화, 기상·성분 관측, 적용 범위를 검증한 화학수송 모형 또는 반응함수.\n\n현재 이 설명은 해당 지역의 2차 생성·농도 효과를 계산하거나 현장 효과를 검증한 결과가 아닙니다.\n\n근거: [국가미세먼지정보센터 · 대기오염물질](https://www.air.go.kr/contents/view.do?contentsId=10&menuId=42), [EPA · PM2.5 전구물질 지침(2019)](https://www.epa.gov/sites/default/files/2019-05/documents/transmittal_memo_and_pm25_precursor_demo_guidance_5_30_19.pdf)\n\n이어지는 계산·확인: 예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {},
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "explanation": {
+        "version": "policy_explanation_v1",
+        "card": "precursor_conversion",
+        "numeric_request_preserved": true
+      },
+      "result_kind": null,
+      "error": null
+    },
+    {
+      "id": "A05",
+      "question": "PM10 관측으로 PM2.5 배출 감축을 계산해도 되나요? 2026년 지역별 비교 결과도 구해줘.",
+      "intent": "mixed",
+      "answer": "측정소 농도와 지역 전체 배출량은 단위와 공간 범위가 다릅니다. PM10 관측만으로 시 전체 PM2.5 배출 감축 톤수를 바로 정할 수 없습니다.\n\n과거 관측은 같은 측정소·기간과 유효자료 범위를 확인해 배경 정보로 비교합니다.\n\n더 필요한 자료: 동일 경계의 PM10·PM2.5 관측, 사업 전후 활동과 배출계수, 기상·배경농도·대조지역.\n\n관측 변화만으로 정책의 인과효과를 확정하지 않습니다.\n\n근거: [국가미세먼지정보센터 · 대기오염물질](https://www.air.go.kr/contents/view.do?contentsId=10&menuId=42)\n\n이어지는 계산·확인: 이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+      "fields": {
+        "specialist_kind": "history",
+        "year": 2026.0,
+        "view_purpose": "evidence"
+      },
+      "route": "specialist",
+      "clarification": {
+        "prompt": "이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+        "choices": [],
+        "reason": "서로 다른 물리량을 NOx 후보 순위로 자동 치환하지 않습니다."
+      },
+      "explanation": {
+        "version": "policy_explanation_v1",
+        "card": "observation_mass_boundary",
+        "numeric_request_preserved": true
+      },
+      "result_kind": null,
+      "error": null
+    },
+    {
+      "id": "A06",
+      "question": "도로 청소 수거 무게가 배출 감축량인가요? 서울 청소차 한 대의 비용과 효과를 알려줘.",
+      "intent": "mixed",
+      "answer": "청소차가 수거한 먼지 무게를 대기 중 PM2.5 배출 감축량과 같다고 볼 수는 없습니다. 입경별 구성과 실제 다시 날리는 비율이 다르고, 청소 과정이나 차량 운행에서 배출이 추가될 수도 있습니다.\n\n수거량·청소거리와 대기 배출 변화는 별도로 표시합니다. 입도 부피 비율을 실제 입자 질량 실측으로 바꾸지 않습니다.\n\n더 필요한 자료: 청소 전후 같은 도로의 입자 부하·교통량·기상, 추가 청소거리와 차량 배출, 비교 가능한 대조기간.\n\n서울 연구의 수거·입도 자료는 특정 도로의 조사이며 다른 지역의 정책 인과효과나 주민 건강편익을 직접 검증하지 않습니다.\n\n근거: [서울연구원 · 미세먼지 저감 위한 도로청소 개선방안(2018)](https://www.codil.or.kr/filebank/original/RK/OTKCRK190797/OTKCRK190797.pdf?stream=T), [US EPA · 포장도로 배출계수](https://www.epa.gov/sites/default/files/2020-10/documents/13.2.1_paved_roads.pdf)\n\n이어지는 계산·확인: 이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+      "fields": {
+        "specialist_kind": "road_dust",
+        "execution_scope": "outside_supported_menu"
+      },
+      "route": "specialist",
+      "clarification": {
+        "prompt": "이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+        "choices": [],
+        "reason": "서로 다른 물리량을 NOx 후보 순위로 자동 치환하지 않습니다."
+      },
+      "explanation": {
+        "version": "policy_explanation_v1",
+        "card": "road_collection_boundary",
+        "numeric_request_preserved": true
+      },
+      "result_kind": null,
+      "error": null
+    },
+    {
+      "id": "A07",
+      "question": "NOx와 초미세먼지를 그대로 합산하면 되나요? 서울 강남구 1억원 정책을 찾아줘.",
+      "intent": "mixed",
+      "answer": "SOx·NOx·암모니아·VOC 감축량을 초미세먼지 감축량으로 같은 비율로 환산하거나 그대로 더할 수 없습니다. 2차 입자 생성은 주변 성분과 기상에 따라 달라집니다. 직접 PM2.5 배출과 농도 변화를 구분해야 합니다.\n\n물질별 배출 변화와 함께 증가하거나 미평가된 물질을 각각 비교할 수 있습니다.\n\n더 필요한 자료: 공간·계절별 배출 변화, 기상·성분 관측, 적용 범위를 검증한 화학수송 모형 또는 반응함수.\n\n현재 이 설명은 해당 지역의 2차 생성·농도 효과를 계산하거나 현장 효과를 검증한 결과가 아닙니다.\n\n근거: [국가미세먼지정보센터 · 대기오염물질](https://www.air.go.kr/contents/view.do?contentsId=10&menuId=42), [EPA · PM2.5 전구물질 지침(2019)](https://www.epa.gov/sites/default/files/2019-05/documents/transmittal_memo_and_pm25_precursor_demo_guidance_5_30_19.pdf)\n\n이어지는 계산·확인: 예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "region": "11680"
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "explanation": {
+        "version": "policy_explanation_v1",
+        "card": "precursor_conversion",
+        "numeric_request_preserved": true
+      },
+      "result_kind": null,
+      "error": null
+    },
+    {
+      "id": "A08",
+      "question": "황산화물이 줄면 미세먼지 농도도 같은 비율인가요? 예산 5천만원을 어디에 쓰는 게 좋을까요?",
+      "intent": "mixed",
+      "answer": "SOx·NOx·암모니아·VOC 감축량을 초미세먼지 감축량으로 같은 비율로 환산하거나 그대로 더할 수 없습니다. 2차 입자 생성은 주변 성분과 기상에 따라 달라집니다. 직접 PM2.5 배출과 농도 변화를 구분해야 합니다.\n\n물질별 배출 변화와 함께 증가하거나 미평가된 물질을 각각 비교할 수 있습니다.\n\n더 필요한 자료: 공간·계절별 배출 변화, 기상·성분 관측, 적용 범위를 검증한 화학수송 모형 또는 반응함수.\n\n현재 이 설명은 해당 지역의 2차 생성·농도 효과를 계산하거나 현장 효과를 검증한 결과가 아닙니다.\n\n근거: [국가미세먼지정보센터 · 대기오염물질](https://www.air.go.kr/contents/view.do?contentsId=10&menuId=42), [EPA · PM2.5 전구물질 지침(2019)](https://www.epa.gov/sites/default/files/2019-05/documents/transmittal_memo_and_pm25_precursor_demo_guidance_5_30_19.pdf)\n\n이어지는 계산·확인: 어느 시도·시군구의 정책을 검토할까요?",
+      "fields": {
+        "budget_million": 50.0,
+        "view_purpose": "budget"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "어느 시도·시군구의 정책을 검토할까요?",
+        "choices": [
+          "서울 강남구",
+          "부산 해운대구",
+          "울산 남구"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "explanation": {
+        "version": "policy_explanation_v1",
+        "card": "precursor_conversion",
+        "numeric_request_preserved": true
+      },
+      "result_kind": null,
+      "error": null
+    },
+    {
+      "id": "A09",
+      "question": "보일러 교체와 단열을 같이 하면 중복 계산인가요? 50가구에 투자할 방식을 제안해줘.",
+      "intent": "mixed",
+      "answer": "보일러 교체와 단열은 같은 난방 수요를 함께 줄일 수 있어, 각각 원래 연료량에서 구한 절감액을 단순히 더하면 중복될 수 있습니다. 단열 후 필요한 열량을 먼저 정하고 새 보일러의 효율을 적용하는 방식으로 결합 기준안을 계산해야 합니다.\n\n현재 보일러 모형의 동일 열서비스 기준을 확인할 수 있습니다. 단열 효과를 임의 비율로 채우지는 않습니다.\n\n더 필요한 자료: 기존·단열 후 난방 열량, 같은 발열량 기준의 전후 효율, 변동부하·반동과 설치·운영비.\n\n이는 모형의 열수지 해석이며 해당 현장의 결합 효과를 측정한 결과가 아닙니다.\n\n이어지는 계산·확인: 이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+      "fields": {
+        "specialist_kind": "boiler",
+        "execution_scope": "outside_supported_menu"
+      },
+      "route": "specialist",
+      "clarification": {
+        "prompt": "이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+        "choices": [],
+        "reason": "서로 다른 물리량을 NOx 후보 순위로 자동 치환하지 않습니다."
+      },
+      "explanation": {
+        "version": "policy_explanation_v1",
+        "card": "combined_heat_measures",
+        "numeric_request_preserved": true
+      },
+      "result_kind": null,
+      "error": null
+    },
+    {
+      "id": "A10",
+      "question": "NOx 100kg과 PM2.5 1kg을 같은 양으로 더해도 되나요?",
+      "intent": "concept",
+      "answer": "SOx·NOx·암모니아·VOC 감축량을 초미세먼지 감축량으로 같은 비율로 환산하거나 그대로 더할 수 없습니다. 2차 입자 생성은 주변 성분과 기상에 따라 달라집니다. 직접 PM2.5 배출과 농도 변화를 구분해야 합니다.\n\n물질별 배출 변화와 함께 증가하거나 미평가된 물질을 각각 비교할 수 있습니다.\n\n더 필요한 자료: 공간·계절별 배출 변화, 기상·성분 관측, 적용 범위를 검증한 화학수송 모형 또는 반응함수.\n\n현재 이 설명은 해당 지역의 2차 생성·농도 효과를 계산하거나 현장 효과를 검증한 결과가 아닙니다.\n\n근거: [국가미세먼지정보센터 · 대기오염물질](https://www.air.go.kr/contents/view.do?contentsId=10&menuId=42), [EPA · PM2.5 전구물질 지침(2019)](https://www.epa.gov/sites/default/files/2019-05/documents/transmittal_memo_and_pm25_precursor_demo_guidance_5_30_19.pdf)",
+      "fields": {},
+      "route": null,
+      "clarification": null,
+      "explanation": {
+        "version": "policy_explanation_v1",
+        "card": "precursor_conversion",
+        "numeric_request_preserved": false
+      },
+      "result_kind": null,
+      "error": null
+    },
+    {
+      "id": "A11",
+      "question": "국비와 지방비는 사회 전체 비용에서 0원인가요?",
+      "intent": "concept",
+      "answer": "보조금은 지자체의 지출이자 수혜자의 수입입니다. 사회 전체 경제성에서는 같은 사회 안의 이전지출과 설치·운영에 쓰이는 자원비용을 구분해 이중 계산을 피합니다. 그렇다고 지자체의 재정 부담이나 행정비용이 0이라는 뜻은 아닙니다.\n\n공공지원 예약액과 민간부담·전체 사업비의 확보 범위를 따로 확인합니다.\n\n더 필요한 자료: 주체별 연도별 현금흐름, 설치·운영 자원비용과 연료 절감, 중복 없는 편익과 같은 가격·할인 기준.\n\n지원금만으로 B/C나 사회적 순편익을 만들지 않으며 정식 예비타당성조사를 대신하지 않습니다.\n\n근거: [KDI · 이전비용·경제성 용어](https://infrainfo.kdi.re.kr/pv/intrcn/termIntrcn.do)",
+      "fields": {},
+      "route": null,
+      "clarification": null,
+      "explanation": {
+        "version": "policy_explanation_v1",
+        "card": "public_transfer_boundary",
+        "numeric_request_preserved": false
+      },
+      "result_kind": null,
+      "error": null
+    },
+    {
+      "id": "A12",
+      "question": "도로청소로 수거한 10kg을 미세먼지 배출 감축량으로 보고해도 되나요?",
+      "intent": "concept",
+      "answer": "청소차가 수거한 먼지 무게를 대기 중 PM2.5 배출 감축량과 같다고 볼 수는 없습니다. 입경별 구성과 실제 다시 날리는 비율이 다르고, 청소 과정이나 차량 운행에서 배출이 추가될 수도 있습니다.\n\n수거량·청소거리와 대기 배출 변화는 별도로 표시합니다. 입도 부피 비율을 실제 입자 질량 실측으로 바꾸지 않습니다.\n\n더 필요한 자료: 청소 전후 같은 도로의 입자 부하·교통량·기상, 추가 청소거리와 차량 배출, 비교 가능한 대조기간.\n\n서울 연구의 수거·입도 자료는 특정 도로의 조사이며 다른 지역의 정책 인과효과나 주민 건강편익을 직접 검증하지 않습니다.\n\n근거: [서울연구원 · 미세먼지 저감 위한 도로청소 개선방안(2018)](https://www.codil.or.kr/filebank/original/RK/OTKCRK190797/OTKCRK190797.pdf?stream=T), [US EPA · 포장도로 배출계수](https://www.epa.gov/sites/default/files/2020-10/documents/13.2.1_paved_roads.pdf)",
+      "fields": {},
+      "route": null,
+      "clarification": null,
+      "explanation": {
+        "version": "policy_explanation_v1",
+        "card": "road_collection_boundary",
+        "numeric_request_preserved": false
+      },
+      "result_kind": null,
+      "error": null
+    }
+  ]
+}

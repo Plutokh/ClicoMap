@@ -22,6 +22,25 @@ def validate_applicability(boiler):
     if fingerprint(packet)!=BOILER_PIN:raise ValueError('다른 연료·배출원·장치 모형에 가정용 LNG 기본계수를 전용하지 않습니다.')
 
 
+def replay_material(doc):
+    """Restore the original displayed species order after JSON object sorting.
+
+    The sealed component rows bind the order; the full assessment is still
+    recomputed and compared by the caller, including every factor and value.
+    """
+    try:
+        material=deepcopy(doc['source_snapshot'])
+        facts=material['inventory_fuel_facts'];factors=facts['factors_kg_per_1000m3']
+        rows=doc['inventory_proxy_components']
+        if not isinstance(rows,list) or not rows:raise ValueError
+        order=list(dict.fromkeys(row['pollutant'] for row in rows))
+        if len(order)!=len(factors) or set(order)!=set(factors):raise ValueError
+        facts['factors_kg_per_1000m3']={species:factors[species] for species in order}
+        return material
+    except (KeyError,TypeError,ValueError):
+        raise ValueError('공동 물질 기록의 계수와 구성 순서를 확인하세요.') from None
+
+
 def add_to_units(units,facts,permissions):
     facts=validate_facts(facts)
     if not isinstance(permissions,dict) or set(permissions)!=PERMISSIONS or any(v is not True for v in permissions.values()):

@@ -47,6 +47,12 @@ def assess(material,request):
 
 def validate(doc):
     unsigned=deepcopy(doc);seal=unsigned.pop('seal',None)
-    if seal!=fingerprint(unsigned) or doc.get('model')!=VERSION or assess(doc['source_snapshot'],doc['request'])!=doc:
+    if seal!=fingerprint(unsigned) or doc.get('model')!=VERSION:
+        raise ValueError('가능안 검토의 목표·재원·자료·재계산 결과가 다릅니다.')
+    material=doc['source_snapshot']
+    if 'inventory_fuel_facts' in material:
+        from .inventory_fuel_proxy import replay_material
+        material=replay_material(doc)
+    if assess(material,doc['request'])!=doc:
         raise ValueError('가능안 검토의 목표·재원·자료·재계산 결과가 다릅니다.')
     return doc

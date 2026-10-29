@@ -327,10 +327,14 @@ def validate_result(result):
         resources=dict(capss=pd.DataFrame(doc['baseline'],columns=columns),
             regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])],versions=doc['versions'])
     elif kind in ('portfolio','requirements','calendar','capacity'):
-        resources=dict(portfolio=doc['source_snapshot'],regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])])
+        material=doc['source_snapshot']
+        if kind=='calendar' and 'inventory_fuel_facts' in material:
+            from clicomap.planning.inventory_fuel_proxy import replay_material
+            material=replay_material(doc)
+        resources=dict(portfolio=material,regions=[dict(code=doc['request']['region'],name=doc['request']['region_name'])])
         if kind=='calendar':
             resources['seasonal']=dict(profile=doc['source_snapshot']['profile'],versions=doc['source_snapshot']['seasonal_versions'])
-            if 'inventory_fuel_facts' in doc['source_snapshot']:resources['inventory_fuel_proxy']=dict(facts=doc['source_snapshot']['inventory_fuel_facts'],versions=doc['source_snapshot']['inventory_fuel_versions'])
+            if 'inventory_fuel_facts' in material:resources['inventory_fuel_proxy']=dict(facts=material['inventory_fuel_facts'],versions=material['inventory_fuel_versions'])
     elif kind=='shore':resources={'shore':doc['source_snapshot']}
     else:resources={kind:dict(records=doc['reference_snapshot'],manifest=doc['source_snapshot'],versions=doc['data_versions'])}
     gateway=result['adapter_request']

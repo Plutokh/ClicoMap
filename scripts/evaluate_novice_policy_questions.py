@@ -75,7 +75,7 @@ def run(output):
     if output.exists():raise ValueError('기존 평가 결과를 덮어쓰지 않습니다. 새 출력 폴더를 지정하세요.')
     output.mkdir(parents=True)
     r,warnings=_resources()
-    metadata=dict(corpus_sha256=HASH,today=TODAY,live_ai=False,continuation_version='bounded_context_v7_distinct_six_month_guard',
+    metadata=dict(corpus_sha256=HASH,today=TODAY,live_ai=False,continuation_version='bounded_context_v8_explicit_explanation_dispositions',
         code_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         working_tree_diff_sha256=hashlib.sha256(subprocess.check_output(['git','diff','--','clicomap/assistant'],cwd=ROOT)).hexdigest(),
         assistant_source_sha256={p.name:hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in sorted((ROOT/'clicomap/assistant').glob('*.py'))},
@@ -95,18 +95,24 @@ def run(output):
                 if result:validate_result(result)
                 turns.append(dict(user=question,added_context=index>0,answer=state['messages'][-1]['content'],
                     route=state.get('route'),fields=state['fields'],clarification=state.get('clarification'),
-                    result_kind=(result or {}).get('kind'),result_seal=(result or {}).get('seal')))
+                    explanation=state.get('explanation'),result_kind=(result or {}).get('kind'),result_seal=(result or {}).get('seal')))
                 if result:reason='동의한 조건 안의 수치 결과; 원래 정책 전체·현장 타당성의 완료 판정은 아님';break
                 question,reason=continuation(state,case['question'],used)
-                if not question:break
+                if not question:
+                    explanation=state.get('explanation')
+                    if explanation and not state.get('clarification'):
+                        reason=('설명 제공; 수치 요청의 자료·조건 또는 모형 연결 필요' if explanation.get('numeric_request_preserved')
+                            else '출처에 근거한 범위 설명; 수치·현장 타당성은 산출하지 않음')
+                    break
                 used.append(question)
             except Exception as exc:
                 error=dict(type=type(exc).__name__,message=str(exc),traceback=traceback.format_exc());break
         result=state.get('result')
+        explanation=state.get('explanation')
         row=dict(**case,turns=turns,error=error,elapsed_seconds=round(time.monotonic()-started,3),
-            disposition='exception' if error else 'conditional_numeric' if result else 'specialist_handoff' if state.get('route')=='specialist' else 'needs_inputs_or_model',
+            disposition='exception' if error else 'conditional_numeric' if result else 'partial_explanation_and_pending' if explanation and explanation.get('numeric_request_preserved') else 'explanatory_response' if explanation else 'specialist_handoff' if state.get('route')=='specialist' else 'needs_inputs_or_model',
             stop_reason=reason,final_route=state.get('route'),final_fields=state.get('fields'),
-            first_status='numeric_result' if turns and turns[0]['result_kind'] else 'specialist_handoff' if turns and turns[0]['route']=='specialist' else 'clarification',
+            first_status='numeric_result' if turns and turns[0]['result_kind'] else 'partial_explanation' if turns and turns[0]['explanation'] and turns[0]['explanation'].get('numeric_request_preserved') else 'explanatory_response' if turns and turns[0]['explanation'] else 'specialist_handoff' if turns and turns[0]['route']=='specialist' else 'clarification',
             adapter_request=(result or {}).get('adapter_request'),model_request=(result or {}).get('document',{}).get('request'))
         rows.append(row)
         with (output/'cases.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps(row,ensure_ascii=False)+'\n')

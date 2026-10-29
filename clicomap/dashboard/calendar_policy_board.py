@@ -15,6 +15,9 @@ def render(review):
     with st.container(key='cw_board'):
         st.markdown('<div class="cw-board-top"><div role="heading" aria-level="2" class="cw-board-title">'+escape(b['title'])+'</div><span class="cw-record">계산 기록 '+escape(b['record_id'])+'</span></div>',unsafe_allow_html=True)
         st.info(b['summary']);st.caption(r['start']+'~'+r['end']+' · 활동 시작 '+doc['unit_response']['calendar']['active_start']+' · 실제 달력의 월별 활동량')
+        if b['adverse_effects']:
+            warnings=[row['물질']+' '+row['범위']+' 최대 '+number(row['최대_증가_kg'])+'kg 증가' for row in b['adverse_effects']]
+            st.warning('함께 확인할 배출 변화: '+', '.join(warnings)+'. 설정한 계수와 활동량에 따른 직접 배출 계산이며 현장 실측이나 대기농도 변화가 아닙니다.')
         diagnostic=bool(best and doc.get('diagnostic_plan_id')==best['id'])
         cols=st.columns(3)
         cols[0].metric('목표 미달 참고안 지원예약액' if diagnostic else '조건부 대표안 지원예약액' if r['mode']=='feasibility' else '최소 필요 지원예약액' if r['mode']=='min_cost' else '지정 실행안 지원예약액' if r['mode']=='fixed_effect' else '우선안 지원예약액','판정 보류' if best is None else number(best['public_cost_krw']/10000)+'만원')

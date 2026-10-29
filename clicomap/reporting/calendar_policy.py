@@ -19,6 +19,20 @@ def has_inventory(doc):return 'inventory_fuel_facts' in doc.get('source_snapshot
 def selected(doc):return next((p for p in doc['candidates'] if p['id']==doc['display_plan_id']),None)
 
 
+def adverse_effects(doc):
+    """Derive display warnings from the sealed plan; unknowns are not zero."""
+    p=selected(doc)
+    if p is None:return []
+    rows=[]
+    for species in SPECIES:
+        low=p['minimum_reductions'].get(species);high=p['maximum_reductions'].get(species)
+        if low is None or high is None or low>=-1e-12:continue
+        rows.append(dict(물질=species,범위='모든 설정 경우' if high < -1e-12 else '일부 설정 경우',
+            최대_증가_kg=-low*1000,최소_증가_kg=-high*1000 if high < -1e-12 else 0,
+            근거='직접 배출의 조건부 계산 · 실제 현장·농도 변화 아님'))
+    return rows
+
+
 def summary(doc):
     if doc.get('model')=='feasibility_calendar_policy_v1':
         p=selected(doc)
@@ -98,7 +112,7 @@ def present_review(review):
     validate(review);doc=review['result']['document'];r=doc['request']
     purpose={'fixed_effect':'지정 실행량의 효과','min_cost':'목표의 필요 지원규모','max_reduction':'예산 안의 실행 조합','feasibility':'조건을 만족하는 대표 가능안'}[r['mode']]
     from .fiscal_ledger import funds
-    board=dict(title=r['region_name']+' · '+purpose,purpose=purpose,best=selected(doc),summary=review['result']['summary'],plans=plans(doc),effects=effects(doc),funds=funds(doc),
+    board=dict(title=r['region_name']+' · '+purpose,purpose=purpose,best=selected(doc),summary=review['result']['summary'],plans=plans(doc),effects=effects(doc),funds=funds(doc),adverse_effects=adverse_effects(doc),
         targets=targets(doc),energy=energy(doc),monthly=doc['unit_response']['monthly_unit_activity'],record_id=review['result']['seal'][:12])
     if has_inventory(doc):board['inventory_components']=inventory_components(doc)
     return board
@@ -117,6 +131,7 @@ def _render(result,history,packet,trace=None):
     section=lambda title,body:'<section><h2>'+esc(title)+'</h2>'+body+'</section>'
     from .portfolio_evidence import cost_components,diagnostics,components
     body=section('실제 평가 일정과 실행 대안',table(plans(doc)))
+    if adverse_effects(doc):body+=section('함께 확인할 물질 증가 · 조건부 계산',table(adverse_effects(doc)))
     if doc.get('model') in FISCAL_MODELS:
         from .fiscal_ledger import funds
         body+=section('목적별 재원 한도·사용예약액·부족액',table(funds(doc)))
@@ -137,6 +152,7 @@ def _render(result,history,packet,trace=None):
     html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>실제 일정의 정책 검토</title><style>body{max-width:1440px;margin:30px auto;padding:0 24px;font:14px/1.7 system-ui;background:#f3f6f8;color:#182f3c}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}section{background:white;border:1px solid #d6e0e6;border-top:3px solid #247eaa;padding:18px;min-width:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}td,th{padding:7px;border-bottom:1px solid #d6e0e6;text-align:left}pre,p{overflow-wrap:anywhere}pre{white-space:pre-wrap}@media(max-width:780px){.grid{grid-template-columns:1fr}}@media print{.grid{display:block}section{break-inside:avoid}}</style><h1>'+esc(r['region_name'])+' · 실제 일정의 정책 검토</h1><p>'+esc(result['summary'])+'</p><main class="grid">'+body+'</main><details><summary>전체 재현 기록</summary><pre>'+esc(payload)+'</pre></details></html>'
     buf=io.StringIO(newline='');writer=csv.writer(buf);writer.writerow(['구분','안','정책','물질','지표','값','단위','근거'])
     def emit(values):writer.writerow([json.dumps({'text':v},ensure_ascii=False) if isinstance(v,str) else json.dumps(v,ensure_ascii=False,sort_keys=True) if isinstance(v,(dict,list)) else v for v in values])
+    for row in adverse_effects(doc):emit(['공동물질 증가 주의',selected(doc)['name'],'',row['물질'],row['범위'],row['최대_증가_kg'],'kg',row['근거']])
     for p in doc['candidates']:
         emit(['실행안',p['name'],'','','지원예약액',p['public_cost_krw'],'원','일회 반영 · 실제 총사업비 아님'])
         for item in p.get('resource_ledger',[]):

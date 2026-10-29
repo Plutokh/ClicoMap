@@ -7,7 +7,7 @@ from clicomap.assistant.portfolio_parse import CONFIRM as GENERAL
 from clicomap.assistant.inventory_proxy_intake import CONFIRM,CONFIRMED
 from clicomap.assistant import provider
 from clicomap.assistant.interpretation import create as trace
-from clicomap.reporting.municipal_brief import create,exports as report_exports
+from clicomap.reporting.municipal_brief import create,exports as report_exports,validate as validate_review
 from inventory_proxy_support import resources
 from municipal_support import context
 
@@ -27,6 +27,9 @@ def test_general_consent_does_not_enable_common_fuel_proxy_and_result_replays_ev
     assert validate_result(s['result'])==s['result']
     review=create(s['result'],context(),trace(s['result'],s['extraction']));bundle=report_exports(review)
     assert json.loads(bundle['json'])==review and 'CAPSS공통 연료계수' in bundle['html']
+    assert validate_review(json.loads(bundle['json']))==review
+    sorted_result=json.loads(json.dumps(s['result'],sort_keys=True,ensure_ascii=False))
+    assert validate_result(sorted_result)==s['result']
     assert 'kg/1000m³ LNG' in bundle['csv'].decode('utf-8-sig')
     assert 'capss_manual_vii' in bundle['html'] and '추가 효과 근거 필요' in bundle['html']
     assert any(row['근거구분'].startswith('CAPSS') for row in s['result']['rows'])

@@ -18,7 +18,7 @@ import zlib
 
 STATE_KEYS = frozenset(('messages','fields','route','clarification','result','revision',
     'history','question','interpreter','extraction','extraction_history',
-    'pending_recheck','pending_cost','pending_fixed_quantity'))
+    'pending_recheck','pending_cost','pending_fixed_quantity','explanation'))
 
 
 def identifier(value):

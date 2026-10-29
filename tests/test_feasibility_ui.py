@@ -21,6 +21,7 @@ def test_conditional_feasibility_result_downloads_and_history(monkeypatch,tmp_pa
     result=deepcopy(a.session_state['cw_state']['result']);assert result['document']['model']=='feasibility_calendar_policy_v1'
     assert result['document']['request']['lead_days']==0
     assert a.metric[0].label=='조건부 대표안 지원예약액' and len(a.get('download_button'))==3
+    assert any('PM2.5' in item.value and '증가' in item.value for item in a.warning)
     thread=a.session_state['cw_thread_id'];a.button(key='cw_new').click().run()
     a.button(key='cw_recent_'+thread).click().run();a.button(key='cw_show_result').click().run()
     assert not a.exception and a.session_state['cw_state']['result']==result
