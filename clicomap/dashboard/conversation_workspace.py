@@ -323,16 +323,17 @@ def _open_specialist():
     st.session_state['cw_expert_prepare']=bool(st.session_state.get('cw_state',{}).get('question'))
 
 
-def _downloads(result,prefix='cw',review=None):
+def _downloads(result,prefix='cw',review=None,back=False):
     if review is not None:
         from clicomap.reporting.municipal_brief import exports as brief_exports
         if review['result']!=result:raise ValueError('현재 계산과 종합 검토 기록이 다릅니다.')
         bundle=brief_exports(review)
     else:bundle=exports(result)
-    cols=st.columns(3)
+    cols=st.columns(4 if back else 3)
     cols[0].download_button('보고서 받기',bundle['html'],'policy-review.html','text/html',key=prefix+'_html',icon=':material/download:',width='stretch',on_click='ignore')
     cols[1].download_button('결과 표 저장',bundle['csv'],'policy-results.csv','text/csv',key=prefix+'_csv',width='stretch',on_click='ignore')
     cols[2].download_button('계산 조건 저장',bundle['json'],'policy-calculation.json','application/json',key=prefix+'_json',width='stretch',on_click='ignore')
+    if back:cols[3].button('조건 바꿔 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
 
 
 def _result(result,review=None):
@@ -359,8 +360,7 @@ def _result(result,review=None):
         return
     if result['kind']=='pathway':
         from .policy_pathway_workspace import render_result
-        render_result(result);_downloads(result)
-        st.button('실행계획을 바꿔 다시 검토',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        render_result(result);_downloads(result,back=True)
         return
     if result['kind']=='capacity':
         from .support_capacity_board import render
@@ -554,10 +554,11 @@ def render():
                     st.session_state['cw_state']=updated
                     st.session_state['cw_transcript'].extend(deepcopy(updated['messages'][-2:]))
                     _save_history();st.session_state['cw_next_view']='결과';st.rerun()
-                render_inputs(state,resources,accept_pathway)
+                with st.expander('세부 실행조건을 표로 편집'):
+                    render_inputs(state,resources,accept_pathway)
         if not state['messages'] and not archived and view=='대화':
             _examples();_recent_threads();_capabilities()
-        if state.get('history'):
+        if state.get('history') and view=='조건·근거':
             with st.expander('이전 계산 기록'):
                 selected=st.selectbox('이전 계산 선택',range(len(state['history'])),format_func=lambda i:f"계산 {state['history'][i]['revision']} · {state['history'][i]['result']['title']}",key='cw_history_select')
                 old=state['history'][selected]['result']
@@ -568,7 +569,8 @@ def render():
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else 'AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
         if view=='내일 농도':footnote='선택한 과거 기준일 다음 날의 배경농도 전망입니다.'
-        st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
+        if not (view=='결과' and state.get('route')=='pathway'):
+            st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)
             revision=revision if type(revision) is int else 0

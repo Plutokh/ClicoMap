@@ -1,0 +1,94 @@
+{
+  "protocol": {
+    "train_end": "2024-06-30",
+    "calibration_start": "2024-07-01",
+    "calibration_end": "2024-12-31",
+    "evaluation_start": "2026-01-01",
+    "evaluation_end": "2026-04-30",
+    "tree": {
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 59
+    },
+    "ewma_alpha": 0.3,
+    "threads": 4,
+    "note": "Parameters fixed before fitting; 2026 has already been evaluated for the prior hybrid. Comparative research."
+  },
+  "models": {
+    "baseline": {
+      "mae": 6.8099507233912355,
+      "high_bias": -8.028465984218176,
+      "coverage": 0.6916666666666667,
+      "high_coverage": 0.5185185185185185,
+      "width": 16.740655046941313,
+      "interval_score": 48.654980845591304
+    },
+    "boosted": {
+      "mae": 6.546580372142522,
+      "high_bias": -7.745087747176479,
+      "coverage": 0.7,
+      "high_coverage": 0.5,
+      "width": 16.235454524308057,
+      "interval_score": 47.43744341712784
+    },
+    "boosted_timestral": {
+      "mae": 6.546580372142522,
+      "high_bias": -7.745087747176479,
+      "coverage": 0.875,
+      "high_coverage": 0.9090909090909091,
+      "width": 29.930333284988027,
+      "interval_score": 38.12819556877585
+    },
+    "ewma": {
+      "mae": 8.175651828726977,
+      "high_bias": -11.477564118450672,
+      "coverage": 0.6767023490930717,
+      "high_coverage": 0.42365967365967366,
+      "width": 19.35205722689603,
+      "interval_score": 66.6356817700729
+    },
+    "ridge_timestral": {
+      "mae": 6.8099507233912355,
+      "high_bias": -8.028465984218176,
+      "coverage": 0.8528110944527736,
+      "high_coverage": 0.92,
+      "width": 29.899586228341857,
+      "interval_score": 39.36693080244112
+    },
+    "weekly": {
+      "mae": 12.095755056652163,
+      "high_bias": -14.913117327519501,
+      "coverage": 0.6583333333333333,
+      "high_coverage": 0.375,
+      "width": 26.263433846756737,
+      "interval_score": 100.30470579215421
+    }
+  },
+  "timing": {
+    "weekly": {
+      "fit_seconds": 0.0,
+      "predict_seconds": 0.00333140000293497
+    },
+    "ewma": {
+      "fit_seconds": 0.0,
+      "predict_seconds": 9.889999637380242e-05
+    },
+    "boosted": {
+      "fit_seconds": 4.629314999998314,
+      "predict_seconds": 5.379241700007697
+    }
+  },
+  "feature_seconds": 6.113718099994003,
+  "timing_scope": "Feature construction shared across candidates, boosted prediction covers all historical rows; no loading time. Statistical times cover extraction of precomputed lag/ewma features.",
+  "inputs": {
+    "clicomap/data/processed/pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+    "clicomap/data/processed/weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+    "tmp/planning/regional-evidence/sources/airkorea-2026-reviewed.zip": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+    "clicomap/data/processed/station_boundary_crosswalk.parquet": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+    "clicomap/data/processed/era5_validation_2026/era5_sgg_daily_kst_2026-01_2026-02.csv": "a1cc88e61cd02bed8db85ccd57a0b9814a06e19f408797cf1ae878da506bf75d",
+    "tmp/planning/regional-evidence/spring-weather/era5_sgg_daily_kst_2026-03_2026-04.csv": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780"
+  }
+}

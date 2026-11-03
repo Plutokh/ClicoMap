@@ -451,7 +451,7 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if (state or {}).get('route')=='regional_iam':
         state=deepcopy(state);state.update(fields={},route=None,clarification=None)
     from .pathway_conversation import try_respond
-    pathway=try_respond(state,text.strip(),resources,today=today or date.today().isoformat())
+    pathway=try_respond(state,text.strip(),resources,today=today or date.today().isoformat(),use_llm=use_llm,config=config)
     if pathway is not None:return pathway
     text=text.strip();card=classify(text)
     if card and not mixed(text):return explain_only(state,text,card)

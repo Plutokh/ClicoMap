@@ -53,26 +53,31 @@ def render(regions, preferred_region=None):
     point.metric('내일 예상 농도',f'{row.center:.1f} µg/m³')
     interval.metric('내일 예상 범위 · 목표 90%',f'{row.hybrid_lower:.1f}–{row.hybrid_upper:.1f} µg/m³')
     latest.metric('기준일 관측',f'{row.previous:.1f} µg/m³')
-    calendar=pd.date_range(issue-pd.Timedelta(days=29),issue)
-    history=observations.loc[observations.region.eq(region)].set_index('date').pm25.reindex(calendar)
-    chart=go.Figure()
-    chart.add_scatter(x=calendar,y=history,name='과거 30일 관측',mode='lines+markers',
-                      line=dict(color='#277d79'),marker=dict(size=4),connectgaps=False)
-    chart.add_scatter(x=[target],y=[row.center],name='내일 예상 · 범위',mode='markers',
-                      marker=dict(size=11,color='#c87120',symbol='diamond'),
-                      error_y=dict(type='data',symmetric=False,array=[row.hybrid_upper-row.center],
-                                   arrayminus=[row.center-row.hybrid_lower],width=8,thickness=3))
-    chart.update_layout(height=280,yaxis_title='PM2.5 (µg/m³)',margin=dict(t=8,b=10),
-                        legend=dict(orientation='h',y=-.18))
-    st.plotly_chart(style_fig(chart),width='stretch',key='outlook_history_chart')
-    if pd.notna(row.observed):
-        if st.checkbox('다음 날 실제 관측과 대조',key=f'outlook_verify_{region}_{target:%Y%m%d}'):
-            inside=row.hybrid_lower<=row.observed<=row.hybrid_upper
-            st.info(f'{target:%m월 %d일} 실제 관측은 {row.observed:.1f} µg/m³로 예상 범위 '+('안에' if inside else '밖에')+' 있었습니다.')
-    else:
-        st.caption(f'{target:%Y-%m-%d}의 유효 관측값은 보관 자료에 없습니다.')
+    outlook,verification,models,basis=st.tabs(['전망','실제 관측 대조','모델 비교','검증 근거'])
+    with outlook:
+        calendar=pd.date_range(issue-pd.Timedelta(days=29),issue)
+        history=observations.loc[observations.region.eq(region)].set_index('date').pm25.reindex(calendar)
+        chart=go.Figure()
+        chart.add_scatter(x=calendar,y=history,name='과거 30일 관측',mode='lines+markers',
+                          line=dict(color='#277d79'),marker=dict(size=4),connectgaps=False)
+        chart.add_scatter(x=[target],y=[row.center],name='내일 예상 · 범위',mode='markers',
+                          marker=dict(size=11,color='#c87120',symbol='diamond'),
+                          error_y=dict(type='data',symmetric=False,array=[row.hybrid_upper-row.center],
+                                       arrayminus=[row.center-row.hybrid_lower],width=8,thickness=3))
+        chart.update_layout(height=190,yaxis_title='PM2.5 (µg/m³)',margin=dict(t=8,b=10),
+                            legend=dict(orientation='h',y=-.18))
+        st.plotly_chart(style_fig(chart),width='stretch',key='outlook_history_chart')
+    with verification:
+        if pd.notna(row.observed):
+            if st.checkbox('다음 날 실제 관측과 대조',key=f'outlook_verify_{region}_{target:%Y%m%d}'):
+                inside=row.hybrid_lower<=row.observed<=row.hybrid_upper
+                st.info(f'{target:%m월 %d일} 실제 관측은 {row.observed:.1f} µg/m³로 예상 범위 '+('안에' if inside else '밖에')+' 있었습니다.')
+        else:
+            st.caption(f'{target:%Y-%m-%d}의 유효 관측값은 보관 자료에 없습니다.')
+    with models:
+        render_comparison()
     overall=evaluation['by_period']['all']
-    with st.expander('이 범위는 실제 관측을 얼마나 잘 담았나요?'):
+    with basis:
         st.write(f"2026년 1~4월 {overall['hybrid']['regions']}개 시군구의 {overall['hybrid']['n']:,}개 지역·날짜로 확인했습니다.")
         table=[]
         for label,key in [('기존 범위','baseline'),('결합 범위','hybrid')]:
@@ -83,3 +88,22 @@ def render(regions, preferred_region=None):
         st.caption('고농도일은 지역별 2018~2023년 학습 농도의 상위 20% 기준을 넘은 날입니다. 포함률은 지역별 값의 중앙값입니다. '
                    '중심은 기존 모델, 범위는 Timestral의 직전 96일 관측 예측에서 계산했습니다. '
                    '당시 이용 가능 시각을 확인하지 못한 확정·잠정 관측과 기상 재분석을 사용한 과거 재현입니다.')
+
+
+def render_comparison():
+    path=REPOSITORY/'data/forecast_candidates/2026-11-03/comparison.json'
+    if DataPaths.from_environment().data_root!=(REPOSITORY/'clicomap/data').resolve():
+        st.info('이 자료 환경의 후보 비교 결과를 연결해 주세요.')
+        return
+    try:
+        comparison=json.loads(path.read_text(encoding='utf-8'))
+        names={'baseline':'기존 모델','ridge_timestral':'기존 + Timestral 범위','weekly':'주간 반복','ewma':'지수평활','boosted':'비선형 부스팅','boosted_timestral':'부스팅 + Timestral 범위'}
+        table=[]
+        for key,label in names.items():
+            values=comparison['models'][key]
+            table.append({'후보':label,'평균오차':round(values['mae'],2),'고농도 편향':round(values['high_bias'],2),
+                '전체 포함률':f"{values['coverage']:.1%}",'고농도 포함률':f"{values['high_coverage']:.1%}",'구간 점수':round(values['interval_score'],2)})
+        st.dataframe(table,height=245,hide_index=True,width='stretch')
+        st.caption('같은 2026년 1~4월 자료에서 비교한 연구 후보입니다. 새 후보의 독립 기간 검증을 추가로 진행합니다. 평균오차와 편향의 단위는 µg/m³입니다.')
+    except (OSError,ValueError,KeyError,TypeError):
+        st.info('모델 비교 자료를 준비하고 있습니다.')

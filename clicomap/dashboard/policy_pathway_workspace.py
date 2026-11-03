@@ -1,7 +1,6 @@
 """Staged input review and timeline board; the LLM is not in the numerical path."""
 from copy import deepcopy
 from datetime import date
-from urllib.parse import urlsplit
 import json,math
 import pandas as pd
 import plotly.graph_objects as go
@@ -238,58 +237,44 @@ def _render_inputs(state,resources,on_ready):
 
 def render_result(result):
     from clicomap.assistant.conversation_models import validate_result
-    validate_result(result);d=result['document'];tab=result['tables'];goal=d['request']['goal']
-    st.subheader(result['title']);st.info(result['summary'])
-    a,b,c=st.columns(3);a.metric('평가창 지출',f'{d["nominal_spend_krw"]:,.0f}원');b.metric('할인 지출',f'{d["discounted_spend_krw"]:,.0f}원');c.metric('평가창 밖 관리비 참고',f'{d["tail_operation_krw"]:,.0f}원')
-    if d['request']['cost_scope']=='public_support':st.caption('위 금액은 공공지원 지출 범위입니다. 공개 참고의 추가 월 관리지원0원은 실제 설비 운영비가0원이라는 뜻이 아닙니다. 전체 설치·민간 부담·운영비는 별도입니다.')
-    if any('총예산/대당 지원액' in p['effect_basis'] for p in d['request']['policies']):st.warning('공개 참고 후보의 기본 적격 재고와 시공 상한은 예산에서 계산한 가정입니다. 이 계획의 대상 물량이 실제로 존재하거나 시행 가능하다는 뜻은 아닙니다.')
-    increases=[s for s,v in d['totals'].items() if v['low_kg'] is not None and v['low_kg']<0]
-    if increases:st.warning('함께 확인할 배출 증가 가능 물질: '+', '.join(increases)+'. 음수 순감축량은 배출 증가이며 NOx 감축과 상쇄해 숨기지 않았습니다.')
-    if result.get('comparison_documents'):
-        with st.container(border=True):
-            rows=tab['실행 경로·민감도 비교']
-            goal_column=st.column_config.TextColumn('누적 최소 (kg)') if any(isinstance(x['누적최소_kg'],str) for x in rows) else st.column_config.NumberColumn('누적 최소 (kg)',format='%.3f')
-            st.markdown('**실행 경로·민감도 비교**');st.dataframe(_display_frame(rows),hide_index=True,width='stretch',column_config={'누적최소_kg':goal_column,'지출_원':st.column_config.NumberColumn('지출 (원)',format='%.0f'),'할인지출_원':st.column_config.NumberColumn('할인 지출 (원)',format='%.0f')})
-            fig=go.Figure()
-            for label,doc in [('현재 입력 계획',d),*((x['name'],x['document']) for x in result['comparison_documents'])]:
-                if doc['totals'][goal]['low_kg'] is not None:fig.add_trace(go.Scatter(x=[m['month'] for m in doc['monthly']],y=[m['cumulative_low_kg'][goal] for m in doc['monthly']],mode='lines',name=label))
-            fig.update_layout(height=280,yaxis_title=goal+' 누적 직접 순감축 kg');st.plotly_chart(style_fig(fig),theme=None,width='stretch',key='pathway_comparison_chart')
-            st.caption('참고안은 표시한 교부·시차 가정을 바꾼 별도 조건입니다. 원래 재원 조건에서 실행할 수 있는 안이나 실제 미래 예측으로 해석하지 않습니다.')
-    left,right=st.columns(2)
-    with left,st.container(border=True):
-        st.markdown('**월별 신규 설치와 예산**');st.dataframe(tab['연차별 재정·설치 원장'],hide_index=True,width='stretch')
-        fig=go.Figure()
-        for p in d['request']['policies']:fig.add_trace(go.Bar(x=[m['month'] for m in d['monthly']],y=d['orders'][p['id']],name=p['name']))
-        fig.update_layout(barmode='stack',height=270,yaxis_title='신규 설치 대/개소');st.plotly_chart(style_fig(fig),theme=None,width='stretch',key='pathway_order_chart')
-    with right,st.container(border=True):
-        st.markdown('**효과가 쌓이는 경로**');fig=go.Figure()
-        for s in (goal,'PM2.5') if goal!='PM2.5' else ('PM2.5','NOx'):
-            if d['totals'][s]['low_kg'] is not None:fig.add_trace(go.Scatter(x=[m['month'] for m in d['monthly']],y=[m['cumulative_low_kg'][s] for m in d['monthly']],name=s+' 경우 중 최소',mode='lines'))
-        fig.update_layout(height=270,yaxis_title='누적 직접 순감축 kg');st.plotly_chart(style_fig(fig),theme=None,width='stretch',key='pathway_effect_chart')
-        st.caption('준공·효과 지연 전에는 효과가 없고, 기존 설비는 신규 예산 중단 후에도 수명·가동률에 따라 작동합니다. 경우의 범위는 통계적 신뢰구간이 아닙니다.')
-    context=result.get('observation_context')
-    if context is not None:
-        with st.container(border=True):
-            st.markdown('**지역의 과거 관측**')
-            if context['monthly']:
-                fig=go.Figure(go.Scatter(x=[r['month'] for r in context['monthly']],y=[r['pm25'] for r in context['monthly']],mode='lines+markers',connectgaps=False))
-                fig.update_layout(height=240,yaxis_title='관측 PM2.5 (µg/m³)',margin=dict(l=5,r=5,t=10,b=5));st.plotly_chart(style_fig(fig),theme=None,width='stretch',key='pathway_observation_chart')
-                st.caption(f"유효 일값 {sum(r['valid_days'] for r in context['monthly']):,} / {sum(r['expected_days'] for r in context['monthly']):,}일")
-            if context['reason']:st.caption(context['reason'])
-            st.caption('과거 관측은 지역 대기농도의 배경 정보입니다. 입력한 정책의 미래 직접 배출 변화나 정책 인과효과로 사용하지 않습니다.')
-            with st.expander('관측의 출처와 완결성'):
-                st.dataframe(tab['지역의 과거 관측'],hide_index=True,width='stretch')
-                for note in context['notes']:st.write('• '+note)
-                source=context.get('source',{});url=source.get('url') if isinstance(source,dict) else None
-                if isinstance(url,str) and urlsplit(url).scheme in ('http','https'):st.link_button('과거 관측 출처 안내',url)
-    st.markdown('**공동 물질·목표·성과 분기**');st.dataframe(_display_frame(tab['9종 공동 배출 변화']),hide_index=True,width='stretch')
-    st.dataframe(tab['효과 발생 시점'],hide_index=True,width='stretch')
-    for title in ('시점별 목표','성과 분기'):
-        if tab[title]:st.markdown('**'+title+'**');st.dataframe(tab[title],hide_index=True,width='stretch')
-    if d['violations']:st.warning('설정 제약을 충족하지 않는 항목이 있습니다. 진단안을 실행 가능·목표 달성으로 해석하지 않습니다.');st.dataframe(d['violations'],hide_index=True,width='stretch')
-    with st.expander('월별 원장·모든 입력과 해석 범위'):
-        st.dataframe(_display_frame(tab['월별 실행·효과']),hide_index=True,width='stretch');st.dataframe(result['inputs'],hide_index=True,width='stretch')
-        for s in result['limitations']:st.write('• '+s)
-        for source in d['request']['provenance'].get('sources',[]):
-            url=source.get('url') if isinstance(source,dict) else None
-            if isinstance(url,str) and urlsplit(url).scheme in ('http','https'):st.link_button(source.get('title',source.get('id','공개 근거')),url)
+    validate_result(result)
+    document=result['document']
+    st.subheader('정책 실행계획 · '+document['request']['region_name'])
+    st.caption(result['summary'])
+    spend,effect,units=st.columns(3)
+    spend.metric('공공지원 지출' if document['request']['cost_scope']=='public_support' else '사업 지출',f"{document['nominal_spend_krw']/1e8:,.2f}억원")
+    goal=document['request']['goal']
+    low=document['totals'][goal]['low_kg']
+    effect.metric(goal+' 누적 최소 감축',f'{low:,.2f} kg' if low is not None else '근거 확인 필요')
+    units.metric('신규 설치',f"{sum(sum(v) for v in document['orders'].values()):,}대/개소")
+    purpose={'max_reduction':'예산 배분','min_cost':'목표 달성','evaluate':'실행 효과'}[document['request']['mode']]
+    panels=st.tabs([purpose,'월별 실행','공동 물질','과거 관측','근거·가정','대안 비교'])
+    overview,execution,pollutants,observed,evidence,alternatives=panels
+    with overview:
+        chart=go.Figure()
+        for species in (goal,'PM2.5') if goal!='PM2.5' else ('PM2.5','NOx'):
+            values=[m['cumulative_low_kg'][species] for m in document['monthly']]
+            if any(v is not None for v in values):
+                chart.add_scatter(x=[m['month'] for m in document['monthly']],y=values,name=species,mode='lines')
+        chart.update_layout(height=150,yaxis_title='누적 직접 순감축 kg',margin=dict(t=0,b=0),legend=dict(orientation='h',y=-.2))
+        st.plotly_chart(style_fig(chart),width='stretch',key='pathway_compact_effect')
+    with execution:
+        st.dataframe(_display_frame(result['tables']['월별 실행·효과']),height=210,hide_index=True,width='stretch')
+    with pollutants:
+        st.dataframe(_display_frame(result['tables']['9종 공동 배출 변화']),height=210,hide_index=True,width='stretch')
+    with observed:
+        context=result.get('observation_context')
+        if context and context.get('monthly'):
+            chart=go.Figure(go.Scatter(x=[r['month'] for r in context['monthly']],y=[r['pm25'] for r in context['monthly']],connectgaps=False))
+            chart.update_layout(height=190,yaxis_title='관측 PM2.5 µg/m³',margin=dict(t=0,b=0))
+            st.plotly_chart(style_fig(chart),width='stretch',key='pathway_observation_chart')
+        else:st.info('지역 과거 관측을 추가로 연결할 수 있습니다.')
+    with evidence:
+        with st.container(height=210,border=False):
+            for limitation in result['limitations']:st.write('• '+limitation)
+            st.dataframe(result['inputs'],hide_index=True,width='stretch')
+            st.dataframe(result['tables']['효과 발생 시점'],hide_index=True,width='stretch')
+    with alternatives:
+        rows=result['tables'].get('실행 경로·민감도 비교')
+        if rows:st.dataframe(_display_frame(rows),height=210,hide_index=True,width='stretch')
+        else:st.info('현재 실행계획의 조건을 대화로 바꾸면 이전 계산 기록과 함께 비교할 수 있습니다.')

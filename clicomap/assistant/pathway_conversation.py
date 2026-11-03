@@ -51,7 +51,10 @@ def intake(text):
         elif values:timing[key]=values[0] if key=='ramp_months' else int(values[0])
     return dict(annual_budgets=stage,features=features(text),timing=timing,issues=issues,timing_spans=timing_spans)
 
-def try_respond(state,text,resources,*,today):
+def try_respond(state,text,resources,*,today,use_llm=False,config=None):
+    from .pathway_edits import try_edit
+    edited=try_edit(state,text,use_llm=use_llm,config=config)
+    if edited is not None:return edited
     old=state or {};active=old.get('route')=='pathway'
     if re.search(r'새\s*질문|처음부터',text) and not recognizes(text):return None
     if not active and text!=OPEN and not recognizes(text):return None
@@ -78,6 +81,35 @@ def try_respond(state,text,resources,*,today):
     preserved=deepcopy(s.get('fields',{}).get('pathway_request'))
     s['fields']={'pathway_draft':draft}
     if preserved:s['fields']['pathway_request']=preserved
+    windows=re.findall(r'(매년\s*(?:\d{1,2}\s*[,·와과]\s*)*\d{1,2}\s*월.{0,30}?(?:설치|발주)(?:해줘|하기|한다)?)',text)
+    if windows:draft['execution_commands']=windows
+    from .pathway_edits import PUBLIC
+    if text==PUBLIC:
+        from clicomap.planning.pathway_evidence import public_request
+        start=draft.get('start')
+        budgets=[draft['annual_budgets'].get(y,draft['annual_budgets'].get(str(y))) for y in range(draft.get('years',3))]
+        if start and draft.get('region') and all(value is not None for value in budgets):
+            focus='both' if '버스' in s['question'] and '보일러' in s['question'] else 'boiler' if '보일러' in s['question'] else 'bus' if '버스' in s['question'] else None
+            if focus:
+                req=public_request(resources,draft['region'],start,budgets,focus=focus,goal=draft.get('goal','NOx'))
+                if draft.get('timing'):
+                    for p in req['policies']:p.update(draft['timing'])
+                if draft.get('execution_commands'):
+                    from .pathway_edits import edit_request
+                    try:req,_=edit_request(req,';'.join(draft['execution_commands']))
+                    except ValueError as error:
+                        s['fields']['pathway_request']=req
+                        s['fields']['pending_pathway_edit']=';'.join(draft['execution_commands'])
+                        s['clarification']=dict(prompt=str(error),choices=[],reason='설치 월 조건을 확인하고 계산합니다.')
+                        s['messages'].append(dict(role='assistant',content=str(error)))
+                        return s
+                calculated=calculate(s,req)
+                calculated['messages'][-2]['content']=PUBLIC
+                return calculated
+    start_match=re.search(r'(20\d{2})\s*년\s*(?:(\d{1,2})\s*월)?\s*(?:부터|시작)',text)
+    if start_match:
+        month=int(start_match[2] or 1)
+        if 1<=month<=12:draft['start']=f'{start_match[1]}-{month:02d}'
     s['extraction']=dict(interpreter='local_pathway',applied_fields=deepcopy(s['fields']),local_updates=inputs,ai_updates={},conflicts=[],proposals=[])
     detail=' · '.join(draft['features']) or '예산·설치·효과의 시간 경로'
     prompt='이 질문은 '+detail+'를 함께 확인해야 합니다. 아래 「기간별 실행계획」에서 연차별 예산, 설치 상한, 준비기간, 효과 지연·상승, 수명·관리비를 확인하면 월별 비용과 공동 감축량을 계산합니다.'
@@ -86,7 +118,10 @@ def try_respond(state,text,resources,*,today):
     if not draft.get('region'):prompt+=' 대상 지역도 선택해 주세요.'
     if re.search(FEATURES['성과 확인 후 분기'],text):prompt+=' 성과 확인 후 증감액은 규칙과 판단 월의 관측값 또는 미래 성공/실패 가정값을 따로 입력합니다.'
     if re.search(r'산업|집진|방지시설|항만|육상전원|도로|물청소|음식점|조리매연|농가|암모니아',text):prompt+=' 요청한 정책을 버스·보일러로 대체하지 않습니다. 해당 사업의 효과·단가와 월별 계획을 직접 입력하거나 공개 참고 후보와 함께 비교할 수 있습니다.'
-    s['clarification']=dict(prompt=prompt,choices=[],reason='원문에 없는 미래 예산·성능·실적을 만들지 않고 계획표 확인 후 계산합니다.')
+    ready=draft.get('region') and draft.get('start') and draft.get('years') and all(draft['annual_budgets'].get(y,draft['annual_budgets'].get(str(y))) is not None for y in range(draft['years']))
+    choices=[PUBLIC] if ready and not re.search(r'산업|항만|집진|농가|음식점|물청소',s['question']) else []
+    if choices:prompt='공개 참고 후보의 단가·효과와 기본 재고·참여 가정으로 계획을 만들 수 있습니다. 계산 후에도 월별 예산과 정책 조건을 대화로 변경할 수 있습니다.'
+    s['clarification']=dict(prompt=prompt,choices=choices,reason='원문에 없는 미래 예산·성능·실적을 만들지 않고 계획표 확인 후 계산합니다.')
     s['messages'].append(dict(role='assistant',content=prompt));s['messages']=s['messages'][-40:]
     return s
 

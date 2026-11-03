@@ -1,0 +1,18 @@
+{
+  "train_end": "2024-06-30",
+  "calibration_start": "2024-07-01",
+  "calibration_end": "2024-12-31",
+  "evaluation_start": "2026-01-01",
+  "evaluation_end": "2026-04-30",
+  "tree": {
+    "max_iter": 100,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 80,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 59
+  },
+  "ewma_alpha": 0.3,
+  "threads": 4,
+  "note": "Parameters fixed before fitting; 2026 has already been evaluated for the prior hybrid. Comparative research."
+}

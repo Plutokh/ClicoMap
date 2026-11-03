@@ -9,11 +9,19 @@ def inject():
     [data-testid="stAppDeployButton"] {{display:none;}}
     .st-key-cw_shell {{max-width:1440px;margin:0 auto;padding-bottom:12px;}}
     [data-testid="stBottom"] {{background:{p['bg'] if 'bg' in p else p['surface']};}}
-    [data-testid="stBottom"]>div {{max-width:1100px;margin:0 auto;padding:10px 24px 18px;}}
-    [data-testid="stBottomBlockContainer"] {{padding:8px 0 0!important;}}
+    [data-testid="stBottom"]>div {{max-width:1100px;margin:0 auto;padding:6px 24px 8px;}}
+    [data-testid="stBottomBlockContainer"] {{padding:0!important;}}
+    body:has(.st-key-cw_shell) [data-testid="stMainBlockContainer"] {{padding-top:8px!important;padding-bottom:4px!important;}}
+    body:has(.st-key-cw_shell) [data-testid="stHeader"] {{display:none;}}
     [data-testid="stBottom"] [data-testid="stChatInput"] {{border:1.5px solid {p['accent']};border-radius:18px;background:{p['surface']};box-shadow:0 -4px 28px #173c4812;min-height:64px;}}
     [data-testid="stBottom"] textarea {{font-size:15px!important;line-height:1.7!important;}}
-    .st-key-cw_chat_feed {{height:clamp(160px,37dvh,420px)!important;}}
+    .st-key-cw_chat_feed {{height:clamp(120px,29dvh,270px)!important;}}
+    .st-key-cw_shell [data-testid="stVerticalBlock"] {{gap:.45rem;}}
+    .st-key-cw_shell [data-testid="stButton"] button,.st-key-cw_shell [data-testid="stDownloadButton"] button {{min-height:32px;padding:4px 10px;}}
+    .st-key-cw_shell [role="tab"] {{padding-top:4px;padding-bottom:4px;min-height:30px;}}
+    .st-key-cw_shell h3 {{font-size:20px;padding:.15rem 0;}}
+    .st-key-cw_shell [data-testid="stMetric"] {{padding:8px 12px!important;}}
+    .st-key-cw_shell [data-testid="stMetricValue"] {{font-size:24px!important;}}
     [data-testid="stElementContainer"]:has(iframe[title*="clicomap_history_profile"]) {{display:none;}}
     .cw-kicker {{font-size:11px;letter-spacing:.16em;font-weight:700;color:{p['accent']};text-transform:uppercase;margin-bottom:14px;}}
     .cw-hero {{padding:6px 0;max-width:880px;margin:auto;text-align:center;}}
