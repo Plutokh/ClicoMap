@@ -7,7 +7,7 @@ def inject():
     p=palette();soft='#16312e' if is_dark() else '#eaf3ef'
     st.markdown(f'''<style>
     [data-testid="stAppDeployButton"] {{display:none;}}
-    .st-key-cw_shell {{max-width:1440px;margin:0 auto;padding-bottom:12px;}}
+    .st-key-cw_shell {{max-width:1440px;margin:0 auto;padding-bottom:8px;}}
     [data-testid="stBottom"] {{background:{p['bg'] if 'bg' in p else p['surface']};}}
     [data-testid="stBottom"]>div {{max-width:1100px;margin:0 auto;padding:6px 24px 8px;}}
     [data-testid="stBottomBlockContainer"] {{padding:0!important;}}

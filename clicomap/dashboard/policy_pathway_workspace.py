@@ -242,7 +242,8 @@ def render_result(result):
     st.subheader('정책 실행계획 · '+document['request']['region_name'])
     st.caption(result['summary'])
     spend,effect,units=st.columns(3)
-    spend.metric('공공지원 지출' if document['request']['cost_scope']=='public_support' else '사업 지출',f"{document['nominal_spend_krw']/1e8:,.2f}억원")
+    minimum=document['request']['mode']=='min_cost'
+    spend.metric('현재가치 지출' if minimum else '공공지원 지출' if document['request']['cost_scope']=='public_support' else '사업 지출',f"{document['discounted_spend_krw' if minimum else 'nominal_spend_krw']/1e8:,.2f}억원")
     goal=document['request']['goal']
     low=document['totals'][goal]['low_kg']
     effect.metric(goal+' 누적 최소 감축',f'{low:,.2f} kg' if low is not None else '근거 확인 필요')
@@ -251,13 +252,20 @@ def render_result(result):
     panels=st.tabs([purpose,'월별 실행','공동 물질','과거 관측','근거·가정','대안 비교'])
     overview,execution,pollutants,observed,evidence,alternatives=panels
     with overview:
-        chart=go.Figure()
-        for species in (goal,'PM2.5') if goal!='PM2.5' else ('PM2.5','NOx'):
-            values=[m['cumulative_low_kg'][species] for m in document['monthly']]
-            if any(v is not None for v in values):
-                chart.add_scatter(x=[m['month'] for m in document['monthly']],y=values,name=species,mode='lines')
-        chart.update_layout(height=150,yaxis_title='누적 직접 순감축 kg',margin=dict(t=0,b=0),legend=dict(orientation='h',y=-.2))
-        st.plotly_chart(style_fig(chart),width='stretch',key='pathway_compact_effect')
+        if minimum:
+            clock=[m['month'] for m in document['monthly']]
+            st.caption(f"목표 달성 최소비용: 연 할인율 {document['request']['discount_rate']:.1%}의 현재가치 기준 · 기존 다른 목표·예산 제약도 유지")
+            st.dataframe([dict(목표물질=t['species'],마감=clock[t['month']],구분='누적' if t['kind']=='cumulative' else '당월',
+                목표kg=t['minimum_kg'],계산kg='추가 근거 필요' if t['value_kg'] is None else f"{t['value_kg']:,.2f}",
+                부족kg='추가 근거 필요' if t['gap_kg'] is None else f"{t['gap_kg']:,.2f}",상태={'pass':'조건 충족','fail':'미달','unknown_effect':'근거 확인'}[t['status']]) for t in document['targets']],height=125,row_height=24,hide_index=True,width='stretch')
+        else:
+            chart=go.Figure()
+            for species in (goal,'PM2.5') if goal!='PM2.5' else ('PM2.5','NOx'):
+                values=[m['cumulative_low_kg'][species] for m in document['monthly']]
+                if any(v is not None for v in values):
+                    chart.add_scatter(x=[m['month'] for m in document['monthly']],y=values,name=species,mode='lines')
+            chart.update_layout(height=150,yaxis_title='누적 직접 순감축 kg',margin=dict(t=0,b=0),legend=dict(orientation='h',y=-.2))
+            st.plotly_chart(style_fig(chart),width='stretch',key='pathway_compact_effect')
     with execution:
         st.dataframe(_display_frame(result['tables']['월별 실행·효과']),height=210,hide_index=True,width='stretch')
     with pollutants:

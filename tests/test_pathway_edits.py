@@ -40,15 +40,17 @@ def test_ambiguity_never_mutates_current_plan(text):
 
 
 def test_conversation_reconfirmation_and_history():
+    from municipal_support import context
     r=plan()
     state=dict(messages=[],fields={},revision=0,result=None,history=[],question='합성 시험')
-    state=calculate(state,r)
+    state=calculate(state,r,context())
     old=deepcopy(state['result'])
     s=try_respond(state,'3월 보일러 설치 중단',{},today='2026-11-03')
     assert not s['result'] and '어느 해' in s['clarification']['prompt']
     assert s['fields']['pathway_request']==r
     s=try_respond(s,'매년',{},today='2026-11-03')
     assert s['result'] and s['result']['document']['request']['policies'][0]['capacity'][2]==0
+    assert s['result']['observation_context']==old['observation_context']
     assert state['result']==old
 
 
@@ -119,3 +121,13 @@ def test_unsplit_conditions_never_apply_only_first_value(monkeypatch):
     monkeypatch.setattr(provider,'request_json',lambda *a,**kw:pytest.fail('명확한 재확인에는 AI 호출 불필요'))
     assert try_edit(state,'3월 보일러 가동률 50%',use_llm=True,config=object())['clarification']
     assert try_edit(state,'평가기간 3년',use_llm=True,config=object())['clarification']['choices']
+
+
+def test_month_range_is_not_just_the_last_month_and_uncertain_values_are_not_collapsed():
+    r=plan()
+    changed,_=edit_request(r,'매년 3~5월 보일러 가동률 50%')
+    assert changed['policies'][0]['duty']==[.5 if i%12 in [2,3,4] else 1. for i in range(24)]
+    for text in ['매년 11~2월 보일러 설치 중단','2027년 3월 보일러 참여율 50~80%',
+                 '보일러 효과 지연 3~6개월','보일러 효과 지연 최소 6개월',
+                 '2027년 3월 예산 100만~200만원','2027년 3월 보일러 2~5대 설치']:
+        with pytest.raises(ValueError):edit_request(r,text)

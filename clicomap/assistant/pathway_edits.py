@@ -43,9 +43,14 @@ def month_indices(text, request):
             if b<a:raise ValueError('종료 월이 시작 월보다 빠릅니다.')
             return list(range(a,b+1))
         return [clock.index(month) for month in selected]
+    bare_range=re.search(r'(\d{1,2})\s*(?:월\s*)?(?:~|부터|에서|[-–])\s*(\d{1,2})\s*월',text)
     match=re.search(r'((?:\d{1,2}\s*(?:월\s*)?[,·와과]\s*)*\d{1,2})\s*월',text)
     if match:
-        numbers=[int(n) for n in re.findall(r'\d+',match[1])]
+        if bare_range:
+            a,b=map(int,bare_range.groups())
+            if b<a:raise ValueError('해를 넘는 월 범위는 시작·종료 연도를 함께 알려주세요.')
+            numbers=list(range(a,b+1))
+        else:numbers=[int(n) for n in re.findall(r'\d+',match[1])]
         if any(not 1<=n<=12 for n in numbers):
             raise ValueError('월은 1~12월로 입력해 주세요.')
         year=re.search(r'(20\d{2})\s*년',text)
@@ -80,6 +85,15 @@ def edit_request(request,text):
     changes=[]
     clauses=[clause.strip() for clause in re.split(r'[;\n]|그리고',text) if clause.strip()]
     for clause in clauses:
+        if (re.search(r'\d+(?:\.\d+)?\s*(?:%|대|개소|개월|[천만억백]+)?\s*(?:~|[-–])\s*\d+(?:\.\d+)?\s*(?:%|대|개소|개월|[천만억백]*원)',clause)
+            or re.search('(?:'+MONEY_NUM+r')\s*(?:~|에서)\s*(?:'+MONEY_NUM+r')\s*원',clause)):
+            raise ValueError('값의 범위를 단일 값으로 바꾸지 않았습니다. 적용할 값 하나 또는 경우별 계획을 알려주세요.')
+        from .pathway_objectives import edit_objective
+        goal=edit_objective(edited,clause)
+        if goal is not None:
+            edited=goal
+            changes.append(clause+' (다른 기존 목표·예산 제약 유지)')
+            continue
         from .pathway_horizon import resize
         resized=resize(edited,clause)
         if resized is not None:
@@ -96,7 +110,11 @@ def edit_request(request,text):
         if re.search(r'효과\s*(?:지연|시차)',clause):
             if edited['frozen_months']:
                 raise ValueError('확정된 과거 코호트가 있습니다. 효과 지연 변경은 적용할 신규 코호트를 구분해야 합니다.')
-            value=re.search(r'(\d+)\s*개월',clause)
+            if re.search(r'최소|최대|이상|이하|약\s*\d',clause):
+                raise ValueError('효과 지연의 적용 개월 수를 하나로 알려주세요. 불확실한 기간은 경우별 계획으로 구분합니다.')
+            values=list(re.finditer(r'(\d+)\s*개월',clause))
+            if len(values)>1:raise UnsplitChanges('여러 효과 지연 조건을 정책별 문장으로 나눠주세요.')
+            value=values[0] if values else None
             if value is None:raise ValueError('효과 지연을 몇 개월로 바꿀까요?')
             for policy in selected_policies(clause,edited):
                 policy['lag_months']=int(value[1])
@@ -184,13 +202,20 @@ def llm_clauses(text,request,config):
 def try_edit(state,text,*,use_llm=False,config=None):
     request=(state or {}).get('fields',{}).get('pathway_request')
     pending=(state or {}).get('fields',{}).get('pending_pathway_edit')
-    if not request or not (pending or re.search(r'예산|설치|발주|시공|가동률|참여율|효과\s*(?:지연|시차)|(?:평가|계획)\s*기간',text)):
+    if not request or not (pending or re.search(r'예산|설치|발주|시공|가동률|참여율|효과\s*(?:지연|시차)|(?:평가|계획)\s*기간|감축.*최대|최소.*(?:비용|지원금|kg|톤)|목표|가장\s*적은|누적.*(?:kg|톤)',text,re.I)):
         return None
     if re.search(r'새\s*질문|처음부터',text):return None
     from .pathway_conversation import calculate
     s=deepcopy(state)
+    context=(state.get('result') or {}).get('observation_context')
+    if context is None and pending:
+        for item in reversed(state.get('history',[])):
+            prior=item.get('result',{})
+            if prior.get('adapter_request',{}).get('fields',{}).get('pathway_request')==request:
+                context=prior.get('observation_context')
+                break
     if pending and text.strip()=='기간 변경 취소':
-        s=calculate(s,request)
+        s=calculate(s,request,context)
         s['messages'][-2]['content']=text
         s['messages'][-1]['content']='기간 변경을 취소하고 기존 계획을 유지했습니다.\n\n'+s['result']['summary']
         return s
@@ -211,8 +236,9 @@ def try_edit(state,text,*,use_llm=False,config=None):
         s['messages'].extend([dict(role='user',content=text),dict(role='assistant',content=str(error))])
         return s
     s['question']=(s.get('question','')+'\n'+text)[-4000:]
-    context=(state.get('result') or {}).get('observation_context')
     s=calculate(s,updated,context)
     s['messages'][-2]['content']=text
     s['messages'][-1]['content']='적용한 변경: '+' / '.join(changes)+'\n\n'+s['result']['summary']
+    if updated['mode']=='min_cost':
+        s['messages'][-1]['content']+=f"\n\n최소비용 기준은 연 할인율 {updated['discount_rate']:.1%}를 적용한 현재가치 지출입니다."
     return s

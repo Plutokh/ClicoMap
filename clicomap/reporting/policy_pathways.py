@@ -65,6 +65,8 @@ def exports(r):
         if not rows:return '<p>해당 항목 입력 없음</p>'
         columns=list(rows[0]);return '<table><tr>'+''.join('<th>'+esc(k)+'</th>' for k in columns)+'</tr>'+''.join('<tr>'+''.join('<td>'+esc(row.get(k,''))+'</td>' for k in columns)+'</tr>' for row in rows)+'</table>'
     body='<h1>'+esc(r['title'])+'</h1><p>'+esc(r['summary'])+'</p>'+''.join('<h2>'+esc(name)+'</h2>'+table(rows) for name,rows in tabs.items())
+    if doc['request']['mode']=='min_cost':
+        body+='<p>최소비용 기준은 연 할인율 '+esc(f"{doc['request']['discount_rate']:.1%}")+'를 적용한 평가창 내 현재가치 지출입니다. 공공지원금/사업비 범위와 평가창 밖 관리비를 구분합니다.</p>'
     body+='<h2>입력과 근거</h2>'+table(r['inputs'])+'<h2>제약 위반·진단</h2>'+table(doc['violations'])+'<h2>해석 범위</h2><ul>'+''.join('<li>'+esc(s)+'</li>' for s in r['limitations'])+'</ul>'
     if r.get('observation_context') is not None:
         ctx=r['observation_context'];body+='<h2>과거 관측의 해석과 출처</h2><p>'+esc(ctx['reason'])+'</p><ul>'+''.join('<li>'+esc(s)+'</li>' for s in ctx['notes'])+'</ul><p>'+esc(ctx['source'])+'</p>'

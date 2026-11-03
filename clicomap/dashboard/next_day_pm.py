@@ -36,7 +36,7 @@ def render(regions, preferred_region=None):
     names={str(row['code']):row['name'] for row in regions}
     codes=sorted(forecasts.region.unique(),key=lambda code:names.get(code,code))
     default=preferred_region if preferred_region in codes else '11680'
-    heading,settings=st.columns([3,1])
+    heading,settings,comparison_settings=st.columns([2,1,1])
     heading.subheader('내일 예상 농도와 범위')
     with settings.popover('지역·기준일 선택',width='stretch'):
         region=st.selectbox('지역',codes,index=codes.index(default) if default in codes else 0,
@@ -46,6 +46,9 @@ def render(regions, preferred_region=None):
         dates=(local.index-day).date[::-1].tolist()
         issue=pd.Timestamp(st.selectbox('관측 기준일',dates,format_func=lambda dt:dt.isoformat(),
                                            key='outlook_issue_'+region))
+    with comparison_settings.popover('모델 비교 설정',width='stretch'):
+        comparison_period=st.selectbox('검증 기간',['2026년 1~4월','2025년'],key='outlook_compare_period')
+        comparison_view=st.selectbox('비교 관점',['오차·범위','고농도 경고'],key='outlook_compare_view')
     target=issue+day
     row=local.loc[target]
     st.caption(f"과거 재현 · {names.get(region,region)} · {issue:%Y-%m-%d} 관측 기준 → {target:%m월 %d일} 전망")
@@ -75,7 +78,7 @@ def render(regions, preferred_region=None):
         else:
             st.caption(f'{target:%Y-%m-%d}의 유효 관측값은 보관 자료에 없습니다.')
     with models:
-        render_comparison()
+        render_comparison(comparison_period,comparison_view)
     overall=evaluation['by_period']['all']
     with basis:
         st.write(f"2026년 1~4월 {overall['hybrid']['regions']}개 시군구의 {overall['hybrid']['n']:,}개 지역·날짜로 확인했습니다.")
@@ -90,7 +93,7 @@ def render(regions, preferred_region=None):
                    '당시 이용 가능 시각을 확인하지 못한 확정·잠정 관측과 기상 재분석을 사용한 과거 재현입니다.')
 
 
-def render_comparison():
+def render_comparison(period='2026년 1~4월',perspective='오차·범위'):
     path=REPOSITORY/'data/forecast_candidates/2026-11-03/comparison.json'
     if DataPaths.from_environment().data_root!=(REPOSITORY/'clicomap/data').resolve():
         st.info('이 자료 환경의 후보 비교 결과를 연결해 주세요.')
@@ -98,20 +101,43 @@ def render_comparison():
     try:
         comparison=json.loads(path.read_text(encoding='utf-8'))
         names={'baseline':'기존 모델','ridge_timestral':'기존 + Timestral 범위','weekly':'주간 반복','ewma':'지수평활','boosted':'비선형 부스팅','boosted_timestral':'부스팅 + Timestral 범위'}
+        quantile_path=REPOSITORY/'data/quantile_forecasts/2026-11-04/comparison.json'
+        quantile=json.loads(quantile_path.read_text(encoding='utf-8')) if quantile_path.exists() else None
+        detailed=quantile['models']['2025' if period=='2025년' else '2026_Jan_Apr'] if quantile else None
+        if not detailed and (period=='2025년' or perspective=='고농도 경고'):
+            st.info('선택한 기간·관점의 비교 자료가 아직 연결되지 않았습니다.')
+            return
+        if detailed and (period=='2025년' or perspective=='고농도 경고'):
+            values_by_model=detailed
+            names={k:names.get(k,{'boosted_conformal':'비선형 + 고정 잔차 범위','boosted_quantile':'비선형 + 분위수 범위'}[k] if k.startswith('boosted_') else k) for k in detailed}
+        else:
+            values_by_model=dict(comparison['models'])
+            if detailed:
+                values_by_model['boosted_quantile']=detailed['boosted_quantile']
+                names['boosted_quantile']='비선형 + 분위수 범위'
         table=[]
         for key,label in names.items():
-            values=comparison['models'][key]
-            table.append({'후보':label,'평균오차':round(values['mae'],2),'고농도 편향':round(values['high_bias'],2),
-                '전체 포함률':f"{values['coverage']:.1%}",'고농도 포함률':f"{values['high_coverage']:.1%}",'구간 점수':round(values['interval_score'],2)})
+            values=values_by_model[key]
+            if perspective=='고농도 경고':
+                table.append({'후보':label,'경고일 비중':f"{values['alert_share']:.1%}",'고농도일 경고 재현율':f"{values['alert_recall']:.1%}",
+                    '경고 정밀도':f"{values['alert_precision']:.1%}",'고농도 구간 포함률':f"{values['high_coverage']:.1%}"})
+            else:
+                table.append({'후보':label,'평균오차':round(values['mae'],2),'고농도 편향':round(values['high_bias'],2),
+                    '전체 포함률':f"{values['coverage']:.1%}",'고농도 포함률':f"{values['high_coverage']:.1%}",'구간 점수':round(values['interval_score'],2)})
         size_path=REPOSITORY/'data/timestral_sizes/2026-11-04/comparison.json'
-        if size_path.exists():
+        if size_path.exists() and period!='2025년' and perspective=='오차·범위':
             sizes=json.loads(size_path.read_text(encoding='utf-8'))
             values=sizes['5m']
             base=comparison['models']['baseline']
             table.append({'후보':'기존 + Timestral 5M 범위','평균오차':round(base['mae'],2),'고농도 편향':round(base['high_bias'],2),
                 '전체 포함률':f"{values['coverage']:.1%}",'고농도 포함률':f"{values['high_coverage']:.1%}",'구간 점수':round(values['interval_score'],2)})
-        st.dataframe(table,height=190,row_height=22,hide_index=True,width='stretch')
-        if size_path.exists():
+        st.dataframe(table,height=194,row_height=20,hide_index=True,width='stretch')
+        if perspective=='고농도 경고':
+            st.caption(period+' 연구 비교 · 상한이 지역별 학습 P80을 넘으면 경고하는 참고 기준입니다. 공식 경보 기준이 아닙니다. '
+                       '경고일 비중은 지역 평균, 정밀도·재현율·포함률은 지역 중앙값입니다.')
+        elif period=='2025년':
+            st.caption('2025년 88,914개 짝의 연구 비교 · 오차 µg/m³ · 분위수 후보는 2026년 고농도일 포함률 기준에 못 미쳐 기본 모델로 교체하지 않았습니다.')
+        elif size_path.exists():
             st.caption(f"2026.1~4 연구 비교 · 오차 µg/m³ · 동일 29,875개 입력·CPU 6스레드·로딩 제외 각 1회: 5M {sizes['run_5m']['seconds']:.1f}초 / 28M {sizes['run_28m']['seconds']:.1f}초. "
                        '고농도일 포함률이 높은 28M을 현재 유지하며 새 기간 검증을 추가합니다.')
         else:st.caption('2026년 1~4월 연구 후보 비교 · 오차·편향 µg/m³ · 새 기간 검증을 추가합니다.')

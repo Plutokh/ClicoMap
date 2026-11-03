@@ -54,3 +54,11 @@ def test_outlook_workspace_and_future_observation_toggle(monkeypatch):
     assert not app.exception and app.checkbox and not app.checkbox[0].value
     app.checkbox[0].check().run(timeout=30)
     assert any('15.9 µg/m³' in box.value for box in app.info)
+
+
+def test_research_comparison_period_and_warning_perspective():
+    app=AppTest.from_string("from clicomap.dashboard.next_day_pm import render_comparison\nrender_comparison('2025년','고농도 경고')").run(timeout=30)
+    assert not app.exception
+    table=app.dataframe[0].value
+    assert len(table)==4 and '경고 정밀도' in table
+    assert any('공식 경보 기준이 아닙니다' in c.value for c in app.caption)
