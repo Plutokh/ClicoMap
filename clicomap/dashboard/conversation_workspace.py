@@ -515,12 +515,12 @@ def render():
         if pending:_send(pending,resources,config,use_ai)
         transition=st.session_state.pop('cw_next_view',None)
         if transition:st.session_state['cw_view']=transition
-        st.session_state.setdefault('cw_view','대화')
+        st.session_state.setdefault('cw_view','내일 농도' if st.query_params.get('view')=='outlook' else '대화')
         archived=st.session_state.get('cw_open_analysis')
         state=archived['state'] if archived else st.session_state['cw_state']
         if archived:
             st.info('과거 분석 기록을 보고 있습니다. 질문을 보내면 이 분석의 조건으로 새 대화를 시작하며 원래 기록은 유지합니다.')
-        st.segmented_control('작업공간',['대화','결과','조건·근거','대기·건강'],required=True,key='cw_view',label_visibility='collapsed',width='stretch')
+        st.segmented_control('작업공간',['대화','결과','조건·근거','대기·건강','내일 농도'],required=True,key='cw_view',label_visibility='collapsed',width='stretch')
         view=st.session_state['cw_view']
         if view=='결과':
             if state.get('result'):
@@ -535,6 +535,9 @@ def render():
         elif view=='대기·건강':
             from .regional_iam import render as render_iam
             render_iam(state)
+        elif view=='내일 농도':
+            from .next_day_pm import render as render_outlook
+            render_outlook(resources['regions'],state.get('fields',{}).get('region'))
         else:
             _chat(state)
             if state.get('route')=='pathway' and not archived:
@@ -564,6 +567,7 @@ def render():
         if view=='대화':_interpretation(state)
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else 'AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
+        if view=='내일 농도':footnote='선택한 과거 기준일 다음 날의 배경농도 전망입니다.'
         st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)

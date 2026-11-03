@@ -1,0 +1,85 @@
+"""Next-day outlook, replayed from a selected observation date in the holdout."""
+from hashlib import sha256
+from io import BytesIO
+import json
+
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+from clicomap.data_access.paths import DataPaths, REPOSITORY
+from .theme import style_fig
+
+
+def load_outlook(paths):
+    directory = (REPOSITORY/'data/timestral_hybrid/2026-11-03'
+                 if paths.data_root==(REPOSITORY/'clicomap/data').resolve()
+                 else paths.processed/'timestral_hybrid')
+    evaluation = json.loads((directory/'evaluation.json').read_text(encoding='utf-8'))
+    if (evaluation['protocol']['version']!='hybrid_pm25_holdout_v1' or evaluation['demo_eligible'] is not True
+            or not all(evaluation['gates'][key] is True for key in ('unchanged_center','high_coverage','interval_score'))):
+        raise ValueError('검증 결과를 확인하세요.')
+    def verified_table(name):
+        content=(directory/name).read_bytes()
+        if sha256(content).hexdigest()!=evaluation['files'][name]:
+            raise ValueError('평가 자료가 변경되었습니다.')
+        return pd.read_parquet(BytesIO(content))
+    return verified_table('forecast_days.parquet'),verified_table('observations.parquet'),evaluation
+
+
+def render(regions, preferred_region=None):
+    st.subheader('내일 예상 농도와 범위')
+    st.caption('과거 날짜로 살펴보는 PM2.5 전망 · 기준일까지의 관측과 다음 날 예상 범위를 비교합니다.')
+    try:
+        forecasts,observations,evaluation=load_outlook(DataPaths.from_environment())
+    except (OSError,ValueError,KeyError,TypeError):
+        st.warning('검증된 예측 자료를 열 수 없습니다. 자료가 연결된 뒤 다시 확인해 주세요.')
+        return
+    names={str(row['code']):row['name'] for row in regions}
+    codes=sorted(forecasts.region.unique(),key=lambda code:names.get(code,code))
+    default=preferred_region if preferred_region in codes else '11680'
+    left,right=st.columns(2)
+    region=left.selectbox('지역',codes,index=codes.index(default) if default in codes else 0,
+                          format_func=lambda code:names.get(code,code),key='outlook_region')
+    local=forecasts.loc[forecasts.region.eq(region)].set_index('date').sort_index()
+    day=pd.Timedelta(days=1)
+    dates=(local.index-day).date[::-1].tolist()
+    issue=pd.Timestamp(right.selectbox('관측 기준일',dates,format_func=lambda dt:dt.isoformat(),
+                                       key='outlook_issue_'+region))
+    target=issue+day
+    row=local.loc[target]
+    st.markdown(f"**{names.get(region,region)} · {issue:%Y년 %m월 %d일} 관측 기준 → {target:%m월 %d일} 전망**")
+    point,interval,latest=st.columns([1,1.4,1])
+    point.metric('내일 예상 농도',f'{row.center:.1f} µg/m³')
+    interval.metric('내일 예상 범위 · 목표 90%',f'{row.hybrid_lower:.1f}–{row.hybrid_upper:.1f} µg/m³')
+    latest.metric('기준일 관측',f'{row.previous:.1f} µg/m³')
+    calendar=pd.date_range(issue-pd.Timedelta(days=29),issue)
+    history=observations.loc[observations.region.eq(region)].set_index('date').pm25.reindex(calendar)
+    chart=go.Figure()
+    chart.add_scatter(x=calendar,y=history,name='과거 30일 관측',mode='lines+markers',
+                      line=dict(color='#277d79'),marker=dict(size=4),connectgaps=False)
+    chart.add_scatter(x=[target],y=[row.center],name='내일 예상 · 범위',mode='markers',
+                      marker=dict(size=11,color='#c87120',symbol='diamond'),
+                      error_y=dict(type='data',symmetric=False,array=[row.hybrid_upper-row.center],
+                                   arrayminus=[row.center-row.hybrid_lower],width=8,thickness=3))
+    chart.update_layout(height=280,yaxis_title='PM2.5 (µg/m³)',margin=dict(t=8,b=10),
+                        legend=dict(orientation='h',y=-.18))
+    st.plotly_chart(style_fig(chart),width='stretch',key='outlook_history_chart')
+    if pd.notna(row.observed):
+        if st.checkbox('다음 날 실제 관측과 대조',key=f'outlook_verify_{region}_{target:%Y%m%d}'):
+            inside=row.hybrid_lower<=row.observed<=row.hybrid_upper
+            st.info(f'{target:%m월 %d일} 실제 관측은 {row.observed:.1f} µg/m³로 예상 범위 '+('안에' if inside else '밖에')+' 있었습니다.')
+    else:
+        st.caption(f'{target:%Y-%m-%d}의 유효 관측값은 보관 자료에 없습니다.')
+    overall=evaluation['by_period']['all']
+    with st.expander('이 범위는 실제 관측을 얼마나 잘 담았나요?'):
+        st.write(f"2026년 1~4월 {overall['hybrid']['regions']}개 시군구의 {overall['hybrid']['n']:,}개 지역·날짜로 확인했습니다.")
+        table=[]
+        for label,key in [('기존 범위','baseline'),('결합 범위','hybrid')]:
+            values=overall[key]
+            table.append({'방법':label,'전체 포함률':f"{values['coverage']:.1%}",'고농도일 포함률':f"{values['high_coverage']:.1%}",
+                          '평균 폭 (µg/m³)':round(values['width'],2),'구간 점수 (낮을수록 양호)':round(values['interval_score'],2)})
+        st.dataframe(table,hide_index=True,width='stretch')
+        st.caption('고농도일은 지역별 2018~2023년 학습 농도의 상위 20% 기준을 넘은 날입니다. 포함률은 지역별 값의 중앙값입니다. '
+                   '중심은 기존 모델, 범위는 Timestral의 직전 96일 관측 예측에서 계산했습니다. '
+                   '당시 이용 가능 시각을 확인하지 못한 확정·잠정 관측과 기상 재분석을 사용한 과거 재현입니다.')

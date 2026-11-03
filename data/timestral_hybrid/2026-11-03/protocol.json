@@ -1,0 +1,16 @@
+{
+  "version": "hybrid_pm25_holdout_v1",
+  "evaluation_start": "2026-01-01",
+  "evaluation_end": "2026-04-30",
+  "forecast_lead_days": 1,
+  "timestral_context_days": 96,
+  "center": "2025 archived selected_pretest model and alpha, identical historical fit through June 2024",
+  "baseline_interval": "original H2 2024 residual radius",
+  "hybrid_interval": "max(0,center+q05-q50), center+q95-q50; no scaling or recalibration",
+  "high_day": "observed > district P80 over eligible training days through 2023",
+  "aggregation": "median of district high-day coverage, mean of district mean interval score at alpha=0.10",
+  "gate": "Both primary metrics must improve on the same eligible district-days, keeping identical point forecasts. Require high-day coverage gain >= 2 percentage points and overall interval score reduction >= 1 percent for the historical demo.",
+  "minimum_high_coverage_gain": 0.02,
+  "maximum_interval_score_ratio": 0.99,
+  "scope": "historical as-of-date demonstration only; nationwide Korea, provisional AirKorea urban daily observations and previous-day ERA5, no policy or causal claim"
+}

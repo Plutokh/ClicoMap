@@ -1,0 +1,204 @@
+{
+  "protocol": {
+    "version": "hybrid_pm25_holdout_v1",
+    "evaluation_start": "2026-01-01",
+    "evaluation_end": "2026-04-30",
+    "forecast_lead_days": 1,
+    "timestral_context_days": 96,
+    "center": "2025 archived selected_pretest model and alpha, identical historical fit through June 2024",
+    "baseline_interval": "original H2 2024 residual radius",
+    "hybrid_interval": "max(0,center+q05-q50), center+q95-q50; no scaling or recalibration",
+    "high_day": "observed > district P80 over eligible training days through 2023",
+    "aggregation": "median of district high-day coverage, mean of district mean interval score at alpha=0.10",
+    "gate": "Both primary metrics must improve on the same eligible district-days, keeping identical point forecasts. Require high-day coverage gain >= 2 percentage points and overall interval score reduction >= 1 percent for the historical demo.",
+    "minimum_high_coverage_gain": 0.02,
+    "maximum_interval_score_ratio": 0.99,
+    "scope": "historical as-of-date demonstration only; nationwide Korea, provisional AirKorea urban daily observations and previous-day ERA5, no policy or causal claim"
+  },
+  "inputs": {
+    "source_sha256": {
+      "clicomap/data/processed/pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+      "clicomap/data/processed/weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+      "tmp/planning/regional-evidence/sources/airkorea-2026-reviewed.zip": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+      "clicomap/data/processed/station_boundary_crosswalk.parquet": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+      "clicomap/data/processed/era5_validation_2026/era5_sgg_daily_kst_2026-01_2026-02.csv": "a1cc88e61cd02bed8db85ccd57a0b9814a06e19f408797cf1ae878da506bf75d",
+      "tmp/planning/regional-evidence/spring-weather/era5_sgg_daily_kst_2026-03_2026-04.csv": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780"
+    },
+    "quality": {
+      "observed_rows": 760500,
+      "weather_rows": 760500,
+      "valid_pm_days": 713359,
+      "weather_qualified_rows": 760500,
+      "weather_unmatched_rows": 0,
+      "region_count": 250,
+      "duplicate_keys": 0
+    },
+    "selection_sha256": "c857b3610ddd237bfd224021950085af60876d834353ed720a17809bbf0700f2",
+    "archive_sha256": "e94267b4eabec2cb7be7b4cec660f052cfa65bfe7b1c9a236ea4b518c2dc208c",
+    "replayed_2025_rows": 88914,
+    "protocol_sha256": "0754fb231084f2a9a3de071e590462c080444eb12d55cb0ff71db6b0922db0be"
+  },
+  "run": {
+    "code_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+    "weights_revision": "49b26409ac87b5935539a5d8ffe7f397b720db47",
+    "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+    "config_sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+    "package": "1.0.0",
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "threads": 6,
+    "batch_size": 128,
+    "context_days": 96,
+    "seconds": 81.76600000000326,
+    "input_sha256": "d0a9d85f149e8f72b3626a00534c4e8fcfa740c0d6f65d958b356d5902e6d469",
+    "keys_sha256": "e45b02120471c9de25b0a6fc8098fdcf6742f85315701216d227288d48bb3407",
+    "forecast_sha256": "eed08bc7832f43295a23c53c60276a2eea3ef7eca9952564788bdee94d5a930f"
+  },
+  "by_period": {
+    "2026-01": {
+      "baseline": {
+        "n": 7585,
+        "high_n": 1174,
+        "regions": 249,
+        "high_regions": 249,
+        "mae": 6.650064671913669,
+        "coverage": 0.7096774193548387,
+        "high_coverage": 0.5,
+        "interval_score": 44.75150362963423,
+        "width": 16.788211999998598
+      },
+      "hybrid": {
+        "n": 7585,
+        "high_n": 1174,
+        "regions": 249,
+        "high_regions": 249,
+        "mae": 6.650064671913669,
+        "coverage": 0.7741935483870968,
+        "high_coverage": 0.75,
+        "interval_score": 39.63466590254361,
+        "width": 26.79871867473393
+      }
+    },
+    "2026-02": {
+      "baseline": {
+        "n": 6877,
+        "high_n": 2251,
+        "regions": 250,
+        "high_regions": 249,
+        "mae": 8.361869629554878,
+        "coverage": 0.6035714285714285,
+        "high_coverage": 0.4,
+        "interval_score": 66.48597865172982,
+        "width": 16.799057301662746
+      },
+      "hybrid": {
+        "n": 6877,
+        "high_n": 2251,
+        "regions": 250,
+        "high_regions": 249,
+        "mae": 8.361869629554878,
+        "coverage": 0.75,
+        "high_coverage": 0.9090909090909091,
+        "interval_score": 45.71401908916684,
+        "width": 31.557675182633492
+      }
+    },
+    "2026-03": {
+      "baseline": {
+        "n": 7641,
+        "high_n": 3624,
+        "regions": 250,
+        "high_regions": 249,
+        "mae": 6.780244965931605,
+        "coverage": 0.7096774193548387,
+        "high_coverage": 0.6,
+        "interval_score": 50.211315553986154,
+        "width": 16.606963604472988
+      },
+      "hybrid": {
+        "n": 7641,
+        "high_n": 3624,
+        "regions": 250,
+        "high_regions": 249,
+        "mae": 6.780244965931605,
+        "coverage": 0.9354838709677419,
+        "high_coverage": 1.0,
+        "interval_score": 41.86361040958039,
+        "width": 33.69480740337439
+      }
+    },
+    "2026-04": {
+      "baseline": {
+        "n": 7368,
+        "high_n": 606,
+        "regions": 250,
+        "high_regions": 189,
+        "mae": 5.566792547653274,
+        "coverage": 0.7761904761904762,
+        "high_coverage": 0.5,
+        "interval_score": 34.50897188450383,
+        "width": 16.795019434122732
+      },
+      "hybrid": {
+        "n": 7368,
+        "high_n": 606,
+        "regions": 250,
+        "high_regions": 189,
+        "mae": 5.566792547653274,
+        "coverage": 0.9333333333333333,
+        "high_coverage": 1.0,
+        "interval_score": 30.651234952645623,
+        "width": 27.651464098778305
+      }
+    },
+    "all": {
+      "baseline": {
+        "n": 29471,
+        "high_n": 7655,
+        "regions": 250,
+        "high_regions": 250,
+        "mae": 6.8099507233912355,
+        "coverage": 0.6916666666666667,
+        "high_coverage": 0.5185185185185185,
+        "interval_score": 48.654980845591304,
+        "width": 16.740655046941313
+      },
+      "hybrid": {
+        "n": 29471,
+        "high_n": 7655,
+        "regions": 250,
+        "high_regions": 250,
+        "mae": 6.8099507233912355,
+        "coverage": 0.8528110944527736,
+        "high_coverage": 0.92,
+        "interval_score": 39.36693080244112,
+        "width": 29.899586228341857
+      }
+    }
+  },
+  "gates": {
+    "unchanged_center": true,
+    "high_coverage": true,
+    "interval_score": true
+  },
+  "demo_eligible": true,
+  "historical_only": true,
+  "paired_uncertainty": {
+    "block_days": 7,
+    "replicates": 1000,
+    "seed": 20261103,
+    "high_coverage_delta_95": [
+      0.3180203081232492,
+      0.49943872219734275
+    ],
+    "interval_score_delta_95": [
+      -18.699903156366975,
+      -1.3340604795014903
+    ]
+  },
+  "files": {
+    "forecast_days.parquet": "6f120b959c159f677e9bebe7ea513610cd5202fc6511c2c3f4e7199e9eb32d8d",
+    "observations.parquet": "2556a45f9a1d38c15ed99bc5a9348bd9033b8c04999e0b9deee4e3e766f77dbb",
+    "regional_metrics.csv": "82b1662b966b0911c9152bf5d617c79163ac1122932808766a86bc03575825ef"
+  }
+}
