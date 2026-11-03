@@ -74,12 +74,12 @@ def prepare(work):
     print(f'{len(pairs):,} paired region-days, {pairs.region.nunique()} regions, {pairs.high_day.sum():,} high days')
 
 
-def infer(work, model_dir, threads, batch_size):
+def infer(work, model_dir, threads, batch_size, *, weights_sha=WEIGHTS_SHA, config_sha=CONFIG_SHA, model_revision=MODEL_REV):
     from importlib.metadata import distribution, version
     import torch
     from timestral import TimestralForecaster
-    verify(model_dir/'model.safetensors', WEIGHTS_SHA)
-    verify(model_dir/'config.json', CONFIG_SHA)
+    verify(model_dir/'model.safetensors', weights_sha)
+    verify(model_dir/'config.json', config_sha)
     installed = distribution('timestral').read_text('direct_url.json')
     if json.loads(installed or '{}').get('vcs_info',{}).get('commit_id') != SOURCE_REV:
         raise ValueError('Install the pinned official Timestral revision')
@@ -99,8 +99,8 @@ def infer(work, model_dir, threads, batch_size):
         if i==0 or i//batch_size%64==0:
             print(f'inferred {i+len(batch)}/{len(contexts)} in {time.monotonic()-start:.1f}s',flush=True)
     np.save(work/'forecasts.npy',values)
-    run = dict(code_revision=SOURCE_REV, weights_revision=MODEL_REV, weights_sha256=WEIGHTS_SHA,
-               config_sha256=CONFIG_SHA, package=version('timestral'), torch=str(torch.__version__),
+    run = dict(code_revision=SOURCE_REV, weights_revision=model_revision, weights_sha256=weights_sha,
+               config_sha256=config_sha, package=version('timestral'), torch=str(torch.__version__),
                device='cpu', threads=threads, batch_size=batch_size, context_days=WINDOW,
                seconds=time.monotonic()-start, input_sha256=digest(work/'contexts.npy'),
                keys_sha256=digest(work/'pairs.parquet'), forecast_sha256=digest(work/'forecasts.npy'))

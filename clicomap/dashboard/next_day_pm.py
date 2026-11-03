@@ -28,8 +28,6 @@ def load_outlook(paths):
 
 
 def render(regions, preferred_region=None):
-    st.subheader('내일 예상 농도와 범위')
-    st.caption('과거 날짜로 살펴보는 PM2.5 전망 · 기준일까지의 관측과 다음 날 예상 범위를 비교합니다.')
     try:
         forecasts,observations,evaluation=load_outlook(DataPaths.from_environment())
     except (OSError,ValueError,KeyError,TypeError):
@@ -38,17 +36,19 @@ def render(regions, preferred_region=None):
     names={str(row['code']):row['name'] for row in regions}
     codes=sorted(forecasts.region.unique(),key=lambda code:names.get(code,code))
     default=preferred_region if preferred_region in codes else '11680'
-    left,right=st.columns(2)
-    region=left.selectbox('지역',codes,index=codes.index(default) if default in codes else 0,
-                          format_func=lambda code:names.get(code,code),key='outlook_region')
-    local=forecasts.loc[forecasts.region.eq(region)].set_index('date').sort_index()
-    day=pd.Timedelta(days=1)
-    dates=(local.index-day).date[::-1].tolist()
-    issue=pd.Timestamp(right.selectbox('관측 기준일',dates,format_func=lambda dt:dt.isoformat(),
-                                       key='outlook_issue_'+region))
+    heading,settings=st.columns([3,1])
+    heading.subheader('내일 예상 농도와 범위')
+    with settings.popover('지역·기준일 선택',width='stretch'):
+        region=st.selectbox('지역',codes,index=codes.index(default) if default in codes else 0,
+                              format_func=lambda code:names.get(code,code),key='outlook_region')
+        local=forecasts.loc[forecasts.region.eq(region)].set_index('date').sort_index()
+        day=pd.Timedelta(days=1)
+        dates=(local.index-day).date[::-1].tolist()
+        issue=pd.Timestamp(st.selectbox('관측 기준일',dates,format_func=lambda dt:dt.isoformat(),
+                                           key='outlook_issue_'+region))
     target=issue+day
     row=local.loc[target]
-    st.markdown(f"**{names.get(region,region)} · {issue:%Y년 %m월 %d일} 관측 기준 → {target:%m월 %d일} 전망**")
+    st.caption(f"과거 재현 · {names.get(region,region)} · {issue:%Y-%m-%d} 관측 기준 → {target:%m월 %d일} 전망")
     point,interval,latest=st.columns([1,1.4,1])
     point.metric('내일 예상 농도',f'{row.center:.1f} µg/m³')
     interval.metric('내일 예상 범위 · 목표 90%',f'{row.hybrid_lower:.1f}–{row.hybrid_upper:.1f} µg/m³')
@@ -64,7 +64,7 @@ def render(regions, preferred_region=None):
                           marker=dict(size=11,color='#c87120',symbol='diamond'),
                           error_y=dict(type='data',symmetric=False,array=[row.hybrid_upper-row.center],
                                        arrayminus=[row.center-row.hybrid_lower],width=8,thickness=3))
-        chart.update_layout(height=190,yaxis_title='PM2.5 (µg/m³)',margin=dict(t=8,b=10),
+        chart.update_layout(height=170,yaxis_title='PM2.5 (µg/m³)',margin=dict(t=8,b=10),
                             legend=dict(orientation='h',y=-.18))
         st.plotly_chart(style_fig(chart),width='stretch',key='outlook_history_chart')
     with verification:
@@ -103,7 +103,17 @@ def render_comparison():
             values=comparison['models'][key]
             table.append({'후보':label,'평균오차':round(values['mae'],2),'고농도 편향':round(values['high_bias'],2),
                 '전체 포함률':f"{values['coverage']:.1%}",'고농도 포함률':f"{values['high_coverage']:.1%}",'구간 점수':round(values['interval_score'],2)})
-        st.dataframe(table,height=245,hide_index=True,width='stretch')
-        st.caption('같은 2026년 1~4월 자료에서 비교한 연구 후보입니다. 새 후보의 독립 기간 검증을 추가로 진행합니다. 평균오차와 편향의 단위는 µg/m³입니다.')
+        size_path=REPOSITORY/'data/timestral_sizes/2026-11-04/comparison.json'
+        if size_path.exists():
+            sizes=json.loads(size_path.read_text(encoding='utf-8'))
+            values=sizes['5m']
+            base=comparison['models']['baseline']
+            table.append({'후보':'기존 + Timestral 5M 범위','평균오차':round(base['mae'],2),'고농도 편향':round(base['high_bias'],2),
+                '전체 포함률':f"{values['coverage']:.1%}",'고농도 포함률':f"{values['high_coverage']:.1%}",'구간 점수':round(values['interval_score'],2)})
+        st.dataframe(table,height=190,row_height=22,hide_index=True,width='stretch')
+        if size_path.exists():
+            st.caption(f"2026.1~4 연구 비교 · 오차 µg/m³ · 동일 29,875개 입력·CPU 6스레드·로딩 제외 각 1회: 5M {sizes['run_5m']['seconds']:.1f}초 / 28M {sizes['run_28m']['seconds']:.1f}초. "
+                       '고농도일 포함률이 높은 28M을 현재 유지하며 새 기간 검증을 추가합니다.')
+        else:st.caption('2026년 1~4월 연구 후보 비교 · 오차·편향 µg/m³ · 새 기간 검증을 추가합니다.')
     except (OSError,ValueError,KeyError,TypeError):
         st.info('모델 비교 자료를 준비하고 있습니다.')

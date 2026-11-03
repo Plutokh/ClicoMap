@@ -76,3 +76,46 @@ def test_llm_quotes_must_cover_all_changes_and_keep_order(monkeypatch):
     for bad in ([q[0]],[q[1],q[0]],[q[0],q[0]],[q[0],'2027년 4월 버스 참여율 100%']):
         monkeypatch.setattr(provider,'request_json',lambda *a,**kw:{'quotes':bad})
         with pytest.raises(ValueError):llm_clauses(text,plan(),object())
+
+
+def test_conflicting_budget_reasks_then_accepts_one_explicit_amount():
+    from clicomap.assistant.conversation import respond
+    r={'regions':[{'code':'11680','name':'서울 강남구'}]}
+    s=respond(None,'서울 강남구에서 2027년부터 1년간 보일러 지원을 첫해 1억원, 첫해 2억원으로 단계적으로 검토해줘',r)
+    assert '두 금액' in s['clarification']['prompt'] and not s['clarification']['choices']
+    s=respond(s,'첫해 예산은 2억원',r)
+    assert s['clarification']['choices']==['공개 참고 근거로 계획 만들기']
+
+
+def test_missing_public_sources_is_a_clarification():
+    from clicomap.assistant.conversation import respond
+    r={'regions':[{'code':'11680','name':'서울 강남구'}]}
+    s=respond(None,'서울 강남구에서 2027년부터 1년간 첫해 1억원으로 보일러 지원을 단계적으로 검토해줘',r)
+    s=respond(s,'공개 참고 근거로 계획 만들기',r)
+    assert not s['result'] and '자료' in s['clarification']['prompt']
+
+
+def test_every_three_months_has_explicit_origin_and_fixed_quantity():
+    changed,_=edit_request(plan(),'2027년 2월부터 매 3개월마다 보일러 2대 설치')
+    expected=[None]+[0]*23
+    for index in range(1,24,3):expected[index]=2
+    assert changed['policies'][0]['orders']==expected
+    with pytest.raises(ValueError,match='시작'):
+        edit_request(plan(),'매 3개월마다 보일러 2대 설치')
+
+
+def test_unsplit_conditions_never_apply_only_first_value(monkeypatch):
+    from clicomap.assistant import provider
+    from clicomap.assistant.pathway_edits import try_edit
+    text='2027년 3월 보일러 가동률 50% 하고 2027년 4월 버스 참여율 80%'
+    with pytest.raises(ValueError,match='여러 변경'):
+        edit_request(plan(),text)
+    state=calculate(dict(messages=[],fields={},revision=0,result=None,history=[],question='합성 시험'),plan())
+    monkeypatch.setattr(provider,'request_json',lambda *a,**kw:{'quotes':text.split(' 하고 ')})
+    done=try_edit(state,text,use_llm=True,config=object())
+    req=done['result']['document']['request']
+    assert req['policies'][0]['duty'][2]==.5
+    assert req['policies'][1]['participation'][3]==.8
+    monkeypatch.setattr(provider,'request_json',lambda *a,**kw:pytest.fail('명확한 재확인에는 AI 호출 불필요'))
+    assert try_edit(state,'3월 보일러 가동률 50%',use_llm=True,config=object())['clarification']
+    assert try_edit(state,'평가기간 3년',use_llm=True,config=object())['clarification']['choices']

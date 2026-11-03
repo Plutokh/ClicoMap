@@ -12,6 +12,7 @@ def inject():
     [data-testid="stBottom"]>div {{max-width:1100px;margin:0 auto;padding:6px 24px 8px;}}
     [data-testid="stBottomBlockContainer"] {{padding:0!important;}}
     body:has(.st-key-cw_shell) [data-testid="stMainBlockContainer"] {{padding-top:8px!important;padding-bottom:4px!important;}}
+    body:has(.st-key-cw_shell) [data-testid="stMainBlockContainer"]>[data-testid="stVerticalBlock"] {{gap:.25rem;}}
     body:has(.st-key-cw_shell) [data-testid="stHeader"] {{display:none;}}
     [data-testid="stBottom"] [data-testid="stChatInput"] {{border:1.5px solid {p['accent']};border-radius:18px;background:{p['surface']};box-shadow:0 -4px 28px #173c4812;min-height:64px;}}
     [data-testid="stBottom"] textarea {{font-size:15px!important;line-height:1.7!important;}}
@@ -39,7 +40,7 @@ def inject():
     .st-key-cw_shell [data-testid="stChatMessage"] {{border-radius:16px;}}
     .st-key-cw_welcome [data-testid="stButton"] button {{min-height:70px;text-align:left;justify-content:flex-start;padding:14px 18px;background:{p['surface']};border-color:{p['border']};border-radius:14px;}}
     .st-key-cw_choices [data-testid="stButton"] button {{border-radius:20px;font-size:12px;}}
-    .st-key-cw_shell [data-testid="stSegmentedControl"] {{margin:10px 0 16px;}}
+    .st-key-cw_shell [data-testid="stSegmentedControl"] {{margin:4px 0;}}
     .cw-footnote {{font-size:11px;line-height:1.7;color:{p['text_faint']};text-align:center;margin-top:10px;}}
     .cw-board-top {{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 12px;}}
     .cw-board-kicker {{font-size:10px;font-weight:700;letter-spacing:.12em;color:{p['accent']};}}

@@ -8,8 +8,23 @@ from clicomap.planning.policy_pathways import months, validate_request
 PUBLIC = '공개 참고 근거로 계획 만들기'
 
 
+class UnsplitChanges(ValueError):
+    """Only clause splitting, not missing values, benefits from quoted LLM help."""
+
+
 def month_indices(text, request):
     clock=months(request['start'],request['months'])
+    cycle=re.search(r'매\s*(\d+)\s*개월\s*(?:마다|간격)',text)
+    if cycle:
+        step=int(cycle[1])
+        if not 1<=step<=120:raise ValueError('반복 간격은 1~120개월로 알려주세요.')
+        origin=re.search(r'(20\d{2})\s*년\s*(\d{1,2})\s*월',text)
+        if origin:
+            start=f'{origin[1]}-{int(origin[2]):02d}'
+            if start not in clock:raise ValueError('평가 기간 안의 반복 시작 월을 알려주세요.')
+        elif '계획 시작부터' in text:start=request['start']
+        else:raise ValueError('반복을 시작할 연도와 월을 알려주세요.')
+        return list(range(clock.index(start),len(clock),step))
     pattern=r'(20\d{2})\s*(?:년\s*(\d{1,2})\s*월|-(\d{2})(?!\d))'
     explicit=[(m[1],m[2] or m[3]) for m in re.finditer(pattern,text)]
     if explicit:
@@ -65,6 +80,15 @@ def edit_request(request,text):
     changes=[]
     clauses=[clause.strip() for clause in re.split(r'[;\n]|그리고',text) if clause.strip()]
     for clause in clauses:
+        from .pathway_horizon import resize
+        resized=resize(edited,clause)
+        if resized is not None:
+            edited=resized
+            changes.append(clause)
+            continue
+        fields=re.findall(r'예산|가동률|참여율|효과\s*(?:지연|시차)',clause)
+        if len(fields)>1 or len(re.findall(r'\d+(?:\.\d+)?\s*%',clause))>1 or len(re.findall(r'\d+\s*(?:대|개소|곳)',clause))>1:
+            raise UnsplitChanges('여러 변경 조건이 한 문장에 있습니다. 정책·적용 월·값을 구분해서 알려주세요.')
         if re.search(r'말고|아니라|취소|하지\s*마',clause):
             raise ValueError('최종 적용할 조건만 다시 알려주세요. 이전 변경은 적용하지 않았습니다.')
         if re.search(r'(?:^|[\s:])[-−]\s*\d|(?:예산|가동률|참여율|상한)\s*[-−]\s*\d',clause):
@@ -103,13 +127,16 @@ def edit_request(request,text):
                 if re.search(r'중단|금지|안\s*해|하지\s*않|쉬',clause):
                     for policy in policies:
                         for index in indices:policy['capacity'][index]=0
-                elif '만' in clause:
+                elif re.search(r'월(?:에)?만',clause):
                     # Reopen selected months using the original ceiling, then close
                     # other months. Existing installed cohorts keep their duty.
                     for policy in policies:
                         ceiling=max(policy['capacity'])
                         for index in range(edited['frozen_months'],edited['months']):
                             policy['capacity'][index]=ceiling if index in indices else 0
+                        count=re.search(r'(\d+)\s*(?:대|개소|곳)',clause)
+                        if count:
+                            for index in indices:policy['orders'][index]=int(count[1])
                 else:
                     count=re.search(r'(\d+)\s*(?:대|개소|곳)',clause)
                     if count is None:raise ValueError('월별 설치 상한을 몇 대·개소로 바꿀까요?')
@@ -117,6 +144,9 @@ def edit_request(request,text):
                         for index in indices:
                             if re.search(r'상한|최대|가능',clause):policy['capacity'][index]=int(count[1])
                             else:policy['orders'][index]=int(count[1])
+                        if re.search(r'매\s*\d+\s*개월\s*(?:마다|간격)',clause) and not re.search(r'상한|최대|가능',clause):
+                            for index in range(min(indices),edited['months']):
+                                if index not in indices:policy['orders'][index]=0
             else:
                 raise ValueError('예산·설치 월/상한·가동률·참여율·효과 지연 중 바꾸려는 조건을 구체적으로 알려주세요.')
         changes.append(clause)
@@ -154,15 +184,20 @@ def llm_clauses(text,request,config):
 def try_edit(state,text,*,use_llm=False,config=None):
     request=(state or {}).get('fields',{}).get('pathway_request')
     pending=(state or {}).get('fields',{}).get('pending_pathway_edit')
-    if not request or not (pending or re.search(r'예산|설치|발주|시공|가동률|참여율|효과\s*(?:지연|시차)',text)):
+    if not request or not (pending or re.search(r'예산|설치|발주|시공|가동률|참여율|효과\s*(?:지연|시차)|(?:평가|계획)\s*기간',text)):
         return None
     if re.search(r'새\s*질문|처음부터',text):return None
     from .pathway_conversation import calculate
     s=deepcopy(state)
+    if pending and text.strip()=='기간 변경 취소':
+        s=calculate(s,request)
+        s['messages'][-2]['content']=text
+        s['messages'][-1]['content']='기간 변경을 취소하고 기존 계획을 유지했습니다.\n\n'+s['result']['summary']
+        return s
     command=pending+' '+text if pending else text
     try:
         try:updated,changes=edit_request(request,command)
-        except ValueError:
+        except UnsplitChanges:
             if not use_llm or config is None or pending:raise
             updated,changes=edit_request(request,llm_clauses(command,request,config))
     except ValueError as error:
@@ -171,7 +206,7 @@ def try_edit(state,text,*,use_llm=False,config=None):
         if state.get('result'):
             s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=state['result'])])[-10:]
         s['revision']+=1
-        s['clarification']=dict(prompt=str(error),choices=[],reason='기존 계획을 보존하고 변경할 조건을 확인합니다.')
+        s['clarification']=dict(prompt=str(error),choices=getattr(error,'choices',[]),reason='기존 계획을 보존하고 변경할 조건을 확인합니다.')
         s['fields']['pending_pathway_edit']=command
         s['messages'].extend([dict(role='user',content=text),dict(role='assistant',content=str(error))])
         return s
