@@ -56,8 +56,8 @@ def validate_request(request):
     return r
 
 
-def _matrices(r):
-    m=v1._matrices(_legacy(r));n=r['months'];m['policy_fixedcosts']={}
+def _matrices(r,*,cohort=v1._cohort):
+    m=v1._matrices(_legacy(r),cohort=cohort);n=r['months'];m['policy_fixedcosts']={}
     for pi,p in enumerate(r['policies']):
         fixed_existing=np.zeros(n)
         def maintenance(commissioned):
@@ -67,7 +67,7 @@ def _matrices(r):
             m['costs'][:,j]+=extra;m['op'][:,j]+=extra
         for old in p['existing']:
             extra=maintenance(-old['age_months'])*old['quantity']
-            fixed_existing+=v1._cohort(p,0,n,m['clock'],m['cases'],old)[0]*old['quantity']+extra
+            fixed_existing+=cohort(p,0,n,m['clock'],m['cases'],old)[0]*old['quantity']+extra
             m['fixedcost']+=extra;m['fixedop']+=extra
         m['policy_fixedcosts'][p['id']]=fixed_existing
     return m
@@ -122,7 +122,7 @@ def _adaptive_solve(r,m,budget,events):
         for pi,p in enumerate(staged['policies']):p['orders'][:cutoff]=[int(v) for v in previous[pi*m['n']:pi*m['n']+cutoff]]
         staged['frozen_months']=max(staged['frozen_months'],cutoff)
         if event['triggered']:current[event['from_month']:]=np.floor(current[event['from_month']:]*event['budget_multiplier'])
-        q,solver=_solve(staged,_matrices(staged),current)
+        q,solver=_solve(staged,_matrices(staged,cohort=m.get('cohort',v1._cohort)),current)
         stages.append(dict(known_through_month=event['at_month'],status=solver['status'],observation_basis=event['basis'],fixed_prefix={p['id']:p['orders'][:cutoff] for p in staged['policies']}))
     if q is None:
         fixed=np.array([0 if v is None else v for p in staged['policies'] for v in p['orders']],dtype=int)
@@ -130,8 +130,8 @@ def _adaptive_solve(r,m,budget,events):
     return q,{**solver,'method':'rolling_horizon_cohort_milp_fiscal_v2','stages':stages}
 
 
-def assess(request):
-    r=validate_request(request);m=_matrices(r);budget,events=v1._budget_rules(r);n=r['months']
+def assess(request,*,cohort=v1._cohort):
+    r=validate_request(request);m=_matrices(r,cohort=cohort);budget,events=v1._budget_rules(r);n=r['months']
     if r['mode']=='evaluate':q=np.array([v for p in r['policies'] for v in p['orders']],dtype=int);solver=dict(status='specified_schedule',method='cohort_simulation_fiscal_v2')
     else:q,solver=_adaptive_solve(r,m,budget,events)
     diagnostic=q is None or solver.get('remaining_plan_infeasible',False)
@@ -140,7 +140,7 @@ def assess(request):
     for pi,p in enumerate(fixed['policies']):p['orders']=[int(v) for v in q[pi*n:(pi+1)*n]]
     # Replay the unchanged physical kernel with fixed orders, then replace only
     # fiscal quantities. v1 records and hashes themselves are never rewritten.
-    doc=v1.assess(fixed);doc.pop('seal');doc.update(schema=2,model=VERSION,request=r,solver=solver)
+    doc=v1.assess(fixed,cohort=cohort);doc.pop('seal');doc.update(schema=2,model=VERSION,request=r,solver=solver)
     costs=m['costs']@q+m['fixedcost'];operation=m['op']@q+m['fixedop'];cash=0.;expired=0.
     violations=[v for v in doc['violations'] if v['kind']!='budget']
     for t,row in enumerate(doc['monthly']):

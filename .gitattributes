@@ -203,3 +203,29 @@ clicomap/research_validation/weather_fusion.py text eol=lf
 clicomap/research_validation/weather_fusion_evaluation.py text eol=lf
 tests/test_weather_fusion_inputs.py text eol=lf
 docs/WEATHER_FUSION_VALIDATION_2026-11-05.md text eol=lf
+
+# Versioned order-vintage response inputs and exact legacy numerical replays.
+data/cohort_scope/2026-11-05/** -text -whitespace
+clicomap/planning/policy_pathways.py text eol=lf
+clicomap/planning/policy_pathways_v2.py text eol=lf
+clicomap/planning/policy_pathways_v3.py text eol=lf
+clicomap/planning/policy_pathways_v4.py text eol=lf
+clicomap/planning/policy_pathways_v5.py text eol=lf
+clicomap/planning/pathway_service.py text eol=lf
+clicomap/planning/pathway_comparison.py text eol=lf
+clicomap/assistant/pathway_cohorts.py text eol=lf
+clicomap/assistant/pathway_conversation.py text eol=lf
+clicomap/assistant/pathway_edits.py text eol=lf
+clicomap/assistant/pathway_fiscal.py text eol=lf
+clicomap/assistant/pathway_funds.py text eol=lf
+clicomap/assistant/pathway_intake.py text eol=lf
+clicomap/assistant/pathway_performance.py text eol=lf
+clicomap/assistant/pathway_source_funds.py text eol=lf
+clicomap/reporting/policy_pathways.py text eol=lf
+clicomap/dashboard/policy_pathway_workspace.py text eol=lf
+scripts/research/audit_cohort_scope.py text eol=lf
+scripts/research/check_cohort_scope.py text eol=lf
+tests/test_cohort_response.py text eol=lf
+tests/test_cohort_conversation.py text eol=lf
+tests/test_cohort_scope_ui.py text eol=lf
+docs/COHORT_RESPONSE_SCOPE_2026-11-05.md text eol=lf

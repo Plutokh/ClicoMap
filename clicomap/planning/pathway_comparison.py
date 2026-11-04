@@ -1,6 +1,6 @@
 """Explicit counterfactual input transformations, never a hidden budget waiver."""
 from copy import deepcopy
-from .pathway_service import assess
+from .pathway_service import assess,fiscal_schema
 
 OPTIONS={
  'flat_budget':('연차 균등 교부 참고안','기초 예산 총액을 각 연차에 균등 교부하는 별도 재원 가정. 원래 연차별 한도를 충족하는 안이라는 뜻이 아님.'),
@@ -20,7 +20,7 @@ def requests(request,options):
             else:
                 count=(n+11)//12;unit=total//count
                 for y in range(count):r['budget_krw'][y*12]=unit+(total%count if y==count-1 else 0)
-            if r.get('schema',1)>=3:
+            if fiscal_schema(r)>=3:
                 for fund in r['funds']:
                     amount=sum(fund['grants_krw']);fund['grants_krw']=[0]*n
                     if flag=='front_budget':fund['grants_krw'][0]=amount
@@ -33,6 +33,9 @@ def requests(request,options):
                 r['provenance'].setdefault('conversation_assumptions',[]).append(basis)
         elif flag=='zero_lag':
             for p in r['policies']:p['lag_months']=0
+            if r.get('schema')==5:
+                for profile in r['cohort_response']:
+                    profile['lag_months']=0;profile['basis']+=' / '+basis
         elif flag=='without_rule':r['rules']=[];r['observations']=[]
         out.append(dict(id=flag,name=name,basis=basis,request=r))
     return out

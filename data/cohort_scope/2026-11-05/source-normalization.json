@@ -1,0 +1,11 @@
+{
+  "reason": "Only CRLF to LF source normalization for byte-stable Git checkout; Python source tokens and every character except line endings are preserved. Release numerical evidence is not rewritten.",
+  "files": {
+    "clicomap\\dashboard\\policy_pathway_workspace.py": {
+      "release_sha256": "164b731e64665e0b58d70056a2265bd146c49265c58ceebe1eab047780ffccd1",
+      "current_sha256": "b31c8af8be0c693f8bc42ae29ba597094fbe165be5c8475dcf6269851abaab6a",
+      "original_snapshot": "definitions\\policy-pathway-workspace-release-crlf.py",
+      "conversion": "CRLF_to_LF_only"
+    }
+  }
+}

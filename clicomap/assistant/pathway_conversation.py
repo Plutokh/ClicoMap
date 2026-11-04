@@ -46,6 +46,7 @@ def intake(text):
     timing={};timing_spans=[]
     from .pathway_intake import TIMING as patterns,AMBIGUOUS_RESPONSE
     timing_spans.extend(m.span() for m in re.finditer(AMBIGUOUS_RESPONSE,text))
+    timing_spans.extend(m.span() for m in re.finditer(r'준공\s*후\s*\d+\s*개월',text))
     for key,pattern in patterns.items():
         matches=list(re.finditer(pattern,text));timing_spans.extend(m.span() for m in matches)
         values=[float(m[1])*(12 if key=='life_months' and m[2]=='년' else 1) for m in matches]
@@ -109,7 +110,8 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
     windows=re.findall(r'(매년\s*(?:\d{1,2}\s*[,·와과]\s*)*\d{1,2}\s*월.{0,30}?(?:설치|발주)(?:해줘|하기|한다)?)',text)
     if windows:draft['execution_commands']=windows
     from .pathway_edits import PUBLIC
-    if text==PUBLIC:
+    scope_confirmation=bool(previous_fields.get('pathway_draft',{}).get('pending_cohort_scope') and text.strip()=='신규 설치분만')
+    if text==PUBLIC or scope_confirmation:
         from clicomap.planning.pathway_evidence import public_request
         start=draft.get('start')
         budgets=[draft['annual_budgets'].get(y,draft['annual_budgets'].get(str(y))) for y in range(draft.get('years',3))]
@@ -141,10 +143,12 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
                     calculated=calculate(s,req)
                 except ValueError as error:
                     if applied:s['fields']['pathway_request']=req
-                    s['clarification']=dict(prompt=str(error),choices=[],reason='원문 조건을 생략하지 않고 계산 범위·근거를 확인합니다.')
+                    if getattr(error,'operation_keys',None):draft['pending_cohort_scope']=dict(keys=error.operation_keys)
+                    choices=['신규 설치분만'] if getattr(error,'operation_keys',None) else getattr(error,'choices',[])
+                    s['clarification']=dict(prompt=str(error),choices=choices,reason='원문 조건을 생략하지 않고 계산 범위·근거를 확인합니다.')
                     s['messages'].append(dict(role='assistant',content=str(error)))
                     return s
-                calculated['messages'][-2]['content']=PUBLIC
+                calculated['messages'][-2]['content']=text
                 return calculated
     start_match=re.search(r'(20\d{2})\s*년\s*(?:(\d{1,2})\s*월)?\s*(?:부터|시작)',text)
     if start_match and (not draft.get('start') or re.search(r'(?:계획|평가)\s*시작|시작\s*월',text)):

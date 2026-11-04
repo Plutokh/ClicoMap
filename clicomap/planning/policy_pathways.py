@@ -164,20 +164,20 @@ def _cohort(p,order,n,clock,cases,existing=None):
                 effects[ci,si,t]=base*multiplier
     return cost,oper,effects,known
 
-def _matrices(r):
+def _matrices(r,*,cohort=_cohort):
     n=r['months'];clock=months(r['start'],n);policies=r['policies'];cases=sorted(policies[0]['effects_annual_kg']);count=n*len(policies)
     costs=np.zeros((n,count));op=np.zeros_like(costs);effects=np.zeros((len(cases),len(SPECIES),n,count));known=[];fixedcost=np.zeros(n);fixedop=np.zeros(n);fixedeffect=np.zeros((len(cases),len(SPECIES),n));fixedknown=[];bounds=[]
     for pi,p in enumerate(policies):
         policy_known=None
         for t in range(n):
-            j=pi*n+t;c,o,e,k=_cohort(p,t,n,clock,cases);costs[:,j]=c;op[:,j]=o;effects[:,:,:,j]=e;policy_known=k
+            j=pi*n+t;c,o,e,k=cohort(p,t,n,clock,cases);costs[:,j]=c;op[:,j]=o;effects[:,:,:,j]=e;policy_known=k
             limit=math.floor(p['capacity'][t]*p['participation'][t]+1e-10)
             value=p['orders'][t];bounds.append((0,limit) if value is None else (value,value))
         known.append(policy_known)
         for old in p['existing']:
-            c,o,e,k=_cohort(p,0,n,clock,cases,old);q=old['quantity'];fixedcost+=c*q;fixedop+=o*q;fixedeffect+=e*q
+            c,o,e,k=cohort(p,0,n,clock,cases,old);q=old['quantity'];fixedcost+=c*q;fixedop+=o*q;fixedeffect+=e*q
             if q:fixedknown.append(k)
-    return dict(n=n,clock=clock,cases=cases,costs=costs,op=op,effects=effects,known=known,fixedcost=fixedcost,fixedop=fixedop,fixedeffect=fixedeffect,fixedknown=fixedknown,bounds=bounds)
+    return dict(n=n,clock=clock,cases=cases,costs=costs,op=op,effects=effects,known=known,fixedcost=fixedcost,fixedop=fixedop,fixedeffect=fixedeffect,fixedknown=fixedknown,bounds=bounds,cohort=cohort)
 
 def _constraints(r,m,budget):
     n=m['n'];nv=len(m['bounds']);rows=[];low=[];high=[]
@@ -200,7 +200,7 @@ def _constraints(r,m,budget):
                 for pi in selected:
                     p=r['policies'][pi]
                     for old in p['existing']:
-                        _,_,e,_=_cohort(p,0,n,m['clock'],m['cases'],old);existing+=max(0,e[ci,si,t])*old['quantity']
+                        _,_,e,_=m.get('cohort',_cohort)(p,0,n,m['clock'],m['cases'],old);existing+=max(0,e[ci,si,t])*old['quantity']
                 add(row,hi=bound['monthly_kg'][t]-existing)
     return rows,low,high
 
@@ -251,7 +251,7 @@ def _adaptive_solve(r,m,budget,events):
             for t in range(cutoff):p['orders'][t]=int(previous[pi*m['n']+t])
         staged['frozen_months']=max(staged['frozen_months'],cutoff)
         if event['triggered']:current[event['from_month']:]=np.floor(current[event['from_month']:]*event['budget_multiplier'])
-        stage_matrix=_matrices(staged);q,solver=_solve(staged,stage_matrix,current)
+        stage_matrix=_matrices(staged,cohort=m.get('cohort',_cohort));q,solver=_solve(staged,stage_matrix,current)
         stages.append(dict(known_through_month=event['at_month'],status=solver['status'],observation_basis=event['basis'],fixed_prefix={p['id']:p['orders'][:cutoff] for p in staged['policies']}))
     if q is None:
         # Return committed installations as a diagnostic, never pretend an
@@ -260,8 +260,8 @@ def _adaptive_solve(r,m,budget,events):
         return fixed,{**solver,'method':'rolling_horizon_cohort_milp','stages':stages,'remaining_plan_infeasible':True}
     return q,{**solver,'method':'rolling_horizon_cohort_milp','stages':stages}
 
-def assess(request):
-    r=validate_request(request);budget,events=_budget_rules(r);m=_matrices(r);n=m['n'];npoli=len(r['policies'])
+def assess(request,*,cohort=_cohort):
+    r=validate_request(request);budget,events=_budget_rules(r);m=_matrices(r,cohort=cohort);n=m['n'];npoli=len(r['policies'])
     if r['mode']=='evaluate':q=np.array([v for p in r['policies'] for v in p['orders']],dtype=int);solver=dict(status='specified_schedule',method='cohort_simulation')
     else:q,solver=_adaptive_solve(r,m,budget,events)
     diagnostic=q is None or solver.get('remaining_plan_infeasible',False)

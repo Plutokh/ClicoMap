@@ -104,6 +104,10 @@ def merge(draft,text):
     return r
 
 
+from .pathway_cohorts import preserve_response
+
+
+@preserve_response
 def apply(request,draft,*,preview=False):
     state=draft.get('source_funding')
     if not state:return deepcopy(request)

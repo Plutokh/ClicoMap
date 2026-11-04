@@ -85,6 +85,14 @@ def edit_request(request,text):
     changes=[]
     clauses=[clause.strip() for clause in re.split(r'[;\n]|그리고',text) if clause.strip()]
     for clause in clauses:
+        from .pathway_cohorts import edit_response
+        scoped=edit_response(edited,clause)
+        if scoped is not None:
+            edited,note=scoped;changes.append(note);continue
+        if edited.get('schema')==5:
+            from clicomap.planning.policy_pathways_v5 import legacy,preserve
+            base,notes=edit_request(legacy(edited),clause)
+            edited=preserve(edited,base);changes.extend(notes);continue
         if re.search(r'후보(?:에서|를|는)?\s*(?:제외|빼)',clause):
             remainder=clause
             for policy in edited['policies']:remainder=remainder.replace(policy['name'],'')
@@ -246,7 +254,7 @@ def llm_clauses(text,request,config):
         if position<0:raise ValueError('변경 구절의 순서와 중복을 확인하지 못했습니다.')
         cursor=position+len(quote)
         remainder=remainder.replace(quote,'',1)
-    if re.search(r'\d|예산|정책|보일러|버스|매년|전체|중단|만|가동|참여|설치|효과|지연',remainder):
+    if re.search(r'\d|예산|정책|보일러|버스|매년|전체|중단|만|가동|참여|설치|효과|지연|기존|신규|확정|발주|이후|부터',remainder):
         raise ValueError('AI가 일부 조건을 빠뜨렸습니다. 변경할 조건을 한 문장씩 알려주세요.')
     return ';'.join(quotes)
 
@@ -284,6 +292,20 @@ def try_edit(state,text,*,use_llm=False,config=None):
             return keys
         old_keys,new_keys=identities(pending),identities(text)
         old_fields=re.findall(r'예산|가동률|참여율|효과\s*(?:지연|시차)|설치\s*준비|준비\s*기간|시간상수|수명|적격\s*재고|시공\s*상한',pending)
+        # A rejected negative/decimal response value has no valid collected
+        # operation. Accept a complete same-policy correction without retaining
+        # the invalid number, but do not erase a separately stated start date.
+        if not old_keys and len(old_fields)==1:
+            from .pathway_intake import TIMING
+            for field,marker in [('lag_months',r'효과\s*(?:지연|시차)'),('ramp_months',r'시간상수')]:
+                if re.search(marker,pending) and re.search(TIMING[field],text):
+                    old_dates=re.findall(r'20\d{2}\s*년\s*\d{1,2}\s*월',pending)
+                    try:
+                        before={p['id'] for p in selected_policies(pending,request)}
+                        after={p['id'] for p in selected_policies(text,request)}
+                    except ValueError:continue
+                    if len(before)==1 and before==after and all(date in text for date in old_dates):
+                        old_keys={(field,next(iter(before)))};new_keys=old_keys
         if len(old_keys)==1 and new_keys==old_keys and len(old_fields)<=1 and not re.search(r'[;\n]|그리고',pending) and pending.count('%')<=1:
             try:edit_request(request,text)
             except ValueError:pass

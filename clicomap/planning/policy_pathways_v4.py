@@ -136,8 +136,8 @@ def _adaptive(r,m,grants,events,components):
     return q,x,{**solver,'method':'rolling_horizon_matching_v4','stages':stages},l
 
 
-def assess(request):
-    r=validate_request(request);r3=legacy(r);plain=v3._legacy(r3);m=v2._matrices(plain);components=cost_components(r,m)
+def assess(request,*,cohort=v1._cohort):
+    r=validate_request(request);r3=legacy(r);plain=v3._legacy(r3);m=v2._matrices(plain,cohort=cohort);components=cost_components(r,m)
     grants,events=accounts.events(r3)
     if r['mode']=='evaluate':
         q=np.array([v for p in r['policies'] for v in p['orders']],dtype=int);x,l=_allocate(r,m,grants,components,q)
@@ -149,7 +149,7 @@ def assess(request):
     draws,allocations,matching,minimum=ledgers(r,q,x,l,components)
     plain['mode']='evaluate';plain['observations']=[]
     for pi,p in enumerate(plain['policies']):p['orders']=[int(v) for v in q[pi*r['months']:(pi+1)*r['months']]]
-    doc=v2.assess(plain);doc.pop('seal');costs=[row['spend_krw'] for row in doc['monthly']]
+    doc=v2.assess(plain,cohort=cohort);doc.pop('seal');costs=[row['spend_krw'] for row in doc['monthly']]
     fund_rows,gaps,issues=accounts.ledger(r3,grants,draws,costs)
     violations=[v for v in doc['violations'] if v['kind']!='budget']+issues+allocation_violations(r,q,x,l,components)
     violations.extend(dict(kind='minimum_spend',target=x['target'],gap_krw=x['shortfall_krw']) for x in minimum if x['status']=='shortfall')

@@ -1,8 +1,10 @@
 """Explicit future branch indicators, separate from operational participation."""
 from copy import deepcopy
 import re
+from .pathway_cohorts import preserve_response
 
 
+@preserve_response
 def apply(request,operations,*,preview=False):
     from clicomap.planning.pathway_service import months,validate_request
     r=deepcopy(request);clock=months(r['start'],r['months'])

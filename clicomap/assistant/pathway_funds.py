@@ -63,6 +63,10 @@ def collect(text):
     return operations,issues,cleared
 
 
+from .pathway_cohorts import preserve_response
+
+
+@preserve_response
 def apply(request,operations,mode=None,source='allocation'):
     from clicomap.planning.policy_pathways_v3 import promote,validate_request
     r=deepcopy(request)

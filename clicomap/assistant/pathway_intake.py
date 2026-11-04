@@ -64,7 +64,12 @@ def collect(text):
                 scope=_scope(clause[:match.start()]);source=match[0]
                 command=(SCOPES.get(scope,'')+' '+source).strip()
                 value=float(match[1])*(12 if field=='life_months' and match[2]=='년' else 1)
-                add(field,scope,command,source,value=value)
+                period='constant'
+                if field in ('lag_months','ramp_months') and re.search(r'신규\s*(?:설치분?|발주분?|지원분?|설비|자산)|새로\s*(?:설치|발주|지원)',clause):
+                    command=source=clause
+                    date=re.search(r'(20\d{2})\s*년\s*(\d{1,2})\s*월',clause)
+                    if date:period='vintage:'+date[1]+'-'+date[2]
+                add(field,scope,command,source,period=period,value=value)
         # Conditional thresholds are not participation settings.
         conditional=bool(re.search(r'성과|미만|이상.*이면|실측|관측',clause) or '가정' in clause and not re.search(r'버스|보일러',clause))
         if not conditional:
@@ -177,6 +182,11 @@ def collect(text):
 def merge(draft,text):
     result=deepcopy(draft);patch=collect(text)
     operations=result.setdefault('literal_operations',{});issues=result.setdefault('literal_issues',{})
+    pending_scope=result.get('pending_cohort_scope')
+    if pending_scope and text.strip()=='신규 설치분만':
+        for key in pending_scope['keys']:
+            if key in operations:operations[key]['command']+=' 신규 설치분만'
+        result.pop('pending_cohort_scope',None)
     for key in patch['cleared']:issues.pop(key,None)
     if any(op.get('exclusion')=='earmark' for op in patch['operations'].values()):
         for key in list(operations):
@@ -223,6 +233,13 @@ def apply(request,draft,*,preview=False):
     from clicomap.planning.pathway_service import months,validate_request
     if draft.get('literal_issues') and not preview:raise ValueError(next(iter(draft['literal_issues'].values()))['prompt'])
     r=deepcopy(request);clock=months(r['start'],r['months']);ops=draft.get('literal_operations',{})
+    # Establish all existing cohorts before interpreting any timing operation;
+    # insertion order in the user's sentences must not change asset scope.
+    for op in ops.values():
+        if op['field']=='existing':
+            p=next((p for p in r['policies'] if p['id']==op['policy']),None)
+            if p is None:raise ValueError('기존 자산에 해당하는 정책 후보가 필요합니다.')
+            p['existing']=[{key:op[key] for key in ('quantity','age_months','activity_used')}]
     if 'carryover' in ops:r['carryover']=ops['carryover']['value']
     for field,value in draft.get('timing',{}).items():
         if not any(op.get('field')==field for op in ops.values()):
@@ -239,9 +256,14 @@ def apply(request,draft,*,preview=False):
         source=ops.get('fund_source',{}).get('source',next(iter(sources)) if len(sources)==1 else 'allocation')
         if len(sources)>1 and 'fund_source' not in ops:raise ValueError('전용 재원의 기존 배정과 추가 교부가 섞여 있습니다. 적용할 재원 출처를 구분해 주세요.')
         r=apply_funds(r,funds,ops.get('fund_mode',{}).get('carryover'),source=source)
-    for op in ops.values():
+    for key,op in ops.items():
         field=op['field']
-        if 'command' in op:r,_=edit_request(r,op['command'])
+        if 'command' in op:
+            try:r,_=edit_request(r,op['command'])
+            except ValueError as error:
+                from .pathway_cohorts import ScopeRequired
+                if isinstance(error,ScopeRequired):error.operation_keys=[key]
+                raise
         elif field=='carryover':r['carryover']=op['value']
         elif field=='existing':
             p=next((p for p in r['policies'] if p['id']==op['policy']),None)

@@ -118,8 +118,8 @@ def _adaptive(r,m,events):
     return q,draws,{**solver,'method':'rolling_horizon_accounts_v3','stages':stages},prefix
 
 
-def assess(request):
-    r=validate_request(request);plain=_legacy(r);m=v2._matrices(plain);n=r['months'];grants,events=accounts.events(r)
+def assess(request,*,cohort=v1._cohort):
+    r=validate_request(request);plain=_legacy(r);m=v2._matrices(plain,cohort=cohort);n=r['months'];grants,events=accounts.events(r)
     if r['mode']=='evaluate':
         q=np.array([v for p in r['policies'] for v in p['orders']],dtype=int);draws=_allocate(r,m,grants,q);solver=dict(status='specified_schedule',method='cohort_accounts_simulation_v3')
     else:q,draws,solver,_=_adaptive(r,m,events)
@@ -128,7 +128,7 @@ def assess(request):
         q=np.array([0 if v is None else v for p in r['policies'] for v in p['orders']],dtype=int);draws=_allocate(r,m,grants,q)
     plain['mode']='evaluate';plain['observations']=[]
     for pi,p in enumerate(plain['policies']):p['orders']=[int(v) for v in q[pi*n:(pi+1)*n]]
-    doc=v2.assess(plain);doc.pop('seal');costs=[m['spend_krw'] for m in doc['monthly']]
+    doc=v2.assess(plain,cohort=cohort);doc.pop('seal');costs=[m['spend_krw'] for m in doc['monthly']]
     rows,gaps,issues=accounts.ledger(r,grants,draws,costs)
     violations=[v for v in doc['violations'] if v['kind']!='budget']+issues
     for t,row in enumerate(doc['monthly']):
