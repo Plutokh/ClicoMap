@@ -10,8 +10,8 @@ NUMBERS = {'days', 'years', 'budget_million', 'minimum_tonnes', 'discount_pct', 
     'area_m2', 'height_m', 'volume_m3', 'initial_ug_m3', 'outside_ug_m3', 'hours',
     'air_h', 'penetration', 'deposition_h', 'source_ug_h', 'base_cadr', 'policy_cadr',
     'base_power_w', 'policy_power_w', 'tariff', 'quantity', 'base_content', 'policy_content',
-    'base_airborne', 'policy_airborne'}
-TEXT = {'region', 'start', 'group', 'objective', 'policy', 'specialist_kind', 'voc_basis', 'voc_program','excluded_policies','included_policies','decision_context','unmodeled_conditions','released_conditions'}
+    'base_airborne', 'policy_airborne','base_quantity','policy_quantity'}
+TEXT = {'region', 'start', 'group', 'objective', 'policy', 'specialist_kind', 'voc_basis', 'voc_program','voc_scope','quantity_unit','base_quantity_unit','policy_quantity_unit','excluded_policies','included_policies','decision_context','unmodeled_conditions','released_conditions'}
 TEXT.add('waived_conditions')
 TEXT.add('support_mode')
 TEXT.add('evidence_preference')
@@ -30,6 +30,9 @@ LABELS = {'days':'시행 일수','years':'평가 연수','budget_million':'총�
     'base_cadr':'기준 유효 CADR','policy_cadr':'대안 유효 CADR','base_power_w':'기준 전력','policy_power_w':'대안 전력','tariff':'전력단가',
     'quantity':'용제 사용량','base_content':'기준 VOC 함유량','policy_content':'대안 VOC 함유량','base_airborne':'기준 공기배출분율',
     'policy_airborne':'대안 공기배출분율','region':'대상 지역','start':'평가 시작일','group':'평가 유형','objective':'추천 기준','policy':'검토 정책',
+    'base_quantity':'기준 용제 사용량','policy_quantity':'대안 용제 사용량',
+    'quantity_unit':'공통 사용량 단위','base_quantity_unit':'기준 사용량 단위','policy_quantity_unit':'대안 사용량 단위',
+    'voc_scope':'VOC 평가 범위',
     'voc_basis':'VOC 단위체계','voc_program':'VOC 공개 사업','specialist_kind':'세부 모델'}
 SPECIALISTS = [
     ('heating', r'히트펌프|난방|온수'), ('boiler', r'보일러|연소|부하'),
@@ -53,6 +56,8 @@ from .capacity_intake import NUMBERS as CAPACITY_NUMBERS,TEXT as CAPACITY_TEXT,L
 NUMBERS.update(CAPACITY_NUMBERS);TEXT.update(CAPACITY_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(CAPACITY_LABELS)
 from .inventory_proxy_intake import TEXT as INVENTORY_PROXY_TEXT,LABELS as INVENTORY_PROXY_LABELS
 TEXT.update(INVENTORY_PROXY_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(INVENTORY_PROXY_LABELS)
+from .shore_intake import NUMBERS as SHORE_NUMBERS,TEXT as SHORE_TEXT,LABELS as SHORE_LABELS
+NUMBERS.update(SHORE_NUMBERS);TEXT.update(SHORE_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(SHORE_LABELS)
 from .feasibility_intake import TEXT as FEASIBILITY_TEXT,LABELS as FEASIBILITY_LABELS
 TEXT.update(FEASIBILITY_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(FEASIBILITY_LABELS)
 
@@ -67,7 +72,7 @@ def _money(text, label):
     return find_money(text,label)
 
 
-def local(text, regions, previous_route=None, today=None,*,portfolio_context=False):
+def local(text, regions, previous_route=None, today=None,*,portfolio_context=False,shore_context=False):
     t = text.replace('㎥', 'm3').replace('㎡', 'm2').replace('m³', 'm3').replace('m²', 'm2').replace('μ', 'µ').replace('ₓ','x').replace('₃','3')
     fields = {}; issues = []; route = None
     if re.search(r'지원.*(?:분석|정책)|뭘.*(?:할|계산)|사용법|도움말', t):route = 'help'
@@ -231,14 +236,40 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
     for key,pattern in patterns.items():
         v=_num(t,pattern)
         if v is not None:fields[key]=v
+    sided_quantity=False
+    for key,role in [('base_quantity','기준|기존'),('policy_quantity','대안|신규')]:
+        matches=list(re.finditer(r'(?:'+role+r')\s*(?:도료\s*|용제\s*)?사용량\s*(?:은|는|을|를|:)?\s*(-?[\d,.]+)\s*(L|리터|kg)',t,re.I))
+        sided_quantity=sided_quantity or bool(matches)
+        values={(float(m[1].replace(',','')),'kg' if m[2].lower()=='kg' else 'L') for m in matches}
+        if len(values)>1:
+            from .novice_language import InputIssue
+            issues.append(InputIssue(LABELS[key]+'에 서로 다른 값이 있습니다. 적용할 사용량과 단위를 하나로 알려주세요.',key,key+'_unit'))
+        elif values:fields[key],fields[key+'_unit']=values.pop()
+    if sided_quantity:fields.pop('quantity',None)
+    elif 'quantity' in fields:
+        unit=re.search(patterns['quantity'],t,re.I)[0]
+        fields['quantity_unit']='kg' if re.search('kg',unit,re.I) else 'L'
+    if route=='voc' or re.search(r'도료|용제|도장|VOC\s*함유',t,re.I):
+        if re.search(r'(?<![A-Za-z])g\s*/\s*L',t,re.I) and re.search(r'질량\s*%',t):
+            from .novice_language import InputIssue
+            issues.append(InputIssue('기준·대안의 함유량 단위체계가 다릅니다. 한 값을 다른 단위로 자동 간주하지 않습니다. 같은 g/L 또는 질량% 체계로 각각의 사용량·함유량을 알려주세요.','voc_basis'))
     if 'policy_cadr' not in fields and len(re.findall(r'CADR',t,re.I))==1 and 'base_cadr' not in fields:
         v=_num(t,r'CADR\s*(-?[\d,.]+)')
         if v is not None:fields['policy_cadr']=v
     if re.search(r'(?:양쪽|둘\s*다|전후|기준과\s*대안).*배출(?:분율|률)\s*(-?[\d.]+)\s*%',t):
         v=_num(t,r'배출(?:분율|률)\s*(-?[\d.]+)\s*%');fields.update(base_airborne=v,policy_airborne=v)
     if re.search(r'기준.*(?:청정기\s*없|CADR\s*0)',t):fields['base_cadr']=0.
-    if 'g/L' in t:fields['voc_basis']='volume'
+    if re.search(r'(?<![A-Za-z])g\s*/\s*L',t,re.I):fields['voc_basis']='volume'
     elif re.search(r'질량%|질량\s*%',t):fields['voc_basis']='mass'
+    invalid_voc=[]
+    for key in ('quantity','base_quantity','policy_quantity','base_content','policy_content','base_airborne','policy_airborne'):
+        upper=100 if key.endswith('_airborne') or key.endswith('_content') and fields.get('voc_basis')=='mass' else 1e12
+        if key in fields and not 0<=fields[key]<=upper:invalid_voc.append(key)
+    if invalid_voc:
+        from .novice_language import InputIssue
+        issues=[issue for issue in issues if not str(issue).startswith('비율은 0~100%')]
+        issue=InputIssue('VOC 입력의 허용 범위를 다시 확인해 주세요: '+', '.join(LABELS[k] for k in invalid_voc)+'. 사용량·함유량은0이상, 공기배출분율·질량함유율은0~100%입니다.',*invalid_voc)
+        issue.voc_recheck=True;issues.insert(0,issue)
     if route=='voc' or re.search(r'도료|용제|도장|VOC\s*함유',t,re.I):
         for key,pattern in [('auto','자동차|자동차도장'),('construction','건축'),('printing','인쇄'),('laundry','세탁')]:
             if re.search(pattern,t):fields['voc_program']=key;break
@@ -368,6 +399,22 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
     if context:
         fields['decision_context']=context
         if context=='observations':fields.pop('years',None);fields.pop('group',None)
+    from .shore_intake import extract as shore_extract,validate as shore_validate,Issue as ShoreIssue,CONFIRM as SHORE_CONFIRM,ENERGY as SHORE_ENERGY,TIME as SHORE_TIME,ENERGY_ONLY as SHORE_ENERGY_ONLY
+    active_shore=shore_context and (t in (SHORE_CONFIRM,SHORE_ENERGY,SHORE_TIME,SHORE_ENERGY_ONLY) or not re.search(r'새\s*질문|처음부터|다른\s*정책|보일러|난방|도로\s*(?:청소|정책|재비산|교통|통행|살수|먼지|규제)|차량|도료|실내|공사장',t))
+    if route=='shore' or active_shore:
+        shore_fields,shore_issues=shore_extract(t,context=active_shore)
+        from .evidence_intake import extract as shore_evidence
+        evidence_fields={key:value for key,value in shore_evidence(t).items() if key=='evidence_preference'}
+        fields.update(evidence_fields)
+        for key,value in shore_fields.items():
+            try:shore_validate({key:value})
+            except (ValueError,TypeError) as error:
+                shore_issues.insert(0,ShoreIssue(str(error),key))
+                issues=[issue for issue in issues if not str(issue).startswith('비율은 0~100%')]
+                break
+        fields.update(shore_fields);issues.extend(shore_issues)
+        if (shore_fields or evidence_fields) and (route in (None,'shore') or active_shore and fields.get('specialist_kind')=='boiler' or shore_context and t in (SHORE_CONFIRM,SHORE_ENERGY,SHORE_TIME,SHORE_ENERGY_ONLY)):
+            route='shore';fields.pop('specialist_kind',None)
     return route,fields,issues
 
 
@@ -385,7 +432,8 @@ def validate(fields, regions):
     if 'region' in fields and fields['region'] not in {r['code'] for r in regions}:raise ValueError('대상 시도·시군구를 다시 알려주세요.')
     for key,allowed in [('group',{'short','long'}),('objective',{'max_reduction','min_cost','min_unit_cost'}),
         ('primary_pollutant',set(SPECIES_KEYS)),('decision_context',{'health','equity','social_cost','observations','emissions_only','criteria_recheck'}),
-        ('policy',{'vehicle_restriction','industrial_operation','ev_transition','industrial_control'}),('voc_basis',{'volume','mass'})]:
+        ('policy',{'vehicle_restriction','industrial_operation','ev_transition','industrial_control'}),('voc_basis',{'volume','mass'}),
+        ('quantity_unit',{'L','kg'}),('base_quantity_unit',{'L','kg'}),('policy_quantity_unit',{'L','kg'}),('voc_scope',{'material_only'})]:
         if key in fields and fields[key] not in allowed:raise ValueError('지원하는 정책·단위 범위를 다시 확인해 주세요.')
     if 'start' in fields and date.fromisoformat(fields['start']).isoformat()!=fields['start']:raise ValueError('시작일을 YYYY-MM-DD로 알려주세요.')
     from .policy_constraints import unpack,POLICIES
@@ -417,6 +465,8 @@ def validate(fields, regions):
     from .inventory_proxy_intake import validate as validate_inventory_proxy
     from .feasibility_intake import validate as validate_feasibility
     validate_fields(fields);validate_focus(fields);validate_capacity(fields);validate_inventory_proxy(fields);validate_feasibility(fields)
+    from .shore_intake import validate as validate_shore
+    validate_shore(fields)
 
 
 def llm_patch(text, context, regions, config):
@@ -427,11 +477,11 @@ def llm_patch(text, context, regions, config):
         'required':['key','value','quote'],'additionalProperties':False}}},'required':['route','updates'],'additionalProperties':False}
     # Only literal region matches are admissible below. Sending every municipality
     # when the question has no location adds latency without usable evidence.
-    local_route,local_fields,local_issues=local(text,regions)
+    local_route,local_fields,local_issues=local(text,regions,shore_context=bool(context.get('shore_mode')))
     named_region=local_fields.get('region')
     candidate_regions=[r for r in regions if r['code']==named_region]
     portfolio_intent=local_route=='portfolio' or local_route is None and bool({'portfolio_goal','execution_mode','bus_capacity','boiler_capacity'}&context.keys())
-    intake_fields=FIELDS-{'support_mode','evidence_preference'}-CALENDAR_NUMBERS-CALENDAR_TEXT-CAPACITY_TEXT-CAPACITY_NUMBERS-INVENTORY_PROXY_TEXT-FEASIBILITY_TEXT
+    intake_fields=FIELDS-{'support_mode','evidence_preference'}-CALENDAR_NUMBERS-CALENDAR_TEXT-CAPACITY_TEXT-CAPACITY_NUMBERS-INVENTORY_PROXY_TEXT-FEASIBILITY_TEXT-SHORE_NUMBERS-SHORE_TEXT
     if portfolio_intent:
         intake_fields=(PORTFOLIO_NUMBERS|PORTFOLIO_TEXT|{'region','start','years','days','budget_million','objective','minimum_tonnes','primary_pollutant'}|
             {key+'_minimum_tonnes' for key in SPECIES_KEYS.values()})-{'portfolio_basis','portfolio_menu','budget_scope','capacity_mode','uptake_basis','boiler_applicants','cost_detail'}
@@ -464,6 +514,9 @@ def llm_patch(text, context, regions, config):
     protected.update({'unmodeled_conditions','released_conditions','waived_conditions','support_mode'})
     protected.update(CALENDAR_NUMBERS|CALENDAR_TEXT|{'evidence_preference'})
     protected.update(FUND_NUMBERS|FUND_TEXT|FOCUS_TEXT)
+    protected.update(SHORE_NUMBERS|SHORE_TEXT)
+    protected.update({'base_quantity','policy_quantity','quantity_unit','base_quantity_unit','policy_quantity_unit','voc_scope'})
+    if {'base_quantity','policy_quantity'}&local_fields.keys():protected.add('quantity')
     if local_fields.get('funding_mode'):protected.add('budget_million')
     if local_fields.get('calendar_mode') and {'period_months','calendar_end','calendar_recheck'}&local_fields.keys():protected.update({'years','days'})
     for item in result['updates']:

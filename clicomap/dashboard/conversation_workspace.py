@@ -348,6 +348,11 @@ def _result(result,review=None):
         from .policy_pathway_workspace import render_result
         render_result(result);_downloads(result,back=True)
         return
+    if result['kind'] in ('shore','voc'):
+        validate_result(result)
+        from .compact_domain_result import render as render_domain
+        render_domain(result);_downloads(result,back=True,conditions=True)
+        return
     if result['kind']=='capacity':
         from .compact_review_board import capacity as render
         if review is None:review=_capture_review(result,st.session_state.get('cw_state',{}).get('extraction'))
@@ -543,7 +548,7 @@ def render():
         if view=='대화':_interpretation(state)
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else 'AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
-        if view not in ('내일 농도','대기·건강') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam')):
+        if view not in ('내일 농도','대기·건강') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc')):
             st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)

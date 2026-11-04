@@ -14,7 +14,7 @@ CAPABILITIES = [
     dict(id='comparison', label='정책 후보 통합 비교', description='차량 운행제한·사업장 가동조정·전기차 전환·산업 저감시설', outputs=['9종 공동 배출 원장','물질별 목표·예산','정책별 순현재비용'],mode='auto'),
     dict(id='indoor', label='보완 검토 · 공공시설 실내 노출 보호',description='취약계층 이용시설 등의 환기·정화 운전 조건 비교. 지역 대기배출 저감과 다른 지표',outputs=['체적','조건부 실내 농도 시계열','전력비 차이'],mode='auto'),
     dict(id='voc', label='도료·용제 VOC',description='함유량·공기배출 물질수지와 국내 사업 산정자료',outputs=['함유 VOC','조건부 방출량','공개 산정'],mode='auto'),
-    dict(id='shore', label='육상전력 공개 기록',description='나라호 2019~2023년 전력·요금 기록',outputs=['사용 전력','보고 요금','전력당 보고 요금'],mode='auto'),
+    dict(id='shore',label='육상전력 운전 비교',description='자체 수요·부하별 제조사 곡선의 조건부 연료·에너지비·순NOx 비교와 나라호 2019~2023년 공개 기록',outputs=['부하별 연료·시간','운전 에너지비·NOx 목표','가정·전체 사업비 경계'],mode='auto'),
     dict(id='specialist',label='세부 정책 모델',description='보일러·히트펌프·차량군·도로 먼지·조리매연·농축산·과거 관측',outputs=['분야별 모델과 근거','입력 조건에 따른 계산'],mode='specialist')]
 
 
@@ -229,12 +229,29 @@ def voc(f,r,question,today):
     from clicomap.planning.voc import assess
     from clicomap.reporting.voc import summary,result_rows
     if 'voc' not in r:raise NeedInput('VOC 근거 자료를 불러오지 못했습니다.')
-    source=r['voc'];material=any(k in f for k in ('quantity','base_content','policy_content'))
+    source=r['voc'];material=any(k in f for k in ('quantity','base_quantity','policy_quantity','base_content','policy_content'))
     if material:
-        _required(f,['quantity','base_content','policy_content','voc_basis'],dict(quantity='사용량(L 또는 kg)',base_content='기준 제품 함유량',policy_content='대안 제품 함유량',voc_basis='함유량 단위(g/L 또는 질량%)'))
+        if f.get('budget_million') is not None and f.get('voc_scope')!='material_only':
+            raise NeedInput('이 현장의 실제 설치·운영비가 없어 예산 내 투자 가능성이나 최적 규모를 판정하지 못합니다. 원래 예산을 보존하고 물질수지만 별도로 비교할까요?',['전체 사업비 판단과 별도로 VOC 물질수지만 비교'])
+        from .conversation_parse import SPECIES_KEYS
+        targets={species:f[key+'_minimum_tonnes'] for species,key in SPECIES_KEYS.items() if f.get(key+'_minimum_tonnes') is not None}
+        if f.get('minimum_tonnes') is not None:
+            if not f.get('primary_pollutant'):raise NeedInput('최소 감축 목표가 어느 물질의 조건인지 알려주세요. VOC 함유량과 공기방출량·PM2.5는 다른 지표입니다.')
+            targets[f['primary_pollutant']]=f['minimum_tonnes']
+        if set(targets)-{'VOC'}:raise NeedInput(', '.join(sorted(set(targets)-{'VOC'}))+' 목표는 보존했지만 이 물질수지로 충족을 판정할 수 없습니다. 함유 VOC 감소를 다른 물질의 감축으로 대체하지 않습니다.')
+        quantities={prefix:f.get(prefix+'_quantity',f.get('quantity')) for prefix in ('base','policy')}
+        for prefix,label in [('base','기준'),('policy','대안')]:
+            if quantities[prefix] is None:raise NeedInput(label+' 용제 사용량을 L 또는 kg로 알려주세요. 반대편 사용량을 자동 복사하지 않습니다.',field=prefix+'_quantity')
+        _required(f,['base_content','policy_content','voc_basis'],dict(base_content='기준 제품 함유량',policy_content='대안 제품 함유량',voc_basis='함유량 단위(g/L 또는 질량%)'))
+        expected_unit='L' if f['voc_basis']=='volume' else 'kg'
+        for prefix,label in [('base','기준'),('policy','대안')]:
+            unit=f.get(prefix+'_quantity_unit',f.get('quantity_unit'))
+            if unit and unit!=expected_unit:raise NeedInput(label+' 사용량 단위와 함유량 단위체계가 맞지 않습니다. g/L에는 L, 질량%에는 kg 사용량을 알려주세요. 밀도 없이 kg과 L를 자동 환산하지 않습니다.',field=prefix+'_quantity')
+        if targets and any(f.get(key) is None for key in ('base_airborne','policy_airborne')):
+            raise NeedInput('VOC 감축 목표는 함유량이 아니라 조건부 공기방출량의 변화와 비교합니다. 기준·대안 공기배출분율을 각각 %로 알려주세요. 미확보 분율을100%로 두지 않습니다.')
         s=dict(label='같은 사용·작업 범위의 용제 전환',evidence='가정',note='질문에 명시한 사용량·함유량·분율. 실제 측정 검증 없음.')
-        for prefix in ('base','policy'):s.update({prefix+'_basis':f['voc_basis'],prefix+'_quantity':f['quantity'],prefix+'_content':f[prefix+'_content'],prefix+'_airborne_pct':f.get(prefix+'_airborne')})
-        req=dict(question=question,mode='material_scenario',record_id=None,segments=[s],context_note='동일한 명시 사용량의 기준·대안 물질수지. 공기배출분율이 없으면 함유량만 산출.',incremental_cost_krw=None,cost_note='',confirmed=True)
+        for prefix in ('base','policy'):s.update({prefix+'_basis':f['voc_basis'],prefix+'_quantity':quantities[prefix],prefix+'_content':f[prefix+'_content'],prefix+'_airborne_pct':f.get(prefix+'_airborne')})
+        req=dict(question=question,mode='material_scenario',record_id=None,segments=[s],context_note=('기준·대안의 별도 명시 사용량에 따른 물질수지.' if {'base_quantity','policy_quantity'}&f.keys() else '동일한 명시 사용량의 기준·대안 물질수지.')+' 공기배출분율이 없으면 함유량만 산출.',incremental_cost_krw=None,cost_note='',confirmed=True)
     else:
         if not f.get('year'):raise NeedInput('공개 VOC 사업의 어느 연도를 검토할까요?',['2023년 자동차 도장 VOC','2024년 건축 도료 VOC'])
         prefixes={'auto':'auto','construction':'building','printing':'ink','laundry':'laundry'}
@@ -251,11 +268,20 @@ def voc(f,r,question,today):
         if not x['complete']:text=f"함유 VOC는 기준 {x['base_contained_voc_kg']:,.3g}kg, 대안 {x['policy_contained_voc_kg']:,.3g}kg입니다. 공기배출분율이 없어 대기 방출량 변화는 미산출입니다."
     else:
         text=summary(doc);metrics=[_metric('원문 발표 변화',x['reported_change_kg_per_year'],'kg/년','공개 사업 산정'),_metric('표시 입력 재계산',x['recalculated_change_kg_per_year'],'kg/년','원문 입력·식의 재계산')]
+    extra={}
+    if material and targets:
+        target=targets['VOC']*1000;passed=x['conditional_air_voc_change_kg']>=target-1e-9
+        extra['tables']={'명시 목표의 판정':[{'물질':'VOC','최소 공기방출 감축(kg)':target,'조건부 공기방출 변화(kg)':x['conditional_air_voc_change_kg'],'판정':'조건부 충족' if passed else '미충족'}]}
+        text=('명시 VOC 목표를 분율 가정하에 조건부 충족합니다. ' if passed else '명시 VOC 공기방출 감축 목표에 미달합니다. 목표 충족안으로 추천하지 않습니다. ')+text
+    if material and f.get('budget_million') is not None:text='원래 예산의 실행 가능성과 별도로 물질수지만 비교했습니다. '+text
     return _envelope('voc','VOC 함유·방출량 검토',text,metrics,result_rows(doc),[_input(k,v) for k,v in sorted(f.items())],doc,
-        [doc['method'],'함유량 감소와 공기배출량·PM2.5·오존·건강편익은 다른 지표입니다.'],adapter_request=dict(fields=f,question=question,today=today))
+        [doc['method'],'함유량 감소와 공기배출량·PM2.5·오존·건강편익은 다른 지표입니다.'],adapter_request=dict(fields=f,question=question,today=today),**extra)
 
 
 def shore(f,r,question,today):
+    if f.get('shore_mode')=='load_scenario_v1':
+        from .shore_scenario import evaluate
+        return evaluate(f,r,question,today)
     from clicomap.planning.shore_power import assess,FIELDS
     from clicomap.reporting.shore_power import summary
     if 'shore' not in r:raise NeedInput('항만 공개 근거를 읽지 못했습니다.')

@@ -60,7 +60,7 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     s['extraction_history']=steps[-12:]
     s['extraction']=dict(message=text,interpreter='local',local_updates={},ai_updates={},proposals=[],conflicts=[],applied_fields={},prior_steps=deepcopy(steps[-12:]))
     previous_recheck=s.pop('pending_recheck',None)
-    route,patch,issues=local(text,resources['regions'],None,today,portfolio_context=old_route=='portfolio')
+    route,patch,issues=local(text,resources['regions'],None,today,portfolio_context=old_route=='portfolio',shore_context=old_route=='shore')
     if (old_route=='comparison' and not old_fields.get('policy') and RATE_FIELDS&patch.keys()
             and not re.search(r'새\s*질문|처음부터|다른\s*정책|(?:사업장|차량|정책)만|단독|하나만',text)):
         patch.pop('policy',None)  # A named candidate's rate update keeps the comparison roster.
@@ -154,6 +154,7 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     # A terse parameter update continues the current model; topic switches don't.
     if old_route and re.fullmatch(r'(?:예산|운영비|초기비|절감액|기간|단가|전기요금|할인율).{0,45}',text):route=old_route
     if text=='지원되는 분석을 볼게요':route='help'
+    if text=='전체 사업비 판단과 별도로 VOC 물질수지만 비교':route='voc';patch['voc_scope']='material_only'
     if text=='단기 실행으로 검토':route='comparison';patch.update(group='short')
     if text=='장기 투자로 검토':route='comparison';patch.update(group='long')
     if text in ('설명용 목표·비용 가정 사용','설명용 실내 조건 사용','보조 실내 조건을 가정해 계산'):
@@ -225,11 +226,21 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     from .vehicle_policy_intake import explicit_selection
     resolving_vehicle_scope=('vehicle_scope' in old_fields.get('unmodeled_conditions','').split('|') and explicit_selection(text))
     changed=(old_route is not None and route!=old_route and not resolving_vehicle_scope) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
+    if old_route=='shore' and old_fields.get('shore_mode')=='load_scenario_v1' and patch.get('shore_mode')=='published_record_v1':
+        changed=True;fresh=True  # Explicitly selected public records do not retain another site's assumptions.
     if patch.get('region') and old_fields.get('region') and patch['region']!=old_fields['region'] and not re.search(r'같은\s*조건|지역만|지역을.*바',text):changed=True
     if changed:
         pending_scope={k:old_fields[k] for k in {'unmodeled_conditions','waived_conditions','evidence_preference','decision_context','execution_vehicle','execution_scope',*FUND_NUMBERS,*FUND_TEXT} if k in old_fields} if not fresh else {}
         old_fields=pending_scope;s.pop('pending_cost',None);s.pop('pending_fixed_quantity',None)
         s['extraction_history']=[];s['extraction']['prior_steps']=[]
+    if route=='voc':
+        from .novice_language import InputIssue
+        if 'quantity' in patch and {'base_quantity','policy_quantity'}&old_fields.keys():
+            if re.search(r'양쪽|둘\s*다|동일|같은\s*사용량|기준과\s*대안',text):
+                for key in ('base_quantity','policy_quantity','base_quantity_unit','policy_quantity_unit'):old_fields.pop(key,None)
+            else:issues.append(InputIssue('사용량을 기준·대안 중 어느 쪽에 적용할까요? 예: 대안 사용량1200L, 또는 양쪽 사용량1200L. 서로 다른 기존 사용량을 한 값으로 바꾸지 않습니다.','quantity','quantity_unit','base_quantity','policy_quantity'))
+        if patch.get('voc_basis') and old_fields.get('voc_basis') and patch['voc_basis']!=old_fields['voc_basis'] and not {'base_content','policy_content'}<=patch.keys():
+            issues.append(InputIssue('함유량 단위체계를 변경하려면 기준·대안 함유량도 같은 단위로 다시 알려주세요. 이전 g/L와 질량% 수치를 자동 환산하지 않습니다.','voc_basis','base_content','policy_content'))
     from .calendar_intake import adjust_context
     old_fields,patch=adjust_context(old_fields,patch,text)
     old_fields,patch=fiscal_adjust(old_fields,patch,text)
@@ -249,6 +260,7 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     elif 'released_nonincrease' in old_fields:old_fields.pop('released_nonincrease',None);patch.pop('released_nonincrease',None)
     if patch.get('evidence_preference')=='observed_only':
         old_fields.pop('portfolio_basis',None);old_fields.pop('illustrative',None)
+        old_fields.pop('shore_proxy_basis',None)
         old_fields.pop('inventory_proxy_basis',None);patch.pop('inventory_proxy_basis',None)
     if patch.get('evidence_preference')=='scenario_allowed':patch['portfolio_basis']='references_confirmed'
     from .policy_constraints import unpack
@@ -291,7 +303,7 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
         context=getattr(issues[0],'feasibility_context',None)
         s['clarification']=dict(prompt=issues[0],choices=feasibility_choices(context) if context else ['지원되는 분석을 볼게요'] if len(issues)>1 else [],reason='모호한 조건은 재확인하고, 유효한 다른 조건은 유지합니다.')
         keys=issue_keys or (['years'] if unresolved_period else ['region'] if unresolved_region else [])
-        if keys:s['pending_recheck']=dict(keys=keys,prompt=issues[0],**({'origin':'feasibility_recheck','context':context} if context else {}))
+        if keys:s['pending_recheck']=dict(keys=keys,prompt=issues[0],**({'origin':'feasibility_recheck','context':context} if context else {'origin':'voc_recheck'} if getattr(issues[0],'voc_recheck',False) else {}))
         return _say(s,issues[0])
     try:validate(patch,resources['regions'])
     except (ValueError,TypeError,OverflowError) as exc:
@@ -308,6 +320,14 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
         if invalid:s['pending_recheck']=dict(keys=invalid,prompt=str(exc))
         return _say(s,str(exc))
     s['interpreter']='compatible_llm' if s['extraction']['interpreter']=='compatible_llm' else 'local'
+    if previous_recheck and previous_recheck.get('origin')=='voc_recheck' and not changed:
+        remaining=set(previous_recheck['keys'])-patch.keys()
+        if remaining:
+            s['pending_recheck']={**previous_recheck,'keys':sorted(remaining)};s['fields']={**old_fields,**patch}
+            s['extraction']['applied_fields']=deepcopy(s['fields'])
+            s['question']=(s.get('question','')+'\n추가 조건: '+text)[-4000:]
+            s['clarification']=dict(prompt=previous_recheck['prompt'],choices=[],reason='허용 범위를 벗어난 모든 VOC 입력의 정정을 기다립니다.')
+            return _say(s,previous_recheck['prompt'])
     if previous_recheck and not changed and not set(previous_recheck['keys'])&patch.keys() and not re.search(r'기존\s*(?:값|조건)(?:으로)?\s*(?:돌|복|계산|검토)|변경\s*취소',text):
         s['pending_recheck']=previous_recheck;s['fields']={**old_fields,**patch}
         s['extraction']['applied_fields']=deepcopy(s['fields'])
@@ -368,7 +388,7 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
         prompt='총지출 예산을 얼마로 바꿀까요? 예: 예산 3천만원.'
         s['clarification']=dict(prompt=prompt,choices=[],reason='기존 예산으로 다시 계산하기 전에 새 값을 확인합니다.')
         return _say(s,prompt)
-    if re.search(r'(?:평가)?기간.*바꾸|기간.*바꿔',text) and not {'days','years','period_months','calendar_end'}&patch.keys():
+    if re.search(r'(?:평가)?기간.*바꾸|기간.*바꿔',text) and not ({'days','years','period_months','calendar_end'}|({'shore_hours','hours'} if route=='shore' else set()))&patch.keys():
         prompt='평가할 연수를 알려주세요.' if f.get('group')=='long' else '시행 일수를 알려주세요.'
         s['clarification']=dict(prompt=prompt,choices=[],reason='새 기간을 입력하면 다른 조건을 유지해 다시 계산합니다.')
         return _say(s,prompt)
