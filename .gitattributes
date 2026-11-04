@@ -154,3 +154,12 @@ scripts/research/audit_gfs_forecast_case.py text eol=lf
 clicomap/research_validation/gfs_forecast_inputs.py text eol=lf
 clicomap/research_validation/gfs_binary_headers.py text eol=lf
 clicomap/research_validation/gfs_case_evidence.py text eol=lf
+
+# Preserve registered dialogue cases and their numerical replay receipts.
+data/question_audit/2026-11-05/** -text -whitespace
+scripts/research/question_flow_cases.py text eol=lf
+scripts/research/audit_question_flows.py text eol=lf
+scripts/research/analyze_question_accuracy.py text eol=lf
+scripts/research/report_question_audit.py text eol=lf
+clicomap/reporting/forecast_review.py text eol=lf
+clicomap/data_access/forecast_review.py text eol=lf

@@ -314,6 +314,9 @@ def validate_result(result):
     if result.get('kind')=='forecast':
         from clicomap.reporting.forecast_outlook import validate_result as check_forecast
         return check_forecast(result)
+    if result.get('kind')=='forecast_review':
+        from clicomap.reporting.forecast_review import validate_result as check_review
+        return check_review(result)
     if result.get('kind')=='regional_iam':
         from .regional_iam_conversation import validate_result as check_iam
         return check_iam(result)

@@ -54,6 +54,13 @@ def _say(s, prompt, choices=(), reason='농도 전망의 날짜·근거와 정�
 
 def try_respond(state, text, resources, *, today):
     active = (state or {}).get('route') == 'forecast'
+    from .forecast_review_intake import requested as review_requested,respond as review_respond,period as review_period
+    review_followup=active and (state.get('forecast_context') or {}).get('topic')=='review' and review_requested(text,state.get('forecast_context') or {})
+    review_region_followup=False
+    if active and (state.get('forecast_context') or {}).get('topic')=='review':
+        from .region_intake import resolve
+        candidate,region_issue=resolve(text,resources.get('regions',[]))
+        review_region_followup=bool(candidate or region_issue)
     model = bool(re.search(r'Timestral|미세\s*조정|파인\s*튜닝|fine.?tun',text,re.I))
     forecast = bool(re.search(SUBJECT,text,re.I) and re.search(PREDICT,text,re.I))
     conditional = bool(re.search(SUBJECT,text,re.I) and re.search(POLICY,text,re.I)
@@ -61,9 +68,9 @@ def try_respond(state, text, resources, *, today):
     conditional_followup = (active and (state.get('forecast_context') or {}).get('topic')=='conditional'
                             and not re.search(r'새\s*질문|처음부터|다른\s*정책',text)
                             and text not in (LATEST,MODELS,RESUME) and not model)
-    continuation = active and (text in (LATEST,MODELS,RESUME,'90% 기준으로 볼게요') or
-        bool(re.search(r'예측|예상|전망|범위|과소예측|포함률|정확도|확률',text)) or
-        bool(re.fullmatch(r'[\s0-9년월일./-]*(?:기준일|대상일)?[\s0-9년월일./-]*',text)) or
+    continuation = active and (review_followup or review_region_followup or text in (LATEST,MODELS,RESUME,'90% 기준으로 볼게요') or
+        bool(re.search(r'예측|예상|전망|범위|과소예측|포함률|정확도|확률|예보|관측|오차',text)) or
+        bool(re.fullmatch(r'[\s0-9년월일./-]*(?:기준일|대상일)?[\s0-9년월일./-]*(?:이야|입니다|이에요|야|는)?',text)) or
         bool(re.fullmatch(r'(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주)[가-힣\s]*(?:야|요)?',text)))
     # A policy's concentration response belongs to the IAM intake, not a baseline forecast.
     if not conditional and not conditional_followup and re.search(POLICY,text,re.I):
@@ -76,7 +83,7 @@ def try_respond(state, text, resources, *, today):
     if not active and s.get('route'):
         s['forecast_policy'] = {k:deepcopy(s[k]) for k in SAVED_POLICY_KEYS if k in s}
     inherited = s.get('fields',{}).get('region')
-    context = deepcopy(s.get('forecast_context',{})) if active else dict(region=inherited)
+    context = deepcopy(s.get('forecast_context',{})) if active and not re.search(r'새\s*질문|처음부터',text) else dict(region=inherited)
     s.update(result=None,revision=s.get('revision',0)+1,route='forecast',fields={},question=text,interpreter='local')
     s['extraction']=dict(interpreter='local_forecast',local_updates={},ai_updates={},conflicts=[],proposals=[])
     s.pop('extraction_history',None)
@@ -102,7 +109,13 @@ def try_respond(state, text, resources, *, today):
         return _say(s,'발령 조건의 추가 설명을 원문과 함께 보존했습니다. 해당 기간의 관측·예보·확률과 정책을 실행한 날짜의 연결이 있어야 '
                     '발령 횟수·총비용·감축량을 계산할 수 있습니다. 발령 조건을 무시한 고정 기간 계산으로 바꾸지 않습니다. '
                     '별도 정책을 검토하려면 “새 질문”으로 지역·기간·정책을 알려주세요.',[MODELS])
-    if model or text == MODELS:
+    review=(review_requested(text,context) or review_region_followup) and not re.search(r'내일|오늘|모레',text)
+    if text==MODELS or (model and context.get('topic')!='review' and review_period(text)[0] is None):review=False
+    if context.get('topic')=='review' and re.search(r'현재|실시간',text):
+        return _say(s,'실제 자료 공개 시각을 검증한 실시간 예보가 아닙니다. 과거 관측과의 비교이며 공식 예보·정책 발령에 그대로 사용하지 않습니다.')
+    if context.get('topic')=='review' and re.search(r'건강|편익|인과',text):
+        return _say(s,'농도 예측 오차가 작아도 정책의 인과적 감축량·건강편익이 검증된 것은 아닙니다. 정책 유무의 농도 응답과 노출·역학 근거를 따로 확인해야 합니다.')
+    if (model or text == MODELS) and not review:
         context.update(topic='models',navigate=True)
         return _say(s,'고농도일 포함률·과소예측·구간 폭·구간 점수와 계산비용을 함께 비교할 수 있습니다. '
                     '출력부 미세조정은 일부 기간의 범위를 소폭 개선했지만 급상승을 놓쳐 기본 모델을 유지했습니다. '
@@ -116,6 +129,7 @@ def try_respond(state, text, resources, *, today):
         context['requested_interval']=text
         return _say(s,'현재 보유한 결합 전망은 목표 90% 범위입니다. 다른 포함 수준의 범위는 별도 보정·검증이 필요해 임의로 넓히거나 바꾸지 않습니다.',
                     ['90% 기준으로 볼게요',MODELS])
+    if review:return review_respond(s,text,resources,_say)
     context['topic'] = 'daily'
     context.pop('navigate',None)
     from .region_intake import resolve

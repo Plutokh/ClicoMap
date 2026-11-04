@@ -3,6 +3,7 @@ from collections import Counter
 
 MODEL_LABELS = {
     'forecast':'기존 중심 예측 + Timestral 결합 범위 · 과거 재현',
+    'forecast_review':'동결 예측7종과 실제 관측의 학습 밖 비교',
     'comparison':'정책 후보의 배출·비용 계산',
     'portfolio':'다물질 정책 조합 최적화',
     'indoor':'실내 농도 질량수지 계산',

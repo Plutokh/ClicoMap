@@ -1,0 +1,29 @@
+{
+  "version": "question_audit_release_v1",
+  "code_unchanged_since_audit": true,
+  "human_report_answers_match_release": true,
+  "protocol_sha256": "02bf4bdb30aca43f5e1a5b491059c0a30df0aaf0395320a5fab04802310d653f",
+  "counts": {
+    "flows": 30,
+    "passed_flows": 29,
+    "turns": 110,
+    "passed_turns": 109,
+    "has_result": 57
+  },
+  "related_pytest": {
+    "passed": 38,
+    "seconds": 24.6,
+    "full_suite": false
+  },
+  "files": {
+    "after-release.json": "d454c27a8550d7013ca6b3feca9a3047db747ce5b879477a755154aaa175f3de",
+    "accuracy.json": "4b2434ea46f27360bc8287e5a331684dd14a154dad051c382e521f457317d7d6",
+    "review.html": "939fcda6bd03c2267f268586bab35941adffb36bf3775b976c8575c802330797",
+    "artifacts.json": "44c885451882570f788eebebc16726cf141af55474f7474ba6d777ed48287ddd"
+  },
+  "notes": [
+    "P08 scope clarification remains; no protective guard removed to satisfy expectation",
+    "Report uses frozen after-final answers; release audit has identical answers when human_report_answers_match_release is true",
+    "New shorthand month, incomplete-end guard and whole-city missing-pair checks passed separately"
+  ]
+}

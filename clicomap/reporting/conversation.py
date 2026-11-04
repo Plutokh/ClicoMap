@@ -8,6 +8,9 @@ import json
 def exports(result):
     from clicomap.assistant.conversation_models import validate_result
     validate_result(result)
+    if result['kind']=='forecast_review':
+        from .forecast_review import exports as review_exports
+        return review_exports(result)
     if result['kind']=='pathway':
         from .policy_pathways import exports as pathway_exports
         return pathway_exports(result)

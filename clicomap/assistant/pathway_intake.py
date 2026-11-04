@@ -9,6 +9,7 @@ TIMING={
  'lag_months':r'(?:효과\s*(?:지연|시차)\s*(?:기간)?\s*(?:은|는|이|가|을|를|:)?|효과가?\s*나타나기까지)\s*(\d+)\s*개월',
  'ramp_months':r'(?:상승\s*시간상수|반응\s*시간상수)\s*(?:은|는|이|가|을|를|:)?\s*(\d+(?:\.\d+)?)\s*개월',
  'life_months':r'수명\s*(?:은|는|이|가|을|를|:)?\s*(\d+)\s*(개월|년)'}
+AMBIGUOUS_RESPONSE=r'(\d+(?:[.]\d+)?)\s*개월\s*(?:동안|에\s*걸쳐)\s*(?:천천히|서서히).{0,20}?(?:효과|성능)'
 LABELS={'lead_months':'설치 준비','lag_months':'효과 지연','ramp_months':'상승 시간상수','life_months':'수명',
     'stock':'신규 적격 재고','participation':'참여율','duty':'가동률','capacity':'월 설치 상한'}
 SCOPES={'bus':'버스','boiler':'보일러','both':'두 정책'}
@@ -183,6 +184,15 @@ def merge(draft,text):
         for key in list(issues):
             if key.startswith('fund_') and key!='fund_spending_commitment':issues.pop(key)
     operations.update(patch['operations']);issues.update(patch['issues'])
+    pending=result.setdefault('ambiguous_response',[])
+    for match in re.finditer(AMBIGUOUS_RESPONSE,text):
+        item=dict(months=float(match[1]),quote=match[0])
+        if item not in pending:pending.append(item)
+    if re.search(r'뜻|의미',text):
+        confirmed={op.get('value') for op in patch['operations'].values() if op['field'] in ('lag_months','ramp_months') and op.get('scope') in SCOPES}
+        pending[:]=[item for item in pending if item['months'] not in confirmed]
+    if pending:issues['response_definition']=dict(field='response_definition',prompt='천천히 효과가 나타나는 기간은 효과 시작 전 지연과 상승 시간상수가 다릅니다. 적용 정책과 뜻을 알려주세요. 예: 버스만 효과 지연6개월이라는 뜻이야. 임의로 수학식에 넣지 않습니다.')
+    else:issues.pop('response_definition',None)
     if 'fund_mode' in operations:issues.pop('fund_confirmation',None)
     # An unscoped constant is safe only when the question names one candidate.
     question=result.get('policy_text','')+'\n'+text;result['policy_text']=question[-4000:]

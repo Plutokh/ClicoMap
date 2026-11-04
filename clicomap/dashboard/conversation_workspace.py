@@ -361,6 +361,11 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False):
 
 
 def _result(result,review=None):
+    if result['kind']=='forecast_review':
+        from .forecast_review_answer import render as render_review
+        render_review(result)
+        _downloads(result,back=True,conditions=True)
+        return
     if result['kind']=='forecast':
         from .forecast_answer import render as render_forecast
         render_forecast(result)
@@ -463,6 +468,10 @@ def _result(result,review=None):
 def _conditions(state):
     result=state.get('result')
     st.subheader('이번 계산에 사용한 조건')
+    if result and result['kind']=='forecast_review':
+        from .forecast_review_answer import basis
+        basis(result,height=350)
+        return
     if result:
         st.caption('공개 기준값·질문에서 제공한 값·산술 유도·가정을 함께 표시합니다. 값을 바꾸려면 아래 대화창에서 알려주세요.')
         table=pd.DataFrame(result['inputs']).rename(columns=dict(label='항목',value='값',unit='단위',basis='구분',source='근거'))
@@ -575,7 +584,7 @@ def render():
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else 'AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
         if state.get('route')=='forecast':footnote='보유 날짜의 전망과 관측을 대조합니다. 정책의 예산·시행 조건은 별도로 보존합니다.'
-        if view not in ('내일 농도','대기·건강','AI·계산 검증') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc')):
+        if view not in ('내일 농도','대기·건강','AI·계산 검증') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc')):
             st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)

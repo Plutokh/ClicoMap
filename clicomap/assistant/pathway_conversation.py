@@ -44,7 +44,8 @@ def intake(text):
                 budget_issue_years.append(year)
             stage[year]=value
     timing={};timing_spans=[]
-    from .pathway_intake import TIMING as patterns
+    from .pathway_intake import TIMING as patterns,AMBIGUOUS_RESPONSE
+    timing_spans.extend(m.span() for m in re.finditer(AMBIGUOUS_RESPONSE,text))
     for key,pattern in patterns.items():
         matches=list(re.finditer(pattern,text));timing_spans.extend(m.span() for m in matches)
         values=[float(m[1])*(12 if key=='life_months' and m[2]=='년' else 1) for m in matches]
