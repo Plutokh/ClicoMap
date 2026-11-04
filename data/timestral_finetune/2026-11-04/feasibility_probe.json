@@ -1,0 +1,46 @@
+{
+  "probe_only": true,
+  "synthetic_examples": 8,
+  "real_training_or_evaluation_labels_read": false,
+  "steps": [
+    {
+      "step": 0,
+      "weighted_synthetic_pinball": 1.4108392000198364,
+      "head_gradient_norm": 1.3620364665985107,
+      "seconds": 0.19404299999587238
+    },
+    {
+      "step": 1,
+      "weighted_synthetic_pinball": 1.4101548194885254,
+      "head_gradient_norm": 1.364086389541626,
+      "seconds": 0.076677999983076
+    },
+    {
+      "step": 2,
+      "weighted_synthetic_pinball": 1.4094682931900024,
+      "head_gradient_norm": 1.3661494255065918,
+      "seconds": 0.06576029999996535
+    }
+  ],
+  "total_parameters": 27821184,
+  "trainable_parameters": 1880064,
+  "changed_parameter_names": [
+    "head.projection.hidden_layer.weight",
+    "head.projection.output_layer.weight",
+    "head.projection.residual_layer.weight"
+  ],
+  "backbone_unchanged": true,
+  "original_checkpoint_unchanged": true,
+  "official_one_day_path_maximum_difference": 0.0,
+  "final_synthetic_loss": 1.4087791442871094,
+  "source_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+  "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+  "config_sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "cuda_available": false,
+  "high_day_skill_improvement_tested": false,
+  "coverage_improvement_tested": false,
+  "checkpoint_saved": false,
+  "producer_sha256": "6297c98598809f8b6185ce33e3d3df86eab897f685306c4b88c2617e94c3a995"
+}
