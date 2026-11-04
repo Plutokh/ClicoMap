@@ -1,0 +1,10 @@
+{
+  "training_sha256": "183dd475486d3c0f7442f532bb6df0908af07ad1bf04140816f6da1f3dd488f6",
+  "files": {
+    "calibration/natural_quantiles.npy": "4d0f0445795bb1150f482c83006774abd85470bbf03526ea4e03e84c2a763ba4",
+    "query/natural_quantiles.npy": "8f4486cabc7e2fe0439514b1197aea28db3f809f290704db987f62ef6d53c432",
+    "calibration/high3_quantiles.npy": "18b165cf8f240bc3f59171796ff4837cbe6c66025264d5ea7332a90bededf7a5",
+    "query/high3_quantiles.npy": "8ee24ea53dca3d003e39d1e9a51800fd2ff8afd04b9bb5d16e54a43264eb912b"
+  },
+  "producer_sha256": "c01750678dd455670a95e9aa93ddf5a9755c90eb12f42df1128311a2404200d4"
+}

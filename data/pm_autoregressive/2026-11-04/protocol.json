@@ -1,0 +1,74 @@
+{
+  "version": "pm_autoregressive_diagnostic_v1",
+  "registered_at": "2026-11-04T09:29:47.153193+00:00",
+  "train_end": "2024-06-30",
+  "calibration": [
+    "2024-07-01",
+    "2024-12-31"
+  ],
+  "periods": {
+    "2025": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "2026_Jan_Apr": [
+      "2026-01-01",
+      "2026-04-30"
+    ],
+    "2026_May_Oct": [
+      "2026-05-01",
+      "2026-10-31"
+    ]
+  },
+  "geography": "Same25 Seoul districts; no national-generalization claim",
+  "features": "PM lags1,2,3,7,14,28; past means3,7,14,28; std7,28; EWMA span7; lag1-lag7; missing lag count; annual/weekday sin/cos; region categorical for trees",
+  "ridge_alpha": 10.0,
+  "tree": {
+    "max_iter": 100,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 80,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 66
+  },
+  "quantiles": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "interval_repair": "lower=min(q05,q50,q95), upper=max(q05,q50,q95); center=nonnegative q50",
+  "calibration_rule": "Per-region nonnegative CQR padding, rank ceil((n+1)*0.9), at least60 days; same method around ridge point",
+  "variants": [
+    "ar_ridge",
+    "ar_quantile",
+    "ar_quantile_cqr"
+  ],
+  "threads": 4,
+  "sklearn": "1.9.0",
+  "no_model_promotion": true,
+  "previous_results_inspected": true,
+  "comparisons": "Retrospective diagnostic after prior2025/2026 results were seen; NOT a new blind validation",
+  "cost": {
+    "queries": 24,
+    "repeats": 3,
+    "warmups": 3,
+    "selection": "Evenly spaced input order; no error-based selection",
+    "scope": "Prepared fitted model and features; three quantile predictions together; exclude loading, feature construction, LLM, data access, UI"
+  },
+  "bootstrap": {
+    "block_days": 7,
+    "repeats": 1000,
+    "seed": 66
+  },
+  "sources": [
+    "https://arxiv.org/abs/1905.03222",
+    "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html"
+  ],
+  "limitations": [
+    "2026May-Oct provisional integer PM, no hourly-completeness assurance",
+    "Chronological split lacks exchangeability or high-event coverage guarantee",
+    "No weather inputs; comparisons onMay-Oct do not evaluate the weather-selected baseline",
+    "Publication-time and foundation-model pretraining contamination unverified",
+    "Forecast ranges are not causal policy concentration/health ranges"
+  ]
+}

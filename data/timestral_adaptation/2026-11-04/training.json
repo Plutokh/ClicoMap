@@ -1,0 +1,159 @@
+{
+  "protocol_sha256": "d89e852e8fe0fc2828a2dbdf6e8870cdf721167a58e3cfa0f41444fc5d0fbc8b",
+  "preparation_sha256": "8fe8405249bddc2651020fdcf9ffa0d31415275867131ef1c9b207f8ca37ef13",
+  "extraction_sha256": "ac574dde5c532927ac062b9275a226a886036b15a45e0d64c0d8f7f4176f7465",
+  "allowed_label_splits": [
+    "train",
+    "selection"
+  ],
+  "outer_labels_read": false,
+  "calibration_labels_read": false,
+  "recipes": {
+    "natural": {
+      "selected_step": 400,
+      "selection": [
+        {
+          "step": 0,
+          "metrics": {
+            "n": 4480,
+            "mae": 7.453368114806046,
+            "interval_score": 41.09497585627139,
+            "width": 32.2025211156479,
+            "coverage": 0.9133928571428571,
+            "high_n": 803,
+            "high_hits": 630,
+            "high_coverage": 0.7845579078455791,
+            "high_bias": -12.673718353559227
+          },
+          "eligible": true
+        },
+        {
+          "step": 100,
+          "metrics": {
+            "n": 4480,
+            "mae": 7.438473811179025,
+            "interval_score": 41.16267539934845,
+            "width": 33.090340074896815,
+            "coverage": 0.9212053571428571,
+            "high_n": 803,
+            "high_hits": 640,
+            "high_coverage": 0.797011207970112,
+            "high_bias": -12.717069436699523
+          },
+          "eligible": false
+        },
+        {
+          "step": 200,
+          "metrics": {
+            "n": 4480,
+            "mae": 7.430645407179247,
+            "interval_score": 41.120819388508714,
+            "width": 33.171756578023945,
+            "coverage": 0.9223214285714286,
+            "high_n": 803,
+            "high_hits": 641,
+            "high_coverage": 0.7982565379825654,
+            "high_bias": -12.76052835392065
+          },
+          "eligible": false
+        },
+        {
+          "step": 400,
+          "metrics": {
+            "n": 4480,
+            "mae": 7.421425859299808,
+            "interval_score": 40.938444520534425,
+            "width": 32.779497539784224,
+            "coverage": 0.9203125,
+            "high_n": 803,
+            "high_hits": 637,
+            "high_coverage": 0.7932752179327521,
+            "high_bias": -12.83551211936718
+          },
+          "eligible": true
+        }
+      ],
+      "head_sha256": "f9f34d8c0bd39da67b9fbc146bac0319347c187620972bfcddbd98f8aa3fed5b",
+      "seconds": 9.522131999983685,
+      "training_loss_first10": 0.19579417556524276,
+      "training_loss_last10": 0.19700114279985428,
+      "high_training_cases": 0,
+      "weight_multiplier": 1.0,
+      "trainable_parameters": 1880064
+    },
+    "high3": {
+      "selected_step": 0,
+      "selection": [
+        {
+          "step": 0,
+          "metrics": {
+            "n": 4480,
+            "mae": 7.453368114806046,
+            "interval_score": 41.09497585627139,
+            "width": 32.2025211156479,
+            "coverage": 0.9133928571428571,
+            "high_n": 803,
+            "high_hits": 630,
+            "high_coverage": 0.7845579078455791,
+            "high_bias": -12.673718353559227
+          },
+          "eligible": true
+        },
+        {
+          "step": 100,
+          "metrics": {
+            "n": 4480,
+            "mae": 7.451905168900245,
+            "interval_score": 41.78373275745515,
+            "width": 35.676766879963026,
+            "coverage": 0.9392857142857143,
+            "high_n": 803,
+            "high_hits": 683,
+            "high_coverage": 0.8505603985056039,
+            "high_bias": -12.503990879664869
+          },
+          "eligible": false
+        },
+        {
+          "step": 200,
+          "metrics": {
+            "n": 4480,
+            "mae": 7.452709482018666,
+            "interval_score": 41.96012679713123,
+            "width": 36.2787523231336,
+            "coverage": 0.9410714285714286,
+            "high_n": 803,
+            "high_hits": 691,
+            "high_coverage": 0.8605230386052304,
+            "high_bias": -12.35889778010163
+          },
+          "eligible": false
+        },
+        {
+          "step": 400,
+          "metrics": {
+            "n": 4480,
+            "mae": 7.458406849829654,
+            "interval_score": 41.518956385558205,
+            "width": 35.17266424734677,
+            "coverage": 0.9345982142857143,
+            "high_n": 803,
+            "high_hits": 694,
+            "high_coverage": 0.8642590286425903,
+            "high_bias": -12.146584479604273
+          },
+          "eligible": false
+        }
+      ],
+      "head_sha256": "f703419606f5cdc04adf895262d634854efded81da870183ddec81b5f2ffb267",
+      "seconds": 9.16723490000004,
+      "training_loss_first10": 0.22579467296600342,
+      "training_loss_last10": 0.22974506467580796,
+      "high_training_cases": 9662,
+      "weight_multiplier": 3.0,
+      "trainable_parameters": 1880064
+    }
+  },
+  "original_checkpoint_unchanged": true,
+  "producer_sha256": "c01750678dd455670a95e9aa93ddf5a9755c90eb12f42df1128311a2404200d4"
+}

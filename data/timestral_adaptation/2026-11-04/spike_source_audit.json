@@ -1,0 +1,23 @@
+{
+  "raw_sha256": "966f98acc02c712dd302db9c4856aae7be735d46f89b9d4102933fa3647ba391",
+  "request": {
+    "pollutantType": "pm25",
+    "searchYear": "2026",
+    "searchMonth": "05",
+    "searchDate": "202605",
+    "pageNum": 1,
+    "localCd": [],
+    "allLocalCdYn": "Y"
+  },
+  "target": "2026-05-02",
+  "prior": "2026-05-01",
+  "districts": 25,
+  "raw_target_matches_model_labels": true,
+  "raw_prior_matches_model_inputs": true,
+  "target_min": 40.0,
+  "target_max": 54.0,
+  "prior_min": 16.0,
+  "prior_max": 23.0,
+  "final_confirmed": false,
+  "cause_determined": false
+}

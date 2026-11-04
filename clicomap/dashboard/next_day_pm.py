@@ -48,11 +48,12 @@ def render(regions, preferred_region=None):
                                            key='outlook_issue_'+region))
     with comparison_settings.popover('모델 비교 설정',width='stretch'):
         comparison_period=st.selectbox('비교 기간',['2026년 1~4월','2025년','2026년 5~10월 · 서울 잠정자료'],key='outlook_compare_period')
-        comparison_view=st.selectbox('비교 관점',['오차·범위','고농도 경고']+(['계산비용'] if comparison_period=='2026년 5~10월 · 서울 잠정자료' else []),key='outlook_compare_view')
+        comparison_view=st.selectbox('비교 관점',['오차·범위','고농도 경고']+(['계산비용'] if comparison_period=='2026년 5~10월 · 서울 잠정자료' else [])+['미세조정 검토'],key='outlook_compare_view')
         comparison_season='2026_May_Oct'
         if comparison_period=='2026년 5~10월 · 서울 잠정자료':
-            comparison_season=st.selectbox('서울 연구 구간',['2026_May_Oct','May','Summer','Autumn_partial'],
-                format_func=lambda k:{'2026_May_Oct':'5~10월 전체','May':'5월','Summer':'여름 · 6~8월','Autumn_partial':'가을 일부 · 9~10월'}[k],key='outlook_seoul_season')
+            if comparison_view!='미세조정 검토':
+                comparison_season=st.selectbox('서울 연구 구간',['2026_May_Oct','May','Summer','Autumn_partial'],
+                    format_func=lambda k:{'2026_May_Oct':'5~10월 전체','May':'5월','Summer':'여름 · 6~8월','Autumn_partial':'가을 일부 · 9~10월'}[k],key='outlook_seoul_season')
             st.caption('이 선택은 비교표에만 적용됩니다. 잠정 관측·서울 25개 구의 기상 입력 없는 모형 연구이며, 기본 전망 모형은 교체하지 않았습니다.')
     target=issue+day
     row=local.loc[target]
@@ -172,6 +173,10 @@ def render_comparison(period='2026년 1~4월',perspective='오차·범위',seaso
         st.info('이 자료 환경의 후보 비교 결과를 연결해 주세요.')
         return
     try:
+        if perspective=='미세조정 검토':
+            from .adaptation_comparison import render as render_adaptation
+            render_adaptation({'2025년':'2025','2026년 1~4월':'2026_Jan_Apr','2026년 5~10월 · 서울 잠정자료':'2026_May_Oct'}[period])
+            return
         if period=='2026년 5~10월 · 서울 잠정자료':
             _pm_only_comparison(perspective,season)
             return

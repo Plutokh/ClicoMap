@@ -1,0 +1,41 @@
+{
+  "registered_at": "2026-11-04T10:00:08.894470+00:00",
+  "primary_protocol_sha256": "d89e852e8fe0fc2828a2dbdf6e8870cdf721167a58e3cfa0f41444fc5d0fbc8b",
+  "event_thresholds": [
+    "observed > historical districtP80",
+    "observed >35ug/m3"
+  ],
+  "onset": "For the35ug/m3 threshold only: target>35 and previous<=35",
+  "metrics": [
+    "highbias",
+    "highMAE",
+    "highunderpredictionrate",
+    "highintervalhits",
+    "uppermisses",
+    "distincteventdates",
+    "upper-threshold-signal precision/recall"
+  ],
+  "threshold_source": "https://airkorea.or.kr/web/dustForecast",
+  "interpretation": "35 is a supplementary concentration reference; this research is not an official forecast, warning, or emergency-action decision",
+  "timing": {
+    "models": [
+      "original",
+      "natural",
+      "high3"
+    ],
+    "fresh_processes": 3,
+    "queries": 24,
+    "repeats": 3,
+    "warmups": 3,
+    "seed": 68,
+    "threads": 6,
+    "scope": "Full official one-day model inference plus q05/q50/q95 extraction; prepared models and96-day input; excludes loading, source lookup, LLM and UI",
+    "order": "All model/query/repeat requests interleaved using fixed random order in each process"
+  },
+  "files": {
+    "contexts.npy": "43339385d1524eeb1e89cf4972c8475c010c89a534d40c942a12d82a45e5c3be",
+    "queries.json": "cab2e5c9d1f93b05b68036d48b9cb03fc49c8620aaf0fbc21abd33fa1049e1a3"
+  },
+  "no_model_promotion": true,
+  "definitions_frozen_before_adaptation_outer_scores": true
+}

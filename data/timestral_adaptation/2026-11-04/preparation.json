@@ -1,0 +1,72 @@
+{
+  "protocol_sha256": "d89e852e8fe0fc2828a2dbdf6e8870cdf721167a58e3cfa0f41444fc5d0fbc8b",
+  "sources": {
+    "data/seoul_daily_holdout/2026-11-04/seoul_pm25_daily_provisional_2026_01_10.parquet": "a93a890fd14556ac9efe147c6cccd02f39538272bdaa8b3e0a30b477d15b9f21",
+    "data/timestral_hindcast/2026-11-03/paired_forecasts_2025.parquet": "e94267b4eabec2cb7be7b4cec660f052cfa65bfe7b1c9a236ea4b518c2dc208c",
+    "data/timestral_hybrid/2026-11-03/forecast_days.parquet": "6f120b959c159f677e9bebe7ea513610cd5202fc6511c2c3f4e7199e9eb32d8d",
+    "data/pm_only_seasons/2026-11-04/paired_forecasts.parquet": "a8de10e1c5a8819b2d3f2fb825863c5149a0380e15651f27d30e25380fc28961",
+    "tmp/planning/policy-reliability-2026-10-13-reviewed/model_selection.json": "c857b3610ddd237bfd224021950085af60876d834353ed720a17809bbf0700f2",
+    "tmp/planning/quantile61/panel.parquet": "0d9a6d716542f79f5e7d1b12d6064effd2cab9e7270baabd987ee72911643125"
+  },
+  "dependencies": {
+    "clicomap/data/processed/pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+    "clicomap/data/processed/weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+    "tmp/planning/regional-evidence/sources/airkorea-2026-reviewed.zip": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+    "clicomap/data/processed/station_boundary_crosswalk.parquet": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+    "clicomap/data/processed/era5_validation_2026/era5_sgg_daily_kst_2026-01_2026-02.csv": "a1cc88e61cd02bed8db85ccd57a0b9814a06e19f408797cf1ae878da506bf75d",
+    "tmp/planning/regional-evidence/spring-weather/era5_sgg_daily_kst_2026-03_2026-04.csv": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780",
+    "scripts/research/validate_timestral_hybrid.py": "eca7c33c5a6f0731ccb19868215510dfbdb07311d3d4201687429825b7d7e005",
+    "clicomap/pipeline/common.py": "66885d2490567fa6b0fde3345142f7d94eef7931b14ea5a50aeeeebe76a5bf51",
+    "clicomap/pipeline/observations.py": "c3387dadb596a8379942f6e78e314460167af2f010255d0ed8861e536e4e15d3",
+    "clicomap/research_validation/policy_reliability.py": "b38ff24abda8cd53c6ba062e677c32d3ba1e54c66d2a943a9052bd60f4185f6f"
+  },
+  "files": {
+    "train/contexts.npy": "e75c5a28ad3089fe96927d44331a930d8ed96147a030c0475c6aa8372f47e2ea",
+    "train/targets.npy": "ae47934f33cfe98e2765a3d1d043c4adc908aea02b7f5b98e4d689929050f586",
+    "train/thresholds.npy": "ab5c5caf994da410bba067844b35e9b75f15c9bd9e2f2e90e2b21eedb80a425b",
+    "train/keys.parquet": "9afae9237e40d2a00b6685c6392ef7debee22eeb31bd015e427f3d233aca2e99",
+    "selection/contexts.npy": "2e7f5b17e2de476d1e38f49bbfb718d25a479624c5172a4f3705657866f6a10f",
+    "selection/targets.npy": "889b4d914481ba77e3a0aed532a5f623cffae4792cb7fee0d3d721c8bb52739c",
+    "selection/thresholds.npy": "da1b831744165f57079d93452ca8685b1b261608445cfe3c8538693c0c3d0d1d",
+    "selection/keys.parquet": "d9f4f12965c94e462ee4b8130749467073d3e6f687b498ff03ab2f057a7e6981",
+    "calibration/contexts.npy": "5f46bc7caf2f67721d38df2c325872c718328da63e17ddb9fbacb8d538d513dc",
+    "calibration/targets.npy": "4bb695ea85b286994a3e2543bf3677a6564c586cfed3e687fa2a2f5356f7e88f",
+    "calibration/thresholds.npy": "a9c34fe5433d80750f683bb6a7e73ea7a2b4f05fd71bbcb7f9136dcba87e1d58",
+    "calibration/keys.parquet": "65475a13eb41bfe5f4fc3095f0010f7f3c2ed63bd7d4e27b105d25584768436a",
+    "query/contexts.npy": "baa665a15962caae9fedcdfd7839c09dbbfb075e929a2f62947883c5626aaec0",
+    "query/targets.npy": "4fe0dbd73c9c43c253c5dedc4e5684707f7aa50b540778748ed70d7223c24eea",
+    "query/thresholds.npy": "bde3b91193015a445737124f811a4221f66dfca9d810f90237d02a5f968c4c61",
+    "query/keys.parquet": "c015bfb46beb0ddd1e6ce5c0e7e9ddac1c9ede71f923589934f9441fa92607dc"
+  },
+  "splits": {
+    "train": {
+      "n": 51084,
+      "start": "2018-04-07",
+      "end": "2023-12-31",
+      "high_n": 9662,
+      "missing_context": 83409
+    },
+    "selection": {
+      "n": 4480,
+      "start": "2024-01-01",
+      "end": "2024-06-30",
+      "high_n": 803,
+      "missing_context": 3500
+    },
+    "calibration": {
+      "n": 4492,
+      "start": "2024-07-01",
+      "end": "2024-12-31",
+      "high_n": 251,
+      "missing_context": 6101
+    },
+    "query": {
+      "n": 16274,
+      "start": "2025-01-01",
+      "end": "2026-10-31",
+      "high_n": 2362,
+      "missing_context": 27017
+    }
+  },
+  "producer_sha256": "c01750678dd455670a95e9aa93ddf5a9755c90eb12f42df1128311a2404200d4"
+}

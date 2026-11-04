@@ -1,0 +1,78 @@
+{
+  "protocol_sha256": "2c6b4a9b8856f42a1cedafcdcf22a280030e67ad77ec66183f2ca9d1c07a38ec",
+  "sources": {
+    "tmp/planning/quantile61/panel.parquet": "0d9a6d716542f79f5e7d1b12d6064effd2cab9e7270baabd987ee72911643125",
+    "data/seoul_daily_holdout/2026-11-04/seoul_pm25_daily_provisional_2026_01_10.parquet": "a93a890fd14556ac9efe147c6cccd02f39538272bdaa8b3e0a30b477d15b9f21",
+    "data/timestral_hindcast/2026-11-03/paired_forecasts_2025.parquet": "e94267b4eabec2cb7be7b4cec660f052cfa65bfe7b1c9a236ea4b518c2dc208c",
+    "data/timestral_hybrid/2026-11-03/forecast_days.parquet": "6f120b959c159f677e9bebe7ea513610cd5202fc6511c2c3f4e7199e9eb32d8d",
+    "data/pm_only_seasons/2026-11-04/paired_forecasts.parquet": "a8de10e1c5a8819b2d3f2fb825863c5149a0380e15651f27d30e25380fc28961"
+  },
+  "dependencies": {
+    "clicomap/data/processed/pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+    "clicomap/data/processed/weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+    "tmp/planning/regional-evidence/sources/airkorea-2026-reviewed.zip": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+    "clicomap/data/processed/station_boundary_crosswalk.parquet": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+    "clicomap/data/processed/era5_validation_2026/era5_sgg_daily_kst_2026-01_2026-02.csv": "a1cc88e61cd02bed8db85ccd57a0b9814a06e19f408797cf1ae878da506bf75d",
+    "tmp/planning/regional-evidence/spring-weather/era5_sgg_daily_kst_2026-03_2026-04.csv": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780",
+    "scripts/research/validate_timestral_hybrid.py": "eca7c33c5a6f0731ccb19868215510dfbdb07311d3d4201687429825b7d7e005",
+    "clicomap/pipeline/common.py": "66885d2490567fa6b0fde3345142f7d94eef7931b14ea5a50aeeeebe76a5bf51",
+    "clicomap/pipeline/observations.py": "c3387dadb596a8379942f6e78e314460167af2f010255d0ed8861e536e4e15d3",
+    "clicomap/research_validation/policy_reliability.py": "b38ff24abda8cd53c6ba062e677c32d3ba1e54c66d2a943a9052bd60f4185f6f"
+  },
+  "timing": {
+    "feature_seconds": 0.7020942000090145,
+    "train_rows": 57845,
+    "calibration_rows": 4492,
+    "feature_columns": [
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "lag_7",
+      "lag_14",
+      "lag_28",
+      "mean_3",
+      "mean_7",
+      "mean_14",
+      "mean_28",
+      "std_7",
+      "std_28",
+      "ewm_7",
+      "trend_7",
+      "missing_lags",
+      "annual_sin",
+      "annual_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "region_index"
+    ],
+    "ridge_fit_and_all_prediction_seconds": 0.37483610000344925,
+    "q05": {
+      "fit_seconds": 0.5218033000128344,
+      "all_rows_predict_seconds": 0.15129650000017136
+    },
+    "q50": {
+      "fit_seconds": 0.3847515000088606,
+      "all_rows_predict_seconds": 0.14790149999316782
+    },
+    "q95": {
+      "fit_seconds": 0.3758679000020493,
+      "all_rows_predict_seconds": 0.14421590001438744
+    }
+  },
+  "train_period": [
+    "2018-01-02",
+    "2024-06-30"
+  ],
+  "calibration_period": [
+    "2024-07-01",
+    "2024-12-31"
+  ],
+  "producer_sha256": "edbc23773a8305ce2d3a2ffaa84dacb7cd0ac3cec5798981fd6bcb7e03f1875a",
+  "feature_producer_sha256": "f9b815fc48371fe760047a563a34b2b482924f6b56d6ecaee0a0e8d374c47730",
+  "files": {
+    "models.joblib": "ff366a09a00c917bb7eb2c02b3c6387c40b3fc6ff59cffbf9bbb1543f1f543dd",
+    "calibration_forecasts.parquet": "bbc9c7b4cf44474c3e3508161b4a2f64ed9daab8f00bbff5f56e77aed2df61e3",
+    "query_features.parquet": "912b2692c63f4e36fe3dd6a9b534e41f17bf9b973d19398e1482db468d563f99",
+    "reference_forecasts.parquet": "efc95de21e5b46002dc14c99e49993e7b374e287c0a14516fcaf65af13d8cd8b"
+  }
+}
