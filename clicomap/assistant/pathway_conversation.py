@@ -53,7 +53,22 @@ def intake(text):
         if len(set(values))==1:timing[key]=values[0] if key=='ramp_months' else int(values[0])
     return dict(annual_budgets=stage,features=features(text),timing=timing,issues=issues,timing_spans=timing_spans,budget_issue_years=budget_issue_years)
 
+
+def public_focus(draft,text):
+    """Candidate selection is not a keyword union of all previous messages."""
+    current=draft.get('public_focus')
+    named=[pid for pid,word in [('bus','버스'),('boiler','보일러')] if word in text]
+    if current is None and named:current='both' if len(named)==2 else named[0]
+    if not re.search(r'매칭|국비|구비|시비|도비|재원|사용\s*가능',text):
+        only=[pid for pid,word in [('bus','버스'),('boiler','보일러')] if re.search(word+r'\s*(?:는|를)?\s*만',text)]
+        excluded=[pid for pid,word in [('bus','버스'),('boiler','보일러')] if re.search(word+r'\s*(?:는|를)?\s*제외',text)]
+        if len(only)==1 and (not excluded or only[0] not in excluded):current=only[0]
+    return current
+
 def try_respond(state,text,resources,*,today,use_llm=False,config=None):
+    from .pathway_financing_edit import try_respond as financing_edit
+    financing=financing_edit(state,text)
+    if financing is not None:return financing
     from .pathway_funds import try_respond as fund_edit
     funds=fund_edit(state,text)
     if funds is not None:return funds
@@ -104,6 +119,10 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
         draft['input_issues']=['평가 연수 밖의 연차 예산이 있습니다. 평가 기간과 예산을 맞춰주세요.']
     from .pathway_intake import merge,apply as apply_conditions
     draft=merge(draft,text)
+    focus=public_focus(draft,text)
+    if focus:draft['public_focus']=focus
+    from .pathway_edits import PUBLIC
+    if text==PUBLIC:draft['public_confirmed']=True
     preserved=deepcopy(s.get('fields',{}).get('pathway_request'))
     s['fields']={'pathway_draft':draft}
     if preserved:s['fields']['pathway_request']=preserved
@@ -111,7 +130,9 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
     if windows:draft['execution_commands']=windows
     from .pathway_edits import PUBLIC
     scope_confirmation=bool(previous_fields.get('pathway_draft',{}).get('pending_cohort_scope') and text.strip()=='신규 설치분만')
-    if text==PUBLIC or scope_confirmation:
+    from .pathway_financing import is_update
+    source_ready=bool(draft.get('public_confirmed') and draft.get('source_funding') and is_update(text) and not draft.get('literal_issues'))
+    if text==PUBLIC or scope_confirmation or source_ready:
         from clicomap.planning.pathway_evidence import public_request
         start=draft.get('start')
         budgets=[draft['annual_budgets'].get(y,draft['annual_budgets'].get(str(y))) for y in range(draft.get('years',3))]
@@ -120,7 +141,7 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
             s['messages'].append(dict(role='assistant',content=s['clarification']['prompt']))
             return s
         if start and draft.get('region') and not draft.get('input_issues') and all(value is not None for value in budgets):
-            focus='both' if '버스' in s['question'] and '보일러' in s['question'] else 'boiler' if '보일러' in s['question'] else 'bus' if '버스' in s['question'] else None
+            focus=draft.get('public_focus')
             if focus:
                 try:req=public_request(resources,draft['region'],start,budgets,focus=focus,goal=draft.get('goal','NOx'))
                 except (KeyError,ValueError,TypeError):

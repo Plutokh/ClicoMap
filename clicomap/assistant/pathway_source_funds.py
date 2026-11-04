@@ -6,7 +6,7 @@ from .extraction_grounding import MONEY_NUM,number_value
 
 SOURCES={'national':'국비','city':'시비','district':'구비','province':'도비','county':'군비','local':'지방비'}
 NAMES={v:k for k,v in SOURCES.items()}
-NAME=r'(?<![가-힣])(?:'+'|'.join(NAMES)+r')(?=은|는|이|가|로|를|와|과|지원|예산|재원|매칭|부담|[\d\s:,.·%영공일이삼사오육칠팔구십백천만억조]|$)'
+NAME=r'(?<![가-힣])(?:'+'|'.join(NAMES)+r')(?=은|는|이|가|로|를|와|과|지원|예산|재원|매칭|부담|[-−\d\s:,.·%영공일이삼사오육칠팔구십백천만억조]|$)'
 GRANT='('+NAME+r')\s*(?:은|는)?\s*(20\d{2})\s*년\s*(\d{1,2})\s*월\s*(?:에)?\s*('+MONEY_NUM+r')\s*원\s*교부'
 
 
@@ -19,7 +19,8 @@ def merge(draft,text):
     mentioned=bool(re.search(NAME,text))
     active=bool(r.get('source_funding'))
     deadline=bool(re.search(r'연말까지\s*집행',text))
-    if not (mentioned or active or deadline):return r
+    from .pathway_financing import is_update
+    if not (mentioned or active or deadline or is_update(text)):return r
     state=r.setdefault('source_funding',dict(amounts_krw={},shares={},grants={},expiry={},mode=None,quotes=[]))
     basis=state.setdefault('amount_basis',{})
     errors=state.setdefault('entry_issues',{})
@@ -41,8 +42,6 @@ def merge(draft,text):
             errors.pop('amount:'+key,None)
         if key+'_amount' in patch.get('funding_pending','').split('|'):
             errors['amount:'+key]=SOURCES[key]+' 총액이 여러 값 또는 정정 표현입니다. 최종 확정 금액을 명시해 주세요. 이전 금액으로 대신 계산하지 않습니다.'
-    for match in re.finditer('('+NAME+r')\s*(?:는|은)?\s*(\d+(?:[.]\d+)?)\s*%',text):
-        state['shares'][NAMES[match[1]]]=float(match[2]);state['mode']='matching'
     for match in re.finditer('('+NAME+r')\s*(?:은|는)?\s*(?:모든|전체)\s*(?:후보|정책|사업)(?:에)?\s*사용\s*가능',text):
         eligibility[NAMES[match[1]]]='all'
     for match in re.finditer('('+NAME+r')\s*(?:은|는)?\s*(버스|보일러)(?:에)?만\s*사용\s*가능',text):
@@ -82,19 +81,18 @@ def merge(draft,text):
         if key in seen_expiry:
             errors['expiry:'+key]=SOURCES[key]+' 소멸과 전체 이월이 동시에 적혀 있습니다. 최종 적용할 조건 하나를 알려주세요.'
         else:state['expiry'][key]=None;errors.pop('expiry:'+key,None)
+    from .pathway_financing import collect,issues as financing_issues
+    collect(state,text)
     issues=r.setdefault('literal_issues',{})
     for key in list(issues):
         if key.startswith('source_funding:'):issues.pop(key)
     def issue(key,prompt):issues['source_funding:'+key]=dict(field='source_funding',prompt=prompt)
     for key,prompt in errors.items():issue('invalid:'+key,prompt)
-    if state['shares'] or state['mode']=='matching':
-        issue('matching','국비·지방비 매칭 비율은 단순한 재원 한도와 다릅니다. 정책별 설치비·유지관리비의 부담 기준과 의무 비율을 확인해야 합니다. 대화에서 적용 범위를 확인하기 전에는 비율을 생략한 최적안을 계산하지 않습니다. 버전4 사업 입력 파일은 정책·비용·기간별로 명시한 매칭 조건을 지원합니다.')
-    elif state['mode']!='independent':
+    if not state['shares'] and state['mode'] not in ('independent','matching'):
         issue('mode','국비·구비가 정책별 의무 매칭인지, 각각 지출할 수 있는 독립 재원인지 알려주세요. 금액 비율을 의무 매칭으로 정하거나 두 재원을 합산해 대신 계산하지 않습니다.')
     if not state['amounts_krw']:
         issue('amounts','연말 집행 조건을 보존했습니다. 재원별 확정 금액과 교부 월·소멸 월을 알려주세요. “연말”을 계획 시작 후12개월로 자동 대체하지 않습니다.')
-    if state.get('deadline_question') and state.get('spending_rule')!='expiry_only':
-        issue('spending','연말 집행이 잔액 불용 기한인지, 전액·최소 집행 의무인지 알려주세요. 잔액 소멸과 반드시 쓸 금액은 다른 제약입니다. 현재 계정 잔액 계산만으로 전액 집행 의무를 충족했다고 판정하지 않습니다.')
+    issues.update({'source_funding:'+key:value for key,value in financing_issues(state).items()})
     for key,amount in state['amounts_krw'].items():
         name=SOURCES[key]
         if sum(state['grants'].get(key,{}).values())!=amount:
@@ -116,18 +114,30 @@ def apply(request,draft,*,preview=False):
         if preview:return deepcopy(request)
         raise ValueError(unresolved[0]['prompt'])
     if state.get('entry_issues'):raise ValueError(next(iter(state['entry_issues'].values())))
-    if state.get('deadline_question') and state.get('spending_rule')!='expiry_only':
-        raise ValueError('잔액 소멸과 전액·최소 집행 의무를 먼저 구분해야 합니다.')
-    if state.get('mode')!='independent' or state.get('shares'):
+    from .pathway_financing import issues as financing_issues,build,requires_v4
+    pending=financing_issues(state)
+    if pending:raise ValueError('필수 매칭·집행 조건: '+next(iter(pending.values()))['prompt'])
+    if state.get('mode') not in ('independent','matching'):
         raise ValueError('필수 매칭 비율을 확인하지 않은 재원은 독립 계정으로 계산하지 않습니다.')
-    from clicomap.planning.policy_pathways_v3 import promote,validate_request
+    if state['shares'] and state.get('mode')!='matching':raise ValueError('필수 매칭 비율이 남아 있어 독립 계정으로 계산하지 않습니다.')
+    from clicomap.planning.policy_pathways_v3 import promote
+    from clicomap.planning.pathway_service import validate_request as validate
     from clicomap.planning.pathway_service import months
     r=deepcopy(request)
+    previous=r['provenance'].get('conversation_source_funding')
+    if previous==state and (r.get('schema')==4 or r.get('schema')==3 and not requires_v4(state)):
+        if r['schema']==4:
+            expected=build(r,state,existing=True)
+            if expected['financing']!=r['financing']:raise ValueError('대화에서 확인한 매칭·집행 조건과 현재 입력이 다릅니다. 기존 조건을 임의로 대체하지 않습니다.')
+        return validate(r)
     if r.get('rules') or r['frozen_months']:
         raise ValueError('성과 규칙·확정 지급이 있는 계획의 재원 출처를 대화로 다시 배정하지 않습니다. 계정별 규칙·실제 지급을 함께 확인해야 합니다.')
-    if (r.get('schema')==3 and any(f['id']!='shared' for f in r['funds'])
-            and r['provenance'].get('conversation_source_funding')!=state):
+    if (r.get('schema') in (3,4) and any(f['id']!='shared' for f in r['funds']) and previous is None):
         raise ValueError('기존 재원 계정이 있습니다. 출처별 금액을 새 계정으로 중복 배정하지 않습니다.')
+    if r.get('schema')==4:
+        if previous is None:raise ValueError('기존 매칭·집행 계약을 대화로 자동 대체하지 않습니다.')
+        from clicomap.planning.financing_contracts import legacy
+        r=legacy(r)
     r=promote(r);clock=months(r['start'],r['months']);funds=[]
     for key,amount in state['amounts_krw'].items():
         grant=state['grants'].get(key,{})
@@ -142,12 +152,13 @@ def apply(request,draft,*,preview=False):
         if eligible!='all' and eligible not in {p['id'] for p in r['policies']}:raise ValueError(SOURCES[key]+'의 사용 가능한 정책이 현재 후보에 없습니다.')
         funds.append(dict(id='source_'+key,name=SOURCES[key],policy=None if eligible=='all' else eligible,grants_krw=[grant.get(at,0) for at in clock],
                           fixed_payments_krw=[None]*r['months'],expiry_months=[] if expiry is None else [clock.index(expiry)],
-                          basis='사용자가 제시한 독립 재원·교부·소멸 조건 · 실제 회계 관측이나 매칭 의무 충족 판정 아님'))
+                          basis='사용자가 제시한 재원·교부·소멸 조건 · 실제 회계 관측 아님' if requires_v4(state) else '사용자가 제시한 독립 재원·교부·소멸 조건 · 실제 회계 관측이나 매칭 의무 충족 판정 아님'))
     if [sum(f['grants_krw'][t] for f in funds) for t in range(r['months'])]!=r['budget_krw']:
         raise ValueError('출처별 월 교부액 합계와 계획의 월별 총예산이 다릅니다. 추가 수입으로 더하거나 교부 월을 자동 이동하지 않습니다.')
     r['funds']=funds
+    if requires_v4(state):r=build(r,state)
     r['provenance']['conversation_source_funding']=deepcopy(state)
-    note='출처별 재원을 독립 지출 가능 계정으로 명시한 사용자 시나리오입니다. 교부·소멸 월은 입력값이며 필수 매칭 비율은 없다고 제시했습니다.'
+    note='출처별 교부·소멸·비용별 사용 범위와 매칭·최소 집행액을 명시한 사용자 시나리오입니다. 실제 회계 집행이나 관측 정책효과의 검증이 아닙니다.' if r['schema']==4 else '출처별 재원을 독립 지출 가능 계정으로 명시한 사용자 시나리오입니다. 교부·소멸 월은 입력값이며 필수 매칭 비율은 없다고 제시했습니다.'
     assumptions=r['provenance'].setdefault('conversation_assumptions',[])
     if note not in assumptions:assumptions.append(note)
-    return validate_request(r)
+    return validate(r)

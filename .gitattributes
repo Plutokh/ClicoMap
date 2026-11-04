@@ -251,3 +251,10 @@ scripts/research/check_holdout_semantics.py text eol=lf
 clicomap/dashboard/conversation_workspace.py text eol=lf
 tests/test_holdout_journey_oracle.py text eol=lf
 docs/HOLDOUT_JOURNEYS_2026-11-05.md text eol=lf
+data/financing_intake/2026-11-05/** -text -whitespace
+clicomap/assistant/pathway_financing.py text eol=lf
+clicomap/assistant/pathway_financing_edit.py text eol=lf
+scripts/research/audit_financing_intake.py text eol=lf
+scripts/research/check_financing_intake.py text eol=lf
+tests/test_financing_intake.py text eol=lf
+docs/FINANCING_CONVERSATION_2026-11-05.md text eol=lf

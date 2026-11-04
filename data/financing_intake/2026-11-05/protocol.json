@@ -1,0 +1,365 @@
+{
+  "version": "financing_intake_journeys_v1",
+  "registered_at": "2026-11-04T21:42:57.276196+00:00",
+  "cases": [
+    {
+      "id": "M01",
+      "purpose": "매칭 재확인·계산·최소 집행 진단·조건 삭제",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터3년간 보일러를 첫해5억원, 둘째해0원, 셋째해0원으로 단계적으로 지원해줘. 국비3억원 구비2억원. 국비60% 구비40% 의무 매칭.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "전체 기간 · 각 정책별 · 매월 · 설치·운영비 항목별 매칭",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "국비는2027년1월에3억원 교부. 구비는2027년1월에2억원 교부. 국비는2027년12월 잔액 소멸. 구비는전체 기간 이월 가능.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "모든 재원은 설치비와 운영비 모두 사용 가능",
+          "result": true,
+          "checks": {
+            "schema": 4
+          }
+        },
+        {
+          "text": "전체 재원은2027년1월부터2027년12월까지 최소5억원 집행",
+          "result": true,
+          "checks": {
+            "minimum": 500000000
+          }
+        },
+        {
+          "text": "최소 집행 조건 초기화",
+          "result": true,
+          "checks": {
+            "minimum": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "purpose": "잘못된 비율과 무관한 변경·취소",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터3년간 보일러를 첫해5억원, 둘째해0원, 셋째해0원으로 단계적으로 지원해줘. 국비3억원 구비2억원. 국비60% 구비40% 의무 매칭.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "전체 기간 · 각 정책별 · 매월 · 설치·운영비 항목별 매칭",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "국비는2027년1월에3억원 교부. 구비는2027년1월에2억원 교부. 국비는2027년12월 잔액 소멸. 구비는전체 기간 이월 가능.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "모든 재원은 설치비와 운영비 모두 사용 가능",
+          "result": true,
+          "checks": {
+            "schema": 4
+          }
+        },
+        {
+          "text": "국비70%",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "보일러 효과지연3개월",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "재원 변경 취소",
+          "result": true,
+          "checks": {
+            "shares": {
+              "source_national": 0.6,
+              "source_district": 0.4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "purpose": "근삿값을 이전 비율로 계산하지 않고 명시적 수정",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터3년간 보일러를 첫해5억원, 둘째해0원, 셋째해0원으로 단계적으로 지원해줘. 국비3억원 구비2억원. 국비60% 구비40% 의무 매칭.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "전체 기간 · 각 정책별 · 매월 · 설치·운영비 항목별 매칭",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "국비는2027년1월에3억원 교부. 구비는2027년1월에2억원 교부. 국비는2027년12월 잔액 소멸. 구비는전체 기간 이월 가능.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "모든 재원은 설치비와 운영비 모두 사용 가능",
+          "result": true,
+          "checks": {
+            "schema": 4
+          }
+        },
+        {
+          "text": "국비60~70%",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "국비60%",
+          "result": true,
+          "checks": {
+            "shares": {
+              "source_national": 0.6,
+              "source_district": 0.4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "purpose": "전액 집행과 최소 집행 하한을 구분",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터3년간 보일러를 첫해5억원, 둘째해0원, 셋째해0원으로 단계적으로 지원해줘. 국비3억원 구비2억원. 국비60% 구비40% 의무 매칭.2027년 연말까지 전액 집행해야 해.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "전체 기간 · 각 정책별 · 매월 · 설치·운영비 항목별 매칭",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "국비는2027년1월에3억원 교부. 구비는2027년1월에2억원 교부. 국비는2027년12월 잔액 소멸. 구비는전체 기간 이월 가능.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "모든 재원은 설치비와 운영비 모두 사용 가능",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "전체 재원은2027년1월부터2027년12월까지 최소1억원 집행",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "전액 집행 의무 대신 최소 집행",
+          "result": true,
+          "checks": {
+            "minimum": 100000000
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "purpose": "기존 설비·신규 반응곡선을 보존하는 재정 버전 전환",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터2년간 버스와 보일러를 첫해10억원, 둘째해20억원으로 지원해줘. 기존 버스 장치2대, 준공 후1개월, 기사용 주행량0km.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "result": true,
+          "checks": {}
+        },
+        {
+          "text": "버스 신규 설치분 효과지연6개월",
+          "result": true,
+          "checks": {
+            "schema": 5
+          }
+        },
+        {
+          "text": "국비60% 구비40% 의무 매칭. 국비는2027년1월에6억원 교부. 국비는2028년1월에12억원 교부. 구비는2027년1월에4억원 교부. 구비는2028년1월에8억원 교부. 국비는전체 기간 이월 가능. 구비는전체 기간 이월 가능. 국비는모든 후보에 사용 가능. 구비는모든 후보에 사용 가능. 모든 재원은 설치비와 운영비 모두 사용 가능",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "전체 기간 · 각 정책별 · 매월 · 설치·운영비 항목별 매칭",
+          "result": true,
+          "checks": {
+            "schema": 5,
+            "base_schema": 4,
+            "profile_lag": 6
+          }
+        },
+        {
+          "text": "버스 신규 설치분 효과지연3개월",
+          "result": true,
+          "checks": {
+            "schema": 5,
+            "base_schema": 4,
+            "profile_lag": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "purpose": "최소 집행의 잘못된 날짜를 다른 값으로 감추지 않음",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터3년간 보일러를 첫해5억원, 둘째해0원, 셋째해0원으로 단계적으로 지원해줘. 국비3억원 구비2억원. 국비60% 구비40% 의무 매칭.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "전체 기간 · 각 정책별 · 매월 · 설치·운영비 항목별 매칭",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "국비는2027년1월에3억원 교부. 구비는2027년1월에2억원 교부. 국비는2027년12월 잔액 소멸. 구비는전체 기간 이월 가능.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "모든 재원은 설치비와 운영비 모두 사용 가능",
+          "result": true,
+          "checks": {
+            "schema": 4
+          }
+        },
+        {
+          "text": "전체 재원은2027년13월부터2027년12월까지 최소1억원 집행",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "구비는전체 기간 이월 가능",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "최소 집행 조건 초기화",
+          "result": true,
+          "checks": {
+            "minimum": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "purpose": "소스 금액을 매칭 비율로 추정하지 않음",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터3년간 보일러를 첫해5억원, 둘째해0원, 셋째해0원으로 지원. 국비60% 구비40% 의무 매칭.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "전체 기간 · 각 정책별 · 매월 · 설치·운영비 항목별 매칭",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "모든 재원은 설치비와 운영비 모두 사용 가능",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "국비는2027년1월에3억원 교부. 구비는2027년1월에2억원 교부. 국비는2027년12월 잔액 소멸. 구비는전체 기간 이월 가능.",
+          "result": true,
+          "checks": {}
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "purpose": "버스 제외를 재원 확인 과정에서 뒤집지 않음",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터3년간 보일러를 첫해5억원, 둘째해0원, 셋째해0원으로 단계적으로 지원해줘. 국비3억원 구비2억원. 국비60% 구비40% 의무 매칭.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "버스는 제외하고 보일러만 해줘",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "전체 기간 · 각 정책별 · 매월 · 설치·운영비 항목별 매칭",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "국비는2027년1월에3억원 교부. 구비는2027년1월에2억원 교부. 국비는2027년12월 잔액 소멸. 구비는전체 기간 이월 가능.",
+          "result": false,
+          "checks": {}
+        },
+        {
+          "text": "모든 재원은 설치비와 운영비 모두 사용 가능",
+          "result": true,
+          "checks": {
+            "policies": [
+              "boiler"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Registered before this replay, after adapter implementation. Public proxy costs/effects and explicit user financing assumptions. Native engine unchanged; not live LLM or observed policy-effect validation. First failures preserved."
+}
