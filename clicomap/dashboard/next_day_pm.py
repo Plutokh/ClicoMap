@@ -48,7 +48,7 @@ def render(regions, preferred_region=None):
                                            key='outlook_issue_'+region))
     with comparison_settings.popover('모델 비교 설정',width='stretch'):
         comparison_period=st.selectbox('비교 기간',['2026년 1~4월','2025년','2026년 5~10월 · 서울 잠정자료'],key='outlook_compare_period')
-        comparison_view=st.selectbox('비교 관점',['오차·범위','고농도 경고'],key='outlook_compare_view')
+        comparison_view=st.selectbox('비교 관점',['오차·범위','고농도 경고']+(['계산비용'] if comparison_period=='2026년 5~10월 · 서울 잠정자료' else []),key='outlook_compare_view')
         comparison_season='2026_May_Oct'
         if comparison_period=='2026년 5~10월 · 서울 잠정자료':
             comparison_season=st.selectbox('서울 연구 구간',['2026_May_Oct','May','Summer','Autumn_partial'],
@@ -108,14 +108,29 @@ def load_pm_only_study(directory=None):
     return study
 
 
+def load_runtime_study():
+    from clicomap.research_validation.forecast_runtime import load
+    directory=REPOSITORY/'data/pm_only_seasons/2026-11-04'
+    study_hash=sha256((directory/'study.json').read_bytes()).hexdigest()
+    study=load_pm_only_study(directory)
+    ledger=pd.read_parquet(directory/'paired_forecasts.parquet')
+    return load(REPOSITORY/'data/forecast_runtime/2026-11-04',study_hash,ledger)
+
+
 def _pm_only_comparison(perspective,season):
     study=load_pm_only_study();models=study['metrics'][season]
     names={'persistence':'전일 농도','weekly':'주간 반복','ewma':'지수평활','timestral_28m':'Timestral 28M','timestral_5m':'Timestral 5M',
         'persistence_timestral_28m':'전일 + 28M 범위','persistence_timestral_5m':'전일 + 5M 범위'}
-    table=[]
+    table=[];runtime=load_runtime_study() if perspective=='계산비용' else None
     for key,label in names.items():
         m=models[key];high=f"{m['high_hits']}/{m['high_n']}건"
-        if perspective=='고농도 경고':
+        if runtime:
+            if key not in runtime['result']['models']:continue
+            cost=runtime['result']['models'][key];loads=cost['model_load_seconds']
+            table.append({'후보':label,'평균 오차':round(m['mae'],2),'고농도 포함':high,
+                '예측 중앙값(ms)':f"{cost['median_ms']:.3f}",'예측 P95(ms)':f"{cost['p95_ms']:.3f}",
+                '모델 읽기(초)':f"{min(loads):.3f}–{max(loads):.3f}" if loads[0] is not None else '파일 없음'})
+        elif perspective=='고농도 경고':
             table.append({'후보':label,'경고일 비중':f"{m['alert_share']:.1%}",'고농도일 경고 재현율':f"{m['alert_recall']:.1%}",
                 '경고 정밀도':f"{m['alert_precision']:.1%}",'고농도 포함':high})
         else:
@@ -124,11 +139,21 @@ def _pm_only_comparison(perspective,season):
     st.dataframe(table,height=178,row_height=18,hide_index=True,width='stretch')
     m=models['persistence']
     note,details=st.columns([5,1])
-    note.caption(f"서울 잠정 관측 {m['n']:,}짝 · 고농도(P80) {m['high_n']}건/{m['high_event_dates']}일로 근거가 희소합니다. 전국 기상 기반 모형과의 직접 비교가 아니며 기본 모형은 유지합니다.")
+    note.caption(f"서울 잠정 관측 {m['n']:,}짝의 성능 · 비용은 기간 공통24입력×216회(새 실행3회). LLM·자료 조회·화면 대기시간은 제외합니다." if runtime else f"서울 잠정 관측 {m['n']:,}짝 · 고농도(P80) {m['high_n']}건/{m['high_event_dates']}일로 근거가 희소합니다. 전국 기상 기반 모형과의 직접 비교가 아니며 기본 모형은 유지합니다.")
     with details.popover('연구 근거',width='stretch'):
         st.write('오차·구간 점수는 구별 평균, 전체 포함률은 구별 중앙값, 고농도 편향·포함 건수는 관측 건수 집계입니다. 공간상 여러 구의 같은 날 관측은 독립 사건이 아닙니다.')
         st.write('고농도일은 실제 관측이 지역별 2018–2023 학습 농도의 P80을 넘은 날입니다. 경고는 예측 상한이 같은 P80을 넘는 참고 기준이며 공식 경보가 아닙니다. 경고일 비중은 지역 평균, 경고 재현율·정밀도는 지역 중앙값입니다.')
         st.write(f"동일 4,593개 입력·CPU 6스레드·로딩 제외 각 1회: 5M {study['runs']['5m']['seconds']:.2f}초 / 28M {study['runs']['28m']['seconds']:.2f}초. 현재 화면 응답 시간이나 반복 측정 평균이 아닙니다.")
+        if runtime:
+            st.write('단일 질문 비용은 위 일괄 처리 시간과 별도로 측정했습니다. CPU 1대·Timestral 6스레드·다른 앱이 실행 중인 환경입니다. 예측 중앙값/P95는 준비된 과거 입력의 복사·예측·범위 생성까지 포함합니다. 결합 범위는 같은 Timestral 예측을 공유하며 중심 재배치의 추가 연산은 별도 측정하지 않았습니다.')
+            cold=[]
+            for key,label in [('timestral_28m','Timestral 28M'),('timestral_5m','Timestral 5M')]:
+                c=runtime['result']['models'][key]
+                cold.append({'후보':label,'라이브러리·입력 준비(초)':f"{min(c['dependency_setup_seconds']):.2f}–{max(c['dependency_setup_seconds']):.2f}",
+                    '첫 예측(ms)':f"{min(c['first_forecast_ms']):.2f}–{max(c['first_forecast_ms']):.2f}",
+                    '가중치 파일(MiB)':round(c['weights_bytes']/1024**2,1)})
+            st.dataframe(cold,hide_index=True,width='stretch')
+            st.caption('모델 읽기에는 라이브러리 준비를 포함하지 않습니다. 운영체제 파일 캐시는 비우지 않았으며 RAM·전력 소비량도 측정하지 않았습니다. 준비된 모델의 재사용 가능성을 보는 진단으로, 현재 앱은 보관된 예측을 표시합니다. 속도만으로 기본 모형을 바꾸지 않습니다.')
         st.write('확정 전 정수 일평균, 날짜별 유효 시간 미확보, 기상자료 미포함, 학습자료 중복·당시 제공 시각 미검증입니다. 농도 예측 범위를 정책의 건강편익 범위로 사용하지 않습니다.')
         directory=REPOSITORY/'data/pm_only_seasons/2026-11-04'
         bootstrap=json.loads((directory/'bootstrap.json').read_text(encoding='utf-8'))
@@ -137,6 +162,7 @@ def _pm_only_comparison(perspective,season):
         st.write(f"전체 기간의 Timestral 28M−전일 농도 평균오차 차이: {estimate['point']:.2f} µg/m³, 7일 블록 재표집 95% 차이 구간 {estimate['ci95'][0]:.2f}~{estimate['ci95'][1]:.2f}. 구간에0이 포함됩니다.")
         st.caption('모든 구가 같은 날짜를 함께 재표집한 결과입니다. 점수를 확인한 뒤 계산한 감도 진단으로, 새로운 모형 선정 검증이나 예측구간 보증이 아닙니다.')
         payload=dict(study=study,protocol=json.loads((directory/'protocol.json').read_text(encoding='utf-8')),bootstrap=bootstrap)
+        if runtime:payload['compute_benchmark']=runtime
         st.download_button('서울 연구 근거 저장',json.dumps(payload,ensure_ascii=False,indent=2),'seoul-forecast-research.json','application/json',key='outlook_seoul_research_json',on_click='ignore')
 
 

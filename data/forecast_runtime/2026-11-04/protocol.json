@@ -1,0 +1,65 @@
+{
+  "version": "pm_single_query_runtime_v1",
+  "registered_at": "2026-11-04T05:33:38.753997+00:00",
+  "producer_sha256": "08f646410d748e2d8b0f3392ae1d5ed0a485fbaf5777c33dd08788e844c381b9",
+  "source_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+  "source_study_sha256": "f5f016348136b7cdbb5c77c2515bfb0cf55e07b16e88026a998d7db5d6985c67",
+  "source_forecasts_sha256": "a8de10e1c5a8819b2d3f2fb825863c5149a0380e15651f27d30e25380fc28961",
+  "context_source_sha256": "de3851414498f5fa80dc6283407362e323482c76974eda3c78ba80f7a205e988",
+  "keys_source_sha256": "eeb829841fb227637e55eefde07e999d31ae258be290669fee9c9cb8f898f35d",
+  "queries": 24,
+  "selection": "24 evenly spaced source-row indices, inclusive endpoints, no target-value selection",
+  "repeats": 3,
+  "warmups": 3,
+  "fresh_processes_per_family": 3,
+  "execution_order": [
+    "stats",
+    "28m",
+    "5m",
+    "5m",
+    "stats",
+    "28m",
+    "28m",
+    "5m",
+    "stats"
+  ],
+  "threads": 6,
+  "context_days": 96,
+  "forecast_steps": 1,
+  "quantiles": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "statistical_recipes": "Persistence, weekly lag7 fallback to last; full-history EWMA alpha=.3 adjust=True ignore_na=False. Frozen H2-2024 radii.",
+  "measured_scope": "One query kernel incl input copy, forecast and quantile/range materialization. Prefetched history; no data fetch, feature construction, LLM, HTTP, UI or queue.",
+  "cold_scope": "New process import/load/first call; OS file cache is neither flushed nor measured. Not cold disk startup.",
+  "hybrid_scope": "Native and persistence-centered ranges share the same Timestral forward pass. Cheap recentering is not separately timed; no extra forward pass implied.",
+  "labels_already_inspected": true,
+  "performance_only": true,
+  "no_model_promotion": true,
+  "models": {
+    "28m": {
+      "weights_sha": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+      "config_sha": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+      "model_revision": "49b26409ac87b5935539a5d8ffe7f397b720db47"
+    },
+    "5m": {
+      "weights_sha": "7ace108c4987e7f2a99a75a445240019d1d31c2117139d1bd05ffdfd25aca738",
+      "config_sha": "b5f27f61513f8fd1a3aa996f3720d3679cb40bce5bcb08eb3dc320ce726e7c2f",
+      "model_revision": "bdd20cfc15a3fea0e4cb5ccef37f8d3ca7aa335f"
+    }
+  },
+  "files": {
+    "prefixes.npz": "4667740a662fd5f6d1c521faeb279c406d9f1c20bc6138284426df3199ed861a",
+    "contexts.npy": "43339385d1524eeb1e89cf4972c8475c010c89a534d40c942a12d82a45e5c3be",
+    "radii.npy": "cd929cea665f892acaca5f5d278cdbe2bdc75d43b9be9c4ab1cad5adbcc8537e",
+    "queries.json": "4431b879ee08a93abe3c18ecfad256ad5ea6aa9d85b92504033dd85b60cd8ea2"
+  },
+  "limitations": [
+    "Single Windows CPU host with other applications running; thread cap is not CPU affinity",
+    "Three new processes per model; warm requests are repeated, dependent cases, not independent machines",
+    "No inference about deployment capacity, energy consumption, user API latency or causal policy effect",
+    "Forecast skill is the separate frozen provisional-Seoul study; no refitting or tuning here"
+  ]
+}

@@ -116,3 +116,5 @@ data/seoul_daily_holdout/2026-11-04/** -text -whitespace
 data/pm_only_seasons/2026-11-04/** -text -whitespace
 scripts/research/compare_pm_only_seasons.py text eol=lf
 scripts/research/bootstrap_pm_only_seasons.py text eol=lf
+data/forecast_runtime/2026-11-04/** -text -whitespace
+scripts/research/benchmark_forecast_runtime.py text eol=lf

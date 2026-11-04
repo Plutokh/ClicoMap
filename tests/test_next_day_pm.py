@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from clicomap.dashboard.next_day_pm import load_outlook,load_pm_only_study
+from clicomap.dashboard.next_day_pm import load_outlook,load_pm_only_study,load_runtime_study
 from clicomap.data_access.paths import DataPaths
 from scripts.research.validate_timestral_hybrid import combine
 
@@ -76,3 +76,16 @@ def test_provisional_seoul_comparison_is_separate_and_reports_sparse_high_event_
     (tmp_path/'paired_forecasts.parquet').write_bytes(b'changed')
     (tmp_path/'study.json').write_text(json.dumps(study),encoding='utf-8')
     with pytest.raises(ValueError,match='원장이 변경'):load_pm_only_study(tmp_path)
+
+
+def test_compute_view_pairs_replayed_cost_with_skill_and_keeps_scope_explicit():
+    runtime=load_runtime_study()
+    assert runtime['result']['replay']['replayed'] and runtime['result']['no_model_promotion']
+    assert all(c['requests']==216 and c['processes']==3 for c in runtime['result']['models'].values())
+    app=AppTest.from_string("from clicomap.dashboard.next_day_pm import render_comparison\nrender_comparison('2026년 5~10월 · 서울 잠정자료','계산비용')").run(timeout=30)
+    assert not app.exception
+    table=app.dataframe[0].value
+    assert len(table)==5 and '예측 P95(ms)' in table and '평균 오차' in table
+    assert set(table['고농도 포함'])=={'51/82건','21/82건','20/82건','31/82건'}
+    assert any('LLM·자료 조회·화면 대기시간은 제외' in c.value for c in app.caption)
+    assert any('속도만으로 기본 모형을 바꾸지 않습니다' in c.value for c in app.caption)

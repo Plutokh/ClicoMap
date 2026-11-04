@@ -1,0 +1,195 @@
+{
+  "protocol_sha256": "2f9449207da0ac1f50b4dcb1f49571de5bf9cb3403ff944c501387dd6e9c9f44",
+  "producer_sha256": "08f646410d748e2d8b0f3392ae1d5ed0a485fbaf5777c33dd08788e844c381b9",
+  "source_study_sha256": "f5f016348136b7cdbb5c77c2515bfb0cf55e07b16e88026a998d7db5d6985c67",
+  "files": {
+    "runs.json": "00212aab9214484d5976b14bf8243624bb78dfc80090bc90ab719bc2be5c9130",
+    "queries.json": "85e9c7b1ea1e7646f498fb9e51955b0de4e45e442e0750541c4b61d8a27b1719"
+  },
+  "models": {
+    "persistence": {
+      "requests": 216,
+      "processes": 3,
+      "median_ms": 0.0035,
+      "p95_ms": 0.007,
+      "min_ms": 0.002,
+      "max_ms": 0.2465,
+      "process_medians_ms": [
+        0.00465,
+        0.0027,
+        0.0023
+      ],
+      "first_forecast_ms": [
+        0.17,
+        0.0201,
+        0.015
+      ],
+      "model_load_seconds": [
+        null,
+        null,
+        null
+      ],
+      "dependency_setup_seconds": [
+        1.1979376999952365,
+        0.2856831999961287,
+        0.26930990000255406
+      ],
+      "process_wall_seconds": [
+        1.6559356000216212,
+        0.47439300001133233,
+        0.5164230999944266
+      ],
+      "weights_bytes": null
+    },
+    "weekly": {
+      "requests": 216,
+      "processes": 3,
+      "median_ms": 0.0030499999999999998,
+      "p95_ms": 0.00625,
+      "min_ms": 0.0025,
+      "max_ms": 0.0156,
+      "process_medians_ms": [
+        0.0045,
+        0.0028,
+        0.0028
+      ],
+      "first_forecast_ms": [
+        0.1398,
+        0.0183,
+        0.0138
+      ],
+      "model_load_seconds": [
+        null,
+        null,
+        null
+      ],
+      "dependency_setup_seconds": [
+        1.1979376999952365,
+        0.2856831999961287,
+        0.26930990000255406
+      ],
+      "process_wall_seconds": [
+        1.6559356000216212,
+        0.47439300001133233,
+        0.5164230999944266
+      ],
+      "weights_bytes": null
+    },
+    "ewma": {
+      "requests": 216,
+      "processes": 3,
+      "median_ms": 0.06434999999999999,
+      "p95_ms": 0.12825,
+      "min_ms": 0.0559,
+      "max_ms": 0.432,
+      "process_medians_ms": [
+        0.09534999999999999,
+        0.0578,
+        0.059
+      ],
+      "first_forecast_ms": [
+        0.4085,
+        0.1724,
+        0.1262
+      ],
+      "model_load_seconds": [
+        null,
+        null,
+        null
+      ],
+      "dependency_setup_seconds": [
+        1.1979376999952365,
+        0.2856831999961287,
+        0.26930990000255406
+      ],
+      "process_wall_seconds": [
+        1.6559356000216212,
+        0.47439300001133233,
+        0.5164230999944266
+      ],
+      "weights_bytes": null
+    },
+    "timestral_28m": {
+      "requests": 216,
+      "processes": 3,
+      "median_ms": 22.092550000000003,
+      "p95_ms": 28.6628,
+      "min_ms": 17.8673,
+      "max_ms": 59.1865,
+      "process_medians_ms": [
+        21.6982,
+        22.65835,
+        22.0778
+      ],
+      "first_forecast_ms": [
+        63.715,
+        37.4599,
+        37.4083
+      ],
+      "model_load_seconds": [
+        0.23360639999737032,
+        0.17013490002136678,
+        0.1813139999867417
+      ],
+      "dependency_setup_seconds": [
+        6.403460300003644,
+        3.6962278000137303,
+        3.9549387999868486
+      ],
+      "process_wall_seconds": [
+        9.25444069999503,
+        6.319911600003252,
+        6.575726799987024
+      ],
+      "weights_bytes": 111296464
+    },
+    "timestral_5m": {
+      "requests": 216,
+      "processes": 3,
+      "median_ms": 10.97975,
+      "p95_ms": 16.96755,
+      "min_ms": 8.0731,
+      "max_ms": 47.8147,
+      "process_medians_ms": [
+        12.257449999999999,
+        10.0808,
+        10.7453
+      ],
+      "first_forecast_ms": [
+        16.593,
+        22.4127,
+        19.7309
+      ],
+      "model_load_seconds": [
+        0.037313199980417266,
+        0.04425840001204051,
+        0.05013029999099672
+      ],
+      "dependency_setup_seconds": [
+        3.945943400001852,
+        3.512723799998639,
+        3.8866836999950465
+      ],
+      "process_wall_seconds": [
+        5.595604100002674,
+        4.932046700007049,
+        5.374573500012048
+      ],
+      "weights_bytes": 20843960
+    }
+  },
+  "replay": {
+    "replayed": true,
+    "maximum_absolute_difference": {
+      "persistence": 0.0,
+      "weekly": 0.0,
+      "ewma": 7.105427357601002e-15,
+      "timestral_28m": 9.5367431640625e-06,
+      "timestral_5m": 7.62939453125e-06
+    },
+    "rtol": 2e-05,
+    "atol": 2e-05
+  },
+  "no_model_promotion": true,
+  "performance_only": true
+}
