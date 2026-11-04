@@ -19,6 +19,8 @@ def apply(request,operations,*,preview=False):
         if i<r['frozen_months']:raise ValueError('확정된 과거의 관측·성과를 미래 가정으로 덮어쓰지 않습니다.')
         return i
     if rule:
+        if r.get('schema')==3 and not rule.get('fund'):raise ValueError('성과에 따라 예산을 바꿀 계정을 알려주세요. 예: 2027년12월 참여율70%미만이면 2028년1월부터 공통 계정 예산50%. 전용 계정도 자동으로 삭감하지 않습니다.')
+        if rule.get('fund') and r.get('schema')!=3:raise ValueError('계정별 성과 규칙을 사용하려면 재원 계정과 교부 조건을 먼저 확인해야 합니다.')
         at=index(rule['at']);start=index(rule['start'])
         if not at<start:raise ValueError('성과 확인 뒤의 월부터 예산을 변경해야 합니다.')
         if not 0<=rule['threshold']<=100 or not 0<=rule['multiplier']<=10:raise ValueError('참여율 기준은0~100%, 예산 배수는0~10입니다.')
@@ -26,8 +28,10 @@ def apply(request,operations,*,preview=False):
         if not value and not existing:
             if preview:return finish()
             raise ValueError(rule['at']+' 판단 월의 참여율을 미래 가정값으로 알려주세요.')
-        r['rules']=[x for x in r['rules'] if (x['at_month'],x['indicator'])!=(at,'participation_pct')]
-        r['rules'].append(dict(at_month=at,from_month=start,indicator='participation_pct',operator=rule['operator'],threshold=rule['threshold'],budget_multiplier=rule['multiplier']))
+        r['rules']=[x for x in r['rules'] if (x['at_month'],x['indicator'],x.get('fund'))!=(at,'participation_pct',rule.get('fund'))]
+        new=dict(at_month=at,from_month=start,indicator='participation_pct',operator=rule['operator'],threshold=rule['threshold'],budget_multiplier=rule['multiplier'])
+        if rule.get('fund'):new['fund']=rule['fund']
+        r['rules'].append(new)
     if value:
         at=index(value['at'])
         if not 0<=value['value']<=100:raise ValueError('참여율의 미래 가정값은0~100%입니다.')

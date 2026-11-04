@@ -14,6 +14,7 @@ def resize(request, text):
     if not 1<=count<=120:raise ValueError('평가기간은 1~120개월입니다.')
     old=request['months']
     if count==old:raise ValueError('현재와 같은 평가기간입니다. 바꿀 기간을 알려주세요.')
+    if request.get('schema')==3:raise ValueError('기간을 바꾸려면 계정별 교부액·확정 지급·소멸 월을 새 기간에 맞춰 확인해야 합니다. 기존 재원 조건을 삭제하거나 반복하지 않았습니다. 사업 입력 파일에서 새 기간을 명시할 수 있습니다.')
     if count<request['frozen_months']:raise ValueError('확정된 과거보다 짧게 평가기간을 줄일 수 없습니다.')
     if count<old:
         if any(limit['through_month']>=count for limit in request.get('policy_spend_limits',[])):
@@ -47,6 +48,7 @@ def resize(request, text):
                 for species,values in pollutants.items():
                     if values is not None:pollutants[species]=series(values)
     for bound in r['source_limits']:bound['monthly_kg']=series(bound['monthly_kg'])
+    for meta in r['provenance'].get('derived_delivery_bounds',{}).values():meta['capacity_mask']=series(meta['capacity_mask'])
     if count>old:
         r['provenance'].setdefault('conversation_assumptions',[]).append(
             f'{old}→{count}개월 연장: 마지막 {min(12,old)}개월의 월별 입력 반복을 사용자가 선택한 미래 가정. 재고·수명·효과 함수는 유지. 규칙·관측은 반복하지 않음.')

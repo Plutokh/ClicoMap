@@ -27,7 +27,7 @@ def features(text):return [name for name,pattern in FEATURES.items() if re.searc
 
 def recognizes(text):
     f=features(text)
-    return bool(re.search(STRONG+'|'+DYNAMIC+r'|지출\s*상한|월\s*고정\s*(?:관리비|운영비)|용도별\s*예산',text,re.I) or len(f)>=3 and re.search(r'사업|정책|설비|집진|항만|보일러|버스|농가|음식점|청소|조리매연|장치',text))
+    return bool(re.search(STRONG+'|'+DYNAMIC+r'|지출\s*상한|월\s*고정\s*(?:관리비|운영비)|용도별\s*(?:예산|교부금)|전용\s*교부금|계정별\s*재원',text,re.I) or len(f)>=3 and re.search(r'사업|정책|설비|집진|항만|보일러|버스|농가|음식점|청소|조리매연|장치',text))
 
 def intake(text):
     """Literal annual money schedule only; no hidden allocation of multiple amounts."""
@@ -52,6 +52,9 @@ def intake(text):
     return dict(annual_budgets=stage,features=features(text),timing=timing,issues=issues,timing_spans=timing_spans,budget_issue_years=budget_issue_years)
 
 def try_respond(state,text,resources,*,today,use_llm=False,config=None):
+    from .pathway_funds import try_respond as fund_edit
+    funds=fund_edit(state,text)
+    if funds is not None:return funds
     from .pathway_fiscal import try_respond as fiscal_edit
     fiscal=fiscal_edit(state,text)
     if fiscal is not None:return fiscal
@@ -157,6 +160,7 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
     ready=draft.get('region') and draft.get('start') and draft.get('years') and 1<=draft['years']<=5 and not draft.get('input_issues') and all(draft['annual_budgets'].get(y,draft['annual_budgets'].get(str(y))) is not None for y in range(draft['years']))
     choices=[PUBLIC] if ready and not draft.get('literal_issues') and not re.search(r'산업|항만|집진|농가|음식점|물청소',s['question']) else []
     if choices:prompt='공개 참고 후보의 단가·효과와 기본 재고·참여 가정으로 계획을 만들 수 있습니다. 계산 후에도 월별 예산과 정책 조건을 대화로 변경할 수 있습니다.'
+    if choices:prompt+=' 현재 비교 기준은 '+draft.get('goal','NOx')+' 누적 직접 감축 최대화입니다. 다른 물질·목표를 원하면 계산 전에 대화로 바꿀 수 있습니다.'
     if choices and any(op['field'] in ('policy_cap','fixed_cost') for op in draft.get('literal_operations',{}).values()):prompt+=' 명시한 정책별 지출 상한·고정 관리비도 함께 적용하며 전체 가용 예산에 금액을 추가하지 않습니다.'
     if draft.get('input_issues'):prompt=draft['input_issues'][0]
     elif draft.get('literal_issues'):

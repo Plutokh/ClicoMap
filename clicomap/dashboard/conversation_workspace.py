@@ -338,6 +338,9 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False):
         from clicomap.reporting.municipal_brief import exports as brief_exports
         if review['result']!=result:raise ValueError('현재 계산과 종합 검토 기록이 다릅니다.')
         bundle=brief_exports(review)
+    elif result.get('kind')=='pathway':
+        from .pathway_result_cache import bundle as verified_bundle
+        bundle=verified_bundle(result)
     else:bundle=exports(result)
     cols=st.columns(3+int(back)+int(conditions))
     cols[0].download_button('보고서 받기',bundle['html'],'policy-review.html','text/html',key=prefix+'_html',icon=':material/download:',width='stretch',on_click='ignore')

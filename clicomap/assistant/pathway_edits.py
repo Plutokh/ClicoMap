@@ -101,6 +101,10 @@ def edit_request(request,text):
             if re.search(r'하지\s*마|하지\s*않|금지|불가|안\s*해',clause):edited['carryover']=False
             elif re.search(r'허용|가능|해줘',clause):edited['carryover']=True
             else:raise ValueError('남은 예산의 다음 연차 이월을 허용할지 알려주세요.')
+            if edited.get('schema')==3:
+                for fund in edited['funds']:fund['expiry_months']=[] if edited['carryover'] else list(range(edited['budget_period_months']-1,edited['months'],edited['budget_period_months']))
+                edited['provenance']['conversation_fund_mode']=edited['carryover']
+                edited['provenance'].setdefault('conversation_assumptions',[]).append('모든 재원 계정의 이월·불용을 함께 변경한 사용자 시나리오: '+clause)
             changes.append(clause);continue
         if (re.search(r'\d+(?:\.\d+)?\s*(?:%|대|개소|개월|[천만억백]+)?\s*(?:~|[-–])\s*\d+(?:\.\d+)?\s*(?:%|대|개소|개월|[천만억백]*원)',clause)
             or re.search('(?:'+MONEY_NUM+r')\s*(?:~|에서)\s*(?:'+MONEY_NUM+r')\s*원',clause)):
@@ -143,6 +147,9 @@ def edit_request(request,text):
             for policy in selected_policies(clause,edited):
                 if policy['existing'] and field in TIMING:raise ValueError('기존 설비의 경과월·수명과 신규 설치분의 계수를 구분해 주세요. 기존 자산의 효과를 소급 변경하지 않습니다.')
                 policy[field]=[value]*edited['months'] if field=='capacity' else value
+                if field in ('stock','capacity'):
+                    meta=edited['provenance'].get('derived_delivery_bounds',{}).get(policy['id'])
+                    if meta:meta[field]=False
             changes.append(clause);continue
         if re.search(r'효과\s*(?:지연|시차)',clause):
             if edited['frozen_months']:
@@ -182,6 +189,9 @@ def edit_request(request,text):
                 if re.search(r'중단|금지|안\s*해|하지\s*않|쉬',clause):
                     for policy in policies:
                         for index in indices:policy['capacity'][index]=0
+                        meta=edited['provenance'].get('derived_delivery_bounds',{}).get(policy['id'])
+                        if meta:
+                            for index in indices:meta['capacity_mask'][index]=False
                 elif re.search(r'월(?:에)?만',clause):
                     # Reopen selected months using the original ceiling, then close
                     # other months. Existing installed cohorts keep their duty.
@@ -189,6 +199,8 @@ def edit_request(request,text):
                         ceiling=max(policy['capacity'])
                         for index in range(edited['frozen_months'],edited['months']):
                             policy['capacity'][index]=ceiling if index in indices else 0
+                        meta=edited['provenance'].get('derived_delivery_bounds',{}).get(policy['id'])
+                        if meta:meta['capacity_mask']=[index in indices for index in range(edited['months'])]
                         count=re.search(r'(\d+)\s*(?:대|개소|곳)',clause)
                         if count:
                             for index in indices:policy['orders'][index]=int(count[1])
@@ -196,6 +208,9 @@ def edit_request(request,text):
                     count=re.search(r'(\d+)\s*(?:대|개소|곳)',clause)
                     if count is None:raise ValueError('월별 설치 상한을 몇 대·개소로 바꿀까요?')
                     for policy in policies:
+                        if re.search(r'상한|최대|가능',clause):
+                            meta=edited['provenance'].get('derived_delivery_bounds',{}).get(policy['id'])
+                            if meta:meta['capacity']=False
                         for index in indices:
                             if re.search(r'상한|최대|가능',clause):policy['capacity'][index]=int(count[1])
                             else:policy['orders'][index]=int(count[1])

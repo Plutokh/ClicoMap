@@ -92,7 +92,7 @@ def _render_inputs(state,resources,on_ready):
     with st.expander('사업 입력 파일로 이어서 검토'):
         if saved:st.download_button('사업 입력 파일 저장',json.dumps(saved,ensure_ascii=False,indent=2),'policy-pathway-input.json','application/json',key='pathway_input_export_'+suffix)
         upload=st.file_uploader('이 도구의 사업 입력 JSON',type=['json'],key='pathway_upload_'+suffix)
-        st.caption('기존 버전1 및 용도별 지출 상한·고정 관리비를 포함하는 버전2 입력을 지원합니다. 보고서 JSON이 아닌 사업 입력 파일을 사용하세요.')
+        st.caption('버전1·2 및 재원 계정·확정 지급·소멸 조건을 포함하는 버전3 입력을 지원합니다. 보고서 JSON이 아닌 사업 입력 파일을 사용하세요.')
         if upload and st.button('입력 파일의 조건으로 계산',key='pathway_upload_run_'+suffix):
             try:on_ready(json.loads(upload.getvalue().decode('utf-8')))
             except (ValueError,KeyError,TypeError,OverflowError) as exc:st.error(str(exc))
@@ -113,7 +113,8 @@ def _render_inputs(state,resources,on_ready):
     annual_frame=st.data_editor(_rows(annual),hide_index=True,disabled=['연차'],key='pathway_annual_'+suffix,
         column_config={'가용예산_원':st.column_config.NumberColumn('가용예산(원)',min_value=0,step=1000000,required=True)},width='stretch')
     st.caption('각 연차의 시작 월에 예산이 들어오는 계획입니다. 월별 표에서 교부 시점을 바꿀 수 있습니다. 빈 예산은 임의로 채우지 않습니다.')
-    carry=st.checkbox('남는 예산을 다음 연차로 이월',value=saved['carryover'] if saved else draft.get('literal_operations',{}).get('carryover',{}).get('value',True),key='pathway_carry_'+suffix)
+    carry=st.checkbox('남는 예산을 다음 연차로 이월',value=saved['carryover'] if saved else draft.get('literal_operations',{}).get('carryover',{}).get('value',True),disabled=bool(saved and saved.get('schema')==3),key='pathway_carry_'+suffix)
+    if saved and saved.get('schema')==3:st.caption('이 계획은 계정별 이월·소멸 조건을 적용합니다. 전체 계정의 이월 여부는 대화로 바꾸거나 입력 파일에서 계정별 조건을 조정할 수 있습니다.')
     policy_text=state.get('question','')
     other=bool(__import__('re').search(r'산업|집진|방지시설|항만|육상전원|도로|물청소|음식점|조리매연|농가|암모니아',policy_text))
     kind=saved['provenance']['kind'] if saved else None
@@ -147,7 +148,7 @@ def _render_inputs(state,resources,on_ready):
                 req=combine(req,_base_custom(int(years)*12,custom))
         else:
             req=dict(schema=1,region=region,region_name=names[region],start=start,months=int(years)*12,mode='max_reduction',goal=goal,budget_krw=[values[t//12] if t%12==0 else 0 for t in range(int(years)*12)],carryover=carry,budget_period_months=12,discount_rate=.045,policies=_base_custom(int(years)*12,custom),targets=[],rules=[],observations=[],frozen_months=0,cost_scope=scope,source_limits=[],provenance={'kind':'user_declared','sources':[]})
-        if saved and saved.get('schema')==2 and (saved['region']!=region or saved['start']!=start or saved['months']!=int(years)*12 or {p['id'] for p in saved['policies']}!={p['id'] for p in req['policies']}):
+        if saved and saved.get('schema',1)>=2 and (saved['region']!=region or saved['start']!=start or saved['months']!=int(years)*12 or {p['id'] for p in saved['policies']}!={p['id'] for p in req['policies']}):
             st.warning('지역·기간·후보를 바꾸면 기존 용도 예산·고정비의 적용 범위를 다시 확인해야 합니다. 기존 제약을 삭제하지 않았습니다. 새 질문 또는 사업 입력 파일로 범위를 명시해 주세요.')
             raise ValueError('용도별 재정 조건의 범위 확인이 필요합니다.')
         if saved and saved['region']==region and saved['start']==start and saved['months']==int(years)*12 and basis=='공개 참고 후보' and {p['id'] for p in saved['policies']}=={p['id'] for p in req['policies']}:
@@ -174,11 +175,15 @@ def _render_inputs(state,resources,on_ready):
         key='pathway_detail_'+suffix
         policy_rows=[]
         for p in req['policies']:policy_rows.append(dict(정책=p['id'],이름=p['name'],재고=p['stock'],월시공=p['capacity'][0],준비개월=p['lead_months'],효과지연개월=p['lag_months'],상승개월=p['ramp_months'],수명개월=p['life_months'],연저하율=p['decay_annual'],대당월관리원=p['opex_krw'][0]))
-        if req.get('schema')==2:
+        if req.get('schema',1)>=2:
             for p,row in zip(req['policies'],policy_rows):row['대당월고정관리원']=p['fixed_opex_krw'][0]
             st.caption('대당월관리원은 가동률에 비례하는 단가입니다. 대당월고정관리원은 가동률0에서도 준공 후 수명 내에 발생합니다. 두 칸에 같은 비용을 중복 입력하지 마세요.')
         policy_edit=st.data_editor(_rows(policy_rows),hide_index=True,disabled=['정책','이름'],key=key,width='stretch')
         for p,row in zip(req['policies'],policy_edit.to_dict('records')):
+            meta=req['provenance'].get('derived_delivery_bounds',{}).get(p['id'])
+            if meta:
+                if _int(row['재고'],'재고')!=p['stock']:meta['stock']=False
+                if _int(row['월시공'],'시공 상한')!=p['capacity'][0]:meta['capacity']=False
             if _int(row['월시공'],'시공 상한')!=p['capacity'][0]:p['capacity']=[_int(row['월시공'],'시공 상한')]*req['months']
             if _int(row['대당월관리원'],'월관리비')!=p['opex_krw'][0]:p['opex_krw']=[_int(row['대당월관리원'],'월관리비')]*req['months']
             if 'fixed_opex_krw' in p and _int(row['대당월고정관리원'],'월고정 관리비')!=p['fixed_opex_krw'][0]:p['fixed_opex_krw']=[_int(row['대당월고정관리원'],'월고정 관리비')]*req['months']
@@ -196,6 +201,8 @@ def _render_inputs(state,resources,on_ready):
                     for t,item in enumerate(row):item['대당월고정관리원']=p['fixed_opex_krw'][t]
                 edited=st.data_editor(_rows(row),disabled=['월'],hide_index=True,key='pathway_months_'+p['id']+suffix,width='stretch')
                 data=edited.to_dict('records')
+                meta=req['provenance'].get('derived_delivery_bounds',{}).get(p['id'])
+                if meta and [_int(x['설치상한'],'설치상한') for x in data]!=p['capacity']:meta['capacity']=False
                 for field,col,integer in [('capacity','설치상한',True),('participation','참여율',False),('duty','가동률',False),('capex_krw','대당설치원',True),('opex_krw','대당월관리원',True)]:p[field]=[_int(x[col],col) if integer else float(x[col]) for x in data]
                 if 'fixed_opex_krw' in p:p['fixed_opex_krw']=[_int(x['대당월고정관리원'],'월고정 관리비') for x in data]
                 p['orders']=[None if _empty(x['고정발주대수']) else _int(x['고정발주대수'],'고정 발주') for x in data]
@@ -247,13 +254,16 @@ def _render_inputs(state,resources,on_ready):
     if draft.get('literal_issues'):
         st.warning(next(iter(draft['literal_issues'].values()))['prompt'])
         ready=False
+    if any(key in state.get('fields',{}) for key in ('pending_funds','pending_fiscal','pending_performance','pending_pathway_edit')):
+        st.warning((state.get('clarification') or {}).get('prompt','대화에서 미확인 변경을 확인하거나 취소한 뒤 계산해 주세요.'))
+        ready=False
     if st.button('계획표의 조건·가정을 확인하고 계산',type='primary',disabled=not ready,key='pathway_run_'+suffix,width='stretch'):
         try:on_ready(req)
         except (ValueError,TypeError,KeyError,OverflowError) as exc:st.error(str(exc))
 
 def render_result(result):
-    from clicomap.assistant.conversation_models import validate_result
-    validate_result(result)
+    from .pathway_result_cache import bundle
+    bundle(result)
     document=result['document']
     st.subheader('정책 실행계획 · '+document['request']['region_name'])
     st.caption(result['summary'])
@@ -265,14 +275,19 @@ def render_result(result):
     effect.metric(goal+' 누적 최소 감축',f'{low:,.2f} kg' if low is not None else '근거 확인 필요')
     units.metric('신규 설치',f"{sum(sum(v) for v in document['orders'].values()):,}대/개소")
     branching=bool(document['branch_events'])
-    fiscal=bool(document.get('policy_spend_limits'));v2=document.get('schema')==2
-    purpose='성과별 예산' if branching and not minimum else '지출 상한' if fiscal and not minimum else {'max_reduction':'예산 배분','min_cost':'목표 달성','evaluate':'실행 효과'}[document['request']['mode']]
+    fiscal=bool(document.get('policy_spend_limits'));v2=document.get('schema',1)>=2;funded=document.get('schema')==3
+    purpose='성과별 예산' if branching and not minimum else '재원 계정' if funded and not minimum else '지출 상한' if fiscal and not minimum else {'max_reduction':'예산 배분','min_cost':'목표 달성','evaluate':'실행 효과'}[document['request']['mode']]
     extra=[]
     if branching and purpose!='성과별 예산':extra.append('성과별 예산')
     if fiscal and purpose!='지출 상한':extra.append('지출 상한')
-    if purpose in ('성과별 예산','지출 상한'):extra.append('효과 경로')
+    if funded and purpose!='재원 계정':extra.append('재원 계정')
+    if funded:extra.append('계정별 월 원장')
+    if purpose in ('성과별 예산','지출 상한','재원 계정'):extra.append('효과 경로')
     if v2:extra.append('운영비 구성')
-    panels=st.tabs([purpose,'월별 실행','공동 물질','과거 관측','근거·가정','대안 비교']+extra)
+    tab_key='pathway_result_tabs'
+    if st.session_state.get('pathway_active_result_seal')!=result['seal']:
+        st.session_state[tab_key]=purpose;st.session_state['pathway_active_result_seal']=result['seal']
+    panels=st.tabs([purpose,'월별 실행','공동 물질','과거 관측','근거·가정','대안 비교']+extra,default=purpose,key=tab_key,on_change='rerun')
     overview,execution,pollutants,observed,evidence,alternatives=panels[:6]
     def effect_curve():
         chart=go.Figure()
@@ -290,12 +305,22 @@ def render_result(result):
             rows.append(dict(판단월=clock[event['at_month']],지표='참여율(%)' if event['indicator']=='participation_pct' else event['indicator'],값=event['value'],
                 구분='미래 가정' if event['basis']=='scenario' else '확정 과거 관측',조건=('미만 ' if event['operator']=='lt' else '이상 ')+str(event['threshold']),
                 분기='적용' if event['triggered'] else '미적용',변경시작=clock[start],입력예산_원=document['request']['budget_krw'][start],분기후예산_원=document['monthly'][start]['budget_krw']))
+            if 'fund' in event:
+                f=next(f for f in document['request']['funds'] if f['id']==event['fund'])
+                actual=next(x['grant_krw'] for x in document['fund_ledger'] if x['fund']==f['id'] and x['month_index']==start)
+                rows[-1]={'계정':f['name'],**rows[-1]}
+                rows[-1].update(계정=f['name'],입력예산_원=f['grants_krw'][start],분기후예산_원=actual)
         st.dataframe(rows,height=125,row_height=24,hide_index=True,width='stretch')
     def fiscal_table():
         st.caption('지정 기간의 설치·운영 합계 지출 상한입니다. 전체 가용 예산을 늘리지 않으며 지정되지 않은 기간에는 별도 상한을 추정하지 않습니다.')
         st.dataframe(_display_frame(result['tables']['정책별 지출 상한']),height=125,row_height=24,hide_index=True,width='stretch')
+    def fund_table():
+        st.caption('잔액은 입력 시나리오의 계산값입니다. 전용 재원은 다른 정책에 사용할 수 없습니다. 지급하지 못한 필요비용 '+f"{document['unpaid_expense_krw']:,.0f}"+'원.')
+        cols=['계정','지급가능정책','분기반영교부_원','지급_원','기말잔액_원','불용_원']
+        st.dataframe([{key:row[key] for key in cols} for row in result['tables']['재원 계정']],height=145,row_height=24,hide_index=True,width='stretch',column_config={'분기반영교부_원':'교부액(원)','지급_원':'지급액(원)','기말잔액_원':'모형상 잔액(원)','불용_원':'불용액(원)'})
     with overview:
         if branching and not minimum:branch_table()
+        elif funded and not minimum:fund_table()
         elif fiscal and not minimum:fiscal_table()
         elif minimum:
             clock=[m['month'] for m in document['monthly']]
@@ -309,6 +334,8 @@ def render_result(result):
         with panel:
             if label=='성과별 예산':branch_table()
             elif label=='지출 상한':fiscal_table()
+            elif label=='재원 계정':fund_table()
+            elif label=='계정별 월 원장':st.dataframe(_display_frame(result['tables']['계정별 월 원장']),height=180,hide_index=True,width='stretch')
             elif label=='효과 경로':effect_curve()
             else:
                 st.caption('고정 관리비는 가동률0이어도 발생합니다. 나머지 운영비는 가동률에 비례합니다. 현장 비용의 구분 여부와0원 가정을 근거 탭에서 확인하세요.')

@@ -145,11 +145,23 @@ def collect(text):
         at=f'{rule[1]}-{int(rule[2]):02d}';start=f'{rule[5]}-{int(rule[6]):02d}'
         operations['performance_rule']=dict(field='performance_rule',at=at,start=start,threshold=float(rule[3]),operator='lt' if rule[4]=='미만' else 'ge',multiplier=float(rule[7])/100,quote=rule[0])
         issues.pop('performance',None);cleared.add('performance')
+    scoped=re.search(r'(20\d{2})년\s*(\d{1,2})월\s*참여율\s*(\d+(?:\.\d+)?)%\s*(미만|이상)이면\s*(20\d{2})년\s*(\d{1,2})월부터\s*(공통|버스\s*전용|보일러\s*전용)\s*(?:계정|재원)\s*예산\s*(\d+(?:\.\d+)?)%',text)
+    if scoped:
+        name=scoped[7].replace(' ','');fid={'공통':'shared','버스전용':'conversation_bus','보일러전용':'conversation_boiler'}[name]
+        operations['performance_rule']=dict(field='performance_rule',at=f'{scoped[1]}-{int(scoped[2]):02d}',start=f'{scoped[5]}-{int(scoped[6]):02d}',threshold=float(scoped[3]),operator='lt' if scoped[4]=='미만' else 'ge',multiplier=float(scoped[8])/100,fund=fid,quote=scoped[0])
+        issues.pop('performance',None);cleared.add('performance')
     observed=re.search(r'(20\d{2})년\s*(\d{1,2})월\s*참여율\s*(\d+(?:\.\d+)?)%로\s*가정',text)
     if observed:
         operations['performance_value']=dict(field='performance_value',at=f'{observed[1]}-{int(observed[2]):02d}',value=float(observed[3]),quote=observed[0]);cleared.add('performance_value')
     from .pathway_fiscal import collect as fiscal_conditions
     fiscal_ops,fiscal_issues=fiscal_conditions(text)
+    from .pathway_funds import collect as fund_conditions
+    fund_ops,fund_issues,fund_cleared=fund_conditions(text)
+    for key in fund_cleared:
+        issues.pop(key,None);fiscal_issues.pop(key,None);cleared.add(key)
+    for op in fund_ops.values():
+        if op['field']=='fund_grant':fiscal_issues.pop('policy_cap:'+op['policy'],None)
+    operations.update(fund_ops);issues.update(fund_issues)
     if any(op['field']=='policy_cap' for op in fiscal_ops.values()) or any(key.startswith('policy_cap:') for key in fiscal_issues):
         issues.pop('earmark',None);cleared.add('earmark')
     for key,op in fiscal_ops.items():
@@ -165,8 +177,11 @@ def merge(draft,text):
     for key in patch['cleared']:issues.pop(key,None)
     if any(op.get('exclusion')=='earmark' for op in patch['operations'].values()):
         for key in list(operations):
-            if operations[key]['field']=='policy_cap':operations.pop(key)
+            if operations[key]['field'] in ('policy_cap','fund_grant','fund_mode'):operations.pop(key)
+        for key in list(issues):
+            if key.startswith('fund_') and key!='fund_spending_commitment':issues.pop(key)
     operations.update(patch['operations']);issues.update(patch['issues'])
+    if 'fund_mode' in operations:issues.pop('fund_confirmation',None)
     # An unscoped constant is safe only when the question names one candidate.
     question=result.get('policy_text','')+'\n'+text;result['policy_text']=question[-4000:]
     named=[pid for pid,word in [('bus','버스'),('boiler','보일러')] if word in question]
@@ -195,6 +210,7 @@ def apply(request,draft,*,preview=False):
     from clicomap.planning.pathway_service import months,validate_request
     if draft.get('literal_issues') and not preview:raise ValueError(next(iter(draft['literal_issues'].values()))['prompt'])
     r=deepcopy(request);clock=months(r['start'],r['months']);ops=draft.get('literal_operations',{})
+    if 'carryover' in ops:r['carryover']=ops['carryover']['value']
     for field,value in draft.get('timing',{}).items():
         if not any(op.get('field')==field for op in ops.values()):
             if len(r['policies'])!=1:raise ValueError(LABELS[field]+'을 적용할 정책을 알려주세요. 두 정책에 자동 복사하지 않습니다.')
@@ -203,6 +219,13 @@ def apply(request,draft,*,preview=False):
     if fiscal:
         from .pathway_fiscal import apply as apply_fiscal
         r=apply_fiscal(r,fiscal)
+    funds=[op for op in ops.values() if op['field']=='fund_grant']
+    if funds and (not preview or 'fund_mode' in ops):
+        from .pathway_funds import apply as apply_funds
+        sources={op['source'] for op in funds if 'source' in op}
+        source=ops.get('fund_source',{}).get('source',next(iter(sources)) if len(sources)==1 else 'allocation')
+        if len(sources)>1 and 'fund_source' not in ops:raise ValueError('전용 재원의 기존 배정과 추가 교부가 섞여 있습니다. 적용할 재원 출처를 구분해 주세요.')
+        r=apply_funds(r,funds,ops.get('fund_mode',{}).get('carryover'),source=source)
     for op in ops.values():
         field=op['field']
         if 'command' in op:r,_=edit_request(r,op['command'])

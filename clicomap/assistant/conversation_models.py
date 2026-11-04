@@ -8,7 +8,7 @@ from .conversation_parse import LABELS
 
 CAPABILITIES = [
     dict(id='regional_iam',label='지역 대기·건강 평가',description='지역·기간·대상 집단을 확인. 공개 연간 공동 시나리오의 조건부 65세 이상 뇌혈관 사망 또는 새 사업의 자료 연결 검토',outputs=['권역별 농도·건강 근거','실제 자료와 이전 가정','신규 정책의 추가 검증 항목'],mode='auto'),
-    dict(id='pathway',label='기간별 정책 실행계획',description='연차별 예산·월별 설치·효과 지연·관리비·수명·성과 확인 후 분기. 공개 참고 또는 명시한 사업 입력으로 계산',outputs=['월별 비용·설치·공동 감축','시점별 목표·제약','입력 경우 안의 정수 최적화'],mode='auto'),
+    dict(id='pathway',label='기간별 정책 실행계획',description='연차별 예산·설치·효과 지연·수명, 정책별 지출 상한과 전용 재원의 교부·잔액·이월·불용, 계정별 성과 분기. 공개 참고 또는 명시한 사업 입력으로 계산',outputs=['월별 비용·설치·공동 감축','시점별 목표·재원 계정 원장','입력 경우 안의 정수 최적화'],mode='auto'),
     dict(id='capacity',label='예산으로 지원할 수 있는 가구 수',description='가정용 LNG 보일러 지원금의 예산상 상한. 신청·적격·당초 계획과 부족액을 구분',outputs=['지원 물량 상한','재원별 잔액·부족액','공개 참고 단가와 사용자 설계 단가'],mode='auto'),
     dict(id='portfolio',label='예산별 실행 정책·조합',description='대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원. 공개 단가·물리계수로 실행 대수를 선택',outputs=['단일·복합 대안','정수 실행량·지원예산','물질별 목표·대표 절충안'],mode='auto'),
     dict(id='comparison', label='정책 후보 통합 비교', description='차량 운행제한·사업장 가동조정·전기차 전환·산업 저감시설', outputs=['9종 공동 배출 원장','물질별 목표·예산','정책별 순현재비용'],mode='auto'),

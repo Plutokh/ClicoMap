@@ -49,9 +49,11 @@ def collect(text):
 
 
 def apply(request,operations):
-    from clicomap.planning.policy_pathways_v2 import promote,validate_request
+    from clicomap.planning.policy_pathways_v2 import promote
+    from clicomap.planning.pathway_service import validate_request
     from clicomap.planning.policy_pathways import months
-    r=promote(request);clock=months(r['start'],r['months']);n=r['months']
+    r=validate_request(request) if request.get('schema')==3 else promote(request)
+    clock=months(r['start'],r['months']);n=r['months']
     for op in operations:
         if op.get('declared_cost_scope') and op['declared_cost_scope']!=r['cost_scope']:raise ValueError('현재 단가는 공공지원 지출입니다. 전체 사업비·민간 부담을 같은 지원금 예산에 합산하지 않았습니다. 동일한 비용 범위의 입력으로 구분해 주세요.')
         p=next((p for p in r['policies'] if p['id']==op['policy']),None)

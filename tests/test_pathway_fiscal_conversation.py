@@ -94,9 +94,9 @@ def test_excluding_fiscal_constraint_is_truthful_and_does_not_leave_hidden_caps(
 def test_earmarked_revenue_cannot_be_passed_off_as_period_spending_caps():
     s=ask(None,BASE+CASES['earmarks'])
     assert PUBLIC not in s['clarification']['choices']
-    assert 'earmark_funding' in s['fields']['pathway_draft']['literal_issues']
+    assert 'fund_confirmation' in s['fields']['pathway_draft']['literal_issues']
     s=ask(s,'첫해 버스 지출 상한8천만원, 보일러 지출 상한2천만원')
-    assert not s['result'] and 'earmark_funding' in s['fields']['pathway_draft']['literal_issues']
+    assert not s['result'] and 'fund_confirmation' in s['fields']['pathway_draft']['literal_issues']
     s=ask(s,PUBLIC);assert not s['result']
 
 
