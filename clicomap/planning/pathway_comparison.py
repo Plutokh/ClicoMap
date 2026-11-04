@@ -1,6 +1,6 @@
 """Explicit counterfactual input transformations, never a hidden budget waiver."""
 from copy import deepcopy
-from .policy_pathways import assess
+from .pathway_service import assess
 
 OPTIONS={
  'flat_budget':('연차 균등 교부 참고안','기초 예산 총액을 각 연차에 균등 교부하는 별도 재원 가정. 원래 연차별 한도를 충족하는 안이라는 뜻이 아님.'),

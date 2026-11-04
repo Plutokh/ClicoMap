@@ -4,7 +4,7 @@ import re
 
 
 def apply(request,operations,*,preview=False):
-    from clicomap.planning.policy_pathways import months,validate_request
+    from clicomap.planning.pathway_service import months,validate_request
     r=deepcopy(request);clock=months(r['start'],r['months'])
     rule=operations.get('performance_rule');value=operations.get('performance_value')
     if not rule and not value:return r

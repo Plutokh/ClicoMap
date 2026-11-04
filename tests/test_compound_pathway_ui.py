@@ -70,3 +70,25 @@ def test_missing_future_indicator_reasks_in_chat_and_cannot_be_skipped_with_edit
     assert '미래 가정값' in app.session_state['cw_state']['clarification']['prompt']
     send(app,'2027년12월 참여율60%로 가정');confirm(app)
     assert app.session_state['cw_view']=='결과' and app.tabs[0].label=='성과별 예산'
+
+
+def test_fiscal_question_starts_with_policy_caps_and_keeps_cost_history_exports(app):
+    send(app,BASE+'첫해 버스 지출 상한8천만원, 보일러 지출 상한2천만원.');confirm(app)
+    assert app.tabs[0].label=='지출 상한'
+    assert {'효과 경로','과거 관측','운영비 구성'}<={tab.label for tab in app.tabs}
+    doc=app.session_state['cw_state']['result']['document']
+    assert doc['schema']==2 and all(x['status']=='pass' for x in doc['policy_spend_limits'])
+    send(app,'첫해 버스 지출 상한4천만원')
+    assert app.session_state['cw_view']=='결과' and len(app.get('download_button'))==3
+    assert app.session_state['cw_state']['result']['observation_context']['available']
+
+
+def test_fiscal_editor_cannot_drop_limits_when_header_duration_changes(app):
+    send(app,BASE+'첫해 버스 지출 상한8천만원, 보일러 지출 상한2천만원.');confirm(app)
+    before=deepcopy(app.session_state['cw_state']['fields']['pathway_request'])
+    app.button(key='cw_to_chat').click().run()
+    next(item for item in app.number_input if item.label=='평가 연수').set_value(1).run()
+    assert not app.exception
+    assert next(b for b in app.button if b.label=='계획표의 조건·가정을 확인하고 계산').disabled
+    assert app.session_state['cw_state']['fields']['pathway_request']==before
+    assert any('기존 제약을 삭제하지 않았습니다' in warning.value for warning in app.warning)

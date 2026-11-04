@@ -16,10 +16,14 @@ def tables(doc):
     effects=[dict(물질=s,누적최소_kg=v['low_kg'] if v['low_kg'] is not None else '전체 판정 보류',누적최대_kg=v['high_kg'] if v['high_kg'] is not None else '전체 판정 보류',확보부분최소_kg=v['known_component_low_kg'],추가근거필요=', '.join(v['unknown_policies']) or '입력 범위 연결') for s,v in doc['totals'].items()]
     timeline=[dict(월=m['month'],가용예산_원=m['budget_krw'],설치지출_원=m['installation_krw'],운영지출_원=m['operation_krw'],기말잔액_원=m['cash_krw'],**{p+'_신규대수':q for p,q in m['new_units'].items()},**{s+'_누적kg':v if v is not None else '추가 근거 필요' for s,v in m['cumulative_low_kg'].items()}) for m in doc['monthly']]
     timing=[dict(정책=p['name'],준비개월=p['lead_months'],효과지연개월=p['lag_months'],상승시간상수개월=p['ramp_months'],상승함수만90퍼센트_준공후월=p['lag_months']+max(0,math.ceil(p['ramp_months']*math.log(10))-1),수명개월=p['life_months'],구분='상승함수의 이론상 시점. 가동률·저하·계절·보장거리·실측 성과와 별도') for p in doc['request']['policies']]
-    return {'연차별 재정·설치 원장':list(annual.values()),'9종 공동 배출 변화':effects,'월별 실행·효과':timeline,'효과 발생 시점':timing,'시점별 목표':deepcopy(doc['targets']),'성과 분기':deepcopy(doc['branch_events'])}
+    out={'연차별 재정·설치 원장':list(annual.values()),'9종 공동 배출 변화':effects,'월별 실행·효과':timeline,'효과 발생 시점':timing,'시점별 목표':deepcopy(doc['targets']),'성과 분기':deepcopy(doc['branch_events'])}
+    if doc.get('schema')==2:
+        clock=[m['month'] for m in doc['monthly']];names={p['id']:p['name'] for p in doc['request']['policies']}
+        out['정책별 지출 상한']=[dict(정책=names[x['policy']],시작=clock[x['from_month']],종료=clock[x['through_month']],상한_원=x['ceiling_krw'],지출_원=x['spend_krw'],잔여한도_원=x['remaining_krw'],판정='충족' if x['status']=='pass' else '초과',근거=x['basis']) for x in doc['policy_spend_limits']]
+        out['운영비 구성']=[dict(월=m['month'],고정관리_원=m['fixed_operation_krw'],가동비례_원=m['variable_operation_krw'],운영합계_원=m['operation_krw']) for m in doc['monthly']]
+    return out
 
 def result(doc,question,comparisons=None,comparison_options=None,observation_context=None):
-    from clicomap.planning.policy_pathways import VERSION
     goal=doc['request']['goal'];effect=doc['totals'][goal]['low_kg'];status=doc['status'];q=sum(sum(v) for v in doc['orders'].values())
     intro='입력 제약 안에서 실행 가능한 계획을 찾지 못했습니다. 아래 원장은 고정 실적을 유지한 진단안입니다.' if status=='diagnostic_no_feasible_plan' else '지정한 실행 계획에 예산·시공·목표 위반이 있습니다.' if doc['violations'] else '입력한 예산·재고·시공·효과 경우 안의 조건부 실행 계획입니다.'
     summary=intro+f' 신규 {q:,}대/개소, 평가창 지출 {doc["nominal_spend_krw"]:,.0f}원. '+(f'{goal} 누적 순감축은 입력 경우 중 최소 {effect:,.3f}kg입니다.' if effect is not None else goal+' 전체 효과는 추가 근거가 필요합니다.')
@@ -30,6 +34,8 @@ def result(doc,question,comparisons=None,comparison_options=None,observation_con
     metrics=[dict(label='평가창 지출',value=doc['nominal_spend_krw'],unit='원',basis=doc['request']['cost_scope']),dict(label='할인 지출',value=doc['discounted_spend_krw'],unit='원',basis='입력 연 할인율을 월 지출시점에 적용'),dict(label='평가창 밖 관리비 참고',value=doc['tail_operation_krw'],unit='원',basis='마지막 단가·가동률 연장 가정')]
     inputs=[dict(label='대상 지역·기간',value=doc['request']['region_name']+' / '+doc['request']['start']+'부터 '+str(doc['request']['months'])+'개월',unit='',basis='입력한 정책 적용 범위. 지역 입력만으로 현장 계수 확보를 뜻하지 않음',source='사용자 확인 계획')]+[dict(label=p['name'],value='준비 '+str(p['lead_months'])+'개월 / 효과지연 '+str(p['lag_months'])+'개월 / 상승 시간상수 '+str(p['ramp_months'])+'개월 / 수명 '+str(p['life_months'])+'개월',unit='',basis=p['effect_basis'],source=p['cost_basis']) for p in doc['request']['policies']]
     inputs.extend(dict(label=p['name']+' 월별 단가 범위',value='설치 '+str(min(p['capex_krw']))+'~'+str(max(p['capex_krw']))+'원 / 월 운영 '+str(min(p['opex_krw']))+'~'+str(max(p['opex_krw']))+'원',unit='대·개소당',basis='최종 계획표 값. 변경한 값은 사용자 시나리오이며 공개 기본 단가와 다를 수 있음',source='월별 입력 원장') for p in doc['request']['policies'])
+    if doc.get('schema')==2:
+        inputs.extend(dict(label=p['name']+' 고정·변동 운영비',value='대당 월 고정 '+str(min(p['fixed_opex_krw']))+'~'+str(max(p['fixed_opex_krw']))+'원 / 가동 비례 단가 '+str(min(p['opex_krw']))+'~'+str(max(p['opex_krw']))+'원',unit='대·개소당',basis='고정비는 가동률0이어도 준공 후 수명 내에 부과. 입력하지 않은 고정비0원은 가정이며 비용 누락 위험이 남음.',source=p['cost_basis']) for p in doc['request']['policies'])
     inputs.extend(dict(label='대화에서 확인한 미래 가정',value=value,unit='',basis='사용자 선택 시나리오·실측 아님',source='대화 및 월별 입력 원장')
                   for value in doc['request']['provenance'].get('conversation_assumptions',[]))
     if excluded_note:inputs.append(dict(label='이번 충족 판정에서 제외한 원문 조건',value=excluded_note,unit='',basis='사용자가 선택한 별도 계산 범위 · 원래 제약 충족 아님',source='대화에서 명시한 범위 변경'))
@@ -45,13 +51,13 @@ def result(doc,question,comparisons=None,comparison_options=None,observation_con
     adapter=deepcopy(doc['request'])
     if comparison_options:adapter['comparisons']=deepcopy(comparison_options)
     r=dict(kind='pathway',title='기간별 정책 실행계획과 비용·효과 경로',summary=summary,metrics=metrics,rows=tabs['월별 실행·효과'],inputs=inputs,document=doc,
-      limitations=[*doc['conditions'],*([excluded_note] if excluded_note else [])],curve=[],tables=tabs,adapter_request=dict(fields={'pathway_request':adapter},question=question,today=doc['request']['start']+'-01'),model_version=VERSION)
+      limitations=[*doc['conditions'],*([excluded_note] if excluded_note else [])],curve=[],tables=tabs,adapter_request=dict(fields={'pathway_request':adapter},question=question,today=doc['request']['start']+'-01'),model_version=doc['model'])
     if comparisons:r.update(comparison_documents=deepcopy(comparisons),comparison_options=deepcopy(comparison_options))
     if observation_context is not None:r['observation_context']=deepcopy(observation_context)
     r['seal']=fingerprint(r);return r
 
 def validate_result(r):
-    from clicomap.planning.policy_pathways import validate
+    from clicomap.planning.pathway_service import validate
     validate(r['document']);plain=deepcopy(r);seal=plain.pop('seal',None)
     comparisons=r.get('comparison_documents');options=r.get('comparison_options');context=r.get('observation_context')
     if comparisons:

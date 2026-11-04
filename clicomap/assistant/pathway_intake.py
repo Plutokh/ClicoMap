@@ -115,6 +115,7 @@ def collect(text):
     if 'earmark' in issues:issues['earmark']['choices']=['용도별 제약은 충족 판정에서 제외하고 합산 예산만 별도 검토']
     if text=='용도별 제약은 충족 판정에서 제외하고 합산 예산만 별도 검토':
         issues.pop('earmark',None);cleared.add('earmark')
+        cleared.add('earmark_funding');cleared.add('policy_cap:bus');cleared.add('policy_cap:boiler')
         operations['earmark_scope']=dict(field='assumption',exclusion='earmark',quote='사용자가 용도별 예산 제약의 충족 판정을 제외하고 합산 예산만 별도 검토하도록 선택함. 원래 용도별 제약을 충족했다는 결과가 아님.')
     if 'shared_source' in issues:issues['shared_source']['choices']=['공통 배출원 조건을 제외하고 독립 배출원 가정으로 별도 검토']
     if text=='공통 배출원 조건을 제외하고 독립 배출원 가정으로 별도 검토':
@@ -147,6 +148,14 @@ def collect(text):
     observed=re.search(r'(20\d{2})년\s*(\d{1,2})월\s*참여율\s*(\d+(?:\.\d+)?)%로\s*가정',text)
     if observed:
         operations['performance_value']=dict(field='performance_value',at=f'{observed[1]}-{int(observed[2]):02d}',value=float(observed[3]),quote=observed[0]);cleared.add('performance_value')
+    from .pathway_fiscal import collect as fiscal_conditions
+    fiscal_ops,fiscal_issues=fiscal_conditions(text)
+    if any(op['field']=='policy_cap' for op in fiscal_ops.values()) or any(key.startswith('policy_cap:') for key in fiscal_issues):
+        issues.pop('earmark',None);cleared.add('earmark')
+    for key,op in fiscal_ops.items():
+        operations[key]=op;cleared.add(key)
+        cleared.add(('policy_cap:' if op['field']=='policy_cap' else 'fixed_cost:')+op['policy'])
+    issues.update(fiscal_issues)
     return dict(operations=operations,issues=issues,cleared=sorted(cleared))
 
 
@@ -154,6 +163,9 @@ def merge(draft,text):
     result=deepcopy(draft);patch=collect(text)
     operations=result.setdefault('literal_operations',{});issues=result.setdefault('literal_issues',{})
     for key in patch['cleared']:issues.pop(key,None)
+    if any(op.get('exclusion')=='earmark' for op in patch['operations'].values()):
+        for key in list(operations):
+            if operations[key]['field']=='policy_cap':operations.pop(key)
     operations.update(patch['operations']);issues.update(patch['issues'])
     # An unscoped constant is safe only when the question names one candidate.
     question=result.get('policy_text','')+'\n'+text;result['policy_text']=question[-4000:]
@@ -180,13 +192,17 @@ def merge(draft,text):
 
 def apply(request,draft,*,preview=False):
     from .pathway_edits import edit_request
-    from clicomap.planning.policy_pathways import months,validate_request
+    from clicomap.planning.pathway_service import months,validate_request
     if draft.get('literal_issues') and not preview:raise ValueError(next(iter(draft['literal_issues'].values()))['prompt'])
     r=deepcopy(request);clock=months(r['start'],r['months']);ops=draft.get('literal_operations',{})
     for field,value in draft.get('timing',{}).items():
         if not any(op.get('field')==field for op in ops.values()):
             if len(r['policies'])!=1:raise ValueError(LABELS[field]+'을 적용할 정책을 알려주세요. 두 정책에 자동 복사하지 않습니다.')
             r['policies'][0][field]=value
+    fiscal=[op for op in ops.values() if op['field'] in ('policy_cap','fixed_cost')]
+    if fiscal:
+        from .pathway_fiscal import apply as apply_fiscal
+        r=apply_fiscal(r,fiscal)
     for op in ops.values():
         field=op['field']
         if 'command' in op:r,_=edit_request(r,op['command'])

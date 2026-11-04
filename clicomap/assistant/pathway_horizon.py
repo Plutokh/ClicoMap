@@ -16,10 +16,14 @@ def resize(request, text):
     if count==old:raise ValueError('현재와 같은 평가기간입니다. 바꿀 기간을 알려주세요.')
     if count<request['frozen_months']:raise ValueError('확정된 과거보다 짧게 평가기간을 줄일 수 없습니다.')
     if count<old:
+        if any(limit['through_month']>=count for limit in request.get('policy_spend_limits',[])):
+            raise ValueError('줄일 기간 밖에 용도별 지출 상한이 있습니다. 상한 기간을 먼저 확인해 주세요. 기존 제약은 삭제하지 않았습니다.')
         if (any(t['month']>=count for t in request['targets'])
             or any(max(r['at_month'],r['from_month'])>=count for r in request['rules'])
             or any(o['month']>=count for o in request['observations'])):
             raise ValueError('줄일 기간 밖에 목표·성과 규칙·관측 기록이 있습니다. 먼저 해당 항목의 새 마감시점을 계획표에서 확인해 주세요. 기록은 삭제하지 않았습니다.')
+    elif request.get('policy_spend_limits'):
+        raise ValueError('추가 기간의 정책별 지출 상한을 별도로 확인해야 합니다. 사업 입력 파일에서 기간·상한을 명시해 주세요. 기존 상한을 반복하거나 해제하지 않았습니다.')
     elif not re.search(r'추가\s*기간은?\s*마지막\s*12개월\s*조건\s*반복',text):
         raise HorizonQuestion('추가 기간의 월별 예산·단가·설치 상한·참여율·가동률·고정 발주량·물리효과와 배출원 상한은 어떻게 둘까요? '
             '마지막 12개월을 반복하는 가정을 선택하거나 기간별 계획표에서 새 값을 입력할 수 있습니다. 성과 규칙·관측은 반복하지 않습니다.')
@@ -36,6 +40,7 @@ def resize(request, text):
     for p in r['policies']:
         for name in ('capacity','participation','capex_krw','opex_krw','duty','orders'):
             p[name]=series(p[name])
+        if 'fixed_opex_krw' in p:p['fixed_opex_krw']=series(p['fixed_opex_krw'])
         if 'monthly_effects_kg' in p:
             p['monthly_activity']=series(p['monthly_activity'])
             for pollutants in p['monthly_effects_kg'].values():

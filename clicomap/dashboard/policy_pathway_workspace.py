@@ -92,7 +92,7 @@ def _render_inputs(state,resources,on_ready):
     with st.expander('사업 입력 파일로 이어서 검토'):
         if saved:st.download_button('사업 입력 파일 저장',json.dumps(saved,ensure_ascii=False,indent=2),'policy-pathway-input.json','application/json',key='pathway_input_export_'+suffix)
         upload=st.file_uploader('이 도구의 사업 입력 JSON',type=['json'],key='pathway_upload_'+suffix)
-        st.caption('성과 분기·관측/가정·기존 설비·효과 경우·공통 배출원 상한을 포함하는 버전1 입력입니다. 보고서 JSON이 아닌 사업 입력 파일을 사용하세요.')
+        st.caption('기존 버전1 및 용도별 지출 상한·고정 관리비를 포함하는 버전2 입력을 지원합니다. 보고서 JSON이 아닌 사업 입력 파일을 사용하세요.')
         if upload and st.button('입력 파일의 조건으로 계산',key='pathway_upload_run_'+suffix):
             try:on_ready(json.loads(upload.getvalue().decode('utf-8')))
             except (ValueError,KeyError,TypeError,OverflowError) as exc:st.error(str(exc))
@@ -147,6 +147,9 @@ def _render_inputs(state,resources,on_ready):
                 req=combine(req,_base_custom(int(years)*12,custom))
         else:
             req=dict(schema=1,region=region,region_name=names[region],start=start,months=int(years)*12,mode='max_reduction',goal=goal,budget_krw=[values[t//12] if t%12==0 else 0 for t in range(int(years)*12)],carryover=carry,budget_period_months=12,discount_rate=.045,policies=_base_custom(int(years)*12,custom),targets=[],rules=[],observations=[],frozen_months=0,cost_scope=scope,source_limits=[],provenance={'kind':'user_declared','sources':[]})
+        if saved and saved.get('schema')==2 and (saved['region']!=region or saved['start']!=start or saved['months']!=int(years)*12 or {p['id'] for p in saved['policies']}!={p['id'] for p in req['policies']}):
+            st.warning('지역·기간·후보를 바꾸면 기존 용도 예산·고정비의 적용 범위를 다시 확인해야 합니다. 기존 제약을 삭제하지 않았습니다. 새 질문 또는 사업 입력 파일로 범위를 명시해 주세요.')
+            raise ValueError('용도별 재정 조건의 범위 확인이 필요합니다.')
         if saved and saved['region']==region and saved['start']==start and saved['months']==int(years)*12 and basis=='공개 참고 후보' and {p['id'] for p in saved['policies']}=={p['id'] for p in req['policies']}:
             staged_budget=req['budget_krw'];req=deepcopy(saved);req['goal']=goal;req.update(region=region,region_name=names[region])
             for year,value in enumerate(values):
@@ -171,10 +174,14 @@ def _render_inputs(state,resources,on_ready):
         key='pathway_detail_'+suffix
         policy_rows=[]
         for p in req['policies']:policy_rows.append(dict(정책=p['id'],이름=p['name'],재고=p['stock'],월시공=p['capacity'][0],준비개월=p['lead_months'],효과지연개월=p['lag_months'],상승개월=p['ramp_months'],수명개월=p['life_months'],연저하율=p['decay_annual'],대당월관리원=p['opex_krw'][0]))
+        if req.get('schema')==2:
+            for p,row in zip(req['policies'],policy_rows):row['대당월고정관리원']=p['fixed_opex_krw'][0]
+            st.caption('대당월관리원은 가동률에 비례하는 단가입니다. 대당월고정관리원은 가동률0에서도 준공 후 수명 내에 발생합니다. 두 칸에 같은 비용을 중복 입력하지 마세요.')
         policy_edit=st.data_editor(_rows(policy_rows),hide_index=True,disabled=['정책','이름'],key=key,width='stretch')
         for p,row in zip(req['policies'],policy_edit.to_dict('records')):
             if _int(row['월시공'],'시공 상한')!=p['capacity'][0]:p['capacity']=[_int(row['월시공'],'시공 상한')]*req['months']
             if _int(row['대당월관리원'],'월관리비')!=p['opex_krw'][0]:p['opex_krw']=[_int(row['대당월관리원'],'월관리비')]*req['months']
+            if 'fixed_opex_krw' in p and _int(row['대당월고정관리원'],'월고정 관리비')!=p['fixed_opex_krw'][0]:p['fixed_opex_krw']=[_int(row['대당월고정관리원'],'월고정 관리비')]*req['months']
             p.update(stock=_int(row['재고'],'재고'),lead_months=_int(row['준비개월'],'준비 개월'),lag_months=_int(row['효과지연개월'],'효과 지연'),ramp_months=float(row['상승개월']),life_months=_int(row['수명개월'],'수명'),decay_annual=float(row['연저하율']))
             if p['id']=='bus' and p['life_months']>36:st.warning('공개 버스 장치는 효과 근거 범위가36개월입니다. 더 긴 수명 입력은 별도 검증이 필요합니다.');ready=False
             p['effect_basis']+=' / 위 계획표의 준비·지연·상승·수명·저하율은 사용자 확인 시나리오.'
@@ -185,9 +192,12 @@ def _render_inputs(state,resources,on_ready):
             for p in req['policies']:
                 st.markdown('**'+p['name']+'**')
                 row=[dict(월=m,설치상한=p['capacity'][t],참여율=p['participation'][t],가동률=p['duty'][t],대당설치원=p['capex_krw'][t],대당월관리원=p['opex_krw'][t],고정발주대수=p['orders'][t]) for t,m in enumerate(months(req['start'],req['months']))]
+                if 'fixed_opex_krw' in p:
+                    for t,item in enumerate(row):item['대당월고정관리원']=p['fixed_opex_krw'][t]
                 edited=st.data_editor(_rows(row),disabled=['월'],hide_index=True,key='pathway_months_'+p['id']+suffix,width='stretch')
                 data=edited.to_dict('records')
                 for field,col,integer in [('capacity','설치상한',True),('participation','참여율',False),('duty','가동률',False),('capex_krw','대당설치원',True),('opex_krw','대당월관리원',True)]:p[field]=[_int(x[col],col) if integer else float(x[col]) for x in data]
+                if 'fixed_opex_krw' in p:p['fixed_opex_krw']=[_int(x['대당월고정관리원'],'월고정 관리비') for x in data]
                 p['orders']=[None if _empty(x['고정발주대수']) else _int(x['고정발주대수'],'고정 발주') for x in data]
                 if mode=='지정한 설치계획 평가':p['orders']=[0 if v is None else v for v in p['orders']]
         with st.expander('마감시점별 공동 물질 목표'):
@@ -255,8 +265,14 @@ def render_result(result):
     effect.metric(goal+' 누적 최소 감축',f'{low:,.2f} kg' if low is not None else '근거 확인 필요')
     units.metric('신규 설치',f"{sum(sum(v) for v in document['orders'].values()):,}대/개소")
     branching=bool(document['branch_events'])
-    purpose='성과별 예산' if branching and not minimum else {'max_reduction':'예산 배분','min_cost':'목표 달성','evaluate':'실행 효과'}[document['request']['mode']]
-    panels=st.tabs([purpose,'월별 실행','공동 물질','과거 관측','근거·가정','대안 비교']+(['성과별 예산' if minimum else '효과 경로'] if branching else []))
+    fiscal=bool(document.get('policy_spend_limits'));v2=document.get('schema')==2
+    purpose='성과별 예산' if branching and not minimum else '지출 상한' if fiscal and not minimum else {'max_reduction':'예산 배분','min_cost':'목표 달성','evaluate':'실행 효과'}[document['request']['mode']]
+    extra=[]
+    if branching and purpose!='성과별 예산':extra.append('성과별 예산')
+    if fiscal and purpose!='지출 상한':extra.append('지출 상한')
+    if purpose in ('성과별 예산','지출 상한'):extra.append('효과 경로')
+    if v2:extra.append('운영비 구성')
+    panels=st.tabs([purpose,'월별 실행','공동 물질','과거 관측','근거·가정','대안 비교']+extra)
     overview,execution,pollutants,observed,evidence,alternatives=panels[:6]
     def effect_curve():
         chart=go.Figure()
@@ -275,8 +291,12 @@ def render_result(result):
                 구분='미래 가정' if event['basis']=='scenario' else '확정 과거 관측',조건=('미만 ' if event['operator']=='lt' else '이상 ')+str(event['threshold']),
                 분기='적용' if event['triggered'] else '미적용',변경시작=clock[start],입력예산_원=document['request']['budget_krw'][start],분기후예산_원=document['monthly'][start]['budget_krw']))
         st.dataframe(rows,height=125,row_height=24,hide_index=True,width='stretch')
+    def fiscal_table():
+        st.caption('지정 기간의 설치·운영 합계 지출 상한입니다. 전체 가용 예산을 늘리지 않으며 지정되지 않은 기간에는 별도 상한을 추정하지 않습니다.')
+        st.dataframe(_display_frame(result['tables']['정책별 지출 상한']),height=125,row_height=24,hide_index=True,width='stretch')
     with overview:
         if branching and not minimum:branch_table()
+        elif fiscal and not minimum:fiscal_table()
         elif minimum:
             clock=[m['month'] for m in document['monthly']]
             st.caption(f"목표 달성 최소비용: 연 할인율 {document['request']['discount_rate']:.1%}의 현재가치 기준 · 기존 다른 목표·예산 제약도 유지")
@@ -285,10 +305,14 @@ def render_result(result):
                 부족kg='추가 근거 필요' if t['gap_kg'] is None else f"{t['gap_kg']:,.2f}",상태={'pass':'조건 충족','fail':'미달','unknown_effect':'근거 확인'}[t['status']]) for t in document['targets']],height=125,row_height=24,hide_index=True,width='stretch')
         else:
             effect_curve()
-    if branching:
-        with panels[6]:
-            if minimum:branch_table()
-            else:effect_curve()
+    for label,panel in zip(extra,panels[6:]):
+        with panel:
+            if label=='성과별 예산':branch_table()
+            elif label=='지출 상한':fiscal_table()
+            elif label=='효과 경로':effect_curve()
+            else:
+                st.caption('고정 관리비는 가동률0이어도 발생합니다. 나머지 운영비는 가동률에 비례합니다. 현장 비용의 구분 여부와0원 가정을 근거 탭에서 확인하세요.')
+                st.dataframe(_display_frame(result['tables']['운영비 구성']),height=125,row_height=24,hide_index=True,width='stretch')
     with execution:
         st.dataframe(_display_frame(result['tables']['월별 실행·효과']),height=210,hide_index=True,width='stretch')
     with pollutants:

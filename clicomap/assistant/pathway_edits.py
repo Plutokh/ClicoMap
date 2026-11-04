@@ -3,7 +3,7 @@ from copy import deepcopy
 import re
 
 from .extraction_grounding import MONEY_NUM, number_value
-from clicomap.planning.policy_pathways import months, validate_request
+from clicomap.planning.pathway_service import months, validate_request
 
 PUBLIC = '공개 참고 근거로 계획 만들기'
 
