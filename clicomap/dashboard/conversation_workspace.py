@@ -210,6 +210,11 @@ def _send(text,resources,config,use_ai):
         reviews[str(state['revision'])]=_capture_review(state['result'],state.get('extraction'))
         keep={str(state['revision']),*(str(h['revision']) for h in state['history'])}
         st.session_state['cw_reviews']={k:v for k,v in reviews.items() if k in keep}
+    elif state.get('result') and state['result']['kind']=='pathway' and 'observation_context' not in state['result']:
+        from clicomap.reporting.policy_pathways import result as pathway_result
+        current=state['result'];context=_policy_context(current['document']['request']['region'])
+        state['result']=pathway_result(current['document'],current['adapter_request']['question'],
+            current.get('comparison_documents'),current.get('comparison_options'),context)
     _save_history()
     st.session_state['cw_next_view']='결과' if state.get('result') else '대화'
     st.rerun()
@@ -224,15 +229,20 @@ def _observed_context(region,dataset_revision,boundary_revision):
     return load_context(region,paths)
 
 
-def _capture_review(result,extraction=None):
+def _policy_context(region):
     from clicomap.data_access.paths import DataPaths
     from clicomap.utils.file_revision import file_revision
     from clicomap.planning.municipal_context import unavailable
-    from clicomap.reporting.municipal_brief import create
-    region=result['document']['request']['region'];paths=DataPaths.from_environment()
+    paths=DataPaths.from_environment()
     try:context=_observed_context(region,file_revision(paths.processed/'pm25_sgg_daily.parquet'),file_revision(paths.boundary))
     except (OSError,ValueError,KeyError,TypeError):
         context=unavailable(region,'과거 관측 자료의 형식·완결성을 확인하지 못했습니다. 정책 계산과 별도로 자료 점검이 필요합니다.')
+    return context
+
+
+def _capture_review(result,extraction=None):
+    from clicomap.reporting.municipal_brief import create
+    context=_policy_context(result['document']['request']['region'])
     from clicomap.assistant.interpretation import create as create_interpretation
     return create(result,context,create_interpretation(result,extraction))
 
@@ -524,12 +534,7 @@ def render():
                 from .policy_pathway_workspace import render_inputs
                 def accept_pathway(request):
                     from clicomap.assistant.pathway_conversation import calculate
-                    from clicomap.data_access.paths import DataPaths
-                    from clicomap.utils.file_revision import file_revision
-                    from clicomap.planning.municipal_context import unavailable
-                    paths=DataPaths.from_environment();region=request['region']
-                    try:context=_observed_context(region,file_revision(paths.processed/'pm25_sgg_daily.parquet'),file_revision(paths.boundary))
-                    except (OSError,ValueError,KeyError,TypeError):context=unavailable(region,'과거 관측 자료의 형식·완결성을 확인하지 못했습니다. 정책 계산과 별도로 자료 점검이 필요합니다.')
+                    context=_policy_context(request['region'])
                     updated=calculate(st.session_state['cw_state'],request,context)
                     st.session_state['cw_state']=updated
                     st.session_state['cw_transcript'].extend(deepcopy(updated['messages'][-2:]))

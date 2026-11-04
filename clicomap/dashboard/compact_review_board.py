@@ -35,7 +35,7 @@ def _species(rows, best):
     _table(selected or rows,height=204,row_height=18)
 
 
-def _history(history,key):
+def _history(history,key,*,height=145):
     months=history.get('monthly',[])
     note,source=st.columns([3,1])
     note.caption((f"유효 {sum(m['valid_days'] for m in months):,}/{sum(m['expected_days'] for m in months):,}일 · " if months else '')+'과거 관측과 정책 인과효과는 별도입니다.')
@@ -47,7 +47,7 @@ def _history(history,key):
         if history.get('sources'):_table(history['sources'])
     if months:
         chart=go.Figure(go.Scatter(x=[m['month'] for m in months],y=[m['pm25'] for m in months],connectgaps=False,mode='lines+markers'))
-        chart.update_layout(height=145,yaxis_title='관측 PM2.5 (µg/m³)',margin=dict(l=5,r=5,t=5,b=5))
+        chart.update_layout(height=height,yaxis_title='관측 PM2.5 (µg/m³)',margin=dict(l=5,r=5,t=5,b=5))
         st.plotly_chart(style_fig(chart),theme=None,width='stretch',key=key,config={'displayModeBar':False})
     else:st.info(history.get('reason') or '이 지역의 과거 관측을 연결해야 합니다.')
 

@@ -85,12 +85,31 @@ def edit_request(request,text):
     changes=[]
     clauses=[clause.strip() for clause in re.split(r'[;\n]|그리고',text) if clause.strip()]
     for clause in clauses:
+        if re.search(r'후보(?:에서|를|는)?\s*(?:제외|빼)',clause):
+            remainder=clause
+            for policy in edited['policies']:remainder=remainder.replace(policy['name'],'')
+            if re.search(r'예산|이월|가동률|참여율|효과\s*(?:지연|시차)|수명|시간상수|적격\s*재고|설치|발주|시공|목표|최소|최대',remainder):raise UnsplitChanges('후보 제외와 다른 조건 변경은 각각 나눠 알려주세요. 다른 조건을 생략하지 않습니다.')
+            selected=selected_policies(clause,edited);ids={p['id'] for p in selected}
+            if any(p['existing'] or any((q or 0)>0 for q in p['orders'][:edited['frozen_months']]) for p in selected):raise ValueError('기존·확정 자산이 있어 후보를 삭제할 수 없습니다. 미래 운전·신규 설치 범위를 구분해 주세요.')
+            if len(ids)==len(edited['policies']):raise ValueError('평가할 정책 후보가 하나 이상 필요합니다.')
+            edited['policies']=[p for p in edited['policies'] if p['id'] not in ids]
+            edited['provenance'].setdefault('conversation_assumptions',[]).append('사용자가 후보 제외: '+', '.join(p['name'] for p in selected))
+            changes.append(clause);continue
+        if '이월' in clause:
+            if re.search(r'\d|[억만천백조]원|가동률|참여율|효과\s*(?:지연|시차)|수명|설치|목표|최소|최대',clause):raise UnsplitChanges('이월 허용 여부와 금액·기간·정책 조건을 각각 나눠 알려주세요.')
+            if edited['frozen_months']:raise ValueError('확정된 과거가 있어 예산 이월 변경의 적용 연차를 먼저 구분해야 합니다.')
+            if re.search(r'하지\s*마|하지\s*않|금지|불가|안\s*해',clause):edited['carryover']=False
+            elif re.search(r'허용|가능|해줘',clause):edited['carryover']=True
+            else:raise ValueError('남은 예산의 다음 연차 이월을 허용할지 알려주세요.')
+            changes.append(clause);continue
         if (re.search(r'\d+(?:\.\d+)?\s*(?:%|대|개소|개월|[천만억백]+)?\s*(?:~|[-–])\s*\d+(?:\.\d+)?\s*(?:%|대|개소|개월|[천만억백]*원)',clause)
             or re.search('(?:'+MONEY_NUM+r')\s*(?:~|에서)\s*(?:'+MONEY_NUM+r')\s*원',clause)):
             raise ValueError('값의 범위를 단일 값으로 바꾸지 않았습니다. 적용할 값 하나 또는 경우별 계획을 알려주세요.')
         from .pathway_objectives import edit_objective
         goal=edit_objective(edited,clause)
         if goal is not None:
+            from .pathway_intake import TIMING
+            if any(re.search(pattern,clause) for pattern in TIMING.values()) or re.search(r'적격\s*재고|월\s*(?:설치|시공)\s*상한|\d+\s*대\s*설치',clause):raise UnsplitChanges('목표 변경과 정책 계수·실행 물량은 각각 나눠 알려주세요.')
             edited=goal
             changes.append(clause+' (다른 기존 목표·예산 제약 유지)')
             continue
@@ -107,6 +126,24 @@ def edit_request(request,text):
             raise ValueError('최종 적용할 조건만 다시 알려주세요. 이전 변경은 적용하지 않았습니다.')
         if re.search(r'(?:^|[\s:])[-−]\s*\d|(?:예산|가동률|참여율|상한)\s*[-−]\s*\d',clause):
             raise ValueError('예산·물량·비율은 0 이상으로 입력해 주세요.')
+        from .pathway_intake import TIMING
+        scalar=[]
+        for field,pattern in TIMING.items():
+            for match in re.finditer(pattern,clause):
+                value=float(match[1])*(12 if field=='life_months' and match[2]=='년' else 1)
+                scalar.append((field,value if field=='ramp_months' else int(value)))
+        for field,pattern in [('stock',r'신규\s*적격\s*재고\s*(?:는|은|이|가|:)?\s*(?:총\s*)?(\d+)\s*(?:대|개소|곳)'),
+            ('capacity',r'월\s*(?:설치|시공)\s*상한\s*(?:은|는|이|가|을|를|:)?\s*(\d+)\s*(?:대|개소|곳)')]:
+            scalar.extend((field,int(m[1])) for m in re.finditer(pattern,clause))
+        if scalar:
+            if len(scalar)>1:raise UnsplitChanges('정책별 준비·효과 지연·수명·재고·시공 상한을 각각 나눠 알려주세요.')
+            if re.search(r'가동률|참여율|예산|목표|발주|중단',clause):raise UnsplitChanges('준비·효과 지연·수명·재고 조건과 월별 변경은 각각 나눠 알려주세요.')
+            if edited['frozen_months']:raise ValueError('확정된 과거 코호트가 있습니다. 이 계수 변경은 신규 코호트에 적용할 범위를 구분해야 합니다.')
+            field,value=scalar[0]
+            for policy in selected_policies(clause,edited):
+                if policy['existing'] and field in TIMING:raise ValueError('기존 설비의 경과월·수명과 신규 설치분의 계수를 구분해 주세요. 기존 자산의 효과를 소급 변경하지 않습니다.')
+                policy[field]=[value]*edited['months'] if field=='capacity' else value
+            changes.append(clause);continue
         if re.search(r'효과\s*(?:지연|시차)',clause):
             if edited['frozen_months']:
                 raise ValueError('확정된 과거 코호트가 있습니다. 효과 지연 변경은 적용할 신규 코호트를 구분해야 합니다.')
@@ -202,7 +239,7 @@ def llm_clauses(text,request,config):
 def try_edit(state,text,*,use_llm=False,config=None):
     request=(state or {}).get('fields',{}).get('pathway_request')
     pending=(state or {}).get('fields',{}).get('pending_pathway_edit')
-    if not request or not (pending or re.search(r'예산|설치|발주|시공|가동률|참여율|효과\s*(?:지연|시차)|(?:평가|계획)\s*기간|감축.*최대|최소.*(?:비용|지원금|kg|톤)|목표|가장\s*적은|누적.*(?:kg|톤)',text,re.I)):
+    if not request or not (pending or re.search(r'후보.*(?:제외|빼)|이월|예산|설치|발주|시공|가동률|참여율|효과\s*(?:지연|시차)|준비\s*기간|수명|시간상수|적격\s*재고|(?:평가|계획)\s*기간|감축.*최대|최소.*(?:비용|지원금|kg|톤)|목표|가장\s*적은|누적.*(?:kg|톤)',text,re.I)):
         return None
     if re.search(r'새\s*질문|처음부터',text):return None
     from .pathway_conversation import calculate
@@ -214,12 +251,28 @@ def try_edit(state,text,*,use_llm=False,config=None):
             if prior.get('adapter_request',{}).get('fields',{}).get('pathway_request')==request:
                 context=prior.get('observation_context')
                 break
-    if pending and text.strip()=='기간 변경 취소':
+    if pending and text.strip() in ('기간 변경 취소','변경 취소'):
         s=calculate(s,request,context)
         s['messages'][-2]['content']=text
-        s['messages'][-1]['content']='기간 변경을 취소하고 기존 계획을 유지했습니다.\n\n'+s['result']['summary']
+        s['messages'][-1]['content']='조건 변경을 취소하고 기존 계획을 유지했습니다.\n\n'+s['result']['summary']
         return s
     command=pending+' '+text if pending else text
+    if pending:
+        from .pathway_intake import collect
+        def identities(value):
+            c=collect(value);keys=set()
+            for key,op in c['operations'].items():
+                if op.get('scope'):keys.add((op['field'],op['scope']))
+            for key in c['issues']:
+                parts=key.split(':')
+                if len(parts)>=2 and parts[1] in ('bus','boiler','both'):keys.add(tuple(parts[:2]))
+            return keys
+        old_keys,new_keys=identities(pending),identities(text)
+        old_fields=re.findall(r'예산|가동률|참여율|효과\s*(?:지연|시차)|설치\s*준비|준비\s*기간|시간상수|수명|적격\s*재고|시공\s*상한',pending)
+        if len(old_keys)==1 and new_keys==old_keys and len(old_fields)<=1 and not re.search(r'[;\n]|그리고',pending) and pending.count('%')<=1:
+            try:edit_request(request,text)
+            except ValueError:pass
+            else:command=text  # A complete same-field correction replaces the invalid value.
     try:
         try:updated,changes=edit_request(request,command)
         except UnsplitChanges:
@@ -231,12 +284,18 @@ def try_edit(state,text,*,use_llm=False,config=None):
         if state.get('result'):
             s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=state['result'])])[-10:]
         s['revision']+=1
-        s['clarification']=dict(prompt=str(error),choices=getattr(error,'choices',[]),reason='기존 계획을 보존하고 변경할 조건을 확인합니다.')
+        s['clarification']=dict(prompt=str(error),choices=getattr(error,'choices',['변경 취소']),reason='기존 계획을 보존하고 변경할 조건을 확인합니다.')
         s['fields']['pending_pathway_edit']=command
         s['messages'].extend([dict(role='user',content=text),dict(role='assistant',content=str(error))])
         return s
     s['question']=(s.get('question','')+'\n'+text)[-4000:]
-    s=calculate(s,updated,context)
+    try:s=calculate(s,updated,context)
+    except ValueError as error:
+        if state.get('result'):s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=state['result'])])[-10:]
+        s['result']=None;s['revision']+=1;s['fields']['pathway_request']=updated;s['fields'].pop('pending_pathway_edit',None)
+        s['clarification']=dict(prompt=str(error),choices=[],reason='새 제약은 보존했지만 효과·비용 근거가 부족해 충족 여부를 판정하지 않습니다.')
+        s['messages'].extend([dict(role='user',content=text),dict(role='assistant',content=str(error))]);s['messages']=s['messages'][-40:]
+        return s
     s['messages'][-2]['content']=text
     s['messages'][-1]['content']='적용한 변경: '+' / '.join(changes)+'\n\n'+s['result']['summary']
     if updated['mode']=='min_cost':

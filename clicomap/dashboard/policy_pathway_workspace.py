@@ -101,7 +101,7 @@ def _render_inputs(state,resources,on_ready):
     if not regions:st.warning('지역 목록이 필요합니다.');return
     left,right=st.columns(2)
     region=left.selectbox('대상 지역',regions,index=regions.index(region) if region in regions else regions.index('11680') if '11680' in regions else 0,format_func=lambda x:names[x],key='pathway_region_'+suffix)
-    start=right.date_input('실행계획 시작 월',value=date.fromisoformat(saved['start']+'-01') if saved else date(date.today().year+1,1,1),key='pathway_start_'+suffix).strftime('%Y-%m')
+    start=right.date_input('실행계획 시작 월',value=date.fromisoformat((saved['start'] if saved else draft['start'])+'-01') if saved or draft.get('start') else date(date.today().year+1,1,1),key='pathway_start_'+suffix).strftime('%Y-%m')
     initial_years=min(5,max(1,(saved['months']+11)//12)) if saved else min(5,max(draft.get('years',3),max((int(k)+1 for k in draft.get('annual_budgets',{})),default=1)))
     years=st.number_input('평가 연수',1,5,initial_years,key='pathway_years_'+suffix)
     annual=[]
@@ -113,7 +113,7 @@ def _render_inputs(state,resources,on_ready):
     annual_frame=st.data_editor(_rows(annual),hide_index=True,disabled=['연차'],key='pathway_annual_'+suffix,
         column_config={'가용예산_원':st.column_config.NumberColumn('가용예산(원)',min_value=0,step=1000000,required=True)},width='stretch')
     st.caption('각 연차의 시작 월에 예산이 들어오는 계획입니다. 월별 표에서 교부 시점을 바꿀 수 있습니다. 빈 예산은 임의로 채우지 않습니다.')
-    carry=st.checkbox('남는 예산을 다음 연차로 이월',value=saved['carryover'] if saved else True,key='pathway_carry_'+suffix)
+    carry=st.checkbox('남는 예산을 다음 연차로 이월',value=saved['carryover'] if saved else draft.get('literal_operations',{}).get('carryover',{}).get('value',True),key='pathway_carry_'+suffix)
     policy_text=state.get('question','')
     other=bool(__import__('re').search(r'산업|집진|방지시설|항만|육상전원|도로|물청소|음식점|조리매연|농가|암모니아',policy_text))
     kind=saved['provenance']['kind'] if saved else None
@@ -158,6 +158,9 @@ def _render_inputs(state,resources,on_ready):
             req=_merge_mixed(req,saved)
         elif len(req['policies'])==1:
             req['policies'][0].update(draft.get('timing',{}))
+        if not saved:
+            from clicomap.assistant.pathway_intake import apply as apply_conditions
+            req=apply_conditions(req,draft,preview=True)
         req['carryover']=carry
         req['discount_rate']=discount/100
     except (ValueError,TypeError,KeyError):
@@ -231,6 +234,9 @@ def _render_inputs(state,resources,on_ready):
         st.caption('상승개월은 지수 반응의 시간상수입니다. 0이면 지연 이후 즉시 반응합니다. 전체 사업비는 공개 지원금보다 넓은 범위입니다. 효과 미확보 물질을0으로 간주하지 않습니다.')
         for p in req['policies']:st.caption(p['name']+' · '+p['effect_basis']+' '+p['cost_basis'])
         st.download_button('현재 사업 입력 저장',json.dumps(req,ensure_ascii=False,indent=2),'policy-pathway-input.json','application/json',key='pathway_draft_export_'+suffix)
+    if draft.get('literal_issues'):
+        st.warning(next(iter(draft['literal_issues'].values()))['prompt'])
+        ready=False
     if st.button('계획표의 조건·가정을 확인하고 계산',type='primary',disabled=not ready,key='pathway_run_'+suffix,width='stretch'):
         try:on_ready(req)
         except (ValueError,TypeError,KeyError,OverflowError) as exc:st.error(str(exc))
@@ -248,35 +254,49 @@ def render_result(result):
     low=document['totals'][goal]['low_kg']
     effect.metric(goal+' 누적 최소 감축',f'{low:,.2f} kg' if low is not None else '근거 확인 필요')
     units.metric('신규 설치',f"{sum(sum(v) for v in document['orders'].values()):,}대/개소")
-    purpose={'max_reduction':'예산 배분','min_cost':'목표 달성','evaluate':'실행 효과'}[document['request']['mode']]
-    panels=st.tabs([purpose,'월별 실행','공동 물질','과거 관측','근거·가정','대안 비교'])
-    overview,execution,pollutants,observed,evidence,alternatives=panels
+    branching=bool(document['branch_events'])
+    purpose='성과별 예산' if branching and not minimum else {'max_reduction':'예산 배분','min_cost':'목표 달성','evaluate':'실행 효과'}[document['request']['mode']]
+    panels=st.tabs([purpose,'월별 실행','공동 물질','과거 관측','근거·가정','대안 비교']+(['성과별 예산' if minimum else '효과 경로'] if branching else []))
+    overview,execution,pollutants,observed,evidence,alternatives=panels[:6]
+    def effect_curve():
+        chart=go.Figure()
+        for species in (goal,'PM2.5') if goal!='PM2.5' else ('PM2.5','NOx'):
+            values=[m['cumulative_low_kg'][species] for m in document['monthly']]
+            if any(v is not None for v in values):chart.add_scatter(x=[m['month'] for m in document['monthly']],y=values,name=species,mode='lines')
+        chart.update_layout(height=150,yaxis_title='누적 직접 순감축 kg',margin=dict(t=0,b=0),legend=dict(orientation='h',y=-.2))
+        st.plotly_chart(style_fig(chart),width='stretch',key='pathway_compact_effect')
+    def branch_table():
+        clock=[m['month'] for m in document['monthly']]
+        st.caption('미래 지표값은 명시 가정입니다. 성과 확인 전 발주를 고정한 뒤 이후 예산·설치만 다시 계산합니다. 조건부 예산은 정책 실행 참여율과 별도입니다.')
+        rows=[]
+        for event in document['branch_events']:
+            start=event['from_month']
+            rows.append(dict(판단월=clock[event['at_month']],지표='참여율(%)' if event['indicator']=='participation_pct' else event['indicator'],값=event['value'],
+                구분='미래 가정' if event['basis']=='scenario' else '확정 과거 관측',조건=('미만 ' if event['operator']=='lt' else '이상 ')+str(event['threshold']),
+                분기='적용' if event['triggered'] else '미적용',변경시작=clock[start],입력예산_원=document['request']['budget_krw'][start],분기후예산_원=document['monthly'][start]['budget_krw']))
+        st.dataframe(rows,height=125,row_height=24,hide_index=True,width='stretch')
     with overview:
-        if minimum:
+        if branching and not minimum:branch_table()
+        elif minimum:
             clock=[m['month'] for m in document['monthly']]
             st.caption(f"목표 달성 최소비용: 연 할인율 {document['request']['discount_rate']:.1%}의 현재가치 기준 · 기존 다른 목표·예산 제약도 유지")
             st.dataframe([dict(목표물질=t['species'],마감=clock[t['month']],구분='누적' if t['kind']=='cumulative' else '당월',
                 목표kg=t['minimum_kg'],계산kg='추가 근거 필요' if t['value_kg'] is None else f"{t['value_kg']:,.2f}",
                 부족kg='추가 근거 필요' if t['gap_kg'] is None else f"{t['gap_kg']:,.2f}",상태={'pass':'조건 충족','fail':'미달','unknown_effect':'근거 확인'}[t['status']]) for t in document['targets']],height=125,row_height=24,hide_index=True,width='stretch')
         else:
-            chart=go.Figure()
-            for species in (goal,'PM2.5') if goal!='PM2.5' else ('PM2.5','NOx'):
-                values=[m['cumulative_low_kg'][species] for m in document['monthly']]
-                if any(v is not None for v in values):
-                    chart.add_scatter(x=[m['month'] for m in document['monthly']],y=values,name=species,mode='lines')
-            chart.update_layout(height=150,yaxis_title='누적 직접 순감축 kg',margin=dict(t=0,b=0),legend=dict(orientation='h',y=-.2))
-            st.plotly_chart(style_fig(chart),width='stretch',key='pathway_compact_effect')
+            effect_curve()
+    if branching:
+        with panels[6]:
+            if minimum:branch_table()
+            else:effect_curve()
     with execution:
         st.dataframe(_display_frame(result['tables']['월별 실행·효과']),height=210,hide_index=True,width='stretch')
     with pollutants:
         st.dataframe(_display_frame(result['tables']['9종 공동 배출 변화']),height=210,hide_index=True,width='stretch')
     with observed:
         context=result.get('observation_context')
-        if context and context.get('monthly'):
-            chart=go.Figure(go.Scatter(x=[r['month'] for r in context['monthly']],y=[r['pm25'] for r in context['monthly']],connectgaps=False))
-            chart.update_layout(height=190,yaxis_title='관측 PM2.5 µg/m³',margin=dict(t=0,b=0))
-            st.plotly_chart(style_fig(chart),width='stretch',key='pathway_observation_chart')
-        else:st.info('지역 과거 관측을 추가로 연결할 수 있습니다.')
+        from .compact_review_board import _history
+        _history(context or {},'pathway_observation_chart',height=135)
     with evidence:
         with st.container(height=210,border=False):
             for limitation in result['limitations']:st.write('• '+limitation)
