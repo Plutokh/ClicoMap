@@ -1,0 +1,32 @@
+{
+  "url": "http://127.0.0.1:8795/",
+  "viewport": [
+    1280,
+    720
+  ],
+  "actual_llm_api_calls": 0,
+  "key_material_read_by_agent": false,
+  "basis": "Public reference boiler coefficients/prices with synthetic user grant, expiry and installation assumptions; not accounting or field-effect observations.",
+  "sequence": [
+    "2027년부터3년간 첫해5억원·다음2년0원, 국비3억 구비2억·60/40 매칭·매년2월만 설치·국비2027년1월 소멸",
+    "정책별 매월 비용 항목별 매칭 선택",
+    "공개 참고 근거 사용 확인",
+    "전체 기간 이월 허용",
+    "2027년1~12월 최소5억원 집행",
+    "최소 집행 진단 탭"
+  ],
+  "observed": {
+    "initial_units": 0,
+    "carry_units": 833,
+    "after_minimum_units": 833,
+    "payment_krw": 499800000,
+    "minimum_krw": 500000000,
+    "shortfall_krw": 200000,
+    "conditional_NOx_low_display_kg": 1307.13,
+    "original_minimum_satisfied": false,
+    "controls_visible_without_outer_scroll": true,
+    "automatic_result_navigation": true
+  },
+  "native_download_bytes_retrieved": false,
+  "screenshot_sha256": "70d374214254b3bb4a7b4e673b3b4ce25b9b442d6233ae2c6b6cd50587f8a6b2"
+}

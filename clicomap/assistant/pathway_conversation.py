@@ -200,6 +200,9 @@ def calculate(state,request,observation_context=None):
     if unresolved:raise ValueError(next(iter(unresolved.values()))['prompt'])
     from .pathway_source_funds import apply as apply_source_funds
     request=apply_source_funds(request,state.get('fields',{}).get('pathway_draft',{}))
+    draft=deepcopy(state.get('fields',{}).get('pathway_draft',{}))
+    if 'conversation_source_funding' in request['provenance']:
+        draft['source_funding']=deepcopy(request['provenance']['conversation_source_funding'])
     from clicomap.planning.pathway_service import assess
     from clicomap.reporting.policy_pathways import result
     from clicomap.planning.pathway_comparison import build
@@ -207,7 +210,7 @@ def calculate(state,request,observation_context=None):
     s=deepcopy(state);previous=s.get('result')
     if previous:s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=previous)])[-10:]
     s['revision']+=1;s['route']='pathway';s['result']=result(assess(request),s.get('question','기간별 정책 실행계획'),build(request,options),options,observation_context)
-    s['fields']={'pathway_request':original,'pathway_draft':deepcopy(s.get('fields',{}).get('pathway_draft',{}))}
+    s['fields']={'pathway_request':original,'pathway_draft':draft}
     s['fields']['pathway_draft'].update(region=request['region'],goal=request['goal'],years=max(1,(request['months']+11)//12),annual_budgets={y:sum(request['budget_krw'][y*12:(y+1)*12]) for y in range((request['months']+11)//12)})
     s['clarification']=None;s['messages'].extend([dict(role='user',content='표에 정리한 실행 조건으로 계산해줘.'),dict(role='assistant',content=s['result']['summary'])]);s['messages']=s['messages'][-40:]
     return s

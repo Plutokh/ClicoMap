@@ -97,10 +97,12 @@ def _render_inputs(state,resources,on_ready):
             for source in sorted(set(sources['amounts_krw'])|set(sources['shares'])|set(sources['grants'])):
                 amount=sources['amounts_krw'].get(source)
                 expiry=sources['expiry'].get(source)
+                calendar=sources.get('expiry_calendar',{}).get(source)
+                amount_basis=sources.get('amount_basis',{}).get(source)
                 rows.append(dict(재원=SOURCES[source],금액=f'{amount:,}원' if amount is not None else '총액 확인 필요',
-                    금액구분='사용자 총액 · 검증 전' if sources.get('amount_basis',{}).get(source)=='declared_total' else '명시한 월 교부액의 합계',
+                    금액구분='사용자 총액 · 검증 전' if amount_basis=='declared_total' else '수정한 실행계획 계정의 합계 · 입력 시나리오' if amount_basis=='confirmed_plan_account' else '명시한 월 교부액의 합계',
                     교부=' / '.join(at+': '+f'{value:,}원' for at,value in sorted(sources['grants'].get(source,{}).items())) or '교부 월 확인 필요',
-                    잔액='소멸·이월 조건 확인 필요' if source not in sources['expiry'] else expiry+' 소멸' if expiry else '평가기간 이월 가능',
+                    잔액=' / '.join(calendar)+' 소멸' if calendar else '소멸·이월 조건 확인 필요' if source not in sources['expiry'] else expiry+' 소멸' if expiry else '평가기간 이월 가능',
                     사용후보={'all':'모든 후보','bus':'버스','boiler':'보일러'}.get(sources.get('eligibility',{}).get(source),'단일 후보에 한정 · 여러 후보면 확인 필요'),
                     매칭=str(sources['shares'][source])+'%' if source in sources['shares'] else '독립 재원으로 제시' if sources['mode']=='independent' else '부담 기준 확인 필요'))
             st.dataframe(rows,hide_index=True,width='stretch')

@@ -258,3 +258,11 @@ scripts/research/audit_financing_intake.py text eol=lf
 scripts/research/check_financing_intake.py text eol=lf
 tests/test_financing_intake.py text eol=lf
 docs/FINANCING_CONVERSATION_2026-11-05.md text eol=lf
+data/source_composition/2026-11-05/** -text -whitespace
+clicomap/assistant/pathway_source_state.py text eol=lf
+scripts/research/audit_source_composition.py text eol=lf
+scripts/research/check_source_composition.py text eol=lf
+scripts/research/check_finance_composition_compatibility.py text eol=lf
+tests/test_source_composition.py text eol=lf
+tests/test_source_calendar_preview.py text eol=lf
+docs/SOURCE_STATE_COMPOSITION_2026-11-05.md text eol=lf

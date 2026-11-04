@@ -1,0 +1,177 @@
+{
+  "version": "source_calendar_composition_v1",
+  "registered_at": "2026-11-04T22:11:25.567310+00:00",
+  "base_commit": "ad0e013",
+  "cases": [
+    {
+      "id": "S01",
+      "kind": "matching",
+      "expired": true,
+      "purpose": "이월 후 최소 집행 추가가 불용을 복구하지 않음",
+      "turns": [
+        {
+          "text": "남는 예산은 전체 기간 이월해줘",
+          "result": true,
+          "units": 2,
+          "expiry": []
+        },
+        {
+          "text": "전체 재원은2026년10월부터2026년11월까지 최소10만원 집행",
+          "result": true,
+          "units": 2,
+          "expiry": []
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "kind": "matching",
+      "expired": false,
+      "purpose": "반복 불용 달력과 후속 최소 집행",
+      "turns": [
+        {
+          "text": "남는 예산은 이월하지 마",
+          "result": true,
+          "units": 0,
+          "expiry": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "전체 재원은2026년10월부터2026년11월까지 최소10만원 집행",
+          "result": true,
+          "units": 0,
+          "expiry": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "kind": "independent",
+      "expired": true,
+      "purpose": "독립 계정의 이월과 최소 집행 버전 전환",
+      "turns": [
+        {
+          "text": "남는 예산은 전체 기간 이월해줘",
+          "result": true,
+          "units": 2,
+          "expiry": []
+        },
+        {
+          "text": "전체 재원은2026년10월부터2026년11월까지 최소10만원 집행",
+          "result": true,
+          "units": 2,
+          "expiry": []
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "kind": "vintage",
+      "expired": true,
+      "purpose": "신규 반응·기존 자산·이월·매칭 동시 보존",
+      "turns": [
+        {
+          "text": "남는 예산은 전체 기간 이월해줘",
+          "result": true,
+          "units": 2,
+          "expiry": []
+        },
+        {
+          "text": "전체 재원은2026년10월부터2026년11월까지 최소10만원 집행",
+          "result": true,
+          "units": 2,
+          "expiry": []
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "kind": "matching",
+      "expired": true,
+      "purpose": "이월 후 명시한 소스 불용 재변경",
+      "turns": [
+        {
+          "text": "남는 예산은 전체 기간 이월해줘",
+          "result": true,
+          "units": 2,
+          "expiry": []
+        },
+        {
+          "text": "국비는2026년10월 잔액 소멸",
+          "result": true,
+          "units": 0,
+          "expiry": [
+            0
+          ]
+        },
+        {
+          "text": "전체 재원은2026년10월부터2026년11월까지 최소10만원 집행",
+          "result": true,
+          "units": 0,
+          "expiry": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "kind": "matching",
+      "expired": true,
+      "purpose": "이월 상태에서 잘못된 비율 수정 취소",
+      "turns": [
+        {
+          "text": "남는 예산은 전체 기간 이월해줘",
+          "result": true,
+          "units": 2,
+          "expiry": []
+        },
+        {
+          "text": "국비70%",
+          "result": false,
+          "units": null,
+          "expiry": null
+        },
+        {
+          "text": "재원 변경 취소",
+          "result": true,
+          "units": 2,
+          "expiry": []
+        },
+        {
+          "text": "전체 재원은2026년10월부터2026년11월까지 최소10만원 집행",
+          "result": true,
+          "units": 2,
+          "expiry": []
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "kind": "matching",
+      "expired": true,
+      "purpose": "저장·재개 후에도 새 조건과 이월 보존",
+      "restore": true,
+      "turns": [
+        {
+          "text": "남는 예산은 전체 기간 이월해줘",
+          "result": true,
+          "units": 2,
+          "expiry": []
+        },
+        {
+          "text": "전체 재원은2026년10월부터2026년11월까지 최소10만원 집행",
+          "result": true,
+          "units": 2,
+          "expiry": []
+        }
+      ]
+    }
+  ],
+  "scope": "Small synthetic verification amounts, not real policy budgets or observed effects. Registered before source synchronization changes. Native equations unchanged. No LLM API, fitting or prediction promotion. Preserve first failures."
+}

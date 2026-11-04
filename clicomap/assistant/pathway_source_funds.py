@@ -75,12 +75,13 @@ def merge(draft,text):
         seen_expiry[key]=value
         if key in expiry_conflicts:
             errors['expiry:'+key]=SOURCES[key]+' 소멸 조건이 두 값입니다. 최종 소멸 월 또는 이월 조건 하나를 다시 알려주세요.';continue
-        state['expiry'][key]=value;errors.pop('expiry:'+key,None)
+        state['expiry'][key]=value;state.get('expiry_calendar',{}).pop(key,None);errors.pop('expiry:'+key,None)
     for match in re.finditer('('+NAME+r')\s*(?:은|는)?\s*(?:평가기간\s*)?전체\s*기간\s*이월\s*가능',text):
         key=NAMES[match[1]]
         if key in seen_expiry:
             errors['expiry:'+key]=SOURCES[key]+' 소멸과 전체 이월이 동시에 적혀 있습니다. 최종 적용할 조건 하나를 알려주세요.'
-        else:state['expiry'][key]=None;errors.pop('expiry:'+key,None)
+        else:
+            state['expiry'][key]=None;state.get('expiry_calendar',{}).pop(key,None);errors.pop('expiry:'+key,None)
     from .pathway_financing import collect,issues as financing_issues
     collect(state,text)
     issues=r.setdefault('literal_issues',{})
@@ -123,7 +124,8 @@ def apply(request,draft,*,preview=False):
     from clicomap.planning.policy_pathways_v3 import promote
     from clicomap.planning.pathway_service import validate_request as validate
     from clicomap.planning.pathway_service import months
-    r=deepcopy(request)
+    from .pathway_source_state import reconcile,expiry_dates
+    r,state=reconcile(request,state)
     previous=r['provenance'].get('conversation_source_funding')
     if previous==state and (r.get('schema')==4 or r.get('schema')==3 and not requires_v4(state)):
         if r['schema']==4:
@@ -143,15 +145,14 @@ def apply(request,draft,*,preview=False):
         grant=state['grants'].get(key,{})
         if sum(grant.values())!=amount or any(at not in clock for at in grant):
             raise ValueError(SOURCES[key]+'의 교부액과 평가 기간을 확인하세요.')
-        expiry=state['expiry'][key]
-        if expiry is not None and expiry not in clock:raise ValueError(SOURCES[key]+' 소멸 월은 평가 기간 안에 있어야 합니다.')
+        expiry=expiry_dates(state,key,clock)
         eligible=state.get('eligibility',{}).get(key)
         if eligible is None and len(r['policies'])==1:eligible=r['policies'][0]['id']
         if eligible is None:
             raise ValueError(SOURCES[key]+'가 어느 후보에 사용 가능한지 알려주세요. 예: '+SOURCES[key]+'는모든 후보에 사용 가능, 또는 '+SOURCES[key]+'는보일러에만 사용 가능. 독립 재원을 모든 정책에 사용 가능하다고 자동 확대하지 않습니다.')
         if eligible!='all' and eligible not in {p['id'] for p in r['policies']}:raise ValueError(SOURCES[key]+'의 사용 가능한 정책이 현재 후보에 없습니다.')
         funds.append(dict(id='source_'+key,name=SOURCES[key],policy=None if eligible=='all' else eligible,grants_krw=[grant.get(at,0) for at in clock],
-                          fixed_payments_krw=[None]*r['months'],expiry_months=[] if expiry is None else [clock.index(expiry)],
+                          fixed_payments_krw=[None]*r['months'],expiry_months=[clock.index(at) for at in expiry],
                           basis='사용자가 제시한 재원·교부·소멸 조건 · 실제 회계 관측 아님' if requires_v4(state) else '사용자가 제시한 독립 재원·교부·소멸 조건 · 실제 회계 관측이나 매칭 의무 충족 판정 아님'))
     if [sum(f['grants_krw'][t] for f in funds) for t in range(r['months'])]!=r['budget_krw']:
         raise ValueError('출처별 월 교부액 합계와 계획의 월별 총예산이 다릅니다. 추가 수입으로 더하거나 교부 월을 자동 이동하지 않습니다.')
