@@ -1,0 +1,9 @@
+{
+  "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/psv/GHCNh_KSI0000RKSL_2026.psv",
+  "status": 200,
+  "bytes": 5190717,
+  "sha256": "cf926d53f3f4d1a27681e073bd826f60e32d000ca1be30d96f29488c41d919a4",
+  "retrieved_at": "2026-11-04T18:39:08.694339+00:00",
+  "last_modified": "Tue, 03 Nov 2026 23:47:47 GMT",
+  "publication_clock_verified": false
+}

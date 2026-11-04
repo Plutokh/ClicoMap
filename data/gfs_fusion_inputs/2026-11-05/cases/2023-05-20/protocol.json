@@ -1,0 +1,151 @@
+{
+  "version": "gfs_fusion_snapshot_case_v1",
+  "target_date_kst": "2023-05-20",
+  "origin_utc": "2023-05-19T06:00:00+00:00",
+  "prediction_cutoff_utc": "2023-05-19T15:00:00+00:00",
+  "point": {
+    "latitude": 37.5667,
+    "longitude": 126.9667,
+    "basis": "Same Seoul SSOD reference location; not25 district observations"
+  },
+  "fields": {
+    "pressure_hpa": {
+      "variable": "PRMSL",
+      "level": "mean sea level",
+      "category": 3,
+      "numbers": [
+        1
+      ],
+      "surface": 101,
+      "height": 0,
+      "units": [
+        "Pa"
+      ],
+      "factor": 0.01,
+      "offset": 0.0,
+      "bounds": [
+        300.0,
+        1100.0
+      ]
+    },
+    "temperature_c": {
+      "variable": "TMP",
+      "level": "2 m above ground",
+      "category": 0,
+      "numbers": [
+        0
+      ],
+      "surface": 103,
+      "height": 2,
+      "units": [
+        "K"
+      ],
+      "factor": 1.0,
+      "offset": -273.15,
+      "bounds": [
+        -80.0,
+        60.0
+      ]
+    },
+    "dewpoint_c": {
+      "variable": "DPT",
+      "level": "2 m above ground",
+      "category": 0,
+      "numbers": [
+        6
+      ],
+      "surface": 103,
+      "height": 2,
+      "units": [
+        "K"
+      ],
+      "factor": 1.0,
+      "offset": -273.15,
+      "bounds": [
+        -100.0,
+        60.0
+      ]
+    },
+    "u10_ms": {
+      "variable": "UGRD",
+      "level": "10 m above ground",
+      "category": 2,
+      "numbers": [
+        2
+      ],
+      "surface": 103,
+      "height": 10,
+      "units": [
+        "m s**-1",
+        "m s-1"
+      ],
+      "factor": 1.0,
+      "offset": 0.0,
+      "bounds": [
+        -150.0,
+        150.0
+      ]
+    },
+    "v10_ms": {
+      "variable": "VGRD",
+      "level": "10 m above ground",
+      "category": 2,
+      "numbers": [
+        3
+      ],
+      "surface": 103,
+      "height": 10,
+      "units": [
+        "m s**-1",
+        "m s-1"
+      ],
+      "factor": 1.0,
+      "offset": 0.0,
+      "bounds": [
+        -150.0,
+        150.0
+      ]
+    },
+    "pblh_m": {
+      "variable": "HPBL",
+      "level": "surface",
+      "category": 3,
+      "numbers": [
+        18,
+        196
+      ],
+      "surface": 1,
+      "height": 0,
+      "units": [
+        "m"
+      ],
+      "factor": 1.0,
+      "offset": 0.0,
+      "bounds": [
+        0.0,
+        12000.0
+      ]
+    }
+  },
+  "grids": {
+    "1p00": {
+      "spacing": 1.0,
+      "hours": [
+        18
+      ],
+      "role": "09KSTsnapshot only; not a daily mean"
+    },
+    "0p25": {
+      "spacing": 0.25,
+      "hours": [
+        18
+      ],
+      "role": "09KSTsnapshot only; not a daily mean"
+    }
+  },
+  "budgets": {
+    "total_grib_bytes": 16777216,
+    "message_bytes": 4194304,
+    "metadata_response_bytes": 2097152
+  }
+}

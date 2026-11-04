@@ -1,0 +1,52 @@
+{
+  "protocol_sha256": "d67a59c89560ada0a555ca1c70bfd10af425a36000268aa2b135f3f0212ea245",
+  "pm_preparation_sha256": "f3e47e0fd6f9baa52a8bc6d8ee7d6edccb4d3f996fc721969e9aa3751241d2f5",
+  "weather_preparation_sha256": null,
+  "input_files": {},
+  "files": {
+    "train/timestral_pm_quantiles.npy": "3f900216d82975cabf22bb16907f14e2d2fc70775a85c506bd29a014413e18a4",
+    "selection/timestral_pm_quantiles.npy": "0b01588e8b93e046dd0e9862a803b35d22d90476116d3ed3454827df4218d44b",
+    "calibration/timestral_pm_quantiles.npy": "ba72f6edaf0a5a1665999146f28b3da145ce22ec86936bc90a8d759a3ae2d0fb",
+    "outer_2025/timestral_pm_quantiles.npy": "7aff6cdefccb69f0e24f12e133ac1b60dbdf58055119734b5f6939d3aa476388",
+    "outer_2026_Jan_Apr/timestral_pm_quantiles.npy": "8606c42300e43a5858b7be0e55c1e6862ec61d31a3d6c763eeedaddcf1b68800",
+    "outer_2026_May_Oct/timestral_pm_quantiles.npy": "7ef10f08e3ed754473ac5a8ffc5b42695b52594ea2b01ac8623971735a98e5ce",
+    "diagnostic/timestral_pm_quantiles.npy": "8d34907adb55029066791d6a01f1238ff9299cc658c309c2f57813d25b75c322"
+  },
+  "timing": {
+    "train": 24.30756229997496,
+    "selection": 5.638582400017185,
+    "calibration": 23.592248000000836,
+    "outer_2025": 7.004193900007522,
+    "outer_2026_Jan_Apr": 1.8827235999924596,
+    "outer_2026_May_Oct": 2.3785542999976315,
+    "diagnostic": 1.4731671000190545
+  },
+  "levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "supports_known_covariates": true,
+  "parameter_updates": false,
+  "producer_sha256": "0d2cffc2c26019e20924b78e0d06995f6a7d4a26a228e871f6edce128f9aa715",
+  "source": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+  "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d"
+}

@@ -1,0 +1,97 @@
+{
+  "scope": "Input provenance audit only; no qualification rule changed",
+  "profiles": [
+    {
+      "source": "223",
+      "quality": "1",
+      "report": "FM12",
+      "source_station": "ICAO-RKSL",
+      "dates": 85
+    },
+    {
+      "source": "412",
+      "quality": "",
+      "report": "FM94_1",
+      "source_station": "WMO-47108",
+      "dates": 133
+    },
+    {
+      "source": "412",
+      "quality": "",
+      "report": "FM12",
+      "source_station": "WMO-47108",
+      "dates": 81
+    },
+    {
+      "source": "",
+      "quality": "",
+      "report": "",
+      "source_station": "",
+      "dates": 1
+    }
+  ],
+  "month_profiles": [
+    {
+      "month": "2026-01",
+      "source": "223",
+      "dates": 31
+    },
+    {
+      "month": "2026-02",
+      "source": "223",
+      "dates": 28
+    },
+    {
+      "month": "2026-03",
+      "source": "223",
+      "dates": 26
+    },
+    {
+      "month": "2026-04",
+      "source": "412",
+      "dates": 29
+    },
+    {
+      "month": "2026-05",
+      "source": "412",
+      "dates": 31
+    },
+    {
+      "month": "2026-06",
+      "source": "412",
+      "dates": 30
+    },
+    {
+      "month": "2026-07",
+      "source": "412",
+      "dates": 30
+    },
+    {
+      "month": "2026-07",
+      "source": "",
+      "dates": 1
+    },
+    {
+      "month": "2026-08",
+      "source": "412",
+      "dates": 31
+    },
+    {
+      "month": "2026-09",
+      "source": "412",
+      "dates": 30
+    },
+    {
+      "month": "2026-10",
+      "source": "412",
+      "dates": 31
+    },
+    {
+      "month": "2026-11",
+      "source": "412",
+      "dates": 2
+    }
+  ],
+  "interpretation": "Source412 with blankquality and WMO-ID starts2026-04; preserved as unreviewed/missing under registered223/QC1/FM12/ICAO rule, not silently admitted",
+  "raw_sha256": "cf926d53f3f4d1a27681e073bd826f60e32d000ca1be30d96f29488c41d919a4"
+}

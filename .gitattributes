@@ -184,3 +184,22 @@ clicomap/research_validation/gfs_seasonal_inputs.py text eol=lf
 clicomap/research_validation/gfs_station_pairs.py text eol=lf
 tests/test_gfs_seasonal_inputs.py text eol=lf
 docs/GFS_SEASONAL_INPUTS_2026-11-05.md text eol=lf
+
+# Keep registered source clocks, scientific replay bytes and producer hashes stable.
+data/gfs_fusion_inputs/2026-11-05/** -text -whitespace
+data/weather_fusion/2026-11-05/** -text -whitespace
+scripts/research/register_weather_fusion.py text eol=lf
+scripts/research/collect_gfs_fusion_inputs.py text eol=lf
+scripts/research/seal_gfs_fusion_inputs.py text eol=lf
+scripts/research/prepare_weather_fusion.py text eol=lf
+scripts/research/infer_weather_fusion.py text eol=lf
+scripts/research/fit_weather_fusion.py text eol=lf
+scripts/research/check_weather_fusion_control.py text eol=lf
+scripts/research/score_weather_fusion.py text eol=lf
+scripts/research/benchmark_weather_fusion.py text eol=lf
+scripts/research/report_weather_fusion.py text eol=lf
+clicomap/research_validation/gfs_fusion_evidence.py text eol=lf
+clicomap/research_validation/weather_fusion.py text eol=lf
+clicomap/research_validation/weather_fusion_evaluation.py text eol=lf
+tests/test_weather_fusion_inputs.py text eol=lf
+docs/WEATHER_FUSION_VALIDATION_2026-11-05.md text eol=lf

@@ -1,0 +1,259 @@
+{
+  "protocol_sha256": "d67a59c89560ada0a555ca1c70bfd10af425a36000268aa2b135f3f0212ea245",
+  "sources": {
+    "timestral_pm_prediction.json": "3ab8fb01dd1e402cfc16143cde41d414dda1151dc7a07b0c12d134597737ec84",
+    "selection/timestral_pm_quantiles.npy": "0b01588e8b93e046dd0e9862a803b35d22d90476116d3ed3454827df4218d44b",
+    "timestral_known_coarse_prediction.json": "a88dc871aa3bebac442922c70a480d359b4fc4e959aea6eb243904b24fc2a9d1",
+    "selection/timestral_known_coarse_quantiles.npy": "8581d2eee58de57cd8d177da961bfe0fd6a2968ca77a730622d7c5c38e3f27d7",
+    "timestral_known_fine_prediction.json": "4d9ffbc590fc888abf14241176307937db0b82e65467e4105c489ff0165146e0",
+    "selection/timestral_known_fine_quantiles.npy": "5294d57b069e61c4a1f087b7380196d8176c08f6da9d13c2cb4457ceaa703701",
+    "timestral_known_both_prediction.json": "f7ea75c64cd8332c62ab600596c9f7716fd5f5c9f85d3575bb6f190e27a35dd3",
+    "selection/timestral_known_both_quantiles.npy": "5258a3005eee3d3a49041adb877d0e1b24d761a5b2e556ccc48fa899a34da865",
+    "timestral_known_fine_delay48_prediction.json": "279b76d92cd344a5a12e062adf667e94f2f3358b4d62c3784e4639820b9429e9",
+    "selection/timestral_known_fine_delay48_quantiles.npy": "a89a5e351a4de045723e0bd4e1295a3085aceaa577042ea3c97b0bdde0ef02c6",
+    "ridge_pm_prediction.json": "1ce6791076e39290483bcd9b98c9be0eb92ed045b870cadb5b9cedcbe9e5a8db",
+    "selection/ridge_pm_quantiles.npy": "434a8e0e5dfc65d74a355e3432d385edc073a4e4cfcf8a643367a23025d6ca18",
+    "ridge_both_prediction.json": "b5af6d6cef30561707c735cbc9bebe8676d3e28993e322957a7e03bc00aa03bf",
+    "selection/ridge_both_quantiles.npy": "25bb4c0a85e79995aa093d651f156b9d540813a12505e90d09a6571a83019fce",
+    "hgb_pm_prediction.json": "a4db70ea0616d017d7d7517f31a1d4e7c4c85c8ed2a71057ab9d561e3b7444ed",
+    "selection/hgb_pm_quantiles.npy": "60a1adccf531db9c6f4982450c98afcce41be49579da86bb87705e5e26eed015",
+    "hgb_coarse_prediction.json": "b999ec84ba9e84f0fa94ee8da39fad63b6e40634fbf62cb22e590a218691afe6",
+    "selection/hgb_coarse_quantiles.npy": "b610db3d2340591527ff0f829c6d4f75e5606e83f60d683aa8241afb972c2a0d",
+    "hgb_fine_prediction.json": "da6b671437c3a56d5c8b96031110180cd762ff55c3ca43e56f530d1d1e0cdb86",
+    "selection/hgb_fine_quantiles.npy": "aaf91674e09c9366eeaefe3ce71b983a3e4f5fb5ecdbfa7408fbb83128f6cfed",
+    "hgb_both_prediction.json": "f594eadeebd1ceeba809133896819e25f8d09b3d9a3c397988281e774e02d076",
+    "selection/hgb_both_quantiles.npy": "e6ae908e6da5b95dde3c40d1fd73167d4c9d7d8fe0c245c090b41365dbd64f7a"
+  },
+  "decision": {
+    "model": "timestral_known_both",
+    "reference": "timestral_pm",
+    "reference_score": {
+      "n": 564,
+      "dates": 23,
+      "mae": 7.667642297012124,
+      "rmse": 9.25315520444597,
+      "bias": 0.26337892608172647,
+      "under_rate": 0.4326241134751773,
+      "coverage": 0.8528368794326241,
+      "hits": 481,
+      "width": 32.418419164123264,
+      "interval_score": 38.707905831402826
+    },
+    "reference_over35": {
+      "n": 94,
+      "dates": 6,
+      "mae": 10.469025713499049,
+      "rmse": 12.597859924198723,
+      "bias": -9.455007689149962,
+      "under_rate": 0.7978723404255319,
+      "coverage": 0.9148936170212766,
+      "hits": 86,
+      "width": 40.080067193254514,
+      "interval_score": 45.104424908420945
+    },
+    "candidates": [
+      {
+        "model": "timestral_known_coarse",
+        "gates": {
+          "sufficient_high_dates": true,
+          "mae": true,
+          "high_coverage": true,
+          "interval_score": true
+        },
+        "score": {
+          "n": 564,
+          "dates": 23,
+          "mae": 6.9642310197900255,
+          "rmse": 8.509778687944452,
+          "bias": 1.056620399881628,
+          "under_rate": 0.45567375886524825,
+          "coverage": 0.9769503546099291,
+          "hits": 551,
+          "width": 29.251312161168308,
+          "interval_score": 29.55526303308867
+        },
+        "over35": {
+          "n": 94,
+          "dates": 6,
+          "mae": 9.17225013057248,
+          "rmse": 10.216768057088085,
+          "bias": -3.452043923011361,
+          "under_rate": 0.776595744680851,
+          "coverage": 0.9574468085106383,
+          "hits": 90,
+          "width": 36.537668664404684,
+          "interval_score": 37.537726723555984
+        }
+      },
+      {
+        "model": "timestral_known_fine",
+        "gates": {
+          "sufficient_high_dates": true,
+          "mae": true,
+          "high_coverage": true,
+          "interval_score": true
+        },
+        "score": {
+          "n": 564,
+          "dates": 23,
+          "mae": 6.153267036605185,
+          "rmse": 7.691924386369259,
+          "bias": 1.6341585875038065,
+          "under_rate": 0.4166666666666667,
+          "coverage": 0.9911347517730497,
+          "hits": 559,
+          "width": 29.586700797080994,
+          "interval_score": 29.715493435427213
+        },
+        "over35": {
+          "n": 94,
+          "dates": 6,
+          "mae": 6.694218257884026,
+          "rmse": 7.9703453993576705,
+          "bias": -2.5849060952395844,
+          "under_rate": 0.723404255319149,
+          "coverage": 1.0,
+          "hits": 94,
+          "width": 37.18216843300677,
+          "interval_score": 37.18216843300677
+        }
+      },
+      {
+        "model": "timestral_known_both",
+        "gates": {
+          "sufficient_high_dates": true,
+          "mae": true,
+          "high_coverage": true,
+          "interval_score": true
+        },
+        "score": {
+          "n": 564,
+          "dates": 23,
+          "mae": 6.544548976602558,
+          "rmse": 8.087823073140802,
+          "bias": 1.5083490346820994,
+          "under_rate": 0.4379432624113475,
+          "coverage": 0.9875886524822695,
+          "hits": 557,
+          "width": 29.337794454385204,
+          "interval_score": 29.471680080012113
+        },
+        "over35": {
+          "n": 94,
+          "dates": 6,
+          "mae": 7.87088414564903,
+          "rmse": 9.031250490411537,
+          "bias": -2.8368805460205757,
+          "under_rate": 0.7446808510638298,
+          "coverage": 0.9574468085106383,
+          "hits": 90,
+          "width": 36.3099503111332,
+          "interval_score": 36.72155154681375
+        }
+      },
+      {
+        "model": "hgb_coarse",
+        "gates": {
+          "sufficient_high_dates": true,
+          "mae": true,
+          "high_coverage": false,
+          "interval_score": false
+        },
+        "score": {
+          "n": 564,
+          "dates": 23,
+          "mae": 7.5824886147151025,
+          "rmse": 8.71221700587942,
+          "bias": 0.5269938249664857,
+          "under_rate": 0.4627659574468085,
+          "coverage": 0.3776595744680851,
+          "hits": 213,
+          "width": 13.591676428398776,
+          "interval_score": 66.1268415202586
+        },
+        "over35": {
+          "n": 94,
+          "dates": 6,
+          "mae": 9.541513686909525,
+          "rmse": 10.962401525297459,
+          "bias": -7.028012207032919,
+          "under_rate": 0.8617021276595744,
+          "coverage": 0.43617021276595747,
+          "hits": 41,
+          "width": 20.99943902638535,
+          "interval_score": 108.90083782011494
+        }
+      },
+      {
+        "model": "hgb_fine",
+        "gates": {
+          "sufficient_high_dates": true,
+          "mae": true,
+          "high_coverage": false,
+          "interval_score": false
+        },
+        "score": {
+          "n": 564,
+          "dates": 23,
+          "mae": 7.993180719593714,
+          "rmse": 9.929454646926516,
+          "bias": -0.8121269048750801,
+          "under_rate": 0.4804964539007092,
+          "coverage": 0.2712765957446808,
+          "hits": 153,
+          "width": 11.433048861545293,
+          "interval_score": 87.77104635842826
+        },
+        "over35": {
+          "n": 94,
+          "dates": 6,
+          "mae": 10.601216717149274,
+          "rmse": 13.990192593272369,
+          "bias": -9.499866137553365,
+          "under_rate": 0.7446808510638298,
+          "coverage": 0.32978723404255317,
+          "hits": 31,
+          "width": 17.187447973699726,
+          "interval_score": 153.5149290059198
+        }
+      },
+      {
+        "model": "hgb_both",
+        "gates": {
+          "sufficient_high_dates": true,
+          "mae": true,
+          "high_coverage": false,
+          "interval_score": false
+        },
+        "score": {
+          "n": 564,
+          "dates": 23,
+          "mae": 7.082909574553384,
+          "rmse": 8.555638759594077,
+          "bias": -0.9041788573583398,
+          "under_rate": 0.4645390070921986,
+          "coverage": 0.35106382978723405,
+          "hits": 198,
+          "width": 12.844313683476859,
+          "interval_score": 69.62926352916368
+        },
+        "over35": {
+          "n": 94,
+          "dates": 6,
+          "mae": 8.924112368321454,
+          "rmse": 11.590184033257547,
+          "bias": -8.061856676567908,
+          "under_rate": 0.776595744680851,
+          "coverage": 0.5212765957446809,
+          "hits": 49,
+          "width": 20.435802814628445,
+          "interval_score": 117.77335663154277
+        }
+      }
+    ],
+    "refit": false,
+    "source_split": "selection",
+    "outer_targets_used": false
+  },
+  "producer_sha256": "1dd6e8a7404dd73dc2ebe36d08227864bb6e93246e551491926a66e1b4a60df2"
+}

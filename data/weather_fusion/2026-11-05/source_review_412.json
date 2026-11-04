@@ -1,0 +1,16 @@
+{
+  "scope": "Official source definitions inspected after input-missingness audit, before outer forecast scores; primary12recipes and masks unchanged",
+  "definitions": {
+    "data\\ghcnh_reference\\2026-10-27\\raw\\definitions\\source-list.pdf": "4f6a18c0b18825f28e72af04cc3a2ac8a26bd7015910798d1a0cee2a114f689d",
+    "data\\ghcnh_reference\\2026-10-27\\raw\\definitions\\documentation.pdf": "df5694efdc2d498f006a343165bae65701d14809174b9bed660149bd4fe591b7"
+  },
+  "source412": "NCEI-decoded SYNOP/FM12 or BUFR land observations, global, from2026, open access (source-list table p15)",
+  "quality": "Source223 legacy1=Good; source412 blank quality is not treated as that legacyGood code. No new qualification is inferred from a blank field.",
+  "raw2026": "At09KST, source412 temperature214days; corresponding wind has132reports and82missing entries. No zero wind or past-forecast imputation.",
+  "action": "Retain registered strict input mask; report source/schema/missingness shift separately from forecasting method performance",
+  "pdf_visual_review": [
+    "tmp/pdfs/weather80/source412.png",
+    "tmp/planning/ghcnh_intake/2026-10-27/documentation-page-12.png",
+    "tmp/planning/ghcnh_intake/2026-10-27/documentation-page-13.png"
+  ]
+}

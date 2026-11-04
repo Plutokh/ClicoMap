@@ -1,0 +1,28 @@
+{
+  "fit_sha256": "8c874fc3617124baf03927b73b39cebb007f1d7241c19293abb6332eddea80c2",
+  "files": {
+    "train/ridge_pm_quantiles.npy": "1b73ca6ecd36e62964040fa34457a5aebe9efb4f428dc584e02672d89790ab4e",
+    "selection/ridge_pm_quantiles.npy": "434a8e0e5dfc65d74a355e3432d385edc073a4e4cfcf8a643367a23025d6ca18",
+    "calibration/ridge_pm_quantiles.npy": "142e9fd3eebe59cf7da9191499216fbe9d1612aeb5db91a170185edf12b3e17f",
+    "outer_2025/ridge_pm_quantiles.npy": "99d87127981682b35e7c4b03616b8517d46104e53f167f8fd9f8d2f6cb71976a",
+    "outer_2026_Jan_Apr/ridge_pm_quantiles.npy": "0cddb3e1bc88aca405aa32ff0bb4b10089c8a3e3c334039065ba940a8fb91e65",
+    "outer_2026_May_Oct/ridge_pm_quantiles.npy": "64d017085a03cbdeb77e2def0d4e325cf1478b79bbac2fbb301c33cf20ca000d",
+    "diagnostic/ridge_pm_quantiles.npy": "8113ac337f97969701b460a28a753037a7222d8f23f6149c7a46d9b7763a4dd6"
+  },
+  "timing": {
+    "train": 0.03618949998053722,
+    "selection": 0.022674000007100403,
+    "calibration": 0.021448000014061108,
+    "outer_2025": 0.02719759999308735,
+    "outer_2026_Jan_Apr": 0.018462900014128536,
+    "outer_2026_May_Oct": 0.018053000007057562,
+    "diagnostic": 0.01880460002576001
+  },
+  "levels": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "protocol_sha256": "d67a59c89560ada0a555ca1c70bfd10af425a36000268aa2b135f3f0212ea245",
+  "producer_sha256": "78aff6ee2264f0f34bdc99f5a59422b206890f684a722fc8829341d133bba8ce"
+}

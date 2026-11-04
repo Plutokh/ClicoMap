@@ -1,0 +1,7 @@
+{
+  "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20260103/06/atmos/gfs.t06z.pgrb2.1p00.f018&max-keys=5",
+  "status": 200,
+  "bytes": 955,
+  "sha256": "dc08dce88e56ff26642ea3a7635dc7deea09d3944dc3eed5a9d5dd0f2d7d6de2",
+  "retrieved_at": "2026-11-04T18:42:41.835419+00:00"
+}

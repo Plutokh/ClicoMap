@@ -102,6 +102,8 @@ clicomap/data/earth_engine/
 
 # Large seasonal forecast payloads stay local; exact range receipts are versioned.
 /data/gfs_seasonal_inputs/*/cases/*/raw/**/*.grib2
+/data/gfs_fusion_inputs/*/cases/*/raw/**/*.grib2
+/data/gfs_fusion_inputs/*/station/*.psv
 
 # Regional IAM primary-source snapshots stay local; normalized facts are versioned.
 /data/regional_iam/*/*.html

@@ -1,0 +1,98 @@
+{
+  "outer_2025": {
+    "candidate": "timestral_known_both",
+    "reference": "timestral_pm",
+    "repeats": 1000,
+    "block_days": 16,
+    "seed": 80,
+    "metrics": {
+      "mae": {
+        "point": -0.8887648711990055,
+        "ci95": [
+          -1.7556595057897364,
+          0.027243708401859808
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": -4.080817417590303,
+        "ci95": [
+          -6.9216509079581225,
+          -1.6809498334881396
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.08955223880597019,
+        "ci95": [
+          -0.2771574670776128,
+          0.025000000000000022
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  "outer_2026_Jan_Apr": {
+    "candidate": "timestral_known_both",
+    "reference": "timestral_pm",
+    "repeats": 1000,
+    "block_days": 16,
+    "seed": 80,
+    "metrics": {
+      "mae": {
+        "point": -1.2402993978703378,
+        "ci95": [
+          -4.77428263034517,
+          1.7803771165142608
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": -12.332307746159323,
+        "ci95": [
+          -33.89413508968579,
+          0.6955211624230005
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": 0.2063492063492064,
+        "ci95": [
+          0.0,
+          0.4451356382978723
+        ],
+        "valid_resamples": 998
+      }
+    }
+  },
+  "outer_2026_May_Oct": {
+    "candidate": "timestral_known_both",
+    "reference": "timestral_pm",
+    "repeats": 1000,
+    "block_days": 16,
+    "seed": 80,
+    "metrics": {
+      "mae": {
+        "point": -0.006407060689626931,
+        "ci95": [
+          -0.18360544648377825,
+          0.13530419021556125
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": -0.485485849870372,
+        "ci95": [
+          -1.5148376150657505,
+          0.7426349042935214
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": null,
+        "ci95": null,
+        "valid_resamples": 0
+      }
+    }
+  }
+}

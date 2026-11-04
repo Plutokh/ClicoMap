@@ -1,0 +1,325 @@
+{
+  "protocol_sha256": "d67a59c89560ada0a555ca1c70bfd10af425a36000268aa2b135f3f0212ea245",
+  "pm_preparation_sha256": "f3e47e0fd6f9baa52a8bc6d8ee7d6edccb4d3f996fc721969e9aa3751241d2f5",
+  "files": {
+    "train/nwp_features.parquet": "c9df93a2db9adf3e204b112542c3bf6a96e61ffd196a883f64f2a340425f93a2",
+    "train/timestral_known_coarse.npy": "6639e4a31fe27375286c771a2c01527f2a8b99a50d79369f99d8bd1b5a6b9d9c",
+    "train/timestral_known_fine.npy": "b7cba78075108d8f1efd89df49c4fb68c6907a8284f02bb92918b677a6bdc4b8",
+    "train/timestral_known_both.npy": "cdb8c1fbd2747a0d48296fbc8161fc84c2d9a7ca73cf685403ca366ead62c5a3",
+    "train/timestral_known_fine_delay48.npy": "dad9cf410b54e6b88013a62e0acf6ec528530077426b8c203e7c66b9caed238f",
+    "selection/nwp_features.parquet": "910a484559deb41c7488933cc02301f23dae2acdc16f0e93d876afc64cbb81db",
+    "selection/timestral_known_coarse.npy": "7c4c3454b1a9e2c08fe1fa3aba8ca51ac2c87bee966637e544f69c8166f8f957",
+    "selection/timestral_known_fine.npy": "f9f4963025adbb6d9867ca8aff15099525157b71617c51dfdb5bc5fd40088b6f",
+    "selection/timestral_known_both.npy": "1336ef53110d19f0ba5699962e3a0f5bc8cf306b32d2091e5becac479a29c43e",
+    "selection/timestral_known_fine_delay48.npy": "851b7a10481529fcd6f6575a400754be98b5eb3198a13570e97a6e3f3f8bfc23",
+    "calibration/nwp_features.parquet": "aabb9dfd5db372669ef785c4a621827d7c9b90d8c40a154886db1696078544fe",
+    "calibration/timestral_known_coarse.npy": "e5ef55d50aad814e45e45a6dffc881c11d3132bc287dd1b27350d9cd0d0b854b",
+    "calibration/timestral_known_fine.npy": "d07d3b35a8de296c8b0c4a3f2c18cb5e858dd94024cd73cf4f8553a72b346c78",
+    "calibration/timestral_known_both.npy": "99b0bb5fd5e40f366c4c49171a6e50c2de56c7275e9886c0f4032ec43ad31e3d",
+    "calibration/timestral_known_fine_delay48.npy": "cbec1cd8d1d8a8adccfd60a375268b8f6958b0141da2697a05f36ec07d88949b",
+    "outer_2025/nwp_features.parquet": "521e830fa92cecdd70844871c40b23284e1f25348ce1ace1093d17572a06ea6c",
+    "outer_2025/timestral_known_coarse.npy": "ff314a8c427a036805454a65c6b0fb1d5fbb1c26a675fe86fbea28f05853164a",
+    "outer_2025/timestral_known_fine.npy": "141aebace9d8f93cf5008b0f8c8e96b7cf0b4b63c1ff78e33303ff5d78f3e2da",
+    "outer_2025/timestral_known_both.npy": "202ed1b01c01a216f43f68d3493198a3fa977ad5abda0b9391b1d3aa07f331cf",
+    "outer_2025/timestral_known_fine_delay48.npy": "6790beebd418dca666758368c639d92a70b9cba03aa53a500124812e1168cbfd",
+    "outer_2026_Jan_Apr/nwp_features.parquet": "babaa79e37616d2343c59234bbf4dfad743b00830841e08f52c8c06ea9528fdb",
+    "outer_2026_Jan_Apr/timestral_known_coarse.npy": "450434a48581b619313856cb7640464472207c3f9077d73d9201cadd9baea06e",
+    "outer_2026_Jan_Apr/timestral_known_fine.npy": "a915f6d04d6d76baf79988358c16c6edbca471dc6434889a1e37f98a252e812e",
+    "outer_2026_Jan_Apr/timestral_known_both.npy": "27ee3c3c39f78101f1fd4cbe465a1b5d614a670f94200264b90dada424df8fbe",
+    "outer_2026_Jan_Apr/timestral_known_fine_delay48.npy": "a3cee39824e1a91281f66e006004e5830afb078ff43fdcbbfed7b55ebb75f38e",
+    "outer_2026_May_Oct/nwp_features.parquet": "87b5e7d3bf7d7a2d8de50c302e5fbaf26aa123877076b377ec635afee8811ec8",
+    "outer_2026_May_Oct/timestral_known_coarse.npy": "8f1688e1931b0dbc501d8c64eb5220ca1f69d0c97996bcc616d2f480f583d87b",
+    "outer_2026_May_Oct/timestral_known_fine.npy": "3029c00de756875d3fa51e46e15e4aad6b43686c896c2830fceee1a6e1efa6b0",
+    "outer_2026_May_Oct/timestral_known_both.npy": "61529c9ae8441f654690ed230ff688a2a1108f17b1639a7bb7968eb943d87f4e",
+    "outer_2026_May_Oct/timestral_known_fine_delay48.npy": "3029c00de756875d3fa51e46e15e4aad6b43686c896c2830fceee1a6e1efa6b0",
+    "diagnostic/nwp_features.parquet": "da3ac3e5da13ee2e45b26eb17bb2021e5e0667f9cb5bb0c41627275a5407dd6e",
+    "diagnostic/timestral_known_coarse.npy": "3b46f5674a19523d2b51582acb426fc09def93e7f4f78e461305fab17a22a628",
+    "diagnostic/timestral_known_fine.npy": "3fc2eb8d121b4316b17c48d4803ec5143cacd7e5232e34d937f209b3e758fbc8",
+    "diagnostic/timestral_known_both.npy": "93ff8cff18823d41372ff37f412b9f97ac50636c3bd424e54e8bacac1cb91524",
+    "diagnostic/timestral_known_fine_delay48.npy": "aaf9b0b9136bfe4ad1b945a5b16ac1c144586e3a4f3f7307a3fd2f171e68d895",
+    "future_features.parquet": "b9ec5208f2162a3833533c8d467d81eaa22b5a50b258c99570773f8685035ddb",
+    "station_history.parquet": "f5d58ab14d1ed7a5f049096f4f74032f94b41a69f00bb6410fdfe360b3b6ee1c"
+  },
+  "sources": {
+    "data\\gfs_fusion_inputs\\2026-11-05\\collection.json": "073404935504b62110583044288a428389664d1b63c0c9b866a36b533bd1274c",
+    "data/gfs_seasonal_inputs/2026-11-05/collection.json": "3ca3431318036108cf3fd18d15b5260b50d16360a52e4d88d1b1f3209efd5313",
+    "data/gfs_forecast_case/2026-11-04/collection.json": "859291421b8f918edb2d90636f3ecfb898ca69f71ea53e5c7edc5bb81f7185c3",
+    "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2022.psv": "69a7c9873b921f37dc774dbcfa43d49d7db05e3e3a68f38877b2f3f485aea637",
+    "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2023.psv": "9f3c23d3c13cb79f4d87a58cacac40b3dd8e4d3fd601e724a80ce071e152e13d",
+    "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2024.psv": "31a4600a9ccb2218c1b03958ab4466090888e178b5af0c8e44bce207655c7743",
+    "data/ghcnh_reference/2026-10-27/raw/archives/KSI0000RKSL-2025.psv": "bf17eea2e38b4026cf95c2024ab08c025232fda3f56865af3a1ec6403835a926",
+    "data/gfs_fusion_inputs/2026-11-05/station/GHCNh_KSI0000RKSL_2026.psv": "cf926d53f3f4d1a27681e073bd826f60e32d000ca1be30d96f29488c41d919a4"
+  },
+  "counts": {
+    "train/timestral_known_coarse": {
+      "shape": [
+        2221,
+        2,
+        97
+      ],
+      "missing_past": 3354,
+      "missing_future": 0
+    },
+    "train/timestral_known_fine": {
+      "shape": [
+        2221,
+        2,
+        97
+      ],
+      "missing_past": 3354,
+      "missing_future": 0
+    },
+    "train/timestral_known_both": {
+      "shape": [
+        2221,
+        4,
+        97
+      ],
+      "missing_past": 6708,
+      "missing_future": 0
+    },
+    "train/timestral_known_fine_delay48": {
+      "shape": [
+        2221,
+        2,
+        97
+      ],
+      "missing_past": 12188,
+      "missing_future": 0
+    },
+    "selection/timestral_known_coarse": {
+      "shape": [
+        564,
+        2,
+        97
+      ],
+      "missing_past": 1054,
+      "missing_future": 0
+    },
+    "selection/timestral_known_fine": {
+      "shape": [
+        564,
+        2,
+        97
+      ],
+      "missing_past": 1054,
+      "missing_future": 0
+    },
+    "selection/timestral_known_both": {
+      "shape": [
+        564,
+        4,
+        97
+      ],
+      "missing_past": 2108,
+      "missing_future": 0
+    },
+    "selection/timestral_known_fine_delay48": {
+      "shape": [
+        564,
+        2,
+        97
+      ],
+      "missing_past": 3310,
+      "missing_future": 0
+    },
+    "calibration/timestral_known_coarse": {
+      "shape": [
+        2242,
+        2,
+        97
+      ],
+      "missing_past": 4574,
+      "missing_future": 0
+    },
+    "calibration/timestral_known_fine": {
+      "shape": [
+        2242,
+        2,
+        97
+      ],
+      "missing_past": 4574,
+      "missing_future": 0
+    },
+    "calibration/timestral_known_both": {
+      "shape": [
+        2242,
+        4,
+        97
+      ],
+      "missing_past": 9148,
+      "missing_future": 0
+    },
+    "calibration/timestral_known_fine_delay48": {
+      "shape": [
+        2242,
+        2,
+        97
+      ],
+      "missing_past": 13444,
+      "missing_future": 0
+    },
+    "outer_2025/timestral_known_coarse": {
+      "shape": [
+        1082,
+        2,
+        97
+      ],
+      "missing_past": 2372,
+      "missing_future": 0
+    },
+    "outer_2025/timestral_known_fine": {
+      "shape": [
+        1082,
+        2,
+        97
+      ],
+      "missing_past": 2372,
+      "missing_future": 0
+    },
+    "outer_2025/timestral_known_both": {
+      "shape": [
+        1082,
+        4,
+        97
+      ],
+      "missing_past": 4744,
+      "missing_future": 0
+    },
+    "outer_2025/timestral_known_fine_delay48": {
+      "shape": [
+        1082,
+        2,
+        97
+      ],
+      "missing_past": 6600,
+      "missing_future": 0
+    },
+    "outer_2026_Jan_Apr/timestral_known_coarse": {
+      "shape": [
+        368,
+        2,
+        97
+      ],
+      "missing_past": 3588,
+      "missing_future": 0
+    },
+    "outer_2026_Jan_Apr/timestral_known_fine": {
+      "shape": [
+        368,
+        2,
+        97
+      ],
+      "missing_past": 3588,
+      "missing_future": 0
+    },
+    "outer_2026_Jan_Apr/timestral_known_both": {
+      "shape": [
+        368,
+        4,
+        97
+      ],
+      "missing_past": 7176,
+      "missing_future": 0
+    },
+    "outer_2026_Jan_Apr/timestral_known_fine_delay48": {
+      "shape": [
+        368,
+        2,
+        97
+      ],
+      "missing_past": 4664,
+      "missing_future": 0
+    },
+    "outer_2026_May_Oct/timestral_known_coarse": {
+      "shape": [
+        574,
+        2,
+        97
+      ],
+      "missing_past": 98208,
+      "missing_future": 0
+    },
+    "outer_2026_May_Oct/timestral_known_fine": {
+      "shape": [
+        574,
+        2,
+        97
+      ],
+      "missing_past": 98208,
+      "missing_future": 0
+    },
+    "outer_2026_May_Oct/timestral_known_both": {
+      "shape": [
+        574,
+        4,
+        97
+      ],
+      "missing_past": 196416,
+      "missing_future": 0
+    },
+    "outer_2026_May_Oct/timestral_known_fine_delay48": {
+      "shape": [
+        574,
+        2,
+        97
+      ],
+      "missing_past": 98208,
+      "missing_future": 0
+    },
+    "diagnostic/timestral_known_coarse": {
+      "shape": [
+        310,
+        2,
+        97
+      ],
+      "missing_past": 2376,
+      "missing_future": 0
+    },
+    "diagnostic/timestral_known_fine": {
+      "shape": [
+        310,
+        2,
+        97
+      ],
+      "missing_past": 2376,
+      "missing_future": 0
+    },
+    "diagnostic/timestral_known_both": {
+      "shape": [
+        310,
+        4,
+        97
+      ],
+      "missing_past": 4752,
+      "missing_future": 0
+    },
+    "diagnostic/timestral_known_fine_delay48": {
+      "shape": [
+        310,
+        2,
+        97
+      ],
+      "missing_past": 3516,
+      "missing_future": 0
+    }
+  },
+  "station_qualification": {
+    "temperature_c/accepted": 1534,
+    "wind_speed_ms/accepted": 1530,
+    "wind_speed_ms/value_missing": 87,
+    "temperature_c/source_unreviewed": 214,
+    "wind_speed_ms/source_unreviewed": 132,
+    "temperature_c/value_missing": 1
+  },
+  "producer_sha256": "4f6575ff77f43126fee38014e65a16ccad5d1169d5cf2873b33b3bd05665eada",
+  "feature_contract_sha256": "5390ba5961e01d814ab18a8df3403a8ad6bc753959985a757c5cb049ae5807ce",
+  "input_audit": {
+    "dates": 289,
+    "samples": 3468,
+    "grib_bytes": 1746836973,
+    "independent_binary_headers": true,
+    "archive_clock_passed": true,
+    "operational_delivery_certified": false
+  }
+}

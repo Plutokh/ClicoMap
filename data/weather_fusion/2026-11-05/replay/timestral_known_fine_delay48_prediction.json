@@ -1,0 +1,60 @@
+{
+  "protocol_sha256": "d67a59c89560ada0a555ca1c70bfd10af425a36000268aa2b135f3f0212ea245",
+  "pm_preparation_sha256": "f3e47e0fd6f9baa52a8bc6d8ee7d6edccb4d3f996fc721969e9aa3751241d2f5",
+  "weather_preparation_sha256": "9bd3297746d59f75bc75c65e68f32e06794521e6f353bec74bc22f183e7cddc1",
+  "input_files": {
+    "train/timestral_known_fine_delay48.npy": "dad9cf410b54e6b88013a62e0acf6ec528530077426b8c203e7c66b9caed238f",
+    "selection/timestral_known_fine_delay48.npy": "851b7a10481529fcd6f6575a400754be98b5eb3198a13570e97a6e3f3f8bfc23",
+    "calibration/timestral_known_fine_delay48.npy": "cbec1cd8d1d8a8adccfd60a375268b8f6958b0141da2697a05f36ec07d88949b",
+    "outer_2025/timestral_known_fine_delay48.npy": "6790beebd418dca666758368c639d92a70b9cba03aa53a500124812e1168cbfd",
+    "outer_2026_Jan_Apr/timestral_known_fine_delay48.npy": "a3cee39824e1a91281f66e006004e5830afb078ff43fdcbbfed7b55ebb75f38e",
+    "outer_2026_May_Oct/timestral_known_fine_delay48.npy": "3029c00de756875d3fa51e46e15e4aad6b43686c896c2830fceee1a6e1efa6b0",
+    "diagnostic/timestral_known_fine_delay48.npy": "aaf9b0b9136bfe4ad1b945a5b16ac1c144586e3a4f3f7307a3fd2f171e68d895"
+  },
+  "files": {
+    "train/timestral_known_fine_delay48_quantiles.npy": "918463d09f867ed973015b72278cd42245de11bf0bf1cc1faf6588f1e364c12e",
+    "selection/timestral_known_fine_delay48_quantiles.npy": "a89a5e351a4de045723e0bd4e1295a3085aceaa577042ea3c97b0bdde0ef02c6",
+    "calibration/timestral_known_fine_delay48_quantiles.npy": "bfba87d764e480566fa5339d13de3c460653df6b48fc354dd1104558eedb4029",
+    "outer_2025/timestral_known_fine_delay48_quantiles.npy": "f51662f7ed37757eeca37f515fb43f49bcd2fddfe2bf74dadcf5ff221283117d",
+    "outer_2026_Jan_Apr/timestral_known_fine_delay48_quantiles.npy": "d55c9a5d45902302299fc760370ba5b9f71ab85924530fd3fca00820ea319e33",
+    "outer_2026_May_Oct/timestral_known_fine_delay48_quantiles.npy": "4daa8335d0e19962f1f341453731d4ebda8ebd19cc365b581fe4dad1f41d9205",
+    "diagnostic/timestral_known_fine_delay48_quantiles.npy": "8d50f3dcb4f34159bf92978e5a47452902cc6315e5b6fdb27f8142ffb4b04c1f"
+  },
+  "timing": {
+    "train": 185.2735141000012,
+    "selection": 23.823580099997343,
+    "calibration": 169.17463049999787,
+    "outer_2025": 45.48414319998119,
+    "outer_2026_Jan_Apr": 15.85316490000696,
+    "outer_2026_May_Oct": 34.80861929999082,
+    "diagnostic": 31.393618600006448
+  },
+  "levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "supports_known_covariates": true,
+  "parameter_updates": false,
+  "producer_sha256": "0d2cffc2c26019e20924b78e0d06995f6a7d4a26a228e871f6edce128f9aa715",
+  "source": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+  "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d"
+}
