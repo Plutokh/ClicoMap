@@ -45,10 +45,22 @@ def validate(value):
 def interpret(text,previous=None):
     reset=bool(re.search(r'검토\s*기준\s*초기화',text))
     f=deepcopy(DEFAULT) if reset or previous is None else validate(previous)
+    clock_release=bool(re.fullmatch(r'\s*(?:관측\s*자료|관측|자료)\s*지연\s*조건(?:을)?\s*'
+        r'(?:해제|취소)(?:해줘|해주세요|하고\s*기존\s*관측\s*입력\s*기준으로\s*비교해줘)?\s*[.!]?\s*',text))
+    clock_change=bool(re.search(
+        r'(?:전날|전일).{0,15}(?:관측|자료).{0,20}(?:없|못|누락|결측|제외|빼)|'
+        r'(?:이틀|[2-9]\s*일)\s*전.{0,18}(?:관측|자료|PM)|'
+        r'(?:관측|자료|입력).{0,20}(?:하루|이틀|\d+\s*(?:일|시간)).{0,12}(?:늦|지연)|'
+        r'(?:관측|자료).{0,12}지연',text,re.I))
+    if clock_change and not clock_release:
+        raise FocusIssue('관측자료의 지연·제외 조건을 확인했습니다. 현재 대화의 비교 원장은 전날 관측을 사용하는 기준이며, 이 조건을 바꾼 연구 결과는 아직 이 답변에 연결되지 않았습니다. '
+            '지연 조건을 생략한 정확도·포함률로 대신 답하지 않습니다. 기존 기준으로 보려면 “관측자료 지연 조건을 해제하고 기존 관측 입력 기준으로 비교해줘”라고 알려주세요.',['input_clock'])
     if re.search(r'(?:평일|주말|공휴일|[월화수목금토일]요일).{0,8}(?:만|제외|빼고)',text):raise FocusIssue('요일·공휴일의 선택 조건은 이번 채점 기준에 아직 연결되지 않았습니다. 이 조건을 생략해 계산하지 않습니다. 별도 날짜 범위를 정하거나 전체 관측을 보겠다고 알려주세요.',['subset'])
     unknown=re.search(r'LSTM|GRU|ARIMA|Prophet|Chronos|TimesFM',text,re.I)
     if unknown:raise FocusIssue(unknown[0]+'의 검증된 예측은 현재 비교 원장에 없습니다. 지원하는 예측 방법을 명시해 주세요.',['reference'])
-    stated=set(DEFAULT) if reset else set();thresholds=list(re.finditer(r'(?<![A-Za-z0-9.])(-?\d+(?:[.]\d+)?)\s*(?:µg\s*/\s*m(?:³|3)|μg\s*/\s*m(?:³|3)|ug\s*/\s*m3)?\s*(?:을|를|보다)?\s*(초과|이상|넘|미만|이하|높|낮)',text,re.I))
+    stated=set(DEFAULT) if reset else set()
+    if clock_release:stated.add('input_clock')
+    thresholds=list(re.finditer(r'(?<![A-Za-z0-9.])(-?\d+(?:[.]\d+)?)\s*(?:µg\s*/\s*m(?:³|3)|μg\s*/\s*m(?:³|3)|ug\s*/\s*m3)?\s*(?:을|를|보다)?\s*(초과|이상|넘|미만|이하|높|낮)',text,re.I))
     for match in thresholds:
         prefix=text[max(0,match.start()-25):match.start()]
         if re.search(r'표본|사례수|개수|건수|일수|비용|예산|참여율|확률',prefix) and not re.search(r'농도|PM\s*2[.]5|고농도',prefix,re.I):

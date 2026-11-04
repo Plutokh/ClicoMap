@@ -80,7 +80,9 @@ def respond(state,text,resources,say):
         context['focus_issue']=dict(prompt=str(exc),keys=getattr(exc,'keys',['subset','threshold','operator','measure','reference']))
         return say(state,str(exc))
     pending=context.get('focus_issue')
-    if pending and not set(pending['keys']).issubset(stated):return say(state,pending['prompt'])
+    if pending and not set(pending['keys']).issubset(stated):
+        if pending['keys']==['input_clock']:context['review_focus']=focus
+        return say(state,pending['prompt'])
     context.pop('focus_issue',None);context['review_focus']=focus
     if region_issue:return say(state,str(region_issue))
     if date_issue:return say(state,date_issue)

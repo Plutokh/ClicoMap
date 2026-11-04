@@ -266,3 +266,14 @@ scripts/research/check_finance_composition_compatibility.py text eol=lf
 tests/test_source_composition.py text eol=lf
 tests/test_source_calendar_preview.py text eol=lf
 docs/SOURCE_STATE_COMPOSITION_2026-11-05.md text eol=lf
+
+# Preserve registered target-date/observation-availability comparisons.
+data/observation_lag/2026-11-05/** -text -whitespace
+clicomap/research_validation/observation_lag.py text eol=lf
+scripts/research/compare_observation_lag.py text eol=lf
+scripts/research/time_observation_lag.py text eol=lf
+scripts/research/report_observation_lag.py text eol=lf
+scripts/research/audit_input_clock_journeys.py text eol=lf
+tests/test_observation_lag.py text eol=lf
+tests/test_forecast_input_clock.py text eol=lf
+docs/OBSERVATION_LAG_AND_JOURNEYS_2026-11-05.md text eol=lf

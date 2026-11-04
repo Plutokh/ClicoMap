@@ -1,0 +1,28 @@
+{
+  "targeted_tests": {
+    "passed": 67,
+    "seconds": 26.81,
+    "full_suite_run": false
+  },
+  "questions": {
+    "flows": 7,
+    "turns": 25,
+    "passed": 25,
+    "receipt": "questions-verified.json"
+  },
+  "findings_fixed": [
+    "Unsupported observation-availability condition silently reused one-step accuracy",
+    "Chosen method lost while input clock confirmation pending",
+    "Effect-only policy amendment removed other policy candidate",
+    "Negated or questioned clock release was accepted as affirmative"
+  ],
+  "product_sha256": {
+    "clicomap/assistant/forecast_review_intake.py": "a9776926e581798cfa371455e03b34256f1b885f2ebf6d27ca26bad99db0fe61",
+    "clicomap/planning/forecast_review_focus.py": "3ec21b13e7beabefcb5a357cf6fd7b0b8c60bdb034866d0bdd89c6efd5efd836",
+    "clicomap/assistant/pathway_conversation.py": "b5d9f437de6a58acc5e645e80a0aa39594093eaba68d80f6350f5d3fc5d642f5",
+    "clicomap/research_validation/observation_lag.py": "050aa41348fbb485b34d253bc09ca7229c25a9390f482cdd42ea52be97475a71"
+  },
+  "actual_llm_calls": 0,
+  "default_forecast_changed": false,
+  "policy_causal_effect_validated": false
+}

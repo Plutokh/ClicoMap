@@ -60,7 +60,8 @@ def public_focus(draft,text):
     named=[pid for pid,word in [('bus','버스'),('boiler','보일러')] if word in text]
     if current is None and named:current='both' if len(named)==2 else named[0]
     if not re.search(r'매칭|국비|구비|시비|도비|재원|사용\s*가능',text):
-        only=[pid for pid,word in [('bus','버스'),('boiler','보일러')] if re.search(word+r'\s*(?:는|를)?\s*만',text)]
+        only=[pid for pid,word in [('bus','버스'),('boiler','보일러')]
+              if re.search(word+r'\s*(?:는|를)?\s*만(?!\s*효과)',text)]
         excluded=[pid for pid,word in [('bus','버스'),('boiler','보일러')] if re.search(word+r'\s*(?:는|를)?\s*제외',text)]
         if len(only)==1 and (not excluded or only[0] not in excluded):current=only[0]
     return current

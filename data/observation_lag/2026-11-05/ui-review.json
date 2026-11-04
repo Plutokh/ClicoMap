@@ -1,0 +1,47 @@
+{
+  "url": "http://127.0.0.1:8795/",
+  "browser_tab": "28",
+  "viewport": [
+    1280,
+    720
+  ],
+  "actual_llm_calls": 0,
+  "ai_switch": "off before first question",
+  "connection_settings_opened": false,
+  "key_read": false,
+  "journey": [
+    "서울 강남구2025년 관측자료가24시간 지연되면 PM2.5 예측 오차는?",
+    "관측자료 지연 조건을 해제하지 말아줘",
+    "Timestral PM 단독으로 볼게",
+    "2026년1월부터4월까지는?",
+    "관측자료 지연 조건을 해제하고 기존 관측 입력 기준으로 비교해줘"
+  ],
+  "observed": [
+    "Availability condition kept pending, no substituted accuracy result",
+    "Negated release did not remove the condition",
+    "Method-only and period-only followups stayed pending",
+    "Explicit release automatically returned to result with Gangnam2026Jan-Apr and TimestralPM reference"
+  ],
+  "final_display": {
+    "pairs": 120,
+    "mae_ug_m3": 9.08,
+    "coverage_percent": 90.0,
+    "region": "11680",
+    "period": [
+      "2026-01-01",
+      "2026-04-30"
+    ],
+    "reference": "timestral_pm"
+  },
+  "download_controls_visible": true,
+  "native_download_bytes_retrieved": false,
+  "screenshots": [
+    "negative-release-kept.png",
+    "current-result.png"
+  ],
+  "product_sha256": {
+    "clicomap/assistant/forecast_review_intake.py": "a9776926e581798cfa371455e03b34256f1b885f2ebf6d27ca26bad99db0fe61",
+    "clicomap/planning/forecast_review_focus.py": "3ec21b13e7beabefcb5a357cf6fd7b0b8c60bdb034866d0bdd89c6efd5efd836",
+    "clicomap/assistant/pathway_conversation.py": "b5d9f437de6a58acc5e645e80a0aa39594093eaba68d80f6350f5d3fc5d642f5"
+  }
+}

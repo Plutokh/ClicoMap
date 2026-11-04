@@ -1,0 +1,115 @@
+{
+  "version": "pm_observation_lag_stress_v1",
+  "registered_at": "2026-11-04T22:46:39.020951+00:00",
+  "horizons": [
+    1,
+    2
+  ],
+  "latest_observation": "For fixed target dateT, PM context ends T-horizon. Horizon2 is an assumed one-calendar-day availability delay, not verified historical publication timing.",
+  "train_end": "2024-06-30",
+  "calibration": [
+    "2024-07-01",
+    "2024-12-31"
+  ],
+  "periods": {
+    "2025": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "2026_Jan_Apr": [
+      "2026-01-01",
+      "2026-04-30"
+    ],
+    "2026_May_Oct": [
+      "2026-05-01",
+      "2026-10-31"
+    ]
+  },
+  "paired_eligibility": "Use original native-PM archived target keys; require observedT, observedT-1 and observedT-2. All horizons/methods use identical regional/calendar keys. Keep earlier missing context days; never shift by available row.",
+  "targets": "Original quality-filtered2018-2025, reviewed2026Jan-Apr; provisional integer daily2026May-Oct. No zero-fill targets.",
+  "features": "Original autoregressive PM design, observational columns shifted by horizon-1, target-date annual/weekday calendar unchanged. Region-specific ridge, region categorical HGB.",
+  "models": [
+    "persistence",
+    "ridge_pm",
+    "hgb_pm",
+    "timestral_pm"
+  ],
+  "baseline": "Reuse verified autoreg66 fitted parameters for horizon1, do not refit. Direct horizon2 fit only to labels <=2024-06-30 with same fixed hyperparameters. No claim that PM-only regression is the legacy weather-selected service baseline.",
+  "ridge_alpha": 10.0,
+  "tree": {
+    "max_iter": 100,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 80,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 66
+  },
+  "quantiles": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "sklearn": "1.9.0",
+  "timestral": {
+    "source": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+    "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+    "config_sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+    "context": 96,
+    "threads": 6,
+    "batch": 32,
+    "parameter_updates": false,
+    "local_files_only": true,
+    "horizon_selection": "Call prediction_length=horizon, choose quantiles[:,0,horizon-1,:]. No observed target/covariates/labels passed to inference.",
+    "replay": "Live horizon1, 24 evenly indexed cases, compare against frozen archive before accepting results."
+  },
+  "calibration_rule": "Separate per-region, per-model and per-horizon nonnegativeCQR on2024H2 only: max(lower-y,y-upper,0), ceil((n+1)*0.9) rank, >=60days. Persistence/ridge start as point intervals; quantile bounds repaired by min/max. Same alpha0.1 for all.",
+  "subsets": [
+    "all",
+    "observed>35",
+    "observed>frozen regional2018-2023P80",
+    "observedT>35 and observedT-1<=35 onset"
+  ],
+  "scores": [
+    "MAE",
+    "RMSE",
+    "bias",
+    "underprediction_rate",
+    "coverage",
+    "width",
+    "interval_score_alpha0.1"
+  ],
+  "bootstrap": {
+    "block_days": 7,
+    "repeats": 1000,
+    "seed": 85,
+    "dates_joint_across_regions": true
+  },
+  "cost": {
+    "threads": 6,
+    "queries": 24,
+    "warmups": 2,
+    "repeats": 3,
+    "selection": "Evenly indexed query order, no error-based case selection",
+    "scope": "Prepared model+input only. All3quantiles together. Excludes model load/source verification/feature creation/LLM/UI. Full stages separately timed."
+  },
+  "interpretation": "Compare both degradation from horizon1 to horizon2 and methods within each horizon. At least5high-event dates per period to discuss high-event consistency; no automatic/default promotion. No selection/refit using2025/26 scores.",
+  "previously_inspected_periods": true,
+  "blind_validation": false,
+  "publication_times_verified": false,
+  "pretraining_overlap_verified": false,
+  "spatial_rows_are_independent": false,
+  "policy_causal_effect_validated": false,
+  "actual_llm_calls": 0,
+  "no_model_promotion": true,
+  "reuse_sources": {
+    "tmp/planning/autoreg66/protocol.json": "2c6b4a9b8856f42a1cedafcdcf22a280030e67ad77ec66183f2ca9d1c07a38ec",
+    "tmp/planning/autoreg66/fit.json": "6ba8fc28ee5f571bbe5cdb2398469d24e5edc37fbfeafff80f0ead477eb3e639",
+    "data/timestral_covariates/2026-11-04/raw_quantiles.parquet": "53b726f7d2a4851ccf90bb12a88b0d0dfa5821335a56c7b01de9e54050e65537"
+  },
+  "producer_sha256": "4b751f2643bbe1c0e226d798dcff4eb4197e752b864c23de09f8acf144f4f931",
+  "contract_sha256": "9155bcd9083a08256d1e717fd1ce9392694455b2358f10aca580861142ea86f4",
+  "references": [
+    "https://github.com/mistralai/timestral/blob/a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff/src/timestral/forecaster.py",
+    "https://arxiv.org/abs/1905.03222"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "verified": true,
+  "checked_prediction_rows": 129328,
+  "checked_score_rows": 96,
+  "maximum_numeric_difference": 5.684341886080802e-14,
+  "sampled_clock_cases_per_horizon": 96,
+  "evaluation_pairs": 16166,
+  "dates": 669,
+  "expected_pairs": 16725,
+  "missing_or_unpaired_cases": 559,
+  "calibration_pairs": 4456,
+  "actual_llm_calls": 0
+}

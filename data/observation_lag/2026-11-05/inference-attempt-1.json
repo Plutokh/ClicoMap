@@ -1,0 +1,5 @@
+{
+  "stage": "infer",
+  "status": "failed_before_model_inference",
+  "reason": "Isolated Timestral environment has no pandas; importing the independent target-quantile selector incorrectly imported pandas at module scope. No scores inspected, no parameters changed."
+}

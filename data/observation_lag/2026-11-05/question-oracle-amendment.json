@@ -1,0 +1,5 @@
+{
+  "reason": "I06 intended to verify restored annual budgets. Auditor used nonexistent annual_budgets_krw list; actual draft contract is annual_budgets mapping by0-based year. Correct auditor only, same expected1bn/2bn and2years. Original14/25 raw run preserved; one auditor failure is separate from10 real silent availability-condition failures.",
+  "original_auditor_sha256": "cb47b3180373094cc139d1ef9ae409505701fd5725d0e70269f8dcee5db9383b",
+  "product_changed_yet": false
+}
