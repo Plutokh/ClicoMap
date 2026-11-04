@@ -340,24 +340,9 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False):
 def _result(result,review=None):
     if result['kind']=='regional_iam':
         validate_result(result)
-        st.subheader(result['title']);st.write(result['summary'])
-        if result['metrics']:
-            cols=st.columns(len(result['metrics']))
-            for col,m in zip(cols,result['metrics']):col.metric(m['label'],f"{m['value']:,.2f} {m['unit']}",help=m['basis'])
-        inputs=pd.DataFrame(result['inputs']).rename(columns=dict(label='항목',value='입력 내용',unit='단위',basis='구분',source='근거'))
-        if not inputs['단위'].any():inputs=inputs.drop(columns='단위')
-        st.dataframe(inputs,hide_index=True,width='stretch')
-        for title,rows in result['tables'].items():
-            st.markdown('**'+title+'**');st.dataframe(rows,hide_index=True,width='stretch')
-        with st.expander('가정과 적용 범위',expanded=True):
-            for note in result['limitations']:st.write('• '+note)
-        doc=result['document']
-        if doc['context'].get('mode')=='public_case':
-            from .regional_iam import render as render_iam
-            with st.expander('과거 관측·대기모형·건강 근거 상세'):
-                render_iam(bundle=(doc['evidence'],doc['observations']))
-        _downloads(result)
-        st.button('추가로 질문하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        from .compact_regional_iam import render_result
+        render_result(result)
+        _downloads(result,back=True,conditions=True)
         return
     if result['kind']=='pathway':
         from .policy_pathway_workspace import render_result
@@ -524,7 +509,7 @@ def render():
         elif view=='조건·근거':_conditions(state)
         elif view=='대기·건강':
             from .regional_iam import render as render_iam
-            render_iam(state)
+            render_iam(state,compact=True)
         elif view=='내일 농도':
             from .next_day_pm import render as render_outlook
             render_outlook(resources['regions'],state.get('fields',{}).get('region'))
@@ -558,7 +543,7 @@ def render():
         if view=='대화':_interpretation(state)
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else 'AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
-        if view!='내일 농도' and not (view=='결과' and (state.get('result') or {}).get('kind') in ('pathway','portfolio','comparison','capacity','calendar','requirements')):
+        if view not in ('내일 농도','대기·건강') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam')):
             st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)

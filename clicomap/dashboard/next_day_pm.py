@@ -47,8 +47,13 @@ def render(regions, preferred_region=None):
         issue=pd.Timestamp(st.selectbox('관측 기준일',dates,format_func=lambda dt:dt.isoformat(),
                                            key='outlook_issue_'+region))
     with comparison_settings.popover('모델 비교 설정',width='stretch'):
-        comparison_period=st.selectbox('검증 기간',['2026년 1~4월','2025년'],key='outlook_compare_period')
+        comparison_period=st.selectbox('비교 기간',['2026년 1~4월','2025년','2026년 5~10월 · 서울 잠정자료'],key='outlook_compare_period')
         comparison_view=st.selectbox('비교 관점',['오차·범위','고농도 경고'],key='outlook_compare_view')
+        comparison_season='2026_May_Oct'
+        if comparison_period=='2026년 5~10월 · 서울 잠정자료':
+            comparison_season=st.selectbox('서울 연구 구간',['2026_May_Oct','May','Summer','Autumn_partial'],
+                format_func=lambda k:{'2026_May_Oct':'5~10월 전체','May':'5월','Summer':'여름 · 6~8월','Autumn_partial':'가을 일부 · 9~10월'}[k],key='outlook_seoul_season')
+            st.caption('이 선택은 비교표에만 적용됩니다. 잠정 관측·서울 25개 구의 기상 입력 없는 모형 연구이며, 기본 전망 모형은 교체하지 않았습니다.')
     target=issue+day
     row=local.loc[target]
     st.caption(f"과거 재현 · {names.get(region,region)} · {issue:%Y-%m-%d} 관측 기준 → {target:%m월 %d일} 전망")
@@ -76,9 +81,9 @@ def render(regions, preferred_region=None):
                 inside=row.hybrid_lower<=row.observed<=row.hybrid_upper
                 st.info(f'{target:%m월 %d일} 실제 관측은 {row.observed:.1f} µg/m³로 예상 범위 '+('안에' if inside else '밖에')+' 있었습니다.')
         else:
-            st.caption(f'{target:%Y-%m-%d}의 유효 관측값은 보관 자료에 없습니다.')
+            st.caption(f'{target:%Y-%m-%d}의 유효 관측값은 이 검증 원장에 포함되지 않았습니다.')
     with models:
-        render_comparison(comparison_period,comparison_view)
+        render_comparison(comparison_period,comparison_view,comparison_season)
     overall=evaluation['by_period']['all']
     with basis:
         st.write(f"2026년 1~4월 {overall['hybrid']['regions']}개 시군구의 {overall['hybrid']['n']:,}개 지역·날짜로 확인했습니다.")
@@ -93,12 +98,57 @@ def render(regions, preferred_region=None):
                    '당시 이용 가능 시각을 확인하지 못한 확정·잠정 관측과 기상 재분석을 사용한 과거 재현입니다.')
 
 
-def render_comparison(period='2026년 1~4월',perspective='오차·범위'):
+def load_pm_only_study(directory=None):
+    directory=directory or REPOSITORY/'data/pm_only_seasons/2026-11-04'
+    study=json.loads((directory/'study.json').read_text(encoding='utf-8'))
+    if study['source_final_confirmed'] is not False or study['no_model_promotion'] is not True:
+        raise ValueError('서울 잠정 관측 연구의 적용 범위를 확인하세요.')
+    if sha256((directory/'paired_forecasts.parquet').read_bytes()).hexdigest()!=study['paired_forecasts_sha256']:
+        raise ValueError('서울 연구 예측 원장이 변경되었습니다.')
+    return study
+
+
+def _pm_only_comparison(perspective,season):
+    study=load_pm_only_study();models=study['metrics'][season]
+    names={'persistence':'전일 농도','weekly':'주간 반복','ewma':'지수평활','timestral_28m':'Timestral 28M','timestral_5m':'Timestral 5M',
+        'persistence_timestral_28m':'전일 + 28M 범위','persistence_timestral_5m':'전일 + 5M 범위'}
+    table=[]
+    for key,label in names.items():
+        m=models[key];high=f"{m['high_hits']}/{m['high_n']}건"
+        if perspective=='고농도 경고':
+            table.append({'후보':label,'경고일 비중':f"{m['alert_share']:.1%}",'고농도일 경고 재현율':f"{m['alert_recall']:.1%}",
+                '경고 정밀도':f"{m['alert_precision']:.1%}",'고농도 포함':high})
+        else:
+            table.append({'후보':label,'평균 오차':round(m['mae'],2),'고농도 편향':round(m['pooled_high_bias'],2),
+                '전체 포함률':f"{m['coverage']:.1%}",'고농도 포함':high,'구간 점수':round(m['interval_score'],2)})
+    st.dataframe(table,height=178,row_height=18,hide_index=True,width='stretch')
+    m=models['persistence']
+    note,details=st.columns([5,1])
+    note.caption(f"서울 잠정 관측 {m['n']:,}짝 · 고농도(P80) {m['high_n']}건/{m['high_event_dates']}일로 근거가 희소합니다. 전국 기상 기반 모형과의 직접 비교가 아니며 기본 모형은 유지합니다.")
+    with details.popover('연구 근거',width='stretch'):
+        st.write('오차·구간 점수는 구별 평균, 전체 포함률은 구별 중앙값, 고농도 편향·포함 건수는 관측 건수 집계입니다. 공간상 여러 구의 같은 날 관측은 독립 사건이 아닙니다.')
+        st.write('고농도일은 실제 관측이 지역별 2018–2023 학습 농도의 P80을 넘은 날입니다. 경고는 예측 상한이 같은 P80을 넘는 참고 기준이며 공식 경보가 아닙니다. 경고일 비중은 지역 평균, 경고 재현율·정밀도는 지역 중앙값입니다.')
+        st.write(f"동일 4,593개 입력·CPU 6스레드·로딩 제외 각 1회: 5M {study['runs']['5m']['seconds']:.2f}초 / 28M {study['runs']['28m']['seconds']:.2f}초. 현재 화면 응답 시간이나 반복 측정 평균이 아닙니다.")
+        st.write('확정 전 정수 일평균, 날짜별 유효 시간 미확보, 기상자료 미포함, 학습자료 중복·당시 제공 시각 미검증입니다. 농도 예측 범위를 정책의 건강편익 범위로 사용하지 않습니다.')
+        directory=REPOSITORY/'data/pm_only_seasons/2026-11-04'
+        bootstrap=json.loads((directory/'bootstrap.json').read_text(encoding='utf-8'))
+        if bootstrap['forecast_sha256']!=study['paired_forecasts_sha256']:raise ValueError('재표집 원장이 다릅니다.')
+        estimate=bootstrap['comparisons']['timestral_28m_minus_persistence']['mae']
+        st.write(f"전체 기간의 Timestral 28M−전일 농도 평균오차 차이: {estimate['point']:.2f} µg/m³, 7일 블록 재표집 95% 차이 구간 {estimate['ci95'][0]:.2f}~{estimate['ci95'][1]:.2f}. 구간에0이 포함됩니다.")
+        st.caption('모든 구가 같은 날짜를 함께 재표집한 결과입니다. 점수를 확인한 뒤 계산한 감도 진단으로, 새로운 모형 선정 검증이나 예측구간 보증이 아닙니다.')
+        payload=dict(study=study,protocol=json.loads((directory/'protocol.json').read_text(encoding='utf-8')),bootstrap=bootstrap)
+        st.download_button('서울 연구 근거 저장',json.dumps(payload,ensure_ascii=False,indent=2),'seoul-forecast-research.json','application/json',key='outlook_seoul_research_json',on_click='ignore')
+
+
+def render_comparison(period='2026년 1~4월',perspective='오차·범위',season='2026_May_Oct'):
     path=REPOSITORY/'data/forecast_candidates/2026-11-03/comparison.json'
     if DataPaths.from_environment().data_root!=(REPOSITORY/'clicomap/data').resolve():
         st.info('이 자료 환경의 후보 비교 결과를 연결해 주세요.')
         return
     try:
+        if period=='2026년 5~10월 · 서울 잠정자료':
+            _pm_only_comparison(perspective,season)
+            return
         comparison=json.loads(path.read_text(encoding='utf-8'))
         names={'baseline':'기존 모델','ridge_timestral':'기존 + Timestral 범위','weekly':'주간 반복','ewma':'지수평활','boosted':'비선형 부스팅','boosted_timestral':'부스팅 + Timestral 범위'}
         quantile_path=REPOSITORY/'data/quantile_forecasts/2026-11-04/comparison.json'

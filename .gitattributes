@@ -113,3 +113,6 @@ data/residential_inventory_proxy/2026-10-29/** text eol=lf
 
 # Keep official response bytes and their research receipt hashes on every checkout.
 data/seoul_daily_holdout/2026-11-04/** -text -whitespace
+data/pm_only_seasons/2026-11-04/** -text -whitespace
+scripts/research/compare_pm_only_seasons.py text eol=lf
+scripts/research/bootstrap_pm_only_seasons.py text eol=lf

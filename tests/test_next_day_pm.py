@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from clicomap.dashboard.next_day_pm import load_outlook
+from clicomap.dashboard.next_day_pm import load_outlook,load_pm_only_study
 from clicomap.data_access.paths import DataPaths
 from scripts.research.validate_timestral_hybrid import combine
 
@@ -62,3 +62,17 @@ def test_research_comparison_period_and_warning_perspective():
     table=app.dataframe[0].value
     assert len(table)==4 and '경고 정밀도' in table
     assert any('공식 경보 기준이 아닙니다' in c.value for c in app.caption)
+
+
+def test_provisional_seoul_comparison_is_separate_and_reports_sparse_high_event_counts(tmp_path):
+    study=load_pm_only_study()
+    assert study['no_model_promotion'] and not study['source_final_confirmed']
+    m=study['metrics']['2026_May_Oct']['persistence']
+    assert m['n']==4593 and m['high_n']==82 and m['high_event_dates']==12
+    app=AppTest.from_string("from clicomap.dashboard.next_day_pm import render_comparison\nrender_comparison('2026년 5~10월 · 서울 잠정자료')").run(timeout=30)
+    assert not app.exception and len(app.dataframe[0].value)==7
+    assert set(app.dataframe[0].value['고농도 포함'])=={'51/82건','21/82건','20/82건','31/82건','38/82건'}
+    assert any('기본 모형은 유지' in c.value for c in app.caption)
+    (tmp_path/'paired_forecasts.parquet').write_bytes(b'changed')
+    (tmp_path/'study.json').write_text(json.dumps(study),encoding='utf-8')
+    with pytest.raises(ValueError,match='원장이 변경'):load_pm_only_study(tmp_path)

@@ -1,0 +1,189 @@
+{
+  "protocol": {
+    "block_days": 7,
+    "draws": 1000,
+    "seed": 61,
+    "period": "2026_May_Oct",
+    "method": "paired non-circular moving blocks; dates shared by all models and districts",
+    "aggregation": "MAE/interval-score: mean regional weighted mean; high coverage/bias: pooled high-case weighted mean"
+  },
+  "comparisons": {
+    "timestral_28m_minus_persistence": {
+      "mae": {
+        "point": -0.23686577809413123,
+        "ci95": [
+          -0.5045521776463794,
+          0.03184043731064167
+        ],
+        "valid_draws": 1000
+      },
+      "interval_score": {
+        "point": -5.037548279652434,
+        "ci95": [
+          -7.135683646254665,
+          -1.2588316613196027
+        ],
+        "valid_draws": 1000
+      },
+      "pooled_high_coverage": {
+        "point": -0.24390243902439024,
+        "ci95": [
+          -0.7334313725490196,
+          0.021432278152568648
+        ],
+        "valid_draws": 999
+      },
+      "pooled_high_bias": {
+        "point": -1.4569947894026587,
+        "ci95": [
+          -3.4577267849751006,
+          -0.293385026034187
+        ],
+        "valid_draws": 999
+      }
+    },
+    "timestral_5m_minus_persistence": {
+      "mae": {
+        "point": -0.22193197489540406,
+        "ci95": [
+          -0.5469862227467789,
+          0.09461821812144296
+        ],
+        "valid_draws": 1000
+      },
+      "interval_score": {
+        "point": -5.229795107758942,
+        "ci95": [
+          -7.37803117653862,
+          -1.350590026804572
+        ],
+        "valid_draws": 1000
+      },
+      "pooled_high_coverage": {
+        "point": -0.24390243902439024,
+        "ci95": [
+          -0.7334313725490196,
+          0.021432278152568648
+        ],
+        "valid_draws": 999
+      },
+      "pooled_high_bias": {
+        "point": -1.2569377247880151,
+        "ci95": [
+          -3.14296151901605,
+          -0.24044673238481917
+        ],
+        "valid_draws": 999
+      }
+    },
+    "persistence_timestral_28m_minus_persistence": {
+      "mae": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 1000
+      },
+      "interval_score": {
+        "point": -3.441313375916856,
+        "ci95": [
+          -5.508188424517126,
+          0.14347381891299876
+        ],
+        "valid_draws": 1000
+      },
+      "pooled_high_coverage": {
+        "point": -0.15853658536585363,
+        "ci95": [
+          -0.46153846153846156,
+          0.021432278152568648
+        ],
+        "valid_draws": 999
+      },
+      "pooled_high_bias": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 999
+      }
+    },
+    "persistence_timestral_5m_minus_persistence": {
+      "mae": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 1000
+      },
+      "interval_score": {
+        "point": -3.5398604166363157,
+        "ci95": [
+          -5.55261393807936,
+          0.09201494673827772
+        ],
+        "valid_draws": 1000
+      },
+      "pooled_high_coverage": {
+        "point": -0.15853658536585363,
+        "ci95": [
+          -0.4505158730158729,
+          0.0
+        ],
+        "valid_draws": 999
+      },
+      "pooled_high_bias": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 999
+      }
+    },
+    "timestral_5m_minus_timestral_28m": {
+      "mae": {
+        "point": 0.014933803198727169,
+        "ci95": [
+          -0.06657115932883943,
+          0.09727252834968306
+        ],
+        "valid_draws": 1000
+      },
+      "interval_score": {
+        "point": -0.19224682810650862,
+        "ci95": [
+          -0.6124057357213581,
+          0.41176177099881517
+        ],
+        "valid_draws": 1000
+      },
+      "pooled_high_coverage": {
+        "point": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 999
+      },
+      "pooled_high_bias": {
+        "point": 0.20005706461464356,
+        "ci95": [
+          -0.08776098581700661,
+          0.505830924775864
+        ],
+        "valid_draws": 999
+      }
+    }
+  },
+  "forecast_sha256": "a8de10e1c5a8819b2d3f2fb825863c5149a0380e15651f27d30e25380fc28961",
+  "producer_sha256": "c7d2cf5aa9ae36c1e23a82e7cb146a16d00a150bd6e4d109ad8bf608dfb9741a",
+  "limitations": [
+    "Only 12 distinct high-event dates; spatial case counts are not independent events.",
+    "Conditional on frozen fits, selected seven-day blocks and provisional integer observations.",
+    "Descriptive uncertainty after score inspection; not a fresh model-selection test or production guarantee."
+  ]
+}

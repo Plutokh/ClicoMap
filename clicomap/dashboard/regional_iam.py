@@ -9,7 +9,11 @@ from clicomap.reporting.regional_iam import rows, export
 from .theme import style_fig
 
 
-def render(state=None, *, bundle=None):
+def render(state=None, *, bundle=None, compact=False):
+    if compact:
+        from .compact_regional_iam import render_evidence
+        render_evidence(state,bundle=bundle)
+        return
     st.subheader('지역 대기 · 건강편익')
     st.caption('배출 변화 → 대기화학·수송 → 주민 노출 → 건강영향 → 화폐 환산')
     st.info('공개 연간 사례를 통해 계산과 근거를 확인하는 화면입니다. 현재 대화에서 설계한 새 정책의 농도·건강 예측과는 구분됩니다.')
