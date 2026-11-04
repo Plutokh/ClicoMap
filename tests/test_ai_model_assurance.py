@@ -45,9 +45,13 @@ def test_status_replays_actual_result_and_rejects_tampering_without_echoing_secr
     s['api_key']='do-not-echo';s['extraction']={'api_key':'do-not-echo'}
     facts=status(s)
     assert facts['결과검증']=='현재 기록의 재현 검사 통과'
+    assert facts['수치계산모델']=='기존 중심 예측 + Timestral 결합 범위 · 과거 재현'
+    assert len(facts['재현입력식별'])==16 and facts['계산기록식별']==s['result']['seal'][:16]
     assert 'do-not-echo' not in json.dumps(facts)
     broken=deepcopy(s);broken['result']['metrics'][0]['value']+=1
-    assert status(broken)['결과검증']=='결과 재현 확인 실패 · 사용 보류'
+    rejected=status(broken)
+    assert rejected['결과검증']=='결과 재현 확인 실패 · 사용 보류'
+    assert rejected['수치계산모델']=='검증 보류' and rejected['계산기록식별']=='없음'
 
 
 def test_forecast_status_does_not_claim_previous_policy_ai_proposals_were_this_turn():

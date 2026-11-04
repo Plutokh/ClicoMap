@@ -108,7 +108,7 @@ def _render_inputs(state,resources,on_ready):
     with st.expander('사업 입력 파일로 이어서 검토'):
         if saved:st.download_button('사업 입력 파일 저장',json.dumps(saved,ensure_ascii=False,indent=2),'policy-pathway-input.json','application/json',key='pathway_input_export_'+suffix)
         upload=st.file_uploader('이 도구의 사업 입력 JSON',type=['json'],key='pathway_upload_'+suffix)
-        st.caption('버전1·2 및 재원 계정·확정 지급·소멸 조건을 포함하는 버전3 입력을 지원합니다. 보고서 JSON이 아닌 사업 입력 파일을 사용하세요.')
+        st.caption('버전1·2, 재원 계정의 버전3, 비용별 매칭·최소 지급액의 버전4 입력을 지원합니다. 보고서 JSON이 아닌 사업 입력 파일을 사용하세요.')
         if upload and st.button('입력 파일의 조건으로 계산',key='pathway_upload_run_'+suffix):
             try:on_ready(json.loads(upload.getvalue().decode('utf-8')))
             except (ValueError,KeyError,TypeError,OverflowError) as exc:st.error(str(exc))
@@ -129,8 +129,8 @@ def _render_inputs(state,resources,on_ready):
     annual_frame=st.data_editor(_rows(annual),hide_index=True,disabled=['연차'],key='pathway_annual_'+suffix,
         column_config={'가용예산_원':st.column_config.NumberColumn('가용예산(원)',min_value=0,step=1000000,required=True)},width='stretch')
     st.caption('각 연차의 시작 월에 예산이 들어오는 계획입니다. 월별 표에서 교부 시점을 바꿀 수 있습니다. 빈 예산은 임의로 채우지 않습니다.')
-    carry=st.checkbox('남는 예산을 다음 연차로 이월',value=saved['carryover'] if saved else draft.get('literal_operations',{}).get('carryover',{}).get('value',True),disabled=bool(saved and saved.get('schema')==3),key='pathway_carry_'+suffix)
-    if saved and saved.get('schema')==3:st.caption('이 계획은 계정별 이월·소멸 조건을 적용합니다. 전체 계정의 이월 여부는 대화로 바꾸거나 입력 파일에서 계정별 조건을 조정할 수 있습니다.')
+    carry=st.checkbox('남는 예산을 다음 연차로 이월',value=saved['carryover'] if saved else draft.get('literal_operations',{}).get('carryover',{}).get('value',True),disabled=bool(saved and saved.get('schema',1)>=3),key='pathway_carry_'+suffix)
+    if saved and saved.get('schema',1)>=3:st.caption('이 계획은 계정별 이월·소멸 조건을 적용합니다. 전체 계정의 이월 여부는 대화로 바꾸거나 입력 파일에서 계정별 조건을 조정할 수 있습니다.')
     policy_text=state.get('question','')
     other=bool(__import__('re').search(r'산업|집진|방지시설|항만|육상전원|도로|물청소|음식점|조리매연|농가|암모니아',policy_text))
     kind=saved['provenance']['kind'] if saved else None
@@ -285,20 +285,21 @@ def render_result(result):
     st.caption(result['summary'])
     spend,effect,units=st.columns(3)
     minimum=document['request']['mode']=='min_cost'
-    spend.metric('현재가치 지출' if minimum else '공공지원 지출' if document['request']['cost_scope']=='public_support' else '사업 지출',f"{document['discounted_spend_krw' if minimum else 'nominal_spend_krw']/1e8:,.2f}억원")
+    amount=document['discounted_spend_krw' if minimum else 'nominal_spend_krw']
+    spend.metric('현재가치 지출' if minimum else '공공지원 지출' if document['request']['cost_scope']=='public_support' else '사업 지출',f'{amount:,.0f}원' if document.get('schema')==4 else f'{amount/1e8:,.2f}억원')
     goal=document['request']['goal']
     low=document['totals'][goal]['low_kg']
     effect.metric(goal+' 누적 최소 감축',f'{low:,.2f} kg' if low is not None else '근거 확인 필요')
     units.metric('신규 설치',f"{sum(sum(v) for v in document['orders'].values()):,}대/개소")
     branching=bool(document['branch_events'])
-    fiscal=bool(document.get('policy_spend_limits'));v2=document.get('schema',1)>=2;funded=document.get('schema')==3
-    purpose='성과별 예산' if branching and not minimum else '재원 계정' if funded and not minimum else '지출 상한' if fiscal and not minimum else {'max_reduction':'예산 배분','min_cost':'목표 달성','evaluate':'실행 효과'}[document['request']['mode']]
+    fiscal=bool(document.get('policy_spend_limits'));v2=document.get('schema',1)>=2;funded=document.get('schema',1)>=3;financed=document.get('schema')==4
+    purpose='매칭·집행' if financed else '성과별 예산' if branching and not minimum else '재원 계정' if funded and not minimum else '지출 상한' if fiscal and not minimum else {'max_reduction':'예산 배분','min_cost':'목표 달성','evaluate':'실행 효과'}[document['request']['mode']]
     extra=[]
     if branching and purpose!='성과별 예산':extra.append('성과별 예산')
     if fiscal and purpose!='지출 상한':extra.append('지출 상한')
     if funded and purpose!='재원 계정':extra.append('재원 계정')
     if funded:extra.append('계정별 월 원장')
-    if purpose in ('성과별 예산','지출 상한','재원 계정'):extra.append('효과 경로')
+    if purpose in ('매칭·집행','성과별 예산','지출 상한','재원 계정'):extra.append('효과 경로')
     if v2:extra.append('운영비 구성')
     tab_key='pathway_result_tabs'
     if st.session_state.get('pathway_active_result_seal')!=result['seal']:
@@ -334,8 +335,24 @@ def render_result(result):
         st.caption('잔액은 입력 시나리오의 계산값입니다. 전용 재원은 다른 정책에 사용할 수 없습니다. 지급하지 못한 필요비용 '+f"{document['unpaid_expense_krw']:,.0f}"+'원.')
         cols=['계정','지급가능정책','분기반영교부_원','지급_원','기말잔액_원','불용_원']
         st.dataframe([{key:row[key] for key in cols} for row in result['tables']['재원 계정']],height=145,row_height=24,hide_index=True,width='stretch',column_config={'분기반영교부_원':'교부액(원)','지급_원':'지급액(원)','기말잔액_원':'모형상 잔액(원)','불용_원':'불용액(원)'})
+    def financing_table():
+        share,required=st.tabs(['비용별 매칭','최소 집행'])
+        with share:
+            st.caption('명시한 정책·비용·지급 기간의 분담입니다. 지출이 없거나 미지급이면 사업의 매칭 의무를 충족했다고 보지 않습니다.')
+            rows=result['tables']['의무 매칭 검토']
+            if rows:
+                compact=[{'정책·비용':x['정책']+' / '+x['비용'],'지급기간':x['시작']+'~'+x['종료'],'요구비율':x['요구비율'],
+                    '지급액(원)':f"{x['지급_원']:,.2f}",'미지급(원)':f"{x['미지급_원']:,.2f}",'판정':x['판정']} for x in rows]
+                st.dataframe(compact,height=100,row_height=24,hide_index=True,width='stretch')
+            else:st.info('입력한 의무 매칭 조건이 없습니다.')
+        with required:
+            st.caption('모형상 재원 지급액 기준입니다. 미지급 필요비용은 집행에 포함하지 않습니다. 부족액이 있으면 원래 의무를 충족한 계획이 아닙니다.')
+            rows=result['tables']['최소 집행 검토']
+            if rows:st.dataframe(_display_frame(rows),height=100,row_height=24,hide_index=True,width='stretch')
+            else:st.info('입력한 최소 집행 조건이 없습니다.')
     with overview:
-        if branching and not minimum:branch_table()
+        if financed:financing_table()
+        elif branching and not minimum:branch_table()
         elif funded and not minimum:fund_table()
         elif fiscal and not minimum:fiscal_table()
         elif minimum:

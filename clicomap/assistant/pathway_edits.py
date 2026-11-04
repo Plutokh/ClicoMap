@@ -101,7 +101,7 @@ def edit_request(request,text):
             if re.search(r'하지\s*마|하지\s*않|금지|불가|안\s*해',clause):edited['carryover']=False
             elif re.search(r'허용|가능|해줘',clause):edited['carryover']=True
             else:raise ValueError('남은 예산의 다음 연차 이월을 허용할지 알려주세요.')
-            if edited.get('schema')==3:
+            if edited.get('schema',1)>=3:
                 for fund in edited['funds']:fund['expiry_months']=[] if edited['carryover'] else list(range(edited['budget_period_months']-1,edited['months'],edited['budget_period_months']))
                 edited['provenance']['conversation_fund_mode']=edited['carryover']
                 edited['provenance'].setdefault('conversation_assumptions',[]).append('모든 재원 계정의 이월·불용을 함께 변경한 사용자 시나리오: '+clause)

@@ -88,7 +88,7 @@ def merge(draft,text):
     def issue(key,prompt):issues['source_funding:'+key]=dict(field='source_funding',prompt=prompt)
     for key,prompt in errors.items():issue('invalid:'+key,prompt)
     if state['shares'] or state['mode']=='matching':
-        issue('matching','국비·지방비 매칭 비율은 단순한 재원 한도와 다릅니다. 정책별 설치비·유지관리비의 부담 기준과 의무 비율을 확인해야 합니다. 현재 재원 계정 모델은 필수 매칭 비율을 자동 판정하지 않으므로 비율을 생략한 최적안을 계산하지 않습니다.')
+        issue('matching','국비·지방비 매칭 비율은 단순한 재원 한도와 다릅니다. 정책별 설치비·유지관리비의 부담 기준과 의무 비율을 확인해야 합니다. 대화에서 적용 범위를 확인하기 전에는 비율을 생략한 최적안을 계산하지 않습니다. 버전4 사업 입력 파일은 정책·비용·기간별로 명시한 매칭 조건을 지원합니다.')
     elif state['mode']!='independent':
         issue('mode','국비·구비가 정책별 의무 매칭인지, 각각 지출할 수 있는 독립 재원인지 알려주세요. 금액 비율을 의무 매칭으로 정하거나 두 재원을 합산해 대신 계산하지 않습니다.')
     if not state['amounts_krw']:

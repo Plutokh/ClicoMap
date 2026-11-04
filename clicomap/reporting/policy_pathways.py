@@ -21,27 +21,42 @@ def tables(doc):
         clock=[m['month'] for m in doc['monthly']];names={p['id']:p['name'] for p in doc['request']['policies']}
         out['정책별 지출 상한']=[dict(정책=names[x['policy']],시작=clock[x['from_month']],종료=clock[x['through_month']],상한_원=x['ceiling_krw'],지출_원=x['spend_krw'],잔여한도_원=x['remaining_krw'],판정='충족' if x['status']=='pass' else '초과',근거=x['basis']) for x in doc['policy_spend_limits']]
         out['운영비 구성']=[dict(월=m['month'],고정관리_원=m['fixed_operation_krw'],가동비례_원=m['variable_operation_krw'],운영합계_원=m['operation_krw']) for m in doc['monthly']]
-    if doc.get('schema')==3:
+    if doc.get('schema',1)>=3:
         funds=[]
         for f in doc['request']['funds']:
             rows=[x for x in doc['fund_ledger'] if x['fund']==f['id']]
             funds.append(dict(계정=f['name'],지급가능정책=names[f['policy']] if f['policy'] else '모든 후보',입력교부_원=sum(f['grants_krw']),분기반영교부_원=sum(x['grant_krw'] for x in rows),지급_원=sum(x['payment_krw'] for x in rows),기말잔액_원=rows[-1]['cash_krw'],불용_원=sum(x['expired_krw'] for x in rows),소멸월=', '.join(clock[t] for t in f['expiry_months']) or '평가 기간 내 소멸 없음',근거=f['basis']))
+            if doc['schema']==4:
+                funds[-1]['지급가능정책']=', '.join(names[p] for p in doc['request']['financing']['eligibility'][f['id']])
         out['재원 계정']=funds
         out['계정별 월 원장']=[dict(계정=x['name'],월=x['month'],교부_원=x['grant_krw'],지급_원=x['payment_krw'],기말잔액_원=x['cash_krw'],당월불용_원=x['expired_krw']) for x in doc['fund_ledger']]
         out['미지급 필요비용']=[dict(월=x['month'],필요비용_원=x['spend_krw'],미지급_원=x['unfunded_spend_krw']) for x in doc['monthly'] if x['unfunded_spend_krw']>.01]
         if not out['미지급 필요비용']:out['미지급 필요비용']=[dict(월='전체 평가기간',필요비용_원=doc['nominal_spend_krw'],미지급_원=0.)]
+    if doc.get('schema')==4:
+        source_names={f['id']:f['name'] for f in doc['request']['funds']}
+        components={'capex':'설치비','variable_opex':'가동 비례 운영비','fixed_opex':'고정 관리비'}
+        out['의무 매칭 검토']=[dict(조건=x['rule']+1,정책=', '.join(names[p] for p in x['policies']),비용=', '.join(components[c] for c in x['components']),
+            시작=clock[x['from_month']],종료=clock[x['through_month']],필요지출_원=x['required_cost_krw'],지급_원=x['payment_krw'],미지급_원=x['unpaid_krw'],
+            요구비율=' / '.join(source_names[f]+f' {v:.1%}' for f,v in x['shares'].items()),재원별지급=' / '.join(source_names[f]+f' {v:,.2f}원' for f,v in x['payments'].items()),
+            판정={'pass':'입력 비율 충족','not_applicable_zero_cost':'적용 지출 없음','unpaid_required_cost':'필요비용 미지급','share_mismatch':'분담 불일치'}[x['status']]) for x in doc['matching_ledger']]
+        out['최소 집행 검토']=[dict(재원=source_names.get(x['fund'],'모든 재원'),시작=clock[x['from_month']],종료=clock[x['through_month']],최소지급_원=x['minimum_krw'],
+            모형상지급_원=x['payment_krw'],부족액_원=x['shortfall_krw'],판정='충족' if x['status']=='pass' else '부족',근거=x['basis']) for x in doc['minimum_spend_ledger']]
+        out['비용별 재원 지급']=[dict(재원=source_names[x['fund']],정책=names[x['policy']],비용=components[x['component']],월=clock[x['month']],지급_원=x['payment_krw'],구분=x['basis']) for x in doc['allocation_ledger']]
     return out
 
 def result(doc,question,comparisons=None,comparison_options=None,observation_context=None):
     goal=doc['request']['goal'];effect=doc['totals'][goal]['low_kg'];status=doc['status'];q=sum(sum(v) for v in doc['orders'].values())
     intro='입력 제약 안에서 실행 가능한 계획을 찾지 못했습니다. 아래 원장은 고정 실적을 유지한 진단안입니다.' if status=='diagnostic_no_feasible_plan' else '지정한 실행 계획에 예산·시공·목표 위반이 있습니다.' if doc['violations'] else '입력한 예산·재고·시공·효과 경우 안의 조건부 실행 계획입니다.'
+    if doc.get('schema')==4 and status=='diagnostic_no_feasible_plan':
+        intro=('최소 지급 의무 미충족의 진단안입니다. 원래 조건을 충족한 추천안이 아닙니다. '
+               if doc['solver'].get('minimum_relaxed') else '입력 조건을 충족한 실행 계획을 확인하지 못했습니다. 아래 원장은 미지급·위반을 확인하는 진단안입니다. ')
     summary=intro+f' 신규 {q:,}대/개소, 평가창 지출 {doc["nominal_spend_krw"]:,.0f}원. '+(f'{goal} 누적 순감축은 입력 경우 중 최소 {effect:,.3f}kg입니다.' if effect is not None else goal+' 전체 효과는 추가 근거가 필요합니다.')
     exclusions=doc['request']['provenance'].get('conversation_scope_exclusions',[])
     labels={'earmark':'정책별 용도 지정 예산','shared_source':'공통 배출원 중복'}
     excluded_note='원문의 '+', '.join(labels.get(key,key) for key in exclusions)+' 조건은 충족 판정에서 제외한 별도 검토입니다.' if exclusions else ''
     if excluded_note:summary=excluded_note+' '+summary
     metrics=[dict(label='평가창 지출',value=doc['nominal_spend_krw'],unit='원',basis=doc['request']['cost_scope']),dict(label='할인 지출',value=doc['discounted_spend_krw'],unit='원',basis='입력 연 할인율을 월 지출시점에 적용'),dict(label='평가창 밖 관리비 참고',value=doc['tail_operation_krw'],unit='원',basis='마지막 단가·가동률 연장 가정')]
-    if doc.get('schema')==3:
+    if doc.get('schema',1)>=3:
         metrics.extend([dict(label='계정에서 지급하지 못한 필요비용',value=doc['unpaid_expense_krw'],unit='원',basis='입력 계정의 용도·교부 시점·소멸 제약에 따른 재원 부족'),dict(label='평가 말 계정 잔액',value=doc['monthly'][-1]['cash_krw'],unit='원',basis='모형상 잔액 · 다른 정책에 묶인 재원을 포함하며 실제 회계 관측 아님')])
     inputs=[dict(label='대상 지역·기간',value=doc['request']['region_name']+' / '+doc['request']['start']+'부터 '+str(doc['request']['months'])+'개월',unit='',basis='입력한 정책 적용 범위. 지역 입력만으로 현장 계수 확보를 뜻하지 않음',source='사용자 확인 계획')]+[dict(label=p['name'],value='준비 '+str(p['lead_months'])+'개월 / 효과지연 '+str(p['lag_months'])+'개월 / 상승 시간상수 '+str(p['ramp_months'])+'개월 / 수명 '+str(p['life_months'])+'개월',unit='',basis=p['effect_basis'],source=p['cost_basis']) for p in doc['request']['policies']]
     inputs.extend(dict(label=p['name']+' 월별 단가 범위',value='설치 '+str(min(p['capex_krw']))+'~'+str(max(p['capex_krw']))+'원 / 월 운영 '+str(min(p['opex_krw']))+'~'+str(max(p['opex_krw']))+'원',unit='대·개소당',basis='최종 계획표 값. 변경한 값은 사용자 시나리오이며 공개 기본 단가와 다를 수 있음',source='월별 입력 원장') for p in doc['request']['policies'])
@@ -49,6 +64,10 @@ def result(doc,question,comparisons=None,comparison_options=None,observation_con
         inputs.extend(dict(label=p['name']+' 고정·변동 운영비',value='대당 월 고정 '+str(min(p['fixed_opex_krw']))+'~'+str(max(p['fixed_opex_krw']))+'원 / 가동 비례 단가 '+str(min(p['opex_krw']))+'~'+str(max(p['opex_krw']))+'원',unit='대·개소당',basis='고정비는 가동률0이어도 준공 후 수명 내에 부과. 입력하지 않은 고정비0원은 가정이며 비용 누락 위험이 남음.',source=p['cost_basis']) for p in doc['request']['policies'])
     inputs.extend(dict(label='대화에서 확인한 미래 가정',value=value,unit='',basis='사용자 선택 시나리오·실측 아님',source='대화 및 월별 입력 원장')
                   for value in doc['request']['provenance'].get('conversation_assumptions',[]))
+    if doc.get('schema')==4:
+        for rule in doc['request']['financing']['matching']:
+            inputs.append(dict(label='의무 매칭 적용 범위',value=str(rule['policies'])+' / '+str(rule['components'])+' / '+rule['timing']+' / '+rule['scope']+' / '+rule['cost_basis'],unit='',basis=rule['basis'],source='확인한 재정 시나리오 · 법령·회계 실측 검증 아님'))
+        inputs.append(dict(label='설치비 지급 시점',value='발주 월 지급',unit='',basis='기존 코호트 비용 시계의 검토 가정. 준공 후 정산·차입 미포함',source='비용 모델'))
     if excluded_note:inputs.append(dict(label='이번 충족 판정에서 제외한 원문 조건',value=excluded_note,unit='',basis='사용자가 선택한 별도 계산 범위 · 원래 제약 충족 아님',source='대화에서 명시한 범위 변경'))
     tabs=tables(doc)
     if comparisons:

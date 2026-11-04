@@ -20,6 +20,17 @@ def requests(request,options):
             else:
                 count=(n+11)//12;unit=total//count
                 for y in range(count):r['budget_krw'][y*12]=unit+(total%count if y==count-1 else 0)
+            if r.get('schema',1)>=3:
+                for fund in r['funds']:
+                    amount=sum(fund['grants_krw']);fund['grants_krw']=[0]*n
+                    if flag=='front_budget':fund['grants_krw'][0]=amount
+                    else:
+                        for y in range(count):fund['grants_krw'][y*12]=amount//count+(amount%count if y==count-1 else 0)
+                r['budget_krw']=[sum(f['grants_krw'][t] for f in r['funds']) for t in range(n)]
+                origin=r['provenance'].pop('conversation_source_funding',None)
+                if origin is not None:r['provenance']['comparison_source_funding_origin']=origin
+                basis+=' 재원별 총액·사용 범위·소멸 월·매칭·최소 집행은 유지하고 각 재원의 교부 월만 변경합니다.'
+                r['provenance'].setdefault('conversation_assumptions',[]).append(basis)
         elif flag=='zero_lag':
             for p in r['policies']:p['lag_months']=0
         elif flag=='without_rule':r['rules']=[];r['observations']=[]

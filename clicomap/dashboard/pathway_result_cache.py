@@ -9,6 +9,7 @@ def revision():
     root=Path(__file__).resolve().parents[1]
     files=['planning/documents.py','planning/pathway_service.py','planning/policy_pathways.py',
         'planning/policy_pathways_v2.py','planning/policy_pathways_v3.py','planning/funding_accounts.py',
+        'planning/policy_pathways_v4.py','planning/financing_contracts.py','planning/financing_constraints.py',
         'planning/pathway_comparison.py','scenarios/emission_inventory.py','reporting/policy_pathways.py']
     return tuple((name,sha256((root/name).read_bytes()).hexdigest()) for name in files)
 

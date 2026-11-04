@@ -6,6 +6,9 @@ SPECIES=v1.SPECIES
 
 
 def _engine(request):
+    if isinstance(request,dict) and request.get('schema')==4:
+        from . import policy_pathways_v4
+        return policy_pathways_v4
     if isinstance(request,dict) and request.get('schema')==3:
         from . import policy_pathways_v3
         return policy_pathways_v3

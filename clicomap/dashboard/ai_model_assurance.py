@@ -13,8 +13,8 @@ def render(state):
         st.info('AI 제안은 원문·단위·지원 범위를 확인한 뒤 사용합니다. 검증 불일치나 필수 조건 누락을 찾으면 계산을 보류하고 다시 묻습니다.')
     with current:
         report=status(state)
-        st.dataframe([dict(항목=k,상태=str(v)) for k,v in report.items()],hide_index=True,width='stretch',height=310)
-        st.caption('AI 제안 검증 통과 건수는 최종 채택 건수와 다를 수 있습니다. 충돌하면 로컬 확인값을 우선하며, 재현 검사는 사용자의 의도를 완벽히 이해했다는 인증이 아닙니다.')
+        st.dataframe([dict(항목=k,상태=str(v)) for k,v in report.items()],hide_index=True,width='stretch',height=300,row_height=26)
+        st.caption('식별값은 재현 입력·계산 기록의 지문이며 정확성 인증이 아닙니다. AI 제안 통과 건수도 최종 채택 건수와 다를 수 있습니다. 충돌하면 로컬 확인값을 우선합니다.')
     with limits:
         st.markdown('**차단하는 경로** · AI 응답의 실행 코드·도구 호출, 미지원 입력, 원문·단위가 맞지 않는 제안, 검증에 불일치한 결과 표시.')
         st.markdown('**남는 불확실성** · 의도 해석·분야 선택의 오류, 자료의 정확성·최신성, 계수·대용값·모델의 한계. 같은 기록의 재현과 실제 정책효과의 정확성은 다릅니다.')
