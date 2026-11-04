@@ -1,0 +1,1073 @@
+[
+  {
+    "name": "SSOD_KSI0000RKSD_2026.csv",
+    "startDate": "2026-01-12T00:00:00",
+    "endDate": "2026-01-12T23:59:59",
+    "fileSize": 822,
+    "location": {
+      "type": "point",
+      "coordinates": [
+        127.2667,
+        37.35
+      ]
+    },
+    "dataTypes": [
+      {
+        "id": "max_temperature",
+        "name": "max_temperature"
+      },
+      {
+        "id": "mean_temperature",
+        "name": "mean_temperature"
+      },
+      {
+        "id": "mean_dew_point_temperature",
+        "name": "mean_dew_point_temperature"
+      },
+      {
+        "id": "max_wind_speed",
+        "name": "max_wind_speed"
+      },
+      {
+        "id": "total_precipitation",
+        "name": "total_precipitation"
+      },
+      {
+        "id": "mean_sea_level_pressure",
+        "name": "mean_sea_level_pressure"
+      },
+      {
+        "id": "min_temperature",
+        "name": "min_temperature"
+      },
+      {
+        "id": "mean_visibility",
+        "name": "mean_visibility"
+      },
+      {
+        "id": "mean_station_level_pressure",
+        "name": "mean_station_level_pressure"
+      },
+      {
+        "id": "mean_wind_speed",
+        "name": "mean_wind_speed"
+      },
+      {
+        "id": "observed_pres_wx",
+        "name": "observed_pres_wx"
+      },
+      {
+        "id": "max_wind_gust",
+        "name": "max_wind_gust"
+      },
+      {
+        "id": "snow_depth",
+        "name": "Snow Depth"
+      }
+    ],
+    "stations": [
+      {
+        "id": "KSI0000RKSD",
+        "name": "MAESANRI",
+        "dataTypes": [
+          {
+            "id": "max_temperature",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          },
+          {
+            "id": "mean_temperature",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          },
+          {
+            "id": "mean_dew_point_temperature",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          },
+          {
+            "id": "max_wind_speed",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          },
+          {
+            "id": "total_precipitation",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          },
+          {
+            "id": "mean_sea_level_pressure",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          },
+          {
+            "id": "min_temperature",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          },
+          {
+            "id": "mean_visibility",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          },
+          {
+            "id": "mean_station_level_pressure",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          },
+          {
+            "id": "mean_wind_speed",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          },
+          {
+            "id": "observed_pres_wx",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          },
+          {
+            "id": "max_wind_gust",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          },
+          {
+            "id": "snow_depth",
+            "coverage": 100.0,
+            "startDate": "2026-01-12T00:00:00",
+            "endDate": "2026-01-12T23:59:59"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SSOD_KSI0000RKSF_2026.csv",
+    "startDate": "2026-01-03T00:00:00",
+    "endDate": "2026-03-18T23:59:59",
+    "fileSize": 4999,
+    "location": {
+      "type": "point",
+      "coordinates": [
+        126.9167,
+        37.5
+      ]
+    },
+    "dataTypes": [
+      {
+        "id": "max_temperature",
+        "name": "max_temperature"
+      },
+      {
+        "id": "mean_temperature",
+        "name": "mean_temperature"
+      },
+      {
+        "id": "mean_dew_point_temperature",
+        "name": "mean_dew_point_temperature"
+      },
+      {
+        "id": "max_wind_speed",
+        "name": "max_wind_speed"
+      },
+      {
+        "id": "total_precipitation",
+        "name": "total_precipitation"
+      },
+      {
+        "id": "mean_sea_level_pressure",
+        "name": "mean_sea_level_pressure"
+      },
+      {
+        "id": "min_temperature",
+        "name": "min_temperature"
+      },
+      {
+        "id": "mean_visibility",
+        "name": "mean_visibility"
+      },
+      {
+        "id": "mean_station_level_pressure",
+        "name": "mean_station_level_pressure"
+      },
+      {
+        "id": "mean_wind_speed",
+        "name": "mean_wind_speed"
+      },
+      {
+        "id": "observed_pres_wx",
+        "name": "observed_pres_wx"
+      },
+      {
+        "id": "max_wind_gust",
+        "name": "max_wind_gust"
+      },
+      {
+        "id": "snow_depth",
+        "name": "Snow Depth"
+      }
+    ],
+    "stations": [
+      {
+        "id": "KSI0000RKSF",
+        "name": "KOREAN AF HQ",
+        "dataTypes": [
+          {
+            "id": "max_temperature",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          },
+          {
+            "id": "mean_temperature",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          },
+          {
+            "id": "mean_dew_point_temperature",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          },
+          {
+            "id": "max_wind_speed",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          },
+          {
+            "id": "total_precipitation",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          },
+          {
+            "id": "mean_sea_level_pressure",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          },
+          {
+            "id": "min_temperature",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          },
+          {
+            "id": "mean_visibility",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          },
+          {
+            "id": "mean_station_level_pressure",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          },
+          {
+            "id": "mean_wind_speed",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          },
+          {
+            "id": "observed_pres_wx",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          },
+          {
+            "id": "max_wind_gust",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          },
+          {
+            "id": "snow_depth",
+            "coverage": 32.432432432432435,
+            "startDate": "2026-01-03T00:00:00",
+            "endDate": "2026-03-18T23:59:59"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SSOD_KSI0000RKSL_2026.csv",
+    "startDate": "2026-01-01T00:00:00",
+    "endDate": "2026-11-02T23:59:59",
+    "fileSize": 49758,
+    "location": {
+      "type": "point",
+      "coordinates": [
+        126.9667,
+        37.5667
+      ]
+    },
+    "dataTypes": [
+      {
+        "id": "max_temperature",
+        "name": "max_temperature"
+      },
+      {
+        "id": "mean_temperature",
+        "name": "mean_temperature"
+      },
+      {
+        "id": "mean_dew_point_temperature",
+        "name": "mean_dew_point_temperature"
+      },
+      {
+        "id": "max_wind_speed",
+        "name": "max_wind_speed"
+      },
+      {
+        "id": "total_precipitation",
+        "name": "total_precipitation"
+      },
+      {
+        "id": "mean_sea_level_pressure",
+        "name": "mean_sea_level_pressure"
+      },
+      {
+        "id": "min_temperature",
+        "name": "min_temperature"
+      },
+      {
+        "id": "mean_visibility",
+        "name": "mean_visibility"
+      },
+      {
+        "id": "mean_station_level_pressure",
+        "name": "mean_station_level_pressure"
+      },
+      {
+        "id": "mean_wind_speed",
+        "name": "mean_wind_speed"
+      },
+      {
+        "id": "observed_pres_wx",
+        "name": "observed_pres_wx"
+      },
+      {
+        "id": "max_wind_gust",
+        "name": "max_wind_gust"
+      },
+      {
+        "id": "snow_depth",
+        "name": "Snow Depth"
+      }
+    ],
+    "stations": [
+      {
+        "id": "KSI0000RKSL",
+        "name": "SEOUL CITY",
+        "dataTypes": [
+          {
+            "id": "max_temperature",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_temperature",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_dew_point_temperature",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "max_wind_speed",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "total_precipitation",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_sea_level_pressure",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "min_temperature",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_visibility",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_station_level_pressure",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_wind_speed",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "observed_pres_wx",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "max_wind_gust",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "snow_depth",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SSOD_KSI0000RKSM_2026.csv",
+    "startDate": "2026-01-01T00:00:00",
+    "endDate": "2026-11-02T23:59:59",
+    "fileSize": 51300,
+    "location": {
+      "type": "point",
+      "coordinates": [
+        127.1139,
+        37.4458
+      ]
+    },
+    "dataTypes": [
+      {
+        "id": "max_temperature",
+        "name": "max_temperature"
+      },
+      {
+        "id": "mean_temperature",
+        "name": "mean_temperature"
+      },
+      {
+        "id": "mean_dew_point_temperature",
+        "name": "mean_dew_point_temperature"
+      },
+      {
+        "id": "max_wind_speed",
+        "name": "max_wind_speed"
+      },
+      {
+        "id": "total_precipitation",
+        "name": "total_precipitation"
+      },
+      {
+        "id": "mean_sea_level_pressure",
+        "name": "mean_sea_level_pressure"
+      },
+      {
+        "id": "min_temperature",
+        "name": "min_temperature"
+      },
+      {
+        "id": "mean_visibility",
+        "name": "mean_visibility"
+      },
+      {
+        "id": "mean_station_level_pressure",
+        "name": "mean_station_level_pressure"
+      },
+      {
+        "id": "mean_wind_speed",
+        "name": "mean_wind_speed"
+      },
+      {
+        "id": "observed_pres_wx",
+        "name": "observed_pres_wx"
+      },
+      {
+        "id": "max_wind_gust",
+        "name": "max_wind_gust"
+      },
+      {
+        "id": "snow_depth",
+        "name": "Snow Depth"
+      }
+    ],
+    "stations": [
+      {
+        "id": "KSI0000RKSM",
+        "name": "SEOUL AB",
+        "dataTypes": [
+          {
+            "id": "max_temperature",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_temperature",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_dew_point_temperature",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "max_wind_speed",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "total_precipitation",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_sea_level_pressure",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "min_temperature",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_visibility",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_station_level_pressure",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_wind_speed",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "observed_pres_wx",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "max_wind_gust",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "snow_depth",
+            "coverage": 99.672131147541,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SSOD_KSI0000RKSS_2026.csv",
+    "startDate": "2026-01-01T00:00:00",
+    "endDate": "2026-11-02T23:59:59",
+    "fileSize": 50523,
+    "location": {
+      "type": "point",
+      "coordinates": [
+        126.7906,
+        37.5583
+      ]
+    },
+    "dataTypes": [
+      {
+        "id": "max_temperature",
+        "name": "max_temperature"
+      },
+      {
+        "id": "mean_temperature",
+        "name": "mean_temperature"
+      },
+      {
+        "id": "mean_dew_point_temperature",
+        "name": "mean_dew_point_temperature"
+      },
+      {
+        "id": "max_wind_speed",
+        "name": "max_wind_speed"
+      },
+      {
+        "id": "total_precipitation",
+        "name": "total_precipitation"
+      },
+      {
+        "id": "mean_sea_level_pressure",
+        "name": "mean_sea_level_pressure"
+      },
+      {
+        "id": "min_temperature",
+        "name": "min_temperature"
+      },
+      {
+        "id": "mean_visibility",
+        "name": "mean_visibility"
+      },
+      {
+        "id": "mean_station_level_pressure",
+        "name": "mean_station_level_pressure"
+      },
+      {
+        "id": "mean_wind_speed",
+        "name": "mean_wind_speed"
+      },
+      {
+        "id": "observed_pres_wx",
+        "name": "observed_pres_wx"
+      },
+      {
+        "id": "max_wind_gust",
+        "name": "max_wind_gust"
+      },
+      {
+        "id": "snow_depth",
+        "name": "Snow Depth"
+      }
+    ],
+    "stations": [
+      {
+        "id": "KSI0000RKSS",
+        "name": "GIMPO",
+        "dataTypes": [
+          {
+            "id": "max_temperature",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_temperature",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_dew_point_temperature",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "max_wind_speed",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "total_precipitation",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_sea_level_pressure",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "min_temperature",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_visibility",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_station_level_pressure",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_wind_speed",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "observed_pres_wx",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "max_wind_gust",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "snow_depth",
+            "coverage": 100.0,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SSOD_KSM00047099_2026.csv",
+    "startDate": "2026-01-01T00:00:00",
+    "endDate": "2026-11-02T23:59:59",
+    "fileSize": 48185,
+    "location": {
+      "type": "point",
+      "coordinates": [
+        126.7665,
+        37.8831
+      ]
+    },
+    "dataTypes": [
+      {
+        "id": "max_temperature",
+        "name": "max_temperature"
+      },
+      {
+        "id": "mean_temperature",
+        "name": "mean_temperature"
+      },
+      {
+        "id": "mean_dew_point_temperature",
+        "name": "mean_dew_point_temperature"
+      },
+      {
+        "id": "max_wind_speed",
+        "name": "max_wind_speed"
+      },
+      {
+        "id": "total_precipitation",
+        "name": "total_precipitation"
+      },
+      {
+        "id": "mean_sea_level_pressure",
+        "name": "mean_sea_level_pressure"
+      },
+      {
+        "id": "min_temperature",
+        "name": "min_temperature"
+      },
+      {
+        "id": "mean_visibility",
+        "name": "mean_visibility"
+      },
+      {
+        "id": "mean_station_level_pressure",
+        "name": "mean_station_level_pressure"
+      },
+      {
+        "id": "mean_wind_speed",
+        "name": "mean_wind_speed"
+      },
+      {
+        "id": "observed_pres_wx",
+        "name": "observed_pres_wx"
+      },
+      {
+        "id": "max_wind_gust",
+        "name": "max_wind_gust"
+      },
+      {
+        "id": "snow_depth",
+        "name": "Snow Depth"
+      }
+    ],
+    "stations": [
+      {
+        "id": "KSM00047099",
+        "name": "PAJU",
+        "dataTypes": [
+          {
+            "id": "max_temperature",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_temperature",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_dew_point_temperature",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "max_wind_speed",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "total_precipitation",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_sea_level_pressure",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "min_temperature",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_visibility",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_station_level_pressure",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_wind_speed",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "observed_pres_wx",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "max_wind_gust",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "snow_depth",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "SSOD_KSM00047112_2026.csv",
+    "startDate": "2026-01-01T00:00:00",
+    "endDate": "2026-11-02T23:59:59",
+    "fileSize": 48956,
+    "location": {
+      "type": "point",
+      "coordinates": [
+        126.6333,
+        37.4667
+      ]
+    },
+    "dataTypes": [
+      {
+        "id": "max_temperature",
+        "name": "max_temperature"
+      },
+      {
+        "id": "mean_temperature",
+        "name": "mean_temperature"
+      },
+      {
+        "id": "mean_dew_point_temperature",
+        "name": "mean_dew_point_temperature"
+      },
+      {
+        "id": "max_wind_speed",
+        "name": "max_wind_speed"
+      },
+      {
+        "id": "total_precipitation",
+        "name": "total_precipitation"
+      },
+      {
+        "id": "mean_sea_level_pressure",
+        "name": "mean_sea_level_pressure"
+      },
+      {
+        "id": "min_temperature",
+        "name": "min_temperature"
+      },
+      {
+        "id": "mean_visibility",
+        "name": "mean_visibility"
+      },
+      {
+        "id": "mean_station_level_pressure",
+        "name": "mean_station_level_pressure"
+      },
+      {
+        "id": "mean_wind_speed",
+        "name": "mean_wind_speed"
+      },
+      {
+        "id": "observed_pres_wx",
+        "name": "observed_pres_wx"
+      },
+      {
+        "id": "max_wind_gust",
+        "name": "max_wind_gust"
+      },
+      {
+        "id": "snow_depth",
+        "name": "Snow Depth"
+      }
+    ],
+    "stations": [
+      {
+        "id": "KSM00047112",
+        "name": "INCHEON",
+        "dataTypes": [
+          {
+            "id": "max_temperature",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_temperature",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_dew_point_temperature",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "max_wind_speed",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "total_precipitation",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_sea_level_pressure",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "min_temperature",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_visibility",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_station_level_pressure",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "mean_wind_speed",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "observed_pres_wx",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "max_wind_gust",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          },
+          {
+            "id": "snow_depth",
+            "coverage": 98.68852459016394,
+            "startDate": "2026-01-01T00:00:00",
+            "endDate": "2026-11-02T23:59:59"
+          }
+        ]
+      }
+    ]
+  }
+]

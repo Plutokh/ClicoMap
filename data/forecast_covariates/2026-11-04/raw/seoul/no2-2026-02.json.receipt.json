@@ -1,0 +1,16 @@
+{
+  "url": "https://cleanair.seoul.go.kr/statistics/period/day",
+  "request": {
+    "pollutantType": "no2",
+    "searchYear": "2026",
+    "searchMonth": "02",
+    "searchDate": "202602",
+    "pageNum": 1,
+    "localCd": [],
+    "allLocalCdYn": "Y"
+  },
+  "status": 200,
+  "bytes": 14630,
+  "sha256": "21b205c8965ff8e47a7353b136a412c5937280b05c063207ba6450acc6c3ec43",
+  "retrieved_at": "2026-11-04T10:54:11.926701+00:00"
+}

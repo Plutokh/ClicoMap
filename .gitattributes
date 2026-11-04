@@ -118,3 +118,8 @@ scripts/research/compare_pm_only_seasons.py text eol=lf
 scripts/research/bootstrap_pm_only_seasons.py text eol=lf
 data/forecast_runtime/2026-11-04/** -text -whitespace
 scripts/research/benchmark_forecast_runtime.py text eol=lf
+
+# Preserve official SSOD/Seoul response bytes and their covariate receipts.
+data/forecast_covariates/2026-11-04/** -text -whitespace
+scripts/research/collect_forecast_covariates.py text eol=lf
+clicomap/research_validation/forecast_covariates.py text eol=lf

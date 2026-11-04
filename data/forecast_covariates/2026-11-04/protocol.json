@@ -1,0 +1,62 @@
+{
+  "version": "forecast_observed_covariates_v1",
+  "registered_at": "2026-11-04T10:52:34.187602+00:00",
+  "ssod": {
+    "dataset": "NOAA/NCEI SSODv2",
+    "station": "KSI0000RKSL",
+    "name": "SEOUL CITY",
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "unit_schema": "native SI:degC,hPa,m/s,mm; never legacy GSOD Fahrenheit/knots conversion",
+    "mean_qualification": "Published means with4..24 reported observations; not a24-hour-completeness claim",
+    "daily_clock": "UTC00:00 inclusive to next00:00 exclusive",
+    "publication_delay_scenarios_hours": [
+      0,
+      48
+    ],
+    "publication_time_verified": false,
+    "geography": "One station reference shared across Seoul; not25 district weather stations",
+    "rain": "Only D/F/G/24 codes admitted as complete24h accumulation; H/I not fabricated zeros"
+  },
+  "gases": {
+    "pollutants": [
+      "no2",
+      "co",
+      "o3"
+    ],
+    "months_2026": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "source": "https://cleanair.seoul.go.kr/statistics/period/day",
+    "source_unit": "ppm",
+    "output_units": {
+      "no2": "ppb",
+      "co": "ppm",
+      "o3": "ppb"
+    },
+    "hourly_completeness_verified": false,
+    "historical_reuse": "Frozen AirKorea2018-2025 >=18hour station means; original predictor date restored by-1KSTday",
+    "overlap": "Compare JanFeb2026 separately against existing hourly-derived gas reference; no automatic correction"
+  },
+  "model_scope": "Inputs for next-day forecast research only; no new forecast fit or policy-causal coefficients in this intake",
+  "no_model_promotion": true,
+  "outer_forecast_periods_previously_inspected": true
+}
