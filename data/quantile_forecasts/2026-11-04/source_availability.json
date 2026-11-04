@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-11-03T16:28:06.073226+00:00",
+  "page": "https://www.airkorea.or.kr/web/last_amb_hour_data?pMENU_NO=123",
+  "url": "https://www.airkorea.or.kr/jfile/readDownloadFile.do?fileId=1658eebba9258&fileSeq=26",
+  "status": 200,
+  "bytes": 117166005,
+  "headers": {
+    "Content-Length": "117166005",
+    "Content-Type": "application/octet-stream;charset=UTF-8"
+  },
+  "previous_sha256": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+  "current_sha256": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+  "unchanged": true,
+  "members": [
+    "2026년 1월.xlsx",
+    "2026년 2월.xlsx",
+    "2026년 3월.xlsx",
+    "2026년 4월.xlsx"
+  ],
+  "member_reader": "Verified exact-hash local ZIP, including Unicode filename metadata"
+}

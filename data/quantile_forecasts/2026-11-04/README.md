@@ -24,3 +24,5 @@
 재현: `scripts/research/compare_quantile_forecasts.py`. 지역·날짜별 예측은 `forecasts.parquet`, 원래 분위수와 보정량은 `raw_quantiles.parquet`, 학습 후 보정량은 `calibration.csv`, 분기별 성능은 `quarterly_metrics.csv`에 있습니다. `comparison.json`은 공개 산출물 해시·원자료 해시·버전·사전 설정·기준을 기록합니다. 준비된 임시 패널은 원자료와 변환 코드 해시를 확인한 경우에만 재사용하며 Git에 포함하지 않습니다.
 
 방법 참고: [scikit-learn 공식 분위수 예측구간 예제](https://scikit-learn.org/stable/auto_examples/ensemble/plot_gradient_boosting_quantile.html). 기존 입력 출처와 Timestral 범위 규칙은 [동결 결합 평가](../../timestral_hybrid/2026-11-03/README.md)를 재사용합니다.
+
+2026-11-04 KST에 에어코리아 공식 페이지의 2026년 일괄 압축자료를 다시 읽어 확인했습니다. 117,166,005바이트의 전체 SHA256은 기존 검수본과 동일한 `0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb`이며 포함 파일은 1~4월입니다. 새 기간의 자료를 이 다운로드 경로에서 확보하지 못했습니다. 확인 시각·URL·응답 정보는 `source_availability.json`에 보관했습니다. 다른 공개 경로의 추가 관측 수집과 독립 계절 검증은 남은 작업입니다.

@@ -26,7 +26,9 @@ def test_municipal_welcome_examples_and_result_board_followup_history_reset(monk
     assert len(app.dataframe[0].value)==2 and any('물질' in d.value.columns and len(d.value)==9 for d in app.dataframe)
     assert {'cw_board_cost_chart','cw_board_history_chart'}<={p.key for p in app.get('plotly_chart')}
     text='\n'.join(m.value for m in app.markdown)
-    assert all(label in text for label in ('공동 배출 변화','예산·목표에 따른 실행 대안','지역의 과거 관측','질문 해석·효과 근거·가정'))
+    assert '질문 해석·효과 근거·가정' in text
+    assert app.tabs[0].label=='실행 대안'
+    assert {'공동 물질','계산 조건','과거 관측','근거·가정'}<={tab.label for tab in app.tabs}
     app.session_state['dark_mode']=True
     app.run()
     assert not app.exception

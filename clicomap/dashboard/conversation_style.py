@@ -72,6 +72,7 @@ def inject():
     .st-key-cw_board [data-testid="stCaptionContainer"] {{font-size:10px;line-height:1.6;}}
     .st-key-cw_adaptive_board [class*="st-key-cw_adaptive_panel_"] {{border-radius:4px!important;background:{p['surface']};padding:12px!important;}}
     .st-key-cw_adaptive_board [data-testid="stHorizontalBlock"] {{gap:12px;}}
+    .st-key-cw_compact_summary [data-testid="stMetricValue"] {{font-size:20px!important;}}
     @media(max-width:1000px){{.cw-board-tiles{{grid-template-columns:repeat(2,minmax(0,1fr));}}.cw-board-top{{flex-wrap:wrap;}}}}
     @media(max-width:600px){{.cw-board-title{{font-size:21px;}}.cw-board-title span{{display:block;margin:4px 0 0;}}.cw-board-tiles strong{{font-size:21px;}}.cw-context-strip{{gap:7px 14px;}}}}
     @media(max-width:700px){{.cw-hero{{padding:8px 0;}}.cw-hero h1{{font-size:27px;}}.cw-hero p{{font-size:13px;}}.cw-answer{{padding:20px;}}}}

@@ -323,17 +323,18 @@ def _open_specialist():
     st.session_state['cw_expert_prepare']=bool(st.session_state.get('cw_state',{}).get('question'))
 
 
-def _downloads(result,prefix='cw',review=None,back=False):
+def _downloads(result,prefix='cw',review=None,back=False,conditions=False):
     if review is not None:
         from clicomap.reporting.municipal_brief import exports as brief_exports
         if review['result']!=result:raise ValueError('현재 계산과 종합 검토 기록이 다릅니다.')
         bundle=brief_exports(review)
     else:bundle=exports(result)
-    cols=st.columns(4 if back else 3)
+    cols=st.columns(3+int(back)+int(conditions))
     cols[0].download_button('보고서 받기',bundle['html'],'policy-review.html','text/html',key=prefix+'_html',icon=':material/download:',width='stretch',on_click='ignore')
     cols[1].download_button('결과 표 저장',bundle['csv'],'policy-results.csv','text/csv',key=prefix+'_csv',width='stretch',on_click='ignore')
     cols[2].download_button('계산 조건 저장',bundle['json'],'policy-calculation.json','application/json',key=prefix+'_json',width='stretch',on_click='ignore')
-    if back:cols[3].button('조건 바꿔 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+    if conditions:cols[3].button('사용한 조건·근거 확인',key='cw_to_conditions',on_click=lambda:st.session_state.update(cw_next_view='조건·근거'),width='stretch')
+    if back:cols[3+int(conditions)].button('조건 바꿔 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
 
 
 def _result(result,review=None):
@@ -387,23 +388,15 @@ def _result(result,review=None):
         from .adaptive_result_board import render as render_portfolio
         if review is None:review=_capture_review(result,st.session_state.get('cw_state',{}).get('extraction'))
         if review['result']!=result:raise ValueError('현재 실행 정책 계산과 검토 기록이 다릅니다.')
-        render_portfolio(review)
-        st.caption('실행 대수·단일/복합 안·지원예약액·물질별 효과와 과거 관측을 함께 저장합니다.')
-        _downloads(result,review=review)
-        left,right=st.columns(2)
-        left.button('사용한 조건·근거 확인',key='cw_to_conditions',on_click=lambda:st.session_state.update(cw_next_view='조건·근거'),width='stretch')
-        right.button('조건을 바꿔 다시 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        render_portfolio(review,compact=True)
+        _downloads(result,review=review,back=True,conditions=True)
         return
     if result['kind']=='comparison':
         from .adaptive_result_board import render as render_board
         if review is None:review=_capture_review(result,st.session_state.get('cw_state',{}).get('extraction'))
         if review['result']!=result:raise ValueError('현재 계산과 종합 검토 기록이 다릅니다.')
-        render_board(review)
-        st.caption('이번 비교 결과와 입력 가정·과거 관측 근거를 함께 저장합니다.')
-        _downloads(result,review=review)
-        left,right=st.columns(2)
-        left.button('사용한 조건·근거 확인',key='cw_to_conditions',on_click=lambda:st.session_state.update(cw_next_view='조건·근거'),width='stretch')
-        right.button('조건을 바꿔 다시 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        render_board(review,compact=True)
+        _downloads(result,review=review,back=True,conditions=True)
         return
     validate_result(result)
     st.markdown('<div class="cw-answer"><span class="cw-basis">'+('공개 기록과 산술 유도' if result['kind']=='shore' else '명시한 조건의 계산')+'</span><h2>'+escape(result['title'])+'</h2><p>'+escape(result['summary'])+'</p></div>',unsafe_allow_html=True)
@@ -568,7 +561,7 @@ def render():
         if view=='대화':_interpretation(state)
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else 'AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
-        if view!='내일 농도' and not (view=='결과' and state.get('route')=='pathway'):
+        if view!='내일 농도' and not (view=='결과' and (state.get('result') or {}).get('kind') in ('pathway','portfolio','comparison')):
             st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)
