@@ -146,3 +146,11 @@ scripts/research/compare_observed_quantiles.py text eol=lf
 scripts/research/benchmark_observed_quantiles.py text eol=lf
 clicomap/research_validation/observed_quantile_features.py text eol=lf
 clicomap/research_validation/observed_quantile_evidence.py text eol=lf
+
+# Preserve original forecast GRIB ranges, inventories and reviewed decoder lineage.
+data/gfs_forecast_case/2026-11-04/** -text -whitespace
+scripts/research/collect_gfs_forecast_case.py text eol=lf
+scripts/research/audit_gfs_forecast_case.py text eol=lf
+clicomap/research_validation/gfs_forecast_inputs.py text eol=lf
+clicomap/research_validation/gfs_binary_headers.py text eol=lf
+clicomap/research_validation/gfs_case_evidence.py text eol=lf
