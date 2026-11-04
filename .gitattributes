@@ -177,3 +177,10 @@ docs/FORECAST_QUESTION_FOCUS_2026-11-05.md text eol=lf
 tests/test_forecast_review_focus.py text eol=lf
 tests/test_question_forecast_review.py text eol=lf
 tests/test_question_forecast_review_ui.py text eol=lf
+data/gfs_seasonal_inputs/2026-11-05/** -text -whitespace
+scripts/research/collect_gfs_seasonal_inputs.py text eol=lf
+scripts/research/analyze_gfs_seasonal_inputs.py text eol=lf
+clicomap/research_validation/gfs_seasonal_inputs.py text eol=lf
+clicomap/research_validation/gfs_station_pairs.py text eol=lf
+tests/test_gfs_seasonal_inputs.py text eol=lf
+docs/GFS_SEASONAL_INPUTS_2026-11-05.md text eol=lf

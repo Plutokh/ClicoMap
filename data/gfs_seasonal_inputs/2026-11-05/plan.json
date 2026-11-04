@@ -1,0 +1,79 @@
+{
+  "protocol_sha256": "17d60fe3f2b93f3f41e12d0e574fba7fdc4c034c73d3ab65ff3c04dd02eb6e41",
+  "cases": [
+    {
+      "date": "2025-01-15",
+      "plan_sha256": "88b7615b8b9dbcfdee499ab51d69cfa0352706c7598e5c1145e29743664f1e6d",
+      "grib_bytes": 10274744,
+      "jobs": 60
+    },
+    {
+      "date": "2025-02-15",
+      "plan_sha256": "939b3b3f609d73e1f3e7b8b7f3e266170daa0b9aedf23a768cd64cd173deaed5",
+      "grib_bytes": 10668716,
+      "jobs": 60
+    },
+    {
+      "date": "2025-03-15",
+      "plan_sha256": "4b8a03df311f2255daea5f98ed11a09605e47dbb733ba4b59349d9e825da0e75",
+      "grib_bytes": 9386389,
+      "jobs": 60
+    },
+    {
+      "date": "2025-04-15",
+      "plan_sha256": "cf056635be4ed2cbcb7f01841e8c97a9558bbfea2abfca325f6ef616b74adbc3",
+      "grib_bytes": 9124011,
+      "jobs": 60
+    },
+    {
+      "date": "2025-05-15",
+      "plan_sha256": "32b53f581cda764321e63e885c9524fab23c39497ce980d1e977fd9d0270babf",
+      "grib_bytes": 9309160,
+      "jobs": 60
+    },
+    {
+      "date": "2025-06-15",
+      "plan_sha256": "227215bd37def51e86c697eee38ed1331da198718ac8f06d59beb5629a7f2afd",
+      "grib_bytes": 9293007,
+      "jobs": 60
+    },
+    {
+      "date": "2025-07-15",
+      "plan_sha256": "3e270f6f0e32bc358c7f26bea17acc31a8fa4843220a87879e2c8142b2dacc82",
+      "grib_bytes": 9283425,
+      "jobs": 60
+    },
+    {
+      "date": "2025-08-15",
+      "plan_sha256": "a517d07d185e11896f5d25d3224c5df7382d3527e024afaf0c1a0113a1eb1bae",
+      "grib_bytes": 9144479,
+      "jobs": 60
+    },
+    {
+      "date": "2025-09-15",
+      "plan_sha256": "52111b96d8d8d41876eef1d7c1d55e3ad1ed942529894d1b6be65075318c5b92",
+      "grib_bytes": 9486432,
+      "jobs": 60
+    },
+    {
+      "date": "2025-10-15",
+      "plan_sha256": "081ec1acac432654008910a433b358df32dee1825cf70d488f557732cfd05c85",
+      "grib_bytes": 9564288,
+      "jobs": 60
+    },
+    {
+      "date": "2025-11-15",
+      "plan_sha256": "00850666da928577ea14e0b283f97f4935016f38953229cc15f8bab6ae9e1616",
+      "grib_bytes": 10717176,
+      "jobs": 60
+    },
+    {
+      "date": "2025-12-15",
+      "plan_sha256": "d644ca893e1a60b62b6f55b947a5a8648f9954c3cd81b1dc58c65b5ea4fecad3",
+      "grib_bytes": 10127462,
+      "jobs": 60
+    }
+  ],
+  "total_grib_bytes": 116379289,
+  "producer_sha256": "91426fd121816947358fc7e5f04c47b2b6869c58c5763c614223ca26eee51b94"
+}

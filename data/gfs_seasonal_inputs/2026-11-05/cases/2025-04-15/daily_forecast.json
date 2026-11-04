@@ -1,0 +1,53 @@
+{
+  "target_date_kst": "2025-04-15",
+  "origin_utc": "2025-04-14T06:00:00+00:00",
+  "start_utc": "2025-04-14T15:00:00+00:00",
+  "end_utc": "2025-04-15T15:00:00+00:00",
+  "samples": 9,
+  "fields": {
+    "pressure_hpa": {
+      "mean": 1004.9025585937501,
+      "minimum": 1002.55925,
+      "maximum": 1008.1244375000001
+    },
+    "temperature_c": {
+      "mean": 7.79924011230473,
+      "minimum": 1.197119140625034,
+      "maximum": 14.176733398437534
+    },
+    "dewpoint_c": {
+      "mean": 0.3700927734375412,
+      "minimum": -1.6373657226562273,
+      "maximum": 4.628076171875023
+    },
+    "u10_ms": {
+      "mean": 2.589757537841797,
+      "minimum": -0.54045166015625,
+      "maximum": 6.63885009765625
+    },
+    "v10_ms": {
+      "mean": -0.43770584106445315,
+      "minimum": -1.8476904296875,
+      "maximum": 2.3885009765625003
+    },
+    "pblh_m": {
+      "mean": 681.3727350997925,
+      "minimum": 13.43522705078125,
+      "maximum": 1887.3883911132814
+    },
+    "wind_speed_ms": {
+      "mean": 3.1641572110228986,
+      "minimum": 0.47149388431545186,
+      "maximum": 6.788610248305929
+    }
+  },
+  "grid": {
+    "latitude": 38.0,
+    "longitude": 127.0,
+    "spacing_degrees": 1.0
+  },
+  "method": "3-hour forecast trapezoidal24h approximation; endpoint included for integration, not future observation",
+  "observed": false,
+  "policy_causality_validated": false,
+  "no_model_promotion": true
+}

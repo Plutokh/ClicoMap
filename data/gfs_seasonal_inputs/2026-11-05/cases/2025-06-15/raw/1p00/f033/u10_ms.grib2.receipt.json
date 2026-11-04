@@ -1,0 +1,16 @@
+{
+  "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.20250614/06/atmos/gfs.t06z.pgrb2.1p00.f033",
+  "request": {
+    "Range": "bytes=35859546-35938855",
+    "If-Match": "\"895adbe2ad02ed9076af3f31256fd3bc\"",
+    "Accept-Encoding": "identity"
+  },
+  "status": 206,
+  "content_range": "bytes 35859546-35938855/45459966",
+  "content_length": "79310",
+  "etag": "\"895adbe2ad02ed9076af3f31256fd3bc\"",
+  "retrieved_at": "2026-11-04T18:10:17.365502+00:00",
+  "downloaded_bytes": 79310,
+  "admitted": true,
+  "sha256": "ffa533d111fe4491f3fa3c5670aead80f0e22320590d0911fdcf46dcd12994ec"
+}
