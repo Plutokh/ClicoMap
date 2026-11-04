@@ -3,16 +3,35 @@ from calendar import monthrange
 from datetime import date
 import re
 
-ACCURACY=r'정확|오차|과소예측|포함률|얼마나.*(?:맞|달)|예측.*(?:실제|관측)|(?:실제|관측).*예측'
+ACCURACY=r'정확|오차|편향|과소예측|과대예측|포함률|얼마나.*(?:맞|달)|예측.*(?:실제|관측)|(?:실제|관측).*예측'
 FULL=r'(?<!\d)(20\d{2})\s*(?:년\s*|[-./])(\d{1,2})\s*(?:월\s*|[-./])(\d{1,2})\s*일?'
 MONTHS=r'(20\d{2})\s*년\s*(\d{1,2})\s*(?:월\s*(?:부터|~|에서|–|-)|[~–-])\s*(?:(20\d{2})\s*년\s*)?(\d{1,2})\s*월'
 
 
-def period(text):
+def resolve_region(text,regions):
+    from .region_intake import resolve
+    from .novice_language import InputIssue
+    region,issue=resolve(text,regions)
+    if re.search(r'서울(?:특별시)?\s*(?:전체|25\s*(?:개\s*)?구)',text):
+        if region or issue:return None,InputIssue('서울25구 전체와 특정 구 중 비교할 공간 범위를 하나로 알려주세요.','region')
+        return 'SEOUL25',None
+    return region,issue
+
+
+def period(text,previous=None):
+    text=re.sub(r'(?<!\d)(20\d{2})[-./](\d{1,2})(?!\d|[-./]\d)',lambda m:m[1]+'년'+m[2]+'월',text)
+    if not re.search(r'20\d{2}',text) and re.search(r'\d{1,2}\s*월',text):
+        if not previous or previous[0][:4]!=previous[1][:4]:return None,'월·일의 연도를 알려주세요. 이전 비교 기간에서 한 연도로 정할 수 없습니다.'
+        at=re.search(r'\d{1,2}\s*월',text).start();text=text[:at]+previous[0][:4]+'년'+text[at:]
     full=list(re.finditer(FULL,text));monthly=list(re.finditer(MONTHS,text))
     try:
         if len(full)>2 or len(monthly)>1:raise ValueError('비교 기간 하나씩 지정해 주세요.')
-        if len(full)==2:start,end=[date(*map(int,m.groups())) for m in full]
+        month_count=len(re.findall(r'\d{1,2}\s*월',text))
+        if re.search(r'20\d{2}\s*년\s*\d{1,2}\s*(?:[,·와과]\s*\d{1,2}\s*)+월',text) or month_count>2 or (not full and not monthly and month_count>1):raise ValueError('비교 기간이 여러 개이거나 떨어진 월입니다. 연속 기간 하나씩 알려주세요. 중간 날짜를 임의로 포함하지 않습니다.')
+        if len(full)==2:
+            between=text[full[0].end():full[1].start()]
+            if not re.search(r'부터|~|–|-|에서|to|through',between,re.I):raise ValueError('비교 기간의 두 날짜가 연속 범위인지 확인해 주세요. 서로 떨어진 두 날짜를 합치지 않습니다.')
+            start,end=[date(*map(int,m.groups())) for m in full]
         elif len(full)==1:
             start=date(*map(int,full[0].groups()));tail=text[full[0].end():]
             short=re.search(r'^\s*(?:부터|~|에서|–|-)\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일',tail)
@@ -26,6 +45,7 @@ def period(text):
             year=re.search(r'(20\d{2})\s*년',text)
             if month:
                 y,m=map(int,month.groups());start=date(y,m,1);end=date(y,m,monthrange(y,m)[1])
+                if re.search(r'^\s*(?:부터|~|–|-)\s*\d',text[month.end():]):raise ValueError('비교 기간의 종료 월도 알려주세요. 시작 월만으로 대신 계산하지 않습니다.')
             elif year:start=date(int(year[1]),1,1);end=date(int(year[1]),12,31)
             else:return None,None
         if start>end:raise ValueError('종료일이 시작일보다 빠릅니다. 비교할 시작일·종료일을 다시 알려주세요.')
@@ -37,27 +57,43 @@ def period(text):
 def requested(text,context):
     if re.search(r'내일|오늘|모레|기준일',text):return False
     full=list(re.finditer(FULL,text))
-    if len(full)==1 and not re.search(r'정확|오차|과소|포함률|모델.*비교|Timestral',text,re.I) and context.get('topic')!='review' and not re.search(r'(?:부터|~).*월.*일',text[full[0].end():]):return False
+    if len(full)==1 and not re.search(r'정확|오차|편향|과소|과대|포함률|모델.*비교|Timestral',text,re.I) and context.get('topic')!='review' and not re.search(r'(?:부터|~).*월.*일',text[full[0].end():]):return False
     return bool(re.search(ACCURACY,text) or re.search(MONTHS,text) or
-        (context.get('topic')=='review' and (re.search(r'20\d{2}|고농도|포함|구간|과소|범위|실제|관측|평균|모델|정확',text) or text=='90% 기준으로 볼게요')))
+        (context.get('topic')=='review' and (re.search(r'20\d{2}|\d{1,2}\s*월|고농도|급하강|급상승|P80|초과|이상|이하|미만|포함|구간|과소|과대|편향|범위|실제|관측|평균|모델|정확|기준|그래프|시계열|출력부|미세조정|Timestral|비선형|단독|가스|LSTM|GRU|ARIMA|Prophet|Chronos|TimesFM|표로|수치로|같은\s*조건|다시\s*(?:검토|계산)',text,re.I) or text=='90% 기준으로 볼게요')))
 
 
 def respond(state,text,resources,say):
     context=state['forecast_context'];context['topic']='review';context.pop('navigate',None)
-    from .region_intake import resolve
-    region,issue=resolve(text,resources.get('regions',[]))
+    region,region_issue=resolve_region(text,resources.get('regions',[]))
     if region:context['region']=region
-    elif issue:
-        context.pop('region',None);return say(state,str(issue))
-    window,error=period(text)
-    if error:
-        context.pop('review_window',None);return say(state,error)
+    elif region_issue:context.pop('region',None)
+    window,date_issue=period(text,context.get('review_window'))
+    if date_issue:context.pop('review_window',None)
     if window:context['review_window']=list(window)
+    from clicomap.planning.forecast_review_focus import interpret
+    previous_focus=context.get('review_focus');legacy_source=context.get('legacy_focus_source')
+    if previous_focus is None and legacy_source:
+        try:previous_focus,_=interpret(legacy_source)
+        except ValueError as exc:context['focus_issue']=dict(prompt=str(exc),keys=getattr(exc,'keys',['subset','threshold','operator','measure','reference']))
+    try:focus,stated=interpret(text,previous_focus)
+    except ValueError as exc:
+        context['focus_issue']=dict(prompt=str(exc),keys=getattr(exc,'keys',['subset','threshold','operator','measure','reference']))
+        return say(state,str(exc))
+    pending=context.get('focus_issue')
+    if pending and not set(pending['keys']).issubset(stated):return say(state,pending['prompt'])
+    context.pop('focus_issue',None);context['review_focus']=focus
+    if region_issue:return say(state,str(region_issue))
+    if date_issue:return say(state,date_issue)
+    if legacy_source and not window:
+        old_window,old_issue=period(legacy_source,context.get('review_window'))
+        if old_issue:return say(state,old_issue)
+        if old_window and list(old_window)!=context.get('review_window'):return say(state,'이전 기록의 기간과 원문 날짜가 다릅니다. 새로 비교할 시작일·종료일을 알려주세요.')
     if not context.get('region'):return say(state,'어느 시도·시군구의 예측 정확도를 볼까요? 비교 기간은 보존했습니다.')
     if not context.get('review_window'):return say(state,'비교할 기간을 알려주세요. 예: 2026년1월부터4월까지. 로컬 학습·보정 밖2025-01-01~2026-10-31의 예측·관측 쌍을 비교할 수 있습니다.')
     try:
         from clicomap.reporting.forecast_review import build
-        state['result']=build(context['region'],*context['review_window'],text)
+        state['result']=build(context['region'],*context['review_window'],text,focus=focus)
     except (OSError,ValueError,KeyError,TypeError) as exc:return say(state,str(exc))
+    context.pop('legacy_focus_source',None)
     state['clarification']=None;state['messages'].append(dict(role='assistant',content=state['result']['summary']));state['messages']=state['messages'][-40:]
     return state

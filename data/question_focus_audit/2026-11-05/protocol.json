@@ -1,0 +1,368 @@
+{
+  "version": "question_focus_audit_v1",
+  "cases": [
+    {
+      "id": "H01",
+      "turns": [
+        {
+          "text": "서울 강남구2026년5월부터10월까지 고농도일의 PM2.5 과소예측은?",
+          "expected": {
+            "subset": "absolute",
+            "threshold": 35.0,
+            "measure": "underprediction",
+            "n": 1
+          }
+        },
+        {
+          "text": "2025년 전체는?",
+          "expected": {
+            "start": "2025-01-01",
+            "subset": "absolute",
+            "measure": "underprediction"
+          }
+        },
+        {
+          "text": "그래프로 보여줘",
+          "expected": {
+            "subset": "absolute",
+            "measure": "underprediction",
+            "view": "series"
+          }
+        },
+        {
+          "text": "서울 노원구로 바꿔줘",
+          "expected": {
+            "region": "11350",
+            "subset": "absolute",
+            "measure": "underprediction",
+            "view": "series"
+          }
+        },
+        {
+          "text": "전체 관측의 평균오차로 바꿔줘",
+          "expected": {
+            "subset": "all",
+            "measure": "error"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "turns": [
+        {
+          "text": "서울 강남구2026년5월2일 PM2.5 관측농도47이상인 날 포함률은?",
+          "expected": {
+            "operator": "ge",
+            "threshold": 47.0,
+            "n": 1
+          }
+        },
+        {
+          "text": "농도47초과 기준이면?",
+          "expected": {
+            "operator": "gt",
+            "threshold": 47.0,
+            "n": 0
+          }
+        },
+        {
+          "text": "농도47이하인 날은?",
+          "expected": {
+            "operator": "le",
+            "threshold": 47.0,
+            "n": 1
+          }
+        },
+        {
+          "text": "농도47미만인 날은?",
+          "expected": {
+            "operator": "lt",
+            "threshold": 47.0,
+            "n": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "turns": [
+        {
+          "text": "서울 송파구2025년1월부터4월까지 PM2.5 과거P80이상인 날 과소예측을 알려줘",
+          "expected": {
+            "subset": "P80",
+            "operator": "ge"
+          }
+        },
+        {
+          "text": "과거P80미만으로 바꿔줘",
+          "expected": {
+            "subset": "P80",
+            "operator": "lt"
+          }
+        },
+        {
+          "text": "검토 기준 초기화",
+          "expected": {
+            "subset": "all",
+            "measure": "error",
+            "reference": "hybrid_cqr"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "turns": [
+        {
+          "text": "서울 강남구2026년5월2일 PM2.5 Timestral PM 단독의 범위 포함률은?",
+          "expected": {
+            "reference": "timestral_pm",
+            "measure": "coverage"
+          }
+        },
+        {
+          "text": "Timestral PM 가스로 바꿔줘",
+          "expected": {
+            "reference": "timestral_gas",
+            "measure": "coverage"
+          }
+        },
+        {
+          "text": "비선형 회귀 PM 가스로 구간 점수를 봐줘",
+          "expected": {
+            "reference": "boosted_gas",
+            "measure": "range"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "turns": [
+        {
+          "text": "서울 강남구2026년5월2일 Timestral 출력부 미세조정의 고농도 과소예측은?",
+          "expected": {
+            "reference": "head_native",
+            "n": 1
+          }
+        },
+        {
+          "text": "Timestral 출력부 미세조정 보정 범위 포함률은?",
+          "expected": {
+            "reference": "head_native_cqr",
+            "measure": "coverage"
+          }
+        },
+        {
+          "text": "기존 중심을 고정하고 출력부 학습 보정 범위는?",
+          "expected": {
+            "reference": "head_cqr",
+            "measure": "coverage"
+          }
+        },
+        {
+          "text": "2026년1월부터4월까지는?",
+          "expected": {
+            "reference": "head_cqr",
+            "start": "2026-01-01",
+            "end": "2026-04-30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "turns": [
+        {
+          "text": "서울 강남구2026년5월부터10월까지 PM2.5 농도-1이상인 날 오차는?",
+          "expected": {
+            "hold": true
+          }
+        },
+        {
+          "text": "2025년 전체는?",
+          "expected": {
+            "hold": true
+          }
+        },
+        {
+          "text": "농도50이상 기준으로 볼게",
+          "expected": {
+            "threshold": 50.0,
+            "start": "2025-01-01"
+          }
+        },
+        {
+          "text": "표본50이상인 구만",
+          "expected": {
+            "hold": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "turns": [
+        {
+          "text": "서울 강남구2026년5월부터10월까지 고농도 PM2.5 오차는?",
+          "expected": {
+            "subset": "absolute"
+          }
+        },
+        {
+          "text": "그럼5월2일은?",
+          "expected": {
+            "start": "2026-05-02",
+            "end": "2026-05-02",
+            "subset": "absolute"
+          }
+        },
+        {
+          "text": "2025-05~2025-10은?",
+          "expected": {
+            "start": "2025-05-01",
+            "end": "2025-10-31",
+            "subset": "absolute"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "turns": [
+        {
+          "text": "서울 강남구2025년1월과3월의 PM2.5 예측 오차는?",
+          "expected": {
+            "hold": true
+          }
+        },
+        {
+          "text": "2025년1월부터3월까지 연속으로 볼게",
+          "expected": {
+            "start": "2025-01-01",
+            "end": "2025-03-31"
+          }
+        },
+        {
+          "text": "2025년1월1일과2025년4월1일은?",
+          "expected": {
+            "hold": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "turns": [
+        {
+          "text": "서울 종로구2025년 PM2.5 예측 오차를 알려줘",
+          "expected": {
+            "region": "11110"
+          }
+        },
+        {
+          "text": "LSTM으로 비교해줘",
+          "expected": {
+            "hold": true
+          }
+        },
+        {
+          "text": "2026년1월부터4월까지는?",
+          "expected": {
+            "hold": true
+          }
+        },
+        {
+          "text": "Timestral PM 단독으로 볼게",
+          "expected": {
+            "reference": "timestral_pm",
+            "start": "2026-01-01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "turns": [
+        {
+          "text": "서울 강남구2026년5월부터10월까지 PM2.5 관측농도50이상 포함률은?",
+          "expected": {
+            "n": 0,
+            "measure": "coverage"
+          }
+        },
+        {
+          "text": "농도35초과로 바꿔줘",
+          "expected": {
+            "n": 1,
+            "threshold": 35.0,
+            "measure": "coverage"
+          }
+        },
+        {
+          "text": "구간 폭과 구간 점수는?",
+          "expected": {
+            "n": 1,
+            "measure": "range"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "turns": [
+        {
+          "text": "서울 노원구2025년 PM2.5 관측농도35초과 급상승한 날 과소예측은?",
+          "expected": {
+            "subset": "onset",
+            "operator": "gt"
+          }
+        },
+        {
+          "text": "농도35이하 급하강은?",
+          "expected": {
+            "subset": "onset",
+            "operator": "le"
+          }
+        },
+        {
+          "text": "농도35이하 급상승은?",
+          "expected": {
+            "hold": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "turns": [
+        {
+          "text": "서울 전체2026년5월부터10월까지 PM2.5 고농도 포함률은?",
+          "expected": {
+            "region": "SEOUL25",
+            "subset": "absolute",
+            "n": 25
+          }
+        },
+        {
+          "text": "서울 송파구로 바꿔줘",
+          "expected": {
+            "region": "11710",
+            "subset": "absolute",
+            "n": 1
+          }
+        },
+        {
+          "text": "서울 종로구는?",
+          "expected": {
+            "region": "11110",
+            "subset": "absolute",
+            "n": 1
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Expectations registered before this replay; known retrospective data, not a new blind scientific test."
+}

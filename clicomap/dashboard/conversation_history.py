@@ -115,6 +115,7 @@ class HistoryStore:
                         fields=request['fields']
                         old.update(route='forecast',fields={},forecast_context=dict(topic='review',region=fields['region'],
                             review_window=[fields['review_start'],fields['review_end']]))
+                        if 'review_focus' in fields:old['forecast_context']['review_focus']=deepcopy(fields['review_focus'])
                     old['messages']=[dict(role='user',content=request['question']),dict(role='assistant',content=result['summary'])]
                     analysis=dict(state=old,reviews={str(revision):deepcopy(review)} if review else {},transcript=deepcopy(old['messages']))
                 # Never replace an earlier frozen calculation with a later context.

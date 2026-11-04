@@ -163,3 +163,17 @@ scripts/research/analyze_question_accuracy.py text eol=lf
 scripts/research/report_question_audit.py text eol=lf
 clicomap/reporting/forecast_review.py text eol=lf
 clicomap/data_access/forecast_review.py text eol=lf
+tests/fixtures/forecast_review_v1_2026_05_02.json -text -whitespace
+data/question_focus_audit/2026-11-05/** -text -whitespace
+clicomap/assistant/assurance.py text eol=lf
+clicomap/assistant/forecast_conversation.py text eol=lf
+clicomap/assistant/forecast_review_intake.py text eol=lf
+clicomap/dashboard/conversation_history.py text eol=lf
+clicomap/dashboard/forecast_review_answer.py text eol=lf
+clicomap/planning/forecast_review_focus.py text eol=lf
+clicomap/reporting/forecast_review_summary.py text eol=lf
+scripts/research/audit_forecast_focus.py text eol=lf
+docs/FORECAST_QUESTION_FOCUS_2026-11-05.md text eol=lf
+tests/test_forecast_review_focus.py text eol=lf
+tests/test_question_forecast_review.py text eol=lf
+tests/test_question_forecast_review_ui.py text eol=lf

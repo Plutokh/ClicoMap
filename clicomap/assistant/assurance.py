@@ -3,7 +3,7 @@ from collections import Counter
 
 MODEL_LABELS = {
     'forecast':'기존 중심 예측 + Timestral 결합 범위 · 과거 재현',
-    'forecast_review':'동결 예측7종과 실제 관측의 학습 밖 비교',
+    'forecast_review':'동결 예측과 실제 관측의 학습 밖 비교',
     'comparison':'정책 후보의 배출·비용 계산',
     'portfolio':'다물질 정책 조합 최적화',
     'indoor':'실내 농도 질량수지 계산',
@@ -40,6 +40,7 @@ def status(state):
             from clicomap.planning.documents import fingerprint
             verification='현재 기록의 재현 검사 통과'
             model=result['document']['model'] if result['kind']=='pathway' else MODEL_LABELS.get(result['kind'],'분야별 계산 기록')
+            if result['kind']=='forecast_review':model=f"동결 예측{len({x['model'] for x in result['document']['scores']})}종과 실제 관측의 학습 밖 비교"
             input_id=fingerprint(result['adapter_request'])[:16]
             record_id=result['seal'][:16]
     return dict(해석방식=labels.get(mode,'처리 기록 확인 필요'),

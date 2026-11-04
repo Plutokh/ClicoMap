@@ -38,7 +38,7 @@ def test_invalid_calendar_does_not_keep_the_previous_window(text):
 
 def test_real_outside_fit_predictions_match_labels_and_exports_reject_resealed_scores():
     r=build('11680','2026-05-02','2026-05-02','당일 예측과 실제 오차는?')
-    d=r['document'];assert d['pairs']==1 and len(d['daily'])==7
+    d=r['document'];assert d['pairs']==1 and len(d['daily'])==9
     assert d['lineage']['calibration_end']=='2024-12-31' and d['lineage']['outer_periods_previously_inspected']
     assert d['policy_causal_effect_validated'] is False and d['live_forecast'] is False
     assert len({x['observed'] for x in d['daily']})==1 and d['daily'][0]['observed']>35

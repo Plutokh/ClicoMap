@@ -9,7 +9,7 @@ RESUME = '이전 정책 검토로 돌아가기'
 SAVED_POLICY_KEYS = ('fields','route','clarification','question','pending_recheck','pending_cost','pending_fixed_quantity',
                      'extraction','extraction_history','interpreter')
 SUBJECT = r'PM\s*2[.]5|초미세먼지|미세먼지|농도|대기질|고농도|급상승'
-PREDICT = r'예측|예상|전망|범위|내일|오늘|어떨|나빠|맞혔|맞췄|과소|예보|확률|정확'
+PREDICT = r'예측|예상|전망|범위|내일|오늘|어떨|나빠|맞혔|맞췄|과소|과대|편향|오차|포함률|구간\s*점수|예보|확률|정확'
 POLICY = (r'예산|지원금|규제|운행제한|운행\s*제한|가동\s*조정|청소차|살수|보일러\s*지원|집진|대중교통|시행|사업비|'
           r'정책의|(?:신규|새|제안한)\s*정책|정책\s*(?:효과|적용|후|하면)')
 
@@ -58,8 +58,8 @@ def try_respond(state, text, resources, *, today):
     review_followup=active and (state.get('forecast_context') or {}).get('topic')=='review' and review_requested(text,state.get('forecast_context') or {})
     review_region_followup=False
     if active and (state.get('forecast_context') or {}).get('topic')=='review':
-        from .region_intake import resolve
-        candidate,region_issue=resolve(text,resources.get('regions',[]))
+        from .forecast_review_intake import resolve_region
+        candidate,region_issue=resolve_region(text,resources.get('regions',[]))
         review_region_followup=bool(candidate or region_issue)
     model = bool(re.search(r'Timestral|미세\s*조정|파인\s*튜닝|fine.?tun',text,re.I))
     forecast = bool(re.search(SUBJECT,text,re.I) and re.search(PREDICT,text,re.I))
@@ -84,6 +84,9 @@ def try_respond(state, text, resources, *, today):
         s['forecast_policy'] = {k:deepcopy(s[k]) for k in SAVED_POLICY_KEYS if k in s}
     inherited = s.get('fields',{}).get('region')
     context = deepcopy(s.get('forecast_context',{})) if active and not re.search(r'새\s*질문|처음부터',text) else dict(region=inherited)
+    prior=s.get('result') or {}
+    if context.get('topic')=='review' and not context.get('review_focus') and prior.get('kind')=='forecast_review':
+        context['legacy_focus_source']=prior['adapter_request']['question']
     s.update(result=None,revision=s.get('revision',0)+1,route='forecast',fields={},question=text,interpreter='local')
     s['extraction']=dict(interpreter='local_forecast',local_updates={},ai_updates={},conflicts=[],proposals=[])
     s.pop('extraction_history',None)

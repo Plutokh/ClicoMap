@@ -8,16 +8,7 @@ import numpy as np
 import pandas as pd
 
 from .paths import REPOSITORY,DataPaths
-
-METHODS={
-    'hybrid_raw':'기존 중심·Timestral 원시 범위',
-    'hybrid_cqr':'기존 중심·보정 범위',
-    'head_cqr':'출력부 미세조정·보정',
-    'timestral_pm':'Timestral PM 단독',
-    'timestral_gas':'Timestral PM·가스',
-    'boosted_pm':'비선형 회귀 PM·보정',
-    'boosted_gas':'비선형 회귀 PM·가스·보정',
-}
+from clicomap.planning.forecast_review_focus import METHODS
 SOURCES={'adaptation':'timestral_adaptation','covariates':'timestral_covariates','quantiles':'observed_quantile'}
 
 
@@ -46,7 +37,8 @@ def _verified(directories,signature):
     tables=[pd.read_parquet(Path(directory)/'paired_forecasts.parquet') for directory in directories]
     source_identity=tables[1].loc[tables[1].model.eq('native_pm_only'),['region','date','period','observed','training_p80','previous','center_kind']]
     selected=[(0,'fixed_original','hybrid_raw'),(0,'fixed_original_cqr','hybrid_cqr'),(0,'fixed_natural_cqr','head_cqr'),
-              (1,'native_pm_only','timestral_pm'),(1,'native_gases','timestral_gas'),(2,'pm_only_cqr','boosted_pm'),(2,'gases_cqr','boosted_gas')]
+              (1,'native_pm_only','timestral_pm'),(1,'native_gases','timestral_gas'),(2,'pm_only_cqr','boosted_pm'),(2,'gases_cqr','boosted_gas'),
+              (0,'native_natural','head_native'),(0,'native_natural_cqr','head_native_cqr')]
     parts=[];reference=source_identity.sort_values(['region','date']).reset_index(drop=True)
     for index,original,alias in selected:
         part=tables[index].loc[tables[index].model.eq(original)].sort_values(['region','date']).reset_index(drop=True)
