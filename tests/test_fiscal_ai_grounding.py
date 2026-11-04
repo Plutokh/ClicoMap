@@ -33,7 +33,9 @@ def test_ai_cannot_remove_a_source_or_cashflow_pending_condition(monkeypatch):
     q='서울 강남구에서3년간 예산5천만원, 국비3천만원과 구비2천만원으로 NOx를 줄여줘. 연말까지 집행해야 해.'
     monkeypatch.setattr(provider,'request_json',lambda *a,**k:dict(route='portfolio',updates=[dict(key='funding_pending',value='',quote='연말까지 집행해야 해')]))
     r=resources();s=respond(new_state(),q,r,use_llm=True,config=object(),today='2026-10-29')
-    assert {'source_shares','cashflow'}<=set(s['fields']['funding_pending'].split('|')) and not s['result']
+    draft=s['fields']['pathway_draft']
+    assert draft['source_funding']['amounts_krw']=={'national':30_000_000,'district':20_000_000}
+    assert {'source_funding:mode','source_funding:spending'}<=draft['literal_issues'].keys() and not s['result']
     s=respond(s,CONFIRM,r,today='2026-10-29');assert not s['result']
 
 

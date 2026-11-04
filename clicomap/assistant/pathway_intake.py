@@ -97,9 +97,11 @@ def collect(text):
         elif re.search(r'매년.{0,40}월.{0,15}(?:설치|발주|시공)',clause):
             scope=_scope(clause[:clause.index('매년')])
             issues['install:'+(scope or '?')]={'field':'install','prompt':'설치 월 조건을 빠짐없이 다시 알려주세요. 예: 버스는 매년1·3·5월에만 설치. 읽지 못한 월을 생략하고 계산하지 않습니다.'}
-    if re.search(r'이월\s*(?:하지\s*(?:마|않)|금지|불가|없|안\s*해)|이월하지',text):
+    from .pathway_source_funds import NAME as SOURCE_NAME
+    carry_text=re.sub(SOURCE_NAME+r'[^.;\n]{0,60}?이월\s*(?:가능|불가|금지|허용|해줘|한다|없음)', '', text)
+    if re.search(r'이월\s*(?:하지\s*(?:마|않)|금지|불가|없|안\s*해)|이월하지',carry_text):
         operations['carryover']=dict(field='carryover',value=False,quote=text);cleared.add('carryover')
-    elif re.search(r'이월\s*(?:허용|가능|해줘|한다|하도록)',text):
+    elif re.search(r'이월\s*(?:허용|가능|해줘|한다|하도록)',carry_text):
         operations['carryover']=dict(field='carryover',value=True,quote=text);cleared.add('carryover')
     for key,pattern,prompt in [
       ('earmark',r'(?:버스|보일러)\s*예산\s*'+MONEY_NUM+r'\s*원|용도를?\s*바꾸지|전용\s*금지',
@@ -202,7 +204,8 @@ def merge(draft,text):
         rule=operations['performance_rule'];value=operations.get('performance_value')
         if not value or value['at']!=rule['at']:issues['performance_value']={'field':'performance_value','prompt':rule['at']+' 판단 월의 참여율을 미래 가정값으로 알려주세요. 예: '+rule['at'].replace('-','년')+'월 참여율60%로 가정.'}
         else:issues.pop('performance_value',None)
-    return result
+    from .pathway_source_funds import merge as merge_sources
+    return merge_sources(result,text)
 
 
 def apply(request,draft,*,preview=False):
@@ -244,5 +247,7 @@ def apply(request,draft,*,preview=False):
     if 'performance_rule' in ops or 'performance_value' in ops:
         from .pathway_performance import apply as apply_performance
         r=apply_performance(r,ops,preview=preview)
+    from .pathway_source_funds import apply as apply_sources
+    r=apply_sources(r,draft,preview=preview)
     r['provenance'].setdefault('conversation_assumptions',[]).extend('명시한 계획 조건·현장 실측 아님: '+(op['command']+' / 원문 값: '+op['quote'] if 'command' in op else op['quote']) for op in ops.values())
     return validate_request(r)

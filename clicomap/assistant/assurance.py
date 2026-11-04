@@ -14,7 +14,8 @@ def status(state):
     mode=extraction.get('interpreter',state.get('interpreter','local'))
     if state.get('route')=='forecast':mode='local_forecast'
     labels={'compatible_llm':'AI 제안 + 로컬 검증','local_fallback':'AI 해석 실패 → 로컬 조건 검토',
-            'local':'로컬 문장 해석','local_forecast':'로컬 날짜·지역 대조'}
+            'local':'로컬 문장 해석','local_forecast':'로컬 날짜·지역 대조',
+            'local_pathway':'로컬 실행계획 해석·조건 확인'}
     counts=Counter(p.get('status') for p in extraction.get('proposals',[]) if isinstance(p,dict))
     result=state.get('result')
     verification='아직 계산 결과 없음'

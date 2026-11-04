@@ -88,6 +88,22 @@ def _render_inputs(state,resources,on_ready):
     suffix=str(state['revision']);draft=state.get('fields',{}).get('pathway_draft',{})
     st.subheader('기간별 실행계획')
     st.caption('질문의 복잡한 조건을 계획표로 확인합니다. 원문 전체가 자동 반영된 상태는 아닙니다. 아래 값과 사업 범위를 확인한 뒤 계산해 주세요.')
+    sources=draft.get('source_funding')
+    if sources:
+        from clicomap.assistant.pathway_source_funds import SOURCES
+        with st.expander('출처별 재원·교부·소멸 조건 확인'):
+            rows=[]
+            for source in sorted(set(sources['amounts_krw'])|set(sources['shares'])|set(sources['grants'])):
+                amount=sources['amounts_krw'].get(source)
+                expiry=sources['expiry'].get(source)
+                rows.append(dict(재원=SOURCES[source],금액=f'{amount:,}원' if amount is not None else '총액 확인 필요',
+                    금액구분='사용자 총액 · 검증 전' if sources.get('amount_basis',{}).get(source)=='declared_total' else '명시한 월 교부액의 합계',
+                    교부=' / '.join(at+': '+f'{value:,}원' for at,value in sorted(sources['grants'].get(source,{}).items())) or '교부 월 확인 필요',
+                    잔액='소멸·이월 조건 확인 필요' if source not in sources['expiry'] else expiry+' 소멸' if expiry else '평가기간 이월 가능',
+                    사용후보={'all':'모든 후보','bus':'버스','boiler':'보일러'}.get(sources.get('eligibility',{}).get(source),'단일 후보에 한정 · 여러 후보면 확인 필요'),
+                    매칭=str(sources['shares'][source])+'%' if source in sources['shares'] else '독립 재원으로 제시' if sources['mode']=='independent' else '부담 기준 확인 필요'))
+            st.dataframe(rows,hide_index=True,width='stretch')
+            st.caption('재원 금액·교부·소멸은 사용자 시나리오입니다. 실제 회계 자료가 아니며 잔액 소멸만으로 전액 집행 의무를 충족했다고 판정하지 않습니다.')
     saved=state.get('fields',{}).get('pathway_request')
     with st.expander('사업 입력 파일로 이어서 검토'):
         if saved:st.download_button('사업 입력 파일 저장',json.dumps(saved,ensure_ascii=False,indent=2),'policy-pathway-input.json','application/json',key='pathway_input_export_'+suffix)

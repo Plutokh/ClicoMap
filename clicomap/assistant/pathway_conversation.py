@@ -170,6 +170,10 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
     return s
 
 def calculate(state,request,observation_context=None):
+    unresolved=state.get('fields',{}).get('pathway_draft',{}).get('literal_issues')
+    if unresolved:raise ValueError(next(iter(unresolved.values()))['prompt'])
+    from .pathway_source_funds import apply as apply_source_funds
+    request=apply_source_funds(request,state.get('fields',{}).get('pathway_draft',{}))
     from clicomap.planning.pathway_service import assess
     from clicomap.reporting.policy_pathways import result
     from clicomap.planning.pathway_comparison import build
