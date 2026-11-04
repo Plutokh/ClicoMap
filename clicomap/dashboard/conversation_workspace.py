@@ -44,11 +44,15 @@ requestAnimationFrame(() => {
 def _resources():
     resources=dict(regions=[],capss=pd.DataFrame(),versions={});errors=[]
     try:
-        geo,capss,_,_=data.load_inputs()
+        geo=data.load_geography()
         if geo is not None:resources['regions']=[dict(code=str(x.sgg_code),name=x.sido_name+' '+x.sgg_short_name) for x in geo.itertuples()]
+    except (OSError,ValueError,KeyError):errors.append('지역 목록을 준비하지 못했습니다.')
+    try:
+        capss=data.load_capss()
+        versions=data.data_versions('emissions',None)
         if capss is not None:resources['capss']=capss
-        resources['versions']=data.data_versions('emissions',None)
-    except (OSError,ValueError,KeyError) as exc:errors.append('지역 배출자료를 준비하지 못했습니다.')
+        resources['versions']=versions
+    except (OSError,ValueError,KeyError):errors.append('지역 배출자료를 준비하지 못했습니다. 공개 참고 단가·효과 또는 보유 예측·관측 기록은 해당 근거 범위에서 검토할 수 있습니다.')
     from clicomap.data_access.indoor_schedule import load_indoor_schedule
     from clicomap.data_access.voc import load_voc
     from clicomap.data_access.shore_power import load_shore_power
@@ -343,15 +347,22 @@ def _open_forecast_models():
     st.session_state.update(cw_next_view='내일 농도',outlook_compare_view='미세조정 검토',outlook_open_models=True)
 
 
+def _verified_exports(result):
+    if result.get('kind')=='pathway':
+        from .pathway_result_cache import bundle
+        return bundle(result)
+    if result.get('kind')=='forecast_review':
+        from .verified_export_cache import forecast_bundle
+        return forecast_bundle(result)
+    return exports(result)
+
+
 def _downloads(result,prefix='cw',review=None,back=False,conditions=False):
     if review is not None:
         from clicomap.reporting.municipal_brief import exports as brief_exports
         if review['result']!=result:raise ValueError('현재 계산과 종합 검토 기록이 다릅니다.')
         bundle=brief_exports(review)
-    elif result.get('kind')=='pathway':
-        from .pathway_result_cache import bundle as verified_bundle
-        bundle=verified_bundle(result)
-    else:bundle=exports(result)
+    else:bundle=_verified_exports(result)
     cols=st.columns(3+int(back)+int(conditions))
     cols[0].download_button('보고서 받기',bundle['html'],'policy-review.html','text/html',key=prefix+'_html',icon=':material/download:',width='stretch',on_click='ignore')
     cols[1].download_button('결과 표 저장',bundle['csv'],'policy-results.csv','text/csv',key=prefix+'_csv',width='stretch',on_click='ignore')

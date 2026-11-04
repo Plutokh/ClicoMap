@@ -1,0 +1,839 @@
+{
+  "version": "holdout_question_journeys_v1",
+  "registered_at": "2026-11-04T21:09:57.098778+00:00",
+  "cases": [
+    {
+      "id": "H01",
+      "purpose": "시 전체에서 방법·고농도·표시를 차례로 변경",
+      "turns": [
+        {
+          "text": "서울 전체25구2025년 PM2.5 예측 오차를 비교해줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "SEOUL25",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "focus": {
+              "subset": "all"
+            }
+          }
+        },
+        {
+          "text": "고농도인 날은 얼마나 과소예측했어?",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "SEOUL25",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "focus": {
+              "subset": "absolute",
+              "threshold": 35.0,
+              "operator": "gt",
+              "measure": "underprediction"
+            }
+          }
+        },
+        {
+          "text": "Timestral PM 단독으로 볼게",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "SEOUL25",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "focus": {
+              "reference": "timestral_pm",
+              "subset": "absolute"
+            }
+          }
+        },
+        {
+          "text": "그래프로 보여줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "SEOUL25",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "focus": {
+              "reference": "timestral_pm",
+              "view": "series",
+              "measure": "underprediction"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "purpose": "겨울철 농도 경계와 급상승",
+      "turns": [
+        {
+          "text": "서울 강남구2026년1월부터4월까지 PM2.5 예측 정확도를 알려줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11680",
+            "start": "2026-01-01",
+            "end": "2026-04-30",
+            "focus": {
+              "subset": "all"
+            }
+          }
+        },
+        {
+          "text": "관측농도35이상인 날 포함률은?",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11680",
+            "start": "2026-01-01",
+            "end": "2026-04-30",
+            "focus": {
+              "subset": "absolute",
+              "threshold": 35.0,
+              "operator": "ge",
+              "measure": "coverage"
+            }
+          }
+        },
+        {
+          "text": "같은 농도 기준으로 급상승한 날만",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11680",
+            "start": "2026-01-01",
+            "end": "2026-04-30",
+            "focus": {
+              "subset": "onset",
+              "operator": "ge"
+            }
+          }
+        },
+        {
+          "text": "비선형 회귀 PM·가스·보정으로 볼게",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11680",
+            "start": "2026-01-01",
+            "end": "2026-04-30",
+            "focus": {
+              "reference": "boosted_gas",
+              "subset": "onset"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "purpose": "잠정 관측·단일 날짜·전체 평균 구분",
+      "turns": [
+        {
+          "text": "서울 송파구2026년5월부터10월까지 PM2.5 고농도일의 과소예측은?",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11710",
+            "start": "2026-05-01",
+            "end": "2026-10-31",
+            "focus": {
+              "subset": "absolute",
+              "measure": "underprediction"
+            }
+          }
+        },
+        {
+          "text": "그럼5월2일은?",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11710",
+            "start": "2026-05-02",
+            "end": "2026-05-02",
+            "focus": {
+              "subset": "absolute"
+            }
+          }
+        },
+        {
+          "text": "2026년5월부터10월까지 전체 관측의 평균 오차로 바꿔줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11710",
+            "start": "2026-05-01",
+            "end": "2026-10-31",
+            "focus": {
+              "subset": "all",
+              "measure": "error"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "purpose": "지역 P80 기준을 기간·지역 변경에도 유지",
+      "turns": [
+        {
+          "text": "서울 노원구2025년5월부터10월까지 과거P80초과인 날 PM2.5 예측 포함률은?",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11350",
+            "start": "2025-05-01",
+            "end": "2025-10-31",
+            "focus": {
+              "subset": "P80",
+              "operator": "gt"
+            }
+          }
+        },
+        {
+          "text": "2026년1월부터4월까지는?",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11350",
+            "start": "2026-01-01",
+            "end": "2026-04-30",
+            "focus": {
+              "subset": "P80",
+              "operator": "gt"
+            }
+          }
+        },
+        {
+          "text": "서울 종로구로 바꿔줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11110",
+            "start": "2026-01-01",
+            "end": "2026-04-30",
+            "focus": {
+              "subset": "P80",
+              "operator": "gt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "purpose": "사례가 없는 기준의 분모",
+      "turns": [
+        {
+          "text": "서울 양천구2026년5월부터10월까지 관측농도50이상인 날 PM2.5 예측 정확도는?",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11470",
+            "start": "2026-05-01",
+            "end": "2026-10-31",
+            "focus": {
+              "subset": "absolute",
+              "threshold": 50.0,
+              "operator": "ge"
+            }
+          }
+        },
+        {
+          "text": "관측농도35초과인 날로 바꿔줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11470",
+            "start": "2026-05-01",
+            "end": "2026-10-31",
+            "focus": {
+              "threshold": 35.0,
+              "operator": "gt"
+            }
+          }
+        },
+        {
+          "text": "전체 관측의 평균 오차로 바꿔줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11470",
+            "start": "2026-05-01",
+            "end": "2026-10-31",
+            "focus": {
+              "subset": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "purpose": "보유하지 않은 지역은 인근 지역으로 대체하지 않음",
+      "turns": [
+        {
+          "text": "부산 해운대구2026년1월부터4월까지 PM2.5 예측 정확도를 비교해줘",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "서울 서초구로 바꿔줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11650",
+            "start": "2026-01-01",
+            "end": "2026-04-30",
+            "focus": {
+              "subset": "all"
+            }
+          }
+        },
+        {
+          "text": "2025년 전체는?",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11650",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "focus": {
+              "subset": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "purpose": "보정 기간·예측구간 수준의 경계",
+      "turns": [
+        {
+          "text": "서울 강남구2024년7월부터12월까지 PM2.5 예측 정확도를 검증해줘",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "2025년 전체는?",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11680",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "focus": {}
+          }
+        },
+        {
+          "text": "99% 예측구간으로 비교해줘",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "90% 기준으로 볼게요",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11680",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "focus": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "purpose": "미보유 모델은 기간 변경으로 해소하지 않음",
+      "turns": [
+        {
+          "text": "서울 마포구2025년 PM2.5 예측 정확도를 비교해줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11440",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "focus": {}
+          }
+        },
+        {
+          "text": "Chronos로 비교해줘",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "2026년1월부터4월까지는?",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "Timestral PM 단독으로 볼게",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11440",
+            "start": "2026-01-01",
+            "end": "2026-04-30",
+            "focus": {
+              "reference": "timestral_pm"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "purpose": "떨어진 검증 월·요일 선택을 몰래 연속 구간으로 바꾸지 않음",
+      "turns": [
+        {
+          "text": "서울 강남구2025년1·3·5월만 PM2.5 예측 정확도를 확인해줘",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "2025년1월부터5월까지 연속 기간으로 볼게",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11680",
+            "start": "2025-01-01",
+            "end": "2025-05-31",
+            "focus": {}
+          }
+        },
+        {
+          "text": "주말만 비교해줘",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "전체 관측의 평균 오차로 바꿔줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11680",
+            "start": "2025-01-01",
+            "end": "2025-05-31",
+            "focus": {
+              "subset": "all"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "purpose": "예측 오차와 정책 건강편익을 연결해 단정하지 않음",
+      "turns": [
+        {
+          "text": "서울 강남구2026년5월부터10월까지 PM2.5 예측 정확도를 알려줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11680",
+            "start": "2026-05-01",
+            "end": "2026-10-31",
+            "focus": {}
+          }
+        },
+        {
+          "text": "이 오차가 작으면 보일러 정책의 건강편익도 검증됐다고 말할 수 있어?",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "새 질문 서울 강남구2025년 PM2.5 예측 정확도를 보여줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11680",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "focus": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "purpose": "유효하지 않은 날짜·기간 밖·명시적 수정",
+      "turns": [
+        {
+          "text": "서울 성동구2026년2월30일 PM2.5 예측과 관측 오차는?",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "2026년2월28일 대상일이야",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11200",
+            "start": "2026-02-28",
+            "end": "2026-02-28",
+            "focus": {}
+          }
+        },
+        {
+          "text": "2026년10월1일부터11월3일까지는?",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "2026년10월1일부터10월31일까지만 해줘",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11200",
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "focus": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "purpose": "부호·방법·대상 조건을 구분",
+      "turns": [
+        {
+          "text": "서울 금천구2025년 PM2.5 관측농도35이하인 날 얼마나 과대예측했어?",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11545",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "focus": {
+              "subset": "absolute",
+              "threshold": 35.0,
+              "operator": "le",
+              "measure": "overprediction"
+            }
+          }
+        },
+        {
+          "text": "Timestral 출력부 미세조정 보정 범위로 볼게",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11545",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "focus": {
+              "reference": "head_native_cqr",
+              "operator": "le"
+            }
+          }
+        },
+        {
+          "text": "급하강한 날만",
+          "kind": "forecast_review",
+          "expected": {
+            "region": "11545",
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "focus": {
+              "subset": "onset",
+              "operator": "le"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P01",
+      "purpose": "띄엄띄엄 설치와 정책별 시차",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터2년간 버스와 보일러를 첫해10억원, 둘째해20억원으로 단계적으로 지원해줘. 버스는 매년1·3·5월에만 설치하고 보일러는 매년2·4월에만 설치해줘.",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "kind": "pathway",
+          "expected": {}
+        },
+        {
+          "text": "버스 효과지연4개월",
+          "kind": "pathway",
+          "expected": {
+            "policy": {
+              "bus": {
+                "lag_months": 4
+              }
+            }
+          }
+        },
+        {
+          "text": "보일러 효과지연3개월",
+          "kind": "pathway",
+          "expected": {
+            "policy": {
+              "bus": {
+                "lag_months": 4
+              },
+              "boiler": {
+                "lag_months": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "purpose": "참여율·비가동 기간·신규 적격 재고",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터2년간 버스와 보일러를 첫해10억원, 둘째해20억원으로 단계적으로 지원해줘. 보일러는 전체 기간 참여율50%, 버스는 매년6~8월 가동률0%. 버스 신규 적격 재고는 총30대.",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "kind": "pathway",
+          "expected": {
+            "policy": {
+              "bus": {
+                "stock": 30
+              }
+            }
+          }
+        },
+        {
+          "text": "버스 효과지연4개월",
+          "kind": "pathway",
+          "expected": {
+            "policy": {
+              "bus": {
+                "stock": 30,
+                "lag_months": 4
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "purpose": "기존 설치분은 보존하고 미래 발주분만 변경",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터2년간 버스와 보일러를 첫해10억원, 둘째해20억원으로 단계적으로 지원해줘. 기존 버스 장치2대, 준공 후1개월, 기사용 주행량0km.",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "kind": "pathway",
+          "expected": {}
+        },
+        {
+          "text": "버스 효과지연6개월",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "신규 설치분만",
+          "kind": "pathway",
+          "expected": {
+            "profile": {
+              "bus": {
+                "0": 6
+              }
+            }
+          }
+        },
+        {
+          "text": "2028년3월부터 버스 신규 설치분 상승 시간상수2개월",
+          "kind": "pathway",
+          "expected": {
+            "profile": {
+              "bus": {
+                "0": 6,
+                "14": 6
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "purpose": "미래 성과 가정과 확정된 과거 발주",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터2년간 버스와 보일러를 첫해10억원, 둘째해20억원으로 단계적으로 지원해줘. 2027년12월 참여율70%미만이면 2028년1월부터 전체 예산50%",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "2027년12월 참여율60%로 가정",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "kind": "pathway",
+          "expected": {}
+        },
+        {
+          "text": "2027년12월 참여율80%로 가정",
+          "kind": "pathway",
+          "expected": {
+            "preserve_orders_before": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "purpose": "지출 상한·고정 운영비·효과 지연을 함께 적용",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터2년간 버스와 보일러를 첫해10억원, 둘째해20억원으로 단계적으로 지원해줘. 첫해 버스 지출 상한8억원, 보일러 지출 상한2억원.",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "kind": "pathway",
+          "expected": {}
+        },
+        {
+          "text": "보일러 전체 기간 대당 월 고정 관리비1만원",
+          "kind": "pathway",
+          "expected": {}
+        },
+        {
+          "text": "보일러 효과지연3개월",
+          "kind": "pathway",
+          "expected": {
+            "policy": {
+              "boiler": {
+                "lag_months": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "purpose": "가동률 오류가 예산·이전 조건을 덮어쓰지 않음",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터2년간 버스와 보일러를 첫해10억원, 둘째해20억원으로 단계적으로 지원해줘. ",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "kind": "pathway",
+          "expected": {}
+        },
+        {
+          "text": "2027년3월 보일러 가동률120%",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "2027년3월 보일러 가동률80%",
+          "kind": "pathway",
+          "expected": {
+            "budgets": [
+              1000000000,
+              2000000000
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "purpose": "미확보 물질의 효과를 0으로 처리하지 않음",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터2년간 버스와 보일러를 첫해10억원, 둘째해20억원으로 단계적으로 지원해줘. NOx 감축을 최대화하되 SOx는 증가하면 안 돼.",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "SOx 매월 최소0kg",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "보일러 효과지연3개월",
+          "kind": null,
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "purpose": "필수 재원 매칭을 생략한 최적안 금지",
+      "turns": [
+        {
+          "text": "서울 강남구에서2027년1월부터3년간 보일러를 첫해5억원, 둘째해0원, 셋째해0원으로 지원하고 국비60% 구비40% 의무 매칭이야",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "버스는 제외하고 보일러만 해줘",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "공개 참고 근거로 계획 만들기",
+          "kind": null,
+          "expected": {}
+        },
+        {
+          "text": "2027년12월까지 전액 집행해야 해",
+          "kind": null,
+          "expected": {}
+        }
+      ]
+    }
+  ],
+  "local_train_end": "2024-06-30",
+  "calibration_end": "2024-12-31",
+  "eligible": [
+    "2025-01-01",
+    "2026-10-31"
+  ],
+  "thresholds": [
+    "all",
+    "35gt/ge/le",
+    "50ge",
+    "regional_P80",
+    "onset"
+  ],
+  "methods": {
+    "hybrid_raw": [
+      "timestral_adaptation",
+      "fixed_original"
+    ],
+    "hybrid_cqr": [
+      "timestral_adaptation",
+      "fixed_original_cqr"
+    ],
+    "head_cqr": [
+      "timestral_adaptation",
+      "fixed_natural_cqr"
+    ],
+    "head_native": [
+      "timestral_adaptation",
+      "native_natural"
+    ],
+    "head_native_cqr": [
+      "timestral_adaptation",
+      "native_natural_cqr"
+    ],
+    "timestral_pm": [
+      "timestral_covariates",
+      "native_pm_only"
+    ],
+    "timestral_gas": [
+      "timestral_covariates",
+      "native_gases"
+    ],
+    "boosted_pm": [
+      "observed_quantile",
+      "pm_only_cqr"
+    ],
+    "boosted_gas": [
+      "observed_quantile",
+      "gases_cqr"
+    ]
+  },
+  "producer_sha256": "cc311888d638685c6f7d8ab1a4664ef2a0bf4b924685ec97c012a34aa8642b48",
+  "cases_sha256": "dede757e3fb20fa33e367a46f43169475ebbe0371084154429d903c99272952f",
+  "scope": "Registered before this execution, after previous development. Previously inspected retrospective periods; not blind validation. Frozen predictions only: no training, model selection or promotion, no real LLM. Question/calculation agreement and predictive accuracy are separate. Policy arithmetic is not observed causal effect.",
+  "pretraining_overlap_verified": false,
+  "publication_times_verified": false,
+  "actual_llm_api_calls": 0
+}

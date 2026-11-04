@@ -12,7 +12,8 @@ from clicomap.planning.forecast_review_focus import METHODS
 SOURCES={'adaptation':'timestral_adaptation','covariates':'timestral_covariates','quantiles':'observed_quantile'}
 
 
-def load(paths=None):
+def source_revision(paths=None):
+    """Current content identities, including changes that retain size/mtime."""
     paths=paths or DataPaths.from_environment()
     default=paths.data_root==(REPOSITORY/'clicomap/data').resolve()
     directories=tuple(str(REPOSITORY/'data'/name/'2026-11-04' if default else paths.processed/name) for name in SOURCES.values())
@@ -22,7 +23,12 @@ def load(paths=None):
             if p.is_file():signature.append((str(p),sha256(p.read_bytes()).hexdigest()))
     for name in ('adaptation_evidence','covariate_evidence','observed_quantile_evidence','pm_autoregressive','timestral_adaptation','timestral_covariate_inputs'):
         p=REPOSITORY/'clicomap/research_validation'/(name+'.py');signature.append((str(p),sha256(p.read_bytes()).hexdigest()))
-    frame,lineage=_verified(directories,tuple(signature))
+    return directories,tuple(signature)
+
+
+def load(paths=None):
+    directories,signature=source_revision(paths)
+    frame,lineage=_verified(directories,signature)
     return frame.copy(deep=True),deepcopy(lineage)
 
 

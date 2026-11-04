@@ -30,6 +30,21 @@ def test_year_only_reply_keeps_high_scope_but_explicit_all_resets_it():
     assert infer('검토 기준 초기화',previous)==DEFAULT
 
 
+@pytest.mark.parametrize('reply',['주말만 비교해줘','평일만 비교해줘','공휴일은 제외해줘','월요일만 보여줘'])
+def test_unsupported_calendar_followup_preserves_review_context_until_explicit_correction(reply):
+    from clicomap.assistant.conversation import respond
+    from scripts.research.audit_question_flows import resources
+    data=resources()
+    s=respond(None,'서울 강남구2025년1월부터5월까지 PM2.5 예측 오차를 비교해줘',data,today='2026-11-05')
+    s=respond(s,reply,data,today='2026-11-05')
+    assert not s['result'] and '요일·공휴일' in s['clarification']['prompt']
+    assert s['forecast_context']['region']=='11680' and s['forecast_context']['review_window']==['2025-01-01','2025-05-31']
+    s=respond(s,'2026년1월부터4월까지는?',data,today='2026-11-05')
+    assert not s['result'] and s['forecast_context']['focus_issue']
+    s=respond(s,'전체 관측의 평균 오차로 바꿔줘',data,today='2026-11-05')
+    assert s['result']['kind']=='forecast_review' and s['result']['document']['start']=='2026-01-01'
+
+
 def test_graph_only_reply_keeps_the_statistic_threshold_and_reference():
     previous=infer('Timestral PM 단독의 관측35이상인 고농도일은 얼마나 과소예측했어?')
     graph=infer('그래프로 보여줘',previous)

@@ -47,8 +47,8 @@ def basis(result,height=180):
 
 
 def render(result):
-    from clicomap.reporting.forecast_review import validate_result
-    validate_result(result);d=result['document']
+    from .verified_export_cache import forecast_bundle
+    forecast_bundle(result);d=result['document']
     st.subheader('학습 밖 기간의 예측·관측 검토')
     focus=d.get('focus')
     criterion=(' · '+criterion_label(focus)+' · '+METHODS[focus['reference']]) if focus else ''

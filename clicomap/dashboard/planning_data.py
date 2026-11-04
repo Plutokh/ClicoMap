@@ -38,6 +38,18 @@ def load_inputs():
     return _load_inputs(inputs.input_revisions(DataPaths.from_environment()))
 
 
+def load_capss():
+    """Conversation inputs do not need to open transport weather or edges."""
+    paths=DataPaths.from_environment()
+    return _load_capss((file_revision(paths.processed/'capss_sector_yearly.parquet'),file_revision(paths.capss_correction)))
+
+
+@st.cache_data(max_entries=2,show_spinner=False)
+def _load_capss(revisions):
+    from clicomap.data_access.capss_inventory import read_inventory
+    return read_inventory(*revisions)
+
+
 @st.cache_data(max_entries=2, show_spinner=False)
 def _load_inputs(revisions):
     return (_load_geography(revisions[0]), *inputs.read_tables(revisions[1:]))

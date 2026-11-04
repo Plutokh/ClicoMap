@@ -30,3 +30,22 @@ def test_changed_body_even_with_resealed_hash_cannot_reuse_verified_result():
     bad['seal']=fingerprint({k:v for k,v in bad.items() if k!='seal'})
     with pytest.raises(ValueError):cache.bundle(bad)
     cache._verified_bundle.clear()
+
+
+def test_changed_v5_response_code_invalidates_cached_numerical_replay(monkeypatch):
+    from pathlib import Path
+    from clicomap.planning import policy_pathways_v5 as v5
+    cache._verified_bundle.clear();r0=two();pid=r0['policies'][0]['id']
+    request=v5.wrap(r0,[dict(policy=pid,from_month=0,lag_months=0,ramp_months=0.,basis='합성 신규 발주 효과')])
+    result=present(assess(request),'합성 발주별 효과 검증');cache.bundle(result)
+    assert 'planning/policy_pathways_v5.py' in dict(cache.revision())
+    original=v5.response;read=Path.read_bytes
+    def changed_response(*a,**k):
+        values=original(*a,**k);return {**values,'lag_months':values['lag_months']+1}
+    def changed_code(path):
+        value=read(path)
+        return value+b'\n# changed response code' if path.name=='policy_pathways_v5.py' else value
+    monkeypatch.setattr(v5,'response',changed_response)
+    monkeypatch.setattr(Path,'read_bytes',changed_code)
+    with pytest.raises(ValueError):cache.bundle(result)
+    cache._verified_bundle.clear()
