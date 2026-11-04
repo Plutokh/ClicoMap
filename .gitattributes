@@ -140,3 +140,9 @@ scripts/research/benchmark_timestral_covariates.py text eol=lf
 clicomap/research_validation/timestral_covariate_inputs.py text eol=lf
 clicomap/research_validation/covariate_input_audit.py text eol=lf
 clicomap/research_validation/covariate_evidence.py text eol=lf
+
+data/observed_quantile/2026-11-04/** -text -whitespace
+scripts/research/compare_observed_quantiles.py text eol=lf
+scripts/research/benchmark_observed_quantiles.py text eol=lf
+clicomap/research_validation/observed_quantile_features.py text eol=lf
+clicomap/research_validation/observed_quantile_evidence.py text eol=lf
