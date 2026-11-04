@@ -77,6 +77,9 @@ def test_real_chat_auto_results_downloads_and_reopen_count_record(monkeypatch,tm
     assert not a.exception and a.session_state['cw_view']=='결과'
     result=deepcopy(a.session_state['cw_state']['result']);assert result['kind']=='capacity'
     assert a.metric[0].value=='83가구분' and {b.key for b in a.get('download_button')}=={'cw_html','cw_csv','cw_json'}
+    assert any(m.label=='당초 계획 부족액' and m.value=='10,000,000원' for m in a.metric)
+    assert any('당초100가구계획은유지' in c.value.replace(' ','') for c in a.caption)
+    assert {'신청·적격·계획','과거 관측','근거·가정'}<={t.label for t in a.tabs}
     thread=a.session_state['cw_thread_id'];a.button(key='cw_new').click().run()
     assert not a.session_state['cw_state']['messages'] and a.session_state['llm_api_key']=='synthetic-only'
     a.button(key='cw_recent_'+thread).click().run();a.button(key='cw_show_result').click().run()

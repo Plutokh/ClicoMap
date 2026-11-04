@@ -110,3 +110,6 @@ data/seasonal_activity/2026-10-29/** text eol=lf
 data/policy_program_reviews/2026-10-29/** text eol=lf
 
 data/residential_inventory_proxy/2026-10-29/** text eol=lf
+
+# Keep official response bytes and their research receipt hashes on every checkout.
+data/seoul_daily_holdout/2026-11-04/** -text -whitespace

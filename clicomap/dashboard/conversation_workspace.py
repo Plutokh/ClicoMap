@@ -364,25 +364,22 @@ def _result(result,review=None):
         render_result(result);_downloads(result,back=True)
         return
     if result['kind']=='capacity':
-        from .support_capacity_board import render
+        from .compact_review_board import capacity as render
         if review is None:review=_capture_review(result,st.session_state.get('cw_state',{}).get('extraction'))
         if review['result']!=result:raise ValueError('지원 물량과 검토 기록이 다릅니다.')
-        render(review);_downloads(result,review=review)
-        st.button('조건을 바꿔 다시 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        render(review);_downloads(result,review=review,back=True,conditions=True)
         return
     if result['kind']=='calendar':
-        from .calendar_policy_board import render
+        from .compact_review_board import calendar as render
         if review is None:review=_capture_review(result,st.session_state.get('cw_state',{}).get('extraction'))
         if review['result']!=result:raise ValueError('달력 평가와 검토 기록이 다릅니다.')
-        render(review);_downloads(result,review=review)
-        st.button('조건을 바꿔 다시 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        render(review);_downloads(result,review=review,back=True,conditions=True)
         return
     if result['kind']=='requirements':
-        from .support_requirements_board import render
+        from .compact_review_board import requirements as render
         if review is None:review=_capture_review(result,st.session_state.get('cw_state',{}).get('extraction'))
         if review['result']!=result:raise ValueError('필요 지원규모와 검토 기록이 다릅니다.')
-        render(review);_downloads(result,review=review)
-        st.button('조건을 바꿔 다시 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        render(review);_downloads(result,review=review,back=True,conditions=True)
         return
     if result['kind']=='portfolio':
         from .adaptive_result_board import render as render_portfolio
@@ -561,7 +558,7 @@ def render():
         if view=='대화':_interpretation(state)
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else 'AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
-        if view!='내일 농도' and not (view=='결과' and (state.get('result') or {}).get('kind') in ('pathway','portfolio','comparison')):
+        if view!='내일 농도' and not (view=='결과' and (state.get('result') or {}).get('kind') in ('pathway','portfolio','comparison','capacity','calendar','requirements')):
             st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)

@@ -96,7 +96,13 @@ def test_streamlit_target_without_budget_reaches_board_downloads_and_preserves_t
     next(b for b in app.button if b.label==CONFIRM).click().run()
     assert not app.exception and app.session_state['cw_view']=='결과'
     state=app.session_state['cw_state'];assert state['result']['kind']=='requirements' and 'budget_million' not in state['fields']
-    assert any('목표 감축량의 필요 대수' in m.value for m in app.markdown)
+    assert app.tabs[0].label=='목표·필요 규모'
+    assert {'9종 공동 물질','과거 관측','근거·가정'}<={t.label for t in app.tabs}
     assert {'cw_html','cw_csv','cw_json'}<={b.key for b in app.get('download_button')}
     assert any(m.label=='최소 필요 지원예약액' and '판정 보류' not in m.value for m in app.metric)
     assert app.session_state['cw_reviews'][str(state['revision'])]['interpretation']['input_fields']==state['fields']
+    app.chat_input(key='cw_message').set_value('예산 상한을1원으로 바꿔줘').run()
+    assert not app.exception and any('입력 예산 부족' in c.value for c in app.caption)
+    app.chat_input(key='cw_message').set_value('SOx도 증가하면 안 돼').run()
+    assert not app.exception and app.metric[0].value=='판정 보류'
+    assert any('목표 충족 판정 보류' in c.value for c in app.caption)
