@@ -123,3 +123,20 @@ scripts/research/benchmark_forecast_runtime.py text eol=lf
 data/forecast_covariates/2026-11-04/** -text -whitespace
 scripts/research/collect_forecast_covariates.py text eol=lf
 clicomap/research_validation/forecast_covariates.py text eol=lf
+
+# Keep head/AR evidence byte-identical on checkout, including original CRLF receipts.
+data/timestral_adaptation/2026-11-04/** -text -whitespace
+data/pm_autoregressive/2026-11-04/** -text -whitespace
+scripts/research/adapt_timestral_pm25.py text eol=lf
+scripts/research/analyze_timestral_adaptation.py text eol=lf
+scripts/research/compare_pm_autoregressive.py text eol=lf
+clicomap/research_validation/timestral_adaptation.py text eol=lf
+clicomap/research_validation/pm_autoregressive.py text eol=lf
+clicomap/research_validation/adaptation_evidence.py text eol=lf
+
+data/timestral_covariates/2026-11-04/** -text -whitespace
+scripts/research/compare_timestral_covariates.py text eol=lf
+scripts/research/benchmark_timestral_covariates.py text eol=lf
+clicomap/research_validation/timestral_covariate_inputs.py text eol=lf
+clicomap/research_validation/covariate_input_audit.py text eol=lf
+clicomap/research_validation/covariate_evidence.py text eol=lf
