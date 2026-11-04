@@ -7,6 +7,7 @@ from clicomap.planning.documents import fingerprint
 from .conversation_parse import LABELS
 
 CAPABILITIES = [
+    dict(id='forecast',label='농도 전망·예측 검증',description='보유 날짜의 PM2.5 전망·실제 관측 대조, Timestral 미세조정·고농도·계산비용 비교. 실시간 예보는 미연결',outputs=['과거 전망과 관측','예측 범위와 한계','기간별 모델 검증'],mode='auto'),
     dict(id='regional_iam',label='지역 대기·건강 평가',description='지역·기간·대상 집단을 확인. 공개 연간 공동 시나리오의 조건부 65세 이상 뇌혈관 사망 또는 새 사업의 자료 연결 검토',outputs=['권역별 농도·건강 근거','실제 자료와 이전 가정','신규 정책의 추가 검증 항목'],mode='auto'),
     dict(id='pathway',label='기간별 정책 실행계획',description='연차별 예산·설치·효과 지연·수명, 정책별 지출 상한과 전용 재원의 교부·잔액·이월·불용, 계정별 성과 분기. 공개 참고 또는 명시한 사업 입력으로 계산',outputs=['월별 비용·설치·공동 감축','시점별 목표·재원 계정 원장','입력 경우 안의 정수 최적화'],mode='auto'),
     dict(id='capacity',label='예산으로 지원할 수 있는 가구 수',description='가정용 LNG 보일러 지원금의 예산상 상한. 신청·적격·당초 계획과 부족액을 구분',outputs=['지원 물량 상한','재원별 잔액·부족액','공개 참고 단가와 사용자 설계 단가'],mode='auto'),
@@ -310,6 +311,9 @@ MODELS={'comparison':comparison,'portfolio':portfolio,'indoor':indoor,'voc':voc,
 
 def validate_result(result):
     if not isinstance(result,dict):raise ValueError('계산 결과를 확인하세요.')
+    if result.get('kind')=='forecast':
+        from clicomap.reporting.forecast_outlook import validate_result as check_forecast
+        return check_forecast(result)
     if result.get('kind')=='regional_iam':
         from .regional_iam_conversation import validate_result as check_iam
         return check_iam(result)

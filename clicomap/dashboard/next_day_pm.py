@@ -1,6 +1,5 @@
 """Next-day outlook, replayed from a selected observation date in the holdout."""
 from hashlib import sha256
-from io import BytesIO
 import json
 
 import pandas as pd
@@ -8,23 +7,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from clicomap.data_access.paths import DataPaths, REPOSITORY
+from clicomap.data_access.pm_outlook import load_outlook
 from .theme import style_fig
-
-
-def load_outlook(paths):
-    directory = (REPOSITORY/'data/timestral_hybrid/2026-11-03'
-                 if paths.data_root==(REPOSITORY/'clicomap/data').resolve()
-                 else paths.processed/'timestral_hybrid')
-    evaluation = json.loads((directory/'evaluation.json').read_text(encoding='utf-8'))
-    if (evaluation['protocol']['version']!='hybrid_pm25_holdout_v1' or evaluation['demo_eligible'] is not True
-            or not all(evaluation['gates'][key] is True for key in ('unchanged_center','high_coverage','interval_score'))):
-        raise ValueError('검증 결과를 확인하세요.')
-    def verified_table(name):
-        content=(directory/name).read_bytes()
-        if sha256(content).hexdigest()!=evaluation['files'][name]:
-            raise ValueError('평가 자료가 변경되었습니다.')
-        return pd.read_parquet(BytesIO(content))
-    return verified_table('forecast_days.parquet'),verified_table('observations.parquet'),evaluation
 
 
 def render(regions, preferred_region=None):
@@ -62,7 +46,7 @@ def render(regions, preferred_region=None):
     point.metric('내일 예상 농도',f'{row.center:.1f} µg/m³')
     interval.metric('내일 예상 범위 · 목표 90%',f'{row.hybrid_lower:.1f}–{row.hybrid_upper:.1f} µg/m³')
     latest.metric('기준일 관측',f'{row.previous:.1f} µg/m³')
-    outlook,verification,models,basis=st.tabs(['전망','실제 관측 대조','모델 비교','검증 근거'])
+    outlook,verification,models,basis=st.tabs(['전망','실제 관측 대조','모델 비교','검증 근거'],default='모델 비교' if st.session_state.get('outlook_open_models',False) else '전망')
     with outlook:
         calendar=pd.date_range(issue-pd.Timedelta(days=29),issue)
         history=observations.loc[observations.region.eq(region)].set_index('date').pm25.reindex(calendar)

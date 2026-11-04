@@ -214,6 +214,13 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
             s['extraction']['failure_code']=safe_error.code if safe_error else 'condition_grounding'
             reason=str(safe_error) if safe_error else 'AI가 제안한 조건의 원문·숫자·단위 대응을 확인하지 못했습니다.'
             note=reason+' 로컬에서 확인한 문장 조건으로 이어서 검토합니다. '
+            from .novice_language import InputIssue
+            from .conversation_parse import LABELS
+            for proposal in s['extraction']['proposals']:
+                key=proposal.get('key')
+                if (proposal.get('status')=='rejected' and key in ('start','objective','group','specialist_kind','voc_basis','voc_program')
+                        and key not in patch):
+                    issues.append(InputIssue(LABELS.get(key,key)+'의 뜻을 원문과 대응하지 못했습니다. 사용할 조건을 직접 다시 알려주세요.',key))
     fresh=bool(re.search(r'새\s*질문|처음부터',text))
     from .funding_intake import NUMBERS as FUND_NUMBERS,TEXT as FUND_TEXT,adjust_context as fiscal_adjust
     financial_only=bool((FUND_NUMBERS|FUND_TEXT)&patch.keys()) and set(patch)<=(FUND_NUMBERS|FUND_TEXT|{'budget_million','calendar_mode'})
@@ -461,6 +468,10 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
 def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
     date.fromisoformat(today or date.today().isoformat())
+    from .forecast_conversation import try_respond as forecast_respond,restore_policy
+    forecast=forecast_respond(state,text.strip(),resources,today=today or date.today().isoformat())
+    if forecast is not None:return forecast
+    if (state or {}).get('route')=='forecast':state=restore_policy(state)
     from .policy_explanations import classify,mixed,render,explain_only,VERSION
     card=classify(text.strip())
     if card and not mixed(text) and (state or {}).get('route')!='regional_iam' and not re.search(r'공개.{0,15}사례',text):

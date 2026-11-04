@@ -564,6 +564,15 @@ def llm_patch(text, context, regions, config):
                 record(k,v,q,'rejected','인용한 정책 제한 해제의 대상이 다름',known=True);raise ValueError('AI 제한 해제 대응 근거 오류')
         if k=='execution_mode' and (v=='fixed' and not re.search(r'정확히|확정|고정|(?:설치|교체|부착).{0,8}(?:하면|했을\s*때|할\s*때)',q) or v=='optimize' and not re.search(r'추천|최적|어떤\s*정책|배분|최대|가장',q)):
             record(k,v,q,'rejected','고정 물량과 최적화 선택의 명시 근거가 부족함',known=True);raise ValueError('AI 실행 방식 대응 근거 오류')
+        if k in TEXT-{'region','portfolio_goal','primary_pollutant','constraint_action','execution_mode'}:
+            # A literal quote alone does not prove a categorical value or date:
+            # “이틀” cannot ground a fabricated start date, nor can a budget
+            # quote ground a minimum-cost objective. Unknown meanings must be
+            # clarified; an enum-valid LLM value is not evidence of intent.
+            quoted=local(q,regions,shore_context=bool(context.get('shore_mode')))[1]
+            if quoted.get(k)!=v:
+                record(k,v,q,'rejected','인용문이 날짜·범주 조건의 의미를 확인하지 못함',known=True)
+                raise ValueError('AI 날짜·범주 대응 근거 오류')
         try:validate({k:v},regions)
         except (ValueError,TypeError,OverflowError):
             record(k,None,q,'rejected','지원 범위 또는 입력 형식이 맞지 않음',known=True);raise

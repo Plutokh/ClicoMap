@@ -1,0 +1,163 @@
+"""Forecast questions have their own dates; policy schedules remain suspended."""
+from copy import deepcopy
+from datetime import date, timedelta
+import re
+
+LATEST = '최근 보유일의 예측·실측 비교'
+MODELS = '예측 모델 비교를 볼게요'
+RESUME = '이전 정책 검토로 돌아가기'
+SAVED_POLICY_KEYS = ('fields','route','clarification','question','pending_recheck','pending_cost','pending_fixed_quantity',
+                     'extraction','extraction_history','interpreter')
+SUBJECT = r'PM\s*2[.]5|초미세먼지|미세먼지|농도|대기질|고농도|급상승'
+PREDICT = r'예측|예상|전망|범위|내일|오늘|어떨|나빠|맞혔|맞췄|과소|예보|확률|정확'
+POLICY = (r'예산|지원금|규제|운행제한|운행\s*제한|가동\s*조정|청소차|살수|보일러\s*지원|집진|대중교통|시행|사업비|'
+          r'정책의|(?:신규|새|제안한)\s*정책|정책\s*(?:효과|적용|후|하면)')
+
+
+def restore_policy(state):
+    s = deepcopy(state)
+    saved = s.pop('forecast_policy',{})
+    for key in SAVED_POLICY_KEYS:
+        s.pop(key,None)
+    s.update(saved)
+    s.setdefault('fields',{})
+    s.setdefault('route',None)
+    s.setdefault('question','')
+    s.setdefault('clarification',None)
+    s.pop('forecast_context',None)
+    return s
+
+
+def _dates(text, today):
+    full = re.findall(r'(?<!\d)(20\d{2})\s*(?:년\s*|[-./])(\d{1,2})\s*(?:월\s*|[-./])(\d{1,2})\s*일?',text)
+    if len(full)>1:
+        return None,'하루 앞 전망은 대상일 한 날짜씩 확인합니다. 먼저 볼 날짜를 알려주세요.'
+    if full:
+        try: explicit = date(*map(int,full[0]))
+        except ValueError:return None,'달력에 없는 날짜입니다. 예측 대상일을 다시 알려주세요.'
+        if re.search(r'기준|관측일',text):return (explicit+timedelta(days=1)).isoformat(),None
+        if re.search(r'내일|오늘',text):
+            return None,'적어주신 날짜가 관측 기준일인가요, 예측 대상일인가요? 예: 2026-04-29 기준일 또는 2026-04-30 대상일.'
+        return explicit.isoformat(),None
+    if '모레' in text:return (date.fromisoformat(today)+timedelta(days=2)).isoformat(),None
+    if '내일' in text:return (date.fromisoformat(today)+timedelta(days=1)).isoformat(),None
+    if '오늘' in text:return today,None
+    return None,None
+
+
+def _say(s, prompt, choices=(), reason='농도 전망의 날짜·근거와 정책 시행 조건을 구분합니다.'):
+    s['clarification'] = dict(prompt=prompt,choices=list(choices),reason=reason)
+    s['messages'].append(dict(role='assistant',content=prompt))
+    s['messages'] = s['messages'][-40:]
+    return s
+
+
+def try_respond(state, text, resources, *, today):
+    active = (state or {}).get('route') == 'forecast'
+    model = bool(re.search(r'Timestral|미세\s*조정|파인\s*튜닝|fine.?tun',text,re.I))
+    forecast = bool(re.search(SUBJECT,text,re.I) and re.search(PREDICT,text,re.I))
+    conditional = bool(re.search(SUBJECT,text,re.I) and re.search(POLICY,text,re.I)
+                       and re.search(r'넘으면|넘을\s*때|이상일\s*때|이상이면|초과하면|높으면|나쁜\s*날만|나쁨일\s*때|발령되면|예보면|고농도일?에만|확률.*(?:넘|이상)',text))
+    conditional_followup = (active and (state.get('forecast_context') or {}).get('topic')=='conditional'
+                            and not re.search(r'새\s*질문|처음부터|다른\s*정책',text)
+                            and text not in (LATEST,MODELS,RESUME) and not model)
+    continuation = active and (text in (LATEST,MODELS,RESUME,'90% 기준으로 볼게요') or
+        bool(re.search(r'예측|예상|전망|범위|과소예측|포함률|정확도|확률',text)) or
+        bool(re.fullmatch(r'[\s0-9년월일./-]*(?:기준일|대상일)?[\s0-9년월일./-]*',text)) or
+        bool(re.fullmatch(r'(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주)[가-힣\s]*(?:야|요)?',text)))
+    # A policy's concentration response belongs to the IAM intake, not a baseline forecast.
+    if not conditional and not conditional_followup and re.search(POLICY,text,re.I):
+        return None
+    if not (model or forecast or conditional or conditional_followup or continuation or text in (LATEST,MODELS)):
+        return None
+    s = deepcopy(state or dict(messages=[],fields={},route=None,clarification=None,result=None,revision=0,history=[],question=''))
+    if s.get('result'):
+        s['history'] = (s.get('history',[])+[dict(revision=s['revision'],result=s['result'])])[-10:]
+    if not active and s.get('route'):
+        s['forecast_policy'] = {k:deepcopy(s[k]) for k in SAVED_POLICY_KEYS if k in s}
+    inherited = s.get('fields',{}).get('region')
+    context = deepcopy(s.get('forecast_context',{})) if active else dict(region=inherited)
+    s.update(result=None,revision=s.get('revision',0)+1,route='forecast',fields={},question=text,interpreter='local')
+    s['extraction']=dict(interpreter='local_forecast',local_updates={},ai_updates={},conflicts=[],proposals=[])
+    s.pop('extraction_history',None)
+    for key in ('pending_recheck','pending_cost','pending_fixed_quantity','explanation','explanation_only_scope'):
+        s.pop(key,None)
+    s.setdefault('messages',[]).append(dict(role='user',content=text))
+    s['forecast_context'] = context
+    if text == RESUME:
+        available = bool(s.get('forecast_policy'))
+        s = restore_policy(s)
+        if not available:return _say(s,'이어갈 정책 조건이 없습니다. 지역·기간·검토할 정책을 알려주세요.')
+        prior = s.get('clarification') or {}
+        prompt = '이전 정책의 지역·예산·기간과 확인 대기 조건을 복원했습니다. '
+        prompt += prior.get('prompt') or '바꾸려는 조건이나 이어서 볼 결과를 알려주세요.'
+        return _say(s,prompt,prior.get('choices',()),prior.get('reason','이전 정책 조건으로 검토를 이어갑니다.'))
+    if conditional:
+        context.update(topic='conditional',original_question=text)
+        return _say(s,'농도에 따라 정책을 켜고 끄는 조건부 실행 요청입니다. 관측 농도, 공식 예보 등급, 모델 초과확률 중 어떤 기준을 쓰려는지 확인해야 합니다. '
+                    '현재는 해당 기간의 실시간 예보·확률 원장이 연결되지 않아 발령 횟수와 총비용을 계산할 수 없습니다. '
+                    '목표 90% 예측구간을 고농도 확률 90%로 사용하지 않습니다. 원래 질문의 정책·예산·기간과 발령 조건은 함께 보존했습니다.',[MODELS])
+    if conditional_followup:
+        context['followups'] = (context.get('followups',[])+[text])[-20:]
+        return _say(s,'발령 조건의 추가 설명을 원문과 함께 보존했습니다. 해당 기간의 관측·예보·확률과 정책을 실행한 날짜의 연결이 있어야 '
+                    '발령 횟수·총비용·감축량을 계산할 수 있습니다. 발령 조건을 무시한 고정 기간 계산으로 바꾸지 않습니다. '
+                    '별도 정책을 검토하려면 “새 질문”으로 지역·기간·정책을 알려주세요.',[MODELS])
+    if model or text == MODELS:
+        context.update(topic='models',navigate=True)
+        return _say(s,'고농도일 포함률·과소예측·구간 폭·구간 점수와 계산비용을 함께 비교할 수 있습니다. '
+                    '출력부 미세조정은 일부 기간의 범위를 소폭 개선했지만 급상승을 놓쳐 기본 모델을 유지했습니다. '
+                    '모델 비교 화면에서 기간별 결과와 미세조정·추가 입력의 근거를 확인해 주세요.',[LATEST])
+    if '확률' in text:
+        context.update(topic='probability',navigate=True)
+        return _say(s,'현재 연결된 하루별 자료는 예상 농도와 목표 90% 범위입니다. 이 정보만으로 특정 농도를 넘을 정확한 확률을 계산하지 않습니다. '
+                    '기간별 고농도 포함률과 경고의 정밀도·재현율은 모델 비교에서 확인할 수 있습니다.',[MODELS,LATEST])
+    confidence=re.search(r'(\d+(?:[.]\d+)?)\s*%\s*(?:예측\s*)?(?:구간|범위|신뢰)|(?:구간|범위|신뢰)[^\n\d]{0,8}(\d+(?:[.]\d+)?)\s*%',text)
+    if confidence and float(next(x for x in confidence.groups() if x is not None))!=90:
+        context['requested_interval']=text
+        return _say(s,'현재 보유한 결합 전망은 목표 90% 범위입니다. 다른 포함 수준의 범위는 별도 보정·검증이 필요해 임의로 넓히거나 바꾸지 않습니다.',
+                    ['90% 기준으로 볼게요',MODELS])
+    context['topic'] = 'daily'
+    context.pop('navigate',None)
+    from .region_intake import resolve
+    region, issue = resolve(text,resources.get('regions',[]))
+    if region:context['region'] = region
+    elif issue:
+        context.pop('region',None)
+        return _say(s,str(issue))
+    elif re.search(r'서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주',text):
+        context.pop('region',None)
+        return _say(s,'지역을 확인하지 못했습니다. 시도와 시군구를 함께 알려주세요.')
+    target, issue = _dates(text,today)
+    if issue:
+        context.pop('target_date',None)
+        return _say(s,issue)
+    if target:context['target_date'] = target
+    if text == LATEST:context['latest_observed'] = True
+    if not context.get('region'):
+        return _say(s,'어느 시도·시군구의 PM2.5 전망을 볼까요? 현재 예보와 과거 재현을 구분해서 안내합니다.')
+    try:
+        from clicomap.data_access.paths import DataPaths
+        from clicomap.data_access.pm_outlook import load_outlook
+        forecasts, observations, evaluation = load_outlook(DataPaths.from_environment())
+        local = forecasts.loc[forecasts.region.eq(context['region'])]
+        if local.empty:
+            return _say(s,'선택한 지역의 검증된 전망 원장이 없습니다. 다른 지역을 알려주세요. 인근 지역 값으로 대체하지 않습니다.')
+        if context.pop('latest_observed',False):
+            valid = local.loc[local.observed.notna()]
+            if valid.empty:return _say(s,'선택한 지역에는 실제 관측과 함께 비교할 수 있는 대상일이 없습니다.')
+            context['target_date'] = valid.date.max().date().isoformat()
+        first, last = local.date.min().date().isoformat(), local.date.max().date().isoformat()
+        if not context.get('target_date'):
+            return _say(s,f'어느 예측 대상일을 볼까요? 현재 연결된 원장은 {first}~{last}의 과거 재현입니다.',[LATEST,MODELS])
+        if not local.date.eq(context['target_date']).any():
+            return _say(s,f"요청한 {context['target_date']}의 검증된 전망은 현재 원장에 없습니다. 실시간 예보도 미연결 상태입니다. 보유한 날짜는 {first}~{last}의 과거 재현입니다. "
+                        '현재 예보처럼 바꾸어 표시하지 않겠습니다. 과거 비교를 보려면 대상일을 알려주세요.',[LATEST,MODELS])
+        from clicomap.reporting.forecast_outlook import from_tables
+        name = next(r['name'] for r in resources['regions'] if r['code']==context['region'])
+        s['result'] = from_tables(forecasts,observations,evaluation,context['region'],name,context['target_date'],text)
+        s['clarification'] = None
+        s['messages'].append(dict(role='assistant',content=s['result']['summary']))
+        s['messages'] = s['messages'][-40:]
+        return s
+    except (OSError,ValueError,KeyError,TypeError,StopIteration):
+        return _say(s,'검증된 전망 자료를 열지 못했습니다. 지역·대상일은 유지했습니다. 자료가 연결된 뒤 같은 조건으로 다시 확인할 수 있습니다.')

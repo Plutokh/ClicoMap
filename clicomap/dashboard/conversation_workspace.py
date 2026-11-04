@@ -307,7 +307,13 @@ def _chat(state):
             for i,choice in enumerate(choices):cols[i%len(cols)].button(choice,key=f'cw_choice_{state["revision"]}_{i}',on_click=_queue,args=(choice,),width='stretch')
     if state.get('route')=='specialist':
         st.button('같은 질문으로 세부 모델 열기',key='cw_specialist',type='primary',on_click=_open_specialist)
-    if state.get('route')!='pathway':
+    if state.get('route')=='forecast':
+        if state.get('forecast_context',{}).get('navigate'):
+            st.button('예측 모델 비교 화면 열기',key='cw_forecast_models',on_click=_open_forecast_models,width='stretch')
+        if state.get('forecast_policy'):
+            from clicomap.assistant.forecast_conversation import RESUME
+            st.button(RESUME,key='cw_forecast_resume',on_click=_queue,args=(RESUME,),width='stretch')
+    elif state.get('route')!='pathway':
         st.button('예산·실행 시점을 나눠 검토',key='cw_open_pathway',on_click=_queue,args=('기간별 실행계획 열기',))
     if state.get('result'):
         st.button('계산 결과 보기',key='cw_show_result',on_click=lambda:st.session_state.update(cw_next_view='결과'))
@@ -333,6 +339,10 @@ def _open_specialist():
     st.session_state['cw_expert_prepare']=bool(st.session_state.get('cw_state',{}).get('question'))
 
 
+def _open_forecast_models():
+    st.session_state.update(cw_next_view='내일 농도',outlook_compare_view='미세조정 검토',outlook_open_models=True)
+
+
 def _downloads(result,prefix='cw',review=None,back=False,conditions=False):
     if review is not None:
         from clicomap.reporting.municipal_brief import exports as brief_exports
@@ -351,6 +361,11 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False):
 
 
 def _result(result,review=None):
+    if result['kind']=='forecast':
+        from .forecast_answer import render as render_forecast
+        render_forecast(result)
+        _downloads(result,back=True,conditions=True)
+        return
     if result['kind']=='regional_iam':
         validate_result(result)
         from .compact_regional_iam import render_result
@@ -513,7 +528,7 @@ def render():
         state=archived['state'] if archived else st.session_state['cw_state']
         if archived:
             st.info('과거 분석 기록을 보고 있습니다. 질문을 보내면 이 분석의 조건으로 새 대화를 시작하며 원래 기록은 유지합니다.')
-        st.segmented_control('작업공간',['대화','결과','조건·근거','대기·건강','내일 농도'],required=True,key='cw_view',label_visibility='collapsed',width='stretch')
+        st.segmented_control('작업공간',['대화','결과','조건·근거','대기·건강','내일 농도','AI·계산 검증'],required=True,key='cw_view',label_visibility='collapsed',width='stretch')
         view=st.session_state['cw_view']
         if view=='결과':
             if state.get('result'):
@@ -531,6 +546,9 @@ def render():
         elif view=='내일 농도':
             from .next_day_pm import render as render_outlook
             render_outlook(resources['regions'],state.get('fields',{}).get('region'))
+        elif view=='AI·계산 검증':
+            from .ai_model_assurance import render as render_assurance
+            render_assurance(state)
         else:
             _chat(state)
             if state.get('route')=='pathway' and not archived:
@@ -556,7 +574,8 @@ def render():
         if view=='대화':_interpretation(state)
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else 'AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
-        if view not in ('내일 농도','대기·건강') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc')):
+        if state.get('route')=='forecast':footnote='보유 날짜의 전망과 관측을 대조합니다. 정책의 예산·시행 조건은 별도로 보존합니다.'
+        if view not in ('내일 농도','대기·건강','AI·계산 검증') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc')):
             st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)
