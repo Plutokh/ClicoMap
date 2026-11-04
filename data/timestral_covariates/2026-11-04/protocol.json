@@ -1,0 +1,120 @@
+{
+  "version": "timestral_observed_covariates_v1",
+  "registered_at": "2026-11-04T11:13:47.647022+00:00",
+  "source_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+  "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+  "config_sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+  "context_days": 96,
+  "geography": "Same25 Seoul districts; one shared Seoul weather station",
+  "variants": {
+    "pm_only": {
+      "fields": [],
+      "delay_hours": 0
+    },
+    "gases": {
+      "fields": [
+        "no2_ppb",
+        "co_ppm",
+        "o3_ppb"
+      ],
+      "delay_hours": 0
+    },
+    "weather": {
+      "fields": [
+        "temperature_c",
+        "dewpoint_c",
+        "sea_level_pressure_hpa",
+        "wind_speed_ms"
+      ],
+      "delay_hours": 0
+    },
+    "combined": {
+      "fields": [
+        "no2_ppb",
+        "co_ppm",
+        "o3_ppb",
+        "temperature_c",
+        "dewpoint_c",
+        "sea_level_pressure_hpa",
+        "wind_speed_ms"
+      ],
+      "delay_hours": 0
+    },
+    "combined_delay48h": {
+      "fields": [
+        "no2_ppb",
+        "co_ppm",
+        "o3_ppb",
+        "temperature_c",
+        "dewpoint_c",
+        "sea_level_pressure_hpa",
+        "wind_speed_ms"
+      ],
+      "delay_hours": 48
+    }
+  },
+  "fit": "No parameter updates; original pinned Timestral28M native past_covariates API, no future-known inputs",
+  "calibration": [
+    "2024-07-01",
+    "2024-12-31"
+  ],
+  "periods": {
+    "2025": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "2026_Jan_Apr": [
+      "2026-01-01",
+      "2026-04-30"
+    ],
+    "2026_May_Oct": [
+      "2026-05-01",
+      "2026-10-31"
+    ]
+  },
+  "identities": "Exact original head-study calibration/query rows and PM contexts; no high-event or covariate-completeness filtering",
+  "clock": "KST input days strictly before target; SSOD UTC day must end before each input cutoff minus assumed delay",
+  "release_delay": "0h or48h assumptions only; combined_delay48h delays gases2 calendar days and uses48h-aligned weather; PM timing remains common unverified source",
+  "missingness": "Retain NaN and calendar gaps; native model mask/forward-fill handles missing context; never target/future interpolation",
+  "source_change": "Historic hourly-derived>=18h gas means to2025; provisional Seoul daily in2026, hourly completeness unverified",
+  "interval": "All21 original quantiles; native and unchanged fixed center, each raw and per-region nonnegative CQR padding using2024H2 only",
+  "fixed_center": {
+    "2025": "archived selected-weather center",
+    "2026_Jan_Apr": "archived selected-weather center",
+    "2026_May_Oct": "persistence; selected-weather unavailable"
+  },
+  "high": "Frozen district training-through2023 P80; separate observed>35 and previous<=35 to>35 onset diagnostics",
+  "comparison": "Retrospective ablation:2025/2026 periods already inspected; not a blind new validation or validated live forecast",
+  "no_model_promotion": true,
+  "outer_periods_previously_inspected": true,
+  "gates": "Diagnostic only; examine every period, high coverage AND interval score/width/bias, joint-date uncertainty; no replacement from seen labels",
+  "runtime": {
+    "device": "cpu",
+    "threads": 6,
+    "batch": 32,
+    "queries": 24,
+    "repeats": 3,
+    "warmups": 2,
+    "seed": 70,
+    "scope": "Single query prepared PM/covariates through full original model, exclude loading/data/LLM/UI; include actual output replay"
+  },
+  "bootstrap": {
+    "block_days": 7,
+    "repeats": 1000,
+    "seed": 70
+  },
+  "limitations": [
+    "One reference station cannot represent all local weather or transport",
+    "No verified publication timestamps; observed replays are not archived operational forecasts",
+    "No PBLH, target-day weather forecast, dust transport or emission causal inputs invented",
+    "Pretraining overlap unverified; same-day25regions are not independent events",
+    "Original univariate fine-tuned head not reused without multivariate validation",
+    "Forecast range is not policy concentration-response or health-benefit range"
+  ],
+  "references": [
+    "https://github.com/mistralai/timestral/",
+    "https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly/synoptic-summary-of-the-day",
+    "https://cleanair.seoul.go.kr/statistics/period/day",
+    "https://arxiv.org/abs/1905.03222"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_sha256": "3b63e3c2ca80654b74972584ab06fff47334f4fc645a1d4fc99584cd48858af5",
+  "prediction_sha256": "2612290172d407c4bab8d53fdc46cdd8fbb2f5b6345efaf11a11b41ee44eabdf",
+  "study_sha256": "42513b60b4647665db4a586d01245f4ea93b0706d4727742cd9f7513d6a47206",
+  "runtime_runs_sha256": "7daf53a1840c48877ae322a771aa0aea5fc8028eb6ff4d390f54fd7b50bc27e9",
+  "models": {
+    "pm_only": {
+      "requests": 216,
+      "median_ms": 24.851300000000002,
+      "p95_ms": 37.54615
+    },
+    "gases": {
+      "requests": 216,
+      "median_ms": 47.18145,
+      "p95_ms": 60.9123
+    },
+    "weather": {
+      "requests": 216,
+      "median_ms": 51.24555,
+      "p95_ms": 68.42715
+    },
+    "combined": {
+      "requests": 216,
+      "median_ms": 74.45925,
+      "p95_ms": 94.8149
+    },
+    "combined_delay48h": {
+      "requests": 216,
+      "median_ms": 74.39959999999999,
+      "p95_ms": 95.4401
+    }
+  },
+  "model_load_seconds": [
+    3.9967800000158604,
+    3.883512400003383,
+    3.814000999991549
+  ],
+  "scope": "Single query prepared PM/covariates through full original model, exclude loading/data/LLM/UI; include actual output replay",
+  "producer_sha256": "914476781e6f51fb0603c8f375ff3a7a4a11932753d90f93c2e4736b4d9d5064"
+}

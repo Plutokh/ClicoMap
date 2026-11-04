@@ -1,0 +1,39 @@
+{
+  "study_sha256": "272115446b6133337640f5692bf6426a30d060943e6eb8978c3ccdcd5b03d785",
+  "protocol_sha256": "166f463873550c4765c887d7cf3da5673469f1047e41489b948c4b3c6cd834a1",
+  "runtime_runs_sha256": "2657f894f471344fa52f3b1840d0d6d7c8ed2644b999e23c5ba16da9e99d5183",
+  "models": {
+    "pm_only": {
+      "requests": 216,
+      "median_ms": 8.492650000000001,
+      "p95_ms": 9.4627
+    },
+    "gases": {
+      "requests": 216,
+      "median_ms": 8.66155,
+      "p95_ms": 10.924175
+    },
+    "weather": {
+      "requests": 216,
+      "median_ms": 8.69805,
+      "p95_ms": 10.544275
+    },
+    "combined": {
+      "requests": 216,
+      "median_ms": 8.8727,
+      "p95_ms": 10.5291
+    },
+    "combined_delay48h": {
+      "requests": 216,
+      "median_ms": 8.8493,
+      "p95_ms": 10.2593
+    }
+  },
+  "model_load_seconds": [
+    2.3650186999875586,
+    1.9167521999916062,
+    1.6864972000184935
+  ],
+  "scope": "Prepared1-row feature frame, three complete q05/q50/q95 predictions; excludes fitting, feature construction, model/data loading, range calibration, LLM and UI",
+  "producer_sha256": "9fe943553f4897512aa883735d8573d22baa66ef2abacddbc4316faadc5e9177"
+}

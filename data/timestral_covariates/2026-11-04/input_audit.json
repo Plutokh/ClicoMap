@@ -1,0 +1,51 @@
+{
+  "protocol_sha256": "3b63e3c2ca80654b74972584ab06fff47334f4fc645a1d4fc99584cd48858af5",
+  "preparation_sha256": "d8c3adb15f235026f990bd622130365a2f10c3a08a5f0f620434007f84c2b066",
+  "source_collection_sha256": "df6c6924b1a40191a9dc5d5adc33c165e8f0bee93471dbdf8913078be7c76ca7",
+  "source_verification": {
+    "weather_rows": 3220,
+    "weather_stations": 1,
+    "gas_rows": 22800,
+    "reused_gas_rows": 73050,
+    "publication_times_verified": false,
+    "no_model_promotion": true,
+    "raw_numeric_replay": true
+  },
+  "splits": {
+    "calibration": {
+      "rows": 4492,
+      "pm_values": 431232,
+      "covariate_values": 9055872,
+      "first_target": "2024-07-01",
+      "last_target": "2024-12-31",
+      "last_gas_day_lag_from_target": {
+        "0h": 1,
+        "48h": 3
+      },
+      "last_weather_source_day_lag_from_target": {
+        "0h": 2,
+        "48h": 4
+      }
+    },
+    "query": {
+      "rows": 16274,
+      "pm_values": 1562304,
+      "covariate_values": 32808384,
+      "first_target": "2025-01-01",
+      "last_target": "2026-10-31",
+      "last_gas_day_lag_from_target": {
+        "0h": 1,
+        "48h": 3
+      },
+      "last_weather_source_day_lag_from_target": {
+        "0h": 2,
+        "48h": 4
+      }
+    }
+  },
+  "all_prepared_values_replayed": true,
+  "target_and_future_excluded": true,
+  "publication_times_verified": false,
+  "independent_rule": "Direct source-date reindex, not observed_inputs/past_covariate_windows or SSOD KST alignment helper",
+  "producer_sha256": "1556e6baa488fa0ec007707a7c47b5c39791037e678f6035d8b2aa7f725bd149"
+}

@@ -4,7 +4,7 @@ import json
 
 import streamlit as st
 from clicomap.data_access.paths import REPOSITORY
-from .forecast_input_labels import LABELS
+from .forecast_input_labels import LABELS,SHORT_LABELS
 
 DIRECTORY=REPOSITORY/'data/observed_quantile/2026-11-04'
 
@@ -46,6 +46,6 @@ def render(period):
             with tabs[2]:
                 rows=[]
                 for name,label in LABELS.items():
-                    cost=result['runtime']['models'][name];rows.append({'입력':label,'중앙값(ms)':round(cost['median_ms'],2),'P95(ms)':round(cost['p95_ms'],2),'반복':cost['requests']})
+                    cost=result['runtime']['models'][name];rows.append({'입력':SHORT_LABELS[name],'중앙값(ms)':round(cost['median_ms'],2),'P95(ms)':round(cost['p95_ms'],2)})
                 st.dataframe(rows,hide_index=True,width='stretch')
                 st.caption('Timestral 입력 비교와 같은24개 지역·날짜를 새 CPU 실행3개에서 방법별216회 교차 측정했습니다. 경량 모형4스레드의 준비된 입력→3개 분위수 예측 시간입니다. 특성 생성·자료 조회·로딩·범위 보정·LLM·화면 시간은 제외합니다.')

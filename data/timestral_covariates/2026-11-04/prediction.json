@@ -1,0 +1,77 @@
+{
+  "preparation_sha256": "d8c3adb15f235026f990bd622130365a2f10c3a08a5f0f620434007f84c2b066",
+  "variants": {
+    "pm_only": {
+      "preparation_sha256": "d8c3adb15f235026f990bd622130365a2f10c3a08a5f0f620434007f84c2b066",
+      "files": {
+        "calibration/pm_only_quantiles.npy": "a84f725fedbeb60f285e36e598ebed6bf9059028779420fcfedda0557ab79450",
+        "query/pm_only_quantiles.npy": "f60b8e41652d0b816e889c6c5cd8fa0efe1060fe6a7e661d888ee8bfccab9fb4"
+      },
+      "seconds": {
+        "calibration": 0.1571323000243865,
+        "query": 0.13408720001461916
+      },
+      "producer_sha256": "0c6d242d18cdc73c02734a944830e5d1a560dc2fc7b51ba3997a18cbee4c8964",
+      "cached_control_replay": {
+        "calibration": {
+          "n": 24,
+          "maximum_difference": 1.9073486328125e-05
+        },
+        "query": {
+          "n": 24,
+          "maximum_difference": 1.9073486328125e-05
+        }
+      }
+    },
+    "gases": {
+      "preparation_sha256": "d8c3adb15f235026f990bd622130365a2f10c3a08a5f0f620434007f84c2b066",
+      "files": {
+        "calibration/gases_quantiles.npy": "b3a2011b8d780afa1eaf2327a5c0e42a095af3a3910fa73ee638781048d22248",
+        "query/gases_quantiles.npy": "97ae160e112cd05aff2e29c45132309593206150f73005be9ced2c6dcc803ceb"
+      },
+      "seconds": {
+        "calibration": 94.5680432000081,
+        "query": 350.14050149999093
+      },
+      "producer_sha256": "0c6d242d18cdc73c02734a944830e5d1a560dc2fc7b51ba3997a18cbee4c8964"
+    },
+    "weather": {
+      "preparation_sha256": "d8c3adb15f235026f990bd622130365a2f10c3a08a5f0f620434007f84c2b066",
+      "files": {
+        "calibration/weather_quantiles.npy": "28b7eeeca5bb8d7429d89244ea66c6974efbb492798129c39979694513877aa3",
+        "query/weather_quantiles.npy": "39c69075b0281c9b5ac089468525f6eb6658afa4d2a2f196642516f6383c9f07"
+      },
+      "seconds": {
+        "calibration": 122.04348659998504,
+        "query": 431.32065650000004
+      },
+      "producer_sha256": "0c6d242d18cdc73c02734a944830e5d1a560dc2fc7b51ba3997a18cbee4c8964"
+    },
+    "combined": {
+      "preparation_sha256": "d8c3adb15f235026f990bd622130365a2f10c3a08a5f0f620434007f84c2b066",
+      "files": {
+        "calibration/combined_quantiles.npy": "0929a17e02649ee26c1f13e434149bb0f4b907c5919b23d7afbd5f0bf2526fda",
+        "query/combined_quantiles.npy": "e35ce23982acec367b46cab8189803b86686d2852025f951ba7c139392a16a95"
+      },
+      "seconds": {
+        "calibration": 190.0325579000055,
+        "query": 701.9804657000059
+      },
+      "producer_sha256": "0c6d242d18cdc73c02734a944830e5d1a560dc2fc7b51ba3997a18cbee4c8964"
+    },
+    "combined_delay48h": {
+      "preparation_sha256": "d8c3adb15f235026f990bd622130365a2f10c3a08a5f0f620434007f84c2b066",
+      "files": {
+        "calibration/combined_delay48h_quantiles.npy": "0c086fa8fd1664dfbcff4ba42bfa937342e932298b3946031d63508e93440a83",
+        "query/combined_delay48h_quantiles.npy": "fec0cc586ca8a2e3218b36e58a89d320887fae232d547f442adf4fe6d00b7ca4"
+      },
+      "seconds": {
+        "calibration": 208.2004583000089,
+        "query": 833.4881641000102
+      },
+      "producer_sha256": "0c6d242d18cdc73c02734a944830e5d1a560dc2fc7b51ba3997a18cbee4c8964"
+    }
+  },
+  "no_parameter_updates": true,
+  "producer_sha256": "0c6d242d18cdc73c02734a944830e5d1a560dc2fc7b51ba3997a18cbee4c8964"
+}

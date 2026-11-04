@@ -1,0 +1,134 @@
+{
+  "registered_at": "2026-11-04T11:43:47.966825+00:00",
+  "threads": 4,
+  "repeats": 3,
+  "warmups": 2,
+  "replicas": 3,
+  "seed": 71,
+  "selection": "Exactly Timestral covariate study24 evenly indexed canonical query identities, no error-based selection",
+  "queries": [
+    {
+      "region": "11110",
+      "date": "2025-01-01",
+      "timestral_index": 0
+    },
+    {
+      "region": "11140",
+      "date": "2025-02-23",
+      "timestral_index": 707
+    },
+    {
+      "region": "11170",
+      "date": "2025-04-14",
+      "timestral_index": 1415
+    },
+    {
+      "region": "11200",
+      "date": "2025-06-04",
+      "timestral_index": 2122
+    },
+    {
+      "region": "11215",
+      "date": "2025-07-22",
+      "timestral_index": 2830
+    },
+    {
+      "region": "11230",
+      "date": "2025-09-10",
+      "timestral_index": 3537
+    },
+    {
+      "region": "11260",
+      "date": "2025-11-06",
+      "timestral_index": 4245
+    },
+    {
+      "region": "11290",
+      "date": "2025-12-24",
+      "timestral_index": 4952
+    },
+    {
+      "region": "11305",
+      "date": "2026-02-16",
+      "timestral_index": 5660
+    },
+    {
+      "region": "11320",
+      "date": "2026-05-04",
+      "timestral_index": 6367
+    },
+    {
+      "region": "11350",
+      "date": "2026-06-28",
+      "timestral_index": 7075
+    },
+    {
+      "region": "11380",
+      "date": "2026-08-24",
+      "timestral_index": 7782
+    },
+    {
+      "region": "11410",
+      "date": "2026-10-14",
+      "timestral_index": 8490
+    },
+    {
+      "region": "11470",
+      "date": "2025-01-31",
+      "timestral_index": 9197
+    },
+    {
+      "region": "11500",
+      "date": "2025-03-21",
+      "timestral_index": 9905
+    },
+    {
+      "region": "11530",
+      "date": "2025-05-11",
+      "timestral_index": 10612
+    },
+    {
+      "region": "11545",
+      "date": "2025-06-29",
+      "timestral_index": 11320
+    },
+    {
+      "region": "11560",
+      "date": "2025-10-07",
+      "timestral_index": 12027
+    },
+    {
+      "region": "11590",
+      "date": "2025-11-28",
+      "timestral_index": 12735
+    },
+    {
+      "region": "11620",
+      "date": "2026-04-17",
+      "timestral_index": 13442
+    },
+    {
+      "region": "11650",
+      "date": "2026-06-10",
+      "timestral_index": 14150
+    },
+    {
+      "region": "11680",
+      "date": "2026-07-26",
+      "timestral_index": 14857
+    },
+    {
+      "region": "11710",
+      "date": "2026-09-16",
+      "timestral_index": 15565
+    },
+    {
+      "region": "11740",
+      "date": "2026-10-31",
+      "timestral_index": 16273
+    }
+  ],
+  "timestral_keys_sha256": "c015bfb46beb0ddd1e6ce5c0e7e9ddac1c9ede71f923589934f9441fa92607dc",
+  "fit_sha256": "ee316dd0a4b8c7af19a838067f458dadac3a48d75a130bceb9922d428e49f398",
+  "scope": "Prepared1-row feature frame, three complete q05/q50/q95 predictions; excludes fitting, feature construction, model/data loading, range calibration, LLM and UI"
+}
