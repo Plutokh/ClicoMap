@@ -1,0 +1,22 @@
+{
+  "version": "regional_forecast_evidence_v1",
+  "files": {
+    "protocol.json": "b5f0d5115c70fa3abc0056b4e2aba2619593ffff3a11b1e1371ef09648a63321",
+    "raw-quantiles.parquet": "0bf128460d74c5ca2cd769e8ea8c569026d2fcb0b7d0a0926a4a5f59c93a9dff",
+    "paired-forecasts.parquet": "8a11f6a7446995fa20d20cccb93694dbeffc95a50aeae58ee17255e04d03720b",
+    "calibration.json": "c9dc6a9ce56de169afb4fb268e49ec0d98861c58a37fbef7327933be00d002ab",
+    "pm-daily.parquet": "49ec3c72831f85ae777b9cd36ec1480f069ea9d5f66b41fc675e393630039ae2",
+    "legacy-weather.parquet": "837cc391e612496262437fb62dcbd58839593bd4374ce180f2723bf7429fd409",
+    "cost.json": "58c206cbf0d8815c6d03da1fe47194d27d83611b94728d33dc8798014ce33ee9"
+  },
+  "sources": {
+    "data/regional_pm/2026-11-05/release-manifest.json": "ad89dbef097df9cc5fcd021f328047eaec15abd79171fba801e2edf3b1d2814a",
+    "data/regional_pm/2026-11-05/study.json": "a0a453058905a89240f8b3fa42d6b889cdf558035d8954e1f1b392c9d66748ac",
+    "data/regional_pm/2026-11-05/independent-check.json": "b9ef0124e804791ec4a2bff7001cf054864f7a0f57d758fc331d999efa38a202",
+    "data/regional_pm/2026-11-05/inference.json": "65939a1009fdd130c535844ea3122d18566376fbc7bc5cad80cd2e88a5090bce",
+    "data/regional_pm/2026-11-05/cost-cheap.json": "cd1b8987908081167ebe7fdc963cb1eaf72f0ceed47568b32cbf0172f59e8d85"
+  },
+  "parameter_updates_during_packaging": false,
+  "default_model_changed": false,
+  "policy_causal_effect_validated": false
+}

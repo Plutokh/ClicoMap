@@ -1,0 +1,141 @@
+"""Version4: regional evidence and retrospective threshold decisions."""
+import csv
+from datetime import date, timedelta
+from html import escape
+import io
+import json
+
+import pandas as pd
+
+from clicomap.data_access.regional_forecast import load, METHODS, REGIONS, supports, START, END
+from clicomap.planning import forecast_input_clock as clock
+from clicomap.planning import regional_forecast_focus as focus_contract
+from clicomap.planning import forecast_decision as decision_contract
+from clicomap.planning.documents import fingerprint
+from .forecast_review_summary import focused, metric
+
+VERSION = 'question_forecast_review_v4'
+LIMITS = [
+    '6지역은 산업·항만·발전 정책 맥락으로 선택한 사례이며 전국 대표 표본이 아닙니다. 서울 연구와 회귀 파라미터를 공유하지 않습니다.',
+    '학습은2024-06-30까지, 범위 보정은2024년 하반기입니다. 이미 살펴본2025년·2026년1~4월의 후향 평가이며 블라인드 검증이 아닙니다. Timestral 사전학습 중복은 미확인입니다.',
+    '자료 시점은 달력 제약 가정입니다. 당시 공개 시각·실시간 사용 가능 여부를 확인하지 못했습니다. 명시하지 않으면 전날까지의 관측을 사용합니다.',
+    '2018~2025년은 최종 시간자료 기반 지역 일평균,2026년1~4월은 검토한 국내 공개본입니다. 후자의 최종 확정·시간별 완결성을 새로 입증하지 않았습니다.',
+    '동일한 관측T·T−1·T−2가 있는 날짜만 비교하며 결측을0이나 인근 지역으로 채우지 않습니다. 매 평가일 이전 관측이 갱신되는 순차 예측입니다.',
+    '기존 기상 선택은 전날 자료 기준의 저장 중심·잔차 범위를 재사용합니다. 다른4방법은 지역·방법·간격별2024년 하반기CQR입니다. 같은 구간 모형이라고 표시하지 않습니다.',
+    '경보는 예측값이 질문의 임계조건을 만족했는지 되짚는 규칙입니다. 상한·하한은 초과확률이 아닙니다. 공식 발령·실제 정책 시행·건강편익을 재현한 것이 아닙니다.',
+    '경보 미탐·오탐은 전체 평가 관측에서 계산합니다. 급상승일 미탐은 실제 이전 관측을 채점에만 사용하며 지연된 입력에 몰래 포함하지 않습니다.',
+    '계산시간은 별도24질의·CPU6스레드·준비된 모델/입력 기준입니다. 로딩·자료 검증·특징 생성·보정·LLM·화면은 제외하며 실제 사용자 대기시간이나 원화 비용이 아닙니다.',
+    '단일 날짜·적은 사건의 점수로 일반 성능을 단정하지 않습니다. 같은 날짜의 여러 지역은 독립 사건이 아니며 명목90% 범위의 조건부 포함률도 보장하지 않습니다.',
+    '새 모델을 운영 기본값으로 승격하지 않았습니다. 예측의 정확도와 정책의 인과적 농도 감축·건강효과 검증은 별개입니다.',
+]
+
+
+def build(region, start, end, question, *, input_clock, focus=None, decision=None, display_intent='accuracy'):
+    from .forecast_review import score
+    if not supports(region): raise ValueError('검증한6지역 또는 검증한6지역 전체를 선택하세요. 다른 지역을 대입하지 않습니다.')
+    setting = clock.validate(input_clock)
+    if display_intent not in ('accuracy', 'compute_cost', 'decision'): raise ValueError('정확도·계산시간·경보 비교 중 목적을 확인하세요.')
+    if focus is None:
+        focus, _, issues = focus_contract.interpret(question)
+        if issues: raise ValueError(next(iter(issues.values())))
+    criterion = focus_contract.validate(focus)
+    if decision is None: decision, _, issue = decision_contract.interpret(question, focus=criterion, criteria_stated=criterion['subset'] != 'all')
+    else: issue = None
+    event = decision_contract.validate(decision)
+    if issue: raise ValueError(issue)
+    a, b = date.fromisoformat(start), date.fromisoformat(end)
+    if a > b: raise ValueError('종료일이 시작일보다 빠릅니다.')
+    if start < START or end > END: raise ValueError(f'이6지역은{START}~{END}만 보유합니다. 요청 기간을 잘라 계산하지 않습니다.')
+    if criterion['reference'] == 'selected_weather' and setting['horizon'] == 2: raise ValueError('기존 기상 선택은 전날 자료 기준만 검증했습니다. 이틀 전 점수로 대신 계산하지 않습니다.')
+    if criterion['reference'] == 'selected_weather' and display_intent == 'compute_cost': raise ValueError('기존 기상 선택의 이번 추론시간은 측정하지 않았습니다.')
+    frame, lineage, cost = load(); part = frame.loc[frame.date.between(pd.Timestamp(a), pd.Timestamp(b))]
+    if region != 'SIX_CASES': part = part.loc[part.region.eq(region)]
+    if part.empty: raise ValueError('요청 지역·기간의 공통 예측·관측 쌍이 없습니다. 인근 날짜·지역으로 대체하지 않습니다.')
+    scores, selected, daily, alerts = [], [], [], []
+    for h in (1, 2):
+        for model, name in METHODS.items():
+            if h == 2 and model == 'selected_weather': continue
+            local = part.loc[part.horizon.eq(h) & part.model.eq(model)]
+            if local.empty: raise ValueError('같은 날짜의 비교 방법이 누락되었습니다.')
+            wanted = focus_contract.mask(local, criterion); picked = local.loc[wanted]
+            selected.append(dict(horizon=h, model=model, label=name, subset='requested', **score(local, wanted),
+                over_rate=float(picked.predicted.gt(picked.observed).mean()) if len(picked) else None))
+            for subset, mask in [('all', local.observed.notna()), ('P80', local.observed.gt(local.training_p80)),
+                                 ('35', local.observed.gt(35)), ('onset35', local.observed.gt(35) & local.previous.le(35))]:
+                scores.append(dict(horizon=h, model=model, label=name, subset=subset, **score(local, mask)))
+            flags = {}
+            for rule in ('point', 'upper', 'lower'):
+                alerts.append(dict(horizon=h, model=model, rule=rule, **decision_contract.score(local, event, rule)))
+                flags[rule] = decision_contract.flags(local, event, rule)
+            for i, row in enumerate(local.itertuples()):
+                daily.append(dict(region=row.region, date=row.date.date().isoformat(), horizon=h, model=model,
+                    observed=float(row.observed), previous=float(row.previous), training_p80=float(row.training_p80),
+                    predicted=float(row.predicted), lower=float(row.lower), upper=float(row.upper),
+                    latest_observation_date=(row.date.date()-timedelta(days=h)).isoformat(),
+                    selected=bool(wanted.loc[row.Index]), error=float(row.predicted-row.observed), hit=bool(row.lower <= row.observed <= row.upper),
+                    event=bool(flags['point'][0][i]), onset=bool(flags['point'][2][i]),
+                    alert_point=bool(flags['point'][1][i]), alert_upper=bool(flags['upper'][1][i]), alert_lower=bool(flags['lower'][1][i])))
+    ids = part.loc[part.horizon.eq(1) & part.model.eq('timestral_pm')]
+    expected = (b-a).days+1
+    if region == 'SIX_CASES': expected *= len(REGIONS)
+    doc = dict(version=VERSION, region=region, region_name=REGIONS.get(region, '검증한6지역 전체'), start=start, end=end,
+        input_clock=setting, focus=criterion, decision=event, display_intent=display_intent,
+        pairs=len(ids), distinct_dates=int(ids.date.nunique()), expected_pairs=expected, missing_pairs=expected-len(ids),
+        scores=scores, clock_scores=selected, focus_scores=[s for s in selected if s['horizon'] == setting['horizon']],
+        daily=daily, alerts=alerts, lineage=lineage, cost=cost, policy_causal_effect_validated=False, live_forecast=False)
+    point = next(x for x in doc['focus_scores'] if x['model'] == criterion['reference'])
+    base = next(x for x in selected if x['model'] == criterion['reference'] and x['horizon'] == 1)
+    doc['reference_comparison'] = dict(selected=point, baseline=base,
+        difference={k: None if point[k] is None else point[k]-base[k] for k in ('mae', 'bias', 'coverage', 'width', 'interval_score')})
+    summary, metrics = focused(doc, methods=METHODS, criterion_label=focus_contract.label)
+    summary = clock.label(setting)+' · '+summary
+    chosen = next(r for r in alerts if r['model'] == criterion['reference'] and r['horizon'] == setting['horizon'] and r['rule'] == event['rule'])
+    doc['decision_selected'] = chosen
+    if display_intent == 'decision':
+        rule_name = {'point': '점예측', 'upper': '상한', 'lower': '하한'}[event['rule']]
+        summary = (f"{doc['region_name']} {start}–{end} · {clock.label(setting)} · {METHODS[criterion['reference']]}의{rule_name}이 "
+            f"{decision_contract.label(event)}이면 경보로 보는 후향 비교입니다. 전체{chosen['n']}개 관측에서 실제 조건{chosen['events']}건, 경보{chosen['issued']}건, "
+            f"미탐{chosen['fn']}건, 오탐{chosen['fp']}건입니다. 조건 진입일은{chosen['onset_n']}건이며 이 중{chosen['onset_misses']}건을 놓쳤습니다. "
+            '상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.')
+        onset = criterion['subset'] == 'onset'
+        metrics = [metric('조건 진입일 미탐' if onset else '조건 미탐', chosen['onset_misses'] if onset else chosen['fn'], '지역·일',
+                          f"실제 조건 진입{chosen['onset_n']}건" if onset else f"실제 조건{chosen['events']}건 중 놓침"),
+                   metric('오탐 경보', chosen['fp'], '지역·일', '전체 기간에서 실제 조건을 만족하지 않았는데 경보한 횟수'),
+                   metric('전체 경보 중 실제 조건', 100*chosen['precision'] if chosen['precision'] is not None else None, '%', f"실제 조건 포착{chosen['tp']} / 경보{chosen['issued']}")]
+    elif display_intent == 'compute_cost':
+        measured = next(r for r in cost['records'] if r['model'] == criterion['reference'] and r['horizon'] == setting['horizon'])
+        summary = f"{METHODS[criterion['reference']]} · {clock.label(setting)}의 별도CPU 측정은1건 중앙값{measured['single_median_ms']:.2f}ms,24건 묶음{measured['batch_median_ms']:.2f}ms입니다. 요청 기간의 대기시간·금전적 운영비가 아니며 로딩·출처 검증·특징 생성·보정·LLM·화면은 제외합니다."
+        metrics = [metric('1건 중앙 추론시간', measured['single_median_ms'], 'ms', cost['scope']),
+                   metric('24건 묶음 중앙시간', measured['batch_median_ms'], 'ms', cost['scope']),
+                   metric('질문 기준 평균절대오차', point['mae'], 'µg/m³', focus_contract.label(criterion))]
+    inputs = [dict(label='자료 시점', value=clock.label(setting), unit='', basis='명시하지 않으면 전날까지 · 당시 공개 시각 미확인', source='질문·기본 연구 조건'),
+        dict(label='비교 방법', value=METHODS[criterion['reference']], unit='', basis='미지정 시Timestral 기본 보기 · 운영모델 변경 아님', source='지역 근거 패키지'),
+        dict(label='채점 조건', value=focus_contract.label(criterion), unit='', basis='관측을 기준으로 한 부분집합', source='질문·이전 확인'),
+        dict(label='경보 조건', value=decision_contract.label(event)+' / '+event['rule'], unit='', basis='경보 미탐·오탐은 전체 기간 · 별도 명시 없으면35초과/점예측', source='질문 조건' if event['basis'] == 'condition' else '설명용 기본 연구 기준'),
+        dict(label='학습·보정', value='2024-06-30까지 / 2024년 하반기', unit='', basis='서울 회귀와 파라미터를 공유하지 않는6지역 연구', source='등록 프로토콜')]
+    result = dict(kind='forecast_review', title='지역별 예측·경보의 과거 관측 검토', summary=summary, metrics=metrics, rows=scores,
+        inputs=inputs, document=doc, limitations=LIMITS.copy(), curve=[], adapter_request=dict(question=question,
+        fields=dict(region=region, review_start=start, review_end=end, review_focus=criterion, input_clock=setting,
+                    review_display=display_intent, review_decision=event, review_evidence='regional6')))
+    result['seal'] = fingerprint(result)
+    return result
+
+
+def validate_result(result):
+    d = result['document']
+    if d.get('version') != VERSION: raise ValueError('지역 예측 검토 버전이 다릅니다.')
+    expected = build(d['region'], d['start'], d['end'], result['adapter_request']['question'], input_clock=d['input_clock'], focus=d['focus'], decision=d['decision'], display_intent=d['display_intent'])
+    if expected != result: raise ValueError('관측·예측·경보·표시 점수의 원자료 재생이 다릅니다.')
+    return result
+
+
+def exports(result):
+    validate_result(result); d = result['document']; esc = lambda x: escape(str(x), quote=True)
+    def table(rows):
+        if not rows: return ''
+        columns = list(rows[0])
+        return '<table><tr>'+''.join('<th>'+esc(k)+'</th>' for k in columns)+'</tr>'+''.join('<tr>'+''.join('<td>'+esc(row[k])+'</td>' for k in columns)+'</tr>' for row in rows)+'</table>'
+    payload = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
+    html = '<!doctype html><html lang="ko"><meta charset="utf-8"><title>'+esc(result['title'])+'</title><style>body{font:14px/1.6 system-ui;max-width:1400px;margin:32px auto}table{border-collapse:collapse}td,th{padding:6px;border:1px solid #ccc}pre{white-space:pre-wrap}</style><h1>'+esc(result['title'])+'</h1><p>'+esc(result['summary'])+'</p><h2>질문 조건</h2>'+table(result['inputs'])+'<h2>같은 대상의 자료 시점 비교</h2>'+table(d['clock_scores'])+'<h2>전체 기간의 경보 미탐·오탐</h2>'+table(d['alerts'])+'<h2>한계</h2><ul>'+''.join('<li>'+esc(x)+'</li>' for x in result['limitations'])+'</ul><h2>일별 관측·예측·경보</h2>'+table(d['daily'])+'<details><summary>재현 기록</summary><pre>'+esc(payload)+'</pre></details></html>'
+    buf = io.StringIO(newline=''); writer = csv.DictWriter(buf, fieldnames=list(d['daily'][0])); writer.writeheader(); writer.writerows(d['daily'])
+    return dict(html=html, json=payload, csv=buf.getvalue().encode('utf-8-sig'))

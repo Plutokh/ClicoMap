@@ -96,6 +96,9 @@ def _region_name(region):
 
 
 def validate_result(result):
+    if result.get('document',{}).get('version')=='question_forecast_review_v4':
+        from .regional_forecast import validate_result as regional_check
+        return regional_check(result)
     if result.get('document',{}).get('version')=='question_forecast_review_v3':
         from .forecast_input_clock import validate_result as check_clock
         return check_clock(result)
@@ -105,6 +108,9 @@ def validate_result(result):
 
 
 def exports(result):
+    if result.get('document',{}).get('version')=='question_forecast_review_v4':
+        from .regional_forecast import exports as regional_exports
+        return regional_exports(result)
     if result.get('document',{}).get('version')=='question_forecast_review_v3':
         from .forecast_input_clock import exports as clock_exports
         return clock_exports(result)

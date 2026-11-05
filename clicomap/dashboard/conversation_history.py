@@ -118,6 +118,8 @@ class HistoryStore:
                         if 'review_focus' in fields:old['forecast_context']['review_focus']=deepcopy(fields['review_focus'])
                         if 'input_clock' in fields:old['forecast_context'].update(input_clock=deepcopy(fields['input_clock']),review_clock_mode=True)
                         if 'review_display' in fields:old['forecast_context']['review_display']=fields['review_display']
+                        if fields.get('review_evidence')=='regional6':old['forecast_context']['review_regional_mode']=True
+                        if 'review_decision' in fields:old['forecast_context']['review_decision']=deepcopy(fields['review_decision'])
                     old['messages']=[dict(role='user',content=request['question']),dict(role='assistant',content=result['summary'])]
                     analysis=dict(state=old,reviews={str(revision):deepcopy(review)} if review else {},transcript=deepcopy(old['messages']))
                 # Never replace an earlier frozen calculation with a later context.

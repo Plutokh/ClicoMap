@@ -1,0 +1,1132 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>6지역 대화·경보 연결 검토</title><style>body{font:15px/1.7 system-ui;max-width:1200px;margin:32px auto;padding:0 24px;color:#173f40}article{border:1px solid #cad8d8;margin:12px 0;padding:16px}pre{white-space:pre-wrap}</style><h1>6지역 대화·경보 연결 검토</h1><p>2026-11-05 · 등록12개 흐름·54개 발화. 연결 전5/54, 현재 모든 등록 조건·재확인·계산 검사를 통과했습니다. 실제LLM은 호출하지 않았습니다.</p><p>기존 연구의 동결 관측·예측을 재사용했습니다. 새 학습이나 운영 모델 교체를 하지 않았습니다. 질문한 지역·기간·자료 시점·채점 조건과 경보 규칙을 보존합니다. 미탐은 과소예측과 다른 지표이며, 상한을 초과확률로 해석하지 않습니다. 경보 조건이 불명확하거나 원장이 없는 기간/방법은 재확인합니다.</p><p>경보 미탐·오탐은 전체 평가 관측으로 계산하고, 조건 진입일 미탐은 별도로 표시합니다. 실제 공식 발령이나 정책 시행 비용·감축량을 재현한 것이 아닙니다.6지역은 전국 대표 표본이 아닙니다. 학습 종료2024-06-30·보정2024년 하반기 밖의 후향 자료이며, 처음 보는 블라인드 검증·Timestral 사전학습 중복·당시 공개 시각은 입증하지 못했습니다.</p><h2>R01</h2><article><b>울산 남구2026년1월부터4월까지 PM2.5 예측 오차를 비교해줘</b><p>전날 관측까지 · 울산 남구 2026-01-01–2026-04-30 · 전체 유효 관측 120개 지역·일/120개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 6.47µg/m³, 제곱근 평균오차 9.29µg/m³, 실제 범위 포함률 86.7%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>고농도 급상승일만 볼게</b><p>전날 관측까지 · 울산 남구 2026-01-01–2026-04-30 · 전일 35µg/m³ 이하 → 당일 35µg/m³ 초과 5개 지역·일/5개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 23.32µg/m³, 제곱근 평균오차 26.09µg/m³, 실제 범위 포함률 20.0%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;onset&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>놓친 날짜를 알려줘</b><p>울산 남구 2026-01-01–2026-04-30 · 전날 관측까지 · Timestral PM·연구 보정의점예측이 35µg/m³ 초과이면 경보로 보는 후향 비교입니다. 전체120개 관측에서 실제 조건13건, 경보6건, 미탐7건, 오탐0건입니다. 조건 진입일은5건이며 이 중5건을 놓쳤습니다. 상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;onset&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;decision&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;misses&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>상한이 기준을 넘으면 경보로 볼게</b><p>울산 남구 2026-01-01–2026-04-30 · 전날 관측까지 · Timestral PM·연구 보정의상한이 35µg/m³ 초과이면 경보로 보는 후향 비교입니다. 전체120개 관측에서 실제 조건13건, 경보41건, 미탐1건, 오탐29건입니다. 조건 진입일은5건이며 이 중1건을 놓쳤습니다. 상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;onset&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;decision&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;upper&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>오탐 날짜도 보여줘</b><p>울산 남구 2026-01-01–2026-04-30 · 전날 관측까지 · Timestral PM·연구 보정의상한이 35µg/m³ 초과이면 경보로 보는 후향 비교입니다. 전체120개 관측에서 실제 조건13건, 경보41건, 미탐1건, 오탐29건입니다. 조건 진입일은5건이며 이 중1건을 놓쳤습니다. 상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;onset&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;decision&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;upper&quot;,
+    &quot;view&quot;: &quot;false_alarms&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><h2>R02</h2><article><b>부산 강서구2025년 관측자료가 하루 지연될 때 Timestral PM2.5 포함률은?</b><p>하루 지연 가정 · 이틀 전 관측까지 · 부산 강서구 2025-01-01–2025-12-31 · 전체 유효 관측 365개 지역·일/365개 날짜를 검토했습니다. Timestral PM·연구 보정의 목표90% 범위에 실제 관측 325/365개(89.0%)가 포함됐고, 평균 폭은 23.34µg/m³입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;26440&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;coverage&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 2,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>기존 기상 모델로 볼게</b><p>기존 기상 선택의 검증 원장은 전날 관측까지 사용하는 조건만 있습니다. 이틀 전 조건을 다른 모델로 대신 계산하지 않습니다. 전날 관측으로 바꾸거나 비교 모델을 명시해 주세요.</p><p>확인 대기: {&#x27;availability&#x27;: &#x27;기존 기상 선택의 검증 원장은 전날 관측까지 사용하는 조건만 있습니다. 이틀 전 조건을 다른 모델로 대신 계산하지 않습니다. 전날 관측으로 바꾸거나 비교 모델을 명시해 주세요.&#x27;}</p></article><article><b>전날 관측까지 사용할게</b><p>전날 관측까지 · 부산 강서구 2025-01-01–2025-12-31 · 전체 유효 관측 365개 지역·일/365개 날짜를 검토했습니다. 기존 기상 선택·저장 범위의 목표90% 범위에 실제 관측 308/365개(84.4%)가 포함됐고, 평균 폭은 16.33µg/m³입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;26440&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;coverage&quot;,
+    &quot;reference&quot;: &quot;selected_weather&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>계산시간도 알려줘</b><p>기존 기상 모형은 저장 예측을 재생해 이번 추론시간을 측정하지 않았습니다. 시간이 측정된Timestral·비선형 회귀·선형 회귀·최신 관측 유지 중 방법을 고르거나 정확도 보기로 바꿔주세요.</p><p>확인 대기: {&#x27;cost&#x27;: &#x27;기존 기상 모형은 저장 예측을 재생해 이번 추론시간을 측정하지 않았습니다. 시간이 측정된Timestral·비선형 회귀·선형 회귀·최신 관측 유지 중 방법을 고르거나 정확도 보기로 바꿔주세요.&#x27;}</p></article><article><b>비선형 회귀로 볼게</b><p>6지역 PM 비선형 회귀·연구 보정 · 전날 관측까지의 별도CPU 측정은1건 중앙값9.14ms,24건 묶음9.26ms입니다. 요청 기간의 대기시간·금전적 운영비가 아니며 로딩·출처 검증·특징 생성·보정·LLM·화면은 제외합니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;26440&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;coverage&quot;,
+    &quot;reference&quot;: &quot;boosted_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;compute_cost&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><h2>R03</h2><article><b>남구2026년1월부터4월까지 PM2.5 예측 오차는?</b><p>어느 시도·시군구의 예측 정확도를 볼까요? 비교 기간은 보존했습니다.</p></article><article><b>부산 남구야</b><p>전날 관측까지 · 부산 남구 2026-01-01–2026-04-30 · 전체 유효 관측 120개 지역·일/120개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 6.31µg/m³, 제곱근 평균오차 8.58µg/m³, 실제 범위 포함률 88.3%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;26290&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>관측농도40인 날 미탐은?</b><p>농도값의 초과/이상/미만/이하 방향을 함께 알려주세요. 숫자만으로 채점 대상을 정하지 않습니다.</p><p>확인 대기: {&#x27;criteria&#x27;: &#x27;농도값의 초과/이상/미만/이하 방향을 함께 알려주세요. 숫자만으로 채점 대상을 정하지 않습니다.&#x27;}</p></article><article><b>관측농도40이상인 날이야</b><p>부산 남구 2026-01-01–2026-04-30 · 전날 관측까지 · Timestral PM·연구 보정의점예측이 40µg/m³ 이상이면 경보로 보는 후향 비교입니다. 전체120개 관측에서 실제 조건5건, 경보1건, 미탐5건, 오탐1건입니다. 조건 진입일은3건이며 이 중3건을 놓쳤습니다. 상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;26290&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 40.0,
+    &quot;operator&quot;: &quot;ge&quot;,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;decision&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 40.0,
+    &quot;operator&quot;: &quot;ge&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>상한 기준으로 볼게</b><p>부산 남구 2026-01-01–2026-04-30 · 전날 관측까지 · Timestral PM·연구 보정의상한이 40µg/m³ 이상이면 경보로 보는 후향 비교입니다. 전체120개 관측에서 실제 조건5건, 경보13건, 미탐2건, 오탐10건입니다. 조건 진입일은3건이며 이 중2건을 놓쳤습니다. 상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;26290&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 40.0,
+    &quot;operator&quot;: &quot;ge&quot;,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;decision&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 40.0,
+    &quot;operator&quot;: &quot;ge&quot;,
+    &quot;rule&quot;: &quot;upper&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><h2>R04</h2><article><b>충남 당진시2026년5월부터10월까지 PM2.5 오차를 알려줘</b><p>이6지역은2025-01-01~2026-04-30의 예측·관측 쌍을 보유합니다. 요청 기간을 잘라 계산하지 않습니다. 비교할 기간을 다시 알려주세요.</p><p>확인 대기: {&#x27;availability&#x27;: &#x27;이6지역은2025-01-01~2026-04-30의 예측·관측 쌍을 보유합니다. 요청 기간을 잘라 계산하지 않습니다. 비교할 기간을 다시 알려주세요.&#x27;}</p></article><article><b>2026년1월부터4월까지로 바꿀게</b><p>전날 관측까지 · 충남 당진시 2026-01-01–2026-04-30 · 전체 유효 관측 120개 지역·일/120개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 7.63µg/m³, 제곱근 평균오차 10.46µg/m³, 실제 범위 포함률 93.3%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;44270&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>NOx도 같은 조건으로</b><p>이 원장은PM2.5 관측·예측입니다. 다른 물질을PM2.5 점수로 대신 답하지 않습니다. 비교할 물질을 확인해 주세요.</p><p>확인 대기: {&#x27;pollutant&#x27;: &#x27;이 원장은PM2.5 관측·예측입니다. 다른 물질을PM2.5 점수로 대신 답하지 않습니다. 비교할 물질을 확인해 주세요.&#x27;}</p></article><article><b>PM2.5로 볼게</b><p>전날 관측까지 · 충남 당진시 2026-01-01–2026-04-30 · 전체 유효 관측 120개 지역·일/120개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 7.63µg/m³, 제곱근 평균오차 10.46µg/m³, 실제 범위 포함률 93.3%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;44270&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><h2>R05</h2><article><b>전남 여수시2025년 PM2.5 예측 오차는?</b><p>전날 관측까지 · 전남 여수시 2025-01-01–2025-12-31 · 전체 유효 관측 365개 지역·일/365개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 4.02µg/m³, 제곱근 평균오차 5.61µg/m³, 실제 범위 포함률 88.5%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;46130&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>2025년1·3·5월만 볼게</b><p>비교 기간이 여러 개이거나 떨어진 월입니다. 연속 기간 하나씩 알려주세요. 중간 날짜를 임의로 포함하지 않습니다.</p><p>확인 대기: {&#x27;date&#x27;: &#x27;비교 기간이 여러 개이거나 떨어진 월입니다. 연속 기간 하나씩 알려주세요. 중간 날짜를 임의로 포함하지 않습니다.&#x27;}</p></article><article><b>상한 기준의 미탐을 봐줘</b><p>비교 기간이 여러 개이거나 떨어진 월입니다. 연속 기간 하나씩 알려주세요. 중간 날짜를 임의로 포함하지 않습니다.</p><p>확인 대기: {&#x27;date&#x27;: &#x27;비교 기간이 여러 개이거나 떨어진 월입니다. 연속 기간 하나씩 알려주세요. 중간 날짜를 임의로 포함하지 않습니다.&#x27;}</p></article><article><b>2025년1월부터5월까지 볼게</b><p>전남 여수시 2025-01-01–2025-05-31 · 전날 관측까지 · Timestral PM·연구 보정의상한이 35µg/m³ 초과이면 경보로 보는 후향 비교입니다. 전체151개 관측에서 실제 조건4건, 경보23건, 미탐0건, 오탐19건입니다. 조건 진입일은2건이며 이 중0건을 놓쳤습니다. 상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;46130&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-05-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;decision&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;upper&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>관측자료가48시간 지연되면?</b><p>현재 같은 날짜로 검증한 입력 시점은 전날까지와 이틀 전까지입니다. 그보다 오래된 자료의 점수로 대신 계산하지 않습니다. 하루 지연 또는 전날 관측까지 중 골라주세요.</p><p>확인 대기: {&#x27;clock&#x27;: &#x27;현재 같은 날짜로 검증한 입력 시점은 전날까지와 이틀 전까지입니다. 그보다 오래된 자료의 점수로 대신 계산하지 않습니다. 하루 지연 또는 전날 관측까지 중 골라주세요.&#x27;}</p></article><article><b>선형 회귀로 바꿔줘</b><p>현재 같은 날짜로 검증한 입력 시점은 전날까지와 이틀 전까지입니다. 그보다 오래된 자료의 점수로 대신 계산하지 않습니다. 하루 지연 또는 전날 관측까지 중 골라주세요.</p><p>확인 대기: {&#x27;clock&#x27;: &#x27;현재 같은 날짜로 검증한 입력 시점은 전날까지와 이틀 전까지입니다. 그보다 오래된 자료의 점수로 대신 계산하지 않습니다. 하루 지연 또는 전날 관측까지 중 골라주세요.&#x27;}</p></article><article><b>전날 관측까지 사용할게</b><p>전남 여수시 2025-01-01–2025-05-31 · 전날 관측까지 · 지역별 PM 선형 회귀·연구 보정의상한이 35µg/m³ 초과이면 경보로 보는 후향 비교입니다. 전체151개 관측에서 실제 조건4건, 경보3건, 미탐3건, 오탐2건입니다. 조건 진입일은2건이며 이 중2건을 놓쳤습니다. 상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;46130&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-05-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;ridge_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;decision&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;upper&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><h2>R06</h2><article><b>충남 태안군2025년 PM2.5 예측 오차를 보여줘</b><p>전날 관측까지 · 충남 태안군 2025-01-01–2025-12-31 · 전체 유효 관측 360개 지역·일/360개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 4.59µg/m³, 제곱근 평균오차 6.57µg/m³, 실제 범위 포함률 93.6%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다. 유효 쌍이 없는 5개 지역·일은 제외했습니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;44825&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>관측농도1000초과인 날 포함률은?</b><p>전날 관측까지 · 충남 태안군 2025-01-01–2025-12-31 · 관측 1000µg/m³ 초과 0개 지역·일/0개 날짜를 검토했습니다. 해당 기준을 만족한 관측이 없어 이 기준의 오차·포함률을 채점하지 않습니다. 전체 관측의 좋은 점수로 대신 답하지 않습니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다. 유효 쌍이 없는 5개 지역·일은 제외했습니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;44825&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 1000.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;measure&quot;: &quot;coverage&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 1000.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>그 기준의 미탐과 오탐은?</b><p>충남 태안군 2025-01-01–2025-12-31 · 전날 관측까지 · Timestral PM·연구 보정의점예측이 1000µg/m³ 초과이면 경보로 보는 후향 비교입니다. 전체360개 관측에서 실제 조건0건, 경보0건, 미탐0건, 오탐0건입니다. 조건 진입일은0건이며 이 중0건을 놓쳤습니다. 상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;44825&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 1000.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;measure&quot;: &quot;coverage&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;decision&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 1000.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>전체 관측의 평균 오차로 바꿔줘</b><p>전날 관측까지 · 충남 태안군 2025-01-01–2025-12-31 · 전체 유효 관측 360개 지역·일/360개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 4.59µg/m³, 제곱근 평균오차 6.57µg/m³, 실제 범위 포함률 93.6%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다. 유효 쌍이 없는 5개 지역·일은 제외했습니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;44825&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 1000.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><h2>R07</h2><article><b>울산 남구2025년 관측자료가 하루 지연될 때 비선형 회귀 PM2.5 과소예측은?</b><p>하루 지연 가정 · 이틀 전 관측까지 · 울산 남구 2025-01-01–2025-12-31 · 전체 유효 관측 365개 지역·일/365개 날짜를 검토했습니다. 6지역 PM 비선형 회귀·연구 보정의 평균 편향은 -0.21µg/m³(음수는 과소예측), 과소예측 비율은 42.5%입니다. 과대예측 비율은 57.5%입니다. 목표90% 범위에 실제 관측 331/365개가 포함됐습니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;underprediction&quot;,
+    &quot;reference&quot;: &quot;boosted_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 2,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>서울 강남구로 바꿔줘</b><p>하루 지연 가정 · 이틀 전 관측까지의 동일 대상 비교입니다. 서울특별시 강남구 2025-01-01–2025-12-31 · 전체 유효 관측 354개 지역·일/354개 날짜를 검토했습니다. PM 비선형 회귀·연구 보정의 평균 편향은 +0.13µg/m³(음수는 과소예측), 과소예측 비율은 41.2%입니다. 과대예측 비율은 58.8%입니다. 목표90% 범위에 실제 관측 313/354개가 포함됐습니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다. 유효 쌍이 없는 11개 지역·일은 제외했습니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;underprediction&quot;,
+    &quot;reference&quot;: &quot;boosted_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 2,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;
+}</pre></details></article><article><b>다시 울산 남구로 볼게</b><p>하루 지연 가정 · 이틀 전 관측까지 · 울산 남구 2025-01-01–2025-12-31 · 전체 유효 관측 365개 지역·일/365개 날짜를 검토했습니다. 6지역 PM 비선형 회귀·연구 보정의 평균 편향은 -0.21µg/m³(음수는 과소예측), 과소예측 비율은 42.5%입니다. 과대예측 비율은 57.5%입니다. 목표90% 범위에 실제 관측 331/365개가 포함됐습니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;underprediction&quot;,
+    &quot;reference&quot;: &quot;boosted_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 2,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><h2>R08</h2><article><b>부산 남구2025년 PM2.5 예측 오차를 비교해줘</b><p>전날 관측까지 · 부산 남구 2025-01-01–2025-12-31 · 전체 유효 관측 365개 지역·일/365개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 4.27µg/m³, 제곱근 평균오차 6.08µg/m³, 실제 범위 포함률 87.9%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;26290&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>Chronos로 볼게</b><p>요청한 방법의 이번6지역 검증 원장이 없습니다. 다른 모델로 바꾸어 계산하지 않습니다. 지원하는 기준 방법을 알려주세요.</p><p>확인 대기: {&#x27;reference&#x27;: &#x27;요청한 방법의 이번6지역 검증 원장이 없습니다. 다른 모델로 바꾸어 계산하지 않습니다. 지원하는 기준 방법을 알려주세요.&#x27;}</p></article><article><b>2026년1월부터4월까지로 바꿔줘</b><p>요청한 방법의 이번6지역 검증 원장이 없습니다. 다른 모델로 바꾸어 계산하지 않습니다. 지원하는 기준 방법을 알려주세요.</p><p>확인 대기: {&#x27;reference&#x27;: &#x27;요청한 방법의 이번6지역 검증 원장이 없습니다. 다른 모델로 바꾸어 계산하지 않습니다. 지원하는 기준 방법을 알려주세요.&#x27;}</p></article><article><b>Timestral PM 단독으로 볼게</b><p>전날 관측까지 · 부산 남구 2026-01-01–2026-04-30 · 전체 유효 관측 120개 지역·일/120개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 6.31µg/m³, 제곱근 평균오차 8.58µg/m³, 실제 범위 포함률 88.3%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;26290&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><h2>R09</h2><article><b>검증한6개지역 전체2025년 PM2.5 예측 오차를 비교해줘</b><p>전날 관측까지 · 검증한6지역 전체 2025-01-01–2025-12-31 · 전체 유효 관측 2,185개 지역·일/365개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 4.75µg/m³, 제곱근 평균오차 6.72µg/m³, 실제 범위 포함률 89.9%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다. 유효 쌍이 없는 5개 지역·일은 제외했습니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;SIX_CASES&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>고농도 급상승일의 미탐은?</b><p>검증한6지역 전체 2025-01-01–2025-12-31 · 전날 관측까지 · Timestral PM·연구 보정의점예측이 35µg/m³ 초과이면 경보로 보는 후향 비교입니다. 전체2185개 관측에서 실제 조건76건, 경보36건, 미탐57건, 오탐17건입니다. 조건 진입일은41건이며 이 중40건을 놓쳤습니다. 상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;SIX_CASES&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;onset&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;decision&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>자료가 하루 지연되면?</b><p>검증한6지역 전체 2025-01-01–2025-12-31 · 하루 지연 가정 · 이틀 전 관측까지 · Timestral PM·연구 보정의점예측이 35µg/m³ 초과이면 경보로 보는 후향 비교입니다. 전체2185개 관측에서 실제 조건76건, 경보9건, 미탐73건, 오탐6건입니다. 조건 진입일은41건이며 이 중41건을 놓쳤습니다. 상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;SIX_CASES&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;onset&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 2,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;decision&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>그래프로 보여줘</b><p>하루 지연 가정 · 이틀 전 관측까지 · 검증한6지역 전체 2025-01-01–2025-12-31 · 전일 35µg/m³ 이하 → 당일 35µg/m³ 초과 41개 지역·일/30개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 22.66µg/m³, 제곱근 평균오차 24.26µg/m³, 실제 범위 포함률 46.3%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다. 유효 쌍이 없는 5개 지역·일은 제외했습니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;SIX_CASES&quot;,
+  &quot;review_start&quot;: &quot;2025-01-01&quot;,
+  &quot;review_end&quot;: &quot;2025-12-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;onset&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;series&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 2,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><h2>R10</h2><article><b>울산 남구2026년1월부터4월까지 PM2.5 예측 오차는?</b><p>전날 관측까지 · 울산 남구 2026-01-01–2026-04-30 · 전체 유효 관측 120개 지역·일/120개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 6.47µg/m³, 제곱근 평균오차 9.29µg/m³, 실제 범위 포함률 86.7%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>90% 확률이면 경보로 볼게</b><p>예측범위의 상한은 고농도 확률이 아닙니다. 검증된 초과확률 원장이 없어 확률 경보로 계산하지 않습니다. 점예측·상한·하한 중 비교할 규칙을 알려주세요.</p><p>확인 대기: {&#x27;decision&#x27;: &#x27;예측범위의 상한은 고농도 확률이 아닙니다. 검증된 초과확률 원장이 없어 확률 경보로 계산하지 않습니다. 점예측·상한·하한 중 비교할 규칙을 알려주세요.&#x27;}</p></article><article><b>부산 강서구로 바꿔줘</b><p>예측범위의 상한은 고농도 확률이 아닙니다. 검증된 초과확률 원장이 없어 확률 경보로 계산하지 않습니다. 점예측·상한·하한 중 비교할 규칙을 알려주세요.</p><p>확인 대기: {&#x27;decision&#x27;: &#x27;예측범위의 상한은 고농도 확률이 아닙니다. 검증된 초과확률 원장이 없어 확률 경보로 계산하지 않습니다. 점예측·상한·하한 중 비교할 규칙을 알려주세요.&#x27;}</p></article><article><b>확률 대신 상한 기준으로 검토할게</b><p>부산 강서구 2026-01-01–2026-04-30 · 전날 관측까지 · Timestral PM·연구 보정의상한이 35µg/m³ 초과이면 경보로 보는 후향 비교입니다. 전체120개 관측에서 실제 조건13건, 경보47건, 미탐1건, 오탐35건입니다. 조건 진입일은5건이며 이 중1건을 놓쳤습니다. 상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;26440&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;decision&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;upper&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><h2>R11</h2><article><b>부산 강서구2026년1월부터4월까지 PM2.5 과소예측은?</b><p>전날 관측까지 · 부산 강서구 2026-01-01–2026-04-30 · 전체 유효 관측 120개 지역·일/120개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 편향은 -0.81µg/m³(음수는 과소예측), 과소예측 비율은 52.5%입니다. 과대예측 비율은 47.5%입니다. 목표90% 범위에 실제 관측 109/120개가 포함됐습니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;26440&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;underprediction&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>주말만 볼게</b><p>요일·공휴일의 선택 조건은 이번 채점 기준에 아직 연결되지 않았습니다. 이 조건을 생략해 계산하지 않습니다. 별도 날짜 범위를 정하거나 전체 관측을 보겠다고 알려주세요.</p><p>확인 대기: {&#x27;criteria&#x27;: &#x27;요일·공휴일의 선택 조건은 이번 채점 기준에 아직 연결되지 않았습니다. 이 조건을 생략해 계산하지 않습니다. 별도 날짜 범위를 정하거나 전체 관측을 보겠다고 알려주세요.&#x27;}</p></article><article><b>이틀 전 관측까지 사용할게</b><p>요일·공휴일의 선택 조건은 이번 채점 기준에 아직 연결되지 않았습니다. 이 조건을 생략해 계산하지 않습니다. 별도 날짜 범위를 정하거나 전체 관측을 보겠다고 알려주세요.</p><p>확인 대기: {&#x27;criteria&#x27;: &#x27;요일·공휴일의 선택 조건은 이번 채점 기준에 아직 연결되지 않았습니다. 이 조건을 생략해 계산하지 않습니다. 별도 날짜 범위를 정하거나 전체 관측을 보겠다고 알려주세요.&#x27;}</p></article><article><b>전체 관측의 과소예측으로 볼게</b><p>하루 지연 가정 · 이틀 전 관측까지 · 부산 강서구 2026-01-01–2026-04-30 · 전체 유효 관측 120개 지역·일/120개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 편향은 -1.21µg/m³(음수는 과소예측), 과소예측 비율은 48.3%입니다. 과대예측 비율은 51.7%입니다. 목표90% 범위에 실제 관측 108/120개가 포함됐습니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;26440&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;underprediction&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 2,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><h2>R12</h2><article><b>충남 당진시2026년1월부터4월까지 PM2.5 오차는?</b><p>전날 관측까지 · 충남 당진시 2026-01-01–2026-04-30 · 전체 유효 관측 120개 지역·일/120개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 7.63µg/m³, 제곱근 평균오차 10.46µg/m³, 실제 범위 포함률 93.3%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;44270&quot;,
+  &quot;review_start&quot;: &quot;2026-01-01&quot;,
+  &quot;review_end&quot;: &quot;2026-04-30&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>3월만 볼게</b><p>전날 관측까지 · 충남 당진시 2026-03-01–2026-03-31 · 전체 유효 관측 31개 지역·일/31개 날짜를 검토했습니다. Timestral PM·연구 보정의 평균 절대오차 9.09µg/m³, 제곱근 평균오차 11.21µg/m³, 실제 범위 포함률 87.1%입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;44270&quot;,
+  &quot;review_start&quot;: &quot;2026-03-01&quot;,
+  &quot;review_end&quot;: &quot;2026-03-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;all&quot;,
+    &quot;threshold&quot;: null,
+    &quot;operator&quot;: null,
+    &quot;measure&quot;: &quot;error&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;summary&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;default&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>고농도일 포함률로 볼게</b><p>전날 관측까지 · 충남 당진시 2026-03-01–2026-03-31 · 관측 35µg/m³ 초과 12개 지역·일/12개 날짜를 검토했습니다. Timestral PM·연구 보정의 목표90% 범위에 실제 관측 10/12개(83.3%)가 포함됐고, 평균 폭은 42.98µg/m³입니다. 이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;44270&quot;,
+  &quot;review_start&quot;: &quot;2026-03-01&quot;,
+  &quot;review_end&quot;: &quot;2026-03-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;measure&quot;: &quot;coverage&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;accuracy&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>계산시간도 알려줘</b><p>Timestral PM·연구 보정 · 전날 관측까지의 별도CPU 측정은1건 중앙값23.13ms,24건 묶음82.59ms입니다. 요청 기간의 대기시간·금전적 운영비가 아니며 로딩·출처 검증·특징 생성·보정·LLM·화면은 제외합니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;44270&quot;,
+  &quot;review_start&quot;: &quot;2026-03-01&quot;,
+  &quot;review_end&quot;: &quot;2026-03-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;measure&quot;: &quot;coverage&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;compute_cost&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><article><b>미탐이 얼마나 있어?</b><p>충남 당진시 2026-03-01–2026-03-31 · 전날 관측까지 · Timestral PM·연구 보정의점예측이 35µg/m³ 초과이면 경보로 보는 후향 비교입니다. 전체31개 관측에서 실제 조건12건, 경보6건, 미탐8건, 오탐2건입니다. 조건 진입일은5건이며 이 중5건을 놓쳤습니다. 상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.</p><details><summary>계산 전달 조건</summary><pre>{
+  &quot;region&quot;: &quot;44270&quot;,
+  &quot;review_start&quot;: &quot;2026-03-01&quot;,
+  &quot;review_end&quot;: &quot;2026-03-31&quot;,
+  &quot;review_focus&quot;: {
+    &quot;subset&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;measure&quot;: &quot;coverage&quot;,
+    &quot;reference&quot;: &quot;timestral_pm&quot;,
+    &quot;view&quot;: &quot;high&quot;
+  },
+  &quot;input_clock&quot;: {
+    &quot;horizon&quot;: 1,
+    &quot;assumption&quot;: &quot;calendar_availability&quot;,
+    &quot;comparison_horizons&quot;: [
+      1,
+      2
+    ]
+  },
+  &quot;review_display&quot;: &quot;decision&quot;,
+  &quot;review_decision&quot;: {
+    &quot;event&quot;: &quot;absolute&quot;,
+    &quot;threshold&quot;: 35.0,
+    &quot;operator&quot;: &quot;gt&quot;,
+    &quot;rule&quot;: &quot;point&quot;,
+    &quot;view&quot;: &quot;summary&quot;,
+    &quot;basis&quot;: &quot;condition&quot;
+  },
+  &quot;review_evidence&quot;: &quot;regional6&quot;
+}</pre></details></article><h2>추가 검증과 한계</h2><p>관련 검사에는 등록 문장 외의95% 범위 재확인 유지, 연도만 있는 첫 미탐 질문, 하한·미만/이하 조건, 과거 분석 복원, 결과 재봉인 위조 거절, 원본 바이트 변경 감지, 독립 입력 폴더 복사도 포함합니다. 등록54발화 성공률을 일반 자유 문장이나 실제LLM 해석 성공률로 주장하지 않습니다. 여러 정책의 조건부 시행·예산·인과효과 연결과 고농도 시작 예측 개선은 계속 필요한 작업입니다.</p></html>

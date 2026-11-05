@@ -55,6 +55,7 @@ def period(text,previous=None):
 
 
 def requested(text,context):
+    if (context.get('topic')=='review' or re.search(r'20\d{2}\s*년',text)) and re.search(r'미탐|오탐|놓친|놓쳤|경보|재현율|적중률|포착률|상한|하한|점\s*예측',text):return True
     if re.search(r'내일|오늘|모레|기준일',text):return False
     full=list(re.finditer(FULL,text))
     if len(full)==1 and not re.search(r'정확|오차|편향|과소|과대|포함률|모델.*비교|Timestral',text,re.I) and context.get('topic')!='review' and not re.search(r'(?:부터|~).*월.*일',text[full[0].end():]):return False
@@ -64,6 +65,11 @@ def requested(text,context):
 
 
 def respond(state,text,resources,say):
+    from .regional_forecast_intake import should_handle,respond as regional_respond
+    if should_handle(state,text,resources):return regional_respond(state,text,resources,say)
+    if state['forecast_context'].pop('review_regional_mode',False):
+        for key in ('availability','cost','decision'):state['forecast_context'].get('review_issues',{}).pop(key,None)
+        if state['forecast_context'].get('review_display')=='decision':state['forecast_context']['review_display']='accuracy'
     from clicomap.planning.forecast_input_clock import recognizes as clock_requested
     if clock_requested(text) or state['forecast_context'].get('review_clock_mode') or state['forecast_context'].get('input_clock') or state['forecast_context'].get('focus_issue',{}).get('keys')==['input_clock']:
         from .forecast_input_clock_intake import respond as clock_respond

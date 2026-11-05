@@ -38,6 +38,9 @@ def series_figure(data):
 
 
 def basis(result,height=180):
+    if result['document'].get('version')=='question_forecast_review_v4':
+        from .regional_forecast_answer import basis as regional_basis
+        return regional_basis(result,height)
     if result['document'].get('version')=='question_forecast_review_v3':
         from .forecast_input_clock_answer import basis as clock_basis
         return clock_basis(result,height)
@@ -50,6 +53,9 @@ def basis(result,height=180):
 
 
 def render(result):
+    if result['document'].get('version')=='question_forecast_review_v4':
+        from .regional_forecast_answer import render as regional_render
+        return regional_render(result)
     if result['document'].get('version')=='question_forecast_review_v3':
         from .forecast_input_clock_answer import render as clock_render
         return clock_render(result)

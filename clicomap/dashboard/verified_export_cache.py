@@ -35,6 +35,15 @@ def checked(result,kind,engine_revision,content_digest):
 
 
 def _forecast_revision(result=None):
+    if result and result.get('document',{}).get('version')=='question_forecast_review_v4':
+        from clicomap.data_access.regional_forecast import source_revision
+        root=Path(__file__).resolve().parents[1]
+        code=['dashboard/verified_export_cache.py','data_access/regional_forecast.py','planning/documents.py',
+              'planning/forecast_input_clock.py','planning/regional_forecast_focus.py','planning/forecast_decision.py',
+              'planning/forecast_review_focus.py','reporting/regional_forecast.py','reporting/forecast_review.py',
+              'reporting/forecast_review_summary.py','reporting/conversation.py','assistant/conversation.py',
+              'assistant/conversation_models.py']
+        return ('regional_forecast_v4',tuple((name,sha256((root/name).read_bytes()).hexdigest()) for name in code),source_revision())
     if result and result.get('document',{}).get('version')=='question_forecast_review_v3':
         from clicomap.data_access.forecast_input_clock import source_revision as clock_revision
         from clicomap.data_access.paths import DataPaths

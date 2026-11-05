@@ -9,7 +9,7 @@ RESUME = '이전 정책 검토로 돌아가기'
 SAVED_POLICY_KEYS = ('fields','route','clarification','question','pending_recheck','pending_cost','pending_fixed_quantity',
                      'extraction','extraction_history','interpreter')
 SUBJECT = r'PM\s*2[.]5|초미세먼지|미세먼지|농도|대기질|고농도|급상승'
-PREDICT = r'예측|예상|전망|범위|내일|오늘|어떨|나빠|맞혔|맞췄|과소|과대|편향|오차|포함률|구간\s*점수|예보|확률|정확'
+PREDICT = r'예측|예상|전망|범위|내일|오늘|어떨|나빠|맞혔|맞췄|과소|과대|편향|오차|포함률|구간\s*점수|예보|확률|정확|미탐|오탐|놓친|놓쳤|경보'
 POLICY = (r'예산|지원금|규제|운행제한|운행\s*제한|가동\s*조정|청소차|살수|보일러\s*지원|집진|대중교통|시행|사업비|'
           r'정책의|(?:신규|새|제안한)\s*정책|정책\s*(?:효과|적용|후|하면)')
 
@@ -124,6 +124,9 @@ def try_respond(state, text, resources, *, today):
         return _say(s,'고농도일 포함률·과소예측·구간 폭·구간 점수와 계산비용을 함께 비교할 수 있습니다. '
                     '출력부 미세조정은 일부 기간의 범위를 소폭 개선했지만 급상승을 놓쳐 기본 모델을 유지했습니다. '
                     '모델 비교 화면에서 기간별 결과와 미세조정·추가 입력의 근거를 확인해 주세요.',[LATEST])
+    if review:
+        from .regional_forecast_intake import should_handle as regional_review
+        if regional_review(s,text,resources):return review_respond(s,text,resources,_say)
     if '확률' in text:
         context.update(topic='probability',navigate=True)
         return _say(s,'현재 연결된 하루별 자료는 예상 농도와 목표 90% 범위입니다. 이 정보만으로 특정 농도를 넘을 정확한 확률을 계산하지 않습니다. '
