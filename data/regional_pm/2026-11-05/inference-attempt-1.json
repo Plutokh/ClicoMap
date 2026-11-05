@@ -1,0 +1,9 @@
+{
+  "recorded_at": "2026-11-05T01:23:32.307577+00:00",
+  "exit_code": 1,
+  "stage": "import, before model load/inference",
+  "error": "ModuleNotFoundError: No module named pandas",
+  "cause": "regional_pm imported pandas eagerly, isolated Timestral environment intentionally lacks pandas",
+  "model_loaded": false,
+  "forecasts_written": false
+}

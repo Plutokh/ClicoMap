@@ -1,0 +1,5 @@
+{
+  "stage": "plot input loading, no image produced",
+  "error": "Installed plotting interpreter has matplotlib/pandas but lacks a parquet engine",
+  "remedy": "Export full paired CSV in .venv-policy, audit its numeric equivalence and use it for visualization."
+}

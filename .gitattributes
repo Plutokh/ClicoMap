@@ -302,3 +302,9 @@ tests/test_forecast_input_clock_service.py text eol=lf
 tests/test_forecast_input_clock_ui.py text eol=lf
 tests/test_forecast_input_clock.py text eol=lf
 docs/INPUT_CLOCK_CONVERSATION_2026-11-05.md text eol=lf
+data/regional_pm/2026-11-05/** -text -whitespace
+clicomap/research_validation/regional_pm.py text eol=lf
+scripts/research/compare_regional_pm.py text eol=lf
+scripts/research/report_regional_pm.py text eol=lf
+tests/test_regional_pm.py text eol=lf
+docs/REGIONAL_PM_VALIDATION_2026-11-05.md text eol=lf

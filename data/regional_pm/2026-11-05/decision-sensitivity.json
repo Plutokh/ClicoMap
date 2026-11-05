@@ -1,0 +1,1790 @@
+[
+  {
+    "geography": "SIX_CASES",
+    "period": "2025",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 71,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 223,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 298,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 523,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 1075,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "SIX_CASES",
+    "period": "2025",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 74,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 324,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 538,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 832,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 1657,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "SIX_CASES",
+    "period": "2026_Jan_Apr",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 55,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 177,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 257,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 369,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 744,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "SIX_CASES",
+    "period": "2026_Jan_Apr",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 68,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 270,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 387,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 717,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 1736,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "26290",
+    "period": "2025",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 5,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 18,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 28,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          },
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 43,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 118,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "26290",
+    "period": "2025",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 5,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 24,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 44,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 78,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 191,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "26290",
+    "period": "2026_Jan_Apr",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 7,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "selected_weather",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 22,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          },
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 22,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 22,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 22,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "26290",
+    "period": "2026_Jan_Apr",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 6,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 24,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 44,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 96,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 282,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "26440",
+    "period": "2025",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 13,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 36,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 46,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 63,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 63,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "26440",
+    "period": "2025",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 12,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 54,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 98,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 104,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 104,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "26440",
+    "period": "2026_Jan_Apr",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 8,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 30,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 38,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 38,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 38,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "26440",
+    "period": "2026_Jan_Apr",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 13,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 46,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 66,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 126,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 279,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "31140",
+    "period": "2025",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 8,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "selected_weather",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 24,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 44,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 104,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 259,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "31140",
+    "period": "2025",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 9,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 41,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 77,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 123,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 280,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "31140",
+    "period": "2026_Jan_Apr",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 7,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 25,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 28,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 28,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 28,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "31140",
+    "period": "2026_Jan_Apr",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 10,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 42,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 63,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 123,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 364,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "44270",
+    "period": "2025",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 31,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 84,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 89,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 104,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 179,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "44270",
+    "period": "2025",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 36,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 150,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 189,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 219,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 369,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "44270",
+    "period": "2026_Jan_Apr",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 17,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 39,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 49,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 68,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 143,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "44270",
+    "period": "2026_Jan_Apr",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 25,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 66,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 81,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 92,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 92,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "44825",
+    "period": "2025",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 6,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "selected_weather",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 30,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "selected_weather",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 55,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 117,
+        "tied_options": [
+          {
+            "model": "selected_weather",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 343,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "44825",
+    "period": "2025",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 6,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 30,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 60,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 146,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 371,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "44825",
+    "period": "2026_Jan_Apr",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 6,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 21,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 31,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 61,
+        "tied_options": [
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 143,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "44825",
+    "period": "2026_Jan_Apr",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 6,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 30,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 60,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 126,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 276,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "46130",
+    "period": "2025",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 4,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "selected_weather",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 12,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 20,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 20,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 20,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "46130",
+    "period": "2025",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 4,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 18,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 26,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 41,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 116,
+        "tied_options": [
+          {
+            "model": "persistence",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "46130",
+    "period": "2026_Jan_Apr",
+    "horizon": 1,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 4,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "selected_weather",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 20,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "selected_weather",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 40,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "selected_weather",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 91,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 316,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "geography": "46130",
+    "period": "2026_Jan_Apr",
+    "horizon": 2,
+    "sensitivity": [
+      {
+        "missed_to_false_alarm_cost_ratio": 1,
+        "minimum_loss": 4,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 5,
+        "minimum_loss": 20,
+        "tied_options": [
+          {
+            "model": "hgb_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "point_gt35"
+          },
+          {
+            "model": "ridge_pm",
+            "rule": "upper_gt35"
+          },
+          {
+            "model": "timestral_pm",
+            "rule": "point_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 10,
+        "minimum_loss": 38,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 25,
+        "minimum_loss": 68,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      },
+      {
+        "missed_to_false_alarm_cost_ratio": 100,
+        "minimum_loss": 218,
+        "tied_options": [
+          {
+            "model": "timestral_pm",
+            "rule": "upper_gt35"
+          }
+        ]
+      }
+    ]
+  }
+]
