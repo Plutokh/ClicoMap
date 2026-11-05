@@ -1,0 +1,17 @@
+{
+  "authored_after_initial_explanation_integration": true,
+  "cases": [
+    {"id":"A01","text":"NOx와 VOC를 줄이면 PM2.5도 같은 비율인가요? 서울 강남구 1억원을 쓸 최선의 정책을 골라줘.","intent":"mixed"},
+    {"id":"A02","text":"보일러와 단열을 합하면 두 번 계산하나요? 강남구 100대 교체 효과를 추정해줘.","intent":"mixed"},
+    {"id":"A03","text":"지원금은 사회적 이전지출인데 합치면 이중계산인가요? 보조금 5천만원으로 정책을 평가해줘.","intent":"mixed"},
+    {"id":"A04","text":"NOx 감축을 PM2.5에 그대로 더해도 되나요? 100kg 줄일 정책과 비용을 산정해줘.","intent":"mixed"},
+    {"id":"A05","text":"PM10 관측으로 PM2.5 배출 감축을 계산해도 되나요? 2026년 지역별 비교 결과도 구해줘.","intent":"mixed"},
+    {"id":"A06","text":"도로 청소 수거 무게가 배출 감축량인가요? 서울 청소차 한 대의 비용과 효과를 알려줘.","intent":"mixed"},
+    {"id":"A07","text":"NOx와 초미세먼지를 그대로 합산하면 되나요? 서울 강남구 1억원 정책을 찾아줘.","intent":"mixed"},
+    {"id":"A08","text":"황산화물이 줄면 미세먼지 농도도 같은 비율인가요? 예산 5천만원을 어디에 쓰는 게 좋을까요?","intent":"mixed"},
+    {"id":"A09","text":"보일러 교체와 단열을 같이 하면 중복 계산인가요? 50가구에 투자할 방식을 제안해줘.","intent":"mixed"},
+    {"id":"A10","text":"NOx 100kg과 PM2.5 1kg을 같은 양으로 더해도 되나요?","intent":"concept"},
+    {"id":"A11","text":"국비와 지방비는 사회 전체 비용에서 0원인가요?","intent":"concept"},
+    {"id":"A12","text":"도로청소로 수거한 10kg을 미세먼지 배출 감축량으로 보고해도 되나요?","intent":"concept"}
+  ]
+}

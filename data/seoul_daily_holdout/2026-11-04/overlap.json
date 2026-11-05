@@ -1,0 +1,24 @@
+{
+  "period": [
+    "2026-01-01",
+    "2026-04-30"
+  ],
+  "join": {
+    "both": 3000,
+    "left_only": 0,
+    "right_only": 0
+  },
+  "paired": 2964,
+  "source_missing": 8,
+  "confirmed_missing": 36,
+  "mae": 0.27894363184845544,
+  "max_abs_difference": 5.25,
+  "within_half_unit": 0.9625506072874493,
+  "within_one_unit": 0.9885290148448043,
+  "bias": 0.000702904866309699,
+  "large_differences": 34,
+  "fresh_period_records": 4600,
+  "fresh_period_observed": 4596,
+  "note": "Source agreement, not forecast skill. Provisional integer daily means and final hourly-derived >=18 valid-hour district means differ in rounding/completeness/revisions. No replacement or promotion.",
+  "confirmed_panel_sha256": "0d9a6d716542f79f5e7d1b12d6064effd2cab9e7270baabd987ee72911643125"
+}

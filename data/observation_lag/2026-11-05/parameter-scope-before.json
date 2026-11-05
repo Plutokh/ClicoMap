@@ -1,0 +1,8 @@
+{
+  "input": "버스만 효과 지연6개월이라는 뜻이야",
+  "before_focus": "both",
+  "actual_focus": "bus",
+  "expected_focus": "both",
+  "observed_failure": "Existing targeted test test_gradual_response_clarification_does_not_erase_evaluation_years loses boiler candidate. Parameter-scoped only was treated as candidate-scoped only.",
+  "new_lag_code_does_not_call_public_focus": true
+}

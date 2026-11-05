@@ -1,0 +1,35 @@
+{
+  "url": "http://127.0.0.1:8795/",
+  "viewport": [
+    1280,
+    720
+  ],
+  "actual_llm_api_calls": 0,
+  "key_material_read_by_agent": false,
+  "sequence": [
+    "AI로 문장 이해 끄기",
+    "강남구2026년5~10월 고농도 과소예측",
+    "주말만 비교해줘",
+    "2025년 전체는?",
+    "전체 관측의 평균 오차로 바꿔줘"
+  ],
+  "observed": {
+    "initial_high_pairs": 1,
+    "initial_bias": -28,
+    "initial_coverage_hits": 0,
+    "weekday_issue_preserved_on_date_only_reply": true,
+    "final_region": "11680",
+    "final_window": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "final_pairs": 357,
+    "final_mae_display": 5.89,
+    "final_coverage_display": "87.7%",
+    "automatic_result_navigation": true,
+    "controls_visible_without_outer_scroll": true
+  },
+  "download_validation": "Controls visible; JSON content equality checked for every computed automated audit result. No native browser download bytes retrieved.",
+  "history_scope": "Dedicated verification output root; existing source history files untouched.",
+  "screenshot_sha256": "ad7dc4c10cf94b8c89a4aa86936d15ff99156d097a44765443a16da20ea06e68"
+}

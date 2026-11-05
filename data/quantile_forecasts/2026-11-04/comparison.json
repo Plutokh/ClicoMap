@@ -1,0 +1,218 @@
+{
+  "protocol": {
+    "train_end": "2024-06-30",
+    "calibration_start": "2024-07-01",
+    "calibration_end": "2024-12-31",
+    "periods": {
+      "2025": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "2026_Jan_Apr": [
+        "2026-01-01",
+        "2026-04-30"
+      ]
+    },
+    "tree": {
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 80,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 59
+    },
+    "quantiles": [
+      0.05,
+      0.95
+    ],
+    "alpha": 0.1,
+    "threads": 4,
+    "sklearn": "1.9.0",
+    "correction": "per-region nonnegative split-conformal padding; finite-sample order statistic; chronological calibration, no exchangeability guarantee",
+    "interval_repair": "sort lower/upper and include separately trained point before calibration",
+    "gate": "Both periods: MAE noninferior, high-day coverage >= existing Timestral hybrid, interval score <= hybrid. Research only, no automatic promotion.",
+    "note": "All settings fixed before this fit. Both periods already inspected for earlier candidate research; not a fresh independent model-selection holdout."
+  },
+  "models": {
+    "2025": {
+      "baseline": {
+        "n": 88914,
+        "high_n": 11194,
+        "regions": 250,
+        "mae": 4.976947179163782,
+        "high_bias": -7.939511286922818,
+        "coverage": 0.8328728965543557,
+        "high_coverage": 0.5767676767676768,
+        "width": 16.432360011718174,
+        "interval_score": 31.497629340838902,
+        "alert_share": 0.38156863157622867,
+        "alert_recall": 0.9439203354297694,
+        "alert_precision": 0.30880584192439864
+      },
+      "boosted_conformal": {
+        "n": 88914,
+        "high_n": 11194,
+        "regions": 250,
+        "mae": 4.966802243602011,
+        "high_bias": -8.536925861800457,
+        "coverage": 0.817930688096434,
+        "high_coverage": 0.5,
+        "width": 16.070553534939915,
+        "interval_score": 33.129180117521045,
+        "alert_share": 0.3358979898141693,
+        "alert_recall": 0.8923745173745175,
+        "alert_precision": 0.33678839957035445
+      },
+      "boosted_quantile": {
+        "n": 88914,
+        "high_n": 11194,
+        "regions": 250,
+        "mae": 4.966802243602011,
+        "high_bias": -8.536925861800457,
+        "coverage": 0.8995648662458176,
+        "high_coverage": 0.8517614230903383,
+        "width": 20.40104852526834,
+        "interval_score": 25.674346451118158,
+        "alert_share": 0.4655367503052464,
+        "alert_recall": 0.96,
+        "alert_precision": 0.2638888888888889
+      },
+      "ridge_timestral": {
+        "n": 88914,
+        "high_n": 11194,
+        "regions": 250,
+        "mae": 4.976947179163782,
+        "high_bias": -7.939511286922818,
+        "coverage": 0.863013698630137,
+        "high_coverage": 0.8333333333333334,
+        "width": 21.13525212994634,
+        "interval_score": 28.69819869525567,
+        "alert_share": 0.5538154011890015,
+        "alert_recall": 0.9827586206896551,
+        "alert_precision": 0.21595124536301008
+      }
+    },
+    "2026_Jan_Apr": {
+      "baseline": {
+        "n": 29471,
+        "high_n": 7655,
+        "regions": 250,
+        "mae": 6.8099507233912355,
+        "high_bias": -8.028465984218176,
+        "coverage": 0.6916666666666667,
+        "high_coverage": 0.5185185185185185,
+        "width": 16.740655046941313,
+        "interval_score": 48.654980845591304,
+        "alert_share": 0.6413330770014182,
+        "alert_recall": 0.972972972972973,
+        "alert_precision": 0.4
+      },
+      "boosted_conformal": {
+        "n": 29471,
+        "high_n": 7655,
+        "regions": 250,
+        "mae": 6.546580372142522,
+        "high_bias": -7.745087747176479,
+        "coverage": 0.7,
+        "high_coverage": 0.5,
+        "width": 16.235454524308057,
+        "interval_score": 47.43744341712784,
+        "alert_share": 0.5626288553670536,
+        "alert_recall": 0.9444444444444444,
+        "alert_precision": 0.4444444444444444
+      },
+      "boosted_quantile": {
+        "n": 29471,
+        "high_n": 7655,
+        "regions": 250,
+        "mae": 6.546580372142522,
+        "high_bias": -7.745087747176479,
+        "coverage": 0.8907485875706215,
+        "high_coverage": 0.8492424242424242,
+        "width": 26.538158971267183,
+        "interval_score": 34.2183907746226,
+        "alert_share": 0.7547461385268583,
+        "alert_recall": 0.9725975975975976,
+        "alert_precision": 0.3413199426111908
+      },
+      "ridge_timestral": {
+        "n": 29471,
+        "high_n": 7655,
+        "regions": 250,
+        "mae": 6.8099507233912355,
+        "high_bias": -8.028465984218176,
+        "coverage": 0.8528110944527736,
+        "high_coverage": 0.92,
+        "width": 29.899586228341857,
+        "interval_score": 39.36693080244112,
+        "alert_share": 0.9352714275863261,
+        "alert_recall": 1.0,
+        "alert_precision": 0.26939799331103675
+      }
+    }
+  },
+  "timing": {
+    "features_seconds": 4.079561999998987,
+    "train_rows": 544438,
+    "predict_rows": 760500,
+    "point": {
+      "fit_seconds": 1.6588723000022583,
+      "predict_seconds": 1.4359158000006573,
+      "batch_rows": 250,
+      "warm_runs": 30,
+      "batch_median_seconds": 0.003326400001242291,
+      "batch_p95_seconds": 0.004595634998258901
+    },
+    "q05": {
+      "fit_seconds": 2.559703899998567,
+      "predict_seconds": 1.4639557000045897,
+      "batch_rows": 250,
+      "warm_runs": 30,
+      "batch_median_seconds": 0.0033371000026818365,
+      "batch_p95_seconds": 0.004395064996788278
+    },
+    "q95": {
+      "fit_seconds": 2.5907850000075996,
+      "predict_seconds": 1.3415907999878982,
+      "batch_rows": 250,
+      "warm_runs": 30,
+      "batch_median_seconds": 0.0032838499973877333,
+      "batch_p95_seconds": 0.004007245008688186
+    }
+  },
+  "gates": {
+    "2025": {
+      "mae": true,
+      "high_coverage": true,
+      "interval_score": true
+    },
+    "2026_Jan_Apr": {
+      "mae": true,
+      "high_coverage": false,
+      "interval_score": true
+    }
+  },
+  "gate_pass": false,
+  "raw_crossings": 0,
+  "inputs": {
+    "clicomap/data/processed/pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+    "clicomap/data/processed/weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+    "tmp/planning/regional-evidence/sources/airkorea-2026-reviewed.zip": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+    "clicomap/data/processed/station_boundary_crosswalk.parquet": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+    "clicomap/data/processed/era5_validation_2026/era5_sgg_daily_kst_2026-01_2026-02.csv": "a1cc88e61cd02bed8db85ccd57a0b9814a06e19f408797cf1ae878da506bf75d",
+    "tmp/planning/regional-evidence/spring-weather/era5_sgg_daily_kst_2026-03_2026-04.csv": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780",
+    "scripts/research/validate_timestral_hybrid.py": "eca7c33c5a6f0731ccb19868215510dfbdb07311d3d4201687429825b7d7e005",
+    "clicomap/pipeline/common.py": "66885d2490567fa6b0fde3345142f7d94eef7931b14ea5a50aeeeebe76a5bf51",
+    "clicomap/pipeline/observations.py": "c3387dadb596a8379942f6e78e314460167af2f010255d0ed8861e536e4e15d3",
+    "clicomap/research_validation/policy_reliability.py": "b38ff24abda8cd53c6ba062e677c32d3ba1e54c66d2a943a9052bd60f4185f6f"
+  },
+  "files": {
+    "protocol.json": "58bfac2d75173ec3c29a3999cbc100da3eaf82023ef9194d5279db29d880f876",
+    "raw_quantiles.parquet": "92f500f4e235094bdc097f0548bd9af5ee675d03db2949fc728992d4c9d5e908",
+    "forecasts.parquet": "90a0ff1e3e5b57cfa1c1de28bb9e3f6311f20e445752712b3909c4ebc36aee3a",
+    "regional_metrics.csv": "b8edeeb15783cc0a2d1f92f8e997ec2e2174b2c0a29f3e0848f96298e91d1818",
+    "calibration.csv": "31922a916be52660f96ba1f496e468637ff6cbbe2485ca5d20fe76fa9380e364",
+    "quarterly_metrics.csv": "4162b6d3701dae1d9d26dbe55dce42246d0ef3271b4ac3dd310153491d2941b9"
+  },
+  "working_cache_sha256": "0d9a6d716542f79f5e7d1b12d6064effd2cab9e7270baabd987ee72911643125"
+}

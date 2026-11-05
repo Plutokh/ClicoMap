@@ -1,0 +1,133 @@
+{
+  "version": "forecast_observed_covariates_v1",
+  "weather_rows": 3220,
+  "weather_start": "2018-01-01",
+  "weather_end": "2026-11-02",
+  "weather_station_count": 1,
+  "weather_locations": [
+    {
+      "LATITUDE": 37.5667,
+      "LONGITUDE": 126.9667,
+      "ELEVATION": 87.0
+    }
+  ],
+  "weather_fields_qualified": {
+    "temperature_c": 3211,
+    "dewpoint_c": 3211,
+    "sea_level_pressure_hpa": 3211,
+    "wind_speed_ms": 3205
+  },
+  "aligned_numeric_counts": {
+    "0": {
+      "temperature_c": 3209,
+      "dewpoint_c": 3209,
+      "sea_level_pressure_hpa": 3209,
+      "wind_speed_ms": 3203
+    },
+    "48": {
+      "temperature_c": 3207,
+      "dewpoint_c": 3207,
+      "sea_level_pressure_hpa": 3207,
+      "wind_speed_ms": 3201
+    }
+  },
+  "gas_rows": 22800,
+  "gas_numeric_counts": {
+    "no2": 7586,
+    "co": 7587,
+    "o3": 7598
+  },
+  "reused_gas_rows": 73050,
+  "overlap": {
+    "no2": {
+      "n": 1458,
+      "unit": "ppb",
+      "mean_absolute_difference": 0.034454008836501356,
+      "max_absolute_difference": 1.0624999999999964,
+      "p95_absolute_difference": 0.05000000000000071
+    },
+    "co": {
+      "n": 1445,
+      "unit": "ppm",
+      "mean_absolute_difference": 0.0026987605535898004,
+      "max_absolute_difference": 0.24181818181818182,
+      "p95_absolute_difference": 0.004999999999999949
+    },
+    "o3": {
+      "n": 1454,
+      "unit": "ppb",
+      "mean_absolute_difference": 0.03559022996287512,
+      "max_absolute_difference": 1.3727272727272766,
+      "p95_absolute_difference": 0.05000000000000071
+    }
+  },
+  "source_hashes": {
+    "raw/ssod/SSOD_KSI0000RKSL_2018.csv": "b312552e8af7577f910f0b303ff7fbaab1d56a96e68ecb7c5f091340e85491ed",
+    "raw/ssod/SSOD_KSI0000RKSL_2019.csv": "3d47ae6a7aa5e5c91a5241cd5a59c040fc59d08492650d8f568eb55ac3ae39f9",
+    "raw/ssod/SSOD_KSI0000RKSL_2020.csv": "624721ff73d0466e1808a43bea5c618aad19e1d947d25a52cf8574926fc4092e",
+    "raw/ssod/SSOD_KSI0000RKSL_2021.csv": "fe143240f6f4be36e81b46ad19482ee5868e5e16351c62eacd4606538063bf7a",
+    "raw/ssod/SSOD_KSI0000RKSL_2022.csv": "5587fba04013239129b1bba9190908255d1ffc778acf4c874b12e669d8fd383a",
+    "raw/ssod/SSOD_KSI0000RKSL_2023.csv": "5e91e48fdd3121ca0a499b74e18db2faa4bacce4bcfd1e92a3b9be7c2ae16ee9",
+    "raw/ssod/SSOD_KSI0000RKSL_2024.csv": "0c3e181d3f0ea1b7c1a3f52f47ed1e60710321af9fb92e2851bfd2a3b228af6a",
+    "raw/ssod/SSOD_KSI0000RKSL_2025.csv": "76df0e7fe7353306902ba5ca7034196636562ec1d2a3b34ded29d8d7ce8d8267",
+    "raw/ssod/SSOD_KSI0000RKSL_2026.csv": "19978d32b94e2067917b862dcba4882b06b6198b4c377f84f014d38ed36fc038",
+    "raw/seoul/no2-2026-01.json": "dae7ab293b88e7b1e1e7bef2d46b34047abc6edd6042a1b72bdf12d9e6e10667",
+    "raw/seoul/no2-2026-02.json": "21b205c8965ff8e47a7353b136a412c5937280b05c063207ba6450acc6c3ec43",
+    "raw/seoul/no2-2026-03.json": "6022f8acb4be7baaa3ad8888f4562448ee46a61cbd0246c585d3114badc91043",
+    "raw/seoul/no2-2026-04.json": "0e25944b9f53623658b55105b378dcd47d93b6c67e125db7e08116769493e816",
+    "raw/seoul/no2-2026-05.json": "87e9ab42ae7a27d682311f18d8d9b505301bb0932716009074200a7cf5a6a33e",
+    "raw/seoul/no2-2026-06.json": "b3b6b0e5a14477e9ceaf9e5a30ce72f06acfcbf4603a5210828dace41aa77091",
+    "raw/seoul/no2-2026-07.json": "357c0d1d6b858c2177be53a04c838291b8edc8b1441d83db78b8f5fae2d96f00",
+    "raw/seoul/no2-2026-08.json": "a2bc8e5201b5e06f82beae27e8540b69f79b6224896722b88493aee57759f27c",
+    "raw/seoul/no2-2026-09.json": "23309584d646c2c2b83a4a7c78a80020513ff2f1df3ae4dc286fbfbeb71598c7",
+    "raw/seoul/no2-2026-10.json": "986c01c561e37b9cda101077770ab3579ba65de51f004859e6e2396c625f7ff8",
+    "raw/seoul/co-2026-01.json": "511c4e027922ccccbfe019ab48468702fefc948d28f08ec0caead500937dbef4",
+    "raw/seoul/co-2026-02.json": "df92f6f8d1d15a2c5f4f674a8f7cc673108c6f315c42d44f93fcd20597fb4d96",
+    "raw/seoul/co-2026-03.json": "835b4b8755bf693119fa8dcb2ac5cde4619c4077cf6c9d62ea050be60b386e6c",
+    "raw/seoul/co-2026-04.json": "89614463ade25bfd0cad2b713ee9e471e0f57180039d31fd3e8254f54ad0cf3c",
+    "raw/seoul/co-2026-05.json": "f509a714b8c93ce8b5833b4cea8e6339d92609e6b8fdbd9d66a2a684f0f05464",
+    "raw/seoul/co-2026-06.json": "f2333406550cb730a93dae191de94d2e5bcb44495007c56e11e803f23925903d",
+    "raw/seoul/co-2026-07.json": "66054714fd670e9e94ace5ea2a32e615b05a603e673d96bf7ca6f5ece423e26e",
+    "raw/seoul/co-2026-08.json": "b8bcd02cab296bc999c07bfe7d4c1b8e5004c0d5fd2a32424eb5561050c51cb7",
+    "raw/seoul/co-2026-09.json": "d32768a09c7d5d9d6c4876185466e1e60ce25697c8369778a3a7cff70d5c3f28",
+    "raw/seoul/co-2026-10.json": "ce92363de352ffe101913b9786bd3baee819fb8cc8b7af1818fbf3192ee40387",
+    "raw/seoul/o3-2026-01.json": "f52262ea3204089a1e2d5166a578a72c4ea64601a6c806fdaa07de8216c33b5a",
+    "raw/seoul/o3-2026-02.json": "72922fedfe7849f4b63757da0c7afa3c5c54b56e12f05e142feb147044ad9a54",
+    "raw/seoul/o3-2026-03.json": "db64354a510d1bd2ae780b36a640eca399531e55453c110d47e32b150c4a694e",
+    "raw/seoul/o3-2026-04.json": "9dd0bc91f7c1722ac553516b98bc74ddb5f71d5ad64faa27dd7bd1300ba1b803",
+    "raw/seoul/o3-2026-05.json": "6913d1f8f032d045ba9d8f4acb3d3d572336225c4703eb30d67b4059de4184a7",
+    "raw/seoul/o3-2026-06.json": "74c86fc3225ec3a6ec22770ff2283528470766c7f1190bb5c15819aef2984029",
+    "raw/seoul/o3-2026-07.json": "16e49b22d6817ecc377a83c8429748bf42a309c26db604a8607214ecca898e36",
+    "raw/seoul/o3-2026-08.json": "53605cdc2c9033c95a50d96428b0e1fc0f32cb4bf9281f32eec0b32e83a9634a",
+    "raw/seoul/o3-2026-09.json": "765e5d8a772a5092069cd51ae14a51ce22723aef3fb2b5cc2e160dac5b182555",
+    "raw/seoul/o3-2026-10.json": "842af5021111568c6e024a649954e791a01388b68fb26ffa730b3e748cc15790",
+    "clicomap/data/processed/model_improvement/intraday_historic_lagged.parquet": "48b9eb5d1f701fb50bab5f0f8e9ca4aed328ff7b4f9032f421e1ff78165b926c"
+  },
+  "reference_gas_sha256": "fcc603139dc2629670f46bf4db8b24263e629a115bbface374c5b523b56dcddc",
+  "station_map_source_sha256": "5671167069ab23f74a14d175be4bc8bfa0951839c1f6d9a6afa74d287fe9a943",
+  "protocol_sha256": "2286d0b3bcc7d219216743c0642bc24f675a796464318e048f2c0e51c6718101",
+  "producer_sha256": "fe3d86e1261165e74240582f0243d7d47417493521439a3665bfd5d113109c59",
+  "parser_sha256": "53a199bbf6e7e416d0425fd8e1d8ec828f77525ce999ae1a5b776a22db00901b",
+  "no_model_promotion": true,
+  "policy_causality_validated": false,
+  "publication_times_verified": false,
+  "files": {
+    "seoul_gases_historic_2018_2025.parquet": "528647822337c28dd50b7143e1d8994ec6e7240343a1619e9abceb20dfbed268",
+    "seoul_gases_provisional_2026.parquet": "150115315bbc76342229b730fcb41064c17905e313a0c827851a7c39a582e59e",
+    "ssod_kst_context_delay0h.parquet": "8a8855ac83f8379a05791d77d4c1510e99f16ad81d80d7e9c5a1bc91fcce93c2",
+    "ssod_kst_context_delay48h.parquet": "fc3f0aca73cd3ac807db881e4ab3665b439bd677b5cbd72ab638b460d8571834",
+    "ssod_seoul_observed.parquet": "a9543cab8a3137ce90ba931065a86f81641ac573a2a6dbe2afec49bbec95f6ad"
+  },
+  "definitions": {
+    "seoul-candidates-2026.json": "293baf95e3cd9b34bcb20715415af2c1d6f94288de9ae0489ea98f91d1882248",
+    "ssod-index.html": "c87f9a9d37ca54b2ac5c5f04025524d8278e6d0e1ea64bcb98e77dcf7bc959af",
+    "ssod-index.receipt.json": "6799ed943ea921d36057819e6de2adef999b4e79b03d7e01e848fe8aec2e0ad6",
+    "ssod-inventory2026.receipt.json": "61827c588fbefcf2f803c933b923b43f727dd0c0756d3533c1f4ba9ff3605085",
+    "ssod-inventory2026.tar.gz": "79f3ad450ae9d67f1e30fbe66614ad48a430680cf5e1647b1a5ed2257ba45646",
+    "ssod-pdf.pdf": "eccad4331905479b9149ff66d3d970319be49f84156fdfb1c2d1bbc3707550a7",
+    "ssod-pdf.receipt.json": "d6a2c9adc235bf71df097a8584b3d1e8bb2356cad5b04f3e550c2b36c0b650aa",
+    "ssod-product.html": "edb3a968720ff4fe8811316bf75dae35429917220602d1bde9c2b9b55c1b25b0",
+    "ssod-product.receipt.json": "205a48f222b4939ee3a2fc2dab34c5c12b236fe5412ee0bca53b5798d0869e68",
+    "ssod-year2026list.html": "faa8f2f3291f6d8b8b7ff4303f12fac5ba62dc5fcf0fd3d6b09f9c1bd0cad2df"
+  }
+}

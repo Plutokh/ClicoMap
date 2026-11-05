@@ -1,0 +1,2862 @@
+{
+  "version": "pm_observation_lag_stress_v1",
+  "protocol_sha256": "92b759a600a86d320814612d69a76ce231dc68a8136f4ae51fe6b444749745fb",
+  "preparation": {
+    "protocol_sha256": "92b759a600a86d320814612d69a76ce231dc68a8136f4ae51fe6b444749745fb",
+    "files": {
+      "archived_h1.npy": "770fac917293e86ff46c9aa208f9e0dcb69c1fe02f9f5d00ec572ae72dea03da",
+      "contexts_h1.npy": "e614a4c6781e1b317e748aa3269edcc7ce3d729972de00395eca19ab91a6b9c6",
+      "contexts_h2.npy": "fab7ea8ccd2051a75ce36cd5c3b8f355fcbe7702a92ef2092223890937fe0ca2",
+      "features_h1.parquet": "97159c207e72c20c24069d96cebc2d3814125ea87bb66e8cfd39831438ff43ab",
+      "features_h2.parquet": "04d62bf277a80802e02e72a0050c24cda7a5952cea5978c3e8479d1bdb86893f",
+      "keys.parquet": "8cc631d0a5dcdd20057dc2acfa9dc6438ff900df0ea5d5e59be2dd4b45af8b04",
+      "pytest-cache/.gitignore": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
+      "pytest-cache/CACHEDIR.TAG": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
+      "pytest-cache/README.md": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+      "train_h1/11110.parquet": "f485ad84e487bc8cefc7f0a635cd7cc29cc4c3552e9874d2a713af7915b3bbf4",
+      "train_h1/11140.parquet": "5821e2e1ba4686c2e489bef091f34cfac7ec9e1b26c51b73f8ef113cf9fa526a",
+      "train_h1/11170.parquet": "6404939240b3f5932e343faab0157c6e4ef63056ec829733215e77ef732cc8ca",
+      "train_h1/11200.parquet": "07287961d5332c29c3a2920db5a798603c853ea467856d9eec6cfa2ca5287db4",
+      "train_h1/11215.parquet": "d8d163964a80cd1c37b6b2d281bce3fb004e82123d34241044e2513b0ed3b5c1",
+      "train_h1/11230.parquet": "83a6f717e04b28decb12e27681d32038540eeef7656909995222f7d73223b829",
+      "train_h1/11260.parquet": "48f66343acc5cb16f0348ef8659104404047763c4c7edbaa0d2ab5e974de025e",
+      "train_h1/11290.parquet": "34531ad82cf9f7d7996529f157d6bcb290a7a39135b3a8849c508ea2bdb6171e",
+      "train_h1/11305.parquet": "f977603e4fbb2b2de1aa634750d00fc99e7ed7f73d8e16a93997d362cfce86bc",
+      "train_h1/11320.parquet": "95ef8e3d11b232bea4657ea7999951202f9995d43267855cc63eb91377b12f5c",
+      "train_h1/11350.parquet": "38eb16e757b0b48177402753177b11705ec8baf382f902ee729863f7efc912c9",
+      "train_h1/11380.parquet": "b2c6309dc2e9004b774e0425864cf95e5280d2beceee4df7090a003b935f749d",
+      "train_h1/11410.parquet": "8f63cb3afe147cc805bc6fcd9a91e8a9b4388cb1cc3273a381087b52b5cffc26",
+      "train_h1/11440.parquet": "735a9ddcfb348213956012efa0bdf964dda7cd8a2ddeb732eb4484a1c6fa6c6f",
+      "train_h1/11470.parquet": "af60a07a0bc123da9180e2ed30ee6cdb31d3131e8951b9f447576236a9d67b72",
+      "train_h1/11500.parquet": "98c5572a5c09c313319f836dae54ad444d33dfcc126d9251f04d146027493971",
+      "train_h1/11530.parquet": "9525680677372b96946c5856fc6f72620f0b0a0757b83557f5485dd4584eb052",
+      "train_h1/11545.parquet": "0213be9502ca2532461746692f3c6a2a3fd941fb57eb053c291de1d8024ec7ab",
+      "train_h1/11560.parquet": "bfac54e24d035799f9cad60f1011ad63bd203e40bf843649388017eee58208f0",
+      "train_h1/11590.parquet": "cfae38213707efde6d34f26988de12698e0ef06e3d4cc02520eba3f4dbf08ec1",
+      "train_h1/11620.parquet": "0f16fadabd519ed23c2cac0295de39c1dd7684d4ffc841f0025099c5a8042de1",
+      "train_h1/11650.parquet": "6b4130644674708074c15f15a2f8abd44f2667f54ce59e55c1b12e534f74dd9a",
+      "train_h1/11680.parquet": "8bdef9e63a52cd40a99fd310e802235d846e545ae1d41b480cfd5403eed8a80e",
+      "train_h1/11710.parquet": "15d7e8e3239e582d338b7f99d12c712fe63356c3196ad5c4b656d4e15eb1745a",
+      "train_h1/11740.parquet": "96d0356df6535a72629e56f0f1164801e740756c33839e1685f854ca600dad34",
+      "train_h2/11110.parquet": "15808e6cc52a5c320288c755b6a404d2a98f42a591c6371b6c3dc6255725db91",
+      "train_h2/11140.parquet": "866dcf3730fb0598d8825891ca18a51e9043e8a58de1ab71161206ddc94d11e2",
+      "train_h2/11170.parquet": "3ced87e01b8f0a41054c69e7fe34ffee186947612824d5b93608acdf1c5e245d",
+      "train_h2/11200.parquet": "638352b03f46d7ecb04d285c90861500775977b990a92a816f0be5c046ba6177",
+      "train_h2/11215.parquet": "ad13a9bba2a5cf18758272fc322703472553ee3c5659bac80f48926fd576f61f",
+      "train_h2/11230.parquet": "e1e3ede14d59bfee820bc6eea40f97101debb0466d54afacb9e4942cc2e58457",
+      "train_h2/11260.parquet": "9bdf3ac586b8a3bacff179ef3995a5b2db92eddb0907d8e86e1cf7bedfdd0083",
+      "train_h2/11290.parquet": "2c33bc3772b0cbe26e6817dbfd48f15ff62f58c06b5da8c9f0edd066435b4f58",
+      "train_h2/11305.parquet": "831da50764a0e19394eade30de892a1bb2d511c523573e515a066f603ae21287",
+      "train_h2/11320.parquet": "3e1376eac5a6478c3ec8ac122cabc4a0b37645ef75c36957433021847afb9f51",
+      "train_h2/11350.parquet": "a039db2bab607c8106a4db1f5b778700364e954add09d3a57e3188fc53462934",
+      "train_h2/11380.parquet": "e7c60f84db056b515da2115bcf36765281c613ac12d940c60f1cf0c0d678ae89",
+      "train_h2/11410.parquet": "c67cc5b93b2ce9d10c9a531866ae12a14c20c22dc0a608ca2caee48b00a77ce8",
+      "train_h2/11440.parquet": "3b16b150a1fbe5292156bada345d116d03e78c46a05b5037fc3675ab9fb8425b",
+      "train_h2/11470.parquet": "b9708c0a53b6120e5d42829044abbf52342d66f975398b0f864374e0145f8124",
+      "train_h2/11500.parquet": "fa2d2a1cdbcf1689b0f20b68c3a582b91dd445f26a05af9fe693361cbeecb5c9",
+      "train_h2/11530.parquet": "2158385560ffd533da4c23051e43cddb6f6b69af97b64f7f5739265172d70751",
+      "train_h2/11545.parquet": "8ce5c1b7eca7362e86564381b601454861af0e8d528f45b6862f99fc456eda68",
+      "train_h2/11560.parquet": "2f19e6a46533d198cda06409349fd205bca0bebc1023f498380ca6a84b04f9aa",
+      "train_h2/11590.parquet": "00738343ad55bf425f299432003e568902ddfe294d507930d63a28bba3aff8a8",
+      "train_h2/11620.parquet": "27cde089382c309dc5c4bbee1f372276b604c37e4da193a560011ae1e6986758",
+      "train_h2/11650.parquet": "0f545a70393f512e4a84ee9af60118f424d72f39c6a456f43dca515e9069e74c",
+      "train_h2/11680.parquet": "1c7ea1222eb7a0d79b8562c5d3b4c3b943ce1e8e31a20bda13fe01dbc242b675",
+      "train_h2/11710.parquet": "7803ce6d55de2e693d80fa147c05abd291036facb99b40b190c577c7e2dc9112",
+      "train_h2/11740.parquet": "caca6941f8d44c45ede4d4511138ef10c0daaa8d2cee89675630595ca7da3aa6",
+      "pytest-cache/v/cache/nodeids": "697fda5112c625f6adb7df92dbdf5a369a18c8e17ccbe92b6528700465376dd0"
+    },
+    "sources": {
+      "tmp/planning/quantile61/panel.parquet": "0d9a6d716542f79f5e7d1b12d6064effd2cab9e7270baabd987ee72911643125",
+      "data/seoul_daily_holdout/2026-11-04/seoul_pm25_daily_provisional_2026_01_10.parquet": "a93a890fd14556ac9efe147c6cccd02f39538272bdaa8b3e0a30b477d15b9f21"
+    },
+    "dependencies": {
+      "clicomap/data/processed/pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+      "clicomap/data/processed/weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+      "tmp/planning/regional-evidence/sources/airkorea-2026-reviewed.zip": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+      "clicomap/data/processed/station_boundary_crosswalk.parquet": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+      "clicomap/data/processed/era5_validation_2026/era5_sgg_daily_kst_2026-01_2026-02.csv": "a1cc88e61cd02bed8db85ccd57a0b9814a06e19f408797cf1ae878da506bf75d",
+      "tmp/planning/regional-evidence/spring-weather/era5_sgg_daily_kst_2026-03_2026-04.csv": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780",
+      "scripts/research/validate_timestral_hybrid.py": "eca7c33c5a6f0731ccb19868215510dfbdb07311d3d4201687429825b7d7e005",
+      "clicomap/pipeline/common.py": "66885d2490567fa6b0fde3345142f7d94eef7931b14ea5a50aeeeebe76a5bf51",
+      "clicomap/pipeline/observations.py": "c3387dadb596a8379942f6e78e314460167af2f010255d0ed8861e536e4e15d3",
+      "clicomap/research_validation/policy_reliability.py": "b38ff24abda8cd53c6ba062e677c32d3ba1e54c66d2a943a9052bd60f4185f6f"
+    },
+    "regions": [
+      "11110",
+      "11140",
+      "11170",
+      "11200",
+      "11215",
+      "11230",
+      "11260",
+      "11290",
+      "11305",
+      "11320",
+      "11350",
+      "11380",
+      "11410",
+      "11440",
+      "11470",
+      "11500",
+      "11530",
+      "11545",
+      "11560",
+      "11590",
+      "11620",
+      "11650",
+      "11680",
+      "11710",
+      "11740"
+    ],
+    "counts": {
+      "2025": {
+        "pairs": 8646,
+        "dates": 365
+      },
+      "2026_Jan_Apr": {
+        "pairs": 2930,
+        "dates": 120
+      },
+      "2026_May_Oct": {
+        "pairs": 4590,
+        "dates": 184
+      },
+      "calibration": {
+        "pairs": 4456,
+        "dates": 184
+      }
+    },
+    "omitted": [
+      {
+        "region": "11110",
+        "date": "2024-11-09",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11110",
+        "date": "2025-03-02",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11110",
+        "date": "2025-07-26",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11110",
+        "date": "2025-08-24",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11110",
+        "date": "2025-10-23",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11110",
+        "date": "2026-02-12",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11140",
+        "date": "2024-07-14",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11140",
+        "date": "2024-07-26",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11140",
+        "date": "2024-08-31",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11140",
+        "date": "2025-01-07",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11140",
+        "date": "2025-07-17",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11140",
+        "date": "2025-08-03",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11140",
+        "date": "2025-08-14",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11170",
+        "date": "2024-08-16",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11170",
+        "date": "2025-01-16",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11170",
+        "date": "2025-05-18",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11170",
+        "date": "2025-07-05",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11170",
+        "date": "2025-08-14",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11170",
+        "date": "2026-01-17",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11200",
+        "date": "2025-01-18",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11200",
+        "date": "2025-08-02",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11200",
+        "date": "2026-02-08",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11215",
+        "date": "2025-01-16",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11215",
+        "date": "2025-08-02",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11215",
+        "date": "2026-01-15",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11230",
+        "date": "2024-07-27",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11230",
+        "date": "2024-11-07",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11230",
+        "date": "2025-07-26",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11230",
+        "date": "2025-08-24",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11230",
+        "date": "2025-10-18",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11260",
+        "date": "2024-11-02",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11260",
+        "date": "2024-11-09",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11260",
+        "date": "2025-07-27",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11260",
+        "date": "2025-08-23",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11260",
+        "date": "2025-09-10",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11260",
+        "date": "2025-10-23",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11260",
+        "date": "2026-05-08",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11290",
+        "date": "2024-10-12",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11290",
+        "date": "2024-10-24",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11290",
+        "date": "2024-11-20",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11290",
+        "date": "2025-08-13",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11290",
+        "date": "2025-09-06",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11290",
+        "date": "2025-09-13",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11290",
+        "date": "2026-01-10",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11305",
+        "date": "2024-08-04",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11305",
+        "date": "2024-10-02",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11305",
+        "date": "2025-04-23",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11305",
+        "date": "2025-07-17",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11305",
+        "date": "2025-07-24",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11305",
+        "date": "2025-08-22",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11305",
+        "date": "2025-11-15",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11305",
+        "date": "2026-10-20",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11320",
+        "date": "2024-09-08",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11320",
+        "date": "2025-03-21",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11320",
+        "date": "2025-04-05",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11320",
+        "date": "2025-06-14",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11320",
+        "date": "2025-08-31",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11320",
+        "date": "2025-11-02",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11320",
+        "date": "2026-05-02",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11350",
+        "date": "2024-08-15",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11350",
+        "date": "2025-03-26",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11350",
+        "date": "2025-06-28",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11350",
+        "date": "2025-07-25",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11350",
+        "date": "2025-08-23",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11380",
+        "date": "2025-01-18",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11380",
+        "date": "2025-02-05",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11380",
+        "date": "2025-03-11",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11380",
+        "date": "2025-03-20",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11380",
+        "date": "2025-10-23",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11380",
+        "date": "2026-01-17",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11380",
+        "date": "2026-01-22",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11410",
+        "date": "2025-02-14",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11410",
+        "date": "2025-03-13",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11410",
+        "date": "2025-08-14",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11410",
+        "date": "2026-03-14",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11440",
+        "date": "2024-07-25",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11440",
+        "date": "2024-11-07",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11440",
+        "date": "2024-12-25",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11440",
+        "date": "2025-08-15",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11440",
+        "date": "2025-10-03",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11440",
+        "date": "2025-10-18",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11440",
+        "date": "2026-02-09",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11470",
+        "date": "2024-08-10",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11470",
+        "date": "2025-06-19",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11470",
+        "date": "2025-06-26",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11470",
+        "date": "2025-08-16",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11500",
+        "date": "2024-08-02",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11500",
+        "date": "2024-10-31",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11500",
+        "date": "2025-08-09",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11500",
+        "date": "2025-09-19",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11500",
+        "date": "2025-10-02",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11530",
+        "date": "2024-08-31",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11530",
+        "date": "2024-10-18",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11530",
+        "date": "2025-03-20",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11530",
+        "date": "2025-04-24",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11530",
+        "date": "2025-08-31",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11530",
+        "date": "2025-12-05",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11530",
+        "date": "2026-04-09",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11530",
+        "date": "2026-04-16",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11545",
+        "date": "2024-08-08",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11545",
+        "date": "2025-07-02",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11545",
+        "date": "2025-07-19",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11545",
+        "date": "2025-08-07",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11545",
+        "date": "2026-01-10",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11560",
+        "date": "2024-07-20",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11560",
+        "date": "2024-10-24",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11560",
+        "date": "2025-08-10",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11560",
+        "date": "2025-09-04",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11560",
+        "date": "2025-09-13",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11560",
+        "date": "2025-10-19",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11560",
+        "date": "2026-01-13",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11590",
+        "date": "2024-08-02",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11590",
+        "date": "2025-01-13",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11590",
+        "date": "2025-06-28",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11590",
+        "date": "2025-08-21",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11620",
+        "date": "2024-08-25",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11620",
+        "date": "2024-08-29",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11620",
+        "date": "2025-06-19",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11620",
+        "date": "2025-06-25",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11620",
+        "date": "2025-07-24",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11620",
+        "date": "2025-08-01",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11620",
+        "date": "2025-08-08",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11650",
+        "date": "2024-10-25",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11650",
+        "date": "2025-03-06",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11650",
+        "date": "2025-03-19",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11650",
+        "date": "2025-03-29",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11650",
+        "date": "2025-09-07",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11650",
+        "date": "2026-03-28",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11650",
+        "date": "2026-04-04",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11680",
+        "date": "2024-08-09",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11680",
+        "date": "2024-08-25",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11680",
+        "date": "2025-07-10",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11680",
+        "date": "2025-07-26",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11680",
+        "date": "2025-08-08",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11710",
+        "date": "2025-01-18",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11710",
+        "date": "2025-08-03",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11710",
+        "date": "2025-10-17",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11710",
+        "date": "2026-01-17",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11710",
+        "date": "2026-01-22",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11740",
+        "date": "2024-07-14",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11740",
+        "date": "2024-09-06",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11740",
+        "date": "2024-10-19",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11740",
+        "date": "2025-06-26",
+        "missing_horizons": [
+          2
+        ]
+      },
+      {
+        "region": "11740",
+        "date": "2025-08-07",
+        "missing_horizons": [
+          2
+        ]
+      }
+    ],
+    "original_keys": 20766,
+    "retained_keys": 20622,
+    "seconds": 44.092768200003775,
+    "feature_producer_sha256": "f9b815fc48371fe760047a563a34b2b482924f6b56d6ecaee0a0e8d374c47730",
+    "producer_sha256": "4b751f2643bbe1c0e226d798dcff4eb4197e752b864c23de09f8acf144f4f931"
+  },
+  "fit": {
+    "protocol_sha256": "92b759a600a86d320814612d69a76ce231dc68a8136f4ae51fe6b444749745fb",
+    "preparation_sha256": "8b4289251d46eddea6cdc0687cc1207dfdfbfecd50be470e052f8208fbe40f77",
+    "files": {
+      "cheap_raw.parquet": "ea80d6832a88ca0495cbcdaa06d7d6586584c80a28d902c60bc3e95a1654371c",
+      "models.joblib": "405f04bbd8e6f4dd293fbe0237bd4223bb88322b95ba58a35dbadc059c064f45"
+    },
+    "timing": {
+      "1": {
+        "seconds": 0.8692634000035468,
+        "train_rows": 57845,
+        "min_target": "2018-01-02",
+        "max_target": "2024-06-30",
+        "parameters_reused": true
+      },
+      "2": {
+        "seconds": 4.3741325000009965,
+        "train_rows": 57610,
+        "min_target": "2018-01-03",
+        "max_target": "2024-06-30",
+        "parameters_reused": false
+      }
+    },
+    "producer_sha256": "4b751f2643bbe1c0e226d798dcff4eb4197e752b864c23de09f8acf144f4f931"
+  },
+  "inference": {
+    "protocol_sha256": "92b759a600a86d320814612d69a76ce231dc68a8136f4ae51fe6b444749745fb",
+    "preparation_sha256": "8b4289251d46eddea6cdc0687cc1207dfdfbfecd50be470e052f8208fbe40f77",
+    "files": {
+      "timestral_h1.npy": "770fac917293e86ff46c9aa208f9e0dcb69c1fe02f9f5d00ec572ae72dea03da",
+      "timestral_h2.npy": "0ab42f1b7f8a8e9ce26477743aa4c8c034bd0616f3a97316b03f53d54200b3e9"
+    },
+    "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+    "config_sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+    "source": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+    "model_load_seconds": 0.3065485999977682,
+    "timing": {
+      "1": 0.2870967000199016,
+      "2": 83.1751765999943
+    },
+    "replay": {
+      "cases": 24,
+      "maximum_absolute_difference": 1.1444091796875e-05,
+      "tolerance": 0.0001
+    },
+    "parameter_updates": false,
+    "levels": [
+      0.01,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      0.99
+    ],
+    "producer_sha256": "18b03adcb851910a63affe5cf69fda01579dffb88165b52abc1aa6ef006818c5"
+  },
+  "scores": [
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "hgb_pm",
+      "subset": "all",
+      "n": 8646,
+      "dates": 365,
+      "mae": 6.374751584911998,
+      "rmse": 9.063446437428727,
+      "bias": 0.16639201465763245,
+      "under_rate": 0.45165394402035625,
+      "over_rate": 0.5483460559796438,
+      "coverage": 0.9088595882489012,
+      "hits": 7858,
+      "width": 26.403779361779176,
+      "interval_score": 33.367467777023776
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "hgb_pm",
+      "subset": "high35",
+      "n": 843,
+      "dates": 68,
+      "mae": 15.33180268324246,
+      "rmse": 18.33361265231962,
+      "bias": -14.719764838131587,
+      "under_rate": 0.9371293001186239,
+      "over_rate": 0.06287069988137604,
+      "coverage": 0.797153024911032,
+      "hits": 672,
+      "width": 44.38064343107324,
+      "interval_score": 84.79939743536264
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "hgb_pm",
+      "subset": "P80",
+      "n": 1370,
+      "dates": 97,
+      "mae": 12.392151360513106,
+      "rmse": 15.483216032097763,
+      "bias": -11.524439302745808,
+      "under_rate": 0.8912408759124087,
+      "over_rate": 0.10875912408759124,
+      "coverage": 0.8204379562043795,
+      "hits": 1124,
+      "width": 40.33519912476924,
+      "interval_score": 69.62170386335949
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "hgb_pm",
+      "subset": "onset35",
+      "n": 401,
+      "dates": 44,
+      "mae": 17.238175471848788,
+      "rmse": 19.62650981719811,
+      "bias": -17.238175471848788,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.655860349127182,
+      "hits": 263,
+      "width": 35.73149812697112,
+      "interval_score": 106.76026360166425
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "persistence",
+      "subset": "all",
+      "n": 8646,
+      "dates": 365,
+      "mae": 7.074046520926508,
+      "rmse": 10.101864806107738,
+      "bias": 0.01857637905330805,
+      "under_rate": 0.5395558639833449,
+      "over_rate": 0.4582465880175804,
+      "coverage": 0.8664122137404581,
+      "hits": 7491,
+      "width": 25.023153501912493,
+      "interval_score": 46.06635777119966
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "persistence",
+      "subset": "high35",
+      "n": 843,
+      "dates": 68,
+      "mae": 13.321181617378796,
+      "rmse": 16.667671587468263,
+      "bias": -8.682977992303748,
+      "under_rate": 0.7841043890865955,
+      "over_rate": 0.2158956109134045,
+      "coverage": 0.597864768683274,
+      "hits": 504,
+      "width": 27.502730271258816,
+      "interval_score": 101.60722329057467
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "persistence",
+      "subset": "P80",
+      "n": 1370,
+      "dates": 97,
+      "mae": 12.044276243330886,
+      "rmse": 15.238558995742695,
+      "bias": -7.016651164265162,
+      "under_rate": 0.7605839416058394,
+      "over_rate": 0.23941605839416058,
+      "coverage": 0.6343065693430657,
+      "hits": 869,
+      "width": 27.327736882814634,
+      "interval_score": 86.93823697612802
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "persistence",
+      "subset": "onset35",
+      "n": 401,
+      "dates": 44,
+      "mae": 17.26752403430288,
+      "rmse": 19.62165136423952,
+      "bias": -17.26752403430288,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.4164588528678304,
+      "hits": 167,
+      "width": 27.43828786775767,
+      "interval_score": 132.43987340138264
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "ridge_pm",
+      "subset": "all",
+      "n": 8646,
+      "dates": 365,
+      "mae": 6.473289583815058,
+      "rmse": 8.919871694345392,
+      "bias": 0.6793830037350216,
+      "under_rate": 0.43245431413370344,
+      "over_rate": 0.5675456858662965,
+      "coverage": 0.8366874855424474,
+      "hits": 7234,
+      "width": 21.508252354724718,
+      "interval_score": 42.05958529344266
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "ridge_pm",
+      "subset": "high35",
+      "n": 843,
+      "dates": 68,
+      "mae": 13.854330954070726,
+      "rmse": 16.782349165796198,
+      "bias": -13.291635552688867,
+      "under_rate": 0.9217081850533808,
+      "over_rate": 0.07829181494661921,
+      "coverage": 0.4483985765124555,
+      "hits": 378,
+      "width": 22.33505833901532,
+      "interval_score": 119.03991050495729
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "ridge_pm",
+      "subset": "P80",
+      "n": 1370,
+      "dates": 97,
+      "mae": 11.40634225598033,
+      "rmse": 14.314936696491765,
+      "bias": -10.253551438797292,
+      "under_rate": 0.8678832116788321,
+      "over_rate": 0.13211678832116788,
+      "coverage": 0.5605839416058395,
+      "hits": 768,
+      "width": 22.19012740827863,
+      "interval_score": 89.04250758971337
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "ridge_pm",
+      "subset": "onset35",
+      "n": 401,
+      "dates": 44,
+      "mae": 16.514645401487765,
+      "rmse": 18.944065505716527,
+      "bias": -16.514645401487765,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.27680798004987534,
+      "hits": 111,
+      "width": 22.33085343230781,
+      "interval_score": 148.4431788668456
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "timestral_pm",
+      "subset": "all",
+      "n": 8646,
+      "dates": 365,
+      "mae": 6.67063503236387,
+      "rmse": 9.545191263120639,
+      "bias": -0.8076490478210604,
+      "under_rate": 0.5223224612537589,
+      "over_rate": 0.477677538746241,
+      "coverage": 0.9282905389775619,
+      "hits": 8026,
+      "width": 29.69537974997804,
+      "interval_score": 36.87705417137775
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "timestral_pm",
+      "subset": "high35",
+      "n": 843,
+      "dates": 68,
+      "mae": 16.059398138856913,
+      "rmse": 19.592014348617976,
+      "bias": -15.133751621991873,
+      "under_rate": 0.9240806642941874,
+      "over_rate": 0.07591933570581258,
+      "coverage": 0.8042704626334519,
+      "hits": 678,
+      "width": 45.347208996394805,
+      "interval_score": 91.85046482709933
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "timestral_pm",
+      "subset": "P80",
+      "n": 1370,
+      "dates": 97,
+      "mae": 13.613252479690212,
+      "rmse": 16.9258291643031,
+      "bias": -12.072238281845593,
+      "under_rate": 0.8883211678832117,
+      "over_rate": 0.11167883211678832,
+      "coverage": 0.8313868613138686,
+      "hits": 1139,
+      "width": 42.156354148120876,
+      "interval_score": 74.28296830711359
+    },
+    {
+      "period": "2025",
+      "horizon": 1,
+      "model": "timestral_pm",
+      "subset": "onset35",
+      "n": 401,
+      "dates": 44,
+      "mae": 19.781436469981585,
+      "rmse": 22.00364539233103,
+      "bias": -19.781436469981585,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.6633416458852868,
+      "hits": 266,
+      "width": 36.16334505165707,
+      "interval_score": 116.37426516523873
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "hgb_pm",
+      "subset": "all",
+      "n": 8646,
+      "dates": 365,
+      "mae": 8.356936424775986,
+      "rmse": 11.550233812110477,
+      "bias": -0.17500702998365655,
+      "under_rate": 0.42424242424242425,
+      "over_rate": 0.5757575757575758,
+      "coverage": 0.8933610918343743,
+      "hits": 7724,
+      "width": 32.41272866558485,
+      "interval_score": 42.76352195246839
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "hgb_pm",
+      "subset": "high35",
+      "n": 843,
+      "dates": 68,
+      "mae": 24.266352697092653,
+      "rmse": 27.401801452543033,
+      "bias": -24.266352697092653,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.6180308422301305,
+      "hits": 521,
+      "width": 43.02530461328895,
+      "interval_score": 125.88576609162385
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "hgb_pm",
+      "subset": "P80",
+      "n": 1370,
+      "dates": 97,
+      "mae": 18.898396362969102,
+      "rmse": 22.61560434097568,
+      "bias": -18.77977432058186,
+      "under_rate": 0.9868613138686131,
+      "over_rate": 0.013138686131386862,
+      "coverage": 0.7343065693430657,
+      "hits": 1006,
+      "width": 41.33757047320233,
+      "interval_score": 94.3185608107124
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "hgb_pm",
+      "subset": "onset35",
+      "n": 401,
+      "dates": 44,
+      "mae": 21.686025735436345,
+      "rmse": 24.165999497866878,
+      "bias": -21.686025735436345,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.5511221945137157,
+      "hits": 221,
+      "width": 38.372041172885446,
+      "interval_score": 128.25711089567304
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "persistence",
+      "subset": "all",
+      "n": 8646,
+      "dates": 365,
+      "mae": 10.233302538255954,
+      "rmse": 14.142547165428335,
+      "bias": 0.07581121268059257,
+      "under_rate": 0.511913023363405,
+      "over_rate": 0.4854267869535045,
+      "coverage": 0.8460559796437659,
+      "hits": 7315,
+      "width": 30.932005125137934,
+      "interval_score": 63.92557483332548
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "persistence",
+      "subset": "high35",
+      "n": 843,
+      "dates": 68,
+      "mae": 20.899182834347577,
+      "rmse": 25.415879105818362,
+      "bias": -17.126304284252562,
+      "under_rate": 0.8801897983392646,
+      "over_rate": 0.11981020166073547,
+      "coverage": 0.531435349940688,
+      "hits": 448,
+      "width": 34.30293516161147,
+      "interval_score": 176.06301579822002
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "persistence",
+      "subset": "P80",
+      "n": 1370,
+      "dates": 97,
+      "mae": 18.34636507746097,
+      "rmse": 22.53566848480199,
+      "bias": -13.539773986334808,
+      "under_rate": 0.8467153284671532,
+      "over_rate": 0.15255474452554746,
+      "coverage": 0.5854014598540146,
+      "hits": 802,
+      "width": 33.84413603437009,
+      "interval_score": 137.00526113586332
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "persistence",
+      "subset": "onset35",
+      "n": 401,
+      "dates": 44,
+      "mae": 24.243223946656585,
+      "rmse": 26.86934985806848,
+      "bias": -24.118120039757162,
+      "under_rate": 0.9875311720698254,
+      "over_rate": 0.012468827930174564,
+      "coverage": 0.32169576059850374,
+      "hits": 129,
+      "width": 33.114636932513434,
+      "interval_score": 201.7879428452208
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "ridge_pm",
+      "subset": "all",
+      "n": 8646,
+      "dates": 365,
+      "mae": 8.457918155877307,
+      "rmse": 11.219247165286932,
+      "bias": 1.2544693050327997,
+      "under_rate": 0.38619014573213045,
+      "over_rate": 0.6138098542678695,
+      "coverage": 0.8144806847096924,
+      "hits": 7042,
+      "width": 26.442698492352434,
+      "interval_score": 51.12830199614949
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "ridge_pm",
+      "subset": "high35",
+      "n": 843,
+      "dates": 68,
+      "mae": 20.98300371854759,
+      "rmse": 24.149030341941458,
+      "bias": -20.877895442962213,
+      "under_rate": 0.9833926453143536,
+      "over_rate": 0.0166073546856465,
+      "coverage": 0.2313167259786477,
+      "hits": 195,
+      "width": 27.106936728757297,
+      "interval_score": 195.3316116928543
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "ridge_pm",
+      "subset": "P80",
+      "n": 1370,
+      "dates": 97,
+      "mae": 16.1776553863482,
+      "rmse": 19.88350706510479,
+      "bias": -15.912594301524116,
+      "under_rate": 0.9576642335766423,
+      "over_rate": 0.042335766423357665,
+      "coverage": 0.46058394160583943,
+      "hits": 631,
+      "width": 27.031878086851986,
+      "interval_score": 133.77741729586117
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "ridge_pm",
+      "subset": "onset35",
+      "n": 401,
+      "dates": 44,
+      "mae": 20.065248620106434,
+      "rmse": 22.171365911339432,
+      "bias": -20.065248620106434,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.2593516209476309,
+      "hits": 104,
+      "width": 27.100580827992232,
+      "interval_score": 173.4301237513719
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "timestral_pm",
+      "subset": "all",
+      "n": 8646,
+      "dates": 365,
+      "mae": 8.669293834657482,
+      "rmse": 12.148665259616212,
+      "bias": -1.3204773486933408,
+      "under_rate": 0.486352070321536,
+      "over_rate": 0.5136479296784641,
+      "coverage": 0.9136016655100625,
+      "hits": 7899,
+      "width": 34.74908103107515,
+      "interval_score": 48.17587960692105
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "timestral_pm",
+      "subset": "high35",
+      "n": 843,
+      "dates": 68,
+      "mae": 25.050564492227576,
+      "rmse": 28.18563990227608,
+      "bias": -24.74653430791542,
+      "under_rate": 0.9727164887307236,
+      "over_rate": 0.027283511269276393,
+      "coverage": 0.6073546856465006,
+      "hits": 512,
+      "width": 44.793425109557084,
+      "interval_score": 153.58067057444302
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "timestral_pm",
+      "subset": "P80",
+      "n": 1370,
+      "dates": 97,
+      "mae": 20.084794233699693,
+      "rmse": 23.603343652715722,
+      "bias": -19.4794769417391,
+      "under_rate": 0.9474452554744526,
+      "over_rate": 0.052554744525547446,
+      "coverage": 0.7065693430656934,
+      "hits": 968,
+      "width": 43.61399455923234,
+      "interval_score": 114.53567733378028
+    },
+    {
+      "period": "2025",
+      "horizon": 2,
+      "model": "timestral_pm",
+      "subset": "onset35",
+      "n": 401,
+      "dates": 44,
+      "mae": 25.280090991295868,
+      "rmse": 27.374834793411292,
+      "bias": -25.280090991295868,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.456359102244389,
+      "hits": 183,
+      "width": 37.40985054387119,
+      "interval_score": 158.0267793523965
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "hgb_pm",
+      "subset": "all",
+      "n": 2930,
+      "dates": 120,
+      "mae": 8.936034361725858,
+      "rmse": 11.989214644663795,
+      "bias": -1.0403108115999105,
+      "under_rate": 0.46245733788395904,
+      "over_rate": 0.537542662116041,
+      "coverage": 0.8870307167235495,
+      "hits": 2599,
+      "width": 33.76983128815566,
+      "interval_score": 43.71677192505354
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "hgb_pm",
+      "subset": "high35",
+      "n": 643,
+      "dates": 38,
+      "mae": 17.418520256515468,
+      "rmse": 19.85008080606156,
+      "bias": -16.185658396582692,
+      "under_rate": 0.9160186625194401,
+      "over_rate": 0.08398133748055987,
+      "coverage": 0.6687402799377916,
+      "hits": 430,
+      "width": 44.72952451409708,
+      "interval_score": 81.45293023784154
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "hgb_pm",
+      "subset": "P80",
+      "n": 895,
+      "dates": 43,
+      "mae": 14.802941281847957,
+      "rmse": 17.646053305261358,
+      "bias": -12.825798150613698,
+      "under_rate": 0.8670391061452514,
+      "over_rate": 0.1329608938547486,
+      "coverage": 0.7441340782122905,
+      "hits": 666,
+      "width": 43.593437152096506,
+      "interval_score": 70.37380548263688
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "hgb_pm",
+      "subset": "onset35",
+      "n": 264,
+      "dates": 20,
+      "mae": 17.741093800348818,
+      "rmse": 18.617134272944178,
+      "bias": -17.741093800348818,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.5,
+      "hits": 132,
+      "width": 33.004620982929744,
+      "interval_score": 90.41185024601499
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "persistence",
+      "subset": "all",
+      "n": 2930,
+      "dates": 120,
+      "mae": 9.551292640125768,
+      "rmse": 13.197548989799278,
+      "bias": -0.020939342227738144,
+      "under_rate": 0.5290102389078498,
+      "over_rate": 0.4706484641638225,
+      "coverage": 0.7546075085324232,
+      "hits": 2211,
+      "width": 26.56384934285513,
+      "interval_score": 70.75050942613271
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "persistence",
+      "subset": "high35",
+      "n": 643,
+      "dates": 38,
+      "mae": 16.205356020707846,
+      "rmse": 18.5732138002032,
+      "bias": -8.913295831477463,
+      "under_rate": 0.7465007776049767,
+      "over_rate": 0.2534992223950233,
+      "coverage": 0.42923794712286156,
+      "hits": 276,
+      "width": 27.384041432455792,
+      "interval_score": 128.02546501273684
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "persistence",
+      "subset": "P80",
+      "n": 895,
+      "dates": 43,
+      "mae": 14.888677576423891,
+      "rmse": 17.735392026288288,
+      "bias": -6.466945178323289,
+      "under_rate": 0.6927374301675978,
+      "over_rate": 0.30726256983240224,
+      "coverage": 0.4972067039106145,
+      "hits": 445,
+      "width": 27.3239384107917,
+      "interval_score": 116.1700777063001
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "persistence",
+      "subset": "onset35",
+      "n": 264,
+      "dates": 20,
+      "mae": 19.13053814467898,
+      "rmse": 20.415195456572512,
+      "bias": -19.13053814467898,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.2159090909090909,
+      "hits": 57,
+      "width": 27.34622053396757,
+      "interval_score": 156.14665541563815
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "ridge_pm",
+      "subset": "all",
+      "n": 2930,
+      "dates": 120,
+      "mae": 8.674549173474633,
+      "rmse": 11.446402912197607,
+      "bias": 0.4984589040387036,
+      "under_rate": 0.42627986348122865,
+      "over_rate": 0.5737201365187713,
+      "coverage": 0.6989761092150171,
+      "hits": 2048,
+      "width": 22.02920871952553,
+      "interval_score": 63.98840676064773
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "ridge_pm",
+      "subset": "high35",
+      "n": 643,
+      "dates": 38,
+      "mae": 14.77775557529282,
+      "rmse": 17.30639668362285,
+      "bias": -13.05897301929477,
+      "under_rate": 0.8818040435458787,
+      "over_rate": 0.1181959564541213,
+      "coverage": 0.3328149300155521,
+      "hits": 214,
+      "width": 22.16285103890976,
+      "interval_score": 135.81870063641574
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "ridge_pm",
+      "subset": "P80",
+      "n": 895,
+      "dates": 43,
+      "mae": 12.788900270329487,
+      "rmse": 15.530152529604763,
+      "bias": -10.299223516143012,
+      "under_rate": 0.823463687150838,
+      "over_rate": 0.17653631284916202,
+      "coverage": 0.4402234636871508,
+      "hits": 394,
+      "width": 22.078910880255243,
+      "interval_score": 110.78149219966821
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "ridge_pm",
+      "subset": "onset35",
+      "n": 264,
+      "dates": 20,
+      "mae": 16.398810610865148,
+      "rmse": 17.515646784953777,
+      "bias": -16.398810610865148,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.18181818181818182,
+      "hits": 48,
+      "width": 22.18168533321538,
+      "interval_score": 138.91130939193505
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "timestral_pm",
+      "subset": "all",
+      "n": 2930,
+      "dates": 120,
+      "mae": 8.734595049017084,
+      "rmse": 12.31555164100102,
+      "bias": -2.2623975987106553,
+      "under_rate": 0.5361774744027303,
+      "over_rate": 0.4638225255972696,
+      "coverage": 0.9283276450511946,
+      "hits": 2720,
+      "width": 40.444957640743475,
+      "interval_score": 49.064228877362
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "timestral_pm",
+      "subset": "high35",
+      "n": 643,
+      "dates": 38,
+      "mae": 17.541349258777636,
+      "rmse": 20.790919409020734,
+      "bias": -15.989788295018423,
+      "under_rate": 0.8755832037325039,
+      "over_rate": 0.12441679626749612,
+      "coverage": 0.8009331259720062,
+      "hits": 515,
+      "width": 50.98464389176254,
+      "interval_score": 81.1644035934197
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "timestral_pm",
+      "subset": "P80",
+      "n": 895,
+      "dates": 43,
+      "mae": 15.200243376631779,
+      "rmse": 18.670831399871517,
+      "bias": -12.917477595128636,
+      "under_rate": 0.8491620111731844,
+      "over_rate": 0.15083798882681565,
+      "coverage": 0.852513966480447,
+      "hits": 763,
+      "width": 50.00921376534011,
+      "interval_score": 71.76447065567041
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 1,
+      "model": "timestral_pm",
+      "subset": "onset35",
+      "n": 264,
+      "dates": 20,
+      "mae": 19.97716087113087,
+      "rmse": 21.128122663407833,
+      "bias": -19.97716087113087,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.7234848484848485,
+      "hits": 191,
+      "width": 40.60045166549843,
+      "interval_score": 77.87824955310397
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "hgb_pm",
+      "subset": "all",
+      "n": 2930,
+      "dates": 120,
+      "mae": 11.327863248420456,
+      "rmse": 15.343854331097205,
+      "bias": -2.1325919137939,
+      "under_rate": 0.4228668941979522,
+      "over_rate": 0.5771331058020478,
+      "coverage": 0.8761092150170648,
+      "hits": 2567,
+      "width": 41.2284924650789,
+      "interval_score": 63.91217312415444
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "hgb_pm",
+      "subset": "high35",
+      "n": 643,
+      "dates": 38,
+      "mae": 24.883521262968156,
+      "rmse": 27.726456506052116,
+      "bias": -24.772216878401085,
+      "under_rate": 0.9922239502332815,
+      "over_rate": 0.007776049766718507,
+      "coverage": 0.5660964230171073,
+      "hits": 364,
+      "width": 43.67868672122719,
+      "interval_score": 137.71921483859532
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "hgb_pm",
+      "subset": "P80",
+      "n": 895,
+      "dates": 43,
+      "mae": 20.63847091400416,
+      "rmse": 24.22901619145986,
+      "bias": -20.530157447022777,
+      "under_rate": 0.9798882681564246,
+      "over_rate": 0.02011173184357542,
+      "coverage": 0.6849162011173184,
+      "hits": 613,
+      "width": 43.76207486960149,
+      "interval_score": 111.50486813271732
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "hgb_pm",
+      "subset": "onset35",
+      "n": 264,
+      "dates": 20,
+      "mae": 19.679772931931595,
+      "rmse": 20.499856305145038,
+      "bias": -19.679772931931595,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.7083333333333334,
+      "hits": 187,
+      "width": 39.65918360676542,
+      "interval_score": 63.78831979085234
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "persistence",
+      "subset": "all",
+      "n": 2930,
+      "dates": 120,
+      "mae": 13.836645610353232,
+      "rmse": 18.827769910289266,
+      "bias": -0.020873421108248247,
+      "under_rate": 0.49965870307167237,
+      "over_rate": 0.49863481228668943,
+      "coverage": 0.6959044368600683,
+      "hits": 2039,
+      "width": 33.08648280775369,
+      "interval_score": 105.08402625334894
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "persistence",
+      "subset": "high35",
+      "n": 643,
+      "dates": 38,
+      "mae": 23.040905111358523,
+      "rmse": 26.47723479840838,
+      "bias": -18.48642000059848,
+      "under_rate": 0.8460342146189735,
+      "over_rate": 0.15396578538102643,
+      "coverage": 0.3359253499222395,
+      "hits": 216,
+      "width": 34.19721036625048,
+      "interval_score": 198.94854130939362
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "persistence",
+      "subset": "P80",
+      "n": 895,
+      "dates": 43,
+      "mae": 21.41881623114764,
+      "rmse": 24.908877552859582,
+      "bias": -13.836292023107282,
+      "under_rate": 0.7832402234636872,
+      "over_rate": 0.21675977653631284,
+      "coverage": 0.4,
+      "hits": 358,
+      "width": 33.9179599924285,
+      "interval_score": 174.5442186783525
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "persistence",
+      "subset": "onset35",
+      "n": 264,
+      "dates": 20,
+      "mae": 22.18344250653383,
+      "rmse": 24.020517677289796,
+      "bias": -21.907017542608866,
+      "under_rate": 0.9696969696969697,
+      "over_rate": 0.030303030303030304,
+      "coverage": 0.24621212121212122,
+      "hits": 65,
+      "width": 33.16811301082286,
+      "interval_score": 166.392599972828
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "ridge_pm",
+      "subset": "all",
+      "n": 2930,
+      "dates": 120,
+      "mae": 11.708528691959431,
+      "rmse": 14.92053208611444,
+      "bias": 0.8853719637210168,
+      "under_rate": 0.3389078498293515,
+      "over_rate": 0.6610921501706485,
+      "coverage": 0.6754266211604095,
+      "hits": 1979,
+      "width": 26.909407265672023,
+      "interval_score": 81.43200808219805
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "ridge_pm",
+      "subset": "high35",
+      "n": 643,
+      "dates": 38,
+      "mae": 21.628326556763373,
+      "rmse": 24.736665605062782,
+      "bias": -21.545888844179835,
+      "under_rate": 0.9875583203732504,
+      "over_rate": 0.012441679626749611,
+      "coverage": 0.27060653188180406,
+      "hits": 174,
+      "width": 27.0127355390638,
+      "interval_score": 214.06869127456486
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "ridge_pm",
+      "subset": "P80",
+      "n": 895,
+      "dates": 43,
+      "mae": 17.568189970060928,
+      "rmse": 21.403817315557966,
+      "bias": -17.056343568440074,
+      "under_rate": 0.9430167597765363,
+      "over_rate": 0.05698324022346369,
+      "coverage": 0.4569832402234637,
+      "hits": 409,
+      "width": 26.947748278578356,
+      "interval_score": 161.91294474273562
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "ridge_pm",
+      "subset": "onset35",
+      "n": 264,
+      "dates": 20,
+      "mae": 17.62957657266933,
+      "rmse": 18.423593669508577,
+      "bias": -17.62957657266933,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.21212121212121213,
+      "hits": 56,
+      "width": 27.002583720743562,
+      "interval_score": 119.8304963757602
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "timestral_pm",
+      "subset": "all",
+      "n": 2930,
+      "dates": 120,
+      "mae": 11.249853474189074,
+      "rmse": 16.10533922953396,
+      "bias": -3.8184692360628274,
+      "under_rate": 0.5006825938566553,
+      "over_rate": 0.4993174061433447,
+      "coverage": 0.8839590443686007,
+      "hits": 2590,
+      "width": 46.721515391005866,
+      "interval_score": 66.65671875389047
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "timestral_pm",
+      "subset": "high35",
+      "n": 643,
+      "dates": 38,
+      "mae": 26.285216690722315,
+      "rmse": 29.812495919388855,
+      "bias": -26.153596235167804,
+      "under_rate": 0.9860031104199067,
+      "over_rate": 0.013996889580093312,
+      "coverage": 0.6127527216174183,
+      "hits": 394,
+      "width": 49.243502447554455,
+      "interval_score": 131.08978692636103
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "timestral_pm",
+      "subset": "P80",
+      "n": 895,
+      "dates": 43,
+      "mae": 21.88306386167095,
+      "rmse": 26.085154271883315,
+      "bias": -21.417375709679348,
+      "under_rate": 0.9530726256983241,
+      "over_rate": 0.04692737430167598,
+      "coverage": 0.7217877094972067,
+      "hits": 646,
+      "width": 50.24296762938828,
+      "interval_score": 109.0442647465644
+    },
+    {
+      "period": "2026_Jan_Apr",
+      "horizon": 2,
+      "model": "timestral_pm",
+      "subset": "onset35",
+      "n": 264,
+      "dates": 20,
+      "mae": 22.716164153735665,
+      "rmse": 23.665383396974686,
+      "bias": -22.716164153735665,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.7234848484848485,
+      "hits": 191,
+      "width": 44.536041704693226,
+      "interval_score": 78.72256198669793
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "hgb_pm",
+      "subset": "all",
+      "n": 4590,
+      "dates": 184,
+      "mae": 4.096667440431949,
+      "rmse": 5.626925946430675,
+      "bias": 0.45179645497519777,
+      "under_rate": 0.43485838779956426,
+      "over_rate": 0.5651416122004357,
+      "coverage": 0.9490196078431372,
+      "hits": 4356,
+      "width": 20.31494889669361,
+      "interval_score": 23.28177868897556
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "hgb_pm",
+      "subset": "high35",
+      "n": 24,
+      "dates": 1,
+      "mae": 28.678318650460767,
+      "rmse": 28.783932189606812,
+      "bias": -28.678318650460767,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 25.17463488493932,
+      "interval_score": 296.34560042886056
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "hgb_pm",
+      "subset": "P80",
+      "n": 81,
+      "dates": 12,
+      "mae": 16.937230179319204,
+      "rmse": 18.783828573354622,
+      "bias": -16.937230179319204,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.35802469135802467,
+      "hits": 29,
+      "width": 24.446183727321095,
+      "interval_score": 119.80352728397318
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "hgb_pm",
+      "subset": "onset35",
+      "n": 24,
+      "dates": 1,
+      "mae": 28.678318650460767,
+      "rmse": 28.783932189606812,
+      "bias": -28.678318650460767,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 25.17463488493932,
+      "interval_score": 296.34560042886056
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "persistence",
+      "subset": "all",
+      "n": 4590,
+      "dates": 184,
+      "mae": 4.473037636954943,
+      "rmse": 6.388394471202819,
+      "bias": -0.034257680527927756,
+      "under_rate": 0.46949891067538124,
+      "over_rate": 0.4376906318082789,
+      "coverage": 0.9572984749455338,
+      "hits": 4394,
+      "width": 24.561474065544825,
+      "interval_score": 29.269321631448655
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "persistence",
+      "subset": "high35",
+      "n": 24,
+      "dates": 1,
+      "mae": 27.375,
+      "rmse": 27.494696458286885,
+      "bias": -27.375,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 27.30229899930987,
+      "interval_score": 301.7793090062112
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "persistence",
+      "subset": "P80",
+      "n": 81,
+      "dates": 12,
+      "mae": 15.160493827160494,
+      "rmse": 17.52669920963971,
+      "bias": -15.160493827160494,
+      "under_rate": 0.9753086419753086,
+      "over_rate": 0.0,
+      "coverage": 0.6296296296296297,
+      "hits": 51,
+      "width": 27.29758506388941,
+      "interval_score": 113.06200404086879
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "persistence",
+      "subset": "onset35",
+      "n": 24,
+      "dates": 1,
+      "mae": 27.375,
+      "rmse": 27.494696458286885,
+      "bias": -27.375,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 27.30229899930987,
+      "interval_score": 301.7793090062112
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "ridge_pm",
+      "subset": "all",
+      "n": 4590,
+      "dates": 184,
+      "mae": 4.118589826114961,
+      "rmse": 5.6551520235816275,
+      "bias": 0.8123146148233187,
+      "under_rate": 0.4137254901960784,
+      "over_rate": 0.5862745098039216,
+      "coverage": 0.9468409586056645,
+      "hits": 4346,
+      "width": 21.38623485818218,
+      "interval_score": 26.14114018601583
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "ridge_pm",
+      "subset": "high35",
+      "n": 24,
+      "dates": 1,
+      "mae": 25.09467283632233,
+      "rmse": 25.216557353333396,
+      "bias": -25.09467283632233,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 22.11524352218906,
+      "interval_score": 302.85626502674506
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "ridge_pm",
+      "subset": "P80",
+      "n": 81,
+      "dates": 12,
+      "mae": 15.16967278886982,
+      "rmse": 16.75311112505453,
+      "bias": -15.16967278886982,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.2839506172839506,
+      "hits": 23,
+      "width": 22.03672346760153,
+      "interval_score": 122.09722674591458
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "ridge_pm",
+      "subset": "onset35",
+      "n": 24,
+      "dates": 1,
+      "mae": 25.09467283632233,
+      "rmse": 25.216557353333396,
+      "bias": -25.09467283632233,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 22.11524352218906,
+      "interval_score": 302.85626502674506
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "timestral_pm",
+      "subset": "all",
+      "n": 4590,
+      "dates": 184,
+      "mae": 4.2356539346553665,
+      "rmse": 5.89374455345192,
+      "bias": -0.17080646189729112,
+      "under_rate": 0.5028322440087146,
+      "over_rate": 0.4971677559912854,
+      "coverage": 0.9503267973856209,
+      "hits": 4362,
+      "width": 22.1069350333216,
+      "interval_score": 25.344574874062072
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "timestral_pm",
+      "subset": "high35",
+      "n": 24,
+      "dates": 1,
+      "mae": 27.444226026535034,
+      "rmse": 27.557902750774392,
+      "bias": -27.444226026535034,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 29.35325455612113,
+      "interval_score": 189.4811379162915
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "timestral_pm",
+      "subset": "P80",
+      "n": 81,
+      "dates": 12,
+      "mae": 16.63538451253632,
+      "rmse": 18.249982770139216,
+      "bias": -16.63538451253632,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.43209876543209874,
+      "hits": 35,
+      "width": 27.703702480934886,
+      "interval_score": 90.97111989629705
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 1,
+      "model": "timestral_pm",
+      "subset": "onset35",
+      "n": 24,
+      "dates": 1,
+      "mae": 27.444226026535034,
+      "rmse": 27.557902750774392,
+      "bias": -27.444226026535034,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 29.35325455612113,
+      "interval_score": 189.4811379162915
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "hgb_pm",
+      "subset": "all",
+      "n": 4590,
+      "dates": 184,
+      "mae": 5.324460856825403,
+      "rmse": 6.740459575555326,
+      "bias": 0.8794250002948328,
+      "under_rate": 0.4196078431372549,
+      "over_rate": 0.5803921568627451,
+      "coverage": 0.9413943355119826,
+      "hits": 4321,
+      "width": 24.104374661477262,
+      "interval_score": 26.731333840404638
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "hgb_pm",
+      "subset": "high35",
+      "n": 24,
+      "dates": 1,
+      "mae": 31.287753850108306,
+      "rmse": 31.54508364950549,
+      "bias": -31.287753850108306,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 32.36770627056955,
+      "interval_score": 201.42094425105904
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "hgb_pm",
+      "subset": "P80",
+      "n": 81,
+      "dates": 12,
+      "mae": 19.53641417130091,
+      "rmse": 21.202522595686588,
+      "bias": -19.53641417130091,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.4444444444444444,
+      "hits": 36,
+      "width": 29.384371567148204,
+      "interval_score": 93.34434656907011
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "hgb_pm",
+      "subset": "onset35",
+      "n": 24,
+      "dates": 1,
+      "mae": 31.287753850108306,
+      "rmse": 31.54508364950549,
+      "bias": -31.287753850108306,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 32.36770627056955,
+      "interval_score": 201.42094425105904
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "persistence",
+      "subset": "all",
+      "n": 4590,
+      "dates": 184,
+      "mae": 6.00062086582547,
+      "rmse": 8.27862772877046,
+      "bias": -0.08602391593440187,
+      "under_rate": 0.483442265795207,
+      "over_rate": 0.4468409586056645,
+      "coverage": 0.9610021786492374,
+      "hits": 4411,
+      "width": 29.796621463693075,
+      "interval_score": 35.58048941286367
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "persistence",
+      "subset": "high35",
+      "n": 24,
+      "dates": 1,
+      "mae": 30.59344806763285,
+      "rmse": 30.78222353490291,
+      "bias": -30.59344806763285,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 32.70744400527009,
+      "interval_score": 293.2035188844971
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "persistence",
+      "subset": "P80",
+      "n": 81,
+      "dates": 12,
+      "mae": 19.805466094113438,
+      "rmse": 21.35620500170578,
+      "bias": -19.805466094113438,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.4444444444444444,
+      "hits": 36,
+      "width": 32.588216708144245,
+      "interval_score": 120.13160550757168
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "persistence",
+      "subset": "onset35",
+      "n": 24,
+      "dates": 1,
+      "mae": 30.59344806763285,
+      "rmse": 30.78222353490291,
+      "bias": -30.59344806763285,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 32.70744400527009,
+      "interval_score": 293.2035188844971
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "ridge_pm",
+      "subset": "all",
+      "n": 4590,
+      "dates": 184,
+      "mae": 5.139166880664522,
+      "rmse": 6.503213341776776,
+      "bias": 1.4840284983590395,
+      "under_rate": 0.3888888888888889,
+      "over_rate": 0.6111111111111112,
+      "coverage": 0.9664488017429194,
+      "hits": 4436,
+      "width": 26.19624737093539,
+      "interval_score": 29.398292496095312
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "ridge_pm",
+      "subset": "high35",
+      "n": 24,
+      "dates": 1,
+      "mae": 24.65885931846562,
+      "rmse": 24.855534999235402,
+      "bias": -24.65885931846562,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 26.934967295561638,
+      "interval_score": 250.76248070925772
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "ridge_pm",
+      "subset": "P80",
+      "n": 81,
+      "dates": 12,
+      "mae": 17.364876413173874,
+      "rmse": 18.225027090266785,
+      "bias": -17.364876413173874,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.32098765432098764,
+      "hits": 26,
+      "width": 27.033315913705387,
+      "interval_score": 114.84879405042811
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "ridge_pm",
+      "subset": "onset35",
+      "n": 24,
+      "dates": 1,
+      "mae": 24.65885931846562,
+      "rmse": 24.855534999235402,
+      "bias": -24.65885931846562,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 26.934967295561638,
+      "interval_score": 250.76248070925772
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "timestral_pm",
+      "subset": "all",
+      "n": 4590,
+      "dates": 184,
+      "mae": 5.149534001173796,
+      "rmse": 6.850471373675105,
+      "bias": -0.18440807795472655,
+      "under_rate": 0.47952069716775597,
+      "over_rate": 0.520479302832244,
+      "coverage": 0.9407407407407408,
+      "hits": 4318,
+      "width": 24.936416070185974,
+      "interval_score": 28.2494537385374
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "timestral_pm",
+      "subset": "high35",
+      "n": 24,
+      "dates": 1,
+      "mae": 29.220437963803608,
+      "rmse": 29.393235222886158,
+      "bias": -29.220437963803608,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 33.29149926371044,
+      "interval_score": 141.78971427679062
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "timestral_pm",
+      "subset": "P80",
+      "n": 81,
+      "dates": 12,
+      "mae": 19.251396120330433,
+      "rmse": 20.546638295696354,
+      "bias": -19.251396120330433,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.41975308641975306,
+      "hits": 34,
+      "width": 29.597165604187136,
+      "interval_score": 87.68625741142304
+    },
+    {
+      "period": "2026_May_Oct",
+      "horizon": 2,
+      "model": "timestral_pm",
+      "subset": "onset35",
+      "n": 24,
+      "dates": 1,
+      "mae": 29.220437963803608,
+      "rmse": 29.393235222886158,
+      "bias": -29.220437963803608,
+      "under_rate": 1.0,
+      "over_rate": 0.0,
+      "coverage": 0.0,
+      "hits": 0,
+      "width": 33.29149926371044,
+      "interval_score": 141.78971427679062
+    }
+  ],
+  "files": {
+    "paired_forecasts.parquet": "1dc1917200177703a51d01a42ff17710aec63f5b26e1223b2bd17f93d2cb00a0",
+    "cheap_raw.parquet": "ea80d6832a88ca0495cbcdaa06d7d6586584c80a28d902c60bc3e95a1654371c",
+    "calibration.json": "062400607ae0b5079d58687377da76f5bec44640e77d70e1eb1dbc88f330a2e2",
+    "scores.csv": "fe686bdd9e134396f315fad55b8d6854458675fe34a353f14a675bfceb4934bf",
+    "contrasts.json": "6dac07012847f5f9708c80bdf889fcc094a1fee3e833adc6e49b4a185ee4a9e5"
+  },
+  "default_changed": false,
+  "blind_validation": false,
+  "policy_causal_effect_validated": false,
+  "actual_llm_calls": 0,
+  "producer_sha256": "18b03adcb851910a63affe5cf69fda01579dffb88165b52abc1aa6ef006818c5"
+}

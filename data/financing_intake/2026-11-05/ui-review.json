@@ -1,0 +1,30 @@
+{
+  "url": "http://127.0.0.1:8795/",
+  "viewport": [
+    1280,
+    720
+  ],
+  "actual_llm_api_calls": 0,
+  "key_material_read_by_agent": false,
+  "pending_conversation_restored_after_restart": true,
+  "sequence": [
+    "이전 재정 질문 재개",
+    "전체 기간 각 정책별 매월 설치·운영비 항목별 매칭 선택",
+    "모든 재원 설치비·운영비 모두 사용 가능",
+    "공개 참고 근거 계산",
+    "전체 재원2027년1~12월 최소5억원 집행",
+    "최소 집행 결과 탭 열기"
+  ],
+  "observed": {
+    "automatic_result_navigation": true,
+    "payment_krw": 499800000,
+    "installation_count": 833,
+    "minimum_krw": 500000000,
+    "shortfall_krw": 200000,
+    "original_obligation_satisfied": false,
+    "conditional_NOx_low_kg_display": 1401.1,
+    "controls_visible_without_outer_scroll": true
+  },
+  "native_browser_download_bytes_retrieved": false,
+  "screenshot_sha256": "3ed4131f133e2643ffd008686d1987809fab4bdb5ea92409b6568dfd1382eda6"
+}

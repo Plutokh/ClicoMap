@@ -1,0 +1,8 @@
+{
+  "url": "https://www.ncei.noaa.gov/oa/synoptic-summary-of-the-day/v2/access/by-year/2018/csv/SSOD_KSI0000RKSL_2018.csv",
+  "request": null,
+  "status": 200,
+  "bytes": 58653,
+  "sha256": "b312552e8af7577f910f0b303ff7fbaab1d56a96e68ecb7c5f091340e85491ed",
+  "retrieved_at": "2026-11-04T10:54:08.074848+00:00"
+}

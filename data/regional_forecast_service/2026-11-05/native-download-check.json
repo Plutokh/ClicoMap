@@ -1,0 +1,24 @@
+{
+  "downloaded_file_name": "policy-calculation (1).json",
+  "bytes": 256198,
+  "sha256": "1fe7adabfe1c588d8f469b47eef67dc6dffa796bbf85cd7442f1a81320b836d1",
+  "trace": {
+    "daily_rows": 279,
+    "subset_scores": 45,
+    "alert_scores": 27,
+    "maximum_difference": 4.263256414560601e-14
+  },
+  "region": "26440",
+  "start": "2026-03-01",
+  "end": "2026-03-31",
+  "decision": {
+    "event": "absolute",
+    "threshold": 40.0,
+    "operator": "ge",
+    "rule": "upper",
+    "view": "summary",
+    "basis": "condition"
+  },
+  "actual_llm_calls": 0,
+  "automation_note": "First UI click produced no visible local file; documented download-event capture succeeded. Tool cell with15s event/30s execution request returned after105.2837s; not an app/model/LLM latency measurement."
+}

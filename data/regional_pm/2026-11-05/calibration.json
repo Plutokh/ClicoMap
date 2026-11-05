@@ -1,0 +1,338 @@
+[
+  {
+    "region": "26290",
+    "model": "hgb_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 1.5416886422497087
+  },
+  {
+    "region": "26290",
+    "model": "hgb_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 2.1183694393491765
+  },
+  {
+    "region": "26290",
+    "model": "persistence",
+    "horizon": 1,
+    "n": 184,
+    "padding": 7.2499999999999964
+  },
+  {
+    "region": "26290",
+    "model": "persistence",
+    "horizon": 2,
+    "n": 184,
+    "padding": 10.5625
+  },
+  {
+    "region": "26290",
+    "model": "ridge_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 7.1634107930821305
+  },
+  {
+    "region": "26290",
+    "model": "ridge_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 7.696266389927073
+  },
+  {
+    "region": "26290",
+    "model": "timestral_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 0.0
+  },
+  {
+    "region": "26290",
+    "model": "timestral_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 0.0
+  },
+  {
+    "region": "26440",
+    "model": "hgb_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 0.0
+  },
+  {
+    "region": "26440",
+    "model": "hgb_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 0.0
+  },
+  {
+    "region": "26440",
+    "model": "persistence",
+    "horizon": 1,
+    "n": 184,
+    "padding": 9.652777777777777
+  },
+  {
+    "region": "26440",
+    "model": "persistence",
+    "horizon": 2,
+    "n": 184,
+    "padding": 12.303571428571427
+  },
+  {
+    "region": "26440",
+    "model": "ridge_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 8.241284066427967
+  },
+  {
+    "region": "26440",
+    "model": "ridge_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 8.614434907223314
+  },
+  {
+    "region": "26440",
+    "model": "timestral_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 0.1887444390190982
+  },
+  {
+    "region": "26440",
+    "model": "timestral_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 0.0
+  },
+  {
+    "region": "31140",
+    "model": "hgb_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 0.2219489456481485
+  },
+  {
+    "region": "31140",
+    "model": "hgb_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 0.43891739399948193
+  },
+  {
+    "region": "31140",
+    "model": "persistence",
+    "horizon": 1,
+    "n": 184,
+    "padding": 9.120882740447957
+  },
+  {
+    "region": "31140",
+    "model": "persistence",
+    "horizon": 2,
+    "n": 184,
+    "padding": 11.258333333333333
+  },
+  {
+    "region": "31140",
+    "model": "ridge_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 7.841563990777665
+  },
+  {
+    "region": "31140",
+    "model": "ridge_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 8.397940279705196
+  },
+  {
+    "region": "31140",
+    "model": "timestral_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 0.06681138651382579
+  },
+  {
+    "region": "31140",
+    "model": "timestral_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 0.01633347405327701
+  },
+  {
+    "region": "44270",
+    "model": "hgb_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 0.42859471254870574
+  },
+  {
+    "region": "44270",
+    "model": "hgb_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 0.0
+  },
+  {
+    "region": "44270",
+    "model": "persistence",
+    "horizon": 1,
+    "n": 184,
+    "padding": 13.003968253968257
+  },
+  {
+    "region": "44270",
+    "model": "persistence",
+    "horizon": 2,
+    "n": 184,
+    "padding": 16.889782922391618
+  },
+  {
+    "region": "44270",
+    "model": "ridge_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 11.745623260869998
+  },
+  {
+    "region": "44270",
+    "model": "ridge_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 13.533740845823813
+  },
+  {
+    "region": "44270",
+    "model": "timestral_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 0.8322660658094616
+  },
+  {
+    "region": "44270",
+    "model": "timestral_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 1.343507626206402
+  },
+  {
+    "region": "44825",
+    "model": "hgb_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 0.9203689727876672
+  },
+  {
+    "region": "44825",
+    "model": "hgb_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 0.8540509659385425
+  },
+  {
+    "region": "44825",
+    "model": "persistence",
+    "horizon": 1,
+    "n": 184,
+    "padding": 10.246203453297277
+  },
+  {
+    "region": "44825",
+    "model": "persistence",
+    "horizon": 2,
+    "n": 184,
+    "padding": 13.165372670807454
+  },
+  {
+    "region": "44825",
+    "model": "ridge_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 8.640869821024335
+  },
+  {
+    "region": "44825",
+    "model": "ridge_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 10.407001169516342
+  },
+  {
+    "region": "44825",
+    "model": "timestral_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 0.9374942779541016
+  },
+  {
+    "region": "44825",
+    "model": "timestral_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 0.5954945882161446
+  },
+  {
+    "region": "46130",
+    "model": "hgb_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 0.4829789047700368
+  },
+  {
+    "region": "46130",
+    "model": "hgb_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 0.6590952811123296
+  },
+  {
+    "region": "46130",
+    "model": "persistence",
+    "horizon": 1,
+    "n": 184,
+    "padding": 7.310442546583851
+  },
+  {
+    "region": "46130",
+    "model": "persistence",
+    "horizon": 2,
+    "n": 184,
+    "padding": 8.994306418219463
+  },
+  {
+    "region": "46130",
+    "model": "ridge_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 5.906333697948618
+  },
+  {
+    "region": "46130",
+    "model": "ridge_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 7.159515237389382
+  },
+  {
+    "region": "46130",
+    "model": "timestral_pm",
+    "horizon": 1,
+    "n": 184,
+    "padding": 0.025275393572588456
+  },
+  {
+    "region": "46130",
+    "model": "timestral_pm",
+    "horizon": 2,
+    "n": 184,
+    "padding": 0.0
+  }
+]

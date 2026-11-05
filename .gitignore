@@ -26,6 +26,8 @@ desktop.ini
 **/secrets.toml
 .streamlit/secrets.toml
 clicomap/.streamlit/secrets.toml
+.streamlit/assistant.local.json
+.streamlit/.assistant-*.tmp
 
 # Generated databases (recreated by DB/06_verify_catalogs.py)
 *.duckdb
@@ -72,6 +74,7 @@ clicomap/data/earth_engine/
 /tmp/
 .env
 .env.*
+.streamlit/llm.local.json
 !.env.example
 !.env.sample
 
@@ -97,3 +100,12 @@ clicomap/data/earth_engine/
 /data/weather_clock/*/raw/
 /data/surface_reference/*/raw/
 /data/ghcnh_reference/*/raw/
+
+# Large seasonal forecast payloads stay local; exact range receipts are versioned.
+/data/gfs_seasonal_inputs/*/cases/*/raw/**/*.grib2
+/data/gfs_fusion_inputs/*/cases/*/raw/**/*.grib2
+/data/gfs_fusion_inputs/*/station/*.psv
+
+# Regional IAM primary-source snapshots stay local; normalized facts are versioned.
+/data/regional_iam/*/*.html
+/data/regional_iam/*/*.jpg

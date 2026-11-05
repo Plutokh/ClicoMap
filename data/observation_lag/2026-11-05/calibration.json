@@ -1,0 +1,1402 @@
+[
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11110",
+    "calibration_pairs": 180,
+    "padding": 13.28442028985507
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11140",
+    "calibration_pairs": 173,
+    "padding": 13.541666666666668
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11170",
+    "calibration_pairs": 181,
+    "padding": 14.16798418972332
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11200",
+    "calibration_pairs": 184,
+    "padding": 12.208333333333334
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11215",
+    "calibration_pairs": 184,
+    "padding": 13.125
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11230",
+    "calibration_pairs": 177,
+    "padding": 13.984848484848486
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11260",
+    "calibration_pairs": 177,
+    "padding": 14.083333333333336
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11290",
+    "calibration_pairs": 166,
+    "padding": 13.625
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11305",
+    "calibration_pairs": 177,
+    "padding": 13.655797101449277
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11320",
+    "calibration_pairs": 180,
+    "padding": 13.690217391304348
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11350",
+    "calibration_pairs": 180,
+    "padding": 13.625
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11380",
+    "calibration_pairs": 184,
+    "padding": 12.083333333333332
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11410",
+    "calibration_pairs": 184,
+    "padding": 12.458333333333334
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11440",
+    "calibration_pairs": 173,
+    "padding": 14.249999999999998
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11470",
+    "calibration_pairs": 180,
+    "padding": 14.351190476190476
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11500",
+    "calibration_pairs": 177,
+    "padding": 14.333333333333332
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11530",
+    "calibration_pairs": 172,
+    "padding": 14.193181818181818
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11545",
+    "calibration_pairs": 180,
+    "padding": 15.249999999999998
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11560",
+    "calibration_pairs": 177,
+    "padding": 13.916666666666668
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11590",
+    "calibration_pairs": 179,
+    "padding": 13.803571428571427
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11620",
+    "calibration_pairs": 176,
+    "padding": 13.875
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11650",
+    "calibration_pairs": 180,
+    "padding": 15.083333333333334
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11680",
+    "calibration_pairs": 177,
+    "padding": 13.291666666666666
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11710",
+    "calibration_pairs": 184,
+    "padding": 12.0
+  },
+  {
+    "horizon": 1,
+    "model": "persistence",
+    "region": "11740",
+    "calibration_pairs": 174,
+    "padding": 13.436594202898554
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11110",
+    "calibration_pairs": 180,
+    "padding": 11.060171440691835
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11140",
+    "calibration_pairs": 173,
+    "padding": 11.20270113032448
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11170",
+    "calibration_pairs": 181,
+    "padding": 11.407374822844751
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11200",
+    "calibration_pairs": 184,
+    "padding": 10.425041923951202
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11215",
+    "calibration_pairs": 184,
+    "padding": 9.811674362491612
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11230",
+    "calibration_pairs": 177,
+    "padding": 10.601234529449554
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11260",
+    "calibration_pairs": 177,
+    "padding": 11.124698965903594
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11290",
+    "calibration_pairs": 166,
+    "padding": 10.172035026315992
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11305",
+    "calibration_pairs": 177,
+    "padding": 10.987444475645333
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11320",
+    "calibration_pairs": 180,
+    "padding": 10.46427045112977
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11350",
+    "calibration_pairs": 180,
+    "padding": 11.206415502216199
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11380",
+    "calibration_pairs": 184,
+    "padding": 10.28320021089516
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11410",
+    "calibration_pairs": 184,
+    "padding": 10.334268281925798
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11440",
+    "calibration_pairs": 173,
+    "padding": 10.724162908224184
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11470",
+    "calibration_pairs": 180,
+    "padding": 11.023083737900198
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11500",
+    "calibration_pairs": 177,
+    "padding": 10.805646869812117
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11530",
+    "calibration_pairs": 172,
+    "padding": 11.997750832208702
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11545",
+    "calibration_pairs": 180,
+    "padding": 11.866382258603148
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11560",
+    "calibration_pairs": 177,
+    "padding": 11.173570059912787
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11590",
+    "calibration_pairs": 179,
+    "padding": 11.142303589044703
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11620",
+    "calibration_pairs": 176,
+    "padding": 12.161464455981307
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11650",
+    "calibration_pairs": 180,
+    "padding": 14.032285649680293
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11680",
+    "calibration_pairs": 177,
+    "padding": 10.72655582235017
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11710",
+    "calibration_pairs": 184,
+    "padding": 9.70709121196647
+  },
+  {
+    "horizon": 1,
+    "model": "ridge_pm",
+    "region": "11740",
+    "calibration_pairs": 174,
+    "padding": 11.406364197929161
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11110",
+    "calibration_pairs": 180,
+    "padding": 1.9117252956580941
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11140",
+    "calibration_pairs": 173,
+    "padding": 1.2688561429617193
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11170",
+    "calibration_pairs": 181,
+    "padding": 1.7580116756814004
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11200",
+    "calibration_pairs": 184,
+    "padding": 1.8170337993237127
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11215",
+    "calibration_pairs": 184,
+    "padding": 1.5540316107368923
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11230",
+    "calibration_pairs": 177,
+    "padding": 2.333733757638951
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11260",
+    "calibration_pairs": 177,
+    "padding": 2.096699682616192
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11290",
+    "calibration_pairs": 166,
+    "padding": 1.5388008884123678
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11305",
+    "calibration_pairs": 177,
+    "padding": 1.1985860050349544
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11320",
+    "calibration_pairs": 180,
+    "padding": 1.1651671124851006
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11350",
+    "calibration_pairs": 180,
+    "padding": 1.6042874131369764
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11380",
+    "calibration_pairs": 184,
+    "padding": 0.8750998266571468
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11410",
+    "calibration_pairs": 184,
+    "padding": 0.5944213769650109
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11440",
+    "calibration_pairs": 173,
+    "padding": 1.8423710941268645
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11470",
+    "calibration_pairs": 180,
+    "padding": 1.7367341978198647
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11500",
+    "calibration_pairs": 177,
+    "padding": 2.1236529050468436
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11530",
+    "calibration_pairs": 172,
+    "padding": 0.5412006819061062
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11545",
+    "calibration_pairs": 180,
+    "padding": 2.0075788363053646
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11560",
+    "calibration_pairs": 177,
+    "padding": 1.1255364493129694
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11590",
+    "calibration_pairs": 179,
+    "padding": 1.4835081334177085
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11620",
+    "calibration_pairs": 176,
+    "padding": 1.9160079873563447
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11650",
+    "calibration_pairs": 180,
+    "padding": 2.5038007465456333
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11680",
+    "calibration_pairs": 177,
+    "padding": 0.9960839585322532
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11710",
+    "calibration_pairs": 184,
+    "padding": 1.2455350328141819
+  },
+  {
+    "horizon": 1,
+    "model": "hgb_pm",
+    "region": "11740",
+    "calibration_pairs": 174,
+    "padding": 1.749804436146234
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11110",
+    "calibration_pairs": 180,
+    "padding": 1.684181849161785
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11140",
+    "calibration_pairs": 173,
+    "padding": 1.0599695841471366
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11170",
+    "calibration_pairs": 181,
+    "padding": 1.533460776011149
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11200",
+    "calibration_pairs": 184,
+    "padding": 1.355687141418457
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11215",
+    "calibration_pairs": 184,
+    "padding": 1.250160296758016
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11230",
+    "calibration_pairs": 177,
+    "padding": 1.9108314514160156
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11260",
+    "calibration_pairs": 177,
+    "padding": 1.1073884963989258
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11290",
+    "calibration_pairs": 166,
+    "padding": 2.5235424041748047
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11305",
+    "calibration_pairs": 177,
+    "padding": 2.238250732421875
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11320",
+    "calibration_pairs": 180,
+    "padding": 1.4275941848754883
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11350",
+    "calibration_pairs": 180,
+    "padding": 2.6128854751586914
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11380",
+    "calibration_pairs": 184,
+    "padding": 0.886984534885574
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11410",
+    "calibration_pairs": 184,
+    "padding": 1.4731213251749677
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11440",
+    "calibration_pairs": 173,
+    "padding": 1.266822020212809
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11470",
+    "calibration_pairs": 180,
+    "padding": 1.2913875579833984
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11500",
+    "calibration_pairs": 177,
+    "padding": 1.357931500389462
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11530",
+    "calibration_pairs": 172,
+    "padding": 0.5110997286709882
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11545",
+    "calibration_pairs": 180,
+    "padding": 0.6402829488118478
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11560",
+    "calibration_pairs": 177,
+    "padding": 2.0462288856506348
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11590",
+    "calibration_pairs": 179,
+    "padding": 1.8642101287841797
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11620",
+    "calibration_pairs": 176,
+    "padding": 2.0445810953776045
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11650",
+    "calibration_pairs": 180,
+    "padding": 0.3284339904785156
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11680",
+    "calibration_pairs": 177,
+    "padding": 1.290320483121004
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11710",
+    "calibration_pairs": 184,
+    "padding": 1.3475888570149728
+  },
+  {
+    "horizon": 1,
+    "model": "timestral_pm",
+    "region": "11740",
+    "calibration_pairs": 174,
+    "padding": 0.549176375071208
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11110",
+    "calibration_pairs": 180,
+    "padding": 17.742424242424242
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11140",
+    "calibration_pairs": 173,
+    "padding": 17.541666666666668
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11170",
+    "calibration_pairs": 181,
+    "padding": 17.789855072463766
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11200",
+    "calibration_pairs": 184,
+    "padding": 16.553030303030305
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11215",
+    "calibration_pairs": 184,
+    "padding": 16.791666666666664
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11230",
+    "calibration_pairs": 177,
+    "padding": 18.65530303030303
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11260",
+    "calibration_pairs": 177,
+    "padding": 17.25
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11290",
+    "calibration_pairs": 166,
+    "padding": 17.625
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11305",
+    "calibration_pairs": 177,
+    "padding": 17.291666666666664
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11320",
+    "calibration_pairs": 180,
+    "padding": 17.541666666666664
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11350",
+    "calibration_pairs": 180,
+    "padding": 16.81666666666667
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11380",
+    "calibration_pairs": 184,
+    "padding": 16.615942028985508
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11410",
+    "calibration_pairs": 184,
+    "padding": 16.250000000000004
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11440",
+    "calibration_pairs": 173,
+    "padding": 16.397727272727273
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11470",
+    "calibration_pairs": 180,
+    "padding": 18.416666666666668
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11500",
+    "calibration_pairs": 177,
+    "padding": 18.0
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11530",
+    "calibration_pairs": 172,
+    "padding": 19.375
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11545",
+    "calibration_pairs": 180,
+    "padding": 18.46666666666667
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11560",
+    "calibration_pairs": 177,
+    "padding": 17.196969696969695
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11590",
+    "calibration_pairs": 179,
+    "padding": 16.375
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11620",
+    "calibration_pairs": 176,
+    "padding": 17.708333333333332
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11650",
+    "calibration_pairs": 180,
+    "padding": 20.458333333333332
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11680",
+    "calibration_pairs": 177,
+    "padding": 16.958333333333336
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11710",
+    "calibration_pairs": 184,
+    "padding": 16.291666666666668
+  },
+  {
+    "horizon": 2,
+    "model": "persistence",
+    "region": "11740",
+    "calibration_pairs": 174,
+    "padding": 19.079545454545453
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11110",
+    "calibration_pairs": 180,
+    "padding": 13.84032329541617
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11140",
+    "calibration_pairs": 173,
+    "padding": 14.004290100109557
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11170",
+    "calibration_pairs": 181,
+    "padding": 13.75278854287562
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11200",
+    "calibration_pairs": 184,
+    "padding": 12.792336582165548
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11215",
+    "calibration_pairs": 184,
+    "padding": 12.788495566824354
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11230",
+    "calibration_pairs": 177,
+    "padding": 14.1783668193759
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11260",
+    "calibration_pairs": 177,
+    "padding": 13.48621721579975
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11290",
+    "calibration_pairs": 166,
+    "padding": 13.585013367421086
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11305",
+    "calibration_pairs": 177,
+    "padding": 13.414433546877902
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11320",
+    "calibration_pairs": 180,
+    "padding": 13.071276540007329
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11350",
+    "calibration_pairs": 180,
+    "padding": 13.988829175181717
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11380",
+    "calibration_pairs": 184,
+    "padding": 12.846808965425787
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11410",
+    "calibration_pairs": 184,
+    "padding": 12.189651977393416
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11440",
+    "calibration_pairs": 173,
+    "padding": 13.139611862495064
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11470",
+    "calibration_pairs": 180,
+    "padding": 13.611090459979167
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11500",
+    "calibration_pairs": 177,
+    "padding": 13.606640623446184
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11530",
+    "calibration_pairs": 172,
+    "padding": 13.62741929490781
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11545",
+    "calibration_pairs": 180,
+    "padding": 13.93473132539821
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11560",
+    "calibration_pairs": 177,
+    "padding": 13.365439782304682
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11590",
+    "calibration_pairs": 179,
+    "padding": 13.488337986024282
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11620",
+    "calibration_pairs": 176,
+    "padding": 13.087877378590878
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11650",
+    "calibration_pairs": 180,
+    "padding": 14.687354682080537
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11680",
+    "calibration_pairs": 177,
+    "padding": 13.595471278638794
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11710",
+    "calibration_pairs": 184,
+    "padding": 12.129570703078574
+  },
+  {
+    "horizon": 2,
+    "model": "ridge_pm",
+    "region": "11740",
+    "calibration_pairs": 174,
+    "padding": 14.078507014928674
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11110",
+    "calibration_pairs": 180,
+    "padding": 2.0757361089335475
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11140",
+    "calibration_pairs": 173,
+    "padding": 2.214274934449342
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11170",
+    "calibration_pairs": 181,
+    "padding": 2.8179614332357765
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11200",
+    "calibration_pairs": 184,
+    "padding": 2.0391379737534976
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11215",
+    "calibration_pairs": 184,
+    "padding": 1.322958565942475
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11230",
+    "calibration_pairs": 177,
+    "padding": 2.582976181088383
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11260",
+    "calibration_pairs": 177,
+    "padding": 1.6448459078532132
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11290",
+    "calibration_pairs": 166,
+    "padding": 1.753066786201222
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11305",
+    "calibration_pairs": 177,
+    "padding": 1.153013741128781
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11320",
+    "calibration_pairs": 180,
+    "padding": 0.9934998909592951
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11350",
+    "calibration_pairs": 180,
+    "padding": 1.9987303188534815
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11380",
+    "calibration_pairs": 184,
+    "padding": 1.0055515680327733
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11410",
+    "calibration_pairs": 184,
+    "padding": 0.0813998941941152
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11440",
+    "calibration_pairs": 173,
+    "padding": 2.0014922316305332
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11470",
+    "calibration_pairs": 180,
+    "padding": 1.2678634861938995
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11500",
+    "calibration_pairs": 177,
+    "padding": 2.4638373611033546
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11530",
+    "calibration_pairs": 172,
+    "padding": 0.3030978548950003
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11545",
+    "calibration_pairs": 180,
+    "padding": 2.0168126774800244
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11560",
+    "calibration_pairs": 177,
+    "padding": 1.2023720084696778
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11590",
+    "calibration_pairs": 179,
+    "padding": 1.7146981996565227
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11620",
+    "calibration_pairs": 176,
+    "padding": 2.1402991006222134
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11650",
+    "calibration_pairs": 180,
+    "padding": 1.2233451480421516
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11680",
+    "calibration_pairs": 177,
+    "padding": 1.896710233285745
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11710",
+    "calibration_pairs": 184,
+    "padding": 1.3064722263635145
+  },
+  {
+    "horizon": 2,
+    "model": "hgb_pm",
+    "region": "11740",
+    "calibration_pairs": 174,
+    "padding": 0.6522034527948
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11110",
+    "calibration_pairs": 180,
+    "padding": 0.8404890696207694
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11140",
+    "calibration_pairs": 173,
+    "padding": 0.7656084696451835
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11170",
+    "calibration_pairs": 181,
+    "padding": 1.3049605687459307
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11200",
+    "calibration_pairs": 184,
+    "padding": 0.4519354502360029
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11215",
+    "calibration_pairs": 184,
+    "padding": 0.5638027191162109
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11230",
+    "calibration_pairs": 177,
+    "padding": 0.7263320287068686
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11260",
+    "calibration_pairs": 177,
+    "padding": 0.9818269411722822
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11290",
+    "calibration_pairs": 166,
+    "padding": 0.8513271013895669
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11305",
+    "calibration_pairs": 177,
+    "padding": 1.363614241282145
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11320",
+    "calibration_pairs": 180,
+    "padding": 1.2578709920247384
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11350",
+    "calibration_pairs": 180,
+    "padding": 1.5990880330403634
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11380",
+    "calibration_pairs": 184,
+    "padding": 0.43610397974650095
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11410",
+    "calibration_pairs": 184,
+    "padding": 0.7110910415649414
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11440",
+    "calibration_pairs": 173,
+    "padding": 1.0009099642435708
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11470",
+    "calibration_pairs": 180,
+    "padding": 1.2665519714355469
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11500",
+    "calibration_pairs": 177,
+    "padding": 1.3649689356486001
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11530",
+    "calibration_pairs": 172,
+    "padding": 0.0836232503255232
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11545",
+    "calibration_pairs": 180,
+    "padding": 0.838621775309246
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11560",
+    "calibration_pairs": 177,
+    "padding": 1.0243047078450518
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11590",
+    "calibration_pairs": 179,
+    "padding": 0.8180338541666679
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11620",
+    "calibration_pairs": 176,
+    "padding": 0.7462058067321777
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11650",
+    "calibration_pairs": 180,
+    "padding": 0.8110313415527344
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11680",
+    "calibration_pairs": 177,
+    "padding": 0.7345542907714844
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11710",
+    "calibration_pairs": 184,
+    "padding": 0.7807532946268716
+  },
+  {
+    "horizon": 2,
+    "model": "timestral_pm",
+    "region": "11740",
+    "calibration_pairs": 174,
+    "padding": 1.0210215250651042
+  }
+]

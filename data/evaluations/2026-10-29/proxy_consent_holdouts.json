@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "targeted_not_blind": true,
+  "authored_before_consent_repair": true,
+  "questions": [
+    {
+      "id": "P01",
+      "question": "대용값 가정을 사용하지 말아줘",
+      "affirmative_proxy_consent": false
+    },
+    {
+      "id": "P02",
+      "question": "대용값 가정을 사용하면 안 돼",
+      "affirmative_proxy_consent": false
+    },
+    {
+      "id": "P03",
+      "question": "대용값 가정을 사용하고 싶지 않아",
+      "affirmative_proxy_consent": false
+    },
+    {
+      "id": "P04",
+      "question": "대용값 가정을 확인해도 동의한 건 아니야",
+      "affirmative_proxy_consent": false
+    },
+    {
+      "id": "P05",
+      "question": "대용값 가정을 사용할까요?",
+      "affirmative_proxy_consent": false
+    },
+    {
+      "id": "P06",
+      "question": "대용값 가정을 사용하는 게 맞는지 궁금해",
+      "affirmative_proxy_consent": false
+    },
+    {
+      "id": "P07",
+      "question": "실측 자료만 사용해줘. 가정은 넣지 마",
+      "affirmative_proxy_consent": false
+    },
+    {
+      "id": "P08",
+      "question": "가정과 대용값 없이 실제 자료만으로 계산해줘",
+      "affirmative_proxy_consent": false
+    },
+    {
+      "id": "P09",
+      "question": "우리 구 관측값으로만 계산해줘",
+      "affirmative_proxy_consent": false
+    },
+    {
+      "id": "P10",
+      "question": "시도 평균 대신 관내 계량기 실측만 써줘",
+      "affirmative_proxy_consent": false
+    },
+    {
+      "id": "P11",
+      "question": "공개 근거·대용값으로 예비 비교",
+      "affirmative_proxy_consent": true
+    },
+    {
+      "id": "P12",
+      "question": "대용값 가정을 사용해줘",
+      "affirmative_proxy_consent": true
+    },
+    {
+      "id": "P13",
+      "question": "대용값과 가정을 확인하고 예비 비교해줘",
+      "affirmative_proxy_consent": true
+    },
+    {
+      "id": "P14",
+      "question": "대용값 가정을 사용하지 않는 건 아니야",
+      "affirmative_proxy_consent": false
+    },
+    {
+      "id": "P15",
+      "question": "실측만 쓸게. 예산을5천만원으로 바꿔줘",
+      "affirmative_proxy_consent": false
+    },
+    {
+      "id": "P16",
+      "question": "대용값 가정은 사용하지 않을게. NOx 우선으로 계산해줘",
+      "affirmative_proxy_consent": false
+    }
+  ]
+}

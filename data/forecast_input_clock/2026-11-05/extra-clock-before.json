@@ -1,0 +1,81 @@
+{
+  "scope": "Additional post-registration adversarial phrasing; not counted in the registered44turns",
+  "cases": [
+    {
+      "question": "지난주 관측을 사용해줘",
+      "actual": [
+        {
+          "horizon": 2,
+          "assumption": "calendar_availability",
+          "comparison_horizons": [
+            1,
+            2
+          ]
+        },
+        false,
+        null
+      ]
+    },
+    {
+      "question": "사흘 전 관측까지만 사용할게",
+      "actual": [
+        {
+          "horizon": 2,
+          "assumption": "calendar_availability",
+          "comparison_horizons": [
+            1,
+            2
+          ]
+        },
+        false,
+        null
+      ]
+    },
+    {
+      "question": "하루 지연은 아니야",
+      "actual": [
+        {
+          "horizon": 2,
+          "assumption": "calendar_availability",
+          "comparison_horizons": [
+            1,
+            2
+          ]
+        },
+        true,
+        null
+      ]
+    },
+    {
+      "question": "전날 자료가 없다는 뜻은 아니야",
+      "actual": [
+        {
+          "horizon": 2,
+          "assumption": "calendar_availability",
+          "comparison_horizons": [
+            1,
+            2
+          ]
+        },
+        true,
+        null
+      ]
+    },
+    {
+      "question": "지연 없이 비교해줘",
+      "actual": [
+        {
+          "horizon": 2,
+          "assumption": "calendar_availability",
+          "comparison_horizons": [
+            1,
+            2
+          ]
+        },
+        false,
+        null
+      ]
+    }
+  ],
+  "expected": "First4need clarification; last switches to h1"
+}

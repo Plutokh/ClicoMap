@@ -1,0 +1,22 @@
+{
+  "protocol_sha256": "b5f0d5115c70fa3abc0056b4e2aba2619593ffff3a11b1e1371ef09648a63321",
+  "preparation_sha256": "38df83f5204af2eb2d0ad32039b9141b51ec7eb5dee1337d70b479eee00b416d",
+  "files": {
+    "cheap.parquet": "aba0d2b9a468055cda0d964e817c6f5bef5c3c29cd17c562dda6aae0e3de6aef",
+    "models.joblib": "ceeb837223f4712074dc40a946198632aa0ff53c1fdc163a4e78b4cf32d3477f"
+  },
+  "times": {
+    "1": {
+      "seconds": 1.085923400009051,
+      "train_rows": 14126,
+      "min_label": "2018-01-02",
+      "max_label": "2024-06-30"
+    },
+    "2": {
+      "seconds": 0.8766089999990072,
+      "train_rows": 14105,
+      "min_label": "2018-01-03",
+      "max_label": "2024-06-30"
+    }
+  }
+}

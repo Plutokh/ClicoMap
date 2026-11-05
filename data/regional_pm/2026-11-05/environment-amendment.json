@@ -1,0 +1,19 @@
+{
+  "registered_at": "2026-11-05T01:23:59.005878+00:00",
+  "reason": "Pandas is not installed in isolated Timestral environment. Move the pandas import into CQR-only function. Add verification of registered source snapshots and amended hashes; no arithmetic/model/split/selection change.",
+  "before_inference_and_scoring": true,
+  "after_cheap_fit": true,
+  "non_import_function_bodies_unchanged_except_protocol_verifier": true,
+  "changes": {
+    "scripts/research/compare_regional_pm.py": {
+      "registered_sha256": "7ee716cce51d34ca54029ca9b4a6d0998fbfc647a2bd1204437f1c347df27ce3",
+      "registered_snapshot": "registered-driver.txt",
+      "amended_sha256": "ec1a00258b418baa45e30cd15640a2f8f0975aaed1358b995f5be585db9155ab"
+    },
+    "clicomap/research_validation/regional_pm.py": {
+      "registered_sha256": "75ccd86ae6bb6bef9f4b22f25d4e9e03717533bc3260082c5cb88c24fcc48c85",
+      "registered_snapshot": "registered-contract.txt",
+      "amended_sha256": "a436f5e7fcee9824861194a558f7cdf2ff8011e200fdf4171833494d37d25fa1"
+    }
+  }
+}

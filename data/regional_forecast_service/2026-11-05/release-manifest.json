@@ -1,0 +1,38 @@
+{
+  "files": {
+    "before.json": "2002053f71a499368955e0556a2c39c3b57cd37a8821b0b4677850b22ef162bd",
+    "calibration.json": "c9dc6a9ce56de169afb4fb268e49ec0d98861c58a37fbef7327933be00d002ab",
+    "certified.json": "f188a3d7f0839cd3cd1330aacd5548729b18bcf78db61220c323e549da4fba22",
+    "clarification.png": "1fd07fc4e73b73ab83d9395f84a53fb20cc7a1bacf8f1d87afcb00539080f891",
+    "cost.json": "58c206cbf0d8815c6d03da1fe47194d27d83611b94728d33dc8798014ce33ee9",
+    "decision-point.png": "1006f14bdc2d84802c9a52afe1ba871ec408cf537a532c5d024bbc35cb8c7179",
+    "decision-upper.png": "444bd9575d17a07b10eb15caf7e56661e56621055d3138234b03ee9bb42d8439",
+    "evidence.json": "da42ee001fd2cfa0afcba158a13647e5adbc131949281e69fcf5e1e1694d2f24",
+    "false-alarm-days.png": "66d0d39051b5fa3a9ef02fa81e0233c1b435f9141df74195a111d69bf9ccfe53",
+    "first.json": "4d965b0f589b0527ded11692837faec52c09d6e9126a0cd8033424fcb79cf8fc",
+    "history-restored-narrow.png": "1d7b847b0cf25393edc593120ccc47d92afe9d4afd4ca0518eac394eab6fc4e4",
+    "journey-protocol.json": "f6526ae45ef3010e79fba2e7e58d459ff71b286919eb9286962997b443421aa8",
+    "legacy-weather.parquet": "837cc391e612496262437fb62dcbd58839593bd4374ce180f2723bf7429fd409",
+    "native-download-check.json": "c3b914dd001084d0980598ad3e6ec6313aa3c3cf695b4206e2463054ce2422ca",
+    "native-download.json": "1fe7adabfe1c588d8f469b47eef67dc6dffa796bbf85cd7442f1a81320b836d1",
+    "paired-forecasts.parquet": "8a11f6a7446995fa20d20cccb93694dbeffc95a50aeae58ee17255e04d03720b",
+    "pm-daily.parquet": "49ec3c72831f85ae777b9cd36ec1480f069ea9d5f66b41fc675e393630039ae2",
+    "protocol.json": "b5f0d5115c70fa3abc0056b4e2aba2619593ffff3a11b1e1371ef09648a63321",
+    "raw-quantiles.parquet": "0bf128460d74c5ca2cd769e8ea8c569026d2fcb0b7d0a0926a4a5f59c93a9dff",
+    "review.html": "a890113b2cade702e054c1691bbe3c85aa3949c3de809732a7f3e42ef3bf8fa1",
+    "second.json": "cf61250433aae316c12698dd8c92b865b98f11f22f5314b5ccba8caee5e848cc",
+    "viewport-proof.json": "a9bb03ea27902447c6ec25de2ce3c849d95ccd2e4aa144a55faec6da3477c6f9"
+  },
+  "summary": {
+    "flows": 12,
+    "turns": 54,
+    "numeric_results": 37,
+    "maximum_numeric_error": 5.684341886080802e-14,
+    "actual_llm_calls": 0,
+    "new_model_fitting": false,
+    "default_model_changed": false,
+    "policy_causal_effect_validated": false
+  },
+  "producer_sha256": "62347aa10a4b2f78dc6c32a8336345bb7263d8e88a11b00e6ae1b32009574e3d",
+  "scope": "Recorded execution hashes describe this run, not a permanent ban on compatible later development"
+}

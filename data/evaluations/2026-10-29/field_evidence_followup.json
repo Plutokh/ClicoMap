@@ -1,0 +1,33 @@
+{
+  "version": "novice_field_evidence_followup_v1",
+  "checked_on": "2026-10-29",
+  "status": "primary_documents_reviewed_not_yet_a_field_eligibility_model",
+  "sources": [
+    {
+      "id": "aea_pm_nox",
+      "url": "https://www.aea.or.kr/biz/pmNOx.do",
+      "publisher": "한국자동차환경협회",
+      "location": "PM-NOx 사업대상 및 지원금액",
+      "facts": {"listed_model_years": [2002,2007], "listed_displacement_cc": [5800,17000], "listed_power_ps": [240,460], "complex_regeneration_subsidy_krw": 13513000, "owner_share_krw": 130000, "maintenance_support_krw": 2262000},
+      "connection": "기존 지원 단가와 대상 제작군을 재확인했습니다. 차량별 적합성·등록·검사·잔여 운행기간·관내 대수는 이 표만으로 확인되지 않습니다. 트럭과 버스의 배출 함수를 서로 전용하지 않습니다."
+    },
+    {
+      "id": "passenger_vehicle_age_annex",
+      "url": "https://www.law.go.kr/flDownload.do?flSeq=159691545",
+      "publisher": "국가법령정보센터",
+      "document": "여객자동차 운수사업법 시행령 별표2, 표기 개정2024-01-09",
+      "location": "1. 차령, 승합자동차; 2. 차령 연장요건",
+      "facts": {"charter_or_special_passenger_bus_base_years": 11, "other_business_bus_base_years": 9, "general_extension_cap_years": 2},
+      "connection": "2005-06 제작군을2026년 사업용 버스의 실행 가능한 재고로 자동 간주할 수 없습니다. 사업 구분·차령기산일·예외·현장 대상 및 적용 법령 버전 확인이 선행돼야 합니다. 이 검토를 차량별 법적 적격 판정으로 표시하지 않습니다."
+    },
+    {
+      "id": "dongjak_boiler_2026",
+      "url": "https://www.dongjak.go.kr/portal/bbs/B0000022/view.do?menuNo=200641&nttId=10731253",
+      "publisher": "동작구청",
+      "document": "2026년도 가정용 친환경보일러 설치 지원",
+      "facts": {"support_krw_per_unit": 600000, "announced_units": 100, "application_start": "2026-01-19", "application_end": "2026-12-18", "previous_installation_before": "2020-04-03", "replacement_installation_year": 2026},
+      "connection": "지역·연도별 공고를 연결할 수 있는 신규 근거입니다. 공고 물량100대는 남은 접수 가능 물량이나 실집행 실적이 아닙니다. 이 지역 공고를 강남구·다른 시도·2027년의 현행 지원 자격으로 전용하지 않습니다. 전체 설치비·가구 운영비·현장 전후 배출량은 별도 자료가 필요합니다."
+    }
+  ],
+  "next_model_work": ["차량 사업 구분·차령·잔여 운행기간과 지원 공고를 연결하는 신규 버전", "현행 공고와 과거 단가 전용 설계 시나리오를 구분", "보일러 예산상 지원 가능 가구와 적격·신청·실제 설치·사업 잔여물량을 별도 계산"]
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "Additional post-registration checks",
+  "bare_target_reply": {
+    "sequence": [
+      "NOx request with one-day lag",
+      "선형 회귀로 볼게",
+      "PM2.5로 볼게"
+    ],
+    "observed": "Explicit target correction did not resume numeric comparison; isolated regression test failed",
+    "expected": "After explicit correction, preserve linear model and two-day cutoff"
+  },
+  "unspecified_legacy_model": {
+    "question": "기존 모델로 볼게",
+    "observed_focus": {
+      "subset": "all",
+      "threshold": null,
+      "operator": null,
+      "measure": "error",
+      "reference": "timestral_pm",
+      "view": "summary"
+    },
+    "observed_stated": [],
+    "observed_issues": {},
+    "expected": "Clarify method rather than select Timestral",
+    "before_code_sha256": "81803cb4dbfbc932106d2979188bfa07fcb7c60ed131c6d2b850fceda5a5a7f0"
+  },
+  "snapshot_note": "Initial JSON proof attempt failed before writing because a set was not serializable. Before-function source reconstructed and checked against the recorded execution digest."
+}

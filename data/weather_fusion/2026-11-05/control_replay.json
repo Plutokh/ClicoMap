@@ -1,0 +1,50 @@
+{
+  "protocol_sha256": "d67a59c89560ada0a555ca1c70bfd10af425a36000268aa2b135f3f0212ea245",
+  "prediction_sha256": "3ab8fb01dd1e402cfc16143cde41d414dda1151dc7a07b0c12d134597737ec84",
+  "archive_sha256": "53b726f7d2a4851ccf90bb12a88b0d0dfa5821335a56c7b01de9e54050e65537",
+  "checks": [
+    {
+      "split": "calibration",
+      "pairs": 2242,
+      "maximum_quantile_difference": 0.0001354217529296875,
+      "previous_float32_inputs_equal": true,
+      "previous_max_absolute_representation_difference": 1.8165225057487078e-06,
+      "onset35_boundary_differences": 0
+    },
+    {
+      "split": "outer_2025",
+      "pairs": 1082,
+      "maximum_quantile_difference": 3.814697265625e-05,
+      "previous_float32_inputs_equal": true,
+      "previous_max_absolute_representation_difference": 1.8165225057487078e-06,
+      "onset35_boundary_differences": 0
+    },
+    {
+      "split": "outer_2026_Jan_Apr",
+      "pairs": 368,
+      "maximum_quantile_difference": 4.57763671875e-05,
+      "previous_float32_inputs_equal": true,
+      "previous_max_absolute_representation_difference": 1.8244204298412114e-06,
+      "onset35_boundary_differences": 0
+    },
+    {
+      "split": "outer_2026_May_Oct",
+      "pairs": 574,
+      "maximum_quantile_difference": 2.6702880859375e-05,
+      "previous_float32_inputs_equal": true,
+      "previous_max_absolute_representation_difference": 0.0,
+      "onset35_boundary_differences": 0
+    },
+    {
+      "split": "diagnostic",
+      "pairs": 310,
+      "maximum_quantile_difference": 5.7220458984375e-05,
+      "previous_float32_inputs_equal": true,
+      "previous_max_absolute_representation_difference": 1.2715657575768091e-06,
+      "onset35_boundary_differences": 0
+    }
+  ],
+  "passed": true,
+  "scope": "Numerical native-control/input identity replay; not an outer accuracy score",
+  "producer_sha256": "a9ba2a8b6141234103653aa8be3612fbb3ce18a9e4d27d5688a2c00f135bbbc4"
+}

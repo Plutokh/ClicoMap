@@ -1,0 +1,116 @@
+{
+  "protocol_sha256": "d67a59c89560ada0a555ca1c70bfd10af425a36000268aa2b135f3f0212ea245",
+  "files": {
+    "train/keys.parquet": "098888de5dccfc0e31f58b11b02742218044a8ac68abbf665d191089626300e4",
+    "train/pm_features.parquet": "cddc6cd56b3e736d3415b6f38b7982e57f896056d377b61c1c0cf8bff17f33fe",
+    "train/pm.npy": "d9b2ba6e3a9d21da5f25b9e1c18cf1cd1262a21291968d2afcba6809cf413a83",
+    "train/identity.json": "99edf4ca79cc09c4f44f44357077b6afa9c86a229abe2bbfd6d5b70e9407eb93",
+    "selection/keys.parquet": "d93b2b55df0dad81a67c80ab3965b66cde0e71d31323c2a3f07c7351a56e2ea3",
+    "selection/pm_features.parquet": "68279c62bde88b201d0f862599bc7aa7c9deebcc59785874375e3b22cabe49a0",
+    "selection/pm.npy": "99903122beecd0b96d9f2f36375499bd82e3c75f06e08278f2dc70b0d9c6ecee",
+    "selection/identity.json": "f15f4eb5e475487f323af69f28d924351f979f93106677776262d790a6df179e",
+    "calibration/keys.parquet": "30e0a3df402a9e0d7d299721f8949c0387631461661e8cfbf834075624f4251b",
+    "calibration/pm_features.parquet": "a08da447b2ce3cc4effce029111f09cd4a2fbf3728dbf482a657712963149f23",
+    "calibration/pm.npy": "0a3c32cd46da7059c7c6d3410327166af672061dbd5b84d7c51f4e72d38f2712",
+    "calibration/identity.json": "0b51dfe65903f7535b11c1fb05c958957df59dda070372f579a5f69be3d7aa01",
+    "outer_2025/keys.parquet": "214e254e6f5f3390e09f477122fc2073a03331928f81eca6eabb5c84ce00d170",
+    "outer_2025/pm_features.parquet": "aeb902238631bb8bb531209ce333213e1b52fd4521d8cbcd8ddf326dc95c0a03",
+    "outer_2025/pm.npy": "5ede238214a9109ebdcad8638925f86f9aeaf0dcc0cace74fc4482e66d78a47f",
+    "outer_2025/identity.json": "bccde3b19c44f69a0721a1d4ffda63ed9657453dfec8373917ff2ef173ac20db",
+    "outer_2026_Jan_Apr/keys.parquet": "4e238803c76b4d7206129e770322e1974f2ce1dd68809c141955991a9d157c0d",
+    "outer_2026_Jan_Apr/pm_features.parquet": "39bff2d1a5cfd1b0de1456c8f891ef0808bab1946a8a942064499e19d755af46",
+    "outer_2026_Jan_Apr/pm.npy": "68d7bf097ef07cd1a7f2ffe168c4158270bbe23314cb37c9fc6b03e7cd28c6c0",
+    "outer_2026_Jan_Apr/identity.json": "3d3b5e194af93a834edff7b3723647b6ad4b3bcbb5ad8220b7c22f9ef2ad40e3",
+    "outer_2026_May_Oct/keys.parquet": "0b3bc04cc9bb037cc47d01ce93b74254723472bf186dda12fb1190208a8ebf75",
+    "outer_2026_May_Oct/pm_features.parquet": "b937593fde67ca373895c70cd8753c952799a43487befe4b610d73dfb88d8c16",
+    "outer_2026_May_Oct/pm.npy": "2a07853b5a8d261ce314c1a878e50ec2f7eea1ff47dc5f3f1db63c9ca7d27df0",
+    "outer_2026_May_Oct/identity.json": "4534df6e195172906429be352e5993b421224e172cff232be348dee4d3714020",
+    "diagnostic/keys.parquet": "1285bcba7ba148909d3f02569b187ce5d3b219379e7fc2f781dea5a346713add",
+    "diagnostic/pm_features.parquet": "6bc87fdb8a4859fe1b4542fcffde3cf9c4597489a8e07e3b9e408d261cdb8237",
+    "diagnostic/pm.npy": "9730098beac1ab64351be379ef5f24f863f5ef27c4beaec64840537529e2c15a",
+    "diagnostic/identity.json": "7fe4cb5ac1a746cae325a9dee2183e481108837e1ddc90e1b5b8605d5ff180c6"
+  },
+  "sources": {
+    "tmp/planning/quantile61/panel.parquet": "0d9a6d716542f79f5e7d1b12d6064effd2cab9e7270baabd987ee72911643125",
+    "data/seoul_daily_holdout/2026-11-04/seoul_pm25_daily_provisional_2026_01_10.parquet": "a93a890fd14556ac9efe147c6cccd02f39538272bdaa8b3e0a30b477d15b9f21",
+    "data/timestral_covariates/2026-11-04/raw_quantiles.parquet": "53b726f7d2a4851ccf90bb12a88b0d0dfa5821335a56c7b01de9e54050e65537"
+  },
+  "dependencies": {
+    "clicomap/data/processed/pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+    "clicomap/data/processed/weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+    "tmp/planning/regional-evidence/sources/airkorea-2026-reviewed.zip": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+    "clicomap/data/processed/station_boundary_crosswalk.parquet": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+    "clicomap/data/processed/era5_validation_2026/era5_sgg_daily_kst_2026-01_2026-02.csv": "a1cc88e61cd02bed8db85ccd57a0b9814a06e19f408797cf1ae878da506bf75d",
+    "tmp/planning/regional-evidence/spring-weather/era5_sgg_daily_kst_2026-03_2026-04.csv": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780",
+    "scripts/research/validate_timestral_hybrid.py": "eca7c33c5a6f0731ccb19868215510dfbdb07311d3d4201687429825b7d7e005",
+    "clicomap/pipeline/common.py": "66885d2490567fa6b0fde3345142f7d94eef7931b14ea5a50aeeeebe76a5bf51",
+    "clicomap/pipeline/observations.py": "c3387dadb596a8379942f6e78e314460167af2f010255d0ed8861e536e4e15d3",
+    "clicomap/research_validation/policy_reliability.py": "b38ff24abda8cd53c6ba062e677c32d3ba1e54c66d2a943a9052bd60f4185f6f"
+  },
+  "regions": [
+    "11110",
+    "11140",
+    "11170",
+    "11200",
+    "11215",
+    "11230",
+    "11260",
+    "11290",
+    "11305",
+    "11320",
+    "11350",
+    "11380",
+    "11410",
+    "11440",
+    "11470",
+    "11500",
+    "11530",
+    "11545",
+    "11560",
+    "11590",
+    "11620",
+    "11650",
+    "11680",
+    "11710",
+    "11740"
+  ],
+  "counts": {
+    "train": {
+      "pairs": 2221,
+      "dates": 91,
+      "missing_requested_pairs": 54
+    },
+    "selection": {
+      "pairs": 564,
+      "dates": 23,
+      "missing_requested_pairs": 11
+    },
+    "calibration": {
+      "pairs": 2242,
+      "dates": 92,
+      "missing_requested_pairs": 58
+    },
+    "outer_2025": {
+      "pairs": 1082,
+      "dates": 45,
+      "missing_requested_pairs": 43
+    },
+    "outer_2026_Jan_Apr": {
+      "pairs": 368,
+      "dates": 15,
+      "missing_requested_pairs": 7
+    },
+    "outer_2026_May_Oct": {
+      "pairs": 574,
+      "dates": 23,
+      "missing_requested_pairs": 1
+    },
+    "diagnostic": {
+      "pairs": 310,
+      "dates": 13,
+      "missing_requested_pairs": 15
+    }
+  },
+  "producer_sha256": "4f6575ff77f43126fee38014e65a16ccad5d1169d5cf2873b33b3bd05665eada",
+  "feature_contract_sha256": "f9b815fc48371fe760047a563a34b2b482924f6b56d6ecaee0a0e8d374c47730"
+}

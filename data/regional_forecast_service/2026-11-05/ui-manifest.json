@@ -1,0 +1,15 @@
+{
+  "base_release_sha256": "b9914d9e915ae4ab29258a895eaa37880ffc154708453bf2adf5dcb0eddb40a9",
+  "files": {
+    "ui-review.json": "a46c7c8e653f8b2e04922f3ef78ed61c052a13c72acaccb228eb61c375437e53",
+    "viewport-proof.json": "a9bb03ea27902447c6ec25de2ce3c849d95ccd2e4aa144a55faec6da3477c6f9",
+    "native-download.json": "1fe7adabfe1c588d8f469b47eef67dc6dffa796bbf85cd7442f1a81320b836d1",
+    "native-download-check.json": "c3b914dd001084d0980598ad3e6ec6313aa3c3cf695b4206e2463054ce2422ca",
+    "clarification.png": "1fd07fc4e73b73ab83d9395f84a53fb20cc7a1bacf8f1d87afcb00539080f891",
+    "decision-point.png": "1006f14bdc2d84802c9a52afe1ba871ec408cf537a532c5d024bbc35cb8c7179",
+    "decision-upper.png": "444bd9575d17a07b10eb15caf7e56661e56621055d3138234b03ee9bb42d8439",
+    "false-alarm-days.png": "66d0d39051b5fa3a9ef02fa81e0233c1b435f9141df74195a111d69bf9ccfe53",
+    "history-restored-narrow.png": "1d7b847b0cf25393edc593120ccc47d92afe9d4afd4ca0518eac394eab6fc4e4"
+  },
+  "scope": "Additive native UI/download evidence, including observed narrow-layout failure. Original dialogue release is unchanged."
+}

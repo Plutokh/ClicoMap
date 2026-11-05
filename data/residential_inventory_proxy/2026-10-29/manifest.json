@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "facts_sha256": "fbe8970177ffff917b1e30162bf035deb81f346f0be0d48b78eddcbd8e63203e",
+  "hash_basis": "UTF-8 LF bytes",
+  "facts_semantic_fingerprint": "e7f6644f18c2208e2b2edabd445ad014a8f798dec48d26187f3ce31d9e5d5c27",
+  "species_count": 3,
+  "source_count": 1,
+  "raw_originals_required_for_runtime": false
+}

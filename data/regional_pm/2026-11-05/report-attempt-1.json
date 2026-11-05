@@ -1,0 +1,7 @@
+{
+  "stage": "plot after independent numeric audit",
+  "error": "ModuleNotFoundError: matplotlib",
+  "numeric_audit_passed": true,
+  "artifact_outputs_written": false,
+  "remedy": "Use existing installed plotting interpreter for visualization only; all numeric verification remains in .venv-policy."
+}

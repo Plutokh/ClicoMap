@@ -29,7 +29,12 @@ def _open_emission_research():
     st.session_state['view_mode'] = 'EmissionForecast'
 
 
-def render(default_mode: str = "Historical") -> str:
+def render(default_mode: str = "Historical", *, compact: bool = False) -> str:
+    with st.container(key='app_navigation'):
+        return _render_content(default_mode, compact=compact)
+
+
+def _render_content(default_mode: str = "Historical", *, compact: bool = False) -> str:
     """
     Render header. Returns selected mode string.
 
@@ -48,8 +53,8 @@ def render(default_mode: str = "Historical") -> str:
 
     with col_title:
         st.markdown(
-            f'<div style="font-size:23px;font-weight:750;color:{p["text"]};letter-spacing:-.04em;">ClicoMap<span style="color:{p["accent"]};">.</span></div>'
-            f'<div style="font-size:12px;color:{p["text_muted"]};">저감대책의 효과와 판단 근거</div>',
+            f'<div class="app-wordmark" style="font-size:23px;font-weight:750;color:{p["text"]};letter-spacing:-.04em;">ClicoMap<span style="color:{p["accent"]};">.</span></div>'
+            f'<div class="app-tagline" style="font-size:12px;color:{p["text_muted"]};">저감대책의 효과와 판단 근거</div>',
             unsafe_allow_html=True,
         )
 
@@ -66,12 +71,19 @@ def render(default_mode: str = "Historical") -> str:
             index=options.index(default_mode),
             key="view_mode",
         )
-        with st.popover('연구 도구'):
-            evidence_caption('모델 개발·검증을 위한 별도 작업입니다. 정책 비교의 계산 조건에는 자동 적용되지 않습니다.')
-            st.button('월 배출량 연구 열기', key='open_emission_research', on_click=_open_emission_research)
+        if not compact:
+            with st.popover('연구 도구'):
+                evidence_caption('모델 개발·검증을 위한 별도 작업입니다. 정책 비교의 계산 조건에는 자동 적용되지 않습니다.')
+                st.button('월 배출량 연구 열기', key='open_emission_research', on_click=_open_emission_research)
 
     with col_theme:
-        theme.render_toggle()
+        if compact:
+            with st.popover('도구',width='stretch'):
+                theme.render_toggle()
+                evidence_caption('별도 연구 기능입니다. 정책 계산에 자동 적용되지 않습니다.')
+                st.button('월 배출량 연구 열기', key='open_emission_research', on_click=_open_emission_research)
+        else:
+            theme.render_toggle()
 
     st.markdown(
         f'<hr style="margin:0.2rem 0;border-color:{p["border_soft"]}">',

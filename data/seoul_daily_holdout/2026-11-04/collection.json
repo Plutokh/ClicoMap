@@ -1,0 +1,223 @@
+{
+  "source_page": "https://cleanair.seoul.go.kr/statistics/dayAverage",
+  "service_script": "https://cleanair.seoul.go.kr/js/statistics.js?v=20250930",
+  "source_status": "not final confirmed; official notice on source page",
+  "unit": "µg/m³",
+  "page_sha256": "ca9c5b6e4f7720a0bb3c124c9ff8bb723a6b2874c53cbf6757716f837c4d6ff7",
+  "service_script_sha256": "3a4068fd4ff2f9142919a68aa4eacfe38b9a195b1495e8082e6924268af03af5",
+  "crosswalk_sha256": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+  "protocol_sha256": "841171e5b22889dc1a04680912aa1d9a59a25eaba21b4b4fcecfa04fbf488467",
+  "normalized_sha256": "a93a890fd14556ac9efe147c6cccd02f39538272bdaa8b3e0a30b477d15b9f21",
+  "normalized_file": "seoul_pm25_daily_provisional_2026_01_10.parquet",
+  "records": 7600,
+  "observed": 7588,
+  "missing": 12,
+  "start": "2026-01-01",
+  "end": "2026-10-31",
+  "station_map": {
+    "111121": "11140",
+    "111123": "11110",
+    "111131": "11170",
+    "111141": "11215",
+    "111142": "11200",
+    "111151": "11260",
+    "111152": "11230",
+    "111161": "11290",
+    "111171": "11320",
+    "111181": "11380",
+    "111191": "11410",
+    "111201": "11440",
+    "111212": "11500",
+    "111221": "11530",
+    "111231": "11560",
+    "111241": "11590",
+    "111251": "11620",
+    "111261": "11680",
+    "111262": "11650",
+    "111273": "11710",
+    "111274": "11740",
+    "111281": "11545",
+    "111291": "11305",
+    "111301": "11470",
+    "111311": "11350"
+  },
+  "receipts": [
+    {
+      "retrieved_at": "2026-11-04T00:36:23.173131+00:00",
+      "url": "https://cleanair.seoul.go.kr/statistics/period/day",
+      "request": {
+        "pollutantType": "pm25",
+        "searchYear": "2026",
+        "searchMonth": "01",
+        "searchDate": "202601",
+        "pageNum": 1,
+        "localCd": [],
+        "allLocalCdYn": "Y"
+      },
+      "sha256": "471b63b6e9635adefaec70d61ca02e5b8f1b31dbcc3fc4c81f1986c1d533cf8a",
+      "bytes": 10838,
+      "status": 200,
+      "file": "2026-01.raw.json"
+    },
+    {
+      "retrieved_at": "2026-11-04T00:36:48.693231+00:00",
+      "url": "https://cleanair.seoul.go.kr/statistics/period/day",
+      "request": {
+        "pollutantType": "pm25",
+        "searchYear": "2026",
+        "searchMonth": "02",
+        "searchDate": "202602",
+        "pageNum": 1,
+        "localCd": [],
+        "allLocalCdYn": "Y"
+      },
+      "sha256": "42cdcb4bb45360a9af2586ee2e4ca5f7c9a095ac28c2cfdcb692bc3affcfa7d1",
+      "bytes": 10055,
+      "status": 200,
+      "file": "2026-02.raw.json"
+    },
+    {
+      "retrieved_at": "2026-11-04T00:36:48.884511+00:00",
+      "url": "https://cleanair.seoul.go.kr/statistics/period/day",
+      "request": {
+        "pollutantType": "pm25",
+        "searchYear": "2026",
+        "searchMonth": "03",
+        "searchDate": "202603",
+        "pageNum": 1,
+        "localCd": [],
+        "allLocalCdYn": "Y"
+      },
+      "sha256": "af84950bbda9d43e427377c67532aa9d7f1adc4042a50c566e29595f80fa6ddf",
+      "bytes": 10910,
+      "status": 200,
+      "file": "2026-03.raw.json"
+    },
+    {
+      "retrieved_at": "2026-11-04T00:36:49.083222+00:00",
+      "url": "https://cleanair.seoul.go.kr/statistics/period/day",
+      "request": {
+        "pollutantType": "pm25",
+        "searchYear": "2026",
+        "searchMonth": "04",
+        "searchDate": "202604",
+        "pageNum": 1,
+        "localCd": [],
+        "allLocalCdYn": "Y"
+      },
+      "sha256": "e7f722d157ee99020ff08d0503697c97f1b627a180022ad44909e19cc2ada6df",
+      "bytes": 10658,
+      "status": 200,
+      "file": "2026-04.raw.json"
+    },
+    {
+      "retrieved_at": "2026-11-04T00:32:20.201187+00:00",
+      "url": "https://cleanair.seoul.go.kr/statistics/period/day",
+      "request": {
+        "pollutantType": "pm25",
+        "searchYear": "2026",
+        "searchMonth": "05",
+        "searchDate": "202605",
+        "pageNum": 1,
+        "localCd": [],
+        "allLocalCdYn": "Y"
+      },
+      "sha256": "966f98acc02c712dd302db9c4856aae7be735d46f89b9d4102933fa3647ba391",
+      "bytes": 10863,
+      "status": 200,
+      "file": "2026-05.raw.json"
+    },
+    {
+      "retrieved_at": "2026-11-04T00:36:49.284524+00:00",
+      "url": "https://cleanair.seoul.go.kr/statistics/period/day",
+      "request": {
+        "pollutantType": "pm25",
+        "searchYear": "2026",
+        "searchMonth": "06",
+        "searchDate": "202606",
+        "pageNum": 1,
+        "localCd": [],
+        "allLocalCdYn": "Y"
+      },
+      "sha256": "5f102798d91d50a5fe45772f8d7be975ff5494cc1d777fd7a654c6bde3c18671",
+      "bytes": 10492,
+      "status": 200,
+      "file": "2026-06.raw.json"
+    },
+    {
+      "retrieved_at": "2026-11-04T00:36:49.479644+00:00",
+      "url": "https://cleanair.seoul.go.kr/statistics/period/day",
+      "request": {
+        "pollutantType": "pm25",
+        "searchYear": "2026",
+        "searchMonth": "07",
+        "searchDate": "202607",
+        "pageNum": 1,
+        "localCd": [],
+        "allLocalCdYn": "Y"
+      },
+      "sha256": "51afa1f997e6d68240907ed2ecfb6c74a460a16cdd2eb6af953b7ccc227cf627",
+      "bytes": 10763,
+      "status": 200,
+      "file": "2026-07.raw.json"
+    },
+    {
+      "retrieved_at": "2026-11-04T00:36:49.676866+00:00",
+      "url": "https://cleanair.seoul.go.kr/statistics/period/day",
+      "request": {
+        "pollutantType": "pm25",
+        "searchYear": "2026",
+        "searchMonth": "08",
+        "searchDate": "202608",
+        "pageNum": 1,
+        "localCd": [],
+        "allLocalCdYn": "Y"
+      },
+      "sha256": "c903e34c1ef67ea0ff42cfe110bd5f94bbfcd5446e2bf572c8cc3d9d203f2fe8",
+      "bytes": 10585,
+      "status": 200,
+      "file": "2026-08.raw.json"
+    },
+    {
+      "retrieved_at": "2026-11-04T00:36:49.868719+00:00",
+      "url": "https://cleanair.seoul.go.kr/statistics/period/day",
+      "request": {
+        "pollutantType": "pm25",
+        "searchYear": "2026",
+        "searchMonth": "09",
+        "searchDate": "202609",
+        "pageNum": 1,
+        "localCd": [],
+        "allLocalCdYn": "Y"
+      },
+      "sha256": "085684155888b3633032383dab23151b4e315ab25bb68bef8e0fdf7ec962f3f0",
+      "bytes": 10309,
+      "status": 200,
+      "file": "2026-09.raw.json"
+    },
+    {
+      "retrieved_at": "2026-11-04T00:36:50.054681+00:00",
+      "url": "https://cleanair.seoul.go.kr/statistics/period/day",
+      "request": {
+        "pollutantType": "pm25",
+        "searchYear": "2026",
+        "searchMonth": "10",
+        "searchDate": "202610",
+        "pageNum": 1,
+        "localCd": [],
+        "allLocalCdYn": "Y"
+      },
+      "sha256": "6fabf4b9f2f753d72efe7045ec1c79f800599f8845afe235864af78da0ce959c",
+      "bytes": 10682,
+      "status": 200,
+      "file": "2026-10.raw.json"
+    }
+  ],
+  "limits": [
+    "Seoul mean row excluded",
+    "No interpolation or missing-to-zero substitution",
+    "Daily-hour completeness unavailable; not equivalent to confirmed AirKorea labels",
+    "January-April overlap must be reconciled before May-October forecast scoring",
+    "No forecasts computed; weather and all past-only contexts still required"
+  ]
+}

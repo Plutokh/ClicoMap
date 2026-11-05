@@ -1,0 +1,4 @@
+{
+  "reason": "Compact repeated daily rows to content hashes and add independent source/score checks. No questions or acceptance conditions changed. Original auditor retained by exact registered SHA; first snapshot attempt failed on cp949 text decode before writing anything.",
+  "original_auditor_sha256": "17338e40b6c8bea4c115f1a37be54d39153ed5585af42d09b27e3d2489042ff1"
+}

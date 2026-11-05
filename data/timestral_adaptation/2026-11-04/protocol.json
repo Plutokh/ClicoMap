@@ -1,0 +1,80 @@
+{
+  "version": "timestral_pm_head_adaptation_v1",
+  "registered_at": "2026-11-04T09:50:52.620831+00:00",
+  "scope": "Retrospective Seoul25 next-day PM research; not a trained policy-causal response",
+  "splits": {
+    "train": [
+      "2018-01-01",
+      "2023-12-31"
+    ],
+    "selection": [
+      "2024-01-01",
+      "2024-06-30"
+    ],
+    "calibration": [
+      "2024-07-01",
+      "2024-12-31"
+    ]
+  },
+  "periods": {
+    "2025": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "2026_Jan_Apr": [
+      "2026-01-01",
+      "2026-04-30"
+    ],
+    "2026_May_Oct": [
+      "2026-05-01",
+      "2026-10-31"
+    ]
+  },
+  "original_code": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+  "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+  "config_sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+  "context_days": 96,
+  "device": "cpu",
+  "threads": 6,
+  "extraction_batch": 128,
+  "frozen": "All backbone, patch/scaler/mask parameters; only1,880,064 quantile-head parameters train",
+  "recipes": {
+    "natural": 1.0,
+    "high3": 3.0
+  },
+  "seed": 68,
+  "steps": 400,
+  "checkpoints": [
+    0,
+    100,
+    200,
+    400
+  ],
+  "batch_size": 128,
+  "learning_rate": 1e-05,
+  "gradient_clip": 1.0,
+  "weight_decay": 0.0,
+  "loss": "21-quantile pinball divided by known past-context scale, target>P80 weight1 or3; plus0.01 mean squared normalized forecast drift from original",
+  "selection": "Native 2024H1 interval-score minimum among registered checkpoints subject to MAE<=1.05*original, high coverage>=original, interval score<=original; else step0. No2025/2026 labels read.",
+  "calibration": "Per-region nonnegative CQR padding on natural-frequency H22024; separately for native, fixed weather center, and fixed persistence center",
+  "high_definition": "District P80 of eligible observations through2023, identical to archived threshold; not an official health alert",
+  "fixed_center": {
+    "2025": "archived selected-weather center",
+    "2026_Jan_Apr": "archived selected-weather center",
+    "2026_May_Oct": "persistence; weather-selected baseline unavailable"
+  },
+  "no_model_promotion": true,
+  "outer_periods_previously_inspected": true,
+  "limitations": [
+    "Not a blind independent outer holdout: earlier2025/2026 forecast comparisons already inspected",
+    "2026May-Oct Seoul provisional integer means; sparse high-event dates and spatial dependence",
+    "Pretrained-data overlap and real-time observation/weather availability not certified",
+    "Tail weighting changes target distribution; no nominal coverage guarantee without evaluation",
+    "Only next-day outputs validated; other horizons and regions not certified"
+  ],
+  "references": [
+    "https://mistral.ai/news/timestral/",
+    "https://github.com/mistralai/timestral/",
+    "https://arxiv.org/abs/1905.03222"
+  ]
+}

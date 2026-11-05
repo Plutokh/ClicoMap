@@ -1,0 +1,178 @@
+{
+  "protocol_sha256": "3b63e3c2ca80654b74972584ab06fff47334f4fc645a1d4fc99584cd48858af5",
+  "source_verification": {
+    "weather_rows": 3220,
+    "weather_stations": 1,
+    "gas_rows": 22800,
+    "reused_gas_rows": 73050,
+    "publication_times_verified": false,
+    "no_model_promotion": true,
+    "raw_numeric_replay": true
+  },
+  "sources": {
+    "data/forecast_covariates/2026-11-04/collection.json": "df6c6924b1a40191a9dc5d5adc33c165e8f0bee93471dbdf8913078be7c76ca7",
+    "tmp/planning/timestral_finetune68/preparation.json": "8fe8405249bddc2651020fdcf9ffa0d31415275867131ef1c9b207f8ca37ef13",
+    "tmp/planning/timestral_finetune68/extraction.json": "ac574dde5c532927ac062b9275a226a886036b15a45e0d64c0d8f7f4176f7465",
+    "tmp/planning/timestral_finetune68/calibration/keys.parquet": "65475a13eb41bfe5f4fc3095f0010f7f3c2ed63bd7d4e27b105d25584768436a",
+    "tmp/planning/timestral_finetune68/calibration/contexts.npy": "5f46bc7caf2f67721d38df2c325872c718328da63e17ddb9fbacb8d538d513dc",
+    "tmp/planning/timestral_finetune68/calibration/original_quantiles.npy": "a84f725fedbeb60f285e36e598ebed6bf9059028779420fcfedda0557ab79450",
+    "tmp/planning/timestral_finetune68/query/keys.parquet": "c015bfb46beb0ddd1e6ce5c0e7e9ddac1c9ede71f923589934f9441fa92607dc",
+    "tmp/planning/timestral_finetune68/query/contexts.npy": "baa665a15962caae9fedcdfd7839c09dbbfb075e929a2f62947883c5626aaec0",
+    "tmp/planning/timestral_finetune68/query/original_quantiles.npy": "f60b8e41652d0b816e889c6c5cd8fa0efe1060fe6a7e661d888ee8bfccab9fb4"
+  },
+  "files": {
+    "calibration/combined_cov.npy": "84f1a83465827cf05d69ef65746149dff8548b49d82d60501359dff1bfca64e0",
+    "calibration/combined_delay48h_cov.npy": "45704ad4d34a11ba33087ea6b472e06014c8e02b569fb652283a67c5628ab57d",
+    "calibration/gases_cov.npy": "7808ea3ea6e5ba661010f8b3b060267cb11b1452c67c07cc10b85104e00c11b1",
+    "calibration/keys.parquet": "65475a13eb41bfe5f4fc3095f0010f7f3c2ed63bd7d4e27b105d25584768436a",
+    "calibration/pm.npy": "5f46bc7caf2f67721d38df2c325872c718328da63e17ddb9fbacb8d538d513dc",
+    "calibration/pm_only_quantiles.npy": "a84f725fedbeb60f285e36e598ebed6bf9059028779420fcfedda0557ab79450",
+    "calibration/weather_cov.npy": "f37d123f7c32de08fe9651939b06d5fd4e57421377bc6df7a28ac398bb1bec83",
+    "query/combined_cov.npy": "d09e815cd09fe696d228f4238100da7e79d1cd69b4f4bde10084894f066ffeca",
+    "query/combined_delay48h_cov.npy": "7a969e570732ec19eabf7269fdcd67c46b14596a78c07645af323a393e3ccd9d",
+    "query/gases_cov.npy": "d3d98f96345b9e71e1c734f17cd65649afb145f625eb0916ee65944496eda47c",
+    "query/keys.parquet": "c015bfb46beb0ddd1e6ce5c0e7e9ddac1c9ede71f923589934f9441fa92607dc",
+    "query/pm.npy": "baa665a15962caae9fedcdfd7839c09dbbfb075e929a2f62947883c5626aaec0",
+    "query/pm_only_quantiles.npy": "f60b8e41652d0b816e889c6c5cd8fa0efe1060fe6a7e661d888ee8bfccab9fb4",
+    "query/weather_cov.npy": "1467a536bae193457c596e1c921e79793fb54feca8b51e8f32b46ff1eefbe32c"
+  },
+  "splits": {
+    "calibration": {
+      "n": 4492,
+      "start": "2024-07-01",
+      "end": "2024-12-31",
+      "covariates": {
+        "gases": {
+          "channels": 3,
+          "missing": 25601,
+          "values": 1293696,
+          "last_input_numeric": {
+            "no2_ppb": 4433,
+            "co_ppm": 4461,
+            "o3_ppb": 4425
+          }
+        },
+        "weather": {
+          "channels": 4,
+          "missing": 0,
+          "values": 1724928,
+          "last_input_numeric": {
+            "temperature_c": 4492,
+            "dewpoint_c": 4492,
+            "sea_level_pressure_hpa": 4492,
+            "wind_speed_ms": 4492
+          }
+        },
+        "combined": {
+          "channels": 7,
+          "missing": 25601,
+          "values": 3018624,
+          "last_input_numeric": {
+            "no2_ppb": 4433,
+            "co_ppm": 4461,
+            "o3_ppb": 4425,
+            "temperature_c": 4492,
+            "dewpoint_c": 4492,
+            "sea_level_pressure_hpa": 4492,
+            "wind_speed_ms": 4492
+          }
+        },
+        "combined_delay48h": {
+          "channels": 7,
+          "missing": 25767,
+          "values": 3018624,
+          "last_input_numeric": {
+            "no2_ppb": 4394,
+            "co_ppm": 4423,
+            "o3_ppb": 4390,
+            "temperature_c": 4492,
+            "dewpoint_c": 4492,
+            "sea_level_pressure_hpa": 4492,
+            "wind_speed_ms": 4492
+          }
+        }
+      }
+    },
+    "query": {
+      "n": 16274,
+      "start": "2025-01-01",
+      "end": "2026-10-31",
+      "covariates": {
+        "gases": {
+          "channels": 3,
+          "missing": 42288,
+          "values": 4686912,
+          "last_input_numeric": {
+            "no2_ppb": 16257,
+            "co_ppm": 16218,
+            "o3_ppb": 16223
+          }
+        },
+        "weather": {
+          "channels": 4,
+          "missing": 108588,
+          "values": 6249216,
+          "last_input_numeric": {
+            "temperature_c": 16007,
+            "dewpoint_c": 16007,
+            "sea_level_pressure_hpa": 16007,
+            "wind_speed_ms": 15957
+          }
+        },
+        "combined": {
+          "channels": 7,
+          "missing": 150876,
+          "values": 10936128,
+          "last_input_numeric": {
+            "no2_ppb": 16257,
+            "co_ppm": 16218,
+            "o3_ppb": 16223,
+            "temperature_c": 16007,
+            "dewpoint_c": 16007,
+            "sea_level_pressure_hpa": 16007,
+            "wind_speed_ms": 15957
+          }
+        },
+        "combined_delay48h": {
+          "channels": 7,
+          "missing": 151634,
+          "values": 10936128,
+          "last_input_numeric": {
+            "no2_ppb": 16194,
+            "co_ppm": 16154,
+            "o3_ppb": 16157,
+            "temperature_c": 16011,
+            "dewpoint_c": 16011,
+            "sea_level_pressure_hpa": 16011,
+            "wind_speed_ms": 15961
+          }
+        }
+      }
+    }
+  },
+  "levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "producer_sha256": "0c6d242d18cdc73c02734a944830e5d1a560dc2fc7b51ba3997a18cbee4c8964",
+  "input_producer_sha256": "c1d5432e043804faa48fcfc45c02a7f3ab38b7603cff2e2d32632839dcbf6bb1"
+}

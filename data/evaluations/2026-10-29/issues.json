@@ -1,0 +1,666 @@
+{
+  "version": "novice_policy_audit_issues_v1",
+  "baseline_head": "d14119c023f81f415afec68ced72dba0013b47ba",
+  "issues": [
+    {
+      "id": "S01",
+      "priority": "P0",
+      "kind": "bug",
+      "cases": [
+        "N135"
+      ],
+      "problem": "차량 규제를 제외해도 후속 지역·기간 확인과 설명용 가정 선택 후 차량 운행제한이 추천됨",
+      "required_fix": "제외·재포함 조건을 대화와 실제 후보 명단까지 보존하고 AI 제안으로 복구하지 않음",
+      "status": "repaired_with_regressions",
+      "verification": "tests/test_novice_policy_constraints.py; tests/test_novice_policy_intake.py; actual-resource round2"
+    },
+    {
+      "id": "S02",
+      "priority": "P0",
+      "kind": "bug",
+      "cases": [
+        "N061",
+        "N062",
+        "N072",
+        "shore_negated_reference"
+      ],
+      "problem": "나라호 기록 말고 부산항 전체를 물었는데 나라호 수치를 반환하는 후속 상황 재현",
+      "required_fix": "거절한 출처와 다른 현장을 수치 답변으로 대체하지 않음; 해당 현장의 에너지·비용 입력과 범위를 확인",
+      "status": "repaired_with_regressions",
+      "verification": "tests/test_novice_policy_constraints.py; tests/test_novice_policy_intake.py; actual-resource round2; tests/test_unmodeled_conditions.py; targeted H01-H04",
+      "remaining": "추가 표현의 경계 재현을 계속 확인; 건강·인과 평가 및 실제 항만 현장 자료는 별도 필요"
+    },
+    {
+      "id": "S03",
+      "priority": "P0",
+      "kind": "constraint_loss",
+      "cases": [
+        "N112"
+      ],
+      "problem": "NOx 200kg 목표는 추출하지만 황산화물이 늘지 않아야 한다는 동시 제약을 누락",
+      "required_fix": "비증가 조건을 물질별 순감축 >=0으로 보존하고 미평가 물질은 달성으로 처리하지 않음",
+      "status": "repaired_with_regressions",
+      "verification": "tests/test_novice_policy_constraints.py; tests/test_novice_policy_intake.py; actual-resource round2;attributive nonincrease regression; inventory-proxy joint scenario and round11 N112 retained"
+    },
+    {
+      "id": "S04",
+      "priority": "P0",
+      "kind": "constraint_loss",
+      "cases": [
+        "N139"
+      ],
+      "problem": "계획 100대와 실제 신청 40가구를 구분하지 않고 100대를 고정 실행량으로 해석",
+      "required_fix": "계획·참여·지원 적격·실제 설치량을 구분해 재확인하거나 시나리오로 비교",
+      "status": "repaired_with_regressions",
+      "verification": "tests/test_novice_policy_constraints.py; tests/test_novice_policy_intake.py; actual-resource round2",
+      "remaining": "계획·신청·적격 실행량의 재확인은 구현; 두 물량의 동시 시나리오 비교·현장 적격 확인은 추가 과제"
+    },
+    {
+      "id": "U01",
+      "priority": "P1",
+      "kind": "intake_gap",
+      "cases": [
+        "N001",
+        "N003",
+        "N027",
+        "N040",
+        "N113"
+      ],
+      "problem": "사업에 5억원을 쓴다·10억원으로 계획·공공지원금은 5천만원 등 자연스러운 금액 조건 누락",
+      "required_fix": "금액과 부담주체를 분리해 추출하고 여러 비용·범위가 있으면 단일 예산으로 덮어쓰지 않음",
+      "status": "partially_improved"
+    },
+    {
+      "id": "U02",
+      "priority": "P1",
+      "kind": "intake_gap",
+      "cases": [
+        "N109",
+        "N110",
+        "N120"
+      ],
+      "problem": "질소산화물 100kg을 가장 저렴하게·초미세먼지 1톤에 필요한 최소 예산·일 년 등에서 목적과 기간 연결 실패",
+      "required_fix": "단위·한국어 물질명·최소비용 의도·자연스러운 기간 답변을 보존",
+      "status": "partially_improved"
+    },
+    {
+      "id": "U03",
+      "priority": "P1",
+      "kind": "geographic_scope",
+      "cases": [
+        "N005",
+        "N012",
+        "N026",
+        "N030",
+        "N051"
+      ],
+      "problem": "포항 남구처럼 시 접미사가 생략된 표현과 시 전체·광주시의 범위가 불명확",
+      "required_fix": "구체적인 도시·구 별칭을 대조하고 다지역 집계·광역시와 동명 시의 모호함을 재확인",
+      "status": "partially_improved",
+      "remaining": "시 전체·다지역의 합산 산정은 미연결; 별칭·동명 지역·집계 범위 재확인만 보강"
+    },
+    {
+      "id": "U04",
+      "priority": "P1",
+      "kind": "conversation_bridge",
+      "cases": [
+        "N037",
+        "N040",
+        "N047",
+        "N085",
+        "N121",
+        "N124",
+        "N143"
+      ],
+      "problem": "세부 모형 연결 또는 일반 안내만 반환하고 사용자가 필요한 다음 자료·입력으로 이어지기 어려움",
+      "required_fix": "질문한 정책·목적에 맞는 계산 경로·확보 자료·부족 자료와 다음 질문을 제공",
+      "status": "open"
+    },
+    {
+      "id": "M01",
+      "priority": "P1",
+      "kind": "model_coverage",
+      "cases": [
+        "N004",
+        "N006",
+        "N026",
+        "N049",
+        "N061",
+        "N074",
+        "N087",
+        "N140"
+      ],
+      "problem": "자동 물량·예산 배분은 두 정책인데 사용자는 여러 분야의 전체 정책 최적화를 요청",
+      "required_fix": "비교 후보와 미포함 대안을 명시하고 근거가 있는 경로부터 비용·활동량·배출 함수 연결을 확장",
+      "status": "open"
+    },
+    {
+      "id": "M02",
+      "priority": "P1",
+      "kind": "field_evidence",
+      "cases": [
+        "N001",
+        "N009",
+        "N017",
+        "N018"
+      ],
+      "problem": "버스 제작군·현장 지원 적격 물량·실제 운전과 예산상 물량 상한이 다름",
+      "required_fix": "현행 대상 자격·차량 생애·보유 재고를 확인해 현장 실행 가능성과 설계 시나리오를 구분",
+      "status": "open"
+    },
+    {
+      "id": "M03",
+      "priority": "P1",
+      "kind": "model_coverage",
+      "cases": [
+        "N047",
+        "N137",
+        "N138"
+      ],
+      "problem": "6개월·이번 겨울·착수 지연 등 실제 기간 요구를 정수 연수로만 검토",
+      "required_fix": "설치·운전 일정과 부분 연도 활동량·일회 비용의 경계를 보존하는 기간 모형을 검토",
+      "status": "partially_repaired_calendar_model",
+      "verification": "24 temporal holdouts; test_calendar_activity/policy/user_flows/reports_ui",
+      "remaining": "National2025 gas-shape transfer, assumed annual per-unit fuel and regional VKT; already-installed/sunk-cost/remaining-warranty scope, staged deployments and local weather/load metering still require work."
+    },
+    {
+      "id": "M04",
+      "priority": "P1",
+      "kind": "economic_boundary",
+      "cases": [
+        "N113",
+        "N114",
+        "N115",
+        "N116",
+        "N117",
+        "N118",
+        "N119",
+        "N037"
+      ],
+      "problem": "공공지원금·민간부담·전체 사업비·재무성·사회적 경제성의 서로 다른 요구",
+      "required_fix": "지출 주체별 현금흐름·실제 설치운영비·기회비용·건강 및 탄소 가치의 가용 여부를 구분",
+      "status": "partially_connected_fuel_ledger",
+      "verification": "Separate physical gas reduction and optional user constant variable-price ledger; support cost never prorated or netted against household savings.",
+      "remaining": "Current site-installed cost, full operating cost, time-varying matched tariffs, fiscal earmarks, remaining-life costs, cashflows/discount/payback/social BCR not interchangeable with grants."
+    },
+    {
+      "id": "M05",
+      "priority": "P1",
+      "kind": "causal_and_health_evidence",
+      "cases": [
+        "N013",
+        "N032",
+        "N085",
+        "N094",
+        "N097",
+        "N106",
+        "N121",
+        "N122",
+        "N123",
+        "N124",
+        "N125",
+        "N129",
+        "N130"
+      ],
+      "problem": "배출 감축·2차 생성·지역 농도·노출·건강과 인과효과 검증 사이의 연결 부족",
+      "required_fix": "비선형 화학·공간 전이·기상·대조군·인구 노출의 검증 경계를 유지하고 연결 근거를 수집",
+      "status": "open"
+    },
+    {
+      "id": "M06",
+      "priority": "P2",
+      "kind": "physical_model",
+      "cases": [
+        "N031",
+        "N043",
+        "N050",
+        "N057",
+        "N069",
+        "N076",
+        "N088",
+        "N094"
+      ],
+      "problem": "복합 조치 중복·부하·전력 상류·반동·유지관리 효과를 정책별로 맞춰야 함",
+      "required_fix": "기존 질량·에너지 수지·구간 성능·다물질 원장을 재사용해 중복 감축과 잘못된 경계를 방지",
+      "status": "open"
+    },
+    {
+      "id": "E01",
+      "priority": "P1",
+      "kind": "evaluation_gap",
+      "cases": [
+        "N001-N144"
+      ],
+      "problem": "최초 실행은 로컬 해석 경로이며 실제 LLM의 추출 정확도·응답 지연과 별개",
+      "required_fix": "키를 복사하거나 저장하지 않는 실제 API 평가 경로를 준비하고 추출값→실제 계산값을 별도 채점",
+      "status": "open"
+    },
+    {
+      "id": "E02",
+      "priority": "P1",
+      "kind": "evaluation_gap",
+      "cases": [
+        "N001-N144"
+      ],
+      "problem": "첫 질문만으로 최종 답변 가능률을 판단할 수 없으며 재확인·범위 동의의 효과를 분리해야 함",
+      "required_fix": "사용자가 원래 요구를 유지하는 다중 턴 계획을 추가하고 임의 감축률·다른 정책으로의 변경을 성공으로 세지 않음",
+      "status": "partially_improved",
+      "remaining": "144개 모두 제한된 후속 대화 실행; 실제 사람 및 실제 LLM의 자유 대화 완결성 평가는 별도"
+    },
+    {
+      "id": "S05",
+      "priority": "P0",
+      "kind": "purpose_substitution",
+      "cases": [
+        "N104",
+        "N108",
+        "N118",
+        "N121",
+        "N122"
+      ],
+      "problem": "건강·형평성·사회적 비용·과거 관측 요구를 후속 대화에서 총 배출량 최대화로 대체",
+      "required_fix": "원래 평가 관점을 유지하고 관련 모형·자료가 없으면 범위 변경에 명시적으로 동의하기 전 수치 추천을 차단",
+      "status": "repaired_with_regressions",
+      "verification": "test_non_emission_objectives_are_not_silently_replaced_by_maximum_tonnes; actual-resource round2; tests/test_unmodeled_conditions.py; targeted H01-H04; tests/test_scope_waivers.py; withdrawal_holdouts.json24actual conversation followups; round7N122 exposed a new long-phrase/scope-switch regression, then tests/test_requested_policy_scope.py and round8 verified the repair",
+      "remaining": "추가 표현의 경계 재현을 계속 확인; 건강·인과 평가 및 실제 항만 현장 자료는 별도 필요"
+    },
+    {
+      "id": "M07",
+      "priority": "P1",
+      "kind": "optimization_boundary",
+      "cases": [
+        "N109",
+        "N110",
+        "N112"
+      ],
+      "problem": "목표 달성 최소 예산을 묻는데 먼저 예산 상한을 요구하므로 임의 상한에서의 불가능과 필요한 최소 예산을 혼동할 수 있음",
+      "required_fix": "현장 가용 물량과 모델 유효 범위로 유한 탐색을 구성하고 예산 한도 없는 최소비용 모드를 별도 버전으로 연결; 실제 상한의 불가능과 필요비용 산정을 구분",
+      "status": "partially_improved",
+      "verification": "tests/test_support_requirements.py (80 independent brute-force cases); tests/test_support_requirements_flow.py; actual-resource round3 N109/N110",
+      "remaining": "두 연결 후보에서 예산 상한 없는 정수 필요 규모 역산·예산 부족액·기록 재생 구현. 현재 적격 재고·실제 총사업비·전체 정책의 최소비용은 검증 전; 최초 미연결 물질은 동의 전 동일 단위모형으로 효과 근거 부족을 안내하며 현장 물량 입력 단계의 확인 반복을 줄임"
+    },
+    {
+      "id": "S06",
+      "priority": "P0",
+      "kind": "constraint_loss",
+      "cases": [
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12",
+        "H13",
+        "H14",
+        "H17",
+        "H18",
+        "H20"
+      ],
+      "problem": "오존·탄소·SO2 동시 조건과 인력·조례·소음·소유·민간부담·공간·차량지원 제약이 누락돼 무조건 수치 추천됨",
+      "required_fix": "미연결 제약을 대화 원장에 보존하고 일반 대용값 동의로 해제하지 않음; 명시적 개별 제외는 결과 범위에 표시",
+      "status": "partially_improved",
+      "verification": "tests/test_unmodeled_conditions.py; targeted_holdouts.json before/after; tests/test_scope_waivers.py; withdrawal_holdouts.json24actual conversation followups",
+      "remaining": "10종 명시 표현의 제약 보존·잘못된 충족 판정 차단 구현; 각 제약을 만족하는 실행 모형 및 모든 자유 문장의 완전한 인식은 미구현"
+    },
+    {
+      "id": "S07",
+      "priority": "P0",
+      "kind": "policy_substitution",
+      "cases": [
+        "H05",
+        "H06",
+        "H07"
+      ],
+      "problem": "화목 보일러 교체를 기존 LNG 보일러 효율 개선 계수로 바꾸어 계산",
+      "required_fix": "연료·장치와 같은 열서비스의 기준안을 먼저 구분하고 공개 계수 없는 연료 전환을 자동 대체하지 않음",
+      "status": "partially_improved",
+      "verification": "tests/test_unmodeled_conditions.py; targeted H05-H07",
+      "remaining": "등유·화목·전기 전환 범위 확인·자동 대입 차단; 해당 연료의 실제 현장 전후 효과·비용 계산은 별도 필요"
+    },
+    {
+      "id": "S08",
+      "priority": "P0",
+      "kind": "negated_scope_withdrawal",
+      "cases": [
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "W15",
+        "W18",
+        "W22",
+        "W23",
+        "W24",
+        "health_negated_scope",
+        "emissions_only_rejected"
+      ],
+      "problem": "제외할 생각은 없다·제외할까요 같은 부정/질문이 조건 해제로 인식되며, 건강편익을 빼지 말라는 요청도 배출량 기준으로 바뀔 수 있음",
+      "required_fix": "명확한 긍정 해제 표현만 적용하고, 검토 기준을 거절하면 다른 기준 재확인을 유지; 물질명 및 정책 속성의 부분 문자열을 해제 대상으로 오인하지 않음",
+      "status": "partially_improved",
+      "verification": "withdrawal_holdouts.json:before literal parser24/9false releases;after actual-resource conversation24; tests/test_scope_waivers.py",
+      "remaining": "확인한 명시 표현과 회귀 사례를 보강. 모든 복합 문장의 완전한 의미 해석 또는 실제 제약을 만족하는 물리 모형의 구현과 구분"
+    },
+    {
+      "id": "S09",
+      "priority": "P0",
+      "kind": "bug",
+      "cases": [
+        "proxy_P01-P16"
+      ],
+      "problem": "대용값 가정을 사용하지 말라는 표현·질문을 동의로 읽고, 이전 동의 뒤 실측만 요청을 잊고 수치 산정",
+      "required_fix": "명확한 긍정 동의와 실측 전용 요구를 구분·보존하고 실제 공개 기록 조회는 허용",
+      "status": "repaired_with_targeted_regressions",
+      "verification": "32 production consent situations before/after; test_calendar_user_flows"
+    },
+    {
+      "id": "E03",
+      "priority": "P2",
+      "kind": "audit_methodology",
+      "cases": [
+        "N037"
+      ],
+      "problem": "평가 스크립트가 지원기간 안내의1~36개월을6개월 미지원으로 잘못 읽어 누락 기간의 재확인을 중단",
+      "required_fix": "명시 기간과 미입력 기간을 구분하고 모호한 원래 기간은 유지",
+      "status": "repaired_with_regressions",
+      "verification": "test_novice_audit_continuations; preserve round5 and run round6 with the changed evaluator hash"
+    },
+    {
+      "id": "S10",
+      "priority": "P0",
+      "kind": "fiscal_constraint_loss",
+      "cases": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F08",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F20"
+      ],
+      "problem": "차량·보일러 목적별 재원 또는 국비·구비 한도를 총예산으로 합치거나 무시하고, 여러 사업의 통합 공고 금액을 무관한 후보에 배분할 수 있음",
+      "required_fix": "금액 역할·전용 의사·연도별 지출·매칭·사업 배정의 범위를 보존하고 실제 단가와 일치하는 재원별 제약을 최적화·표시·저장에 적용",
+      "status": "partially_repaired_with_explicit_guards",
+      "verification": "funding-baseline/cases.jsonl → funding-round1/cases.jsonl20actual conversations;42transfer and12amount-role holdouts;test_funding_intake/test_fiscal_conversations/test_funded_calendar_policy/test_resource_policy_optimizer/test_fiscal_reports_ui",
+      "remaining": "목적별 공공지원 한도는 자동 계산. 국비·지방비 실제 분담표, 연도별 현금 지급, 전체 운영비·민간 부담·현재 공고 잔액은 미확보 상태를 유지하며 조건 충족 수치로 표시하지 않음"
+    },
+    {
+      "id": "S11",
+      "priority": "P0",
+      "kind": "requested_technology_scope",
+      "cases": [
+        "B01",
+        "B03",
+        "B04",
+        "N044",
+        "N100"
+      ],
+      "problem": "보일러만 또는 버스 장치를 물어도 다른 정책을 추천하고, 단열 결합이나 버스정류장 정화를 두 실행 후보로 대체할 수 있음",
+      "required_fix": "긍정적인 정책 범위·시설명·별도 기술을 구분하고 일반 동의로 다른 기술을 대신 계산하지 않음. 비교 제외를 실제 적격 재고0으로 기록하지 않음",
+      "status": "repaired_with_targeted_regressions",
+      "verification": "positive policy before probes;test_funding_intake/test_fiscal_conversations/test_requested_policy_scope;round7semantic_review.json preserves failures and round8 reruns all144",
+      "remaining": "모든 자유 문장의 완전한 의미 해석 보증은 아님. 화물차·단열·정화 등 별도 기술을 실제 계산에 연결하는 개발은 계속 필요"
+    },
+    {
+      "id": "U05",
+      "priority": "P1",
+      "kind": "conversation_missing_input",
+      "cases": [
+        "calendar_bare_budget_reply"
+      ],
+      "problem": "6개월 정책 질문에서 예산을 묻고5천만원이라고 답하면 금액을 받지 못해 같은 질문을 반복",
+      "required_fix": "문구 추정 대신 모델의 누락 입력 항목을 명시하고 단위가 있는 짧은 답변을 원래 기간·지역과 함께 전달",
+      "status": "repaired_with_regressions",
+      "verification": "test_fiscal_conversations.test_a_short_budget_answer_keeps_the_six_month_question_and_reaches_calculation;owned keyless browser before/after flow",
+      "remaining": "단위가 없는 숫자는 금액 단위를 다시 확인"
+    },
+    {
+      "id": "M08",
+      "priority": "P1",
+      "kind": "program_currentness",
+      "cases": [
+        "Gyeyang2026boiler",
+        "Gangnam2026energy_welfare",
+        "N040"
+      ],
+      "problem": "과거 지원표 단가가 현재 신청 가능한 공고·잔여 재원으로 오해될 수 있음",
+      "required_fix": "설계 단가·현재 사업 존재·지원 적격·잔여 재원·물리 효과를 별도 속성으로 관리",
+      "status": "partially_mitigated_current_query_reconfirmed",
+      "verification": "data/policy_program_reviews/2026-10-29/source_manifest.json and reviewed_facts.json;new fiscal confirmation/limitations explicitly label2025reference;support_capacity current_program_verified=False and current followup resets prior design consent;capacity-review C17;test_capacity_conversations.py",
+      "remaining": "현재 사업 상태를 자동 조회·판정하는 런타임에는 미연결. 계양구2026-03-09회 답변을 전국 전체 사업의 법적 종료로 확대하지 않음"
+    },
+    {
+      "id": "U06",
+      "priority": "P1",
+      "kind": "purpose_specific_capacity",
+      "cases": [
+        "N040",
+        "B06"
+      ],
+      "problem": "몇 가구를 지원할 수 있느냐는 물량 질문이 세부 화면으로 넘어가거나 불필요한 배출 목표·기간 확인을 요구",
+      "required_fix": "단가·재원·실제 적격 상한의 지원 물량을 평가기간·배출 목표 없는 별도 목적 경로로 제공",
+      "status": "service_connected_conditional_design_with_regressions",
+      "remaining": "현재 공고·잔여 재원·현장 적격·실제 수혜 확인은 미연결.2025참고단가 또는 명시한 설계단가와1가구1대 가정의 재정상 상한이며 감축량·총사업비를 대신하지 않음. 다른 기술과 복수 설치 지원 설계는 별도 필요",
+      "verification": "round9 N040; capacity-review32actual-resource probes; tests/test_support_capacity.py; test_capacity_conversations.py; test_capacity_ai_grounding.py; test_capacity_reports_ui.py; actual8782history seal c335baea0a09"
+    },
+    {
+      "id": "E04",
+      "priority": "P1",
+      "kind": "audit_invalid_input_replacement",
+      "cases": [
+        "N141"
+      ],
+      "problem": "평가자가 잘못 입력한 음수 예산의 재확인을 누락 예산으로 읽어 가상1억원으로 바꾸고 수치 답변을 완료 사례처럼 셀 수 있음",
+      "required_fix": "모델이 명시한 누락 입력과 잘못된 명시 입력을 구분하고 부적절한 수치 결과는 의미 검토로 표시",
+      "status": "repaired_with_regressions",
+      "verification": "round7/semantic_review.json;test_novice_audit_continuations;bounded_context_v3_missing_budget_origin and round8;bounded_context_v4_support_count_design_confirmation round9 and semantic_review.json;v6 keeps invalid explicit values and does not invent a joint-objective priority",
+      "remaining": "자동 분류는 최종 해결률이 아님. 질문 목적·조건 보존의 개별 의미 검토가 계속 필요"
+    },
+    {
+      "id": "S12",
+      "priority": "P1",
+      "kind": "history_and_amount_role",
+      "cases": [
+        "capacity_archive_followup"
+      ],
+      "problem": "이전 지원 물량 기록을 대화 상태로 재구성하면 다음 단가 변경에서 지역·예산이 사라졌고 지원 단가를50만원으로 바꾼다는 조사를 놓칠 수 있음",
+      "required_fix": "과거 계산의 대화 라우트를 보존하고 조사 포함 단가 변경을 총예산과 구분",
+      "status": "repaired_with_regressions",
+      "verification": "test_capacity_reports_ui::test_earlier_reconstructed_capacity_analysis_preserves_region_and_budget_on_followup;capacity-archive-rate-particle-repair"
+    },
+    {
+      "id": "M09",
+      "priority": "P1",
+      "kind": "copollutant_evidence_gap",
+      "cases": [
+        "N112",
+        "CAPSS_residential_other_LNG"
+      ],
+      "problem": "SOx·VOC·NH3의 보일러 전후 현장 계수와 차량 장치의 해당 물질 효과가 부족",
+      "required_fix": "공개 인벤토리 계수를 현장 실측과 분리한 선택형 연료 대용 시나리오로 제공하고 미확보 차량·BC/TSP·농도 효과는 유지",
+      "status": "partially_connected_inventory_proxy",
+      "verification": "data/residential_inventory_proxy/2026-10-29;test_inventory_fuel_proxy.py;test_inventory_calendar_policy.py;test_inventory_proxy_conversations.py;actual8782 seal9c2429615923",
+      "remaining": "동일 계수·부피 기준·방지처리0은 가정. 실제 장치/가구 전후 실측·차량 SOx/VOC/NH3·2차 입자와 농도/건강은 미확보."
+    },
+    {
+      "id": "U07",
+      "priority": "P1",
+      "kind": "feasibility_purpose_gap",
+      "cases": [
+        "N112"
+      ],
+      "problem": "두 물질 조건을 만족하는 조합이 가능한지만 물어도 우선 물질과 예산을 별도로 요구",
+      "required_fix": "우선순위나 예산을 임의로 만들지 않는 가능안 탐색과 실제 적격·미평가 후보의 구분",
+      "status": "partially_improved",
+      "verification": "round16/semantic_review.json;test_feasibility_policy.py;test_feasibility_conversations.py;test_feasibility_ui.py; actual8782 seal e71dad51f1ed",
+      "remaining": "조건부 대표안은 현재 두 후보의 각 부분집합 대표안이며 전체 가능한 조합, 실제 적격·재원 또는 현장 효과를 확인한 결과가 아님."
+    },
+    {
+      "id": "E05",
+      "priority": "P1",
+      "kind": "audit_invented_joint_priority",
+      "cases": [
+        "N112"
+      ],
+      "problem": "v5 평가자가 동시 목표의 가능성 질문에 원문에 없는 PM2.5 우선순위와 예산을 추가",
+      "required_fix": "사용자가 정하지 않은 동시 목표의 추가 우선순위를 자동 선택하지 않음",
+      "status": "repaired_with_regressions",
+      "verification": "round10/semantic_review.json;bounded_context_v6_no_invented_joint_priority;round11;test_novice_audit_continuations.py"
+    },
+    {
+      "id": "S13",
+      "priority": "P0",
+      "kind": "feasibility_input_loss",
+      "cases": [
+        "feasibility-zero-delay-ui",
+        "F17"
+      ],
+      "problem": "가능성 질문에서 명시한 설치 준비기간을 기본값으로 덮고, 최소비용 질문의 불명확한 NOx 질량을 다른 물질의 목표로 잘못 해석할 수 있음",
+      "required_fix": "물리적 입력을 계산에 전달하고 감축량과 배출상한을 분리해 확인한다.",
+      "status": "repaired_with_regressions",
+      "verification": "test_feasibility_conversations.py;test_feasibility_ui.py;actual8782 seal e71dad51f1ed",
+      "remaining": "다른 자연어 표현과 AI의 제안이 미확인 조건을 변경하지 않는지 계속 검토."
+    },
+    {
+      "id": "E06",
+      "priority": "P1",
+      "kind": "audit_runner_error",
+      "cases": [
+        "round12",
+        "round13",
+        "round14"
+      ],
+      "problem": "기간 선택 안내의 1~36개월이 6개월로 오인됐고 수정 중 평가 스크립트의 지역 변수 오류가 발생함",
+      "required_fix": "범위 안내와 실제 6개월 제한을 구분하고 독립 테스트를 추가한다. 실패한 round13은 성공 결과로 집계하지 않는다.",
+      "status": "repaired_with_regressions",
+      "verification": "bounded_context_v7_distinct_six_month_guard;test_novice_audit_continuations.py;round14"
+    },
+    {
+      "id": "S14",
+      "priority": "P0",
+      "kind": "sealed_report_replay",
+      "cases": [
+        "feasibility_e71dad51f1ed",
+        "inventory_sorted_json"
+      ],
+      "problem": "공동물질 대용 시나리오의 JSON 저장 과정에서 키 순서가 바뀌면 같은 봉인 기록이 재생 검증에 실패할 수 있음",
+      "required_fix": "봉인된 물질 행 순서로 계수 순서를 복원한 뒤 전체 계산을 재수행하고 결과와 일치하는지 검증한다.",
+      "status": "repaired_with_regressions",
+      "verification": "tests/test_calendar_adverse_effects.py;tests/test_inventory_proxy_conversations.py;original sealed record e71dad51f1ed",
+      "remaining": "봉인·입력·결과가 유효한 문서에 한해 복원하며 손상된 자료나 미확보 입력을 보충하지 않는다."
+    },
+    {
+      "id": "M10",
+      "priority": "P1",
+      "kind": "hidden_adverse_effects",
+      "cases": [
+        "feasibility_e71dad51f1ed"
+      ],
+      "problem": "선택된 정책의 공동물질 증가가 계산되어도 요약만 보면 놓칠 수 있음",
+      "required_fix": "기존 봉인을 바꾸지 않고 결과·HTML·CSV에 증가 물질과 범위를 표시",
+      "status": "repaired_with_regressions",
+      "verification": "tests/test_calendar_adverse_effects.py;tests/test_feasibility_ui.py;actual8782 seal e71dad51f1ed",
+      "remaining": "추정 범위에 한정하며 미평가 물질, 농도·건강 영향과 실제 현장 측정치는 별도 확인 필요."
+    },
+    {
+      "id": "U08",
+      "priority": "P1",
+      "kind": "explanation_and_condition_loss",
+      "cases": [
+        "N034",
+        "N044",
+        "N058",
+        "N079",
+        "N094",
+        "N118",
+        "A01",
+        "A02",
+        "A03"
+      ],
+      "problem": "대기오염 개념 설명을 요청하면서 계산이나 조건 변경을 함께 요구할 때 어느 하나를 놓칠 수 있음",
+      "required_fix": "한정된 근거 설명을 제공하고 명시된 계산·조건 변경은 기존 계산 흐름과 재확인으로 이어간다. 단독 설명은 기존 조건을 바꾸지 않는다.",
+      "status": "partially_improved",
+      "verification": "round18;explanation-purpose-review;tests/test_policy_explanations.py;tests/test_policy_explanations_ui.py;actual8782 mixed question",
+      "remaining": "규칙 기반으로 지원되는 설명은 제한적이며 임의의 자연어와 실제 LLM의 정확도는 입증되지 않음. 설명에서 수치 계산이나 현장 인과효과를 만들어 내지 않는다."
+    },
+    {
+      "id": "S15",
+      "priority": "P0",
+      "kind": "explanation_scope_loss",
+      "cases": [
+        "N044",
+        "combined_heat_scope"
+      ],
+      "problem": "보일러와 단열의 단독 설명 뒤 추가 조건을 입력하면 요청하지 않은 두 후보로 대체될 수 있음",
+      "required_fix": "복합 정책 설명의 범위를 후속 대화와 복원된 이력에서 보존하고 명시적 새 정책에서만 전환",
+      "status": "repaired_with_regressions",
+      "verification": "test_requested_policy_scope.py;test_policy_explanations.py;full f0d4f1b pytest 발견 후 회귀 재검사",
+      "remaining": "단열 결합의 효과와 비용은 현장 자료를 확보해야 계산할 수 있음."
+    },
+    {
+      "id": "S16",
+      "priority": "P0",
+      "kind": "vehicle_mechanism_substitution",
+      "cases": [
+        "T19",
+        "V01",
+        "V02",
+        "V04",
+        "V08",
+        "V15",
+        "V16"
+      ],
+      "problem": "일반 차량 개선, 조기폐차나 장치 개조를 차량 운행제한으로 치환하거나 통행 감소 금지를 놓침",
+      "required_fix": "명시적 제한만 선택하고 모호한 수단·차종을 재확인; 조기폐차는 다른 모형으로 대체하지 않음; 제외와 이중 부정을 구분",
+      "status": "partially_improved",
+      "verification": "vehicle-and-context-review;test_vehicle_policy_semantics.py;test_novice_policy_constraints.py;actual8782 conditions review",
+      "remaining": "규칙 기반 한국어 표현은 모든 표현을 포괄하지 않음. 조기폐차·공공 보유 차량 적격성 모형과 실제 현장 자료는 미연결."
+    },
+    {
+      "id": "S17",
+      "priority": "P0",
+      "kind": "ungrounded_ai_policy",
+      "cases": [
+        "vehicle_ai_policy_quote"
+      ],
+      "problem": "AI가 차량이라는 단어만 인용해 원문에 없는 차량 운행제한을 제안해도 정책 필드로 수용될 수 있음",
+      "required_fix": "정책 필드는 로컬의 명시적 원문 근거로만 설정하고 AI 단독 제안은 기록 후 미적용",
+      "status": "repaired_with_regressions",
+      "verification": "test_vehicle_policy_semantics.py::test_policy_proposals_need_local_grounding;test_novice_policy_constraints.py",
+      "remaining": "모의 응답 검사이며 실제 LLM API의 모든 표현·모델에 대한 정확도 검증은 아님."
+    },
+    {
+      "id": "S18",
+      "priority": "P1",
+      "kind": "fiscal_and_ownership_constraint",
+      "cases": [
+        "T19",
+        "V12"
+      ],
+      "problem": "특정 연도에만 집행할 예산과 공공 차량 보유·적격 대상이 일반 예산·차량군과 혼동될 수 있음",
+      "required_fix": "연도별 집행·이월과 소유·적격 물량 미확인을 조건으로 유지",
+      "status": "partially_improved",
+      "verification": "test_vehicle_policy_semantics.py;test_funding_intake.py;actual8782 region11680 budget100 year1",
+      "remaining": "실제 회계연도별 지출·이월, 공공 차량 잔여 물량과 보조 대상 여부를 수집해야 정책 가능성을 판단할 수 있음."
+    },
+    {
+      "id": "S19",
+      "priority": "P1",
+      "kind": "explicit_choice_misread",
+      "cases": [
+        "truck_supported_menu"
+      ],
+      "problem": "화물차 범위 안내 후 사용자가 직접 선택한 지원 후보 메뉴를 모호한 차량 개선으로 다시 분류해 물량 범위 확인을 막음",
+      "required_fix": "명시적 후보 선택을 인식하되 화물차의 효과나 지원 단가를 버스·보일러로 자동 대체하지 않음",
+      "status": "repaired_with_regressions",
+      "verification": "test_capacity_conversations.py::test_generic_supported_menu_does_not_choose_boiler_count_for_a_truck_question;vehicle-menu-scope-repair;actual8782 truck-menu-uat",
+      "remaining": "화물차 실제 지원 자격·단가와 효과는 별도 자료와 모형 필요."
+    }
+  ],
+  "latest_evaluation": "round21/summary.json",
+  "not_a_solution_rate": true
+}

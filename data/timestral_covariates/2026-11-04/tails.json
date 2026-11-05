@@ -1,0 +1,278 @@
+{
+  "2025": {
+    "native_pm_only": {
+      "over35_n": 848,
+      "over35_dates": 69,
+      "over35_hits": 656,
+      "onset35_n": 405,
+      "onset35_dates": 45,
+      "onset35_hits": 253,
+      "onset35_bias": -19.736808117619844
+    },
+    "native_gases": {
+      "over35_n": 848,
+      "over35_dates": 69,
+      "over35_hits": 664,
+      "onset35_n": 405,
+      "onset35_dates": 45,
+      "onset35_hits": 261,
+      "onset35_bias": -19.313523704717763
+    },
+    "native_weather": {
+      "over35_n": 848,
+      "over35_dates": 69,
+      "over35_hits": 664,
+      "onset35_n": 405,
+      "onset35_dates": 45,
+      "onset35_hits": 255,
+      "onset35_bias": -19.903638164002796
+    },
+    "native_combined": {
+      "over35_n": 848,
+      "over35_dates": 69,
+      "over35_hits": 663,
+      "onset35_n": 405,
+      "onset35_dates": 45,
+      "onset35_hits": 258,
+      "onset35_bias": -19.457061032990453
+    },
+    "native_combined_delay48h": {
+      "over35_n": 848,
+      "over35_dates": 69,
+      "over35_hits": 663,
+      "onset35_n": 405,
+      "onset35_dates": 45,
+      "onset35_hits": 262,
+      "onset35_bias": -20.058861188630104
+    },
+    "fixed_pm_only": {
+      "over35_n": 848,
+      "over35_dates": 69,
+      "over35_hits": 684,
+      "onset35_n": 405,
+      "onset35_dates": 45,
+      "onset35_hits": 283,
+      "onset35_bias": -15.130717739532598
+    },
+    "fixed_gases": {
+      "over35_n": 848,
+      "over35_dates": 69,
+      "over35_hits": 694,
+      "onset35_n": 405,
+      "onset35_dates": 45,
+      "onset35_hits": 289,
+      "onset35_bias": -15.130717739532598
+    },
+    "fixed_weather": {
+      "over35_n": 848,
+      "over35_dates": 69,
+      "over35_hits": 706,
+      "onset35_n": 405,
+      "onset35_dates": 45,
+      "onset35_hits": 291,
+      "onset35_bias": -15.130717739532598
+    },
+    "fixed_combined": {
+      "over35_n": 848,
+      "over35_dates": 69,
+      "over35_hits": 700,
+      "onset35_n": 405,
+      "onset35_dates": 45,
+      "onset35_hits": 287,
+      "onset35_bias": -15.130717739532598
+    },
+    "fixed_combined_delay48h": {
+      "over35_n": 848,
+      "over35_dates": 69,
+      "over35_hits": 695,
+      "onset35_n": 405,
+      "onset35_dates": 45,
+      "onset35_hits": 287,
+      "onset35_bias": -15.130717739532598
+    }
+  },
+  "2026_Jan_Apr": {
+    "native_pm_only": {
+      "over35_n": 649,
+      "over35_dates": 38,
+      "over35_hits": 505,
+      "onset35_n": 265,
+      "onset35_dates": 20,
+      "onset35_hits": 180,
+      "onset35_bias": -20.00366428133489
+    },
+    "native_gases": {
+      "over35_n": 649,
+      "over35_dates": 38,
+      "over35_hits": 539,
+      "onset35_n": 265,
+      "onset35_dates": 20,
+      "onset35_hits": 208,
+      "onset35_bias": -19.05900792725843
+    },
+    "native_weather": {
+      "over35_n": 649,
+      "over35_dates": 38,
+      "over35_hits": 523,
+      "onset35_n": 265,
+      "onset35_dates": 20,
+      "onset35_hits": 195,
+      "onset35_bias": -19.69754019513482
+    },
+    "native_combined": {
+      "over35_n": 649,
+      "over35_dates": 38,
+      "over35_hits": 536,
+      "onset35_n": 265,
+      "onset35_dates": 20,
+      "onset35_hits": 206,
+      "onset35_bias": -19.198899098263965
+    },
+    "native_combined_delay48h": {
+      "over35_n": 649,
+      "over35_dates": 38,
+      "over35_hits": 513,
+      "onset35_n": 265,
+      "onset35_dates": 20,
+      "onset35_hits": 183,
+      "onset35_bias": -19.869783864032918
+    },
+    "fixed_pm_only": {
+      "over35_n": 649,
+      "over35_dates": 38,
+      "over35_hits": 595,
+      "onset35_n": 265,
+      "onset35_dates": 20,
+      "onset35_hits": 240,
+      "onset35_bias": -13.778599882386999
+    },
+    "fixed_gases": {
+      "over35_n": 649,
+      "over35_dates": 38,
+      "over35_hits": 607,
+      "onset35_n": 265,
+      "onset35_dates": 20,
+      "onset35_hits": 243,
+      "onset35_bias": -13.778599882386999
+    },
+    "fixed_weather": {
+      "over35_n": 649,
+      "over35_dates": 38,
+      "over35_hits": 592,
+      "onset35_n": 265,
+      "onset35_dates": 20,
+      "onset35_hits": 228,
+      "onset35_bias": -13.778599882386999
+    },
+    "fixed_combined": {
+      "over35_n": 649,
+      "over35_dates": 38,
+      "over35_hits": 596,
+      "onset35_n": 265,
+      "onset35_dates": 20,
+      "onset35_hits": 232,
+      "onset35_bias": -13.778599882386999
+    },
+    "fixed_combined_delay48h": {
+      "over35_n": 649,
+      "over35_dates": 38,
+      "over35_hits": 599,
+      "onset35_n": 265,
+      "onset35_dates": 20,
+      "onset35_hits": 236,
+      "onset35_bias": -13.778599882386999
+    }
+  },
+  "2026_May_Oct": {
+    "native_pm_only": {
+      "over35_n": 25,
+      "over35_dates": 1,
+      "over35_hits": 0,
+      "onset35_n": 25,
+      "onset35_dates": 1,
+      "onset35_hits": 0,
+      "onset35_bias": -27.50675392150879
+    },
+    "native_gases": {
+      "over35_n": 25,
+      "over35_dates": 1,
+      "over35_hits": 0,
+      "onset35_n": 25,
+      "onset35_dates": 1,
+      "onset35_hits": 0,
+      "onset35_bias": -29.015445747375487
+    },
+    "native_weather": {
+      "over35_n": 25,
+      "over35_dates": 1,
+      "over35_hits": 0,
+      "onset35_n": 25,
+      "onset35_dates": 1,
+      "onset35_hits": 0,
+      "onset35_bias": -27.373983154296877
+    },
+    "native_combined": {
+      "over35_n": 25,
+      "over35_dates": 1,
+      "over35_hits": 0,
+      "onset35_n": 25,
+      "onset35_dates": 1,
+      "onset35_hits": 0,
+      "onset35_bias": -28.602548446655273
+    },
+    "native_combined_delay48h": {
+      "over35_n": 25,
+      "over35_dates": 1,
+      "over35_hits": 0,
+      "onset35_n": 25,
+      "onset35_dates": 1,
+      "onset35_hits": 0,
+      "onset35_bias": -27.784542083740234
+    },
+    "fixed_pm_only": {
+      "over35_n": 25,
+      "over35_dates": 1,
+      "over35_hits": 0,
+      "onset35_n": 25,
+      "onset35_dates": 1,
+      "onset35_hits": 0,
+      "onset35_bias": -27.44
+    },
+    "fixed_gases": {
+      "over35_n": 25,
+      "over35_dates": 1,
+      "over35_hits": 0,
+      "onset35_n": 25,
+      "onset35_dates": 1,
+      "onset35_hits": 0,
+      "onset35_bias": -27.44
+    },
+    "fixed_weather": {
+      "over35_n": 25,
+      "over35_dates": 1,
+      "over35_hits": 0,
+      "onset35_n": 25,
+      "onset35_dates": 1,
+      "onset35_hits": 0,
+      "onset35_bias": -27.44
+    },
+    "fixed_combined": {
+      "over35_n": 25,
+      "over35_dates": 1,
+      "over35_hits": 0,
+      "onset35_n": 25,
+      "onset35_dates": 1,
+      "onset35_hits": 0,
+      "onset35_bias": -27.44
+    },
+    "fixed_combined_delay48h": {
+      "over35_n": 25,
+      "over35_dates": 1,
+      "over35_hits": 0,
+      "onset35_n": 25,
+      "onset35_dates": 1,
+      "onset35_hits": 0,
+      "onset35_bias": -27.44
+    }
+  }
+}

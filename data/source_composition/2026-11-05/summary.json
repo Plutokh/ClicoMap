@@ -1,0 +1,31 @@
+{
+  "version": "source_composition_verified_v1",
+  "baseline_passed_steps": 18,
+  "steps": 24,
+  "flows": 7,
+  "numerical_results": 23,
+  "exact_legacy_flows": 8,
+  "exact_legacy_turns": 54,
+  "independent_scalar_optima": true,
+  "maximum_arithmetic_residual": 0.0,
+  "unchanged_engines": {
+    "clicomap/planning/policy_pathways.py": "32054e41d7258830c9a600de4cf3c35559b79aa25185cc1a1c8b85d1c950b80c",
+    "clicomap/planning/policy_pathways_v2.py": "9b5b90649911a44675d1819f67dd0addc403d89d536e76d393bf4afc97b3d737",
+    "clicomap/planning/policy_pathways_v3.py": "c46960a37ec97847279d763ecf9bb4524c135fa4c6224bbef49807734106f856",
+    "clicomap/planning/policy_pathways_v4.py": "97072e2e6409334e06ca1fbc8d9a075af8943d77a1d5638bbcbaaffa76d4b03c",
+    "clicomap/planning/policy_pathways_v5.py": "6733c53d6118350ea6b213b0b036dc21a76a5e8b71a92d197418207ecb1be6df",
+    "clicomap/planning/financing_contracts.py": "6971428e4c2b35bf213438c9fc92d89712ad4df2da80b31d7ae638853e3a8227",
+    "clicomap/planning/financing_constraints.py": "a2988cb1f4d8538803fcf19962aae9c114cfa34f85928ff259f202315ccaf321",
+    "clicomap/planning/funding_accounts.py": "e5179929f7bc52deef6160e85b4ea35137310fbf6c42215ce144f9387930ef0b"
+  },
+  "files": {
+    "protocol.json": "1f4902a8819ca8bb5f7132a657d55fda90974c189f1b18a6ffd12347c370ca36",
+    "protocol-amendment.json": "02f858a1c7de00b8a587d50b48d2e799aee645d7d753329d35b0670f8ae8aa14",
+    "baseline.json": "cd1435fab03abe24fe48c1a70ceea9fb2e5c035e156fa46e6fe2e5ae8d6a44fe",
+    "before.json": "5c5804b60fd4a30b2d02fe99f2e9f3981f67992a4dc0cab5f0532337692ff63d",
+    "first-fix.json": "c107ab6de33095ce61d0ff1fef0be206609e908d06b49781a07d4bb43b7306fd",
+    "final.json": "b09492e5560e7f5e664f639a81fd79de3fe11a96774d6b599cf2b4a46f7cfaa7",
+    "compatibility.json": "3e28671551c7a7159cc4239efa82223dc2a67dc17fc16275c74f0fc87549cd4f"
+  },
+  "scope": "Declared condition preservation plus synthetic two-month cash/NOx exhaustive arithmetic. Exact previous16 finance ledgers/seals. Not live LLM or observed field-effect/prediction accuracy."
+}

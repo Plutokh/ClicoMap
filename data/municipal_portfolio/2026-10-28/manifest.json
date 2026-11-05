@@ -1,0 +1,14 @@
+{
+  "catalog_hash_basis": "UTF-8 bytes with LF line endings",
+  "catalog_sha256": "1abab9f7f5faa6c25eba0413c00bb3da5bf3ac1de6ad1f0caddd984b670f2a77",
+  "raw_originals_in_product": false,
+  "reused_count": 5,
+  "review_date": "2026-10-28",
+  "reviewed_by": "local implementation source review",
+  "source_count": 5,
+  "version": 1,
+  "visual_evidence": [
+    "Kim2021 Table8 PDF9",
+    "device efficiency annex PDF1"
+  ]
+}

@@ -25,7 +25,7 @@
 
 한글 호스트는IDNA로 정규화하고 `/chat/completions`를 붙인다. `model`, `messages`, `stream:false`를 사용하고 `choices[0].message.content`를 읽는다. 호환 서버의 구조화 출력 지원을 가정하지 않으며 메시지로 JSON을 요청한 뒤 로컬에서 값·범위를 검증한다. 잘린 응답·거절·도구호출·중복키·비유한 수·비정상 JSON은 거부하며 오류는 민감정보 없이 안내한다. 인증 헤더가 다른 서버로 전달되지 않도록 리다이렉트는 따르지 않는다.
 
-키는 현재 Streamlit 세션에만 보관하며 보고서·계산 기록·캐시에 포함하지 않는다. **입력한 API 키 지우기**로 지울 수 있다. 학교 설정의 빈 키를 다른 서버 환경변수 키로 자동 채우지 않는다. 선택적으로 **서버 환경변수** 모드를 사용하면 `OPENAI_API_KEY`, `CLICOMAP_ASSISTANT_MODEL`, `CLICOMAP_ASSISTANT_BASE_URL`, `CLICOMAP_ASSISTANT_PROTOCOL`을 읽는다. protocol은 `chat_completions` 또는 `responses`다. 기본 공식 OpenAI 주소는 기존 Responses 방식을 유지한다. 실제 키를 저장소에 쓰지 않는다.
+직접 입력한 키는 저장하지 않으면 세션에만 보관하며 보고서·계산 기록·캐시에 포함하지 않는다. **이 컴퓨터에 연결 정보 저장**을 선택하면 Git에서 제외된 `.streamlit/assistant.local.json`에 기록해 다음 실행부터 자동 연결한다. 이 파일은 로컬 사용자에게 읽힐 수 있으므로 공유하지 않는다. **저장된 연결 정보 삭제**로 제거할 수 있다. 서버 환경변수 `OPENAI_API_KEY`, `CLICOMAP_ASSISTANT_MODEL`, `CLICOMAP_ASSISTANT_BASE_URL`, `CLICOMAP_ASSISTANT_PROTOCOL`이 유효하게 설정된 경우 로컬 설정보다 우선한다. protocol은 `chat_completions` 또는 `responses`다. 기본 공식 OpenAI 주소는 기존 Responses 방식을 유지한다.
 
 형식 근거: [OpenAI 공식 Chat Completions 문서](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create). 이는 학교 서버의 모든 확장 기능 지원을 보장하는 문서가 아니다. 두 시연 예시는 필수 산업·도로 부문이 함께 확보된 울산 남구를 사용한다. 강남구 등 산업 필수 부문이 미확보인 지역은 산업 효과를0으로 채우지 않고 판정 가능한 후보만 조건부 추천하며 미확정 후보의 존재를 첫 답변에 알린다.
 

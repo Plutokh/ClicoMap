@@ -25,10 +25,11 @@ theme.inject_css()
 
 def main() -> None:
     # Section A — 헤더
-    mode = header.render(default_mode=st.session_state.get("view_mode", "Assistant" if st.query_params.get('demo')=='1' else "Scenario"))
+    default_mode = 'Scenario' if st.session_state.get('planning_pending_import') else 'Assistant'
+    mode = header.render(default_mode=st.session_state.get("view_mode", default_mode), compact=True)
 
     if mode == "Assistant":
-        from clicomap.dashboard.policy_assistant import render as render_assistant
+        from clicomap.dashboard.conversation_workspace import render as render_assistant
         render_assistant()
         return
 

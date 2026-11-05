@@ -1,0 +1,18 @@
+{
+  "raw_replayed_rows": 129328,
+  "input_horizons": 2,
+  "methods": 4,
+  "legacy_v2_exact_results": 4,
+  "legacy_v1_replayed": true,
+  "flows": 12,
+  "turns": 44,
+  "numeric_v3_results": 23,
+  "maximum_numeric_error": 5.684341886080802e-14,
+  "native_download_replayed": true,
+  "native_download_rows": 960,
+  "viewport_controls_in_bounds": true,
+  "actual_llm_calls": 0,
+  "parameter_updates": false,
+  "default_model_changed": false,
+  "policy_causal_effect_validated": false
+}

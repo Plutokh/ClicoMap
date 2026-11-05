@@ -1,0 +1,75 @@
+{
+  "version": "local_policy_flow_latency_report_v1",
+  "exact_content_parity": true,
+  "rows": [
+    {
+      "route": "pathway",
+      "stage": "warm_resources",
+      "n": 6,
+      "before_ms": 348.8177999970503,
+      "after_ms": 94.27629999117926,
+      "reduction_fraction": 0.7297262353240674
+    },
+    {
+      "route": "pathway",
+      "stage": "repeat_exports",
+      "n": 6,
+      "before_ms": 108.3232999953907,
+      "after_ms": 55.41680000897031,
+      "reduction_fraction": 0.48841292675418524
+    },
+    {
+      "route": "pathway",
+      "stage": "resource_and_export_repeat",
+      "label": "before",
+      "n": 6,
+      "median_ms": 454.6381999825826
+    },
+    {
+      "route": "pathway",
+      "stage": "resource_and_export_repeat",
+      "label": "after",
+      "n": 6,
+      "median_ms": 146.22504998988006
+    },
+    {
+      "route": "forecast_review",
+      "stage": "warm_resources",
+      "n": 9,
+      "before_ms": 325.94139999127947,
+      "after_ms": 71.45859999582171,
+      "reduction_fraction": 0.7807624315360565
+    },
+    {
+      "route": "forecast_review",
+      "stage": "repeat_exports",
+      "n": 9,
+      "before_ms": 685.8770999824628,
+      "after_ms": 101.59219999331981,
+      "reduction_fraction": 0.8518798776108469
+    },
+    {
+      "route": "forecast_review",
+      "stage": "resource_and_export_repeat",
+      "label": "before",
+      "n": 9,
+      "median_ms": 1026.7673000053037
+    },
+    {
+      "route": "forecast_review",
+      "stage": "resource_and_export_repeat",
+      "label": "after",
+      "n": 9,
+      "median_ms": 174.34209998464212
+    }
+  ],
+  "source_files": {
+    "protocol.json": "f4aa06fb6e8459f0e28de5488bcbc61be87600283bf76619ef9cf5c249784e82",
+    "before-pathway.json": "868a31ee21694868d4177398d121b390594872a0fc10bf51c87789bb4900dbd0",
+    "before-forecast_review.json": "c50b2867406a6ce31988c06a079e868e8ac400024451886d225b667ebe73d9a1",
+    "release-pathway.json": "9acbec5c0c0236d917ce654ec2b08c6fe59692ad4f4d8d71d5e0b9fd1895c951",
+    "release-forecast_review.json": "661d35918b5352386e4b989c56dbe5b51faa465dd1c4450cd1de129ac77f6956"
+  },
+  "scope": "Fresh Python process, existing OS disk cache; prepared/frozen policy and forecast data. Includes actual UI resource assembly, local response, regional observation context, durable in-memory history verification, verified download bundle and repeated-view resource/bundle work. Excludes browser painting, network, provider/key loading, Python executable startup and live forecasting/training. No claim of whole user-perceived latency.",
+  "interpretation": "Two registered local workflows, one fresh process per route before/after. Existing OS cache and uncontrolled background load. No actual provider/browser timing, training, accuracy gain or live forecast claim. A cache hit still hashes the full body and current source contents; misses use existing replay validation."
+}

@@ -1,0 +1,201 @@
+{
+  "version": "gfs_seasonal_inputs_v1",
+  "registered_at": "2026-11-04T18:05:19.936761+00:00",
+  "dates": [
+    "2025-01-15",
+    "2025-02-15",
+    "2025-03-15",
+    "2025-04-15",
+    "2025-05-15",
+    "2025-06-15",
+    "2025-07-15",
+    "2025-08-15",
+    "2025-09-15",
+    "2025-10-15",
+    "2025-11-15",
+    "2025-12-15"
+  ],
+  "selection": "2025 monthly15th, fixed calendar rule before this collection; no PM/meteorological labels used to choose dates",
+  "retrospective": true,
+  "new_blind_holdout": false,
+  "outer_pm_period_previously_inspected": true,
+  "point": {
+    "latitude": 37.5667,
+    "longitude": 126.9667,
+    "basis": "Same Seoul SSOD reference location; not25 district observations"
+  },
+  "grids": {
+    "1p00": {
+      "spacing": 1.0,
+      "hours": [
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33
+      ],
+      "role": "Coarse nearest-cell forecast proxy;3-hour KST daily approximation"
+    },
+    "0p25": {
+      "spacing": 0.25,
+      "hours": [
+        18
+      ],
+      "role": "Native finer grid comparison at09KST only; no daily mean from one sample"
+    }
+  },
+  "fields": {
+    "pressure_hpa": {
+      "variable": "PRMSL",
+      "level": "mean sea level",
+      "category": 3,
+      "numbers": [
+        1
+      ],
+      "surface": 101,
+      "height": 0,
+      "units": [
+        "Pa"
+      ],
+      "factor": 0.01,
+      "offset": 0.0,
+      "bounds": [
+        300.0,
+        1100.0
+      ]
+    },
+    "temperature_c": {
+      "variable": "TMP",
+      "level": "2 m above ground",
+      "category": 0,
+      "numbers": [
+        0
+      ],
+      "surface": 103,
+      "height": 2,
+      "units": [
+        "K"
+      ],
+      "factor": 1.0,
+      "offset": -273.15,
+      "bounds": [
+        -80.0,
+        60.0
+      ]
+    },
+    "dewpoint_c": {
+      "variable": "DPT",
+      "level": "2 m above ground",
+      "category": 0,
+      "numbers": [
+        6
+      ],
+      "surface": 103,
+      "height": 2,
+      "units": [
+        "K"
+      ],
+      "factor": 1.0,
+      "offset": -273.15,
+      "bounds": [
+        -100.0,
+        60.0
+      ]
+    },
+    "u10_ms": {
+      "variable": "UGRD",
+      "level": "10 m above ground",
+      "category": 2,
+      "numbers": [
+        2
+      ],
+      "surface": 103,
+      "height": 10,
+      "units": [
+        "m s**-1",
+        "m s-1"
+      ],
+      "factor": 1.0,
+      "offset": 0.0,
+      "bounds": [
+        -150.0,
+        150.0
+      ]
+    },
+    "v10_ms": {
+      "variable": "VGRD",
+      "level": "10 m above ground",
+      "category": 2,
+      "numbers": [
+        3
+      ],
+      "surface": 103,
+      "height": 10,
+      "units": [
+        "m s**-1",
+        "m s-1"
+      ],
+      "factor": 1.0,
+      "offset": 0.0,
+      "bounds": [
+        -150.0,
+        150.0
+      ]
+    },
+    "pblh_m": {
+      "variable": "HPBL",
+      "level": "surface",
+      "category": 3,
+      "numbers": [
+        18,
+        196
+      ],
+      "surface": 1,
+      "height": 0,
+      "units": [
+        "m"
+      ],
+      "factor": 1.0,
+      "offset": 0.0,
+      "bounds": [
+        0.0,
+        12000.0
+      ]
+    }
+  },
+  "budgets": {
+    "total_grib_bytes": 201326592,
+    "case_grib_bytes": 16777216,
+    "message_bytes": 4194304,
+    "metadata_response_bytes": 2097152,
+    "workers": 4
+  },
+  "clock": "06UTC on the previous calendar day; target00KST cutoff; require object origin<=LastModified<=cutoff and physical GRIB initialization/lead/valid clocks",
+  "spatial": "1degree nearest-cell9sample daily proxy;0.25degree09KST single sample, not a fine-grid daily mean",
+  "observations": "Reuse frozen GHCNh Seoul2025 exact UTC SYNOP reports, qualified source223/QC1/FM12. No filling missing samples; daily comparison only when all9 endpoints valid.",
+  "comparison": "Temperature and reported wind speed at the same valid times. Grid-versus-station discrepancy includes unresolved representativeness, height and averaging differences.",
+  "no_model_fit": true,
+  "no_model_promotion": true,
+  "pm_skill_evaluated": false,
+  "policy_causality_validated": false,
+  "limits": [
+    "Twelve dates are an input feasibility/diagnostic sample, not seasonal PM skill certification",
+    "Archive object timing is not certification of delivery to the user in real time",
+    "PM and gas publication times and Timestral pretraining overlap remain unverified",
+    "Missing dates/fields are reported; no outcome-dependent replacement dates",
+    "Observed boundary-layer height and rainfall are not provided by the reused two-variable reference"
+  ],
+  "reused_collector_sha256": "76d057c3ab57ed3a99603bc43506eb6f5a58202ebc93fe57560b183934cfd1eb",
+  "clock_contract_sha256": "f8d74f1e7e1fa843506d8b1d1bb21101bdd40a4ca7d95c6c7aa684e93c705ac0",
+  "reference_collection_sha256": "859291421b8f918edb2d90636f3ecfb898ca69f71ea53e5c7edc5bb81f7185c3",
+  "references": [
+    "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+    "https://www.nco.ncep.noaa.gov/pmb/products/gfs/",
+    "https://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_doc/grib2_table4-2-0-3.shtml",
+    "https://pypi.org/project/eccodes/"
+  ]
+}

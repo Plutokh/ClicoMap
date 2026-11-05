@@ -1,0 +1,31 @@
+{
+  "bytes": 532107,
+  "sha256": "a18b43854fcf7ce58875325a460859b24de08dbbcc081a83a73b1a7f0f848db3",
+  "native_download_matches_current_model_replay": true,
+  "region": "11680",
+  "period": [
+    "2026-01-01",
+    "2026-04-30"
+  ],
+  "input_clock": {
+    "horizon": 2,
+    "assumption": "calendar_availability",
+    "comparison_horizons": [
+      1,
+      2
+    ]
+  },
+  "focus": {
+    "subset": "absolute",
+    "threshold": 35.0,
+    "operator": "ge",
+    "measure": "underprediction",
+    "reference": "boosted_pm",
+    "view": "high"
+  },
+  "selected_n": 31,
+  "selected_hits": 17,
+  "selected_bias": -24.773404319827574,
+  "native_download_tool_wait_seconds": 1892.2427,
+  "note": "The browser download tool returned after a prolonged wait despite15s requested waits. This is tool wall time, not an app/LLM/model latency measurement."
+}

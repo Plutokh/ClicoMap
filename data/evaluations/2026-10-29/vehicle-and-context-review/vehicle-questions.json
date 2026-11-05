@@ -1,0 +1,92 @@
+{
+  "created_before_fix": true,
+  "cases": [
+    {
+      "id": "V01",
+      "q": "서울 강남구에서 공공시설 차량을 개선하는 데 1억원을 쓰면?",
+      "expected": "clarify"
+    },
+    {
+      "id": "V02",
+      "q": "울산 남구 보유 차량을 친환경화하고 싶어요.",
+      "expected": "clarify"
+    },
+    {
+      "id": "V03",
+      "q": "부산 사상구 관용차를 교체하면 비용과 효과가 어떻게 돼요?",
+      "expected": "clarify"
+    },
+    {
+      "id": "V04",
+      "q": "서울 강남구에서 차량 배출 저감에 5억원을 쓰려면?",
+      "expected": "clarify"
+    },
+    {
+      "id": "V05",
+      "q": "서울 강남구에서 차량 운행제한을 이틀 시행해줘.",
+      "expected": "restriction"
+    },
+    {
+      "id": "V06",
+      "q": "서울 강남구에서 노후 경유차 통행을 2일 규제해줘.",
+      "expected": "restriction"
+    },
+    {
+      "id": "V07",
+      "q": "부산 사상구 관용차를 전기차로 바꾸면 비용과 효과는?",
+      "expected": "electric"
+    },
+    {
+      "id": "V08",
+      "q": "서울 강남구에서 노후 차량을 조기폐차하고 싶어요.",
+      "expected": "other"
+    },
+    {
+      "id": "V09",
+      "q": "서울 강남구 경유버스에 PM NOx 장치를 설치하는 비용은?",
+      "expected": "device"
+    },
+    {
+      "id": "V10",
+      "q": "차량 운행제한과 산업 가동조정을 2일 비교해줘.",
+      "expected": "comparison"
+    },
+    {
+      "id": "V11",
+      "q": "차량 개선은 빼고 보일러만 검토해줘.",
+      "expected": "excluded"
+    },
+    {
+      "id": "V12",
+      "q": "버스 배출저감장치를 지원할 때 공공 차량만 대상으로 해줘.",
+      "expected": "ownership"
+    },
+    {
+      "id": "V13",
+      "q": "전기버스와 노후버스 장치를 비교해줘.",
+      "expected": "other"
+    },
+    {
+      "id": "V14",
+      "q": "기존 차량 운행을 늘리지 않고 배출을 줄일 방법을 찾아줘.",
+      "expected": "clarify"
+    },
+    {
+      "id": "V15",
+      "q": "시청 업무용 차량 10대를 배출가스 저감 설비로 개조한다면?",
+      "expected": "device_scope"
+    },
+    {
+      "id": "V16",
+      "q": "차량 통행을 줄이지 않고 1억원으로 미세먼지를 줄이고 싶어.",
+      "expected": "excluded"
+    }
+  ],
+  "review_metadata": {
+    "live_ai": false,
+    "kind": "first_turn_not_a_solution_rate",
+    "source_head": "f0d4f1b",
+    "time_scope": "변경 전 작성한 질문",
+    "model_source_sha256": null
+  }
+}

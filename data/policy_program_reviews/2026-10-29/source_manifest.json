@@ -1,0 +1,22 @@
+[
+  {
+    "id": "gyeyang_2026_minutes",
+    "url": "https://council.gyeyang.go.kr/viewer/minutes/7742.do",
+    "final_url": "https://council.gyeyang.go.kr/viewer/minutes/7742.do",
+    "bytes": 353898,
+    "sha256": "93d0d12f49c06ca72b230c71cc9608132d62bf58a8423d68387577dd3c72f769",
+    "collected_utc": "2026-10-28T22:18:21.024629+00:00",
+    "status": "collected_for_review",
+    "runtime_usable": false
+  },
+  {
+    "id": "gangnam_2026_energy_welfare",
+    "url": "https://bokji.gangnam.go.kr/board/BBS_SUPPORT/1529/view.do?mid=ID03_02&pgno=1&type=",
+    "final_url": "https://bokji.gangnam.go.kr/board/BBS_SUPPORT/1529/view.do?mid=ID03_02&pgno=1&type=",
+    "bytes": 63912,
+    "sha256": "1cbec816a9cd06846a8c79991688fb27cd0bb460a5f012d2cfd60c50d9bc9591",
+    "collected_utc": "2026-10-28T22:18:21.353748+00:00",
+    "status": "collected_for_review",
+    "runtime_usable": false
+  }
+]

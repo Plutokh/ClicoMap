@@ -1,0 +1,69 @@
+{
+  "models": {
+    "persistence": {
+      "pairs": 88914,
+      "regions": 250,
+      "high_pairs": 11194,
+      "mae": 5.620823415062074,
+      "coverage": 0.8410958904109589,
+      "mean_width": 19.059651200444105,
+      "interval_score": 37.8925798956959,
+      "high_bias": -6.440830218190536,
+      "high_mae": 9.63797942291681,
+      "high_underprediction_rate": 0.782608695652174,
+      "high_coverage": 0.5949163449163449
+    },
+    "selected_pretest": {
+      "pairs": 88914,
+      "regions": 250,
+      "high_pairs": 11194,
+      "mae": 4.976947179163782,
+      "coverage": 0.8328728965543557,
+      "mean_width": 16.432360011718174,
+      "interval_score": 31.497629340838902,
+      "high_bias": -7.939511286922818,
+      "high_mae": 8.798025382272732,
+      "high_underprediction_rate": 0.8923745173745175,
+      "high_coverage": 0.5767676767676768
+    },
+    "timestral": {
+      "pairs": 88914,
+      "regions": 250,
+      "high_pairs": 11194,
+      "mae": 5.277227659151975,
+      "coverage": 0.8876712328767123,
+      "mean_width": 21.21039448928833,
+      "interval_score": 29.031412553292938,
+      "high_bias": -10.73484167285904,
+      "high_mae": 11.572309566905023,
+      "high_underprediction_rate": 0.9210526315789473,
+      "high_coverage": 0.737468671679198
+    }
+  },
+  "gates": {
+    "high_bias": false,
+    "mae": false,
+    "coverage": true,
+    "interval_score": true
+  },
+  "historical_demo_eligible": false,
+  "input_availability_at_issue_verified": false,
+  "pretraining_overlap_verified": false,
+  "baseline_sha256": "3e512e2e926f970beef51d26c078aa4b7da044750ad8896fadbafbfae4229d3c",
+  "run": {
+    "code_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+    "weights_revision": "49b26409ac87b5935539a5d8ffe7f397b720db47",
+    "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+    "config_sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+    "package": "1.0.0",
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "threads": 6,
+    "batch_size": 128,
+    "context_days": 96,
+    "seconds": 266.4689999999973,
+    "input_sha256": "58f8b01c35ec94f9420aa8a517dde7f4631fe1432d30239282957da24cff0c05",
+    "keys_sha256": "97f6438d73c33725cdd11d7b79a20f0f5d49149ec785a55f036f2bd4d89872e7",
+    "forecast_sha256": "c97f7fbb4d937ff49ce2dba2ab83cfdbbf363d140d18ef29ef201a9ee061d6b4"
+  }
+}

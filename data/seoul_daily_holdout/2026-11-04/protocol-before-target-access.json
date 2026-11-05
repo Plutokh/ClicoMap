@@ -1,0 +1,30 @@
+{
+  "registered_at": "2026-11-04T00:31:38.909862+00:00",
+  "purpose": "New-season research holdout; no production promotion from provisional Seoul-only labels",
+  "period": [
+    "2026-05-01",
+    "2026-10-31"
+  ],
+  "coverage": "All 25 Seoul urban-air district stations; Seoul mean excluded; no missing-date filling",
+  "frozen_candidates": [
+    "archived selected ridge/persistence",
+    "fixed selected-center plus Timestral28M range",
+    "fixed selected-center plus Timestral5M range",
+    "HGB point with HGB quantile and frozen H2-2024 padding",
+    "HGB point plus Timestral28M range"
+  ],
+  "parameters": "Use only already frozen pre-2025 fit/calibration recipes; no tuning with this holdout; past-only PM/weather information.",
+  "metrics": [
+    "MAE",
+    "high-day signed bias",
+    "90% coverage",
+    "training-P80 high-day coverage",
+    "width",
+    "90% interval score",
+    "CPU inference cost"
+  ],
+  "limits": "Seoul source explicitly not final confirmed. Reconcile Jan-Apr overlap before new-season scoring; do not silently replace station-to-district crosswalk or published data. Weather may be missing; collection alone is not forecast validation.",
+  "source_page": "https://cleanair.seoul.go.kr/statistics/dayAverage",
+  "page_sha256": "ca9c5b6e4f7720a0bb3c124c9ff8bb723a6b2874c53cbf6757716f837c4d6ff7",
+  "service_script_sha256": "3a4068fd4ff2f9142919a68aa4eacfe38b9a195b1495e8082e6924268af03af5"
+}

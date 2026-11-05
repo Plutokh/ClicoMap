@@ -1,0 +1,4 @@
+{
+  "stage": "comparison export",
+  "error": "Accidental trailing comma returned a one-element tuple, written as JSON array; CSV/report generation stopped. Raw forecast and observation sources untouched."
+}

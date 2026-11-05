@@ -1,0 +1,47 @@
+{
+  "study_sha256": "721e0f159e29e551f1dc1198e4017e2826374e3ea8f31a930afefa5d286bed00",
+  "training_sha256": "183dd475486d3c0f7442f532bb6df0908af07ad1bf04140816f6da1f3dd488f6",
+  "models": {
+    "original": {
+      "requests": 216,
+      "median_ms": 24.9967,
+      "p95_ms": 35.038124999999994,
+      "model_load_seconds": [
+        0.21667840000009164,
+        0.1804730000148993,
+        0.1747567000275012
+      ],
+      "maximum_cached_replay_difference": 9.5367431640625e-06
+    },
+    "natural": {
+      "requests": 216,
+      "median_ms": 24.270400000000002,
+      "p95_ms": 34.48885,
+      "model_load_seconds": [
+        0.17086240000207908,
+        0.16347530001075938,
+        0.18145569998887368
+      ],
+      "maximum_cached_replay_difference": 1.33514404296875e-05
+    },
+    "high3": {
+      "requests": 216,
+      "median_ms": 25.107,
+      "p95_ms": 39.969525000000004,
+      "model_load_seconds": [
+        0.21460360000492074,
+        0.21968320000451058,
+        0.22507029998814687
+      ],
+      "maximum_cached_replay_difference": 9.5367431640625e-06
+    }
+  },
+  "files": {
+    "runtime_protocol.json": "f54ba8b0f216e46e7f8cfdf3d299f89f880a8f3a38bf13484e6962accaa6dd15",
+    "runtime_queries.json": "cab2e5c9d1f93b05b68036d48b9cb03fc49c8620aaf0fbc21abd33fa1049e1a3",
+    "runtime_contexts.npy": "43339385d1524eeb1e89cf4972c8475c010c89a534d40c942a12d82a45e5c3be",
+    "runtime_runs.json": "22a9678cf465169679dffc289e86345abe2c5d27aef203648991e511ec02e217"
+  },
+  "producer_sha256": "f301e844698ee353bf5718fef212d9e997c5f74f7df0393cb6b9e8eb582cf66b",
+  "no_model_promotion": true
+}

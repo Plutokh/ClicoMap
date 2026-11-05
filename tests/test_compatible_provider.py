@@ -26,7 +26,7 @@ def test_campus_endpoint_payload_idna_and_key_isolation(monkeypatch):
         body=json.loads(request.data)
         assert request.full_url=='http://'+ 'chat.융인.서버.한국'.encode('idna').decode()+'/api/chat/completions'
         assert body['model']==provider.CAMPUS_MODEL and body['stream'] is False and timeout==25
-        assert 'response_format' not in body and 'test-only-secret' not in json.dumps(body)
+        assert body['response_format']['json_schema']['strict'] is True and 'test-only-secret' not in json.dumps(body)
         assert request.get_header('Authorization')=='Bearer test-only-secret'
         return Response(chat('```json\n'+json.dumps(result)+'\n```'))
     monkeypatch.setattr(provider,'urlopen',send)

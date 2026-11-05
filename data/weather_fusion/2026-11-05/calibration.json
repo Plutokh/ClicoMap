@@ -1,0 +1,1839 @@
+{
+  "protocol_sha256": "d67a59c89560ada0a555ca1c70bfd10af425a36000268aa2b135f3f0212ea245",
+  "selection_sha256": "1af4e2fa427bbad1b04cb88bcba54d88c8026ac0a1e07872afe606d6440c9aa8",
+  "sources": {
+    "timestral_pm_prediction.json": "3ab8fb01dd1e402cfc16143cde41d414dda1151dc7a07b0c12d134597737ec84",
+    "calibration/timestral_pm_quantiles.npy": "ba72f6edaf0a5a1665999146f28b3da145ce22ec86936bc90a8d759a3ae2d0fb",
+    "timestral_known_coarse_prediction.json": "a88dc871aa3bebac442922c70a480d359b4fc4e959aea6eb243904b24fc2a9d1",
+    "calibration/timestral_known_coarse_quantiles.npy": "2bff5d56073ea76cb044e1ca698dcf89f691b5806d76c782de0465511031ccae",
+    "timestral_known_fine_prediction.json": "4d9ffbc590fc888abf14241176307937db0b82e65467e4105c489ff0165146e0",
+    "calibration/timestral_known_fine_quantiles.npy": "05c0b1b589d4b019228bc964781dd4b9fb71b5d6a5e6ef021162a2d9087e65d9",
+    "timestral_known_both_prediction.json": "f7ea75c64cd8332c62ab600596c9f7716fd5f5c9f85d3575bb6f190e27a35dd3",
+    "calibration/timestral_known_both_quantiles.npy": "372255fd956ed3d413e4df38c2f8ecedc0e569df3ece2063b97235c12686435f",
+    "timestral_known_fine_delay48_prediction.json": "279b76d92cd344a5a12e062adf667e94f2f3358b4d62c3784e4639820b9429e9",
+    "calibration/timestral_known_fine_delay48_quantiles.npy": "bfba87d764e480566fa5339d13de3c460653df6b48fc354dd1104558eedb4029",
+    "ridge_pm_prediction.json": "1ce6791076e39290483bcd9b98c9be0eb92ed045b870cadb5b9cedcbe9e5a8db",
+    "calibration/ridge_pm_quantiles.npy": "142e9fd3eebe59cf7da9191499216fbe9d1612aeb5db91a170185edf12b3e17f",
+    "ridge_both_prediction.json": "b5af6d6cef30561707c735cbc9bebe8676d3e28993e322957a7e03bc00aa03bf",
+    "calibration/ridge_both_quantiles.npy": "ddfbc04b1920ad70756ddcb87f6269ccf072cb9783ffdf30f35b0726fbfbab5c",
+    "hgb_pm_prediction.json": "a4db70ea0616d017d7d7517f31a1d4e7c4c85c8ed2a71057ab9d561e3b7444ed",
+    "calibration/hgb_pm_quantiles.npy": "5dcebc33a29a81cac5c783166472b16394250c077ec26dc0e686f098e07c52d5",
+    "hgb_coarse_prediction.json": "b999ec84ba9e84f0fa94ee8da39fad63b6e40634fbf62cb22e590a218691afe6",
+    "calibration/hgb_coarse_quantiles.npy": "3489278cb385e7d905b756cef2101fce631acad4a98bd2454ac2e4e750f56a12",
+    "hgb_fine_prediction.json": "da6b671437c3a56d5c8b96031110180cd762ff55c3ca43e56f530d1d1e0cdb86",
+    "calibration/hgb_fine_quantiles.npy": "3bc683efaf8bdbb1fb4e48f7525ead01e7983f0983cd9f4823dd8a1bfbf5ba5e",
+    "hgb_both_prediction.json": "f594eadeebd1ceeba809133896819e25f8d09b3d9a3c397988281e774e02d076",
+    "calibration/hgb_both_quantiles.npy": "b410dbbb6ed477793ee730dc10608fc95afd419f4709576a40805cc2e2ddd194"
+  },
+  "rows": [
+    {
+      "model": "hgb_both",
+      "region": "11110",
+      "n": 90,
+      "padding": 6.461644648842938
+    },
+    {
+      "model": "hgb_both",
+      "region": "11140",
+      "n": 87,
+      "padding": 5.8891531349700585
+    },
+    {
+      "model": "hgb_both",
+      "region": "11170",
+      "n": 91,
+      "padding": 6.296963090614906
+    },
+    {
+      "model": "hgb_both",
+      "region": "11200",
+      "n": 92,
+      "padding": 6.217114239381123
+    },
+    {
+      "model": "hgb_both",
+      "region": "11215",
+      "n": 92,
+      "padding": 5.703363761956842
+    },
+    {
+      "model": "hgb_both",
+      "region": "11230",
+      "n": 89,
+      "padding": 5.083673298939129
+    },
+    {
+      "model": "hgb_both",
+      "region": "11260",
+      "n": 89,
+      "padding": 5.905953745392135
+    },
+    {
+      "model": "hgb_both",
+      "region": "11290",
+      "n": 84,
+      "padding": 6.0738378656828695
+    },
+    {
+      "model": "hgb_both",
+      "region": "11305",
+      "n": 90,
+      "padding": 5.505078719908981
+    },
+    {
+      "model": "hgb_both",
+      "region": "11320",
+      "n": 90,
+      "padding": 5.261261432770727
+    },
+    {
+      "model": "hgb_both",
+      "region": "11350",
+      "n": 90,
+      "padding": 5.951632166243581
+    },
+    {
+      "model": "hgb_both",
+      "region": "11380",
+      "n": 92,
+      "padding": 4.759053166213466
+    },
+    {
+      "model": "hgb_both",
+      "region": "11410",
+      "n": 92,
+      "padding": 4.178539632722764
+    },
+    {
+      "model": "hgb_both",
+      "region": "11440",
+      "n": 87,
+      "padding": 7.2840556542134
+    },
+    {
+      "model": "hgb_both",
+      "region": "11470",
+      "n": 91,
+      "padding": 4.8348302281953615
+    },
+    {
+      "model": "hgb_both",
+      "region": "11500",
+      "n": 90,
+      "padding": 5.214840931269428
+    },
+    {
+      "model": "hgb_both",
+      "region": "11530",
+      "n": 87,
+      "padding": 5.6251957381595705
+    },
+    {
+      "model": "hgb_both",
+      "region": "11545",
+      "n": 91,
+      "padding": 5.588127228244354
+    },
+    {
+      "model": "hgb_both",
+      "region": "11560",
+      "n": 89,
+      "padding": 4.696197694483065
+    },
+    {
+      "model": "hgb_both",
+      "region": "11590",
+      "n": 90,
+      "padding": 5.783665213003983
+    },
+    {
+      "model": "hgb_both",
+      "region": "11620",
+      "n": 88,
+      "padding": 4.887888606465367
+    },
+    {
+      "model": "hgb_both",
+      "region": "11650",
+      "n": 91,
+      "padding": 5.749099285360339
+    },
+    {
+      "model": "hgb_both",
+      "region": "11680",
+      "n": 89,
+      "padding": 4.741497486814751
+    },
+    {
+      "model": "hgb_both",
+      "region": "11710",
+      "n": 92,
+      "padding": 5.130960083666464
+    },
+    {
+      "model": "hgb_both",
+      "region": "11740",
+      "n": 89,
+      "padding": 4.3247269322619335
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11110",
+      "n": 90,
+      "padding": 5.288518692963169
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11140",
+      "n": 87,
+      "padding": 5.5172452559418925
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11170",
+      "n": 91,
+      "padding": 5.814510657372678
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11200",
+      "n": 92,
+      "padding": 5.921883039690108
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11215",
+      "n": 92,
+      "padding": 5.483787227297658
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11230",
+      "n": 89,
+      "padding": 5.6510910987684575
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11260",
+      "n": 89,
+      "padding": 5.018814713323086
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11290",
+      "n": 84,
+      "padding": 5.552834000261965
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11305",
+      "n": 90,
+      "padding": 5.606804451502523
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11320",
+      "n": 90,
+      "padding": 5.371047858872015
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11350",
+      "n": 90,
+      "padding": 6.123789822762084
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11380",
+      "n": 92,
+      "padding": 4.823612959302902
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11410",
+      "n": 92,
+      "padding": 4.2873245219679355
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11440",
+      "n": 87,
+      "padding": 6.27388967448784
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11470",
+      "n": 91,
+      "padding": 4.506425712048982
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11500",
+      "n": 90,
+      "padding": 5.609159333062205
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11530",
+      "n": 87,
+      "padding": 5.8247440487888085
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11545",
+      "n": 91,
+      "padding": 4.835897148892098
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11560",
+      "n": 89,
+      "padding": 5.514993173148595
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11590",
+      "n": 90,
+      "padding": 5.52956902069071
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11620",
+      "n": 88,
+      "padding": 5.204603854839521
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11650",
+      "n": 91,
+      "padding": 6.63872614769566
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11680",
+      "n": 89,
+      "padding": 4.751851005948543
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11710",
+      "n": 92,
+      "padding": 5.441905165250261
+    },
+    {
+      "model": "hgb_coarse",
+      "region": "11740",
+      "n": 89,
+      "padding": 4.74134844776367
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11110",
+      "n": 90,
+      "padding": 5.613943508033885
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11140",
+      "n": 87,
+      "padding": 5.553314245892768
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11170",
+      "n": 91,
+      "padding": 6.4463439082305065
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11200",
+      "n": 92,
+      "padding": 5.95868694287655
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11215",
+      "n": 92,
+      "padding": 4.546747403032554
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11230",
+      "n": 89,
+      "padding": 5.912204319465175
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11260",
+      "n": 89,
+      "padding": 5.101776877126324
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11290",
+      "n": 84,
+      "padding": 5.411616561314662
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11305",
+      "n": 90,
+      "padding": 5.435701520853424
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11320",
+      "n": 90,
+      "padding": 5.671624526899341
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11350",
+      "n": 90,
+      "padding": 4.629419314615875
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11380",
+      "n": 92,
+      "padding": 4.460124860471764
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11410",
+      "n": 92,
+      "padding": 4.32685826466367
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11440",
+      "n": 87,
+      "padding": 5.738182634672844
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11470",
+      "n": 91,
+      "padding": 6.716040684142624
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11500",
+      "n": 90,
+      "padding": 5.8537125820192735
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11530",
+      "n": 87,
+      "padding": 4.356903208183901
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11545",
+      "n": 91,
+      "padding": 5.3466220678525715
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11560",
+      "n": 89,
+      "padding": 5.702133308555356
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11590",
+      "n": 90,
+      "padding": 5.247387957709284
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11620",
+      "n": 88,
+      "padding": 5.261182418518054
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11650",
+      "n": 91,
+      "padding": 5.643709305750313
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11680",
+      "n": 89,
+      "padding": 5.076092687058559
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11710",
+      "n": 92,
+      "padding": 4.113982692927745
+    },
+    {
+      "model": "hgb_fine",
+      "region": "11740",
+      "n": 89,
+      "padding": 4.557236201107681
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11110",
+      "n": 90,
+      "padding": 6.75335462237793
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11140",
+      "n": 87,
+      "padding": 6.232686271046237
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11170",
+      "n": 91,
+      "padding": 6.433144916759527
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11200",
+      "n": 92,
+      "padding": 6.633361065958798
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11215",
+      "n": 92,
+      "padding": 5.787510694382048
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11230",
+      "n": 89,
+      "padding": 6.8646960696443005
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11260",
+      "n": 89,
+      "padding": 6.323828692040366
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11290",
+      "n": 84,
+      "padding": 7.546946827568083
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11305",
+      "n": 90,
+      "padding": 6.139928062550084
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11320",
+      "n": 90,
+      "padding": 7.120473563158981
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11350",
+      "n": 90,
+      "padding": 6.838280464966836
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11380",
+      "n": 92,
+      "padding": 5.812326893358223
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11410",
+      "n": 92,
+      "padding": 5.333223023577572
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11440",
+      "n": 87,
+      "padding": 7.218071023340567
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11470",
+      "n": 91,
+      "padding": 7.305861849234521
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11500",
+      "n": 90,
+      "padding": 7.131764547434661
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11530",
+      "n": 87,
+      "padding": 5.973214622218643
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11545",
+      "n": 91,
+      "padding": 6.401282349752127
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11560",
+      "n": 89,
+      "padding": 5.205712500915606
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11590",
+      "n": 90,
+      "padding": 6.739635566833319
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11620",
+      "n": 88,
+      "padding": 7.008021046912366
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11650",
+      "n": 91,
+      "padding": 4.917071887516659
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11680",
+      "n": 89,
+      "padding": 6.118646501336217
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11710",
+      "n": 92,
+      "padding": 5.479893043610761
+    },
+    {
+      "model": "hgb_pm",
+      "region": "11740",
+      "n": 89,
+      "padding": 5.543930382427172
+    },
+    {
+      "model": "persistence",
+      "region": "11110",
+      "n": 90,
+      "padding": 13.28442028985507
+    },
+    {
+      "model": "persistence",
+      "region": "11140",
+      "n": 87,
+      "padding": 14.984848484848486
+    },
+    {
+      "model": "persistence",
+      "region": "11170",
+      "n": 91,
+      "padding": 14.768115942028981
+    },
+    {
+      "model": "persistence",
+      "region": "11200",
+      "n": 92,
+      "padding": 11.184523809523807
+    },
+    {
+      "model": "persistence",
+      "region": "11215",
+      "n": 92,
+      "padding": 11.125
+    },
+    {
+      "model": "persistence",
+      "region": "11230",
+      "n": 89,
+      "padding": 13.833333333333332
+    },
+    {
+      "model": "persistence",
+      "region": "11260",
+      "n": 89,
+      "padding": 12.666666666666668
+    },
+    {
+      "model": "persistence",
+      "region": "11290",
+      "n": 84,
+      "padding": 14.208333333333336
+    },
+    {
+      "model": "persistence",
+      "region": "11305",
+      "n": 90,
+      "padding": 13.750000000000004
+    },
+    {
+      "model": "persistence",
+      "region": "11320",
+      "n": 90,
+      "padding": 15.083333333333332
+    },
+    {
+      "model": "persistence",
+      "region": "11350",
+      "n": 90,
+      "padding": 13.708333333333332
+    },
+    {
+      "model": "persistence",
+      "region": "11380",
+      "n": 92,
+      "padding": 13.237318840579707
+    },
+    {
+      "model": "persistence",
+      "region": "11410",
+      "n": 92,
+      "padding": 12.833333333333334
+    },
+    {
+      "model": "persistence",
+      "region": "11440",
+      "n": 87,
+      "padding": 15.375
+    },
+    {
+      "model": "persistence",
+      "region": "11470",
+      "n": 91,
+      "padding": 16.25
+    },
+    {
+      "model": "persistence",
+      "region": "11500",
+      "n": 90,
+      "padding": 14.125000000000002
+    },
+    {
+      "model": "persistence",
+      "region": "11530",
+      "n": 87,
+      "padding": 18.0
+    },
+    {
+      "model": "persistence",
+      "region": "11545",
+      "n": 91,
+      "padding": 16.708333333333332
+    },
+    {
+      "model": "persistence",
+      "region": "11560",
+      "n": 89,
+      "padding": 16.291666666666664
+    },
+    {
+      "model": "persistence",
+      "region": "11590",
+      "n": 90,
+      "padding": 14.874999999999996
+    },
+    {
+      "model": "persistence",
+      "region": "11620",
+      "n": 88,
+      "padding": 15.583333333333336
+    },
+    {
+      "model": "persistence",
+      "region": "11650",
+      "n": 91,
+      "padding": 16.08695652173913
+    },
+    {
+      "model": "persistence",
+      "region": "11680",
+      "n": 89,
+      "padding": 13.291666666666666
+    },
+    {
+      "model": "persistence",
+      "region": "11710",
+      "n": 92,
+      "padding": 12.208333333333336
+    },
+    {
+      "model": "persistence",
+      "region": "11740",
+      "n": 89,
+      "padding": 13.196428571428571
+    },
+    {
+      "model": "ridge_both",
+      "region": "11110",
+      "n": 90,
+      "padding": 10.502214587334823
+    },
+    {
+      "model": "ridge_both",
+      "region": "11140",
+      "n": 87,
+      "padding": 10.01655406742985
+    },
+    {
+      "model": "ridge_both",
+      "region": "11170",
+      "n": 91,
+      "padding": 11.88955387025659
+    },
+    {
+      "model": "ridge_both",
+      "region": "11200",
+      "n": 92,
+      "padding": 9.791666666666666
+    },
+    {
+      "model": "ridge_both",
+      "region": "11215",
+      "n": 92,
+      "padding": 10.039692005379187
+    },
+    {
+      "model": "ridge_both",
+      "region": "11230",
+      "n": 89,
+      "padding": 10.504206426163133
+    },
+    {
+      "model": "ridge_both",
+      "region": "11260",
+      "n": 89,
+      "padding": 10.169155136123155
+    },
+    {
+      "model": "ridge_both",
+      "region": "11290",
+      "n": 84,
+      "padding": 9.304347826086957
+    },
+    {
+      "model": "ridge_both",
+      "region": "11305",
+      "n": 90,
+      "padding": 10.715382968923594
+    },
+    {
+      "model": "ridge_both",
+      "region": "11320",
+      "n": 90,
+      "padding": 9.357102412705633
+    },
+    {
+      "model": "ridge_both",
+      "region": "11350",
+      "n": 90,
+      "padding": 10.27328627724382
+    },
+    {
+      "model": "ridge_both",
+      "region": "11380",
+      "n": 92,
+      "padding": 10.005203766803756
+    },
+    {
+      "model": "ridge_both",
+      "region": "11410",
+      "n": 92,
+      "padding": 8.678622531976817
+    },
+    {
+      "model": "ridge_both",
+      "region": "11440",
+      "n": 87,
+      "padding": 11.659387852324777
+    },
+    {
+      "model": "ridge_both",
+      "region": "11470",
+      "n": 91,
+      "padding": 11.365883882371715
+    },
+    {
+      "model": "ridge_both",
+      "region": "11500",
+      "n": 90,
+      "padding": 10.98364083627363
+    },
+    {
+      "model": "ridge_both",
+      "region": "11530",
+      "n": 87,
+      "padding": 11.248128577532388
+    },
+    {
+      "model": "ridge_both",
+      "region": "11545",
+      "n": 91,
+      "padding": 11.437362813776936
+    },
+    {
+      "model": "ridge_both",
+      "region": "11560",
+      "n": 89,
+      "padding": 9.960188793050058
+    },
+    {
+      "model": "ridge_both",
+      "region": "11590",
+      "n": 90,
+      "padding": 10.791666666666666
+    },
+    {
+      "model": "ridge_both",
+      "region": "11620",
+      "n": 88,
+      "padding": 11.427544542507775
+    },
+    {
+      "model": "ridge_both",
+      "region": "11650",
+      "n": 91,
+      "padding": 11.541279262841822
+    },
+    {
+      "model": "ridge_both",
+      "region": "11680",
+      "n": 89,
+      "padding": 10.291666666666666
+    },
+    {
+      "model": "ridge_both",
+      "region": "11710",
+      "n": 92,
+      "padding": 10.014864737913758
+    },
+    {
+      "model": "ridge_both",
+      "region": "11740",
+      "n": 89,
+      "padding": 10.25
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11110",
+      "n": 90,
+      "padding": 12.484588251696536
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11140",
+      "n": 87,
+      "padding": 11.570550797489243
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11170",
+      "n": 91,
+      "padding": 12.428883593485427
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11200",
+      "n": 92,
+      "padding": 10.801669161394319
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11215",
+      "n": 92,
+      "padding": 11.080256868784346
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11230",
+      "n": 89,
+      "padding": 10.913115707302605
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11260",
+      "n": 89,
+      "padding": 12.03690186208626
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11290",
+      "n": 84,
+      "padding": 12.08966073117838
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11305",
+      "n": 90,
+      "padding": 12.003975990830186
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11320",
+      "n": 90,
+      "padding": 11.772733024787293
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11350",
+      "n": 90,
+      "padding": 11.995127973356965
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11380",
+      "n": 92,
+      "padding": 10.647508052614299
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11410",
+      "n": 92,
+      "padding": 11.281503123227338
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11440",
+      "n": 87,
+      "padding": 12.593023197656898
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11470",
+      "n": 91,
+      "padding": 13.402440627247305
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11500",
+      "n": 90,
+      "padding": 12.979875654733078
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11530",
+      "n": 87,
+      "padding": 13.136461735790425
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11545",
+      "n": 91,
+      "padding": 12.655560075136307
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11560",
+      "n": 89,
+      "padding": 11.551807420010356
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11590",
+      "n": 90,
+      "padding": 11.86531618340761
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11620",
+      "n": 88,
+      "padding": 11.133407647215982
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11650",
+      "n": 91,
+      "padding": 13.45771397132257
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11680",
+      "n": 89,
+      "padding": 10.541809971983222
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11710",
+      "n": 92,
+      "padding": 10.03616878716128
+    },
+    {
+      "model": "ridge_pm",
+      "region": "11740",
+      "n": 89,
+      "padding": 12.278188538194396
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11110",
+      "n": 90,
+      "padding": 1.0697479248046875
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11140",
+      "n": 87,
+      "padding": 1.3721186319986982
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11170",
+      "n": 91,
+      "padding": 2.0651721954345703
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11200",
+      "n": 92,
+      "padding": 0.7326011657714844
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11215",
+      "n": 92,
+      "padding": 0.5927043394608931
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11230",
+      "n": 89,
+      "padding": 0.7899986902872722
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11260",
+      "n": 89,
+      "padding": 0.1292565663655596
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11290",
+      "n": 84,
+      "padding": 0.9262561798095703
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11305",
+      "n": 90,
+      "padding": 0.7153023878733316
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11320",
+      "n": 90,
+      "padding": 0.3677375316619873
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11350",
+      "n": 90,
+      "padding": 0.70911471048991
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11380",
+      "n": 92,
+      "padding": 0.49903361002604285
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11410",
+      "n": 92,
+      "padding": 0.2839787801106759
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11440",
+      "n": 87,
+      "padding": 1.7630526224772136
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11470",
+      "n": 91,
+      "padding": 1.1615765889485676
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11500",
+      "n": 90,
+      "padding": 1.485560417175293
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11530",
+      "n": 87,
+      "padding": 0.0
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11545",
+      "n": 91,
+      "padding": 1.2948741912841797
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11560",
+      "n": 89,
+      "padding": 0.8879874547322597
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11590",
+      "n": 90,
+      "padding": 0.5567601521809902
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11620",
+      "n": 88,
+      "padding": 0.9018487930297852
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11650",
+      "n": 91,
+      "padding": 0.3529435071078213
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11680",
+      "n": 89,
+      "padding": 0.8047237396240234
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11710",
+      "n": 92,
+      "padding": 0.5022532145182304
+    },
+    {
+      "model": "timestral_known_both",
+      "region": "11740",
+      "n": 89,
+      "padding": 0.0
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11110",
+      "n": 90,
+      "padding": 1.3441112836201985
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11140",
+      "n": 87,
+      "padding": 1.1205816268920898
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11170",
+      "n": 91,
+      "padding": 2.019512176513672
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11200",
+      "n": 92,
+      "padding": 0.6713104248046875
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11215",
+      "n": 92,
+      "padding": 0.6103334426879883
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11230",
+      "n": 89,
+      "padding": 1.1463219324747722
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11260",
+      "n": 89,
+      "padding": 0.4796231587727866
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11290",
+      "n": 84,
+      "padding": 0.49344444274902344
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11305",
+      "n": 90,
+      "padding": 0.42062060038248816
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11320",
+      "n": 90,
+      "padding": 0.12494802474975586
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11350",
+      "n": 90,
+      "padding": 0.536898295084633
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11380",
+      "n": 92,
+      "padding": 0.8161074320475272
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11410",
+      "n": 92,
+      "padding": 0.0
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11440",
+      "n": 87,
+      "padding": 1.6216996510823556
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11470",
+      "n": 91,
+      "padding": 1.534949822859331
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11500",
+      "n": 90,
+      "padding": 1.6189203262329102
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11530",
+      "n": 87,
+      "padding": 0.3131510416666643
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11545",
+      "n": 91,
+      "padding": 0.9039993286132812
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11560",
+      "n": 89,
+      "padding": 1.1997648874918614
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11590",
+      "n": 90,
+      "padding": 0.7839670181274414
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11620",
+      "n": 88,
+      "padding": 1.5401611328125
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11650",
+      "n": 91,
+      "padding": 0.3984981883655898
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11680",
+      "n": 89,
+      "padding": 0.6598817507425943
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11710",
+      "n": 92,
+      "padding": 0.6751822744097025
+    },
+    {
+      "model": "timestral_known_coarse",
+      "region": "11740",
+      "n": 89,
+      "padding": 0.0
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11110",
+      "n": 90,
+      "padding": 2.16510009765625
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11140",
+      "n": 87,
+      "padding": 1.3985773722330732
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11170",
+      "n": 91,
+      "padding": 2.262269201732817
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11200",
+      "n": 92,
+      "padding": 0.7190144856770857
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11215",
+      "n": 92,
+      "padding": 0.7175045013427734
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11230",
+      "n": 89,
+      "padding": 1.236005465189616
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11260",
+      "n": 89,
+      "padding": 0.4462919235229492
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11290",
+      "n": 84,
+      "padding": 0.45232200622558594
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11305",
+      "n": 90,
+      "padding": 2.0372101465861006
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11320",
+      "n": 90,
+      "padding": 0.7467854817708357
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11350",
+      "n": 90,
+      "padding": 0.7003733317057268
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11380",
+      "n": 92,
+      "padding": 1.1025029818216958
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11410",
+      "n": 92,
+      "padding": 0.3025954564412434
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11440",
+      "n": 87,
+      "padding": 1.9121967951456709
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11470",
+      "n": 91,
+      "padding": 1.2312804857889814
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11500",
+      "n": 90,
+      "padding": 1.5068038758777433
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11530",
+      "n": 87,
+      "padding": 0.30399339095405953
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11545",
+      "n": 91,
+      "padding": 1.0954856872558594
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11560",
+      "n": 89,
+      "padding": 0.736481348673502
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11590",
+      "n": 90,
+      "padding": 0.9861660003662109
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11620",
+      "n": 88,
+      "padding": 1.465713818868002
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11650",
+      "n": 91,
+      "padding": 0.5544569596000315
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11680",
+      "n": 89,
+      "padding": 1.0094223022460938
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11710",
+      "n": 92,
+      "padding": 0.6893272399902344
+    },
+    {
+      "model": "timestral_known_fine",
+      "region": "11740",
+      "n": 89,
+      "padding": 0.0
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11110",
+      "n": 90,
+      "padding": 2.364426771799723
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11140",
+      "n": 87,
+      "padding": 0.9294686317443848
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11170",
+      "n": 91,
+      "padding": 1.875741958618164
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11200",
+      "n": 92,
+      "padding": 0.9648666381835938
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11215",
+      "n": 92,
+      "padding": 0.6809565226236991
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11230",
+      "n": 89,
+      "padding": 1.3652893702189128
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11260",
+      "n": 89,
+      "padding": 0.15624062220255563
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11290",
+      "n": 84,
+      "padding": 0.30396556854248047
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11305",
+      "n": 90,
+      "padding": 1.1494845549265542
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11320",
+      "n": 90,
+      "padding": 0.2869305817977228
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11350",
+      "n": 90,
+      "padding": 0.0
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11380",
+      "n": 92,
+      "padding": 0.8250967661539725
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11410",
+      "n": 92,
+      "padding": 0.15712579091389967
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11440",
+      "n": 87,
+      "padding": 1.385585149129232
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11470",
+      "n": 91,
+      "padding": 1.5078659057617188
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11500",
+      "n": 90,
+      "padding": 1.0585621652149015
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11530",
+      "n": 87,
+      "padding": 0.0
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11545",
+      "n": 91,
+      "padding": 1.4345455169677734
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11560",
+      "n": 89,
+      "padding": 1.024983723958334
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11590",
+      "n": 90,
+      "padding": 1.1049853960673013
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11620",
+      "n": 88,
+      "padding": 1.4360904693603516
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11650",
+      "n": 91,
+      "padding": 0.08388900756835938
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11680",
+      "n": 89,
+      "padding": 0.8218167622884138
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11710",
+      "n": 92,
+      "padding": 0.9737313588460292
+    },
+    {
+      "model": "timestral_known_fine_delay48",
+      "region": "11740",
+      "n": 89,
+      "padding": 0.0
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11110",
+      "n": 90,
+      "padding": 1.9895273844401045
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11140",
+      "n": 87,
+      "padding": 1.0599695841471366
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11170",
+      "n": 91,
+      "padding": 1.5361328125
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11200",
+      "n": 92,
+      "padding": 1.3556880950927734
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11215",
+      "n": 92,
+      "padding": 1.583389600118001
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11230",
+      "n": 89,
+      "padding": 1.5269258817036944
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11260",
+      "n": 89,
+      "padding": 0.8201347986857099
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11290",
+      "n": 84,
+      "padding": 2.0827770233154297
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11305",
+      "n": 90,
+      "padding": 1.5920718799937887
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11320",
+      "n": 90,
+      "padding": 1.1956909843113115
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11350",
+      "n": 90,
+      "padding": 2.612889289855957
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11380",
+      "n": 92,
+      "padding": 0.98699951171875
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11410",
+      "n": 92,
+      "padding": 1.8301550547281913
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11440",
+      "n": 87,
+      "padding": 1.6595808664957685
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11470",
+      "n": 91,
+      "padding": 1.9978611686012968
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11500",
+      "n": 90,
+      "padding": 1.502072941173207
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11530",
+      "n": 87,
+      "padding": 0.3858076731363931
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11545",
+      "n": 91,
+      "padding": 1.6127346356709797
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11560",
+      "n": 89,
+      "padding": 1.7202189763387041
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11590",
+      "n": 90,
+      "padding": 1.9038639068603516
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11620",
+      "n": 88,
+      "padding": 2.1430331865946455
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11650",
+      "n": 91,
+      "padding": 0.5644696553548201
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11680",
+      "n": 89,
+      "padding": 1.450194040934246
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11710",
+      "n": 92,
+      "padding": 1.7842011451721191
+    },
+    {
+      "model": "timestral_pm",
+      "region": "11740",
+      "n": 89,
+      "padding": 0.0
+    }
+  ],
+  "producer_sha256": "1dd6e8a7404dd73dc2ebe36d08227864bb6e93246e551491926a66e1b4a60df2",
+  "rule": {
+    "split": "calibration",
+    "rule": "Per-region nonnegative CQR padding using max(lower-y,y-upper,0), rank ceil((n+1)*0.9), minimum60distinct valid calendar days. Ridge/persistence start with a point interval.",
+    "alpha": 0.1,
+    "stress_same_rule": true,
+    "exchangeability_verified": false,
+    "conditional_high_coverage_guaranteed": false
+  }
+}

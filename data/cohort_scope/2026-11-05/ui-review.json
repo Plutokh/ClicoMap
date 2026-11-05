@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-11-04T20:39:07.687279+00:00",
+  "url": "http://127.0.0.1:8795/",
+  "viewport": [
+    1280,
+    720
+  ],
+  "actual_llm_api_calls": 0,
+  "key_material_read_by_agent": false,
+  "browser_sequence": [
+    "기존 버스2대·경과1개월·기사용0km를 포함한 연차별 예산 질문",
+    "공개 참고 근거로 계획 만들기",
+    "버스 효과지연6개월",
+    "신규 설치분만",
+    "미리보기 재시작·새로고침 후 이전 검토 재개",
+    "계산 결과 보기"
+  ],
+  "visible_result": {
+    "existing_bus_units": 2,
+    "existing_bus_lag_months": 0,
+    "new_bus_units": 190,
+    "new_bus_lag_months": 6,
+    "new_boiler_units": 4,
+    "NOx_low_kg": 61302.32,
+    "spend_krw": 2999650000
+  },
+  "restored_after_restart": true,
+  "main_controls_visible_without_outer_scroll": true,
+  "download_control_clicked": "계산 조건 저장",
+  "download_validation": "JSON content compared in automated flow/export checks; native browser download bytes were not retrieved",
+  "source_document_seal": "22a5cc1ad6122533b32009fc955d46385f53d6605370a595591f5eed256b4c38",
+  "screenshot_sha256": "042edc5774c7214a899fc7fa3532d69f212363997fc0c14807531a29698f7e6a"
+}

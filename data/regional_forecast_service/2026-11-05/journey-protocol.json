@@ -1,0 +1,472 @@
+{
+  "registered_at": "2026-11-05T01:43:19.121540+00:00",
+  "flows": [
+    {
+      "id": "R01",
+      "turns": [
+        {
+          "text": "울산 남구2026년1월부터4월까지 PM2.5 예측 오차를 비교해줘",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "31140",
+            "horizon": 1
+          }
+        },
+        {
+          "text": "고농도 급상승일만 볼게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "subset": "onset"
+          }
+        },
+        {
+          "text": "놓친 날짜를 알려줘",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "display": "decision",
+            "decision_view": "misses"
+          }
+        },
+        {
+          "text": "상한이 기준을 넘으면 경보로 볼게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "rule": "upper"
+          }
+        },
+        {
+          "text": "오탐 날짜도 보여줘",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "decision_view": "false_alarms"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "turns": [
+        {
+          "text": "부산 강서구2025년 관측자료가 하루 지연될 때 Timestral PM2.5 포함률은?",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "26440",
+            "horizon": 2
+          }
+        },
+        {
+          "text": "기존 기상 모델로 볼게",
+          "expected": {
+            "no_result": true,
+            "pending": "availability"
+          }
+        },
+        {
+          "text": "전날 관측까지 사용할게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "reference": "selected_weather",
+            "horizon": 1
+          }
+        },
+        {
+          "text": "계산시간도 알려줘",
+          "expected": {
+            "no_result": true,
+            "pending": "cost"
+          }
+        },
+        {
+          "text": "비선형 회귀로 볼게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "reference": "boosted_pm",
+            "display": "compute_cost"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "turns": [
+        {
+          "text": "남구2026년1월부터4월까지 PM2.5 예측 오차는?",
+          "expected": {
+            "no_result": true
+          }
+        },
+        {
+          "text": "부산 남구야",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "26290"
+          }
+        },
+        {
+          "text": "관측농도40인 날 미탐은?",
+          "expected": {
+            "no_result": true,
+            "pending": "criteria"
+          }
+        },
+        {
+          "text": "관측농도40이상인 날이야",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "event_threshold": 40.0,
+            "event_operator": "ge",
+            "display": "decision"
+          }
+        },
+        {
+          "text": "상한 기준으로 볼게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "rule": "upper"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "turns": [
+        {
+          "text": "충남 당진시2026년5월부터10월까지 PM2.5 오차를 알려줘",
+          "expected": {
+            "no_result": true,
+            "pending": "availability"
+          }
+        },
+        {
+          "text": "2026년1월부터4월까지로 바꿀게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "44270"
+          }
+        },
+        {
+          "text": "NOx도 같은 조건으로",
+          "expected": {
+            "no_result": true,
+            "pending": "pollutant"
+          }
+        },
+        {
+          "text": "PM2.5로 볼게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "44270"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "turns": [
+        {
+          "text": "전남 여수시2025년 PM2.5 예측 오차는?",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "46130"
+          }
+        },
+        {
+          "text": "2025년1·3·5월만 볼게",
+          "expected": {
+            "no_result": true,
+            "pending": "date"
+          }
+        },
+        {
+          "text": "상한 기준의 미탐을 봐줘",
+          "expected": {
+            "no_result": true,
+            "pending": "date"
+          }
+        },
+        {
+          "text": "2025년1월부터5월까지 볼게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "rule": "upper",
+            "display": "decision"
+          }
+        },
+        {
+          "text": "관측자료가48시간 지연되면?",
+          "expected": {
+            "no_result": true,
+            "pending": "clock"
+          }
+        },
+        {
+          "text": "선형 회귀로 바꿔줘",
+          "expected": {
+            "no_result": true,
+            "pending": "clock"
+          }
+        },
+        {
+          "text": "전날 관측까지 사용할게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "reference": "ridge_pm",
+            "horizon": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "turns": [
+        {
+          "text": "충남 태안군2025년 PM2.5 예측 오차를 보여줘",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "44825",
+            "pairs": 360
+          }
+        },
+        {
+          "text": "관측농도1000초과인 날 포함률은?",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "focus_n": 0
+          }
+        },
+        {
+          "text": "그 기준의 미탐과 오탐은?",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "display": "decision",
+            "event_threshold": 1000.0
+          }
+        },
+        {
+          "text": "전체 관측의 평균 오차로 바꿔줘",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "display": "accuracy",
+            "subset": "all"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "turns": [
+        {
+          "text": "울산 남구2025년 관측자료가 하루 지연될 때 비선형 회귀 PM2.5 과소예측은?",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "reference": "boosted_pm",
+            "horizon": 2
+          }
+        },
+        {
+          "text": "서울 강남구로 바꿔줘",
+          "expected": {
+            "version": "question_forecast_review_v3",
+            "region": "11680",
+            "horizon": 2
+          }
+        },
+        {
+          "text": "다시 울산 남구로 볼게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "31140",
+            "reference": "boosted_pm",
+            "horizon": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "turns": [
+        {
+          "text": "부산 남구2025년 PM2.5 예측 오차를 비교해줘",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "26290"
+          }
+        },
+        {
+          "text": "Chronos로 볼게",
+          "expected": {
+            "no_result": true,
+            "pending": "reference"
+          }
+        },
+        {
+          "text": "2026년1월부터4월까지로 바꿔줘",
+          "expected": {
+            "no_result": true,
+            "pending": "reference"
+          }
+        },
+        {
+          "text": "Timestral PM 단독으로 볼게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "reference": "timestral_pm",
+            "start": "2026-01-01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "turns": [
+        {
+          "text": "검증한6개지역 전체2025년 PM2.5 예측 오차를 비교해줘",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "SIX_CASES",
+            "pairs": 2185
+          }
+        },
+        {
+          "text": "고농도 급상승일의 미탐은?",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "subset": "onset",
+            "display": "decision"
+          }
+        },
+        {
+          "text": "자료가 하루 지연되면?",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "horizon": 2
+          }
+        },
+        {
+          "text": "그래프로 보여줘",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "display": "accuracy",
+            "view": "series"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "turns": [
+        {
+          "text": "울산 남구2026년1월부터4월까지 PM2.5 예측 오차는?",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "31140"
+          }
+        },
+        {
+          "text": "90% 확률이면 경보로 볼게",
+          "expected": {
+            "no_result": true,
+            "pending": "decision"
+          }
+        },
+        {
+          "text": "부산 강서구로 바꿔줘",
+          "expected": {
+            "no_result": true,
+            "pending": "decision"
+          }
+        },
+        {
+          "text": "확률 대신 상한 기준으로 검토할게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "26440",
+            "rule": "upper",
+            "display": "decision"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "turns": [
+        {
+          "text": "부산 강서구2026년1월부터4월까지 PM2.5 과소예측은?",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "26440"
+          }
+        },
+        {
+          "text": "주말만 볼게",
+          "expected": {
+            "no_result": true,
+            "pending": "criteria"
+          }
+        },
+        {
+          "text": "이틀 전 관측까지 사용할게",
+          "expected": {
+            "no_result": true,
+            "pending": "criteria"
+          }
+        },
+        {
+          "text": "전체 관측의 과소예측으로 볼게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "subset": "all",
+            "horizon": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "turns": [
+        {
+          "text": "충남 당진시2026년1월부터4월까지 PM2.5 오차는?",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "region": "44270"
+          }
+        },
+        {
+          "text": "3월만 볼게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "start": "2026-03-01",
+            "end": "2026-03-31"
+          }
+        },
+        {
+          "text": "고농도일 포함률로 볼게",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "subset": "absolute"
+          }
+        },
+        {
+          "text": "계산시간도 알려줘",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "display": "compute_cost"
+          }
+        },
+        {
+          "text": "미탐이 얼마나 있어?",
+          "expected": {
+            "version": "question_forecast_review_v4",
+            "display": "decision"
+          }
+        }
+      ]
+    }
+  ],
+  "flow_count": 12,
+  "turns": 54,
+  "source": "Registered six-region study; same original observations/predictions, no new fit/default promotion",
+  "actual_llm_calls": 0,
+  "corpus_sha256": "28ccf8a071009d031943b65ecb8478b4e2c89023587af8cf9939cc9bef2b30ae",
+  "producer_sha256": "fdcfccda23b6c685cc4e19b0214f7f2e50fea762f0c9d2cacc1503f50072c4a8"
+}

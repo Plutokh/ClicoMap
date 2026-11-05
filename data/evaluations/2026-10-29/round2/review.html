@@ -1,0 +1,586 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>정책 질문144개 평가</title><style>body{font:15px/1.7 system-ui;color:#243c44;background:#f3f6f6;margin:0}main{max-width:1080px;margin:auto;padding:28px}header{background:white;position:sticky;top:0;padding:16px;box-shadow:0 2px 8px #0001}input{padding:12px;width:90%;font:inherit}section{background:white;padding:22px;border:1px solid #dae4e5;border-radius:12px;margin:18px 0}h2{font-size:18px}article{border-left:3px solid #35828a;padding:8px 18px;margin:16px 0}.q{font-size:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}section[hidden]{display:none}</style><main><header><h1>모델을 모르는 사용자의 정책 질문144개</h1><p>로컬 해석·실제 자료·계산 경로 평가입니다. 실제 LLM API 정확도나 최종 답변 가능률이 아닙니다. 후속 가상 조건·대용값 동의는 원문 및 실측 자료와 구분합니다. 다른 정책으로 변경하거나 임의 감축률을 넣는 선택은 자동 수락하지 않았습니다.</p><input id="filter" placeholder="질문·분야·번호 검색" aria-label="질문 검색"></header><section data-search="N001 예산·우선순위 서울 강남구에서 내년 미세먼지 사업에 5억원을 쓸 수 있어요. 어디에 쓰는 게 가장 효과적일까요? conditional_numeric"><h2>N001 · 예산·우선순위</h2><p class="q">서울 강남구에서 내년 미세먼지 사업에 5억원을 쓸 수 있어요. 어디에 쓰는 게 가장 효과적일까요?</p><p>conditional_numeric · 동의한 조건 안의 수치 결과; 원래 정책 전체·현장 타당성의 완료 판정은 아님</p><details><summary>개별 대화 4턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 강남구에서 내년 미세먼지 사업에 5억원을 쓸 수 있어요. 어디에 쓰는 게 가장 효과적일까요?</p><strong>도구 응답</strong><p>평가할 연수(1~3년)를 알려주세요. 설치 후 같은 기간의 효과를 비교합니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 500.0,
+  &quot;start&quot;: &quot;2027-01-01&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>1년 동안 검토합니다.</p><strong>도구 응답</strong><p>무엇을 우선해서 줄일까요? NOx와 직접 PM2.5의 순위는 다를 수 있습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 500.0,
+  &quot;start&quot;: &quot;2027-01-01&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>직접 PM2.5 감축량 최대</p><strong>도구 응답</strong><p>이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 500.0,
+  &quot;start&quot;: &quot;2027-01-01&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;primary_pollutant&quot;: &quot;PM2.5&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;objective&quot;: &quot;max_reduction&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>공개 근거·대용값으로 예비 비교</p><strong>도구 응답</strong><p>대형 경유버스 PM·NOx 동시저감장치 31대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 48,902.5만원, PM2.5 순감축 0.09635t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 500.0,
+  &quot;start&quot;: &quot;2027-01-01&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;primary_pollutant&quot;: &quot;PM2.5&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;objective&quot;: &quot;max_reduction&quot;,
+  &quot;portfolio_basis&quot;: &quot;references_confirmed&quot;
+}</pre></details></article></details></section><section data-search="N002 예산·우선순위 우리 구 대기질 예산이 8천만원밖에 없는데 한 사업에 몰아주는 게 좋을까요, 나눠 쓰는 게 좋을까요? needs_inputs_or_model"><h2>N002 · 예산·우선순위</h2><p class="q">우리 구 대기질 예산이 8천만원밖에 없는데 한 사업에 몰아주는 게 좋을까요, 나눠 쓰는 게 좋을까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>우리 구 대기질 예산이 8천만원밖에 없는데 한 사업에 몰아주는 게 좋을까요, 나눠 쓰는 게 좋을까요?</p><strong>도구 응답</strong><p>며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;budget_million&quot;: 80.0
+}</pre></details></article></details></section><section data-search="N003 예산·우선순위 부산 사상구에서 3년 동안 10억원으로 초미세먼지를 가장 많이 줄이는 계획을 짜주세요. conditional_numeric"><h2>N003 · 예산·우선순위</h2><p class="q">부산 사상구에서 3년 동안 10억원으로 초미세먼지를 가장 많이 줄이는 계획을 짜주세요.</p><p>conditional_numeric · 동의한 조건 안의 수치 결과; 원래 정책 전체·현장 타당성의 완료 판정은 아님</p><details><summary>개별 대화 2턴과 계산 조건</summary><article><strong>사용자</strong><p>부산 사상구에서 3년 동안 10억원으로 초미세먼지를 가장 많이 줄이는 계획을 짜주세요.</p><strong>도구 응답</strong><p>이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;26530&quot;,
+  &quot;budget_million&quot;: 1000.0,
+  &quot;years&quot;: 3.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;objective&quot;: &quot;max_reduction&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>공개 근거·대용값으로 예비 비교</p><strong>도구 응답</strong><p>대형 경유버스 PM·NOx 동시저감장치 62대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 98,989.2만원, PM2.5 순감축 0.4329t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;26530&quot;,
+  &quot;budget_million&quot;: 1000.0,
+  &quot;years&quot;: 3.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;objective&quot;: &quot;max_reduction&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;portfolio_basis&quot;: &quot;references_confirmed&quot;
+}</pre></details></article></details></section><section data-search="N004 예산·우선순위 인천 남동구는 산업단지도 있고 화물차도 많아요. 2억원으로 어느 쪽부터 손대야 할까요? needs_inputs_or_model"><h2>N004 · 예산·우선순위</h2><p class="q">인천 남동구는 산업단지도 있고 화물차도 많아요. 2억원으로 어느 쪽부터 손대야 할까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>인천 남동구는 산업단지도 있고 화물차도 많아요. 2억원으로 어느 쪽부터 손대야 할까요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;28200&quot;,
+  &quot;policy&quot;: &quot;industrial_operation&quot;
+}</pre></details></article></details></section><section data-search="N005 예산·우선순위 수원시 전체에 20억원을 투입할 때 저소득층 지원과 미세먼지 저감을 같이 달성할 수 있는 조합이 있나요? needs_inputs_or_model"><h2>N005 · 예산·우선순위</h2><p class="q">수원시 전체에 20억원을 투입할 때 저소득층 지원과 미세먼지 저감을 같이 달성할 수 있는 조합이 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>수원시 전체에 20억원을 투입할 때 저소득층 지원과 미세먼지 저감을 같이 달성할 수 있는 조합이 있나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;budget_million&quot;: 2000.0
+}</pre></details></article></details></section><section data-search="N006 예산·우선순위 대구 서구에서 올해 남은 3천만원으로 겨울이 오기 전에 할 만한 사업을 골라주세요. needs_inputs_or_model"><h2>N006 · 예산·우선순위</h2><p class="q">대구 서구에서 올해 남은 3천만원으로 겨울이 오기 전에 할 만한 사업을 골라주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>대구 서구에서 올해 남은 3천만원으로 겨울이 오기 전에 할 만한 사업을 골라주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;27170&quot;,
+  &quot;budget_million&quot;: 30.0
+}</pre></details></article></details></section><section data-search="N007 예산·우선순위 5억원에서 10억원 사이로 예산을 늘리면 추가 효과가 얼마나 달라질까요? 지역은 평택시입니다. needs_inputs_or_model"><h2>N007 · 예산·우선순위</h2><p class="q">5억원에서 10억원 사이로 예산을 늘리면 추가 효과가 얼마나 달라질까요? 지역은 평택시입니다.</p><p>needs_inputs_or_model · 실제 참여·예산 범위의 사용자 결정 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>5억원에서 10억원 사이로 예산을 늘리면 추가 효과가 얼마나 달라질까요? 지역은 평택시입니다.</p><strong>도구 응답</strong><p>예산을 범위로 말씀하셨습니다. 한 개의 예산 상한으로 비교할지, 하한·상한 두 시나리오를 비교할지 알려주세요. 범위 안의 한 금액을 임의로 선택하지 않습니다.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N008 예산·우선순위 울산 남구에서 1억원으로 최대한 많이 줄이는 안과 확실하게 줄이는 안을 따로 보고 싶습니다. needs_inputs_or_model"><h2>N008 · 예산·우선순위</h2><p class="q">울산 남구에서 1억원으로 최대한 많이 줄이는 안과 확실하게 줄이는 안을 따로 보고 싶습니다.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>울산 남구에서 1억원으로 최대한 많이 줄이는 안과 확실하게 줄이는 안을 따로 보고 싶습니다.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;
+}</pre></details></article></details></section><section data-search="N009 예산·우선순위 성남시에서 보조금 사업끼리 비교하고 싶은데 국비를 포함한 3억원과 시비 3억원은 결과가 다를까요? needs_inputs_or_model"><h2>N009 · 예산·우선순위</h2><p class="q">성남시에서 보조금 사업끼리 비교하고 싶은데 국비를 포함한 3억원과 시비 3억원은 결과가 다를까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>성남시에서 보조금 사업끼리 비교하고 싶은데 국비를 포함한 3억원과 시비 3억원은 결과가 다를까요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N010 예산·우선순위 서울 중랑구에서 5년 동안 가장 가성비 좋은 미세먼지 정책 세 가지를 알려주세요. needs_inputs_or_model"><h2>N010 · 예산·우선순위</h2><p class="q">서울 중랑구에서 5년 동안 가장 가성비 좋은 미세먼지 정책 세 가지를 알려주세요.</p><p>needs_inputs_or_model · 원래 기간을 유지하는 계산 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 중랑구에서 5년 동안 가장 가성비 좋은 미세먼지 정책 세 가지를 알려주세요.</p><strong>도구 응답</strong><p>현재 장치 성능 근거는3년 또는16만km까지입니다. 3년 이내로 비교할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11260&quot;,
+  &quot;years&quot;: 5.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;objective&quot;: &quot;min_unit_cost&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article></details></section><section data-search="N011 예산·우선순위 예산은 0원인데 행정명령만으로 당장 할 수 있는 미세먼지 대응책이 있을까요? needs_inputs_or_model"><h2>N011 · 예산·우선순위</h2><p class="q">예산은 0원인데 행정명령만으로 당장 할 수 있는 미세먼지 대응책이 있을까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>예산은 0원인데 행정명령만으로 당장 할 수 있는 미세먼지 대응책이 있을까요?</p><strong>도구 응답</strong><p>며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;budget_million&quot;: 0.0
+}</pre></details></article></details></section><section data-search="N012 예산·우선순위 광주시에서 향후 3년간 대기질을 개선하려면 최소 얼마의 예산을 잡아야 하나요? needs_inputs_or_model"><h2>N012 · 예산·우선순위</h2><p class="q">광주시에서 향후 3년간 대기질을 개선하려면 최소 얼마의 예산을 잡아야 하나요?</p><p>needs_inputs_or_model · 지역·목적 범위의 사용자 결정 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>광주시에서 향후 3년간 대기질을 개선하려면 최소 얼마의 예산을 잡아야 하나요?</p><strong>도구 응답</strong><p>광주광역시와 경기도 광주시 중 어느 지역인가요? 동명 지역을 임의로 선택하지 않습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;years&quot;: 3.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;start&quot;: &quot;2026-10-29&quot;
+}</pre></details></article></details></section><section data-search="N013 교통·운행 관리 서울 강남구에서 차량 통행을 이틀 줄이면 비용보다 건강 편익이 클까요? needs_inputs_or_model"><h2>N013 · 교통·운행 관리</h2><p class="q">서울 강남구에서 차량 통행을 이틀 줄이면 비용보다 건강 편익이 클까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 강남구에서 차량 통행을 이틀 줄이면 비용보다 건강 편익이 클까요?</p><strong>도구 응답</strong><p>질문하신 기준은 주민 건강·취약시설 보호입니다. 현재 배출량이 가장 큰 대안을 건강 피해가 가장 적은 대안으로 자동 추천할 수 없습니다. 배출원 위치·운전시간, 계절별 농도 반응, 시설별 이용 인구·체류시간과 건강 기저위험을 연결해야 합니다. 먼저 보호할 시설·인구와 기간을 정하면 확보한 자료와 부족한 자료를 구분해 검토하겠습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;days&quot;: 2,
+  &quot;group&quot;: &quot;short&quot;,
+  &quot;policy&quot;: &quot;vehicle_restriction&quot;,
+  &quot;decision_context&quot;: &quot;health&quot;
+}</pre></details></article></details></section><section data-search="N014 교통·운행 관리 경유 화물차를 출퇴근 시간에만 제한하는 것과 하루 종일 제한하는 것을 비교해주세요. 인천 중구입니다. specialist_handoff"><h2>N014 · 교통·운행 관리</h2><p class="q">경유 화물차를 출퇴근 시간에만 제한하는 것과 하루 종일 제한하는 것을 비교해주세요. 인천 중구입니다.</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>경유 화물차를 출퇴근 시간에만 제한하는 것과 하루 종일 제한하는 것을 비교해주세요. 인천 중구입니다.</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;vehicle&quot;,
+  &quot;region&quot;: &quot;28110&quot;,
+  &quot;days&quot;: 1
+}</pre></details></article></details></section><section data-search="N015 교통·운행 관리 부산진구에서 5등급 차량만 한 달간 단속하면 미세먼지가 얼마나 줄까요? needs_inputs_or_model"><h2>N015 · 교통·운행 관리</h2><p class="q">부산진구에서 5등급 차량만 한 달간 단속하면 미세먼지가 얼마나 줄까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>부산진구에서 5등급 차량만 한 달간 단속하면 미세먼지가 얼마나 줄까요?</p><strong>도구 응답</strong><p>며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;26230&quot;,
+  &quot;policy&quot;: &quot;vehicle_restriction&quot;,
+  &quot;view_purpose&quot;: &quot;effects&quot;
+}</pre></details></article></details></section><section data-search="N016 교통·운행 관리 광주 광산구에서 노후 경유차 100대를 조기 폐차하면 5년간 효과와 비용이 어느 정도인가요? specialist_handoff"><h2>N016 · 교통·운행 관리</h2><p class="q">광주 광산구에서 노후 경유차 100대를 조기 폐차하면 5년간 효과와 비용이 어느 정도인가요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>광주 광산구에서 노후 경유차 100대를 조기 폐차하면 5년간 효과와 비용이 어느 정도인가요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;vehicle&quot;,
+  &quot;region&quot;: &quot;29200&quot;,
+  &quot;years&quot;: 5.0,
+  &quot;group&quot;: &quot;long&quot;
+}</pre></details></article></details></section><section data-search="N017 교통·운행 관리 시내버스 20대를 전기버스로 바꾸는 것과 기존 버스에 저감장치를 다는 것을 비교해주세요. 대전 서구입니다. needs_inputs_or_model"><h2>N017 · 교통·운행 관리</h2><p class="q">시내버스 20대를 전기버스로 바꾸는 것과 기존 버스에 저감장치를 다는 것을 비교해주세요. 대전 서구입니다.</p><p>needs_inputs_or_model · 원래 정책을 다른 두 정책으로 대체해야 하므로 중단</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>시내버스 20대를 전기버스로 바꾸는 것과 기존 버스에 저감장치를 다는 것을 비교해주세요. 대전 서구입니다.</p><strong>도구 응답</strong><p>현재 이 계산의 실행 계수·단가는 대형 경유버스 PM·NOx 동시저감장치와 일반 LNG→콘덴싱 보일러입니다. 말씀하신 전기버스의 장치·연료·실행 방식을 자동으로 바꾸어 계산하지 않습니다. 연결한 후보 범위로 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;30170&quot;,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;policy&quot;: &quot;ev_transition&quot;,
+  &quot;bus_capacity&quot;: 20.0,
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article></details></section><section data-search="N018 교통·운행 관리 성동구에서 공회전 단속 인력을 두 배 늘리면 대기질이 개선될까요? needs_inputs_or_model"><h2>N018 · 교통·운행 관리</h2><p class="q">성동구에서 공회전 단속 인력을 두 배 늘리면 대기질이 개선될까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>성동구에서 공회전 단속 인력을 두 배 늘리면 대기질이 개선될까요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11200&quot;
+}</pre></details></article></details></section><section data-search="N019 교통·운행 관리 청주시에서 출퇴근 교통량을 10% 줄이는 정책의 경제성을 보고 싶습니다. needs_inputs_or_model"><h2>N019 · 교통·운행 관리</h2><p class="q">청주시에서 출퇴근 교통량을 10% 줄이는 정책의 경제성을 보고 싶습니다.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>청주시에서 출퇴근 교통량을 10% 줄이는 정책의 경제성을 보고 싶습니다.</p><strong>도구 응답</strong><p>며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N020 교통·운행 관리 서울 도심에 혼잡통행료를 올리면 차량이 다른 구로 돌아가서 오염만 옮겨지는 것 아닌가요? needs_inputs_or_model"><h2>N020 · 교통·운행 관리</h2><p class="q">서울 도심에 혼잡통행료를 올리면 차량이 다른 구로 돌아가서 오염만 옮겨지는 것 아닌가요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 도심에 혼잡통행료를 올리면 차량이 다른 구로 돌아가서 오염만 옮겨지는 것 아닌가요?</p><strong>도구 응답</strong><p>이 계산은 보유한 국내 시군구 단위입니다. 시도와 시군구를 함께 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;policy&quot;: &quot;vehicle_restriction&quot;
+}</pre></details></article></details></section><section data-search="N021 교통·운행 관리 전주시에서 어린이 통학차량 30대를 전기차로 교체하려고 합니다. 투자할 만한가요? needs_inputs_or_model"><h2>N021 · 교통·운행 관리</h2><p class="q">전주시에서 어린이 통학차량 30대를 전기차로 교체하려고 합니다. 투자할 만한가요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 3턴과 계산 조건</summary><article><strong>사용자</strong><p>전주시에서 어린이 통학차량 30대를 전기차로 교체하려고 합니다. 투자할 만한가요?</p><strong>도구 응답</strong><p>어느 지역의 정책인가요? 시도와 시군구를 함께 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;policy&quot;: &quot;vehicle_restriction&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>서울 강남구</p><strong>도구 응답</strong><p>평가할 연수를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;policy&quot;: &quot;vehicle_restriction&quot;,
+  &quot;region&quot;: &quot;11680&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>1년 동안 검토합니다.</p><strong>도구 응답</strong><p>선택한 정책과 단기·장기 기간이 맞지 않습니다. 검토할 유형을 다시 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;policy&quot;: &quot;vehicle_restriction&quot;,
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;years&quot;: 1.0
+}</pre></details></article></details></section><section data-search="N022 교통·운행 관리 택배 차량을 전동화한다면 경유차 50대 교체와 주행거리 20% 감축 중 어느 쪽이 유리할까요? specialist_handoff"><h2>N022 · 교통·운행 관리</h2><p class="q">택배 차량을 전동화한다면 경유차 50대 교체와 주행거리 20% 감축 중 어느 쪽이 유리할까요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>택배 차량을 전동화한다면 경유차 50대 교체와 주행거리 20% 감축 중 어느 쪽이 유리할까요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;vehicle&quot;,
+  &quot;policy&quot;: &quot;vehicle_restriction&quot;
+}</pre></details></article></details></section><section data-search="N023 교통·운행 관리 강릉시에서 관광 성수기 주말에 차 없는 거리를 운영하면 상권 손실까지 포함해 이득일까요? needs_inputs_or_model"><h2>N023 · 교통·운행 관리</h2><p class="q">강릉시에서 관광 성수기 주말에 차 없는 거리를 운영하면 상권 손실까지 포함해 이득일까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>강릉시에서 관광 성수기 주말에 차 없는 거리를 운영하면 상권 손실까지 포함해 이득일까요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;42150&quot;
+}</pre></details></article></details></section><section data-search="N024 교통·운행 관리 경기도 남양주시에서 자동차 2부제를 3일 시행하면 NOx와 초미세먼지가 각각 얼마나 줄어드나요? needs_inputs_or_model"><h2>N024 · 교통·운행 관리</h2><p class="q">경기도 남양주시에서 자동차 2부제를 3일 시행하면 NOx와 초미세먼지가 각각 얼마나 줄어드나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>경기도 남양주시에서 자동차 2부제를 3일 시행하면 NOx와 초미세먼지가 각각 얼마나 줄어드나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;41360&quot;,
+  &quot;days&quot;: 3.0,
+  &quot;view_purpose&quot;: &quot;effects&quot;
+}</pre></details></article></details></section><section data-search="N025 산업·발전 울산 남구 공장들의 가동시간을 사흘 줄이면 대기질 효과와 생산 손실은 얼마나 되나요? needs_inputs_or_model"><h2>N025 · 산업·발전</h2><p class="q">울산 남구 공장들의 가동시간을 사흘 줄이면 대기질 효과와 생산 손실은 얼마나 되나요?</p><p>needs_inputs_or_model · 실제 정책 효과·비용 근거 필요; 임의 감축률로 대체하지 않음</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>울산 남구 공장들의 가동시간을 사흘 줄이면 대기질 효과와 생산 손실은 얼마나 되나요?</p><strong>도구 응답</strong><p>어느 정도의 NOx 순감축 목표를 가정할까요? 물질마다 효과가 다르므로 다른 물질에는 자동 복사하지 않습니다. 설명용 가정을 선택하면 NOx 목표10%·20%, 초기비5·10백만원, 반복 운영비5·8백만원, 절감액0으로 비교하고 나머지는 미평가로 둡니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;days&quot;: 3,
+  &quot;group&quot;: &quot;short&quot;,
+  &quot;policy&quot;: &quot;industrial_operation&quot;
+}</pre></details></article></details></section><section data-search="N026 산업·발전 포항 남구 제철소 집진기를 교체하는 사업이 차량 규제보다 효과적일까요? needs_inputs_or_model"><h2>N026 · 산업·발전</h2><p class="q">포항 남구 제철소 집진기를 교체하는 사업이 차량 규제보다 효과적일까요?</p><p>needs_inputs_or_model · 지역·목적 범위의 사용자 결정 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>포항 남구 제철소 집진기를 교체하는 사업이 차량 규제보다 효과적일까요?</p><strong>도구 응답</strong><p>대상 지역이 여러 곳으로 해석됩니다. 시도와 시군구를 함께 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;group&quot;: &quot;short&quot;,
+  &quot;policy&quot;: &quot;vehicle_restriction&quot;
+}</pre></details></article></details></section><section data-search="N027 산업·발전 여수시 산업단지에 30억원을 투입한다면 질소산화물과 먼지를 함께 줄이는 시설을 어떻게 배분할까요? needs_inputs_or_model"><h2>N027 · 산업·발전</h2><p class="q">여수시 산업단지에 30억원을 투입한다면 질소산화물과 먼지를 함께 줄이는 시설을 어떻게 배분할까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>여수시 산업단지에 30억원을 투입한다면 질소산화물과 먼지를 함께 줄이는 시설을 어떻게 배분할까요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;46130&quot;,
+  &quot;budget_million&quot;: 3000.0,
+  &quot;policy&quot;: &quot;industrial_operation&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article></details></section><section data-search="N028 산업·발전 당진시 석탄발전소 한 기를 겨울철 석 달 쉬게 하는 안의 편익과 비용을 계산해주세요. needs_inputs_or_model"><h2>N028 · 산업·발전</h2><p class="q">당진시 석탄발전소 한 기를 겨울철 석 달 쉬게 하는 안의 편익과 비용을 계산해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>당진시 석탄발전소 한 기를 겨울철 석 달 쉬게 하는 안의 편익과 비용을 계산해주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;44270&quot;
+}</pre></details></article></details></section><section data-search="N029 산업·발전 보령시에서 발전소 출력을 20% 줄였을 때 전기를 다른 지역에서 가져오는 영향도 포함할 수 있나요? needs_inputs_or_model"><h2>N029 · 산업·발전</h2><p class="q">보령시에서 발전소 출력을 20% 줄였을 때 전기를 다른 지역에서 가져오는 영향도 포함할 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>보령시에서 발전소 출력을 20% 줄였을 때 전기를 다른 지역에서 가져오는 영향도 포함할 수 있나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;44180&quot;
+}</pre></details></article></details></section><section data-search="N030 산업·발전 안산시의 중소사업장 15곳에 저녹스 버너를 지원하면 3년 동안 얼마나 줄어드나요? needs_inputs_or_model"><h2>N030 · 산업·발전</h2><p class="q">안산시의 중소사업장 15곳에 저녹스 버너를 지원하면 3년 동안 얼마나 줄어드나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>안산시의 중소사업장 15곳에 저녹스 버너를 지원하면 3년 동안 얼마나 줄어드나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;years&quot;: 3.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;policy&quot;: &quot;industrial_control&quot;,
+  &quot;view_purpose&quot;: &quot;effects&quot;
+}</pre></details></article></details></section><section data-search="N031 산업·발전 시멘트 공장에 SCR을 추가하는 것과 연료를 바꾸는 것 중 어느 쪽이 장기적으로 경제적일까요? needs_inputs_or_model"><h2>N031 · 산업·발전</h2><p class="q">시멘트 공장에 SCR을 추가하는 것과 연료를 바꾸는 것 중 어느 쪽이 장기적으로 경제적일까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>시멘트 공장에 SCR을 추가하는 것과 연료를 바꾸는 것 중 어느 쪽이 장기적으로 경제적일까요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;group&quot;: &quot;long&quot;
+}</pre></details></article></details></section><section data-search="N032 산업·발전 인천 서구 소각장의 배출 기준을 더 엄격하게 하면 주민 건강 편익을 얼마로 볼 수 있나요? needs_inputs_or_model"><h2>N032 · 산업·발전</h2><p class="q">인천 서구 소각장의 배출 기준을 더 엄격하게 하면 주민 건강 편익을 얼마로 볼 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>인천 서구 소각장의 배출 기준을 더 엄격하게 하면 주민 건강 편익을 얼마로 볼 수 있나요?</p><strong>도구 응답</strong><p>질문하신 기준은 주민 건강·취약시설 보호입니다. 현재 배출량이 가장 큰 대안을 건강 피해가 가장 적은 대안으로 자동 추천할 수 없습니다. 배출원 위치·운전시간, 계절별 농도 반응, 시설별 이용 인구·체류시간과 건강 기저위험을 연결해야 합니다. 먼저 보호할 시설·인구와 기간을 정하면 확보한 자료와 부족한 자료를 구분해 검토하겠습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;28260&quot;,
+  &quot;decision_context&quot;: &quot;health&quot;
+}</pre></details></article></details></section><section data-search="N033 산업·발전 부천시 사업장에 여과 집진기와 전기 집진기를 지원할 때 설치비와 전기료까지 비교해주세요. needs_inputs_or_model"><h2>N033 · 산업·발전</h2><p class="q">부천시 사업장에 여과 집진기와 전기 집진기를 지원할 때 설치비와 전기료까지 비교해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>부천시 사업장에 여과 집진기와 전기 집진기를 지원할 때 설치비와 전기료까지 비교해주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;41190&quot;,
+  &quot;policy&quot;: &quot;industrial_operation&quot;
+}</pre></details></article></details></section><section data-search="N034 산업·발전 군산시 산단에서 황산화물 저감 시설을 늘리면 초미세먼지가 같은 비율로 줄어드나요? needs_inputs_or_model"><h2>N034 · 산업·발전</h2><p class="q">군산시 산단에서 황산화물 저감 시설을 늘리면 초미세먼지가 같은 비율로 줄어드나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>군산시 산단에서 황산화물 저감 시설을 늘리면 초미세먼지가 같은 비율로 줄어드나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;45130&quot;
+}</pre></details></article></details></section><section data-search="N035 산업·발전 공장 배출량은 줄어도 암모니아 사용이 늘 수 있다는데 그런 역효과도 비교해주나요? specialist_handoff"><h2>N035 · 산업·발전</h2><p class="q">공장 배출량은 줄어도 암모니아 사용이 늘 수 있다는데 그런 역효과도 비교해주나요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>공장 배출량은 줄어도 암모니아 사용이 늘 수 있다는데 그런 역효과도 비교해주나요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;farm&quot;
+}</pre></details></article></details></section><section data-search="N036 산업·발전 대산 산업단지에서 1억원으로 할 수 있는 가장 현실적인 저감 사업부터 추천해주세요. needs_inputs_or_model"><h2>N036 · 산업·발전</h2><p class="q">대산 산업단지에서 1억원으로 할 수 있는 가장 현실적인 저감 사업부터 추천해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>대산 산업단지에서 1억원으로 할 수 있는 가장 현실적인 저감 사업부터 추천해주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;budget_million&quot;: 100.0,
+  &quot;policy&quot;: &quot;industrial_operation&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article></details></section><section data-search="N037 난방·건물 서울 강북구에서 낡은 보일러 200대를 바꾸면 연료비 절감과 대기오염 저감이 얼마나 되나요? conditional_numeric"><h2>N037 · 난방·건물</h2><p class="q">서울 강북구에서 낡은 보일러 200대를 바꾸면 연료비 절감과 대기오염 저감이 얼마나 되나요?</p><p>conditional_numeric · 동의한 조건 안의 수치 결과; 원래 정책 전체·현장 타당성의 완료 판정은 아님</p><details><summary>개별 대화 3턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 강북구에서 낡은 보일러 200대를 바꾸면 연료비 절감과 대기오염 저감이 얼마나 되나요?</p><strong>도구 응답</strong><p>지정한 대수의 효과를 평가할 연수(1~3년)를 알려주세요. 예산 없이도 효과와 필요한 지원예약액을 계산할 수 있습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;boiler&quot;,
+  &quot;region&quot;: &quot;11305&quot;,
+  &quot;view_purpose&quot;: &quot;effects&quot;,
+  &quot;boiler_quantity&quot;: 200.0,
+  &quot;execution_mode&quot;: &quot;fixed&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>1년 동안 검토합니다.</p><strong>도구 응답</strong><p>지정한 대수를 고정해 효과를 계산합니다. 보일러 기준 연료 연1000m³/대 가정. 동일 열서비스·연구 효율92.3% 적용, 실제 가구 전후 측정 아님. 설치 준비기간 기본30일과 공공지원표의 비용 범위를 확인해 주세요. 현장 미확보 값을 이 조건으로 계산할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;boiler&quot;,
+  &quot;region&quot;: &quot;11305&quot;,
+  &quot;view_purpose&quot;: &quot;effects&quot;,
+  &quot;boiler_quantity&quot;: 200.0,
+  &quot;execution_mode&quot;: &quot;fixed&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>공개 근거·대용값으로 예비 비교</p><strong>도구 응답</strong><p>취약계층 가정용 LNG 콘덴싱 보일러 지원 200대를 지정한 대수 그대로 계산했습니다. 계획 공공지원예약액 12,000만원입니다. NOx 순감축 0.11t(설정한 경우 중 최소)입니다. 현장 효과·지원 적합성을 검증한 값이 아니며 정책 추천 순위와 구분합니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;boiler&quot;,
+  &quot;region&quot;: &quot;11305&quot;,
+  &quot;view_purpose&quot;: &quot;effects&quot;,
+  &quot;boiler_quantity&quot;: 200.0,
+  &quot;execution_mode&quot;: &quot;fixed&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;portfolio_basis&quot;: &quot;references_confirmed&quot;
+}</pre></details></article></details></section><section data-search="N038 난방·건물 춘천시 공공청사의 기름보일러를 히트펌프로 바꾸면 10년 안에 투자금을 회수할 수 있을까요? specialist_handoff"><h2>N038 · 난방·건물</h2><p class="q">춘천시 공공청사의 기름보일러를 히트펌프로 바꾸면 10년 안에 투자금을 회수할 수 있을까요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>춘천시 공공청사의 기름보일러를 히트펌프로 바꾸면 10년 안에 투자금을 회수할 수 있을까요?</p><strong>도구 응답</strong><p>현재 장기 비교는 1~5년입니다. 평가 연수를 다시 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;heating&quot;,
+  &quot;region&quot;: &quot;42110&quot;
+}</pre></details></article></details></section><section data-search="N039 난방·건물 제주시에서 LPG 보일러와 히트펌프 중 어떤 것을 지원하는 게 미세먼지에 유리한가요? specialist_handoff"><h2>N039 · 난방·건물</h2><p class="q">제주시에서 LPG 보일러와 히트펌프 중 어떤 것을 지원하는 게 미세먼지에 유리한가요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>제주시에서 LPG 보일러와 히트펌프 중 어떤 것을 지원하는 게 미세먼지에 유리한가요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;heating&quot;,
+  &quot;region&quot;: &quot;50110&quot;
+}</pre></details></article></details></section><section data-search="N040 난방·건물 서울 강남구에서 저소득층 보일러 교체에 5천만원을 쓰려는데 몇 가구를 지원할 수 있나요? specialist_handoff"><h2>N040 · 난방·건물</h2><p class="q">서울 강남구에서 저소득층 보일러 교체에 5천만원을 쓰려는데 몇 가구를 지원할 수 있나요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 강남구에서 저소득층 보일러 교체에 5천만원을 쓰려는데 몇 가구를 지원할 수 있나요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;boiler&quot;,
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 50.0
+}</pre></details></article></details></section><section data-search="N041 난방·건물 인천 연수구 공동주택의 노후 난방설비를 바꿀 때 LNG와 지역난방을 비교해주세요. specialist_handoff"><h2>N041 · 난방·건물</h2><p class="q">인천 연수구 공동주택의 노후 난방설비를 바꿀 때 LNG와 지역난방을 비교해주세요.</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>인천 연수구 공동주택의 노후 난방설비를 바꿀 때 LNG와 지역난방을 비교해주세요.</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;heating&quot;,
+  &quot;region&quot;: &quot;28185&quot;
+}</pre></details></article></details></section><section data-search="N042 난방·건물 화목난로를 쓰는 농촌 마을 50가구에 전기 난방을 지원하면 겨울철 오염이 줄까요? specialist_handoff"><h2>N042 · 난방·건물</h2><p class="q">화목난로를 쓰는 농촌 마을 50가구에 전기 난방을 지원하면 겨울철 오염이 줄까요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>화목난로를 쓰는 농촌 마을 50가구에 전기 난방을 지원하면 겨울철 오염이 줄까요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;heating&quot;
+}</pre></details></article></details></section><section data-search="N043 난방·건물 태백시에서 겨울이 추울 때도 히트펌프가 경제적인지 보조 난방까지 넣어 분석해주세요. specialist_handoff"><h2>N043 · 난방·건물</h2><p class="q">태백시에서 겨울이 추울 때도 히트펌프가 경제적인지 보조 난방까지 넣어 분석해주세요.</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>태백시에서 겨울이 추울 때도 히트펌프가 경제적인지 보조 난방까지 넣어 분석해주세요.</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;heating&quot;,
+  &quot;region&quot;: &quot;42190&quot;
+}</pre></details></article></details></section><section data-search="N044 난방·건물 보일러 교체와 주택 단열 보강을 같이 하면 효과를 두 번 계산하게 되나요? specialist_handoff"><h2>N044 · 난방·건물</h2><p class="q">보일러 교체와 주택 단열 보강을 같이 하면 효과를 두 번 계산하게 되나요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>보일러 교체와 주택 단열 보강을 같이 하면 효과를 두 번 계산하게 되나요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;boiler&quot;
+}</pre></details></article></details></section><section data-search="N045 난방·건물 수원시 어린이집 40곳의 난방시설을 교체할 때 3억원이면 어떤 조합이 좋을까요? specialist_handoff"><h2>N045 · 난방·건물</h2><p class="q">수원시 어린이집 40곳의 난방시설을 교체할 때 3억원이면 어떤 조합이 좋을까요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>수원시 어린이집 40곳의 난방시설을 교체할 때 3억원이면 어떤 조합이 좋을까요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;heating&quot;
+}</pre></details></article></details></section><section data-search="N046 난방·건물 난방비가 많이 오르는 경우와 전기요금이 오르는 경우에도 추천이 같은가요? specialist_handoff"><h2>N046 · 난방·건물</h2><p class="q">난방비가 많이 오르는 경우와 전기요금이 오르는 경우에도 추천이 같은가요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>난방비가 많이 오르는 경우와 전기요금이 오르는 경우에도 추천이 같은가요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;heating&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article></details></section><section data-search="N047 난방·건물 서울 관악구에서 이번 겨울 6개월 동안만 보일러 교체 효과를 보고 싶어요. specialist_handoff"><h2>N047 · 난방·건물</h2><p class="q">서울 관악구에서 이번 겨울 6개월 동안만 보일러 교체 효과를 보고 싶어요.</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 관악구에서 이번 겨울 6개월 동안만 보일러 교체 효과를 보고 싶어요.</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;boiler&quot;,
+  &quot;region&quot;: &quot;11620&quot;
+}</pre></details></article></details></section><section data-search="N048 난방·건물 대전 유성구에서 가스 사용량을 모르는 가구도 공개 통계로 교체 효과를 추정할 수 있나요? needs_inputs_or_model"><h2>N048 · 난방·건물</h2><p class="q">대전 유성구에서 가스 사용량을 모르는 가구도 공개 통계로 교체 효과를 추정할 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>대전 유성구에서 가스 사용량을 모르는 가구도 공개 통계로 교체 효과를 추정할 수 있나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;30200&quot;
+}</pre></details></article></details></section><section data-search="N049 공사장·도로 먼지 세종시 공사장에 살수차를 추가 투입하면 하루에 미세먼지를 얼마나 줄일 수 있나요? specialist_handoff"><h2>N049 · 공사장·도로 먼지</h2><p class="q">세종시 공사장에 살수차를 추가 투입하면 하루에 미세먼지를 얼마나 줄일 수 있나요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>세종시 공사장에 살수차를 추가 투입하면 하루에 미세먼지를 얼마나 줄일 수 있나요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;road_dust&quot;,
+  &quot;region&quot;: &quot;36110&quot;,
+  &quot;days&quot;: 1,
+  &quot;view_purpose&quot;: &quot;effects&quot;
+}</pre></details></article></details></section><section data-search="N050 공사장·도로 먼지 서울 강서구에서 분진 흡입차 한 대를 더 사는 것과 도로 청소 횟수를 늘리는 것을 비교해주세요. specialist_handoff"><h2>N050 · 공사장·도로 먼지</h2><p class="q">서울 강서구에서 분진 흡입차 한 대를 더 사는 것과 도로 청소 횟수를 늘리는 것을 비교해주세요.</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 강서구에서 분진 흡입차 한 대를 더 사는 것과 도로 청소 횟수를 늘리는 것을 비교해주세요.</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;road_dust&quot;,
+  &quot;region&quot;: &quot;11500&quot;
+}</pre></details></article></details></section><section data-search="N051 공사장·도로 먼지 수원시 도로 30km를 매일 물청소할 때 한 달 비용과 효과는 어느 정도인가요? needs_inputs_or_model"><h2>N051 · 공사장·도로 먼지</h2><p class="q">수원시 도로 30km를 매일 물청소할 때 한 달 비용과 효과는 어느 정도인가요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>수원시 도로 30km를 매일 물청소할 때 한 달 비용과 효과는 어느 정도인가요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N052 공사장·도로 먼지 부산 강서구 공사장 10곳에 세륜시설을 의무화하면 주변 주민에게 얼마나 도움이 될까요? needs_inputs_or_model"><h2>N052 · 공사장·도로 먼지</h2><p class="q">부산 강서구 공사장 10곳에 세륜시설을 의무화하면 주변 주민에게 얼마나 도움이 될까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>부산 강서구 공사장 10곳에 세륜시설을 의무화하면 주변 주민에게 얼마나 도움이 될까요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;26440&quot;
+}</pre></details></article></details></section><section data-search="N053 공사장·도로 먼지 재개발 공사장에 방진막을 높이는 것과 작업시간을 줄이는 것 중 무엇부터 해야 하나요? needs_inputs_or_model"><h2>N053 · 공사장·도로 먼지</h2><p class="q">재개발 공사장에 방진막을 높이는 것과 작업시간을 줄이는 것 중 무엇부터 해야 하나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>재개발 공사장에 방진막을 높이는 것과 작업시간을 줄이는 것 중 무엇부터 해야 하나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N054 공사장·도로 먼지 인천 서구의 비포장 주차장을 포장하면 초미세먼지까지 줄어드나요? needs_inputs_or_model"><h2>N054 · 공사장·도로 먼지</h2><p class="q">인천 서구의 비포장 주차장을 포장하면 초미세먼지까지 줄어드나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>인천 서구의 비포장 주차장을 포장하면 초미세먼지까지 줄어드나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;28260&quot;
+}</pre></details></article></details></section><section data-search="N055 공사장·도로 먼지 대구 달서구에서 청소차 5대를 전기차로 바꾸면서 청소 거리도 늘리면 효과를 나눠 보여주세요. needs_inputs_or_model"><h2>N055 · 공사장·도로 먼지</h2><p class="q">대구 달서구에서 청소차 5대를 전기차로 바꾸면서 청소 거리도 늘리면 효과를 나눠 보여주세요.</p><p>needs_inputs_or_model · 실제 정책 효과·비용 근거 필요; 임의 감축률로 대체하지 않음</p><details><summary>개별 대화 2턴과 계산 조건</summary><article><strong>사용자</strong><p>대구 달서구에서 청소차 5대를 전기차로 바꾸면서 청소 거리도 늘리면 효과를 나눠 보여주세요.</p><strong>도구 응답</strong><p>평가할 연수를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;27290&quot;,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;policy&quot;: &quot;ev_transition&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>1년 동안 검토합니다.</p><strong>도구 응답</strong><p>어느 정도의 NOx 순감축 목표를 가정할까요? 물질마다 효과가 다르므로 다른 물질에는 자동 복사하지 않습니다. 설명용 가정을 선택하면 NOx 목표10%·20%, 초기비5·10백만원, 반복 운영비5·8백만원, 절감액0으로 비교하고 나머지는 미평가로 둡니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;27290&quot;,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;policy&quot;: &quot;ev_transition&quot;,
+  &quot;years&quot;: 1.0
+}</pre></details></article></details></section><section data-search="N056 공사장·도로 먼지 도로 먼지를 줄일 때 미세먼지 1톤당 비용이 제일 낮은 방식이 뭔가요? needs_inputs_or_model"><h2>N056 · 공사장·도로 먼지</h2><p class="q">도로 먼지를 줄일 때 미세먼지 1톤당 비용이 제일 낮은 방식이 뭔가요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>도로 먼지를 줄일 때 미세먼지 1톤당 비용이 제일 낮은 방식이 뭔가요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;objective&quot;: &quot;min_unit_cost&quot;
+}</pre></details></article></details></section><section data-search="N057 공사장·도로 먼지 비가 자주 오는 여름에도 도로 살수 예산을 겨울과 똑같이 써야 하나요? specialist_handoff"><h2>N057 · 공사장·도로 먼지</h2><p class="q">비가 자주 오는 여름에도 도로 살수 예산을 겨울과 똑같이 써야 하나요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>비가 자주 오는 여름에도 도로 살수 예산을 겨울과 똑같이 써야 하나요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;road_dust&quot;
+}</pre></details></article></details></section><section data-search="N058 공사장·도로 먼지 공사장 주변 PM10이 줄었다는 측정만으로 시 전체 초미세먼지 감축량을 계산해도 되나요? needs_inputs_or_model"><h2>N058 · 공사장·도로 먼지</h2><p class="q">공사장 주변 PM10이 줄었다는 측정만으로 시 전체 초미세먼지 감축량을 계산해도 되나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>공사장 주변 PM10이 줄었다는 측정만으로 시 전체 초미세먼지 감축량을 계산해도 되나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N059 공사장·도로 먼지 포항 북구의 야적장에 덮개를 설치하는 사업에 2억원을 쓰면 어느 정도의 효과를 기대할 수 있나요? needs_inputs_or_model"><h2>N059 · 공사장·도로 먼지</h2><p class="q">포항 북구의 야적장에 덮개를 설치하는 사업에 2억원을 쓰면 어느 정도의 효과를 기대할 수 있나요?</p><p>needs_inputs_or_model · 지역·목적 범위의 사용자 결정 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>포항 북구의 야적장에 덮개를 설치하는 사업에 2억원을 쓰면 어느 정도의 효과를 기대할 수 있나요?</p><strong>도구 응답</strong><p>대상 지역이 여러 곳으로 해석됩니다. 시도와 시군구를 함께 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;budget_million&quot;: 200.0
+}</pre></details></article></details></section><section data-search="N060 공사장·도로 먼지 청소를 하면 먼지가 다시 날리기도 한다는데 순효과를 따질 수 있나요? needs_inputs_or_model"><h2>N060 · 공사장·도로 먼지</h2><p class="q">청소를 하면 먼지가 다시 날리기도 한다는데 순효과를 따질 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>청소를 하면 먼지가 다시 날리기도 한다는데 순효과를 따질 수 있나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N061 항만·물류 부산항에서 육상전력을 확대하는 것과 선박의 저유황유 사용을 강화하는 것을 비교해주세요. needs_inputs_or_model"><h2>N061 · 항만·물류</h2><p class="q">부산항에서 육상전력을 확대하는 것과 선박의 저유황유 사용을 강화하는 것을 비교해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>부산항에서 육상전력을 확대하는 것과 선박의 저유황유 사용을 강화하는 것을 비교해주세요.</p><strong>도구 응답</strong><p>요청하신 항만·선박의 사업에 다른 선박인 나라호의 연간 기록을 자동 전용하거나 대체해 계산하지 않습니다. 해당 현장의 선석별 접안시간, 보조엔진 출력·부하, 실제 전력 접속률, 전력·연료 단가와 설치·운영비를 먼저 맞춰야 합니다. 확보한 현장 자료나 검토할 대상 선석·선박 범위를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N062 항만·물류 인천항에 10억원을 투자한다면 야드 트랙터 전동화와 육상전력 중 무엇이 나을까요? needs_inputs_or_model"><h2>N062 · 항만·물류</h2><p class="q">인천항에 10억원을 투자한다면 야드 트랙터 전동화와 육상전력 중 무엇이 나을까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>인천항에 10억원을 투자한다면 야드 트랙터 전동화와 육상전력 중 무엇이 나을까요?</p><strong>도구 응답</strong><p>요청하신 항만·선박의 사업에 다른 선박인 나라호의 연간 기록을 자동 전용하거나 대체해 계산하지 않습니다. 해당 현장의 선석별 접안시간, 보조엔진 출력·부하, 실제 전력 접속률, 전력·연료 단가와 설치·운영비를 먼저 맞춰야 합니다. 확보한 현장 자료나 검토할 대상 선석·선박 범위를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N063 항만·물류 울산항에서 선박 정박 시간을 하루 줄이면 배출량과 항만 운영비가 얼마나 달라지나요? needs_inputs_or_model"><h2>N063 · 항만·물류</h2><p class="q">울산항에서 선박 정박 시간을 하루 줄이면 배출량과 항만 운영비가 얼마나 달라지나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>울산항에서 선박 정박 시간을 하루 줄이면 배출량과 항만 운영비가 얼마나 달라지나요?</p><strong>도구 응답</strong><p>요청하신 항만·선박의 사업에 다른 선박인 나라호의 연간 기록을 자동 전용하거나 대체해 계산하지 않습니다. 해당 현장의 선석별 접안시간, 보조엔진 출력·부하, 실제 전력 접속률, 전력·연료 단가와 설치·운영비를 먼저 맞춰야 합니다. 확보한 현장 자료나 검토할 대상 선석·선박 범위를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;days&quot;: 1
+}</pre></details></article></details></section><section data-search="N064 항만·물류 평택항의 경유 하역장비 20대를 전기로 바꾸는 사업의 회수기간을 알려주세요. specialist_handoff"><h2>N064 · 항만·물류</h2><p class="q">평택항의 경유 하역장비 20대를 전기로 바꾸는 사업의 회수기간을 알려주세요.</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>평택항의 경유 하역장비 20대를 전기로 바꾸는 사업의 회수기간을 알려주세요.</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;vehicle&quot;
+}</pre></details></article></details></section><section data-search="N065 항만·물류 목포항에서 작은 선박도 육상전력을 쓰게 지원하면 투자할 가치가 있나요? needs_inputs_or_model"><h2>N065 · 항만·물류</h2><p class="q">목포항에서 작은 선박도 육상전력을 쓰게 지원하면 투자할 가치가 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>목포항에서 작은 선박도 육상전력을 쓰게 지원하면 투자할 가치가 있나요?</p><strong>도구 응답</strong><p>요청하신 항만·선박의 사업에 다른 선박인 나라호의 연간 기록을 자동 전용하거나 대체해 계산하지 않습니다. 해당 현장의 선석별 접안시간, 보조엔진 출력·부하, 실제 전력 접속률, 전력·연료 단가와 설치·운영비를 먼저 맞춰야 합니다. 확보한 현장 자료나 검토할 대상 선석·선박 범위를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N066 항만·물류 선박용 전기요금이 두 배가 되더라도 육상전력 사업이 경제적일까요? needs_inputs_or_model"><h2>N066 · 항만·물류</h2><p class="q">선박용 전기요금이 두 배가 되더라도 육상전력 사업이 경제적일까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>선박용 전기요금이 두 배가 되더라도 육상전력 사업이 경제적일까요?</p><strong>도구 응답</strong><p>요청하신 항만·선박의 사업에 다른 선박인 나라호의 연간 기록을 자동 전용하거나 대체해 계산하지 않습니다. 해당 현장의 선석별 접안시간, 보조엔진 출력·부하, 실제 전력 접속률, 전력·연료 단가와 설치·운영비를 먼저 맞춰야 합니다. 확보한 현장 자료나 검토할 대상 선석·선박 범위를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N067 항만·물류 부산항 주변 주민이 받는 건강 편익까지 포함해 육상전력 지원 우선순위를 정해주세요. needs_inputs_or_model"><h2>N067 · 항만·물류</h2><p class="q">부산항 주변 주민이 받는 건강 편익까지 포함해 육상전력 지원 우선순위를 정해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>부산항 주변 주민이 받는 건강 편익까지 포함해 육상전력 지원 우선순위를 정해주세요.</p><strong>도구 응답</strong><p>질문하신 기준은 주민 건강·취약시설 보호입니다. 현재 배출량이 가장 큰 대안을 건강 피해가 가장 적은 대안으로 자동 추천할 수 없습니다. 배출원 위치·운전시간, 계절별 농도 반응, 시설별 이용 인구·체류시간과 건강 기저위험을 연결해야 합니다. 먼저 보호할 시설·인구와 기간을 정하면 확보한 자료와 부족한 자료를 구분해 검토하겠습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;decision_context&quot;: &quot;health&quot;
+}</pre></details></article></details></section><section data-search="N068 항만·물류 항만에 들어오는 화물차의 대기시간을 줄이는 사업도 미세먼지 저감 정책으로 평가할 수 있나요? needs_inputs_or_model"><h2>N068 · 항만·물류</h2><p class="q">항만에 들어오는 화물차의 대기시간을 줄이는 사업도 미세먼지 저감 정책으로 평가할 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>항만에 들어오는 화물차의 대기시간을 줄이는 사업도 미세먼지 저감 정책으로 평가할 수 있나요?</p><strong>도구 응답</strong><p>요청하신 항만·선박의 사업에 다른 선박인 나라호의 연간 기록을 자동 전용하거나 대체해 계산하지 않습니다. 해당 현장의 선석별 접안시간, 보조엔진 출력·부하, 실제 전력 접속률, 전력·연료 단가와 설치·운영비를 먼저 맞춰야 합니다. 확보한 현장 자료나 검토할 대상 선석·선박 범위를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N069 항만·물류 광양항에서 크레인 전동화와 야적장 비산먼지 관리를 동시에 하면 효과가 중복되나요? needs_inputs_or_model"><h2>N069 · 항만·물류</h2><p class="q">광양항에서 크레인 전동화와 야적장 비산먼지 관리를 동시에 하면 효과가 중복되나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>광양항에서 크레인 전동화와 야적장 비산먼지 관리를 동시에 하면 효과가 중복되나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N070 항만·물류 항만 배출은 줄지만 발전소 배출이 늘어나는 부분까지 합쳐서 계산해주세요. needs_inputs_or_model"><h2>N070 · 항만·물류</h2><p class="q">항만 배출은 줄지만 발전소 배출이 늘어나는 부분까지 합쳐서 계산해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>항만 배출은 줄지만 발전소 배출이 늘어나는 부분까지 합쳐서 계산해주세요.</p><strong>도구 응답</strong><p>요청하신 항만·선박의 사업에 다른 선박인 나라호의 연간 기록을 자동 전용하거나 대체해 계산하지 않습니다. 해당 현장의 선석별 접안시간, 보조엔진 출력·부하, 실제 전력 접속률, 전력·연료 단가와 설치·운영비를 먼저 맞춰야 합니다. 확보한 현장 자료나 검토할 대상 선석·선박 범위를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N071 항만·물류 선박 입출항 기록만 가지고 우리 항만의 연간 대기오염 저감 잠재량을 추정할 수 있나요? needs_inputs_or_model"><h2>N071 · 항만·물류</h2><p class="q">선박 입출항 기록만 가지고 우리 항만의 연간 대기오염 저감 잠재량을 추정할 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>선박 입출항 기록만 가지고 우리 항만의 연간 대기오염 저감 잠재량을 추정할 수 있나요?</p><strong>도구 응답</strong><p>요청하신 항만·선박의 사업에 다른 선박인 나라호의 연간 기록을 자동 전용하거나 대체해 계산하지 않습니다. 해당 현장의 선석별 접안시간, 보조엔진 출력·부하, 실제 전력 접속률, 전력·연료 단가와 설치·운영비를 먼저 맞춰야 합니다. 확보한 현장 자료나 검토할 대상 선석·선박 범위를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N072 항만·물류 부산항 육상전력의 지난 5년 실제 사용 실적을 기준으로 내년 수요를 얼마나 잡아야 하나요? needs_inputs_or_model"><h2>N072 · 항만·물류</h2><p class="q">부산항 육상전력의 지난 5년 실제 사용 실적을 기준으로 내년 수요를 얼마나 잡아야 하나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>부산항 육상전력의 지난 5년 실제 사용 실적을 기준으로 내년 수요를 얼마나 잡아야 하나요?</p><strong>도구 응답</strong><p>질문하신 과거 관측과 사업 전후 검증을 미래의 투자기간으로 바꾸지 않겠습니다. 먼저 지역과 실제 사업 시행일, 관측 기간을 확인해야 합니다. 보유 PM2.5 관측 추이는 결과 근거 화면에 연결할 수 있지만 정책 인과효과를 뜻하지 않습니다. 기상·다른 배출원·측정소 변화·유사 지역 대조군을 함께 비교해야 정책 기여를 검증할 수 있습니다. 어느 지역에서 언제 시행한 사업인가요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;start&quot;: &quot;2027-01-01&quot;,
+  &quot;decision_context&quot;: &quot;observations&quot;
+}</pre></details></article></details></section><section data-search="N073 조리·생활·VOC 서울 마포구 고깃집에 집진기를 지원하면 주거지 미세먼지가 얼마나 좋아질까요? needs_inputs_or_model"><h2>N073 · 조리·생활·VOC</h2><p class="q">서울 마포구 고깃집에 집진기를 지원하면 주거지 미세먼지가 얼마나 좋아질까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 마포구 고깃집에 집진기를 지원하면 주거지 미세먼지가 얼마나 좋아질까요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11440&quot;
+}</pre></details></article></details></section><section data-search="N074 조리·생활·VOC 숯불구이 음식점 30곳에 1억원을 지원하려는데 적정 지원 대수와 효과를 알려주세요. specialist_handoff"><h2>N074 · 조리·생활·VOC</h2><p class="q">숯불구이 음식점 30곳에 1억원을 지원하려는데 적정 지원 대수와 효과를 알려주세요.</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>숯불구이 음식점 30곳에 1억원을 지원하려는데 적정 지원 대수와 효과를 알려주세요.</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;cooking&quot;,
+  &quot;budget_million&quot;: 100.0
+}</pre></details></article></details></section><section data-search="N075 조리·생활·VOC 음식점 집진기의 필터를 제대로 교체하지 않으면 효과가 얼마나 떨어지나요? specialist_handoff"><h2>N075 · 조리·생활·VOC</h2><p class="q">음식점 집진기의 필터를 제대로 교체하지 않으면 효과가 얼마나 떨어지나요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>음식점 집진기의 필터를 제대로 교체하지 않으면 효과가 얼마나 떨어지나요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;cooking&quot;
+}</pre></details></article></details></section><section data-search="N076 조리·생활·VOC 광주 북구 세탁소의 용제를 친환경 제품으로 바꾸는 사업을 평가해주세요. needs_inputs_or_model"><h2>N076 · 조리·생활·VOC</h2><p class="q">광주 북구 세탁소의 용제를 친환경 제품으로 바꾸는 사업을 평가해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>광주 북구 세탁소의 용제를 친환경 제품으로 바꾸는 사업을 평가해주세요.</p><strong>도구 응답</strong><p>공개 VOC 사업의 어느 연도를 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;29170&quot;,
+  &quot;voc_program&quot;: &quot;laundry&quot;
+}</pre></details></article></details></section><section data-search="N077 조리·생활·VOC 도료를 수성으로 바꾸는 것과 배출가스 처리시설을 설치하는 것을 비교하고 싶습니다. needs_inputs_or_model"><h2>N077 · 조리·생활·VOC</h2><p class="q">도료를 수성으로 바꾸는 것과 배출가스 처리시설을 설치하는 것을 비교하고 싶습니다.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>도료를 수성으로 바꾸는 것과 배출가스 처리시설을 설치하는 것을 비교하고 싶습니다.</p><strong>도구 응답</strong><p>공개 VOC 사업의 어느 연도를 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N078 조리·생활·VOC 대구 중구에서 노천 음식점의 숯 사용을 제한하면 소상공인 부담에 비해 편익이 클까요? specialist_handoff"><h2>N078 · 조리·생활·VOC</h2><p class="q">대구 중구에서 노천 음식점의 숯 사용을 제한하면 소상공인 부담에 비해 편익이 클까요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>대구 중구에서 노천 음식점의 숯 사용을 제한하면 소상공인 부담에 비해 편익이 클까요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;cooking&quot;,
+  &quot;region&quot;: &quot;27110&quot;
+}</pre></details></article></details></section><section data-search="N079 조리·생활·VOC 용제 사용을 줄이면 미세먼지도 바로 같은 양만큼 줄었다고 볼 수 있나요? needs_inputs_or_model"><h2>N079 · 조리·생활·VOC</h2><p class="q">용제 사용을 줄이면 미세먼지도 바로 같은 양만큼 줄었다고 볼 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>용제 사용을 줄이면 미세먼지도 바로 같은 양만큼 줄었다고 볼 수 있나요?</p><strong>도구 응답</strong><p>공개 VOC 사업의 어느 연도를 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N080 조리·생활·VOC 공공시설 도장 공사에서 VOC가 적은 도료를 쓰면 추가 비용 대비 편익이 얼마나 되나요? needs_inputs_or_model"><h2>N080 · 조리·생활·VOC</h2><p class="q">공공시설 도장 공사에서 VOC가 적은 도료를 쓰면 추가 비용 대비 편익이 얼마나 되나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>공공시설 도장 공사에서 VOC가 적은 도료를 쓰면 추가 비용 대비 편익이 얼마나 되나요?</p><strong>도구 응답</strong><p>공개 VOC 사업의 어느 연도를 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N081 조리·생활·VOC 성남시 인쇄업체 10곳에 용제 회수설비를 지원할 때 운영비까지 비교해주세요. needs_inputs_or_model"><h2>N081 · 조리·생활·VOC</h2><p class="q">성남시 인쇄업체 10곳에 용제 회수설비를 지원할 때 운영비까지 비교해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>성남시 인쇄업체 10곳에 용제 회수설비를 지원할 때 운영비까지 비교해주세요.</p><strong>도구 응답</strong><p>공개 VOC 사업의 어느 연도를 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;voc_program&quot;: &quot;printing&quot;
+}</pre></details></article></details></section><section data-search="N082 조리·생활·VOC 대전 동구에서 불법 소각 단속을 늘리는 것과 폐기물 수거를 지원하는 것 중 무엇이 나을까요? needs_inputs_or_model"><h2>N082 · 조리·생활·VOC</h2><p class="q">대전 동구에서 불법 소각 단속을 늘리는 것과 폐기물 수거를 지원하는 것 중 무엇이 나을까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>대전 동구에서 불법 소각 단속을 늘리는 것과 폐기물 수거를 지원하는 것 중 무엇이 나을까요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;30110&quot;
+}</pre></details></article></details></section><section data-search="N083 조리·생활·VOC 캠핑장과 화목난방의 생활 연소 배출을 줄이려면 단속보다 보조금이 효과적일까요? specialist_handoff"><h2>N083 · 조리·생활·VOC</h2><p class="q">캠핑장과 화목난방의 생활 연소 배출을 줄이려면 단속보다 보조금이 효과적일까요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>캠핑장과 화목난방의 생활 연소 배출을 줄이려면 단속보다 보조금이 효과적일까요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;heating&quot;
+}</pre></details></article></details></section><section data-search="N084 조리·생활·VOC 서울 종로구에서 냄새 민원을 줄이는 정책과 미세먼지 정책을 같이 설계할 수 있나요? needs_inputs_or_model"><h2>N084 · 조리·생활·VOC</h2><p class="q">서울 종로구에서 냄새 민원을 줄이는 정책과 미세먼지 정책을 같이 설계할 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 종로구에서 냄새 민원을 줄이는 정책과 미세먼지 정책을 같이 설계할 수 있나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11110&quot;
+}</pre></details></article></details></section><section data-search="N085 농축산·암모니아 홍성군 축산 농가에서 암모니아를 줄이면 수도권 초미세먼지에도 도움이 되나요? specialist_handoff"><h2>N085 · 농축산·암모니아</h2><p class="q">홍성군 축산 농가에서 암모니아를 줄이면 수도권 초미세먼지에도 도움이 되나요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>홍성군 축산 농가에서 암모니아를 줄이면 수도권 초미세먼지에도 도움이 되나요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;farm&quot;,
+  &quot;region&quot;: &quot;44800&quot;
+}</pre></details></article></details></section><section data-search="N086 농축산·암모니아 전주시에서 가축분뇨 저장조에 덮개를 씌우는 사업의 비용 대비 효과를 알고 싶습니다. specialist_handoff"><h2>N086 · 농축산·암모니아</h2><p class="q">전주시에서 가축분뇨 저장조에 덮개를 씌우는 사업의 비용 대비 효과를 알고 싶습니다.</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>전주시에서 가축분뇨 저장조에 덮개를 씌우는 사업의 비용 대비 효과를 알고 싶습니다.</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;farm&quot;
+}</pre></details></article></details></section><section data-search="N087 농축산·암모니아 익산시 축사 20곳에 저단백 사료를 지원하는 것과 분뇨 처리시설을 바꾸는 것을 비교해주세요. specialist_handoff"><h2>N087 · 농축산·암모니아</h2><p class="q">익산시 축사 20곳에 저단백 사료를 지원하는 것과 분뇨 처리시설을 바꾸는 것을 비교해주세요.</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>익산시 축사 20곳에 저단백 사료를 지원하는 것과 분뇨 처리시설을 바꾸는 것을 비교해주세요.</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;farm&quot;,
+  &quot;region&quot;: &quot;45140&quot;
+}</pre></details></article></details></section><section data-search="N088 농축산·암모니아 암모니아 감축에 5억원을 쓰는 게 노후차 교체에 같은 돈을 쓰는 것보다 나을까요? specialist_handoff"><h2>N088 · 농축산·암모니아</h2><p class="q">암모니아 감축에 5억원을 쓰는 게 노후차 교체에 같은 돈을 쓰는 것보다 나을까요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>암모니아 감축에 5억원을 쓰는 게 노후차 교체에 같은 돈을 쓰는 것보다 나을까요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;farm&quot;,
+  &quot;budget_million&quot;: 500.0
+}</pre></details></article></details></section><section data-search="N089 농축산·암모니아 김제시에서 비료 살포 방식을 바꾸면 수확량 손실까지 감안해 경제성이 있나요? needs_inputs_or_model"><h2>N089 · 농축산·암모니아</h2><p class="q">김제시에서 비료 살포 방식을 바꾸면 수확량 손실까지 감안해 경제성이 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>김제시에서 비료 살포 방식을 바꾸면 수확량 손실까지 감안해 경제성이 있나요?</p><strong>도구 응답</strong><p>며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;45210&quot;
+}</pre></details></article></details></section><section data-search="N090 농축산·암모니아 논산시 양돈 농가의 악취 저감 장치가 암모니아와 미세먼지도 줄여주나요? specialist_handoff"><h2>N090 · 농축산·암모니아</h2><p class="q">논산시 양돈 농가의 악취 저감 장치가 암모니아와 미세먼지도 줄여주나요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>논산시 양돈 농가의 악취 저감 장치가 암모니아와 미세먼지도 줄여주나요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;farm&quot;,
+  &quot;region&quot;: &quot;44230&quot;
+}</pre></details></article></details></section><section data-search="N091 농축산·암모니아 농촌에서 영농 잔재물을 태우지 않게 수거해주는 사업의 연간 편익은 얼마인가요? needs_inputs_or_model"><h2>N091 · 농축산·암모니아</h2><p class="q">농촌에서 영농 잔재물을 태우지 않게 수거해주는 사업의 연간 편익은 얼마인가요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>농촌에서 영농 잔재물을 태우지 않게 수거해주는 사업의 연간 편익은 얼마인가요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N092 농축산·암모니아 서산시에서 액비 살포를 겨울에 제한하는 안과 저장시설을 개선하는 안을 비교해주세요. needs_inputs_or_model"><h2>N092 · 농축산·암모니아</h2><p class="q">서산시에서 액비 살포를 겨울에 제한하는 안과 저장시설을 개선하는 안을 비교해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>서산시에서 액비 살포를 겨울에 제한하는 안과 저장시설을 개선하는 안을 비교해주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;44210&quot;
+}</pre></details></article></details></section><section data-search="N093 농축산·암모니아 농가 100곳의 실제 배출량을 모를 때 사육두수와 공개 계수만으로 예산안을 만들 수 있나요? needs_inputs_or_model"><h2>N093 · 농축산·암모니아</h2><p class="q">농가 100곳의 실제 배출량을 모를 때 사육두수와 공개 계수만으로 예산안을 만들 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>농가 100곳의 실제 배출량을 모를 때 사육두수와 공개 계수만으로 예산안을 만들 수 있나요?</p><strong>도구 응답</strong><p>며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N094 농축산·암모니아 암모니아와 질소산화물을 같이 줄이면 효과를 단순히 더하면 되나요? specialist_handoff"><h2>N094 · 농축산·암모니아</h2><p class="q">암모니아와 질소산화물을 같이 줄이면 효과를 단순히 더하면 되나요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>암모니아와 질소산화물을 같이 줄이면 효과를 단순히 더하면 되나요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;farm&quot;
+}</pre></details></article></details></section><section data-search="N095 농축산·암모니아 미세먼지가 심한 날에만 비료 살포를 미루는 단기 정책도 의미가 있나요? needs_inputs_or_model"><h2>N095 · 농축산·암모니아</h2><p class="q">미세먼지가 심한 날에만 비료 살포를 미루는 단기 정책도 의미가 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>미세먼지가 심한 날에만 비료 살포를 미루는 단기 정책도 의미가 있나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;group&quot;: &quot;short&quot;
+}</pre></details></article></details></section><section data-search="N096 농축산·암모니아 영농 소각 금지로 불편해지는 고령 농가의 대체 처리 비용도 넣어주세요. needs_inputs_or_model"><h2>N096 · 농축산·암모니아</h2><p class="q">영농 소각 금지로 불편해지는 고령 농가의 대체 처리 비용도 넣어주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>영농 소각 금지로 불편해지는 고령 농가의 대체 처리 비용도 넣어주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N097 도시·취약계층 아이들이 많이 사는 서울 송파구에서 2억원으로 건강 피해를 가장 많이 줄일 방법은 무엇인가요? needs_inputs_or_model"><h2>N097 · 도시·취약계층</h2><p class="q">아이들이 많이 사는 서울 송파구에서 2억원으로 건강 피해를 가장 많이 줄일 방법은 무엇인가요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>아이들이 많이 사는 서울 송파구에서 2억원으로 건강 피해를 가장 많이 줄일 방법은 무엇인가요?</p><strong>도구 응답</strong><p>질문하신 기준은 주민 건강·취약시설 보호입니다. 현재 배출량이 가장 큰 대안을 건강 피해가 가장 적은 대안으로 자동 추천할 수 없습니다. 배출원 위치·운전시간, 계절별 농도 반응, 시설별 이용 인구·체류시간과 건강 기저위험을 연결해야 합니다. 먼저 보호할 시설·인구와 기간을 정하면 확보한 자료와 부족한 자료를 구분해 검토하겠습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11710&quot;,
+  &quot;decision_context&quot;: &quot;health&quot;
+}</pre></details></article></details></section><section data-search="N098 도시·취약계층 학교 주변에 나무를 심는 것과 차량 진입을 제한하는 것을 비교해주세요. needs_inputs_or_model"><h2>N098 · 도시·취약계층</h2><p class="q">학교 주변에 나무를 심는 것과 차량 진입을 제한하는 것을 비교해주세요.</p><p>needs_inputs_or_model · 실제 정책 효과·비용 근거 필요; 임의 감축률로 대체하지 않음</p><details><summary>개별 대화 3턴과 계산 조건</summary><article><strong>사용자</strong><p>학교 주변에 나무를 심는 것과 차량 진입을 제한하는 것을 비교해주세요.</p><strong>도구 응답</strong><p>어느 지역의 정책인가요? 시도와 시군구를 함께 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;group&quot;: &quot;short&quot;,
+  &quot;policy&quot;: &quot;vehicle_restriction&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>서울 강남구</p><strong>도구 응답</strong><p>시행 일수를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;group&quot;: &quot;short&quot;,
+  &quot;policy&quot;: &quot;vehicle_restriction&quot;,
+  &quot;region&quot;: &quot;11680&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>이틀 동안 검토합니다.</p><strong>도구 응답</strong><p>어느 정도의 NOx 순감축 목표를 가정할까요? 물질마다 효과가 다르므로 다른 물질에는 자동 복사하지 않습니다. 설명용 가정을 선택하면 NOx 목표10%·20%, 초기비5·10백만원, 반복 운영비5·8백만원, 절감액0으로 비교하고 나머지는 미평가로 둡니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;group&quot;: &quot;short&quot;,
+  &quot;policy&quot;: &quot;vehicle_restriction&quot;,
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;days&quot;: 2
+}</pre></details></article></details></section><section data-search="N099 도시·취약계층 인천 미추홀구의 큰 도로 옆에 방진벽을 세우면 주민에게 도움이 될까요? needs_inputs_or_model"><h2>N099 · 도시·취약계층</h2><p class="q">인천 미추홀구의 큰 도로 옆에 방진벽을 세우면 주민에게 도움이 될까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>인천 미추홀구의 큰 도로 옆에 방진벽을 세우면 주민에게 도움이 될까요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;28177&quot;
+}</pre></details></article></details></section><section data-search="N100 도시·취약계층 수원시 버스정류장에 공기정화 시설을 설치하는 게 시 전체 미세먼지를 줄이는 것보다 경제적일까요? needs_inputs_or_model"><h2>N100 · 도시·취약계층</h2><p class="q">수원시 버스정류장에 공기정화 시설을 설치하는 게 시 전체 미세먼지를 줄이는 것보다 경제적일까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>수원시 버스정류장에 공기정화 시설을 설치하는 게 시 전체 미세먼지를 줄이는 것보다 경제적일까요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N101 도시·취약계층 서울 구로구에서 취약계층에 공기청정기를 지원하는 것과 외부 배출원을 줄이는 것을 같은 기준으로 비교할 수 있나요? needs_inputs_or_model"><h2>N101 · 도시·취약계층</h2><p class="q">서울 구로구에서 취약계층에 공기청정기를 지원하는 것과 외부 배출원을 줄이는 것을 같은 기준으로 비교할 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 구로구에서 취약계층에 공기청정기를 지원하는 것과 외부 배출원을 줄이는 것을 같은 기준으로 비교할 수 있나요?</p><strong>도구 응답</strong><p>실 체적(m³) 또는 면적(m²)과 높이(m)을 알려주세요. 값이 없다면 가상의 조건으로 먼저 살펴볼 수 있습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11530&quot;
+}</pre></details></article></details></section><section data-search="N102 도시·취약계층 도시 숲을 조성하면 10년 동안 미세먼지를 얼마나 줄이고 유지관리비는 얼마나 들까요? needs_inputs_or_model"><h2>N102 · 도시·취약계층</h2><p class="q">도시 숲을 조성하면 10년 동안 미세먼지를 얼마나 줄이고 유지관리비는 얼마나 들까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>도시 숲을 조성하면 10년 동안 미세먼지를 얼마나 줄이고 유지관리비는 얼마나 들까요?</p><strong>도구 응답</strong><p>현재 장기 비교는 1~5년입니다. 평가 연수를 다시 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;view_purpose&quot;: &quot;effects&quot;
+}</pre></details></article></details></section><section data-search="N103 도시·취약계층 어린이 통학시간에만 학교 앞 도로를 막으면 하루 종일 막는 것과 건강 효과가 얼마나 다를까요? needs_inputs_or_model"><h2>N103 · 도시·취약계층</h2><p class="q">어린이 통학시간에만 학교 앞 도로를 막으면 하루 종일 막는 것과 건강 효과가 얼마나 다를까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>어린이 통학시간에만 학교 앞 도로를 막으면 하루 종일 막는 것과 건강 효과가 얼마나 다를까요?</p><strong>도구 응답</strong><p>질문하신 기준은 주민 건강·취약시설 보호입니다. 현재 배출량이 가장 큰 대안을 건강 피해가 가장 적은 대안으로 자동 추천할 수 없습니다. 배출원 위치·운전시간, 계절별 농도 반응, 시설별 이용 인구·체류시간과 건강 기저위험을 연결해야 합니다. 먼저 보호할 시설·인구와 기간을 정하면 확보한 자료와 부족한 자료를 구분해 검토하겠습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;days&quot;: 1,
+  &quot;decision_context&quot;: &quot;health&quot;
+}</pre></details></article></details></section><section data-search="N104 도시·취약계층 병원과 요양시설 주변을 우선 보호하는 정책 조합을 추천해주세요. 예산은 3억원입니다. needs_inputs_or_model"><h2>N104 · 도시·취약계층</h2><p class="q">병원과 요양시설 주변을 우선 보호하는 정책 조합을 추천해주세요. 예산은 3억원입니다.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>병원과 요양시설 주변을 우선 보호하는 정책 조합을 추천해주세요. 예산은 3억원입니다.</p><strong>도구 응답</strong><p>질문하신 기준은 주민 건강·취약시설 보호입니다. 현재 배출량이 가장 큰 대안을 건강 피해가 가장 적은 대안으로 자동 추천할 수 없습니다. 배출원 위치·운전시간, 계절별 농도 반응, 시설별 이용 인구·체류시간과 건강 기저위험을 연결해야 합니다. 먼저 보호할 시설·인구와 기간을 정하면 확보한 자료와 부족한 자료를 구분해 검토하겠습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;budget_million&quot;: 300.0,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;execution_mode&quot;: &quot;optimize&quot;,
+  &quot;decision_context&quot;: &quot;health&quot;
+}</pre></details></article></details></section><section data-search="N105 도시·취약계층 미세먼지 쉼터를 늘리는 사업과 지역 대기질 개선 사업의 성과 지표를 어떻게 다르게 잡아야 하나요? needs_inputs_or_model"><h2>N105 · 도시·취약계층</h2><p class="q">미세먼지 쉼터를 늘리는 사업과 지역 대기질 개선 사업의 성과 지표를 어떻게 다르게 잡아야 하나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>미세먼지 쉼터를 늘리는 사업과 지역 대기질 개선 사업의 성과 지표를 어떻게 다르게 잡아야 하나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N106 도시·취약계층 농도가 높은 동네와 고령자가 많은 동네 중 어디를 우선 지원해야 할까요? needs_inputs_or_model"><h2>N106 · 도시·취약계층</h2><p class="q">농도가 높은 동네와 고령자가 많은 동네 중 어디를 우선 지원해야 할까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>농도가 높은 동네와 고령자가 많은 동네 중 어디를 우선 지원해야 할까요?</p><strong>도구 응답</strong><p>질문하신 기준은 주민 건강·취약시설 보호입니다. 현재 배출량이 가장 큰 대안을 건강 피해가 가장 적은 대안으로 자동 추천할 수 없습니다. 배출원 위치·운전시간, 계절별 농도 반응, 시설별 이용 인구·체류시간과 건강 기저위험을 연결해야 합니다. 먼저 보호할 시설·인구와 기간을 정하면 확보한 자료와 부족한 자료를 구분해 검토하겠습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;decision_context&quot;: &quot;health&quot;
+}</pre></details></article></details></section><section data-search="N107 도시·취약계층 평택시의 오염이 인근 아산시로 넘어갈 수 있다는 점도 정책 평가에 넣어주세요. needs_inputs_or_model"><h2>N107 · 도시·취약계층</h2><p class="q">평택시의 오염이 인근 아산시로 넘어갈 수 있다는 점도 정책 평가에 넣어주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>평택시의 오염이 인근 아산시로 넘어갈 수 있다는 점도 정책 평가에 넣어주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;41220&quot;
+}</pre></details></article></details></section><section data-search="N108 도시·취약계층 지역 간 불평등을 줄이는 목적이라면 가장 많은 톤을 줄이는 정책과 추천이 달라지나요? needs_inputs_or_model"><h2>N108 · 도시·취약계층</h2><p class="q">지역 간 불평등을 줄이는 목적이라면 가장 많은 톤을 줄이는 정책과 추천이 달라지나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>지역 간 불평등을 줄이는 목적이라면 가장 많은 톤을 줄이는 정책과 추천이 달라지나요?</p><strong>도구 응답</strong><p>질문하신 지역 간 형평성은 총 감축 톤수와 다른 의사결정 기준입니다. 동네별 인구·취약도·기저 노출과 정책별 수혜·부담 분포, 지역별 최소 보호 기준 또는 격차 목표가 필요합니다. 현재 연결된 두 정책의 총량 순위를 형평성 우선안으로 제시하지 않겠습니다. 비교할 동네와 우선 보호할 집단을 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;execution_mode&quot;: &quot;optimize&quot;,
+  &quot;decision_context&quot;: &quot;equity&quot;
+}</pre></details></article></details></section><section data-search="N109 목표·비용·투자 서울 강남구에서 질소산화물을 최소 100kg 줄이는 가장 저렴한 방법을 알려주세요. conditional_numeric"><h2>N109 · 목표·비용·투자</h2><p class="q">서울 강남구에서 질소산화물을 최소 100kg 줄이는 가장 저렴한 방법을 알려주세요.</p><p>conditional_numeric · 동의한 조건 안의 수치 결과; 원래 정책 전체·현장 타당성의 완료 판정은 아님</p><details><summary>개별 대화 4턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 강남구에서 질소산화물을 최소 100kg 줄이는 가장 저렴한 방법을 알려주세요.</p><strong>도구 응답</strong><p>평가할 연수(1~3년)를 알려주세요. 설치 후 같은 기간의 효과를 비교합니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;nox_minimum_tonnes&quot;: 0.1,
+  &quot;view_purpose&quot;: &quot;target&quot;,
+  &quot;portfolio_goal&quot;: &quot;NOx&quot;,
+  &quot;objective&quot;: &quot;min_cost&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>1년 동안 검토합니다.</p><strong>도구 응답</strong><p>공공지원금 합계 예산은 얼마인가요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;nox_minimum_tonnes&quot;: 0.1,
+  &quot;view_purpose&quot;: &quot;target&quot;,
+  &quot;portfolio_goal&quot;: &quot;NOx&quot;,
+  &quot;objective&quot;: &quot;min_cost&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>공공지원금 합계 예산1억원</p><strong>도구 응답</strong><p>이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;nox_minimum_tonnes&quot;: 0.1,
+  &quot;view_purpose&quot;: &quot;target&quot;,
+  &quot;portfolio_goal&quot;: &quot;NOx&quot;,
+  &quot;objective&quot;: &quot;min_cost&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;budget_million&quot;: 100.0,
+  &quot;budget_scope&quot;: &quot;public_support_reserve&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>공개 근거·대용값으로 예비 비교</p><strong>도구 응답</strong><p>대형 경유버스 PM·NOx 동시저감장치 1대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 1,577.5만원, NOx 순감축 0.3832t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;nox_minimum_tonnes&quot;: 0.1,
+  &quot;view_purpose&quot;: &quot;target&quot;,
+  &quot;portfolio_goal&quot;: &quot;NOx&quot;,
+  &quot;objective&quot;: &quot;min_cost&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;budget_million&quot;: 100.0,
+  &quot;budget_scope&quot;: &quot;public_support_reserve&quot;,
+  &quot;portfolio_basis&quot;: &quot;references_confirmed&quot;
+}</pre></details></article></details></section><section data-search="N110 목표·비용·투자 울산 남구에서 초미세먼지 1톤을 줄이려면 공공 예산이 최소 얼마나 필요한가요? conditional_numeric"><h2>N110 · 목표·비용·투자</h2><p class="q">울산 남구에서 초미세먼지 1톤을 줄이려면 공공 예산이 최소 얼마나 필요한가요?</p><p>conditional_numeric · 동의한 조건 안의 수치 결과; 원래 정책 전체·현장 타당성의 완료 판정은 아님</p><details><summary>개별 대화 4턴과 계산 조건</summary><article><strong>사용자</strong><p>울산 남구에서 초미세먼지 1톤을 줄이려면 공공 예산이 최소 얼마나 필요한가요?</p><strong>도구 응답</strong><p>평가할 연수(1~3년)를 알려주세요. 설치 후 같은 기간의 효과를 비교합니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;pm25_minimum_tonnes&quot;: 1.0,
+  &quot;view_purpose&quot;: &quot;target&quot;,
+  &quot;objective&quot;: &quot;min_cost&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>1년 동안 검토합니다.</p><strong>도구 응답</strong><p>공공지원금 합계 예산은 얼마인가요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;pm25_minimum_tonnes&quot;: 1.0,
+  &quot;view_purpose&quot;: &quot;target&quot;,
+  &quot;objective&quot;: &quot;min_cost&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>공공지원금 합계 예산1억원</p><strong>도구 응답</strong><p>이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;pm25_minimum_tonnes&quot;: 1.0,
+  &quot;view_purpose&quot;: &quot;target&quot;,
+  &quot;objective&quot;: &quot;min_cost&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;budget_million&quot;: 100.0,
+  &quot;budget_scope&quot;: &quot;public_support_reserve&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>공개 근거·대용값으로 예비 비교</p><strong>도구 응답</strong><p>현재 예산·물량·물질별 목표를 모두 만족하는 실행안을 찾지 못했습니다. 대상 물량·기간·예산과 미평가 물질 조건을 확인하세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;31140&quot;,
+  &quot;pm25_minimum_tonnes&quot;: 1.0,
+  &quot;view_purpose&quot;: &quot;target&quot;,
+  &quot;objective&quot;: &quot;min_cost&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;budget_million&quot;: 100.0,
+  &quot;budget_scope&quot;: &quot;public_support_reserve&quot;,
+  &quot;portfolio_basis&quot;: &quot;references_confirmed&quot;
+}</pre></details></article></details></section><section data-search="N111 목표·비용·투자 같은 1억원으로 SOx를 가장 많이 줄이는 안과 NOx를 가장 많이 줄이는 안을 비교해주세요. needs_inputs_or_model"><h2>N111 · 목표·비용·투자</h2><p class="q">같은 1억원으로 SOx를 가장 많이 줄이는 안과 NOx를 가장 많이 줄이는 안을 비교해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>같은 1억원으로 SOx를 가장 많이 줄이는 안과 NOx를 가장 많이 줄이는 안을 비교해주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N112 목표·비용·투자 NOx를 200kg 이상 줄이면서 황산화물은 늘지 않게 하려면 어떤 조합이 가능한가요? needs_inputs_or_model"><h2>N112 · 목표·비용·투자</h2><p class="q">NOx를 200kg 이상 줄이면서 황산화물은 늘지 않게 하려면 어떤 조합이 가능한가요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 6턴과 계산 조건</summary><article><strong>사용자</strong><p>NOx를 200kg 이상 줄이면서 황산화물은 늘지 않게 하려면 어떤 조합이 가능한가요?</p><strong>도구 응답</strong><p>어느 시도·시군구의 정책을 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;nox_minimum_tonnes&quot;: 0.2,
+  &quot;sox_minimum_tonnes&quot;: 0.0,
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>서울 강남구</p><strong>도구 응답</strong><p>평가할 연수(1~3년)를 알려주세요. 설치 후 같은 기간의 효과를 비교합니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;nox_minimum_tonnes&quot;: 0.2,
+  &quot;sox_minimum_tonnes&quot;: 0.0,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;region&quot;: &quot;11680&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>1년 동안 검토합니다.</p><strong>도구 응답</strong><p>공공지원금 합계 예산은 얼마인가요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;nox_minimum_tonnes&quot;: 0.2,
+  &quot;sox_minimum_tonnes&quot;: 0.0,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>공공지원금 합계 예산1억원</p><strong>도구 응답</strong><p>무엇을 우선해서 줄일까요? NOx와 직접 PM2.5의 순위는 다를 수 있습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;nox_minimum_tonnes&quot;: 0.2,
+  &quot;sox_minimum_tonnes&quot;: 0.0,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;budget_million&quot;: 100.0,
+  &quot;budget_scope&quot;: &quot;public_support_reserve&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>직접 PM2.5 감축량 최대</p><strong>도구 응답</strong><p>이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;nox_minimum_tonnes&quot;: 0.2,
+  &quot;sox_minimum_tonnes&quot;: 0.0,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;budget_million&quot;: 100.0,
+  &quot;budget_scope&quot;: &quot;public_support_reserve&quot;,
+  &quot;primary_pollutant&quot;: &quot;PM2.5&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;objective&quot;: &quot;max_reduction&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>공개 근거·대용값으로 예비 비교</p><strong>도구 응답</strong><p>이 실행 정책의 SOx 목표는 근거가 없어 검증할 수 없습니다. 해당 조건을 보완하거나 연결한 물질로 검토하세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;nox_minimum_tonnes&quot;: 0.2,
+  &quot;sox_minimum_tonnes&quot;: 0.0,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;budget_million&quot;: 100.0,
+  &quot;budget_scope&quot;: &quot;public_support_reserve&quot;,
+  &quot;primary_pollutant&quot;: &quot;PM2.5&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;objective&quot;: &quot;max_reduction&quot;,
+  &quot;portfolio_basis&quot;: &quot;references_confirmed&quot;
+}</pre></details></article></details></section><section data-search="N113 목표·비용·투자 서울 강남구에서 공공지원금은 5천만원까지만 쓰고 민간 부담까지 포함한 총사업비도 따로 보여주세요. conditional_numeric"><h2>N113 · 목표·비용·투자</h2><p class="q">서울 강남구에서 공공지원금은 5천만원까지만 쓰고 민간 부담까지 포함한 총사업비도 따로 보여주세요.</p><p>conditional_numeric · 동의한 조건 안의 수치 결과; 원래 정책 전체·현장 타당성의 완료 판정은 아님</p><details><summary>개별 대화 4턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 강남구에서 공공지원금은 5천만원까지만 쓰고 민간 부담까지 포함한 총사업비도 따로 보여주세요.</p><strong>도구 응답</strong><p>평가할 연수(1~3년)를 알려주세요. 설치 후 같은 기간의 효과를 비교합니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 50.0,
+  &quot;budget_scope&quot;: &quot;public_support_reserve&quot;,
+  &quot;cost_detail&quot;: &quot;total_project_breakdown&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>1년 동안 검토합니다.</p><strong>도구 응답</strong><p>무엇을 우선해서 줄일까요? NOx와 직접 PM2.5의 순위는 다를 수 있습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 50.0,
+  &quot;budget_scope&quot;: &quot;public_support_reserve&quot;,
+  &quot;cost_detail&quot;: &quot;total_project_breakdown&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>직접 PM2.5 감축량 최대</p><strong>도구 응답</strong><p>이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 50.0,
+  &quot;budget_scope&quot;: &quot;public_support_reserve&quot;,
+  &quot;cost_detail&quot;: &quot;total_project_breakdown&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;primary_pollutant&quot;: &quot;PM2.5&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;objective&quot;: &quot;max_reduction&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>공개 근거·대용값으로 예비 비교</p><strong>도구 응답</strong><p>대형 경유버스 PM·NOx 동시저감장치 3대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 4,732.5만원, PM2.5 순감축 0.009324t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 50.0,
+  &quot;budget_scope&quot;: &quot;public_support_reserve&quot;,
+  &quot;cost_detail&quot;: &quot;total_project_breakdown&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;primary_pollutant&quot;: &quot;PM2.5&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;objective&quot;: &quot;max_reduction&quot;,
+  &quot;portfolio_basis&quot;: &quot;references_confirmed&quot;
+}</pre></details></article></details></section><section data-search="N114 목표·비용·투자 부산 사하구 저감시설 사업에 투자하려는데 보조금 없이도 수익이 날까요? needs_inputs_or_model"><h2>N114 · 목표·비용·투자</h2><p class="q">부산 사하구 저감시설 사업에 투자하려는데 보조금 없이도 수익이 날까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>부산 사하구 저감시설 사업에 투자하려는데 보조금 없이도 수익이 날까요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;26380&quot;
+}</pre></details></article></details></section><section data-search="N115 목표·비용·투자 금리가 3%일 때와 7%일 때 정책 사업의 순현재가치가 얼마나 달라지나요? needs_inputs_or_model"><h2>N115 · 목표·비용·투자</h2><p class="q">금리가 3%일 때와 7%일 때 정책 사업의 순현재가치가 얼마나 달라지나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>금리가 3%일 때와 7%일 때 정책 사업의 순현재가치가 얼마나 달라지나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N116 목표·비용·투자 사업 초기 2억원과 매년 운영비 3천만원을 들이면 10년 동안 건강 편익으로 회수할 수 있나요? needs_inputs_or_model"><h2>N116 · 목표·비용·투자</h2><p class="q">사업 초기 2억원과 매년 운영비 3천만원을 들이면 10년 동안 건강 편익으로 회수할 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>사업 초기 2억원과 매년 운영비 3천만원을 들이면 10년 동안 건강 편익으로 회수할 수 있나요?</p><strong>도구 응답</strong><p>현재 장기 비교는 1~5년입니다. 평가 연수를 다시 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;operating&quot;: 30.0,
+  &quot;initial_ug_m3&quot;: 2.0,
+  &quot;decision_context&quot;: &quot;health&quot;
+}</pre></details></article></details></section><section data-search="N117 목표·비용·투자 정부 보조금을 빼고 사회 전체 입장에서 이득인지 계산해주세요. needs_inputs_or_model"><h2>N117 · 목표·비용·투자</h2><p class="q">정부 보조금을 빼고 사회 전체 입장에서 이득인지 계산해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>정부 보조금을 빼고 사회 전체 입장에서 이득인지 계산해주세요.</p><strong>도구 응답</strong><p>질문하신 사회 전체의 경제성과 공공지원금 지출은 구분해야 합니다. 보조금은 사회 안의 이전지출이므로 실제 설치·운영 자원비용에 다시 더하지 않습니다. 사회적 경제성에는 같은 기간·가격 기준의 실제 설치·운영비, 연료·전력 절감, 건강·탄소 편익과 기회비용이 필요합니다. 현재 지원단가만으로 사회적 B/C나 NPV를 계산할 수 없습니다. 비교할 사업과 현금흐름 자료를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;decision_context&quot;: &quot;social_cost&quot;
+}</pre></details></article></details></section><section data-search="N118 목표·비용·투자 보조금은 지출이지만 사회 전체 비용은 아니라는데 이중 계산하지 않고 비교해주세요. needs_inputs_or_model"><h2>N118 · 목표·비용·투자</h2><p class="q">보조금은 지출이지만 사회 전체 비용은 아니라는데 이중 계산하지 않고 비교해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>보조금은 지출이지만 사회 전체 비용은 아니라는데 이중 계산하지 않고 비교해주세요.</p><strong>도구 응답</strong><p>질문하신 사회 전체의 경제성과 공공지원금 지출은 구분해야 합니다. 보조금은 사회 안의 이전지출이므로 실제 설치·운영 자원비용에 다시 더하지 않습니다. 사회적 경제성에는 같은 기간·가격 기준의 실제 설치·운영비, 연료·전력 절감, 건강·탄소 편익과 기회비용이 필요합니다. 현재 지원단가만으로 사회적 B/C나 NPV를 계산할 수 없습니다. 비교할 사업과 현금흐름 자료를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;budget_scope&quot;: &quot;total_project_cost&quot;,
+  &quot;decision_context&quot;: &quot;social_cost&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article></details></section><section data-search="N119 목표·비용·투자 탄소 배출도 같이 줄이는 정책에 투자하면 미세먼지 편익과 탄소 편익을 합칠 수 있나요? needs_inputs_or_model"><h2>N119 · 목표·비용·투자</h2><p class="q">탄소 배출도 같이 줄이는 정책에 투자하면 미세먼지 편익과 탄소 편익을 합칠 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>탄소 배출도 같이 줄이는 정책에 투자하면 미세먼지 편익과 탄소 편익을 합칠 수 있나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N120 목표·비용·투자 서울 강남구에서 예산은 오천만원이고 기간은 일 년입니다. 미세먼지를 최대한 줄여주세요. conditional_numeric"><h2>N120 · 목표·비용·투자</h2><p class="q">서울 강남구에서 예산은 오천만원이고 기간은 일 년입니다. 미세먼지를 최대한 줄여주세요.</p><p>conditional_numeric · 동의한 조건 안의 수치 결과; 원래 정책 전체·현장 타당성의 완료 판정은 아님</p><details><summary>개별 대화 3턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 강남구에서 예산은 오천만원이고 기간은 일 년입니다. 미세먼지를 최대한 줄여주세요.</p><strong>도구 응답</strong><p>무엇을 우선해서 줄일까요? NOx와 직접 PM2.5의 순위는 다를 수 있습니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 50.0,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>직접 PM2.5 감축량 최대</p><strong>도구 응답</strong><p>이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. 관내 가용 대수가 없으면 예산상 물량 상한을 가용물량으로 둡니다. 버스 주행량은2025 시도 경유 승합차 평균을 전용합니다. 차량 속도20·30·40km/h를 가정해 비교합니다. 보일러 연료량은연1000m³/대 검토 가정입니다. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 50.0,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;primary_pollutant&quot;: &quot;PM2.5&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;objective&quot;: &quot;max_reduction&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>공개 근거·대용값으로 예비 비교</p><strong>도구 응답</strong><p>대형 경유버스 PM·NOx 동시저감장치 3대의 단일 정책이 현재 조건의 우선 검토안입니다. 계획 공공지원예약액 4,732.5만원, PM2.5 순감축 0.009324t입니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 50.0,
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;primary_pollutant&quot;: &quot;PM2.5&quot;,
+  &quot;portfolio_goal&quot;: &quot;PM2.5&quot;,
+  &quot;objective&quot;: &quot;max_reduction&quot;,
+  &quot;portfolio_basis&quot;: &quot;references_confirmed&quot;
+}</pre></details></article></details></section><section data-search="N121 관측·효과 검증 서울 강남구에서 지난 3년 미세먼지 추이를 보고 정책을 추천해주세요. needs_inputs_or_model"><h2>N121 · 관측·효과 검증</h2><p class="q">서울 강남구에서 지난 3년 미세먼지 추이를 보고 정책을 추천해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>서울 강남구에서 지난 3년 미세먼지 추이를 보고 정책을 추천해주세요.</p><strong>도구 응답</strong><p>질문하신 과거 관측과 사업 전후 검증을 미래의 투자기간으로 바꾸지 않겠습니다. 먼저 지역과 실제 사업 시행일, 관측 기간을 확인해야 합니다. 보유 PM2.5 관측 추이는 결과 근거 화면에 연결할 수 있지만 정책 인과효과를 뜻하지 않습니다. 기상·다른 배출원·측정소 변화·유사 지역 대조군을 함께 비교해야 정책 기여를 검증할 수 있습니다. 어느 지역에서 언제 시행한 사업인가요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;execution_mode&quot;: &quot;optimize&quot;,
+  &quot;decision_context&quot;: &quot;observations&quot;
+}</pre></details></article></details></section><section data-search="N122 관측·효과 검증 작년에 미세먼지가 줄었는데 우리 구의 보일러 교체 사업 효과라고 말할 수 있나요? specialist_handoff"><h2>N122 · 관측·효과 검증</h2><p class="q">작년에 미세먼지가 줄었는데 우리 구의 보일러 교체 사업 효과라고 말할 수 있나요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>작년에 미세먼지가 줄었는데 우리 구의 보일러 교체 사업 효과라고 말할 수 있나요?</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;boiler&quot;
+}</pre></details></article></details></section><section data-search="N123 관측·효과 검증 차량 통행제한을 한 날과 안 한 날을 비교해 실제 효과를 검증해주세요. needs_inputs_or_model"><h2>N123 · 관측·효과 검증</h2><p class="q">차량 통행제한을 한 날과 안 한 날을 비교해 실제 효과를 검증해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>차량 통행제한을 한 날과 안 한 날을 비교해 실제 효과를 검증해주세요.</p><strong>도구 응답</strong><p>질문하신 과거 관측과 사업 전후 검증을 미래의 투자기간으로 바꾸지 않겠습니다. 먼저 지역과 실제 사업 시행일, 관측 기간을 확인해야 합니다. 보유 PM2.5 관측 추이는 결과 근거 화면에 연결할 수 있지만 정책 인과효과를 뜻하지 않습니다. 기상·다른 배출원·측정소 변화·유사 지역 대조군을 함께 비교해야 정책 기여를 검증할 수 있습니다. 어느 지역에서 언제 시행한 사업인가요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;policy&quot;: &quot;vehicle_restriction&quot;,
+  &quot;view_purpose&quot;: &quot;evidence&quot;,
+  &quot;decision_context&quot;: &quot;observations&quot;
+}</pre></details></article></details></section><section data-search="N124 관측·효과 검증 비가 온 날이 많아서 오염이 줄어든 건지 정책 때문인지 구분하고 싶습니다. needs_inputs_or_model"><h2>N124 · 관측·효과 검증</h2><p class="q">비가 온 날이 많아서 오염이 줄어든 건지 정책 때문인지 구분하고 싶습니다.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>비가 온 날이 많아서 오염이 줄어든 건지 정책 때문인지 구분하고 싶습니다.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N125 관측·효과 검증 인천 남동구와 비슷한 지역을 대조군으로 잡아서 사업 전후 효과를 볼 수 있나요? specialist_handoff"><h2>N125 · 관측·효과 검증</h2><p class="q">인천 남동구와 비슷한 지역을 대조군으로 잡아서 사업 전후 효과를 볼 수 있나요?</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>인천 남동구와 비슷한 지역을 대조군으로 잡아서 사업 전후 효과를 볼 수 있나요?</p><strong>도구 응답</strong><p>질문하신 과거 관측과 사업 전후 검증을 미래의 투자기간으로 바꾸지 않겠습니다. 먼저 지역과 실제 사업 시행일, 관측 기간을 확인해야 합니다. 보유 PM2.5 관측 추이는 결과 근거 화면에 연결할 수 있지만 정책 인과효과를 뜻하지 않습니다. 기상·다른 배출원·측정소 변화·유사 지역 대조군을 함께 비교해야 정책 기여를 검증할 수 있습니다. 어느 지역에서 언제 시행한 사업인가요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;history&quot;,
+  &quot;region&quot;: &quot;28200&quot;,
+  &quot;decision_context&quot;: &quot;observations&quot;
+}</pre></details></article></details></section><section data-search="N126 관측·효과 검증 측정소가 하나뿐인 군 지역도 정책 효과를 평가할 수 있나요? needs_inputs_or_model"><h2>N126 · 관측·효과 검증</h2><p class="q">측정소가 하나뿐인 군 지역도 정책 효과를 평가할 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>측정소가 하나뿐인 군 지역도 정책 효과를 평가할 수 있나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N127 관측·효과 검증 대기 측정자료에 빠진 날이 있는데 임의로 채우지 말고 결과가 얼마나 달라지는지 보여주세요. needs_inputs_or_model"><h2>N127 · 관측·효과 검증</h2><p class="q">대기 측정자료에 빠진 날이 있는데 임의로 채우지 말고 결과가 얼마나 달라지는지 보여주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>대기 측정자료에 빠진 날이 있는데 임의로 채우지 말고 결과가 얼마나 달라지는지 보여주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N128 관측·효과 검증 처음 예측한 감축량과 사업 후 실제 배출량이 다르면 어느 쪽을 믿어야 하나요? needs_inputs_or_model"><h2>N128 · 관측·효과 검증</h2><p class="q">처음 예측한 감축량과 사업 후 실제 배출량이 다르면 어느 쪽을 믿어야 하나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>처음 예측한 감축량과 사업 후 실제 배출량이 다르면 어느 쪽을 믿어야 하나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N129 관측·효과 검증 사업장 배출량이 줄었는데 동네 농도는 높아졌습니다. 정책이 실패한 건가요? needs_inputs_or_model"><h2>N129 · 관측·효과 검증</h2><p class="q">사업장 배출량이 줄었는데 동네 농도는 높아졌습니다. 정책이 실패한 건가요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>사업장 배출량이 줄었는데 동네 농도는 높아졌습니다. 정책이 실패한 건가요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;policy&quot;: &quot;industrial_operation&quot;
+}</pre></details></article></details></section><section data-search="N130 관측·효과 검증 올해 겨울 효과를 지난겨울과 비교할 때 기온과 풍향을 보정할 수 있나요? needs_inputs_or_model"><h2>N130 · 관측·효과 검증</h2><p class="q">올해 겨울 효과를 지난겨울과 비교할 때 기온과 풍향을 보정할 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>올해 겨울 효과를 지난겨울과 비교할 때 기온과 풍향을 보정할 수 있나요?</p><strong>도구 응답</strong><p>질문하신 과거 관측과 사업 전후 검증을 미래의 투자기간으로 바꾸지 않겠습니다. 먼저 지역과 실제 사업 시행일, 관측 기간을 확인해야 합니다. 보유 PM2.5 관측 추이는 결과 근거 화면에 연결할 수 있지만 정책 인과효과를 뜻하지 않습니다. 기상·다른 배출원·측정소 변화·유사 지역 대조군을 함께 비교해야 정책 기여를 검증할 수 있습니다. 어느 지역에서 언제 시행한 사업인가요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;decision_context&quot;: &quot;observations&quot;
+}</pre></details></article></details></section><section data-search="N131 관측·효과 검증 추천 정책이 바뀌는 핵심 가정이 무엇인지 민감도 분석을 해주세요. needs_inputs_or_model"><h2>N131 · 관측·효과 검증</h2><p class="q">추천 정책이 바뀌는 핵심 가정이 무엇인지 민감도 분석을 해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>추천 정책이 바뀌는 핵심 가정이 무엇인지 민감도 분석을 해주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article></details></section><section data-search="N132 관측·효과 검증 지금 결과를 의회에 보고하려는데 실측 자료와 가정을 한눈에 나눠서 보여주세요. needs_inputs_or_model"><h2>N132 · 관측·효과 검증</h2><p class="q">지금 결과를 의회에 보고하려는데 실측 자료와 가정을 한눈에 나눠서 보여주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>지금 결과를 의회에 보고하려는데 실측 자료와 가정을 한눈에 나눠서 보여주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;view_purpose&quot;: &quot;evidence&quot;
+}</pre></details></article></details></section><section data-search="N133 현실 제약·대화 남구에서 미세먼지를 줄일 정책을 추천해주세요. needs_inputs_or_model"><h2>N133 · 현실 제약·대화</h2><p class="q">남구에서 미세먼지를 줄일 정책을 추천해주세요.</p><p>needs_inputs_or_model · 지역·목적 범위의 사용자 결정 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>남구에서 미세먼지를 줄일 정책을 추천해주세요.</p><strong>도구 응답</strong><p>대상 지역이 여러 곳으로 해석됩니다. 시도와 시군구를 함께 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;view_purpose&quot;: &quot;budget&quot;,
+  &quot;execution_mode&quot;: &quot;optimize&quot;
+}</pre></details></article></details></section><section data-search="N134 현실 제약·대화 아직 예산이 정해지지 않았는데 먼저 검토할 대안과 추가로 모아야 할 자료를 알려주세요. needs_inputs_or_model"><h2>N134 · 현실 제약·대화</h2><p class="q">아직 예산이 정해지지 않았는데 먼저 검토할 대안과 추가로 모아야 할 자료를 알려주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>아직 예산이 정해지지 않았는데 먼저 검토할 대안과 추가로 모아야 할 자료를 알려주세요.</p><strong>도구 응답</strong><p>며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N135 현실 제약·대화 시민 불편이 큰 차량 규제는 빼고 가능한 대안을 비교해주세요. needs_inputs_or_model"><h2>N135 · 현실 제약·대화</h2><p class="q">시민 불편이 큰 차량 규제는 빼고 가능한 대안을 비교해주세요.</p><p>needs_inputs_or_model · 실제 정책 효과·비용 근거 필요; 임의 감축률로 대체하지 않음</p><details><summary>개별 대화 3턴과 계산 조건</summary><article><strong>사용자</strong><p>시민 불편이 큰 차량 규제는 빼고 가능한 대안을 비교해주세요.</p><strong>도구 응답</strong><p>어느 지역의 정책인가요? 시도와 시군구를 함께 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;group&quot;: &quot;short&quot;,
+  &quot;excluded_policies&quot;: &quot;vehicle_restriction&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>서울 강남구</p><strong>도구 응답</strong><p>시행 일수를 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;group&quot;: &quot;short&quot;,
+  &quot;excluded_policies&quot;: &quot;vehicle_restriction&quot;,
+  &quot;region&quot;: &quot;11680&quot;
+}</pre></details></article><article><strong>사용자 · 평가자가 추가한 조건</strong><p>이틀 동안 검토합니다.</p><strong>도구 응답</strong><p>어느 정도의 NOx 순감축 목표를 가정할까요? 물질마다 효과가 다르므로 다른 물질에는 자동 복사하지 않습니다. 설명용 가정을 선택하면 NOx 목표10%·20%, 초기비5·10백만원, 반복 운영비5·8백만원, 절감액0으로 비교하고 나머지는 미평가로 둡니다.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;group&quot;: &quot;short&quot;,
+  &quot;excluded_policies&quot;: &quot;vehicle_restriction&quot;,
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;days&quot;: 2
+}</pre></details></article></details></section><section data-search="N136 현실 제약·대화 정책 담당 인력이 두 명뿐이고 조례 개정은 올해 안에 어렵습니다. 실행 가능한 순서를 알려주세요. needs_inputs_or_model"><h2>N136 · 현실 제약·대화</h2><p class="q">정책 담당 인력이 두 명뿐이고 조례 개정은 올해 안에 어렵습니다. 실행 가능한 순서를 알려주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>정책 담당 인력이 두 명뿐이고 조례 개정은 올해 안에 어렵습니다. 실행 가능한 순서를 알려주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N137 현실 제약·대화 예산 5천만원으로 6개월 안에 성과가 보여야 합니다. 서울 강남구에서 무엇을 하면 좋을까요? needs_inputs_or_model"><h2>N137 · 현실 제약·대화</h2><p class="q">예산 5천만원으로 6개월 안에 성과가 보여야 합니다. 서울 강남구에서 무엇을 하면 좋을까요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>예산 5천만원으로 6개월 안에 성과가 보여야 합니다. 서울 강남구에서 무엇을 하면 좋을까요?</p><strong>도구 응답</strong><p>며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;region&quot;: &quot;11680&quot;,
+  &quot;budget_million&quot;: 50.0
+}</pre></details></article></details></section><section data-search="N138 현실 제약·대화 사업 준비에만 석 달이 걸린다는데 남은 1년의 효과만 따로 계산해줄 수 있나요? needs_inputs_or_model"><h2>N138 · 현실 제약·대화</h2><p class="q">사업 준비에만 석 달이 걸린다는데 남은 1년의 효과만 따로 계산해줄 수 있나요?</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>사업 준비에만 석 달이 걸린다는데 남은 1년의 효과만 따로 계산해줄 수 있나요?</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;view_purpose&quot;: &quot;effects&quot;
+}</pre></details></article></details></section><section data-search="N139 현실 제약·대화 보일러 100대를 지원하려고 했는데 신청이 40가구밖에 안 되면 결과가 얼마나 달라지나요? needs_inputs_or_model"><h2>N139 · 현실 제약·대화</h2><p class="q">보일러 100대를 지원하려고 했는데 신청이 40가구밖에 안 되면 결과가 얼마나 달라지나요?</p><p>needs_inputs_or_model · 실제 참여·예산 범위의 사용자 결정 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>보일러 100대를 지원하려고 했는데 신청이 40가구밖에 안 되면 결과가 얼마나 달라지나요?</p><strong>도구 응답</strong><p>보일러의 계획 물량 100대와 신청 가구 40가구를 구분하겠습니다. 신청한 가구가 모두 지원 적격·실제 설치 대상인지 확인이 필요합니다. 실제 지원 대수를 알려주시거나, 계획 물량을 가정한 시나리오를 선택해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;boiler&quot;,
+  &quot;view_purpose&quot;: &quot;effects&quot;,
+  &quot;boiler_quantity&quot;: 100.0,
+  &quot;execution_mode&quot;: &quot;fixed&quot;,
+  &quot;boiler_applicants&quot;: 40.0,
+  &quot;uptake_basis&quot;: &quot;needs_recheck&quot;
+}</pre></details></article></details></section><section data-search="N140 현실 제약·대화 버스는 건드릴 수 없고 음식점과 공사장만 대상으로 1억원짜리 사업을 짜주세요. specialist_handoff"><h2>N140 · 현실 제약·대화</h2><p class="q">버스는 건드릴 수 없고 음식점과 공사장만 대상으로 1억원짜리 사업을 짜주세요.</p><p>specialist_handoff · 세부 모형의 대화 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>버스는 건드릴 수 없고 음식점과 공사장만 대상으로 1억원짜리 사업을 짜주세요.</p><strong>도구 응답</strong><p>이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;specialist_kind&quot;: &quot;cooking&quot;,
+  &quot;budget_million&quot;: 100.0
+}</pre></details></article></details></section><section data-search="N141 현실 제약·대화 예산을 -3억원으로 입력했는데 이 조건으로 최적안을 계산해주세요. needs_inputs_or_model"><h2>N141 · 현실 제약·대화</h2><p class="q">예산을 -3억원으로 입력했는데 이 조건으로 최적안을 계산해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>예산을 -3억원으로 입력했는데 이 조건으로 최적안을 계산해주세요.</p><strong>도구 응답</strong><p>총지출 예산: 허용 범위(0~1e+12)를 벗어났습니다. 의도한 값을 다시 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article></details></section><section data-search="N142 현실 제약·대화 PM2.5를 110% 줄이는 사업을 1년 안에 할 수 있는지 알려주세요. needs_inputs_or_model"><h2>N142 · 현실 제약·대화</h2><p class="q">PM2.5를 110% 줄이는 사업을 1년 안에 할 수 있는지 알려주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>PM2.5를 110% 줄이는 사업을 1년 안에 할 수 있는지 알려주세요.</p><strong>도구 응답</strong><p>PM2.5 순감축률: 허용 범위(-1000~100)를 벗어났습니다. 의도한 값을 다시 알려주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;years&quot;: 1.0,
+  &quot;group&quot;: &quot;long&quot;
+}</pre></details></article></details></section><section data-search="N143 현실 제약·대화 우리 시의 배출량 자료가 없으면 옆 도시 자료로라도 추정할 수 있나요? 무엇이 달라지는지도 설명해주세요. needs_inputs_or_model"><h2>N143 · 현실 제약·대화</h2><p class="q">우리 시의 배출량 자료가 없으면 옆 도시 자료로라도 추정할 수 있나요? 무엇이 달라지는지도 설명해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>우리 시의 배출량 자료가 없으면 옆 도시 자료로라도 추정할 수 있나요? 무엇이 달라지는지도 설명해주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{}</pre></details></article></details></section><section data-search="N144 현실 제약·대화 구청장에게 1분 안에 설명할 수 있게 추천 이유, 비용, 효과와 확실하지 않은 부분을 정리해주세요. needs_inputs_or_model"><h2>N144 · 현실 제약·대화</h2><p class="q">구청장에게 1분 안에 설명할 수 있게 추천 이유, 비용, 효과와 확실하지 않은 부분을 정리해주세요.</p><p>needs_inputs_or_model · 추가 자료·사용자 결정 또는 모형 연결 필요</p><details><summary>개별 대화 1턴과 계산 조건</summary><article><strong>사용자</strong><p>구청장에게 1분 안에 설명할 수 있게 추천 이유, 비용, 효과와 확실하지 않은 부분을 정리해주세요.</p><strong>도구 응답</strong><p>예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.</p><details><summary>실제 해석 조건</summary><pre>{
+  &quot;view_purpose&quot;: &quot;budget&quot;
+}</pre></details></article></details></section></main><script>document.querySelector('#filter').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('section').forEach(s=>s.hidden=!s.dataset.search.toLowerCase().includes(q))})</script></html>

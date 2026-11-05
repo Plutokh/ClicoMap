@@ -98,3 +98,229 @@ data/surface_reference/*/*.json text eol=lf
 data/ghcnh_reference/*/*.json text eol=lf
 clicomap/pipeline/era5_collect.py text eol=lf
 data/capss_inventory/2026-10-27/*.json text eol=lf
+data/integrated_inventory/2026-10-27/*.json text eol=lf
+data/joint_stationary/2026-10-27/*.json text eol=lf
+
+# Freeze the blind policy-question bytes across Windows checkouts.
+data/evaluations/2026-10-29/** text eol=lf
+# Reviewed monthly-profile hashes use normalized UTF-8 LF bytes.
+data/seasonal_activity/2026-10-29/** text eol=lf
+
+# Keep the reviewed policy-program reference metadata portable.
+data/policy_program_reviews/2026-10-29/** text eol=lf
+
+data/residential_inventory_proxy/2026-10-29/** text eol=lf
+
+# Keep official response bytes and their research receipt hashes on every checkout.
+data/seoul_daily_holdout/2026-11-04/** -text -whitespace
+data/pm_only_seasons/2026-11-04/** -text -whitespace
+scripts/research/compare_pm_only_seasons.py text eol=lf
+scripts/research/bootstrap_pm_only_seasons.py text eol=lf
+data/forecast_runtime/2026-11-04/** -text -whitespace
+scripts/research/benchmark_forecast_runtime.py text eol=lf
+
+# Preserve official SSOD/Seoul response bytes and their covariate receipts.
+data/forecast_covariates/2026-11-04/** -text -whitespace
+scripts/research/collect_forecast_covariates.py text eol=lf
+clicomap/research_validation/forecast_covariates.py text eol=lf
+
+# Keep head/AR evidence byte-identical on checkout, including original CRLF receipts.
+data/timestral_adaptation/2026-11-04/** -text -whitespace
+data/pm_autoregressive/2026-11-04/** -text -whitespace
+scripts/research/adapt_timestral_pm25.py text eol=lf
+scripts/research/analyze_timestral_adaptation.py text eol=lf
+scripts/research/compare_pm_autoregressive.py text eol=lf
+clicomap/research_validation/timestral_adaptation.py text eol=lf
+clicomap/research_validation/pm_autoregressive.py text eol=lf
+clicomap/research_validation/adaptation_evidence.py text eol=lf
+
+data/timestral_covariates/2026-11-04/** -text -whitespace
+scripts/research/compare_timestral_covariates.py text eol=lf
+scripts/research/benchmark_timestral_covariates.py text eol=lf
+clicomap/research_validation/timestral_covariate_inputs.py text eol=lf
+clicomap/research_validation/covariate_input_audit.py text eol=lf
+clicomap/research_validation/covariate_evidence.py text eol=lf
+
+data/observed_quantile/2026-11-04/** -text -whitespace
+scripts/research/compare_observed_quantiles.py text eol=lf
+scripts/research/benchmark_observed_quantiles.py text eol=lf
+clicomap/research_validation/observed_quantile_features.py text eol=lf
+clicomap/research_validation/observed_quantile_evidence.py text eol=lf
+
+# Preserve original forecast GRIB ranges, inventories and reviewed decoder lineage.
+data/gfs_forecast_case/2026-11-04/** -text -whitespace
+scripts/research/collect_gfs_forecast_case.py text eol=lf
+scripts/research/audit_gfs_forecast_case.py text eol=lf
+clicomap/research_validation/gfs_forecast_inputs.py text eol=lf
+clicomap/research_validation/gfs_binary_headers.py text eol=lf
+clicomap/research_validation/gfs_case_evidence.py text eol=lf
+
+# Preserve registered dialogue cases and their numerical replay receipts.
+data/question_audit/2026-11-05/** -text -whitespace
+scripts/research/question_flow_cases.py text eol=lf
+scripts/research/audit_question_flows.py text eol=lf
+scripts/research/analyze_question_accuracy.py text eol=lf
+scripts/research/report_question_audit.py text eol=lf
+clicomap/reporting/forecast_review.py text eol=lf
+clicomap/data_access/forecast_review.py text eol=lf
+tests/fixtures/forecast_review_v1_2026_05_02.json -text -whitespace
+data/question_focus_audit/2026-11-05/** -text -whitespace
+clicomap/assistant/assurance.py text eol=lf
+clicomap/assistant/forecast_conversation.py text eol=lf
+clicomap/assistant/forecast_review_intake.py text eol=lf
+clicomap/dashboard/conversation_history.py text eol=lf
+clicomap/dashboard/forecast_review_answer.py text eol=lf
+clicomap/planning/forecast_review_focus.py text eol=lf
+clicomap/reporting/forecast_review_summary.py text eol=lf
+scripts/research/audit_forecast_focus.py text eol=lf
+docs/FORECAST_QUESTION_FOCUS_2026-11-05.md text eol=lf
+tests/test_forecast_review_focus.py text eol=lf
+tests/test_question_forecast_review.py text eol=lf
+tests/test_question_forecast_review_ui.py text eol=lf
+data/gfs_seasonal_inputs/2026-11-05/** -text -whitespace
+scripts/research/collect_gfs_seasonal_inputs.py text eol=lf
+scripts/research/analyze_gfs_seasonal_inputs.py text eol=lf
+clicomap/research_validation/gfs_seasonal_inputs.py text eol=lf
+clicomap/research_validation/gfs_station_pairs.py text eol=lf
+tests/test_gfs_seasonal_inputs.py text eol=lf
+docs/GFS_SEASONAL_INPUTS_2026-11-05.md text eol=lf
+
+# Keep registered source clocks, scientific replay bytes and producer hashes stable.
+data/gfs_fusion_inputs/2026-11-05/** -text -whitespace
+data/weather_fusion/2026-11-05/** -text -whitespace
+scripts/research/register_weather_fusion.py text eol=lf
+scripts/research/collect_gfs_fusion_inputs.py text eol=lf
+scripts/research/seal_gfs_fusion_inputs.py text eol=lf
+scripts/research/prepare_weather_fusion.py text eol=lf
+scripts/research/infer_weather_fusion.py text eol=lf
+scripts/research/fit_weather_fusion.py text eol=lf
+scripts/research/check_weather_fusion_control.py text eol=lf
+scripts/research/score_weather_fusion.py text eol=lf
+scripts/research/benchmark_weather_fusion.py text eol=lf
+scripts/research/report_weather_fusion.py text eol=lf
+clicomap/research_validation/gfs_fusion_evidence.py text eol=lf
+clicomap/research_validation/weather_fusion.py text eol=lf
+clicomap/research_validation/weather_fusion_evaluation.py text eol=lf
+tests/test_weather_fusion_inputs.py text eol=lf
+docs/WEATHER_FUSION_VALIDATION_2026-11-05.md text eol=lf
+
+# Versioned order-vintage response inputs and exact legacy numerical replays.
+data/cohort_scope/2026-11-05/** -text -whitespace
+clicomap/planning/policy_pathways.py text eol=lf
+clicomap/planning/policy_pathways_v2.py text eol=lf
+clicomap/planning/policy_pathways_v3.py text eol=lf
+clicomap/planning/policy_pathways_v4.py text eol=lf
+clicomap/planning/policy_pathways_v5.py text eol=lf
+clicomap/planning/pathway_service.py text eol=lf
+clicomap/planning/pathway_comparison.py text eol=lf
+clicomap/assistant/pathway_cohorts.py text eol=lf
+clicomap/assistant/pathway_conversation.py text eol=lf
+clicomap/assistant/pathway_edits.py text eol=lf
+clicomap/assistant/pathway_fiscal.py text eol=lf
+clicomap/assistant/pathway_funds.py text eol=lf
+clicomap/assistant/pathway_intake.py text eol=lf
+clicomap/assistant/pathway_performance.py text eol=lf
+clicomap/assistant/pathway_source_funds.py text eol=lf
+clicomap/reporting/policy_pathways.py text eol=lf
+clicomap/dashboard/policy_pathway_workspace.py text eol=lf
+scripts/research/audit_cohort_scope.py text eol=lf
+scripts/research/check_cohort_scope.py text eol=lf
+tests/test_cohort_response.py text eol=lf
+tests/test_cohort_conversation.py text eol=lf
+tests/test_cohort_scope_ui.py text eol=lf
+docs/COHORT_RESPONSE_SCOPE_2026-11-05.md text eol=lf
+
+# Preserve measured workflow costs and byte-sensitive cache provenance.
+data/flow_latency/2026-11-05/** -text -whitespace
+scripts/research/profile_policy_flow.py text eol=lf
+scripts/research/report_flow_latency.py text eol=lf
+clicomap/dashboard/verified_export_cache.py text eol=lf
+clicomap/dashboard/pathway_result_cache.py text eol=lf
+clicomap/dashboard/planning_data.py text eol=lf
+clicomap/data_access/integrated_inventory.py text eol=lf
+tests/test_inventory_decode_cache.py text eol=lf
+tests/test_forecast_export_cache.py text eol=lf
+tests/test_conversation_resource_scope.py text eol=lf
+tests/test_pathway_result_cache.py text eol=lf
+docs/WORKFLOW_LATENCY_2026-11-05.md text eol=lf
+data/holdout_journeys/2026-11-05/** -text -whitespace
+scripts/research/audit_holdout_journeys.py text eol=lf
+scripts/research/holdout_journey_cases.py text eol=lf
+scripts/research/report_holdout_journeys.py text eol=lf
+scripts/research/check_holdout_semantics.py text eol=lf
+clicomap/dashboard/conversation_workspace.py text eol=lf
+tests/test_holdout_journey_oracle.py text eol=lf
+docs/HOLDOUT_JOURNEYS_2026-11-05.md text eol=lf
+data/financing_intake/2026-11-05/** -text -whitespace
+clicomap/assistant/pathway_financing.py text eol=lf
+clicomap/assistant/pathway_financing_edit.py text eol=lf
+scripts/research/audit_financing_intake.py text eol=lf
+scripts/research/check_financing_intake.py text eol=lf
+tests/test_financing_intake.py text eol=lf
+docs/FINANCING_CONVERSATION_2026-11-05.md text eol=lf
+data/source_composition/2026-11-05/** -text -whitespace
+clicomap/assistant/pathway_source_state.py text eol=lf
+scripts/research/audit_source_composition.py text eol=lf
+scripts/research/check_source_composition.py text eol=lf
+scripts/research/check_finance_composition_compatibility.py text eol=lf
+tests/test_source_composition.py text eol=lf
+tests/test_source_calendar_preview.py text eol=lf
+docs/SOURCE_STATE_COMPOSITION_2026-11-05.md text eol=lf
+
+# Preserve registered target-date/observation-availability comparisons.
+data/observation_lag/2026-11-05/** -text -whitespace
+clicomap/research_validation/observation_lag.py text eol=lf
+scripts/research/compare_observation_lag.py text eol=lf
+scripts/research/time_observation_lag.py text eol=lf
+scripts/research/report_observation_lag.py text eol=lf
+scripts/research/audit_input_clock_journeys.py text eol=lf
+tests/test_observation_lag.py text eol=lf
+tests/test_forecast_input_clock.py text eol=lf
+docs/OBSERVATION_LAG_AND_JOURNEYS_2026-11-05.md text eol=lf
+
+# Portable paired-clock evidence and the version3 conversation contract.
+data/forecast_input_clock/2026-11-05/** -text -whitespace
+clicomap/assistant/forecast_input_clock_intake.py text eol=lf
+clicomap/assistant/forecast_conversation.py text eol=lf
+clicomap/assistant/forecast_review_intake.py text eol=lf
+clicomap/dashboard/forecast_input_clock_answer.py text eol=lf
+clicomap/dashboard/forecast_review_answer.py text eol=lf
+clicomap/dashboard/conversation_history.py text eol=lf
+clicomap/dashboard/verified_export_cache.py text eol=lf
+clicomap/data_access/forecast_input_clock.py text eol=lf
+clicomap/planning/forecast_input_clock.py text eol=lf
+clicomap/planning/forecast_input_clock_focus.py text eol=lf
+clicomap/planning/forecast_review_focus.py text eol=lf
+clicomap/reporting/forecast_input_clock.py text eol=lf
+clicomap/reporting/forecast_review.py text eol=lf
+clicomap/reporting/forecast_review_summary.py text eol=lf
+scripts/research/audit_input_clock_service.py text eol=lf
+scripts/research/input_clock_cases.py text eol=lf
+scripts/research/package_input_clock.py text eol=lf
+scripts/research/check_input_clock_service.py text eol=lf
+tests/test_forecast_input_clock_service.py text eol=lf
+tests/test_forecast_input_clock_ui.py text eol=lf
+tests/test_forecast_input_clock.py text eol=lf
+docs/INPUT_CLOCK_CONVERSATION_2026-11-05.md text eol=lf
+data/regional_pm/2026-11-05/** -text -whitespace
+clicomap/research_validation/regional_pm.py text eol=lf
+scripts/research/compare_regional_pm.py text eol=lf
+scripts/research/report_regional_pm.py text eol=lf
+tests/test_regional_pm.py text eol=lf
+docs/REGIONAL_PM_VALIDATION_2026-11-05.md text eol=lf
+data/regional_forecast_service/2026-11-05/** -text -whitespace
+clicomap/data_access/regional_forecast.py text eol=lf
+clicomap/planning/regional_forecast_focus.py text eol=lf
+clicomap/planning/forecast_decision.py text eol=lf
+clicomap/assistant/regional_forecast_intake.py text eol=lf
+clicomap/assistant/forecast_review_intake.py text eol=lf
+clicomap/reporting/regional_forecast.py text eol=lf
+clicomap/dashboard/regional_forecast_answer.py text eol=lf
+scripts/research/regional_service_cases.py text eol=lf
+scripts/research/audit_regional_service.py text eol=lf
+scripts/research/package_regional_forecast.py text eol=lf
+scripts/research/verify_regional_service.py text eol=lf
+scripts/research/certify_regional_service.py text eol=lf
+tests/test_regional_forecast_service.py text eol=lf
+tests/test_regional_forecast_ui.py text eol=lf
+docs/REGIONAL_FORECAST_CONVERSATION_2026-11-05.md text eol=lf

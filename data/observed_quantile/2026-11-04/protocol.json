@@ -1,0 +1,102 @@
+{
+  "version": "observed_quantile_ablation_v1",
+  "registered_at": "2026-11-04T11:39:05.758961+00:00",
+  "train_end": "2024-06-30",
+  "calibration": [
+    "2024-07-01",
+    "2024-12-31"
+  ],
+  "periods": {
+    "2025": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "2026_Jan_Apr": [
+      "2026-01-01",
+      "2026-04-30"
+    ],
+    "2026_May_Oct": [
+      "2026-05-01",
+      "2026-10-31"
+    ]
+  },
+  "variants": {
+    "pm_only": {
+      "fields": [],
+      "delay_hours": 0
+    },
+    "gases": {
+      "fields": [
+        "no2_ppb",
+        "co_ppm",
+        "o3_ppb"
+      ],
+      "delay_hours": 0
+    },
+    "weather": {
+      "fields": [
+        "temperature_c",
+        "dewpoint_c",
+        "sea_level_pressure_hpa",
+        "wind_speed_ms"
+      ],
+      "delay_hours": 0
+    },
+    "combined": {
+      "fields": [
+        "no2_ppb",
+        "co_ppm",
+        "o3_ppb",
+        "temperature_c",
+        "dewpoint_c",
+        "sea_level_pressure_hpa",
+        "wind_speed_ms"
+      ],
+      "delay_hours": 0
+    },
+    "combined_delay48h": {
+      "fields": [
+        "no2_ppb",
+        "co_ppm",
+        "o3_ppb",
+        "temperature_c",
+        "dewpoint_c",
+        "sea_level_pressure_hpa",
+        "wind_speed_ms"
+      ],
+      "delay_hours": 48
+    }
+  },
+  "tree": {
+    "max_iter": 100,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 80,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 66
+  },
+  "quantiles": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "sklearn": "1.9.0",
+  "threads": 4,
+  "features": "Original PM lag/calendar/region features plus, for each registered gas/weather channel, latest, previous,3/7day past mean and latest-previous; no future data",
+  "training": "Same all-eligible train period; native quantile loss without high-day weights; no post-holdout tuning or model selection",
+  "missingness": "No new covariate completeness filter; native missing-value branches; gaps remain calendar days",
+  "release_delay": "Use same SSOD UTC/KST0/48h alignment and gas0/48h assumption as Timestral ablation; PM timing still unverified",
+  "calibration_rule": "Per-region nonnegative CQR, H22024 only; compare repaired raw quantile intervals and separately CQR",
+  "uncertainty": "7day date blocks, all districts on a date jointly resampled; 1000 repeats seed71",
+  "no_model_promotion": true,
+  "outer_periods_previously_inspected": true,
+  "retrospective_diagnostic": true,
+  "baseline": "Previously frozen PM-only AR quantile outputs and identical region/target identities",
+  "limits": [
+    "One shared reference weather station; provisional2026 gas/PM means",
+    "Learned observational prediction is not regional chemistry or a causal policy response",
+    "No verified release timestamps or exchangeable conformal-coverage guarantee",
+    "Previously inspected2025/2026 periods; sparse summer high-event dates"
+  ],
+  "reference_protocol_sha256": "2c6b4a9b8856f42a1cedafcdcf22a280030e67ad77ec66183f2ca9d1c07a38ec"
+}

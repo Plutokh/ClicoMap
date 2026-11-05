@@ -1,0 +1,750 @@
+[
+  {
+    "period": "2025",
+    "candidate": "persistence_h2",
+    "reference": "persistence_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 2.0058409137236737,
+        "ci95": [
+          1.657996156234363,
+          2.362844027454139
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 8.99289059755126,
+        "ci95": [
+          5.6180764903156915,
+          12.72155815221339
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.026315789473684237,
+        "ci95": [
+          -0.17813013698630137,
+          0.08436306200411399
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2025",
+    "candidate": "ridge_pm_h2",
+    "reference": "ridge_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 1.4033084317962237,
+        "ci95": [
+          1.1463591798368253,
+          1.657358479197934
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 6.24040120315167,
+        "ci95": [
+          3.425340219625968,
+          9.619073868112245
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.2368421052631579,
+        "ci95": [
+          -0.33684496567505723,
+          -0.1111111111111111
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2025",
+    "candidate": "hgb_pm_h2",
+    "reference": "hgb_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 1.2330705077283133,
+        "ci95": [
+          0.9382597392798077,
+          1.5336345954564279
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 5.360805771384065,
+        "ci95": [
+          3.839248038276774,
+          7.165443344697028
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.14473684210526316,
+        "ci95": [
+          -0.24562753036437246,
+          -0.01537878787878783
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2025",
+    "candidate": "timestral_pm_h2",
+    "reference": "timestral_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 1.263570716557087,
+        "ci95": [
+          1.0018396830859917,
+          1.5574256179511068
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 5.46687637030854,
+        "ci95": [
+          4.022735810651876,
+          7.162191875284037
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.13157894736842102,
+        "ci95": [
+          -0.24616438356164386,
+          0.0
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2025",
+    "candidate": "timestral_pm_h1",
+    "reference": "hgb_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 0.05463280222665645,
+        "ci95": [
+          -0.12590551047986448,
+          0.22270866024478786
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 1.1863763216291972,
+        "ci95": [
+          0.16584506812702254,
+          2.1932921184229466
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": 0.0,
+        "ci95": [
+          -0.09090909090909094,
+          0.06818960149439594
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2025",
+    "candidate": "ridge_pm_h1",
+    "reference": "hgb_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 0.15007108454002083,
+        "ci95": [
+          -0.02777981026698046,
+          0.31300605931723635
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 5.124112621137591,
+        "ci95": [
+          2.656027678839651,
+          7.820651990706435
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.19736842105263158,
+        "ci95": [
+          -0.3243412162162162,
+          -0.08333333333333337
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2025",
+    "candidate": "persistence_h1",
+    "reference": "hgb_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 0.3714909126004109,
+        "ci95": [
+          0.13768584925267066,
+          0.57494885060815
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 9.430388176417395,
+        "ci95": [
+          6.003135128714027,
+          13.171537187857492
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.13157894736842102,
+        "ci95": [
+          -0.2545454545454545,
+          0.0
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2025",
+    "candidate": "timestral_pm_h2",
+    "reference": "hgb_pm_h2",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 0.08513301105543025,
+        "ci95": [
+          -0.21361230055172808,
+          0.3653446914144296
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 1.2924469205536724,
+        "ci95": [
+          -0.2653972891356344,
+          2.8521489692053397
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": 0.013157894736842146,
+        "ci95": [
+          -0.1899137931034483,
+          0.15557291666666664
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2025",
+    "candidate": "ridge_pm_h2",
+    "reference": "hgb_pm_h2",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 0.3203090086079312,
+        "ci95": [
+          0.005340828599287018,
+          0.610070112116998
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 6.003708052905196,
+        "ci95": [
+          3.0581321789691067,
+          9.618105240486306
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.2894736842105263,
+        "ci95": [
+          -0.39999999999999997,
+          -0.19297717184527582
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2025",
+    "candidate": "persistence_h2",
+    "reference": "hgb_pm_h2",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 1.1442613185957713,
+        "ci95": [
+          0.6318327652166996,
+          1.6034646412910283
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 13.06247300258459,
+        "ci95": [
+          8.140268007602467,
+          18.440745288477288
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.01315789473684209,
+        "ci95": [
+          -0.25,
+          0.14777240866610025
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2025",
+    "candidate": "selected_weather_h1",
+    "reference": "hgb_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": -0.09657976835606696,
+        "ci95": [
+          -0.3097017882914521,
+          0.12185260198968513
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 2.3768256504431413,
+        "ci95": [
+          0.48889223038742646,
+          4.6655234187171954
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.1842105263157895,
+        "ci95": [
+          -0.2790930232558139,
+          -0.1078256302521008
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2026_Jan_Apr",
+    "candidate": "persistence_h2",
+    "reference": "persistence_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 2.392013157150707,
+        "ci95": [
+          1.608426315130436,
+          3.1820170705837287
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 15.11261796919456,
+        "ci95": [
+          7.3129372850619365,
+          23.212212838285982
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.10294117647058826,
+        "ci95": [
+          -0.3421591889559966,
+          0.025446030330062465
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2026_Jan_Apr",
+    "candidate": "ridge_pm_h2",
+    "reference": "ridge_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 1.8232670015319483,
+        "ci95": [
+          1.3477471551944613,
+          2.274255543054296
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 12.653662753134476,
+        "ci95": [
+          6.201006840337695,
+          19.612276532093617
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.1764705882352941,
+        "ci95": [
+          -0.28004225352112677,
+          -0.038461538461538436
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2026_Jan_Apr",
+    "candidate": "hgb_pm_h2",
+    "reference": "hgb_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 1.4966047124547917,
+        "ci95": [
+          0.9397981430014829,
+          2.0751667818614936
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 8.686303773014139,
+        "ci95": [
+          4.55149427738469,
+          13.031907974368256
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.16176470588235303,
+        "ci95": [
+          -0.25,
+          -0.0788967611336033
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2026_Jan_Apr",
+    "candidate": "timestral_pm_h2",
+    "reference": "timestral_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 1.4890792462770568,
+        "ci95": [
+          0.9664544701817659,
+          2.0221747393849534
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 7.453175621706045,
+        "ci95": [
+          4.910581553073725,
+          10.150001788479866
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.13235294117647056,
+        "ci95": [
+          -0.2702843468468468,
+          -0.043953634085212995
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2026_Jan_Apr",
+    "candidate": "timestral_pm_h1",
+    "reference": "hgb_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": -0.10047382644524738,
+        "ci95": [
+          -0.5176706559653834,
+          0.3211220935909344
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 1.2485483792969205,
+        "ci95": [
+          -0.8793698491959498,
+          3.580620277306934
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.044117647058823595,
+        "ci95": [
+          -0.2666964285714285,
+          0.10610139860139858
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2026_Jan_Apr",
+    "candidate": "ridge_pm_h1",
+    "reference": "hgb_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 0.1918637927415654,
+        "ci95": [
+          -0.16766554555241128,
+          0.5286521298491773
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 11.949075683181412,
+        "ci95": [
+          6.410986935656371,
+          17.61951344533918
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.26470588235294124,
+        "ci95": [
+          -0.43209876543209874,
+          -0.14035087719298245
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2026_Jan_Apr",
+    "candidate": "persistence_h1",
+    "reference": "hgb_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 0.5513554507071223,
+        "ci95": [
+          0.17092559287449186,
+          0.9028604370983195
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 16.980645350242717,
+        "ci95": [
+          9.077552517654224,
+          24.354510475405007
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.17647058823529416,
+        "ci95": [
+          -0.33035168195718656,
+          -0.025568181818181903
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2026_Jan_Apr",
+    "candidate": "timestral_pm_h2",
+    "reference": "hgb_pm_h2",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": -0.10799929262298225,
+        "ci95": [
+          -0.916403951680678,
+          0.6640620686741713
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 0.015420227988826696,
+        "ci95": [
+          -4.309171866121772,
+          4.7751392569529925
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.014705882352941124,
+        "ci95": [
+          -0.26669642857142856,
+          0.18185019206145964
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2026_Jan_Apr",
+    "candidate": "ridge_pm_h2",
+    "reference": "hgb_pm_h2",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 0.5185260818187221,
+        "ci95": [
+          -0.19192553935676387,
+          1.2086865945814986
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 15.91643466330175,
+        "ci95": [
+          8.797560146252279,
+          23.36920824854271
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.2794117647058823,
+        "ci95": [
+          -0.4474021592442646,
+          -0.10808397683397686
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2026_Jan_Apr",
+    "candidate": "persistence_h2",
+    "reference": "hgb_pm_h2",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": 1.4467638954030377,
+        "ci95": [
+          0.4070434641781349,
+          2.426474557607612
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 23.40695954642314,
+        "ci95": [
+          10.724754991849704,
+          35.48275913005365
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.11764705882352938,
+        "ci95": [
+          -0.3181818181818182,
+          0.03753652597402597
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  },
+  {
+    "period": "2026_Jan_Apr",
+    "candidate": "selected_weather_h1",
+    "reference": "hgb_pm_h1",
+    "repeats": 1000,
+    "block_days": 7,
+    "seed": 87,
+    "metrics": {
+      "mae": {
+        "point": -0.3312692383754374,
+        "ci95": [
+          -0.9143607507591871,
+          0.24643128056626093
+        ],
+        "valid_resamples": 1000
+      },
+      "interval_score": {
+        "point": 7.344541694432479,
+        "ci95": [
+          2.302399180073929,
+          12.754993308128565
+        ],
+        "valid_resamples": 1000
+      },
+      "high_coverage": {
+        "point": -0.2205882352941177,
+        "ci95": [
+          -0.407433489827856,
+          -0.0957320162107396
+        ],
+        "valid_resamples": 1000
+      }
+    }
+  }
+]

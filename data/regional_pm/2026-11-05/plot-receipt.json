@@ -1,0 +1,11 @@
+{
+  "input_sha256": "8a11f6a7446995fa20d20cccb93694dbeffc95a50aeae58ee17255e04d03720b",
+  "csv_sha256": "cef156641a524494565f00259cba2aef17ca1a3813b000900353e1dc2fe2775c",
+  "image_sha256": "eb568cf686ab754cabdb78135298d712ddbbe676f6efac9b72cab85bfb1dc122",
+  "producer_sha256": "dbd17d8298334f77d093e3e73b90477c69099ff49f7dc496f12b37336929d366",
+  "python": "3.11.15",
+  "matplotlib": "3.11.1",
+  "pandas": "3.0.5",
+  "numpy": "2.4.6",
+  "scope": "Visualization only in installed plotting environment. Numeric validation is separately run in .venv-policy."
+}

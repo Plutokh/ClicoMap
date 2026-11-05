@@ -1,0 +1,60 @@
+{
+  "corpus_sha256": "e7bcf5b5a0ecddbfb466f4aba4fff4c3563c4f91cba16363f0f697949b9c07ee",
+  "today": "2026-10-29",
+  "live_ai": false,
+  "code_head": "d14119c023f81f415afec68ced72dba0013b47ba",
+  "working_tree_diff_sha256": "403381e5a45178bd702bc58de273cc31c6231baab39bfa000ea7b0bf509e57a6",
+  "assistant_source_sha256": {
+    "__init__.py": "6738d49c576fe5dfd456a0897ba8fe85fb6619685f4952c4c50927c9de1bfab4",
+    "boiler.py": "67dbe8209ff60c546c2f3c2a56554a15d5b10e961fb9816afff283111b7666be",
+    "conversation.py": "e7201a69d1658b808e086ab07e620c8ff3879c48938f660fae9b912724c27c7d",
+    "conversation_models.py": "68badf7d95264c941a898e8c737678057fca41ed222de51aeac123e39d46b16e",
+    "conversation_parse.py": "6bafea704e16b6c6a86d72fc8e7ffb55b581a120bb319366d0db7bc2ef95fcd5",
+    "cooking.py": "dd108e641f8d7b391245ae5ab2b59107d1b2939c6d6516f1e487a096fa85dee1",
+    "decision_context.py": "ecdb30250ba0475820f0e4492412effc539e9f7e9cb2c070a44b2e4bc0413c78",
+    "demo.py": "269dbf9df8020cbb6f06b44efd23d711896ff597e857d54806300b3e2a00e5d2",
+    "engine.py": "32de2a650b159657fd394e8e5f79521c63b461f4bda09e510e0752677713f088",
+    "extraction_grounding.py": "67e92dd6138b3b913c431bcef4da8f85366918e4909c5ce523cb7be1b1654f31",
+    "farm_flux.py": "1f172f0753fcd56b70e5d77822c5cf88196a2937bb2e0f236d491f8449789e95",
+    "fixed_policy.py": "9317f919e65580015bcef11a0f4a9035e2a2667dbbfad5ef5117b2a8cae5ffa7",
+    "heating.py": "4dcf3b9e7fbebcd256987fa1e4ba1ed5b707657b3d5d4c41aa4b5e1c7cf9065a",
+    "indoor.py": "475ef6fa7a05e4f3055e580f6ac57259b5140ce701d666b75e3e963328db94d4",
+    "interpretation.py": "69c8f7909161b5f1d28b55c79f8d2223ee6e2c068a956e63c69365e323f2e92e",
+    "language.py": "bf19a3ad19a9713f92c562ebd5a6ccc9387b9d95b951fddad5e9032a52b7654a",
+    "novice_language.py": "669a51cf76c73908fe7f5eb45181a31d03c73813545624dd24ab2f46f9a7bb0c",
+    "policies.py": "b0bb3c2f11d227b11e0ef8a8fbc08978bb1e38fbab0501e2dc2f47cbaf214a10",
+    "policy_constraints.py": "87d9748b23b1ff6a2794efae58c5a6f01b26981f5ea7dfabc7a0538f2d22ce57",
+    "portfolio.py": "aefc163301a75c2b3bb6fc2503cfad1e11faf1a1314aadc7c3d1a00b57354c42",
+    "portfolio_parse.py": "78b70889d6f423caa8eaf52f9746219fd6dc8709d152cc16781acf5b02c3560b",
+    "provider.py": "d280f1da30004006db9049e42bc03604d90ee906259327169016cd691b4ba212",
+    "region_intake.py": "3279b3b9b61daae50c69e8239926e7982b537752590601c8eb7f09d2e7995c47",
+    "road_dust.py": "a318d4b855c2d0427d8cb7a4d0b0d97f56ab479d0f7dd35da81ca541c3e06f48",
+    "shore_power.py": "8944ace6286db0ab109e360066a272ec992019ed31bb61645f900093094c1de4",
+    "voc.py": "0eacd743ba7baab57642dc4d4cad4b6a3c25ebb4e49d82214a1fa1141d856b58"
+  },
+  "regions": 250,
+  "capss_rows": 18365,
+  "warnings": [],
+  "grading": "dispositions only; no automatic final success/accuracy rate",
+  "max_followups": 6,
+  "total": 144,
+  "exceptions": 0,
+  "first_dispositions": {
+    "clarification": 113,
+    "specialist_handoff": 31
+  },
+  "first_routes": {
+    "portfolio": 16,
+    "comparison": 20,
+    "None": 61,
+    "specialist": 31,
+    "shore": 10,
+    "voc": 5,
+    "indoor": 1
+  },
+  "continued_dispositions": {
+    "conditional_numeric": 7,
+    "needs_inputs_or_model": 106,
+    "specialist_handoff": 31
+  }
+}

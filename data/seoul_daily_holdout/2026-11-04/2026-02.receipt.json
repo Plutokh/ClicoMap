@@ -1,0 +1,16 @@
+{
+  "retrieved_at": "2026-11-04T00:36:48.693231+00:00",
+  "url": "https://cleanair.seoul.go.kr/statistics/period/day",
+  "request": {
+    "pollutantType": "pm25",
+    "searchYear": "2026",
+    "searchMonth": "02",
+    "searchDate": "202602",
+    "pageNum": 1,
+    "localCd": [],
+    "allLocalCdYn": "Y"
+  },
+  "sha256": "42cdcb4bb45360a9af2586ee2e4ca5f7c9a095ac28c2cfdcb692bc3affcfa7d1",
+  "bytes": 10055,
+  "status": 200
+}

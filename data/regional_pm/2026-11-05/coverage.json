@@ -1,0 +1,367 @@
+{
+  "years": [
+    {
+      "region": "26290",
+      "year": 2018,
+      "expected": 365,
+      "valid": 357
+    },
+    {
+      "region": "26290",
+      "year": 2019,
+      "expected": 365,
+      "valid": 360
+    },
+    {
+      "region": "26290",
+      "year": 2020,
+      "expected": 366,
+      "valid": 361
+    },
+    {
+      "region": "26290",
+      "year": 2021,
+      "expected": 365,
+      "valid": 358
+    },
+    {
+      "region": "26290",
+      "year": 2022,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "26290",
+      "year": 2023,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "26290",
+      "year": 2024,
+      "expected": 366,
+      "valid": 366
+    },
+    {
+      "region": "26290",
+      "year": 2025,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "26290",
+      "year": 2026,
+      "expected": 120,
+      "valid": 120
+    },
+    {
+      "region": "26440",
+      "year": 2018,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "26440",
+      "year": 2019,
+      "expected": 365,
+      "valid": 362
+    },
+    {
+      "region": "26440",
+      "year": 2020,
+      "expected": 366,
+      "valid": 366
+    },
+    {
+      "region": "26440",
+      "year": 2021,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "26440",
+      "year": 2022,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "26440",
+      "year": 2023,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "26440",
+      "year": 2024,
+      "expected": 366,
+      "valid": 366
+    },
+    {
+      "region": "26440",
+      "year": 2025,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "26440",
+      "year": 2026,
+      "expected": 120,
+      "valid": 120
+    },
+    {
+      "region": "31140",
+      "year": 2018,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "31140",
+      "year": 2019,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "31140",
+      "year": 2020,
+      "expected": 366,
+      "valid": 366
+    },
+    {
+      "region": "31140",
+      "year": 2021,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "31140",
+      "year": 2022,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "31140",
+      "year": 2023,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "31140",
+      "year": 2024,
+      "expected": 366,
+      "valid": 366
+    },
+    {
+      "region": "31140",
+      "year": 2025,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "31140",
+      "year": 2026,
+      "expected": 120,
+      "valid": 120
+    },
+    {
+      "region": "44270",
+      "year": 2018,
+      "expected": 365,
+      "valid": 355
+    },
+    {
+      "region": "44270",
+      "year": 2019,
+      "expected": 365,
+      "valid": 363
+    },
+    {
+      "region": "44270",
+      "year": 2020,
+      "expected": 366,
+      "valid": 364
+    },
+    {
+      "region": "44270",
+      "year": 2021,
+      "expected": 365,
+      "valid": 360
+    },
+    {
+      "region": "44270",
+      "year": 2022,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "44270",
+      "year": 2023,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "44270",
+      "year": 2024,
+      "expected": 366,
+      "valid": 366
+    },
+    {
+      "region": "44270",
+      "year": 2025,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "44270",
+      "year": 2026,
+      "expected": 120,
+      "valid": 120
+    },
+    {
+      "region": "44825",
+      "year": 2018,
+      "expected": 365,
+      "valid": 360
+    },
+    {
+      "region": "44825",
+      "year": 2019,
+      "expected": 365,
+      "valid": 357
+    },
+    {
+      "region": "44825",
+      "year": 2020,
+      "expected": 366,
+      "valid": 364
+    },
+    {
+      "region": "44825",
+      "year": 2021,
+      "expected": 365,
+      "valid": 362
+    },
+    {
+      "region": "44825",
+      "year": 2022,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "44825",
+      "year": 2023,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "44825",
+      "year": 2024,
+      "expected": 366,
+      "valid": 366
+    },
+    {
+      "region": "44825",
+      "year": 2025,
+      "expected": 365,
+      "valid": 362
+    },
+    {
+      "region": "44825",
+      "year": 2026,
+      "expected": 120,
+      "valid": 120
+    },
+    {
+      "region": "46130",
+      "year": 2018,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "46130",
+      "year": 2019,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "46130",
+      "year": 2020,
+      "expected": 366,
+      "valid": 364
+    },
+    {
+      "region": "46130",
+      "year": 2021,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "46130",
+      "year": 2022,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "46130",
+      "year": 2023,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "46130",
+      "year": 2024,
+      "expected": 366,
+      "valid": 366
+    },
+    {
+      "region": "46130",
+      "year": 2025,
+      "expected": 365,
+      "valid": 365
+    },
+    {
+      "region": "46130",
+      "year": 2026,
+      "expected": 120,
+      "valid": 120
+    }
+  ],
+  "omitted": [
+    {
+      "region": "44825",
+      "date": "2025-01-20",
+      "missing_observed": true,
+      "missing_legacy": true
+    },
+    {
+      "region": "44825",
+      "date": "2025-01-21",
+      "missing_observed": true,
+      "missing_legacy": true
+    },
+    {
+      "region": "44825",
+      "date": "2025-01-22",
+      "missing_observed": true,
+      "missing_legacy": true
+    },
+    {
+      "region": "44825",
+      "date": "2025-01-23",
+      "missing_observed": true,
+      "missing_legacy": true
+    },
+    {
+      "region": "44825",
+      "date": "2025-01-24",
+      "missing_observed": true,
+      "missing_legacy": false
+    }
+  ],
+  "counts": {
+    "2025": 2185,
+    "2026_Jan_Apr": 720,
+    "calibration": 1104
+  },
+  "targets_not_imputed": true,
+  "hourly_completeness_newly_verified": false
+}

@@ -121,3 +121,5 @@ def render(question):
         a.download_button('난방 용량 검토 보고서 HTML',html_report(doc),'heating-dispatch-report.html','text/html',key='hd_html')
         b.download_button('난방 용량 검토 계산 CSV',csv_report(doc),'heating-dispatch-results.csv','text/csv',key='hd_csv')
         c.download_button('난방 용량 검토 계산 JSON',dumps(doc),'heating-dispatch-result.json','application/json',key='hd_json')
+        from clicomap.dashboard.joint_heating import render as render_joint
+        render_joint(data,request)

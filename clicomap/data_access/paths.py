@@ -47,6 +47,12 @@ class DataPaths:
             return REPOSITORY / 'data/capss_inventory/2026-10-27/inventory_2020.json'
         return self.processed / 'capss_inventory_2020.json'
 
+    @property
+    def integrated_inventory(self):
+        if self.data_root == (REPOSITORY / 'clicomap/data').resolve():
+            return REPOSITORY / 'data/integrated_inventory/2026-10-27/inventory_2023_9.json'
+        return self.processed / 'integrated_inventory_2023_9.json'
+
     def output_path(self, relative):
         """Resolve an output inside this job's root without creating or writing it."""
         relative = Path(relative)

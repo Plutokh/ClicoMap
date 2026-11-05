@@ -1,0 +1,12 @@
+{
+  "version": "source_composition_amendment_v1",
+  "protocol_sha256": "1f4902a8819ca8bb5f7132a657d55fda90974c189f1b18a6ffd12347c370ca36",
+  "overrides": {
+    "S04": {
+      "0": {
+        "units": 0
+      }
+    }
+  },
+  "reason": "The V5 lag1 profile cannot provide new-unit effect inside this two-month horizon when monthly matching defers orders to month1. Before a minimum-payment constraint, zero orders are optimal; after minimum100000, two orders can be required despite zero in-window effect. Fix this expectation before product changes. Original protocol and before run remain frozen."
+}

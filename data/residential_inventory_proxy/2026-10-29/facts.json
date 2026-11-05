@@ -1,0 +1,53 @@
+{
+  "version": "residential_lng_inventory_facts_v1",
+  "source": {
+    "id": "capss_manual_vii",
+    "title": "국가 대기오염물질 배출량 산정방법 편람(VII)",
+    "url": "https://www.air.go.kr/article/view.do?articleId=491&boardId=8&currentPageNo=1&menuId=49",
+    "download_url": "https://www.air.go.kr/file/download.do?fileId=699",
+    "sha256": "fd84b21d6b0e54408e376ca027948a0355c65546d50a15b46ee0da1e08b7ed37",
+    "pdf_page": 54,
+    "printed_page": 26,
+    "table": "2-5",
+    "row": "비산업 연소-주거용시설-기타 / LNG",
+    "scc": "02020300",
+    "units": "kg / 1000m3 LNG",
+    "visually_verified": true,
+    "classification_pdf_page": 53,
+    "classification_printed_page": 25,
+    "classification_table": "2-4",
+    "original_redistributed": false,
+    "activity_boundary": "residential area-source other/LNG; not industrial boiler, power plant, SCR-equipped vehicle, LPG/oil or central1-3class boiler",
+    "calculation_equation": "E = activity * emission_factor * (1 - control_efficiency)"
+  },
+  "factors_kg_per_1000m3": {
+    "SOx": 0.01,
+    "VOC": 0.18,
+    "NH3": 0.051
+  },
+  "classification": "국가 인벤토리 산정용 기본 계수; 해당 가구·새 보일러의 전후 현장 실측이 아님",
+  "underlying_source_notes": {
+    "SOx": "원문 각주b:환경부2007 대기환경보전법 시행규칙 별표10",
+    "VOC": "원문 일반 출처:US EPA1995-2008 AP-42",
+    "NH3": "원문 각주d:US EPA1994 Development and Selection of Ammonia Emission Factors"
+  },
+  "required_scenario_assumptions": [
+    "효과 평가에 쓰는 기준·대안 연료량을 편람 활동도와 같은 LNG m3 부피 기준으로 해석한다. 실제 가구 계량기의 표준상태 환산을 검증한 것은 아니다.",
+    "세 물질은 전후 동일한 인벤토리 계수를 적용한다. 실제 장치 변경으로 단위 연료당 배출이 변하지 않는다는 검토 가정이다.",
+    "세 물질에 대한 별도 방지설비 처리효율CF는 전후0으로 놓는 시나리오다. 현장 방지효율을 확인한 값이 아니며 실제 추가 처리·NH3 slip이 있으면 이 기본 계수를 그대로 적용할 수 없다.",
+    "기존 교체 실험의NOx·CO·PM2.5·PM10계수를 이 기본 계수로 덮어쓰지 않는다.",
+    "연료량 변화에 따른 세 물질의 인벤토리 시나리오이며2차 생성·지역 농도·건강·실제 준수 판정을 의미하지 않는다."
+  ],
+  "unmodeled_species": [
+    "BC",
+    "TSP"
+  ],
+  "unverified_outcomes": [
+    "same_household_before_after",
+    "new_device_response",
+    "current_program_eligibility",
+    "secondary_pm_concentration",
+    "health_or_welfare",
+    "legal_compliance"
+  ]
+}

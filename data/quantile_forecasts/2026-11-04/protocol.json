@@ -1,0 +1,34 @@
+{
+  "train_end": "2024-06-30",
+  "calibration_start": "2024-07-01",
+  "calibration_end": "2024-12-31",
+  "periods": {
+    "2025": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "2026_Jan_Apr": [
+      "2026-01-01",
+      "2026-04-30"
+    ]
+  },
+  "tree": {
+    "max_iter": 100,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 80,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 59
+  },
+  "quantiles": [
+    0.05,
+    0.95
+  ],
+  "alpha": 0.1,
+  "threads": 4,
+  "sklearn": "1.9.0",
+  "correction": "per-region nonnegative split-conformal padding; finite-sample order statistic; chronological calibration, no exchangeability guarantee",
+  "interval_repair": "sort lower/upper and include separately trained point before calibration",
+  "gate": "Both periods: MAE noninferior, high-day coverage >= existing Timestral hybrid, interval score <= hybrid. Research only, no automatic promotion.",
+  "note": "All settings fixed before this fit. Both periods already inspected for earlier candidate research; not a fresh independent model-selection holdout."
+}

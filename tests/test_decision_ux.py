@@ -32,6 +32,10 @@ def download(app, name):
 def test_default_purpose_and_only_selected_workflow_widgets(app):
     fresh = AppTest.from_file(str(ROOT / 'clicomap/app.py'), default_timeout=90).run()
     assert not fresh.exception
+    # The public entry is now conversational; the existing advanced workspace
+    # remains available through the same top-level navigation.
+    fresh.radio(key='view_mode').set_value('Scenario').run()
+    assert not fresh.exception
     assert fresh.radio(key='pw_mode').value == 'long_term'
     assert [h.value for h in fresh.subheader if h.value[:1] in '1234'] == [
         '1. 투자 지역·평가연도와 현황', '2. A/B 투자 대안 구성',

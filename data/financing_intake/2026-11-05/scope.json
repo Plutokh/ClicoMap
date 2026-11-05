@@ -1,0 +1,21 @@
+{
+  "version": "financing_conversation_scope_v1",
+  "base_commit": "3e2a95c",
+  "no_engine_change": true,
+  "no_real_llm": true,
+  "acceptance": [
+    "explicit shares and scopes",
+    "source amounts and grant clocks remain declared",
+    "monthly vs total matching differ",
+    "minimum actual payments diagnosed",
+    "V5 effects survive finance",
+    "invalid or ambiguous corrections remain pending",
+    "cancel restores last calculated request",
+    "result report and history agree"
+  ],
+  "not_claimed": [
+    "actual field policy effects",
+    "live LLM extraction accuracy",
+    "new forecasting accuracy"
+  ]
+}

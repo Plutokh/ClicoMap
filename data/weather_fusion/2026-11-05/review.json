@@ -1,0 +1,80 @@
+{
+  "selected_on_2024H1": "timestral_known_both",
+  "promotion": false,
+  "promotion_failures": [
+    "outer_2025: 포함률과 구간 점수의 공동 개선 근거 부족",
+    "outer_2026_Jan_Apr: 포함률과 구간 점수의 공동 개선 근거 부족",
+    "outer_2026_May_Oct: 고농도 날짜 부족"
+  ],
+  "independent_verification": {
+    "metrics": 384,
+    "pairs_per_method": 2334,
+    "independent_calibration_ranks": 300,
+    "no_model_promotion": true
+  },
+  "original_protocol_unchanged": true,
+  "primary_model_count": 12,
+  "headline": [
+    {
+      "기간": "outer_2025",
+      "방법": "timestral_pm",
+      "지역·일 / 날짜": "1082 / 45",
+      "평균절대오차 µg/m³": "7.66",
+      "전체 포함률": "92.0%",
+      "35 초과 포함 / 관측": "104 / 134 (11일)",
+      "범위 평균 폭": "29.85",
+      "구간 점수 ↓": "44.39"
+    },
+    {
+      "기간": "outer_2025",
+      "방법": "timestral_known_both",
+      "지역·일 / 날짜": "1082 / 45",
+      "평균절대오차 µg/m³": "6.77",
+      "전체 포함률": "90.2%",
+      "35 초과 포함 / 관측": "92 / 134 (11일)",
+      "범위 평균 폭": "26.24",
+      "구간 점수 ↓": "40.31"
+    },
+    {
+      "기간": "outer_2026_Jan_Apr",
+      "방법": "timestral_pm",
+      "지역·일 / 날짜": "368 / 15",
+      "평균절대오차 µg/m³": "10.33",
+      "전체 포함률": "90.8%",
+      "35 초과 포함 / 관측": "92 / 126 (6일)",
+      "범위 평균 폭": "42.08",
+      "구간 점수 ↓": "51.58"
+    },
+    {
+      "기간": "outer_2026_Jan_Apr",
+      "방법": "timestral_known_both",
+      "지역·일 / 날짜": "368 / 15",
+      "평균절대오차 µg/m³": "9.09",
+      "전체 포함률": "97.6%",
+      "35 초과 포함 / 관측": "118 / 126 (6일)",
+      "범위 평균 폭": "38.20",
+      "구간 점수 ↓": "39.25"
+    },
+    {
+      "기간": "outer_2026_May_Oct",
+      "방법": "timestral_pm",
+      "지역·일 / 날짜": "574 / 23",
+      "평균절대오차 µg/m³": "4.42",
+      "전체 포함률": "97.0%",
+      "35 초과 포함 / 관측": "0 / 0 (0일)",
+      "범위 평균 폭": "22.47",
+      "구간 점수 ↓": "23.18"
+    },
+    {
+      "기간": "outer_2026_May_Oct",
+      "방법": "timestral_known_both",
+      "지역·일 / 날짜": "574 / 23",
+      "평균절대오차 µg/m³": "4.42",
+      "전체 포함률": "97.2%",
+      "35 초과 포함 / 관측": "0 / 0 (0일)",
+      "범위 평균 폭": "22.12",
+      "구간 점수 ↓": "22.70"
+    }
+  ],
+  "scope": "Retrospective conditional forecast, not blind/pretraining-certified/live/causal policy validation"
+}

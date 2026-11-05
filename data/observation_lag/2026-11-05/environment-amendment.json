@@ -1,0 +1,7 @@
+{
+  "recorded_at": "2026-11-04T22:49:02.565750+00:00",
+  "registered_contract_sha256": "9155bcd9083a08256d1e717fd1ce9392694455b2358f10aca580861142ea86f4",
+  "lazy_import_contract_sha256": "050aa41348fbb485b34d253bc09ca7229c25a9390f482cdd42ea52be97475a71",
+  "reason": "Move pandas and PM feature imports inside their two tabular functions so the NumPy-only horizon selector runs in the existing isolated Timestral environment. No math, model, split, selection, input, fitted parameters or scores changed; failure before inference preserved.",
+  "scores_inspected": false
+}

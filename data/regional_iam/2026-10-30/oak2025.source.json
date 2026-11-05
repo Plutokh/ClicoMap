@@ -1,0 +1,11 @@
+{
+  "id": "oak2025",
+  "url": "https://acp.copernicus.org/articles/25/3233/2025/",
+  "resolved_url": "https://acp.copernicus.org/articles/25/3233/2025/",
+  "status": 200,
+  "retrieved_at": "2026-10-29T16:12:05.836630+00:00",
+  "bytes": 397567,
+  "sha256": "49781f9c2623d90f52641fa5dbb560583cc0cf1de75b8b6ec4a1d1d192149d85",
+  "file": "oak2025.html",
+  "method": "public_GET"
+}

@@ -1,0 +1,64 @@
+{
+  "protocol": {
+    "block_days": 7,
+    "draws": 1000,
+    "seed": 61,
+    "method": "paired non-circular moving blocks of dates shared across all regions; regional summary matches comparison.json"
+  },
+  "periods": {
+    "2025": {
+      "mae": {
+        "quantile_minus_timestral_ci95": [
+          -0.14599199544126445,
+          0.1357926414358394
+        ]
+      },
+      "interval_score": {
+        "quantile_minus_timestral_ci95": [
+          -4.229469939998236,
+          -1.9414748951455012
+        ]
+      },
+      "high_coverage": {
+        "quantile_minus_timestral_ci95": [
+          -0.028742618174556117,
+          0.05086579683212343
+        ]
+      },
+      "high_bias": {
+        "quantile_minus_timestral_ci95": [
+          -1.626795977678511,
+          0.48236397077986476
+        ]
+      }
+    },
+    "2026_Jan_Apr": {
+      "mae": {
+        "quantile_minus_timestral_ci95": [
+          -0.5904100931958169,
+          0.07205069319302988
+        ]
+      },
+      "interval_score": {
+        "quantile_minus_timestral_ci95": [
+          -8.648194707308086,
+          -2.0349419698968387
+        ]
+      },
+      "high_coverage": {
+        "quantile_minus_timestral_ci95": [
+          -0.13841399835796386,
+          -0.030321766637689502
+        ]
+      },
+      "high_bias": {
+        "quantile_minus_timestral_ci95": [
+          -0.43073704150672426,
+          0.8478543154748348
+        ]
+      }
+    }
+  },
+  "forecast_sha256": "90a0ff1e3e5b57cfa1c1de28bb9e3f6311f20e445752712b3909c4ebc36aee3a",
+  "limitation": "Diagnostics on previously inspected periods; conditional on the frozen fits, chosen seven-day block length and recorded historical observations. Not a fresh model selection test or production guarantee."
+}

@@ -1,0 +1,51 @@
+{
+  "version": "financing_intake_verified_v1",
+  "flows": 8,
+  "turns": 54,
+  "numeric_results": 16,
+  "first_passed_flows": 6,
+  "first_passed_turns": 52,
+  "first_failures": [
+    {
+      "flow": "M04",
+      "text": "전액 집행 의무 대신 최소 집행",
+      "errors": [
+        "AssertionError: Expected result"
+      ]
+    },
+    {
+      "flow": "M08",
+      "text": "모든 재원은 설치비와 운영비 모두 사용 가능",
+      "errors": [
+        "AssertionError: Expected result"
+      ]
+    }
+  ],
+  "maximum_finance_residual_krw": 0.0,
+  "maximum_effect_roundoff_kg": 9.094947017729282e-13,
+  "example": {
+    "budget_krw": 500000000,
+    "payment_krw": 499800000,
+    "minimum_shortfall_krw": 200000,
+    "status": "diagnostic_no_feasible_plan"
+  },
+  "unchanged_native_engines": {
+    "clicomap/planning/policy_pathways.py": "32054e41d7258830c9a600de4cf3c35559b79aa25185cc1a1c8b85d1c950b80c",
+    "clicomap/planning/policy_pathways_v2.py": "9b5b90649911a44675d1819f67dd0addc403d89d536e76d393bf4afc97b3d737",
+    "clicomap/planning/policy_pathways_v3.py": "c46960a37ec97847279d763ecf9bb4524c135fa4c6224bbef49807734106f856",
+    "clicomap/planning/policy_pathways_v4.py": "97072e2e6409334e06ca1fbc8d9a075af8943d77a1d5638bbcbaaffa76d4b03c",
+    "clicomap/planning/policy_pathways_v5.py": "6733c53d6118350ea6b213b0b036dc21a76a5e8b71a92d197418207ecb1be6df",
+    "clicomap/planning/financing_contracts.py": "6971428e4c2b35bf213438c9fc92d89712ad4df2da80b31d7ae638853e3a8227",
+    "clicomap/planning/financing_constraints.py": "a2988cb1f4d8538803fcf19962aae9c114cfa34f85928ff259f202315ccaf321",
+    "clicomap/planning/funding_accounts.py": "e5179929f7bc52deef6160e85b4ea35137310fbf6c42215ce144f9387930ef0b"
+  },
+  "actual_llm_api_calls": 0,
+  "trained_or_promoted": false,
+  "files": {
+    "protocol.json": "f4744e37f9eca726ca26dfdee8d5e99d7a3100b6f669b678a2752f4dbb56c419",
+    "scope.json": "7111661b1777436d5a36b4a9c6291b703c3455af35e036f53fb5d3c65684ba6f",
+    "before-source-intake.py": "a07f5335d60bc6df6a41bf5aa42c5e23baa6843da4acc8b5f7321c19167d2fbf",
+    "first.json": "0c6661dbb00730b630f6a6f8de76854b6ed198102b672706d830fd61926d1be1",
+    "final.json": "1cf5f5555495c6005981568243d608f1d4e5325965b4e9fbe6f86468797495a5"
+  }
+}

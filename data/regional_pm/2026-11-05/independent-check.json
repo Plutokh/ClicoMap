@@ -1,0 +1,15 @@
+{
+  "regions": 6,
+  "evaluation_pairs": 2905,
+  "calibration_pairs": 1104,
+  "forecast_rows": 26145,
+  "raw_rows": 32072,
+  "independently_checked_scores": 504,
+  "independently_checked_alerts": 252,
+  "maximum_scalar_difference": 8.526512829121202e-14,
+  "exact_context_calendar_replayed": true,
+  "frozen_weather_replayed": true,
+  "actual_llm_calls": 0,
+  "default_changed": false,
+  "policy_causal_effect_validated": false
+}

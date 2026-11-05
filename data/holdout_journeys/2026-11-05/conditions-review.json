@@ -1,0 +1,151 @@
+{
+  "version": "posthoc_compiled_condition_review_v1",
+  "receipt_sha256": "0ec5612031677f9823afa36ba19d0c3f422b828372bb5a8262dc77f1ad279e2f",
+  "scope": "Additional post-replay condition assertions derived from the written questions. Not part of the preregistered74-turn success criterion and not empirical policy validation.",
+  "checks": [
+    {
+      "condition": "P01 bus allowed installation slots retained / 공개 참고 근거로 계획 만들기",
+      "passed": true
+    },
+    {
+      "condition": "P01 bus no orders outside selected months / 공개 참고 근거로 계획 만들기",
+      "passed": true
+    },
+    {
+      "condition": "P01 boiler allowed installation slots retained / 공개 참고 근거로 계획 만들기",
+      "passed": true
+    },
+    {
+      "condition": "P01 boiler no orders outside selected months / 공개 참고 근거로 계획 만들기",
+      "passed": true
+    },
+    {
+      "condition": "P01 bus allowed installation slots retained / 버스 효과지연4개월",
+      "passed": true
+    },
+    {
+      "condition": "P01 bus no orders outside selected months / 버스 효과지연4개월",
+      "passed": true
+    },
+    {
+      "condition": "P01 boiler allowed installation slots retained / 버스 효과지연4개월",
+      "passed": true
+    },
+    {
+      "condition": "P01 boiler no orders outside selected months / 버스 효과지연4개월",
+      "passed": true
+    },
+    {
+      "condition": "P01 bus allowed installation slots retained / 보일러 효과지연3개월",
+      "passed": true
+    },
+    {
+      "condition": "P01 bus no orders outside selected months / 보일러 효과지연3개월",
+      "passed": true
+    },
+    {
+      "condition": "P01 boiler allowed installation slots retained / 보일러 효과지연3개월",
+      "passed": true
+    },
+    {
+      "condition": "P01 boiler no orders outside selected months / 보일러 효과지연3개월",
+      "passed": true
+    },
+    {
+      "condition": "P02 boiler participation50% / 공개 참고 근거로 계획 만들기",
+      "passed": true
+    },
+    {
+      "condition": "P02 bus summer duty0% / 공개 참고 근거로 계획 만들기",
+      "passed": true
+    },
+    {
+      "condition": "P02 stock30 applies to actual orders / 공개 참고 근거로 계획 만들기",
+      "passed": true
+    },
+    {
+      "condition": "P02 boiler participation50% / 버스 효과지연4개월",
+      "passed": true
+    },
+    {
+      "condition": "P02 bus summer duty0% / 버스 효과지연4개월",
+      "passed": true
+    },
+    {
+      "condition": "P02 stock30 applies to actual orders / 버스 효과지연4개월",
+      "passed": true
+    },
+    {
+      "condition": "P03 existing assets retain declared age/activity / 공개 참고 근거로 계획 만들기",
+      "passed": true
+    },
+    {
+      "condition": "P03 existing base lag remains0 / 공개 참고 근거로 계획 만들기",
+      "passed": true
+    },
+    {
+      "condition": "P03 existing assets retain declared age/activity / 신규 설치분만",
+      "passed": true
+    },
+    {
+      "condition": "P03 existing base lag remains0 / 신규 설치분만",
+      "passed": true
+    },
+    {
+      "condition": "P03 existing assets retain declared age/activity / 2028년3월부터 버스 신규 설치분 상승 시간상수2개월",
+      "passed": true
+    },
+    {
+      "condition": "P03 existing base lag remains0 / 2028년3월부터 버스 신규 설치분 상승 시간상수2개월",
+      "passed": true
+    },
+    {
+      "condition": "P03 future new-order ramp2 applies from month14",
+      "passed": true
+    },
+    {
+      "condition": "P04 updated future performance preserves first12 committed orders",
+      "passed": true
+    },
+    {
+      "condition": "P04 failed versus passed performance branch changes total available spending",
+      "passed": true
+    },
+    {
+      "condition": "P05 first-year spending caps8억/2억 retained",
+      "passed": true
+    },
+    {
+      "condition": "P05 fixed fee10000 every month / 보일러 전체 기간 대당 월 고정 관리비1만원",
+      "passed": true
+    },
+    {
+      "condition": "P05 caps retained after fee/delay / 보일러 전체 기간 대당 월 고정 관리비1만원",
+      "passed": true
+    },
+    {
+      "condition": "P05 fixed fee10000 every month / 보일러 효과지연3개월",
+      "passed": true
+    },
+    {
+      "condition": "P05 caps retained after fee/delay / 보일러 효과지연3개월",
+      "passed": true
+    },
+    {
+      "condition": "P06 corrected March duty80% only",
+      "passed": true
+    },
+    {
+      "condition": "P06 grants remain10억/20억",
+      "passed": true
+    },
+    {
+      "condition": "P07 unsupported constraints never produce an implicit relaxed optimum",
+      "passed": true
+    },
+    {
+      "condition": "P08 unsupported constraints never produce an implicit relaxed optimum",
+      "passed": true
+    }
+  ]
+}

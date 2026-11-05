@@ -1,0 +1,16 @@
+{
+  "version": "question_audit_artifacts_v1",
+  "files": {
+    "accuracy.csv": "e825aaa04b5c630d39993ad5008acfe368284a926da772e2bab78404802f7dae",
+    "accuracy.json": "4b2434ea46f27360bc8287e5a331684dd14a154dad051c382e521f457317d7d6",
+    "after-final.json": "94118fcc392205f1b3d4a7987ee88509fd5f7dd55c56880591f686b94e355439",
+    "after-first.json": "943deab7fda64af24d8fcb9f078a2c5b5480d6acf45fb328d747693cd770dc3a",
+    "before.json": "910ddd15e61d77509700bbd7845a52485c33172ce3e7ed92f0b8f08073318180",
+    "over35_dates.csv": "4bc962f4e3af464f25e8776326297ccf0403ecb9b232b462cd0b651a03d6568c",
+    "protocol.json": "02bf4bdb30aca43f5e1a5b491059c0a30df0aaf0395320a5fab04802310d653f",
+    "regional_accuracy.csv": "2238fc3ccc87f68279b240226b6259b98999d06bbe922074dae777a1c35b9834",
+    "review.html": "939fcda6bd03c2267f268586bab35941adffb36bf3775b976c8575c802330797"
+  },
+  "report_producer_sha256": "66d851d63599b46c3fdb394359df1a74a7e39cc7bb416924cec27cfee3141a04",
+  "accuracy_producer_sha256": "175f06c7a28a46a32fb4eed63d32e355dd2ea5c4dc054100db4dd0dfa066d762"
+}

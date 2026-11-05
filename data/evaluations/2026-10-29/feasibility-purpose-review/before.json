@@ -1,0 +1,698 @@
+{
+  "question_sha256": "52c57809b35a0da64de909656a72c22a484479b4524b81a16d37e4a916746f04",
+  "live_ai": false,
+  "warnings": [],
+  "code_head": "00b0d0fa0f08fdce839877424ff8473d9e49cf45",
+  "records": [
+    {
+      "id": "F01",
+      "question": "NOx를200kg 이상 줄이고 SOx는 늘지 않는 정책 조합이 가능한가요?",
+      "expect": "feasibility",
+      "answer": "어느 시도·시군구의 정책을 검토할까요?",
+      "fields": {
+        "nox_minimum_tonnes": 0.2,
+        "sox_minimum_tonnes": 0.0,
+        "view_purpose": "budget"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "어느 시도·시군구의 정책을 검토할까요?",
+        "choices": [
+          "서울 강남구",
+          "부산 해운대구",
+          "울산 남구"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F02",
+      "question": "서울 강남구에서3년간 NOx200kg 이상 줄이면서 SOx가 증가하지 않는 대안이 있나요?",
+      "expect": "feasibility",
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.2,
+        "sox_minimum_tonnes": 0.0
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F03",
+      "question": "울산 남구 예산5천만원으로1년간 NOx100kg 이상과 PM2.5 비증가를 동시에 충족할 방법이 있을까요?",
+      "expect": "feasibility",
+      "answer": "어느 정도의 NOx 순감축 목표를 가정할까요? 물질마다 효과가 다르므로 다른 물질에는 자동 복사하지 않습니다. 설명용 가정을 선택하면 NOx 목표10%·20%, 초기비5·10백만원, 반복 운영비5·8백만원, 절감액0으로 비교하고 나머지는 미평가로 둡니다.",
+      "fields": {
+        "region": "31140",
+        "budget_million": 50.0,
+        "years": 1.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1
+      },
+      "route": "comparison",
+      "clarification": {
+        "prompt": "어느 정도의 NOx 순감축 목표를 가정할까요? 물질마다 효과가 다르므로 다른 물질에는 자동 복사하지 않습니다. 설명용 가정을 선택하면 NOx 목표10%·20%, 초기비5·10백만원, 반복 운영비5·8백만원, 절감액0으로 비교하고 나머지는 미평가로 둡니다.",
+        "choices": [
+          "설명용 목표·비용 가정 사용",
+          "감축 목표를 직접 입력할게요"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F04",
+      "question": "강남구에서 NOx100kg 이상을 줄이고 SOx는 늘지 않는 계획을 실행할 수 있을까요?",
+      "expect": "feasibility",
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "region": "11680",
+        "nox_minimum_tonnes": 0.1,
+        "sox_minimum_tonnes": 0.0
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F05",
+      "question": "서울 강남구에서 NOx200kg과 PM2.5 1kg을 동시에 줄이는 단일 정책이 있나요?",
+      "expect": "feasibility",
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "region": "11680"
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F06",
+      "question": "예산1억원 이하에서 NOx200kg 목표와 SOx 비증가 조건에 맞는 조합이 존재하나요?",
+      "expect": "feasibility",
+      "answer": "어느 시도·시군구의 정책을 검토할까요?",
+      "fields": {
+        "budget_million": 100.0,
+        "view_purpose": "budget"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "어느 시도·시군구의 정책을 검토할까요?",
+        "choices": [
+          "서울 강남구",
+          "부산 해운대구",
+          "울산 남구"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F07",
+      "question": "대기오염물질 NOx100kg 이상과 SOx 비증가를 달성할 수 있는 대안이 가능한지 확인해줘.",
+      "expect": "feasibility",
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "nox_minimum_tonnes": 0.1
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F08",
+      "question": "부산 사상구 3년 NOx100kg 이상과 PM2.5 1kg 이상을 동시에 만족하는 정책이 있습니까?",
+      "expect": "feasibility",
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "region": "26530",
+        "years": 3.0,
+        "group": "long",
+        "nox_minimum_tonnes": 0.1,
+        "pm25_minimum_tonnes": 0.001
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F09",
+      "question": "경기도 포천시3년 동안 NOx200kg SOx 비증가 목표에 맞는 방법을 찾을 수 있어요?",
+      "expect": "feasibility",
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "region": "41650",
+        "years": 3.0,
+        "group": "long"
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F10",
+      "question": "NOx200kg 이상 감축하고 SOx가 늘지 않는 정책이 하나라도 가능할까?",
+      "expect": "feasibility",
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "nox_minimum_tonnes": 0.2,
+        "sox_minimum_tonnes": 0.0
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F11",
+      "question": "NOx200kg 이상 SOx 비증가 조건을 만족할 수 있는 단일안과 복합안이 있나요?",
+      "expect": "feasibility",
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "nox_minimum_tonnes": 0.2,
+        "view_purpose": "comparison"
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F12",
+      "question": "서울 강남구에서3년 동안 NOx100kg을 감축할 수 있는 보일러 지원안이 있나요?",
+      "expect": "feasibility",
+      "answer": "무엇을 우선해서 줄일까요? 서로 다른 물질의 톤수를 더하지 않습니다.",
+      "fields": {
+        "region": "11680",
+        "years": 3.0,
+        "group": "long",
+        "execution_focus": "boiler",
+        "funding_mode": "earmarked_calendar_v1",
+        "calendar_mode": "execution_v1",
+        "view_purpose": "budget"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "무엇을 우선해서 줄일까요? 서로 다른 물질의 톤수를 더하지 않습니다.",
+        "choices": [
+          "NOx 우선",
+          "직접 PM2.5 우선"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F13",
+      "question": "예산5천만원으로 NOx100kg 이상과 SOx 비증가를 지킬 정책안이 불가능한가요?",
+      "expect": "feasibility",
+      "answer": "며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?",
+      "fields": {
+        "budget_million": 50.0,
+        "nox_minimum_tonnes": 0.1
+      },
+      "route": "comparison",
+      "clarification": {
+        "prompt": "며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?",
+        "choices": [
+          "단기 실행으로 검토",
+          "장기 투자로 검토"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F14",
+      "question": "NOx200kg 이상 SOx 비증가라는 조건에 맞는 정책을 찾을 수 있는지 알려줘.",
+      "expect": "feasibility",
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "nox_minimum_tonnes": 0.2
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F15",
+      "question": "대형 버스 장치만으로 NOx200kg과 SOx 비증가 목표를 충족할 수 있을까요?",
+      "expect": "feasibility",
+      "answer": "어느 시도·시군구의 실행 계획을 검토할까요?",
+      "fields": {
+        "execution_focus": "vehicle",
+        "funding_mode": "earmarked_calendar_v1",
+        "boiler_capacity": 0.0,
+        "mix_mode": "single",
+        "calendar_mode": "execution_v1",
+        "view_purpose": "budget"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "어느 시도·시군구의 실행 계획을 검토할까요?",
+        "choices": [
+          "서울 강남구",
+          "울산 남구"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F16",
+      "question": "서울 강남구에서 NOx200kg 줄이고 SOx 비증가를 만족하는 것이 현실적으로 가능한지 봐줘.",
+      "expect": "feasibility",
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "region": "11680"
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F17",
+      "question": "NOx200kg SOx 비증가 조건에서 필요한 최소 공공지원금을 계산해줘.",
+      "expect": null,
+      "answer": "어느 시도·시군구의 필요한 지원규모를 검토할까요?",
+      "fields": {
+        "view_purpose": "target",
+        "objective": "min_cost",
+        "portfolio_goal": "SOx",
+        "support_mode": "requirements_v1"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "어느 시도·시군구의 필요한 지원규모를 검토할까요?",
+        "choices": [
+          "서울 강남구",
+          "울산 남구"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F18",
+      "question": "강남구3년 예산1억원으로 NOx와 SOx를 고려하면서 NOx 감축을 최대화해줘.",
+      "expect": null,
+      "answer": "어느 지역의 정책인가요? 시도와 시군구를 함께 알려주세요.",
+      "fields": {
+        "budget_million": 100.0,
+        "years": 3.0,
+        "group": "long"
+      },
+      "route": "comparison",
+      "clarification": {
+        "prompt": "어느 지역의 정책인가요? 시도와 시군구를 함께 알려주세요.",
+        "choices": [
+          "서울 강남구",
+          "울산 남구",
+          "부산 해운대구"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F19",
+      "question": "서울 강남구 보일러 지원에5천만원이면 몇 가구 지원 가능한가요?",
+      "expect": null,
+      "answer": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+      "fields": {
+        "region": "11680",
+        "quantity_mode": "support_count_v1",
+        "budget_million": 50.0,
+        "view_purpose": "capacity",
+        "execution_focus": "boiler",
+        "funding_mode": "earmarked_calendar_v1"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "2025년 강남구 공개표의 대당60만원을 신규 사업 설계에 써서1가구에 보일러1대씩 지원하는 예산상 상한을 계산할까요? 현재 신청 가능한 공고·실제 잔여 재원·지원 적격 가구 수와 전체 설치비를 확인한 결과는 아닙니다.",
+        "choices": [
+          "과거 지원단가로 신규 사업 물량 계산"
+        ],
+        "reason": "지원 물량 질문에는 감축 목표·기간·가스 사용량을 추가하지 않습니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F20",
+      "question": "작년 강남구 보일러 사업이 NOx를100kg 줄이는 데 실제로 성공했나요?",
+      "expect": null,
+      "answer": "평가할 연수(1~3년),1~36개월 또는 실제 시작·종료일을 알려주세요.",
+      "fields": {
+        "region": "11680",
+        "execution_focus": "boiler",
+        "funding_mode": "earmarked_calendar_v1",
+        "portfolio_goal": "NOx",
+        "calendar_mode": "execution_v1",
+        "view_purpose": "budget"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "평가할 연수(1~3년),1~36개월 또는 실제 시작·종료일을 알려주세요.",
+        "choices": [],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F21",
+      "question": "NOx100kg을 줄이면 비용이 얼마나 드는지 알려줘.",
+      "expect": null,
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {},
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F22",
+      "question": "NOx와 SOx를 같이 줄이면 효과를 단순히 더할 수 있나요?",
+      "expect": null,
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {},
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F23",
+      "question": "NOx100kg을 줄일 수 있는지 말고 가장 적은 지원금으로 줄여줘.",
+      "expect": null,
+      "answer": "어느 시도·시군구의 필요한 지원규모를 검토할까요?",
+      "fields": {
+        "view_purpose": "target",
+        "objective": "min_cost",
+        "support_mode": "requirements_v1"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "어느 시도·시군구의 필요한 지원규모를 검토할까요?",
+        "choices": [
+          "서울 강남구",
+          "울산 남구"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F24",
+      "question": "예산이 없어도 계산할 수 있나요?",
+      "expect": null,
+      "answer": "며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?",
+      "fields": {},
+      "route": "comparison",
+      "clarification": {
+        "prompt": "며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?",
+        "choices": [
+          "단기 실행으로 검토",
+          "장기 투자로 검토"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F25",
+      "question": "서울 강남구의 보일러100대를 바꾸면 NOx가 얼마나 줄어드나요?",
+      "expect": null,
+      "answer": "지정한 대수의 효과를 평가할 연수(1~3년)를 알려주세요. 예산 없이도 효과와 필요한 지원예약액을 계산할 수 있습니다.",
+      "fields": {
+        "specialist_kind": "boiler",
+        "region": "11680",
+        "view_purpose": "effects",
+        "boiler_quantity": 100.0,
+        "execution_mode": "fixed",
+        "portfolio_goal": "NOx"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "지정한 대수의 효과를 평가할 연수(1~3년)를 알려주세요. 예산 없이도 효과와 필요한 지원예약액을 계산할 수 있습니다.",
+        "choices": [
+          "1년 투자로 검토",
+          "3년 투자로 검토"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F26",
+      "question": "NOx100kg 감축과 SOx 비증가가 가능한지 검토하고 가능하면 PM2.5 감축량을 최대화해줘.",
+      "expect": null,
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {},
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F27",
+      "question": "NOx200kg SOx 비증가 조건으로 과거 정책 효과가 실제로 발생했는지 확인해주세요.",
+      "expect": null,
+      "answer": "이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+      "fields": {
+        "specialist_kind": "history",
+        "view_purpose": "evidence"
+      },
+      "route": "specialist",
+      "clarification": {
+        "prompt": "이 질문은 분야별 세부 모델의 조건으로 검토할 수 있습니다. 같은 질문으로 세부 모델을 열거나 필요한 조건을 이어서 설명해 주세요.",
+        "choices": [],
+        "reason": "서로 다른 물리량을 NOx 후보 순위로 자동 치환하지 않습니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F28",
+      "question": "NOx200kg 이상 SOx 비증가가 가능한 사업장의 실제 현장 측정 결과만 보여주세요.",
+      "expect": null,
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "policy": "industrial_operation",
+        "nox_minimum_tonnes": 0.2
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F29",
+      "question": "100가구 보일러 신청자 중 몇 가구가 지원 적격인가요?",
+      "expect": null,
+      "answer": "어느 시도·시군구의 지원사업인가요?",
+      "fields": {
+        "quantity_mode": "support_count_v1",
+        "view_purpose": "capacity",
+        "execution_focus": "boiler",
+        "funding_mode": "earmarked_calendar_v1"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "어느 시도·시군구의 지원사업인가요?",
+        "choices": [
+          "서울 강남구",
+          "부산 해운대구",
+          "울산 남구"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F30",
+      "question": "SOx와 NOx를 낮추기 위한 정책에는 무엇이 있나요?",
+      "expect": null,
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {},
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F31",
+      "question": "1년 후 NOx 농도가200kg만큼 감소할 수 있나요?",
+      "expect": null,
+      "answer": "예산 안에서 실행할 정책 조합을 찾거나, 감축 목표에 필요한 지원금과 단기 대응책을 비교할 수 있습니다. 공개자료·계산값·가정과 과거 관측을 구분해 보여드립니다. 어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+      "fields": {
+        "years": 1.0,
+        "group": "long"
+      },
+      "route": null,
+      "clarification": {
+        "prompt": "어떤 정책을 검토하고 계신가요? 지역·기간·알고 싶은 결과를 편하게 적어주세요.",
+        "choices": [
+          "예산에 맞는 정책 조합을 추천해줘",
+          "NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘",
+          "차량 운행제한과 사업장 가동조정을 비교해줘",
+          "정책 효과의 근거와 과거 관측을 확인하고 싶어요"
+        ],
+        "reason": "검토 목적에 맞춰 지역·기간·예산부터 확인합니다."
+      },
+      "result_kind": null
+    },
+    {
+      "id": "F32",
+      "question": "초미세먼지1톤을 줄이되 예산5천만원으로 가장 많은 편익을 주는 정책을 골라줘.",
+      "expect": null,
+      "answer": "어느 시도·시군구의 정책을 검토할까요?",
+      "fields": {
+        "budget_million": 50.0,
+        "view_purpose": "budget"
+      },
+      "route": "portfolio",
+      "clarification": {
+        "prompt": "어느 시도·시군구의 정책을 검토할까요?",
+        "choices": [
+          "서울 강남구",
+          "부산 해운대구",
+          "울산 남구"
+        ],
+        "reason": "계산에 필요한 조건을 확인합니다."
+      },
+      "result_kind": null
+    }
+  ]
+}

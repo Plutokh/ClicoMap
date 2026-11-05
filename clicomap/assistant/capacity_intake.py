@@ -1,0 +1,129 @@
+"""Local support-count purpose and monetary roles; no model parameters invented."""
+import re
+from clicomap.assistant.extraction_grounding import NUM,MONEY_NUM,number_value
+from clicomap.assistant.scope_waivers import affirmative_tail
+
+TEXT={'quantity_mode','quantity_basis','quantity_scope'}
+NUMBERS={'unit_support_krw'}
+LABELS={'quantity_mode':'지원 물량 질문의 계산 목적','quantity_basis':'신규 사업 설계의 단가 확인','quantity_scope':'기존 평가 기준과 지원 물량의 구분','unit_support_krw':'신규 설계 대당 공공지원금'}
+REFERENCE='과거 지원단가로 신규 사업 물량 계산'
+DESIGN_UNIT='입력한 지원단가로 신규 사업 물량 계산'
+FINANCIAL_ONLY='원래 평가 기준과 별도로 지원 물량만 검토'
+PUBLIC_EFFECT_COST='효과 계산과 지원금을 공개 지원표로 별도 검토'
+
+
+def current_program_query(text):
+    return bool(re.search(r'지금\s*신청|현재\s*(?:신청|공고|지원\s*사업)|잔여\s*(?:재원|물량)|실제.{0,12}(?:수혜|지원받은|지원한)\s*(?:가구|대수)',text))
+
+
+def unit_reply(text):
+    match=re.fullmatch(r'\s*(?:(?:대당|가구당|지원\s*단가)\s*)?(?:지원금\s*)?('+MONEY_NUM+r')\s*원\s*(?:으로|로|입니다|이에요|예요)?\s*[.!]?\s*',text)
+    return None if match is None else number_value(match[1])
+
+
+def validate(fields):
+    import math
+    for key,allowed in [('quantity_mode',{'support_count_v1','effects_requested'}),('quantity_basis',{'design_confirmed','current_program_requested'}),('quantity_scope',{'financial_only_confirmed'})]:
+        if key in fields and fields[key] not in allowed:raise ValueError('지원 물량 질문의 계산 범위를 확인하세요.')
+    if 'unit_support_krw' in fields:
+        value=fields['unit_support_krw']
+        if type(value) not in (int,float) or not math.isfinite(value) or not float(value).is_integer() or not 0<value<=1_000_000_000:raise ValueError('대당 지원금은1~10억의 정수 원 단위입니다.')
+
+
+def _active(text,pattern):
+    for m in re.finditer(pattern,text,re.I):
+        tail=text[m.end():m.end()+28]
+        # A question merely mentioning a constraint is not its waiver.
+        if affirmative_tail(text,m.end()):continue
+        if re.match(r'\s*(?:은|는|을|를|이|가|도)?\s*(?:필요\s*없|묻지\s*않|말고|빼고|아니라|아니고)',tail):continue
+        return True
+    return False
+
+
+def extract(text,*,context=False):
+    if text in (REFERENCE,DESIGN_UNIT,FINANCIAL_ONLY):
+        key,value=('quantity_basis','design_confirmed') if text in (REFERENCE,DESIGN_UNIT) else ('quantity_scope','financial_only_confirmed')
+        return {'quantity_mode':'support_count_v1',key:value},dict(count_purpose=True,leave_count=False,past=False,joint_request=False)
+    quantity=bool(re.search(r'몇\s*(?:가구|대|집|곳)|(?:지원\s*)?가능\s*(?:가구|물량|대수)|지원\s*가능\s*가구\s*수|얼마나\s*많은\s*(?:가구|집)|최대\s*물량',text))
+    count_purpose=quantity and bool(re.search(r'지원|교체|도입|보조|장치|신청|도울|보일러|사업\s*예산',text))
+    count_purpose=count_purpose or context and bool(re.search(r'신청|적격|계획|지원\s*단가|대당|가구당|예산|지원금',text))
+    past=bool(re.search(r'작년|지난해|지난\s*사업|실제로?\s*몇|몇\s*가구를?\s*지원했|과거',text)) and not re.search(r'(?:신규|새)\s*사업.{0,20}설계|과거.{0,20}단가.{0,20}(?:참고|사용)',text)
+    effects=_active(text,r'감축량|순감축|몇\s*(?:kg|톤)|NOx|PM\s*2\.5|SOx|B/C|건강\s*편익|사회적\s*편익|효과')
+    # A later request for physical effects leaves the count-only purpose.
+    leave=bool(context and effects and not count_purpose)
+    if past or effects or not count_purpose:return {},dict(count_purpose=False,leave_count=leave,past=past,joint_request=quantity and effects)
+    fields={'quantity_mode':'support_count_v1'}
+    if current_program_query(text):fields['quantity_basis']='current_program_requested'
+    # These are user-designed public support amounts; an installation price
+    # and an existing program entitlement are never inferred from them.
+    matches=list(re.finditer(r'(?:한\s*대당|대당|가구당|(?:공공\s*)?지원\s*단가)\s*(?:를|을|은|는|이|가)?\s*(?:공공\s*)?(?:지원금(?:을|은|이)?|보조금(?:을|은|이)?)?\s*('+NUM+r')\s*(만|천)?\s*원',text))
+    values=[number_value(m[1])*({'만':10000,'천':1000}.get(m[2],1)) for m in matches]
+    ambiguous=len(set(values))>1 or any(re.match(r'\s*(?:이|가)?\s*(?:아니고|아니라|대신|말고|→)',text[m.end():m.end()+16]) or re.search(r'모르|맞는지|맞나요|불확실',text[m.end():m.end()+22]) for m in matches)
+    if values and not ambiguous:fields['unit_support_krw']=values[0]
+    budget_ambiguity=bool(re.search('('+MONEY_NUM+r')\s*(?:원)?\s*(?:~|에서|부터)\s*('+MONEY_NUM+r')\s*원',text))
+    if not ambiguous and not budget_ambiguity:
+        # Remove only explicitly labelled unit-price spans before looking for
+        # one separate spending amount, never treating the unit price as total.
+        remaining=text
+        for m in reversed(matches):remaining=remaining[:m.start()]+' '+remaining[m.end():]
+        from clicomap.assistant.novice_language import budget
+        from clicomap.assistant.funding_intake import extract as fiscal_extract
+        _,roles=fiscal_extract(text)
+        total=budget(re.sub(r'원\s*이면','원으로',remaining))
+        if total is not None and (not roles['money_roles'] or roles['aggregate_present']):fields['budget_million']=total
+    role_rechecks=[]
+    patterns={'boiler_capacity':r'(?:지원\s*)?적격\s*(?:가구|대수|보일러)?\s*(?:상한|최대)?\s*(?:는|은|가|이|을|를)?\s*('+NUM+r')\s*(?:가구|대|집)',
+        'boiler_quantity':r'(?:지원\s*)?(?:계획|목표)\s*(?:은|는|이|가|을|를)?\s*('+NUM+r')\s*가구',
+        'boiler_applicants':r'(?:신청|참여)\s*(?:가구\s*수|가구|대수)?\s*(?:는|은|가|이|을|를)?\s*('+NUM+r')\s*(?:가구|집|대)'}
+    for key,pattern in patterns.items():
+        roles=list(re.finditer(pattern,text));values=[number_value(m[1]) for m in roles]
+        if len(set(values))>1 or any(re.match(r'\s*(?:에서|~|말고|아니라|아니고|대신|→)',text[m.end():m.end()+18]) for m in roles):role_rechecks.append(key)
+        elif values:fields[key]=values[0]
+    if 'boiler_applicants' in fields:fields['uptake_basis']='needs_recheck'
+    return fields,dict(count_purpose=True,leave_count=False,past=False,joint_request=False,unit_ambiguity=ambiguous,budget_ambiguity=budget_ambiguity,role_rechecks=role_rechecks)
+
+
+def guard(fields,question):
+    """Explain unsupported meanings before asking a boiler quantity horizon."""
+    if current_program_query(question):
+        return '현재 신청 가능한 사업과 잔여 재원은 확인 전입니다. 과거 단가를 신규 사업 설계의 참고값으로 쓰는 예산상 물량 계산은 별도로 가능합니다.'
+    if fields.get('portfolio_menu')!='supported' and re.search(r'단열|창호|등유|전기\s*보일러|중앙\s*보일러|화물차|트럭|전기버스|히트펌프|공기\s*정화',question):
+        return '요청한 기술·시설 또는 결합 사업을 가정용 LNG 보일러 지원단가로 대체하지 않습니다. 해당 사업의 대당 지원 범위와 단가가 필요합니다.'
+    if fields.get('budget_scope') in ('total_project_cost','local_only') or re.search(r'국비\s*매칭',question) or fields.get('budget_scope')!='public_support_reserve' and re.search(r'운영비\s*포함',question):
+        return '전체 설치·운영비 또는 재원 분담 조건을 공공지원금 단가와 혼동하지 않도록 비용 범위를 먼저 확인해야 합니다.'
+    return None
+
+
+def transition(old_fields,patch,text,previous_recheck,prior_result):
+    """A physical follow-up keeps declared quantities without claiming installation."""
+    from copy import deepcopy
+    old=deepcopy(old_fields);patch=deepcopy(patch)
+    if 'boiler_applicants' in patch:patch.setdefault('uptake_basis','needs_recheck')
+    if previous_recheck and previous_recheck.get('origin')=='capacity_effect_quantity' and 'boiler_quantity' in patch:
+        patch.update(quantity_mode='effects_requested',view_purpose='effects',execution_mode='fixed',bus_quantity=0.)
+    if old.get('quantity_mode')!='support_count_v1' or patch.get('quantity_mode')=='support_count_v1':return old,patch,None
+    extra,meta=extract(text,context=True)
+    if current_program_query(text) and not meta['leave_count'] and not meta['past']:patch.update(quantity_basis='current_program_requested',quantity_mode='support_count_v1')
+    if meta['count_purpose']:
+        labels={'unit_support_krw':'대당 공공지원금','budget_million':'지원금 예산 상한','boiler_capacity':'지원 적격 가구 상한','boiler_quantity':'당초 지원 계획의 가구 수','boiler_applicants':'신청 가구 수'}
+        key='unit_support_krw' if meta.get('unit_ambiguity') else 'budget_million' if meta.get('budget_ambiguity') else next(iter(meta.get('role_rechecks',[])),None)
+        if key is None and not ({*labels}&(extra.keys()|patch.keys())):
+            key=next((field for pattern,field in [(r'적격','boiler_capacity'),(r'계획|목표','boiler_quantity'),(r'신청|참여','boiler_applicants'),(r'단가|대당|가구당','unit_support_krw')] if re.search(pattern,text)),None)
+        if key:
+            return old,patch,dict(prompt=labels[key]+'을 하나의 정수 값과 단위로 확인해 주세요. 이전 값을 새 입력에 적용된 것처럼 다시 계산하지 않습니다.',choices=[],reason='상충·범위·누락된 입력은 같은 역할의 값으로 재확인합니다.',field=key,origin='capacity_data_recheck')
+        patch={**extra,**patch}
+        if 'unit_support_krw' in extra and not re.search(r'전력단가|전기요금',text):patch.pop('tariff',None)
+        return old,patch,None
+    if not meta['leave_count'] or meta['past']:return old,patch,None
+    patch['quantity_mode']='effects_requested';patch.setdefault('view_purpose','effects')
+    explicit=re.search(r'(?:그\s*)?('+NUM+r')\s*(?:가구|대|집)',text)
+    if explicit:
+        patch.update(boiler_quantity=number_value(explicit[1]),bus_quantity=0.,execution_mode='fixed')
+    elif re.search(r'그만큼|그\s*가구|그\s*대수|위\s*물량|이\s*물량',text) or not meta['joint_request'] and not any(k.endswith('_minimum_tonnes') or k=='minimum_tonnes' for k in patch):
+        doc=prior_result.get('document',{}) if prior_result and prior_result.get('kind')=='capacity' else {}
+        quantities=[doc.get('conditional_quantity_upper'),doc.get('requested_plan',{}).get('quantity')]
+        choices=['보일러 정확히'+str(q)+'대의 효과로 검토' for q in dict.fromkeys(q for q in quantities if q is not None)]
+        old.pop('boiler_quantity',None);old.pop('bus_quantity',None)
+        return old,patch,dict(prompt='예산상 지원 상한과 당초 계획은 다를 수 있습니다. 효과를 계산할 설치 시나리오의 대수를 알려주세요. 실제 설치됐다고 간주하지 않습니다.',choices=choices,reason='지원금으로 편성할 수 있는 수량과 효과 평가에 사용할 실행량을 구분합니다.')
+    elif meta['joint_request']:patch['execution_mode']='optimize'
+    return old,patch,None

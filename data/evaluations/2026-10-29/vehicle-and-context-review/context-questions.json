@@ -1,0 +1,113 @@
+{
+  "authored_for_user_journeys_before_next_model_change": true,
+  "not_blind_to_earlier_work": true,
+  "questions": [
+    {
+      "id": "T01",
+      "text": "대전에서 과거 보일러 보조금을 얼마나 지원했는지 해마다 비교해줘.",
+      "purpose": "history_support"
+    },
+    {
+      "id": "T02",
+      "text": "대전에서 보일러 지원대수가 늘었으니까 공기질도 얼마나 개선됐는지 확인해줘.",
+      "purpose": "history_causality"
+    },
+    {
+      "id": "T03",
+      "text": "대전에서 지난해보다 취약가구 보일러 사업 대수를 두 배로 늘리면 예산이 얼마야?",
+      "purpose": "history_eligibility"
+    },
+    {
+      "id": "T04",
+      "text": "서울 중구가 2021년 도로 청소에 실제로 얼마를 지급했는지 알려줘.",
+      "purpose": "paid_history"
+    },
+    {
+      "id": "T05",
+      "text": "서울 중구가 예전에 청소차를 빌리는 데 쓴 돈으로 지금 하루에 청소차 몇 대를 돌릴 수 있어?",
+      "purpose": "historical_cost_transfer"
+    },
+    {
+      "id": "T06",
+      "text": "서울에서 비상저감조치 날 분진흡입차 10대가 평소보다 청소거리를 20% 늘리면 얼마나 줄어들어?",
+      "purpose": "daily_distance"
+    },
+    {
+      "id": "T07",
+      "text": "부산에서 청소차 10대를 이틀 더 돌리면 PM2.5 감축량이 얼마야?",
+      "purpose": "missing_distance"
+    },
+    {
+      "id": "T08",
+      "text": "강서구 도로의 먼지 수거량이 지난달 100kg이었어. 대기 중 초미세먼지 감축이 몇 kg이야?",
+      "purpose": "mass_boundary"
+    },
+    {
+      "id": "T09",
+      "text": "인천에서 청소차 5대의 주행거리를 늘릴 때 배기가스에서 나오는 NOx까지 함께 계산해줘.",
+      "purpose": "net_nox"
+    },
+    {
+      "id": "T10",
+      "text": "광주에서 도로살수를 2배 하면 주민들의 천식이 얼마나 줄까?",
+      "purpose": "health_causality"
+    },
+    {
+      "id": "T11",
+      "text": "올해 사업장 배출저감설비 5곳의 배출량 변화와 지원비용을 작년과 비교해줘.",
+      "purpose": "measured_baseline"
+    },
+    {
+      "id": "T12",
+      "text": "예산이 1억원인데 NOx와 SOx 둘 다 줄이는 정책 조합을 찾되 오존도 늘면 안 돼.",
+      "purpose": "ozone_constraint"
+    },
+    {
+      "id": "T13",
+      "text": "경유차 운행제한으로 줄어든 NOx가 암모니아와 반응해서 초미세먼지가 몇 퍼센트 줄어?",
+      "purpose": "chemistry"
+    },
+    {
+      "id": "T14",
+      "text": "경기도에서 버스 장치와 도로청소에 3억원을 나눠 쓰면 어떤 조합이 가장 효율적이야?",
+      "purpose": "cross_policy"
+    },
+    {
+      "id": "T15",
+      "text": "올겨울 공공시설 난방을 바꿀 때 전기 생산에서 늘어나는 오염물질까지 고려해줘.",
+      "purpose": "upstream"
+    },
+    {
+      "id": "T16",
+      "text": "항만 육상전력과 선박 연료전환 중 우리 시 주민 건강에 더 도움이 되는 건 뭐야?",
+      "purpose": "health_location"
+    },
+    {
+      "id": "T17",
+      "text": "소규모 공장 10곳을 지원하면 국비와 시비, 업체 부담은 각각 얼마야?",
+      "purpose": "fiscal_boundary"
+    },
+    {
+      "id": "T18",
+      "text": "울산에서 정책으로 예상되는 PM10과 PM2.5, NOx를 함께 보고 싶고, 늘어나는 물질도 알려줘.",
+      "purpose": "multipollutant"
+    },
+    {
+      "id": "T19",
+      "text": "서울에서 1억원으로 공공시설 차량 개선을 하되 2027년에만 쓸 수 있는 돈이야.",
+      "purpose": "calendar_fiscal"
+    },
+    {
+      "id": "T20",
+      "text": "예산이 5천만원이고 건강 효과가 가장 큰 대책을 추천해줘. 효과를 모르면 그렇게 말해줘.",
+      "purpose": "outcome_honesty"
+    }
+  ],
+  "review_metadata": {
+    "live_ai": false,
+    "kind": "first_turn_not_a_solution_rate",
+    "source_head": "f0d4f1b",
+    "time_scope": "변경 전 작성한 질문",
+    "model_source_sha256": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "authored_before_count_intake_connection": true,
+  "not_blind_to_prior_144": true,
+  "original_question_bytes_sha256": "511451d08240c96ee0a150316b08dbb6d27ce7f6e88b366b61eb02a2fe6f7e1b",
+  "published_lf_question_sha256": "a465df66a81c63af8e992b57d3a18fb5b614677abac855601912f584fa2c25f0",
+  "normalization": "JSON question objects identical; published UTF-8 LF formatting differs from original CRLF bytes",
+  "first_turn_baseline": true,
+  "after_continuation": "confirm_new_design_only_never_actual_current_program",
+  "live_ai": false,
+  "total": 32,
+  "count_purpose": 24,
+  "other_purpose": 8,
+  "conditional_capacity_records": 12,
+  "warnings": [],
+  "not_accuracy_or_completion_rate": true,
+  "before_code_head": "0d071cad1891d47599f6fd05a08f406ba72c0b53",
+  "before_full_source_hashes_available": false,
+  "after_code_head": "a6afec78b8e62aa3995e6a3f9b3bd97303b63fb8",
+  "after_source_binding": "after_bounded_design_conversations.json:model_source_sha256",
+  "limitations": [
+    "이전 응답은 첫 턴이며 전체 생성 코드 해시 목록이 없어 후속 실행과 완전한 동등 조건 비교가 아님",
+    "실제 공고·잔여 재원·적격성·수혜자·설치비·감축량은 검증하지 않음",
+    "지역 누락·다른 기술·비용 범위·실제 사업 질문은 미완료로 유지"
+  ]
+}

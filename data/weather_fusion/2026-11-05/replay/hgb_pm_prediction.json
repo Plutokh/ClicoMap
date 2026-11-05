@@ -1,0 +1,28 @@
+{
+  "fit_sha256": "904c668c345baf16103fd59dfef54bf3d22321cfa85759cfc66dc2e6538d110d",
+  "files": {
+    "train/hgb_pm_quantiles.npy": "5f4517b956ded829e217a1c9ba5257ec3b3cb8f96f294e876524915b8bdef2bc",
+    "selection/hgb_pm_quantiles.npy": "60a1adccf531db9c6f4982450c98afcce41be49579da86bb87705e5e26eed015",
+    "calibration/hgb_pm_quantiles.npy": "5dcebc33a29a81cac5c783166472b16394250c077ec26dc0e686f098e07c52d5",
+    "outer_2025/hgb_pm_quantiles.npy": "3a21fa7cfca1a75f23a126bd6eeb918b44b05b20c87067b9eefde5e30b4db677",
+    "outer_2026_Jan_Apr/hgb_pm_quantiles.npy": "a2b197ec767f21718728446204c7c9c785678958d370abd0bf8f52ad9443e363",
+    "outer_2026_May_Oct/hgb_pm_quantiles.npy": "26ae3213ccdb2f376544711ac6c7de421ab8105c86b13447da98e1fe3861b9f1",
+    "diagnostic/hgb_pm_quantiles.npy": "2dc9992d9567bb2ad1584dbc9dba0d81036ddf521b37f90e347aadfb72255af5"
+  },
+  "timing": {
+    "train": 0.05209000001195818,
+    "selection": 0.03417810000246391,
+    "calibration": 0.05279950000112876,
+    "outer_2025": 0.03754489999846555,
+    "outer_2026_Jan_Apr": 0.03031520001241006,
+    "outer_2026_May_Oct": 0.035754799988353625,
+    "diagnostic": 0.03435719999833964
+  },
+  "levels": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "protocol_sha256": "d67a59c89560ada0a555ca1c70bfd10af425a36000268aa2b135f3f0212ea245",
+  "producer_sha256": "78aff6ee2264f0f34bdc99f5a59422b206890f684a722fc8829341d133bba8ce"
+}

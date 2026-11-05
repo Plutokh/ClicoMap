@@ -1,0 +1,37 @@
+{
+  "version": "cohort_scope_release_artifacts_v1",
+  "verification": {
+    "flows": 8,
+    "utterances": 39,
+    "numeric_results": 24,
+    "legacy_versions": 4,
+    "maximum_independent_effect_error": 1.8189894035458565e-12,
+    "actual_llm_api_calls": 0,
+    "field_policy_causality_validated": false
+  },
+  "files": {
+    "final.html": "4b3cc7cb567db10b2892018faf345c4eaff0e77df6ec16af87249bc7e0cba580",
+    "final.json": "e886f28fa95ee81536aedec9cd044ba31aa5b6c6d7cb8943898abb7cd9c1ee09",
+    "first.html": "f76dc54f33dff73c8630f8478ef74a0c73a5901aafd3da5fa66957cadad7e98b",
+    "first.json": "7d3cf243fd3f609b76aefec611796502adcf7b209077bf2428e4a8259b954b98",
+    "legacy-before.json": "2278f8ca4f62a1ef8e63aae7d28fb93092829a422303a4283ec86a4ce2bf92a0",
+    "protocol.json": "f89352368af2c07e5f11c9186e96f2d869d8d2f5e00a6d95c3ee762b7c4e8964",
+    "release.html": "920ed3f5399fa62c2d5932267d96269165c771e3fc29ea4b2fbcf4fc51b55040",
+    "release.json": "ae78f0c37d95ecdbc04b85dfbb21e7d4805342825bac95fb4d3951b9b3e85309",
+    "review.html": "2f21cc9116c08ada3c7ceb91fbb565337a22c2e5ca8e4f48c93c0de2528591d5",
+    "scope-summary.png": "042edc5774c7214a899fc7fa3532d69f212363997fc0c14807531a29698f7e6a",
+    "source-normalization.json": "785218554a01cac2a4e8faab3a768a8289d60bdd87e571a4908f73a07cd0c0bf",
+    "ui-review.json": "880f45e6ddafc9aaf446e689ac6dcbe976bb5fa4e6d11e39e4cd651c507119cb",
+    "definitions/policy-pathway-workspace-release-crlf.py": "164b731e64665e0b58d70056a2265bd146c49265c58ceebe1eab047780ffccd1"
+  },
+  "supporting_code": {
+    "scripts/research/check_cohort_scope.py": "ddfc11129af1ea8cc2a8ebb4a020c814d73752ce02dd8a7aa5610825fdc817bd",
+    "scripts/research/audit_cohort_scope.py": "054fe1a8538cf107da5a225c4ad064b0e07df35b822e42a47165165ffcb90dee",
+    "docs/COHORT_RESPONSE_SCOPE_2026-11-05.md": "ca0732766a9a862cc8b80893bf897d5eb79055bb405436fbf15f8a5838ae398b",
+    "tests/test_cohort_conversation.py": "a13e51ba3cbaaf221d983db4049ff74761c9e1933c73e02c5ce95a632cc3a0f5",
+    "tests/test_cohort_overview.py": "ceb5e3dff16244a73b7ab4b7d3ceb32b1ad021100cf1582baba3db809d66aaf8",
+    "tests/test_cohort_question.py": "d9dfe38da8f58aa5815b80ca02dd1db88151d5c777b3e8ed3431aae94a9ab7a7",
+    "tests/test_cohort_response.py": "8e9779024d28b2172c8eb39b73fa4a9975118a16328e76a290bf6ae4617dca12",
+    "tests/test_cohort_scope_ui.py": "449a14c534fb034f1db2f822107dfc5181db008805bef7e8e90046f95da16978"
+  }
+}
