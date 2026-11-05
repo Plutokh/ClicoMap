@@ -120,6 +120,10 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         if word in t:
             if word=='하루' and re.search(r'하루(?:에)?\s*[\d,]+(?:\.\d+)?\s*km',t,re.I) and not re.search(r'하루\s*(?:동안|간|시행|규제|평가)',t):continue
             fields['days']=n
+    from .traffic_intake import short_period
+    short_days,short_issue=short_period(t)
+    if short_days is not None:fields['days']=short_days
+    if short_issue:fields.pop('days',None);issues.append(short_issue)
     n=_num(t,r'(?:향후\s*|앞으로\s*|기간\s*)?(-?\d+)\s*년\s*(?:간|동안|비교|투자|계획|예산|으로|$)')
     if n is None:n=_num(t,r'(?:향후|앞으로|기간)\s*(-?\d+)\s*년')
     if n is None:n=_num(t,r'기간\s*(?:은|는|이|가|을|를)?\s*(-?\d+)\s*년(?:이야|입니다|이에요|예요|이요|으로|간|동안|$)')

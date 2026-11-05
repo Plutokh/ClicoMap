@@ -15,6 +15,22 @@ def resolve(text,regions):
     # “광주시” alone can denote a metropolitan municipality or Gyeonggi's city.
     if _mentioned('광주시',text) and not re.search(r'경기(?:도)?\s*광주|광주광역시',text):
         return None,InputIssue('광주광역시와 경기도 광주시 중 어느 지역인가요? 동명 지역을 임의로 선택하지 않습니다.','region')
+    # Match the declared province before trying a district-only alias. A
+    # partial catalogue must never turn Busan Nam-gu into Ulsan Nam-gu.
+    provinces=[('서울','서울(?:특별시|시)?'),('부산','부산(?:광역시|시)?'),('대구','대구(?:광역시|시)?'),
+        ('인천','인천(?:광역시|시)?'),('광주','광주(?:광역시)?'),('대전','대전(?:광역시|시)?'),('울산','울산(?:광역시|시)?'),
+        ('세종','세종(?:특별자치시|시)?'),('경기','경기(?:도)?'),('강원','강원(?:특별자치도|도)?'),
+        ('충청북','충청북도|충북'),('충청남','충청남도|충남'),('전라북','전라북도|전북(?:특별자치도)?'),
+        ('전라남','전라남도|전남'),('경상북','경상북도|경북'),('경상남','경상남도|경남'),('제주','제주(?:특별자치도|도)?')]
+    declared={key for key,pattern in provinces if re.search(r'(?<![가-힣])(?:'+pattern+r')(?=에서|에|의|전체|[\s,·/?.!]|$|[가-힣]{1,6}(?:구|군|시))',text)}
+    # Gyeonggi Gwangju is not a second declaration of the metropolitan city.
+    if re.search(r'경기(?:도)?\s*광주',text):declared.discard('광주')
+    if declared:
+        def belongs(region):
+            first=region['name'].split()[0]
+            return any(key in declared and re.fullmatch(pattern,first) for key,pattern in provinces)
+        regions=[r for r in regions if belongs(r)]
+        if not regions:return None,InputIssue('말씀하신 시도의 시군구를 보유 지역 목록에서 확인하지 못했습니다. 시도와 시군구를 다시 확인해 주세요. 다른 시도의 동명 지역으로 바꾸지 않습니다.','region')
     compact=normalized(text)
     names=[r for r in regions if normalized(r['name']) in compact]
     if not names:

@@ -14,6 +14,25 @@ PARAMS={'traffic_coverage_pct':('대상 비중|대상비중|규제 대상 비중
     'traffic_response_pct':('순주행 감소율|주행 감소율',100)}
 
 
+def short_period(text):
+    """Calendar dates are not durations; corrections and ranges stay explicit."""
+    from .novice_language import InputIssue
+    t=re.sub(r'\d{4}(?:\s*년\s*\d{1,2}\s*월\s*\d{1,2}\s*일|[-./]\d{1,2}[-./]\d{1,2})',' ',text)
+    words={'하루':1,'이틀':2,'사흘':3,'나흘':4,'닷새':5,'일주일':7,'한':1,'두':2,'세':3,'네':4}
+    pattern=r'(?<![\d.])(-?\d+)\s*(일|주)(?=간|동안|로|으로|만|정도|\s|[,;.!?]|$)|하루|이틀|사흘|나흘|닷새|일주일|(?:한|두|세|네)\s*주(?=간|동안|로|만|\s|[,;.!?]|$)'
+    spans=[]
+    for m in re.finditer(pattern,t):
+        if m[0]=='하루' and re.match(r'(?:에)?\s*[\d,.]+\s*km',t[m.end():],re.I):continue
+        value=int(m[1])*(7 if m[2]=='주' else 1) if m[1] else words[m[0]] if m[0] in words else words[m[0].strip()[0]]*7
+        spans.append((m,value))
+    ranged=re.search(r'\d+\s*(?:일|주)?\s*(?:~|∼|내지|또는)\s*\d+\s*(?:일|주)',t)
+    if ranged:return None,InputIssue('시행기간을 범위로 말씀하셨습니다. 적용할 기간 한 개를 알려주세요.','days')
+    if len({value for _,value in spans})>1:
+        if len(spans)==2 and re.search(r'말고|아니라|대신',t[spans[0][0].end():spans[1][0].start()]):return spans[-1][1],None
+        return None,InputIssue('서로 다른 시행기간이 있습니다. 정책별 일정인지 한 기간을 정정한 것인지 알려주세요.','days')
+    return (spans[-1][1] if spans else None),None
+
+
 def activity_inputs(text):
     """Policy-scoped activity changes cannot be confused with a pollutant rate."""
     from .novice_language import InputIssue

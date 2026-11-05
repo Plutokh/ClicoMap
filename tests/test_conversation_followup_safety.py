@@ -233,3 +233,24 @@ def test_excluded_alternating_policy_is_not_replaced_by_another_sector():
     s=ask(s,CONFIRM,r);s=ask(s,'2부제 제외',r)
     assert s['result'] is None and '다른 정책을 자동으로 선택하지 않습니다' in s['clarification']['prompt']
     assert 'traffic_scheme' not in local('12부제 시행',r['regions'])[1]
+
+
+@pytest.mark.parametrize('text,days',[('2주 동안',14),('두 주로 늘려줘',14),('기간14일, 준수율50%',14),('일주일 말고 이틀 동안',2),('14일 동안 말고7일 동안',7)])
+def test_natural_duration_changes_are_not_silently_ignored(text,days):
+    r=resources();s=ask(new_state(),'서울 강남구 2026-11-09부터 일주일 동안 매일 차량2부제',r)
+    s=ask(s,CONFIRM,r);s=ask(s,text,r)
+    assert s['result'],s['clarification']
+    assert s['fields']['days']==days and s['result']['document']['request']['days']==days
+
+
+@pytest.mark.parametrize('text',['2~3주 동안','차량2일, 사업장3일','7일 또는14일 동안'])
+def test_conflicting_policy_durations_do_not_select_one(text):
+    r=resources();s=ask(new_state(),'서울 강남구 2026-11-09부터 일주일 동안 매일 차량2부제',r)
+    s=ask(s,CONFIRM,r);s=ask(s,text,r)
+    assert s['result'] is None and s['clarification']
+
+
+@pytest.mark.parametrize('text',['부산 남구','부산남구에서 다시 계산','부산광역시 남구'])
+def test_missing_province_cannot_fall_back_to_another_provinces_district(text):
+    _,fields,issues=local(text,resources()['regions'])
+    assert 'region' not in fields and issues
