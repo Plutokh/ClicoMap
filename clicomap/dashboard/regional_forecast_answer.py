@@ -61,7 +61,7 @@ def decision_days(document):
              '마지막 입력 관측일': r['latest_observation_date']} for r in rows]
 
 
-def series_figure(frame):
+def series_figure(frame, *, highlight=None):
     if frame.region.nunique() != 1: raise ValueError('서로 다른 지역을 하나의 선으로 잇지 않습니다.')
     fig = go.Figure(); calendar = pd.date_range(frame.date.min(), frame.date.max())
     for h in sorted(frame.horizon.unique()):
@@ -76,6 +76,20 @@ def series_figure(frame):
                 error_y=dict(type='data', array=(local.upper-local.lower)/2, color=color, visible=True), showlegend=False)
     actual = frame.loc[frame.horizon.eq(1)].set_index('date').reindex(calendar)
     fig.add_scatter(x=calendar, y=actual.observed, mode='lines+markers', name='실제 관측', line=dict(color='#c87120'), marker=dict(size=3))
+    if 'selected' in actual and actual.selected.fillna(False).any() and not actual.selected.fillna(False).all():
+        chosen=actual.loc[actual.selected.fillna(False)]
+        fig.add_scatter(x=chosen.index,y=chosen.observed,mode='markers',name='질문 조건의 관측',marker=dict(color='#c87120',size=7,symbol='diamond'))
+    if highlight:
+        if highlight.get('view') not in ('misses','false_alarms') or highlight.get('rule') not in ('point','upper','lower'):
+            raise ValueError('그래프의 경보 표시 조건을 확인하세요.')
+        selected=frame.loc[frame.horizon.eq(highlight['horizon'])].set_index('date').sort_index()
+        issued=selected['alert_'+highlight['rule']].astype(bool)
+        if highlight['view']=='false_alarms':
+            chosen=selected.loc[~selected.event.astype(bool)&issued];word='오탐'
+        else:
+            chosen=selected.loc[selected['onset' if highlight.get('onset') else 'event'].astype(bool)&~issued];word='조건 진입 미탐' if highlight.get('onset') else '미탐'
+        clock='전날 자료' if highlight['horizon']==1 else '이틀 전 자료'
+        fig.add_scatter(x=chosen.index,y=chosen.observed,mode='markers',name=clock+' '+word,marker=dict(color='#a23765',size=9,symbol='x'))
     fig.update_layout(height=145, margin=dict(t=2, b=2, l=3, r=3), yaxis_title='PM2.5 (µg/m³)', legend=dict(orientation='h', y=-.2))
     if len(calendar) == 1: fig.update_xaxes(type='category')
     return fig
@@ -90,12 +104,15 @@ def basis(result, height=180):
 def render(result):
     from .verified_export_cache import forecast_bundle
     from .forecast_review_answer import metric_value
+    from .answer_presentation import wants_methods,render as render_answer
     forecast_bundle(result); d = result['document']; f = d['focus']; event = d['decision']
-    st.subheader('지역별 예측·경보의 과거 관측 검토')
-    st.caption(f"{d['region_name']} · {d['start']}–{d['end']} · {clock_label(d['input_clock'])} · {SHORT[f['reference']]} · {focus_label(f)} · 후향 비교")
+    methods_requested=wants_methods(result['adapter_request']['question'])
+    st.subheader('과거 자료로 예측 확인')
+    method=(' · '+SHORT[f['reference']]) if methods_requested else ''
+    st.caption(f"{d['region_name']} · {d['start']}–{d['end']} · {clock_label(d['input_clock'])}{method} · {focus_label(f)}")
     for col, m in zip(st.columns(3), result['metrics']): col.metric(m['label'], metric_value(m), help=m['basis'])
     default = ('미탐·오탐' if d['display_intent'] == 'decision' else '근거·계산시간' if d['display_intent'] == 'compute_cost'
-               else '예측·관측' if f['view'] == 'series' else '질문 조건' if f['subset'] != 'all' else '모델·자료 시점')
+               else '예측·관측' if f['view'] == 'series' else '질문 조건' if f['subset'] != 'all' or not methods_requested else '모델·자료 시점')
     general, focused, decisions, series, evidence = st.tabs(['모델·자료 시점', '질문 조건', '미탐·오탐', '예측·관측', '근거·계산시간'], default=default, key='regional_tabs_'+result['seal'][:12])
     with general:
         st.caption(f"전체 {d['pairs']:,}지역·일 / {d['distinct_dates']}날짜 · 누락 {d['missing_pairs']}쌍 제외 · 기존 기상은 전날 기준만 검증")
@@ -105,11 +122,18 @@ def render(result):
         r = d['reference_comparison']['selected']
         st.caption(f"질문 기준: {focus_label(f)} · {r['n']}지역·일 / {r['dates']}날짜 · 범위 포함률은 사건 확률이 아닙니다.")
         if not r['n']: st.info('이 기준에 해당한 관측이 없습니다. 다른 날의 점수나0%·100%로 대신 답하지 않습니다.')
-        else: st.dataframe(comparison_rows(d['clock_scores'], f['measure']), height=159, row_height=23, hide_index=True, width='stretch')
+        elif methods_requested: st.dataframe(comparison_rows(d['clock_scores'], f['measure']), height=159, row_height=23, hide_index=True, width='stretch')
+        else:
+            with st.container(height=180,border=False):render_answer(result['summary'],question=result['adapter_request']['question'],result=result)
     with decisions:
         st.caption(f"{event_label(event)} · {RULES[event['rule']]} 기준 · 전체 기간 미탐·오탐 · 실제 공식 발령 아님")
         if event['view'] == 'summary':
-            st.dataframe(decision_rows(d), height=159, row_height=23, hide_index=True, width='stretch')
+            if methods_requested:rows=decision_rows(d)
+            else:
+                rules={'point','upper' if event['operator'] in ('gt','ge') else 'lower',event['rule']}
+                rows=[{'경보 기준':RULES[r['rule']],'놓친 경우 / 실제 해당':f"{r['fn']}/{r['events']}",'잘못 낸 경보':r['fp'],'전체 경보':r['issued']} for r in d['alerts']
+                      if r['model']==f['reference'] and r['horizon']==d['input_clock']['horizon'] and r['rule'] in rules]
+            st.dataframe(rows, height=159, row_height=23, hide_index=True, width='stretch')
         else:
             rows = decision_days(d)
             if rows: st.dataframe(rows, height=159, row_height=23, hide_index=True, width='stretch')
@@ -121,7 +145,10 @@ def render(result):
         if b is not None:
             with b: region = st.selectbox('그래프 지역 · 점수는6사례 전체', list(REGIONS), format_func=REGIONS.get, label_visibility='collapsed', key='regional_graph_region_'+result['seal'][:12])
             data = data.loc[data.region.eq(region)]
-        st.plotly_chart(series_figure(data), width='stretch', key='regional_graph_'+result['seal'][:12])
+        highlight=None
+        if event['view'] in ('misses','false_alarms') and d['input_clock']['horizon'] in set(data.horizon):
+            highlight=dict(view=event['view'],rule=event['rule'],horizon=d['input_clock']['horizon'],onset=f['subset']=='onset')
+        st.plotly_chart(series_figure(data,highlight=highlight), width='stretch', key='regional_graph_'+result['seal'][:12])
     with evidence:
         with st.container(height=190, border=False):
             rows = []

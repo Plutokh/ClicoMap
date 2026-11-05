@@ -177,7 +177,8 @@ def _history_menu():
         else:st.caption('이 페이지에 표시할 대화가 없습니다.' if page else '아직 저장한 대화가 없습니다.' if not query else '일치하는 대화가 없습니다.')
         if analyses:
             choices={a['id']:a for a in analyses}
-            selected=st.selectbox('과거 분석',list(choices),format_func=lambda x,items=choices:items[x]['question'][:38]+' · '+items[x]['saved'][5:16].replace('T',' ')+' · 계산 '+str(choices[x]['revision']),key='cw_analysis_choice')
+            selected=st.selectbox('과거 분석',list(choices),format_func=lambda x,items=choices:(items[x].get('scope') or items[x]['question'][:38])+' · '+items[x]['saved'][5:16].replace('T',' ')+' · 계산 '+str(items[x]['revision']),key='cw_analysis_choice')
+            if choices[selected].get('scope'):st.caption(choices[selected]['scope'])
             st.button('분석 결과 다시 보기',key='cw_load_analysis',on_click=_open_history,args=(selected,True),width='stretch')
         else:st.caption('계산을 마친 분석이 여기에 모입니다.')
         if page or len(threads)==100 or len(analyses)==100:
@@ -300,8 +301,17 @@ def _chat(state):
     if not state['messages']:_welcome();return
     with st.container(height=320,border=False,key='cw_chat_feed',autoscroll=True):
         transcript=st.session_state.get('cw_open_analysis',{}).get('transcript') if st.session_state.get('cw_open_analysis') else st.session_state.get('cw_transcript')
+        results=[state.get('result')]+[h.get('result') for h in state.get('history',[])]
+        by_summary={r['summary']:r for r in results if isinstance(r,dict) and r.get('summary')}
+        question=''
         for m in (transcript or state['messages']):
-            with st.chat_message(m['role'],avatar=':material/eco:' if m['role']=='assistant' else None):st.markdown(m['content'])
+            with st.chat_message(m['role'],avatar=':material/eco:' if m['role']=='assistant' else None):
+                if m['role']=='assistant':
+                    from .answer_presentation import render as render_answer
+                    matched=by_summary.get(m['content']) or next((r for text,r in by_summary.items() if m['content'].endswith(text)),None)
+                    render_answer(m['content'],question=question,result=matched)
+                else:
+                    question=m['content'];st.markdown(m['content'])
     clarification=state.get('clarification')
     if clarification:
         st.caption(clarification['reason'])
@@ -363,7 +373,8 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False):
         if review['result']!=result:raise ValueError('현재 계산과 종합 검토 기록이 다릅니다.')
         bundle=brief_exports(review)
     else:bundle=_verified_exports(result)
-    cols=st.columns(3+int(back)+int(conditions))
+    with st.container(key=prefix+'_exports'):
+        cols=st.columns(3+int(back)+int(conditions))
     cols[0].download_button('보고서 받기',bundle['html'],'policy-review.html','text/html',key=prefix+'_html',icon=':material/download:',width='stretch',on_click='ignore')
     cols[1].download_button('결과 표 저장',bundle['csv'],'policy-results.csv','text/csv',key=prefix+'_csv',width='stretch',on_click='ignore')
     cols[2].download_button('계산 조건 저장',bundle['json'],'policy-calculation.json','application/json',key=prefix+'_json',width='stretch',on_click='ignore')
@@ -529,7 +540,8 @@ def render():
             st.session_state['assistant_workflow']='기존 정책 분석'
         legacy();return
     with st.container(key='cw_shell'):
-        left,middle,history,right=st.columns([4.5,1.5,1.5,1.5],vertical_alignment='center')
+        with st.container(key='cw_toolbar'):
+            left,middle,history,right=st.columns([4.5,1.5,1.5,1.5],vertical_alignment='center')
         with left:st.markdown('<div class="cw-intro">정책 작업실 · 대화에서 결과까지</div>',unsafe_allow_html=True)
         with middle:
             if st.button('새 대화',key='cw_new',icon=':material/add:',width='stretch'):
@@ -592,7 +604,7 @@ def render():
                 old_revision=state['history'][selected]['revision']
                 st.write(old['summary']);_downloads(old,'cw_past_'+str(old_revision),st.session_state.get('cw_reviews',{}).get(str(old_revision)))
         if view=='대화':_interpretation(state)
-        footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else 'AI가 조건을 정리하고, 계산 모델이 결과를 만듭니다.' if use_ai else '로컬 문장 해석 사용 중 · 설정에서 AI 서비스를 연결할 수 있습니다.'
+        footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else '결과를 본 뒤에도 기간·예산·비교할 정책을 이어서 바꿀 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
         if state.get('route')=='forecast':footnote='보유 날짜의 전망과 관측을 대조합니다. 정책의 예산·시행 조건은 별도로 보존합니다.'
         if view not in ('내일 농도','대기·건강','AI·계산 검증') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc')):

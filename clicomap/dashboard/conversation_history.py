@@ -67,6 +67,10 @@ def copy_history(source,target,owner,new_owner=None):
             for row in old.execute('SELECT * FROM '+table+' WHERE owner=?',(owner,)):
                 values=list(row);values[0]=new_owner
                 new.execute('INSERT OR IGNORE INTO '+table+' VALUES ('+','.join('?' for _ in values)+')',values)
+        if old.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='analysis_scopes'").fetchone():
+            for row in old.execute('SELECT owner,id,label,version FROM analysis_scopes WHERE owner=?',(owner,)):
+                values=list(row);values[0]=new_owner
+                new.execute('INSERT OR IGNORE INTO analysis_scopes VALUES (?,?,?,?)',values)
 
 
 class HistoryStore:
@@ -78,6 +82,7 @@ class HistoryStore:
         with self._db() as db:
             db.execute('CREATE TABLE IF NOT EXISTS threads (owner TEXT, id TEXT, title TEXT, created TEXT, updated TEXT, payload BLOB, PRIMARY KEY(owner,id))')
             db.execute('CREATE TABLE IF NOT EXISTS analyses (owner TEXT, id TEXT, thread_id TEXT, title TEXT, saved TEXT, revision INTEGER, payload BLOB, PRIMARY KEY(owner,id))')
+            db.execute('CREATE TABLE IF NOT EXISTS analysis_scopes (owner TEXT, id TEXT, label TEXT, version INTEGER, PRIMARY KEY(owner,id))')
 
     @contextmanager
     def _db(self):
@@ -125,6 +130,21 @@ class HistoryStore:
                 # Never replace an earlier frozen calculation with a later context.
                 db.execute('INSERT OR IGNORE INTO analyses VALUES (?,?,?,?,?,?,?)',
                     (owner,record_id,thread_id,result['title'],now,revision,_pack(analysis)))
+                from .history_scope import label,VERSION
+                db.execute('INSERT OR IGNORE INTO analysis_scopes VALUES (?,?,?,?)',(owner,record_id,label(result),VERSION))
+
+    def _scope_cache(self,db,owner):
+        from .history_scope import label,VERSION
+        rows=db.execute('SELECT a.id,a.title,a.payload FROM analyses a LEFT JOIN analysis_scopes s ON a.owner=s.owner AND a.id=s.id WHERE a.owner=? AND (s.id IS NULL OR s.version<>?)',(owner,VERSION))
+        # Stream missing legacy labels; the compressed frozen payload is never rewritten.
+        while True:
+            batch=rows.fetchmany(32)
+            if not batch:break
+            for row in batch:
+                try:value=label(_unpack(row['payload'])['state']['result'])
+                except (ValueError,KeyError,TypeError):value=row['title']
+                db.execute('INSERT INTO analysis_scopes VALUES (?,?,?,?) ON CONFLICT(owner,id) DO UPDATE SET label=excluded.label,version=excluded.version',
+                    (owner,row['id'],value,VERSION))
 
     def threads(self,owner,query='',offset=0):
         identifier(owner)
@@ -136,7 +156,9 @@ class HistoryStore:
         identifier(owner)
         if type(offset) is not int or offset<0:raise ValueError('기록 페이지를 확인해 주세요.')
         with self._db() as db:
-            return [dict(r) for r in db.execute('SELECT a.id,a.thread_id,a.title,a.saved,a.revision,t.title AS question FROM analyses a JOIN threads t ON a.owner=t.owner AND a.thread_id=t.id WHERE a.owner=? AND (a.title LIKE ? OR t.title LIKE ?) ORDER BY a.saved DESC,a.revision DESC LIMIT 100 OFFSET ?',(owner,'%'+query+'%','%'+query+'%',offset))]
+            self._scope_cache(db,owner)
+            return [dict(r) for r in db.execute('SELECT a.id,a.thread_id,a.title,a.saved,a.revision,t.title AS question,s.label AS scope FROM analyses a JOIN threads t ON a.owner=t.owner AND a.thread_id=t.id LEFT JOIN analysis_scopes s ON a.owner=s.owner AND a.id=s.id WHERE a.owner=? AND (a.title LIKE ? OR t.title LIKE ? OR s.label LIKE ?) ORDER BY a.saved DESC,a.revision DESC LIMIT 100 OFFSET ?',
+                (owner,'%'+query+'%','%'+query+'%','%'+query+'%',offset))]
 
     def load(self,owner,record_id,*,analysis=False):
         identifier(owner);identifier(record_id)

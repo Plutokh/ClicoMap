@@ -80,4 +80,38 @@ def inject():
     @media(max-width:1000px){{.cw-board-tiles{{grid-template-columns:repeat(2,minmax(0,1fr));}}.cw-board-top{{flex-wrap:wrap;}}}}
     @media(max-width:600px){{.cw-board-title{{font-size:21px;}}.cw-board-title span{{display:block;margin:4px 0 0;}}.cw-board-tiles strong{{font-size:21px;}}.cw-context-strip{{gap:7px 14px;}}}}
     @media(max-width:700px){{.cw-hero{{padding:8px 0;}}.cw-hero h1{{font-size:27px;}}.cw-hero p{{font-size:13px;}}.cw-answer{{padding:20px;}}}}
+    /* The general dashboard stacks 310px columns. A chat workspace needs its
+       navigation, three KPIs and composer together at a narrow viewport. */
+    @media(max-width:1000px){{
+      body:has(.st-key-cw_shell) [data-testid="stMainBlockContainer"] {{padding-left:12px!important;padding-right:12px!important;}}
+      body:has(.st-key-cw_shell) [data-testid="stHorizontalBlock"] {{flex-wrap:nowrap!important;gap:6px!important;}}
+      body:has(.st-key-cw_shell) [data-testid="stColumn"] {{min-width:0!important;flex:1 1 0!important;}}
+      body:has(.st-key-cw_shell) .st-key-app_navigation [data-testid="stColumn"]:nth-child(1) {{flex:.8 1 0!important;}}
+      body:has(.st-key-cw_shell) .st-key-app_navigation [data-testid="stColumn"]:nth-child(2) {{flex:2.2 1 0!important;}}
+      body:has(.st-key-cw_shell) .st-key-app_navigation [data-testid="stColumn"]:nth-child(3) {{flex:.6 1 0!important;}}
+      body:has(.st-key-cw_shell) .app-wordmark {{font-size:18px!important;}}
+      body:has(.st-key-cw_shell) .app-tagline {{display:none;}}
+      body:has(.st-key-cw_shell) .st-key-app_navigation p {{font-size:11px;white-space:nowrap;}}
+      body:has(.st-key-cw_shell) .st-key-app_navigation [data-testid="stRadioGroup"] {{flex-wrap:nowrap!important;gap:4px!important;}}
+      .st-key-cw_toolbar [data-testid="stColumn"]:has(.cw-intro) {{display:none;}}
+      .st-key-cw_toolbar button {{min-height:32px;font-size:12px;}}
+      .st-key-cw_shell [role="radiogroup"][aria-label="작업공간"] {{display:flex;flex-wrap:nowrap!important;width:100%;gap:0;}}
+      .st-key-cw_shell [role="radiogroup"][aria-label="작업공간"]>button {{min-width:0;flex:1 1 0;padding:4px 3px;}}
+      .st-key-cw_shell [role="radiogroup"][aria-label="작업공간"] p {{font-size:11px;white-space:nowrap;}}
+      .st-key-cw_shell h3 {{font-size:17px;line-height:1.25;padding:0;}}
+      .st-key-cw_shell [data-testid="stCaptionContainer"] p {{font-size:11px;line-height:1.35;}}
+      .st-key-cw_shell [data-testid="stMetric"] {{padding:6px 8px!important;min-height:68px;}}
+      .st-key-cw_shell [data-testid="stMetricLabel"] p {{font-size:11px;line-height:1.25;}}
+      .st-key-cw_shell [data-testid="stMetricValue"] {{font-size:20px!important;line-height:1.4;}}
+      .st-key-cw_shell [role="tablist"] {{gap:4px!important;}}
+      .st-key-cw_shell [role="tab"] {{padding:3px;min-width:0;}}
+      .st-key-cw_shell [role="tab"] p {{font-size:11px;white-space:nowrap;}}
+      .st-key-cw_exports [data-testid="stColumn"]:has(.st-key-cw_to_conditions),
+      .st-key-cw_exports [data-testid="stColumn"]:has(.st-key-cw_to_chat) {{display:none;}}
+      .st-key-cw_exports button {{font-size:12px;padding:4px 6px!important;}}
+      [data-testid="stBottom"]>div {{padding:4px 12px 6px;}}
+      [data-testid="stBottom"] [data-testid="stChatInput"] {{min-height:52px;}}
+      [data-testid="stBottom"] textarea {{font-size:13px!important;line-height:1.5!important;}}
+      .cw-hero h1 {{font-size:22px;line-height:1.3;}}
+    }}
     </style>''',unsafe_allow_html=True)

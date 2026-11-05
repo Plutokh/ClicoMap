@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-05",
+  "kind": "UI verification; no new forecast model experiment",
+  "files": [
+    {
+      "path": "after-435.json",
+      "sha256": "3bc24cdcb5cccbeffe4f0d9a3bf944e16795ee64cc300a6c793492f3d0dbf6dc",
+      "bytes": 656
+    },
+    {
+      "path": "after-chat-435.jpg",
+      "sha256": "f049fc1ab15be47932dc668ab32c130e2ac6d23c01a324de875cbe427a8b0437",
+      "bytes": 43700
+    },
+    {
+      "path": "after-chat-desktop.jpg",
+      "sha256": "f4d4bb4de4bbb51335752a8c38c13d86f27b40c04658db0d462c5c4de511927b",
+      "bytes": 60627
+    },
+    {
+      "path": "after-result-435.jpg",
+      "sha256": "a113c024a82135cf6ce161f863a352f634109dd272b780a1de364d78b7c11308",
+      "bytes": 39949
+    },
+    {
+      "path": "before-435.jpg",
+      "sha256": "0b2d24cdf048df9a15bb4a73cbe704acd3c50d251c6d483299786f5b42d0f4e9",
+      "bytes": 34053
+    },
+    {
+      "path": "before-435.json",
+      "sha256": "693a554f7061b8d371c12535010bc99c6c0d159cbf7cce6d7bcb40fcffb034a8",
+      "bytes": 285
+    },
+    {
+      "path": "README.md",
+      "sha256": "7dc29dd290bcb8a3a01b1eaf96f629195fbb66d3ad452bb617d11d4fa91cfa9c",
+      "bytes": 1490
+    }
+  ]
+}

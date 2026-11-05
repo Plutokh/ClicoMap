@@ -2,7 +2,10 @@ from streamlit.testing.v1 import AppTest
 from clicomap.assistant import provider
 
 
-def test_session_settings_no_auto_network_password_probe_and_clear(monkeypatch):
+def test_session_settings_no_auto_network_password_probe_and_clear(monkeypatch,tmp_path):
+    monkeypatch.setattr(provider,'LOCAL_CONFIG_PATH',tmp_path/'assistant.local.json')
+    for name in ('XAI_API_KEY','OPENAI_API_KEY','CLICOMAP_ASSISTANT_BASE_URL','CLICOMAP_ASSISTANT_MODEL','CLICOMAP_ASSISTANT_PROTOCOL'):
+        monkeypatch.delenv(name,raising=False)
     calls=[]
     monkeypatch.setattr(provider,'probe',lambda config:calls.append((config.model,config.api_key)) or True)
     app=AppTest.from_string('from clicomap.dashboard.llm_settings import render\nrender()',default_timeout=30).run()
@@ -11,7 +14,7 @@ def test_session_settings_no_auto_network_password_probe_and_clear(monkeypatch):
     assert not calls and not app.exception
     assert app.text_input(key='llm_api_key').proto.type==1
     app.button(key='llm_probe').click().run()
-    assert calls==[(provider.CAMPUS_MODEL,'session-test-secret')]
+    assert calls==[(provider.DEFAULT_MODEL,'session-test-secret')]
     assert all('session-test-secret' not in x.value for x in app.success)
     app.button(key='llm_clear_key').click().run()
     assert app.text_input(key='llm_api_key').value=='' and app.button(key='llm_probe').disabled
@@ -19,7 +22,7 @@ def test_session_settings_no_auto_network_password_probe_and_clear(monkeypatch):
 
 def test_save_once_then_new_session_automatically_loads_and_can_remove(tmp_path,monkeypatch):
     monkeypatch.setattr(provider,'LOCAL_CONFIG_PATH',tmp_path/'assistant.local.json')
-    for name in ('OPENAI_API_KEY','CLICOMAP_ASSISTANT_BASE_URL','CLICOMAP_ASSISTANT_MODEL','CLICOMAP_ASSISTANT_PROTOCOL'):
+    for name in ('XAI_API_KEY','OPENAI_API_KEY','CLICOMAP_ASSISTANT_BASE_URL','CLICOMAP_ASSISTANT_MODEL','CLICOMAP_ASSISTANT_PROTOCOL'):
         monkeypatch.delenv(name,raising=False)
     app=AppTest.from_string('from clicomap.dashboard.llm_settings import render\nrender()',default_timeout=30).run()
     app.text_input(key='llm_api_key').set_value('synthetic-local-secret').run()
@@ -50,7 +53,7 @@ def test_environment_takes_precedence_and_bad_local_config_is_safe(tmp_path,monk
 
 def test_saved_connection_enables_ai_in_fresh_workspace(tmp_path,monkeypatch):
     monkeypatch.setattr(provider,'LOCAL_CONFIG_PATH',tmp_path/'assistant.local.json')
-    for name in ('OPENAI_API_KEY','CLICOMAP_ASSISTANT_BASE_URL','CLICOMAP_ASSISTANT_MODEL','CLICOMAP_ASSISTANT_PROTOCOL'):
+    for name in ('XAI_API_KEY','OPENAI_API_KEY','CLICOMAP_ASSISTANT_BASE_URL','CLICOMAP_ASSISTANT_MODEL','CLICOMAP_ASSISTANT_PROTOCOL'):
         monkeypatch.delenv(name,raising=False)
     provider.save_local_connection(provider.connection('https://example.org/v1','test-model','synthetic-secret'))
     app=AppTest.from_string('from clicomap.dashboard.conversation_workspace import _settings\n_settings()',default_timeout=30).run()

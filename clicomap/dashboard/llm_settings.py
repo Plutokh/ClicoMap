@@ -13,8 +13,8 @@ def render():
         source=st.radio('연결 설정 방식',['자동 연결','직접 설정'],index=0 if automatic else 1,key='llm_source',horizontal=True)
         config=None
         if source=='직접 설정':
-            base=st.text_input('Base URL',value=provider.CAMPUS_BASE_URL,key='llm_base_url')
-            model=st.text_input('모델명',value=provider.CAMPUS_MODEL,key='llm_model')
+            base=st.text_input('Base URL',value=provider.DEFAULT_BASE_URL,key='llm_base_url')
+            model=st.text_input('모델명',value=provider.DEFAULT_MODEL,key='llm_model')
             key=st.text_input('API 키',value='',type='password',key='llm_api_key',help='저장하지 않으면 현재 세션에서만 사용합니다.')
             st.caption('입력한 질문은 설정된 AI 서비스로 전달됩니다. 연결 정보를 저장하면 이 컴퓨터의 앱에서 자동으로 사용합니다.')
             if key and base.strip().startswith('http://'):

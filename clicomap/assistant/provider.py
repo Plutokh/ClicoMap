@@ -13,6 +13,10 @@ from urllib.request import Request,HTTPRedirectHandler,build_opener
 
 CAMPUS_BASE_URL='http://chat.융인.서버.한국/api'
 CAMPUS_MODEL='Qwen3.8-Flash-Next-NVFP4'
+GROK_BASE_URL='https://api.x.ai/v1'
+GROK_MODEL='grok-4.3'
+DEFAULT_BASE_URL=GROK_BASE_URL
+DEFAULT_MODEL=GROK_MODEL
 LOCAL_CONFIG_PATH=Path(__file__).resolve().parents[2]/'.streamlit'/'assistant.local.json'
 
 
@@ -98,20 +102,27 @@ def connection(base_url,model,api_key,protocol='chat_completions'):
     return Connection(base,model.strip(),api_key.strip(),protocol)
 
 def environment_connection():
-    base=os.environ.get('CLICOMAP_ASSISTANT_BASE_URL','https://api.openai.com/v1')
+    base=os.environ.get('CLICOMAP_ASSISTANT_BASE_URL') or (GROK_BASE_URL if os.environ.get('XAI_API_KEY') else 'https://api.openai.com/v1')
+    grok=urlsplit(base).hostname in ('api.x.ai','us.api.x.ai')
     protocol=os.environ.get('CLICOMAP_ASSISTANT_PROTOCOL') or (
         'responses' if base.rstrip('/')=='https://api.openai.com/v1' else 'chat_completions')
-    return connection(base,os.environ.get('CLICOMAP_ASSISTANT_MODEL',''),os.environ.get('OPENAI_API_KEY',''),protocol)
+    return connection(base,os.environ.get('CLICOMAP_ASSISTANT_MODEL') or (GROK_MODEL if grok else ''),
+        os.environ.get('XAI_API_KEY' if grok else 'OPENAI_API_KEY',''),protocol)
 
 def configured():
     try:environment_connection();return True
     except ValueError:return False
 
 
+def local_config_path():
+    preferred=LOCAL_CONFIG_PATH.with_name('llm.local.json')
+    return preferred if preferred.exists() else LOCAL_CONFIG_PATH
+
+
 def local_connection():
     """Read only the dedicated machine-local configuration, never log its contents."""
     try:
-        data=json.loads(LOCAL_CONFIG_PATH.read_text(encoding='utf-8'))
+        data=json.loads(local_config_path().read_text(encoding='utf-8'))
         if not isinstance(data,dict) or set(data)!={'base_url','model','api_key','protocol'}:return None
         return connection(data['base_url'],data['model'],data['api_key'],data['protocol'])
     except (OSError,ValueError,TypeError,KeyError):return None
@@ -125,19 +136,28 @@ def default_connection():
 
 def save_local_connection(config):
     config=connection(config.base_url,config.model,config.api_key,config.protocol)
-    LOCAL_CONFIG_PATH.parent.mkdir(parents=True,exist_ok=True)
+    _write_local(local_config_path(),dict(base_url=config.base_url,model=config.model,api_key=config.api_key,protocol=config.protocol))
+
+
+def _write_local(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True)
     name=None
     try:
-        fd,name=tempfile.mkstemp(prefix='.assistant-',suffix='.tmp',dir=LOCAL_CONFIG_PATH.parent)
+        fd,name=tempfile.mkstemp(prefix='.assistant-',suffix='.tmp',dir=path.parent)
         with os.fdopen(fd,'w',encoding='utf-8') as stream:
-            json.dump(dict(base_url=config.base_url,model=config.model,api_key=config.api_key,protocol=config.protocol),stream,ensure_ascii=False)
-        os.replace(name,LOCAL_CONFIG_PATH)
+            json.dump(data,stream,ensure_ascii=False,indent=2,allow_nan=False);stream.write('\n')
+        os.replace(name,path)
     finally:
         if name and os.path.exists(name):os.unlink(name)
 
 
 def delete_local_connection():
-    LOCAL_CONFIG_PATH.unlink(missing_ok=True)
+    path=local_config_path()
+    if path!=LOCAL_CONFIG_PATH:
+        # Keep the explicit new profile selected, so clearing it cannot reconnect
+        # an old provider with an unrelated saved credential on a later launch.
+        _write_local(path,dict(base_url=DEFAULT_BASE_URL,model=DEFAULT_MODEL,api_key='',protocol='chat_completions'))
+    else:path.unlink(missing_ok=True)
 
 def _loads(text):
     def reject(value):raise ValueError('Invalid number')
@@ -241,6 +261,8 @@ def request_json(instructions,payload,schema,*,config=None,timeout_seconds=25):
                 dict(role='user',content=content)],stream=False,max_tokens=4096 if compact_qwen else 1800,
                 response_format=dict(type='json_schema',json_schema=dict(name='policy_intake',strict=True,schema=schema)))
             if compact_qwen:body['chat_template_kwargs']={'enable_thinking':False}
+            if urlsplit(config.base_url).hostname in ('api.x.ai','us.api.x.ai') and config.model=='grok-4.3':
+                body['reasoning_effort']='none'
     except (OSError,ValueError,TypeError,UnicodeError):raise ProviderError('configuration') from None
     for attempt in range(2):
         try:
