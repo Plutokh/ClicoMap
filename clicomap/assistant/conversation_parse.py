@@ -60,6 +60,8 @@ from .shore_intake import NUMBERS as SHORE_NUMBERS,TEXT as SHORE_TEXT,LABELS as 
 NUMBERS.update(SHORE_NUMBERS);TEXT.update(SHORE_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(SHORE_LABELS)
 from .feasibility_intake import TEXT as FEASIBILITY_TEXT,LABELS as FEASIBILITY_LABELS
 TEXT.update(FEASIBILITY_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(FEASIBILITY_LABELS)
+from .traffic_intake import NUMBERS as TRAFFIC_NUMBERS,TEXT as TRAFFIC_TEXT,LABELS as TRAFFIC_LABELS
+NUMBERS.update(TRAFFIC_NUMBERS);TEXT.update(TRAFFIC_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(TRAFFIC_LABELS)
 
 
 def _num(text, pattern):
@@ -72,7 +74,7 @@ def _money(text, label):
     return find_money(text,label)
 
 
-def local(text, regions, previous_route=None, today=None,*,portfolio_context=False,shore_context=False):
+def local(text, regions, previous_route=None, today=None,*,portfolio_context=False,shore_context=False,traffic_context=False):
     t = text.replace('㎥', 'm3').replace('㎡', 'm2').replace('m³', 'm3').replace('m²', 'm2').replace('μ', 'µ').replace('ₓ','x').replace('₃','3')
     fields = {}; issues = []; route = None
     if re.search(r'지원.*(?:분석|정책)|뭘.*(?:할|계산)|사용법|도움말', t):route = 'help'
@@ -111,7 +113,8 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
     ambiguous_period=period_issue(t)
     if ambiguous_period:issues.append(ambiguous_period)
     if re.search(r'절감(?:액|은|이)?\s*(?:없|0)|절감액\s*0',t):fields['savings']=0.
-    n=_num(t,r'(-?\d+)\s*일\s*(?:간|동안|시행|규제|평가|로|으로|만|$)')
+    duration_text=re.sub(r'\d{4}\s*년\s*\d{1,2}\s*월\s*\d{1,2}\s*일',' ',t)
+    n=_num(duration_text,r'(-?\d+)\s*일\s*(?:간|동안|시행|규제|평가|로|으로|만|$)')
     if n is not None:fields['days']=n
     for word,n in [('하루',1),('이틀',2),('사흘',3),('나흘',4),('닷새',5),('일주일',7)]:
         if word in t:
@@ -215,6 +218,9 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         if re.search(alias+r'\s*(?:을|를)?\s*(?:대표|기준|우선|감축량\s*최대)|(?:대표|기준|우선)\s*(?:물질\s*)?'+alias,t,re.I):fields['primary_pollutant']=species
     n=_num(t,r'(?:공통\s*활동량|모든\s*물질의?\s*활동량)\s*(?:을|은|:)?\s*(?:감축|감소)?\s*(\d+(?:\.\d+)?)\s*%')
     if n is not None:fields['activity_pct']=n
+    from .traffic_intake import activity_inputs
+    activity_fields,activity_issues=activity_inputs(t)
+    fields.update(activity_fields);issues.extend(activity_issues)
     if any(key+'_minimum_tonnes' in fields for key in SPECIES_KEYS.values()):fields.pop('minimum_tonnes',None)
     if any(k in fields for k in ('vehicle_nox_pct','industrial_nox_pct')) and 'nox_pct' not in fields:
         fields.pop('reduction_pct',None);fields.pop('industrial_reduction_pct',None)
@@ -291,7 +297,8 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
     if outside_menu(t):fields['execution_scope']='outside_supported_menu'
     count_only=bool(re.search(r'몇\s*(?:가구|대|집)|지원.{0,12}가구\s*수',t))
     legacy_mechanism=outside_menu(t) or bool(re.search(r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스|산업|사업장|공사장',t))
-    if focus and (focus!='both' or fiscal_fields) and not legacy_mechanism and not count_only and portfolio_fields.get('execution_mode')!='fixed':
+    capacity_reply=bool({'bus_capacity','boiler_capacity'}&portfolio_fields.keys()) and not re.search(r'(?:버스|보일러|차량\s*장치)\s*(?:만|단독)|(?:포함|제외|빼|추가)',t)
+    if focus and not capacity_reply and (focus!='both' or fiscal_fields) and not legacy_mechanism and not count_only and portfolio_fields.get('execution_mode')!='fixed':
         fiscal_fields.update(execution_focus=focus,funding_mode='earmarked_calendar_v1')
     if fiscal_fields:
         fields.update(fiscal_fields)
@@ -420,6 +427,15 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         fields.update(shore_fields);issues.extend(shore_issues)
         if (shore_fields or evidence_fields) and (route in (None,'shore') or active_shore and fields.get('specialist_kind')=='boiler' or shore_context and t in (SHORE_CONFIRM,SHORE_ENERGY,SHORE_TIME,SHORE_ENERGY_ONLY)):
             route='shore';fields.pop('specialist_kind',None)
+    from .traffic_intake import extract as traffic_extract
+    active_traffic_context=traffic_context and route in (None,'comparison')
+    traffic=traffic_extract(t,context=active_traffic_context or route=='comparison')
+    if traffic:
+        fields.update(traffic)
+        if 'traffic_months' in traffic and 'days' in fields:
+            from .novice_language import InputIssue
+            issues.append(InputIssue('달력 개월 수와 시행 일수를 함께 말씀하셨습니다. 어느 기간을 적용할까요?','traffic_months','days'))
+        if traffic.get('traffic_scheme') or active_traffic_context:route='comparison'
     return route,fields,issues
 
 
@@ -472,6 +488,8 @@ def validate(fields, regions):
     validate_fields(fields);validate_focus(fields);validate_capacity(fields);validate_inventory_proxy(fields);validate_feasibility(fields)
     from .shore_intake import validate as validate_shore
     validate_shore(fields)
+    from .traffic_intake import validate as validate_traffic
+    validate_traffic(fields)
 
 
 def llm_patch(text, context, regions, config):
@@ -514,6 +532,7 @@ def llm_patch(text, context, regions, config):
     protected.update({'portfolio_basis','portfolio_menu','budget_scope'})
     protected.update({'excluded_policies','included_policies'})
     protected.update({'uptake_basis','boiler_applicants','cost_detail'})
+    protected.update({'bus_capacity','boiler_capacity','bus_quantity','boiler_quantity','execution_mode'})
     protected.update(CAPACITY_TEXT|CAPACITY_NUMBERS)
     protected.update(INVENTORY_PROXY_TEXT|FEASIBILITY_TEXT)
     if local_fields.get('quantity_mode')=='support_count_v1' or context.get('quantity_mode')=='support_count_v1':protected.add('budget_million')
@@ -522,6 +541,9 @@ def llm_patch(text, context, regions, config):
     protected.update(CALENDAR_NUMBERS|CALENDAR_TEXT|{'evidence_preference'})
     protected.update(FUND_NUMBERS|FUND_TEXT|FOCUS_TEXT)
     protected.update(SHORE_NUMBERS|SHORE_TEXT)
+    protected.update(TRAFFIC_NUMBERS|TRAFFIC_TEXT)
+    if re.search(r'\d{4}\s*년\s*\d{1,2}\s*월\s*\d{1,2}\s*일',text) and 'days' not in local_fields:protected.add('days')
+    if re.search(r'20\d{2}\s*년',text) and 'years' not in local_fields:protected.add('years')
     protected.update({'base_quantity','policy_quantity','quantity_unit','base_quantity_unit','policy_quantity_unit','voc_scope'})
     if {'base_quantity','policy_quantity'}&local_fields.keys():protected.add('quantity')
     if local_fields.get('funding_mode'):protected.add('budget_million')

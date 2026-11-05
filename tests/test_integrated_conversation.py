@@ -140,4 +140,5 @@ def test_real_ui_prioritizes_budget_without_hiding_joint_species(monkeypatch):
     assert len(app.dataframe[0].value)==2  # The budget question leads with feasible alternatives.
     joint=next(d.value for d in app.dataframe if '물질' in d.value.columns and len(d.value)==9)
     assert '근거 확인 필요' in joint.to_string()
-    assert not app.metric  # All nine species remain together beside the purpose-specific lead.
+    assert set(joint['물질'])==set(SPECIES)  # Purpose-specific metrics must not hide the joint ledger.
+    assert any(m.label=='예산 한도' for m in app.metric)

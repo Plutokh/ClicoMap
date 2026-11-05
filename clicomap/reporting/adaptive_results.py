@@ -12,6 +12,7 @@ from .result_purpose import resolve
 from .policy_portfolio import number
 
 STATUS_LABELS={'pass':'충족 · 조건 내','fail':'미충족','unknown':'근거 확인 필요','not_set':'미설정',
+    'effect_only':'효과 산정 · 비용 미확인',
     'reduction':'조건부 감축','increase':'조건부 증가','mixed':'경우별 부호 다름','no_change':'변화 없음',
     'partial':'일부만 산정 · 전체 미평가'}
 LABELS=dict(id='대안 ID',label='대안',name='실행 계획',kind='구성',quantity_text='실행량',
@@ -166,12 +167,15 @@ def build(review):
         remaining=p.get('remaining_budget_krw') if execution else None if budget is None or cost is None else budget-cost
         quantity_text='실행량 미연결'
         if quantities is not None:quantity_text=' / '.join(('버스' if i==0 else '보일러')+str(n)+'대' for i,n in enumerate(quantities))
+        explicit_schedule=r.get('schedule_version')=='explicit_active_dates_v1'
+        scheduled=next((x for x in r.get('candidates',[]) if x['id']==p['id']),{}) if explicit_schedule else {}
+        if scheduled:quantity_text=str(scheduled['active_days'])+'일 시행'
         row=dict(id=p['id'],label=label,name=p.get('name',label),kind=kind,quantities=quantities,quantity_text=quantity_text,
             quantity_basis='지정 실행량 · 최적화로 변경하지 않음' if fixed else '최적화 선택량 · 입력 물량은 상한' if execution else '부문 순감축 가정 · 설치 대수와 다름',
             cost_krw=cost,cost_kind='public_support_reserve' if execution else 'gross_spend',
             cost_label='공공지원예약액' if execution else '총지출',net_present_cost_krw=npc,remaining_budget_krw=remaining,
             unit_cost_krw_per_tonne=unit_cost,unit_cost_basis='공공지원 예약액 / 명시한 경우 최소 순감축량' if execution else '입력 순현재비용 / 대표물질 조건부 순감축량',
-            status=_status(p),focused=focused,requested=fixed and p['id']==doc.get('requested_plan_id'))
+            status='effect_only' if explicit_schedule and cost is None and p['id']!='baseline' and _status(p)=='pass' else _status(p),focused=focused,requested=fixed and p['id']==doc.get('requested_plan_id'))
         plans.append(row)
         for s,m in zip(SPECIES,matrix):
             low=p.get('minimum_reductions',{}).get(s) if execution else p.get('reductions',{}).get(s,p.get('reduction_tonnes') if s=='NOx' else None)

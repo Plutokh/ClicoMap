@@ -1,0 +1,235 @@
+"""User journeys: preserve constraints and independently check physical arithmetic."""
+from copy import deepcopy
+from datetime import date,timedelta
+import json
+import pandas as pd
+import pytest
+
+from clicomap.assistant.conversation import new_state,respond,exports
+from clicomap.assistant.conversation_models import validate_result
+from clicomap.assistant.conversation_parse import local,llm_patch
+from clicomap.assistant.traffic_intake import CONFIRM
+from clicomap.scenarios.emission_inventory import SPECIES
+from clicomap.scenarios.regional import POLICY_SECTORS
+from portfolio_support import resources as portfolio_resources
+
+
+def resources():
+    r=portfolio_resources()
+    r['regions']+=[dict(code='11305',name='서울특별시 강북구')]
+    r['versions']={'test':'synthetic'}
+    sectors=sorted(set(POLICY_SECTORS['vehicle_restriction'])|set(POLICY_SECTORS['industrial_control']))
+    r['capss']=pd.DataFrame([dict(sgg_code=region['code'],year=2023,sector=s,
+        **{key:365. for key in SPECIES.values()}) for region in r['regions'] for s in sectors])
+    return r
+
+
+def ask(state,text,r,**kw):return respond(state,text,r,today='2026-11-05',**kw)
+
+
+def test_original_scope_and_period_survive_location_clarification():
+    r=resources()
+    s=ask(new_state(),'서울 전체에서 차량 2부제를 평일에만 한 달 동안 시행하면 효과는?',r)
+    assert s['fields']['traffic_months']==1 and s['fields']['traffic_week']=='weekdays'
+    s=ask(s,'강남구',r)
+    assert s['fields']['policy']=='vehicle_restriction' and s['fields']['group']=='short'
+    assert '시작할 날짜' in s['clarification']['prompt']
+    s=ask(s,'2026년11월9일',r)
+    assert CONFIRM in s['clarification']['choices']
+    s=ask(s,CONFIRM,r)
+    assert s['result'],s['clarification']
+    d=s['result']['document'];row=d['request']['candidates'][1]
+    assert d['request']['days']==30 and row['active_days']==22
+    assert row['active_dates'][0]=='2026-11-09' and row['active_dates'][-1]=='2026-12-08'
+    assert d['candidates'][1]['gross_cost_million'] is None
+    assert len(d['candidates'])==2 and d['candidates'][1]['policy']=='vehicle_restriction'
+    assert '실제 정책 효과' in s['result']['summary']
+    assert validate_result(json.loads(json.dumps(s['result'])))==s['result']
+    assert exports(s['result'])['json']
+    from clicomap.reporting.adaptive_results import build
+    from clicomap.reporting.municipal_brief import create
+    from clicomap.planning.municipal_context import unavailable
+    board=build(create(s['result'],unavailable('11680','Synthetic observations unavailable')))
+    assert any('22일 시행' in str(tile) for tile in board['tiles'])
+    assert next(x for x in board['allocation_rows'] if x['focused'])['status']=='effect_only'
+
+
+@pytest.mark.parametrize('start',['2026-11-09','2026-11-07','2027-01-01','2028-02-27','2027-12-29'])
+@pytest.mark.parametrize('week',['평일에만','매일'])
+@pytest.mark.parametrize('days',[7,14])
+def test_dates_cost_and_nine_species_match_independent_calendar(start,week,days):
+    r=resources()
+    s=ask(new_state(),f'서울 강남구에서 {start}부터 {days}일 동안 차량 이부제를 {week} 시행. 대상 비중80%, 면제율10%, 준수율75%, 순주행 감소율60%. 초기비100백만원 운영비2백만원 절감액0',r)
+    assert s['result'],s['clarification']
+    d=s['result']['document'];row=d['candidates'][1];request=d['request']['candidates'][1]
+    dates=[date.fromisoformat(start)+timedelta(days=i) for i in range(days)]
+    dates=[x for x in dates if week=='매일' or x.weekday()<5]
+    fraction=sum(1/(366 if x.year%4==0 else 365) for x in dates)
+    stock=365*len(POLICY_SECTORS['vehicle_restriction'])
+    expected=stock*fraction*.5*.8*.9*.75*.6
+    assert request['active_dates']==[x.isoformat() for x in dates]
+    assert all(x==pytest.approx(expected) for x in row['reductions'].values())
+    assert row['gross_cost_million']==100+2*len(dates)
+    assert validate_result(s['result'])==s['result']
+
+
+def test_period_and_compliance_followups_change_only_intended_factors():
+    r=resources();s=ask(new_state(),'서울 강남구에서 2026-11-09부터 평일에만 한 달 동안 차량 2부제',r)
+    s=ask(s,CONFIRM,r);before=deepcopy(s)
+    s=ask(s,'일주일 동안, 단 평일에만',r)
+    assert s['fields']['days']==7 and 'traffic_months' not in s['fields']
+    assert s['result']['document']['request']['candidates'][1]['active_days']==5
+    first=s['result']['document']['candidates'][1]['reductions']['NOx']
+    s=ask(s,'준수율50%',r)
+    assert s['result']['document']['candidates'][1]['reductions']['NOx']==pytest.approx(first/2)
+    assert s['fields']['region']==before['fields']['region'] and s['fields']['start']==before['fields']['start']
+    s=ask(s,'한 달 동안',r)
+    assert 'days' not in s['fields'] and s['fields']['traffic_months']==1
+
+
+def test_first_period_confirmation_does_not_erase_compatible_policy():
+    r=resources();s=ask(new_state(),'서울 강남구 차량 운행제한 효과를 알려줘',r)
+    s=ask(s,'단기 실행으로 검토',r)
+    assert s['fields']['policy']=='vehicle_restriction'
+
+
+def test_capacity_replies_do_not_select_single_policy_or_fixed_execution():
+    r=resources();s=ask(new_state(),'서울 강남구에서 내년부터3년 공공지원금5억원으로 NOx를 최대한 줄이려면? 한 사업과 나눠 하는 안 비교',r)
+    s=ask(s,'현장 물량을 입력할게요',r)
+    s=ask(s,'버스 100대',r)
+    assert not s['fields'].get('execution_focus') and 'bus_quantity' not in s['fields']
+    s=ask(s,'버스 100대 보일러 1000대',r)
+    s=ask(s,'공개 근거·대용값으로 예비 비교',r)
+    assert s['result'],s['clarification']
+    d=s['result']['document']
+    assert d['request']['bus_capacity']==100 and d['request']['boiler_capacity']==1000
+    assert s['fields'].get('execution_focus') not in ('vehicle','boiler')
+    assert 'bus_quantity' not in s['fields'] and 'boiler_quantity' not in s['fields']
+
+
+def test_broad_budget_request_and_priority_change_preserve_horizon_place_budget():
+    r=resources();s=ask(new_state(),'서울시 강북구에서 예산10억으로 장기 저감을 시행하려고 하는데 어떤 사업 하면 좋을까?',r)
+    assert s['route']=='portfolio'
+    s=ask(s,'향후 5년',r)
+    assert s['fields']['years']==5 and '3년' in s['clarification']['prompt']
+    s=ask(s,'NOx 말고 전체 PM2.5 저감에 초점을 맞춰줘',r)
+    assert s['fields']['region']=='11305' and s['fields']['budget_million']==1000 and s['fields']['years']==5
+    assert s['fields']['portfolio_goal']=='PM2.5' and not s['result']
+    s=ask(s,'3년 투자로 검토',r)
+    assert s['fields']['budget_million']==1000 and s['fields']['region']=='11305'
+    assert '지역' not in s['clarification']['prompt'][:20]
+
+
+@pytest.mark.parametrize('text',['준수율-5%','준수율120%','대상 비중101%','면제율-1%','13개월 동안','0개월 동안'])
+def test_invalid_physical_inputs_do_not_calculate(text):
+    r=resources();s=ask(new_state(),'서울 강남구 2026-11-09부터 일주일 동안 평일에만 차량2부제',r)
+    s=ask(s,CONFIRM,r)
+    s=ask(s,text,r)
+    assert s['result'] is None and s['clarification']
+
+
+@pytest.mark.parametrize('text',['공휴일은 제외','출퇴근 시간만','격주로 시행','월요일만 시행'])
+def test_unimplemented_schedule_cannot_silently_calculate_weekdays(text):
+    r=resources();s=ask(new_state(),'서울 강남구 2026-11-09부터 일주일 동안 평일에만 차량2부제',r)
+    s=ask(s,CONFIRM,r);s=ask(s,text,r)
+    assert s['result'] is None and '적용되지 않았습니다' in s['clarification']['prompt']
+    s=ask(s,'평일만 시행',r)
+    assert s['result']
+
+
+def test_generative_fixed_quantities_cannot_reinterpret_capacity(monkeypatch):
+    from clicomap.assistant import provider
+    monkeypatch.setattr(provider,'request_json',lambda *a,**k:dict(route='portfolio',updates=[
+        dict(key='bus_quantity',value=100,quote='버스100대'),dict(key='execution_mode',value='fixed',quote='버스100대')]))
+    route,patch=llm_patch('버스100대',{},resources()['regions'],object())
+    assert 'bus_quantity' not in patch and 'execution_mode' not in patch
+
+
+@pytest.mark.parametrize('text',['준수율70%~90%','준수율70% 또는90%','준수율70%, 준수율90%'])
+def test_ambiguous_participation_does_not_reuse_old_value_and_can_be_resolved(text):
+    r=resources();s=ask(new_state(),'서울 강남구 2026-11-09부터 일주일 동안 평일에만 차량2부제',r)
+    s=ask(s,CONFIRM,r);s=ask(s,text,r)
+    assert s['result'] is None and '여러 값' in s['clarification']['prompt']
+    s=ask(s,'준수율80%',r)
+    assert s['result'] and s['fields']['traffic_compliance_pct']==80
+
+
+def test_explicit_correction_and_region_only_reply_preserve_other_constraints():
+    r=resources();s=ask(new_state(),'서울 강남구 2026-11-09부터 일주일 동안 평일에만 차량2부제',r)
+    s=ask(s,CONFIRM,r);s=ask(s,'준수율50% 말고80%',r)
+    assert s['result'] and s['fields']['traffic_compliance_pct']==80
+    s=ask(s,'울산 남구',r)
+    assert s['fields']['region']=='31140' and s['fields']['days']==7 and s['fields']['traffic_compliance_pct']==80
+    assert s['result']
+
+
+@pytest.mark.parametrize('question',[
+    '서울 강남구에서 2026-11-09부터 일주일 동안 평일에만 차량 운행제한. 차량 활동20% 감소',
+    '서울 강남구에서 2026-11-09부터 일주일 동안 평일에만 사업장 가동조정. 사업장 활동10% 감소',
+    '서울 강남구에서 2026-11-09부터 일주일 동안 평일에만 차량 운행제한과 사업장 가동조정. 차량 활동20% 감소, 사업장 활동10% 감소'])
+def test_weekday_calendar_applies_to_other_explicit_activity_scenarios(question):
+    r=resources();s=ask(new_state(),question,r)
+    assert s['result'],s['clarification']
+    request=s['result']['document']['request']
+    assert request['schedule_version']=='explicit_active_dates_v1' and request['days']==7
+    assert all(row['active_days']==5 for row in request['candidates'])
+    assert validate_result(s['result'])==s['result']
+
+
+@pytest.mark.parametrize('text',['차량2부제와 사업장 가동조정을 동시에 비교','차량2부제 NOx10% 감소'])
+def test_incompatible_effect_mechanisms_require_clarification(text):
+    s=ask(new_state(),'서울 강남구 2026-11-09부터 일주일 동안 평일에만 '+text,resources())
+    assert s['result'] is None and s['clarification']
+
+
+@pytest.mark.parametrize('text',['2026년11월9일','2028년2월29일','2026년12월31일'])
+def test_full_korean_date_is_not_a_duration(text,monkeypatch):
+    from clicomap.assistant import provider
+    _,f,issues=local(text,resources()['regions'])
+    assert not issues and 'days' not in f
+    monkeypatch.setattr(provider,'request_json',lambda *a,**k:dict(route=None,updates=[dict(key='days',value=9,quote=text)]))
+    assert 'days' not in llm_patch(text,{},resources()['regions'],object())[1]
+
+
+def test_ai_route_cannot_turn_an_activity_reply_into_a_new_investment(monkeypatch):
+    from clicomap.assistant import conversation
+    r=resources();s=ask(new_state(),'울산 남구에서 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘',r)
+    monkeypatch.setattr(conversation,'llm_patch',lambda *a,**kw:('portfolio',{}))
+    s=ask(s,'차량 활동20% 감소, 사업장 활동10% 감소',r,use_llm=True,config=object())
+    assert s['route']=='comparison' and s['fields']['region']=='31140' and s['fields']['days']==2
+    assert s['result'] and len(s['result']['document']['candidates'])==2
+
+
+def test_bare_site_capacity_answer_does_not_need_another_ai_guess(monkeypatch):
+    from clicomap.assistant import conversation
+    r=resources();s=ask(new_state(),'서울 강남구 예산5억원 3년 정책 조합 NOx 최대',r)
+    s=ask(s,'현장 물량을 입력할게요',r)
+    def forbidden(*a,**kw):raise AssertionError('Deterministic capacity reply must not call AI')
+    monkeypatch.setattr(conversation,'llm_patch',forbidden)
+    s=ask(s,'버스100대',r,use_llm=True,config=object())
+    assert s['fields']['bus_capacity']==100 and not s['fields'].get('execution_focus')
+
+
+@pytest.mark.parametrize('start,days,end',[
+    ('2027-01-01',31,'2027-01-31'),('2028-02-01',29,'2028-02-29'),('2026-11-09',30,'2026-12-08')])
+def test_calendar_month_is_not_a_fixed_thirty_days(start,days,end):
+    r=resources();s=ask(new_state(),f'서울 강남구 {start}부터 한 달 동안 매일 차량2부제',r)
+    s=ask(s,CONFIRM,r)
+    assert s['result'],s['clarification']
+    request=s['result']['document']['request']
+    assert request['days']==days and request['candidates'][1]['active_dates'][-1]==end
+
+
+@pytest.mark.parametrize('text',['한두 달 동안','두세 개월 동안'])
+def test_approximate_month_range_is_clarified(text):
+    r=resources();s=ask(new_state(),'서울 강남구 2026-11-09부터 평일에만 차량2부제 '+text,r)
+    assert s['result'] is None and '범위' in s['clarification']['prompt']
+    s=ask(s,'일주일 동안',r);s=ask(s,CONFIRM,r)
+    assert s['result'] and s['result']['document']['request']['days']==7
+
+
+def test_excluded_alternating_policy_is_not_replaced_by_another_sector():
+    r=resources();s=ask(new_state(),'서울 강남구 2026-11-09부터 일주일 동안 평일에만 차량2부제',r)
+    s=ask(s,CONFIRM,r);s=ask(s,'2부제 제외',r)
+    assert s['result'] is None and '다른 정책을 자동으로 선택하지 않습니다' in s['clarification']['prompt']
+    assert 'traffic_scheme' not in local('12부제 시행',r['regions'])[1]

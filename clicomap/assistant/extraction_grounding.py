@@ -164,6 +164,7 @@ def priority_species(text):
         match=re.match(r'\s*(?:을|를|의|은|는)?\s*(?:(?:순)?감축량\s*)?(?:최우선|우선|최대(?:로|한)?|가장\s*(?:많이|중요)|먼저|1순위|주\s*목표)',tail)
         if match and not re.match(NEG,tail[match.end():]):chosen.append((start,species));continue
         if re.match(r'\s*(?:을|를)?\s*(?:줄이는|감축하는).{0,12}(?:중요|우선)',tail):chosen.append((start,species));continue
+        if re.match(r'\s*(?:의\s*)?(?:(?:순)?(?:저감|감축)(?:량|효과)?\s*)?(?:에\s*)?초점을?\s*(?:맞|두)',tail):chosen.append((start,species));continue
         if re.search(r'(?:최우선|우선|1순위|주\s*목표|대표\s*물질)\s*(?:은|는|:|으로)?\s*$',text[max(0,start-18):start]):chosen.append((start,species))
     if chosen:return [s for _,s in sorted(chosen)]
     targets=[]

@@ -60,8 +60,21 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     s['extraction_history']=steps[-12:]
     s['extraction']=dict(message=text,interpreter='local',local_updates={},ai_updates={},proposals=[],conflicts=[],applied_fields={},prior_steps=deepcopy(steps[-12:]))
     previous_recheck=s.pop('pending_recheck',None)
-    route,patch,issues=local(text,resources['regions'],None,today,portfolio_context=old_route=='portfolio',shore_context=old_route=='shore')
-    if (old_route=='comparison' and not old_fields.get('policy') and RATE_FIELDS&patch.keys()
+    route,patch,issues=local(text,resources['regions'],None,today,portfolio_context=old_route=='portfolio',shore_context=old_route=='shore',traffic_context=old_route=='comparison')
+    # A new ranking criterion is a continuation, including across the legacy
+    # comparison/portfolio boundary. Never drop the place, budget or horizon.
+    from .extraction_grounding import priority_species
+    priority=set(priority_species(text))
+    priority_followup=bool(old_route in ('comparison','portfolio') and len(priority)==1 and
+        re.search(r'말고|대신|초점|우선.*바|기준.*바',text) and not re.search(r'새\s*질문|처음부터|다른\s*정책',text))
+    if priority_followup:
+        species=next(iter(priority));route=old_route
+        patch['portfolio_goal' if old_route=='portfolio' else 'primary_pollutant']=species
+    effect_inputs=RATE_FIELDS|{'activity_pct','vehicle_activity_pct','industrial_activity_pct','reduction_pct','industrial_reduction_pct'}
+    effect_followup=bool(old_route=='comparison' and effect_inputs&patch.keys() and
+        set(patch)<=(effect_inputs|{'policy','primary_pollutant','view_purpose','portfolio_goal'}) and
+        not re.search(r'새\s*질문|처음부터|다른\s*정책|(?:사업장|차량|정책)만|단독|하나만',text))
+    if (old_route=='comparison' and not old_fields.get('policy') and effect_inputs&patch.keys()
             and not re.search(r'새\s*질문|처음부터|다른\s*정책|(?:사업장|차량|정책)만|단독|하나만',text)):
         patch.pop('policy',None)  # A named candidate's rate update keeps the comparison roster.
     if re.search(r'새\s*질문|처음부터|다른\s*정책',text):
@@ -148,6 +161,8 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
         '차량 후보 비용에 적용','사업장 후보 비용에 적용','두 후보에 같은 비용 적용'}
     choices.update({'공개 근거·대용값으로 예비 비교','현장 물량을 입력할게요','연결된 차량 장치·LNG 보일러로 검토',
         '합산 공공지원금 예산으로 검토','1년 투자로 검토','3년 투자로 검토'})
+    from .traffic_intake import CONFIRM as TRAFFIC_CONFIRM
+    choices.update({TRAFFIC_CONFIRM,'평일만 시행','매일 시행'})
     if route is None and old_route and (patch or simple or text in choices or re.search(r'같은\s*조건|다시\s*계산|조건.*바|기간.*바',text)):
         route=old_route
     if re.search(r'날씨.*(?:어때|알려)|주식|코인|맛집|레시피',text):route='help';patch={}
@@ -184,6 +199,7 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     s['extraction']['local_updates']=deepcopy(patch)
     note=''
     direct_reply=text in prior_choices
+    if old_fields.get('capacity_mode')=='site' and {'bus_capacity','boiler_capacity'}&patch.keys() and set(patch)<={'bus_capacity','boiler_capacity','specialist_kind'}:direct_reply=True
     if simple and pending in NUMBERS and pending!='budget_million':direct_reply=True
     if pending=='unit_support_krw':
         from .capacity_intake import unit_reply
@@ -222,6 +238,7 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
                         and key not in patch):
                     prompt='사업을 시작할 연·월·일을 알려주세요. 말씀하신 다른 조건은 유지했습니다.' if key=='start' else LABELS.get(key,key)+'의 뜻을 원문과 대응하지 못했습니다. 사용할 조건을 직접 다시 알려주세요.'
                     issues.append(InputIssue(prompt,key))
+    if priority_followup or effect_followup:route=old_route
     fresh=bool(re.search(r'새\s*질문|처음부터',text))
     from .funding_intake import NUMBERS as FUND_NUMBERS,TEXT as FUND_TEXT,adjust_context as fiscal_adjust
     financial_only=bool((FUND_NUMBERS|FUND_TEXT)&patch.keys()) and set(patch)<=(FUND_NUMBERS|FUND_TEXT|{'budget_million','calendar_mode'})
@@ -236,7 +253,8 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     changed=(old_route is not None and route!=old_route and not resolving_vehicle_scope) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
     if old_route=='shore' and old_fields.get('shore_mode')=='load_scenario_v1' and patch.get('shore_mode')=='published_record_v1':
         changed=True;fresh=True  # Explicitly selected public records do not retain another site's assumptions.
-    if patch.get('region') and old_fields.get('region') and patch['region']!=old_fields['region'] and not re.search(r'같은\s*조건|지역만|지역을.*바',text):changed=True
+    region_reply=set(patch)=={'region'} and len(text)<=30 and old_route in ('comparison','portfolio')
+    if patch.get('region') and old_fields.get('region') and patch['region']!=old_fields['region'] and not region_reply and not re.search(r'같은\s*조건|지역만|지역을.*바',text):changed=True
     if changed:
         pending_scope={k:old_fields[k] for k in {'unmodeled_conditions','waived_conditions','evidence_preference','decision_context','execution_vehicle','execution_scope',*FUND_NUMBERS,*FUND_TEXT} if k in old_fields} if not fresh else {}
         old_fields=pending_scope;s.pop('pending_cost',None);s.pop('pending_fixed_quantity',None)
@@ -252,6 +270,11 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     from .calendar_intake import adjust_context
     old_fields,patch=adjust_context(old_fields,patch,text)
     old_fields,patch=fiscal_adjust(old_fields,patch,text)
+    from .traffic_intake import adjust as traffic_adjust
+    old_fields,patch=traffic_adjust(old_fields,patch)
+    if old_fields.get('traffic_scheme') and patch.get('policy') not in (None,'vehicle_restriction'):
+        from .traffic_intake import NUMBERS as TRAFFIC_NUMBERS,TEXT as TRAFFIC_TEXT
+        for key in TRAFFIC_NUMBERS|TRAFFIC_TEXT:old_fields.pop(key,None)
     explicit_priority=bool(patch.get('portfolio_goal') and re.search(r'우선|최우선|최대화|가장\s*(?:많이|큰)',text))
     if old_fields.get('feasibility_mode')==INTENT and (patch.get('objective') or patch.get('execution_mode')=='fixed' or explicit_priority):
         for key in ('feasibility_mode','feasibility_evidence','feasibility_scope'):old_fields.pop(key,None)
@@ -365,7 +388,9 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
         if f.get('execution_mode')=='fixed' or f.get('objective')!='min_cost':f.pop('support_mode',None)
         elif f.get('budget_million') is None:f['support_mode']='requirements_v1'
     # A new period type must never inherit a different mechanism.
-    if patch.get('group') and old_fields.get('group')!=patch['group'] and not patch.get('policy'):f.pop('policy',None)
+    if patch.get('group') and old_fields.get('group')!=patch['group'] and not patch.get('policy'):
+        from clicomap.planning.policy_demo import SERVICES
+        if f.get('policy') and SERVICES[f['policy']]['group']!=patch['group']:f.pop('policy',None)
     s['fields']=f
     s['extraction']['applied_fields']=deepcopy(f)
     if f.get('feasibility_recheck'):

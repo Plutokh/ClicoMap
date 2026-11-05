@@ -2,7 +2,7 @@
 import re
 
 POLICIES={
-    'vehicle_restriction':r'차량\s*(?:(?:운행|통행)\s*)?(?:규제|제한)|통행\s*규제|운행\s*제한|(?:자동차\s*)?2부제',
+    'vehicle_restriction':r'차량\s*(?:(?:운행|통행)\s*)?(?:규제|제한)|통행\s*규제|운행\s*제한|(?:자동차\s*)?(?<!\d)(?:2|이)\s*부제',
     'industrial_operation':r'사업장\s*가동\s*조정|공장\s*가동\s*조정|산업\s*가동\s*조정',
     'ev_transition':r'전기차\s*전환|전기버스\s*(?:교체|전환|도입)',
     'industrial_control':r'산업\s*저감시설|산업\s*저감\s*시설',
@@ -19,7 +19,7 @@ def policy_actions(text):
             tail=text[m.end():m.end()+50]
             prefix=r'\s*(?:은|는|을|를|도)?\s*(?:(?:후보|비교|대안|대상)(?:에서|에)?\s*)?'
             if re.match(prefix+r'(?:다시\s*)?(?:포함|허용|제외하지\s*말|빼지\s*말|제외\s*(?:해제|취소))',tail):action='include'
-            elif re.match(prefix+r'(?:빼(?:고|줘|주세요|자)|제외|하지\s*말|시행하지\s*말|실행하지\s*말)',tail):action='exclude'
+            elif re.match(prefix+r'(?:빼(?:고|줘|주세요|자)|제외|말고|아니라|아닌|하지\s*말|시행하지\s*말|실행하지\s*말)',tail):action='exclude'
         if action=='exclude':excluded.add(key)
         elif action=='include':included.add(key)
     from .vehicle_policy_intake import forbids_reduction

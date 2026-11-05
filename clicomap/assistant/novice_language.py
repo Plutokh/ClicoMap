@@ -61,5 +61,5 @@ def broad_budget_policy(text):
     concrete=r'사업장|공장|산업단지|산단|발전소|소각|집진|공사장|살수|도로\s*청소|음식점|고깃집|항만|항구|육상전력|저유황|암모니아|축사|축산|히트펌프|전기차|전기버스|조기\s*폐차|혼잡통행료|건강|노출|사망|수익|수익률'
     if re.search(concrete,text):return False
     context=bool(re.search(r'미세먼지|대기질|대기오염|저감|NOx|질소산화물|PM2.5',text,re.I))
-    purpose=bool(re.search(r'어디에?\s*쓰|가장\s*효과|최대한\s*줄|계획을?\s*짜|어떤\s*조합|어느\s*쪽|가성비\s*좋|어떤\s*정책',text))
+    purpose=bool(re.search(r'어디에?\s*쓰|가장\s*효과|최대한\s*줄|계획을?\s*짜|어떤\s*조합|어느\s*쪽|가성비\s*좋|(?:어떤|무슨|어느)\s*(?:정책|사업)',text))
     return context and purpose and bool(money_amounts(text) or re.search(r'예산|지원금|정책',text))

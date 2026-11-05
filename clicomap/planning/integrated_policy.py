@@ -100,7 +100,10 @@ def assess(inventory, request, versions=None):
         _text(r.get(key),key)
     if r.get('group') not in ('short','long') or r.get('objective') not in ('max_reduction','min_cost','min_unit_cost'):
         raise ValueError('평가기간과 판단 기준을 확인하세요.')
-    for key,limit in [('days',30),('years',5)]:
+    schedule=r.get('schedule_version')
+    if schedule not in (None,'explicit_active_dates_v1'):raise ValueError('시행 일정 버전을 확인하세요.')
+    if schedule and r['group']!='short':raise ValueError('날짜별 시행 일정은 단기 정책만 지원합니다.')
+    for key,limit in [('days',366 if schedule else 30),('years',5)]:
         if type(r.get(key)) is not int or not 1<=r[key]<=limit:
             raise ValueError('단기1~30일·장기1~5년 범위를 확인하세요.')
     number(r.get('discount_pct'),'할인율',0,100)
@@ -133,6 +136,14 @@ def assess(inventory, request, versions=None):
             raise ValueError('같은 단기/장기 그룹의 정책을 비교하세요.')
         if type(row.get('active_days')) is not int or not 1<=row['active_days']<=r['days']:
             raise ValueError('후보 시행일수가 평가기간을 벗어났습니다.')
+        if schedule:
+            dates=row.get('active_dates')
+            if not isinstance(dates,list) or len(dates)!=row['active_days'] or dates!=sorted(set(dates)):
+                raise ValueError('중복 없는 실제 시행 날짜와 시행일수가 필요합니다.')
+            for value in dates:
+                day=date.fromisoformat(value)
+                if day.isoformat()!=value or not start<=day<=end:raise ValueError('시행 날짜가 평가기간을 벗어났습니다.')
+        elif 'active_dates' in row:raise ValueError('시행 날짜에는 명시적 일정 버전이 필요합니다.')
         effects = row.get('effects',{})
         if not isinstance(effects,dict) or set(effects)-set(SPECIES):
             raise ValueError('CAPSS 9종의 물질별 근거를 확인하세요.')
@@ -151,7 +162,8 @@ def assess(inventory, request, versions=None):
     for row in candidates:
         sectors = POLICY_SECTORS[SERVICES[row['policy']]['engine']]
         active_end = start+timedelta(days=row['active_days']-1) if r['group']=='short' else end
-        share = math.fsum(1/(366 if day.is_leap_year else 365) for day in pd.date_range(start,active_end))
+        operating_dates=pd.DatetimeIndex(row['active_dates']) if schedule else pd.date_range(start,active_end)
+        share = math.fsum(1/(366 if day.is_leap_year else 365) for day in operating_dates)
         vector = {}
         for species,column in SPECIES.items():
             stock = _inventory(selected,r['region'],r['base_year'],sectors,column)

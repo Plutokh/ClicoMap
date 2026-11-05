@@ -67,7 +67,16 @@ def _comparison_request(f,r,question,today,*,require_effect=True):
     if not f.get('group'):raise NeedInput('며칠 동안의 실행과 여러 해의 투자 중 어느 쪽을 검토할까요?',
         ['단기 실행으로 검토','장기 투자로 검토'])
     if not f.get('region'):raise NeedInput('어느 지역의 정책인가요? 시도와 시군구를 함께 알려주세요.',['서울 강남구','울산 남구','부산 해운대구'])
-    short=f['group']=='short';period=f.get('days' if short else 'years')
+    traffic=None
+    if f.get('traffic_scheme') and 'vehicle_restriction' in f.get('excluded_policies','').split('|'):
+        raise NeedInput('선택한 2부제 정책을 비교에서 제외했습니다. 다른 정책을 자동으로 선택하지 않습니다. 새로 검토할 정책을 알려주세요.')
+    from .traffic_intake import PARAMS
+    if not f.get('traffic_scheme') and PARAMS.keys()&f.keys():
+        raise NeedInput('명시한 대상·면제·준수·주행 조건은 현재 2부제 활동 시나리오에 연결되어 있습니다. 다른 정책에 같은 계수를 자동 적용하지 않습니다. 검토할 규제 방식과 적용할 활동 변화 근거를 확인해 주세요.')
+    if {'traffic_scheme','traffic_week','traffic_months','traffic_recheck'}&f.keys():
+        from .traffic_intake import prepare
+        traffic=prepare(f)
+    short=f['group']=='short';period=traffic['days'] if traffic else f.get('days' if short else 'years')
     if period is None:raise NeedInput('시행 일수를 알려주세요.' if short else '평가할 연수를 알려주세요.',
         ['이틀 동안','일주일 동안'] if short else ['향후 3년','향후 5년'])
     capss=r['capss'];base=int(f.get('base_year',max(capss.year)))
@@ -97,7 +106,7 @@ def _comparison_request(f,r,question,today,*,require_effect=True):
         industry=kind.startswith('industrial');prefix='industrial_' if industry and (len(selected)>1 or excluded) else ''
         example_index=kinds.index(kind) if excluded else i
         pct=f.get(prefix+'reduction_pct',f.get('reduction_pct'))
-        example=bool(f.get('illustrative'))
+        example=bool(f.get('illustrative')) and not traffic
         if example and pct is None:pct=[10.,20.][example_index]
         row=dict(id=kind,name=SERVICES[kind]['label'],policy=kind,reduction_pct=pct,
             active_days=int(period) if short else 1,source='사용자가 선택한 설명용 목표·비용 가정. 실제 효과/집행비 아님.' if example else '질문에서 명시한 순감축 목표·비용. 사용자 입력(미검증).')
@@ -109,6 +118,12 @@ def _comparison_request(f,r,question,today,*,require_effect=True):
         price_year=int(f.get('price_year',date.fromisoformat(today).year)),budget_million=f.get('budget_million'),minimum_tonnes=f.get('minimum_tonnes'),
         objective=f.get('objective','max_reduction'),confirmed=True,candidates=candidates,
         source_note='사용자가 명시한 조건의 비교. 기준 재고 유지·일별 균등분배; 날짜·할인율·가격연도는 결과 조건에 공개. 설명용 가정은 사용자가 대화에서 선택한 때만 적용.')
+    if traffic:
+        request['schedule_version']='explicit_active_dates_v1'
+        for row in candidates:
+            row['active_dates']=traffic['active_dates'];row['active_days']=len(traffic['active_dates'])
+        request['source_note']+=' 명시한 달력과 시행 요일의 날짜만 집계.'
+        if f.get('traffic_scheme'):request['source_note']+=' 2부제:50% 번호판 제한 설계×대상 비중×비면제 비중×준수율×순주행 반응. 대상 배출 구성·활동당 계수 일정 가정이며 실증 감축률 아님.'
     inputs=[_input('지역',names[f['region']]),_input('배출 기준연도',base,'년','공개 배출 재고','CAPSS·자료 버전 참조'),
         _input('시작일',start,'','사용자 입력' if f.get('start') else '평가 달력의 출발값'),_input('평가기간',int(period),'일' if short else '년'),
         _input('할인율',request['discount_pct'],'%','사용자 입력' if 'discount_pct' in f else '표시한 기본 가정'),
@@ -120,6 +135,13 @@ def _comparison_request(f,r,question,today,*,require_effect=True):
     for row in candidates:
         for k,label,unit in [('reduction_pct','순감축 목표','%'),('investment','초기비','백만원'),('operating','반복 운영비','백만원/일' if short else '백만원/년'),('savings','반복 절감액','백만원/일' if short else '백만원/년')]:
             inputs.append(_input(row['name']+' '+label,row[k],unit,'미확보' if row[k] is None else '명시한 가정',row['source']))
+    if traffic:
+        inputs.extend([_input('시행 종료일',traffic['end']),_input('실제 시행일',len(traffic['active_dates']),'일','명시한 요일·달력에서 산술 계산'),
+            _input('시행 요일','월~금 · 공휴일도 포함' if f['traffic_week']=='weekdays' else '매일')])
+        if f.get('traffic_scheme'):
+            inputs.extend([_input('제한 번호판 비율',50,'%','2부제 설계 정의 · 실제 배출 효과 아님'),
+                _input('조건부 도로 활동 감소',traffic['activity_pct'],'%','설계·참여·면제·준수·주행 반응의 곱 · 실증 효과 아님')])
+        inputs.extend(_input(k,v,'%','사용자 입력(미검증)' if k in f else '사용자가 선택한 예비 가정') for k,v in traffic['parameters'].items())
     return request,inputs
 
 
@@ -151,8 +173,12 @@ def comparison(f,r,question,today):
     inputs=[x for x in inputs if not x['label'].endswith(' 순감축 목표')]
     primary=f.get('primary_pollutant','NOx')
     from .conversation_parse import RATE_FIELDS
-    if not f.get('illustrative') and not (RATE_FIELDS|{'reduction_pct','industrial_reduction_pct','activity_pct','industrial_activity_pct','vehicle_activity_pct'})&f.keys():
-        raise NeedInput('어느 정도의 '+primary+' 순감축 목표를 가정할까요? 물질마다 효과가 다르므로 다른 물질에는 자동 복사하지 않습니다. 설명용 가정을 선택하면 NOx 목표10%·20%, 초기비5·10백만원, 반복 운영비5·8백만원, 절감액0으로 비교하고 나머지는 미평가로 둡니다.',
+    traffic=None
+    if f.get('traffic_scheme'):
+        from .traffic_intake import prepare
+        traffic=prepare(f)
+    if not traffic and not f.get('illustrative') and not (RATE_FIELDS|{'reduction_pct','industrial_reduction_pct','activity_pct','industrial_activity_pct','vehicle_activity_pct'})&f.keys():
+        raise NeedInput('효과를 계산할 시행 강도를 알려주세요. 예: 차량 활동20% 감소, 사업장 활동10% 감소. 차량은 규제 대상·면제·준수·주행 변화, 사업장은 대상 시설·가동시간·방지시설 운전 조건이 필요합니다. 초기 집행비·일 운영비·절감액과 출처도 따로 확인합니다. 활동당 배출 일정의 예비 계산이며 실제 효과·비용 자료를 자동 생성하지 않습니다. 물질별 순감축률을 알고 있다면 직접 입력하거나 설명용 가정으로 동작만 살펴볼 수 있습니다.',
             ['설명용 목표·비용 가정 사용','감축 목표를 직접 입력할게요'])
     request.update(primary_pollutant=primary,minimum_tonnes_by_pollutant={},
         boundary_note='동일 지역·평가기간의 정책 대상 부문 보고 배출 소계. 영역 외 전력·통행 전이 효과는 미평가.')
@@ -168,9 +194,9 @@ def comparison(f,r,question,today):
         for species,key in SPECIES_KEYS.items():
             if row['id']=='baseline':
                 effects[species]=dict(method='unaffected',source=row['source']);continue
-            pct=f.get(prefix+key+'_pct',f.get(key+'_pct'))
-            common=f.get(prefix+'activity_pct',f.get('activity_pct'))
-            if pct is None and species=='NOx':
+            pct=None if traffic and not industrial else f.get(prefix+key+'_pct',f.get(key+'_pct'))
+            common=traffic['activity_pct'] if traffic and not industrial else f.get(prefix+'activity_pct',f.get('activity_pct'))
+            if pct is None and species=='NOx' and not (traffic and not industrial):
                 legacy_prefix='industrial_' if industrial and not f.get('policy') else ''
                 pct=f.get(legacy_prefix+'reduction_pct',f.get('reduction_pct'))
                 if pct is None and common is None:pct=row['reduction_pct']
@@ -191,7 +217,13 @@ def comparison(f,r,question,today):
             _metric(x['name']+' 순현재비용',x['net_present_cost_million'],'백만원','정책별 한 번 계산·미확보 비용은 미산출')])
     inputs.append(_input('추천 대표 물질',primary,'','명시한 기준' if 'primary_pollutant' in f else '표시한 기본 기준','다른 물질의 결과는 공동 원장에 함께 표시'))
     inputs.append(_input('배출 재고 범위','보고 상세값의 지역·부문 소계','','공개 배출 추정·완전성 미확인','상세 빈칸·해상 미배분 보존, 현장 실측 감축 아님'))
-    return _envelope('comparison','정책 후보 통합 비교',summary(doc),metrics,species_rows(doc),inputs,doc,
+    answer=summary(doc)
+    if traffic:
+        row=next(x for x in doc['candidates'] if x['id']!='baseline')
+        value=row['reductions'][primary]
+        amount=f'{value:,.3f}t' if value is not None else '추가 배출자료 필요'
+        answer=f"{request['region_name']}에서 {request['start']}~{traffic['end']} 중 {len(traffic['active_dates'])}일 시행하는 2부제의 조건부 {primary} 배출 감축량은 {amount}입니다. 비용은 입력한 항목만 계산합니다.\n\n* 주의사항: 공개 연간 도로배출 재고에 확인한 활동·참여 가정을 적용한 예비 추정입니다. 실제 정책 효과나 대기농도 감소를 검증한 결과가 아닙니다."
+    return _envelope('comparison','정책 후보 통합 비교',answer,metrics,species_rows(doc),inputs,doc,
         [*CONDITIONS,'백만원·동일 가격연도 불변가격. 정책비 한 번 계산, 예산은 절감액 차감 전 총지출.'],
         adapter_request=dict(fields=f,question=question,today=today),tables={'정책·비용 비교':candidate_rows(doc),'물질별 순감축량 (t · 음수는 증가)':matrix_rows(doc)},stages=doc['stages'])
 
