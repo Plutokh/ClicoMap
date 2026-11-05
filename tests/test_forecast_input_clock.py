@@ -43,7 +43,7 @@ def test_input_clock_confirmation_keeps_unopposed_method_and_date_changes():
     from clicomap.assistant.conversation import respond
     from scripts.research.audit_question_flows import resources
     data=resources()
-    state=respond(None,'서울 강남구2025년 관측자료가24시간 지연되면 PM2.5 예측 오차는?',data,today='2026-11-05')
+    state=respond(None,'서울 강남구2025년 관측자료가48시간 지연되면 PM2.5 예측 오차는?',data,today='2026-11-05')
     state=respond(state,'Timestral PM 단독으로 볼게',data,today='2026-11-05')
     assert not state['result'] and state['forecast_context']['review_focus']['reference']=='timestral_pm'
     state=respond(state,'2026년1월부터4월까지는?',data,today='2026-11-05')

@@ -59,10 +59,15 @@ def requested(text,context):
     full=list(re.finditer(FULL,text))
     if len(full)==1 and not re.search(r'정확|오차|편향|과소|과대|포함률|모델.*비교|Timestral',text,re.I) and context.get('topic')!='review' and not re.search(r'(?:부터|~).*월.*일',text[full[0].end():]):return False
     return bool(re.search(ACCURACY,text) or re.search(MONTHS,text) or
+        context.get('topic')=='review' and re.search(r'계산\s*시간|추론\s*시간|연산\s*비용|자료|지난\s*(?:주|달)|사흘|나흘|일주일|지연|늦|선형\s*회귀|최신\s*관측\s*유지|이틀\s*전|PM\s*2[.]5|초미세먼지|PM\s*10|NOx|NO2|SOx|SO2|NH3|VOC',text,re.I) or
         (context.get('topic')=='review' and (re.search(r'20\d{2}|\d{1,2}\s*월|고농도|급하강|급상승|P80|초과|이상|이하|미만|포함|구간|과소|과대|편향|범위|실제|관측|평균|모델|정확|기준|그래프|시계열|출력부|미세조정|Timestral|비선형|단독|가스|LSTM|GRU|ARIMA|Prophet|Chronos|TimesFM|평일|주말|공휴일|[월화수목금토일]요일|표로|수치로|같은\s*조건|다시\s*(?:검토|계산)',text,re.I) or text=='90% 기준으로 볼게요')))
 
 
 def respond(state,text,resources,say):
+    from clicomap.planning.forecast_input_clock import recognizes as clock_requested
+    if clock_requested(text) or state['forecast_context'].get('review_clock_mode') or state['forecast_context'].get('input_clock') or state['forecast_context'].get('focus_issue',{}).get('keys')==['input_clock']:
+        from .forecast_input_clock_intake import respond as clock_respond
+        return clock_respond(state,text,resources,say)
     context=state['forecast_context'];context['topic']='review';context.pop('navigate',None)
     region,region_issue=resolve_region(text,resources.get('regions',[]))
     if region:context['region']=region

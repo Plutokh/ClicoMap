@@ -1,0 +1,21 @@
+{
+  "scope": "Additional post-registration context checks, separate from44registeredturns",
+  "observed_failures": [
+    {
+      "question": "2025년과2026년 비교",
+      "actual": "Returned numeric2025-only result",
+      "expected": "Ask which evaluation window; do not drop2026"
+    },
+    {
+      "question": "Resume old pending guard whose original text chose linear regression",
+      "actual_reference": "timestral_pm",
+      "expected_reference": "ridge_pm"
+    },
+    {
+      "question": "Change input clock after a v1 legacy result",
+      "actual": "Switched to Timestral comparison without asking",
+      "expected": "Preserve old method intent; ask because legacyweather model is not in lag archive"
+    }
+  ],
+  "intake_sha256": "9d0d6fde5d2a81f64503b7a9a9afc4f45e0867acbb8f07420599c14fde7d5a60"
+}

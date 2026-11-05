@@ -23,14 +23,15 @@ class FocusIssue(ValueError):
         super().__init__(message);self.keys=list(keys)
 
 
-def validate(value):
+def validate(value,*,methods=None):
+    methods=METHODS if methods is None else methods
     if not isinstance(value,dict) or set(value)!=set(DEFAULT):raise ValueError('검토할 관측 기준·단위·지표·방법을 확인하세요.')
     f=deepcopy(value)
     for key in ('subset','measure','reference','view'):
         if not isinstance(f[key],str):raise FocusIssue('검토 기준·지표·예측 방법의 형식을 확인하세요. '+key,[key])
     if f['subset'] not in ('all','P80','absolute','onset'):raise FocusIssue('지원하는 관측 기준을 선택하세요.',['subset'])
     if f['measure'] not in ('error','underprediction','overprediction','bias','coverage','range'):raise FocusIssue('지원하는 지표를 선택하세요.',['measure'])
-    if f['reference'] not in METHODS:raise FocusIssue('지원하는 예측 방법을 선택하세요.',['reference'])
+    if f['reference'] not in methods:raise FocusIssue('지원하는 예측 방법을 선택하세요.',['reference'])
     if f['view'] not in ('summary','high','series'):raise FocusIssue('표·고농도·그래프 보기 중 선택하세요.',['view'])
     if f['subset'] in ('absolute','onset'):
         if type(f['threshold']) not in (int,float) or not math.isfinite(f['threshold']) or not 0<=f['threshold']<=1000 or f['operator'] not in ('gt','ge','lt','le'):
@@ -42,9 +43,11 @@ def validate(value):
     return f
 
 
-def interpret(text,previous=None):
+def interpret(text,previous=None,*,methods=None,default=None,allow_clock=False,parse_reference=True):
+    methods=METHODS if methods is None else methods
+    default=DEFAULT if default is None else default
     reset=bool(re.search(r'검토\s*기준\s*초기화',text))
-    f=deepcopy(DEFAULT) if reset or previous is None else validate(previous)
+    f=deepcopy(default) if reset or previous is None else validate(previous,methods=methods)
     clock_release=bool(re.fullmatch(r'\s*(?:관측\s*자료|관측|자료)\s*지연\s*조건(?:을)?\s*'
         r'(?:해제|취소)(?:해줘|해주세요|하고\s*기존\s*관측\s*입력\s*기준으로\s*비교해줘)?\s*[.!]?\s*',text))
     clock_change=bool(re.search(
@@ -52,12 +55,12 @@ def interpret(text,previous=None):
         r'(?:이틀|[2-9]\s*일)\s*전.{0,18}(?:관측|자료|PM)|'
         r'(?:관측|자료|입력).{0,20}(?:하루|이틀|\d+\s*(?:일|시간)).{0,12}(?:늦|지연)|'
         r'(?:관측|자료).{0,12}지연',text,re.I))
-    if clock_change and not clock_release:
+    if clock_change and not clock_release and not allow_clock:
         raise FocusIssue('관측자료의 지연·제외 조건을 확인했습니다. 현재 대화의 비교 원장은 전날 관측을 사용하는 기준이며, 이 조건을 바꾼 연구 결과는 아직 이 답변에 연결되지 않았습니다. '
             '지연 조건을 생략한 정확도·포함률로 대신 답하지 않습니다. 기존 기준으로 보려면 “관측자료 지연 조건을 해제하고 기존 관측 입력 기준으로 비교해줘”라고 알려주세요.',['input_clock'])
     if re.search(r'(?:평일|주말|공휴일|[월화수목금토일]요일).{0,8}(?:만|제외|빼고)',text):raise FocusIssue('요일·공휴일의 선택 조건은 이번 채점 기준에 아직 연결되지 않았습니다. 이 조건을 생략해 계산하지 않습니다. 별도 날짜 범위를 정하거나 전체 관측을 보겠다고 알려주세요.',['subset'])
     unknown=re.search(r'LSTM|GRU|ARIMA|Prophet|Chronos|TimesFM',text,re.I)
-    if unknown:raise FocusIssue(unknown[0]+'의 검증된 예측은 현재 비교 원장에 없습니다. 지원하는 예측 방법을 명시해 주세요.',['reference'])
+    if unknown and parse_reference:raise FocusIssue(unknown[0]+'의 검증된 예측은 현재 비교 원장에 없습니다. 지원하는 예측 방법을 명시해 주세요.',['reference'])
     stated=set(DEFAULT) if reset else set()
     if clock_release:stated.add('input_clock')
     thresholds=list(re.finditer(r'(?<![A-Za-z0-9.])(-?\d+(?:[.]\d+)?)\s*(?:µg\s*/\s*m(?:³|3)|μg\s*/\s*m(?:³|3)|ug\s*/\s*m3)?\s*(?:을|를|보다)?\s*(초과|이상|넘|미만|이하|높|낮)',text,re.I))
@@ -100,7 +103,8 @@ def interpret(text,previous=None):
     if re.search(r'그래프|시계열|날짜별|일별',text):f['view']='series';stated.add('view')
     elif 'subset' in stated or 'measure' in stated or re.search(r'표로|수치로',text):
         f['view']='high' if f['subset']!='all' else 'summary';stated.add('view')
-    compact=re.sub(r'\s+','',text).lower();references=[key for key,label in METHODS.items() if re.sub(r'\s+','',label).lower() in compact]
+    if not parse_reference:return validate(f,methods=methods),stated
+    compact=re.sub(r'\s+','',text).lower();references=[key for key,label in methods.items() if re.sub(r'\s+','',label).lower() in compact]
     if re.search(r'Timestral.{0,15}가스',text,re.I):references.append('timestral_gas')
     elif re.search(r'Timestral.{0,15}(?:PM\s*단독|PM만|단독)',text,re.I):references.append('timestral_pm')
     if re.search(r'비선형.{0,15}가스',text):references.append('boosted_gas')
@@ -109,17 +113,17 @@ def interpret(text,previous=None):
     references=set(references)
     if len(references)>1:
         if '비교' not in text:raise FocusIssue('요약의 기준으로 삼을 예측 방법 하나를 선택해 주세요. 여러 방법의 표는 함께 제공합니다.',['reference'])
-        f['reference']='hybrid_cqr'
+        f['reference']=default['reference']
     elif references:f['reference']=next(iter(references))
     if references:stated.add('reference')
-    return validate(f),stated
+    return validate(f,methods=methods),stated
 
 
 def infer(text,previous=None):return interpret(text,previous)[0]
 
 
-def label(f):
-    f=validate(f)
+def label(f,*,methods=None):
+    f=validate(f,methods=methods)
     if f['subset']=='all':return '전체 유효 관측'
     if f['subset']=='P80':return '과거 지역P80 '+{'gt':'초과','ge':'이상','lt':'미만','le':'이하'}[f['operator']]
     comparison={'gt':'초과','ge':'이상','lt':'미만','le':'이하'}[f['operator']];cut=f"{f['threshold']:g}µg/m³"
@@ -127,8 +131,8 @@ def label(f):
     return ('전일 '+cut+' '+previous+' → 당일 '+cut+' '+comparison) if f['subset']=='onset' else '관측 '+cut+' '+comparison
 
 
-def mask(part,f):
-    f=validate(f)
+def mask(part,f,*,methods=None):
+    f=validate(f,methods=methods)
     if f['subset']=='all':return part.observed.notna()
     if f['subset']=='P80':return getattr(part.observed,f['operator'])(part.training_p80)
     crossed=getattr(part.observed,f['operator'])(f['threshold'])

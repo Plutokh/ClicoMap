@@ -1,0 +1,19 @@
+{
+  "page": {
+    "documentHeight": 720,
+    "height": 720,
+    "width": 1280
+  },
+  "chat": {
+    "bottom": 695.203125,
+    "left": 50.5,
+    "right": 1189.5,
+    "top": 661.703125
+  },
+  "download": {
+    "bottom": 617.3046875,
+    "left": 525.4375,
+    "right": 754.5546875,
+    "top": 584.2109375
+  }
+}

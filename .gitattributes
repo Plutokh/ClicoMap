@@ -277,3 +277,28 @@ scripts/research/audit_input_clock_journeys.py text eol=lf
 tests/test_observation_lag.py text eol=lf
 tests/test_forecast_input_clock.py text eol=lf
 docs/OBSERVATION_LAG_AND_JOURNEYS_2026-11-05.md text eol=lf
+
+# Portable paired-clock evidence and the version3 conversation contract.
+data/forecast_input_clock/2026-11-05/** -text -whitespace
+clicomap/assistant/forecast_input_clock_intake.py text eol=lf
+clicomap/assistant/forecast_conversation.py text eol=lf
+clicomap/assistant/forecast_review_intake.py text eol=lf
+clicomap/dashboard/forecast_input_clock_answer.py text eol=lf
+clicomap/dashboard/forecast_review_answer.py text eol=lf
+clicomap/dashboard/conversation_history.py text eol=lf
+clicomap/dashboard/verified_export_cache.py text eol=lf
+clicomap/data_access/forecast_input_clock.py text eol=lf
+clicomap/planning/forecast_input_clock.py text eol=lf
+clicomap/planning/forecast_input_clock_focus.py text eol=lf
+clicomap/planning/forecast_review_focus.py text eol=lf
+clicomap/reporting/forecast_input_clock.py text eol=lf
+clicomap/reporting/forecast_review.py text eol=lf
+clicomap/reporting/forecast_review_summary.py text eol=lf
+scripts/research/audit_input_clock_service.py text eol=lf
+scripts/research/input_clock_cases.py text eol=lf
+scripts/research/package_input_clock.py text eol=lf
+scripts/research/check_input_clock_service.py text eol=lf
+tests/test_forecast_input_clock_service.py text eol=lf
+tests/test_forecast_input_clock_ui.py text eol=lf
+tests/test_forecast_input_clock.py text eol=lf
+docs/INPUT_CLOCK_CONVERSATION_2026-11-05.md text eol=lf

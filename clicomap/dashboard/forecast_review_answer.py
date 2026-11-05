@@ -38,6 +38,9 @@ def series_figure(data):
 
 
 def basis(result,height=180):
+    if result['document'].get('version')=='question_forecast_review_v3':
+        from .forecast_input_clock_answer import basis as clock_basis
+        return clock_basis(result,height)
     with st.container(height=height,border=False):
         if not result['document'].get('focus'):st.caption('보관된 이전 요약 형식입니다. 새 질문 방식으로 보려면 아래 대화창에서 “같은 조건으로 다시 검토해줘”라고 말씀해 주세요.')
         else:st.caption('기준을 따로 말하지 않은 고농도는35µg/m³ 초과로 검토합니다. 원하면 숫자·초과/이상 방향·P80 기준·예측 방법을 대화로 바꿀 수 있습니다.')
@@ -47,6 +50,9 @@ def basis(result,height=180):
 
 
 def render(result):
+    if result['document'].get('version')=='question_forecast_review_v3':
+        from .forecast_input_clock_answer import render as clock_render
+        return clock_render(result)
     from .verified_export_cache import forecast_bundle
     forecast_bundle(result);d=result['document']
     st.subheader('학습 밖 기간의 예측·관측 검토')

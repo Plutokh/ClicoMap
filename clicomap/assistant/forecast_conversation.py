@@ -62,7 +62,8 @@ def try_respond(state, text, resources, *, today):
         candidate,region_issue=resolve_region(text,resources.get('regions',[]))
         review_region_followup=bool(candidate or region_issue)
     model = bool(re.search(r'Timestral|미세\s*조정|파인\s*튜닝|fine.?tun',text,re.I))
-    forecast = bool(re.search(SUBJECT,text,re.I) and re.search(PREDICT,text,re.I))
+    from clicomap.planning.forecast_input_clock import recognizes as clock_requested
+    forecast = bool((re.search(SUBJECT,text,re.I) or clock_requested(text) and re.search(r'관측\s*자료',text)) and re.search(PREDICT,text,re.I))
     conditional = bool(re.search(SUBJECT,text,re.I) and re.search(POLICY,text,re.I)
                        and re.search(r'넘으면|넘을\s*때|이상일\s*때|이상이면|초과하면|높으면|나쁜\s*날만|나쁨일\s*때|발령되면|예보면|고농도일?에만|확률.*(?:넘|이상)',text))
     conditional_followup = (active and (state.get('forecast_context') or {}).get('topic')=='conditional'

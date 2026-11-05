@@ -1,0 +1,55 @@
+{
+  "version": "forecast_input_clock_evidence_v1",
+  "files": {
+    "raw_quantiles.parquet": "952c842eedecaf37fd5f69bef84315fb652768391623942e34368f752eb2e18b",
+    "paired_forecasts.parquet": "be858bf9caf46b3613cef5027054228b98c0ed9cfce4a7ee64d0084a89be1667",
+    "model-protocol.json": "92b759a600a86d320814612d69a76ce231dc68a8136f4ae51fe6b444749745fb",
+    "calibration.json": "3b2fd7736181ad6e8785d35d549951e6464c82ba3c2b438643cc5a678145f87e",
+    "cost.json": "4fc82493dd2db64a594bdb4836f6541f7d5b71ef9e34994bc164be50d190c3c8"
+  },
+  "normalization": "Exact raw/CQR85 values; hgb_pm renamed boosted_pm to match product terminology, no refit/recalibration/reselection.",
+  "sources": {
+    "data/observation_lag/2026-11-05/release-manifest.json": "b09659f09d2f7b658cfdea663979bc44262c0366fc6f54dc78a57d9a98364091",
+    "data/observation_lag/2026-11-05/study.json": "ac1700c668696f70670fb49c1ca49c7f3674c992372246248eb3132decd817dc",
+    "data/observation_lag/2026-11-05/paired_forecasts.parquet": "1dc1917200177703a51d01a42ff17710aec63f5b26e1223b2bd17f93d2cb00a0",
+    "data/observation_lag/2026-11-05/cheap_raw.parquet": "ea80d6832a88ca0495cbcdaa06d7d6586584c80a28d902c60bc3e95a1654371c",
+    "data/observation_lag/2026-11-05/protocol.json": "92b759a600a86d320814612d69a76ce231dc68a8136f4ae51fe6b444749745fb",
+    "data/observation_lag/2026-11-05/calibration.json": "062400607ae0b5079d58687377da76f5bec44640e77d70e1eb1dbc88f330a2e2",
+    "data/observation_lag/2026-11-05/timing-cheap.json": "3a70cd86fe0ed64ed338fb705509cbb3f6319c08ed79be471970c475b3601d47",
+    "data/observation_lag/2026-11-05/timing-timestral.json": "6bec5505cd8e1fb00a4891df3ba462a667bd5f9b1527118df91103cc03ccc8db",
+    "tmp/planning/observation_lag85/timestral_h1.npy": "770fac917293e86ff46c9aa208f9e0dcb69c1fe02f9f5d00ec572ae72dea03da",
+    "tmp/planning/observation_lag85/timestral_h2.npy": "0ab42f1b7f8a8e9ce26477743aa4c8c034bd0616f3a97316b03f53d54200b3e9"
+  },
+  "producer_sha256": "852c1746b46aed93a5770166f05157aaef157b4334a6e6cd1ef38ed4d8418972",
+  "train_end": "2024-06-30",
+  "calibration": [
+    "2024-07-01",
+    "2024-12-31"
+  ],
+  "eligible_dates": [
+    "2025-01-01",
+    "2026-10-31"
+  ],
+  "horizons": [
+    1,
+    2
+  ],
+  "methods": [
+    "persistence",
+    "ridge_pm",
+    "boosted_pm",
+    "timestral_pm"
+  ],
+  "calibration_pairs": 4456,
+  "evaluation_pairs": 16166,
+  "regions": 25,
+  "distinct_dates": 669,
+  "retrospective": true,
+  "previously_inspected": true,
+  "publication_times_verified": false,
+  "pretraining_overlap_verified": false,
+  "actual_llm_calls": 0,
+  "parameter_updates_during_packaging": false,
+  "default_model_changed": false,
+  "policy_causal_effect_validated": false
+}

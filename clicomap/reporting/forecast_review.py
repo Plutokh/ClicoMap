@@ -96,12 +96,18 @@ def _region_name(region):
 
 
 def validate_result(result):
+    if result.get('document',{}).get('version')=='question_forecast_review_v3':
+        from .forecast_input_clock import validate_result as check_clock
+        return check_clock(result)
     d=result['document'];expected=_build(d['region'],d['start'],d['end'],result['adapter_request']['question'],version=d.get('version'),focus=d.get('focus'))
     if expected!=result:raise ValueError('예측 오차·포함률·원시 관측 원장과 표시 결과가 다릅니다.')
     return result
 
 
 def exports(result):
+    if result.get('document',{}).get('version')=='question_forecast_review_v3':
+        from .forecast_input_clock import exports as clock_exports
+        return clock_exports(result)
     validate_result(result);d=result['document'];esc=lambda v:escape(str(v),quote=True)
     def table(rows):
         if not rows:return ''

@@ -14,10 +14,12 @@ def legacy(doc):
         metric('기존 보정 실제 포함률',100*base['coverage'],'%','목표90% 범위의 실제 관측 포함')]
 
 
-def focused(doc):
+def focused(doc,*,methods=None,criterion_label=None):
+    methods=METHODS if methods is None else methods
+    criterion_label=label if criterion_label is None else criterion_label
     f=doc['focus'];value=next(x for x in doc['focus_scores'] if x['model']==f['reference']);n=value['n']
-    method=METHODS[f['reference']];basis=method+' / '+label(f)
-    summary=f"{doc['region_name']} {doc['start']}–{doc['end']} · {label(f)} {n:,}개 지역·일/{value['dates']}개 날짜를 검토했습니다. "
+    method=methods[f['reference']];basis=method+' / '+criterion_label(f)
+    summary=f"{doc['region_name']} {doc['start']}–{doc['end']} · {criterion_label(f)} {n:,}개 지역·일/{value['dates']}개 날짜를 검토했습니다. "
     metrics=[metric('검토 기준에 해당한 관측',n,'지역·일',basis+f" · 전체 유효{doc['pairs']}개 중 해당 사례")]
     if not n:
         summary+='해당 기준을 만족한 관측이 없어 이 기준의 오차·포함률을 채점하지 않습니다. 전체 관측의 좋은 점수로 대신 답하지 않습니다. '

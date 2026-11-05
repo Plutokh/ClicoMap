@@ -34,7 +34,18 @@ def checked(result,kind,engine_revision,content_digest):
     return _cached(result,kind,engine_revision,content_digest)
 
 
-def _forecast_revision():
+def _forecast_revision(result=None):
+    if result and result.get('document',{}).get('version')=='question_forecast_review_v3':
+        from clicomap.data_access.forecast_input_clock import source_revision as clock_revision
+        from clicomap.data_access.paths import DataPaths
+        root=Path(__file__).resolve().parents[1]
+        code=['dashboard/verified_export_cache.py','data_access/forecast_input_clock.py','planning/documents.py',
+            'planning/forecast_input_clock.py','planning/forecast_input_clock_focus.py','planning/forecast_review_focus.py',
+            'reporting/forecast_input_clock.py','reporting/forecast_review_summary.py','reporting/forecast_review.py',
+            'reporting/conversation.py','assistant/conversation.py','assistant/conversation_models.py']
+        boundary=DataPaths.from_environment().boundary
+        return ('input_clock_v3',tuple((name,sha256((root/name).read_bytes()).hexdigest()) for name in code),clock_revision(),
+            (str(boundary),sha256(boundary.read_bytes()).hexdigest()))
     from clicomap.data_access.forecast_review import source_revision
     from clicomap.data_access.paths import DataPaths
     root=Path(__file__).resolve().parents[1]
@@ -48,4 +59,4 @@ def _forecast_revision():
 
 
 def forecast_bundle(result):
-    return checked(result,'forecast_review',_forecast_revision(),fingerprint(result))
+    return checked(result,'forecast_review',_forecast_revision(result),fingerprint(result))
