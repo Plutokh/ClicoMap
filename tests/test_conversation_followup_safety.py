@@ -254,3 +254,9 @@ def test_conflicting_policy_durations_do_not_select_one(text):
 def test_missing_province_cannot_fall_back_to_another_provinces_district(text):
     _,fields,issues=local(text,resources()['regions'])
     assert 'region' not in fields and issues
+
+
+def test_date_confirmation_with_sentence_punctuation_is_not_an_indoor_number():
+    r=resources();s=ask(new_state(),'서울 강남구에서 차량2부제를 평일에만 일주일 동안 하면 얼마나 줄어?',r)
+    s=ask(s,'2026년11월9일부터 시작. 대상 비중80%, 면제율10%, 준수율75%, 순주행 감소율60%',r)
+    assert s['result'] and 'initial_ug_m3' not in s['fields']

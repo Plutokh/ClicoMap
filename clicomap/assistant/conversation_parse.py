@@ -66,7 +66,9 @@ NUMBERS.update(TRAFFIC_NUMBERS);TEXT.update(TRAFFIC_TEXT);FIELDS=NUMBERS|TEXT;LA
 
 def _num(text, pattern):
     match = re.search(pattern, text, re.I)
-    return float(match[1].replace(',', '')) if match else None
+    if not match:return None
+    try:return float(match[1].replace(',', ''))
+    except ValueError:return None  # A sentence-ending dot is not a numeric input.
 
 
 def _money(text, label):
