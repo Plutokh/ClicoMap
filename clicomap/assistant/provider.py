@@ -15,8 +15,10 @@ CAMPUS_BASE_URL='http://chat.융인.서버.한국/api'
 CAMPUS_MODEL='Qwen3.8-Flash-Next-NVFP4'
 GROK_BASE_URL='https://api.x.ai/v1'
 GROK_MODEL='grok-4.3'
-DEFAULT_BASE_URL=GROK_BASE_URL
-DEFAULT_MODEL=GROK_MODEL
+GROQ_BASE_URL='https://api.groq.com/openai/v1'
+GROQ_MODEL='openai/gpt-oss-120b'
+DEFAULT_BASE_URL=GROQ_BASE_URL
+DEFAULT_MODEL=GROQ_MODEL
 LOCAL_CONFIG_PATH=Path(__file__).resolve().parents[2]/'.streamlit'/'assistant.local.json'
 
 
@@ -102,12 +104,12 @@ def connection(base_url,model,api_key,protocol='chat_completions'):
     return Connection(base,model.strip(),api_key.strip(),protocol)
 
 def environment_connection():
-    base=os.environ.get('CLICOMAP_ASSISTANT_BASE_URL') or (GROK_BASE_URL if os.environ.get('XAI_API_KEY') else 'https://api.openai.com/v1')
-    grok=urlsplit(base).hostname in ('api.x.ai','us.api.x.ai')
+    base=os.environ.get('CLICOMAP_ASSISTANT_BASE_URL') or (GROQ_BASE_URL if os.environ.get('GROQ_API_KEY') else GROK_BASE_URL if os.environ.get('XAI_API_KEY') else 'https://api.openai.com/v1')
+    host=urlsplit(base).hostname;grok=host in ('api.x.ai','us.api.x.ai');groq=host=='api.groq.com'
     protocol=os.environ.get('CLICOMAP_ASSISTANT_PROTOCOL') or (
         'responses' if base.rstrip('/')=='https://api.openai.com/v1' else 'chat_completions')
-    return connection(base,os.environ.get('CLICOMAP_ASSISTANT_MODEL') or (GROK_MODEL if grok else ''),
-        os.environ.get('XAI_API_KEY' if grok else 'OPENAI_API_KEY',''),protocol)
+    return connection(base,os.environ.get('CLICOMAP_ASSISTANT_MODEL') or (GROQ_MODEL if groq else GROK_MODEL if grok else ''),
+        os.environ.get('GROQ_API_KEY' if groq else 'XAI_API_KEY' if grok else 'OPENAI_API_KEY',''),protocol)
 
 def configured():
     try:environment_connection();return True
@@ -263,11 +265,13 @@ def request_json(instructions,payload,schema,*,config=None,timeout_seconds=25):
             if compact_qwen:body['chat_template_kwargs']={'enable_thinking':False}
             if urlsplit(config.base_url).hostname in ('api.x.ai','us.api.x.ai') and config.model=='grok-4.3':
                 body['reasoning_effort']='none'
+            if urlsplit(config.base_url).hostname=='api.groq.com' and config.model in ('openai/gpt-oss-120b','openai/gpt-oss-20b'):
+                body.pop('max_tokens');body.update(max_completion_tokens=4096,reasoning_effort='low',include_reasoning=False)
     except (OSError,ValueError,TypeError,UnicodeError):raise ProviderError('configuration') from None
     for attempt in range(2):
         try:
             req=Request(config.base_url+suffix,data=json.dumps(body,ensure_ascii=False,allow_nan=False).encode('utf-8'),
-                headers={'Authorization':'Bearer '+config.api_key,'Content-Type':'application/json'},method='POST')
+                headers={'Authorization':'Bearer '+config.api_key,'Content-Type':'application/json','User-Agent':'ClicoMap/1.0'},method='POST')
             with urlopen(req,timeout=timeout_seconds) as response:raw=response.read(256001)
             break
         except HTTPError as exc:

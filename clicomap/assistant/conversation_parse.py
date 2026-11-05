@@ -142,7 +142,9 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         if fields.get('policy') in included:fields.pop('policy',None)
     if re.search(r'최소\s*비용|순현재비용.*최소',t):fields['objective']='min_cost'
     elif re.search(r'톤당|t당|가성비|비용효율',t):fields['objective']='min_unit_cost'
-    dates=re.findall(r'(?<!\d)(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?!\d)',t)
+    elif re.search(r'최대한\s*(?:줄이려|줄여)|가장\s*많이\s*(?:줄이려|줄여|감축해|저감해)|(?:감축|저감)(?:량|효과)?\s*(?:을|를)?\s*최대(?:화|로)?(?:해|하|\s|[.?!]|$)',t):fields['objective']='max_reduction'
+    date_pattern=r'(?<!\d)(\d{4})(?:[-./](\d{1,2})[-./](\d{1,2})|\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일)(?!\d)'
+    dates=[(m[1],m[2] or m[4],m[3] or m[5]) for m in re.finditer(date_pattern,t)]
     if dates:
         try:
             ds=[date(*map(int,x)) for x in dates]
@@ -163,6 +165,9 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
             fields.setdefault('start',date(date.fromisoformat(today).year+1,1,1).isoformat())
     year=_num(t,r'(20\d{2})\s*년')
     if year is not None:fields['year']=year
+    if 'start' not in fields and (fields.get('group')=='long' or portfolio_context or previous_route=='portfolio') and re.search(r'20\d{2}\s*년\s*부터',t):
+        from .novice_language import InputIssue
+        issues.append(InputIssue('사업을 시작할 연·월·일을 알려주세요. 말씀하신 다른 조건은 유지했습니다.','start'))
     inventory_text=re.sub(r'가격\s*(?:기준)?연도\s*20\d{2}','',t)
     n=_num(inventory_text,r'(?:기준연도|배출\s*기준연도)\s*(20\d{2})')
     if n is not None:fields['base_year']=n
@@ -492,6 +497,8 @@ def llm_patch(text, context, regions, config):
         '감축목표와 최소지원금을 묻는 질문은 예산 한도가 아직 없어도 portfolio이며 objective=min_cost다. 지역·기간·예산이 빠졌다는 이유로 명시된 물질·목표·목적을 누락하지 마라. 필요한 재확인은 프로그램이 한다. '
         'updates는 변경된 키,value,원문인용quote. key는 스키마 enum의 정확한 이름만 쓴다. 목표 물질은 portfolio_goal, NOx 목표질량은 nox_minimum_tonnes, 목적은 objective다. 임의 항목명을 만들지 마라. quote는 이번 사용자 문장에 실제 포함된 문자열만. '
         '키 목록:'+','.join(sorted(intake_fields))+'. 비용 단위 백만원: 5천만원은 50, 1억원은 100, 2천만원은 20이다. 모든 *_minimum_tonnes와 minimum_tonnes는 t단위(kg를1000으로 나눔). portfolio_goal은 우선·목표 물질, objective=min_cost는 목표달성 최소비용, max_reduction은 한도내 최대감축이다. '
+        '목적을 구분하라: "NOx를 최대한 줄이려면", "가장 많이 줄여줘"는 objective=max_reduction이다. "목표를 가장 적은 지원금으로 달성"은 min_cost, "톤당 비용·가성비"는 min_unit_cost다. 예산이 있다는 이유만으로 min_cost를 선택하지 마라. '
+        'start와 calendar_end는 YYYY-MM-DD 문자열이다. 연도 숫자나 연수로 보내지 마라. 연도만 적혀 정확한 시작 월·일이 없으면 start를 추측하지 말고 생략하라. '
         '비율%는0~100, 통과율은0~1, 기간일/연수/연도는정수, 농도µg/m³, CADR m³/h, 전력W, 단가원/kWh. '
         'updates에는 이번 문장에 실제 값이 명시된 변경 키만 넣고, 미입력·변경 없는 키를 null로 나열하지 말 것. 인용은 짧고 정확하게. '
         '순감축목표와 운행제한비율을 혼동하지 말 것. 연차 예산·효과 지연·참여율·상한·수명은 월별 실행계획에서 별도로 확인하며 단일 비율로 압축하지 않는다. '

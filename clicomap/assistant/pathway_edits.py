@@ -78,12 +78,35 @@ def selected_policies(text,request):
     return matched
 
 
+def _annual_budget_edit(request,text):
+    if '예산' not in text:return False
+    markers=list(re.finditer(r'첫\s*해|둘째\s*해|셋째\s*해|\d+\s*년차',text))
+    if not markers:return False
+    if len(markers)!=1:raise UnsplitChanges('연차별 예산 금액을 각각 나눠 알려주세요.')
+    if re.search(r'가동률|참여율|준비|효과|지연|수명|설치|발주|시공|목표|이월',text):raise UnsplitChanges('연차 예산과 다른 변경 조건을 각각 나눠 알려주세요.')
+    if re.search(r'버스|보일러|전용|국비|시비|구비',text):raise ValueError('정책별·재원별 배정과 전체 연차 예산을 구분해 주세요.')
+    amounts=list(re.finditer('('+MONEY_NUM+r')\s*원',text))
+    if len(amounts)!=1 or re.search(r'[-−]\s*\d|마이너스|약|대략|정도|이하|이상|이내',text):raise ValueError('해당 연차에 사용할0원 이상 예산 금액 하나를 알려주세요.')
+    marker=markers[0][0].replace(' ','')
+    year={'첫해':0,'둘째해':1,'셋째해':2}.get(marker)
+    if year is None:year=int(re.search(r'\d+',marker)[0])-1
+    first=year*12;last=first+12
+    if first<0 or last>request['months']:raise ValueError('평가 기간 안의 온전한 연차 예산을 지정해 주세요.')
+    if first<request['frozen_months']:raise ValueError('확정된 과거 월이 있어 해당 연차 예산을 변경하지 않았습니다.')
+    if request['budget_period_months']!=12 or any(request['budget_krw'][first+1:last]):
+        raise ValueError('기존 월별 예산 배정이 있습니다. 바꿀 월과 금액을 알려주세요.')
+    request['budget_krw'][first]=int(round(number_value(amounts[0][1])))
+    return True
+
+
 def edit_request(request,text):
     """Each sentence is one operation; validate all before committing anything."""
     edited=deepcopy(request)
     comparison=edited.pop('comparisons',[])
     changes=[]
-    clauses=[clause.strip() for clause in re.split(r'[;\n]|그리고',text) if clause.strip()]
+    from .pathway_intake import _clauses
+    annual=bool(re.search(r'(?:첫\s*해|둘째\s*해|셋째\s*해|\d+\s*년차)\s*(?:은|는|에)?\s*예산',text))
+    clauses=_clauses(text) if annual else [clause.strip() for clause in re.split(r'[;\n]|그리고',text) if clause.strip()]
     for clause in clauses:
         from .pathway_cohorts import edit_response
         scoped=edit_response(edited,clause)
@@ -131,6 +154,8 @@ def edit_request(request,text):
             edited=resized
             changes.append(clause)
             continue
+        if _annual_budget_edit(edited,clause):
+            changes.append(clause+' (기존 연차 첫월 교부 방식 유지)');continue
         fields=re.findall(r'예산|가동률|참여율|효과\s*(?:지연|시차)',clause)
         if len(fields)>1 or len(re.findall(r'\d+(?:\.\d+)?\s*%',clause))>1 or len(re.findall(r'\d+\s*(?:대|개소|곳)',clause))>1:
             raise UnsplitChanges('여러 변경 조건이 한 문장에 있습니다. 정책·적용 월·값을 구분해서 알려주세요.')

@@ -31,6 +31,26 @@ def test_policy_specific_operations_and_original_snapshots():
     assert short['policies'][0]['duty'][2:5]==[.5]*3
 
 
+def test_annual_budget_and_preparation_changes_in_natural_sentences_are_atomic():
+    r=plan();r['budget_krw']=[100_000_000]+[0]*11+[200_000_000]+[0]*11
+    original=deepcopy(r)
+    out,notes=edit_request(r,'2년차 예산은 1억원으로 줄여줘. 보일러 설치 준비기간도 3개월로 바꿔줘.')
+    assert sum(out['budget_krw'][:12])==100_000_000 and sum(out['budget_krw'][12:])==100_000_000
+    assert out['policies'][0]['lead_months']==3 and out['policies'][1]==r['policies'][1]
+    assert len(notes)==2 and r==original
+    with pytest.raises(ValueError):edit_request(r,'2년차 예산은 1억원, 보일러 설치 준비기간은 999개월')
+    with pytest.raises(ValueError,match='나눠'):edit_request(r,'2년차 예산은1억원 참여율50%')
+    with pytest.raises(ValueError):edit_request(r,'2년차 예산은 마이너스1억원')
+    assert r==original
+
+
+def test_annual_budget_preserves_existing_monthly_allocation_and_frozen_past():
+    r=plan();r['budget_krw'][13]=100
+    with pytest.raises(ValueError,match='월별 예산'):edit_request(r,'2년차 예산은1억원')
+    r['budget_krw']=[100_000_000]+[0]*11+[200_000_000]+[0]*11;r['frozen_months']=1
+    with pytest.raises(ValueError,match='확정된'):edit_request(r,'첫해 예산은1억원')
+
+
 @pytest.mark.parametrize('text',['3월 보일러 설치 중단','2029년 1월 보일러 설치 중단','2027년 3월 가동률 50%',
     '매년 1·3월 예산 1억원','2027년 3월 보일러 가동률 120%','2027년 3월 예산 -1억원','2027년 3월 보일러 가동률 -5%'])
 def test_ambiguity_never_mutates_current_plan(text):

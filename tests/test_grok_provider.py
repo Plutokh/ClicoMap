@@ -7,7 +7,7 @@ from clicomap.assistant import provider
 
 
 def clear(monkeypatch):
-    for key in ['XAI_API_KEY','OPENAI_API_KEY','CLICOMAP_ASSISTANT_BASE_URL','CLICOMAP_ASSISTANT_MODEL','CLICOMAP_ASSISTANT_PROTOCOL']:
+    for key in ['GROQ_API_KEY','XAI_API_KEY','OPENAI_API_KEY','CLICOMAP_ASSISTANT_BASE_URL','CLICOMAP_ASSISTANT_MODEL','CLICOMAP_ASSISTANT_PROTOCOL']:
         monkeypatch.delenv(key,raising=False)
 
 

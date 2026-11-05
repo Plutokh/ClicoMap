@@ -220,7 +220,8 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
                 key=proposal.get('key')
                 if (proposal.get('status')=='rejected' and key in ('start','objective','group','specialist_kind','voc_basis','voc_program')
                         and key not in patch):
-                    issues.append(InputIssue(LABELS.get(key,key)+'의 뜻을 원문과 대응하지 못했습니다. 사용할 조건을 직접 다시 알려주세요.',key))
+                    prompt='사업을 시작할 연·월·일을 알려주세요. 말씀하신 다른 조건은 유지했습니다.' if key=='start' else LABELS.get(key,key)+'의 뜻을 원문과 대응하지 못했습니다. 사용할 조건을 직접 다시 알려주세요.'
+                    issues.append(InputIssue(prompt,key))
     fresh=bool(re.search(r'새\s*질문|처음부터',text))
     from .funding_intake import NUMBERS as FUND_NUMBERS,TEXT as FUND_TEXT,adjust_context as fiscal_adjust
     financial_only=bool((FUND_NUMBERS|FUND_TEXT)&patch.keys()) and set(patch)<=(FUND_NUMBERS|FUND_TEXT|{'budget_million','calendar_mode'})
