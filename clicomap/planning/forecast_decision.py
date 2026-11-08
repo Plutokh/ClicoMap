@@ -6,6 +6,9 @@ import re
 
 import numpy as np
 
+from .forecast_funding_schedule import planned_accounts, validate_releases
+from .forecast_operating_days import is_open, validate_operating_days
+
 DEFAULT = dict(event='absolute', threshold=35., operator='gt', rule='point', view='summary', basis='default')
 REQUEST = r'미탐|오탐|놓쳤|놓친|놓치|경보|재현율|적중률|포착률'
 
@@ -81,22 +84,34 @@ RESPONSE_RULES = {'point': '점예측', 'upper': '예측 상한', 'lower': '예�
 
 
 def validate_replay(request):
-    fields={'action','budget_krw','daily_cost_krw','rules'}
-    if (not isinstance(request,dict) or set(request)-{'models'}!=fields or
-            not isinstance(request['action'],str) or request['action'] not in RESPONSE_ACTIONS):
-        raise ValueError('한 가지 대응 조치와 비교할 경보 기준을 확인하세요.')
-    for field in ('budget_krw','daily_cost_krw'):
-        if type(request[field]) is not int or not 0<=request[field]<=10**14:
-            raise ValueError('예산과 하루 비용은 0원 이상의 정수 원 단위로 알려주세요.')
+    if not isinstance(request,dict):raise ValueError('대응 일정 조건을 확인해 주세요.')
+    request=deepcopy(request)
+    common={'budget_krw','rules'}
+    keys=set(request)-{'models','releases','availability','model_comparison'}
+    if keys in (common|{'actions','allocation'},common|{'actions','allocation','funding'}):
+        _validate_actions(request)
+    elif not {'releases','availability'} & request.keys() and keys==common|{'action','daily_cost_krw'} and isinstance(request['action'],str) and request['action'] in RESPONSE_ACTIONS:
+        _validate_won(request['daily_cost_krw'])
+    else:raise ValueError('대응 조치와 경보 기준을 확인해 주세요.')
+    _validate_won(request['budget_krw'])
+    if 'funding' in request:_validate_funding(request)
+    if 'releases' in request:request['releases']=validate_releases(request['releases'],planned_accounts(request))
+    if 'availability' in request:
+        actions=[row['action'] for row in request['actions']]
+        request['availability']=validate_operating_days(request['availability'],actions)
     rules=request['rules']
     if not isinstance(rules,list) or not rules or rules!=[rule for rule in RESPONSE_RULES if rule in rules]:
         raise ValueError('점예측·상한·하한 중 비교할 기준을 선택해 주세요.')
+    if 'model_comparison' in request and request['model_comparison'] not in ('decision','accuracy','runtime'):
+        raise ValueError('같은 운영안에서 비교할 예보 지표를 지정해 주세요.')
     if 'models' in request:
         from .regional_forecast_focus import METHODS
         models=request['models']
         if not isinstance(models,list) or not models or models!=[model for model in METHODS if model in models]:
             raise ValueError('비교할 보관 예측 방법을 확인해 주세요.')
-    return deepcopy(request)
+        if request.get('model_comparison') and len(models)<2:
+            raise ValueError('같은 운영안을 비교하려면 예보 방법을 두 가지 이상 선택해 주세요.')
+    return request
 
 
 def replay_schedule(frame,event,request,rule):
@@ -124,3 +139,177 @@ def replay_schedule(frame,event,request,rule):
         events_missed_by_rule=int((actual & ~issued).sum()),events_missed_by_budget=int((actual & issued & ~served).sum()),
         non_events_served=int((~actual & served).sum()))
     return stats,daily
+
+
+ALLOCATION_LABELS = {
+    'alternatives':'각 조치를 독립 비교', 'parallel':'같은 날 여러 조치', 'exclusive':'하루 최대 한 조치',
+}
+
+
+def _validate_actions(request):
+    actions=request['actions']
+    if (not isinstance(actions,list) or not 1<=len(actions)<=len(RESPONSE_ACTIONS)
+            or not isinstance(request['allocation'],str) or request['allocation'] not in ALLOCATION_LABELS
+            or len(actions)==1 and request['allocation']!='alternatives'):
+        raise ValueError('복수 조치의 구성과 예산 배분 방식을 확인해 주세요.')
+    seen=set()
+    for action in actions:
+        if not isinstance(action,dict) or set(action)!={'action','daily_cost_krw','trigger'}:
+            raise ValueError('조치마다 하루 비용과 발동 기준을 확인해 주세요.')
+        key=action['action']
+        if not isinstance(key,str) or key not in RESPONSE_ACTIONS or key in seen:
+            raise ValueError('중복 없이 연결된 대응 조치를 선택해 주세요.')
+        seen.add(key)
+        _validate_won(action['daily_cost_krw'])
+        trigger=action['trigger']
+        if trigger is not None:
+            if not isinstance(trigger,dict) or set(trigger)!={'threshold','operator'}:
+                raise ValueError('조치별 발동 기준은 농도와 비교 방향으로 알려주세요.')
+            condition=validate(dict(DEFAULT,**trigger))
+            action['trigger']={key:condition[key] for key in ('threshold','operator')}
+    if request['allocation']=='alternatives':
+        # Independent alternatives have no execution priority.
+        request['actions']=sorted(actions,key=lambda item:list(RESPONSE_ACTIONS).index(item['action']))
+
+
+def _validate_won(value):
+    if type(value) is not int or not 0<=value<=10**14:
+        raise ValueError('예산과 하루 비용은 0원 이상의 정수 원 단위로 알려주세요.')
+
+
+def _validate_funding(request):
+    funding=request['funding']
+    if (not isinstance(funding,dict) or set(funding)!={'reserves_krw','top_up'} or
+            funding['top_up'] not in ('shared','dedicated') or request['allocation']=='alternatives'):
+        raise ValueError('조합에 적용할 전용 재원과 공통 예산 보충 방식을 확인해 주세요.')
+    reserves=funding['reserves_krw'];actions={a['action'] for a in request['actions']}
+    if not isinstance(reserves,dict) or not reserves or not set(reserves)<=actions:
+        raise ValueError('전용 재원은 조합에 포함된 조치에만 배정할 수 있습니다.')
+    for value in reserves.values():
+        _validate_won(value)
+        if value==0:raise ValueError('전용 재원을 해제할 때는 해당 계정을 제외해 주세요.')
+    if sum(reserves.values())>request['budget_krw']:
+        raise ValueError('떼어둘 전용 재원의 합이 총예산보다 큽니다.')
+    funding['reserves_krw']={key:reserves[key] for key in RESPONSE_ACTIONS if key in reserves}
+
+
+def response_plans(request):
+    actions=request['actions'];mode=request['allocation']
+    plans=[(a['action'],RESPONSE_ACTIONS[a['action']]+' 단독',[a],'parallel') for a in actions]
+    if 'funding' in request:
+        plans[:0]=[('joint_reserved','조합 · 전용 재원 적용',actions,mode),
+                   ('joint','조합 · 공통 예산만',actions,mode)]
+    elif mode!='alternatives':
+        plans.insert(0,('joint','조합 · '+ALLOCATION_LABELS[mode],actions,mode))
+    return plans
+
+
+def response_trigger_label(event,action):
+    return label(dict(event,**(action['trigger'] or {})))
+
+
+def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None, releases=None, availability=None):
+    """Dispatch from the forecast and released balances, then score against observations."""
+    ordered = frame.sort_values('date')
+    actual, _, _ = flags(ordered, event, rule)
+    issued = [flags(ordered, dict(event, **(action['trigger'] or {})), rule)[1] for action in actions]
+    by_action = {action['action']: dict(action=action['action'], eligible_days=0, response_days=0,
+        budget_blocked=0, priority_blocked=0, spent_krw=0) for action in actions}
+    schedule = releases is not None
+    planned = planned_accounts(dict(budget_krw=budget, funding=funding or {}))
+    balances = dict.fromkeys(planned, 0) if schedule else planned.copy()
+    unreleased = planned.copy() if schedule else dict.fromkeys(planned, 0)
+    releases_by_date = {}
+    for release in releases or ():
+        releases_by_date.setdefault(release['date'], []).append(release)
+    if schedule:
+        for stats in by_action.values():
+            stats['release_blocked'] = 0
+    if availability is not None:
+        for stats in by_action.values():
+            stats['calendar_blocked'] = 0
+    top_up = funding is None or funding['top_up'] == 'shared'
+    remaining = budget
+    cumulative_release = 0
+    daily = []
+    forecast_field = {'point':'predicted', 'upper':'upper', 'lower':'lower'}[rule]
+    for i, row in enumerate(ordered.itertuples()):
+        target = row.date.date()
+        day = target.isoformat()
+        day_release = 0
+        for release in releases_by_date.get(day, ()):
+            account, amount = release['account'], release['amount_krw']
+            balances[account] += amount
+            unreleased[account] -= amount
+            day_release += amount
+        cumulative_release += day_release
+        before = remaining
+        outcomes = {}
+        for action, active in zip(actions, issued, strict=True):
+            key, cost = action['action'], action['daily_cost_krw']
+            stats = by_action[key]
+            if not active[i]:
+                outcomes[key] = 'rule'
+                continue
+            stats['eligible_days'] += 1
+            if availability is not None and not is_open(availability.get(key,{}),target):
+                outcomes[key] = 'calendar'
+                stats['calendar_blocked'] += 1
+                continue
+            own = balances.get(key, 0)
+            can_draw_shared = key not in balances or top_up
+            available = own + (balances['shared'] if can_draw_shared else 0)
+            if mode == 'exclusive' and 'responded' in outcomes.values():
+                outcomes[key] = 'priority'
+                stats['priority_blocked'] += 1
+            elif cost > available:
+                later = unreleased.get(key, 0) + (unreleased['shared'] if can_draw_shared else 0)
+                reason = 'release' if cost <= available+later else 'budget'
+                outcomes[key] = reason
+                stats[reason+'_blocked'] += 1
+            else:
+                own_debit = min(own, cost)
+                if key in balances:
+                    balances[key] -= own_debit
+                balances['shared'] -= cost-own_debit
+                outcomes[key] = 'responded'
+                remaining -= cost
+                stats['response_days'] += 1
+                stats['spent_krw'] += cost
+        triggered = any(value != 'rule' for value in outcomes.values())
+        responded = 'responded' in outcomes.values()
+        if responded:
+            reason = 'responded'
+        else:
+            reason = next((reason for reason in ('release','budget','calendar') if reason in outcomes.values()),'rule')
+        record = dict(date=day, latest_observation_date=(target-timedelta(days=row.horizon)).isoformat(),
+            forecast=float(getattr(row,forecast_field)), observed=float(row.observed), observed_event=bool(actual[i]),
+            triggered=triggered, responded=responded, spent_krw=before-remaining, remaining_krw=remaining,
+            reason=reason, actions=outcomes)
+        if funding is not None:
+            record.update(shared_remaining_krw=balances['shared'],
+                          reserved_remaining_krw={key: amount for key, amount in balances.items() if key != 'shared'})
+        if schedule:
+            available = sum(balances.values())
+            record.update(released_today_krw=day_release, cumulative_release_krw=cumulative_release,
+                          available_krw=available, unreleased_krw=remaining-available)
+        daily.append(record)
+    stats = dict(days=len(daily), trigger_days=sum(row['triggered'] for row in daily),
+        response_days=sum(row['responded'] for row in daily), budget_blocked=sum(row['reason']=='budget' for row in daily),
+        spent_krw=budget-remaining, observed_events=int(actual.sum()),
+        events_served=sum(row['observed_event'] and row['responded'] for row in daily),
+        events_missed_by_rule=sum(row['observed_event'] and row['reason']=='rule' for row in daily),
+        events_missed_by_budget=sum(row['observed_event'] and row['reason']=='budget' for row in daily),
+        non_events_served=sum(not row['observed_event'] and row['responded'] for row in daily),
+        same_day_actions=sum(list(row['actions'].values()).count('responded') > 1 for row in daily),
+        action_counts=list(by_action.values()))
+    if schedule:
+        stats.update(release_blocked=sum(row['reason']=='release' for row in daily),
+                     events_missed_by_release=sum(row['observed_event'] and row['reason']=='release' for row in daily))
+    if availability is not None:
+        stats.update(calendar_blocked=sum(row['reason']=='calendar' for row in daily),
+                     events_missed_by_calendar=sum(row['observed_event'] and row['reason']=='calendar' for row in daily))
+    if funding is not None:
+        stats['funding_accounts'] = [dict(account=key, initial_krw=amount,
+            spent_krw=amount-balances[key], remaining_krw=balances[key]) for key, amount in planned.items()]
+    return stats, daily

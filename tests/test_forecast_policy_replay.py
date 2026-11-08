@@ -67,7 +67,7 @@ def test_unsupported_threshold_and_extra_schedule_require_confirmation():
     assert not s['result']
     s=ask(s,'PM2.5 35µg/m³ 초과, 확률 말고 예측 상한 기준')
     assert s['result'] is not None,s['clarification']
-    weekly=ask(s,'주말만 시행하는 걸로 바꿔줘')
+    weekly=ask(s,'격주로 시행하는 걸로 바꿔줘')
     assert not weekly['result'] and '단일 조치를 하루 단위로만 비교' in weekly['clarification']['choices']
     retry=ask(weekly,'예산 2억원')
     assert not retry['result']
