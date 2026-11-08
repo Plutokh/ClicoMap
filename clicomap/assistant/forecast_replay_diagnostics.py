@@ -52,8 +52,36 @@ def try_respond(state, text, resources):
     replay = result.get('document', {}).get('policy_replay')
     if not replay or state.get('clarification'):
         return None
-    from .forecast_replay_date_question import reply, requested_comparison
-    comparison = requested_comparison(text)
+    from .forecast_clock_replay_question import MISSING, requests_comparison as requests_clock
+    if requests_clock(text):
+        from .forecast_policy_replay import MODEL_TEXT, RULES
+        from .regional_forecast_intake import resolve_region
+        from clicomap.reporting.forecast_replay_clock import available_models, summarize as summarize_clock
+        region,issue = resolve_region(text,resources.get('regions',[]))
+        explicit=any(re.search(pattern,text,re.I) for pattern in (*MODEL_TEXT.values(),*RULES.values()))
+        if not explicit and not issue and (region is None or region==result['document']['region']):
+            if 'clock_review' in replay:
+                return _view(state,text,summarize_clock(replay['clock_review']),clock='paired')
+            if not available_models(replay):
+                return _view(state,text,MISSING,clock='missing')
+    from .forecast_policy_choice_question import requested_choice, summarize as summarize_choice
+    choice = requested_choice(text)
+    if choice:
+        from .regional_forecast_intake import resolve_region
+        region,issue = resolve_region(text,resources.get('regions',[]))
+        if issue or region and region!=result['document']['region']:
+            return None
+        return _view(state,text,summarize_choice(replay,choice),choice=choice)
+    from .forecast_replay_date_question import interaction_scope, reply, requested_comparison, requests_combined, scoped_pairs
+    previous = state['forecast_context'].get('replay_comparison',{})
+    if requests_combined(text,previous):
+        comparison = {**previous,'axis':'combined'}
+        available = all(scoped_pairs(replay,axis,comparison) for axis in ('payment','calendar'))
+        if available and not scoped_pairs(replay,'combined',comparison):
+            return None
+        return _view(state,text,reply(replay,comparison),comparison=comparison)
+    interaction = interaction_scope(text,previous) if replay['request'].get('schedule_comparison')=='combined' else None
+    comparison = interaction or requested_comparison(text)
     if comparison:
         from .regional_forecast_intake import resolve_region
         region,issue = resolve_region(text,resources.get('regions',[]))
@@ -75,12 +103,18 @@ def try_respond(state, text, resources):
     return _view(state,text,answer,filter_name=selected)
 
 
-def _view(state,text,answer,*,filter_name=None,comparison=None):
+def _view(state,text,answer,*,filter_name=None,comparison=None,choice=None,clock=None):
     updated = deepcopy(state)
     context = updated['forecast_context']
     context.pop('replay_diagnostics',None)
     context.pop('replay_comparison',None)
-    if comparison:
+    context.pop('replay_choice',None)
+    context.pop('replay_clock',None)
+    if clock:
+        context['replay_clock'] = clock
+    elif choice:
+        context['replay_choice'] = choice
+    elif comparison:
         context['replay_comparison'] = comparison
     else:
         context['replay_diagnostics'] = filter_name

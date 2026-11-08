@@ -87,13 +87,18 @@ def validate_replay(request):
     if not isinstance(request,dict):raise ValueError('대응 일정 조건을 확인해 주세요.')
     request=deepcopy(request)
     common={'budget_krw','rules'}
-    keys=set(request)-{'models','releases','availability','model_comparison'}
+    keys=set(request)-{'models','releases','availability','model_comparison','schedule_comparison','clock_comparison'}
+    if 'clock_comparison' in request and request['clock_comparison']!='paired':
+        raise ValueError('같은 시행안의 자료 시점 비교를 선택해 주세요.')
     if keys in (common|{'actions','allocation'},common|{'actions','allocation','funding'}):
         _validate_actions(request)
     elif not {'releases','availability'} & request.keys() and keys==common|{'action','daily_cost_krw'} and isinstance(request['action'],str) and request['action'] in RESPONSE_ACTIONS:
         _validate_won(request['daily_cost_krw'])
     else:raise ValueError('대응 조치와 경보 기준을 확인해 주세요.')
     _validate_won(request['budget_krw'])
+    if 'schedule_comparison' in request and (
+            request['schedule_comparison']!='combined' or not {'releases','availability'}<=request.keys()):
+        raise ValueError('지급 일정과 조치별 운영일을 먼저 지정해 주세요.')
     if 'funding' in request:_validate_funding(request)
     if 'releases' in request:request['releases']=validate_releases(request['releases'],planned_accounts(request))
     if 'availability' in request:

@@ -122,7 +122,7 @@ def basis(result, height=180):
         for text in result['limitations']: st.caption(text.replace('~', '–'))
 
 
-def render_replay(result, *, focus=None, comparison=None):
+def render_replay(result, *, focus=None, comparison=None, choice=None, clock=None):
     from clicomap.assistant.forecast_replay_diagnostics import FILTERS, MISSED_REASONS, missed_rows, summarize
     from clicomap.planning.forecast_decision import ALLOCATION_LABELS, RESPONSE_ACTIONS, RESPONSE_RULES
     from clicomap.reporting.regional_forecast import (policy_replay_action_rows, policy_replay_funding_rows,
@@ -156,15 +156,25 @@ def render_replay(result, *, focus=None, comparison=None):
     if earmarked:titles.insert(-1,'재원 잔액')
     if model_review:titles.insert(-1,'예보 비교')
     if phased or restricted or comparison:titles.insert(-1,'날짜별 차이')
-    if comparison:
+    if clock:
+        titles.insert(0,'자료 지연 비교')
+        tab='자료 지연 비교'
+        identity=result['seal'][:12]+'_clock_'+clock
+    elif choice:
+        from clicomap.planning.documents import fingerprint
+        titles.insert(0,'시행안의 예보 차이')
+        tab='시행안의 예보 차이'
+        identity=result['seal'][:12]+'_choice_'+fingerprint(choice)[:8]
+    elif comparison:
         from clicomap.planning.documents import fingerprint
         tab='날짜별 차이'
         identity=result['seal'][:12]+'_'+fingerprint(comparison)[:8]
     else:
         tab='날짜별 일정' if focus in FILTERS else '예보 비교' if model_review else '대응 비교'
         identity=result['seal'][:12]+('_'+focus if focus in FILTERS else '')
-    tabs=st.tabs(titles,default=tab,key='policy_replay_tabs_'+identity)
-    with tabs[0]:
+    if 'clock_review' in replay and not clock:titles.insert(-1,'자료 지연 비교')
+    tabs=st.tabs(titles,default=tab,key='policy_replay_tabs_'+identity,on_change='rerun' if choice or clock else 'ignore')
+    with tabs[titles.index('대응 비교')]:
         if single_schedule:
             st.caption(f"총예산 {request['budget_krw']:,}원 · 하루 운영비 {request['actions'][0]['daily_cost_krw']:,}원 가정")
         elif multi:
@@ -197,7 +207,7 @@ def render_replay(result, *, focus=None, comparison=None):
              (' · 기간 내 매일' if row.get('calendar_profile')=='open' else ' · 지정 운영일' if restricted else '')+
              (' · 시작일 전액' if row.get('release_profile')=='upfront' else ' · 지정 지급' if phased else '')
              for row in replay['scenarios']}
-    with tabs[1]:
+    with tabs[titles.index('날짜별 일정')]:
         case_col,filter_col=st.columns([3,2])
         model,rule,plan=case_col.selectbox('날짜별로 볼 경우',list(options),format_func=options.get,
                                          label_visibility='collapsed',key='policy_replay_daily_'+identity)
@@ -229,7 +239,7 @@ def render_replay(result, *, focus=None, comparison=None):
                              '대응 판정':status[row['reason']],**detail,('총예산 미집행(원)' if phased else '예산 잔액(원)'):row['remaining_krw']})
             st.dataframe(rows,height=154,row_height=23,hide_index=True,width='stretch')
     if show_actions:
-        with tabs[2]:
+        with tabs[titles.index('조치별 집행')]:
             scenario=st.selectbox('집행 내역을 볼 시행안',replay['scenarios'],
                 format_func=lambda row:options[row['model'],row['rule'],row['plan_id']],label_visibility='collapsed',
                 key='policy_replay_actions_'+result['seal'][:12])
@@ -254,6 +264,18 @@ def render_replay(result, *, focus=None, comparison=None):
         from .forecast_replay_comparison import render_comparison
         with tabs[titles.index('예보 비교')]:
             render_comparison(model_review,result['seal'][:12],budget_krw=request['budget_krw'])
+    if '자료 지연 비교' in titles:
+        with tabs[titles.index('자료 지연 비교')]:
+            if 'clock_review' in replay:
+                from .forecast_clock_policy_view import render as render_clock
+                render_clock(replay['clock_review'],identity)
+            else:
+                from clicomap.assistant.forecast_clock_replay_question import MISSING
+                st.info(MISSING)
+    if choice:
+        from .forecast_policy_choice import render as render_choice
+        with tabs[titles.index('시행안의 예보 차이')]:
+            render_choice(replay,choice,identity)
     if '날짜별 차이' in titles:
         from .forecast_replay_changes import render as render_changes
         with tabs[titles.index('날짜별 차이')]:

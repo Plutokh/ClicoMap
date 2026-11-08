@@ -79,7 +79,8 @@ def recognizes(text):
 def followup(text):
     if re.search(r'새\s*질문|처음부터|다른\s*정책|(?:내일|오늘|모레).{0,20}(?:농도|예측|미세먼지)',text):
         return False
-    return _wants_comparison(text) or not re.search(r'예측\s*(?:정확도|오차|모델 비교)',text)
+    from .forecast_clock_replay_question import requests_comparison as requests_clock
+    return requests_clock(text) or _wants_comparison(text) or not re.search(r'예측\s*(?:정확도|오차|모델 비교)',text)
 
 
 def _clock(text,previous):
@@ -103,7 +104,20 @@ def respond(state,text,resources,say):
     context['topic']='policy_replay'
     context.pop('navigate',None)
     context.pop('replay_diagnostics',None)
-    context.pop('replay_comparison',None)
+    previous_view=context.pop('replay_comparison',{})
+    previous_choice=context.pop('replay_choice',None)
+    context.pop('replay_clock',None)
+    from .forecast_clock_replay_question import MISSING, requests_comparison as requests_clock
+    compare_clock=requests_clock(text)
+    from .forecast_policy_choice_question import CONFIRM_METHODS, summarize as summarize_choice
+    expand_methods=text==CONFIRM_METHODS and previous_choice is not None
+    from .forecast_replay_date_question import reply, requests_combined
+    joint_comparison=requests_combined(text,previous_view)
+    original_question=text
+    if joint_comparison:
+        text=''
+    elif expand_methods:
+        text=COMPARE_ALL
     fields=deepcopy(context.get('replay_fields',{}))
     issues=deepcopy(context.get('replay_issues',{}))
     changed=False
@@ -115,6 +129,10 @@ def respond(state,text,resources,say):
         elif value is not None:
             fields[key]=value;issues.pop(key,None);changed=True
 
+    if joint_comparison:
+        update('schedule_comparison','combined')
+    if compare_clock:
+        update('clock_comparison','paired')
     region,region_issue=resolve_region(text,resources.get('regions',[]))
     if region and region not in REGIONS:
         region_issue='이 일정 재현은 보관 예측이 연결된 여섯 지역 중 한 시군구를 대상으로 합니다.'
@@ -181,7 +199,7 @@ def respond(state,text,resources,say):
             update('models',models)
             if len(models)==1 and not comparison_requested and re.search(r'만\s*(?:볼|보여|봐|비교|써|사용|선택)|만[.!?]?$',text):
                 fields.pop('model_comparison',None)
-    setting,clock_issue=_clock(release_text,fields.get('clock'))
+    setting,clock_issue=(None,None) if compare_clock else _clock(release_text,fields.get('clock'))
     update('clock',setting,clock_issue)
     budget,budget_issue=read_cost(budget_text,BUDGET_LABEL)
     update('budget_krw',budget,budget_issue)
@@ -218,12 +236,26 @@ def respond(state,text,resources,say):
     request=dict(request_actions(fields,structured=bool({'releases','availability'} & fields.keys())),budget_krw=fields['budget_krw'],rules=fields['rules'],**funding)
     for key in ('releases','availability'):
         if key in fields:request[key]=fields[key]
+    if fields.get('schedule_comparison') and {'releases','availability'}<=request.keys():
+        if any(row['date']>fields['window'][0] for row in request['releases']):
+            request['schedule_comparison']='combined'
+    if joint_comparison and 'schedule_comparison' not in request:
+        return say(state,'시작일 전액과 다른 지급 일정과 조치별 운영일을 먼저 지정해 주세요.')
+    if 'schedule_comparison' not in request:
+        fields.pop('schedule_comparison',None)
     if 'models' in fields:request['models']=fields['models']
+    if fields.get('clock_comparison')=='paired':
+        if set(request.get('models',[]))!={'selected_weather'}:
+            request['clock_comparison']='paired'
+        elif compare_clock:
+            return say(state,MISSING)
+        else:
+            fields.pop('clock_comparison',None)
     if fields.get('model_comparison'):request['model_comparison']=fields['model_comparison']
     event=dict(decision.DEFAULT,**fields['threshold'],basis='condition',rule=fields['rules'][0])
     from clicomap.reporting.regional_forecast import build
     try:
-        result=build(fields['region'],*fields['window'],text,input_clock=fields['clock'],
+        result=build(fields['region'],*fields['window'],original_question,input_clock=fields['clock'],
                      decision=event,display_intent='policy_replay',policy_replay=request)
     except ValueError as exc:
         return say(state,str(exc))
@@ -231,6 +263,17 @@ def respond(state,text,resources,say):
         return say(state,'보관 예측 자료를 열지 못했습니다. 입력한 조건을 보존했습니다.')
     state.update(result=result,clarification=None)
     content=result['summary']
+    if compare_clock:
+        from clicomap.reporting.forecast_replay_clock import summarize as summarize_clock
+        context['replay_clock']='paired'
+        content=summarize_clock(result['document']['policy_replay']['clock_review'])
+    if joint_comparison:
+        comparison={**previous_view,'axis':'combined'}
+        context['replay_comparison']=comparison
+        content=reply(result['document']['policy_replay'],comparison)
+    if expand_methods:
+        context['replay_choice']=previous_choice
+        content=summarize_choice(result['document']['policy_replay'],previous_choice)
     if context.get('requested_effects'):
         content='정책으로 줄어드는 농도·건강편익은 별도 검증이 필요합니다. 요청한 대응 일정과 비용을 계산했습니다.\n\n'+content
     state['messages']=(state['messages']+[dict(role='assistant',content=content)])[-40:]

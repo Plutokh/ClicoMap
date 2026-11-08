@@ -93,6 +93,9 @@ def _replay_action_inputs(request,event):
     if 'releases' in request:
         inputs.append(dict(label='예산 지급',value=f"{len(request['releases'])}건 · 날짜별 지급",unit='',
                            basis='지급일부터 집행할 수 있고 남은 지급액은 이후 날짜로 이월',source='질문 조건'))
+    if request.get('schedule_comparison')=='combined':
+        inputs.append(dict(label='두 조건 동시 비교',value='시작일 전액 지급과 운영일 제한 해제',unit='',
+                           basis='같은 조치·예보·경보·예산과 재원 배분을 적용',source='질문 조건'))
     if 'funding' in request:
         funding=request['funding']
         inputs.append(dict(label='전용 재원 부족 시',value='공통 예산으로 보충' if funding['top_up']=='shared' else '전용액만 집행',
@@ -160,14 +163,20 @@ def _response_plans(request,start,end):
         calendar=shared_releases(releases) if releases is not None and key!='joint_reserved' else releases
         primary=not plans
         plans.append((key,label,actions,mode,funding,calendar,'dated',availability,'specified'))
-        if availability is not None and not open_added and any(action['action'] in availability for action in actions):
+        add_open=availability is not None and not open_added and any(action['action'] in availability for action in actions)
+        if add_open:
             plans.append(('open_'+key,label,actions,mode,funding,calendar,'dated',{},'open'))
             open_added=True
-        if releases is not None and primary:
+        add_combined=add_open and request.get('schedule_comparison')=='combined'
+        if releases is not None and (primary or add_combined):
             accounts=planned_accounts(dict(budget_krw=request['budget_krw'],funding=funding or {}))
             upfront=immediate_releases(start,accounts)
             if calendar!=upfront:
                 plans.append(('upfront_'+key,label,actions,mode,funding,upfront,'upfront',availability,'specified'))
+                if add_combined:
+                    plans.append(('combined_'+key,label,actions,mode,funding,upfront,'upfront',{},'open'))
+    if request.get('schedule_comparison')=='combined' and not any(plan[0].startswith('combined_') for plan in plans):
+        raise ValueError('두 조건을 함께 비교하려면 시작일 전액과 다른 지급 일정과 조치별 운영일이 필요합니다.')
     return plans
 
 
@@ -334,6 +343,10 @@ def build(region, start, end, question, *, input_clock, focus=None, decision=Non
     if display_intent == 'policy_replay':
         doc['policy_replay'] = _response_calendar(part,setting,event,policy_replay,start,end)
         summary,metrics = _response_summary(doc)
+        if policy_replay.get('clock_comparison')=='paired':
+            from .forecast_replay_clock import build_clock_review
+            replay=doc['policy_replay']
+            replay['clock_review']=build_clock_review(part,setting,event,replay,start,end,cost,_response_calendar)
         if compare_models:
             from .forecast_replay_comparison import build_comparison, summary_note
             replay=doc['policy_replay']
@@ -387,6 +400,9 @@ def build(region, start, end, question, *, input_clock, focus=None, decision=Non
             *_replay_action_inputs(policy_replay,event),
             dict(label='대응 규칙',value=' / '.join(decision_contract.RESPONSE_RULES[r] for r in policy_replay['rules']),unit='',basis='경보가 난 날짜부터 순서대로 시행',source='질문·시뮬레이션 조건'),
         ])
+        if policy_replay.get('clock_comparison')=='paired':
+            from .forecast_replay_clock import NOTICE
+            result['limitations'].append(NOTICE)
         result['limitations'].append(REPLAY_NOTICE)
     result['seal'] = fingerprint(result)
     return result
@@ -411,6 +427,11 @@ def exports(result):
     if 'policy_replay' in d:
         replay=d['policy_replay']
         comparison = '<h2>대응 일정 비교</h2>'+table(policy_replay_rows(d))
+        if 'clock_review' in replay:
+            from .forecast_replay_clock import NOTICE, report_rows
+            comparison += '<h2>같은 시행안의 자료 지연 비교</h2><p>'+esc(NOTICE)+'</p>'+table(report_rows(replay['clock_review']))
+            if replay['clock_review']['omitted']:
+                comparison += '<p>전날 기록만 보유한 예보 '+esc(', '.join(replay['clock_review']['omitted']))+'</p>'
         if 'comparison' in replay:
             from .forecast_replay_comparison import CRITERIA, INTERVAL_SCOPE, TIMING_SCOPE, comparison_rows
             model_review=replay['comparison']
@@ -451,6 +472,11 @@ def exports(result):
     else:
         html=header+'<h2>같은 대상의 자료 시점 비교</h2>'+table(d['clock_scores'])+'<h2>전체 기간의 경보 미탐·오탐</h2>'+table(d['alerts'])+'<h2>한계</h2><ul>'+''.join('<li>'+esc(x)+'</li>' for x in result['limitations'])+'</ul><h2>일별 관측·예측·경보</h2>'+table(d['daily'])+'<details><summary>재현 기록</summary><pre>'+esc(payload)+'</pre></details></html>'
     daily = d['policy_replay']['daily'] if 'policy_replay' in d else d['daily']
+    if 'clock_review' in replay:
+        paired=replay['clock_review']
+        h=paired['primary_horizon']
+        daily=[{'자료_시점':h,'시점_비교_포함':row['model'] in paired['quality'],**row} for row in daily]+[
+            {'자료_시점':3-h,'시점_비교_포함':True,**row} for row in paired['other_daily']]
     nested={key for key in ('actions','reserved_remaining_krw') if key in daily[0]}
     if nested:daily=[dict(row,**{key:json.dumps(row[key],ensure_ascii=False) for key in nested}) for row in daily]
     buf = io.StringIO(newline=''); writer = csv.DictWriter(buf, fieldnames=list(daily[0])); writer.writeheader(); writer.writerows(daily)
