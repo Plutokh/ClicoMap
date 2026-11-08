@@ -560,3 +560,147 @@ def test_operating_day_result_has_a_compact_tab_and_missed_day_column(monkeypatc
     assert {'운영일','날짜별 일정','대응 비교'}<={tab.label for tab in app.tabs}
     assert {'운영 기준','운영일로 놓침'}<=set(app.dataframe[0].value.columns)
     assert any({'조치','운영 가능일'}<=set(frame.value.columns) for frame in app.dataframe)
+
+
+MODEL_COMPARISON_JOINT=CALENDAR_JOINT.replace(', Timestral만.','.')+'. '+CALENDAR_EDIT
+MODEL_COMPARISON_REQUEST='같은 운영안에서 예보 방법 비교'
+
+
+def test_paired_model_view_holds_plan_clock_and_rule_constant_and_uses_observed_event_scores(monkeypatch):
+    from clicomap.data_access.regional_forecast import load
+    import numpy as np
+
+    def forbidden(*args,**kwargs):raise AssertionError('Comparison uses the frozen local evidence')
+    monkeypatch.setattr('clicomap.assistant.provider.request_json',forbidden)
+    initial=MODEL_COMPARISON_JOINT.replace('예측 상한 기준','점예측과 예측 상한 비교')
+    initial+=' 분할 지급: 2026-01-01 2억원, 2026-03-01 3억원. '+MODEL_COMPARISON_REQUEST
+    s=ask(None,initial,use_llm=True,config=object())
+    assert s['result'],s['clarification']
+    result=s['result'];doc=result['document'];replay=doc['policy_replay'];review=replay['comparison']
+    assert replay['request']['model_comparison']=='decision' and review['horizon']==2
+    assert set(review['methods'])=={'timestral_pm','boosted_pm','ridge_pm','persistence'}
+    lookup={(row['plan_id'],row['rule'],row['model']):row for row in replay['scenarios']}
+    assert len(review['groups'])==10
+    for group in review['groups']:
+        assert group['event_days']==13 and group['observed_days']==120
+        assert {row['model'] for row in group['cases']}==set(review['methods'])
+        for row in group['cases']:
+            source=lookup[group['plan_id'],group['rule'],row['model']]
+            assert (row['served'],row['other_days'],row['spent_krw'])==(source['events_served'],source['non_events_served'],source['spent_krw'])
+    frame,_,cost=load()
+    source=frame.loc[frame.region.eq('31140')&frame.horizon.eq(2)&frame.model.eq('timestral_pm')&
+                     frame.date.between('2026-01-01','2026-04-30')&frame.observed.gt(35)]
+    y=source.observed.to_numpy();lo=source.lower.to_numpy();hi=source.upper.to_numpy()
+    expected=float((hi-lo+20*np.maximum(lo-y,0)+20*np.maximum(y-hi,0)).mean())
+    timestral=review['methods']['timestral_pm']
+    assert timestral['event_score']['interval_score']==pytest.approx(expected)
+    assert timestral['event_score']['hits']==int(np.sum((lo<=y)&(y<=hi)))
+    assert timestral['timing']['single_median_ms']==next(row['single_median_ms'] for row in cost['records']
+                                                        if (row['model'],row['horizon'])==('timestral_pm',2))
+    downloaded=exports(result)
+    assert '같은 운영안의 예보 비교' in downloaded['html'] and '별도 CPU 추론 측정' in downloaded['html']
+    assert json.loads(downloaded['json'])==result
+    forged=deepcopy(result);forged['document']['policy_replay']['comparison']['groups'][0]['cases'][0]['spent_krw']+=1
+    forged.pop('seal');forged['seal']=fingerprint(forged)
+    with pytest.raises(ValueError):validate_result(forged)
+
+
+def test_single_method_requires_an_explicit_comparator_and_budget_edits_preserve_model_mode():
+    s=ask(None,CALENDAR_JOINT+'. '+CALENDAR_EDIT)
+    assert s['result'],s['clarification']
+    s=ask(s,MODEL_COMPARISON_REQUEST)
+    assert not s['result'] and '연결된 예보 방법 모두 비교' in s['clarification']['choices']
+    s=ask(s,'연결된 예보 방법 모두 비교')
+    assert s['result'],s['clarification']
+    r=s['result']['document']['policy_replay'];assert len(r['comparison']['methods'])==4
+    s=ask(s,'총예산 3억원으로 바꿔줘')
+    assert s['result'],s['clarification']
+    current=s['result']['document']['policy_replay']
+    assert current['request']['availability']==r['request']['availability']
+    assert current['request']['budget_krw']==300_000_000 and 'comparison' in current
+    s=ask(s,'Timestral만 보여줘')
+    assert s['result'],s['clarification']
+    current=s['result']['document']['policy_replay']
+    assert 'comparison' not in current and current['request']['models']==['timestral_pm']
+
+
+def test_legacy_weather_reports_missing_timing_and_no_events_cannot_be_ranked():
+    from clicomap.reporting.forecast_replay_comparison import comparison_rows
+
+    initial=MODEL_COMPARISON_JOINT.replace('하루 지연','전날 관측까지').replace('35µg/m³','999µg/m³')
+    s=ask(None,initial+' '+MODEL_COMPARISON_REQUEST)
+    assert s['result'],s['clarification']
+    review=s['result']['document']['policy_replay']['comparison']
+    assert review['horizon']==1 and review['methods']['selected_weather']['timing'] is None
+    group=review['groups'][0]
+    assert group['event_days']==0 and all(row['standing']=='incomplete' for row in group['cases'])
+    assert all(row['기준일 포함']=='해당일 없음' for row in comparison_rows(review,group,'accuracy'))
+    assert comparison_rows(review,group,'runtime')[-1]['1건 중앙값(ms)']=='미측정'
+    assert '해당한 날이 0일' in s['result']['summary']
+
+
+def test_question_selects_the_metric_view_and_history_preserves_it():
+    from clicomap.dashboard.conversation_history import HistoryStore,new_id
+
+    before=ask(None,MODEL_COMPARISON_JOINT)
+    faster=ask(before,'같은 운영안에서 어떤 예보 방법이 가장 빠른지 비교해줘')
+    assert faster['result'],faster['clarification']
+    old=faster['result'];comparison=old['document']['policy_replay']['comparison']
+    assert comparison['view']=='runtime' and '1건 중앙 추론시간' in old['summary']
+    revised=ask(faster,'같은 운영안에서 어떤 예보가 정확한지 비교해줘')
+    assert revised['result'],revised['clarification']
+    assert revised['result']['document']['policy_replay']['comparison']['view']=='accuracy'
+    store=HistoryStore();owner,thread=new_id(),new_id()
+    store.save(owner,thread,revised,{},revised['messages'])
+    archived=next(item for item in store.analyses(owner) if item['revision']==faster['revision'])
+    restored=store.load(owner,archived['id'],analysis=True)['state']
+    edited=ask(restored,'총예산 3억원으로 바꿔줘')
+    assert edited['result'],edited['clarification']
+    assert edited['result']['document']['policy_replay']['comparison']['view']=='runtime'
+
+
+def test_comparison_keeps_equal_values_and_never_ranks_missing_metrics_as_zero():
+    from clicomap.reporting.forecast_replay_comparison import _rank
+
+    cases=[dict(model=name,served=served,other_days=other,spent_krw=spending) for name,served,other,spending in
+           [('a',5,2,40),('b',5,2,40),('c',4,2,40),('d',6,5,20),('legacy',6,0,20)]]
+    methods={row['model']:dict(event_score={'interval_score':10},timing={'single_median_ms':5}) for row in cases}
+    methods['legacy']['timing']=None
+    _rank(cases,methods)
+    assert [row['standing'] for row in cases]==['front','front','dominated','front','incomplete']
+
+
+def test_single_action_comparison_keeps_daily_details_in_downloads():
+    question=('울산 남구 2026년 1월부터 4월까지 보관 예측으로 PM2.5 35µg/m³ 초과 때만 '
+              '차량 운행제한을 시행하면 대응 일정을 비교해줘. 하루 지연, 예측 상한 기준, '
+              '예산 5억원, 일당 2천만원. '+MODEL_COMPARISON_REQUEST)
+    s=ask(None,question)
+    assert s['result'],s['clarification']
+    result=s['result'];replay=result['document']['policy_replay']
+    assert replay['request']['action']=='traffic' and len(replay['comparison']['groups'])==1
+    bundle=exports(result)
+    assert '같은 운영안의 예보 비교' in bundle['html'] and '날짜별 대응·예산' not in bundle['html']
+    assert len(bundle['csv'].splitlines())==481 and len(json.loads(bundle['json'])['document']['policy_replay']['daily'])==480
+
+
+def test_results_offer_one_click_comparison_and_select_the_paired_view(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    from clicomap.dashboard import conversation_workspace as ui
+    from clicomap.dashboard.forecast_replay_comparison import _mobile_table
+    from clicomap.reporting.forecast_replay_comparison import comparison_rows
+    from portfolio_support import resources
+
+    monkeypatch.setattr(ui,'_settings',lambda:(None,False))
+    monkeypatch.setattr(ui,'_resources',lambda:(resources(),[]))
+    app=AppTest.from_string('from clicomap.dashboard.conversation_workspace import render\nrender()',default_timeout=90).run()
+    app.chat_input(key='cw_message').set_value(MODEL_COMPARISON_JOINT).run()
+    next(button for button in app.button if button.label=='예보 방법 비교').click().run()
+    assert not app.exception and app.session_state['cw_view']=='결과'
+    assert '예보 비교' in {tab.label for tab in app.tabs}
+    assert any({'기준일 대응','가정 집행액(원)','기준일 구간점수','1건 추론(ms)'}<=set(table.value.columns) for table in app.dataframe)
+    assert any('같은 120일' in caption.value and '총예산 500,000,000원' in caption.value for caption in app.caption)
+    comparison=app.session_state['cw_state']['result']['document']['policy_replay']['comparison']
+    rows=comparison_rows(comparison,comparison['groups'][0],'decision')
+    compact=_mobile_table(rows,'decision')
+    assert '가정 집행액 (백만원)' in compact and '구간점수 / 추론(ms)' in compact
+    assert all(row['기준일 대응'] in compact and row['1건 추론(ms)'] in compact for row in rows)

@@ -135,7 +135,15 @@ def render_replay(result):
     restricted='availability' in request
     single_schedule=(phased or restricted) and len(request['actions'])==1
     show_actions=multi and not single_schedule
-    st.subheader('대응 일정과 비용')
+    model_review=replay.get('comparison')
+    if model_review:
+        st.subheader('같은 운영안의 예보 비교')
+    else:
+        from clicomap.assistant.forecast_policy_replay import COMPARE_REPLAY
+        from .conversation_workspace import _queue
+        heading,action=st.columns([3,2],vertical_alignment='center')
+        heading.subheader('대응 일정과 비용')
+        action.button('예보 방법 비교',key='policy_replay_models_'+result['seal'][:12],on_click=_queue,args=(COMPARE_REPLAY,),width='stretch')
     qualifier='공통 평가 ' if show_actions else ''
     st.caption(f"{doc['region_name']} · {doc['start']}–{doc['end']} · {replay_action_scope(request)} · "
                f"{qualifier}{event_label(doc['decision'])} · {clock_label(doc['input_clock'])}")
@@ -145,7 +153,8 @@ def render_replay(result):
     if restricted:titles.insert(-1,'운영일')
     if phased:titles.insert(-1,'지급 일정')
     if earmarked:titles.insert(-1,'재원 잔액')
-    tabs=st.tabs(titles,key='policy_replay_tabs_'+result['seal'][:12])
+    if model_review:titles.insert(-1,'예보 비교')
+    tabs=st.tabs(titles,default='예보 비교' if model_review else '대응 비교',key='policy_replay_tabs_'+result['seal'][:12])
     with tabs[0]:
         if single_schedule:
             st.caption(f"총예산 {request['budget_krw']:,}원 · 하루 운영비 {request['actions'][0]['daily_cost_krw']:,}원 가정")
@@ -211,18 +220,22 @@ def render_replay(result):
             st.caption('지급일부터 집행하고, 남은 지급액은 이후 날짜로 이월합니다.')
             st.dataframe(policy_replay_release_rows(request),height=154,row_height=23,hide_index=True,width='stretch')
     if earmarked:
-        with tabs[-2]:
+        with tabs[titles.index('재원 잔액')]:
             scenario=st.selectbox('재원 잔액을 볼 시행안',replay['scenarios'],
                 format_func=lambda row:options[row['model'],row['rule'],row['plan_id']],label_visibility='collapsed',
                 key='policy_replay_funds_'+result['seal'][:12])
             st.caption('전용 잔액은 지정한 조치에만 사용할 수 있습니다. 단독안은 전체 예산을 공통으로 적용한 기준선입니다.')
             st.dataframe(policy_replay_funding_rows(scenario),height=142,row_height=23,hide_index=True,width='stretch')
+    if model_review:
+        from .forecast_replay_comparison import render_comparison
+        with tabs[titles.index('예보 비교')]:
+            render_comparison(model_review,result['seal'][:12],budget_krw=request['budget_krw'])
     with tabs[-1]:
         with st.container(height=195,border=False):
             st.caption('가정한 하루 비용을 경보 날짜 순으로 배정했습니다. 실제 발령 기록과 정책의 감축·건강 효과는 별도 자료가 필요합니다.')
             st.caption('예측 상한·하한은 발생 확률과 구분합니다. 당시 실제 자료 공개 시각은 확인되지 않았습니다.')
             inputs=result['inputs']
-            if phased or restricted:
+            if phased or restricted or model_review:
                 inputs=[{'항목':row['label'],'값':str(row['value']),'단위':row['unit'],'근거':row['basis'],'출처':row['source']}
                         for row in inputs]
             st.dataframe(inputs,height=150,row_height=23,hide_index=True,width='stretch')

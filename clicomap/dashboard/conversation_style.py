@@ -79,7 +79,7 @@ def inject():
     [class*="st-key-cw_compact_panel_"]>[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]) {{overflow:hidden;}}
     [data-testid="stElementContainer"]:has(.cw-tradeoff-mobile) {{display:none;}}
     @media(max-width:600px){{
-      .st-key-cw_tradeoff_grid {{display:none;}}
+      .st-key-cw_tradeoff_grid,.st-key-cw_replay_model_grid {{display:none;}}
       [data-testid="stElementContainer"]:has(.cw-tradeoff-mobile) {{display:block;}}
       .cw-tradeoff-mobile table {{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;line-height:1.25;}}
       .cw-tradeoff-mobile th,.cw-tradeoff-mobile td {{padding:4px 3px;border-bottom:1px solid {p['border']};overflow-wrap:anywhere;text-align:center;}}
@@ -87,6 +87,11 @@ def inject():
       .cw-tradeoff-mobile th:nth-child(2) {{width:13%;}}
       .cw-tradeoff-mobile th:nth-child(3) {{width:32%;}}
       .cw-tradeoff-mobile th:nth-child(4) {{width:19%;}}
+      .cw-replay-model-mobile table {{line-height:1.1;}}
+      .cw-replay-model-mobile th,.cw-replay-model-mobile td {{padding:2px 3px;}}
+      .cw-replay-model-mobile th:nth-child(1) {{width:28%;}}
+      .cw-replay-model-mobile th:nth-child(n+2) {{width:24%;}}
+      .st-key-cw_replay_model_controls [data-testid="stButtonGroup"] button {{padding-inline:5px;min-width:0;font-size:11px;}}
     }}
     @media(max-width:1000px){{.cw-board-tiles{{grid-template-columns:repeat(2,minmax(0,1fr));}}.cw-board-top{{flex-wrap:wrap;}}}}
     @media(max-width:600px){{.cw-board-title{{font-size:21px;}}.cw-board-title span{{display:block;margin:4px 0 0;}}.cw-board-tiles strong{{font-size:21px;}}.cw-context-strip{{gap:7px 14px;}}}}

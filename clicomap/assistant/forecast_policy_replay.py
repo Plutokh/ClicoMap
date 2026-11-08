@@ -45,6 +45,30 @@ CHOICES = {
     'effect_constraint': [COST_SCOPE],
 }
 BUDGET_LABEL = r'(?:총\s*)?예산(?:\s*(?:상한|한도))?|총\s*지출\s*한도'
+COMPARE_REPLAY = '같은 운영안에서 예보 방법 비교'
+COMPARE_ALL = '연결된 예보 방법 모두 비교'
+STOP_COMPARE = '예보 비교 닫기'
+COMPARISON_QUERY = (r'예보(?:\s*방법)?\s*별.{0,16}(?:운영|집행|대응)|'
+    r'예보\s*(?:방법|모델)\s*(?:을|를|도)?\s*비교|'
+    r'(?:같은|현재|이)\s*(?:운영안|시행안|대응\s*조건).{0,24}(?:예보|모델|예측\s*방법).{0,24}(?:비교|차이)|'
+    r'(?:어떤|어느)\s*(?:예보|모델).{0,26}(?:빠르|빠른|정확|오차|대응|유리)|'
+    r'예측\s*(?:정확도|오차|범위).{0,24}(?:추론|계산)\s*(?:시간|비용).{0,12}(?:도|함께|같이|비교)')
+COMPARISON_OFF = r'예보\s*비교(?:는|를|\s*탭)?\s*(?:빼|끄|닫)'
+
+
+def _wants_comparison(text):
+    if re.search(r'비교(?:는|를)?\s*(?:하지|말고|제외|아니)',text):
+        return False
+    return (text==COMPARE_ALL or bool(re.search(COMPARISON_QUERY,text)) or
+            ('비교' in text and sum(bool(re.search(pattern,text,re.I)) for pattern in MODEL_TEXT.values())>=2))
+
+
+def _comparison_view(text):
+    runtime=bool(re.search(r'(?:추론|계산)\s*(?:시간|비용)|빠르|빠른|속도',text))
+    accuracy=bool(re.search(r'정확|오차|예측\s*범위|구간점수|포함률',text))
+    operations=bool(re.search(r'대응일|집행비|집행액|운영비|비용\s*대비|고농도일\s*대응',text))
+    if operations or runtime==accuracy:return 'decision'
+    return 'runtime' if runtime else 'accuracy'
 
 
 def recognizes(text):
@@ -53,7 +77,9 @@ def recognizes(text):
 
 
 def followup(text):
-    return not re.search(r'새\s*질문|처음부터|다른\s*정책|(?:내일|오늘|모레).{0,20}(?:농도|예측|미세먼지)|예측\s*(?:정확도|오차|모델 비교)',text)
+    if re.search(r'새\s*질문|처음부터|다른\s*정책|(?:내일|오늘|모레).{0,20}(?:농도|예측|미세먼지)',text):
+        return False
+    return _wants_comparison(text) or not re.search(r'예측\s*(?:정확도|오차|모델 비교)',text)
 
 
 def _clock(text,previous):
@@ -134,15 +160,25 @@ def respond(state,text,resources,say):
         if (len(named)>1 and not re.search(r'비교|각각|둘\s*다',text)) or re.search(r'(?:상한|하한|점\s*예측).{0,8}(?:말고|아니라|제외|빼고)',text):
             update('rules',error='서로 다른 경보 조건이 있습니다. 비교할 기준을 긍정문으로 확인해 주세요.')
         else:update('rules',named)
+    comparison_requested=_wants_comparison(text)
+    comparison_closed=bool(re.search(COMPARISON_OFF,text))
+    if comparison_closed:
+        fields.pop('model_comparison',None);changed=True
+    elif comparison_requested:
+        view=fields.get('model_comparison','decision') if text==COMPARE_ALL else _comparison_view(text)
+        update('model_comparison',view)
     models=[key for key in METHODS if re.search(MODEL_TEXT[key],text,re.I)]
     if re.search(r'Chronos|TimesFM|ARIMA|LSTM|Prophet|Timestral.{0,10}가스',text,re.I):
         update('models',error='요청한 예측 방법의 대응 일정 원장이 없습니다. 연결된 방법으로 비교할지 알려주세요.')
-    elif re.search(r'(?:모든|전체|연결된)\s*(?:예측\s*)?(?:모델|모형|방법)',text):
+    elif re.search(r'(?:모든|전체|연결된)\s*(?:(?:예측|예보)\s*)?(?:모델|모형|방법)',text):
         fields.pop('models',None);issues.pop('models',None);changed=True
     elif models:
         if re.search(r'(?:Timestral|회귀|기상|관측\s*유지).{0,8}(?:말고|제외|빼고)',text,re.I):
             update('models',error='비교에 포함할 예측 방법을 긍정문으로 확인해 주세요.')
-        else:update('models',models)
+        else:
+            update('models',models)
+            if len(models)==1 and not comparison_requested and re.search(r'만\s*(?:볼|보여|봐|비교|써|사용|선택)|만[.!?]?$',text):
+                fields.pop('model_comparison',None)
     setting,clock_issue=_clock(release_text,fields.get('clock'))
     update('clock',setting,clock_issue)
     budget,budget_issue=read_cost(budget_text,BUDGET_LABEL)
@@ -169,6 +205,10 @@ def respond(state,text,resources,say):
     funding=request_funding(fields)
     prompt,choices=release_prompt(fields,issues,funding)
     if prompt:return say(state,prompt,choices)
+    selected=fields.get('models')
+    if fields.get('model_comparison') and selected is not None and len(selected)<2:
+        return say(state,'현재 예보 방법이 하나입니다. 같은 운영안에서 비교할 다른 방법을 알려주거나 연결된 방법을 모두 비교할 수 있습니다.',
+                   [COMPARE_ALL,STOP_COMPARE])
     if asks_effects and not changed:
         return say(state,'현재 계산은 대응 날짜와 비용을 비교합니다. 조치로 줄어드는 배출·농도·건강 피해를 보려면 지역과 조치별 실제 감축 근거가 필요합니다.')
     if not changed and not re.search(r'비교|다시\s*계산|결과',text):
@@ -177,6 +217,7 @@ def respond(state,text,resources,say):
     for key in ('releases','availability'):
         if key in fields:request[key]=fields[key]
     if 'models' in fields:request['models']=fields['models']
+    if fields.get('model_comparison'):request['model_comparison']=fields['model_comparison']
     event=dict(decision.DEFAULT,**fields['threshold'],basis='condition',rule=fields['rules'][0])
     from clicomap.reporting.regional_forecast import build
     try:

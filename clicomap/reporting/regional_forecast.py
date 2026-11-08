@@ -286,6 +286,8 @@ def build(region, start, end, question, *, input_clock, focus=None, decision=Non
     if region != 'SIX_CASES': part = part.loc[part.region.eq(region)]
     if part.empty: raise ValueError('요청 지역·기간의 공통 예측·관측 쌍이 없습니다. 인근 날짜·지역으로 대체하지 않습니다.')
     scores, selected, daily, alerts = [], [], [], []
+    compare_models=bool(policy_replay and policy_replay.get('model_comparison'))
+    all_scores,event_scores={},{}
     for h in (1, 2):
         for model, name in METHODS.items():
             if h == 2 and model == 'selected_weather': continue
@@ -296,11 +298,15 @@ def build(region, start, end, question, *, input_clock, focus=None, decision=Non
                 over_rate=float(picked.predicted.gt(picked.observed).mean()) if len(picked) else None))
             for subset, mask in [('all', local.observed.notna()), ('P80', local.observed.gt(local.training_p80)),
                                  ('35', local.observed.gt(35)), ('onset35', local.observed.gt(35) & local.previous.le(35))]:
-                scores.append(dict(horizon=h, model=model, label=name, subset=subset, **score(local, mask)))
+                score_values=score(local,mask)
+                scores.append(dict(horizon=h, model=model, label=name, subset=subset, **score_values))
+                if compare_models and h==setting['horizon'] and subset=='all':all_scores[model]=score_values
             flags = {}
             for rule in ('point', 'upper', 'lower'):
                 alerts.append(dict(horizon=h, model=model, rule=rule, **decision_contract.score(local, event, rule)))
                 flags[rule] = decision_contract.flags(local, event, rule)
+            if compare_models and h==setting['horizon']:
+                event_scores[model]=score(local,flags['point'][0])
             for i, row in enumerate(local.itertuples()):
                 daily.append(dict(region=row.region, date=row.date.date().isoformat(), horizon=h, model=model,
                     observed=float(row.observed), previous=float(row.previous), training_p80=float(row.training_p80),
@@ -328,6 +334,19 @@ def build(region, start, end, question, *, input_clock, focus=None, decision=Non
     if display_intent == 'policy_replay':
         doc['policy_replay'] = _response_calendar(part,setting,event,policy_replay,start,end)
         summary,metrics = _response_summary(doc)
+        if compare_models:
+            from .forecast_replay_comparison import build_comparison, summary_note
+            replay=doc['policy_replay']
+            comparison=build_comparison(replay,horizon=setting['horizon'],all_scores=all_scores,event_scores=event_scores,
+                                        cost=cost,action_name=replay_action_scope(policy_replay),view=policy_replay['model_comparison'])
+            replay['comparison']=comparison
+            main=comparison['groups'][0]
+            best=max(case['served'] for case in main['cases'])
+            summary=(f"{doc['region_name']} {start}–{end} · {main['scope']}\n\n"+summary_note(comparison)+' '
+                     '같은 운영안에서 가정한 집행액, 기준 밖 대응, 예측범위와 CPU 추론시간도 함께 볼 수 있습니다.\n\n'+REPLAY_NOTICE)
+            metrics=[metric('비교한 예보',len(comparison['methods']),'개','같은 운영안·경보·자료 시점'),
+                     metric('관측 기준 해당일',main['event_days'],'일','질문의 농도 조건으로 관측 채점'),
+                     metric('주 시행안 최다 대응',best,'일',main['scope'])]
     elif display_intent == 'tradeoff':
         doc['tradeoffs'] = model_tradeoffs(doc)
         summary, metrics = _tradeoff_summary(doc, criterion)
@@ -358,7 +377,7 @@ def build(region, start, end, question, *, input_clock, focus=None, decision=Non
         fields=dict(region=region, review_start=start, review_end=end, review_focus=criterion, input_clock=setting,
                     review_display=display_intent, review_decision=event, review_evidence='regional6')))
     if policy_replay:
-        result['title']='과거 예측으로 대응 일정과 비용 비교'
+        result['title']='같은 운영안의 예보 방법 비교' if compare_models else '과거 예측으로 대응 일정과 비용 비교'
         result['adapter_request']['fields']['review_policy_replay']=policy_replay
         methods=dict.fromkeys(row['label'] for row in doc['policy_replay']['scenarios'])
         inputs[1]=dict(label='비교 방법',value=' / '.join(methods),unit='',basis='같은 자료 시점에서 비교',source='지역 근거 패키지')
@@ -392,6 +411,14 @@ def exports(result):
     if 'policy_replay' in d:
         replay=d['policy_replay']
         comparison = '<h2>대응 일정 비교</h2>'+table(policy_replay_rows(d))
+        if 'comparison' in replay:
+            from .forecast_replay_comparison import CRITERIA, INTERVAL_SCOPE, TIMING_SCOPE, comparison_rows
+            model_review=replay['comparison']
+            comparison+='<h2>같은 운영안의 예보 비교</h2><p>'+esc(CRITERIA)+'</p>'
+            for group in model_review['groups']:
+                comparison+='<h3>'+esc(group['scope'])+'</h3>'+table(comparison_rows(model_review,group,'decision'))
+            comparison+='<h3>오차와 예측범위</h3><p>'+esc(INTERVAL_SCOPE)+'</p>'+table(comparison_rows(model_review,model_review['groups'][0],'accuracy'))
+            comparison+='<h3>별도 CPU 추론 측정</h3><p>'+esc(TIMING_SCOPE)+'</p>'+table(comparison_rows(model_review,model_review['groups'][0],'runtime'))
         if 'releases' in replay['request']:
             comparison += '<h2>지급 일정과 재원</h2>'+table(policy_replay_release_rows(replay['request']))
         if 'availability' in replay['request']:
@@ -409,11 +436,12 @@ def exports(result):
                 funds=[{'시행안':plan_label(row),'예측 방법':row['label'],'경보 기준':decision_contract.RESPONSE_RULES[row['rule']],**item}
                        for row in replay['scenarios'] for item in policy_replay_funding_rows(row)]
                 comparison += '<h2>재원별 집행과 잔액</h2>'+table(funds)
-        else:comparison += '<h2>날짜별 대응·예산</h2>'+table(replay['daily'])
+        elif 'comparison' not in replay:comparison += '<h2>날짜별 대응·예산</h2>'+table(replay['daily'])
     if d.get('tradeoffs'):
         comparison = '<h2>같은 자료 시점의 모델 비교</h2>'+table(tradeoff_rows(d))
     header = '<!doctype html><html lang="ko"><meta charset="utf-8"><title>'+esc(result['title'])+'</title><style>body{font:14px/1.6 system-ui;max-width:1400px;margin:32px auto}table{border-collapse:collapse}td,th{padding:6px;border:1px solid #ccc}pre{white-space:pre-wrap}</style><h1>'+esc(result['title'])+'</h1><p>'+esc(result['summary'])+'</p><h2>질문 조건</h2>'+table(result['inputs'])+comparison
-    if 'actions' in d.get('policy_replay',{}).get('request',{}):
+    replay=d.get('policy_replay',{})
+    if 'actions' in replay.get('request',{}) or 'comparison' in replay:
         models={row['model'] for row in d['policy_replay']['scenarios']}
         forecast_scores=[row for row in d['focus_scores'] if row['model'] in models]
         html=(header+'<h2>같은 자료 시점의 예측 점수</h2>'+table(forecast_scores)

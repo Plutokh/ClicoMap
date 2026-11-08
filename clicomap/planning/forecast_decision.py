@@ -87,7 +87,7 @@ def validate_replay(request):
     if not isinstance(request,dict):raise ValueError('대응 일정 조건을 확인해 주세요.')
     request=deepcopy(request)
     common={'budget_krw','rules'}
-    keys=set(request)-{'models','releases','availability'}
+    keys=set(request)-{'models','releases','availability','model_comparison'}
     if keys in (common|{'actions','allocation'},common|{'actions','allocation','funding'}):
         _validate_actions(request)
     elif not {'releases','availability'} & request.keys() and keys==common|{'action','daily_cost_krw'} and isinstance(request['action'],str) and request['action'] in RESPONSE_ACTIONS:
@@ -102,11 +102,15 @@ def validate_replay(request):
     rules=request['rules']
     if not isinstance(rules,list) or not rules or rules!=[rule for rule in RESPONSE_RULES if rule in rules]:
         raise ValueError('점예측·상한·하한 중 비교할 기준을 선택해 주세요.')
+    if 'model_comparison' in request and request['model_comparison'] not in ('decision','accuracy','runtime'):
+        raise ValueError('같은 운영안에서 비교할 예보 지표를 지정해 주세요.')
     if 'models' in request:
         from .regional_forecast_focus import METHODS
         models=request['models']
         if not isinstance(models,list) or not models or models!=[model for model in METHODS if model in models]:
             raise ValueError('비교할 보관 예측 방법을 확인해 주세요.')
+        if request.get('model_comparison') and len(models)<2:
+            raise ValueError('같은 운영안을 비교하려면 예보 방법을 두 가지 이상 선택해 주세요.')
     return request
 
 

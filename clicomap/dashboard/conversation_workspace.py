@@ -391,7 +391,8 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume
 
 
 def _result(result,review=None,*,resume_policy=False):
-    if result['kind']=='forecast_review' and 'actions' in result['document'].get('policy_replay',{}).get('request',{}):
+    replay=result['document'].get('policy_replay',{}) if result['kind']=='forecast_review' else {}
+    if 'actions' in replay.get('request',{}) or 'comparison' in replay:
         from .regional_forecast_answer import render_replay
         bundle=_verified_exports(result)
         render_replay(result)
