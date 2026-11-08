@@ -69,7 +69,8 @@ def respond(state,text,resources,say):
     if should_handle(state,text,resources):return regional_respond(state,text,resources,say)
     if state['forecast_context'].pop('review_regional_mode',False):
         for key in ('availability','cost','decision'):state['forecast_context'].get('review_issues',{}).pop(key,None)
-        if state['forecast_context'].get('review_display')=='decision':state['forecast_context']['review_display']='accuracy'
+        if state['forecast_context'].get('review_display') in ('decision', 'tradeoff'):
+            state['forecast_context']['review_display']='accuracy'
     from clicomap.planning.forecast_input_clock import recognizes as clock_requested
     if clock_requested(text) or state['forecast_context'].get('review_clock_mode') or state['forecast_context'].get('input_clock') or state['forecast_context'].get('focus_issue',{}).get('keys')==['input_clock']:
         from .forecast_input_clock_intake import respond as clock_respond

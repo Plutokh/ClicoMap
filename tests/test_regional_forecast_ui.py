@@ -64,3 +64,8 @@ def test_actual_compact_workspace_uses_purpose_tabs_and_has_downloads(monkeypatc
     assert not app.exception and app.session_state['cw_state']['result']['document']['decision']['rule']=='upper'
     app.chat_input(key='cw_message').set_value('오탐 날짜도 보여줘').run()
     assert not app.exception and app.session_state['cw_state']['result']['document']['decision']['view']=='false_alarms'
+    app.chat_input(key='cw_message').set_value('오차와 계산시간을 같이 비교해줘').run()
+    assert not app.exception and app.session_state['cw_state']['result']['document']['display_intent']=='tradeoff'
+    comparison=app.dataframe[0].value
+    assert {'평균절대오차', '범위 포함', '진입일 미탐 / 실제 진입', '오탐', '1건 추론(ms)'} <= set(comparison.columns)
+    assert (comparison['1건 추론(ms)']=='미측정').sum()==1

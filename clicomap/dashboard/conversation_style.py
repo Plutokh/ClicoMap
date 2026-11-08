@@ -77,6 +77,17 @@ def inject():
     .st-key-cw_compact_result_summary [data-testid="stMetric"] {{padding:4px 12px!important;}}
     [class*="st-key-cw_compact_panel_"] {{overflow-x:hidden!important;}}
     [class*="st-key-cw_compact_panel_"]>[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]) {{overflow:hidden;}}
+    [data-testid="stElementContainer"]:has(.cw-tradeoff-mobile) {{display:none;}}
+    @media(max-width:600px){{
+      .st-key-cw_tradeoff_grid {{display:none;}}
+      [data-testid="stElementContainer"]:has(.cw-tradeoff-mobile) {{display:block;}}
+      .cw-tradeoff-mobile table {{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;line-height:1.25;}}
+      .cw-tradeoff-mobile th,.cw-tradeoff-mobile td {{padding:4px 3px;border-bottom:1px solid {p['border']};overflow-wrap:anywhere;text-align:center;}}
+      .cw-tradeoff-mobile th:first-child {{width:22%;text-align:left;}}
+      .cw-tradeoff-mobile th:nth-child(2) {{width:13%;}}
+      .cw-tradeoff-mobile th:nth-child(3) {{width:32%;}}
+      .cw-tradeoff-mobile th:nth-child(4) {{width:19%;}}
+    }}
     @media(max-width:1000px){{.cw-board-tiles{{grid-template-columns:repeat(2,minmax(0,1fr));}}.cw-board-top{{flex-wrap:wrap;}}}}
     @media(max-width:600px){{.cw-board-title{{font-size:21px;}}.cw-board-title span{{display:block;margin:4px 0 0;}}.cw-board-tiles strong{{font-size:21px;}}.cw-context-strip{{gap:7px 14px;}}}}
     @media(max-width:700px){{.cw-hero{{padding:8px 0;}}.cw-hero h1{{font-size:27px;}}.cw-hero p{{font-size:13px;}}.cw-answer{{padding:20px;}}}}

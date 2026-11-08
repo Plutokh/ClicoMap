@@ -8,6 +8,19 @@ from clicomap.planning import regional_forecast_focus as focus
 from clicomap.planning import forecast_decision as decision
 
 
+COST_REQUEST = r'계산\s*(?:시간|비용)|추론\s*(?:시간|비용)|연산\s*비용'
+QUALITY_REQUEST = r'정확도|오차|포함률|구간\s*(?:점수|폭)|범위\s*폭|과소|과대|편향'
+
+
+def _requests(pattern, text):
+    return any(not re.match(r'\s*(?:은|는|을|를|도)?\s*(?:빼|제외|말고|비교하지)', text[match.end():])
+               for match in re.finditer(pattern, text))
+
+
+def _requests_tradeoff(text):
+    return _requests(COST_REQUEST, text) and _requests(f'{QUALITY_REQUEST}|{decision.REQUEST}', text)
+
+
 def resolve_region(text, regions):
     from .forecast_review_intake import resolve_region as common
     from .novice_language import InputIssue
@@ -27,8 +40,11 @@ def resolve_region(text, regions):
 def should_handle(state, text, resources):
     context = state.get('forecast_context', {})
     region, issue = resolve_region(text, resources.get('regions', []))
+    if _requests_tradeoff(text): return True
     if supports(region): return True
     if region:
+        if context.get('review_display') == 'tradeoff' and not _requests(QUALITY_REQUEST, text):
+            return True
         if not decision.recognizes(text) and re.search(r'평균\s*오차|예측\s*오차|정확도|포함률|과소|과대|그래프', text): return False
         return bool(context.get('review_regional_mode') and (decision.recognizes(text) or context.get('review_display') == 'decision'))
     if context.get('review_regional_mode'):
@@ -77,12 +93,21 @@ def respond(state, text, resources, say):
     context['review_decision'] = event
     if event_stated: issues.pop('decision', None)
     if event_issue: issues['decision'] = event_issue
-    if decision.recognizes(text) or event_stated: context['review_display'] = 'decision'
-    elif re.search(r'계산\s*시간|추론\s*시간|연산\s*비용', text): context['review_display'] = 'compute_cost'
+    wants_cost = _requests(COST_REQUEST, text)
+    wants_alerts = _requests(decision.REQUEST, text)
+    if _requests_tradeoff(text):
+        context['review_display'] = 'tradeoff'
+    elif wants_alerts or (event_stated and context.get('review_display') != 'tradeoff'):
+        context['review_display'] = 'decision'
+    elif wants_cost: context['review_display'] = 'compute_cost'
     elif {'measure', 'view'} & stated: context['review_display'] = 'accuracy'
     context.setdefault('review_display', 'accuracy')
     if not context.get('region'): issues.setdefault('region', '어느 시도·시군구의 예측을 볼까요? 검증한6지역 전체도 선택할 수 있습니다.')
-    elif not supports(context['region']): issues['availability'] = '이 지역의 경보·자료 지연 원장은 아직 연결하지 않았습니다. 검증한6지역의 값으로 대신 답하지 않습니다.'
+    elif not supports(context['region']):
+        if context['review_display'] == 'tradeoff':
+            issues['availability'] = '오차·구간·경보·추론시간을 한 표에서 비교하는 원장은 검증한 6개 지역에 있습니다. 이 지역을 유지하려면 예측 오차만 볼지, 비교 지역을 바꿀지 알려주세요.'
+        else:
+            issues['availability'] = '이 지역의 경보·자료 지연 원장은 아직 연결하지 않았습니다. 검증한6지역의 값으로 대신 답하지 않습니다.'
     if not context.get('review_window'): issues.setdefault('date', '비교할 기간을 알려주세요. 이6지역은2025-01-01~2026-04-30의 후향 자료를 보유합니다.')
     else:
         start, end = context['review_window']

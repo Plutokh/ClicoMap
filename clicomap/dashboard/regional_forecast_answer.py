@@ -1,4 +1,6 @@
 """Fixed-height regional evidence panels; question purpose chooses the tab."""
+from html import escape
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -7,10 +9,29 @@ from clicomap.data_access.regional_forecast import METHODS, REGIONS
 from clicomap.planning.forecast_input_clock import label as clock_label
 from clicomap.planning.regional_forecast_focus import label as focus_label
 from clicomap.planning.forecast_decision import label as event_label
+from clicomap.reporting.regional_forecast import tradeoff_rows
 
 SHORT = {'timestral_pm': 'Timestral PM', 'boosted_pm': 'PM 비선형 회귀', 'ridge_pm': 'PM 선형 회귀',
          'persistence': '최신 관측 유지', 'selected_weather': '기존 기상 선택'}
 RULES = {'point': '점예측', 'upper': '상한', 'lower': '하한'}
+
+
+def _mobile_tradeoffs(document, rows):
+    onset = document['focus']['subset'] == 'onset'
+    missed = '진입일 미탐 / 실제 진입' if onset else '미탐 / 실제 해당'
+    headers = ('방법', 'MAE', '포함 · 폭/점수', '진입 미탐·오탐' if onset else '미탐·오탐', '추론(ms)')
+    body = []
+    for raw, shown in zip(document['tradeoffs'], rows):
+        body.append('<tr>' + ''.join((
+            f"<th scope='row'>{escape(SHORT[raw['model']])}</th>",
+            f"<td>{escape(shown['평균절대오차'])}</td>",
+            f"<td>{escape(shown['범위 포함'])}<br>{escape(shown['평균 폭 / 구간점수'])}</td>",
+            f"<td>{escape(shown[missed])} · {shown['오탐']}</td>",
+            f"<td>{escape(shown['1건 추론(ms)'])}</td>",
+        )) + '</tr>')
+    header = ''.join(f"<th scope='col'>{escape(name)}</th>" for name in headers)
+    st.html("<div class='cw-tradeoff-mobile'><table aria-label='모델별 예측과 추론시간 비교'>"
+            f'<thead><tr>{header}</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
 
 
 def comparison_rows(rows, measure='error'):
@@ -110,14 +131,31 @@ def render(result):
     st.subheader('과거 자료로 예측 확인')
     method=(' · '+SHORT[f['reference']]) if methods_requested else ''
     st.caption(f"{d['region_name']} · {d['start']}–{d['end']} · {clock_label(d['input_clock'])}{method} · {focus_label(f)}")
-    for col, m in zip(st.columns(3), result['metrics']): col.metric(m['label'], metric_value(m), help=m['basis'])
-    default = ('미탐·오탐' if d['display_intent'] == 'decision' else '근거·계산시간' if d['display_intent'] == 'compute_cost'
-               else '예측·관측' if f['view'] == 'series' else '질문 조건' if f['subset'] != 'all' or not methods_requested else '모델·자료 시점')
+    for col, m in zip(st.columns(3), result['metrics']):
+        value = f"{m['value']:.3g} ms" if d['display_intent'] == 'tradeoff' and m['unit'] == 'ms' else metric_value(m)
+        col.metric(m['label'], value, help=m['basis'])
+    purpose_tabs = {'tradeoff': '모델·자료 시점', 'decision': '미탐·오탐', 'compute_cost': '근거·계산시간'}
+    default = purpose_tabs.get(d['display_intent'])
+    if default is None:
+        if f['view'] == 'series':
+            default = '예측·관측'
+        elif f['subset'] != 'all' or not methods_requested:
+            default = '질문 조건'
+        else:
+            default = '모델·자료 시점'
     general, focused, decisions, series, evidence = st.tabs(['모델·자료 시점', '질문 조건', '미탐·오탐', '예측·관측', '근거·계산시간'], default=default, key='regional_tabs_'+result['seal'][:12])
     with general:
-        st.caption(f"전체 {d['pairs']:,}지역·일 / {d['distinct_dates']}날짜 · 누락 {d['missing_pairs']}쌍 제외 · 기존 기상은 전날 기준만 검증")
-        rows = d['clock_scores'] if f['subset'] == 'all' else [r for r in d['scores'] if r['subset'] == 'all']
-        st.dataframe(comparison_rows(rows, f['measure'] if f['subset'] == 'all' else 'error'), height=159, row_height=23, hide_index=True, width='stretch')
+        if d['display_intent'] == 'tradeoff':
+            st.caption(f"{d['focus_scores'][0]['n']}지역·일 채점 · 경보 {event_label(event)} · {RULES[event['rule']]} 기준 · 오탐은 전체 기간")
+            rows = tradeoff_rows(d)
+            with st.container(key='cw_tradeoff_grid'):
+                st.dataframe(rows, height=159, row_height=23, hide_index=True, width='stretch')
+            _mobile_tradeoffs(d, rows)
+            st.caption('오차·평균 폭은 µg/m³, 구간점수는 작을수록 양호 · 별도 CPU 추론 측정')
+        else:
+            st.caption(f"전체 {d['pairs']:,}지역·일 / {d['distinct_dates']}날짜 · 누락 {d['missing_pairs']}쌍 제외 · 기존 기상은 전날 기준만 검증")
+            rows = d['clock_scores'] if f['subset'] == 'all' else [r for r in d['scores'] if r['subset'] == 'all']
+            st.dataframe(comparison_rows(rows, f['measure'] if f['subset'] == 'all' else 'error'), height=159, row_height=23, hide_index=True, width='stretch')
     with focused:
         r = d['reference_comparison']['selected']
         st.caption(f"질문 기준: {focus_label(f)} · {r['n']}지역·일 / {r['dates']}날짜 · 범위 포함률은 사건 확률이 아닙니다.")
@@ -148,13 +186,17 @@ def render(result):
         highlight=None
         if event['view'] in ('misses','false_alarms') and d['input_clock']['horizon'] in set(data.horizon):
             highlight=dict(view=event['view'],rule=event['rule'],horizon=d['input_clock']['horizon'],onset=f['subset']=='onset')
-        st.plotly_chart(series_figure(data,highlight=highlight), width='stretch', key='regional_graph_'+result['seal'][:12])
+        if data.empty:
+            st.info('선택한 지역·기간의 예측과 관측 쌍이 없습니다.')
+        else:
+            st.plotly_chart(series_figure(data,highlight=highlight), width='stretch', key='regional_graph_'+result['seal'][:12])
     with evidence:
         with st.container(height=190, border=False):
             rows = []
             for model, name in SHORT.items():
                 values = {r['horizon']: r for r in d['cost']['records'] if r['model'] == model}
-                number = lambda h, key: '미측정' if h not in values else round(values[h][key], 2)
+                def number(horizon, key):
+                    return '미측정' if horizon not in values else f'{values[horizon][key]:.3g}'
                 rows.append({'방법': name, '전날 1건(ms)': number(1, 'single_median_ms'), '이틀 전 1건(ms)': number(2, 'single_median_ms'),
                              '전날 24건(ms)': number(1, 'batch_median_ms'), '이틀 전 24건(ms)': number(2, 'batch_median_ms')})
             st.caption('별도CPU6스레드·준비된 모델/입력만 · 자료/모델 로딩·보정·LLM·화면 제외 · 지역·기간별 실측 대기시간 아님')

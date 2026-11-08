@@ -38,7 +38,8 @@ def wants_methods(question):
 
 def result_sections(result,question=''):
     text=result['summary']
-    if result.get('kind')!='forecast_review' or wants_methods(question):return sections(text)
+    if result.get('kind')!='forecast_review' or result['document'].get('display_intent')=='tradeoff' or wants_methods(question):
+        return sections(text)
     d=result['document'];f=d.get('focus')
     if not f or not d.get('focus_scores'):return sections(text)
     stat=next(r for r in d['focus_scores'] if r['model']==f['reference'])

@@ -30,11 +30,56 @@ LIMITS = [
 ]
 
 
+def model_tradeoffs(document):
+    """Join validated scores and timing measurements at the requested horizon."""
+    horizon = document['input_clock']['horizon']
+    rule = document['decision']['rule']
+    timings = {row['model']: row['single_median_ms'] for row in document['cost']['records']
+               if row['horizon'] == horizon}
+    alerts = {row['model']: row for row in document['alerts']
+              if row['horizon'] == horizon and row['rule'] == rule}
+    rows = []
+    for score in document['focus_scores']:
+        model = score['model']
+        alert = alerts[model]
+        rows.append(dict(model=model, horizon=horizon, n=score['n'], mae=score['mae'],
+                         coverage=score['coverage'], hits=score['hits'], width=score['width'],
+                         interval_score=score['interval_score'], events=alert['events'],
+                         misses=alert['fn'], false_alarms=alert['fp'], onset_events=alert['onset_n'],
+                         onset_misses=alert['onset_misses'], single_median_ms=timings.get(model)))
+    return rows
+
+
+def _tradeoff_summary(document, criterion):
+    rows = document['tradeoffs']
+    scope = f"{document['region_name']} {document['start']}–{document['end']} · {clock.label(document['input_clock'])}"
+    parts = [scope]
+    metrics = []
+    objectives = [
+        ('mae', '최저 평균절대오차', 'µg/m³', focus_contract.label(criterion)),
+        ('interval_score', '최저 구간점수', 'µg/m³', '범위 폭과 벗어난 정도를 함께 반영'),
+        ('single_median_ms', '최단 1건 추론시간', 'ms', document['cost']['scope']),
+    ]
+    for key, label, unit, basis in objectives:
+        values = [row[key] for row in rows if row[key] is not None]
+        best = min(values, default=None)
+        methods = ', '.join(METHODS[row['model']] for row in rows if best is not None and row[key] == best)
+        metrics.append(metric(label, best, unit, f'{methods} · {basis}' if methods else basis))
+        if best is not None:
+            amount = f'{best:.3g}' if key == 'single_median_ms' else f'{best:.2f}'
+            parts.append(f'{label} {amount}{unit} ({methods})')
+    if not rows[0]['n']:
+        parts.append('질문 조건에 해당하는 관측이 없어 오차와 구간점수를 산출할 수 없습니다.')
+    parts.append('모델·자료 시점 탭에서 범위 포함·폭과 경보 미탐·오탐도 같은 자료 시점으로 비교할 수 있습니다.')
+    return '\n\n'.join(parts), metrics
+
+
 def build(region, start, end, question, *, input_clock, focus=None, decision=None, display_intent='accuracy'):
     from .forecast_review import score
     if not supports(region): raise ValueError('검증한6지역 또는 검증한6지역 전체를 선택하세요. 다른 지역을 대입하지 않습니다.')
     setting = clock.validate(input_clock)
-    if display_intent not in ('accuracy', 'compute_cost', 'decision'): raise ValueError('정확도·계산시간·경보 비교 중 목적을 확인하세요.')
+    if display_intent not in ('accuracy', 'compute_cost', 'decision', 'tradeoff'):
+        raise ValueError('정확도·계산시간·경보 비교 중 목적을 확인하세요.')
     if focus is None:
         focus, _, issues = focus_contract.interpret(question)
         if issues: raise ValueError(next(iter(issues.values())))
@@ -91,7 +136,10 @@ def build(region, start, end, question, *, input_clock, focus=None, decision=Non
     summary = clock.label(setting)+' · '+summary
     chosen = next(r for r in alerts if r['model'] == criterion['reference'] and r['horizon'] == setting['horizon'] and r['rule'] == event['rule'])
     doc['decision_selected'] = chosen
-    if display_intent == 'decision':
+    if display_intent == 'tradeoff':
+        doc['tradeoffs'] = model_tradeoffs(doc)
+        summary, metrics = _tradeoff_summary(doc, criterion)
+    elif display_intent == 'decision':
         rule_name = {'point': '점예측', 'upper': '상한', 'lower': '하한'}[event['rule']]
         summary = (f"{doc['region_name']} {start}–{end} · {clock.label(setting)} · {METHODS[criterion['reference']]}의{rule_name}이 "
             f"{decision_contract.label(event)}이면 경보로 보는 후향 비교입니다. 전체{chosen['n']}개 관측에서 실제 조건{chosen['events']}건, 경보{chosen['issued']}건, "
@@ -136,6 +184,27 @@ def exports(result):
         columns = list(rows[0])
         return '<table><tr>'+''.join('<th>'+esc(k)+'</th>' for k in columns)+'</tr>'+''.join('<tr>'+''.join('<td>'+esc(row[k])+'</td>' for k in columns)+'</tr>' for row in rows)+'</table>'
     payload = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
-    html = '<!doctype html><html lang="ko"><meta charset="utf-8"><title>'+esc(result['title'])+'</title><style>body{font:14px/1.6 system-ui;max-width:1400px;margin:32px auto}table{border-collapse:collapse}td,th{padding:6px;border:1px solid #ccc}pre{white-space:pre-wrap}</style><h1>'+esc(result['title'])+'</h1><p>'+esc(result['summary'])+'</p><h2>질문 조건</h2>'+table(result['inputs'])+'<h2>같은 대상의 자료 시점 비교</h2>'+table(d['clock_scores'])+'<h2>전체 기간의 경보 미탐·오탐</h2>'+table(d['alerts'])+'<h2>한계</h2><ul>'+''.join('<li>'+esc(x)+'</li>' for x in result['limitations'])+'</ul><h2>일별 관측·예측·경보</h2>'+table(d['daily'])+'<details><summary>재현 기록</summary><pre>'+esc(payload)+'</pre></details></html>'
+    comparison = ''
+    if d.get('tradeoffs'):
+        comparison = '<h2>같은 자료 시점의 모델 비교</h2>'+table(tradeoff_rows(d))
+    html = '<!doctype html><html lang="ko"><meta charset="utf-8"><title>'+esc(result['title'])+'</title><style>body{font:14px/1.6 system-ui;max-width:1400px;margin:32px auto}table{border-collapse:collapse}td,th{padding:6px;border:1px solid #ccc}pre{white-space:pre-wrap}</style><h1>'+esc(result['title'])+'</h1><p>'+esc(result['summary'])+'</p><h2>질문 조건</h2>'+table(result['inputs'])+comparison+'<h2>같은 대상의 자료 시점 비교</h2>'+table(d['clock_scores'])+'<h2>전체 기간의 경보 미탐·오탐</h2>'+table(d['alerts'])+'<h2>한계</h2><ul>'+''.join('<li>'+esc(x)+'</li>' for x in result['limitations'])+'</ul><h2>일별 관측·예측·경보</h2>'+table(d['daily'])+'<details><summary>재현 기록</summary><pre>'+esc(payload)+'</pre></details></html>'
     buf = io.StringIO(newline=''); writer = csv.DictWriter(buf, fieldnames=list(d['daily'][0])); writer.writeheader(); writer.writerows(d['daily'])
     return dict(html=html, json=payload, csv=buf.getvalue().encode('utf-8-sig'))
+
+
+def tradeoff_rows(document):
+    rows = []
+    onset = document['focus']['subset'] == 'onset'
+    missed = '진입일 미탐 / 실제 진입' if onset else '미탐 / 실제 해당'
+    for row in document['tradeoffs']:
+        timing = row['single_median_ms']
+        rows.append({
+            '방법': METHODS[row['model']],
+            '평균절대오차': '해당 관측 없음' if row['mae'] is None else f"{row['mae']:.2f}",
+            '범위 포함': '해당 관측 없음' if row['coverage'] is None else f"{row['hits']}/{row['n']} ({row['coverage']:.1%})",
+            '평균 폭 / 구간점수': '해당 관측 없음' if row['width'] is None else f"{row['width']:.2f} / {row['interval_score']:.2f}",
+            missed: f"{row['onset_misses']}/{row['onset_events']}" if onset else f"{row['misses']}/{row['events']}",
+            '오탐': row['false_alarms'],
+            '1건 추론(ms)': '미측정' if timing is None else f'{timing:.3g}',
+        })
+    return rows
