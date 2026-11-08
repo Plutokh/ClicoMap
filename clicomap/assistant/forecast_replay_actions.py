@@ -220,9 +220,9 @@ def action_prompt(fields,issues):
     return None,[]
 
 
-def request_actions(fields):
+def request_actions(fields, *, structured=False):
     selected=fields['action_ids'];costs=fields['action_costs'];triggers=fields['action_triggers']
-    if len(selected)==1 and selected[0] not in triggers:
+    if not structured and len(selected)==1 and selected[0] not in triggers:
         return dict(action=selected[0],daily_cost_krw=costs[selected[0]])
     allocation=fields.get('allocation','alternatives')
     order=fields.get('priority') if allocation!='alternatives' else selected

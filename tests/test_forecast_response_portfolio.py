@@ -297,3 +297,144 @@ def test_dashboard_shows_the_reserved_balance_and_shared_comparator(monkeypatch)
     assert '재원 잔액' in {tab.label for tab in app.tabs}
     assert any('전용 재원 적용' in name for name in app.dataframe[0].value['시행안'])
     assert any({'재원','잔액(원)'}<=set(frame.value.columns) for frame in app.dataframe)
+
+
+PHASED_JOINT=BASE+' 같은 날 여러 조치 시행. 차량 운행제한 우선.'
+PHASED_BACK='지급 일정: 2026-01-01 1억원, 2026-02-01 1억원, 2026-03-01 1억원, 2026-04-01 2억원'
+
+
+def test_phased_dispatch_uses_only_released_accounts_and_observations_cannot_change_it():
+    releases=[dict(date=when,account=account,amount_krw=amount) for when,account,amount in
+              [('2026-01-02','shared',40),('2026-01-03','industry',60),('2026-01-04','shared',80)]]
+    funding=dict(reserves_krw={'industry':60},top_up='dedicated')
+    frame=table((70,70,70,70))
+    stats,daily=decision.replay_portfolio(frame,decision.DEFAULT,180,'point',[TRAFFIC,INDUSTRY],
+                                          'parallel',funding=funding,releases=releases)
+    assert [row['actions'] for row in daily]==[{'traffic':'release','industry':'release'},
+        {'traffic':'responded','industry':'release'},{'traffic':'release','industry':'responded'},
+        {'traffic':'responded','industry':'budget'}]
+    assert [row['released_today_krw'] for row in daily]==[0,40,60,80]
+    assert [row['unreleased_krw'] for row in daily]==[180,140,80,0]
+    assert [row['available_krw'] for row in daily]==[0,0,0,40]
+    assert stats['spent_krw']==140 and stats['release_blocked']==1
+    assert all(row['available_krw']+row['unreleased_krw']==row['remaining_krw'] for row in daily)
+    _,perturbed=decision.replay_portfolio(frame.assign(observed=200-frame.observed),decision.DEFAULT,180,'point',
+                                          [TRAFFIC,INDUSTRY],'parallel',funding=funding,releases=releases)
+    assert [row['actions'] for row in perturbed]==[row['actions'] for row in daily]
+
+
+def test_phased_replay_matches_frozen_trial_and_exports_the_cash_ledger(monkeypatch):
+    def forbidden(*args,**kwargs):raise AssertionError('Phased budgets are settled locally')
+    monkeypatch.setattr('clicomap.assistant.provider.request_json',forbidden)
+    s=ask(None,PHASED_JOINT+'. '+PHASED_BACK,use_llm=True,config=object())
+    assert s['result'],s['clarification']
+    result=s['result'];d=result['document'];replay=d['policy_replay'];req=replay['request']
+    assert (d['start'],d['end'],req['budget_krw'])==('2026-01-01','2026-04-30',500_000_000)
+    plans={row['plan_id']:row for row in replay['scenarios']}
+    assert set(plans)=={'joint','upfront_joint','traffic','industry'}
+    assert (plans['joint']['events_served'],plans['upfront_joint']['events_served'])==(1,2)
+    assert plans['joint']['spent_krw']==500_000_000 and plans['upfront_joint']['release_blocked']==0
+    for row in plans.values():
+        assert row['events_served']+sum(row[key] for key in ('events_missed_by_rule','events_missed_by_budget',
+             'events_missed_by_release'))==row['observed_events']
+    bundle=exports(result)
+    rows=list(csv.DictReader(io.StringIO(bundle['csv'].decode('utf-8-sig'))))
+    assert len(rows)==480 and {'released_today_krw','available_krw','unreleased_krw'}<=rows[0].keys()
+    assert '지급 일정과 재원' in bundle['html'] and json.loads(bundle['json'])==result
+    corrupted=deepcopy(result);corrupted['document']['policy_replay']['daily'][0]['available_krw']+=1
+    corrupted.pop('seal');corrupted['seal']=fingerprint(corrupted)
+    with pytest.raises(ValueError):validate_result(corrupted)
+
+
+def test_month_only_rechecks_and_payment_edit_does_not_replace_window():
+    s=ask(None,PHASED_JOINT)
+    s=ask(s,'분할 지급: 1월 1억원, 2월 4억원')
+    assert not s['result'] and s['clarification']['choices']==['각 월 첫날에 지급']
+    s=ask(s,'각 월 첫날에 지급')
+    assert s['result'],s['clarification']
+    assert [row['date'] for row in s['result']['document']['policy_replay']['request']['releases']]==['2026-01-01','2026-02-01']
+    s=ask(s,'2월 1일 지급액을 3억원으로 바꿔줘')
+    assert not s['result'] and '합이 총예산과 다릅니다' in s['clarification']['prompt']
+    assert s['forecast_context']['replay_fields']['window']==['2026-01-01','2026-04-30']
+    s=ask(s,'총예산 4억원으로 바꿔줘')
+    assert s['result'],s['clarification']
+    request=s['result']['document']['policy_replay']['request']
+    assert [row['amount_krw'] for row in request['releases']]==[100_000_000,300_000_000]
+    s=ask(s,'지급 일정: 1월 1일 1억원, 2월 15일 3억원, 총예산 4억원')
+    assert s['result'],s['clarification']
+    s=ask(s,'2월 지급액을 2억원으로 바꿔줘. 총예산 3억원')
+    assert s['result'],s['clarification']
+    assert s['result']['document']['policy_replay']['request']['releases'][-1]=={
+        'date':'2026-02-15','account':'shared','amount_krw':200_000_000}
+    s=ask(s,'지급 일정: 2월 1일 1억원, 2월 15일 2억원')
+    assert s['result'],s['clarification']
+    s=ask(s,'2월 지급액을 3억원으로 바꿔줘')
+    assert not s['result'] and '지급일 하나를' in s['clarification']['prompt']
+
+
+def test_phased_funding_comparators_keep_timing_and_reconcile_named_accounts():
+    s=ask(None,PHASED_JOINT)
+    s=ask(s,'총예산 5억원 중 사업장 가동조정 전용 재원 1억2500만원. 전용액만 사용해줘.')
+    assert s['result'],s['clarification']
+    s=ask(s,'지급 일정: 1월 1일 3억7500만원, 3월 1일 1억2500만원')
+    assert not s['result'] and '재원별 합계' in s['clarification']['prompt']
+    s=ask(s,'지급 일정: 1월 1일 공통 3억7500만원, 3월 1일 사업장 가동조정 전용 1억2500만원')
+    assert s['result'],s['clarification']
+    replay=s['result']['document']['policy_replay']
+    assert {r['plan_id'] for r in replay['scenarios']}=={'joint_reserved','upfront_joint_reserved','joint','traffic','industry'}
+    march={r['plan_id']:r for r in replay['daily'] if r['date']=='2026-03-01'}
+    assert all(r['released_today_krw']==125_000_000 for key,r in march.items() if not key.startswith('upfront_'))
+    assert march['upfront_joint_reserved']['released_today_krw']==0
+    jan={r['plan_id']:r for r in replay['daily'] if r['date']=='2026-01-01'}
+    assert jan['joint_reserved']['reserved_remaining_krw']=={'industry':0}
+    assert jan['joint']['cumulative_release_krw']==375_000_000
+    s=ask(s,'지급 일정: 1월 1일 공통 3억7500만원, 1월 1일 사업장 가동조정 전용 1억2500만원')
+    assert s['result'],s['clarification']
+    assert all(r['release_profile']=='dated' for r in s['result']['document']['policy_replay']['scenarios'])
+
+
+def test_unusable_schedule_phrases_hold_for_explicit_dates_or_reset():
+    s=ask(None,PHASED_JOINT)
+    s=ask(s,'지급 일정은 나중에 분할 지급할게')
+    assert not s['result'] and '지급일과 금액' in s['clarification']['prompt']
+    s=ask(s,'지급 일정: 2026-02-30 5억원')
+    assert not s['result'] and '달력에 없는' in s['clarification']['prompt']
+    s=ask(s,'지급 일정: 2026-02-01 2억원, 2026-02-01 3억원')
+    assert not s['result'] and '하나로 합쳐' in s['clarification']['prompt']
+    s=ask(s,PHASED_BACK)
+    assert s['result'],s['clarification']
+    s=ask(s,'비교 시작일에 전액 지급하지 말고 나눠 지급해줘')
+    assert not s['result'] and '지급일과 금액' in s['clarification']['prompt']
+    s=ask(s,'비교 시작일에 전액 지급')
+    assert s['result'] and 'releases' not in s['result']['document']['policy_replay']['request']
+
+
+def test_reopening_dated_replay_preserves_calendar_in_followups():
+    from clicomap.dashboard.conversation_history import HistoryStore,new_id
+
+    original=ask(None,PHASED_JOINT+'. '+PHASED_BACK)
+    changed=ask(original,'비교 시작일에 전액 지급')
+    store=HistoryStore();owner,thread=new_id(),new_id()
+    store.save(owner,thread,changed,{},changed['messages'])
+    item=next(row for row in store.analyses(owner) if row['revision']==original['revision'])
+    restored=store.load(owner,item['id'],analysis=True)['state']
+    new=ask(restored,'차량 운행제한 일당 1천만원')
+    assert new['result'],new['clarification']
+    assert new['result']['document']['policy_replay']['request']['releases']==original['result']['document']['policy_replay']['request']['releases']
+
+
+def test_one_action_can_compare_payments_and_the_dashboard_keeps_a_date_tab(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    from clicomap.dashboard import conversation_workspace as ui
+    from portfolio_support import resources
+
+    monkeypatch.setattr(ui,'_settings',lambda:(None,False))
+    monkeypatch.setattr(ui,'_resources',lambda:(resources(),[]))
+    app=AppTest.from_string('from clicomap.dashboard.conversation_workspace import render\nrender()',default_timeout=90).run()
+    app.chat_input(key='cw_message').set_value(
+        '울산 남구 2026년 1월부터 4월까지 보관 예측으로 PM2.5 35µg/m³ 초과 때만 차량 운행제한을 시행하면 대응 일정을 비교해줘. '
+        '하루 지연, 예측 상한 기준, 예산 5억원, 일당 2천만원, Timestral만. 분할 지급 1월 1일 2억원 지급하고 3월 1일 3억원 지급.').run()
+    assert not app.exception and app.session_state['cw_view']=='결과'
+    assert {'대응 비교','날짜별 일정','지급 일정','근거·가정'}<={tab.label for tab in app.tabs}
+    assert set(app.dataframe[0].value['지급 기준'])=={'지정 일정','시작일 전액'}
+    assert any({'지급일','지급액(원)'}<=set(frame.value.columns) for frame in app.dataframe)

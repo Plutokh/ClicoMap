@@ -125,47 +125,72 @@ def basis(result, height=180):
 def render_replay(result):
     from clicomap.planning.forecast_decision import ALLOCATION_LABELS, RESPONSE_ACTIONS, RESPONSE_RULES
     from clicomap.reporting.regional_forecast import (policy_replay_action_rows, policy_replay_funding_rows,
-                                                       policy_replay_rows, replay_action_scope)
+                                                       policy_replay_release_rows, policy_replay_rows, replay_action_scope)
 
     doc=result['document'];replay=doc['policy_replay'];request=replay['request']
     multi='actions' in request
     earmarked='funding' in request
+    phased='releases' in request
+    single_phased=phased and len(request['actions'])==1
+    show_actions=multi and not single_phased
     st.subheader('대응 일정과 비용')
-    qualifier='공통 평가 ' if multi else ''
+    qualifier='공통 평가 ' if show_actions else ''
     st.caption(f"{doc['region_name']} · {doc['start']}–{doc['end']} · {replay_action_scope(request)} · "
                f"{qualifier}{event_label(doc['decision'])} · {clock_label(doc['input_clock'])}")
     for col,metric in zip(st.columns(3),result['metrics']):
         col.metric(metric['label'],f"{metric['value']:,}{metric['unit']}",help=metric['basis'])
-    titles=['대응 비교','날짜별 일정','조치별 집행','근거·가정'] if multi else ['대응 비교','날짜별 일정','근거·가정']
+    titles=['대응 비교','날짜별 일정','조치별 집행','근거·가정'] if show_actions else ['대응 비교','날짜별 일정','근거·가정']
+    if phased:titles.insert(-1,'지급 일정')
     if earmarked:titles.insert(-1,'재원 잔액')
     tabs=st.tabs(titles,key='policy_replay_tabs_'+result['seal'][:12])
     with tabs[0]:
-        if multi:
+        if single_phased:
+            st.caption(f"총예산 {request['budget_krw']:,}원 · 하루 운영비 {request['actions'][0]['daily_cost_krw']:,}원 가정")
+        elif multi:
             st.caption(f"예산 {request['budget_krw']:,}원 · {ALLOCATION_LABELS[request['allocation']]} · 각 시행안에 같은 예산을 별도로 적용")
         else:st.caption(f"예산 {request['budget_krw']:,}원 · 하루 운영비 {request['daily_cost_krw']:,}원 가정")
-        st.dataframe(policy_replay_rows(doc),height=170,row_height=23,hide_index=True,width='stretch')
-    options={(row['model'],row['rule'],row.get('plan_id')): (row['plan']+' · ' if multi else '')+row['label']+' · '+RESPONSE_RULES[row['rule']]
+        rows=policy_replay_rows(doc)
+        column_order=None
+        if phased:
+            upfront=[row for row in replay['scenarios'] if row['release_profile']=='upfront']
+            if len(upfront)==1:
+                primary=replay['scenarios'][0]
+                st.caption(f"{primary['plan']}의 실제 고농도일 대응 · 지정 일정 {primary['events_served']}일 · 시작일 전액 {upfront[0]['events_served']}일")
+            else:
+                st.caption('지급 전 미대응과 지급 후에도 예산이 부족한 날을 따로 표시합니다.')
+            first=['지급 기준','실제 해당일 대응','지급 전 놓침','가정 비용(원)']
+            column_order=first+[column for column in rows[0] if column not in first]
+        st.dataframe(rows,column_order=column_order,height=170,row_height=23,hide_index=True,width='stretch')
+    options={(row['model'],row['rule'],row.get('plan_id')): (row['plan']+' · ' if multi else '')+row['label']+' · '+RESPONSE_RULES[row['rule']]+
+             (' · 시작일 전액' if row.get('release_profile')=='upfront' else ' · 지정 지급' if phased else '')
              for row in replay['scenarios']}
     with tabs[1]:
         model,rule,plan=st.selectbox('날짜별로 볼 경우',list(options),format_func=options.get,
                                    label_visibility='collapsed',key='policy_replay_daily_'+result['seal'][:12])
-        status={'responded':'대응','budget':'예산 부족','rule':'기준 미충족'}
+        status={'responded':'대응','budget':'예산 부족','rule':'기준 미충족','release':'지급 전'}
         rows=[]
         for row in replay['daily']:
             if (row['model'],row['rule'],row.get('plan_id'))!=(model,rule,plan):continue
             detail={'시행 조치':' · '.join(RESPONSE_ACTIONS[key] for key,value in row['actions'].items() if value=='responded') or '없음'} if multi else {}
+            if phased:
+                detail.update({'당일 지급(원)':row['released_today_krw'],'집행 가능 잔액(원)':row['available_krw'],
+                               '미지급 예정액(원)':row['unreleased_krw']})
             if earmarked:
                 detail.update({'공통 잔액(원)':row['shared_remaining_krw'],'전용 잔액 합계(원)':sum(row['reserved_remaining_krw'].values())})
             rows.append({'날짜':row['date'],'예측 기준값':row['forecast'],'관측 농도':row['observed'],
-                         '대응 판정':status[row['reason']],**detail,'예산 잔액(원)':row['remaining_krw']})
+                         '대응 판정':status[row['reason']],**detail,('총예산 미집행(원)' if phased else '예산 잔액(원)'):row['remaining_krw']})
         st.dataframe(rows,height=154,row_height=23,hide_index=True,width='stretch')
-    if multi:
+    if show_actions:
         with tabs[2]:
             scenario=st.selectbox('집행 내역을 볼 시행안',replay['scenarios'],
                 format_func=lambda row:options[row['model'],row['rule'],row['plan_id']],label_visibility='collapsed',
                 key='policy_replay_actions_'+result['seal'][:12])
             st.caption(f"같은 날 둘 이상 시행한 날 {scenario['same_day_actions']}일 · 정책별 시행일은 아래 표에서 확인")
             st.dataframe(policy_replay_action_rows(scenario),height=142,row_height=23,hide_index=True,width='stretch')
+    if phased:
+        with tabs[titles.index('지급 일정')]:
+            st.caption('지급일부터 집행하고, 남은 지급액은 이후 날짜로 이월합니다.')
+            st.dataframe(policy_replay_release_rows(request),height=154,row_height=23,hide_index=True,width='stretch')
     if earmarked:
         with tabs[-2]:
             scenario=st.selectbox('재원 잔액을 볼 시행안',replay['scenarios'],
@@ -177,7 +202,11 @@ def render_replay(result):
         with st.container(height=195,border=False):
             st.caption('가정한 하루 비용을 경보 날짜 순으로 배정했습니다. 실제 발령 기록과 정책의 감축·건강 효과는 별도 자료가 필요합니다.')
             st.caption('예측 상한·하한은 발생 확률과 구분합니다. 당시 실제 자료 공개 시각은 확인되지 않았습니다.')
-            st.dataframe(result['inputs'],height=150,row_height=23,hide_index=True,width='stretch')
+            inputs=result['inputs']
+            if phased:
+                inputs=[{'항목':row['label'],'값':str(row['value']),'단위':row['unit'],'근거':row['basis'],'출처':row['source']}
+                        for row in inputs]
+            st.dataframe(inputs,height=150,row_height=23,hide_index=True,width='stretch')
 
 
 def render(result):
