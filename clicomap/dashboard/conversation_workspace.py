@@ -369,8 +369,9 @@ def _verified_exports(result):
     return exports(result)
 
 
-def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume_policy=False):
-    if review is not None:
+def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume_policy=False,*,verified_bundle=None):
+    if verified_bundle is not None:bundle=verified_bundle
+    elif review is not None:
         from clicomap.reporting.municipal_brief import exports as brief_exports
         if review['result']!=result:raise ValueError('현재 계산과 종합 검토 기록이 다릅니다.')
         bundle=brief_exports(review)
@@ -390,6 +391,12 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume
 
 
 def _result(result,review=None,*,resume_policy=False):
+    if result['kind']=='forecast_review' and 'actions' in result['document'].get('policy_replay',{}).get('request',{}):
+        from .regional_forecast_answer import render_replay
+        bundle=_verified_exports(result)
+        render_replay(result)
+        _downloads(result,back=True,conditions=True,resume_policy=resume_policy,verified_bundle=bundle)
+        return
     if result['kind']=='forecast_review':
         from .forecast_review_answer import render as render_review
         render_review(result)

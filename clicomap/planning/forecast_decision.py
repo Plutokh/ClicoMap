@@ -81,13 +81,16 @@ RESPONSE_RULES = {'point': '점예측', 'upper': '예측 상한', 'lower': '예�
 
 
 def validate_replay(request):
-    fields={'action','budget_krw','daily_cost_krw','rules'}
-    if (not isinstance(request,dict) or set(request)-{'models'}!=fields or
-            not isinstance(request['action'],str) or request['action'] not in RESPONSE_ACTIONS):
-        raise ValueError('한 가지 대응 조치와 비교할 경보 기준을 확인하세요.')
-    for field in ('budget_krw','daily_cost_krw'):
-        if type(request[field]) is not int or not 0<=request[field]<=10**14:
-            raise ValueError('예산과 하루 비용은 0원 이상의 정수 원 단위로 알려주세요.')
+    if not isinstance(request,dict):raise ValueError('대응 일정 조건을 확인해 주세요.')
+    request=deepcopy(request)
+    common={'budget_krw','rules'}
+    keys=set(request)-{'models'}
+    if keys==common|{'actions','allocation'}:
+        _validate_actions(request)
+    elif keys==common|{'action','daily_cost_krw'} and isinstance(request['action'],str) and request['action'] in RESPONSE_ACTIONS:
+        _validate_won(request['daily_cost_krw'])
+    else:raise ValueError('대응 조치와 경보 기준을 확인해 주세요.')
+    _validate_won(request['budget_krw'])
     rules=request['rules']
     if not isinstance(rules,list) or not rules or rules!=[rule for rule in RESPONSE_RULES if rule in rules]:
         raise ValueError('점예측·상한·하한 중 비교할 기준을 선택해 주세요.')
@@ -96,7 +99,7 @@ def validate_replay(request):
         models=request['models']
         if not isinstance(models,list) or not models or models!=[model for model in METHODS if model in models]:
             raise ValueError('비교할 보관 예측 방법을 확인해 주세요.')
-    return deepcopy(request)
+    return request
 
 
 def replay_schedule(frame,event,request,rule):
@@ -124,3 +127,93 @@ def replay_schedule(frame,event,request,rule):
         events_missed_by_rule=int((actual & ~issued).sum()),events_missed_by_budget=int((actual & issued & ~served).sum()),
         non_events_served=int((~actual & served).sum()))
     return stats,daily
+
+
+ALLOCATION_LABELS = {
+    'alternatives':'각 조치를 독립 비교', 'parallel':'같은 날 여러 조치', 'exclusive':'하루 최대 한 조치',
+}
+
+
+def _validate_actions(request):
+    actions=request['actions']
+    if (not isinstance(actions,list) or not 1<=len(actions)<=len(RESPONSE_ACTIONS)
+            or not isinstance(request['allocation'],str) or request['allocation'] not in ALLOCATION_LABELS
+            or len(actions)==1 and request['allocation']!='alternatives'):
+        raise ValueError('복수 조치의 구성과 예산 배분 방식을 확인해 주세요.')
+    seen=set()
+    for action in actions:
+        if not isinstance(action,dict) or set(action)!={'action','daily_cost_krw','trigger'}:
+            raise ValueError('조치마다 하루 비용과 발동 기준을 확인해 주세요.')
+        key=action['action']
+        if not isinstance(key,str) or key not in RESPONSE_ACTIONS or key in seen:
+            raise ValueError('중복 없이 연결된 대응 조치를 선택해 주세요.')
+        seen.add(key)
+        _validate_won(action['daily_cost_krw'])
+        trigger=action['trigger']
+        if trigger is not None:
+            if not isinstance(trigger,dict) or set(trigger)!={'threshold','operator'}:
+                raise ValueError('조치별 발동 기준은 농도와 비교 방향으로 알려주세요.')
+            condition=validate(dict(DEFAULT,**trigger))
+            action['trigger']={key:condition[key] for key in ('threshold','operator')}
+    if request['allocation']=='alternatives':
+        # Independent alternatives have no execution priority.
+        request['actions']=sorted(actions,key=lambda item:list(RESPONSE_ACTIONS).index(item['action']))
+
+
+def _validate_won(value):
+    if type(value) is not int or not 0<=value<=10**14:
+        raise ValueError('예산과 하루 비용은 0원 이상의 정수 원 단위로 알려주세요.')
+
+
+def response_plans(request):
+    actions=request['actions'];mode=request['allocation']
+    plans=[(a['action'],RESPONSE_ACTIONS[a['action']]+' 단독',[a],'parallel') for a in actions]
+    if mode!='alternatives':
+        plans.insert(0,('joint','조합 · '+ALLOCATION_LABELS[mode],actions,mode))
+    return plans
+
+
+def response_trigger_label(event,action):
+    return label(dict(event,**(action['trigger'] or {})))
+
+
+def replay_portfolio(frame,event,budget,rule,actions,mode):
+    """Replay one alternative or joint dispatch. Observations score decisions afterward."""
+    ordered=frame.sort_values('date')
+    actual,_,_=flags(ordered,event,rule)
+    issued=[flags(ordered,dict(event,**(a['trigger'] or {})),rule)[1] for a in actions]
+    by_action={a['action']:dict(action=a['action'],eligible_days=0,response_days=0,
+        budget_blocked=0,priority_blocked=0,spent_krw=0) for a in actions}
+    remaining=budget
+    daily=[];forecast_field={'point':'predicted','upper':'upper','lower':'lower'}[rule]
+    for i,row in enumerate(ordered.itertuples()):
+        before=remaining
+        outcomes={}
+        for action,active in zip(actions,issued):
+            key=action['action'];cost=action['daily_cost_krw'];stats=by_action[key]
+            if not active[i]:
+                outcomes[key]='rule'
+                continue
+            stats['eligible_days']+=1
+            if mode=='exclusive' and 'responded' in outcomes.values():
+                outcomes[key]='priority';stats['priority_blocked']+=1
+            elif cost>remaining:
+                outcomes[key]='budget';stats['budget_blocked']+=1
+            else:
+                outcomes[key]='responded';remaining-=cost
+                stats['response_days']+=1;stats['spent_krw']+=cost
+        chosen=[key for key,value in outcomes.items() if value=='responded']
+        triggered=any(value!='rule' for value in outcomes.values())
+        target=row.date.date()
+        daily.append(dict(date=target.isoformat(),latest_observation_date=(target-timedelta(days=row.horizon)).isoformat(),
+            forecast=float(getattr(row,forecast_field)),observed=float(row.observed),observed_event=bool(actual[i]),
+            triggered=triggered,responded=bool(chosen),spent_krw=before-remaining,remaining_krw=remaining,
+            reason='responded' if chosen else 'budget' if triggered else 'rule',actions=outcomes))
+    return dict(days=len(daily),trigger_days=sum(r['triggered'] for r in daily),response_days=sum(r['responded'] for r in daily),
+        budget_blocked=sum(r['reason']=='budget' for r in daily),spent_krw=budget-remaining,
+        observed_events=int(actual.sum()),events_served=sum(r['observed_event'] and r['responded'] for r in daily),
+        events_missed_by_rule=sum(r['observed_event'] and r['reason']=='rule' for r in daily),
+        events_missed_by_budget=sum(r['observed_event'] and r['reason']=='budget' for r in daily),
+        non_events_served=sum(not r['observed_event'] and r['responded'] for r in daily),
+        same_day_actions=sum(list(r['actions'].values()).count('responded')>1 for r in daily),
+        action_counts=list(by_action.values())),daily

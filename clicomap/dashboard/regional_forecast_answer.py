@@ -123,31 +123,47 @@ def basis(result, height=180):
 
 
 def render_replay(result):
-    from clicomap.planning.forecast_decision import RESPONSE_ACTIONS, RESPONSE_RULES
-    from clicomap.reporting.regional_forecast import policy_replay_rows
+    from clicomap.planning.forecast_decision import ALLOCATION_LABELS, RESPONSE_ACTIONS, RESPONSE_RULES
+    from clicomap.reporting.regional_forecast import policy_replay_action_rows, policy_replay_rows, replay_action_scope
 
     doc=result['document'];replay=doc['policy_replay'];request=replay['request']
+    multi='actions' in request
     st.subheader('대응 일정과 비용')
-    st.caption(f"{doc['region_name']} · {doc['start']}–{doc['end']} · {RESPONSE_ACTIONS[request['action']]} · "
-               f"{event_label(doc['decision'])} · {clock_label(doc['input_clock'])}")
+    qualifier='공통 평가 ' if multi else ''
+    st.caption(f"{doc['region_name']} · {doc['start']}–{doc['end']} · {replay_action_scope(request)} · "
+               f"{qualifier}{event_label(doc['decision'])} · {clock_label(doc['input_clock'])}")
     for col,metric in zip(st.columns(3),result['metrics']):
         col.metric(metric['label'],f"{metric['value']:,}{metric['unit']}",help=metric['basis'])
-    comparison,dates,evidence=st.tabs(['대응 비교','날짜별 일정','근거·가정'],key='policy_replay_tabs_'+result['seal'][:12])
-    with comparison:
-        st.caption(f"예산 {request['budget_krw']:,}원 · 하루 운영비 {request['daily_cost_krw']:,}원 가정")
+    titles=['대응 비교','날짜별 일정','조치별 집행','근거·가정'] if multi else ['대응 비교','날짜별 일정','근거·가정']
+    tabs=st.tabs(titles,key='policy_replay_tabs_'+result['seal'][:12])
+    with tabs[0]:
+        if multi:
+            st.caption(f"예산 {request['budget_krw']:,}원 · {ALLOCATION_LABELS[request['allocation']]} · 각 시행안에 같은 예산을 별도로 적용")
+        else:st.caption(f"예산 {request['budget_krw']:,}원 · 하루 운영비 {request['daily_cost_krw']:,}원 가정")
         st.dataframe(policy_replay_rows(doc),height=170,row_height=23,hide_index=True,width='stretch')
-    with dates:
-        options={(row['model'],row['rule']):row['label']+' · '+RESPONSE_RULES[row['rule']] for row in replay['scenarios']}
-        model,rule=st.selectbox('날짜별로 볼 경우',list(options),format_func=options.get,
-                               label_visibility='collapsed',key='policy_replay_daily_'+result['seal'][:12])
+    options={(row['model'],row['rule'],row.get('plan_id')): (row['plan']+' · ' if multi else '')+row['label']+' · '+RESPONSE_RULES[row['rule']]
+             for row in replay['scenarios']}
+    with tabs[1]:
+        model,rule,plan=st.selectbox('날짜별로 볼 경우',list(options),format_func=options.get,
+                                   label_visibility='collapsed',key='policy_replay_daily_'+result['seal'][:12])
         status={'responded':'대응','budget':'예산 부족','rule':'기준 미충족'}
-        rows=[{'날짜':row['date'],'예측 기준값':row['forecast'],'관측 농도':row['observed'],
-               '대응 판정':status[row['reason']],'예산 잔액(원)':row['remaining_krw']}
-              for row in replay['daily'] if row['model']==model and row['rule']==rule]
+        rows=[]
+        for row in replay['daily']:
+            if (row['model'],row['rule'],row.get('plan_id'))!=(model,rule,plan):continue
+            detail={'시행 조치':' · '.join(RESPONSE_ACTIONS[key] for key,value in row['actions'].items() if value=='responded') or '없음'} if multi else {}
+            rows.append({'날짜':row['date'],'예측 기준값':row['forecast'],'관측 농도':row['observed'],
+                         '대응 판정':status[row['reason']],**detail,'예산 잔액(원)':row['remaining_krw']})
         st.dataframe(rows,height=154,row_height=23,hide_index=True,width='stretch')
-    with evidence:
+    if multi:
+        with tabs[2]:
+            scenario=st.selectbox('집행 내역을 볼 시행안',replay['scenarios'],
+                format_func=lambda row:options[row['model'],row['rule'],row['plan_id']],label_visibility='collapsed',
+                key='policy_replay_actions_'+result['seal'][:12])
+            st.caption(f"같은 날 둘 이상 시행한 날 {scenario['same_day_actions']}일 · 정책별 시행일은 아래 표에서 확인")
+            st.dataframe(policy_replay_action_rows(scenario),height=142,row_height=23,hide_index=True,width='stretch')
+    with tabs[-1]:
         with st.container(height=195,border=False):
-            st.caption('가정한 하루 운영비를 경보 날짜 순으로 배정했습니다. 실제 발령 기록과 정책의 감축·건강 효과는 별도 자료가 필요합니다.')
+            st.caption('가정한 하루 비용을 경보 날짜 순으로 배정했습니다. 실제 발령 기록과 정책의 감축·건강 효과는 별도 자료가 필요합니다.')
             st.caption('예측 상한·하한은 발생 확률과 구분합니다. 당시 실제 자료 공개 시각은 확인되지 않았습니다.')
             st.dataframe(result['inputs'],height=150,row_height=23,hide_index=True,width='stretch')
 
