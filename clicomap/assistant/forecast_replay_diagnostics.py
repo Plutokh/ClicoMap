@@ -47,11 +47,19 @@ def summarize(rows):
     return ' · '.join(f'{label} {counts[key]}일' for key, label in MISSED_REASONS.items() if counts[key])
 
 
-def try_respond(state, text):
+def try_respond(state, text, resources):
     result = (state or {}).get('result') or {}
     replay = result.get('document', {}).get('policy_replay')
     if not replay or state.get('clarification'):
         return None
+    from .forecast_replay_date_question import reply, requested_comparison
+    comparison = requested_comparison(text)
+    if comparison:
+        from .regional_forecast_intake import resolve_region
+        region,issue = resolve_region(text,resources.get('regions',[]))
+        if issue or region and region!=result['document']['region']:
+            return None
+        return _view(state,text,reply(replay,comparison),comparison=comparison)
     selected = requested_filter(text)
     if selected is None:
         return None
@@ -64,8 +72,18 @@ def try_respond(state, text):
     if selected == 'missed' and n:
         outcome += f' {summarize(rows)}.'
     answer = f'{scope}에서 관측 기준에 해당한 날은 {scenario["observed_events"]}일입니다. {outcome} 날짜별 일정에서 다른 비교안도 선택할 수 있습니다.'
+    return _view(state,text,answer,filter_name=selected)
+
+
+def _view(state,text,answer,*,filter_name=None,comparison=None):
     updated = deepcopy(state)
-    updated['forecast_context']['replay_diagnostics'] = selected
+    context = updated['forecast_context']
+    context.pop('replay_diagnostics',None)
+    context.pop('replay_comparison',None)
+    if comparison:
+        context['replay_comparison'] = comparison
+    else:
+        context['replay_diagnostics'] = filter_name
     updated['messages'] = (updated['messages'] + [
         dict(role='user', content=text), dict(role='assistant', content=answer)
     ])[-40:]

@@ -103,6 +103,7 @@ def respond(state,text,resources,say):
     context['topic']='policy_replay'
     context.pop('navigate',None)
     context.pop('replay_diagnostics',None)
+    context.pop('replay_comparison',None)
     fields=deepcopy(context.get('replay_fields',{}))
     issues=deepcopy(context.get('replay_issues',{}))
     changed=False

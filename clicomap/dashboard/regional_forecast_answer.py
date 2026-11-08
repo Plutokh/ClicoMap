@@ -122,7 +122,7 @@ def basis(result, height=180):
         for text in result['limitations']: st.caption(text.replace('~', '–'))
 
 
-def render_replay(result, *, focus=None):
+def render_replay(result, *, focus=None, comparison=None):
     from clicomap.assistant.forecast_replay_diagnostics import FILTERS, MISSED_REASONS, missed_rows, summarize
     from clicomap.planning.forecast_decision import ALLOCATION_LABELS, RESPONSE_ACTIONS, RESPONSE_RULES
     from clicomap.reporting.regional_forecast import (policy_replay_action_rows, policy_replay_funding_rows,
@@ -155,8 +155,14 @@ def render_replay(result, *, focus=None):
     if phased:titles.insert(-1,'지급 일정')
     if earmarked:titles.insert(-1,'재원 잔액')
     if model_review:titles.insert(-1,'예보 비교')
-    tab='날짜별 일정' if focus in FILTERS else '예보 비교' if model_review else '대응 비교'
-    identity=result['seal'][:12]+('_'+focus if focus in FILTERS else '')
+    if phased or restricted or comparison:titles.insert(-1,'날짜별 차이')
+    if comparison:
+        from clicomap.planning.documents import fingerprint
+        tab='날짜별 차이'
+        identity=result['seal'][:12]+'_'+fingerprint(comparison)[:8]
+    else:
+        tab='날짜별 일정' if focus in FILTERS else '예보 비교' if model_review else '대응 비교'
+        identity=result['seal'][:12]+('_'+focus if focus in FILTERS else '')
     tabs=st.tabs(titles,default=tab,key='policy_replay_tabs_'+identity)
     with tabs[0]:
         if single_schedule:
@@ -248,6 +254,10 @@ def render_replay(result, *, focus=None):
         from .forecast_replay_comparison import render_comparison
         with tabs[titles.index('예보 비교')]:
             render_comparison(model_review,result['seal'][:12],budget_krw=request['budget_krw'])
+    if '날짜별 차이' in titles:
+        from .forecast_replay_changes import render as render_changes
+        with tabs[titles.index('날짜별 차이')]:
+            render_changes(replay,comparison or {},identity)
     with tabs[-1]:
         with st.container(height=195,border=False):
             st.caption('가정한 하루 비용을 경보 날짜 순으로 배정했습니다. 실제 발령 기록과 정책의 감축·건강 효과는 별도 자료가 필요합니다.')

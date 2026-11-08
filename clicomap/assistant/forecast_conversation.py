@@ -78,7 +78,7 @@ def try_respond(state, text, resources, *, today):
     from .forecast_policy_replay import recognizes as replay_requested, followup as replay_continues, respond as replay_respond
     if active and (state.get('forecast_context') or {}).get('topic')=='policy_replay':
         from .forecast_replay_diagnostics import try_respond as diagnose_replay
-        diagnosed=diagnose_replay(state,text)
+        diagnosed=diagnose_replay(state,text,resources)
         if diagnosed is not None:return diagnosed
     replay = replay_requested(text) or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
                                       and text not in (LATEST,MODELS,RESUME) and replay_continues(text))
