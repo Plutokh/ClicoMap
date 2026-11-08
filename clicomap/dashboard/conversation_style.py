@@ -79,7 +79,8 @@ def inject():
     [class*="st-key-cw_compact_panel_"]>[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]) {{overflow:hidden;}}
     [data-testid="stElementContainer"]:has(.cw-tradeoff-mobile) {{display:none;}}
     @media(max-width:600px){{
-      .st-key-cw_tradeoff_grid,.st-key-cw_replay_model_grid {{display:none;}}
+      .st-key-cw_tradeoff_grid,.st-key-cw_replay_model_grid,.st-key-cw_replay_choice_grid {{display:none;}}
+      .cw-replay-choice-mobile {{max-height:155px;overflow-y:auto;}}
       [data-testid="stElementContainer"]:has(.cw-tradeoff-mobile) {{display:block;}}
       .cw-tradeoff-mobile table {{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;line-height:1.25;}}
       .cw-tradeoff-mobile th,.cw-tradeoff-mobile td {{padding:4px 3px;border-bottom:1px solid {p['border']};overflow-wrap:anywhere;text-align:center;}}

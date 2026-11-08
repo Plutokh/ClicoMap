@@ -1,0 +1,124 @@
+"""Summarize missed observed events from a saved daily response trace."""
+from collections import Counter
+from copy import deepcopy
+import re
+
+from clicomap.planning.forecast_decision import RESPONSE_RULES
+
+
+MISSED_REASONS = {
+    'rule': '경보 기준 미충족',
+    'calendar': '조치 운영일 제외',
+    'release': '지급 전 집행 가능액 부족',
+    'budget': '남은 총예산 부족',
+}
+FILTERS = {'missed': '놓친 날 전체', **MISSED_REASONS}
+CAUSES = {
+    'rule': r'(?:예보|예측|경보)\s*(?:기준\s*)?(?:미충족|미탐|때문|탓)',
+    'calendar': r'운영\s*(?:일|요일)(?:\s*(?:제외|제한))?',
+    'release': r'지급\s*(?:전|지연)',
+    'budget': r'(?:총)?예산\s*(?:부족|소진)',
+}
+CAUSE = '|'.join(f'(?P<{reason}>{pattern})' for reason, pattern in CAUSES.items())
+MISSED = r'놓친|미대응(?:한)?|대응(?:을)?\s*(?:못한|하지\s*못한)'
+
+
+def requested_filter(text):
+    """Recognize read-only questions without accepting a change as a display request."""
+    if re.fullmatch(r'(?:왜\s*)?(?:고농도일에?\s*)?(?:대응(?:을)?\s*(?:못했|하지\s*못했)|놓쳤)(?:나요|어(?:요)?|습니까|는지\s*알려줘)[?!.]?', text):
+        return 'missed'
+    match = re.fullmatch(
+        rf'(?:그럼\s+|이번에\s+)?(?:(?:{CAUSE})(?:\s*(?:때문에|으로|로|이라|이어서|에))?\s*)?'
+        rf'(?:(?:고농도|기준\s*해당)\s*일?\s*(?:중\s*)?)?(?:{MISSED})\s*(?:날(?:짜|들)?|고농도일)'
+        r'(?:만|을|를|은|는|이|가|의)?\s*(?:(?:과|와)\s*이유\s*)?'
+        r'(?:보기|보여\s*줘(?:요)?|알려\s*줘(?:요)?|어떤\s*날이야|이유가\s*뭐야)?[?!.]?',
+        text,
+    )
+    return (match.lastgroup or 'missed') if match else None
+
+
+def missed_rows(rows, reason='missed'):
+    return [row for row in rows if row['observed_event'] and not row['responded']
+            and (reason == 'missed' or row['reason'] == reason)]
+
+
+def summarize(rows):
+    counts = Counter(row['reason'] for row in missed_rows(rows))
+    return ' · '.join(f'{label} {counts[key]}일' for key, label in MISSED_REASONS.items() if counts[key])
+
+
+def try_respond(state, text, resources):
+    result = (state or {}).get('result') or {}
+    replay = result.get('document', {}).get('policy_replay')
+    if not replay or state.get('clarification'):
+        return None
+    from .forecast_clock_replay_question import MISSING, requests_comparison as requests_clock
+    if requests_clock(text):
+        from .forecast_policy_replay import MODEL_TEXT, RULES
+        from .regional_forecast_intake import resolve_region
+        from clicomap.reporting.forecast_replay_clock import available_models, summarize as summarize_clock
+        region,issue = resolve_region(text,resources.get('regions',[]))
+        explicit=any(re.search(pattern,text,re.I) for pattern in (*MODEL_TEXT.values(),*RULES.values()))
+        if not explicit and not issue and (region is None or region==result['document']['region']):
+            if 'clock_review' in replay:
+                return _view(state,text,summarize_clock(replay['clock_review']),clock='paired')
+            if not available_models(replay):
+                return _view(state,text,MISSING,clock='missing')
+    from .forecast_policy_choice_question import requested_choice, summarize as summarize_choice
+    choice = requested_choice(text)
+    if choice:
+        from .regional_forecast_intake import resolve_region
+        region,issue = resolve_region(text,resources.get('regions',[]))
+        if issue or region and region!=result['document']['region']:
+            return None
+        return _view(state,text,summarize_choice(replay,choice),choice=choice)
+    from .forecast_replay_date_question import interaction_scope, reply, requested_comparison, requests_combined, scoped_pairs
+    previous = state['forecast_context'].get('replay_comparison',{})
+    if requests_combined(text,previous):
+        comparison = {**previous,'axis':'combined'}
+        available = all(scoped_pairs(replay,axis,comparison) for axis in ('payment','calendar'))
+        if available and not scoped_pairs(replay,'combined',comparison):
+            return None
+        return _view(state,text,reply(replay,comparison),comparison=comparison)
+    interaction = interaction_scope(text,previous) if replay['request'].get('schedule_comparison')=='combined' else None
+    comparison = interaction or requested_comparison(text)
+    if comparison:
+        from .regional_forecast_intake import resolve_region
+        region,issue = resolve_region(text,resources.get('regions',[]))
+        if issue or region and region!=result['document']['region']:
+            return None
+        return _view(state,text,reply(replay,comparison),comparison=comparison)
+    selected = requested_filter(text)
+    if selected is None:
+        return None
+    scenario = replay['scenarios'][0]
+    key = (scenario['model'], scenario['rule'], scenario.get('plan_id'))
+    rows = [row for row in replay['daily'] if (row['model'], row['rule'], row.get('plan_id')) == key]
+    n = len(missed_rows(rows, selected))
+    scope = ' · '.join(filter(None, (scenario.get('plan'), scenario['label'], RESPONSE_RULES[scenario['rule']])))
+    outcome = f'놓친 날은 {n}일입니다.' if selected == 'missed' else f'{FILTERS[selected]}으로 놓친 날은 {n}일입니다.'
+    if selected == 'missed' and n:
+        outcome += f' {summarize(rows)}.'
+    answer = f'{scope}에서 관측 기준에 해당한 날은 {scenario["observed_events"]}일입니다. {outcome} 날짜별 일정에서 다른 비교안도 선택할 수 있습니다.'
+    return _view(state,text,answer,filter_name=selected)
+
+
+def _view(state,text,answer,*,filter_name=None,comparison=None,choice=None,clock=None):
+    updated = deepcopy(state)
+    context = updated['forecast_context']
+    context.pop('replay_diagnostics',None)
+    context.pop('replay_comparison',None)
+    context.pop('replay_choice',None)
+    context.pop('replay_clock',None)
+    if clock:
+        context['replay_clock'] = clock
+    elif choice:
+        context['replay_choice'] = choice
+    elif comparison:
+        context['replay_comparison'] = comparison
+    else:
+        context['replay_diagnostics'] = filter_name
+    updated['messages'] = (updated['messages'] + [
+        dict(role='user', content=text), dict(role='assistant', content=answer)
+    ])[-40:]
+    return updated

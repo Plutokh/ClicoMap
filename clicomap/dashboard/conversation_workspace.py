@@ -390,12 +390,12 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume
         else:col.button('조건 바꿔 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
 
 
-def _result(result,review=None,*,resume_policy=False):
+def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_comparison=None,replay_choice=None,replay_clock=None):
     replay=result['document'].get('policy_replay',{}) if result['kind']=='forecast_review' else {}
-    if 'actions' in replay.get('request',{}) or 'comparison' in replay:
+    if replay and ('actions' in replay.get('request',{}) or 'comparison' in replay or 'clock_review' in replay or replay_focus or replay_comparison or replay_choice or replay_clock):
         from .regional_forecast_answer import render_replay
         bundle=_verified_exports(result)
-        render_replay(result)
+        render_replay(result,focus=replay_focus,comparison=replay_comparison,choice=replay_choice,clock=replay_clock)
         _downloads(result,back=True,conditions=True,resume_policy=resume_policy,verified_bundle=bundle)
         return
     if result['kind']=='forecast_review':
@@ -585,7 +585,10 @@ def render():
                 if state['result']['kind'] in ('comparison','portfolio','requirements','calendar','capacity') and review is None:
                     review=_capture_review(state['result'],state.get('extraction'))
                     if not archived:st.session_state.setdefault('cw_reviews',{})[revision]=review
-                _result(state['result'],review,resume_policy=bool(state.get('forecast_policy')))
+                replay_context=state.get('forecast_context') or {}
+                _result(state['result'],review,resume_policy=bool(state.get('forecast_policy')),
+                    replay_focus=replay_context.get('replay_diagnostics'),replay_comparison=replay_context.get('replay_comparison'),
+                    replay_choice=replay_context.get('replay_choice'),replay_clock=replay_context.get('replay_clock'))
             else:st.info('아직 이 질문의 계산 결과가 없습니다. 대화에서 필요한 조건을 정리해 주세요.')
         elif view=='조건·근거':_conditions(state)
         elif view=='대기·건강':
