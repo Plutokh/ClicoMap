@@ -1,0 +1,72 @@
+"""Summarize missed observed events from a saved daily response trace."""
+from collections import Counter
+from copy import deepcopy
+import re
+
+from clicomap.planning.forecast_decision import RESPONSE_RULES
+
+
+MISSED_REASONS = {
+    'rule': '경보 기준 미충족',
+    'calendar': '조치 운영일 제외',
+    'release': '지급 전 집행 가능액 부족',
+    'budget': '남은 총예산 부족',
+}
+FILTERS = {'missed': '놓친 날 전체', **MISSED_REASONS}
+CAUSES = {
+    'rule': r'(?:예보|예측|경보)\s*(?:기준\s*)?(?:미충족|미탐|때문|탓)',
+    'calendar': r'운영\s*(?:일|요일)(?:\s*(?:제외|제한))?',
+    'release': r'지급\s*(?:전|지연)',
+    'budget': r'(?:총)?예산\s*(?:부족|소진)',
+}
+CAUSE = '|'.join(f'(?P<{reason}>{pattern})' for reason, pattern in CAUSES.items())
+MISSED = r'놓친|미대응(?:한)?|대응(?:을)?\s*(?:못한|하지\s*못한)'
+
+
+def requested_filter(text):
+    """Recognize read-only questions without accepting a change as a display request."""
+    if re.fullmatch(r'(?:왜\s*)?(?:고농도일에?\s*)?(?:대응(?:을)?\s*(?:못했|하지\s*못했)|놓쳤)(?:나요|어(?:요)?|습니까|는지\s*알려줘)[?!.]?', text):
+        return 'missed'
+    match = re.fullmatch(
+        rf'(?:그럼\s+|이번에\s+)?(?:(?:{CAUSE})(?:\s*(?:때문에|으로|로|이라|이어서|에))?\s*)?'
+        rf'(?:(?:고농도|기준\s*해당)\s*일?\s*(?:중\s*)?)?(?:{MISSED})\s*(?:날(?:짜|들)?|고농도일)'
+        r'(?:만|을|를|은|는|이|가|의)?\s*(?:(?:과|와)\s*이유\s*)?'
+        r'(?:보기|보여\s*줘(?:요)?|알려\s*줘(?:요)?|어떤\s*날이야|이유가\s*뭐야)?[?!.]?',
+        text,
+    )
+    return (match.lastgroup or 'missed') if match else None
+
+
+def missed_rows(rows, reason='missed'):
+    return [row for row in rows if row['observed_event'] and not row['responded']
+            and (reason == 'missed' or row['reason'] == reason)]
+
+
+def summarize(rows):
+    counts = Counter(row['reason'] for row in missed_rows(rows))
+    return ' · '.join(f'{label} {counts[key]}일' for key, label in MISSED_REASONS.items() if counts[key])
+
+
+def try_respond(state, text):
+    result = (state or {}).get('result') or {}
+    replay = result.get('document', {}).get('policy_replay')
+    if not replay or state.get('clarification'):
+        return None
+    selected = requested_filter(text)
+    if selected is None:
+        return None
+    scenario = replay['scenarios'][0]
+    key = (scenario['model'], scenario['rule'], scenario.get('plan_id'))
+    rows = [row for row in replay['daily'] if (row['model'], row['rule'], row.get('plan_id')) == key]
+    n = len(missed_rows(rows, selected))
+    scope = ' · '.join(filter(None, (scenario.get('plan'), scenario['label'], RESPONSE_RULES[scenario['rule']])))
+    outcome = f'놓친 날은 {n}일입니다.' if selected == 'missed' else f'{FILTERS[selected]}으로 놓친 날은 {n}일입니다.'
+    if selected == 'missed' and n:
+        outcome += f' {summarize(rows)}.'
+    answer = f'{scope}에서 관측 기준에 해당한 날은 {scenario["observed_events"]}일입니다. {outcome} 날짜별 일정에서 다른 비교안도 선택할 수 있습니다.'
+    updated = deepcopy(state)
+    updated['forecast_context']['replay_diagnostics'] = selected
+    updated['messages'] = (updated['messages'] + [
+        dict(role='user', content=text), dict(role='assistant', content=answer)
+    ])[-40:]
+    return updated

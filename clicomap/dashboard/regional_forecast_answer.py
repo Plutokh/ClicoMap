@@ -122,7 +122,8 @@ def basis(result, height=180):
         for text in result['limitations']: st.caption(text.replace('~', '–'))
 
 
-def render_replay(result):
+def render_replay(result, *, focus=None):
+    from clicomap.assistant.forecast_replay_diagnostics import FILTERS, MISSED_REASONS, missed_rows, summarize
     from clicomap.planning.forecast_decision import ALLOCATION_LABELS, RESPONSE_ACTIONS, RESPONSE_RULES
     from clicomap.reporting.regional_forecast import (policy_replay_action_rows, policy_replay_funding_rows,
                                                        policy_replay_calendar_rows, policy_replay_release_rows,
@@ -154,7 +155,9 @@ def render_replay(result):
     if phased:titles.insert(-1,'지급 일정')
     if earmarked:titles.insert(-1,'재원 잔액')
     if model_review:titles.insert(-1,'예보 비교')
-    tabs=st.tabs(titles,default='예보 비교' if model_review else '대응 비교',key='policy_replay_tabs_'+result['seal'][:12])
+    tab='날짜별 일정' if focus in FILTERS else '예보 비교' if model_review else '대응 비교'
+    identity=result['seal'][:12]+('_'+focus if focus in FILTERS else '')
+    tabs=st.tabs(titles,default=tab,key='policy_replay_tabs_'+identity)
     with tabs[0]:
         if single_schedule:
             st.caption(f"총예산 {request['budget_krw']:,}원 · 하루 운영비 {request['actions'][0]['daily_cost_krw']:,}원 가정")
@@ -189,21 +192,36 @@ def render_replay(result):
              (' · 시작일 전액' if row.get('release_profile')=='upfront' else ' · 지정 지급' if phased else '')
              for row in replay['scenarios']}
     with tabs[1]:
-        model,rule,plan=st.selectbox('날짜별로 볼 경우',list(options),format_func=options.get,
-                                   label_visibility='collapsed',key='policy_replay_daily_'+result['seal'][:12])
-        status={'responded':'대응','budget':'예산 부족','rule':'기준 미충족','release':'지급 전','calendar':'운영일 제외'}
-        rows=[]
-        for row in replay['daily']:
-            if (row['model'],row['rule'],row.get('plan_id'))!=(model,rule,plan):continue
-            detail={'시행 조치':' · '.join(RESPONSE_ACTIONS[key] for key,value in row['actions'].items() if value=='responded') or '없음'} if multi else {}
-            if phased:
-                detail.update({'당일 지급(원)':row['released_today_krw'],'집행 가능 잔액(원)':row['available_krw'],
-                               '미지급 예정액(원)':row['unreleased_krw']})
-            if earmarked:
-                detail.update({'공통 잔액(원)':row['shared_remaining_krw'],'전용 잔액 합계(원)':sum(row['reserved_remaining_krw'].values())})
-            rows.append({'날짜':row['date'],'예측 기준값':row['forecast'],'관측 농도':row['observed'],
-                         '대응 판정':status[row['reason']],**detail,('총예산 미집행(원)' if phased else '예산 잔액(원)'):row['remaining_krw']})
-        st.dataframe(rows,height=154,row_height=23,hide_index=True,width='stretch')
+        case_col,filter_col=st.columns([3,2])
+        model,rule,plan=case_col.selectbox('날짜별로 볼 경우',list(options),format_func=options.get,
+                                         label_visibility='collapsed',key='policy_replay_daily_'+identity)
+        filters={'all':'전체 일정',**FILTERS}
+        shown=filter_col.selectbox('일정에서 볼 날짜',list(filters),format_func=filters.get,
+            index=list(filters).index(focus) if focus in FILTERS else 0,label_visibility='collapsed',
+            key='policy_replay_day_filter_'+identity)
+        dates=[row for row in replay['daily'] if (row['model'],row['rule'],row.get('plan_id'))==(model,rule,plan)]
+        if shown!='all':
+            missed=missed_rows(dates,shown)
+            observed=sum(row['observed_event'] for row in dates)
+            st.caption(f'관측 기준 해당 {observed}일 중 {filters[shown]} {len(missed)}일. '+(summarize(dates) if shown=='missed' else ''))
+            if missed:
+                st.dataframe([{'날짜':row['date'],'관측 농도':row['observed'],'예측 기준값':row['forecast'],
+                               '놓친 이유':MISSED_REASONS[row['reason']]} for row in missed],
+                             height=154,row_height=23,hide_index=True,width='stretch')
+            else:st.info('이 조건에 해당하는 날짜가 없습니다.')
+        else:
+            status={'responded':'대응','budget':'예산 부족','rule':'기준 미충족','release':'지급 전','calendar':'운영일 제외'}
+            rows=[]
+            for row in dates:
+                detail={'시행 조치':' · '.join(RESPONSE_ACTIONS[key] for key,value in row['actions'].items() if value=='responded') or '없음'} if multi else {}
+                if phased:
+                    detail.update({'당일 지급(원)':row['released_today_krw'],'집행 가능 잔액(원)':row['available_krw'],
+                                   '미지급 예정액(원)':row['unreleased_krw']})
+                if earmarked:
+                    detail.update({'공통 잔액(원)':row['shared_remaining_krw'],'전용 잔액 합계(원)':sum(row['reserved_remaining_krw'].values())})
+                rows.append({'날짜':row['date'],'예측 기준값':row['forecast'],'관측 농도':row['observed'],
+                             '대응 판정':status[row['reason']],**detail,('총예산 미집행(원)' if phased else '예산 잔액(원)'):row['remaining_krw']})
+            st.dataframe(rows,height=154,row_height=23,hide_index=True,width='stretch')
     if show_actions:
         with tabs[2]:
             scenario=st.selectbox('집행 내역을 볼 시행안',replay['scenarios'],

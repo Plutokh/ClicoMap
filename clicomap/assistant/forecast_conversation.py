@@ -76,6 +76,10 @@ def _say(s, prompt, choices=(), reason='농도 전망의 날짜·근거와 정�
 def try_respond(state, text, resources, *, today):
     active = (state or {}).get('route') == 'forecast'
     from .forecast_policy_replay import recognizes as replay_requested, followup as replay_continues, respond as replay_respond
+    if active and (state.get('forecast_context') or {}).get('topic')=='policy_replay':
+        from .forecast_replay_diagnostics import try_respond as diagnose_replay
+        diagnosed=diagnose_replay(state,text)
+        if diagnosed is not None:return diagnosed
     replay = replay_requested(text) or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
                                       and text not in (LATEST,MODELS,RESUME) and replay_continues(text))
     from .forecast_review_intake import requested as review_requested,respond as review_respond,period as review_period

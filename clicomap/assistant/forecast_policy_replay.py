@@ -102,6 +102,7 @@ def respond(state,text,resources,say):
         for key in ('replay_fields','replay_issues','requested_effects'):context.pop(key,None)
     context['topic']='policy_replay'
     context.pop('navigate',None)
+    context.pop('replay_diagnostics',None)
     fields=deepcopy(context.get('replay_fields',{}))
     issues=deepcopy(context.get('replay_issues',{}))
     changed=False
