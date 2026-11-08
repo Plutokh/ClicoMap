@@ -2,8 +2,11 @@
 from copy import deepcopy
 import re
 
-from clicomap.data_access.regional_forecast import METHODS
 from . import forecast_review_focus as common
+
+METHODS = {'timestral_pm': 'Timestral PM·연구 보정', 'boosted_pm': '6지역 PM 비선형 회귀·연구 보정',
+           'ridge_pm': '지역별 PM 선형 회귀·연구 보정', 'persistence': '최신 관측 유지·연구 보정',
+           'selected_weather': '기존 기상 선택·저장 범위'}
 
 DEFAULT = dict(common.DEFAULT, reference='timestral_pm')
 

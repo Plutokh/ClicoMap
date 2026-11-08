@@ -30,9 +30,9 @@ def _rows(rows):
     _table(rows,height=130,row_height=22) if rows else st.info('현재 기록에 해당 항목이 없습니다.')
 
 
-def _species(rows, best):
+def _species(rows, best, *, height=204):
     selected=[r for r in rows if best and r.get('대안')==best['name']]
-    _table(selected or rows,height=204,row_height=18)
+    _table(selected or rows,height=height,row_height=18)
 
 
 def _history(history,key,*,height=145):
@@ -111,8 +111,10 @@ def calendar(review):
     diagnostic=bool(best and doc.get('diagnostic_plan_id')==best['id'])
     status=r['start']+' ~ '+r['end']+' · '+('목표 미달 참고안' if diagnostic else '입력 제약 미충족' if best and 'fail' in best['constraint_flags'].values() else '조건부 설계 · 현장 적격 확인 전')
     if r['mode']!='fixed_effect' and not doc['complete_menu_optimal']:status+=' · 일부 후보만 평가'
+    if b.get('inventory_components'):status+=' · 대용계수 포함'
     if b['adverse_effects']:status+=' · 증가 물질: '+', '.join(row['물질'] for row in b['adverse_effects'])
-    cost_label='목표 미달 참고안 지원예약액' if diagnostic else '최소 필요 지원예약액' if r['mode']=='min_cost' else '지정 실행안 지원예약액' if r['mode']=='fixed_effect' else '대표안 지원예약액'
+    cost_labels={'feasibility':'조건부 대표안 지원예약액','min_cost':'최소 필요 지원예약액','fixed_effect':'지정 실행안 지원예약액'}
+    cost_label='목표 미달 참고안 지원예약액' if diagnostic else cost_labels.get(r['mode'],'대표안 지원예약액')
     metrics=[(cost_label,'판정 보류' if best is None else number(best['public_cost_krw']/10000)+'만원','공공지원과 표시된 유지관리 예약액. 전체 사업비·운영비가 아닙니다.')]
     if r['budget_krw'] is not None:
         metrics.append(('공공지원 예산 상한',number(r['budget_krw']/10000)+'만원','입력한 예산 한도입니다.'))
@@ -124,10 +126,17 @@ def calendar(review):
     if diagnostic:
         missed=next((t for t in b['targets'] if t['판정']=='미충족'),None)
         metrics[-1]=('목표 부족량','판정 보류' if missed is None else number(missed['부족량_t']*1000)+'kg','현재 재원에서 부족한 감축량입니다. 표시안은 목표 달성안이 아닙니다.')
+    def funds():
+        st.markdown('목적별 재원은 각각의 한도 안에서 사용합니다.')
+        _rows(b['funds'])
+    def species():
+        if b['adverse_effects']:
+            st.warning('증가하는 물질 · '+', '.join(row['물질'] for row in b['adverse_effects']))
+        _species(b['effects'],best,height=135 if b['adverse_effects'] else 204)
     def plans():
         items=[('실행 대안',lambda:_rows(b['plans']))]
         if b['targets']:items.insert(0,('목표 판정',lambda:_rows(b['targets'])))
-        if b['funds']:items.append(('목적별 재원',lambda:_rows(b['funds'])))
+        if b['funds']:items.append(('목적별 재원',funds))
         _panels(items,'cw_calendar_details_'+review['result']['seal'],bounded=False)
     def energy_curve():
         if best is None:st.info('실행 대안이 정해지면 월별 연료량을 비교합니다.');return
@@ -144,8 +153,12 @@ def calendar(review):
     if b.get('inventory_components'):extra.append(('추가 3종 물질의 계수·질량수지',b['inventory_components']))
     sources=[*doc['source_snapshot']['catalog']['sources'],doc['source_snapshot']['profile']['source']]
     if b.get('inventory_components'):sources.append(doc['source_snapshot']['inventory_fuel_facts']['source'])
-    panels=[('실행 대안·목표',plans),('9종 공동 물질',lambda:_species(b['effects'],best)),('연료·변동비',energy),
+    def evidence():
+        if b.get('inventory_components'):
+            st.info('SOx·VOC·NH3는 별도 동의한 CAPSS 연료계수로 계산한 값입니다. 전후 현장 측정값과 구분합니다.')
+        _evidence(review,sources,extra)
+    panels=[('실행 대안·목표',plans),('9종 공동 물질',species),('연료·변동비',energy),
         ('과거 관측',lambda:_history(review['observations'],'cw_calendar_past_chart')),
-        ('근거·가정',lambda:_evidence(review,sources,extra))]
+        ('근거·가정',evidence)]
     if r['mode']=='fixed_effect':panels[0],panels[1]=panels[1],panels[0]
     _shell(review,b['title'],status,metrics,panels)

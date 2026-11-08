@@ -3,16 +3,22 @@ import re
 from .scope_waivers import affirmative_tail,has_waiver
 
 
+def declines_metric(text, end):
+    if affirmative_tail(text,end):return True
+    tail=text[end:]
+    direct=re.match(r'\s*(?:은|는|을|를|이|가|도)?\s*(?:필요\s*없(?:고|어요|습니다|으니)|묻지\s*않(?:고|을게요|겠습니다))',tail)
+    if not direct or re.search(r'["“”「」『』]',text):return False
+    return not re.search(r'아니|단정|취소|동의하지|말아',tail[direct.end():direct.end()+60])
+
+
+def wants_metric(text, pattern):
+    return any(not declines_metric(text,m.end()) for m in re.finditer(pattern,text,re.I))
+
+
 def extract(text):
-    def positive(pattern):
-        def declined(end):
-            tail=text[end:]
-            direct=re.match(r'\s*(?:은|는|을|를)?\s*(?:필요\s*없(?:고|어요|습니다|으니)|묻지\s*않(?:고|을게요|겠습니다))',tail)
-            if not direct or re.search(r'["“”「」『』]',text):return False
-            return not re.search(r'아니|단정|취소|동의하지|말아',tail[direct.end():direct.end()+60])
-        return any(not affirmative_tail(text,m.end()) and not declined(m.end()) for m in re.finditer(pattern,text))
+    def positive(pattern):return wants_metric(text,pattern)
     if positive(r'불평등|형평성|지역\s*간\s*격차'):return 'equity'
-    health=positive(r'건강\s*(?:편익|피해|효과)|주민\s*건강|(?:병원|요양시설).{0,20}보호|고령자.{0,20}우선')
+    health=positive(r'건강\s*(?:편익|피해|효과|영향)|주민\s*건강(?:\s*(?:편익|피해|효과|영향))?|(?:병원|요양시설).{0,20}보호|고령자.{0,20}우선')
     exposure=positive(r'노출.{0,15}(?:최소|줄|우선)') and not re.search(r'실내|공기청정|CADR|환기',text,re.I)
     if health or exposure:return 'health'
     if positive(r'사회\s*전체.{0,20}(?:비용|이득|입장)|사회적\s*(?:비용|편익|경제성)|보조금.{0,30}이중\s*계산'):return 'social_cost'
@@ -21,7 +27,7 @@ def extract(text):
     if emission:
         if re.search(r'하지\s*말|아니|부족|안\s*(?:돼|되)|않',text[emission.end():emission.end()+45]):return 'criteria_recheck'
         return 'emissions_only'
-    if has_waiver(text,r'건강\s*(?:편익|피해|효과)') and re.search(r'NOx|질소산화물|PM2.5|배출',text,re.I):return 'emissions_only'
+    if has_waiver(text,r'건강\s*(?:편익|피해|효과|영향)') and re.search(r'NOx|질소산화물|PM2.5|배출',text,re.I):return 'emissions_only'
     return None
 
 

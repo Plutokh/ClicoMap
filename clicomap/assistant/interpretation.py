@@ -137,6 +137,10 @@ def create(result,extraction):
     if extraction.get('failure_code') is not None:trace['failure_code']=extraction['failure_code']
     steps=[]
     for step in [*extraction.get('prior_steps',[]),extraction]:
+        # Regional IAM records quote spans as context for discussion. Those
+        # records remain in the conversation but are not calculation inputs.
+        if step is not extraction and isinstance(step.get('local_updates'),list) and isinstance(step.get('ai_updates'),list):
+            continue
         item={k:deepcopy(step.get(k,{} if k in ('local_updates','ai_updates','applied_fields') else [] if k=='proposals' else 'local' if k=='interpreter' else '')) for k in ('message','interpreter','local_updates','ai_updates','applied_fields','proposals')}
         if step.get('failure_code') is not None:item['failure_code']=step['failure_code']
         item['conflicts']=_conflicts(item['local_updates'],item['ai_updates']);steps.append(item)

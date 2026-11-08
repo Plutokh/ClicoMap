@@ -68,8 +68,9 @@ def test_uncertain_unit_reply_updates_unit_not_total_budget():
     s=ask(s,DESIGN_UNIT,r);assert s['result']['document']['conditional_quantity_upper']==100
 
 
-def test_no_health_request_is_not_a_health_optimization():
-    s,r=ready('서울 강남구 보일러 지원 가능 가구 수만 보고 싶어요. 건강편익은 필요 없고 예산5천만원입니다.')
+@pytest.mark.parametrize('outcome',['건강편익은','주민 건강편익도'])
+def test_no_health_request_is_not_a_health_optimization(outcome):
+    s,r=ready(f'서울 강남구 보일러 지원 가능 가구 수만 보고 싶어요. {outcome} 필요 없고 예산5천만원입니다.')
     assert s['fields'].get('decision_context')!='health' and s['result']['document']['conditional_quantity_upper']==83
 
 
@@ -98,6 +99,22 @@ def test_other_objective_is_retained_after_financial_only_view():
     assert s['result']['kind']=='capacity' and s['fields']['decision_context']=='health'
     s=ask(s,'그83가구의 NOx 효과를 계산해줘',r)
     assert not s['result'] and s['fields']['decision_context']=='health'
+
+
+def test_financial_only_followup_retains_explicitly_referenced_municipality():
+    from clicomap.assistant.interpretation import create,validate
+    r=resources();s=ask(new_state(),'서울 강남구 보일러 교체 사업의 건강영향을 검토해줘',r)
+    s=ask(s,'그럼 같은 지역에서 보일러 교체에 예산5천만원이면 몇 가구를 지원하나요?',r)
+    assert s['fields']['region']=='11680' and s['fields']['decision_context']=='health'
+    s=ask(s,FINANCIAL_ONLY,r);s=ask(s,REFERENCE,r)
+    assert s['result']['document']['conditional_quantity_upper']==83
+    trace=create(s['result'],s['extraction'])
+    assert validate(trace,s['result'])==trace and len(trace['steps'])==3
+
+
+def test_support_count_with_requested_health_impact_stays_in_health_intake():
+    r=resources();s=ask(new_state(),'서울 강남구에서 보일러 예산5천만원으로 몇 가구를 지원하고 주민 건강영향도 볼 수 있을까요?',r)
+    assert s['route']=='regional_iam' and not s['result']
 
 
 def test_user_unit_cost_is_not_silently_used_or_replaced_in_effect_engine():

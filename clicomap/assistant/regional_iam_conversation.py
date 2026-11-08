@@ -7,13 +7,15 @@ from copy import deepcopy
 import re
 
 from clicomap.planning.documents import fingerprint
+from .decision_context import declines_metric, wants_metric
 
 PUBLIC = '공개 연간 사례로 살펴보기'
 PROJECT = '신규 정책에 필요한 자료 정리'
 REGIONS = {'SMA':'수도권', 'KW':'강원', 'CC':'충청', 'HN':'호남', 'YN':'영남', 'ALL':'5개 권역 합계'}
-TRIGGER = (r'건강\s*편익|건강\s*영향|조기\s*사망|회피\s*사망|뇌졸중|뇌혈관|대기\s*화학|인구\s*가중|'
-           r'농도.{0,15}(?:변화|예측|개선|효과|줄|낮)|(?:어르신|주민|고령자).{0,15}(?:건강|아프|질병)|'
-           r'공개.{0,10}(?:연간|연구).{0,8}사례|(?:수도권|강원|충청|호남|영남).{0,10}공개\s*사례')
+HEALTH_OUTCOME = (r'건강\s*편익|건강\s*영향|조기\s*사망|회피\s*사망|뇌졸중|뇌혈관|'
+                  r'(?:어르신|주민|고령자).{0,15}?(?:건강(?:\s*(?:편익|영향))?|아프|질병)')
+OUTCOME = HEALTH_OUTCOME + r'|대기\s*화학|인구\s*가중|농도.{0,15}(?:변화|예측|개선|효과|줄|낮)'
+PUBLIC_CASE = r'공개.{0,10}(?:연간|연구).{0,8}사례|(?:수도권|강원|충청|호남|영남).{0,10}공개\s*사례'
 KINDS = ('region','period','population','outcome','implementation')
 LABELS = dict(region='대상 지역',period='평가 기간',population='대상 집단',outcome='알고 싶은 결과',implementation='사업·예산·실행 조건')
 CAPABILITY = (
@@ -49,16 +51,24 @@ def ai_spans(text, context, config):
     return spans
 
 
+def requests_assessment(text):
+    if text in (PUBLIC,PROJECT) or re.search(PUBLIC_CASE,text,re.I):return True
+    indoor=re.search(r'실내|공기\s*청정|CADR',text,re.I)
+    if indoor and not wants_metric(text,HEALTH_OUTCOME+r'|대기\s*화학|(?:지역|실외)\s*(?:대기\s*)?농도'):return False
+    return wants_metric(text,OUTCOME)
+
+
 def local_spans(text, resources):
     spans=[]
     patterns={
         'region':r'(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주|수도권|충청|호남|영남|전국)(?:[가-힣]*[시도])?(?:\s+[가-힣]+[시군구])?',
         'period':r'\d+\s*(?:일|주|개월|년)(?:간)?|이틀|사흘|한\s*해|연간|연평균|단기|장기|겨울|여름|내년|올해|작년',
         'population':r'\d+\s*세\s*(?:이상|이하|미만)?|어린이|아동|고령자|어르신|전\s*연령|전체\s*주민|전\s*주민',
-        'outcome':TRIGGER+r'|오존|O3|NOx|SOx|NH3|VOC|PM2[.]5|돈|화폐|경제성|B/C',
+        'outcome':OUTCOME+'|'+PUBLIC_CASE+r'|오존|O3|NOx|SOx|NH3|VOC|PM2[.]5|돈|화폐|경제성|B/C',
         'implementation':r'[^.!?\n]*(?:예산|지원금|차량|보일러|집진|산업|항만|규제|단계적|시공|운영비)[^.!?\n]*'}
     for kind,pattern in patterns.items():
-        spans.extend(dict(kind=kind,quote=m[0]) for m in re.finditer(pattern,text,re.I))
+        spans.extend(dict(kind=kind,quote=m[0]) for m in re.finditer(pattern,text,re.I)
+                     if kind!='outcome' or not declines_metric(text,m.end()))
     for region in resources.get('regions',[]):
         if region['name'] in text:spans.append(dict(kind='region',quote=region['name']))
     return spans
@@ -124,8 +134,8 @@ def try_respond(state,text,resources,*,use_llm=False,config=None):
     old=state or {};active=old.get('route')=='regional_iam'
     # Explicit navigation/new policy queries may leave this intake; do not trap a
     # conversation or carry its fields into the unrelated numerical adapter.
-    if text=='기간별 실행계획 열기' or re.search(r'새\s*질문|처음부터',text) and not re.search(TRIGGER,text,re.I):return None
-    if not active and text not in (PUBLIC,PROJECT) and not re.search(TRIGGER,text,re.I):return None
+    if text=='기간별 실행계획 열기' or re.search(r'새\s*질문|처음부터',text) and not requests_assessment(text):return None
+    if not active and not requests_assessment(text):return None
     from .conversation import new_state
     s=deepcopy(old or new_state())
     if s.get('result'):s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=s['result'])])[-10:]
@@ -149,6 +159,8 @@ def try_respond(state,text,resources,*,use_llm=False,config=None):
         if row['quote'] not in values:values.append(row['quote'])
         context[row['kind']]=values[-12:]
     s['fields']={'iam_request':context};s['interpreter']=interpreter
+    if wants_metric(text,HEALTH_OUTCOME) or (old.get('fields') or {}).get('decision_context')=='health':
+        s['fields']['decision_context']='health'
     s['extraction']=dict(interpreter=interpreter,local_updates=spans,ai_updates=ai,applied_fields=deepcopy(context),conflicts=[],
         proposals=[dict(key=LABELS[r['kind']],value=r['quote'],quote=r['quote'],status='accepted',reason='원문 구절 확인 · 수치 입력이나 사례 선택 동의로 사용하지 않음') for r in ai])
     negative_public=bool(re.search(r'공개.{0,12}사례.{0,12}(?:말고|싫|제외|않|아니|보지|필요\s*없)',text))

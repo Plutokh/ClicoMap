@@ -8,6 +8,10 @@ FULL=r'(?<!\d)(20\d{2})\s*(?:년\s*|[-./])(\d{1,2})\s*(?:월\s*|[-./])(\d{1,2})\
 MONTHS=r'(20\d{2})\s*년\s*(\d{1,2})\s*(?:월\s*(?:부터|~|에서|–|-)|[~–-])\s*(?:(20\d{2})\s*년\s*)?(\d{1,2})\s*월'
 
 
+FUTURE_WINDOW = (r'(?:내년|내후년)(?:의)?\s*(?:(?:초|말|상반기|하반기|\d{1,2}\s*월)(?:의)?\s*)?'
+                 r'(?:(?:대기\s*(?:질|농도)|PM\s*2[.]5|초미세먼지|미세먼지|농도)(?:의|를|가|는)?\s*)?(?:예측|전망|예보)')
+
+
 def resolve_region(text,regions):
     from .region_intake import resolve
     from .novice_language import InputIssue
@@ -19,6 +23,8 @@ def resolve_region(text,regions):
 
 
 def period(text,previous=None):
+    if re.search(FUTURE_WINDOW,text,re.I):
+        return None,'연간 미래 농도 전망은 현재 제공 범위 밖입니다. 예측 정확도는 같은 날짜의 예측과 관측을 비교합니다. 과거 비교를 원하시면 지역과 같은 기간을 알려주세요.'
     text=re.sub(r'(?<!\d)(20\d{2})[-./](\d{1,2})(?!\d|[-./]\d)',lambda m:m[1]+'년'+m[2]+'월',text)
     if not re.search(r'20\d{2}',text) and re.search(r'\d{1,2}\s*월',text):
         if not previous or previous[0][:4]!=previous[1][:4]:return None,'월·일의 연도를 알려주세요. 이전 비교 기간에서 한 연도로 정할 수 없습니다.'
@@ -55,6 +61,7 @@ def period(text,previous=None):
 
 
 def requested(text,context):
+    if re.search(FUTURE_WINDOW,text,re.I):return True
     if (context.get('topic')=='review' or re.search(r'20\d{2}\s*년',text)) and re.search(r'미탐|오탐|놓친|놓쳤|경보|재현율|적중률|포착률|상한|하한|점\s*예측',text):return True
     if re.search(r'내일|오늘|모레|기준일',text):return False
     full=list(re.finditer(FULL,text))
@@ -80,8 +87,11 @@ def respond(state,text,resources,say):
     if region:context['region']=region
     elif region_issue:context.pop('region',None)
     window,date_issue=period(text,context.get('review_window'))
-    if date_issue:context.pop('review_window',None)
-    if window:context['review_window']=list(window)
+    issues=context.setdefault('review_issues',{})
+    if date_issue:
+        context.pop('review_window',None);issues['date']=date_issue
+    if window:
+        context['review_window']=list(window);issues.pop('date',None)
     from clicomap.planning.forecast_review_focus import interpret
     previous_focus=context.get('review_focus');legacy_source=context.get('legacy_focus_source')
     if previous_focus is None and legacy_source:
@@ -97,12 +107,15 @@ def respond(state,text,resources,say):
         return say(state,pending['prompt'])
     context.pop('focus_issue',None);context['review_focus']=focus
     if region_issue:return say(state,str(region_issue))
-    if date_issue:return say(state,date_issue)
+    if issues.get('date'):return say(state,issues['date'])
     if legacy_source and not window:
         old_window,old_issue=period(legacy_source,context.get('review_window'))
         if old_issue:return say(state,old_issue)
         if old_window and list(old_window)!=context.get('review_window'):return say(state,'이전 기록의 기간과 원문 날짜가 다릅니다. 새로 비교할 시작일·종료일을 알려주세요.')
-    if not context.get('region'):return say(state,'어느 시도·시군구의 예측 정확도를 볼까요? 비교 기간은 보존했습니다.')
+    if not context.get('region'):
+        prompt='어느 시도·시군구의 예측 정확도를 볼까요?'
+        if context.get('review_window'):prompt+=' 입력한 비교 기간은 그대로 적용합니다.'
+        return say(state,prompt)
     if not context.get('review_window'):return say(state,'비교할 기간을 알려주세요. 예: 2026년1월부터4월까지. 로컬 학습·보정 밖2025-01-01~2026-10-31의 예측·관측 쌍을 비교할 수 있습니다.')
     try:
         from clicomap.reporting.forecast_review import build

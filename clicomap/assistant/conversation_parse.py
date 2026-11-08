@@ -538,7 +538,8 @@ def llm_patch(text, context, regions, config):
     protected.update({'portfolio_basis','portfolio_menu','budget_scope'})
     protected.update({'excluded_policies','included_policies'})
     protected.update({'uptake_basis','boiler_applicants','cost_detail'})
-    protected.update({'bus_capacity','boiler_capacity','bus_quantity','boiler_quantity','execution_mode'})
+    count_fields={'bus_capacity','boiler_capacity','bus_quantity','boiler_quantity'}
+    protected.update(count_fields|{'execution_mode'})
     protected.update(CAPACITY_TEXT|CAPACITY_NUMBERS)
     protected.update(INVENTORY_PROXY_TEXT|FEASIBILITY_TEXT)
     if local_fields.get('quantity_mode')=='support_count_v1' or context.get('quantity_mode')=='support_count_v1':protected.add('budget_million')
@@ -568,6 +569,9 @@ def llm_patch(text, context, regions, config):
         if v is None:
             record(k,v,q,'ignored','명시 값이 없음',known=True);continue
         if k in protected:
+            if k in count_fields and grounded_numeric(k,v,q,text) is False:
+                record(k,v,q,'rejected','인용한 숫자·단위와 정규화 값이 다름',known=True)
+                raise ValueError('AI 숫자·단위 대응 근거 오류')
             record(k,v,q,'ignored','해당 항목은 원문에 대한 로컬 확인이 필요함',known=True);continue
         if k=='region' and v is not None:
             resolved=local(q,regions)[1].get('region')

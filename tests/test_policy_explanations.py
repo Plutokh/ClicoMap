@@ -22,9 +22,11 @@ def test_prior_purpose_cases_are_source_bound_and_do_not_hijack_numeric_question
     r=resources();s=respond(new_state(),text,r,today='2026-10-29')
     if card is None:
         if question['id']=='X31':
-            # Regional concentration prediction now has a dedicated bounded intake.
-            assert s['route']=='regional_iam' and not s['result']
-            assert '공개 연구의 연간 사례' in s['clarification']['prompt']
+            assert s['route']=='forecast' and not s['result']
+            assert '연간 미래 농도 전망' in s['clarification']['prompt']
+            s=respond(s,'서울 강남구',r,today='2026-10-29')
+            assert not s['result'] and '같은 날짜' in s['clarification']['prompt']
+            assert 'review_window' not in s['forecast_context']
         else:assert s==_respond(new_state(),text,r,today='2026-10-29')
     else:
         assert s['explanation']['card']==card and not s['result']

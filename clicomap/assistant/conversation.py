@@ -212,6 +212,8 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
             from .extraction_grounding import capture_audit
             with capture_audit() as audit:
                 ai_route,ai=llm_patch(text,old_fields,resources['regions'],config)
+            if not ai and any(proposal['status']=='rejected' for proposal in audit):
+                raise ValueError('원문에서 확인한 AI 제안이 없습니다.')
             s['extraction'].update(ai_updates=deepcopy(ai),proposals=deepcopy(audit),interpreter='compatible_llm')
             for key in patch.keys()&ai.keys():
                 same=patch[key]==ai[key]
@@ -251,8 +253,8 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     from .vehicle_policy_intake import explicit_selection
     resolving_vehicle_scope=('vehicle_scope' in old_fields.get('unmodeled_conditions','').split('|') and explicit_selection(text))
     changed=(old_route is not None and route!=old_route and not resolving_vehicle_scope) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
-    if old_route=='shore' and old_fields.get('shore_mode')=='load_scenario_v1' and patch.get('shore_mode')=='published_record_v1':
-        changed=True;fresh=True  # Explicitly selected public records do not retain another site's assumptions.
+    if old_route=='shore' and old_fields.get('shore_mode')!='published_record_v1' and patch.get('shore_mode')=='published_record_v1':
+        changed=True;fresh=True;previous_recheck=None  # An explicit record selection supersedes the previous site request.
     region_reply=set(patch)=={'region'} and len(text)<=30 and old_route in ('comparison','portfolio')
     if patch.get('region') and old_fields.get('region') and patch['region']!=old_fields['region'] and not region_reply and not re.search(r'같은\s*조건|지역만|지역을.*바',text):changed=True
     if changed:
@@ -502,11 +504,28 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None):
     card=classify(text.strip())
     if card and not mixed(text) and (state or {}).get('route')!='regional_iam' and not re.search(r'공개.{0,15}사례',text):
         return explain_only(state,text.strip(),card)
-    from .regional_iam_conversation import try_respond as iam_respond
-    iam=iam_respond(state,text.strip(),resources,use_llm=use_llm,config=config)
-    if iam is not None:return iam
-    if (state or {}).get('route')=='regional_iam':
-        state=deepcopy(state);state.update(fields={},route=None,clarification=None)
+    from .regional_iam_conversation import HEALTH_OUTCOME, requests_assessment, try_respond as iam_respond
+    active_iam=(state or {}).get('route')=='regional_iam'
+    financial_only=False
+    if active_iam and not requests_assessment(text.strip()) and not re.search(r'새\s*질문|처음부터',text):
+        from .capacity_intake import extract as capacity_intake
+        financial_only=capacity_intake(text.strip())[1]['count_purpose']
+    if not financial_only:
+        iam=iam_respond(state,text.strip(),resources,use_llm=use_llm,config=config)
+        if iam is not None:return iam
+    if active_iam:
+        from .decision_context import wants_metric
+        state=deepcopy(state)
+        previous=state.get('fields',{}).get('iam_request',{}).get('previous_policy_conditions',{})
+        health=previous.get('decision_context')=='health' or wants_metric(state.get('question',''),HEALTH_OUTCOME)
+        # A support-count subquestion leaves the chemistry adapter but keeps the decision criterion.
+        fields={'decision_context':'health'} if financial_only and health else {}
+        if financial_only and re.match(r'\s*(?:그럼\s*)?(?:같은\s*(?:지역|시군구)|그\s*지역)(?:에서|에)\s',text):
+            from .region_intake import resolve
+            region,issue=resolve(state.get('question',''),resources['regions'])
+            if region and not issue:fields['region']=region
+        state.update(fields=fields,route=None,clarification=None)
+        for key in ('pending_recheck','pending_cost','pending_fixed_quantity'):state.pop(key,None)
     from .pathway_conversation import try_respond
     pathway=try_respond(state,text.strip(),resources,today=today or date.today().isoformat(),use_llm=use_llm,config=config)
     if pathway is not None:return pathway

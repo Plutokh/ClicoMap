@@ -9,11 +9,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from clicomap.planning.forecast_input_clock_focus import METHODS
+
 from .paths import DataPaths,REPOSITORY
 
 FILES=('evidence.json','model-protocol.json','raw_quantiles.parquet','paired_forecasts.parquet','calibration.json','cost.json')
-METHODS={'timestral_pm':'Timestral PM 단독·연구 보정','boosted_pm':'PM 비선형 회귀·연구 보정',
-         'ridge_pm':'PM 선형 회귀·연구 보정','persistence':'최신 관측 유지·연구 보정'}
 
 
 def source_revision(paths=None):
