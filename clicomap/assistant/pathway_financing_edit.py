@@ -1,4 +1,6 @@
 """Review funding amendments without losing the last calculated policy plan."""
+from .conversation_state import archive_result
+
 from copy import deepcopy
 import re
 
@@ -21,7 +23,7 @@ def try_respond(state,text):
         s['fields']['pathway_draft']=backup;s['fields'].pop('pending_source_funding',None)
         s=calculate(s,request,context);s['messages'][-2]['content']=text
         s['messages'][-1]['content']='미확인 재원 변경을 취소하고 마지막 계산 조건으로 돌아왔습니다.\n\n'+s['result']['summary'];return s
-    if state.get('result'):s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=state['result'])])[-10:]
+    archive_result(s)
     s['result']=None
     try:
         if any(fields.get(k) for k in ('pending_fiscal','pending_funds','pending_pathway_edit')):

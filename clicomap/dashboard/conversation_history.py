@@ -16,10 +16,12 @@ from uuid import uuid4
 from zoneinfo import ZoneInfo
 import zlib
 
+from clicomap.assistant.conversation_state import result_revision
+
 STATE_KEYS = frozenset(('messages','fields','route','clarification','result','revision',
     'history','question','interpreter','extraction','extraction_history',
     'pending_recheck','pending_cost','pending_fixed_quantity','explanation','explanation_only_scope',
-    'forecast_context','forecast_policy'))
+    'forecast_context','forecast_policy','result_revision'))
 
 
 def identifier(value):
@@ -40,6 +42,8 @@ def snapshot(state,reviews,transcript):
         if set(message)!= {'role','content'} or message['role'] not in ('user','assistant') or not isinstance(message['content'],str):
             raise ValueError('대화 기록의 문장을 확인할 수 없습니다.')
     result=clean.get('result')
+    if 'result_revision' in clean and (not result or type(clean['result_revision']) is not int or not 0<=clean['result_revision']<=clean['revision']):
+        raise ValueError('계산 결과의 원래 기록을 확인할 수 없습니다.')
     if result:validate_result(result)
     frozen={}
     for key,review in reviews.items():
@@ -100,7 +104,7 @@ class HistoryStore:
         payload=snapshot(state,reviews,transcript)
         title=next((m['content'] for m in transcript if m['role']=='user'),'정책 검토')[:80]
         now=datetime.now(ZoneInfo('Asia/Seoul')).isoformat(timespec='microseconds')
-        records=[(state['revision'],state['result'],True)] if state.get('result') else []
+        records=[(result_revision(state),state['result'],True)] if state.get('result') else []
         records += [(h['revision'],h['result'],False) for h in state.get('history',[])]
         with self._db() as db:
             db.execute('INSERT INTO threads VALUES (?,?,?,?,?,?) ON CONFLICT(owner,id) DO UPDATE SET title=excluded.title,updated=excluded.updated,payload=excluded.payload',
@@ -109,13 +113,17 @@ class HistoryStore:
                 record_id=hashlib.sha256((thread_id+':'+str(revision)+':'+result['seal']).encode()).hexdigest()[:32]
                 review=reviews.get(str(revision))
                 if current:
-                    analysis=deepcopy(payload);analysis['state']['history']=[]
-                    analysis['reviews']={str(revision):deepcopy(review)} if review else {}
+                    analysis=deepcopy(payload)
+                    pinned=state.get('forecast_policy',{}).get('result_revision')
+                    analysis['state']['history']=[h for h in analysis['state'].get('history',[]) if h['revision']==pinned]
+                    analysis['reviews']={key:entry for key,entry in analysis['reviews'].items() if key in (str(revision),str(pinned))}
                 else:
                     from clicomap.assistant.conversation import new_state
                     old=new_state();request=result['adapter_request']
                     old.update(result=deepcopy(result),revision=revision,fields=deepcopy(request['fields']),
                         route='portfolio' if result['kind'] in ('requirements','calendar','capacity') else result['kind'],question=request['question'])
+                    if result['kind']=='forecast':
+                        old.update(fields={},forecast_context=dict(topic='daily',**request['fields']))
                     if result['kind']=='forecast_review':
                         fields=request['fields']
                         old.update(route='forecast',fields={},forecast_context=dict(topic='review',region=fields['region'],

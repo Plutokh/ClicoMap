@@ -1,4 +1,6 @@
 """A conversation is an editable calculation request, never an executable prompt."""
+from .conversation_state import archive_result
+
 from copy import deepcopy
 from datetime import date
 import json
@@ -41,7 +43,7 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
     text=text.strip();today=today or date.today().isoformat();date.fromisoformat(today)
     old=s.get('result')
-    if old:s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=old)])[-10:]
+    archive_result(s)
     s['result']=None;s['revision']+=1
     s['messages'].append(dict(role='user',content=text))
     prior_prompt=(s.get('clarification') or {}).get('prompt','')

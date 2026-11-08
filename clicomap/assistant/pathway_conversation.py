@@ -1,4 +1,6 @@
 """Prepare staged-plan inputs without interpreting future observations as facts."""
+from .conversation_state import archive_result
+
 from copy import deepcopy
 import re
 from .extraction_grounding import MONEY_NUM,number_value
@@ -88,7 +90,7 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
     from .conversation import new_state
     from .conversation_parse import local
     s=deepcopy(old or new_state());prior=s.get('result')
-    if prior:s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=prior)])[-10:]
+    archive_result(s)
     fresh=bool(re.search(r'새\s*질문|처음부터',text))
     if fresh:s['fields']={}
     s['result']=None;s['revision']+=1;s['route']='pathway';s['question']=(('' if fresh else s.get('question',''))+'\n'+text).strip()[-4000:]
@@ -208,8 +210,8 @@ def calculate(state,request,observation_context=None):
     from clicomap.reporting.policy_pathways import result
     from clicomap.planning.pathway_comparison import build
     original=deepcopy(request);request=deepcopy(request);options=request.pop('comparisons',[])
-    s=deepcopy(state);previous=s.get('result')
-    if previous:s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=previous)])[-10:]
+    s=deepcopy(state)
+    archive_result(s)
     s['revision']+=1;s['route']='pathway';s['result']=result(assess(request),s.get('question','기간별 정책 실행계획'),build(request,options),options,observation_context)
     s['fields']={'pathway_request':original,'pathway_draft':draft}
     s['fields']['pathway_draft'].update(region=request['region'],goal=request['goal'],years=max(1,(request['months']+11)//12),annual_budgets={y:sum(request['budget_krw'][y*12:(y+1)*12]) for y in range((request['months']+11)//12)})

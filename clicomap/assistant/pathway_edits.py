@@ -1,4 +1,6 @@
 """Quoted conversational changes to the existing monthly planning contract."""
+from .conversation_state import archive_result
+
 from copy import deepcopy
 import re
 
@@ -342,9 +344,8 @@ def try_edit(state,text,*,use_llm=False,config=None):
             updated,changes=edit_request(request,llm_clauses(command,request,config))
     except ValueError as error:
         # A clarification retains the original plan and never calculates a guess.
+        archive_result(s)
         s['result']=None
-        if state.get('result'):
-            s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=state['result'])])[-10:]
         s['revision']+=1
         s['clarification']=dict(prompt=str(error),choices=getattr(error,'choices',['변경 취소']),reason='기존 계획을 보존하고 변경할 조건을 확인합니다.')
         s['fields']['pending_pathway_edit']=command
@@ -353,7 +354,7 @@ def try_edit(state,text,*,use_llm=False,config=None):
     s['question']=(s.get('question','')+'\n'+text)[-4000:]
     try:s=calculate(s,updated,context)
     except ValueError as error:
-        if state.get('result'):s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=state['result'])])[-10:]
+        archive_result(s)
         s['result']=None;s['revision']+=1;s['fields']['pathway_request']=updated;s['fields'].pop('pending_pathway_edit',None)
         s['clarification']=dict(prompt=str(error),choices=[],reason='새 제약은 보존했지만 효과·비용 근거가 부족해 충족 여부를 판정하지 않습니다.')
         s['messages'].extend([dict(role='user',content=text),dict(role='assistant',content=str(error))]);s['messages']=s['messages'][-40:]

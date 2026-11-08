@@ -1,4 +1,6 @@
 """Source-bound explanations that do not replace a quantitative request."""
+from .conversation_state import archive_result
+
 from copy import deepcopy
 import re
 
@@ -72,8 +74,8 @@ def render(card):
 
 def explain_only(state,text,card):
     from .conversation import new_state
-    s=deepcopy(state or new_state());old=s.get('result')
-    if old:s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=old)])[-10:]
+    s=deepcopy(state or new_state())
+    archive_result(s)
     s['result']=None;s['revision']+=1
     if card=='combined_heat_measures' and not s.get('route') and not s.get('question'):
         # Preserve this combined-policy scope through parameter-only followups.

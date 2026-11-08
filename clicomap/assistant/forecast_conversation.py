@@ -3,11 +3,13 @@ from copy import deepcopy
 from datetime import date, timedelta
 import re
 
+from .conversation_state import archive_result, result_revision
+
 LATEST = '최근 보유일의 예측·실측 비교'
 MODELS = '예측 모델 비교를 볼게요'
 RESUME = '이전 정책 검토로 돌아가기'
 SAVED_POLICY_KEYS = ('fields','route','clarification','question','pending_recheck','pending_cost','pending_fixed_quantity',
-                     'extraction','extraction_history','interpreter')
+                     'extraction','extraction_history','interpreter','explanation','explanation_only_scope')
 SUBJECT = r'PM\s*2[.]5|초미세먼지|미세먼지|농도|대기질|고농도|급상승'
 PREDICT = r'예측|예상|전망|범위|내일|오늘|어떨|나빠|맞혔|맞췄|과소|과대|편향|오차|포함률|구간\s*점수|예보|확률|정확|미탐|오탐|놓친|놓쳤|경보'
 POLICY = (r'예산|지원금|규제|운행제한|운행\s*제한|가동\s*조정|청소차|살수|보일러\s*지원|집진|대중교통|시행|사업비|'
@@ -16,7 +18,10 @@ POLICY = (r'예산|지원금|규제|운행제한|운행\s*제한|가동\s*조정
 
 def restore_policy(state):
     s = deepcopy(state)
+    archive_result(s)
     saved = s.pop('forecast_policy',{})
+    original_revision = saved.pop('result_revision',None)
+    original_seal = saved.pop('result_seal',None)
     for key in SAVED_POLICY_KEYS:
         s.pop(key,None)
     s.update(saved)
@@ -25,6 +30,22 @@ def restore_policy(state):
     s.setdefault('question','')
     s.setdefault('clarification',None)
     s.pop('forecast_context',None)
+    s['result']=None
+    if saved.get('route') and saved.get('clarification') is None:
+        for entry in reversed(s.get('history',[])):
+            result=entry['result']
+            if result['kind'] in ('forecast','forecast_review'):continue
+            if original_revision is not None:
+                if entry['revision']!=original_revision or result.get('seal')!=original_seal:continue
+            else:
+                request=result['adapter_request']
+                if request['question']!=s['question'] or request['fields']!=s['fields']:continue
+            from .conversation_models import validate_result
+            try:validate_result(result)
+            except (ValueError,TypeError,KeyError,OSError):break
+            s.update(result=result,result_revision=entry['revision'])
+            s['history'].remove(entry)
+            break
     return s
 
 
@@ -79,12 +100,14 @@ def try_respond(state, text, resources, *, today):
     if not (model or forecast or conditional or conditional_followup or continuation or text in (LATEST,MODELS)):
         return None
     s = deepcopy(state or dict(messages=[],fields={},route=None,clarification=None,result=None,revision=0,history=[],question=''))
-    if s.get('result'):
-        s['history'] = (s.get('history',[])+[dict(revision=s['revision'],result=s['result'])])[-10:]
     if not active and s.get('route'):
         s['forecast_policy'] = {k:deepcopy(s[k]) for k in SAVED_POLICY_KEYS if k in s}
-    inherited = s.get('fields',{}).get('region')
-    context = deepcopy(s.get('forecast_context',{})) if active and not re.search(r'새\s*질문|처음부터',text) else dict(region=inherited)
+        if s.get('result'):
+            s['forecast_policy'].update(result_revision=result_revision(s),result_seal=s['result']['seal'])
+    archive_result(s)
+    fresh = bool(re.search(r'새\s*질문|처음부터',text))
+    inherited = None if fresh else s.get('fields',{}).get('region')
+    context = deepcopy(s.get('forecast_context',{})) if active and not fresh else dict(region=inherited)
     prior=s.get('result') or {}
     if context.get('topic')=='review' and not context.get('review_focus') and prior.get('kind')=='forecast_review':
         context['legacy_focus_source']=prior['adapter_request']['question']
@@ -96,9 +119,15 @@ def try_respond(state, text, resources, *, today):
     s.setdefault('messages',[]).append(dict(role='user',content=text))
     s['forecast_context'] = context
     if text == RESUME:
-        available = bool(s.get('forecast_policy'))
+        saved_policy=s.get('forecast_policy',{})
+        available = bool(saved_policy)
+        was_calculated='result_revision' in saved_policy
         s = restore_policy(s)
         if not available:return _say(s,'이어갈 정책 조건이 없습니다. 지역·기간·검토할 정책을 알려주세요.')
+        if s.get('result'):
+            s['messages']=(s['messages']+[dict(role='assistant',content='이전 정책 결과를 다시 열었습니다. 예산이나 기간을 바꾸려면 이어서 알려주세요.')])[-40:]
+            return s
+        if was_calculated:return _say(s,'저장된 결과를 다시 열지 못해 이전에 확인한 조건을 복원했습니다. 계산할 조건을 이어서 알려주세요.')
         prior = s.get('clarification') or {}
         prompt = '이전 정책의 지역·예산·기간과 확인 대기 조건을 복원했습니다. '
         prompt += prior.get('prompt') or '바꾸려는 조건이나 이어서 볼 결과를 알려주세요.'

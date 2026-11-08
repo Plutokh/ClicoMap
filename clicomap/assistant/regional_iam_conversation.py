@@ -3,6 +3,8 @@
 The published joint scenario is replayable. New-policy concentration responses
 are not synthesized from budgets, inventory reductions or conversational guesses.
 """
+from .conversation_state import archive_result
+
 from copy import deepcopy
 import re
 
@@ -138,7 +140,7 @@ def try_respond(state,text,resources,*,use_llm=False,config=None):
     if not active and not requests_assessment(text):return None
     from .conversation import new_state
     s=deepcopy(old or new_state())
-    if s.get('result'):s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=s['result'])])[-10:]
+    archive_result(s)
     s.update(result=None,clarification=None,route='regional_iam',revision=s['revision']+1)
     s['question']=((s.get('question','')+'\n') if active else '')+text
     s['question']=s['question'][-4000:];s['messages'].append(dict(role='user',content=text))

@@ -11,6 +11,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from clicomap.assistant.conversation_state import result_revision
 from clicomap.assistant.conversation import CAPABILITIES,new_state,respond,exports
 from clicomap.assistant.conversation_models import validate_result
 from . import planning_data as data
@@ -212,8 +213,9 @@ def _send(text,resources,config,use_ai):
     st.session_state['cw_transcript'].extend(deepcopy(state['messages'][-2:]))
     if state.get('result') and state['result']['kind'] in ('comparison','portfolio','requirements','calendar','capacity'):
         reviews=st.session_state.setdefault('cw_reviews',{})
-        reviews[str(state['revision'])]=_capture_review(state['result'],state.get('extraction'))
-        keep={str(state['revision']),*(str(h['revision']) for h in state['history'])}
+        revision=str(result_revision(state))
+        if revision not in reviews:reviews[revision]=_capture_review(state['result'],state.get('extraction'))
+        keep={revision,*(str(h['revision']) for h in state['history'])}
         st.session_state['cw_reviews']={k:v for k,v in reviews.items() if k in keep}
     elif state.get('result') and state['result']['kind']=='pathway' and 'observation_context' not in state['result']:
         from clicomap.reporting.policy_pathways import result as pathway_result
@@ -367,7 +369,7 @@ def _verified_exports(result):
     return exports(result)
 
 
-def _downloads(result,prefix='cw',review=None,back=False,conditions=False):
+def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume_policy=False):
     if review is not None:
         from clicomap.reporting.municipal_brief import exports as brief_exports
         if review['result']!=result:raise ValueError('현재 계산과 종합 검토 기록이 다릅니다.')
@@ -379,19 +381,24 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False):
     cols[1].download_button('결과 표 저장',bundle['csv'],'policy-results.csv','text/csv',key=prefix+'_csv',width='stretch',on_click='ignore')
     cols[2].download_button('계산 조건 저장',bundle['json'],'policy-calculation.json','application/json',key=prefix+'_json',width='stretch',on_click='ignore')
     if conditions:cols[3].button('사용한 조건·근거 확인',key='cw_to_conditions',on_click=lambda:st.session_state.update(cw_next_view='조건·근거'),width='stretch')
-    if back:cols[3+int(conditions)].button('조건 바꿔 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+    if back:
+        col=cols[3+int(conditions)]
+        if resume_policy:
+            from clicomap.assistant.forecast_conversation import RESUME
+            col.button(RESUME,key='cw_forecast_resume',on_click=_queue,args=(RESUME,),width='stretch')
+        else:col.button('조건 바꿔 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
 
 
-def _result(result,review=None):
+def _result(result,review=None,*,resume_policy=False):
     if result['kind']=='forecast_review':
         from .forecast_review_answer import render as render_review
         render_review(result)
-        _downloads(result,back=True,conditions=True)
+        _downloads(result,back=True,conditions=True,resume_policy=resume_policy)
         return
     if result['kind']=='forecast':
         from .forecast_answer import render as render_forecast
         render_forecast(result)
-        _downloads(result,back=True,conditions=True)
+        _downloads(result,back=True,conditions=True,resume_policy=resume_policy)
         return
     if result['kind']=='regional_iam':
         validate_result(result)
@@ -565,11 +572,12 @@ def render():
         if view=='결과':
             if state.get('result'):
                 reviews=archived['reviews'] if archived else st.session_state.get('cw_reviews',{})
-                review=reviews.get(str(state['revision']))
+                revision=str(result_revision(state))
+                review=reviews.get(revision)
                 if state['result']['kind'] in ('comparison','portfolio','requirements','calendar','capacity') and review is None:
                     review=_capture_review(state['result'],state.get('extraction'))
-                    if not archived:st.session_state.setdefault('cw_reviews',{})[str(state['revision'])]=review
-                _result(state['result'],review)
+                    if not archived:st.session_state.setdefault('cw_reviews',{})[revision]=review
+                _result(state['result'],review,resume_policy=bool(state.get('forecast_policy')))
             else:st.info('아직 이 질문의 계산 결과가 없습니다. 대화에서 필요한 조건을 정리해 주세요.')
         elif view=='조건·근거':_conditions(state)
         elif view=='대기·건강':
