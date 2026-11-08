@@ -85,12 +85,13 @@ def validate_replay(request):
     request=deepcopy(request)
     common={'budget_krw','rules'}
     keys=set(request)-{'models'}
-    if keys==common|{'actions','allocation'}:
+    if keys in (common|{'actions','allocation'},common|{'actions','allocation','funding'}):
         _validate_actions(request)
     elif keys==common|{'action','daily_cost_krw'} and isinstance(request['action'],str) and request['action'] in RESPONSE_ACTIONS:
         _validate_won(request['daily_cost_krw'])
     else:raise ValueError('대응 조치와 경보 기준을 확인해 주세요.')
     _validate_won(request['budget_krw'])
+    if 'funding' in request:_validate_funding(request)
     rules=request['rules']
     if not isinstance(rules,list) or not rules or rules!=[rule for rule in RESPONSE_RULES if rule in rules]:
         raise ValueError('점예측·상한·하한 중 비교할 기준을 선택해 주세요.')
@@ -165,10 +166,29 @@ def _validate_won(value):
         raise ValueError('예산과 하루 비용은 0원 이상의 정수 원 단위로 알려주세요.')
 
 
+def _validate_funding(request):
+    funding=request['funding']
+    if (not isinstance(funding,dict) or set(funding)!={'reserves_krw','top_up'} or
+            funding['top_up'] not in ('shared','dedicated') or request['allocation']=='alternatives'):
+        raise ValueError('조합에 적용할 전용 재원과 공통 예산 보충 방식을 확인해 주세요.')
+    reserves=funding['reserves_krw'];actions={a['action'] for a in request['actions']}
+    if not isinstance(reserves,dict) or not reserves or not set(reserves)<=actions:
+        raise ValueError('전용 재원은 조합에 포함된 조치에만 배정할 수 있습니다.')
+    for value in reserves.values():
+        _validate_won(value)
+        if value==0:raise ValueError('전용 재원을 해제할 때는 해당 계정을 제외해 주세요.')
+    if sum(reserves.values())>request['budget_krw']:
+        raise ValueError('떼어둘 전용 재원의 합이 총예산보다 큽니다.')
+    funding['reserves_krw']={key:reserves[key] for key in RESPONSE_ACTIONS if key in reserves}
+
+
 def response_plans(request):
     actions=request['actions'];mode=request['allocation']
     plans=[(a['action'],RESPONSE_ACTIONS[a['action']]+' 단독',[a],'parallel') for a in actions]
-    if mode!='alternatives':
+    if 'funding' in request:
+        plans[:0]=[('joint_reserved','조합 · 전용 재원 적용',actions,mode),
+                   ('joint','조합 · 공통 예산만',actions,mode)]
+    elif mode!='alternatives':
         plans.insert(0,('joint','조합 · '+ALLOCATION_LABELS[mode],actions,mode))
     return plans
 
@@ -177,13 +197,17 @@ def response_trigger_label(event,action):
     return label(dict(event,**(action['trigger'] or {})))
 
 
-def replay_portfolio(frame,event,budget,rule,actions,mode):
+def replay_portfolio(frame,event,budget,rule,actions,mode,*,funding=None):
     """Replay one alternative or joint dispatch. Observations score decisions afterward."""
     ordered=frame.sort_values('date')
     actual,_,_=flags(ordered,event,rule)
     issued=[flags(ordered,dict(event,**(a['trigger'] or {})),rule)[1] for a in actions]
     by_action={a['action']:dict(action=a['action'],eligible_days=0,response_days=0,
         budget_blocked=0,priority_blocked=0,spent_krw=0) for a in actions}
+    start_reserved=dict(funding['reserves_krw']) if funding is not None else {}
+    reserved=start_reserved.copy()
+    top_up=funding is None or funding['top_up']=='shared'
+    shared_start=shared=budget-sum(reserved.values())
     remaining=budget
     daily=[];forecast_field={'point':'predicted','upper':'upper','lower':'lower'}[rule]
     for i,row in enumerate(ordered.itertuples()):
@@ -195,11 +219,17 @@ def replay_portfolio(frame,event,budget,rule,actions,mode):
                 outcomes[key]='rule'
                 continue
             stats['eligible_days']+=1
+            own=reserved.get(key,0)
+            can_draw_shared=key not in reserved or top_up
+            available=own+(shared if can_draw_shared else 0)
             if mode=='exclusive' and 'responded' in outcomes.values():
                 outcomes[key]='priority';stats['priority_blocked']+=1
-            elif cost>remaining:
+            elif cost>available:
                 outcomes[key]='budget';stats['budget_blocked']+=1
             else:
+                own_debit=min(own,cost)
+                if key in reserved:reserved[key]-=own_debit
+                shared-=cost-own_debit
                 outcomes[key]='responded';remaining-=cost
                 stats['response_days']+=1;stats['spent_krw']+=cost
         chosen=[key for key,value in outcomes.items() if value=='responded']
@@ -209,11 +239,18 @@ def replay_portfolio(frame,event,budget,rule,actions,mode):
             forecast=float(getattr(row,forecast_field)),observed=float(row.observed),observed_event=bool(actual[i]),
             triggered=triggered,responded=bool(chosen),spent_krw=before-remaining,remaining_krw=remaining,
             reason='responded' if chosen else 'budget' if triggered else 'rule',actions=outcomes))
-    return dict(days=len(daily),trigger_days=sum(r['triggered'] for r in daily),response_days=sum(r['responded'] for r in daily),
+        if funding is not None:
+            daily[-1].update(shared_remaining_krw=shared,reserved_remaining_krw=reserved.copy())
+    stats=dict(days=len(daily),trigger_days=sum(r['triggered'] for r in daily),response_days=sum(r['responded'] for r in daily),
         budget_blocked=sum(r['reason']=='budget' for r in daily),spent_krw=budget-remaining,
         observed_events=int(actual.sum()),events_served=sum(r['observed_event'] and r['responded'] for r in daily),
         events_missed_by_rule=sum(r['observed_event'] and r['reason']=='rule' for r in daily),
         events_missed_by_budget=sum(r['observed_event'] and r['reason']=='budget' for r in daily),
         non_events_served=sum(not r['observed_event'] and r['responded'] for r in daily),
         same_day_actions=sum(list(r['actions'].values()).count('responded')>1 for r in daily),
-        action_counts=list(by_action.values())),daily
+        action_counts=list(by_action.values()))
+    if funding is not None:
+        accounts=[('shared',shared_start,shared),*((key,amount,reserved[key]) for key,amount in start_reserved.items())]
+        stats['funding_accounts']=[dict(account=key,initial_krw=start,spent_krw=start-balance,remaining_krw=balance)
+                                   for key,start,balance in accounts]
+    return stats,daily

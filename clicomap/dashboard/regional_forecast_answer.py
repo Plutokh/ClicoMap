@@ -124,10 +124,12 @@ def basis(result, height=180):
 
 def render_replay(result):
     from clicomap.planning.forecast_decision import ALLOCATION_LABELS, RESPONSE_ACTIONS, RESPONSE_RULES
-    from clicomap.reporting.regional_forecast import policy_replay_action_rows, policy_replay_rows, replay_action_scope
+    from clicomap.reporting.regional_forecast import (policy_replay_action_rows, policy_replay_funding_rows,
+                                                       policy_replay_rows, replay_action_scope)
 
     doc=result['document'];replay=doc['policy_replay'];request=replay['request']
     multi='actions' in request
+    earmarked='funding' in request
     st.subheader('대응 일정과 비용')
     qualifier='공통 평가 ' if multi else ''
     st.caption(f"{doc['region_name']} · {doc['start']}–{doc['end']} · {replay_action_scope(request)} · "
@@ -135,6 +137,7 @@ def render_replay(result):
     for col,metric in zip(st.columns(3),result['metrics']):
         col.metric(metric['label'],f"{metric['value']:,}{metric['unit']}",help=metric['basis'])
     titles=['대응 비교','날짜별 일정','조치별 집행','근거·가정'] if multi else ['대응 비교','날짜별 일정','근거·가정']
+    if earmarked:titles.insert(-1,'재원 잔액')
     tabs=st.tabs(titles,key='policy_replay_tabs_'+result['seal'][:12])
     with tabs[0]:
         if multi:
@@ -151,6 +154,8 @@ def render_replay(result):
         for row in replay['daily']:
             if (row['model'],row['rule'],row.get('plan_id'))!=(model,rule,plan):continue
             detail={'시행 조치':' · '.join(RESPONSE_ACTIONS[key] for key,value in row['actions'].items() if value=='responded') or '없음'} if multi else {}
+            if earmarked:
+                detail.update({'공통 잔액(원)':row['shared_remaining_krw'],'전용 잔액 합계(원)':sum(row['reserved_remaining_krw'].values())})
             rows.append({'날짜':row['date'],'예측 기준값':row['forecast'],'관측 농도':row['observed'],
                          '대응 판정':status[row['reason']],**detail,'예산 잔액(원)':row['remaining_krw']})
         st.dataframe(rows,height=154,row_height=23,hide_index=True,width='stretch')
@@ -161,6 +166,13 @@ def render_replay(result):
                 key='policy_replay_actions_'+result['seal'][:12])
             st.caption(f"같은 날 둘 이상 시행한 날 {scenario['same_day_actions']}일 · 정책별 시행일은 아래 표에서 확인")
             st.dataframe(policy_replay_action_rows(scenario),height=142,row_height=23,hide_index=True,width='stretch')
+    if earmarked:
+        with tabs[-2]:
+            scenario=st.selectbox('재원 잔액을 볼 시행안',replay['scenarios'],
+                format_func=lambda row:options[row['model'],row['rule'],row['plan_id']],label_visibility='collapsed',
+                key='policy_replay_funds_'+result['seal'][:12])
+            st.caption('전용 잔액은 지정한 조치에만 사용할 수 있습니다. 단독안은 전체 예산을 공통으로 적용한 기준선입니다.')
+            st.dataframe(policy_replay_funding_rows(scenario),height=142,row_height=23,hide_index=True,width='stretch')
     with tabs[-1]:
         with st.container(height=195,border=False):
             st.caption('가정한 하루 비용을 경보 날짜 순으로 배정했습니다. 실제 발령 기록과 정책의 감축·건강 효과는 별도 자료가 필요합니다.')

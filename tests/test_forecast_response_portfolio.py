@@ -8,6 +8,7 @@ import pytest
 
 from clicomap.assistant.conversation import exports,respond
 from clicomap.assistant.conversation_models import validate_result
+from clicomap.assistant.forecast_response_funding import ADDITIONAL, CLEAR, DEDICATED, TOP_UP, WITHIN
 from clicomap.planning import forecast_decision as decision
 from clicomap.planning.documents import fingerprint
 from portfolio_support import resources
@@ -151,3 +152,148 @@ def test_dashboard_exposes_joint_and_per_action_rows(monkeypatch):
     assert {'대응 비교','날짜별 일정','조치별 집행','근거·가정'}<={tab.label for tab in app.tabs}
     assert any('조합' in item for item in app.dataframe[0].value['시행안'])
     assert any({'조치','우선순위로 미시행'}<=set(frame.value.columns) for frame in app.dataframe)
+
+
+JOINT=BASE+' 같은 날 여러 조치 시행. 차량 운행제한 우선.'
+
+
+def setup_reserved():
+    state=ask(None,JOINT)
+    return ask(state,'총예산 5억원 중 사업장 가동조정 전용 재원 1억2500만원을 남겨줘. 부족하면 공통 예산으로 보태줘.')
+
+
+def test_reserve_scope_and_top_up_are_confirmed_separately(monkeypatch):
+    def forbidden(*args,**kwargs):raise AssertionError('The provider does not read or distribute funds')
+    monkeypatch.setattr('clicomap.assistant.provider.request_json',forbidden)
+    initial=ask(None,JOINT)
+    pending=ask(initial,'사업장 가동조정 전용 재원 1억2500만원',use_llm=True,config=object())
+    assert not pending['result'] and WITHIN in pending['clarification']['choices']
+    assert pending['forecast_context']['replay_fields']['budget_krw']==500_000_000
+    pending=ask(pending,WITHIN)
+    assert not pending['result'] and pending['clarification']['choices']==[TOP_UP,DEDICATED]
+    complete=ask(pending,TOP_UP)
+    assert complete['result'] is not None,complete['clarification']
+    result=complete['result'];r=result['document']['policy_replay']
+    assert r['request']['funding']=={'reserves_krw':{'industry':125_000_000},'top_up':'shared'}
+    assert r['request']['budget_krw']==500_000_000
+    plans={row['plan_id']:row for row in r['scenarios']}
+    assert set(plans)=={'joint_reserved','joint','traffic','industry'}
+    reserved,plain=plans['joint_reserved'],plans['joint']
+    assert (reserved['response_days'],reserved['events_served'],reserved['spent_krw'])==(22,5,480_000_000)
+    assert (plain['response_days'],plain['events_served'],plain['spent_krw'])==(25,2,500_000_000)
+    assert reserved['funding_accounts']==[
+        dict(account='shared',initial_krw=375_000_000,spent_krw=360_000_000,remaining_krw=15_000_000),
+        dict(account='industry',initial_krw=125_000_000,spent_krw=120_000_000,remaining_krw=5_000_000),
+    ]
+    rows=[row for row in r['daily'] if row['plan_id']=='joint_reserved']
+    assert all(row['remaining_krw']==row['shared_remaining_krw']+sum(row['reserved_remaining_krw'].values()) for row in rows)
+    bundle=exports(result)
+    lines=list(csv.DictReader(io.StringIO(bundle['csv'].decode('utf-8-sig'))))
+    assert len(lines)==480 and json.loads(lines[0]['reserved_remaining_krw'])['industry']==125_000_000
+    assert '재원별 집행과 잔액' in bundle['html'] and json.loads(bundle['json'])==result
+
+
+def test_unattributed_reserve_never_overwrites_total_and_extra_needs_final_total():
+    s=ask(None,JOINT)
+    s=ask(s,'전용 예산 1억원')
+    assert not s['result'] and '어느 조치' in s['clarification']['prompt']
+    assert s['forecast_context']['replay_fields']['budget_krw']==500_000_000
+    s=ask(s,'사업장 가동조정 전용 예산 1억원')
+    s=ask(s,ADDITIONAL)
+    assert not s['result'] and '최종 총예산' in s['clarification']['prompt']
+    s=ask(s,'최종 총예산 6억원')
+    s=ask(s,DEDICATED)
+    assert s['result'] is not None,s['clarification']
+    r=s['result']['document']['policy_replay']['request']
+    assert r['budget_krw']==600_000_000 and r['funding']=={'reserves_krw':{'industry':100_000_000},'top_up':'dedicated'}
+
+
+def test_bare_budget_reduction_keeps_reserve_until_explicitly_released():
+    s=setup_reserved();assert s['result'],s['clarification']
+    s=ask(s,'총예산 1억원으로 줄여줘')
+    assert s['result'] is None and '전용 재원의 합' in s['clarification']['prompt']
+    s=ask(s,CLEAR)
+    assert s['result'],s['clarification']
+    r=s['result']['document']['policy_replay']['request']
+    assert 'funding' not in r and r['budget_krw']==100_000_000
+
+
+def test_excluding_an_earmarked_action_requires_acknowledging_its_funds():
+    s=setup_reserved()
+    s=ask(s,'사업장 가동조정은 빼줘')
+    assert not s['result'] and '조치가 시행안에 빠져' in s['clarification']['prompt']
+    s=ask(s,'사업장 가동조정 전용 재원 0원')
+    assert s['result'],s['clarification']
+    r=s['result']['document']['policy_replay']['request']
+    assert r['action']=='traffic' and 'funding' not in r
+
+
+def test_shared_top_up_and_dedicated_only_keep_accounts_separate():
+    frame=table((70,70));funding=dict(reserves_krw={'industry':35},top_up='shared')
+    joint,rows=decision.replay_portfolio(frame,decision.DEFAULT,140,'point',[TRAFFIC,INDUSTRY],'parallel',funding=funding)
+    assert rows[0]['actions']=={'traffic':'responded','industry':'responded'}
+    assert rows[0]['shared_remaining_krw']==40 and rows[0]['reserved_remaining_krw']=={'industry':0}
+    assert joint['spent_krw']==140
+    dedicated,rows=decision.replay_portfolio(frame,decision.DEFAULT,140,'point',[TRAFFIC,INDUSTRY],'parallel',
+                                            funding=dict(funding,top_up='dedicated'))
+    assert rows[0]['actions']=={'traffic':'responded','industry':'budget'}
+    assert rows[-1]['reserved_remaining_krw']=={'industry':35} and dedicated['spent_krw']==80
+
+
+def test_reserves_can_be_changed_individually_and_conflicting_top_up_is_held():
+    s=ask(None,JOINT)
+    s=ask(s,'총예산 5억원 중 차량 운행제한 전용 재원 2억원, 사업장 가동조정 전용 예산 1억원. 공통 예산으로 보태줘. 공통 예산은 쓰지 마.')
+    assert not s['result'] and s['clarification']['choices']==[TOP_UP,DEDICATED]
+    s=ask(s,'전용 예산이 부족해도 공통 예산은 보태지 마')
+    assert s['result'],s['clarification']
+    assert s['result']['document']['policy_replay']['request']['funding']['reserves_krw']=={'traffic':200_000_000,'industry':100_000_000}
+    s=ask(s,'사업장 가동조정 전용 재원을 해제해줘')
+    assert s['result'],s['clarification']
+    assert s['result']['document']['policy_replay']['request']['funding']['reserves_krw']=={'traffic':200_000_000}
+    s=ask(s,'전용 재원은 전부 공통 예산으로 돌려줘')
+    assert s['result'],s['clarification']
+    assert 'funding' not in s['result']['document']['policy_replay']['request']
+
+
+def test_combining_full_release_and_new_reserve_does_not_overwrite_the_total():
+    s=setup_reserved()
+    s=ask(s,'전용 재원은 전부 해제하고 차량 운행제한 전용 예산 1억원')
+    assert s['result'] is None and s['clarification']['choices']==[CLEAR]
+    assert s['forecast_context']['replay_fields']['budget_krw']==500_000_000
+    s=ask(s,'차량 운행제한 전용 예산 1억원')
+    assert s['result'],s['clarification']
+    funding=s['result']['document']['policy_replay']['request']['funding']
+    assert funding['reserves_krw']=={'traffic':100_000_000,'industry':125_000_000}
+
+
+def test_reopening_a_reserved_result_keeps_accounts_and_accepts_later_changes():
+    from clicomap.dashboard.conversation_history import HistoryStore,new_id
+
+    s=setup_reserved();revision=s['revision'];saved=s['result']
+    changed=ask(s,'총예산 6억원으로 바꿔줘')
+    store=HistoryStore();owner,thread=new_id(),new_id()
+    store.save(owner,thread,changed,{},changed['messages'])
+    record=next(item for item in store.analyses(owner) if item['revision']==revision)
+    restored=store.load(owner,record['id'],analysis=True)['state']
+    assert restored['result']==saved
+    changed=ask(restored,DEDICATED)
+    assert changed['result'],changed['clarification']
+    request=changed['result']['document']['policy_replay']['request']
+    assert request['budget_krw']==500_000_000
+    assert request['funding']=={'reserves_krw':{'industry':125_000_000},'top_up':'dedicated'}
+
+
+def test_dashboard_shows_the_reserved_balance_and_shared_comparator(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    from clicomap.dashboard import conversation_workspace as ui
+    from portfolio_support import resources
+
+    monkeypatch.setattr(ui,'_settings',lambda:(None,False))
+    monkeypatch.setattr(ui,'_resources',lambda:(resources(),[]))
+    app=AppTest.from_string('from clicomap.dashboard.conversation_workspace import render\nrender()',default_timeout=90).run()
+    app.chat_input(key='cw_message').set_value(JOINT).run()
+    app.chat_input(key='cw_message').set_value('총예산 5억원 중 사업장 가동조정에 1억2500만원을 따로 남겨줘. 부족하면 공통 예산에서 보태줘.').run()
+    assert not app.exception and app.session_state['cw_view']=='결과'
+    assert '재원 잔액' in {tab.label for tab in app.tabs}
+    assert any('전용 재원 적용' in name for name in app.dataframe[0].value['시행안'])
+    assert any({'재원','잔액(원)'}<=set(frame.value.columns) for frame in app.dataframe)

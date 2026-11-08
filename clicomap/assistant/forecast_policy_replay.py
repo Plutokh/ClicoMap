@@ -7,6 +7,7 @@ from clicomap.planning import forecast_review_focus as focus
 from clicomap.planning.regional_forecast_focus import METHODS
 from .forecast_replay_actions import action_prompt, read_cost, request_actions, update_actions
 from .forecast_review_intake import period
+from .forecast_response_funding import funding_prompt, request_funding, update_funding
 from .regional_forecast_intake import resolve_region
 
 
@@ -92,7 +93,7 @@ def respond(state,text,resources,say):
     if not window and not date_issue and re.search(r'올해|금년|작년|지난해|재작년|내년|내후년|지난\s*(?:주|달)|다음\s*(?:주|달)',text):
         date_issue='대응을 다시 계산할 과거 기간의 연도와 월을 알려주세요.'
     update('window',list(window) if window else None,date_issue)
-    if re.search(r'격일|격주|요일|주말|평일|공휴일|연속|이틀\s*동안|며칠씩|매월.{0,10}일씩|시간대|연차별|분기별|매칭|전용\s*재원|유지관리|고정비|자동\s*최적|발령\s*기록|동시에만|모두.{0,10}가능한 날만|묶어서만',text):
+    if re.search(r'격일|격주|요일|주말|평일|공휴일|연속|이틀\s*동안|며칠씩|매월.{0,10}일씩|시간대|연차별|분기별|매칭|유지관리|고정비|자동\s*최적|발령\s*기록|동시에만|모두.{0,10}가능한 날만|묶어서만',text):
         issues['constraint']='현재 비교는 날짜별로 조치를 검토하고 예산을 날짜 순서대로 씁니다. 추가 일정이나 재원 조건을 유지하려면 별도 실행 모형이 필요합니다.'
     if text in (SIMPLIFY,SIMPLIFY_MULTI):
         issues.pop('constraint',None);changed=True
@@ -104,8 +105,10 @@ def respond(state,text,resources,say):
         issues['effect_constraint']='이 일정은 예측 농도와 비용만 비교합니다. 배출·건강 제약 충족을 판정하려면 조치별 효과 자료가 필요합니다.'
     if text==COST_SCOPE:
         issues.pop('effect_constraint',None);changed=True
-    common_threshold,actions_changed=update_actions(text,fields,issues)
-    changed=changed or actions_changed
+    prior_scope=fields.get('funding_draft',{}).get('scope')
+    budget_text,funding_changed=update_funding(text,fields,issues)
+    common_threshold,actions_changed=update_actions(budget_text,fields,issues)
+    changed=changed or actions_changed or funding_changed
     try:
         condition,stated=focus.interpret(common_threshold,allow_clock=True,parse_reference=False)
         if condition['subset'] in ('P80','onset'):
@@ -135,8 +138,12 @@ def respond(state,text,resources,say):
         else:update('models',models)
     setting,clock_issue=_clock(text,fields.get('clock'))
     update('clock',setting,clock_issue)
-    budget,budget_issue=read_cost(text,BUDGET_LABEL)
+    budget,budget_issue=read_cost(budget_text,BUDGET_LABEL)
     update('budget_krw',budget,budget_issue)
+    draft=fields.get('funding_draft',{})
+    if draft.get('scope')=='final_total' and budget is not None and not budget_issue and (
+            prior_scope=='final_total' or re.search(r'최종\s*총\s*예산',budget_text)):
+        draft['scope']='within'
     asks_effects=re.search(r'건강\s*편익|농도\s*감축\s*효과|감축량|조기\s*사망',text)
     if asks_effects:
         context['requested_effects']=True
@@ -148,11 +155,13 @@ def respond(state,text,resources,say):
         if key not in fields and key in PROMPTS:return say(state,PROMPTS[key],CHOICES.get(key,[]))
     prompt,choices=action_prompt(fields,issues)
     if prompt:return say(state,prompt,choices)
+    prompt,choices=funding_prompt(fields,issues)
+    if prompt:return say(state,prompt,choices)
     if asks_effects and not changed:
         return say(state,'현재 계산은 대응 날짜와 비용을 비교합니다. 조치로 줄어드는 배출·농도·건강 피해를 보려면 지역과 조치별 실제 감축 근거가 필요합니다.')
     if not changed and not re.search(r'비교|다시\s*계산|결과',text):
         return say(state,'현재 조건을 유지했습니다. 예산·하루 운영비·경보 기준 중 바꿀 항목을 알려주세요.')
-    request=dict(request_actions(fields),budget_krw=fields['budget_krw'],rules=fields['rules'])
+    request=dict(request_actions(fields),budget_krw=fields['budget_krw'],rules=fields['rules'],**request_funding(fields))
     if 'models' in fields:request['models']=fields['models']
     event=dict(decision.DEFAULT,**fields['threshold'],basis='condition',rule=fields['rules'][0])
     from clicomap.reporting.regional_forecast import build
