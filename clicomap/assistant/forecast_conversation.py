@@ -75,6 +75,9 @@ def _say(s, prompt, choices=(), reason='농도 전망의 날짜·근거와 정�
 
 def try_respond(state, text, resources, *, today):
     active = (state or {}).get('route') == 'forecast'
+    from .forecast_policy_replay import recognizes as replay_requested, followup as replay_continues, respond as replay_respond
+    replay = replay_requested(text) or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
+                                      and text not in (LATEST,MODELS,RESUME) and replay_continues(text))
     from .forecast_review_intake import requested as review_requested,respond as review_respond,period as review_period
     review_followup=active and (state.get('forecast_context') or {}).get('topic')=='review' and review_requested(text,state.get('forecast_context') or {})
     review_region_followup=False
@@ -95,9 +98,9 @@ def try_respond(state, text, resources, *, today):
         bool(re.fullmatch(r'[\s0-9년월일./-]*(?:기준일|대상일)?[\s0-9년월일./-]*(?:이야|입니다|이에요|야|는)?',text)) or
         bool(re.fullmatch(r'(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주)[가-힣\s]*(?:야|요)?',text)))
     # A policy's concentration response belongs to the IAM intake, not a baseline forecast.
-    if not conditional and not conditional_followup and re.search(POLICY,text,re.I):
+    if not (conditional or conditional_followup or replay) and re.search(POLICY,text,re.I):
         return None
-    if not (model or forecast or conditional or conditional_followup or continuation or text in (LATEST,MODELS)):
+    if not (model or forecast or conditional or conditional_followup or continuation or replay or text in (LATEST,MODELS)):
         return None
     s = deepcopy(state or dict(messages=[],fields={},route=None,clarification=None,result=None,revision=0,history=[],question=''))
     if not active and s.get('route'):
@@ -132,6 +135,7 @@ def try_respond(state, text, resources, *, today):
         prompt = '이전 정책의 지역·예산·기간과 확인 대기 조건을 복원했습니다. '
         prompt += prior.get('prompt') or '바꾸려는 조건이나 이어서 볼 결과를 알려주세요.'
         return _say(s,prompt,prior.get('choices',()),prior.get('reason','이전 정책 조건으로 검토를 이어갑니다.'))
+    if replay:return replay_respond(s,text,resources,_say)
     if conditional:
         context.update(topic='conditional',original_question=text)
         return _say(s,'농도에 따라 정책을 켜고 끄는 조건부 실행 요청입니다. 관측 농도, 공식 예보 등급, 모델 초과확률 중 어떤 기준을 쓰려는지 확인해야 합니다. '

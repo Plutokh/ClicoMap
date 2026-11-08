@@ -122,11 +122,42 @@ def basis(result, height=180):
         for text in result['limitations']: st.caption(text.replace('~', '–'))
 
 
+def render_replay(result):
+    from clicomap.planning.forecast_decision import RESPONSE_ACTIONS, RESPONSE_RULES
+    from clicomap.reporting.regional_forecast import policy_replay_rows
+
+    doc=result['document'];replay=doc['policy_replay'];request=replay['request']
+    st.subheader('대응 일정과 비용')
+    st.caption(f"{doc['region_name']} · {doc['start']}–{doc['end']} · {RESPONSE_ACTIONS[request['action']]} · "
+               f"{event_label(doc['decision'])} · {clock_label(doc['input_clock'])}")
+    for col,metric in zip(st.columns(3),result['metrics']):
+        col.metric(metric['label'],f"{metric['value']:,}{metric['unit']}",help=metric['basis'])
+    comparison,dates,evidence=st.tabs(['대응 비교','날짜별 일정','근거·가정'],key='policy_replay_tabs_'+result['seal'][:12])
+    with comparison:
+        st.caption(f"예산 {request['budget_krw']:,}원 · 하루 운영비 {request['daily_cost_krw']:,}원 가정")
+        st.dataframe(policy_replay_rows(doc),height=170,row_height=23,hide_index=True,width='stretch')
+    with dates:
+        options={(row['model'],row['rule']):row['label']+' · '+RESPONSE_RULES[row['rule']] for row in replay['scenarios']}
+        model,rule=st.selectbox('날짜별로 볼 경우',list(options),format_func=options.get,
+                               label_visibility='collapsed',key='policy_replay_daily_'+result['seal'][:12])
+        status={'responded':'대응','budget':'예산 부족','rule':'기준 미충족'}
+        rows=[{'날짜':row['date'],'예측 기준값':row['forecast'],'관측 농도':row['observed'],
+               '대응 판정':status[row['reason']],'예산 잔액(원)':row['remaining_krw']}
+              for row in replay['daily'] if row['model']==model and row['rule']==rule]
+        st.dataframe(rows,height=154,row_height=23,hide_index=True,width='stretch')
+    with evidence:
+        with st.container(height=195,border=False):
+            st.caption('가정한 하루 운영비를 경보 날짜 순으로 배정했습니다. 실제 발령 기록과 정책의 감축·건강 효과는 별도 자료가 필요합니다.')
+            st.caption('예측 상한·하한은 발생 확률과 구분합니다. 당시 실제 자료 공개 시각은 확인되지 않았습니다.')
+            st.dataframe(result['inputs'],height=150,row_height=23,hide_index=True,width='stretch')
+
+
 def render(result):
     from .verified_export_cache import forecast_bundle
     from .forecast_review_answer import metric_value
     from .answer_presentation import wants_methods,render as render_answer
     forecast_bundle(result); d = result['document']; f = d['focus']; event = d['decision']
+    if d['display_intent']=='policy_replay':return render_replay(result)
     methods_requested=wants_methods(result['adapter_request']['question'])
     st.subheader('과거 자료로 예측 확인')
     method=(' · '+SHORT[f['reference']]) if methods_requested else ''

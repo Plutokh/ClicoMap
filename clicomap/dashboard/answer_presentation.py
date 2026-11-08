@@ -6,6 +6,8 @@ result documents remain byte-compatible. Required clarification is not hidden.
 import re
 
 NOTICES = (
+    ('사용자가 정한 비용으로 보관 예측을 재현한 가상 일정입니다. 공식 발령 기록과 정책의 농도·건강 효과는 별도 근거가 필요합니다.',
+     '입력한 비용과 과거 예측으로 가상의 일정을 비교했습니다. 실제 발령 기록과 농도·건강 효과는 별도 자료가 필요합니다.'),
     ('상한·하한을 고농도 확률로 사용하지 않으며 실제 공식 발령·정책 시행을 재현한 결과가 아닙니다.',
      '예측 범위는 고농도 발생 확률을 뜻하지 않습니다. 여기서 센 경보는 비교를 위한 기준이며 실제 발령 기록과는 다릅니다.'),
     ('이미 평가한 기간의 후향 비교이며 현재 예보·정책 인과효과 검증이 아닙니다.',
@@ -38,7 +40,7 @@ def wants_methods(question):
 
 def result_sections(result,question=''):
     text=result['summary']
-    if result.get('kind')!='forecast_review' or result['document'].get('display_intent')=='tradeoff' or wants_methods(question):
+    if result.get('kind')!='forecast_review' or result['document'].get('display_intent') in ('tradeoff','policy_replay') or wants_methods(question):
         return sections(text)
     d=result['document'];f=d.get('focus')
     if not f or not d.get('focus_scores'):return sections(text)
