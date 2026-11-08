@@ -438,3 +438,125 @@ def test_one_action_can_compare_payments_and_the_dashboard_keeps_a_date_tab(monk
     assert {'대응 비교','날짜별 일정','지급 일정','근거·가정'}<={tab.label for tab in app.tabs}
     assert set(app.dataframe[0].value['지급 기준'])=={'지정 일정','시작일 전액'}
     assert any({'지급일','지급액(원)'}<=set(frame.value.columns) for frame in app.dataframe)
+
+
+CALENDAR_JOINT=BASE.replace('사업장 가동조정','도로 살수').replace('일당 3천만원','일당 800만원')+\
+    ' 같은 날 여러 조치 시행. 차량 운행제한 우선.'
+CALENDAR_EDIT='차량 운행제한은 평일에만, 도로 살수는 주말에만 시행해줘.'
+
+
+def test_operating_day_does_not_consume_released_funds_and_has_a_distinct_reason():
+    import pandas as pd
+
+    frame=table((70,70,70,70)).assign(date=pd.date_range('2026-01-02',periods=4))
+    releases=[dict(date='2026-01-03',account='shared',amount_krw=60),dict(date='2026-01-05',account='shared',amount_krw=60)]
+    availability={'traffic':{'weekdays':list(range(5))},'industry':{'weekdays':[5,6],'windows':[['2026-01-03','2026-01-03']]}}
+    stats,daily=decision.replay_portfolio(frame,decision.DEFAULT,120,'point',[TRAFFIC,INDUSTRY],'parallel',
+                                          releases=releases,availability=availability)
+    assert [row['reason'] for row in daily]==['release','responded','calendar','responded']
+    assert daily[2]['spent_krw']==0 and daily[2]['actions']=={'traffic':'calendar','industry':'calendar'}
+    assert stats['calendar_blocked']==1 and stats['events_missed_by_calendar']==1 and stats['spent_krw']==100
+    _,modified=decision.replay_portfolio(frame.assign(observed=300-frame.observed),decision.DEFAULT,120,'point',
+        [TRAFFIC,INDUSTRY],'parallel',releases=releases,availability=availability)
+    assert [row['actions'] for row in modified]==[row['actions'] for row in daily]
+
+
+def test_each_action_gets_its_own_weekdays_and_an_equal_budget_comparator(monkeypatch):
+    from datetime import date
+
+    def forbidden(*args,**kwargs):raise AssertionError('Operating weekdays use verified local inputs')
+    monkeypatch.setattr('clicomap.assistant.provider.request_json',forbidden)
+    s=ask(None,CALENDAR_JOINT+'. '+CALENDAR_EDIT,use_llm=True,config=object())
+    assert s['result'],s['clarification']
+    result=s['result'];replay=result['document']['policy_replay'];request=replay['request']
+    assert request['availability']=={'traffic':{'weekdays':[0,1,2,3,4]},'water':{'weekdays':[5,6]}}
+    plans={row['plan_id']:row for row in replay['scenarios']}
+    assert set(plans)=={'joint','open_joint','traffic','water'} and plans['open_joint']['calendar_blocked']==0
+    assert plans['joint']['spent_krw']<=request['budget_krw'] and plans['joint']['same_day_actions']==0
+    for row in replay['daily']:
+        if row['plan_id']!='joint':continue
+        day=date.fromisoformat(row['date']).weekday()
+        assert row['actions']['water' if day<5 else 'traffic']!='responded'
+    for case in plans.values():
+        assert case['events_served']+sum(case[key] for key in ('events_missed_by_rule','events_missed_by_calendar',
+            'events_missed_by_budget'))==case['observed_events']
+    bundle=exports(result)
+    assert '조치별 운영일' in bundle['html'] and json.loads(bundle['json'])==result
+    lines=list(csv.DictReader(io.StringIO(bundle['csv'].decode('utf-8-sig'))))
+    assert len(lines)==480 and any('calendar' in line['actions'] for line in lines)
+
+
+def test_bare_weekday_is_confirmed_and_calendar_is_preserved_on_budget_edit():
+    s=ask(None,CALENDAR_JOINT)
+    s=ask(s,'주말에만 시행해줘')
+    assert not s['result'] and '어느 조치' in s['clarification']['prompt']
+    s=ask(s,'모든 조치는 주말에만')
+    assert s['result'],s['clarification']
+    s=ask(s,'차량 운행제한은 월·수·금요일에만')
+    assert s['result'],s['clarification']
+    request=s['result']['document']['policy_replay']['request']
+    assert request['availability']=={'traffic':{'weekdays':[0,2,4]},'water':{'weekdays':[5,6]}}
+    s=ask(s,'예산 3억원으로 줄여줘')
+    assert s['result']['document']['policy_replay']['request']['availability']==request['availability']
+    s=ask(s,'매일 시행해줘')
+    assert not s['result'] and '예보 기준을 유지' in s['clarification']['prompt']
+    s=ask(s,'차량 운행제한 운영일 제한 해제')
+    assert s['result']['document']['policy_replay']['request']['availability']=={'water':{'weekdays':[5,6]}}
+    s=ask(s,'모든 조치의 운영일 제한 해제')
+    assert 'availability' not in s['result']['document']['policy_replay']['request']
+
+
+def test_noncontiguous_windows_intersect_weekdays_and_leave_the_review_period_unchanged():
+    from datetime import date
+
+    s=ask(None,CALENDAR_JOINT+'. '+CALENDAR_EDIT)
+    s=ask(s,'차량 운행제한 운영일: 2026-01-01~2026-01-16, 2026-03-01~2026-03-12')
+    assert s['result'],s['clarification']
+    doc=s['result']['document'];replay=doc['policy_replay']
+    assert (doc['start'],doc['end'])==('2026-01-01','2026-04-30')
+    assert len(replay['request']['availability']['traffic']['windows'])==2
+    for row in replay['daily']:
+        if row['plan_id']!='joint' or row['actions']['traffic']!='responded':continue
+        assert date.fromisoformat(row['date']).weekday()<5
+        assert ('2026-01-01'<=row['date']<='2026-01-16') or ('2026-03-01'<=row['date']<='2026-03-12')
+    s=ask(s,'차량 운행제한 운영일: 2026-03-01~2026-03-12, 2026-03-08~2026-03-20')
+    assert not s['result'] and '범위가 겹칩니다' in s['clarification']['prompt']
+    s=ask(s,'차량 운행제한 운영일: 2026-04-20~2026-05-02')
+    assert not s['result'] and '전체 비교 기간 안' in s['clarification']['prompt']
+    s=ask(s,'차량 운행제한 운영일: 2026-04-20~2026-04-30')
+    assert s['result'],s['clarification']
+
+
+def test_phased_and_calendar_comparators_change_one_condition_each():
+    s=ask(None,CALENDAR_JOINT+'. '+CALENDAR_EDIT+' 분할 지급: 2026-01-01 2억원, 2026-03-01 3억원')
+    assert s['result'],s['clarification']
+    replay=s['result']['document']['policy_replay'];rows={row['plan_id']:row for row in replay['scenarios']}
+    assert rows['joint']['release_profile']==rows['open_joint']['release_profile']=='dated'
+    assert rows['joint']['calendar_profile']==rows['upfront_joint']['calendar_profile']=='specified'
+    assert rows['upfront_joint']['release_profile']=='upfront' and rows['open_joint']['calendar_profile']=='open'
+    march={row['plan_id']:row for row in replay['daily'] if row['date']=='2026-03-01'}
+    assert march['joint']['released_today_krw']==march['open_joint']['released_today_krw']==300_000_000
+    assert march['upfront_joint']['released_today_krw']==0
+
+
+def test_an_unsupported_recurrence_does_not_sneak_in_a_weekday():
+    s=ask(None,CALENDAR_JOINT)
+    s=ask(s,'차량 운행제한은 격주 토요일에만 시행해줘')
+    assert not s['result'] and '선택한 조치들을 하루 단위로 비교' in s['clarification']['choices']
+    s=ask(s,'선택한 조치들을 하루 단위로 비교')
+    assert s['result'] and 'availability' not in s['result']['document']['policy_replay']['request']
+
+
+def test_operating_day_result_has_a_compact_tab_and_missed_day_column(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    from clicomap.dashboard import conversation_workspace as ui
+    from portfolio_support import resources
+
+    monkeypatch.setattr(ui,'_settings',lambda:(None,False))
+    monkeypatch.setattr(ui,'_resources',lambda:(resources(),[]))
+    app=AppTest.from_string('from clicomap.dashboard.conversation_workspace import render\nrender()',default_timeout=90).run()
+    app.chat_input(key='cw_message').set_value(CALENDAR_JOINT+'. '+CALENDAR_EDIT).run()
+    assert not app.exception and app.session_state['cw_view']=='결과'
+    assert {'운영일','날짜별 일정','대응 비교'}<={tab.label for tab in app.tabs}
+    assert {'운영 기준','운영일로 놓침'}<=set(app.dataframe[0].value.columns)
+    assert any({'조치','운영 가능일'}<=set(frame.value.columns) for frame in app.dataframe)

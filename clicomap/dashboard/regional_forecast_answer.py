@@ -125,14 +125,16 @@ def basis(result, height=180):
 def render_replay(result):
     from clicomap.planning.forecast_decision import ALLOCATION_LABELS, RESPONSE_ACTIONS, RESPONSE_RULES
     from clicomap.reporting.regional_forecast import (policy_replay_action_rows, policy_replay_funding_rows,
-                                                       policy_replay_release_rows, policy_replay_rows, replay_action_scope)
+                                                       policy_replay_calendar_rows, policy_replay_release_rows,
+                                                       policy_replay_rows, replay_action_scope)
 
     doc=result['document'];replay=doc['policy_replay'];request=replay['request']
     multi='actions' in request
     earmarked='funding' in request
     phased='releases' in request
-    single_phased=phased and len(request['actions'])==1
-    show_actions=multi and not single_phased
+    restricted='availability' in request
+    single_schedule=(phased or restricted) and len(request['actions'])==1
+    show_actions=multi and not single_schedule
     st.subheader('대응 일정과 비용')
     qualifier='공통 평가 ' if show_actions else ''
     st.caption(f"{doc['region_name']} · {doc['start']}–{doc['end']} · {replay_action_scope(request)} · "
@@ -140,18 +142,30 @@ def render_replay(result):
     for col,metric in zip(st.columns(3),result['metrics']):
         col.metric(metric['label'],f"{metric['value']:,}{metric['unit']}",help=metric['basis'])
     titles=['대응 비교','날짜별 일정','조치별 집행','근거·가정'] if show_actions else ['대응 비교','날짜별 일정','근거·가정']
+    if restricted:titles.insert(-1,'운영일')
     if phased:titles.insert(-1,'지급 일정')
     if earmarked:titles.insert(-1,'재원 잔액')
     tabs=st.tabs(titles,key='policy_replay_tabs_'+result['seal'][:12])
     with tabs[0]:
-        if single_phased:
+        if single_schedule:
             st.caption(f"총예산 {request['budget_krw']:,}원 · 하루 운영비 {request['actions'][0]['daily_cost_krw']:,}원 가정")
         elif multi:
             st.caption(f"예산 {request['budget_krw']:,}원 · {ALLOCATION_LABELS[request['allocation']]} · 각 시행안에 같은 예산을 별도로 적용")
         else:st.caption(f"예산 {request['budget_krw']:,}원 · 하루 운영비 {request['daily_cost_krw']:,}원 가정")
         rows=policy_replay_rows(doc)
         column_order=None
-        if phased:
+        if restricted:
+            open_cases=[row for row in replay['scenarios'] if row['calendar_profile']=='open']
+            if len(open_cases)==1:
+                comparator=open_cases[0]
+                specified=next(row for row in replay['scenarios'] if row['plan_id']==comparator['plan_id'][5:])
+                st.caption(f"{specified['plan']}의 고농도일 대응 · 지정 운영일 {specified['events_served']}일 · 기간 내 매일 {comparator['events_served']}일")
+            else:
+                st.caption('같은 조치·경보·예산에서 운영일 제한을 풀었을 때와 비교합니다.')
+            first=['운영 기준']+(['지급 기준'] if phased else [])+['실제 해당일 대응','운영일로 놓침']
+            first+=(['지급 전 놓침'] if phased else [])+['가정 비용(원)']
+            column_order=first+[column for column in rows[0] if column not in first]
+        elif phased:
             upfront=[row for row in replay['scenarios'] if row['release_profile']=='upfront']
             if len(upfront)==1:
                 primary=replay['scenarios'][0]
@@ -162,12 +176,13 @@ def render_replay(result):
             column_order=first+[column for column in rows[0] if column not in first]
         st.dataframe(rows,column_order=column_order,height=170,row_height=23,hide_index=True,width='stretch')
     options={(row['model'],row['rule'],row.get('plan_id')): (row['plan']+' · ' if multi else '')+row['label']+' · '+RESPONSE_RULES[row['rule']]+
+             (' · 기간 내 매일' if row.get('calendar_profile')=='open' else ' · 지정 운영일' if restricted else '')+
              (' · 시작일 전액' if row.get('release_profile')=='upfront' else ' · 지정 지급' if phased else '')
              for row in replay['scenarios']}
     with tabs[1]:
         model,rule,plan=st.selectbox('날짜별로 볼 경우',list(options),format_func=options.get,
                                    label_visibility='collapsed',key='policy_replay_daily_'+result['seal'][:12])
-        status={'responded':'대응','budget':'예산 부족','rule':'기준 미충족','release':'지급 전'}
+        status={'responded':'대응','budget':'예산 부족','rule':'기준 미충족','release':'지급 전','calendar':'운영일 제외'}
         rows=[]
         for row in replay['daily']:
             if (row['model'],row['rule'],row.get('plan_id'))!=(model,rule,plan):continue
@@ -187,6 +202,10 @@ def render_replay(result):
                 key='policy_replay_actions_'+result['seal'][:12])
             st.caption(f"같은 날 둘 이상 시행한 날 {scenario['same_day_actions']}일 · 정책별 시행일은 아래 표에서 확인")
             st.dataframe(policy_replay_action_rows(scenario),height=142,row_height=23,hide_index=True,width='stretch')
+    if restricted:
+        with tabs[titles.index('운영일')]:
+            st.caption('요일과 날짜를 함께 지정하면 두 조건을 모두 적용합니다. 공휴일도 해당 요일에 포함합니다.')
+            st.dataframe(policy_replay_calendar_rows(request),height=154,row_height=23,hide_index=True,width='stretch')
     if phased:
         with tabs[titles.index('지급 일정')]:
             st.caption('지급일부터 집행하고, 남은 지급액은 이후 날짜로 이월합니다.')
@@ -203,7 +222,7 @@ def render_replay(result):
             st.caption('가정한 하루 비용을 경보 날짜 순으로 배정했습니다. 실제 발령 기록과 정책의 감축·건강 효과는 별도 자료가 필요합니다.')
             st.caption('예측 상한·하한은 발생 확률과 구분합니다. 당시 실제 자료 공개 시각은 확인되지 않았습니다.')
             inputs=result['inputs']
-            if phased:
+            if phased or restricted:
                 inputs=[{'항목':row['label'],'값':str(row['value']),'단위':row['unit'],'근거':row['basis'],'출처':row['source']}
                         for row in inputs]
             st.dataframe(inputs,height=150,row_height=23,hide_index=True,width='stretch')

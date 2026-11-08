@@ -7,6 +7,7 @@ import re
 import numpy as np
 
 from .forecast_funding_schedule import planned_accounts, validate_releases
+from .forecast_operating_days import is_open, validate_operating_days
 
 DEFAULT = dict(event='absolute', threshold=35., operator='gt', rule='point', view='summary', basis='default')
 REQUEST = r'미탐|오탐|놓쳤|놓친|놓치|경보|재현율|적중률|포착률'
@@ -86,15 +87,18 @@ def validate_replay(request):
     if not isinstance(request,dict):raise ValueError('대응 일정 조건을 확인해 주세요.')
     request=deepcopy(request)
     common={'budget_krw','rules'}
-    keys=set(request)-{'models','releases'}
+    keys=set(request)-{'models','releases','availability'}
     if keys in (common|{'actions','allocation'},common|{'actions','allocation','funding'}):
         _validate_actions(request)
-    elif 'releases' not in request and keys==common|{'action','daily_cost_krw'} and isinstance(request['action'],str) and request['action'] in RESPONSE_ACTIONS:
+    elif not {'releases','availability'} & request.keys() and keys==common|{'action','daily_cost_krw'} and isinstance(request['action'],str) and request['action'] in RESPONSE_ACTIONS:
         _validate_won(request['daily_cost_krw'])
     else:raise ValueError('대응 조치와 경보 기준을 확인해 주세요.')
     _validate_won(request['budget_krw'])
     if 'funding' in request:_validate_funding(request)
     if 'releases' in request:request['releases']=validate_releases(request['releases'],planned_accounts(request))
+    if 'availability' in request:
+        actions=[row['action'] for row in request['actions']]
+        request['availability']=validate_operating_days(request['availability'],actions)
     rules=request['rules']
     if not isinstance(rules,list) or not rules or rules!=[rule for rule in RESPONSE_RULES if rule in rules]:
         raise ValueError('점예측·상한·하한 중 비교할 기준을 선택해 주세요.')
@@ -200,7 +204,7 @@ def response_trigger_label(event,action):
     return label(dict(event,**(action['trigger'] or {})))
 
 
-def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None, releases=None):
+def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None, releases=None, availability=None):
     """Dispatch from the forecast and released balances, then score against observations."""
     ordered = frame.sort_values('date')
     actual, _, _ = flags(ordered, event, rule)
@@ -217,6 +221,9 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
     if schedule:
         for stats in by_action.values():
             stats['release_blocked'] = 0
+    if availability is not None:
+        for stats in by_action.values():
+            stats['calendar_blocked'] = 0
     top_up = funding is None or funding['top_up'] == 'shared'
     remaining = budget
     cumulative_release = 0
@@ -241,6 +248,10 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
                 outcomes[key] = 'rule'
                 continue
             stats['eligible_days'] += 1
+            if availability is not None and not is_open(availability.get(key,{}),target):
+                outcomes[key] = 'calendar'
+                stats['calendar_blocked'] += 1
+                continue
             own = balances.get(key, 0)
             can_draw_shared = key not in balances or top_up
             available = own + (balances['shared'] if can_draw_shared else 0)
@@ -265,10 +276,8 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
         responded = 'responded' in outcomes.values()
         if responded:
             reason = 'responded'
-        elif 'release' in outcomes.values():
-            reason = 'release'
         else:
-            reason = 'budget' if triggered else 'rule'
+            reason = next((reason for reason in ('release','budget','calendar') if reason in outcomes.values()),'rule')
         record = dict(date=day, latest_observation_date=(target-timedelta(days=row.horizon)).isoformat(),
             forecast=float(getattr(row,forecast_field)), observed=float(row.observed), observed_event=bool(actual[i]),
             triggered=triggered, responded=responded, spent_krw=before-remaining, remaining_krw=remaining,
@@ -293,6 +302,9 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
     if schedule:
         stats.update(release_blocked=sum(row['reason']=='release' for row in daily),
                      events_missed_by_release=sum(row['observed_event'] and row['reason']=='release' for row in daily))
+    if availability is not None:
+        stats.update(calendar_blocked=sum(row['reason']=='calendar' for row in daily),
+                     events_missed_by_calendar=sum(row['observed_event'] and row['reason']=='calendar' for row in daily))
     if funding is not None:
         stats['funding_accounts'] = [dict(account=key, initial_krw=amount,
             spent_krw=amount-balances[key], remaining_krw=balances[key]) for key, amount in planned.items()]

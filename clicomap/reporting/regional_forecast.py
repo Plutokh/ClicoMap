@@ -12,6 +12,7 @@ from clicomap.planning import forecast_input_clock as clock
 from clicomap.planning import regional_forecast_focus as focus_contract
 from clicomap.planning import forecast_decision as decision_contract
 from clicomap.planning.forecast_funding_schedule import immediate_releases, planned_accounts, shared_releases, validate_releases
+from clicomap.planning.forecast_operating_days import describe, validate_operating_days
 from clicomap.planning.documents import fingerprint
 from .forecast_review_summary import focused, metric
 
@@ -102,6 +103,10 @@ def _replay_action_inputs(request,event):
     for action in request['actions']:
         name=decision_contract.RESPONSE_ACTIONS[action['action']]
         trigger=decision_contract.response_trigger_label(event,action)
+        schedule=request.get('availability',{}).get(action['action'])
+        if schedule:
+            inputs.append(dict(label=name+' · 운영일',value=describe(schedule),unit='',
+                               basis='해당 운영일에 예보 조건을 함께 충족할 때 집행',source='질문 조건'))
         inputs.append(dict(label=name+' · 하루 비용',value=action['daily_cost_krw'],unit='원',
                            basis='발동 기준 '+trigger,source='질문 조건'))
     return inputs
@@ -116,6 +121,7 @@ def policy_replay_action_rows(scenario):
     return [{'조치':decision_contract.RESPONSE_ACTIONS[item['action']], '발동일':item['eligible_days'],
              '시행일':item['response_days'], '예산 부족':item['budget_blocked'],
              **({'지급 전':item['release_blocked']} if 'release_blocked' in item else {}),
+             **({'운영일 제외':item['calendar_blocked']} if 'calendar_blocked' in item else {}),
              '우선순위로 미시행':item['priority_blocked'], '가정 비용(원)':item['spent_krw']}
             for item in scenario['action_counts']]
 
@@ -132,8 +138,19 @@ def policy_replay_release_rows(request):
              '지급액(원)':row['amount_krw']} for row in request['releases']]
 
 
+def policy_replay_calendar_rows(request):
+    conditions=request['availability']
+    return [{'조치':decision_contract.RESPONSE_ACTIONS[action['action']],
+             '운영 가능일':describe(conditions[action['action']]) if action['action'] in conditions else '비교 기간의 모든 날짜'}
+            for action in request['actions']]
+
+
 def _response_plans(request,start,end):
     plans=[]
+    availability=request.get('availability')
+    open_added=False
+    if availability is not None:
+        validate_operating_days(availability,[a['action'] for a in request['actions']],start=start,end=end)
     releases=request.get('releases')
     if releases is not None:
         validate_releases(releases,planned_accounts(request),start=start,end=end)
@@ -141,12 +158,16 @@ def _response_plans(request,start,end):
         funding=request.get('funding')
         if funding is not None and key!='joint_reserved':funding=dict(reserves_krw={},top_up='shared')
         calendar=shared_releases(releases) if releases is not None and key!='joint_reserved' else releases
-        plans.append((key,label,actions,mode,funding,calendar,'dated'))
-        if releases is not None and len(plans)==1:
+        primary=not plans
+        plans.append((key,label,actions,mode,funding,calendar,'dated',availability,'specified'))
+        if availability is not None and not open_added and any(action['action'] in availability for action in actions):
+            plans.append(('open_'+key,label,actions,mode,funding,calendar,'dated',{},'open'))
+            open_added=True
+        if releases is not None and primary:
             accounts=planned_accounts(dict(budget_krw=request['budget_krw'],funding=funding or {}))
             upfront=immediate_releases(start,accounts)
             if calendar!=upfront:
-                plans.append(('upfront_'+key,label,actions,mode,funding,upfront,'upfront'))
+                plans.append(('upfront_'+key,label,actions,mode,funding,upfront,'upfront',availability,'specified'))
     return plans
 
 
@@ -165,10 +186,11 @@ def _response_calendar(part,setting,event,request,start,end):
             raise ValueError('선택한 기간에 비교할 예측·관측이 빠진 날짜가 있습니다. 대응하지 않은 날로 간주할 수 없어 완전한 기간을 다시 알려주세요.')
         for rule in request['rules']:
             if 'actions' in request:
-                for key,plan,actions,mode,funding,releases,profile in plans:
-                    stats,rows=decision_contract.replay_portfolio(dates,event,request['budget_krw'],rule,actions,mode,funding=funding,releases=releases)
+                for key,plan,actions,mode,funding,releases,profile,availability,calendar_profile in plans:
+                    stats,rows=decision_contract.replay_portfolio(dates,event,request['budget_krw'],rule,actions,mode,funding=funding,releases=releases,availability=availability)
                     scenario=dict(model=model,label=name,rule=rule,plan_id=key,plan=plan,**stats)
                     if releases is not None:scenario['release_profile']=profile
+                    if availability is not None:scenario['calendar_profile']=calendar_profile
                     scenarios.append(scenario)
                     daily.extend(dict(model=model,rule=rule,plan_id=key,**row) for row in rows)
             else:
@@ -206,18 +228,29 @@ def _response_summary(doc):
         elif upfront:
             summary+=' 같은 주 시행안에 대해 시작일 전액 지급도 비교표에 표시합니다.'
         summary+='\n\n'+REPLAY_NOTICE
+    if 'availability' in request:
+        primary=[row for row in scenarios if row['calendar_profile']=='specified' and row.get('release_profile')!='upfront']
+        best=max(row['events_served'] for row in primary)
+        summary=(f'{scope}\n\n관측 기준 해당일 {days}일 중 지정한 운영일과 예산에서 최대 {best}일에 대응했습니다. '
+                 '운영일 제한을 풀었을 때도 같은 예산과 경보를 적용해 비교했습니다.')
+        if 'releases' in request:
+            summary+=' 지급 전 미대응과 운영일 제외를 따로 집계했습니다.'
+        summary+='\n\n'+REPLAY_NOTICE
     metrics=[metric('관측 조건 해당일',days,'일','보관한 당일 관측으로 평가'),
-             metric('지정 지급안 최대 대응' if 'releases' in request else '최다 해당일 대응',best,'일','선택한 경보 규칙과 모델 중 가장 많이 대응한 경우'),
+             metric('지정 운영안 최대 대응' if 'availability' in request else '지정 지급안 최대 대응' if 'releases' in request else '최다 해당일 대응',best,'일','선택한 경보 규칙과 모델 중 가장 많이 대응한 경우'),
              metric('비교한 경우',len(scenarios),'개','같은 지역·기간·자료 시점·예산')]
     return summary,metrics
 
 
 def policy_replay_rows(document):
-    return [{**({'시행안':row['plan']} if 'plan' in row else {}),**({'지급 기준':'시작일 전액' if row['release_profile']=='upfront' else '지정 일정'} if 'release_profile' in row else {}),
+    return [{**({'시행안':row['plan']} if 'plan' in row else {}),
+             **({'운영 기준':'기간 내 매일' if row['calendar_profile']=='open' else '지정 운영일'} if 'calendar_profile' in row else {}),
+             **({'지급 기준':'시작일 전액' if row['release_profile']=='upfront' else '지정 일정'} if 'release_profile' in row else {}),
              '예측 방법':row['label'],'경보 기준':decision_contract.RESPONSE_RULES[row['rule']],
              '대응일':row['response_days'],'실제 해당일 대응':row['events_served'],
              '규칙 미탐':row['events_missed_by_rule'],
              **({'지급 전 놓침':row['events_missed_by_release']} if 'events_missed_by_release' in row else {}),
+             **({'운영일로 놓침':row['events_missed_by_calendar']} if 'events_missed_by_calendar' in row else {}),
              '예산으로 놓침':row['events_missed_by_budget'],
              '조건 미해당일 대응':row['non_events_served'],'가정 비용(원)':row['spent_krw']}
             for row in document['policy_replay']['scenarios']]
@@ -361,8 +394,13 @@ def exports(result):
         comparison = '<h2>대응 일정 비교</h2>'+table(policy_replay_rows(d))
         if 'releases' in replay['request']:
             comparison += '<h2>지급 일정과 재원</h2>'+table(policy_replay_release_rows(replay['request']))
+        if 'availability' in replay['request']:
+            comparison += '<h2>조치별 운영일</h2>'+table(policy_replay_calendar_rows(replay['request']))
         def plan_label(row):
-            return row['plan']+(' · 시작일 전액' if row['release_profile']=='upfront' else ' · 지정 지급') if 'release_profile' in row else row['plan']
+            label=row['plan']
+            if 'calendar_profile' in row:label+=' · 기간 내 매일' if row['calendar_profile']=='open' else ' · 지정 운영일'
+            if 'release_profile' in row:label+=' · 시작일 전액' if row['release_profile']=='upfront' else ' · 지정 지급'
+            return label
         if 'actions' in replay['request']:
             by_action=[{'시행안':plan_label(row),'예측 방법':row['label'],'경보 기준':decision_contract.RESPONSE_RULES[row['rule']],**item}
                        for row in replay['scenarios'] for item in policy_replay_action_rows(row)]
