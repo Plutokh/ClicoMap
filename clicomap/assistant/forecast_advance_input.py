@@ -5,6 +5,8 @@ from clicomap.planning.forecast_advance_commitment import Terms
 from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
 from clicomap.reporting import forecast_advance_commitment as reporting
 
+from . import forecast_advance_payout_input as payout_input
+from . import forecast_advance_refund_input as refund_input, forecast_advance_revision_input as revision_input
 from .extraction_grounding import MONEY_NUM
 from .forecast_replay_actions import ACTION_PATTERN, read_cost
 from .forecast_vote_budget_question import requested as requested_budget
@@ -15,19 +17,21 @@ RECHECK = '시행일에 전날 관측 예보로 재확인'
 KEEP = '확정 후 예보를 다시 확인하지 않음'
 MINIMUM = '사전 확정 최소 예산'
 SUMMARY = '사전 확정 결과'
+CLEAR_CHANGES = '날짜별 변경 취소'
 PAYMENT_NOTE = ('확정일에는 예약금을 차감하고 시행일에는 남은 비용을 지급합니다. '
-                '재확인이나 잔액 부족으로 취소되면 지정한 금액이 시행일에 돌아옵니다.')
+                '재확인이나 잔액 부족으로 취소하면 입금일에 환급액을 다시 쓸 수 있습니다. 기본 입금일은 취소 당일입니다.')
 _LEADS = {'시행일': 0, '전날': 1, '하루전': 1, '이틀전': 2, '1일전': 1, '2일전': 2}
 _AMOUNT = rf'{MONEY_NUM}\s*원'
 _LEAD = r'시행일|전날|하루\s*전|이틀\s*전|[0-9]{1,3}\s*일\s*전'
 _FIELDS = re.compile(
     rf'(?:(?P<lead>{_LEAD})(?:에)?\s*확정|'
     rf'예약금(?:은|을|으로)?\s*(?P<hold>{_AMOUNT})|'
-    rf'(?:취소\s*(?:시|때|하면)\s*)?(?:환급액(?:은|으로)?\s*(?P<refund>{_AMOUNT})|'
+    rf'(?:취소\s*(?:시|때|하면)\s*)?(?:환급액(?:은|을|으로)?\s*(?P<refund>{_AMOUNT})|'
     rf'(?P<paid>{_AMOUNT})(?:을|를)?\s*환급|(?P<full>전액\s*환급)|(?P<none>환급\s*없음)))'
 )
 _ACTION_PREFIX = re.compile(r'^(?:사전\s*확정(?:\s*조건)?\s*[:：]\s*)?')
-_ENDING = re.compile(r'(?:(?:하고|그리고|으로|로|씩)\s*)?(?:비교해\s*줘(?:요)?|검토해\s*줘(?:요)?|비교)?[.?!。！？]?')
+_ENDING = re.compile(r'(?:(?:하고|그리고|으로|로|씩)\s*)?(?:비교해\s*줘(?:요)?|검토해\s*줘(?:요)?|'
+                     r'(?:낮춰|올려|바꿔|변경해)\s*줘(?:요)?|비교)?[.?!。！？]?')
 _KEYS = ('lead_days', 'hold_krw', 'refund_krw')
 _RECHECK_REPLY = re.compile(r'시행일(?:에)?\s*전날\s*관측(?:\s*예보)?(?:로)?\s*재확인'
                             r'(?:하고\s*(?:경보\s*)?기준\s*미달(?:이면|\s*시)\s*취소)?')
@@ -100,16 +104,82 @@ def _ambiguous_field(text):
     return None
 
 
+def _revision_fields(fields):
+    if not fields:
+        return None
+    values = _grounded(fields, keep_unresolved=True)
+    if 'lead_days' in values or None in values.values():
+        return None
+    return values
+
+
+def _store_change(existing, new, *, strict=False):
+    identity = new['action'], new['effective']
+    for index, row in enumerate(existing):
+        if (row['action'], row['effective']) != identity:
+            continue
+        if strict and any(key in row and row[key] != value for key, value in new.items()):
+            return existing, '같은 조치의 같은 변경일에 조건이 여러 가지입니다. 날짜·기준·금액을 한 번에 알려주세요.'
+        return [*existing[:index], {**row, **new}, *existing[index+1:]], None
+    return [*existing, new], None
+
+
+def _dated_change(text):
+    header = revision_input.header(text)
+    if header is None:
+        return None
+    row, tail = header
+    if 'effective' not in row:
+        return None, '실제 달력에 있는 변경일을 알려주세요.'
+    values = _revision_fields(_fields(tail))
+    if values is None:
+        return None, '날짜별 변경의 예약금이나 환급액을 하나씩 알려주세요. 확정까지 걸리는 일수는 기존 조건을 사용합니다.'
+    return {**row, **values}, None
+
+
 def split_opening(text, segments):
     """Extract anchored contract fragments before they reach the ordinary budget parser."""
     terms, remainder, check = {}, [], set()
     active = None
+    active_revision = None
+    changes = []
+    change_issue = None
+    refund_delays = {}
+    refund_delay_issue = None
     requested_finance = False
     for raw, masked, separator in segments:
         clause = masked.strip()
         action, tail = _actor(clause)
         if clause.rstrip('.!?。！？') == OPEN:
             requested_finance = True
+        elif dated := _dated_change(clause):
+            active_revision, issue = dated
+            active = None
+            requested_finance = True
+            if issue:
+                change_issue = issue
+            else:
+                changes, conflict = _store_change(changes, active_revision, strict=True)
+                change_issue = conflict or change_issue
+        elif timing := refund_input.requested(clause):
+            delays, issue = timing
+            active = active_revision = None
+            requested_finance = True
+            if issue:
+                refund_delay_issue = issue
+            else:
+                if any(key in refund_delays and refund_delays[key] != days for key, days in delays.items()):
+                    refund_delay_issue = '같은 조치에 환급 입금일이 여러 가지입니다. 취소 후 며칠에 들어오는지 하나만 알려주세요.'
+                refund_delays.update(delays)
+        elif active_revision and (fields := _fields(clause)):
+            values = _revision_fields(fields)
+            if values:
+                changes, conflict = _store_change(changes, {**active_revision, **values}, strict=True)
+                change_issue = conflict or change_issue
+            else:
+                change_issue = '날짜별로 바꿀 예약금이나 환급액을 하나씩 알려주세요.'
+        elif active_revision and _ambiguous_field(clause):
+            change_issue = '날짜별로 바꿀 예약금이나 환급액을 하나씩 알려주세요.'
         elif (option := _recheck(clause)) is not None:
             check.add(option)
         elif action is not None and (fields := _fields(tail)):
@@ -125,11 +195,21 @@ def split_opening(text, segments):
         else:
             remainder.append(raw + separator)
             active = None
+            active_revision = None
         if re.search(r'[;；\r\n]', separator) or re.search(r'[.?!。！？]\s*$', clause):
             active = None
+            active_revision = None
     if not requested_finance:
         return None, text
     result = dict(terms={key: _grounded(value) for key, value in terms.items()}, budget={})
+    if changes:
+        result['changes'] = changes
+    if change_issue:
+        result['change_issue'] = change_issue
+    if refund_delays:
+        result['refund_delays'] = refund_delays
+    if refund_delay_issue:
+        result['refund_delay_issue'] = refund_delay_issue
     if len(check) == 1:
         result['recheck'] = next(iter(check))
     return result, ''.join(remainder).strip(' ,，;；\r\n')
@@ -152,6 +232,10 @@ def _terms_status(scope, keys, costs=None):
 
 
 def prompt_terms(scope, keys, costs=None):
+    if scope.get('refund_delay_issue'):
+        return scope['refund_delay_issue'], (), None
+    if scope.get('change_issue'):
+        return scope['change_issue'], (), None
     pending = _terms_status(scope, keys, costs)
     if pending:
         action, field = pending
@@ -168,7 +252,8 @@ def prompt_terms(scope, keys, costs=None):
     if 'recheck' not in scope:
         return ('시행일에 전날 관측으로 다시 예보를 확인하고, 기준에 못 미치면 조치를 취소할까요? '
                 + PAYMENT_NOTE), (RECHECK, KEEP), None
-    return None, (), None
+    text, choices = revision_input.basis_prompt(scope)
+    return text, choices, None
 
 
 def _reply(text, field):
@@ -202,6 +287,34 @@ def requested(text, scope):
         return dict(terms={}, budget=prior if prior.get('mode') == 'fixed' else {})
     if previous is None:
         return None
+    if text == payout_input.CLEAR:
+        return {**previous, 'payout_query': None, 'focus_date': None, 'issue': None}
+    if payout := payout_input.requested(text):
+        query, issue = payout
+        return {**previous, 'payout_query': query or previous.get('payout_query'), 'focus_date': None, 'issue': issue}
+    if text in payout_input.OPTIONS and previous.get('payout_query'):
+        query = dict(previous['payout_query'], account=payout_input.OPTIONS[text])
+        return {**previous, 'payout_query': query, 'focus_date': None, 'issue': None}
+    if text == CLEAR_CHANGES:
+        return {**previous, 'changes': [], 'change_issue': None, 'focus_date': None, 'issue': None}
+    if dated := _dated_change(text):
+        item, error = dated
+        changes = previous.get('changes', [])
+        if item is not None:
+            changes, error = _store_change(changes, item)
+        return {**previous, 'changes': changes, 'change_issue': error, 'focus_date': None, 'issue': None}
+    if timing := refund_input.requested(text):
+        delays, issue = timing
+        saved = previous.get('refund_delays', {})
+        if delays:
+            saved = delays if 'all' in delays else {**saved, **delays}
+        return {**previous, 'refund_delays': saved, 'refund_delay_issue': issue, 'focus_date': None, 'issue': None}
+    if text in revision_input.BASIS_OPTIONS:
+        changes = [dict(row) for row in previous.get('changes', ())]
+        pending = next((row for row in changes if 'basis' not in row), None)
+        if pending is not None:
+            pending['basis'] = revision_input.BASIS_OPTIONS[text]
+            return {**previous, 'changes': changes, 'focus_date': None, 'issue': None}
     if (recheck := _recheck(text)) is not None:
         return {**previous, 'recheck': recheck, 'focus_date': None, 'issue': None}
     if text == MINIMUM:
@@ -229,7 +342,15 @@ def resolve(doc, base, scope, checked_amount):
         return 'prompt', scope['issue'], ()
     keys = base['actions']
     costs = {action['action']: action['daily_cost_krw'] for action in base['budget_request']['actions']}
-    if set(scope['terms']) - set(keys):
+    refund_delays = scope.get('refund_delays', {})
+    move = None
+    if query := scope.get('payout_query'):
+        move, issue = payout_input.resolve(query, base['budget_request'].get('releases'), doc['start'], doc['end'])
+        if issue:
+            prompt, options = issue
+            return 'prompt', prompt, (*options, payout_input.CLEAR)
+    scoped = set(scope['terms']) | {row['action'] for row in scope.get('changes', ())} | (set(refund_delays) - {'all'})
+    if scoped - set(keys):
         return 'prompt', '이 시행안에 포함된 조치의 예약 조건을 알려주세요.', ()
     prompt, options, _ = prompt_terms(scope, keys, costs)
     if prompt:
@@ -245,9 +366,16 @@ def resolve(doc, base, scope, checked_amount):
         if issue:
             return 'prompt', *issue
     terms = {key: Terms(value['lead_days'], value['hold_krw'],
-                        value['hold_krw'] if value['refund_krw'] == 'full' else value['refund_krw'])
+                        value['hold_krw'] if value['refund_krw'] == 'full' else value['refund_krw'],
+                        full_refund=value['refund_krw'] == 'full',
+                        refund_delay_days=refund_delays.get(key, refund_delays.get('all', 0)))
              for key, value in scope['terms'].items()}
-    result = reporting.compare(doc, base, terms, recheck=scope['recheck'], amount=amount, target=target, max_ordinary=ordinary)
+    try:
+        changes = revision_input.normalized(scope.get('changes', ()), terms, doc['start'], doc['end'])
+        result = reporting.compare(doc, base, terms, recheck=scope['recheck'], amount=amount,
+                                   target=target, max_ordinary=ordinary, changes=changes, payout_move=move)
+    except ValueError as exc:
+        return 'prompt', str(exc), (CLEAR_CHANGES,) if scope.get('changes') else ()
     focus = scope.get('focus_date')
     if focus:
         dates = sorted({row['day'] for row in result['methods'][reporting.ADVANCE]['rows']
@@ -260,17 +388,55 @@ def resolve(doc, base, scope, checked_amount):
 
 
 def summarize(result):
-    a, b = (result['methods'][key] for key in (reporting.ON_DAY, reporting.ADVANCE))
+    b = result['methods'][reporting.ADVANCE]
     if day := result.get('focus'):
+        if result.get('payout_move'):
+            return f'{day}의 재원별 지급과 확정 당시 잔액을 비교했습니다.'
         rows = [row for row in b['rows'] if row['day'] == day and 'decision_available_krw' in row]
         detail = ' '.join(
             f'{RESPONSE_ACTIONS[row["action"]]}의 {row["decision_day"]} 확정 전 사용 가능액은 '
             f'{row["decision_available_krw"]:,}원, 확보한 예약금은 {row["hold_krw"]:,}원, '
-            f'돌려받은 금액은 {row["refund_krw"]:,}원입니다.' for row in rows)
+            + (f'환급 예정액은 {row["refund_krw"]:,}원이며 입금 예정일은 {row["refund_credit_day"]}입니다.'
+               if row.get('refund_credit_day') else '환급 예정액은 0원입니다.')
+            for row in rows)
         return f'{day}의 확정·시행 내역을 열었습니다. {detail}'.strip()
     if result['target'] is not None:
-        minima = [f'{row["intervals"][0][0]:,}원' if row['intervals'] else '검토 범위에서 목표 미충족' for row in (a, b)]
+        if result['changes'] or result['refund_delays'] or result.get('payout_move'):
+            minima = [(label, f'{row["intervals"][0][0]:,}원' if row['intervals'] else '목표 미충족')
+                      for label, row in result['methods'].items()]
+            return '목표를 충족하는 최소 예산은 ' + ', '.join(
+                f'{method_label(label, result)} {amount}' for label, amount in minima) + '입니다.'
+        minima = [f'{row["intervals"][0][0]:,}원' if row['intervals'] else '검토 범위에서 목표 미충족'
+                  for row in (result['methods'][reporting.ON_DAY], b)]
         return f'목표를 충족하는 최소 예산은 시행일 결정 {minima[0]}, 사전 확정 {minima[1]}입니다.'
+    if move := result.get('payout_move'):
+        counts = ', '.join(f'{method_label(label, result)} {row["high"]}일' for label, row in result['methods'].items())
+        if not move['amount_krw']:
+            return f'현재 예산에서 선택한 지급액은 0원입니다. 고농도 대응은 {counts}입니다.'
+        return (f'같은 예산 {result["amount"]:,}원에서 {move["amount_krw"]:,}원의 지급일을 '
+                f'{move["source"]}에서 {move["target"]}로 앞당겼습니다. 고농도 대응은 {counts}입니다.')
+    if result['refund_delays']:
+        immediate = result['methods'][reporting.IMMEDIATE_REFUND]
+        pending = b['pending_refund_krw']
+        return (f'같은 예산 {result["amount"]:,}원에서 당일 환급은 고농도일 {immediate["high"]}일, '
+                f'지연 환급은 {b["high"]}일에 대응했습니다. 분석 종료일까지 입금된 환급은 '
+                f'{b["refunded_krw"]:,}원이고, 입금 대기 금액은 {pending:,}원입니다.')
+    if result['changes']:
+        before = result['methods'][reporting.UNCHANGED]
+        return (f'같은 예산 {result["amount"]:,}원에서 기존 예약 조건은 고농도일 {before["high"]}일, '
+                f'조건 변경안은 {b["high"]}일에 대응했습니다. 취소 뒤 남은 비용은 '
+                f'{before["cancellation_cost_krw"]:,}원에서 {b["cancellation_cost_krw"]:,}원으로 바뀌었습니다.')
+    a = result['methods'][reporting.ON_DAY]
     return (f'같은 예산 {result["amount"]:,}원에서 시행일 결정은 고농도일 {a["high"]}일, '
             f'사전 확정은 {b["high"]}일 대응했습니다. 사전 확정에서 반환된 예약금은 {b["refunded_krw"]:,}원, '
             f'취소 뒤 남은 비용은 {b["cancellation_cost_krw"]:,}원입니다.')
+
+
+def method_label(method, value):
+    if value.get('payout_move') and method == reporting.ADVANCE:
+        return '기존 일정'
+    if method != reporting.ADVANCE:
+        return method
+    if value['refund_delays']:
+        return '지연 환급 적용'
+    return '조건 변경 적용' if value['changes'] else method

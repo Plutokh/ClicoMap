@@ -1,7 +1,10 @@
 """Compare advance cash commitments with a same-information service-day control."""
+from dataclasses import replace
+
 from clicomap.planning.forecast_advance_commitment import Service, Terms, replay
 from clicomap.planning.forecast_budget_frontier import MAX_PLATEAUS, Outcome
 from clicomap.planning.forecast_decision import flags
+from clicomap.planning.forecast_funding_schedule import SHARED_ACCOUNT, planned_accounts, validate_releases
 
 from .forecast_action_rule_replay import CUSTOM
 from .forecast_vote_budget import budget_domain
@@ -11,6 +14,11 @@ from .forecast_vote_replay import _saved_frames
 
 ON_DAY = '시행일에 결정'
 ADVANCE = '사전 확정'
+UNCHANGED = '기존 예약 조건'
+IMMEDIATE_REFUND = '당일 환급'
+EARLY_PAYMENT = '지급만 앞당김'
+BOTH_EARLY = '지급 앞당김 + 당일 환급'
+MOVED_METHODS = (EARLY_PAYMENT, BOTH_EARLY)
 
 
 def _revision(doc, actions, variant, dates):
@@ -60,7 +68,26 @@ def _goal_profile(run, lower, cap, target, ordinary, final):
     raise ValueError('예산에 따라 확정과 집행이 바뀌는 지점이 너무 많습니다. 더 좁은 범위에서 비교해 주세요.')
 
 
-def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_ordinary=None):
+def move_installment(releases, move):
+    """Move the original line, combining same-day receipts of the same account."""
+    payments = {(row['date'], row['account']): row['amount_krw'] for row in releases}
+    amount = payments.pop((move['source'], move['account']), 0)
+    if amount:
+        target = move['target'], move['account']
+        payments[target] = payments.get(target, 0) + amount
+    return [dict(date=when, account=key, amount_krw=amount) for (when, key), amount in sorted(payments.items())]
+
+
+def _validated_move(request, move, start, end):
+    accounts = planned_accounts(request)
+    releases = validate_releases(request.get('releases'), accounts, start=start, end=end)
+    if (move['target'] >= move['source'] or not any(row['date'] == move['source'] and row['account'] == move['account']
+                                                  for row in releases)):
+        raise ValueError('저장된 지급 건과 그보다 앞선 지급일을 확인해 주세요.')
+    validate_releases(move_installment(releases, move), accounts, start=start, end=end)
+
+
+def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_ordinary=None, changes=(), payout_move=None):
     if type(recheck) is not bool:
         raise ValueError('시행일에 전날 관측 예보로 다시 확인할지 알려주세요.')
     if target is not None and (type(target) is not int or not 0 <= target <= 999
@@ -74,18 +101,44 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
     services = _services(doc, comparison, recheck=recheck)
     if not services:
         raise ValueError('사전 확정을 비교할 시행일이 없습니다.')
+    if payout_move:
+        _validated_move(request, payout_move, services[0].day, services[-1].day)
     day_control = dict.fromkeys(costs, Terms(0, 0, 0))
+    changes = tuple(changes)
+    delays = {key: term.refund_delay_days for key, term in terms.items() if term.refund_delay_days}
+    immediate = {key: replace(term, refund_delay_days=0) for key, term in terms.items()} if delays else terms
 
-    def compare_method(method_terms):
+    def compare_method(method_terms, amendments=(), *, move=None):
         def run(budget, flexible=None):
             releases = installments if budget == current else adjusted_releases(request, budget)
+            if move:
+                releases = move_installment(releases, move)
             return replay(services, method_terms, costs, budget, funding=request.get('funding'), releases=releases,
-                          exclusive=request['allocation'] == 'exclusive', flexible_after=flexible)
+                          exclusive=request['allocation'] == 'exclusive', flexible_after=flexible, changes=amendments)
 
         current_result = run(current)
         if target is not None:
-            current_result['intervals'] = _goal_profile(run, lower, cap, target, max_ordinary, final or services[0].day)
+            flexible_day = final or services[0].day
+            if move and move['account'] == SHARED_ACCOUNT and move['source'] == final:
+                flexible_day = move['target']
+            current_result['intervals'] = _goal_profile(run, lower, cap, target, max_ordinary, flexible_day)
         return current_result
 
-    return dict(amount=current, lower=lower, cap=cap, recheck=recheck, target=target, max_ordinary=max_ordinary,
-                terms=terms, methods={ON_DAY: compare_method(day_control), ADVANCE: compare_method(terms)})
+    result = dict(amount=current, lower=lower, cap=cap, recheck=recheck, target=target, max_ordinary=max_ordinary,
+                  terms=terms, changes=changes, refund_delays=delays)
+    if payout_move:
+        moved_krw = next((row['amount_krw'] for row in installments
+                          if (row['date'], row['account']) == (payout_move['source'], payout_move['account'])), 0)
+        result['payout_move'] = dict(payout_move, amount_krw=moved_krw)
+        methods = {ADVANCE: compare_method(terms, changes), EARLY_PAYMENT: compare_method(terms, changes, move=payout_move)}
+        if delays:
+            methods[IMMEDIATE_REFUND] = compare_method(immediate, changes)
+            methods[BOTH_EARLY] = compare_method(immediate, changes, move=payout_move)
+    else:
+        methods = {ON_DAY: compare_method(day_control)}
+        if changes:
+            methods[UNCHANGED] = compare_method(terms)
+        if delays:
+            methods[IMMEDIATE_REFUND] = compare_method(immediate, changes)
+        methods[ADVANCE] = compare_method(terms, changes)
+    return dict(result, methods=methods)

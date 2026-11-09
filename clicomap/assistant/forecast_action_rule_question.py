@@ -99,7 +99,9 @@ def requested(text, choice):
     if re.search(r'새\s*질문|처음부터|다른\s*정책', query):
         return None
     previous = previous or {}
-    if 'action_clocks' in previous and (query == advance_input.OPEN or previous.get('view') == 'advance'):
+    has_revision = 'advance' in previous and (advance_input.revision_input.header(query) or advance_input.refund_input.requested(query)
+                                              or advance_input.payout_input.requested(query) or query == advance_input.payout_input.CLEAR)
+    if 'action_clocks' in previous and (query == advance_input.OPEN or previous.get('view') == 'advance' or has_revision):
         advance = advance_input.requested(query, previous)
         if advance is None and (match := _DATE.fullmatch(query)):
             date_scope = _date_scope(match)
