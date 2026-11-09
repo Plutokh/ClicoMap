@@ -55,8 +55,11 @@ def review(search, observed_high, budget, weight):
                 raise ValueError('해당 예산과 관측 기간에서 계산한 대응 결과를 확인해 주세요.')
             meets.append((settings.min_high is None or value['high'] >= settings.min_high)
                          and (settings.max_ordinary is None or ordinary <= settings.max_ordinary))
-            forecasts.append(dict(model=model, missed=missed, ordinary=ordinary, spending=spending,
-                                  score=missed * weight + ordinary))
+            forecast = dict(model=model, missed=missed, ordinary=ordinary, spending=spending,
+                            score=missed * weight + ordinary)
+            if 'trace' in value:
+                forecast['trace'] = value['trace']
+            forecasts.append(forecast)
         if row['feasible'] != all(meets):
             raise ValueError('공지일 후보의 목표 판정과 예보별 일수가 일치하지 않습니다.')
         worst = max(value['score'] for value in forecasts)
@@ -65,5 +68,6 @@ def review(search, observed_high, budget, weight):
     eligible = sorted((case for case in cases if case['feasible']), key=lambda case: (case['score'], case['index']))
     floor = eligible[0]['score'] if eligible else None
     return dict(budget=budget, weight=weight, high=observed_high, models=models, notices=search['notices'],
-                settings=settings, cases=cases, eligible=eligible, leaders=[case for case in eligible if case['score'] == floor],
+                settings=settings, cases=cases, eligible=eligible, observations=search.get('observations'),
+                leaders=[case for case in eligible if case['score'] == floor],
                 crossings=list(_turns(eligible)) if len(eligible) > 1 else [])

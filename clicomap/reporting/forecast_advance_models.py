@@ -60,7 +60,7 @@ def forecast_evidence(doc, base, current):
     return _budget_forecast_evidence(doc, frames, models, archived._timings(doc))
 
 
-def build(doc, base, current, *, pause_reference=None, notice_search=None, notice_budget=None, notice_edge=None, notice_case_amount=None):
+def build(doc, base, current, *, pause_reference=None, notice_search=None, notice_budget=None, notice_edge=None, notice_case_amount=None, keep_notice_trace=False):
     models, frames, observed = _aligned_archives(doc, base, current)
     horizons = list(frames)
     moves = [{key: row[key] for key in ('source', 'target', 'account')} for row in current.get('payout_moves', ())]
@@ -83,7 +83,8 @@ def build(doc, base, current, *, pause_reference=None, notice_search=None, notic
                                target=current['target'] if notice_search is None else None,
                                max_ordinary=current['max_ordinary'] if notice_search is None else None, changes=current['changes'],
                                payout_moves=moves, pause_reference=pause_reference, notice=notices, notice_search=notice_search,
-                               notice_budget=notice_budget, notice_case_amount=notice_case_amount)
+                               notice_budget=notice_budget, notice_case_amount=notice_case_amount,
+                               keep_notice_trace=keep_notice_trace)
         if notice_search is not None:
             search_reports[model] = replayed['notice_search']
             if notice_edge is not None:

@@ -481,7 +481,7 @@ def resolve(doc, base, scope, checked_amount):
                                    target=None if fixed_case else target, max_ordinary=None if fixed_case else ordinary,
                                    changes=changes, payout_moves=moves, pause_reference=saved_pause if pause_view else None,
                                    notice=notice, notice_search=notice_search, notice_budget=notice_budget,
-                                   notice_case_amount=case_amount)
+                                   notice_case_amount=case_amount, keep_notice_trace=fixed_case)
     except ValueError as exc:
         return 'prompt', str(exc), (CLEAR_CHANGES,) if scope.get('changes') else ()
     if notice_search is not None and scope.get('notice_search_models'):
@@ -489,7 +489,8 @@ def resolve(doc, base, scope, checked_amount):
 
         try:
             result['notice_search'] = build(doc, base, result, notice_search=notice_search, notice_budget=notice_budget,
-                                            notice_edge=notice_edge, notice_case_amount=case_amount)
+                                            notice_edge=notice_edge, notice_case_amount=case_amount,
+                                            keep_notice_trace=fixed_case)
         except ValueError as exc:
             return 'prompt', str(exc), (edge_input.BACK,) if notice_edge is not None else (notice_search_input.BASELINE,)
     elif notice_edge is not None:
@@ -508,6 +509,9 @@ def resolve(doc, base, scope, checked_amount):
             except ValueError as exc:
                 return 'prompt', str(exc), (edge_input.BACK,)
         review['show_forecast_evidence'] = True
+    if notice_search is not None and fixed_case:
+        result['notice_search']['observations'] = {row['date']: (row['observed'], row['observed_event'])
+                                                  for row in base['variants'][reporting.CUSTOM]['daily']}
     if notice_search is not None and scope.get('notice_search_diagnosis'):
         result['notice_search']['diagnosis'] = True
     if pause_available:

@@ -60,7 +60,9 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     previous_weight = prior_choice if (prior_choice or {}).get('response_weight') else None
     if previous_weight and text == weights.BACK:
         return _view(state, text, '이전 대응 결과를 다시 표시합니다.', choice=previous_weight.get('previous_choice'))
-    if weight := weights.requested(text, previous_weight) or notice_weights.budget_reply(text, previous_weight):
+    weight = (weights.requested(text, previous_weight) or notice_weights.budget_reply(text, previous_weight)
+              or notice_weights.date_reply(text, previous_weight))
+    if weight:
         from .regional_forecast_intake import resolve_region
 
         region, issue = resolve_region(text, resources.get('regions', []))

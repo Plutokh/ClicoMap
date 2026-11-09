@@ -5,6 +5,7 @@ import re
 
 from clicomap.reporting.forecast_advance_commitment import ADVANCE
 from clicomap.reporting.forecast_notice_response_weight import review
+from clicomap.reporting.forecast_notice_weight_dates import compare, default_pair
 
 from .extraction_grounding import MONEY_NUM
 from .forecast_replay_actions import read_cost
@@ -14,6 +15,11 @@ from .forecast_response_weight_question import ASK, caption, weight_label
 CURRENT = '기존 예산으로 부담 비교'
 MINIMUM = '최소 충족 예산으로 부담 비교'
 EXACT = '부담 비교에는 범위 안의 총예산 한 금액을 알려주세요.'
+DATES = '동률인 공지일 조합의 대응 날짜 비교'
+_DATES = re.compile(r'(?:(?:그럼|그러면)\s*)?(?:동률(?:인|이\s*된)?\s*)?(?:두\s*)?'
+                    r'(?:공지(?:일)?\s*)?(?:후보|조합)(?:은|는|의|끼리)?\s*(?:실제\s*)?'
+                    r'(?:시행|대응)\s*(?:일|날짜)(?:도|가|를)?\s*'
+                    r'(?:같아(?:요)?|같나요|다른가요|비교(?:해\s*줘(?:요)?)?|차이(?:를\s*보여줘)?)[.!?。？！]?')
 _HEAD = r'(?:(?:그럼|그러면)\s*)?(?:(?:부담\s*비교(?:에서|에는)?|이\s*비교에서)\s*)?'
 _AMOUNT = re.compile(_HEAD + rf'(?:총\s*)?(?:예산(?:은|을|이|는)?\s*)?(?P<money>{MONEY_NUM}\s*(?:원|억))'
                      r'\s*(?:으로|로|이요|요)?\s*(?:비교해\s*줘(?:요)?|바꾸면)?[.!?。？！]?$')
@@ -28,6 +34,12 @@ def supports(choice):
 
 def _advance(choice):
     return choice['action_rule_review']['advance']
+
+
+def date_reply(text, previous):
+    if previous and previous.get('notice_weight') and (text == DATES or _DATES.fullmatch(text)):
+        return dict(previous, compare_notice_dates=True, switches=False)
+    return None
 
 
 def budget_reply(text, previous):
@@ -107,6 +119,28 @@ def summarize(doc, scope, resolver):
     base = f'총예산 {value["budget"]:,}원에서 공지일 후보 {len(value["cases"])}개를 비교했습니다.'
     if not value['leaders']:
         return f'{base} 기존 대응 목표를 모두 충족한 후보가 없습니다.'
+    if scope.get('compare_notice_dates'):
+        pair = default_pair(value)
+        if len(pair) < 2:
+            return f'{base} 목표를 충족한 조합이 두 개 이상일 때 날짜를 비교할 수 있습니다.'
+        first, second = (case['dates'] for case in pair)
+        labels = [' / '.join(days) for days in (first, second)]
+        try:
+            dates = compare(value, first, second)
+        except ValueError as exc:
+            return str(exc)
+        changed = sum(any(row['action_changed'] for row in model['rows']) for model in dates)
+        differences = sum(bool(model['rows']) for model in dates)
+        lead = f'{value["budget"]:,}원에서 {labels[0]} 조합과 {labels[1]} 조합을 비교했습니다.'
+        if len(value['leaders']) > 1:
+            lead = f'공동 최저 {len(value["leaders"])}개 중 ' + lead
+        if changed:
+            return f'{lead} {changed}개 예보에서 시행일 또는 조치가 달랐습니다. 결과에서 날짜와 비용을 확인할 수 있습니다.'
+        if differences:
+            return f'{lead} 시행일과 조치는 같고, {differences}개 예보에서 예약·집행·환급 기록이 달랐습니다.'
+        if len(value['leaders']) > 1:
+            return f'{value["budget"]:,}원의 공동 최저 {len(value["leaders"])}개는 비교한 모든 예보에서 시행·예약·집행·환급 기록이 같습니다.'
+        return f'{lead} 비교한 예보 모두에서 시행·예약·집행·환급 기록이 같습니다.'
     if scope.get('switches'):
         if not value['crossings']:
             return f'{base} 검토한 배수 범위에서 최저 점수 공지일 조합은 바뀌지 않습니다.'

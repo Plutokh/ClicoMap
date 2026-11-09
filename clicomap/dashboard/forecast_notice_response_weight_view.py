@@ -10,6 +10,7 @@ from clicomap.reporting.forecast_action_rule_replay import short_model
 
 from .forecast_notice_funding_view import _constraints
 from .forecast_notice_search_view import _action_labels
+from .forecast_notice_weight_dates_view import render as render_dates
 from .forecast_policy_budget_view import _table, _won
 
 
@@ -67,10 +68,13 @@ def render(doc, scope, context, identity, resolver, queue):
         st.info('이 금액에서 기존 목표를 모두 충족한 공지일 후보가 없습니다.')
     else:
         st.caption('공지일 순서 · ' + ' / '.join(actions))
-        panels = ('현재 배수', '전환점', '예보별')
-        default = panels[1] if scope.get('switches') else panels[0]
+        panels = ('현재 배수', '전환점', '예보별', '날짜·비용')
+        default = '날짜·비용' if scope.get('compare_notice_dates') else '전환점' if scope.get('switches') else panels[0]
         panel = st.segmented_control('공지 후보 부담 보기', panels, default=default, label_visibility='collapsed',
                                      key='notice_weight_panel_' + identity) or default
+        if panel == '날짜·비용':
+            render_dates(value, identity, context)
+            return
         if panel == '전환점':
             points = value['crossings']
             if points:

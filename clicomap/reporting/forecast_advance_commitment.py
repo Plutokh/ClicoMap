@@ -124,7 +124,7 @@ def explain_notice_edge(doc, comparisons, current, review, edge):
 
 
 def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_ordinary=None, changes=(), payout_moves=(),
-            pause_reference=None, notice=None, notice_search=None, notice_budget=None, notice_case_amount=None):
+            pause_reference=None, notice=None, notice_search=None, notice_budget=None, notice_case_amount=None, keep_notice_trace=False):
     if type(recheck) is not bool:
         raise ValueError('시행일에 전날 관측 예보로 다시 확인할지 알려주세요.')
     if target is not None and (type(target) is not int or not 0 <= target <= 999
@@ -215,9 +215,9 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
                     run = _funding_runner(fixed_request, services, terms, costs, changes, announcements, payout_moves)
                     return run(notice_case_amount)
 
-                result['notice_search'] = notice_dates.compare(notices, notice_search, at_fixed_budget(notices), at_fixed_budget)
-            else:
-                result['notice_search'] = notice_dates.compare(notices, notice_search, dated, candidate)
+                candidate, dated = at_fixed_budget, at_fixed_budget(notices)
+            result['notice_search'] = notice_dates.compare(notices, notice_search, dated, candidate,
+                                                           keep_trace=keep_notice_trace)
             if extended is not None:
                 used = 0
 
