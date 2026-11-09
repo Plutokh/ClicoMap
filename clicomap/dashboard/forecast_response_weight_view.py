@@ -5,6 +5,7 @@ from io import StringIO
 
 import streamlit as st
 
+from clicomap.assistant.forecast_missed_day_question import BACK as DAY_BACK
 from clicomap.assistant.forecast_response_weight_question import ASK, BACK, caption, label, peak_label, peak_pair, plan_label, weight_label
 from clicomap.planning.documents import fingerprint
 from clicomap.planning.forecast_response_weight import MAX_WEIGHT, review
@@ -48,11 +49,15 @@ def render(doc, scope, seal, context):
     identity = seal[:12] + fingerprint(scope)[:8]
     title, back = st.columns([3, 2], vertical_alignment='center')
     notice = scope.get('notice_weight')
-    if scope.get('missed_peak'):
+    focus = scope.get('missed_day')
+    if focus:
+        title.subheader('미대응일 판단 근거')
+    elif scope.get('missed_peak'):
         title.subheader('공지일 후보의 미대응일 농도' if notice else '미대응일 농도 비교')
     else:
         title.subheader('공지일 후보의 부담' if notice else '대응 부담 비교')
-    back.button('공지일 비교로' if notice else '기존 일정 보기', on_click=_queue, args=(BACK,),
+    back_label = '농도 비교로' if focus else '공지일 비교로' if notice else '기존 일정 보기'
+    back.button(back_label, on_click=_queue, args=(DAY_BACK if focus else BACK,),
                 key='response_weight_back_' + identity)
     if notice:
         from .forecast_action_rule_view import _resolve_view
@@ -74,6 +79,11 @@ def render(doc, scope, seal, context):
         st.info(str(exc))
         return
     groups = result['groups']
+    if focus:
+        from .forecast_missed_day_view import render as render_day
+
+        render_day(doc, groups[0], focus, identity, _queue)
+        return
     if len(groups) > 1:
         selected = st.selectbox('같은 시행 조건', range(len(groups)), format_func=lambda i: plan_label(groups[i]),
                                 label_visibility='collapsed', key='response_weight_plan_' + identity)
@@ -118,7 +128,7 @@ def render(doc, scope, seal, context):
                  '부담 점수': caption(row['score']), '가정 집행액': _won(row['spent_krw'])}
                 for row in group['rows'][:3]], label='같은 시행안의 예보와 경보별 부담 점수')
     if panel == '놓친 농도':
-        st.caption('같은 날짜의 과거 관측으로 미대응일의 최고 농도를 비교합니다. 날짜별 모의 시행 기록을 사용했습니다.')
+        st.caption('같은 날짜의 관측과 모의 시행 기록을 사용했습니다. 날짜와 함께 왜 놓쳤는지 물을 수 있습니다.')
     else:
         st.caption(f'점수 = 기준일 미대응일 × {ratio} + 기준 밖 대응일. 배수는 질문의 가정이며 집행액은 별도입니다.')
     st.download_button('비교 CSV 저장', export(result, group, context), 'response-burden-comparison.csv', 'text/csv',

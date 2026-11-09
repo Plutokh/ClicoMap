@@ -90,7 +90,8 @@ def review(replay, weight, *, rules=None):
         # Monetary spending is shown separately and never breaks a burden-score tie.
         rows.sort(key=lambda row: (row['score'] if weight is not None else 0, row['label'], row['rule']))
         leaders = [row for row in rows if weight is not None and row['score'] == rows[0]['score']]
-        result.append(dict(plan=first.get('plan', '지정 조치'), release=first.get('release_profile'),
+        result.append(dict(plan=first.get('plan', '지정 조치'), plan_id=first.get('plan_id'),
+                           release=first.get('release_profile'),
                            calendar=first.get('calendar_profile'), days=first['days'], high=first['observed_events'],
                            rows=rows, leaders=leaders, crossings=list(_crossings(rows)) if weight is not None else []))
     if not result:

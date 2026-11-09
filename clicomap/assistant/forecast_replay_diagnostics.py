@@ -55,11 +55,26 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     context = state['forecast_context']
     prior_choice = context.get('replay_choice')
     from . import forecast_action_rule_question as action_rule
+    from . import forecast_missed_day_question as missed_day
     from . import forecast_notice_response_weight_input as notice_weights
     from . import forecast_response_weight_question as weights
     previous_weight = prior_choice if (prior_choice or {}).get('response_weight') else None
     if previous_weight and text == weights.BACK:
         return _view(state, text, '이전 대응 결과를 다시 표시합니다.', choice=previous_weight.get('previous_choice'))
+    if detail := missed_day.requested(text, previous_weight):
+        if focus := detail.get('missed_day'):
+            from fractions import Fraction
+            from clicomap.planning.forecast_response_weight import review
+
+            ratio = Fraction(detail['ratio']) if detail['ratio'] is not None else None
+            try:
+                report = review(replay, ratio, rules=detail.get('rules'))
+                evidence = missed_day.review(result['document'], report['groups'][0], focus)
+            except ValueError as exc:
+                evidence = dict(prompt=str(exc))
+            focus['resolved'] = evidence.get('day')
+            return _view(state, text, missed_day.summarize(evidence), choice=detail)
+        return _view(state, text, weights.summary(replay, detail), choice=detail)
     weight = (weights.requested(text, previous_weight) or notice_weights.budget_reply(text, previous_weight)
               or notice_weights.date_reply(text, previous_weight))
     if weight:
