@@ -13,8 +13,8 @@ def available_models(replay, rule):
     return list(dict.fromkeys(row['model'] for row in replay['scenarios'] if row['rule'] == rule))
 
 
-def _saved_frames(doc, models):
-    horizon = doc['input_clock']['horizon']
+def _saved_frames(doc, models, *, horizon=None):
+    horizon = doc['input_clock']['horizon'] if horizon is None else horizon
     dates = pd.date_range(doc['start'], doc['end'])
     by_model = defaultdict(list)
     for row in doc['daily']:

@@ -52,6 +52,12 @@ def try_respond(state, text, resources):
     replay = result.get('document', {}).get('policy_replay')
     if not replay or state.get('clarification'):
         return None
+    from . import forecast_action_rule_question as action_rule
+    prior_choice = state['forecast_context'].get('replay_choice')
+    if text == action_rule.BACK and (prior_choice or {}).get('action_rule_review'):
+        return _view(state, text, '이전 대응 결과를 다시 표시합니다.', choice=prior_choice.get('previous_choice'))
+    if action_choice := action_rule.requested(text, prior_choice):
+        return _view(state, text, action_rule.summarize(result['document'], action_choice), choice=action_choice)
     from .forecast_clock_replay_question import MISSING, requests_comparison as requests_clock
     if requests_clock(text):
         from .forecast_policy_replay import MODEL_TEXT, RULES
@@ -66,7 +72,6 @@ def try_respond(state, text, resources):
                 return _view(state,text,MISSING,clock='missing')
     from .forecast_policy_choice_question import requested_choice, summarize as summarize_choice
     from .forecast_policy_rank_question import requested_evidence
-    prior_choice = state['forecast_context'].get('replay_choice')
     from .forecast_vote_question import BACK as VOTE_BACK, requested as requested_vote, summarize as summarize_vote
     if text == VOTE_BACK and (prior_choice or {}).get('forecast_vote'):
         return _view(state, text, '저장된 개별 예보의 대응 결과를 다시 표시합니다.')

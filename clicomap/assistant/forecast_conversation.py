@@ -76,24 +76,33 @@ def _say(s, prompt, choices=(), reason='농도 전망의 날짜·근거와 정�
 def try_respond(state, text, resources, *, today):
     active = (state or {}).get('route') == 'forecast'
     from .forecast_policy_replay import recognizes as replay_requested, followup as replay_continues, respond as replay_respond
-    opening_vote, vote_operating = None, text
-    if replay_requested(text):
+    opening_action, action_operating = None, text
+    pending_action = (state.get('forecast_context') or {}).get('replay_action_rule_draft') if active else None
+    is_replay_opening = replay_requested(text)
+    if is_replay_opening or pending_action:
+        from .forecast_action_rule_opening import revise as revise_action, split_opening as split_action
+        if is_replay_opening:
+            opening_action, action_operating = split_action(text)
+        if opening_action is None and pending_action and (answer := revise_action(pending_action, text)):
+            opening_action, action_operating = answer, ''
+    opening_vote, vote_operating = None, action_operating
+    if replay_requested(action_operating):
         from .forecast_vote_question import split_opening
-        opening_vote, vote_operating = split_opening(text)
-    if opening_vote is None and active and (state.get('forecast_context') or {}).get('topic')=='policy_replay':
+        opening_vote, vote_operating = split_opening(action_operating)
+    if opening_vote is None and opening_action is None and active and (state.get('forecast_context') or {}).get('topic')=='policy_replay':
         from .forecast_replay_diagnostics import try_respond as diagnose_replay
         diagnosed=diagnose_replay(state,text,resources)
         if diagnosed is not None:return diagnosed
     from .forecast_policy_budget_question import requested_budget, split_combined_budget
     draft = (state.get('forecast_context') or {}).get('replay_budget_draft') if active else None
-    intake = vote_operating or text
+    intake = action_operating if vote_operating is None else vote_operating
     opening = requested_budget(intake, draft) or {}
     opening_budget = opening if opening.get('budget_rules') else None
     operating = '' if opening_budget else intake
     choices = []
     if opening_budget is None:
         opening_budget, operating, choices = split_combined_budget(intake, draft)
-    replay = bool(opening_vote or opening_budget or choices) or replay_requested(text) or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
+    replay = bool(opening_action or opening_vote or opening_budget or choices) or is_replay_opening or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
                                       and text not in (LATEST,MODELS,RESUME) and replay_continues(text))
     from .forecast_review_intake import requested as review_requested,respond as review_respond,period as review_period
     review_followup=active and (state.get('forecast_context') or {}).get('topic')=='review' and review_requested(text,state.get('forecast_context') or {})
@@ -157,7 +166,7 @@ def try_respond(state, text, resources, *, today):
             return _say(s, '운영 조건, 예보 합의 조건, 최소 예산 목표를 각각 문장으로 구분해 주세요. '
                         '합의 조건은 “예보 4개 중 2개 이상이 경보를 내면 대응해줘”처럼 적을 수 있습니다.')
         return replay_respond(s, text, resources, _say, opening_budget=opening_budget, opening_vote=opening_vote,
-                              operating_text=operating, budget_choices=choices)
+                              opening_action=opening_action, operating_text=operating, budget_choices=choices)
     if conditional:
         context.update(topic='conditional',original_question=text)
         return _say(s,'농도에 따라 정책을 켜고 끄는 조건부 실행 요청입니다. 관측 농도, 공식 예보 등급, 모델 초과확률 중 어떤 기준을 쓰려는지 확인해야 합니다. '
