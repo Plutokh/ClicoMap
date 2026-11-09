@@ -1,11 +1,12 @@
 """Ground advance contract terms in an existing archived action comparison."""
 import re
 
-from clicomap.planning.forecast_advance_commitment import Terms
+from clicomap.planning.forecast_advance_commitment import Terms, normalize_notices
 from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
 from clicomap.reporting import forecast_advance_commitment as reporting
 
 from . import forecast_advance_notice_input as notice_input, forecast_advance_payout_input as payout_input
+from . import forecast_notice_search_input as notice_search_input
 from . import forecast_advance_refund_input as refund_input, forecast_advance_revision_input as revision_input
 from .extraction_grounding import MONEY_NUM
 from .forecast_replay_actions import ACTION_PATTERN, read_cost
@@ -303,27 +304,43 @@ def requested(text, scope):
     previous = scope.get('advance')
     if text == OPEN:
         if previous is not None:
-            return {**previous, 'notice_query': None, 'focus_date': None, 'issue': None}
+            return {**previous, 'notice_query': None, 'notice_search_query': None, 'focus_date': None, 'issue': None}
         prior = scope.get('budget', {})
         return dict(terms={}, budget=prior if prior.get('mode') == 'fixed' else {})
     if previous is None:
         return None
+    if previous.get('notice_search_query') and notice_search_input.asks_diagnosis(text):
+        models = bool(previous.get('notice_search_models') or re.search(r'예보|모델|공통', text))
+        return {**previous, 'notice_search_models': models, 'notice_search_diagnosis': True, 'focus_date': None, 'issue': None}
+    models = notice_search_input.compares_models(text)
+    if models or text == notice_search_input.BASELINE:
+        issue = None if previous.get('notice_search_query') else notice_search_input.GUIDE
+        return {**previous, 'notice_search_models': models, 'notice_search_diagnosis': False, 'focus_date': None, 'issue': issue}
+    if candidate := notice_search_input.requested(text, previous.get('notice_search_query')):
+        query, issue = candidate
+        if not previous.get('notice_query'):
+            issue = '먼저 각 조치의 중단 기간과 기준 공지일을 알려주세요. 그 일정에서 바꿀 공지일 후보를 비교할 수 있습니다.'
+        keep_models = bool(previous.get('notice_search_query') and previous.get('notice_search_models'))
+        return {**previous, 'notice_search_query': query or previous.get('notice_search_query'),
+                'notice_search_models': keep_models, 'notice_search_diagnosis': False, 'notice_models': False,
+                'pause_view': None, 'model_review': False, 'focus_date': None, 'issue': issue}
     if previous.get('notice_query'):
         if text == notice_input.SUMMARY:
-            return {**previous, 'notice_models': False, 'focus_date': None, 'issue': None}
+            return {**previous, 'notice_models': False, 'notice_search_query': None, 'focus_date': None, 'issue': None}
         if notice_input.compares_models(text) or _MODEL_VIEW.fullmatch(text):
-            return {**previous, 'notice_models': True, 'focus_date': None, 'issue': None}
+            return {**previous, 'notice_models': True, 'notice_search_query': None, 'focus_date': None, 'issue': None}
     if notice := notice_input.requested(text, previous.get('notice_query')):
         query, issue = notice
         keep_model_view = bool(previous.get('notice_query') and previous.get('notice_models'))
         return {**previous, 'notice_query': query or previous.get('notice_query'), 'notice_models': keep_model_view,
-                'pause_view': None, 'model_review': False,
+                'pause_view': None, 'model_review': False, 'notice_search_query': None,
                 'focus_date': None, 'issue': issue}
     if pause := _PAUSE_VIEW.fullmatch(text):
         return {**previous, 'pause_view': 'models' if pause['models'] else 'summary', 'model_review': False,
-                'notice_query': None, 'focus_date': None, 'issue': None}
+                'notice_query': None, 'notice_search_query': None, 'focus_date': None, 'issue': None}
     if _MODEL_VIEW.fullmatch(text):
-        return {**previous, 'model_review': True, 'pause_view': None, 'notice_query': None, 'focus_date': None, 'issue': None}
+        return {**previous, 'model_review': True, 'pause_view': None, 'notice_query': None, 'notice_search_query': None,
+                'focus_date': None, 'issue': None}
     if text == payout_input.CLEAR:
         return {**previous, 'payout_query': None, 'focus_date': None, 'issue': None}
     if payout := payout_input.requested(text):
@@ -357,7 +374,8 @@ def requested(text, scope):
     if text == MINIMUM:
         return {**previous, 'budget': {**previous.get('budget', {}), 'mode': 'minimum'}, 'focus_date': None, 'issue': None}
     if text == SUMMARY:
-        return {**previous, 'model_review': False, 'pause_view': None, 'notice_query': None, 'focus_date': None, 'issue': None}
+        return {**previous, 'model_review': False, 'pause_view': None, 'notice_query': None, 'notice_search_query': None,
+                'focus_date': None, 'issue': None}
     if terms := _terms(text):
         return _update_terms(previous, terms)
     if terms == {}:
@@ -417,6 +435,7 @@ def resolve(doc, base, scope, checked_amount):
     if pause_view and not pause_available:
         return 'prompt', '같은 지역과 기간의 기존 결과에서 운영 중단 일정을 먼저 바꿔 주세요.', (SUMMARY,)
     notice = None
+    notice_search = None
     if query := scope.get('notice_query'):
         if unknown := {row['action'] for row in notice_input.queries(query)} - set(keys):
             labels = ' · '.join(RESPONSE_ACTIONS[action] for action in sorted(unknown))
@@ -424,16 +443,28 @@ def resolve(doc, base, scope, checked_amount):
         if focus and scope.get('notice_focus_action') not in (None, *keys):
             return 'prompt', '이 시행안에 포함된 조치의 날짜별 판단을 확인할 수 있습니다.', ()
         try:
-            notice = notice_input.resolve(query, doc['start'], doc['end'])
+            window = doc['start'], doc['end']
+            notice = normalize_notices(notice_input.resolve(query, *window), costs, *window)
+            if search := scope.get('notice_search_query'):
+                notice_search = notice_search_input.resolve(search, notice, window, target=target, max_ordinary=ordinary)
         except ValueError as exc:
             return 'prompt', str(exc), (SUMMARY,)
     try:
         changes = revision_input.normalized(scope.get('changes', ()), terms, doc['start'], doc['end'])
         result = reporting.compare(doc, base, terms, recheck=scope['recheck'], amount=amount,
                                    target=target, max_ordinary=ordinary, changes=changes, payout_moves=moves,
-                                   pause_reference=saved_pause if pause_view else None, notice=notice)
+                                   pause_reference=saved_pause if pause_view else None, notice=notice, notice_search=notice_search)
     except ValueError as exc:
         return 'prompt', str(exc), (CLEAR_CHANGES,) if scope.get('changes') else ()
+    if notice_search is not None and scope.get('notice_search_models'):
+        from clicomap.reporting.forecast_advance_models import build
+
+        try:
+            result['notice_search'] = build(doc, base, result, notice_search=notice_search)
+        except ValueError as exc:
+            return 'prompt', str(exc), (notice_search_input.BASELINE,)
+    if notice_search is not None and scope.get('notice_search_diagnosis'):
+        result['notice_search']['diagnosis'] = True
     if pause_available:
         result['pause_available'] = True
     if focus:
@@ -456,7 +487,59 @@ def resolve(doc, base, scope, checked_amount):
     return 'advance', result, ()
 
 
+def _gap_words(row):
+    parts = []
+    if row['high_gap']:
+        parts.append(f'고농도 {row["high_gap"]}일 부족')
+    if row['ordinary_excess']:
+        parts.append(f'평상시 {row["ordinary_excess"]}일 초과')
+    return ', '.join(parts)
+
+
 def summarize(result):
+    if search := result.get('notice_search'):
+        from clicomap.reporting.forecast_notice_search import OBJECTIVES, diagnostic_case
+
+        count, feasible = len(search['rows']), search['feasible']
+        models = len(search.get('models', ()))
+        common = f'{models}개 예보 모두에서 ' if models else ''
+        if search.get('diagnosis'):
+            index = diagnostic_case(search)
+            row = search['rows'][index]
+            if row['feasible']:
+                return f'검토한 조합 {count}개 모두 {common}목표를 충족했습니다.'
+            if models:
+                from clicomap.reporting.forecast_action_rule_replay import short_model
+
+                reasons = [f'{short_model(model)} {_gap_words(item)}' for model, item in row['by_model'].items()
+                           if not item['feasible']]
+            else:
+                reasons = [_gap_words(row)]
+            return (f'{count}개 중 {feasible}개가 {common}목표를 충족했습니다. '
+                    f'조합 {index + 1}의 차이는 ' + ' · '.join(reasons) + '입니다.')
+        if not feasible:
+            message = f'지정한 공지일 조합 {count}개 중 {common}대응 조건을 충족한 조합이 없습니다.'
+            options = search['relaxations']
+            if len(options) == 1:
+                row = options[0]
+                edits = []
+                if row['high_gap']:
+                    edits.append(f'고농도 최소 대응을 {row["min_high"]}일로 낮추고')
+                if row['ordinary_excess']:
+                    edits.append(f'평상시 대응 상한을 {row["max_ordinary"]}일로 높이고')
+                limits = ' '.join(edits).removesuffix('고')
+                return f'{message} {limits}면 같은 후보 중 {row["count"]}개가 조건을 충족합니다.'
+            return f'{message} 조건 조정 화면에서 최소 변경안 {len(options)}개를 비교할 수 있습니다.'
+        objective = search['settings'].objective
+        if objective is None:
+            return f'공지일 조합 {count}개를 비교했습니다. {common}조건을 충족한 조합은 {feasible}개입니다.'
+        row = search['rows'][0]
+        if models:
+            return (f'{count}개 중 {feasible}개가 {common}조건을 충족했습니다. '
+                    f'{OBJECTIVES[objective]} 기준으로 동률인 조합은 {search["tied"]}개입니다. '
+                    f'첫 조합에서 예보별 고농도 대응은 최소 {row["high"]}일이고 취소 비용은 최대 {row["fee_krw"]:,}원입니다.')
+        return (f'{count}개 중 {feasible}개가 조건을 충족했습니다. {OBJECTIVES[objective]} 기준의 조합은 {search["tied"]}개입니다. '
+                f'첫 조합은 고농도 {row["high"]}일, 평상시 {row["ordinary"]}일에 대응하고 취소 비용은 {row["fee_krw"]:,}원입니다.')
     if review := result.get('model_review'):
         if day := review.get('focus'):
             action = RESPONSE_ACTIONS.get(review.get('focus_action'), '')

@@ -97,6 +97,11 @@ def _payout_day(methods, value, day):
 def render(value, identity):
     from .conversation_workspace import _queue
 
+    if 'notice_search' in value:
+        from .forecast_notice_search_view import render as render_search
+
+        render_search(value, identity)
+        return
     if review := value.get('model_review'):
         from .forecast_advance_models_view import render as render_models
 

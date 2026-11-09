@@ -119,15 +119,21 @@ def requested(text, choice):
     previous = previous or {}
     has_revision = 'advance' in previous and (advance_input.revision_input.header(query) or advance_input.refund_input.requested(query)
                                               or advance_input.payout_input.requested(query) or query == advance_input.payout_input.CLEAR
-                                              or advance_input.notice_input.requested(query, previous['advance'].get('notice_query')))
+                                              or advance_input.notice_input.requested(query, previous['advance'].get('notice_query'))
+                                              or advance_input.notice_search_input.requested(query, previous['advance'].get('notice_search_query'))
+                                              or advance_input.notice_search_input.compares_models(query)
+                                              or (previous['advance'].get('notice_search_query')
+                                                  and advance_input.notice_search_input.asks_diagnosis(query))
+                                              or query == advance_input.notice_search_input.BASELINE)
     if 'action_clocks' in previous and (query == advance_input.OPEN or previous.get('view') == 'advance' or has_revision):
         advance = advance_input.requested(query, previous)
         if advance is None and previous.get('advance', {}).get('notice_query') and (detail := _notice_date(query)):
-            advance = {**previous['advance'], 'notice_models': True, 'focus_date': None, 'notice_focus_action': None, **detail}
+            advance = {**previous['advance'], 'notice_models': True, 'notice_search_query': None,
+                       'focus_date': None, 'notice_focus_action': None, **detail}
         if advance is None and (match := _DATE.fullmatch(query)):
             date_scope = _date_scope(match)
             advance = {**previous['advance'], 'issue': date_scope['issue'],
-                       'focus_date': date_scope.get('focus_date'), 'notice_focus_action': None}
+                       'focus_date': date_scope.get('focus_date'), 'notice_focus_action': None, 'notice_search_query': None}
         if advance is not None:
             settings = {**previous, 'view': 'advance', 'issue': None, 'advance': advance}
             return dict(action_rule_review=settings, previous_choice=root)

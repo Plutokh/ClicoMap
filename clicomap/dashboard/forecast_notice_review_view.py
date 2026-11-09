@@ -6,6 +6,7 @@ import streamlit as st
 
 from clicomap.assistant.forecast_advance_input import SUMMARY
 from clicomap.assistant.forecast_advance_notice_input import MODELS
+from clicomap.assistant.forecast_notice_search_input import OPEN as NOTICE_SEARCH
 from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
 from clicomap.reporting.forecast_notice_review import SIDES, matches_day
 
@@ -129,8 +130,9 @@ def render(value, identity):
         st.caption('취소 비용은 백만 원입니다. 중단일이 겹치면 해당 조치에 먼저 적용되는 공지를 사용합니다.')
     else:
         _summary(review, value['target'])
-    download, models, back = st.columns(3)
+    download, models, dates, back = st.columns(4)
     download.download_button('CSV 저장', export(review, focus), 'forecast-pause-notice.csv', 'text/csv',
                              key='notice_review_csv_' + identity, on_click='ignore')
     models.button('예보별로 보기', key='notice_review_models_' + identity, on_click=_queue, args=(MODELS,))
+    dates.button('공지일 후보', key='notice_review_search_' + identity, on_click=_queue, args=(NOTICE_SEARCH,))
     back.button(SUMMARY, key='notice_review_back_' + identity, on_click=_queue, args=(SUMMARY,))

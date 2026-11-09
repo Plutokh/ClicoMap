@@ -184,7 +184,9 @@ def render(doc, choice, seal, context):
     if scope['view'] == 'advance':
         advance = scope['advance']
         heading = intake.advance_input.OPEN
-        if advance.get('notice_query'):
+        if advance.get('notice_search_query'):
+            heading = intake.advance_input.notice_search_input.OPEN
+        elif advance.get('notice_query'):
             heading = (intake.advance_input.notice_input.MODELS if advance.get('notice_models')
                        else '중단 공지 시점 비교')
         elif pause := advance.get('pause_view'):
