@@ -10,7 +10,8 @@ from itertools import combinations
 import math
 import numpy as np
 from scipy.optimize import Bounds,LinearConstraint,milp
-from clicomap.planning.portfolio_optimizer import solve,_NATIVE_MILP_LOCK
+from clicomap.planning.portfolio_optimizer import solve
+from .native_milp import run_milp
 
 VERSION='support_requirements_integer_v1'
 
@@ -45,11 +46,10 @@ def requirements(actions,cases,*,primary,minimum_kg,allow_mix=True,budget_limit=
             upper=[np.inf if a['capacity'] is None else a['capacity'] for a in chosen]
             candidate=None
             for presolve in (True,False):
-                with _NATIVE_MILP_LOCK:
-                    outcome=milp(c=np.array(prices,dtype=float)/gcd,integrality=np.ones(size),
-                        bounds=Bounds(np.ones(size),upper),
-                        constraints=LinearConstraint(np.array(matrix),lower,np.full(len(lower),np.inf)),
-                        options=dict(mip_rel_gap=0.,time_limit=20.,presolve=presolve))
+                outcome=run_milp(milp,c=np.array(prices,dtype=float)/gcd,integrality=np.ones(size),
+                    bounds=Bounds(np.ones(size),upper),
+                    constraints=LinearConstraint(np.array(matrix),lower,np.full(len(lower),np.inf)),
+                    options=dict(mip_rel_gap=0.,time_limit=20.,presolve=presolve),serialize=True)
                 if outcome.status==2:
                     if presolve:continue
                     break
