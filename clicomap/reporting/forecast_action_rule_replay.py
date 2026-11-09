@@ -8,12 +8,15 @@ from clicomap.planning.forecast_decision import (
 from clicomap.planning.forecast_operating_days import is_open
 from clicomap.planning.regional_forecast_focus import METHODS
 
+from .forecast_review import score
 from .forecast_vote_budget_trace import adjusted_releases
 from .forecast_vote_replay import _plan, _saved_frames
 
 
 CUSTOM = 'custom'
 COMMON = ('point', 'upper')
+CLOCK_REFERENCE = {1: 'clock_1', 2: 'clock_2'}
+CLOCK_LABELS = {1: '전날 관측', 2: '이틀 전 관측'}
 
 
 def action_keys(doc, plan=None):
@@ -35,6 +38,11 @@ def available_models(doc, plan):
     return tuple(dict.fromkeys(row['model'] for row in doc['policy_replay']['scenarios'] if row.get('plan_id') == plan))
 
 
+def available_clock_models(doc, plan):
+    pairs = {(row['model'], row['horizon']) for row in doc['daily'] if row['region'] == doc['region']}
+    return tuple(model for model in available_models(doc, plan) if all((model, h) in pairs for h in CLOCK_REFERENCE))
+
+
 def short_model(key):
     return METHODS[key].split('·', 1)[0].strip().removeprefix('지역별 PM ').removeprefix('6지역 PM ')
 
@@ -44,28 +52,29 @@ def source_label(mapping):
 
 
 def _timings(doc):
-    horizon = doc['input_clock']['horizon']
-    return {row['model']: row['single_median_ms'] for row in doc.get('cost', {}).get('records', ())
-            if row['horizon'] == horizon}
+    return {(row['model'], row['horizon']): row['single_median_ms'] for row in doc.get('cost', {}).get('records', ())}
 
 
-def _variant_details(event, actions, fields, mapping, frames, availability, timings):
+def _variant_details(event, actions, fields, mapping, frames, availability, timings, *, quality=False):
     evidence = {}
     for action in actions:
         key = action['action']
-        model = mapping[key]
-        frame = frames[model]
+        model, horizon = mapping[key]
+        frame = frames[model, horizon]
         actual, alarm, _ = flags(frame, dict(event, **(action['trigger'] or {})), fields[key])
         allowed = np.array([is_open((availability or {}).get(key, {}), date) for date in frame.date.dt.date])
-        evidence[key] = dict(model=model, rule=fields[key], high=int(np.count_nonzero(actual & allowed)),
+        evidence[key] = dict(model=model, horizon=horizon, rule=fields[key], high=int(np.count_nonzero(actual & allowed)),
             caught=int(np.count_nonzero(actual & alarm & allowed)), ordinary=int(np.count_nonzero(~actual & allowed)),
             false_alarms=int(np.count_nonzero(~actual & alarm & allowed)))
+        if quality:
+            metrics = score(frame, allowed)
+            evidence[key].update(mae=metrics['mae'], interval_score=metrics['interval_score'])
     measured = [timings.get(model) for model in dict.fromkeys(mapping.values())]
-    return dict(action_models=mapping, threshold_evidence=evidence,
+    return dict(action_models={key: pair[0] for key, pair in mapping.items()}, threshold_evidence=evidence,
                 compute_ms=sum(measured) if all(value is not None for value in measured) else None)
 
 
-def review(doc, *, models, required, rules, plan=None, amount=None, action_models=None):
+def review(doc, *, models, required, rules, plan=None, amount=None, action_models=None, action_clocks=None):
     request = doc['policy_replay']['request']
     plan_id, label, actions, mode, funding, releases, availability = _plan(doc, plan)
     keys = tuple(row['action'] for row in actions)
@@ -77,14 +86,27 @@ def review(doc, *, models, required, rules, plan=None, amount=None, action_model
     if action_models is not None and (not isinstance(action_models, dict) or required != 1 or set(action_models) != set(keys)
                                       or set(action_models.values()) != set(models)):
         raise ValueError('각 조치에 저장된 단독 예보를 하나씩 지정해 주세요.')
-    frames = _saved_frames(doc, models)
-    lead, *others = frames.values()
-    if action_models is None:
+    horizon = doc['input_clock']['horizon']
+    by_horizon = {horizon: _saved_frames(doc, models)}
+    lead, *others = by_horizon[horizon].values()
+    if action_clocks is not None:
+        if (action_models is None or not isinstance(action_clocks, dict) or set(action_clocks) != set(keys)
+                or any(type(h) is not int or h not in CLOCK_REFERENCE for h in action_clocks.values())):
+            raise ValueError('모든 조치에 사용할 예보와 마지막 관측일을 지정해 주세요.')
+        if not set(models) <= set(available_clock_models(doc, plan_id)):
+            raise ValueError('전날과 이틀 전 관측을 모두 보관한 예보를 선택해 주세요.')
+        other = 3 - horizon
+        by_horizon[other] = _saved_frames(doc, models, horizon=other)
+        options = {key: (rules, {action: (model, h) for action, model in action_models.items()})
+                   for h, key in CLOCK_REFERENCE.items()}
+        options[CUSTOM] = (rules, {action: (action_models[action], action_clocks[action]) for action in keys})
+    elif action_models is None:
         options = {key: (dict.fromkeys(keys, key), None) for key in COMMON}
-        options[CUSTOM] = ({key: rules[key] for key in keys}, None)
+        options[CUSTOM] = (rules, None)
     else:
-        options = {model: (rules, dict.fromkeys(keys, model)) for model in models}
-        options[CUSTOM] = (rules, {key: action_models[key] for key in keys})
+        options = {model: (rules, dict.fromkeys(keys, (model, horizon))) for model in models}
+        options[CUSTOM] = (rules, {key: (action_models[key], horizon) for key in keys})
+    frames = {(model, h): frame for h, group in by_horizon.items() for model, frame in group.items()}
     budget = request['budget_krw']
     allocation = 'exclusive' if mode == 'exclusive' else 'parallel'
     base_rule = doc['decision']['rule']
@@ -100,19 +122,27 @@ def review(doc, *, models, required, rules, plan=None, amount=None, action_model
     timings = _timings(doc) if action_models is not None else {}
     for key, (mapping, sources) in options.items():
         assigned = {action: frames[model] for action, model in sources.items()} if sources else None
+        clocks = {action: pair[1] for action, pair in sources.items()} if action_clocks is not None else None
         stats, daily = replay_portfolio(lead, doc['decision'], budget, base_rule, actions, allocation,
             funding=funding, releases=releases, availability=availability,
             agreement=(others, required) if others and sources is None else None,
-            action_rules=mapping, record_cash=True, action_frames=assigned)
+            action_rules=mapping, record_cash=True, action_frames=assigned, action_horizons=clocks)
         if sources is None:
             title = rule_label(mapping) if key == CUSTOM else f'모두 {RESPONSE_RULES[key]}'
             evidence = {}
         else:
-            title = source_label(sources) if key == CUSTOM else f'모두 {short_model(key)}'
-            evidence = _variant_details(doc['decision'], actions, mapping, sources, frames, availability, timings)
+            evidence = _variant_details(doc['decision'], actions, mapping, sources, frames, availability, timings,
+                                        quality=clocks is not None)
+            if clocks is None:
+                title = source_label(evidence['action_models']) if key == CUSTOM else f'모두 {short_model(key)}'
+            else:
+                title = (' · '.join(f'{RESPONSE_ACTIONS[action]} {CLOCK_LABELS[h]}' for action, h in clocks.items())
+                         if key == CUSTOM else f'모두 {CLOCK_LABELS[next(iter(clocks.values()))]}')
         ledger[key] = dict(label=title, rules=mapping, stats=stats, daily=daily, **evidence)
     selected = '조치마다 지정한 예보' if action_models is not None else selection_label(models, required)
-    return dict(plan=label, plan_id=plan_id, selected=selected, action_models=action_models,
+    return dict(plan=label, plan_id=plan_id, selected=selected, action_models=action_models, action_clocks=action_clocks,
+                clock_reference=CLOCK_REFERENCE[horizon] if action_clocks is not None else None,
+                threshold_reference_horizon=horizon,
                 models=models, required=required, variants=ledger, budget=budget, budget_request=budget_request,
                 base_rule=base_rule, actions=keys, event_label=decision_label(doc['decision']),
                 action_triggers={row['action']: response_trigger_label(doc['decision'], row) for row in actions})
@@ -142,7 +172,9 @@ def changed_dates(result, reference):
     before = result['variants'][reference]['daily']
     after = result['variants'][CUSTOM]['daily']
     for a, b in zip(before, after, strict=True):
-        identity = ('date', 'observed', 'observed_event', 'latest_observation_date')
+        identity = ('date', 'observed', 'observed_event')
+        if result.get('action_clocks') is None:
+            identity += ('latest_observation_date',)
         if any(a[key] != b[key] for key in identity):
             raise ValueError('두 기준에 같은 관측 날짜와 자료 시점이 필요합니다.')
         left = tuple(key for key, value in a['actions'].items() if value == 'responded')
@@ -164,6 +196,7 @@ def date_evidence(result, reference, row, action):
                           forecast=ledger.get('action_forecasts', {}).get(action),
                           field=variant['rules'][action], votes=votes,
                           required=required if votes is not None else None,
+                          as_of=ledger.get('action_observation_dates', {}).get(action, ledger.get('latest_observation_date')),
                           available=ledger['action_cash'].get(action, {}).get('available_krw')))
     changed = (sides[0]['status'] == 'responded') != (sides[1]['status'] == 'responded')
     non_response = next((side['status'] for side in sides if side['status'] != 'responded'), None)

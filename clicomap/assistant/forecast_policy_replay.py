@@ -152,7 +152,7 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     if opening_budget is not None:
         update('rules', [rule for rule in RULES if rule in opening_budget['budget_rules']])
     if (action_draft and 'rules' not in fields
-            and ('action_models' not in action_draft or action_draft['rules'] or action_draft['blocked'])):
+            and (not {'action_models', 'action_clocks'} & action_draft.keys() or action_draft['rules'] or action_draft['blocked'])):
         # The common point comparison is a reference for the signed replay.
         # The actual action choices are applied only after their own checks.
         update('rules', ['point'])
@@ -230,6 +230,10 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
             if len(models)==1 and not comparison_requested and re.search(r'만\s*(?:볼|보여|봐|비교|써|사용|선택)|만[.!?]?$',text):
                 fields.pop('model_comparison',None)
     setting,clock_issue=(None,None) if compare_clock else _clock(release_text,fields.get('clock'))
+    if (not setting and not clock_issue and action_draft and 'clock' not in fields
+            and (action_draft.get('action_clocks') or 'advance' in action_draft)):
+        from clicomap.planning.forecast_input_clock import DEFAULT as CLOCK_DEFAULT
+        setting = dict(CLOCK_DEFAULT, horizon=1)
     update('clock',setting,clock_issue)
     budget,budget_issue=read_cost(budget_text,BUDGET_LABEL)
     update('budget_krw',budget,budget_issue)
@@ -265,7 +269,8 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     if prompt:return say(state,prompt,choices)
     if action_draft:
         from .forecast_action_rule_opening import prompt as action_rule_prompt
-        action_prompt_text, options = action_rule_prompt(action_draft, fields['action_ids'], fields.get('allocation'), fields['rules'])
+        action_prompt_text, options = action_rule_prompt(
+            action_draft, fields['action_ids'], fields.get('allocation'), fields['rules'], fields.get('action_costs'))
         if action_prompt_text:
             return say(state, action_prompt_text, options)
     selected=fields.get('models')

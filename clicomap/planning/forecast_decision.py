@@ -213,11 +213,16 @@ def response_trigger_label(event,action):
     return label(dict(event,**(action['trigger'] or {})))
 
 
-def _aligned_forecasts(ordered, others):
+def _aligned_forecasts(ordered, others, *, shared_clock=True):
     frames = [ordered, *(frame.sort_values('date') for frame in others)]
-    fields = ['date', 'horizon', 'observed', 'previous']
+    fields = ['date', 'observed', 'previous']
+    if shared_clock:
+        fields.append('horizon')
+    elif 'training_p80' in ordered:
+        fields.append('training_p80')
     dates = ordered[fields].reset_index(drop=True)
-    if ordered['date'].duplicated().any() or any(not frame[fields].reset_index(drop=True).equals(dates) for frame in frames[1:]):
+    if ordered['date'].duplicated().any() or any(
+            not set(fields) <= set(frame) or not frame[fields].reset_index(drop=True).equals(dates) for frame in frames[1:]):
         raise ValueError('예보 비교에는 같은 날짜·관측값·자료 시점의 보관 기록이 필요합니다.')
     return frames
 
@@ -235,7 +240,8 @@ def _agreement_flags(ordered, event, actions, agreement, rules):
 
 
 def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None, releases=None,
-                     availability=None, agreement=None, record_cash=False, action_rules=None, action_frames=None):
+                     availability=None, agreement=None, record_cash=False, action_rules=None, action_frames=None,
+                     action_horizons=None):
     """Dispatch from the forecast and released balances, then score against observations."""
     ordered = frame.sort_values('date')
     actual, _, _ = flags(ordered, event, rule)
@@ -246,12 +252,20 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
                 or any(value not in RESPONSE_RULES for value in action_rules.values())):
             raise ValueError('각 조치의 경보 기준을 확인해 주세요.')
         rules = [action_rules[key] for key in keys]
+    if action_horizons is not None and (action_frames is None or not isinstance(action_horizons, dict)
+            or set(action_horizons) != set(keys) or any(type(h) is not int or h not in (1, 2) for h in action_horizons.values())):
+        raise ValueError('모든 조치의 마지막 관측을 전날 또는 이틀 전으로 지정해 주세요.')
     if action_frames is None:
         signals = [ordered] * len(keys)
     else:
         if agreement is not None or not isinstance(action_frames, dict) or set(action_frames) != set(keys):
             raise ValueError('합의 방식과 조치별 단독 예보 중 하나를 사용하고 각 조치에 예보를 지정해 주세요.')
-        signals = _aligned_forecasts(ordered, [action_frames[key] for key in keys])[1:]
+        signals = _aligned_forecasts(ordered, [action_frames[key] for key in keys],
+                                     shared_clock=action_horizons is None)[1:]
+        if action_horizons is not None and any(
+                not source['horizon'].eq(action_horizons[key]).all()
+                for key, source in zip(keys, signals, strict=True)):
+            raise ValueError('조치에 지정한 마지막 관측일과 보관 예보가 다릅니다.')
     votes = None
     if agreement is None:
         issued = [flags(source, dict(event, **(action['trigger'] or {})), selected)[1]
@@ -345,6 +359,9 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
         if action_values is not None:
             record.pop('forecast')
             record['action_forecasts'] = {key: float(values[i]) for key, values in action_values.items()}
+        if action_horizons is not None:
+            record['action_observation_dates'] = {key: (target-timedelta(days=h)).isoformat()
+                                                  for key, h in action_horizons.items()}
         if votes is not None:
             record.pop('forecast')
             record['votes'] = {action['action']: int(count[i]) for action, count in zip(actions, votes, strict=True)}

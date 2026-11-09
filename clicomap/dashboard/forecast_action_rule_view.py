@@ -6,7 +6,7 @@ import streamlit as st
 
 from clicomap.assistant import forecast_action_rule_question as intake
 from clicomap.planning.documents import fingerprint
-from clicomap.planning.forecast_decision import RESPONSE_ACTIONS, RESPONSE_RULES
+from clicomap.planning.forecast_decision import RESPONSE_ACTIONS, RESPONSE_RULES, label as decision_label
 from clicomap.reporting.forecast_action_rule_replay import CUSTOM, date_evidence
 from clicomap.reporting.forecast_vote_budget import outcome_at_budget, outcome_status
 
@@ -31,7 +31,8 @@ def report(status, value, context):
                    '공통 집행 가능액(원)', '조치별 집행 가능액(원)', '공통 당일 집행액(원)', '조치별 당일 집행액(원)',
                    '사용 가능 관측일', '공통 실측 분류 기준', '조치 발동 기준', '조치 하루 비용(원)', '조치 변경 근거',
                    '공통 경보 값 종류', '공통 경보 값(µg/m³)', '공통 동의 수', '공통 필요 동의 수',
-                   '조치별 경보 값 종류', '조치별 경보 값(µg/m³)', '조치별 동의 수', '조치별 필요 동의 수']
+                   '조치별 경보 값 종류', '조치별 경보 값(µg/m³)', '조치별 동의 수', '조치별 필요 동의 수',
+                   '조치별 사용 가능 관측일']
         writer.writerow([*base, *headers])
         reference = result['variants'][value['reference']]
         configured = result['variants'][CUSTOM]
@@ -46,8 +47,8 @@ def report(status, value, context):
                 writer.writerow([*common, result['budget'], *labels, row['date'], row['observed'], '예' if row['event'] else '아니요',
                     RESPONSE_ACTIONS[key], _REASON[before['actions'][key]], _REASON[after['actions'][key]],
                     before['action_cash'].get(key, {}).get('available_krw'), after['action_cash'].get(key, {}).get('available_krw'),
-                    before['spent_krw'], after['spent_krw'], before['latest_observation_date'], result['event_label'],
-                    evidence['trigger'], evidence['cost'], _REASON.get(evidence['cause'], ''), *signals])
+                    before['spent_krw'], after['spent_krw'], evidence['before']['as_of'], result['event_label'],
+                    evidence['trigger'], evidence['cost'], _REASON.get(evidence['cause'], ''), *signals, evidence['after']['as_of']])
     elif status == 'summary':
         writer.writerow([*base, '경보 기준', '예산 한도(원)', '관측 고농도일', '고농도 대응일', '평상시 대응일', '가정 집행액(원)'])
         for row in result['variants'].values():
@@ -82,7 +83,7 @@ def _summary(result):
 
 def _budget(value):
     budget, current = value['budget'], value['current']
-    custom_label = '조치별 예보' if value['result']['action_models'] is not None else '조치별 기준'
+    custom_label = intake.configured_label(value['result'])
     if budget['target'] is not None:
         goal = f'고농도일 {budget["target"]}일 이상'
         if budget['max_ordinary'] is not None:
@@ -108,14 +109,17 @@ def _budget(value):
         st.caption(f'{budget["final_payment"]} 공통 지급액만 조정 · 전체 구간은 CSV에 있습니다.')
 
 
-def _date_cell(side):
+def _date_cell(side, show_as_of):
     available = f' · 가능 {_won(side["available"])}' if side['available'] is not None else ''
-    return f'{_REASON[side["status"]]} · {intake.date_signal(side)}{available}'
+    last_obs = f' · 관측 {side["as_of"][5:]}까지' if show_as_of else ''
+    return f'{_REASON[side["status"]]} · {intake.date_signal(side)}{last_obs}{available}'
 
 
 def _date_details(value):
     day, result = value['focus'], value['result']
-    st.caption(f'{day["date"]} 실측 {day["observed"]:.2f}µg/m³ · 사용 관측 {day["latest_observation_date"]}까지')
+    show_as_of = result['action_clocks'] is not None
+    observation = f' · 사용 관측 {day["latest_observation_date"]}까지' if not show_as_of else ''
+    st.caption(f'{day["date"]} 실측 {day["observed"]:.2f}µg/m³{observation}')
     reference = result['variants'][value['reference']]['label']
     st.caption(f'{reference}와 비교 · 실측 고농도 {result["event_label"]} · 예산 {_won(result["budget"])}')
     if not value['rows']:
@@ -124,7 +128,7 @@ def _date_details(value):
     row, = value['rows']
     evidence = {action: date_evidence(result, value['reference'], row, action) for action in result['actions']}
     _table([{'조치 · 발동 기준': f'{RESPONSE_ACTIONS[action]} · {proof["trigger"]} · {_won(proof["cost"])}',
-             '공통': _date_cell(proof['before']), '조치별': _date_cell(proof['after'])}
+             '공통': _date_cell(proof['before'], show_as_of), '조치별': _date_cell(proof['after'], show_as_of)}
             for action, proof in evidence.items() if proof['changed']], label='날짜별 예보와 집행 근거')
 
 
@@ -171,8 +175,13 @@ def render(doc, choice, seal, context):
 
     identity = seal[:12] + '_' + fingerprint(choice)[:8]
     title, back = st.columns([3, 2], vertical_alignment='center')
-    model_view = 'action_models' in choice['action_rule_review']
-    title.subheader('조치별 예보 비교' if model_view else '조치별 경보 기준')
+    scope = choice['action_rule_review']
+    clock_view = 'action_clocks' in scope
+    model_view = 'action_models' in scope
+    if clock_view:
+        context = f'{doc["region_name"]} · {doc["start"]}–{doc["end"]} · {decision_label(doc["decision"])}'
+    heading = intake.clock_input.OPEN if clock_view else '조치별 예보 비교' if model_view else '조치별 경보 기준'
+    title.subheader(intake.advance_input.OPEN if scope['view'] == 'advance' else heading)
     back.button('이전 결과', key='action_rule_back_' + identity, on_click=_queue, args=(intake.BACK,), width='stretch')
     st.caption(context)
     status, value, choices = intake.resolve(doc, choice)
@@ -182,8 +191,12 @@ def render(doc, choice, seal, context):
             for index, label in enumerate(choices):
                 st.button(label, key=f'action_rule_confirm_{identity}_{index}', on_click=_queue, args=(label,))
         return
+    if status == 'advance':
+        from .forecast_advance_view import render as render_advance
+        render_advance(value, identity)
+        return
     result = value if status == 'summary' else value['result']
-    if model_view:
+    if model_view or clock_view:
         from .forecast_action_source_view import render as render_sources
         render_sources(status, value, context, identity)
         return
@@ -209,3 +222,5 @@ def render(doc, choice, seal, context):
         st.button('대응·비용 비교', key='action_rule_summary_' + identity, on_click=_queue, args=(intake.SUMMARY,), width='stretch')
     st.download_button('CSV 저장', report(status, value, context), f'forecast-action-rules-{status}.csv',
                        'text/csv', key='action_rule_csv_' + identity, on_click='ignore')
+    if status == 'summary':
+        st.button('조치별 관측 시점', key='action_rule_clock_' + identity, on_click=_queue, args=(intake.clock_input.OPEN,))

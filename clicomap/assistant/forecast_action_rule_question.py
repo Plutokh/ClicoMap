@@ -7,7 +7,9 @@ from clicomap.planning.regional_forecast_focus import METHODS
 from clicomap.reporting import forecast_action_rule_replay as replay
 from clicomap.reporting.forecast_vote_budget import budget_domain, outcome_at_budget
 
+from . import forecast_action_clock_input as clock_input
 from . import forecast_action_forecast_input as source_input
+from . import forecast_advance_input as advance_input
 from .forecast_policy_budget_question import CONFIRM_LAST, CONFIRM_SHARED
 from .forecast_replay_diagnostics import MISSED_REASONS
 from .forecast_replay_actions import ACTION_PATTERN
@@ -97,6 +99,30 @@ def requested(text, choice):
     if re.search(r'새\s*질문|처음부터|다른\s*정책', query):
         return None
     previous = previous or {}
+    if 'action_clocks' in previous and (query == advance_input.OPEN or previous.get('view') == 'advance'):
+        advance = advance_input.requested(query, previous)
+        if advance is None and (match := _DATE.fullmatch(query)):
+            date_scope = _date_scope(match)
+            advance = {**previous['advance'], 'issue': date_scope['issue'],
+                       'focus_date': date_scope.get('focus_date')}
+        if advance is not None:
+            settings = {**previous, 'view': 'advance', 'issue': None, 'advance': advance}
+            return dict(action_rule_review=settings, previous_choice=root)
+    clock = clock_input.requested(query)
+    if query == clock_input.OPEN or clock is not None:
+        settings = {**previous, 'view': 'summary', 'focus_date': None, 'issue': None}
+        settings.setdefault('rules', {})
+        settings.setdefault('action_clocks', {})
+        if clock is not None:
+            clocks, early = clock
+            if not clocks:
+                settings['issue'] = '각 조치에 마지막으로 쓸 관측일을 전날 또는 이틀 전 중 하나로 알려주세요.'
+            else:
+                settings['action_clocks'] = {**settings['action_clocks'], **clocks}
+                settings['early_commitment'] = early or settings.get('early_commitment', False)
+                if early:
+                    settings['confirm_service_date'] = False
+        return dict(action_rule_review=settings, previous_choice=root)
     if query == source_input.OPEN:
         settings = {**previous, 'action_models': previous.get('action_models', {}), 'view': 'summary', 'issue': None}
         settings.setdefault('rules', {})
@@ -125,12 +151,16 @@ def requested(text, choice):
     if not previous:
         return None
     delta = None
-    if query == source_input.USE:
+    if query == clock_input.USE_SERVICE_DATE and 'action_clocks' in previous:
+        delta = dict(confirm_service_date=True, issue=None)
+    elif query == clock_input.COMMITMENT and 'action_clocks' in previous:
+        delta = dict(confirm_service_date=False, explain_commitment=True, issue=None)
+    elif query == source_input.USE:
         delta = dict(model_mode_pending=False)
     elif query == USE_SINGLE:
         delta = dict(model_mode_pending=False, use_single=True)
     elif query == USE_AGREEMENT:
-        previous = {key: val for key, val in previous.items() if key != 'action_models'}
+        previous = {key: val for key, val in previous.items() if key not in ('action_models', 'action_clocks', 'advance')}
         delta = dict(model_mode_pending=False, use_single=False, model=None, view='summary')
     elif query == SUMMARY:
         delta = dict(view='summary', issue=None)
@@ -141,8 +171,12 @@ def requested(text, choice):
         delta = dict(view='dates', focus_date=None, issue=None)
     elif match := _DATE.fullmatch(query):
         delta = _date_scope(match)
-    elif 'action_models' in previous and query in (source_input.SKILL, '경보 성능도 비교해줘'):
-        delta = dict(view='skill')
+    elif ('action_models' in previous or 'action_clocks' in previous) and query in (source_input.SKILL, '경보 성능도 비교해줘'):
+        delta = dict(view='skill', issue=None)
+    elif 'action_clocks' in previous and query in (clock_input.ACCURACY, '예측 오차도 비교해줘', '오차와 예측구간도 보여줘'):
+        delta = dict(view='accuracy', issue=None)
+    elif 'action_clocks' in previous and query in clock_input.REFERENCES:
+        delta = dict(view='dates', reference=clock_input.REFERENCES[query], focus_date=None, issue=None)
     elif 'action_models' in previous and (source := source_input.reference(query)):
         delta = dict(view='dates', reference=source, focus_date=None, issue=None)
     elif query == MINIMUM:
@@ -192,36 +226,73 @@ def resolve(doc, choice):
         if len(keys) < 2:
             raise ValueError('조치별 기준을 비교하려면 조치 두 개 이상을 같은 시행안에 넣어 주세요.')
         action_models = scope.get('action_models')
+        action_clocks = scope.get('action_clocks')
         rules = scope['rules']
         saved_rules = doc['policy_replay']['request']['rules']
-        if action_models is not None and scope.get('model_mode_pending'):
+        if action_clocks is not None and scope.get('early_commitment') and not scope.get('confirm_service_date'):
+            if scope.get('explain_commitment'):
+                return 'prompt', clock_input.COMMITMENT_NOTE, (clock_input.USE_SERVICE_DATE,)
+            return 'prompt', clock_input.REQUEST_SCOPE, (clock_input.USE_SERVICE_DATE, clock_input.COMMITMENT)
+        if action_models is not None and scope.get('model_mode_pending') and action_clocks is None:
             return ('prompt', '조치마다 지정한 예보와 예보 합의 중 어느 방식을 사용할까요?',
                     (source_input.USE, USE_AGREEMENT))
-        if action_models is not None and len(saved_rules) == 1 and saved_rules[0] in replay.COMMON:
+        if (action_models is not None or action_clocks is not None) and len(saved_rules) == 1 and saved_rules[0] in replay.COMMON:
             rules = {**dict.fromkeys(keys, saved_rules[0]), **rules}
         if set(rules) - set(keys) or (action_models is not None and set(action_models) - set(keys)):
             names = ' · '.join(RESPONSE_ACTIONS[key] for key in keys)
             raise ValueError(f'현재 시행안의 {names}에 사용할 경보 기준을 알려주세요.')
+        if action_clocks is not None:
+            if set(action_clocks) - set(keys):
+                raise ValueError('현재 시행안에 포함된 조치의 관측 시점만 지정해 주세요.')
+            missing_clock = next((key for key in keys if key not in action_clocks), None)
+            if missing_clock:
+                name = RESPONSE_ACTIONS[missing_clock]
+                return 'prompt', f'{name}에는 어느 날까지의 관측을 사용할까요?', tuple(
+                    clock_input.choice(missing_clock, horizon) for horizon in replay.CLOCK_REFERENCE)
         missing = next((key for key in keys if key not in rules), None)
         if missing:
             name = RESPONSE_ACTIONS[missing]
             return 'prompt', f'{name}에는 어느 경보 기준을 사용할까요?', tuple(
                 f'{name} {RESPONSE_RULES[key]}' for key in replay.COMMON)
-        if action_models is None:
+        if action_clocks is not None and action_models is None:
+            available = replay.available_clock_models(doc, plan_id)
+            selected = scope.get('model')
+            if selected not in available:
+                if len(available) != 1 or previous.get('forecast_vote') or selected:
+                    if not available:
+                        text = '이 시행안에는 두 관측 시점에 공통인 예보가 없습니다. 예보를 추가해 주세요.'
+                    elif selected:
+                        text = '지정한 예보는 두 관측 시점에 공통으로 보관되어 있지 않습니다. 아래 예보에서 골라 주세요.'
+                    elif previous.get('forecast_vote'):
+                        text = '두 관측 시점 비교에 사용할 단독 예보를 골라 주세요.'
+                    else:
+                        text = '두 관측 시점에 공통인 예보를 골라 주세요.'
+                    return 'prompt', text, tuple(f'예보는 {replay.short_model(model)}로' for model in available)
+                selected, = available
+            action_models = dict.fromkeys(keys, selected)
+            models, required = [selected], 1
+        elif action_models is None:
             models, required, prompt = _selection(doc, scope, previous, plan_id)
             if prompt:
                 return 'prompt', *prompt
         else:
-            available = replay.available_models(doc, plan_id)
+            available = (replay.available_clock_models(doc, plan_id) if action_clocks is not None
+                         else replay.available_models(doc, plan_id))
             missing_model = next((key for key in keys if action_models.get(key) not in available), None)
             if missing_model:
                 return 'prompt', f'{RESPONSE_ACTIONS[missing_model]}에 사용할 저장 예보를 골라 주세요.', tuple(
                     source_input.choice_label(missing_model, replay.short_model(model)) for model in available)
             models = list(dict.fromkeys(action_models[key] for key in keys))
             required = 1
-        result = replay.review(doc, models=models, required=required, rules=rules, plan=plan_id, action_models=action_models)
+        request = dict(models=models, required=required, rules=rules, plan=plan_id, action_models=action_models,
+                       action_clocks=action_clocks)
+        result = replay.review(doc, **request)
+        if scope['view'] == 'advance' and action_clocks is not None:
+            return advance_input.resolve(doc, result, scope['advance'], _checked_amount)
         if scope['view'] == 'skill' and action_models is not None:
             return 'skill', dict(result=result), ()
+        if scope['view'] == 'accuracy' and action_clocks is not None:
+            return 'accuracy', dict(result=result), ()
         if scope['view'] == 'budget':
             return _budget(result, scope['budget'])
         if scope['view'] == 'dates':
@@ -231,12 +302,11 @@ def resolve(doc, choice):
                 if prompt:
                     return 'prompt', *prompt
                 if amount != result['budget']:
-                    result = replay.review(doc, models=models, required=required, rules=rules,
-                                           plan=plan_id, amount=amount, action_models=action_models)
+                    result = replay.review(doc, amount=amount, **request)
             references = [key for key in result['variants'] if key != replay.CUSTOM]
             reference = scope.get('reference')
             if reference not in references:
-                reference = result['base_rule'] if result['base_rule'] in references else references[0]
+                reference = result['clock_reference'] or (result['base_rule'] if result['base_rule'] in references else references[0])
             return _dates(result, reference, scope.get('focus_date'))
         return 'summary', result, ()
     except ValueError as exc:
@@ -278,8 +348,11 @@ def _date_answer(value):
         if cause in ('budget', 'release'):
             reason = f'집행 가능액 {side["available"]:,}원이 하루 비용 {evidence["cost"]:,}원보다 적었습니다'
         change = '추가됐습니다' if after['status'] == 'responded' else '빠졌습니다'
+        clocks = (f'마지막 관측은 {before["as_of"]} → {after["as_of"]}입니다. '
+                  if result.get('action_clocks') is not None else '')
         lines.append(f'{RESPONSE_ACTIONS[action]} 조치가 {change}. 발동 기준은 {evidence["trigger"]}입니다. '
                      f'공통에서 조치별로 바꾸면 {date_signal(before)} → {date_signal(after)}입니다. '
+                     + clocks
                      + (reason + '.' if cause in ('budget', 'release') else f'미대응 판정은 {reason}입니다.'))
     return ' '.join(lines)
 
@@ -313,18 +386,28 @@ def _budget(result, settings):
     return 'budget', dict(result=result, budget=value, current=current), ()
 
 
+def configured_label(result):
+    if result['action_clocks'] is not None:
+        return '조치별 관측 시점'
+    return '조치별 예보' if result['action_models'] is not None else '조치별 기준'
+
+
 def summarize(doc, choice):
     status, value, _ = resolve(doc, choice)
     if status == 'prompt':
         return value
+    if status == 'advance':
+        return advance_input.summarize(value)
     if status == 'skill':
         evidence = value['result']['variants'][replay.CUSTOM]['threshold_evidence']
         return '운영일의 경보 성능을 비교했습니다. ' + ' '.join(
             f'{RESPONSE_ACTIONS[key]}는 실측 기준일 {row["high"]}일 중 {row["caught"]}일을 잡았고 '
             f'기준 밖 경보는 {row["false_alarms"]}일입니다.' for key, row in evidence.items())
+    if status == 'accuracy':
+        return '같은 운영일의 실측을 기준으로 점예측 오차와 예측구간 점수를 비교했습니다. 두 값 모두 낮을수록 좋습니다.'
     if status == 'budget':
         methods = value['budget']['methods']
-        configured = '조치별 예보' if value['result']['action_models'] is not None else '조치별 기준'
+        configured = configured_label(value['result'])
         custom = methods[replay.CUSTOM]
         if (amount := value['current']) is not None:
             outcome = outcome_at_budget(custom, amount)
@@ -342,11 +425,15 @@ def summarize(doc, choice):
         rows = value['rows']
         result = value['result']
         reference = result['variants'][value['reference']]['label']
-        configured = '조치별 예보' if result['action_models'] is not None else '조치별 기준'
+        configured = configured_label(result)
         return (f'같은 예산 {result["budget"]:,}원에서 {reference} 대신 {configured}를 적용하면 '
                 f'{len(rows)}일의 조치가 달라집니다. 그중 관측 고농도일은 {sum(row["event"] for row in rows)}일입니다.')
     stats = value['variants'][replay.CUSTOM]['stats']
-    configured = '조치별 예보' if value['action_models'] is not None else '조치별 기준'
+    configured = configured_label(value)
+    if value['action_clocks'] is not None:
+        return (f'{value["variants"][replay.CUSTOM]["label"]}까지 사용하면, 같은 예산 {value["budget"]:,}원에서 '
+                f'고농도일 {stats["events_served"]}일과 평상시 {stats["non_events_served"]}일에 대응합니다. '
+                f'{clock_input.SCOPE}')
     return (f'같은 예산 {value["budget"]:,}원에서 {configured}로 고농도일 {stats["events_served"]}일, 평상시 '
             f'{stats["non_events_served"]}일에 대응합니다. 집행액은 {stats["spent_krw"]:,}원입니다. '
             '결과에서 공통 적용 방식과 비교할 수 있습니다.')
