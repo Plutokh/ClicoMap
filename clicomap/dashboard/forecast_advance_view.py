@@ -20,6 +20,7 @@ STATUS = {
     'service_release': '시행일에 지급 전', 'service_budget': '시행일 잔액 부족',
     'service_refund': '시행일에 환급 대기', 'service_release_refund': '시행일에 지급·환급 대기',
     'cancelled': '재확인 후 취소', 'responded': '시행',
+    'notice_cancelled': '공지 후 예약 취소', 'notice_avoided': '공지 후 예약 제외',
 }
 
 
@@ -96,10 +97,25 @@ def _payout_day(methods, value, day):
 def render(value, identity):
     from .conversation_workspace import _queue
 
+    if 'notice_search' in value:
+        from .forecast_notice_search_view import render as render_search
+
+        render_search(value, identity)
+        return
     if review := value.get('model_review'):
         from .forecast_advance_models_view import render as render_models
 
         render_models(review, identity)
+        return
+    if 'notice_review' in value:
+        from .forecast_notice_review_view import render as render_notice
+
+        render_notice(value, identity)
+        return
+    if 'pause_review' in value:
+        from .forecast_pause_review_view import render as render_pause
+
+        render_pause(value, identity)
         return
     methods = value['methods']
     rows = methods[ADVANCE]['rows']
@@ -186,7 +202,10 @@ def render(value, identity):
         else:
             st.caption(f'반환된 예약금 {_won(advanced["refunded_krw"])} · 취소 뒤 남은 비용 {_won(advanced["cancellation_cost_krw"])}')
             st.caption('재확인 또는 잔액 부족으로 취소되면 입력한 환급액을 적용합니다. 분석 시작일 전 지급액은 0원으로 두었습니다.')
-    first, second = st.columns(2)
+    options = st.columns(3 if value.get('pause_available') else 2)
+    first, second = options[:2]
+    if value.get('pause_available'):
+        options[2].button('중단 전후 비교', key='advance_pause_' + identity, on_click=_queue, args=(intake.PAUSE_COMPARISON,))
     if day:
         first.button('사전 확정 결과', key='advance_results_' + identity, on_click=_queue, args=(intake.SUMMARY,))
     else:

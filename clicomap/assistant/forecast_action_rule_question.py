@@ -33,6 +33,8 @@ _DATE = re.compile(
     r'(?:날짜\s*)?(?:근거|이유)(?:를)?\s*(?:보여\s*줘(?:요)?|보기|알려\s*줘(?:요)?)?|'
     r'확인해\s*줘(?:요)?)?[?!.]?'
 )
+_NOTICE_DATE_INTENT = re.compile(r'\s+(?:예보|모델)\s*별(?:로)?\s*(?:판정|근거|이유)(?:를|을)?'
+                                 r'\s*(?:비교(?:해\s*줘(?:요)?)?|보여\s*줘(?:요)?|보기|알려\s*줘(?:요)?)?[.!?]?$')
 ACTION_OUTCOMES = {**MISSED_REASONS, 'responded': '대응', 'priority': '조치 우선순위'}
 _FIELD = r'(?P<field>점\s*예측|예상\s*값|예측\s*상한|상한)'
 _CHOICE = r'(?:\s*기준)?(?:\s*(?:으로|로|만|을|를))?'
@@ -86,6 +88,22 @@ def _date_scope(match):
     return dict(view='dates', focus_date=chosen.isoformat() if year else chosen.isoformat()[5:], issue=None)
 
 
+def _notice_date(query):
+    if not (intent := _NOTICE_DATE_INTENT.search(query)):
+        return None
+    identity = query[:intent.start()].strip()
+    actions = list(ACTION_PATTERN.finditer(identity))
+    if len(actions) > 1:
+        return dict(issue='날짜별 판단을 비교할 조치를 한 가지 골라 주세요.')
+    action = actions[0] if actions else None
+    if action:
+        identity = (identity[:action.start()] + re.sub(r'^(?:은|는|의|를|을)', '', identity[action.end():])).strip()
+    if not (day := _DATE.fullmatch(identity)):
+        return dict(issue='예보별 판단을 비교할 시행일을 알려주세요. 예를 들어 “4월 4일 도로 살수 예보별 근거 보기”처럼 적을 수 있습니다.')
+    scope = _date_scope(day)
+    return dict(issue=scope['issue'], focus_date=scope.get('focus_date'), notice_focus_action=action.lastgroup if action else None)
+
+
 def date_signal(side):
     if side['votes'] is not None:
         return f'{RESPONSE_RULES[side["field"]]} 동의 {side["votes"]}개 (필요 {side["required"]}개)'
@@ -100,13 +118,22 @@ def requested(text, choice):
         return None
     previous = previous or {}
     has_revision = 'advance' in previous and (advance_input.revision_input.header(query) or advance_input.refund_input.requested(query)
-                                              or advance_input.payout_input.requested(query) or query == advance_input.payout_input.CLEAR)
+                                              or advance_input.payout_input.requested(query) or query == advance_input.payout_input.CLEAR
+                                              or advance_input.notice_input.requested(query, previous['advance'].get('notice_query'))
+                                              or advance_input.notice_search_input.requested(query, previous['advance'].get('notice_search_query'))
+                                              or advance_input.notice_search_input.compares_models(query)
+                                              or (previous['advance'].get('notice_search_query')
+                                                  and advance_input.notice_search_input.asks_diagnosis(query))
+                                              or query == advance_input.notice_search_input.BASELINE)
     if 'action_clocks' in previous and (query == advance_input.OPEN or previous.get('view') == 'advance' or has_revision):
         advance = advance_input.requested(query, previous)
+        if advance is None and previous.get('advance', {}).get('notice_query') and (detail := _notice_date(query)):
+            advance = {**previous['advance'], 'notice_models': True, 'notice_search_query': None,
+                       'focus_date': None, 'notice_focus_action': None, **detail}
         if advance is None and (match := _DATE.fullmatch(query)):
             date_scope = _date_scope(match)
             advance = {**previous['advance'], 'issue': date_scope['issue'],
-                       'focus_date': date_scope.get('focus_date')}
+                       'focus_date': date_scope.get('focus_date'), 'notice_focus_action': None, 'notice_search_query': None}
         if advance is not None:
             settings = {**previous, 'view': 'advance', 'issue': None, 'advance': advance}
             return dict(action_rule_review=settings, previous_choice=root)

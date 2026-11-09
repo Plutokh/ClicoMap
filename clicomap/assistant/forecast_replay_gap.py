@@ -4,7 +4,7 @@ from datetime import date, timedelta
 from clicomap.planning.forecast_advance_commitment import Terms
 from clicomap.reporting.forecast_replay_coverage import label
 
-from . import forecast_advance_payout_input as payout_input
+from . import forecast_advance_notice_input as notice_input, forecast_advance_payout_input as payout_input
 from . import forecast_advance_revision_input as revision_input
 
 
@@ -17,6 +17,12 @@ def _anchors(request, draft, start, end):
                          for window in rule.get('closed_windows', ()) for day in window},
     }
     advance = (draft or {}).get('advance', {})
+    if query := advance.get('notice_query'):
+        try:
+            notices = notice_input.resolve(query, start, end)
+        except ValueError:
+            return None
+        groups['중단 공지·시행일'] = {day for row in notices for day in (row.announced, row.start, row.end)}
     if changes := advance.get('changes'):
         terms = {key: Terms(value['lead_days'], 0, 0) for key, value in advance['terms'].items()}
         try:
@@ -50,7 +56,7 @@ def explain(gap, request, draft, window):
     prompt = f'{gap} 자료가 이어지는 구간은 {shown}{other}입니다.'
     anchors = _anchors(request, draft, *window)
     if anchors is None:
-        return prompt + ' 예약 또는 지급일 변경 조건을 함께 확인할 수 있도록 새 기간과 변경할 날짜를 알려주세요.', ()
+        return prompt + ' 공지, 예약 또는 지급일 조건을 확인할 수 있도록 새 기간과 변경할 날짜를 알려주세요.', ()
     dates = set().union(*anchors.values())
     safe = [(first, last) for first, last in ranked if all(first <= day <= last for day in dates)
             and ('schedule_comparison' not in request or any(row['date'] > first for row in request.get('releases', ())))]

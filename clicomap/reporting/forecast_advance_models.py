@@ -4,6 +4,9 @@ from clicomap.planning.regional_forecast_focus import METHODS
 
 from . import forecast_action_rule_replay as archived
 from .forecast_advance_commitment import ADVANCE, EARLY_PAYMENT, compare
+from .forecast_notice_review import DATED, EARLY, REGULAR
+from . import forecast_notice_model_evidence as notice_evidence
+from .forecast_notice_search import across_models
 from .forecast_review import score
 from .forecast_vote_replay import _saved_frames
 
@@ -19,7 +22,7 @@ def _policy(row):
     return evidence
 
 
-def build(doc, base, current):
+def build(doc, base, current, *, pause_reference=None, notice_search=None):
     horizons = sorted(set(base['action_clocks'].values()) | ({1} if current['recheck'] else set()))
     models = archived.archived_clock_models(doc, horizons)
     if len(models) < 2:
@@ -32,28 +35,51 @@ def build(doc, base, current):
                 or tuple((day.date().isoformat(), concentration) for day, concentration, _ in reference) != observed):
             raise ValueError('예보마다 평가 날짜·관측값·관측 시점이 일치해야 비교할 수 있습니다.')
     moves = [{key: row[key] for key in ('source', 'target', 'account')} for row in current.get('payout_moves', ())]
+    notices = current.get('notice_review', {}).get('notices', ())
     after_key = EARLY_PAYMENT if moves else ADVANCE
     timings = {(row['model'], row['horizon']): row['single_median_ms'] for row in doc.get('cost', {}).get('records', ())}
     rows = []
+    evidence = {}
+    search_reports = {}
     for model in models:
         if set(base['action_models'].values()) == {model}:
+            effective = base
             replayed = current
         else:
-            alternative = archived.review(doc, models=[model], required=1, rules=base['variants'][archived.CUSTOM]['rules'],
+            effective = archived.review(doc, models=[model], required=1, rules=base['variants'][archived.CUSTOM]['rules'],
                                           plan=base['plan_id'], action_models=dict.fromkeys(base['actions'], model),
                                           action_clocks=base['action_clocks'], archive_horizons=horizons)
-            replayed = compare(doc, alternative, current['terms'], recheck=current['recheck'], amount=current['amount'],
-                               target=current['target'], max_ordinary=current['max_ordinary'], changes=current['changes'],
-                               payout_moves=moves)
+            replayed = compare(doc, effective, current['terms'], recheck=current['recheck'], amount=current['amount'],
+                               target=current['target'] if notice_search is None else None,
+                               max_ordinary=current['max_ordinary'] if notice_search is None else None, changes=current['changes'],
+                               payout_moves=moves, pause_reference=pause_reference, notice=notices, notice_search=notice_search)
+        if notice_search is not None:
+            search_reports[model] = replayed['notice_search']
+            continue
         metrics = {}
         for horizon in horizons:
             frame = frames[horizon][model]
             high, _, _ = flags(frame, doc['decision'], 'point')
             metrics[horizon] = dict(score(frame, high), cpu_ms=timings.get((model, horizon)))
-        rows.append(dict(model=model, label=archived.short_model(model), before=_policy(replayed['methods'][ADVANCE]),
-                         after=_policy(replayed['methods'][after_key]), metrics=metrics))
+        extra = {}
+        if notices:
+            comparison = replayed['notice_review']
+            revision = frames[1][model] if current['recheck'] else None
+            proof = notice_evidence.match(effective, comparison['dated_rows'], revision)
+            notice_evidence.append(evidence, proof, model)
+            before, after = (comparison['stats'][method] for method in (EARLY, DATED))
+            extra = dict(regular=comparison['stats'][REGULAR],
+                         cancellation={key: comparison[key] for key in ('cancelled', 'retained', 'credited', 'pending')})
+        elif pause_reference is not None:
+            before, after = (replayed['pause_review'][side] for side in ('before', 'after'))
+        else:
+            before, after = (_policy(replayed['methods'][key]) for key in (ADVANCE, after_key))
+        rows.append(dict(model=model, label=archived.short_model(model), before=before, after=after, metrics=metrics, **extra))
     omitted = [archived.short_model(model) for model in METHODS if model not in models
                and any(row['model'] == model and row['region'] == doc['region'] for row in doc['daily'])]
-    return dict(rows=rows, horizons=horizons, omitted=omitted, payout_changed=bool(moves), amount=current['amount'],
+    if notice_search is not None:
+        return across_models(search_reports, omitted)
+    return dict(rows=rows, horizons=horizons, omitted=omitted, payout_changed=bool(moves), pause_changed=pause_reference is not None,
+                notices=notices, date_evidence=evidence, amount=current['amount'],
                 event_days=current['methods'][ADVANCE]['observed_high_days'], target=current['target'],
                 max_ordinary=current['max_ordinary'], archive_days=len(observed))

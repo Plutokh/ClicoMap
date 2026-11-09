@@ -144,11 +144,13 @@ def revise(draft, text):
                 changed[mapping] = {key: val for key, val in changed[mapping].items() if key in active}
         if 'advance' in changed:
             scope = changed['advance']
+            notices = advance_input.notice_input.queries(scope.get('notice_query'))
             changed['advance'] = {**scope, 'terms': {key: val for key, val in scope['terms'].items() if key in active},
                                   'changes': [row for row in scope.get('changes', ()) if row['action'] in active],
                                   'refund_delays': {key: days for key, days in scope.get('refund_delays', {}).items()
                                                     if key == 'all' or key in active},
-                                  'pending': None}
+                                  'notice_query': [row for row in notices if row['action'] in active] or None,
+                                  'pending': None, 'issue': None if notices else scope.get('issue')}
         return {**changed, 'blocked': [key for key in draft['blocked'] if key in active]}
     if draft.get('model_conflict') and query.startswith('예보') and (model := _model(query)):
         return {**{key: val for key, val in draft.items() if key != 'model_conflict'}, 'model': model}
@@ -168,7 +170,7 @@ def revise(draft, text):
     return changed
 
 
-def prompt(draft, keys, allocation, common=(), costs=None):
+def prompt(draft, keys, allocation, common=(), costs=None, window=None):
     if len(keys) < 2 or allocation == 'alternatives':
         return '조치별 기준을 비교하려면 같은 시행안에 함께 검토할 조치 두 개 이상을 알려주세요.', ()
     advance = draft.get('advance')
@@ -177,6 +179,7 @@ def prompt(draft, keys, allocation, common=(), costs=None):
         used.update(advance['terms'])
         used.update(row['action'] for row in advance.get('changes', ()))
         used.update(set(advance.get('refund_delays', {})) - {'all'})
+        used.update(row['action'] for row in advance_input.notice_input.queries(advance.get('notice_query')))
     if used - set(keys):
         draft['allowed_actions'] = list(keys)
         labels = ' · '.join(RESPONSE_ACTIONS[key] for key in keys)
@@ -209,6 +212,14 @@ def prompt(draft, keys, allocation, common=(), costs=None):
         return '조치별 기준을 비교할 예보 하나를 “예보는 Timestral로”와 같이 알려주세요.', ()
     if 'goal_choices' in draft:
         return '최소 예산의 목표를 한 가지로 확인해 주세요. 고농도 최소 대응일과 평상시 대응 상한을 함께 적을 수 있습니다.', tuple(draft['goal_choices'])
+    if advance and (notices := advance.get('notice_query')):
+        if advance.get('issue'):
+            return advance['issue'], ()
+        if window:
+            try:
+                advance_input.notice_input.resolve(notices, *window)
+            except ValueError as exc:
+                return str(exc), ()
     return None, ()
 
 
@@ -239,10 +250,12 @@ def resume(previous, fields, question, *, model_changed=False):
         draft['action_clocks'] = {key: val for key, val in settings['action_clocks'].items() if key in keys}
     if 'advance' in settings:
         advance = settings['advance']
+        notices = advance_input.notice_input.queries(advance.get('notice_query'))
         draft['advance'] = {**advance, 'terms': {key: value for key, value in advance['terms'].items() if key in keys},
                             'changes': [row for row in advance.get('changes', ()) if row['action'] in keys],
                             'refund_delays': {key: days for key, days in advance.get('refund_delays', {}).items()
                                               if key == 'all' or key in keys},
+                            'notice_query': [row for row in notices if row['action'] in keys] or None,
                             'budget': {key: val for key, val in advance['budget'].items()
                                        if key not in ('confirm_last', 'confirm_funding')},
                             'focus_date': None, 'issue': None}

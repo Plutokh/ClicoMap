@@ -1,12 +1,15 @@
 """Compare advance cash commitments with a same-information service-day control."""
 from dataclasses import replace
 
-from clicomap.planning.forecast_advance_commitment import Service, Terms, replay
+from clicomap.planning.forecast_advance_commitment import Service, Terms, normalize_notices, replay
 from clicomap.planning.forecast_budget_frontier import MAX_PLATEAUS, Outcome
 from clicomap.planning.forecast_decision import flags
 from clicomap.planning.forecast_funding_schedule import SHARED_ACCOUNT, planned_accounts, validate_releases
 
 from .forecast_action_rule_replay import CUSTOM
+from . import forecast_pause_review as pause_review
+from . import forecast_notice_review as notice_review
+from . import forecast_notice_search as notice_dates
 from .forecast_vote_budget import budget_domain
 from .forecast_vote_budget_trace import adjusted_releases
 from .forecast_vote_replay import _saved_frames
@@ -89,7 +92,8 @@ def _validate_moves(request, moves, start, end):
     validate_releases(move_installments(releases, moves), accounts, start=start, end=end)
 
 
-def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_ordinary=None, changes=(), payout_moves=()):
+def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_ordinary=None, changes=(), payout_moves=(),
+            pause_reference=None, notice=None, notice_search=None):
     if type(recheck) is not bool:
         raise ValueError('시행일에 전날 관측 예보로 다시 확인할지 알려주세요.')
     if target is not None and (type(target) is not int or not 0 <= target <= 999
@@ -103,6 +107,9 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
     services = _services(doc, comparison, recheck=recheck)
     if not services:
         raise ValueError('사전 확정을 비교할 시행일이 없습니다.')
+    notices = normalize_notices(notice, costs, services[0].day, services[-1].day)
+    if notice_search is not None and not notices:
+        raise ValueError('공지일 후보를 비교할 기존 중단 공지를 먼저 알려주세요.')
     payout_moves = tuple(payout_moves)
     if payout_moves:
         _validate_moves(request, payout_moves, services[0].day, services[-1].day)
@@ -111,16 +118,18 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
     delays = {key: term.refund_delay_days for key, term in terms.items() if term.refund_delay_days}
     immediate = {key: replace(term, refund_delay_days=0) for key, term in terms.items()} if delays else terms
 
-    def compare_method(method_terms, amendments=(), *, shift_payouts=False):
+    def compare_method(method_terms, amendments=(), *, shift_payouts=False, events=services, announcement=None,
+                       budget_profile=True):
         def run(budget, flexible=None):
             releases = installments if budget == current else adjusted_releases(request, budget)
             if shift_payouts:
                 releases = move_installments(releases, payout_moves)
-            return replay(services, method_terms, costs, budget, funding=request.get('funding'), releases=releases,
-                          exclusive=request['allocation'] == 'exclusive', flexible_after=flexible, changes=amendments)
+            return replay(events, method_terms, costs, budget, funding=request.get('funding'), releases=releases,
+                          exclusive=request['allocation'] == 'exclusive', flexible_after=flexible, changes=amendments,
+                          notice=announcement)
 
         current_result = run(current)
-        if target is not None:
+        if target is not None and budget_profile:
             flexible_day = final or services[0].day
             if shift_payouts:
                 flexible_day = next((row['target'] for row in payout_moves
@@ -130,7 +139,7 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
 
     result = dict(amount=current, lower=lower, cap=cap, recheck=recheck, target=target, max_ordinary=max_ordinary,
                   terms=terms, changes=changes, refund_delays=delays)
-    calendars = doc.get('policy_replay', {}).get('request', {}).get('availability', {})
+    calendars = pause_review.calendars(doc)
     if closures := {action: calendars[action]['closed_windows'] for action in costs
                     if calendars.get(action, {}).get('closed_windows')}:
         result['closures'] = closures
@@ -148,4 +157,21 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
         if delays:
             methods[IMMEDIATE_REFUND] = compare_method(immediate, changes)
         methods[ADVANCE] = compare_method(terms, changes)
+    if pause_reference is not None:
+        original = pause_review.earlier_services(doc, services, costs, pause_reference)
+        moved = bool(payout_moves)
+        before = compare_method(terms, changes, shift_payouts=moved, events=original)
+        result['pause_review'] = pause_review.summarize(before, methods[EARLY_PAYMENT if moved else ADVANCE], pause_reference)
+    if notices:
+        beforehand = [replace(item, operating=False) if any(row.covers(item.day, item.action) for row in notices) else item
+                      for item in services]
+        moved = bool(payout_moves)
+        early = compare_method(terms, changes, shift_payouts=moved, events=beforehand)
+        dated = compare_method(terms, changes, shift_payouts=moved, announcement=notices)
+        result['notice_review'] = notice_review.build(notices, methods[EARLY_PAYMENT if moved else ADVANCE], early, dated)
+        if notice_search is not None:
+            def candidate(announcements):
+                return compare_method(terms, changes, shift_payouts=moved, announcement=announcements, budget_profile=False)
+
+            result['notice_search'] = notice_dates.compare(notices, notice_search, dated, candidate)
     return dict(result, methods=methods)

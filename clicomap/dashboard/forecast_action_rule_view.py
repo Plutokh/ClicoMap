@@ -183,8 +183,17 @@ def render(doc, choice, seal, context):
     heading = intake.clock_input.OPEN if clock_view else '조치별 예보 비교' if model_view else '조치별 경보 기준'
     if scope['view'] == 'advance':
         advance = scope['advance']
-        heading = (intake.advance_input.MODEL_COMPARISON if advance.get('model_review') and not advance.get('focus_date')
-                   else intake.advance_input.OPEN)
+        heading = intake.advance_input.OPEN
+        if advance.get('notice_search_query'):
+            heading = intake.advance_input.notice_search_input.OPEN
+        elif advance.get('notice_query'):
+            heading = (intake.advance_input.notice_input.MODELS if advance.get('notice_models')
+                       else '중단 공지 시점 비교')
+        elif pause := advance.get('pause_view'):
+            heading = (intake.advance_input.PAUSE_MODELS if pause == 'models' and not advance.get('focus_date')
+                       else intake.advance_input.PAUSE_COMPARISON)
+        elif advance.get('model_review') and not advance.get('focus_date'):
+            heading = intake.advance_input.MODEL_COMPARISON
     title.subheader(heading)
     back.button('이전 결과', key='action_rule_back_' + identity, on_click=_queue, args=(intake.BACK,), width='stretch')
     st.caption(context)

@@ -5,18 +5,12 @@ Unknown required effects disable an action; they are not zero-effect evidence.
 """
 import math
 import re
-from clicomap.planning.portfolio_optimizer import _NATIVE_MILP_LOCK
+from .native_milp import NATIVE_MILP_LOCK as _NATIVE_MILP_LOCK, run_milp
 
 import numpy as np
 from scipy.optimize import Bounds,LinearConstraint,milp
 
 VERSION='integer_policy_resource_limits_v1'
-
-# HiGHS releases the GIL during run().  Serialize the complete native wrapper
-# across sessions and export replays; this does not change solver options or
-# disable HiGHS' own workers, nor claim to repair every native Windows fault.
-
-
 
 def solve(actions,scenarios,*,budget_krw,primary,minimum_kg=None,pool_caps=None,
           max_policies=None,min_policies=0,allowed=None,minimize_cost=False,resource_limits=()):
@@ -127,10 +121,9 @@ def solve(actions,scenarios,*,budget_krw,primary,minimum_kg=None,pool_caps=None,
     integers=np.array([1]*(2*n)+[0])
     def run(c):
         for presolve in (True,False):
-            with _NATIVE_MILP_LOCK:
-                outcome=milp(c=c,integrality=integers,bounds=bounds,
-                    constraints=LinearConstraint(np.array(rows),np.array(lo),np.array(hi)),
-                    options=dict(mip_rel_gap=0.,time_limit=20.,presolve=presolve))
+            outcome=run_milp(milp,c=c,integrality=integers,bounds=bounds,
+                constraints=LinearConstraint(np.array(rows),np.array(lo),np.array(hi)),
+                options=dict(mip_rel_gap=0.,time_limit=20.,presolve=presolve),serialize=True)
             if outcome.status==2:
                 if presolve:continue
                 return None

@@ -9,6 +9,7 @@ from datetime import date
 import math
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
+from .native_milp import run_milp
 from scipy.sparse import csr_matrix
 from .documents import fingerprint
 from clicomap.scenarios.emission_inventory import SPECIES as SPECIES_METADATA
@@ -223,7 +224,7 @@ def _solve(r,m,budget):
         objective=np.r_[np.zeros(nv),-1.];bounds=[*bounds,(-np.inf,np.inf)]
     else:objective=c
     def run(obj,rs,ls,hs):
-        return milp(obj,integrality=np.r_[np.ones(nv),0] if robust else np.ones(nv),
+        return run_milp(milp,obj,integrality=np.r_[np.ones(nv),0] if robust else np.ones(nv),
             bounds=Bounds(*np.array(bounds).T),constraints=LinearConstraint(csr_matrix(np.array(rs)),np.array(ls),np.array(hs)),options={'time_limit':15.,'mip_rel_gap':0.})
     out=run(objective,rows,lo,hi)
     if out.status!=0 or out.x is None:return None,dict(status='infeasible' if out.status==2 else 'not_proven',solver_status=int(out.status))
