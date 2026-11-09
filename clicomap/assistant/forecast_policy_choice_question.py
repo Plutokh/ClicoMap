@@ -45,7 +45,11 @@ def summarize(replay, scope):
     if rule is None:
         return '어떤 경보 기준으로 시행안을 비교할까요? 결과에서 점예측이나 예측 상한처럼 기준 하나를 선택해 주세요.'
     try:
-        result = review(select_methods(replay,scope),rule,scope.get('minimum'))
+        selected = select_methods(replay,scope)
+        result = review(selected,rule,scope.get('minimum'))
+        if scope.get('rank_evidence'):
+            from .forecast_policy_rank_question import rank_summary
+            return rank_summary(selected, rule, result)
     except ValueError as exc:
         return str(exc)
     methods = len(result['methods'])

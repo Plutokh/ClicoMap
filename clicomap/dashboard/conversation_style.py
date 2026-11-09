@@ -79,7 +79,7 @@ def inject():
     [class*="st-key-cw_compact_panel_"]>[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]) {{overflow:hidden;}}
     [data-testid="stElementContainer"]:has(.cw-tradeoff-mobile) {{display:none;}}
     @media(max-width:600px){{
-      .st-key-cw_tradeoff_grid,.st-key-cw_replay_model_grid,.st-key-cw_replay_choice_grid {{display:none;}}
+      .st-key-cw_tradeoff_grid,.st-key-cw_replay_model_grid,.st-key-cw_replay_choice_grid,.st-key-cw_replay_rank_grid,.st-key-cw_replay_budget_grid {{display:none;}}
       .cw-replay-choice-mobile {{max-height:155px;overflow-y:auto;}}
       [data-testid="stElementContainer"]:has(.cw-tradeoff-mobile) {{display:block;}}
       .cw-tradeoff-mobile table {{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;line-height:1.25;}}
@@ -92,6 +92,11 @@ def inject():
       .cw-replay-model-mobile th,.cw-replay-model-mobile td {{padding:2px 3px;}}
       .cw-replay-model-mobile th:nth-child(1) {{width:28%;}}
       .cw-replay-model-mobile th:nth-child(n+2) {{width:24%;}}
+      .cw-replay-rank-mobile th:nth-child(1) {{width:26%;}}
+      .cw-replay-rank-mobile th:nth-child(2) {{width:30%;}}
+      .cw-replay-rank-mobile th:nth-child(3) {{width:44%;}}
+      .cw-replay-budget-mobile {{max-height:142px;overflow-y:auto;}}
+      .cw-replay-budget-mobile th:nth-child(n) {{width:auto;}}
       .st-key-cw_replay_model_controls [data-testid="stButtonGroup"] button {{padding-inline:5px;min-width:0;font-size:11px;}}
     }}
     @media(max-width:1000px){{.cw-board-tiles{{grid-template-columns:repeat(2,minmax(0,1fr));}}.cw-board-top{{flex-wrap:wrap;}}}}

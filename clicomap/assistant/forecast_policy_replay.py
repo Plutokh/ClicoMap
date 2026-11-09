@@ -273,7 +273,11 @@ def respond(state,text,resources,say):
         content=reply(result['document']['policy_replay'],comparison)
     if expand_methods:
         context['replay_choice']=previous_choice
-        content=summarize_choice(result['document']['policy_replay'],previous_choice)
+        if previous_choice.get('budget_goal'):
+            from .forecast_policy_budget_question import summarize as summarize_budget
+            content=summarize_budget(result['document']['policy_replay'],previous_choice)
+        else:
+            content=summarize_choice(result['document']['policy_replay'],previous_choice)
     if context.get('requested_effects'):
         content='정책으로 줄어드는 농도·건강편익은 별도 검증이 필요합니다. 요청한 대응 일정과 비용을 계산했습니다.\n\n'+content
     state['messages']=(state['messages']+[dict(role='assistant',content=content)])[-40:]

@@ -396,7 +396,8 @@ def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_co
         from .regional_forecast_answer import render_replay
         bundle=_verified_exports(result)
         render_replay(result,focus=replay_focus,comparison=replay_comparison,choice=replay_choice,clock=replay_clock)
-        _downloads(result,back=True,conditions=True,resume_policy=resume_policy,verified_bundle=bundle)
+        if not (replay_choice or {}).get('budget_goal'):
+            _downloads(result,back=True,conditions=True,resume_policy=resume_policy,verified_bundle=bundle)
         return
     if result['kind']=='forecast_review':
         from .forecast_review_answer import render as render_review

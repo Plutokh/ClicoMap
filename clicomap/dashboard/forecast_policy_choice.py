@@ -52,6 +52,10 @@ def render(replay, scope, identity):
         return
     methods = len(result['methods'])
     st.caption(f'같은 {result["days"]}일 · 관측 기준 해당 {result["observed"]}일 · 예보 {methods}개 · {RESPONSE_RULES[rule]}')
+    if scope.get('rank_evidence'):
+        from .forecast_policy_rank_view import render as render_rank
+        render_rank(selected_replay, result, identity)
+        return
     target = result['minimum']
     if target is not None:
         amount = result['lowest_max_spending']
@@ -72,6 +76,11 @@ def render(replay, scope, identity):
         st.dataframe(data,height=150,row_height=23,hide_index=True,width='stretch')
     st.html(_mobile_table(data))
     st.caption('표의 범위는 선택한 예보별 가상 집행 결과의 최솟값과 최댓값입니다.')
+    from clicomap.planning.forecast_policy_rank_evidence import reversals
+    if reversals(result):
+        from clicomap.assistant.forecast_policy_rank_question import RANK_DATES
+        from .conversation_workspace import _queue
+        st.button('순위가 바뀐 날짜와 이유', key='rank_replay_open_' + identity, on_click=_queue, args=(RANK_DATES,))
 
 
 def _expand(identity):
