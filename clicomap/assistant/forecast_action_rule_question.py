@@ -423,8 +423,8 @@ def configured_label(result):
     return '조치별 예보' if result['action_models'] is not None else '조치별 기준'
 
 
-def summarize(doc, choice):
-    status, value, _ = resolve(doc, choice)
+def summarize(doc, choice, *, resolver=None):
+    status, value, _ = (resolve if resolver is None else resolver)(doc, choice)
     if status == 'prompt':
         return value
     if status == 'advance':

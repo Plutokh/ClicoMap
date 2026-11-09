@@ -73,7 +73,7 @@ def _say(s, prompt, choices=(), reason='농도 전망의 날짜·근거와 정�
     return s
 
 
-def try_respond(state, text, resources, *, today):
+def try_respond(state, text, resources, *, today, action_review_resolver=None):
     active = (state or {}).get('route') == 'forecast'
     from .forecast_policy_replay import recognizes as replay_requested, followup as replay_continues, respond as replay_respond
     opening_action, action_operating = None, text
@@ -91,7 +91,7 @@ def try_respond(state, text, resources, *, today):
         opening_vote, vote_operating = split_opening(action_operating)
     if opening_vote is None and opening_action is None and active and (state.get('forecast_context') or {}).get('topic')=='policy_replay':
         from .forecast_replay_diagnostics import try_respond as diagnose_replay
-        diagnosed=diagnose_replay(state,text,resources)
+        diagnosed=diagnose_replay(state,text,resources,action_review_resolver=action_review_resolver)
         if diagnosed is not None:return diagnosed
     from .forecast_policy_budget_question import requested_budget, split_combined_budget
     draft = (state.get('forecast_context') or {}).get('replay_budget_draft') if active else None
