@@ -65,7 +65,17 @@ def try_respond(state, text, resources):
             if not available_models(replay):
                 return _view(state,text,MISSING,clock='missing')
     from .forecast_policy_choice_question import requested_choice, summarize as summarize_choice
-    choice = requested_choice(text)
+    from .forecast_policy_rank_question import requested_evidence
+    prior_choice = state['forecast_context'].get('replay_choice')
+    from .forecast_policy_budget_question import BACK, looks_like_budget_target, requested_budget, summarize as summarize_budget
+    budget = requested_budget(text, prior_choice)
+    if budget:
+        return _view(state, text, summarize_budget(replay, budget), choice=budget)
+    if text == BACK and (prior_choice or {}).get('budget_goal'):
+        return _view(state, text, '기존 대응 일정과 비용을 다시 표시합니다.')
+    if looks_like_budget_target(text):
+        return _view(state, text, '비교할 조건을 먼저 저장한 뒤 목표를 따로 알려주세요. 예를 들어 “고농도일 5일 이상 대응하고 평상시 대응 12일 이하라면 최소 예산이 얼마야?”라고 물을 수 있습니다.')
+    choice = requested_evidence(text, prior_choice) or requested_choice(text)
     if choice:
         from .regional_forecast_intake import resolve_region
         region,issue = resolve_region(text,resources.get('regions',[]))

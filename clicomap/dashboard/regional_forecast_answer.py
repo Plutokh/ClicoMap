@@ -130,6 +130,25 @@ def render_replay(result, *, focus=None, comparison=None, choice=None, clock=Non
                                                        policy_replay_rows, replay_action_scope)
 
     doc=result['document'];replay=doc['policy_replay'];request=replay['request']
+    if (choice or {}).get('budget_goal'):
+        from .forecast_policy_budget_view import render as render_budget
+        context = f"{doc['region_name']} · {doc['start']}–{doc['end']} · {event_label(doc['decision'])} · {clock_label(doc['input_clock'])}"
+        render_budget(replay, choice, result['seal'], context)
+        return
+    if (choice or {}).get('rank_evidence'):
+        from clicomap.assistant.forecast_policy_rank_question import RANK_OVERVIEW
+        from clicomap.planning.documents import fingerprint
+        from .conversation_workspace import _queue
+        from .forecast_policy_choice import render as render_choice
+
+        identity = result['seal'][:12] + '_rank_' + fingerprint(choice)[:8]
+        heading, action = st.columns([3, 2], vertical_alignment='center')
+        heading.subheader('시행안 순위가 바뀐 이유')
+        action.button('시행안 요약', key='rank_replay_overview_' + identity, on_click=_queue,
+                      args=(RANK_OVERVIEW,), width='stretch')
+        st.caption(f"{doc['region_name']} · {doc['start']}–{doc['end']} · {event_label(doc['decision'])} · {clock_label(doc['input_clock'])}")
+        render_choice(replay, choice, identity)
+        return
     multi='actions' in request
     earmarked='funding' in request
     phased='releases' in request
