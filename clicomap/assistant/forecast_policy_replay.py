@@ -111,10 +111,12 @@ def respond(state,text,resources,say):
     compare_clock=requests_clock(text)
     from .forecast_policy_choice_question import CONFIRM_METHODS, summarize as summarize_choice
     expand_methods=text==CONFIRM_METHODS and previous_choice is not None
+    from .forecast_replay_rule_question import CONFIRM_RULES, summarize as summarize_rules
+    expand_rules = text == CONFIRM_RULES and (previous_choice or {}).get('rule_comparison') and len(previous_choice['rules']) == 2
     from .forecast_replay_date_question import reply, requests_combined
     joint_comparison=requests_combined(text,previous_view)
     original_question=text
-    if joint_comparison:
+    if joint_comparison or expand_rules:
         text=''
     elif expand_methods:
         text=COMPARE_ALL
@@ -133,6 +135,9 @@ def respond(state,text,resources,say):
         update('schedule_comparison','combined')
     if compare_clock:
         update('clock_comparison','paired')
+    if expand_rules:
+        known = set(fields.get('rules', ())) | set(previous_choice['rules'])
+        update('rules', [rule for rule in RULES if rule in known])
     region,region_issue=resolve_region(text,resources.get('regions',[]))
     if region and region not in REGIONS:
         region_issue='이 일정 재현은 보관 예측이 연결된 여섯 지역 중 한 시군구를 대상으로 합니다.'
@@ -271,6 +276,9 @@ def respond(state,text,resources,say):
         comparison={**previous_view,'axis':'combined'}
         context['replay_comparison']=comparison
         content=reply(result['document']['policy_replay'],comparison)
+    if expand_rules:
+        context['replay_choice'] = previous_choice
+        content = summarize_rules(result['document']['policy_replay'], previous_choice)
     if expand_methods:
         context['replay_choice']=previous_choice
         if previous_choice.get('budget_goal'):

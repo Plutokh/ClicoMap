@@ -67,6 +67,12 @@ def try_respond(state, text, resources):
     from .forecast_policy_choice_question import requested_choice, summarize as summarize_choice
     from .forecast_policy_rank_question import requested_evidence
     prior_choice = state['forecast_context'].get('replay_choice')
+    from .forecast_replay_rule_question import BACK_RULES, requested_rules, summarize as summarize_rules
+    rules = requested_rules(text, prior_choice)
+    if rules:
+        return _view(state, text, summarize_rules(replay, rules), choice=rules)
+    if text == BACK_RULES and (prior_choice or {}).get('rule_comparison'):
+        return _view(state, text, '기존 대응 결과를 다시 표시합니다.')
     from .forecast_policy_budget_question import BACK, looks_like_budget_target, requested_budget, summarize as summarize_budget
     budget = requested_budget(text, prior_choice)
     if budget:
