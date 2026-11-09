@@ -3,7 +3,7 @@ from clicomap.planning.forecast_decision import flags
 from clicomap.planning.regional_forecast_focus import METHODS
 
 from . import forecast_action_rule_replay as archived
-from .forecast_advance_commitment import ADVANCE, EARLY_PAYMENT, compare
+from .forecast_advance_commitment import ADVANCE, EARLY_PAYMENT, compare, explain_notice_edge
 from .forecast_notice_review import DATED, EARLY, REGULAR
 from . import forecast_notice_model_evidence as notice_evidence
 from .forecast_notice_search import across_models
@@ -22,7 +22,7 @@ def _policy(row):
     return evidence
 
 
-def build(doc, base, current, *, pause_reference=None, notice_search=None, notice_budget=None):
+def build(doc, base, current, *, pause_reference=None, notice_search=None, notice_budget=None, notice_edge=None):
     horizons = sorted(set(base['action_clocks'].values()) | ({1} if current['recheck'] else set()))
     models = archived.archived_clock_models(doc, horizons)
     if len(models) < 2:
@@ -41,6 +41,7 @@ def build(doc, base, current, *, pause_reference=None, notice_search=None, notic
     rows = []
     evidence = {}
     search_reports = {}
+    effective_models = {}
     for model in models:
         if set(base['action_models'].values()) == {model}:
             effective = base
@@ -56,6 +57,8 @@ def build(doc, base, current, *, pause_reference=None, notice_search=None, notic
                                notice_budget=notice_budget)
         if notice_search is not None:
             search_reports[model] = replayed['notice_search']
+            if notice_edge is not None:
+                effective_models[model] = effective
             continue
         metrics = {}
         for horizon in horizons:
@@ -79,7 +82,10 @@ def build(doc, base, current, *, pause_reference=None, notice_search=None, notic
     omitted = [archived.short_model(model) for model in METHODS if model not in models
                and any(row['model'] == model and row['region'] == doc['region'] for row in doc['daily'])]
     if notice_search is not None:
-        return across_models(search_reports, omitted)
+        report = across_models(search_reports, omitted)
+        if notice_edge is not None:
+            report['budget_edge'] = explain_notice_edge(doc, effective_models, current, report, notice_edge)
+        return report
     return dict(rows=rows, horizons=horizons, omitted=omitted, payout_changed=bool(moves), pause_changed=pause_reference is not None,
                 notices=notices, date_evidence=evidence, amount=current['amount'],
                 event_days=current['methods'][ADVANCE]['observed_high_days'], target=current['target'],

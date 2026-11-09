@@ -93,6 +93,36 @@ def _validate_moves(request, moves, start, end):
     validate_releases(move_installments(releases, moves), accounts, start=start, end=end)
 
 
+def _funding_runner(request, events, terms, costs, changes, notice, moves=()):
+    prepared = prepare_replay(events, terms, costs, changes=changes, notice=notice)
+
+    def run(budget, flexible=None):
+        releases = adjusted_releases(request, budget)
+        if moves:
+            releases = move_installments(releases, moves)
+        return prepared(budget, funding=request.get('funding'), releases=releases,
+                        exclusive=request['allocation'] == 'exclusive', flexible_after=flexible)
+
+    return run
+
+
+def explain_notice_edge(doc, comparisons, current, review, edge):
+    from . import forecast_notice_budget_edge
+
+    def evaluate(notices, amounts):
+        for model, comparison in comparisons.items():
+            request = comparison['budget_request']
+            costs = {item['action']: item['daily_cost_krw'] for item in request['actions']}
+            extended = notice_funding.extend_request(request, current['amount'], review['budget_review']['upper'])
+            services = _services(doc, comparison, recheck=current['recheck'])
+            evaluate_budget = _funding_runner(extended, services, current['terms'], costs, current['changes'],
+                                              notices, current.get('payout_moves', ()))
+            observed = {row['date']: row['observed'] for row in comparison['variants'][CUSTOM]['daily']}
+            yield model, evaluate_budget(amounts[0]), evaluate_budget(amounts[1]), observed
+
+    return forecast_notice_budget_edge.build(review, edge, evaluate)
+
+
 def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_ordinary=None, changes=(), payout_moves=(),
             pause_reference=None, notice=None, notice_search=None, notice_budget=None):
     if type(recheck) is not bool:
@@ -130,21 +160,10 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
                 return changed
         return final or services[0].day
 
-    def ledger_run(method_terms, amendments, shift_payouts, events, announcement, payment_request):
-        prepared = prepare_replay(events, method_terms, costs, changes=amendments, notice=announcement)
-
-        def run(budget, flexible=None):
-            releases = installments if payment_request is request and budget == current else adjusted_releases(payment_request, budget)
-            if shift_payouts:
-                releases = move_installments(releases, payout_moves)
-            return prepared(budget, funding=request.get('funding'), releases=releases,
-                            exclusive=request['allocation'] == 'exclusive', flexible_after=flexible)
-
-        return run
-
     def compare_method(method_terms, amendments=(), *, shift_payouts=False, events=services, announcement=None,
                        budget_profile=True):
-        run = ledger_run(method_terms, amendments, shift_payouts, events, announcement, request)
+        run = _funding_runner(request, events, method_terms, costs, amendments, announcement,
+                              payout_moves if shift_payouts else ())
         current_result = run(current)
         if target is not None and budget_profile:
             current_result['intervals'] = _goal_profile(run, lower, cap, target, max_ordinary, flexible_date(shift_payouts))
@@ -193,7 +212,7 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
                 def profile(announcements, goal, ordinary):
                     max_high = 0
                     least_ordinary = None
-                    evaluate = ledger_run(terms, changes, moved, services, announcements, extended)
+                    evaluate = _funding_runner(extended, services, terms, costs, changes, announcements, payout_moves)
 
                     def run(budget, flexible):
                         nonlocal used, max_high, least_ordinary

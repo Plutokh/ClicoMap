@@ -5,7 +5,9 @@ from io import StringIO
 import streamlit as st
 
 from clicomap.assistant.forecast_notice_search_input import BASELINE, BUDGET_BACK, MODELS
+from clicomap.assistant.forecast_notice_budget_edge_input import question as edge_question
 from clicomap.reporting.forecast_action_rule_replay import short_model
+from clicomap.reporting.forecast_notice_budget_edge import boundaries
 
 from .forecast_advance_models_view import _millions
 from .forecast_policy_budget_view import _table, _won
@@ -58,6 +60,11 @@ def render(review, identity):
     from .conversation_workspace import _queue
     from .forecast_notice_search_view import _action_labels, _short
 
+    if edge := review.get('budget_edge'):
+        from .forecast_notice_budget_edge_view import render as render_edge
+
+        render_edge(review, edge, identity)
+        return
     budget = review['budget_review']
     models = budget.get('models')
     scope = f'{len(models)}개 예보 공통' if models else '기준 예보'
@@ -88,9 +95,27 @@ def render(review, identity):
              '고농도 상한': f'{row["eligible_high"]}일'}
             for label, row in data], label='공지일과 예보별 목표 충족 예산 구간')
     st.caption('금액은 백만 원입니다. 고농도 상한은 운영일과 발동·재확인 조건으로 계산했습니다.')
-    download, alternate, back = st.columns(3)
+    case = cases[selected]
+    edges = tuple(boundaries(case, budget))
+    if edges:
+        download, detail, alternate, back = st.columns(4)
+        with detail.popover('경계 근거'):
+            selected_edge = st.selectbox('어느 예산 경계를 볼까요?', range(len(edges)),
+                                        format_func=lambda index: _edge_label(edges[index]),
+                                        key='notice_funding_edge_' + identity)
+            edge = edges[selected_edge]
+            st.button('앞뒤 예산 비교', on_click=_queue, key='notice_funding_open_edge_' + identity,
+                      args=(edge_question(case['index'], edge['interval'], edge['direction']),))
+    else:
+        download, alternate, back = st.columns(3)
     download.download_button('CSV 저장', export(review), 'forecast-notice-budget-intervals.csv', 'text/csv',
                              key='notice_funding_csv_' + identity, on_click='ignore')
     alternate.button('기준 예보' if models else '예보별 후보', key='notice_funding_alternate_' + identity,
                      on_click=_queue, args=(BASELINE if models else MODELS,))
     back.button('공지일 조합', key='notice_funding_back_' + identity, on_click=_queue, args=(BUDGET_BACK,))
+
+
+def _edge_label(edge):
+    direction = '하한' if edge['direction'] == 'entry' else '상한'
+    before, after = edge['amounts']
+    return f'{edge["interval"]}번 구간 {direction} · {_won(before)} → {_won(after)}'

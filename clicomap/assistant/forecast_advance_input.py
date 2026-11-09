@@ -6,6 +6,7 @@ from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
 from clicomap.reporting import forecast_advance_commitment as reporting
 
 from . import forecast_advance_notice_input as notice_input, forecast_advance_payout_input as payout_input
+from . import forecast_notice_budget_edge_input as edge_input
 from . import forecast_notice_search_input as notice_search_input
 from . import forecast_advance_refund_input as refund_input, forecast_advance_revision_input as revision_input
 from .extraction_grounding import MONEY_NUM
@@ -309,6 +310,13 @@ def requested(text, scope):
         return dict(terms={}, budget=prior if prior.get('mode') == 'fixed' else {})
     if previous is None:
         return None
+    if previous.get('notice_search_query') and previous.get('notice_budget') is not None:
+        if text == edge_input.BACK:
+            return {**previous, 'notice_budget_edge': None, 'issue': None}
+        if edge := edge_input.requested(text):
+            return {**previous, 'notice_budget_edge': edge, 'notice_search_diagnosis': False, 'focus_date': None, 'issue': None}
+    if previous.get('notice_budget_edge') is not None:
+        previous = {**previous, 'notice_budget_edge': None}
     if previous.get('notice_search_query'):
         if text == notice_search_input.BUDGET_BACK:
             return {**previous, 'notice_budget': None, 'notice_search_diagnosis': False, 'focus_date': None, 'issue': None}
@@ -460,6 +468,7 @@ def resolve(doc, base, scope, checked_amount):
     try:
         changes = revision_input.normalized(scope.get('changes', ()), terms, doc['start'], doc['end'])
         notice_budget = scope.get('notice_budget') if notice_search is not None else None
+        notice_edge = scope.get('notice_budget_edge') if notice_budget is not None else None
         result = reporting.compare(doc, base, terms, recheck=scope['recheck'], amount=amount,
                                    target=target, max_ordinary=ordinary, changes=changes, payout_moves=moves,
                                    pause_reference=saved_pause if pause_view else None, notice=notice, notice_search=notice_search,
@@ -470,9 +479,16 @@ def resolve(doc, base, scope, checked_amount):
         from clicomap.reporting.forecast_advance_models import build
 
         try:
-            result['notice_search'] = build(doc, base, result, notice_search=notice_search, notice_budget=notice_budget)
+            result['notice_search'] = build(doc, base, result, notice_search=notice_search, notice_budget=notice_budget,
+                                            notice_edge=notice_edge)
         except ValueError as exc:
-            return 'prompt', str(exc), (notice_search_input.BASELINE,)
+            return 'prompt', str(exc), (edge_input.BACK,) if notice_edge is not None else (notice_search_input.BASELINE,)
+    elif notice_edge is not None:
+        review = result['notice_search']
+        try:
+            review['budget_edge'] = reporting.explain_notice_edge(doc, {None: base}, result, review, notice_edge)
+        except ValueError as exc:
+            return 'prompt', str(exc), (edge_input.BACK,)
     if notice_search is not None and scope.get('notice_search_diagnosis'):
         result['notice_search']['diagnosis'] = True
     if pause_available:
@@ -513,6 +529,10 @@ def summarize(result):
         count, feasible = len(search['rows']), search['feasible']
         models = len(search.get('models', ()))
         common = f'{models}개 예보 모두에서 ' if models else ''
+        if edge := search.get('budget_edge'):
+            from clicomap.reporting.forecast_notice_budget_edge import summary
+
+            return summary(edge)
         if budget := search.get('budget_review'):
             minimum = budget['minimum']
             if minimum is None:
