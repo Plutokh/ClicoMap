@@ -1,0 +1,128 @@
+"""Compact results for the forecast-agreement dispatch comparison."""
+import csv
+from io import StringIO
+
+import streamlit as st
+
+from clicomap.assistant.forecast_replay_diagnostics import MISSED_REASONS
+from clicomap.assistant.forecast_vote_question import BACK, baseline, resolve
+from clicomap.assistant.forecast_vote_budget_question import OPEN
+from clicomap.planning.documents import fingerprint
+from clicomap.planning.forecast_decision import RESPONSE_ACTIONS, RESPONSE_RULES
+from clicomap.reporting.forecast_vote_replay import differences
+
+from .forecast_policy_budget_view import _short_method, _table, _won
+
+
+def _method_title(result):
+    return f'{len(result["models"])}개 중 {result["required"]}개 이상'
+
+
+def _time(value):
+    return f'{value:.3g}ms' if value is not None else '미측정 포함'
+
+
+def _scope(result):
+    return [result['plan'], RESPONSE_RULES[result['rule']], _method_title(result), result['budget']]
+
+
+def summary_csv(result, context):
+    stream = StringIO(newline='')
+    writer = csv.writer(stream)
+    writer.writerow(['비교 조건', '시행안', '경보 기준', '합의 조건', '총예산(원)', '사용 예보', '방식', '관측 고농도일',
+                     '고농도 대응일', '평상시 대응일', '가정 집행액(원)', '추론시간 추정(ms)'])
+    common = [context, *_scope(result), ' · '.join(result['baselines'][model]['label'] for model in result['models'])]
+    for name, stats, timing in [(_method_title(result), result['stats'], result['timing']),
+                                *((item['label'], item['stats'], item['timing']) for item in result['baselines'].values())]:
+        writer.writerow([*common, name, stats['observed_events'], stats['events_served'], stats['non_events_served'],
+                         stats['spent_krw'], timing if timing is not None else '미측정'])
+    return stream.getvalue().encode('utf-8-sig')
+
+
+def _actions(actions):
+    return ' · '.join(RESPONSE_ACTIONS[key] for key in actions) or '미대응'
+
+
+def dates_csv(result, model, rows, context):
+    stream = StringIO(newline='')
+    writer = csv.writer(stream)
+    writer.writerow(['비교 조건', '시행안', '경보 기준', '합의 조건', '총예산(원)', '단독 예보', '날짜', '관측 PM2.5',
+                     '관측 고농도일', '단독 조치', '합의 조치', '단독 판정', '합의 판정', '조치별 동의 예보 수'])
+    common = [context, *_scope(result), result['baselines'][model]['label']]
+    for row in rows:
+        votes = ' · '.join(f'{RESPONSE_ACTIONS[key]} {count}개' for key, count in row['votes'].items())
+        writer.writerow([*common, row['date'], row['observed'], '예' if row['event'] else '아니요', _actions(row['prior']),
+                         _actions(row['executed']), MISSED_REASONS.get(row['prior_reason'], '대응'),
+                         MISSED_REASONS.get(row['reason'], '대응'), votes])
+    return stream.getvalue().encode('utf-8-sig')
+
+
+def _view_identity(seal, choice):
+    return seal[:12] + '_' + fingerprint({key: value for key, value in choice.items() if key != 'reference_model'})[:8]
+
+
+def _remember_reference(identity, key, models):
+    archive = st.session_state.get('cw_open_analysis')
+    state = archive['state'] if archive else st.session_state.get('cw_state', {})
+    context = state.get('forecast_context') or {}
+    current = context.get('replay_choice')
+    seal = (state.get('result') or {}).get('seal')
+    selected = st.session_state.get(key)
+    if current and seal and selected in models and _view_identity(seal, current) == identity:
+        context['replay_choice'] = {**current, 'reference_model': selected}
+
+
+def render(doc, choice, seal, context):
+    from .conversation_workspace import _queue
+
+    identity = _view_identity(seal, choice)
+    title, back = st.columns([3, 2], vertical_alignment='center')
+    title.subheader('예보 합의에 따른 대응')
+    back.button('기존 대응 보기', key='vote_back_' + identity, on_click=_queue, args=(BACK,), width='stretch')
+    st.caption(context)
+    status, result, prompts = resolve(doc, choice)
+    if status == 'prompt':
+        st.info(result)
+        if prompts:
+            for col, label in zip(st.columns(len(prompts)), prompts, strict=True):
+                col.button(label, key=f'vote_confirm_{identity}_{label}', on_click=_queue, args=(label,), width='stretch')
+        return
+    budget = result if status == 'budget' else None
+    result = budget['vote'] if budget is not None else result
+    stats = result['stats']
+    st.caption(f'{result["plan"]} · {RESPONSE_RULES[result["rule"]]} · 예산 한도 {_won(result["budget"])} · 관측 고농도일 {stats["observed_events"]}일')
+    key = 'vote_reference_' + identity
+    selected = baseline(result, choice.get('reference_model'))
+    model = st.selectbox('비교할 단독 예보', result['models'], index=result['models'].index(selected),
+                         format_func=lambda method: _short_method(result['baselines'][method]['label']),
+                         key=key, label_visibility='collapsed', on_change=_remember_reference,
+                         args=(identity, key, result['models']))
+    if budget is not None:
+        from .forecast_vote_budget_view import render_budget
+        render_budget(budget, model, context, identity)
+        return
+    focus = st.segmented_control('예보 합의 결과 보기', ('대응·비용', '바뀐 날짜'), default='대응·비용', required=True,
+                                 key='vote_focus_' + identity, label_visibility='collapsed')
+    reference = result['baselines'][model]
+    if focus == '바뀐 날짜':
+        rows = differences(result, model)
+        st.caption(f'대응 조치가 바뀐 날짜 {len(rows)}일 · 관측 고농도일 {sum(row["event"] for row in rows)}일'
+                   + (' · 고농도일 먼저 표시' if rows else ''))
+        if rows:
+            preview = sorted(rows, key=lambda row: (not row['event'], row['date']))[:2]
+            _table([{'날짜': row['date'], '관측': f'{row["observed"]:g}µg/m³',
+                     '단독 → 합의': f'{_actions(row["prior"])} → {_actions(row["executed"])}'}
+                    for row in preview], label='대응이 바뀐 날짜')
+        st.download_button('바뀐 날짜 전체 저장', dates_csv(result, model, rows, context),
+                           'forecast-vote-dates.csv', 'text/csv', key='vote_dates_' + identity, on_click='ignore')
+        return
+    _table([{'방식': name, '고농도 / 평상시': f'{values["events_served"]}일 / {values["non_events_served"]}일',
+             '가정 집행액': _won(values['spent_krw'])}
+            for name, values in ((_method_title(result), stats), (_short_method(reference['label']), reference['stats']))],
+           label='예보 합의와 단독 대응 비교')
+    st.caption(f'예보 1회 추론시간 기준 · 합의 {_time(result["timing"])}(개별 중앙값 합) · 단독 {_time(reference["timing"])}')
+    st.caption('합의 개수는 조치별 발동 기준을 충족한 예보를 센 값입니다. 대응과 집행액은 보관 예보로 재현했습니다.')
+    save, budget = st.columns(2)
+    save.download_button('개별 예보 결과 저장', summary_csv(result, context), 'forecast-vote-review.csv',
+                         'text/csv', key='vote_export_' + identity, on_click='ignore', width='stretch')
+    budget.button('최소 예산 비교', key='vote_budget_open_' + identity, on_click=_queue, args=(OPEN,), width='stretch')

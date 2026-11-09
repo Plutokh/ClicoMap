@@ -213,11 +213,31 @@ def response_trigger_label(event,action):
     return label(dict(event,**(action['trigger'] or {})))
 
 
-def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None, releases=None, availability=None):
+def _agreement_flags(ordered, event, rule, actions, agreement):
+    others, required = agreement
+    frames = [ordered, *(frame.sort_values('date') for frame in others)]
+    if len(frames) < 2 or type(required) is not int or not 1 <= required <= len(frames):
+        raise ValueError('합의에 참여하는 예보와 필요한 개수를 확인해 주세요.')
+    fields = ['date', 'horizon', 'observed', 'previous']
+    dates = ordered[fields].reset_index(drop=True)
+    if ordered['date'].duplicated().any() or any(not frame[fields].reset_index(drop=True).equals(dates) for frame in frames[1:]):
+        raise ValueError('예보 합의에는 같은 날짜·관측값·자료 시점의 보관 기록이 필요합니다.')
+    return [
+        np.count_nonzero([flags(frame, dict(event, **(action['trigger'] or {})), rule)[1] for frame in frames], axis=0)
+        for action in actions
+    ]
+
+
+def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None, releases=None, availability=None, agreement=None, record_cash=False):
     """Dispatch from the forecast and released balances, then score against observations."""
     ordered = frame.sort_values('date')
     actual, _, _ = flags(ordered, event, rule)
-    issued = [flags(ordered, dict(event, **(action['trigger'] or {})), rule)[1] for action in actions]
+    votes = None
+    if agreement is None:
+        issued = [flags(ordered, dict(event, **(action['trigger'] or {})), rule)[1] for action in actions]
+    else:
+        votes = _agreement_flags(ordered, event, rule, actions, agreement)
+        issued = [count >= agreement[1] for count in votes]
     by_action = {action['action']: dict(action=action['action'], eligible_days=0, response_days=0,
         budget_blocked=0, priority_blocked=0, spent_krw=0) for action in actions}
     schedule = releases is not None
@@ -250,6 +270,7 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
         cumulative_release += day_release
         before = remaining
         outcomes = {}
+        action_cash = {} if record_cash else None
         for action, active in zip(actions, issued, strict=True):
             key, cost = action['action'], action['daily_cost_krw']
             stats = by_action[key]
@@ -264,6 +285,9 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
             own = balances.get(key, 0)
             can_draw_shared = key not in balances or top_up
             available = own + (balances['shared'] if can_draw_shared else 0)
+            if action_cash is not None:
+                action_cash[key] = dict(cost_krw=cost, available_krw=available,
+                                        shared_krw=available-own, dedicated_krw=own)
             if mode == 'exclusive' and 'responded' in outcomes.values():
                 outcomes[key] = 'priority'
                 stats['priority_blocked'] += 1
@@ -291,6 +315,11 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
             forecast=float(getattr(row,forecast_field)), observed=float(row.observed), observed_event=bool(actual[i]),
             triggered=triggered, responded=responded, spent_krw=before-remaining, remaining_krw=remaining,
             reason=reason, actions=outcomes)
+        if action_cash is not None:
+            record['action_cash'] = action_cash
+        if votes is not None:
+            record.pop('forecast')
+            record['votes'] = {action['action']: int(count[i]) for action, count in zip(actions, votes, strict=True)}
         if funding is not None:
             record.update(shared_remaining_krw=balances['shared'],
                           reserved_remaining_krw={key: amount for key, amount in balances.items() if key != 'shared'})
