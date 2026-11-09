@@ -27,6 +27,13 @@ def _applied(row):
     return ' · '.join(f'{when} {intake.revision_input.LABELS[basis]}' for when, basis in row.get('applied_revisions', ()))
 
 
+def _status(value, row):
+    if row['status'] == 'calendar' and any(first <= row['day'] <= last
+            for first, last in value.get('closures', {}).get(row['action'], ())):
+        return '지정 중단일'
+    return STATUS[row['status']]
+
+
 def export(value):
     stream = StringIO(newline='')
     output = csv.writer(stream)
@@ -62,7 +69,7 @@ def export(value):
                     continue
                 output.writerow([intake.method_label(method, value), value['amount'], row['day'], RESPONSE_ACTIONS[row['action']],
                     '예' if row['observed_high'] else '아니요', row['as_of'], row['decision_day'], row.get('decision_available_krw'),
-                    row.get('service_available_krw'), row['hold_krw'], row['refund_krw'], row['spent_krw'], STATUS[row['status']],
+                    row.get('service_available_krw'), row['hold_krw'], row['refund_krw'], row['spent_krw'], _status(value, row),
                     _applied(row), row.get('planned_hold_krw'), row.get('planned_refund_krw'),
                     row.get('refund_credit_day'), row.get('refund_credited_krw', 0), row.get('decision_pending_refund_krw', 0),
                     row.get('decision_next_refund_day'), row.get('service_pending_refund_krw', 0), row.get('service_next_refund_day'),
@@ -81,7 +88,7 @@ def _payout_day(methods, value, day):
             for field, title in (('decision_available_krw', '확정'), ('service_available_krw', '시행')):
                 if field in row:
                     balance.append(f'{title} {_won(row[field])}')
-            actions[row['action']][label] = ' · '.join([STATUS[row['status']], *balance])
+            actions[row['action']][label] = ' · '.join([_status(value, row), *balance])
     _table([{'조치': RESPONSE_ACTIONS[key], **outcomes} for key, outcomes in actions.items()],
            label='지급·환급 조합별 시행 여부와 잔액')
 
@@ -100,6 +107,12 @@ def render(value, identity):
                + ('전날 관측 예보로 시행 전 재확인' if value['recheck'] else '처음 경보로 시행 결정'))
     changes = value['changes']
     delays = value['refund_delays']
+    if closures := value.get('closures'):
+        action, spans = next(iter(closures.items()))
+        first, last = spans[0]
+        further = sum(map(len, closures.values())) - 1
+        when = first if first == last else f'{first}–{last}'
+        st.caption(f'{RESPONSE_ACTIONS[action]} 중단 · {when}' + (f' 외 {further}건' if further else ''))
     moves = value.get('payout_moves', ())
     if len(moves) == 1:
         move = moves[0]
@@ -142,7 +155,7 @@ def render(value, identity):
                 committed += f' · 대기 {_won(row["decision_pending_refund_krw"])} · 다음 입금 {row["decision_next_refund_day"][5:]}'
             if changes:
                 committed += ' · ' + (_applied(row) or '기존 조건')
-            settled = STATUS[row['status']]
+            settled = _status(value, row)
             if 'service_available_krw' in row:
                 settled += f' · 잔액 {_won(row["service_available_krw"])}'
             if row.get('service_pending_refund_krw'):
@@ -178,7 +191,9 @@ def render(value, identity):
         first.button('사전 확정 결과', key='advance_results_' + identity, on_click=_queue, args=(intake.SUMMARY,))
     else:
         example = None
-        if moves:
+        if value.get('closures'):
+            example = next((row for row in rows if _status(value, row) == '지정 중단일'), None)
+        if moves and example is None:
             variants = [variant['rows'] for method, variant in methods.items() if method != ADVANCE]
             example = next((baseline for baseline, *options in zip(rows, *variants, strict=True)
                             if any(option['status'] != baseline['status'] for option in options)), None)

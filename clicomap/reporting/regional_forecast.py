@@ -14,6 +14,7 @@ from clicomap.planning import forecast_decision as decision_contract
 from clicomap.planning.forecast_funding_schedule import immediate_releases, planned_accounts, shared_releases, validate_releases
 from clicomap.planning.forecast_operating_days import describe, validate_operating_days
 from clicomap.planning.documents import fingerprint
+from .forecast_replay_coverage import require_common_days
 from .forecast_review_summary import focused, metric
 
 VERSION = 'question_forecast_review_v4'
@@ -180,14 +181,19 @@ def _response_plans(request,start,end):
     return plans
 
 
+def _calendar_models(request, horizon):
+    models = request.get('models', [model for model in METHODS if horizon == 1 or model != 'selected_weather'])
+    if 'selected_weather' in models and horizon == 2:
+        raise ValueError('기존 기상 예측은 전날 관측까지 사용하는 경우의 기록만 있습니다. 자료 시점을 바꾸거나 다른 방법을 골라주세요.')
+    return models
+
+
 def _response_calendar(part,setting,event,request,start,end):
     horizon=setting['horizon']
     expected=pd.date_range(start,end)
     scenarios=[];daily=[]
     plans=_response_plans(request,start,end) if 'actions' in request else []
-    models=request.get('models',[model for model in METHODS if horizon==1 or model!='selected_weather'])
-    if 'selected_weather' in models and horizon==2:
-        raise ValueError('기존 기상 예측은 전날 관측까지 사용하는 경우의 기록만 있습니다. 자료 시점을 바꾸거나 다른 방법을 골라주세요.')
+    models=_calendar_models(request,horizon)
     for model in models:
         name=METHODS[model]
         dates=part.loc[part.horizon.eq(horizon)&part.model.eq(model)].sort_values('date')
@@ -293,6 +299,13 @@ def build(region, start, end, question, *, input_clock, focus=None, decision=Non
     if criterion['reference'] == 'selected_weather' and display_intent == 'compute_cost': raise ValueError('기존 기상 선택의 이번 추론시간은 측정하지 않았습니다.')
     frame, lineage, cost = load(); part = frame.loc[frame.date.between(pd.Timestamp(a), pd.Timestamp(b))]
     if region != 'SIX_CASES': part = part.loc[part.region.eq(region)]
+    if policy_replay:
+        horizon = setting['horizon']
+        models = _calendar_models(policy_replay, horizon)
+        pairs = [(horizon, model) for model in models]
+        if policy_replay.get('clock_comparison') == 'paired':
+            pairs.extend((3-horizon, model) for model in models if model != 'selected_weather')
+        require_common_days(part, start, end, pairs)
     if part.empty: raise ValueError('요청 지역·기간의 공통 예측·관측 쌍이 없습니다. 인근 날짜·지역으로 대체하지 않습니다.')
     scores, selected, daily, alerts = [], [], [], []
     compare_models=bool(policy_replay and policy_replay.get('model_comparison'))

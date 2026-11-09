@@ -130,6 +130,10 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
 
     result = dict(amount=current, lower=lower, cap=cap, recheck=recheck, target=target, max_ordinary=max_ordinary,
                   terms=terms, changes=changes, refund_delays=delays)
+    calendars = doc.get('policy_replay', {}).get('request', {}).get('availability', {})
+    if closures := {action: calendars[action]['closed_windows'] for action in costs
+                    if calendars.get(action, {}).get('closed_windows')}:
+        result['closures'] = closures
     if payout_moves:
         amounts = {(row['date'], row['account']): row['amount_krw'] for row in installments}
         result['payout_moves'] = [dict(row, amount_krw=amounts.get((row['source'], row['account']), 0)) for row in payout_moves]

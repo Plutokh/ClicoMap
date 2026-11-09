@@ -9,6 +9,7 @@ from .forecast_replay_actions import action_prompt, read_cost, request_actions, 
 from .forecast_review_intake import period
 from .forecast_replay_releases import release_prompt, update_releases
 from .forecast_replay_calendar import calendar_prompt, extract_calendar, update_calendar
+from .forecast_replay_pause import GUIDE as PAUSE_GUIDE
 from .forecast_response_funding import funding_prompt, request_funding, update_funding
 from .regional_forecast_intake import resolve_region
 
@@ -170,7 +171,7 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     release_text,release_changed=update_releases(text,fields,issues)
     changed=changed or release_changed
     calendar_text,calendar_edits,calendar_issue=extract_calendar(release_text)
-    window,date_issue=period(calendar_text,fields.get('window'))
+    window,date_issue=(None,None) if calendar_issue == PAUSE_GUIDE else period(calendar_text,fields.get('window'))
     if not window and not date_issue and re.search(r'올해|금년|작년|지난해|재작년|내년|내후년|지난\s*(?:주|달)|다음\s*(?:주|달)',text):
         date_issue='대응을 다시 계산할 과거 기간의 연도와 월을 알려주세요.'
     update('window',list(window) if window else None,date_issue)
@@ -301,11 +302,17 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
             fields.pop('clock_comparison',None)
     if fields.get('model_comparison'):request['model_comparison']=fields['model_comparison']
     event=dict(decision.DEFAULT,**fields['threshold'],basis='condition',rule=fields['rules'][0])
+    from clicomap.reporting.forecast_replay_coverage import ReplayCoverageGap
     from clicomap.reporting.regional_forecast import build
     try:
         question = action_draft['question'] if action_draft else original_question
         result=build(fields['region'],*fields['window'],question,input_clock=fields['clock'],
                      decision=event,display_intent='policy_replay',policy_replay=request)
+    except ReplayCoverageGap as exc:
+        from .forecast_replay_gap import explain
+
+        prompt, options = explain(exc, request, action_draft, fields['window'])
+        return say(state, prompt, options, reason='같은 날짜에 예보와 관측이 있는 구간을 확인했습니다.')
     except ValueError as exc:
         return say(state,str(exc))
     except (OSError,KeyError,TypeError):
@@ -352,6 +359,9 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
         selected = make_choice(action_draft, reference, fields['rules'][0])
         context['replay_choice'] = selected
         content = summarize_action(result['document'], selected)
+    if calendar_changed and any(field in ('pause', 'resume') for _, field, _ in calendar_edits):
+        content = ('운영 중단 일정을 바꿨습니다. 적용할 요일과 운영기간 조건은 결과에서 함께 확인할 수 있습니다.\n\n'
+                   + content)
     if context.get('requested_effects'):
         content='정책으로 줄어드는 농도·건강편익은 별도 검증이 필요합니다. 요청한 대응 일정과 비용을 계산했습니다.\n\n'+content
     state['messages']=(state['messages']+[dict(role='assistant',content=content)])[-40:]
