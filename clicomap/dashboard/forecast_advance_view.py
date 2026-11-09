@@ -1,6 +1,7 @@
 """Show confirmation cash and service settlement in a compact comparison."""
 import csv
 from io import StringIO
+import json
 
 import streamlit as st
 
@@ -29,13 +30,19 @@ def _applied(row):
 def export(value):
     stream = StringIO(newline='')
     output = csv.writer(stream)
-    move = value.get('payout_move')
-    move_fields = ['이동할 재원', '기존 지급일', '새 지급일'] if move else []
+    moves = value.get('payout_moves', ())
+    move_fields = {0: [], 1: ['이동할 재원', '기존 지급일', '새 지급일']}.get(len(moves), ['지급 변경 목록(JSON)'])
 
-    def payment(method):
-        if move and method in MOVED_METHODS:
-            return [intake.payout_input.account_label(move['account']), move['source'], move['target']]
-        return [''] * len(move_fields)
+    def payment(method, *, amounts=False):
+        extra = int(amounts and len(moves) == 1)
+        if not moves or method not in MOVED_METHODS:
+            return [''] * (len(move_fields) + extra)
+        if len(moves) > 1:
+            return [json.dumps([row if amounts else {key: row[key] for key in ('source', 'target', 'account')}
+                                for row in moves], ensure_ascii=False)]
+        move = moves[0]
+        result = [intake.payout_input.account_label(move['account']), move['source'], move['target']]
+        return result + ([move['amount_krw']] if extra else [])
 
     if value['target'] is not None and 'focus' not in value:
         output.writerow(['방식', '최소 고농도 대응일', '최대 평상시 대응일', '충족 시작(원)', '충족 끝(원)', *move_fields])
@@ -47,7 +54,8 @@ def export(value):
                          '확정일 사용 가능액(원)', '시행일 사용 가능액(원)', '예약금(원)', '환급액(원)',
                          '해당 조치 순집행액(원)', '결과', '적용한 변경일과 기준', '계약상 예약금(원)', '계약상 환급액(원)',
                          '환급 입금 예정일', '분석 기간에 입금된 환급(원)', '확정일 환급 대기액(원)', '확정일 다음 환급일',
-                         '시행일 환급 대기액(원)', '시행일 다음 환급일', *move_fields, *(['앞당긴 지급액(원)'] if move else [])])
+                         '시행일 환급 대기액(원)', '시행일 다음 환급일', *move_fields,
+                         *(['앞당긴 지급액(원)' if moves[0]['target'] < moves[0]['source'] else '변경한 지급액(원)'] if len(moves) == 1 else [])])
         for method, record in value['methods'].items():
             for row in record['rows']:
                 if value.get('focus') and row['day'] != value['focus']:
@@ -58,7 +66,7 @@ def export(value):
                     _applied(row), row.get('planned_hold_krw'), row.get('planned_refund_krw'),
                     row.get('refund_credit_day'), row.get('refund_credited_krw', 0), row.get('decision_pending_refund_krw', 0),
                     row.get('decision_next_refund_day'), row.get('service_pending_refund_krw', 0), row.get('service_next_refund_day'),
-                    *payment(method), *([move['amount_krw'] if method in MOVED_METHODS else ''] if move else [])])
+                    *payment(method, amounts=True)])
     return stream.getvalue().encode('utf-8-sig')
 
 
@@ -81,21 +89,34 @@ def _payout_day(methods, value, day):
 def render(value, identity):
     from .conversation_workspace import _queue
 
+    if review := value.get('model_review'):
+        from .forecast_advance_models_view import render as render_models
+
+        render_models(review, identity)
+        return
     methods = value['methods']
     rows = methods[ADVANCE]['rows']
     st.caption(f'같은 예산 {_won(value["amount"])} · '
                + ('전날 관측 예보로 시행 전 재확인' if value['recheck'] else '처음 경보로 시행 결정'))
     changes = value['changes']
     delays = value['refund_delays']
-    move = value.get('payout_move')
-    if move:
+    moves = value.get('payout_moves', ())
+    if len(moves) == 1:
+        move = moves[0]
         account = intake.payout_input.account_label(move['account'])
         schedule = f'{move["source"]} → {move["target"]}'
         amount = '' if value['target'] is not None else f' {_won(move["amount_krw"])}'
         st.caption(f'{account}{amount} · 지급 {schedule}')
+    elif moves:
+        with st.popover(f'지급일 상세 · {len(moves)}건'):
+            show_amount = value['target'] is None
+            if not show_amount:
+                st.caption('비교할 예산에 따라 기존 마지막 공통 지급 건의 금액을 조정합니다.')
+            st.table([{'재원': intake.payout_input.account_label(row['account']), '기존 → 변경': f'{row["source"]} → {row["target"]}',
+                       **({'금액': _won(row['amount_krw'])} if show_amount else {})} for row in moves])
     if delays:
         timing = ' · '.join(f'{RESPONSE_ACTIONS[key]} {days}일' for key, days in delays.items())
-        st.caption(f'취소 후 환급 입금까지 · {timing} (달력일)')
+        st.caption(f'{"기존 환급 일정" if moves else "취소 후 환급 입금까지"} · {timing} (달력일)')
     if changes:
         first_change = changes[0]
         further = f' 외 {len(changes)-1}건' if len(changes) > 1 else ''
@@ -104,7 +125,7 @@ def render(value, identity):
         if any(change.basis == 'service' for change in changes):
             st.caption('시행일 기준 변경은 예약할 때 새 조건을 알고 있었다고 가정합니다.')
     day = value.get('focus')
-    if day and move:
+    if day and moves:
         st.caption(f'시행일 {day} · 확정일과 시행일의 사용 가능액')
         _payout_day(methods, value, day)
     elif day:
@@ -144,7 +165,7 @@ def render(value, identity):
                  '순집행액': _won(row['spent_krw'])} for method, row in methods.items()],
                label='사전 확정과 시행일 결정의 대응 비교')
         advanced = methods[ADVANCE]
-        if move:
+        if moves:
             st.caption('예보와 예약 조건은 동일합니다. 고농도와 평상시는 관측값으로 구분합니다.')
         elif delays:
             st.caption(f'기간 내 환급 {_won(advanced["refunded_krw"])} · 종료일 미입금 {_won(advanced["pending_refund_krw"])}')
@@ -157,7 +178,7 @@ def render(value, identity):
         first.button('사전 확정 결과', key='advance_results_' + identity, on_click=_queue, args=(intake.SUMMARY,))
     else:
         example = None
-        if move:
+        if moves:
             variants = [variant['rows'] for method, variant in methods.items() if method != ADVANCE]
             example = next((baseline for baseline, *options in zip(rows, *variants, strict=True)
                             if any(option['status'] != baseline['status'] for option in options)), None)
@@ -177,7 +198,8 @@ def render(value, identity):
                          on_click=_queue, args=(f'{example["day"]} 근거 보기',))
         if value['target'] is None:
             second.button('최소 예산', key='advance_budget_' + identity, on_click=_queue, args=(intake.MINIMUM,))
-    download, back = st.columns(2)
+    download, models_button, back = st.columns(3)
     download.download_button('CSV 저장', export(value), 'forecast-advance-commitment.csv', 'text/csv',
                              key='advance_csv_' + identity, on_click='ignore')
+    models_button.button('예보별 결과 비교', key='advance_models_' + identity, on_click=_queue, args=(intake.MODEL_COMPARISON,))
     back.button('관측 시점 비교', key='advance_back_' + identity, on_click=_queue, args=(SUMMARY,))

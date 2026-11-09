@@ -17,6 +17,7 @@ RECHECK = '시행일에 전날 관측 예보로 재확인'
 KEEP = '확정 후 예보를 다시 확인하지 않음'
 MINIMUM = '사전 확정 최소 예산'
 SUMMARY = '사전 확정 결과'
+MODEL_COMPARISON = '예보별 결과 비교'
 CLEAR_CHANGES = '날짜별 변경 취소'
 PAYMENT_NOTE = ('확정일에는 예약금을 차감하고 시행일에는 남은 비용을 지급합니다. '
                 '재확인이나 잔액 부족으로 취소하면 입금일에 환급액을 다시 쓸 수 있습니다. 기본 입금일은 취소 당일입니다.')
@@ -36,6 +37,11 @@ _KEYS = ('lead_days', 'hold_krw', 'refund_krw')
 _RECHECK_REPLY = re.compile(r'시행일(?:에)?\s*전날\s*관측(?:\s*예보)?(?:로)?\s*재확인'
                             r'(?:하고\s*(?:경보\s*)?기준\s*미달(?:이면|\s*시)\s*취소)?')
 _KEEP_REPLY = re.compile(r'(?:확정\s*후\s*)?예보(?:를)?\s*(?:다시\s*)?확인하지\s*않(?:음|아도\s*돼|을게요)')
+_MODEL_VIEW = re.compile(
+    r'(?:(?:그럼|그러면)\s+)?(?:(?:같은|변경한|바꾼)\s*(?:지급\s*일정|예산|조건)(?:에서|으로|로)\s*)?'
+    r'(?:예보|모델)\s*별(?:로)?\s*(?:(?:결과|대응일과\s*(?:비용|집행액))(?:를|을)?\s*)?'
+    r'비교(?:해\s*줘(?:요)?|해\s*볼까(?:요)?)?[.?!。！？]?'
+)
 
 
 def _lead_days(text):
@@ -287,14 +293,16 @@ def requested(text, scope):
         return dict(terms={}, budget=prior if prior.get('mode') == 'fixed' else {})
     if previous is None:
         return None
+    if _MODEL_VIEW.fullmatch(text):
+        return {**previous, 'model_review': True, 'focus_date': None, 'issue': None}
     if text == payout_input.CLEAR:
         return {**previous, 'payout_query': None, 'focus_date': None, 'issue': None}
     if payout := payout_input.requested(text):
-        query, issue = payout
-        return {**previous, 'payout_query': query or previous.get('payout_query'), 'focus_date': None, 'issue': issue}
-    if text in payout_input.OPTIONS and previous.get('payout_query'):
-        query = dict(previous['payout_query'], account=payout_input.OPTIONS[text])
-        return {**previous, 'payout_query': query, 'focus_date': None, 'issue': None}
+        queries, issue = payout
+        return {**previous, 'payout_query': queries or previous.get('payout_query'), 'focus_date': None, 'issue': issue}
+    if queries := previous.get('payout_query'):
+        if selected := payout_input.select(text, [queries] if isinstance(queries, dict) else queries):
+            return {**previous, 'payout_query': selected, 'focus_date': None, 'issue': None}
     if text == CLEAR_CHANGES:
         return {**previous, 'changes': [], 'change_issue': None, 'focus_date': None, 'issue': None}
     if dated := _dated_change(text):
@@ -320,7 +328,7 @@ def requested(text, scope):
     if text == MINIMUM:
         return {**previous, 'budget': {**previous.get('budget', {}), 'mode': 'minimum'}, 'focus_date': None, 'issue': None}
     if text == SUMMARY:
-        return {**previous, 'focus_date': None, 'issue': None}
+        return {**previous, 'model_review': False, 'focus_date': None, 'issue': None}
     if terms := _terms(text):
         return _update_terms(previous, terms)
     if terms == {}:
@@ -343,9 +351,10 @@ def resolve(doc, base, scope, checked_amount):
     keys = base['actions']
     costs = {action['action']: action['daily_cost_krw'] for action in base['budget_request']['actions']}
     refund_delays = scope.get('refund_delays', {})
-    move = None
-    if query := scope.get('payout_query'):
-        move, issue = payout_input.resolve(query, base['budget_request'].get('releases'), doc['start'], doc['end'])
+    moves = ()
+    if queries := scope.get('payout_query'):
+        moves, issue = payout_input.resolve([queries] if isinstance(queries, dict) else queries,
+                                            base['budget_request'].get('releases'), doc['start'], doc['end'])
         if issue:
             prompt, options = issue
             return 'prompt', prompt, (*options, payout_input.CLEAR)
@@ -373,7 +382,7 @@ def resolve(doc, base, scope, checked_amount):
     try:
         changes = revision_input.normalized(scope.get('changes', ()), terms, doc['start'], doc['end'])
         result = reporting.compare(doc, base, terms, recheck=scope['recheck'], amount=amount,
-                                   target=target, max_ordinary=ordinary, changes=changes, payout_move=move)
+                                   target=target, max_ordinary=ordinary, changes=changes, payout_moves=moves)
     except ValueError as exc:
         return 'prompt', str(exc), (CLEAR_CHANGES,) if scope.get('changes') else ()
     focus = scope.get('focus_date')
@@ -384,13 +393,24 @@ def resolve(doc, base, scope, checked_amount):
             prompt = '해당 날짜의 비교 기록이 없습니다.' if not dates else '어느 해의 시행일인지 알려주세요.'
             return 'prompt', prompt, tuple(f'{day} 근거 보기' for day in dates)
         result['focus'] = dates[0]
+    elif scope.get('model_review'):
+        from clicomap.reporting.forecast_advance_models import build
+
+        try:
+            result['model_review'] = build(doc, base, result)
+        except ValueError as exc:
+            return 'prompt', str(exc), (SUMMARY,)
     return 'advance', result, ()
 
 
 def summarize(result):
+    if review := result.get('model_review'):
+        counts = ', '.join(f'{row["label"]} {row["after"]["high"]}일' for row in review['rows'])
+        return (f'같은 총예산 {review["amount"]:,}원과 지급 조건에서 고농도 대응은 {counts}입니다. '
+                '평상시 대응과 집행액, 고농도일 예측 오차·범위는 결과에서 함께 볼 수 있습니다.')
     b = result['methods'][reporting.ADVANCE]
     if day := result.get('focus'):
-        if result.get('payout_move'):
+        if result.get('payout_moves'):
             return f'{day}의 재원별 지급과 확정 당시 잔액을 비교했습니다.'
         rows = [row for row in b['rows'] if row['day'] == day and 'decision_available_krw' in row]
         detail = ' '.join(
@@ -401,7 +421,7 @@ def summarize(result):
             for row in rows)
         return f'{day}의 확정·시행 내역을 열었습니다. {detail}'.strip()
     if result['target'] is not None:
-        if result['changes'] or result['refund_delays'] or result.get('payout_move'):
+        if result['changes'] or result['refund_delays'] or result.get('payout_moves'):
             minima = [(label, f'{row["intervals"][0][0]:,}원' if row['intervals'] else '목표 미충족')
                       for label, row in result['methods'].items()]
             return '목표를 충족하는 최소 예산은 ' + ', '.join(
@@ -409,12 +429,16 @@ def summarize(result):
         minima = [f'{row["intervals"][0][0]:,}원' if row['intervals'] else '검토 범위에서 목표 미충족'
                   for row in (result['methods'][reporting.ON_DAY], b)]
         return f'목표를 충족하는 최소 예산은 시행일 결정 {minima[0]}, 사전 확정 {minima[1]}입니다.'
-    if move := result.get('payout_move'):
+    if moves := result.get('payout_moves'):
         counts = ', '.join(f'{method_label(label, result)} {row["high"]}일' for label, row in result['methods'].items())
+        if len(moves) > 1:
+            return (f'같은 예산 {result["amount"]:,}원에서 지급일 {len(moves)}건을 함께 비교했습니다. '
+                    f'고농도 대응은 {counts}입니다. 결과의 지급일 상세에서 각 재원과 날짜를 볼 수 있습니다.')
+        move = moves[0]
         if not move['amount_krw']:
             return f'현재 예산에서 선택한 지급액은 0원입니다. 고농도 대응은 {counts}입니다.'
         return (f'같은 예산 {result["amount"]:,}원에서 {move["amount_krw"]:,}원의 지급일을 '
-                f'{move["source"]}에서 {move["target"]}로 앞당겼습니다. 고농도 대응은 {counts}입니다.')
+                f'{move["source"]}에서 {move["target"]}로 바꿔 비교했습니다. 고농도 대응은 {counts}입니다.')
     if result['refund_delays']:
         immediate = result['methods'][reporting.IMMEDIATE_REFUND]
         pending = b['pending_refund_krw']
@@ -433,8 +457,11 @@ def summarize(result):
 
 
 def method_label(method, value):
-    if value.get('payout_move') and method == reporting.ADVANCE:
-        return '기존 일정'
+    if moves := value.get('payout_moves'):
+        if method == reporting.ADVANCE:
+            return '기존 일정'
+        if method in reporting.MOVED_METHODS and any(row['source'] < row['target'] for row in moves):
+            return '지급일만 변경' if method == reporting.EARLY_PAYMENT else '지급일 변경 + 당일 환급'
     if method != reporting.ADVANCE:
         return method
     if value['refund_delays']:

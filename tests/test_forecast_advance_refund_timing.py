@@ -11,7 +11,7 @@ from clicomap.assistant.forecast_advance_refund_input import requested
 from clicomap.dashboard.forecast_advance_view import export
 from clicomap.planning.forecast_advance_commitment import Revision, Service, Terms, replay
 from clicomap.reporting.forecast_advance_commitment import ADVANCE, IMMEDIATE_REFUND
-from portfolio_support import resources
+from portfolio_support import ADVANCE_OPENING, resources
 
 
 def _cases():
@@ -64,21 +64,11 @@ def test_refund_timing_is_grounded_in_calendar_days(text, delays):
     assert requested('환급은 45일 뒤')[0] is None
 
 
-OPENING = ('충남 당진시 2026년 1월부터 4월까지 보관 예측으로 PM2.5 35µg/m³ 초과일 대응. '
-           '차량 운행제한 일당 2천만원, 도로 살수 일당 800만원. 도로 살수 발동 기준 55µg/m³ 이상. '
-           '차량 운행제한은 평일에만, 도로 살수는 주말에만 시행해줘. 같은 날 여러 조치 시행, 차량 운행제한 우선. '
-           '예산 5억원, 최신 관측 유지. 분할 지급: 2026-01-01 2억원, 2026-03-01 3억원. 예측 상한 기준. '
-           '차량 운행제한은 이틀 전 관측까지, 도로 살수는 전날 관측까지 써서 비교해줘. '
-           '차량 운행제한 이틀 전 확정, 예약금 1천만원, 취소 시 500만원 환급. '
-           '도로 살수 전날 확정, 예약금 400만원, 취소 시 200만원 환급. '
-           '시행일에 전날 관측 예보로 재확인하고 기준 미달이면 취소.')
-
-
 def test_opening_and_local_followup_compare_exact_same_forecast_and_terms(monkeypatch):
     inputs = resources()
     inputs['regions'].append(dict(code='44270', name='충청남도 당진시'))
-    direct = respond(None, OPENING + ' 환급은 취소 후 3일 뒤.', inputs, today='2026-11-09')
-    base = respond(None, OPENING, inputs, today='2026-11-09')
+    direct = respond(None, ADVANCE_OPENING + ' 환급은 취소 후 3일 뒤.', inputs, today='2026-11-09')
+    base = respond(None, ADVANCE_OPENING, inputs, today='2026-11-09')
     frozen = deepcopy(base['result'])
 
     def unexpected(*args, **kwargs):
