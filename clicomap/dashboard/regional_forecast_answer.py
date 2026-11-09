@@ -130,6 +130,11 @@ def render_replay(result, *, focus=None, comparison=None, choice=None, clock=Non
                                                        policy_replay_rows, replay_action_scope)
 
     doc=result['document'];replay=doc['policy_replay'];request=replay['request']
+    if (choice or {}).get('response_weight'):
+        from .forecast_response_weight_view import render as render_weights
+        context = f"{doc['region_name']} · {doc['start']}–{doc['end']} · {event_label(doc['decision'])} · {clock_label(doc['input_clock'])}"
+        render_weights(doc, choice, result['seal'], context)
+        return
     if (choice or {}).get('action_rule_review'):
         from .forecast_action_rule_view import render as render_action_rules
         context = f"{doc['region_name']} · {doc['start']}–{doc['end']} · {event_label(doc['decision'])} · {clock_label(doc['input_clock'])}"
@@ -215,11 +220,18 @@ def render_replay(result, *, focus=None, comparison=None, choice=None, clock=Non
 
         show_rules = multi and request['allocation'] != 'alternatives'
         show_vote = len({row['model'] for row in replay['scenarios']}) > 1
-        vote_col, rule_col = st.columns(2) if show_vote and show_rules else (st, st)
+        from clicomap.assistant.forecast_response_weight_question import OPEN as WEIGHT_START
+
+        actions = []
         if show_vote:
-            vote_col.button(VOTE_START, key='forecast_vote_start_' + identity, on_click=_queue, args=(VOTE_START,))
+            actions.append((VOTE_START, VOTE_START, 'forecast_vote_start_'))
         if show_rules:
-            rule_col.button(ACTION_RULES, key='forecast_action_rules_start_' + identity, on_click=_queue, args=(ACTION_RULES,))
+            actions.append((ACTION_RULES, ACTION_RULES, 'forecast_action_rules_start_'))
+        if show_vote or len(request['rules']) > 1:
+            actions.append(('부담 비교', WEIGHT_START, 'forecast_response_weight_start_'))
+        columns = st.columns(len(actions)) if len(actions) > 1 else [st] * len(actions)
+        for column, (label, prompt, key) in zip(columns, actions, strict=True):
+            column.button(label, key=key + identity, on_click=_queue, args=(prompt,))
         if single_schedule:
             st.caption(f"총예산 {request['budget_krw']:,}원 · 하루 운영비 {request['actions'][0]['daily_cost_krw']:,}원 가정")
         elif multi:

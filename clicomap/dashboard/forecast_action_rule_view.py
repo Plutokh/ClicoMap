@@ -176,7 +176,9 @@ def _resolve_view(doc, choice, choice_digest=None):
     scope = choice['action_rule_review']
     advance = scope.get('advance') or {}
     session = st.session_state
-    if scope['view'] != 'advance' or not advance.get('notice_search_query') or advance.get('notice_budget') is None:
+    fixed_case = 'notice_case_amount' in advance
+    if (scope['view'] != 'advance' or not advance.get('notice_search_query')
+            or (advance.get('notice_budget') is None and not fixed_case)):
         session.pop(NOTICE_BUDGET_VIEW_CACHE, None)
         return intake.resolve(doc, choice)
 
@@ -188,7 +190,8 @@ def _resolve_view(doc, choice, choice_digest=None):
         return cached[1]
     session.pop(NOTICE_BUDGET_VIEW_CACHE, None)
     resolved = intake.resolve(doc, choice)
-    if resolved[0] == 'advance' and 'budget_review' in resolved[1].get('notice_search', {}):
+    search = resolved[1].get('notice_search') if resolved[0] == 'advance' else None
+    if search is not None and (fixed_case or 'budget_review' in search):
         session[NOTICE_BUDGET_VIEW_CACHE] = (key, resolved)
     return resolved
 

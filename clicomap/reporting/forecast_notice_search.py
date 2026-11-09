@@ -4,6 +4,7 @@ from itertools import product
 from math import prod
 
 from . import forecast_notice_funding_review as funding_review
+from .forecast_notice_weight_dates import compact
 
 
 MAX_CASES = 64
@@ -71,7 +72,7 @@ def _rank(notices, search, baseline, rows):
                 relaxations=[] if feasible else _relaxations(rows, search))
 
 
-def compare(notices, search, current, replay):
+def compare(notices, search, current, replay, *, keep_trace=False):
     if len(notices) != len(search.dates) or not 1 <= prod(map(len, search.dates)) <= MAX_CASES:
         raise ValueError(f'공지 날짜 조합을 {MAX_CASES}개 이하로 지정해 주세요.')
     if search.objective is not None and search.objective not in OBJECTIVES:
@@ -79,7 +80,10 @@ def compare(notices, search, current, replay):
     baseline_dates = tuple(item.announced for item in notices)
 
     def outcome(record, dates):
-        return _with_gaps(dict(_summary(record), dates=dates), search)
+        row = _with_gaps(dict(_summary(record), dates=dates), search)
+        if keep_trace and row['feasible']:
+            row['trace'] = compact(record)
+        return row
 
     baseline = outcome(current, baseline_dates)
     rows = []
