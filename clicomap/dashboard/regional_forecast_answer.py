@@ -130,6 +130,11 @@ def render_replay(result, *, focus=None, comparison=None, choice=None, clock=Non
                                                        policy_replay_rows, replay_action_scope)
 
     doc=result['document'];replay=doc['policy_replay'];request=replay['request']
+    if (choice or {}).get('rule_comparison'):
+        from .forecast_replay_rule_view import render as render_rules
+        context = f"{doc['region_name']} · {doc['start']}–{doc['end']} · {event_label(doc['decision'])} · {clock_label(doc['input_clock'])}"
+        render_rules(replay, choice, result['seal'], context)
+        return
     if (choice or {}).get('budget_goal'):
         from .forecast_policy_budget_view import render as render_budget
         context = f"{doc['region_name']} · {doc['start']}–{doc['end']} · {event_label(doc['decision'])} · {clock_label(doc['input_clock'])}"

@@ -80,7 +80,15 @@ def try_respond(state, text, resources, *, today):
         from .forecast_replay_diagnostics import try_respond as diagnose_replay
         diagnosed=diagnose_replay(state,text,resources)
         if diagnosed is not None:return diagnosed
-    replay = replay_requested(text) or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
+    from .forecast_policy_budget_question import requested_budget, split_combined_budget
+    draft = (state.get('forecast_context') or {}).get('replay_budget_draft') if active else None
+    opening = requested_budget(text, draft) or {}
+    opening_budget = opening if opening.get('budget_rules') else None
+    operating = '' if opening_budget else text
+    choices = []
+    if opening_budget is None:
+        opening_budget, operating, choices = split_combined_budget(text, draft)
+    replay = bool(opening_budget or choices) or replay_requested(text) or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
                                       and text not in (LATEST,MODELS,RESUME) and replay_continues(text))
     from .forecast_review_intake import requested as review_requested,respond as review_respond,period as review_period
     review_followup=active and (state.get('forecast_context') or {}).get('topic')=='review' and review_requested(text,state.get('forecast_context') or {})
@@ -139,7 +147,9 @@ def try_respond(state, text, resources, *, today):
         prompt = '이전 정책의 지역·예산·기간과 확인 대기 조건을 복원했습니다. '
         prompt += prior.get('prompt') or '바꾸려는 조건이나 이어서 볼 결과를 알려주세요.'
         return _say(s,prompt,prior.get('choices',()),prior.get('reason','이전 정책 조건으로 검토를 이어갑니다.'))
-    if replay:return replay_respond(s,text,resources,_say)
+    if replay:
+        return replay_respond(s, text, resources, _say, opening_budget=opening_budget,
+                              operating_text=operating, budget_choices=choices)
     if conditional:
         context.update(topic='conditional',original_question=text)
         return _say(s,'농도에 따라 정책을 켜고 끄는 조건부 실행 요청입니다. 관측 농도, 공식 예보 등급, 모델 초과확률 중 어떤 기준을 쓰려는지 확인해야 합니다. '

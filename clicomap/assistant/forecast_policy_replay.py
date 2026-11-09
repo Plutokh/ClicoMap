@@ -96,11 +96,13 @@ def _clock(text,previous):
     return next(iter(settings.values()),None),None
 
 
-def respond(state,text,resources,say):
+def respond(state,text,resources,say,*,opening_budget=None,operating_text=None,budget_choices=()):
     from clicomap.data_access.regional_forecast import REGIONS
     context=state['forecast_context']
     if context.get('topic')!='policy_replay':
-        for key in ('replay_fields','replay_issues','requested_effects'):context.pop(key,None)
+        for key in ('replay_fields','replay_issues','requested_effects','replay_budget_draft','replay_budget_choices'):context.pop(key,None)
+    if opening_budget is not None:
+        context['replay_budget_draft'] = opening_budget
     context['topic']='policy_replay'
     context.pop('navigate',None)
     context.pop('replay_diagnostics',None)
@@ -111,15 +113,27 @@ def respond(state,text,resources,say):
     compare_clock=requests_clock(text)
     from .forecast_policy_choice_question import CONFIRM_METHODS, summarize as summarize_choice
     expand_methods=text==CONFIRM_METHODS and previous_choice is not None
+    from .forecast_replay_rule_question import CONFIRM_RULES, summarize as summarize_rules
+    choice = previous_choice or {}
+    pair = choice.get('rules') or choice.get('budget_rules') or []
+    expand_rules = text == CONFIRM_RULES and len(pair) == 2
     from .forecast_replay_date_question import reply, requests_combined
     joint_comparison=requests_combined(text,previous_view)
     original_question=text
-    if joint_comparison:
+    if joint_comparison or expand_rules:
         text=''
+    elif opening_budget is not None or budget_choices:
+        text = operating_text or ''
     elif expand_methods:
         text=COMPARE_ALL
     fields=deepcopy(context.get('replay_fields',{}))
     issues=deepcopy(context.get('replay_issues',{}))
+    if budget_choices:
+        context['replay_budget_choices'] = list(budget_choices)
+        issues['budget_goal'] = '최소 예산을 구할 목표가 두 가지 이상입니다. 어떤 목표로 계산할까요?'
+    elif opening_budget is not None:
+        context.pop('replay_budget_choices', None)
+        issues.pop('budget_goal', None)
     changed=False
 
     def update(key,value=None,error=None):
@@ -129,10 +143,15 @@ def respond(state,text,resources,say):
         elif value is not None:
             fields[key]=value;issues.pop(key,None);changed=True
 
+    if opening_budget is not None:
+        update('rules', [rule for rule in RULES if rule in opening_budget['budget_rules']])
     if joint_comparison:
         update('schedule_comparison','combined')
     if compare_clock:
         update('clock_comparison','paired')
+    if expand_rules:
+        known = set(fields.get('rules', ())) | set(pair)
+        update('rules', [rule for rule in RULES if rule in known])
     region,region_issue=resolve_region(text,resources.get('regions',[]))
     if region and region not in REGIONS:
         region_issue='이 일정 재현은 보관 예측이 연결된 여섯 지역 중 한 시군구를 대상으로 합니다.'
@@ -211,6 +230,8 @@ def respond(state,text,resources,say):
     if asks_effects:
         context['requested_effects']=True
     context.update(replay_fields=fields,replay_issues=issues)
+    if 'budget_goal' in issues:
+        return say(state, issues['budget_goal'], context['replay_budget_choices'])
     for key in ('constraint','trigger_source','effect_constraint',*PROMPTS,'models'):
         if key in issues:
             options=[SIMPLIFY_MULTI] if key=='constraint' and len(fields['action_ids'])>1 else CHOICES.get(key,[])
@@ -263,6 +284,10 @@ def respond(state,text,resources,say):
         return say(state,'보관 예측 자료를 열지 못했습니다. 입력한 조건을 보존했습니다.')
     state.update(result=result,clarification=None)
     content=result['summary']
+    if budget_draft := context.pop('replay_budget_draft', None):
+        from .forecast_policy_budget_question import summarize as summarize_budget
+        context['replay_choice'] = budget_draft
+        content = summarize_budget(result['document']['policy_replay'], budget_draft)
     if compare_clock:
         from clicomap.reporting.forecast_replay_clock import summarize as summarize_clock
         context['replay_clock']='paired'
@@ -271,6 +296,12 @@ def respond(state,text,resources,say):
         comparison={**previous_view,'axis':'combined'}
         context['replay_comparison']=comparison
         content=reply(result['document']['policy_replay'],comparison)
+    if expand_rules:
+        context['replay_choice'] = previous_choice
+        summarize_pair = summarize_rules
+        if choice.get('budget_goal'):
+            from .forecast_policy_budget_question import summarize as summarize_pair
+        content = summarize_pair(result['document']['policy_replay'], choice)
     if expand_methods:
         context['replay_choice']=previous_choice
         if previous_choice.get('budget_goal'):
