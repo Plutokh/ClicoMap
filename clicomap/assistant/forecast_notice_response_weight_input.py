@@ -3,13 +3,14 @@ from copy import deepcopy
 from fractions import Fraction
 import re
 
+from clicomap.reporting.forecast_action_rule_replay import short_model
 from clicomap.reporting.forecast_advance_commitment import ADVANCE
 from clicomap.reporting.forecast_notice_response_weight import review
 from clicomap.reporting.forecast_notice_weight_dates import compare, default_pair
 
 from .extraction_grounding import MONEY_NUM
 from .forecast_replay_actions import read_cost
-from .forecast_response_weight_question import ASK, caption, weight_label
+from .forecast_response_weight_question import ASK, caption, peak_label, weight_label
 
 
 CURRENT = '기존 예산으로 부담 비교'
@@ -38,7 +39,7 @@ def _advance(choice):
 
 def date_reply(text, previous):
     if previous and previous.get('notice_weight') and (text == DATES or _DATES.fullmatch(text)):
-        return dict(previous, compare_notice_dates=True, switches=False)
+        return dict(previous, compare_notice_dates=True, switches=False, missed_peak=False)
     return None
 
 
@@ -95,18 +96,22 @@ def _fixed_choice(scope):
 
 
 def resolve(doc, scope, resolver):
-    if scope['ratio'] is None:
+    if scope['ratio'] is None and not scope.get('missed_peak'):
         return 'prompt', scope['issue'] or ASK, ()
     if scope.get('notice_amount') is None:
         limit = _advance(scope['previous_choice'])['notice_budget']
+        peak_view = scope.get('missed_peak')
+        choices = ('기존 예산으로', '최소 충족 예산으로') if peak_view else (CURRENT, MINIMUM)
+        target = '공지일 후보의 미대응일 농도를' if peak_view else '공지일 후보의 부담을'
         return 'prompt', (scope.get('budget_issue') or f'총예산을 {limit:,}원까지 검토했습니다. '
-                          '어느 한 금액에서 공지일 후보의 부담을 비교할까요?'), (CURRENT, MINIMUM)
+                          f'어느 한 금액에서 {target} 비교할까요?'), choices
     status, value, options = resolver(doc, _fixed_choice(scope))
     if status != 'advance' or 'notice_search' not in value:
         return 'prompt', value if status == 'prompt' else EXACT, options if status == 'prompt' else ()
     budget = value['amount'] if scope['notice_amount'] == 'current' else scope['notice_amount']
     try:
-        report = review(value['notice_search'], value['methods'][ADVANCE]['observed_high_days'], budget, Fraction(scope['ratio']))
+        weight = Fraction(scope['ratio']) if scope['ratio'] is not None else None
+        report = review(value['notice_search'], value['methods'][ADVANCE]['observed_high_days'], budget, weight)
     except ValueError as exc:
         return 'prompt', str(exc), ()
     return 'result', report, ()
@@ -117,8 +122,19 @@ def summarize(doc, scope, resolver):
     if status == 'prompt':
         return value
     base = f'총예산 {value["budget"]:,}원에서 공지일 후보 {len(value["cases"])}개를 비교했습니다.'
-    if not value['leaders']:
+    if not value['eligible']:
         return f'{base} 기존 대응 목표를 모두 충족한 후보가 없습니다.'
+    if scope.get('missed_peak'):
+        case = value['eligible'][0]
+        dates = ' / '.join(case['dates'])
+        peaks = [row for row in case['forecasts'] if row.get('peak')]
+        if not peaks:
+            if any(row['missed'] for row in case['forecasts']):
+                return f'{base} 공지일 {dates} 조합의 미대응일 농도를 확인할 관측 근거가 부족합니다.'
+            return f'{base} 공지일 {dates} 조합은 비교한 예보에서 기준일 미대응이 없습니다.'
+        most = max(peaks, key=lambda row: row['peak']['observed'])
+        name = short_model(most['model']) if most['model'] else '기준 예보 조합'
+        return f'{base} 공지일 {dates} 조합에서 놓친 최고 관측 농도는 {name}의 {peak_label(most)}입니다.'
     if scope.get('compare_notice_dates'):
         pair = default_pair(value)
         if len(pair) < 2:
