@@ -130,6 +130,11 @@ def render_replay(result, *, focus=None, comparison=None, choice=None, clock=Non
                                                        policy_replay_rows, replay_action_scope)
 
     doc=result['document'];replay=doc['policy_replay'];request=replay['request']
+    if (choice or {}).get('action_rule_review'):
+        from .forecast_action_rule_view import render as render_action_rules
+        context = f"{doc['region_name']} · {doc['start']}–{doc['end']} · {event_label(doc['decision'])} · {clock_label(doc['input_clock'])}"
+        render_action_rules(doc, choice, result['seal'], context)
+        return
     if (choice or {}).get('forecast_vote'):
         from .forecast_vote_view import render as render_vote
         context = f"{doc['region_name']} · {doc['start']}–{doc['end']} · {event_label(doc['decision'])} · {clock_label(doc['input_clock'])}"
@@ -204,11 +209,17 @@ def render_replay(result, *, focus=None, comparison=None, choice=None, clock=Non
     if 'clock_review' in replay and not clock:titles.insert(-1,'자료 지연 비교')
     tabs=st.tabs(titles,default=tab,key='policy_replay_tabs_'+identity,on_change='rerun' if choice or clock else 'ignore')
     with tabs[titles.index('대응 비교')]:
+        from clicomap.assistant.forecast_action_rule_question import OPEN as ACTION_RULES
         from clicomap.assistant.forecast_vote_question import START as VOTE_START
         from .conversation_workspace import _queue
 
-        if len({row['model'] for row in replay['scenarios']}) > 1:
-            st.button(VOTE_START, key='forecast_vote_start_' + identity, on_click=_queue, args=(VOTE_START,))
+        show_rules = multi and request['allocation'] != 'alternatives'
+        show_vote = len({row['model'] for row in replay['scenarios']}) > 1
+        vote_col, rule_col = st.columns(2) if show_vote and show_rules else (st, st)
+        if show_vote:
+            vote_col.button(VOTE_START, key='forecast_vote_start_' + identity, on_click=_queue, args=(VOTE_START,))
+        if show_rules:
+            rule_col.button(ACTION_RULES, key='forecast_action_rules_start_' + identity, on_click=_queue, args=(ACTION_RULES,))
         if single_schedule:
             st.caption(f"총예산 {request['budget_krw']:,}원 · 하루 운영비 {request['actions'][0]['daily_cost_krw']:,}원 가정")
         elif multi:

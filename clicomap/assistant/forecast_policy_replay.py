@@ -96,15 +96,19 @@ def _clock(text,previous):
     return next(iter(settings.values()),None),None
 
 
-def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,operating_text=None,budget_choices=()):
+def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,opening_action=None,
+            operating_text=None,budget_choices=()):
     from clicomap.data_access.regional_forecast import REGIONS
     context=state['forecast_context']
     if context.get('topic')!='policy_replay':
-        for key in ('replay_fields','replay_issues','requested_effects','replay_budget_draft','replay_budget_choices','replay_vote_draft'):context.pop(key,None)
+        for key in ('replay_fields','replay_issues','requested_effects','replay_budget_draft','replay_budget_choices','replay_vote_draft','replay_action_rule_draft'):context.pop(key,None)
     if opening_budget is not None:
         context['replay_budget_draft'] = opening_budget
     if opening_vote is not None:
         context['replay_vote_draft'] = opening_vote
+    if opening_action is not None:
+        context['replay_action_rule_draft'] = opening_action
+    action_draft = context.get('replay_action_rule_draft')
     context['topic']='policy_replay'
     context.pop('navigate',None)
     context.pop('replay_diagnostics',None)
@@ -124,7 +128,7 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     original_question=text
     if joint_comparison or expand_rules:
         text=''
-    elif opening_budget is not None or opening_vote is not None or budget_choices:
+    elif opening_budget is not None or opening_vote is not None or opening_action is not None or budget_choices:
         text = operating_text or ''
     elif expand_methods:
         text=COMPARE_ALL
@@ -147,6 +151,11 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
 
     if opening_budget is not None:
         update('rules', [rule for rule in RULES if rule in opening_budget['budget_rules']])
+    if (action_draft and 'rules' not in fields
+            and ('action_models' not in action_draft or action_draft['rules'] or action_draft['blocked'])):
+        # The common point comparison is a reference for the signed replay.
+        # The actual action choices are applied only after their own checks.
+        update('rules', ['point'])
     if joint_comparison:
         update('schedule_comparison','combined')
     if compare_clock:
@@ -231,6 +240,12 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     asks_effects=re.search(r'건강\s*편익|농도\s*감축\s*효과|감축량|조기\s*사망',text)
     if asks_effects:
         context['requested_effects']=True
+    if (action_draft is None and choice.get('action_rule_review') and (changed or issues)
+            and not (opening_budget or opening_vote or compare_clock or joint_comparison or expand_rules or expand_methods)):
+        from .forecast_action_rule_opening import resume as resume_action
+        action_draft = resume_action(choice, fields, original_question, model_changed=bool(models and 'models' not in issues))
+        if action_draft:
+            context['replay_action_rule_draft'] = action_draft
     context.update(replay_fields=fields,replay_issues=issues)
     if 'budget_goal' in issues:
         return say(state, issues['budget_goal'], context['replay_budget_choices'])
@@ -248,13 +263,18 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     funding=request_funding(fields)
     prompt,choices=release_prompt(fields,issues,funding)
     if prompt:return say(state,prompt,choices)
+    if action_draft:
+        from .forecast_action_rule_opening import prompt as action_rule_prompt
+        action_prompt_text, options = action_rule_prompt(action_draft, fields['action_ids'], fields.get('allocation'), fields['rules'])
+        if action_prompt_text:
+            return say(state, action_prompt_text, options)
     selected=fields.get('models')
     if fields.get('model_comparison') and selected is not None and len(selected)<2:
         return say(state,'현재 예보 방법이 하나입니다. 같은 운영안에서 비교할 다른 방법을 알려주거나 연결된 방법을 모두 비교할 수 있습니다.',
                    [COMPARE_ALL,STOP_COMPARE])
     if asks_effects and not changed:
         return say(state,'현재 계산은 대응 날짜와 비용을 비교합니다. 조치로 줄어드는 배출·농도·건강 피해를 보려면 지역과 조치별 실제 감축 근거가 필요합니다.')
-    if not changed and not re.search(r'비교|다시\s*계산|결과',text):
+    if not changed and opening_action is None and not re.search(r'비교|다시\s*계산|결과',text):
         return say(state,'현재 조건을 유지했습니다. 예산·하루 운영비·경보 기준 중 바꿀 항목을 알려주세요.')
     request=dict(request_actions(fields,structured=bool({'releases','availability'} & fields.keys())),budget_krw=fields['budget_krw'],rules=fields['rules'],**funding)
     for key in ('releases','availability'):
@@ -278,7 +298,8 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     event=dict(decision.DEFAULT,**fields['threshold'],basis='condition',rule=fields['rules'][0])
     from clicomap.reporting.regional_forecast import build
     try:
-        result=build(fields['region'],*fields['window'],original_question,input_clock=fields['clock'],
+        question = action_draft['question'] if action_draft else original_question
+        result=build(fields['region'],*fields['window'],question,input_clock=fields['clock'],
                      decision=event,display_intent='policy_replay',policy_replay=request)
     except ValueError as exc:
         return say(state,str(exc))
@@ -318,6 +339,14 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
             content=summarize_budget(result['document']['policy_replay'],previous_choice)
         else:
             content=summarize_choice(result['document']['policy_replay'],previous_choice)
+    if action_draft:
+        from .forecast_action_rule_opening import choice as make_choice
+        from .forecast_action_rule_question import summarize as summarize_action
+        context.pop('replay_action_rule_draft', None)
+        reference = context.get('replay_choice') or action_draft.get('reference_choice')
+        selected = make_choice(action_draft, reference, fields['rules'][0])
+        context['replay_choice'] = selected
+        content = summarize_action(result['document'], selected)
     if context.get('requested_effects'):
         content='정책으로 줄어드는 농도·건강편익은 별도 검증이 필요합니다. 요청한 대응 일정과 비용을 계산했습니다.\n\n'+content
     state['messages']=(state['messages']+[dict(role='assistant',content=content)])[-40:]

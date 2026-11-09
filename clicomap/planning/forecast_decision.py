@@ -213,30 +213,51 @@ def response_trigger_label(event,action):
     return label(dict(event,**(action['trigger'] or {})))
 
 
-def _agreement_flags(ordered, event, rule, actions, agreement):
-    others, required = agreement
+def _aligned_forecasts(ordered, others):
     frames = [ordered, *(frame.sort_values('date') for frame in others)]
-    if len(frames) < 2 or type(required) is not int or not 1 <= required <= len(frames):
-        raise ValueError('합의에 참여하는 예보와 필요한 개수를 확인해 주세요.')
     fields = ['date', 'horizon', 'observed', 'previous']
     dates = ordered[fields].reset_index(drop=True)
     if ordered['date'].duplicated().any() or any(not frame[fields].reset_index(drop=True).equals(dates) for frame in frames[1:]):
-        raise ValueError('예보 합의에는 같은 날짜·관측값·자료 시점의 보관 기록이 필요합니다.')
+        raise ValueError('예보 비교에는 같은 날짜·관측값·자료 시점의 보관 기록이 필요합니다.')
+    return frames
+
+
+def _agreement_flags(ordered, event, actions, agreement, rules):
+    others, required = agreement
+    if not others or type(required) is not int or not 1 <= required <= len(others) + 1:
+        raise ValueError('합의에 참여하는 예보와 필요한 개수를 확인해 주세요.')
+    frames = _aligned_forecasts(ordered, others)
     return [
-        np.count_nonzero([flags(frame, dict(event, **(action['trigger'] or {})), rule)[1] for frame in frames], axis=0)
-        for action in actions
+        np.count_nonzero([flags(frame, dict(event, **(action['trigger'] or {})), selected)[1]
+                          for frame in frames], axis=0)
+        for action, selected in zip(actions, rules, strict=True)
     ]
 
 
-def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None, releases=None, availability=None, agreement=None, record_cash=False):
+def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None, releases=None,
+                     availability=None, agreement=None, record_cash=False, action_rules=None, action_frames=None):
     """Dispatch from the forecast and released balances, then score against observations."""
     ordered = frame.sort_values('date')
     actual, _, _ = flags(ordered, event, rule)
+    keys = [action['action'] for action in actions]
+    rules = [rule] * len(actions)
+    if action_rules is not None:
+        if (not isinstance(action_rules, dict) or set(action_rules) != set(keys)
+                or any(value not in RESPONSE_RULES for value in action_rules.values())):
+            raise ValueError('각 조치의 경보 기준을 확인해 주세요.')
+        rules = [action_rules[key] for key in keys]
+    if action_frames is None:
+        signals = [ordered] * len(keys)
+    else:
+        if agreement is not None or not isinstance(action_frames, dict) or set(action_frames) != set(keys):
+            raise ValueError('합의 방식과 조치별 단독 예보 중 하나를 사용하고 각 조치에 예보를 지정해 주세요.')
+        signals = _aligned_forecasts(ordered, [action_frames[key] for key in keys])[1:]
     votes = None
     if agreement is None:
-        issued = [flags(ordered, dict(event, **(action['trigger'] or {})), rule)[1] for action in actions]
+        issued = [flags(source, dict(event, **(action['trigger'] or {})), selected)[1]
+                  for action, selected, source in zip(actions, rules, signals, strict=True)]
     else:
-        votes = _agreement_flags(ordered, event, rule, actions, agreement)
+        votes = _agreement_flags(ordered, event, actions, agreement, rules)
         issued = [count >= agreement[1] for count in votes]
     by_action = {action['action']: dict(action=action['action'], eligible_days=0, response_days=0,
         budget_blocked=0, priority_blocked=0, spent_krw=0) for action in actions}
@@ -257,7 +278,11 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
     remaining = budget
     cumulative_release = 0
     daily = []
-    forecast_field = {'point':'predicted', 'upper':'upper', 'lower':'lower'}[rule]
+    field_for = {'point': 'predicted', 'upper': 'upper', 'lower': 'lower'}
+    forecast_field = field_for[rule]
+    trace_signals = action_rules is not None or action_frames is not None
+    action_values = {key: source[field_for[selected]].to_numpy(float)
+                     for key, selected, source in zip(keys, rules, signals, strict=True)} if trace_signals and votes is None else None
     for i, row in enumerate(ordered.itertuples()):
         target = row.date.date()
         day = target.isoformat()
@@ -317,6 +342,9 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
             reason=reason, actions=outcomes)
         if action_cash is not None:
             record['action_cash'] = action_cash
+        if action_values is not None:
+            record.pop('forecast')
+            record['action_forecasts'] = {key: float(values[i]) for key, values in action_values.items()}
         if votes is not None:
             record.pop('forecast')
             record['votes'] = {action['action']: int(count[i]) for action, count in zip(actions, votes, strict=True)}

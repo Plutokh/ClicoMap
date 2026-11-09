@@ -397,7 +397,7 @@ def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_co
         bundle=_verified_exports(result)
         render_replay(result,focus=replay_focus,comparison=replay_comparison,choice=replay_choice,clock=replay_clock)
         view = replay_choice or {}
-        if not (view.get('budget_goal') or view.get('rule_comparison') or view.get('forecast_vote')):
+        if not any(view.get(key) for key in ('budget_goal', 'rule_comparison', 'forecast_vote', 'action_rule_review')):
             _downloads(result,back=True,conditions=True,resume_policy=resume_policy,verified_bundle=bundle)
         return
     if result['kind']=='forecast_review':

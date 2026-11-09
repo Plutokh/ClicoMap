@@ -122,7 +122,11 @@ def render(doc, choice, seal, context):
            label='예보 합의와 단독 대응 비교')
     st.caption(f'예보 1회 추론시간 기준 · 합의 {_time(result["timing"])}(개별 중앙값 합) · 단독 {_time(reference["timing"])}')
     st.caption('합의 개수는 조치별 발동 기준을 충족한 예보를 센 값입니다. 대응과 집행액은 보관 예보로 재현했습니다.')
-    save, budget = st.columns(2)
+    from clicomap.assistant.forecast_action_rule_question import OPEN as ACTION_RULES
+    columns = st.columns(3 if len(result['actions']) > 1 else 2)
+    save, budget = columns[:2]
+    if len(columns) == 3:
+        columns[2].button('조치별 기준', key='vote_action_rules_' + identity, on_click=_queue, args=(ACTION_RULES,), width='stretch')
     save.download_button('개별 예보 결과 저장', summary_csv(result, context), 'forecast-vote-review.csv',
                          'text/csv', key='vote_export_' + identity, on_click='ignore', width='stretch')
     budget.button('최소 예산 비교', key='vote_budget_open_' + identity, on_click=_queue, args=(OPEN,), width='stretch')
