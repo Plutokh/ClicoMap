@@ -9,18 +9,49 @@ from clicomap.assistant.forecast_policy_budget_question import BACK, COMPARE_TOP
 from clicomap.assistant.forecast_policy_choice_question import CONFIRM_METHODS
 from clicomap.assistant.forecast_replay_rule_question import CONFIRM_RULES
 from clicomap.planning.documents import fingerprint
-from clicomap.planning.forecast_budget_review import forecast_scope_example, forecast_scope_rows, forecast_set_rows, tradeoff_option
+from clicomap.planning.forecast_budget_review import forecast_scope_example, forecast_budget_limits, forecast_budget_plan, forecast_scope_rows, forecast_set_rows, forecast_sets_at_budget, tradeoff_option
 from clicomap.planning.forecast_decision import RESPONSE_ACTIONS, RESPONSE_RULES
 from clicomap.planning.forecast_funding_schedule import SHARED_ACCOUNT
+
+
+def _budget_identity(seal, scope):
+    return seal[:12] + fingerprint({key: value for key, value in scope.items() if key != 'budget_plan'})[:8]
+
+
+def _remember_forecast_selection(identity, key, presets=None, explain=False):
+    """Carry the visible selection into chat, including a local view of history."""
+    archive = st.session_state.get('cw_open_analysis')
+    state = archive['state'] if archive else st.session_state.get('cw_state', {})
+    context = state.get('forecast_context') or {}
+    current = context.get('replay_choice')
+    seal = (state.get('result') or {}).get('seal')
+    chosen = st.session_state.get(key)
+    if (chosen is None or not current or not seal or _budget_identity(seal, current) != identity
+            or presets is not None and chosen not in presets):
+        return
+    scope = dict(current)
+    if presets is None:
+        scope['budget_plan'] = chosen
+    else:
+        scope.update(budget_focus='same_budget', same_budget=presets[chosen])
+        if explain:
+            scope.setdefault('same_budget_detail', 'ALL')
+        else:
+            scope.pop('same_budget_detail', None)
+    context['replay_choice'] = scope
 
 
 def render(replay, scope, seal, context):
     from .conversation_workspace import _queue
 
-    identity = seal[:12] + fingerprint(scope)[:8]
+    identity = _budget_identity(seal, scope)
     heading, link = st.columns([3, 2], vertical_alignment='center')
     rule_comparison = bool(scope.get('budget_rules'))
     title = '경보 기준별 최소 예산' if rule_comparison else '목표를 충족하는 최소 예산'
+    if scope.get('budget_focus') == 'same_budget':
+        title = '같은 예산의 예보 조합 비교'
+    elif scope.get('budget_focus') == 'forecast_sets' and not rule_comparison:
+        title = '예보 조합별 최소 예산'
     heading.subheader('공통 보충 규칙 비교' if scope.get('compare_top_up') else title)
     link.button('경보 비교로 돌아가기' if rule_comparison else '기존 일정 보기', key='replay_budget_back_' + identity,
                 on_click=_queue, args=(BACK,), width='stretch')
@@ -37,6 +68,20 @@ def render(replay, scope, seal, context):
         return
     if status == 'comparison':
         _comparison(value, context, identity, _queue)
+        return
+    if status == 'forecast_rule':
+        st.info(value)
+        rules = replay['request']['rules']
+        for column, key in zip(st.columns(len(rules)), rules, strict=True):
+            label = RESPONSE_RULES[key]
+            column.button(label, key=f'forecast_budget_rule_{identity}_{key}', on_click=_queue,
+                          args=(label,), width='stretch')
+        return
+    if status == 'forecast_budgets':
+        first, = value['cases']
+        ordinary = f' · 평상시 {first["max_ordinary"]}일 이하' if first['max_ordinary'] is not None else ''
+        st.caption(f'{RESPONSE_RULES[first["rule"]]} 기준 · 고농도일 {first["target"]}일 이상{ordinary} · 한도 {_won(first["upper"])}')
+        _forecast_sets_view(value, context, identity, scope, replay.get('comparison'))
         return
     if status == 'rule_budgets':
         _rule_budgets(value, context, identity, scope, replay.get('comparison'))
@@ -103,15 +148,15 @@ def _rule_budgets(comparison, context, identity, scope, evidence=None):
     st.caption(f'고농도일 {first["target"]}일 이상{ordinary} · 예보 {len(first["methods"])}개 · 예산 한도 {_won(first["upper"])}')
     diagnostic = '미충족 이유' if comparison['common'][0]['first_budget'] is None else '조건별 한계'
     views = ['기준별 최소', '어느 기준에서도', diagnostic]
-    if len(first['methods']) > 1 or focus == 'forecast_sets':
+    if len(first['methods']) > 1 or focus in ('forecast_sets', 'same_budget'):
         views.append('예보 범위')
     default = diagnostic if focus else views[0]
-    if focus in ('forecast_scope', 'forecast_sets') and '예보 범위' in views:
+    if focus in ('forecast_scope', 'forecast_sets', 'same_budget') and '예보 범위' in views:
         default = '예보 범위'
     view = st.segmented_control('두 경보 기준의 최소 예산', views, default=default,
                                 key='rule_budget_view_' + identity, label_visibility='collapsed')
     if view == '예보 범위':
-        if focus == 'forecast_sets':
+        if focus in ('forecast_sets', 'same_budget'):
             _forecast_sets_view(comparison, context, identity, scope, evidence)
         else:
             _forecast_scope_view(comparison, context, identity, scope.get('omitted_forecast'))
@@ -145,8 +190,17 @@ def _forecast_sets_view(comparison, context, identity, scope, evidence):
         st.info(error)
         return
     plans = comparison['common']
-    plan = st.selectbox('시행안', plans, format_func=lambda row: row['plan'], key='rule_budget_sets_plan_' + identity,
-                        label_visibility='collapsed') if len(plans) > 1 else plans[0]
+    try:
+        plan = forecast_budget_plan(comparison, scope.get('budget_plan'))
+    except ValueError as exc:
+        st.info(str(exc))
+        return
+    if len(plans) > 1:
+        choices = {row['plan_id']: row['plan'] for row in plans}
+        key = 'rule_budget_sets_plan_' + identity
+        plan_id = st.selectbox('시행안', list(choices), index=list(choices).index(plan['plan_id']), format_func=choices.get,
+                               key=key, label_visibility='collapsed', on_change=_remember_forecast_selection, args=(identity, key))
+        plan = forecast_budget_plan(comparison, plan_id)
     try:
         cases = forecast_set_rows(plan, scope['forecast_sets'])
     except ValueError as exc:
@@ -154,12 +208,20 @@ def _forecast_sets_view(comparison, context, identity, scope, evidence):
         return
     stats = (evidence or {}).get('methods', {})
     distinct = list(dict.fromkeys(model for case in cases for model in case['models']))
+    options = ['최소 예산', '같은 예산', '판정 근거']
     if all(model in stats for model in distinct):
-        detail = st.segmented_control('예보 조합 비교 항목', ('최소 예산', '예보 근거'), default='최소 예산',
-                                      key='rule_budget_sets_detail_' + identity, label_visibility='collapsed')
-        if detail == '예보 근거':
-            _forecast_sets_evidence(cases, stats, identity)
-            return
+        options.append('예보 근거')
+    default = '최소 예산'
+    if scope.get('budget_focus') == 'same_budget':
+        default = '판정 근거' if scope.get('same_budget_detail') else '같은 예산'
+    detail = st.segmented_control('예보 조합 비교 항목', options, default=default,
+                                  key='rule_budget_sets_detail_' + identity, label_visibility='collapsed')
+    if detail == '예보 근거':
+        _forecast_sets_evidence(cases, stats, identity)
+        return
+    if detail in ('같은 예산', '판정 근거'):
+        _forecast_same_budget(comparison, plan, cases, context, identity, scope, explain=detail == '판정 근거')
+        return
     rows = []
     for case in cases:
         spans = case['intervals']
@@ -168,9 +230,83 @@ def _forecast_sets_view(comparison, context, identity, scope, evidence):
                      '최소 총예산': _won(spans[0][0] if spans else None),
                      '가능 구간': f'{len(spans)}개' if spans else '—'})
     _table(rows)
-    st.caption('지급·운영 조건을 고정하고, 조합에 속한 모든 예보와 두 경보 기준을 함께 만족하는 예산을 비교했습니다.')
+    rule = '두 경보 기준' if len(comparison['cases']) == 2 else RESPONSE_RULES[comparison['cases'][0]['rule']] + ' 기준'
+    st.caption(f'지급·운영 조건을 유지하고, 각 조합의 모든 예보가 {rule}에서 목표를 충족하는 예산을 비교했습니다.')
     st.download_button('조합별 예산 저장', forecast_scope_csv(comparison, plan, cases, context),
                        'forecast-set-budgets.csv', 'text/csv', key='rule_budget_sets_export_' + identity, on_click='ignore')
+
+
+def _forecast_same_budget(comparison, plan, cases, context, identity, scope, *, explain=False):
+    presets = {f'{case["group"]}의 최소 예산': {'reference':case['group']} for case in cases if case['intervals']}
+    presets['현재 예산 한도'] = {'reference':'cap'}
+    request = scope.get('same_budget')
+    needs_budget = request is None or request == {'reference':'choose'}
+    if request is not None and not needs_budget and request not in presets.values():
+        reference = request.get('reference')
+        label = f'{reference}의 최소 예산' if reference in ('A', 'B') else '질문에서 지정한 예산'
+        presets = {label:request, **presets}
+    names = list(presets)
+    default = None if needs_budget else next((i for i,name in enumerate(names) if presets[name]==request), 0)
+    key = 'rule_budget_same_reference_' + identity
+    chosen = st.selectbox('비교 기준 예산', names, index=default, key=key, placeholder='비교할 예산 선택',
+                          label_visibility='collapsed', on_change=_remember_forecast_selection,
+                          args=(identity, key, presets, explain))
+    if chosen is None:
+        st.info('기준 예산을 선택하거나 질문에서 금액을 직접 알려주세요.')
+        return
+    try:
+        budget, groups = forecast_sets_at_budget(comparison, plan, scope['forecast_sets'], presets[chosen])
+    except ValueError as exc:
+        st.info(str(exc))
+        return
+    if explain:
+        _forecast_budget_evidence(comparison['cases'][0], budget, groups, scope, identity)
+    else:
+        rows = []
+        for group in groups:
+            reasons = list(dict.fromkeys(reason for item in group['records'] for reason in item['failures']))
+            rows.append({'조합':group['group'], '고농도 최소 / 평상시 최대':f'{group["events"]}일 / {group["ordinary"]}일',
+                         '목표 판정':' · '.join(reasons) if reasons else '충족'})
+        _table(rows, label='같은 예산 비교')
+        st.caption(f'두 조합에 동일한 {_won(budget)}을 적용하고 지급·운영 조건을 유지했습니다.')
+    st.download_button('같은 예산 결과 저장', same_budget_csv(comparison, plan, groups, budget, context),
+                       'forecast-sets-at-budget.csv', 'text/csv', key='rule_budget_same_export_' + identity, on_click='ignore')
+
+
+def _forecast_budget_evidence(base, budget, groups, scope, identity):
+    requested = scope.get('same_budget_detail')
+    default = requested if requested in ('A', 'B') else next((row['group'] for row in groups if not row['feasible']), 'A')
+    name = st.segmented_control('판정 근거를 볼 조합', ('A', 'B'), default=default, required=True,
+                                format_func=lambda value: value + ' 조합', key='rule_budget_evidence_group_' + identity,
+                                label_visibility='collapsed')
+    group = next(row for row in groups if row['group'] == name)
+    limits = forecast_budget_limits(group, base['target'], base['max_ordinary'])
+    rows = [
+        {'예보 · 경보 기준': f'{_short_method(row["label"])} · {RESPONSE_RULES[row["rule"]]}',
+         '고농도 / 평상시': f'{row["events"]}일 / {row["ordinary"]}일',
+         '목표 판정': ' · '.join(row['failures']) if row['failures'] else '충족'}
+        for row in limits
+    ]
+    _table(rows, label=f'{name} 조합의 판정 근거')
+    st.caption(f'같은 예산 {_won(budget)}에서 가장 낮은 고농도 대응 또는 가장 많은 평상시 대응을 표시합니다. 전체 예보별 결과는 CSV에 있습니다.')
+
+
+def same_budget_csv(comparison, plan, groups, budget, context):
+    buffer = StringIO(newline='')
+    writer = csv.writer(buffer)
+    base = comparison['cases'][0]
+    writer.writerow(['비교 조건', '시행안', '같은 예산(원)', '고정 지급', '조정 지급일', '최소 고농도 대응일',
+                     '최대 평상시 대응일', '예보 조합', '예보', '경보 기준', '고농도 대응일', '평상시 대응일', '집행액(원)', '목표 판정',
+                     '고농도 부족일', '평상시 초과일'])
+    fixed = _fixed_schedule(base) if base['fixed_releases'] or not base['final_payment'] else ''
+    terms = [context, plan['plan'], budget, fixed, base['final_payment'], base['target'], base['max_ordinary']]
+    for group in groups:
+        for row in group['records']:
+            writer.writerow([*terms, group['group'], row['label'], RESPONSE_RULES[row['rule']], row['events'],
+                             row['ordinary'], row['spent'], ' · '.join(row['failures']) if row['failures'] else '충족',
+                             max(0, base['target'] - row['events']),
+                             max(0, row['ordinary'] - base['max_ordinary']) if base['max_ordinary'] is not None else ''])
+    return buffer.getvalue().encode('utf-8-sig')
 
 
 def _short_method(label):
@@ -401,12 +537,12 @@ def _spending(value):
     return f'{_won(value.spent)} (공통 {_won(shared)} · 전용 {_won(value.spent - shared)})'
 
 
-def _table(rows):
+def _table(rows, *, label='최소 예산 비교'):
     with st.container(key='cw_replay_budget_grid'):
         st.dataframe(rows, height=142, row_height=23, hide_index=True, width='stretch')
-    headers = ''.join(f'<th scope="col">{escape(label)}</th>' for label in rows[0])
+    headers = ''.join(f'<th scope="col">{escape(heading)}</th>' for heading in rows[0])
     body = ''.join('<tr>' + ''.join(f'<td>{escape(str(value))}</td>' for value in row.values()) + '</tr>' for row in rows)
-    st.html(f'<div class="cw-tradeoff-mobile cw-replay-budget-mobile"><table aria-label="최소 예산 비교"><thead><tr>{headers}</tr></thead><tbody>{body}</tbody></table></div>')
+    st.html(f'<div class="cw-tradeoff-mobile cw-replay-budget-mobile"><table aria-label="{escape(label, quote=True)}"><thead><tr>{headers}</tr></thead><tbody>{body}</tbody></table></div>')
 
 
 def csv_report(result, context):

@@ -179,7 +179,7 @@ def intersect_intervals(first, second):
     return shared
 
 
-def compare_rules(replay, rules, target, max_ordinary=None):
+def compare_rules(replay, rules, target, max_ordinary=None, *, keep_forecast_profiles=False):
     """Find minimum budgets separately and for one plan valid under either rule."""
     from .forecast_replay_rule_comparison import compare, matching_scenarios
 
@@ -205,7 +205,10 @@ def compare_rules(replay, rules, target, max_ordinary=None):
         for rule, case in zip(rules, (row, other), strict=True):
             for model, (label, outcomes) in case.pop('profiles').items():
                 profiles.append(outcomes)
-                details.append(dict(rule=rule, model=model, label=label, **_tradeoff([outcomes], target, max_ordinary)))
+                detail = dict(rule=rule, model=model, label=label, **_tradeoff([outcomes], target, max_ordinary))
+                if keep_forecast_profiles:
+                    detail['profile'] = outcomes
+                details.append(detail)
         tradeoff = _tradeoff(profiles, target, max_ordinary)
         tradeoff['different_budgets'] = not ranges and all(not item['reasons'] for item in details)
         tradeoff['by_forecast'] = details
@@ -213,6 +216,21 @@ def compare_rules(replay, rules, target, max_ordinary=None):
                            first_budget=ranges[0][0] if ranges else None, tradeoff=tradeoff))
     common.sort(key=lambda row: (row['first_budget'] is None, row['first_budget'] or 0))
     return dict(cases=[first, second], common=common)
+
+
+def compare_forecasts(replay, rule, target, max_ordinary=None):
+    """Build forecast-specific budget intervals for one saved alert rule."""
+    case = review(replay, rule, target, max_ordinary, include_profiles=True)
+    plans = []
+    for row in case['rows']:
+        forecasts = []
+        for model, (label, outcomes) in row.pop('profiles').items():
+            intervals = _eligible_intervals([outcomes], target, max_ordinary)
+            forecasts.append(dict(rule=rule, model=model, label=label, profile=outcomes,
+                                  intervals=[(start, end) for start, end, _ in intervals]))
+        plans.append(dict(plan_id=row['plan_id'], plan=row['plan'], intervals=row['intervals'],
+                          tradeoff={'by_forecast': forecasts}))
+    return dict(cases=[case], common=plans)
 
 
 def _forecast_bounds(plan):
@@ -239,7 +257,7 @@ def forecast_scope_rows(plan):
 
 
 def forecast_set_rows(plan, groups):
-    """Intersect both alert rules for two explicit, distinct forecast sets."""
+    """Intersect all selected alert rules for two explicit, distinct forecast sets."""
     both, labels = _forecast_bounds(plan)
     if len(groups) != 2 or any(not group for group in groups):
         raise ValueError('A와 B에 비교할 예보를 각각 하나 이상 알려주세요.')
@@ -253,6 +271,67 @@ def forecast_set_rows(plan, groups):
              intervals=reduce(intersect_intervals, (both[model] for model in group)))
         for name, group in zip(('A', 'B'), groups, strict=True)
     ]
+
+
+def forecast_sets_at_budget(comparison, plan, groups, request):
+    """Use the exact budget plateau for each forecast and rule without changing the plan."""
+    cases = forecast_set_rows(plan, groups)
+    base = comparison['cases'][0]
+    if request.get('invalid'):
+        raise ValueError('비교할 예산을 0원 이상의 정수 금액으로 알려주세요.')
+    reference = request.get('reference')
+    if reference in ('A', 'B'):
+        chosen = cases[1 if reference == 'B' else 0]
+        if not chosen['intervals']:
+            raise ValueError(f'{reference} 조합의 최소 예산이 현재 검토 범위에는 없습니다. 같은 예산을 직접 알려주세요.')
+        budget = chosen['intervals'][0][0]
+    else:
+        budget = base['upper'] if reference == 'cap' else request.get('amount')
+    if type(budget) is not int or not base['lower'] <= budget <= base['upper']:
+        raise ValueError(f'현재 지급 조건에서 비교할 수 있는 예산은 {base["lower"]:,}원부터 {base["upper"]:,}원까지입니다.')
+    checks = {}
+    for cell in plan['tradeoff']['by_forecast']:
+        outcome = next((value for a, b, value in cell['profile'] if a <= budget <= b), None)
+        if outcome is None:
+            raise ValueError('선택한 예산을 포함하는 예보별 집행 기록이 없습니다.')
+        failures = []
+        if outcome.events < base['target']:
+            failures.append('고농도 대응 부족')
+        if base['max_ordinary'] is not None and outcome.ordinary > base['max_ordinary']:
+            failures.append('평상시 대응 초과')
+        checks.setdefault(cell['model'], []).append(dict(rule=cell['rule'], label=cell['label'], events=outcome.events,
+                                                        ordinary=outcome.ordinary, spent=outcome.spent, failures=failures))
+    rows = []
+    for case in cases:
+        records = [item for model in case['models'] for item in checks[model]]
+        rows.append(dict(group=case['group'], events=min(row['events'] for row in records),
+                         ordinary=max(row['ordinary'] for row in records),
+                         feasible=all(not row['failures'] for row in records), records=records))
+    return budget, rows
+
+
+def forecast_budget_plan(comparison, selected_id=None):
+    """Keep an explicitly selected implementation plan as budget goals change."""
+    plans = comparison['common']
+    if selected_id is None:
+        return plans[0]
+    selected = next((plan for plan in plans if plan['plan_id'] == selected_id), None)
+    if selected is None:
+        raise ValueError('선택한 시행안의 예보 비교 기록이 없습니다. 시행안을 다시 골라 주세요.')
+    return selected
+
+
+def forecast_budget_limits(group, target, max_ordinary):
+    """Return the rows driving the least high-day and most ordinary-day response."""
+    records = group['records']
+    low = min(records, key=lambda row: row['events'])
+    high = max(records, key=lambda row: row['ordinary'])
+    limiting = []
+    if group['feasible'] or low['events'] < target:
+        limiting.append(low)
+    if max_ordinary is not None and (group['feasible'] or high['ordinary'] > max_ordinary) and high not in limiting:
+        limiting.append(high)
+    return limiting
 
 
 def forecast_scope_example(comparison, omitted=None):

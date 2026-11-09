@@ -48,6 +48,20 @@ def budget_scope(text):
     return [], text
 
 
+def single_budget_rule(text, *, prefix=False):
+    """Read an explicit alert rule in a comparison or a short confirmation."""
+    query = text.strip()
+    start = r'(?:(?:그럼|그러면)\s*)?(?P<stat>' + _TERM + ')'
+    if prefix:
+        match = re.match(start + r'\s*(?:기준)?\s*(?:에서|으로)\s*[,，]?\s*', query)
+    else:
+        match = re.fullmatch(start + r'\s*(?:기준)?\s*(?:만|으로|이요)?[?!.]?', query)
+    if not match:
+        return None, query
+    rule = next(key for key, pattern in _STATS.items() if re.fullmatch(pattern, match['stat']))
+    return rule, query[match.end():]
+
+
 def budget_scopes(text):
     for match in _BUDGET_SCOPE.finditer(text):
         if not _rules(match) or (match.start() and text[match.start() - 1].isalnum()):

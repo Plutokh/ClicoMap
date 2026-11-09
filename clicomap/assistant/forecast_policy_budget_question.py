@@ -1,11 +1,11 @@
 """Read a budget target without turning it into a change of scenario inputs."""
 import re
 
-from clicomap.planning.forecast_budget_review import compare_rules, compare_top_up, forecast_scope_example, forecast_scope_rows, forecast_set_rows, review, tradeoff_option
+from clicomap.planning.forecast_budget_review import compare_forecasts, compare_rules, compare_top_up, forecast_scope_example, forecast_budget_limits, forecast_budget_plan, forecast_scope_rows, forecast_set_rows, forecast_sets_at_budget, review, tradeoff_option
 from clicomap.planning.forecast_decision import RESPONSE_RULES
 from clicomap.planning.forecast_funding_schedule import SHARED_ACCOUNT, planned_accounts
 
-from .forecast_replay_rule_question import CONFIRM, budget_scope, budget_scopes
+from .forecast_replay_rule_question import CONFIRM, budget_scope, budget_scopes, single_budget_rule
 
 
 CONFIRM_LAST = '앞선 지급은 그대로 두고 마지막 지급액만 조정'
@@ -35,6 +35,9 @@ _EXPLAIN = {
 }
 
 
+_FORECAST_VIEWS = ('forecast_sets', 'same_budget')
+
+
 _GOAL = re.compile(rf'(?:(?:그럼|그러면)\s*)?(?P<scope>(?:(?:{_HERE}|{_ALL})\s*)*){_EVENT}(?:에|에\s*대해|은|이)?\s*{_TARGET}(?:{_ORDINARY})?\s*{_TAIL}\s*[, ]*{_QUESTION}')
 
 
@@ -51,11 +54,38 @@ def requested_budget(text, previous):
                     rule=inherited.get('rule'), confirm_funding=bool(inherited.get('confirm_funding')), compare_top_up=True)
     if text == KEEP_TOP_UP and inherited.get('compare_top_up'):
         return {**inherited, 'compare_top_up': False}
+    if inherited.get('forecast_sets'):
+        if not rules:
+            selected_rule, _ = single_budget_rule(text)
+            if selected_rule:
+                return {**inherited, 'rule': selected_rule}
+        if inherited.get('same_budget') and inherited.get('budget_focus') == 'same_budget':
+            if detail := _same_budget_detail(text):
+                return {**inherited, 'same_budget_detail': detail}
+        pending = inherited.get('same_budget', {}).get('reference') == 'choose'
+        check = _same_budget_request(text, allow_reply=pending)
+        if check is not None:
+            scope = {**inherited, 'budget_focus': 'same_budget', 'same_budget': check}
+            if not pending:
+                scope.pop('same_budget_detail', None)
+            return scope
+    if '조합' in text and '비교' in text:
+        explicit_rule, groups_text = single_budget_rule(text, prefix=True)
+        sets = _forecast_sets(groups_text)
+        if sets is not None and ('예보' in groups_text or any(sets['forecast_sets'])):
+            scope = {key: value for key, value in inherited.items() if key not in ('same_budget', 'same_budget_detail')} if inherited.get('budget_goal') else {
+                'budget_goal': True, 'target': inherited.get('target'), 'max_ordinary': inherited.get('max_ordinary'),
+                'all_methods': False, 'models': [], 'rule': inherited.get('rule'),
+                'confirm_last': bool(inherited.get('confirm_last')), 'confirm_funding': bool(inherited.get('confirm_funding')),
+                'compare_top_up': False, 'budget_rules': rules,
+            }
+            if scope.get('compare_top_up'):
+                scope['compare_top_up'] = False
+            if explicit_rule:
+                scope.update(rule=explicit_rule, budget_rules=[])
+            return {**scope, 'budget_focus': 'forecast_sets', **sets}
     if inherited.get('budget_goal'):
         if rules and inherited.get('target') is not None:
-            sets = _forecast_sets(text)
-            if sets is not None:
-                return {**inherited, 'budget_focus': 'forecast_sets', **sets}
             forecast_scope = _forecast_scope(text)
             if forecast_scope is not None:
                 return {**inherited, 'budget_focus': 'forecast_scope', 'omitted_forecast': forecast_scope or None}
@@ -72,7 +102,10 @@ def requested_budget(text, previous):
                 return {**inherited, **answer}
         edit = _goal_edit(text)
         if edit:
-            return {**inherited, **edit, 'budget_focus': None} if inherited.get('budget_focus') else {**inherited, **edit}
+            updated = {**inherited, **edit}
+            if inherited.get('budget_focus') and inherited['budget_focus'] not in _FORECAST_VIEWS:
+                updated['budget_focus'] = None
+            return updated
     named_rules, goal_text = budget_scope(text)
     match = _GOAL.fullmatch(goal_text.strip().rstrip('?!.').rstrip())
     if not match or not (match['minimum'] or match['at_least']):
@@ -81,10 +114,11 @@ def requested_budget(text, previous):
         return None
     all_methods = bool(re.search(_ALL, match['scope']))
     rules = named_rules or rules
-    return dict(budget_goal=True, target=int(match['target']), max_ordinary=int(match['ordinary']) if match['ordinary'] is not None else None,
+    goal = dict(budget_goal=True, target=int(match['target']), max_ordinary=int(match['ordinary']) if match['ordinary'] is not None else None,
                 all_methods=all_methods, models=[] if all_methods else inherited.get('models', []), rule=inherited.get('rule'),
                 confirm_last=bool(inherited.get('confirm_last')), confirm_funding=bool(inherited.get('confirm_funding')),
                 compare_top_up=bool(inherited.get('compare_top_up')) and not rules, budget_rules=rules)
+    return {**inherited, **goal} if inherited.get('forecast_sets') and inherited.get('target') is None else goal
 
 
 def split_combined_budget(text, previous=None):
@@ -119,6 +153,63 @@ def split_combined_budget(text, previous=None):
     if any(goal != first for _, _, _, goal in goals[1:]):
         return None, operating, list(dict.fromkeys(phrase for _, _, phrase, _ in goals))
     return first, operating, []
+
+
+def _same_budget_detail(text):
+    group = r'(?P<{name}>[AB])(?:안|\s*조합)?(?:이|가|은|는|을)?\s*'
+    failure = (r'(?:목표를?\s*)?(?:안\s*(?:됐|되|돼)|실패했|못\s*맞(?:췄|춰)|'
+               r'못\s*했|미달했|떨어졌|충족하지\s*못했|부족했|부족해)(?:어|나요|어요|는지\s*알려\s*줘)?')
+    why = re.fullmatch(
+        rf'(?:(?:그럼|그러면)\s*)?(?:왜\s*(?:{group.format(name="after")})?|{group.format(name="before")}왜\s*){failure}[?!.]?',
+        text.strip(), re.I)
+    if why:
+        return (why['after'] or why['before'] or 'all').upper()
+    evidence = re.fullmatch(
+        rf'(?:(?:{group.format(name="selected")})\s*)?(?:예보별\s*(?:판정|결과)|(?:판정|미충족|차이)\s*근거)(?:를|을)?'
+        r'\s*(?:보여\s*줘|알려\s*줘|확인해\s*줘)[?!.]?', text.strip(), re.I)
+    return (evidence['selected'] or 'all').upper() if evidence else None
+
+
+def _same_budget_request(text, *, allow_reply=False):
+    from decimal import Decimal
+
+    from .extraction_grounding import MONEY_NUM, number_value
+
+    prefix = r'(?:(?:그럼|그러면)\s*)?'
+    destination = r'(?:(?:[AB](?:안|\s*조합)?(?:에(?:도)?|도|은|는)|두\s*조합(?:에(?:도)?|도|이\s*다|이|을|\s*다)?|둘\s*다)\s*)?'
+    question = (r'(?:목표를\s*충족(?:해|하나요|할\s*수\s*있어)|가능(?:해|한가요|한지\s*확인해\s*줘)'
+                r'|돼|될까|보면|확인해\s*줘|비교해\s*줘|적용해\s*줘|며칠\s*대응해)(?:요)?[?!.]?')
+    query = text.strip()
+    group = re.fullmatch(rf'{prefix}([AB])(?:안|\s*조합)?(?:의)?\s*(?:최소\s*)?예산\s*(?:으로|이면|에서도)\s*{destination}{question}', query, re.I)
+    if group:
+        return {'reference': group[1].upper()}
+    reverse = re.fullmatch(rf'{prefix}([AB])(?:안|\s*조합)?(?:의)?\s*최소\s*예산을\s*[AB](?:안|\s*조합)?(?:에도|에)\s*적용하면[?!.]?', query, re.I)
+    if reverse:
+        return {'reference': reverse[1].upper()}
+    same = re.fullmatch(rf'{prefix}(?:두\s*조합에\s*)?(?P<current>현재\s*예산(?:\s*한도)?|같은\s*예산)(?:로|으로|을|를)?\s*{destination}{question}', query, re.I)
+    if same:
+        return {'reference': 'cap' if same['current'].startswith('현재') else 'choose'}
+    if allow_reply:
+        reply = re.fullmatch(r'([AB])(?:안|\s*조합)?(?:의)?\s*최소\s*예산(?:으로)?[.!]?', query, re.I)
+        if reply:
+            return {'reference': reply[1].upper()}
+        if re.fullmatch(r'현재\s*예산(?:\s*한도)?(?:로|으로)?[.!]?', query):
+            return {'reference': 'cap'}
+    tail = rf'(?:이면|으로|에서)\s*{destination}{question}'
+    if allow_reply:
+        tail = rf'(?:{tail}|(?:으로|로)?[.!]?)'
+    money = re.fullmatch(rf'{prefix}(?:예산\s*)?(?P<amount>{MONEY_NUM})\s*(?P<unit>원|억)\s*{tail}', query, re.I)
+    if money:
+        try:
+            amount = Decimal(str(number_value(money['amount'])))
+        except (ValueError, OverflowError):
+            return {'invalid': True}
+        if money['unit'] == '억':
+            amount *= 100_000_000
+        if not amount.is_finite() or amount < 0 or amount != amount.to_integral_value():
+            return {'invalid': True}
+        return {'amount': int(amount)}
+    return None
 
 
 def _forecast_sets(text):
@@ -206,7 +297,8 @@ def looks_like_budget_target(text):
 def resolve(replay, scope, rule=None):
     from .forecast_policy_choice_question import select_methods
 
-    selected = select_methods(replay, scope)
+    named = scope.get('budget_focus') in _FORECAST_VIEWS
+    selected = replay if named else select_methods(replay, scope)
     request = selected['request']
     comparing = scope.get('compare_top_up')
     if comparing and not request.get('funding'):
@@ -225,16 +317,24 @@ def resolve(replay, scope, rule=None):
             return 'funding', prompt
     elif request.get('releases') and not scope.get('confirm_last'):
         return 'payment', '지급 날짜와 앞선 지급액을 유지하고, 마지막 지급액만 바꿔서 최소 예산을 찾을까요?'
-    if scope['all_methods'] and 'models' in request:
+    if not named and scope['all_methods'] and 'models' in request:
         return 'methods', '현재 일부 예보를 선택했습니다. 같은 조건을 연결된 예보 모두로 계산할까요?'
     pair = scope.get('budget_rules')
     if pair:
         if not set(pair) <= set(request['rules']):
             return 'alert_rules', CONFIRM
-        return 'rule_budgets', compare_rules(selected, pair, scope['target'], scope['max_ordinary'])
+        return 'rule_budgets', compare_rules(selected, pair, scope['target'], scope['max_ordinary'],
+                                             keep_forecast_profiles=bool(scope.get('forecast_sets')))
     rule = rule or scope.get('rule') or (request['rules'][0] if len(request['rules']) == 1 else None)
+    if named and rule not in request['rules']:
+        if rule is None:
+            return 'forecast_rule', '두 예보 조합을 어떤 경보 기준으로 비교할까요?'
+        available = ' · '.join(RESPONSE_RULES[key] for key in request['rules'])
+        return 'forecast_rule', f'저장된 결과에서 사용할 수 있는 경보 기준은 {available}입니다. 비교 기준을 선택해 주세요.'
     if rule is None:
         return 'rule', '결과에서 비교에 사용할 경보 기준 하나를 골라주세요.'
+    if named:
+        return 'forecast_budgets', compare_forecasts(selected, rule, scope['target'], scope['max_ordinary'])
     if comparing:
         return 'comparison', compare_top_up(selected, rule, scope['target'], scope['max_ordinary'])
     return 'result', review(selected, rule, scope['target'], scope['max_ordinary'])
@@ -247,10 +347,10 @@ def summarize(replay, scope):
         return str(exc)
     if status == 'comparison':
         return _summarize_comparison(value)
+    focus = scope.get('budget_focus')
+    if status in ('forecast_budgets', 'rule_budgets') and focus in _FORECAST_VIEWS:
+        return _explain_same_budget(value, scope) if focus == 'same_budget' else _explain_forecast_sets(value, scope)
     if status == 'rule_budgets':
-        focus = scope.get('budget_focus')
-        if focus == 'forecast_sets':
-            return _explain_forecast_sets(value, scope)
         if focus == 'forecast_scope':
             return _explain_forecast_scope(value, scope.get('omitted_forecast'))
         if focus and (focus != 'why' or value['common'][0]['first_budget'] is None):
@@ -283,11 +383,59 @@ def summarize(replay, scope):
             f'{labels}을 적용했을 때의 가정 집행액과 목표를 충족하는 예산 구간을 결과에 표시했습니다.')
 
 
+def _explain_same_budget(comparison, scope):
+    if error := forecast_sets_error(scope):
+        return error
+    request = scope['same_budget']
+    try:
+        plan = forecast_budget_plan(comparison, scope.get('budget_plan'))
+        if request.get('reference') == 'choose':
+            cases = forecast_set_rows(plan, scope['forecast_sets'])
+            choices = [f'{case["group"]}의 최소 예산' for case in cases if case['intervals']]
+            choices.append('현재 예산 한도')
+            return f'어느 금액으로 비교할까요? {" 또는 ".join(choices)}를 선택하거나 금액을 직접 알려주세요.'
+        budget, rows = forecast_sets_at_budget(comparison, plan, scope['forecast_sets'], request)
+    except ValueError as exc:
+        return str(exc)
+    if detail := scope.get('same_budget_detail'):
+        return _explain_same_budget_evidence(comparison['cases'][0], plan, budget, rows, detail)
+    replies = []
+    for row in rows:
+        name = row['group']
+        if row['feasible']:
+            replies.append(f'{name} 조합은 목표를 충족합니다.')
+            continue
+        reasons = list(dict.fromkeys(reason for item in row['records'] for reason in item['failures']))
+        replies.append(f'{name} 조합은 {" · ".join(reasons)} 때문에 목표를 충족하지 못합니다.')
+    rule = f'{RESPONSE_RULES[comparison["cases"][0]["rule"]]} 기준 · ' if len(comparison['cases']) == 1 else ''
+    return f'{rule}{plan["plan"]} 시행안에 같은 예산 {budget:,}원을 적용했습니다. ' + ' '.join(replies)
+
+
+def _explain_same_budget_evidence(base, plan, budget, groups, detail):
+    selected = [group for group in groups if detail == 'ALL' or detail == group['group']]
+    parts = [f'{plan["plan"]} 시행안에 같은 예산 {budget:,}원을 적용했습니다.']
+    for group in selected:
+        name = group['group']
+        if group['feasible']:
+            ordinary = f', 평상시 최대 {group["ordinary"]}일' if base['max_ordinary'] is not None else ''
+            parts.append(f'{name} 조합은 고농도일 최소 {group["events"]}일{ordinary} 대응으로 목표를 충족했습니다.')
+            continue
+        for row in forecast_budget_limits(group, base['target'], base['max_ordinary']):
+            deficits = []
+            if row['events'] < base['target']:
+                deficits.append(f'고농도일 {row["events"]}일 대응으로 목표 {base["target"]}일보다 {base["target"] - row["events"]}일 부족')
+            if base['max_ordinary'] is not None and row['ordinary'] > base['max_ordinary']:
+                deficits.append(f'평상시 {row["ordinary"]}일 대응으로 상한 {base["max_ordinary"]}일보다 {row["ordinary"] - base["max_ordinary"]}일 초과')
+            label = row['label'].split('·', 1)[0].strip()
+            parts.append(f'{name} 조합의 {label} ({RESPONSE_RULES[row["rule"]]} 기준)에서 {"했고, ".join(deficits)}했습니다.')
+    return ' '.join(parts)
+
+
 def _explain_forecast_sets(comparison, scope):
     if error := forecast_sets_error(scope):
         return error
-    plan = comparison['common'][0]
     try:
+        plan = forecast_budget_plan(comparison, scope.get('budget_plan'))
         rows = forecast_set_rows(plan, scope['forecast_sets'])
     except ValueError as exc:
         return str(exc)
@@ -298,7 +446,8 @@ def _explain_forecast_sets(comparison, scope):
             outcomes.append(f'{name} 조합의 최소 예산은 {row["intervals"][0][0]:,}원입니다.')
         else:
             outcomes.append(f'{name} 조합은 현재 한도 내에서 목표를 충족하는 예산이 없습니다.')
-    return f'{plan["plan"]} 시행안을 그대로 두고 비교했습니다. ' + ' '.join(outcomes)
+    rule = f'{RESPONSE_RULES[comparison["cases"][0]["rule"]]} 기준 · ' if len(comparison['cases']) == 1 else ''
+    return f'{rule}{plan["plan"]} 시행안을 그대로 두고 비교했습니다. ' + ' '.join(outcomes)
 
 
 def _explain_forecast_scope(comparison, omitted):
