@@ -181,7 +181,11 @@ def render(doc, choice, seal, context):
     if clock_view:
         context = f'{doc["region_name"]} · {doc["start"]}–{doc["end"]} · {decision_label(doc["decision"])}'
     heading = intake.clock_input.OPEN if clock_view else '조치별 예보 비교' if model_view else '조치별 경보 기준'
-    title.subheader(intake.advance_input.OPEN if scope['view'] == 'advance' else heading)
+    if scope['view'] == 'advance':
+        advance = scope['advance']
+        heading = (intake.advance_input.MODEL_COMPARISON if advance.get('model_review') and not advance.get('focus_date')
+                   else intake.advance_input.OPEN)
+    title.subheader(heading)
     back.button('이전 결과', key='action_rule_back_' + identity, on_click=_queue, args=(intake.BACK,), width='stretch')
     st.caption(context)
     status, value, choices = intake.resolve(doc, choice)

@@ -145,6 +145,9 @@ def revise(draft, text):
         if 'advance' in changed:
             scope = changed['advance']
             changed['advance'] = {**scope, 'terms': {key: val for key, val in scope['terms'].items() if key in active},
+                                  'changes': [row for row in scope.get('changes', ()) if row['action'] in active],
+                                  'refund_delays': {key: days for key, days in scope.get('refund_delays', {}).items()
+                                                    if key == 'all' or key in active},
                                   'pending': None}
         return {**changed, 'blocked': [key for key in draft['blocked'] if key in active]}
     if draft.get('model_conflict') and query.startswith('예보') and (model := _model(query)):
@@ -172,6 +175,8 @@ def prompt(draft, keys, allocation, common=(), costs=None):
     used = set(draft['rules']) | set(draft['blocked']) | set(draft.get('action_clocks', {}))
     if advance:
         used.update(advance['terms'])
+        used.update(row['action'] for row in advance.get('changes', ()))
+        used.update(set(advance.get('refund_delays', {})) - {'all'})
     if used - set(keys):
         draft['allowed_actions'] = list(keys)
         labels = ' · '.join(RESPONSE_ACTIONS[key] for key in keys)
@@ -235,6 +240,9 @@ def resume(previous, fields, question, *, model_changed=False):
     if 'advance' in settings:
         advance = settings['advance']
         draft['advance'] = {**advance, 'terms': {key: value for key, value in advance['terms'].items() if key in keys},
+                            'changes': [row for row in advance.get('changes', ()) if row['action'] in keys],
+                            'refund_delays': {key: days for key, days in advance.get('refund_delays', {}).items()
+                                              if key == 'all' or key in keys},
                             'budget': {key: val for key, val in advance['budget'].items()
                                        if key not in ('confirm_last', 'confirm_funding')},
                             'focus_date': None, 'issue': None}

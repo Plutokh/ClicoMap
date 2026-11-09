@@ -1,6 +1,6 @@
 """Simulate advance reservations and service-day settlement from a dated cash ledger."""
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 
 from .forecast_funding_schedule import SHARED_ACCOUNT, immediate_releases, planned_accounts, validate_releases
@@ -11,6 +11,17 @@ class Terms:
     lead_days: int
     hold_krw: int
     refund_krw: int
+    full_refund: bool = False
+    refund_delay_days: int = 0
+
+
+@dataclass(frozen=True)
+class Revision:
+    action: str
+    effective: str
+    basis: str
+    hold_krw: int | None = None
+    refund_krw: int | str | None = None
 
 
 @dataclass(frozen=True)
@@ -34,6 +45,15 @@ def _day(value):
     return parsed
 
 
+def _valid_terms(spec, cost):
+    return (isinstance(spec, Terms) and type(spec.lead_days) is int and 0 <= spec.lead_days <= 2
+            and type(spec.hold_krw) is int and type(spec.refund_krw) is int
+            and 0 <= spec.refund_krw <= spec.hold_krw <= cost
+            and (spec.lead_days != 0 or spec.hold_krw == 0)
+            and type(spec.full_refund) is bool and (not spec.full_refund or spec.refund_krw == spec.hold_krw)
+            and type(spec.refund_delay_days) is int and 0 <= spec.refund_delay_days <= 30)
+
+
 def _validate(services, terms, costs, accounts):
     if (not services or not costs or set(terms) != set(costs) or SHARED_ACCOUNT in costs
             or any(type(value) is not int or not 0 <= value <= 10**14 for value in costs.values())
@@ -41,23 +61,74 @@ def _validate(services, terms, costs, accounts):
             or not set(accounts) - {SHARED_ACCOUNT} <= set(costs)):
         raise ValueError('조치, 하루 비용, 총예산과 전용 재원을 확인해 주세요.')
     for key, spec in terms.items():
-        if (not isinstance(spec, Terms) or type(spec.lead_days) is not int or not 0 <= spec.lead_days <= 2
-                or type(spec.hold_krw) is not int or type(spec.refund_krw) is not int
-                or not 0 <= spec.refund_krw <= spec.hold_krw <= costs[key]
-                or spec.lead_days == 0 and spec.hold_krw):
-            raise ValueError('확정일은 시행일·하루 전·이틀 전 중 하나이며, 환급액은 예약금 이하여야 합니다.')
+        if not _valid_terms(spec, costs[key]):
+            raise ValueError('확정일은 시행일·하루 전·이틀 전 중 하나이며, 환급액은 예약금 이하, 입금은 0~30일로 알려주세요.')
 
 
-def _register(services, terms, costs):
+def _revisions(changes, terms, costs, first, last):
+    grouped, seen = defaultdict(list), set()
+    if len(changes) > 24:
+        raise ValueError('예약 조건 변경은 한 분석에서 최대 24건까지 지정할 수 있습니다.')
+    for revision in changes:
+        if (not isinstance(revision, Revision) or revision.action not in terms or revision.basis not in ('decision', 'service')
+                or revision.hold_krw is None and revision.refund_krw is None):
+            raise ValueError('조치, 변경일, 확정일 또는 시행일 기준과 변경 금액을 확인해 주세요.')
+        effective = _day(revision.effective)
+        first_day, last_day = first, last
+        if revision.basis == 'decision':
+            lead = timedelta(days=terms[revision.action].lead_days)
+            first_day, last_day = first - lead, last - lead
+        if not first_day <= effective <= last_day:
+            raise ValueError(f'해당 조치의 변경일은 {first_day.isoformat()}부터 {last_day.isoformat()} 사이로 알려주세요.')
+        key = revision.action, revision.effective
+        if key in seen:
+            raise ValueError('같은 조치의 같은 날짜 변경은 한 건으로 지정해 주세요.')
+        for amount in (revision.hold_krw, None if revision.refund_krw == 'full' else revision.refund_krw):
+            if amount is not None and (type(amount) is not int or not 0 <= amount <= costs[revision.action]):
+                raise ValueError('변경하는 예약금과 환급액은 하루 비용 이내의 정수 원 단위여야 합니다.')
+        seen.add(key)
+        grouped[revision.action].append(revision)
+    return {key: sorted(rows, key=lambda row: row.effective) for key, rows in grouped.items()}
+
+
+def _effective_terms(original, changes, service_day, decision_day, cost):
+    active = original
+    applied = []
+    for change in changes:
+        anchor = decision_day if change.basis == 'decision' else service_day
+        if anchor < change.effective:
+            continue
+        hold = active.hold_krw if change.hold_krw is None else change.hold_krw
+        full = active.full_refund if change.refund_krw is None else change.refund_krw == 'full'
+        refund = hold if full else active.refund_krw if change.refund_krw is None else change.refund_krw
+        active = replace(active, hold_krw=hold, refund_krw=refund, full_refund=full)
+        applied.append((change.effective, change.basis))
+    if active.lead_days == 0 and active.hold_krw:
+        raise ValueError(f'{service_day} 시행분은 시행일에 확정하므로 예약금을 0원으로 알려주세요.')
+    if not _valid_terms(active, cost):
+        raise ValueError(f'{service_day} 시행분의 환급액이 변경한 예약금보다 큽니다. 변경일과 함께 환급액을 알려주세요.')
+    return active, applied
+
+
+def _register(services, terms, costs, changes):
     rank = {action: index for index, action in enumerate(costs)}
     entries, decision_days, service_days = {}, defaultdict(list), defaultdict(list)
-    events = {}
+    events, booked_terms = {}, {}
+    revisions = {}
+    if changes:
+        if any(not isinstance(item, Service) for item in services):
+            raise ValueError('시행일의 조치와 관측을 확인해 주세요.')
+        calendar = [_day(item.day) for item in services]
+        revisions = _revisions(changes, terms, costs, min(calendar), max(calendar))
     for item in services:
         if (not isinstance(item, Service) or item.action not in terms
                 or any(type(flag) is not bool for flag in (item.high, item.alarm, item.operating, item.cancel))):
             raise ValueError('시행안의 조치, 관측 판정과 경보 조건을 확인해 주세요.')
         target = _day(item.day)
-        decision = (target - timedelta(days=terms[item.action].lead_days)).isoformat()
+        original = terms[item.action]
+        decision = (target - timedelta(days=original.lead_days)).isoformat()
+        selected = revisions.get(item.action)
+        current, applied = _effective_terms(original, selected, item.day, decision, costs[item.action]) if selected else (original, ())
         identity = item.day, item.action
         if identity in entries or (item.day in events and item.high != events[item.day]):
             raise ValueError('같은 시행일의 중복 조치와 실측 판정을 확인해 주세요.')
@@ -65,20 +136,24 @@ def _register(services, terms, costs):
         if item.as_of >= item.day or item.as_of > decision:
             raise ValueError('확정일보다 늦은 관측은 사전 확정에 사용할 수 없습니다.')
         events[item.day] = item.high
+        booked_terms[identity] = current
         entries[identity] = dict(day=item.day, action=item.action, observed_high=item.high, as_of=item.as_of,
                                  decision_day=decision, daily_cost_krw=costs[item.action], hold_krw=0, refund_krw=0,
                                  spent_krw=0, status='rule' if not item.alarm else 'calendar' if not item.operating else None)
+        if changes:
+            entries[identity].update(planned_hold_krw=current.hold_krw, planned_refund_krw=current.refund_krw,
+                                     applied_revisions=applied)
         if entries[identity]['status'] is None:
             decision_days[decision].append(item)
             service_days[item.day].append(item)
     if len(entries) != len(events) * len(costs):
         raise ValueError('모든 시행일에 같은 조치 목록과 관측이 필요합니다.')
     order = lambda item: (item.day, rank[item.action])
-    return entries, events, decision_days, service_days, order
+    return entries, events, decision_days, service_days, order, booked_terms
 
 
-def replay(services, terms, costs, budget, *, funding=None, releases=None, exclusive=False, flexible_after=None):
-    """Apply releases, cancellations, due settlements, and new reservations in that order."""
+def replay(services, terms, costs, budget, *, funding=None, releases=None, exclusive=False, flexible_after=None, changes=()):
+    """Post receipts before cancellations, due settlements, and new reservations."""
     services = tuple(services)
     if type(budget) is not int or not 0 <= budget <= 10**14:
         raise ValueError('예산은 0원 이상의 정수 원 단위로 지정해 주세요.')
@@ -89,7 +164,7 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
         raise ValueError('공통 예산과 조치별 전용 재원을 확인해 주세요.')
     accounts = planned_accounts(dict(budget_krw=budget, funding=funding or {}))
     _validate(services, terms, costs, accounts)
-    ledger, events, decisions, due, order = _register(services, terms, costs)
+    ledger, events, decisions, due, order, booked_terms = _register(services, terms, costs, tuple(changes))
     first, last = min(events), max(events)
     if releases is None:
         installments = immediate_releases(first, accounts)
@@ -107,6 +182,8 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
     available = dict.fromkeys(accounts, 0)
     unreleased = accounts.copy()
     net_spend = available.copy()
+    awaiting = available.copy()
+    refund_queue = defaultdict(list)
     held, occupied = {}, {}
     top_up = not funding or funding['top_up'] == 'shared'
     next_budget = None
@@ -115,13 +192,24 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
         nonlocal next_budget
         buckets = ([action] if action in accounts else []) + ([SHARED_ACCOUNT] if top_up or action not in accounts else [])
         balance = sum(available[key] for key in buckets)
+        pending = sum(awaiting[key] for key in buckets)
+        next_refund = min((date for date, entries in refund_queue.items()
+                           if any(account in buckets for _, account, _ in entries)), default=None) if pending else None
         if amount <= balance:
-            return buckets, balance, None
+            return buckets, balance, pending, next_refund, None
         if flexible_after is not None and when >= flexible_after and SHARED_ACCOUNT in buckets:
             breakpoint = budget + amount - balance
             next_budget = breakpoint if next_budget is None else min(next_budget, breakpoint)
         later = sum(unreleased[key] for key in buckets)
-        return buckets, balance, 'release' if amount <= balance + later else 'budget'
+        if amount <= balance + pending:
+            reason = 'refund'
+        elif amount <= balance + later:
+            reason = 'release'
+        elif amount <= balance + later + pending:
+            reason = 'release_refund'
+        else:
+            reason = 'budget'
+        return buckets, balance, pending, next_refund, reason
 
     def debit(buckets, amount):
         portions = {}
@@ -139,21 +227,30 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
         parts = held.pop(identity)
         amount = sum(parts.values())
         remaining = refund
+        lag = booked_terms[identity].refund_delay_days
+        credit_day = (_day(identity[0]) + timedelta(days=lag)).isoformat() if refund else None
         for index, (key, used) in enumerate(parts.items(), 1):
             returned = refund * used // amount if index < len(parts) else remaining
-            available[key] += returned
+            if returned and lag:
+                refund_queue[credit_day].append((identity, key, returned))
+                awaiting[key] += returned
+            else:
+                available[key] += returned
             net_spend[key] += used - returned
             remaining -= returned
         for key, value in spend.items():
             net_spend[key] += value
-        ledger[identity].update(refund_krw=refund, spent_krw=amount - refund + sum(spend.values()))
+        ledger[identity].update(refund_krw=refund, refund_credit_day=credit_day, refund_credited_krw=0 if lag else refund,
+                                spent_krw=amount - refund + sum(spend.values()))
 
     def settle(item, when):
         identity = item.day, item.action
-        record, term = ledger[identity], terms[item.action]
+        record, term = ledger[identity], booked_terms[identity]
         remaining = costs[item.action] - record['hold_krw']
-        buckets, balance, reason = cash_status(item.action, remaining, when)
+        buckets, balance, pending, next_refund, reason = cash_status(item.action, remaining, when)
         record['service_available_krw'] = balance
+        if pending:
+            record.update(service_pending_refund_krw=pending, service_next_refund_day=next_refund)
         if reason:
             record['status'] = 'service_' + reason
             close(identity, {}, min(term.refund_krw, record['hold_krw']))
@@ -162,9 +259,15 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
         record['status'] = 'responded'
         return True
 
-    schedule = sorted(set(events) | decisions.keys() | payouts.keys())
+    possible_credits = {(_day(day) + timedelta(days=spec.refund_delay_days)).isoformat()
+                        for (day, _), spec in booked_terms.items() if spec.refund_krw and spec.refund_delay_days}
+    schedule = sorted(set(events) | decisions.keys() | payouts.keys() | {day for day in possible_credits if day <= last})
     balances = []
     for when in schedule:
+        for identity, key, amount in refund_queue.pop(when, ()):
+            available[key] += amount
+            awaiting[key] -= amount
+            ledger[identity]['refund_credited_krw'] += amount
         for key, amount in payouts[when]:
             available[key] += amount
             unreleased[key] -= amount
@@ -174,14 +277,14 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
             identity = item.day, item.action
             if item.cancel:
                 ledger[identity]['status'] = 'cancelled'
-                close(identity, {}, terms[item.action].refund_krw)
+                close(identity, {}, booked_terms[identity].refund_krw)
         for item in reserved_today:
             if (item.day, item.action) in held:
                 settled |= settle(item, when)
         occupied.pop(when, None)
         for item in sorted(decisions[when], key=order):
             identity = item.day, item.action
-            record, term = ledger[identity], terms[item.action]
+            record, term = ledger[identity], booked_terms[identity]
             today = item.day == when
             if today and item.cancel:
                 record['status'] = 'cancelled'
@@ -191,9 +294,14 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
                 held[identity] = {}
                 settled |= settle(item, when)
                 record['decision_available_krw'] = record['service_available_krw']
+                if 'service_pending_refund_krw' in record:
+                    record.update(decision_pending_refund_krw=record['service_pending_refund_krw'],
+                                  decision_next_refund_day=record['service_next_refund_day'])
             else:
-                buckets, balance, reason = cash_status(item.action, term.hold_krw, when)
+                buckets, balance, pending, next_refund, reason = cash_status(item.action, term.hold_krw, when)
                 record['decision_available_krw'] = balance
+                if pending:
+                    record.update(decision_pending_refund_krw=pending, decision_next_refund_day=next_refund)
                 if reason:
                     record['status'] = 'decision_' + reason
                     continue
@@ -204,17 +312,19 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
         outstanding = sum(sum(parts.values()) for parts in held.values())
         released = budget - sum(unreleased.values())
         cash = sum(available.values())
+        pending = sum(awaiting.values())
         spent = sum(net_spend.values())
-        if released != cash + outstanding + spent:
-            raise RuntimeError('Released cash must equal available cash, active holds and net spending')
+        if released != cash + outstanding + pending + spent:
+            raise RuntimeError('Released cash must equal available cash, active holds, pending refunds and net spending')
         balances.append(dict(date=when, released_krw=released, available_krw=cash,
-                             held_krw=outstanding, spent_krw=spent))
+                             held_krw=outstanding, pending_refund_krw=pending, spent_krw=spent))
     if held or any(row['status'] is None for row in ledger.values()):
         raise RuntimeError('Every accepted reservation must be settled')
     rows = sorted(ledger.values(), key=lambda row: (row['day'], list(costs).index(row['action'])))
     responded = {row['day'] for row in rows if row['status'] == 'responded'}
     return dict(rows=rows, balances=balances, observed_high_days=sum(events.values()),
                 high=sum(events[day] for day in responded), ordinary=sum(not events[day] for day in responded),
-                spent_krw=sum(net_spend.values()), refunded_krw=sum(row['refund_krw'] for row in rows),
+                spent_krw=sum(net_spend.values()), refunded_krw=sum(row.get('refund_credited_krw', 0) for row in rows),
+                pending_refund_krw=sum(awaiting.values()),
                 cancellation_cost_krw=sum(row['spent_krw'] for row in rows if row['status'] != 'responded'),
                 spending_by_account=net_spend, next_budget_krw=next_budget)

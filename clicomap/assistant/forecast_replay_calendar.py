@@ -1,7 +1,8 @@
 """Separate action calendars from the comparison window and release dates."""
 import re
 
-from clicomap.planning.forecast_operating_days import DAY_NAMES, validate_operating_days
+from clicomap.planning.forecast_operating_days import DAY_NAMES, revise_pauses, validate_operating_days
+from . import forecast_replay_pause as pause_input
 from .forecast_replay_actions import ACTION_PATTERN
 
 
@@ -72,7 +73,20 @@ def extract_calendar(text):
     def remove(start,end):
         masked[start:end] = ' '*(end-start)
 
-    for key,offset,tail in _segments(text):
+    segments = list(_segments(text))
+    for index, (key, offset, tail) in enumerate(segments):
+        previous = segments[index-1] if index else None
+        prefix = previous[2] if key is not None and previous and previous[0] is None else ''
+        if pause := pause_input.requested(tail, prefix):
+            edit, issue, from_prefix = pause
+            if edit:
+                edits.append((key, *edit))
+            if issue:
+                error = issue
+            if from_prefix:
+                remove(previous[1], previous[1] + len(prefix))
+            remove(offset, offset + len(tail))
+            continue
         for pattern,field in ((WEEK,'weekdays'),(DAILY,'weekdays'),(CLEAR_SPAN,'clear')):
             for match in pattern.finditer(tail):
                 if re.match(NEGATIVE,tail[match.end():]):
@@ -106,7 +120,7 @@ def update_calendar(fields,issues,edits,error):
     selected = fields['action_ids']
     saved = {key:condition for key,condition in fields.get('availability',{}).items() if key in selected}
     if error:
-        issues['availability'] = error
+        issues['calendar_exception' if error == pause_input.GUIDE else 'availability'] = error
         return False
     if not edits:
         if saved:
@@ -116,23 +130,34 @@ def update_calendar(fields,issues,edits,error):
         return False
     common, named = {}, {}
     for key,field,value in edits:
+        exception = field in ('pause', 'resume')
+        issue_key = 'calendar_exception' if exception else 'availability'
         if key is None:
             if len(selected)!=1:
-                issues['availability'] = '어느 조치의 운영일인가요? 조치 이름을 붙이거나 “모든 조치 평일에만”으로 알려주세요.'
+                issues[issue_key] = ('어느 조치의 운영을 중단하거나 재개할까요? 조치 이름을 날짜와 함께 알려주세요.' if exception else
+                                     '어느 조치의 운영일인가요? 조치 이름을 붙이거나 “모든 조치 평일에만”으로 알려주세요.')
                 return False
             key = selected[0]
         if key!='all' and key not in selected:
-            issues['availability'] = '선택한 시행안에 포함된 조치의 운영일을 알려주세요.'
+            issues[issue_key] = '선택한 시행안에 포함된 조치의 운영일을 알려주세요.'
             return False
         entry = common if key=='all' else named.setdefault(key,{})
-        if (field in entry and entry[field]!=value) or (entry and (field=='clear')!=('clear' in entry)):
-            issues['availability'] = '같은 조치에 서로 다른 운영일이 있습니다. 최종 운영일을 한 가지로 알려주세요.'
+        if (field in entry and not exception and entry[field]!=value) or (entry and (field=='clear')!=('clear' in entry)):
+            issues[issue_key] = '같은 조치에 서로 다른 운영일이 있습니다. 최종 운영일을 한 가지로 알려주세요.'
             return False
-        entry[field] = value
+        if exception:
+            try:
+                entry.setdefault(field, []).append(pause_input.dates(value, fields.get('window')))
+            except ValueError as exc:
+                issues[issue_key] = str(exc)
+                return False
+        else:
+            entry[field] = value
     updated = {}
     for key in selected:
         condition = dict(saved.get(key,{}))
-        for changes in (common,named.get(key,{})):
+        local = named.get(key, {})
+        for changes in (common, local):
             if 'clear' in changes:
                 condition.clear()
             for field in ('weekdays','windows'):
@@ -141,6 +166,23 @@ def update_calendar(fields,issues,edits,error):
                         condition.pop(field,None)
                     else:
                         condition[field] = changes[field]
+        pauses = [*common.get('pause', ()), *local.get('pause', ())]
+        resumes = [*common.get('resume', ()), *local.get('resume', ())]
+        if pauses or resumes:
+            if 'clear' in common or 'clear' in local:
+                issues['calendar_exception'] = '운영일 제한 해제와 기간별 중단 변경 중 어느 쪽을 적용할지 알려주세요.'
+                return False
+            try:
+                closed = revise_pauses(condition.get('closed_windows', ()), pauses, resumes)
+                if len(closed) > 24:
+                    raise ValueError('운영 중단 기간을 24개 이하로 정리해 주세요.')
+            except ValueError as exc:
+                issues['calendar_exception'] = str(exc)
+                return False
+            if closed:
+                condition['closed_windows'] = closed
+            else:
+                condition.pop('closed_windows', None)
         if condition:
             updated[key] = condition
     if updated:
@@ -148,10 +190,13 @@ def update_calendar(fields,issues,edits,error):
     else:
         fields.pop('availability',None)
     issues.pop('availability',None)
+    issues.pop('calendar_exception',None)
     return True
 
 
 def calendar_prompt(fields,issues):
+    if issues.get('calendar_exception'):
+        return issues['calendar_exception'], []
     if issues.get('availability'):
         return issues['availability'],[CLEAR]
     conditions = fields.get('availability')

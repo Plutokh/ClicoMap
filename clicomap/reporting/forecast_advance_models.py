@@ -1,0 +1,59 @@
+"""Compare archived forecasts with one unchanged set of policy assumptions."""
+from clicomap.planning.forecast_decision import flags
+from clicomap.planning.regional_forecast_focus import METHODS
+
+from . import forecast_action_rule_replay as archived
+from .forecast_advance_commitment import ADVANCE, EARLY_PAYMENT, compare
+from .forecast_review import score
+from .forecast_vote_replay import _saved_frames
+
+
+def _identity(frame):
+    return tuple(frame[['date', 'observed', 'latest_observation_date']].itertuples(index=False, name=None))
+
+
+def _policy(row):
+    evidence = {key: row[key] for key in ('high', 'ordinary', 'spent_krw')}
+    if 'intervals' in row:
+        evidence['minimum'] = row['intervals'][0][0] if row['intervals'] else None
+    return evidence
+
+
+def build(doc, base, current):
+    horizons = sorted(set(base['action_clocks'].values()) | ({1} if current['recheck'] else set()))
+    models = archived.archived_clock_models(doc, horizons)
+    if len(models) < 2:
+        raise ValueError('같은 기간에 필요한 관측 시점의 자료가 보관된 예보가 두 개 이상 필요합니다.')
+    frames = {horizon: _saved_frames(doc, models, horizon=horizon) for horizon in horizons}
+    observed = tuple((row['date'], row['observed']) for row in base['variants'][archived.CUSTOM]['daily'])
+    for matching in frames.values():
+        reference = _identity(matching[models[0]])
+        if (any(_identity(frame) != reference for frame in matching.values())
+                or tuple((day.date().isoformat(), concentration) for day, concentration, _ in reference) != observed):
+            raise ValueError('예보마다 평가 날짜·관측값·관측 시점이 일치해야 비교할 수 있습니다.')
+    moves = [{key: row[key] for key in ('source', 'target', 'account')} for row in current.get('payout_moves', ())]
+    after_key = EARLY_PAYMENT if moves else ADVANCE
+    timings = {(row['model'], row['horizon']): row['single_median_ms'] for row in doc.get('cost', {}).get('records', ())}
+    rows = []
+    for model in models:
+        if set(base['action_models'].values()) == {model}:
+            replayed = current
+        else:
+            alternative = archived.review(doc, models=[model], required=1, rules=base['variants'][archived.CUSTOM]['rules'],
+                                          plan=base['plan_id'], action_models=dict.fromkeys(base['actions'], model),
+                                          action_clocks=base['action_clocks'], archive_horizons=horizons)
+            replayed = compare(doc, alternative, current['terms'], recheck=current['recheck'], amount=current['amount'],
+                               target=current['target'], max_ordinary=current['max_ordinary'], changes=current['changes'],
+                               payout_moves=moves)
+        metrics = {}
+        for horizon in horizons:
+            frame = frames[horizon][model]
+            high, _, _ = flags(frame, doc['decision'], 'point')
+            metrics[horizon] = dict(score(frame, high), cpu_ms=timings.get((model, horizon)))
+        rows.append(dict(model=model, label=archived.short_model(model), before=_policy(replayed['methods'][ADVANCE]),
+                         after=_policy(replayed['methods'][after_key]), metrics=metrics))
+    omitted = [archived.short_model(model) for model in METHODS if model not in models
+               and any(row['model'] == model and row['region'] == doc['region'] for row in doc['daily'])]
+    return dict(rows=rows, horizons=horizons, omitted=omitted, payout_changed=bool(moves), amount=current['amount'],
+                event_days=current['methods'][ADVANCE]['observed_high_days'], target=current['target'],
+                max_ordinary=current['max_ordinary'], archive_days=len(observed))

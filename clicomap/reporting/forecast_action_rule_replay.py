@@ -43,6 +43,11 @@ def available_clock_models(doc, plan):
     return tuple(model for model in available_models(doc, plan) if all((model, h) in pairs for h in CLOCK_REFERENCE))
 
 
+def archived_clock_models(doc, horizons):
+    pairs = {(row['model'], row['horizon']) for row in doc['daily'] if row['region'] == doc['region']}
+    return tuple(model for model in METHODS if all((model, h) in pairs for h in horizons))
+
+
 def short_model(key):
     return METHODS[key].split('·', 1)[0].strip().removeprefix('지역별 PM ').removeprefix('6지역 PM ')
 
@@ -74,31 +79,38 @@ def _variant_details(event, actions, fields, mapping, frames, availability, timi
                 compute_ms=sum(measured) if all(value is not None for value in measured) else None)
 
 
-def review(doc, *, models, required, rules, plan=None, amount=None, action_models=None, action_clocks=None):
+def review(doc, *, models, required, rules, plan=None, amount=None, action_models=None, action_clocks=None, archive_horizons=()):
     request = doc['policy_replay']['request']
     plan_id, label, actions, mode, funding, releases, availability = _plan(doc, plan)
     keys = tuple(row['action'] for row in actions)
     if len(keys) < 2 or set(rules) != set(keys) or any(value not in COMMON for value in rules.values()):
         raise ValueError('같은 시행안의 조치 두 개 이상에 점예측 또는 예측 상한을 각각 지정해 주세요.')
+    eligible = archived_clock_models(doc, archive_horizons) if archive_horizons else available_models(doc, plan_id)
     if (not models or len(set(models)) != len(models) or type(required) is not int or not 1 <= required <= len(models)
-            or not set(models) <= set(available_models(doc, plan_id))):
+            or not set(models) <= set(eligible)):
         raise ValueError('같은 시행안에 저장된 예보와 합의 개수를 확인해 주세요.')
     if action_models is not None and (not isinstance(action_models, dict) or required != 1 or set(action_models) != set(keys)
                                       or set(action_models.values()) != set(models)):
         raise ValueError('각 조치에 저장된 단독 예보를 하나씩 지정해 주세요.')
     horizon = doc['input_clock']['horizon']
-    by_horizon = {horizon: _saved_frames(doc, models)}
+    if archive_horizons and horizon not in archive_horizons:
+        horizon = min(archive_horizons)
+    by_horizon = {horizon: _saved_frames(doc, models, horizon=horizon)}
     lead, *others = by_horizon[horizon].values()
     if action_clocks is not None:
         if (action_models is None or not isinstance(action_clocks, dict) or set(action_clocks) != set(keys)
                 or any(type(h) is not int or h not in CLOCK_REFERENCE for h in action_clocks.values())):
             raise ValueError('모든 조치에 사용할 예보와 마지막 관측일을 지정해 주세요.')
-        if not set(models) <= set(available_clock_models(doc, plan_id)):
+        horizons = archive_horizons or CLOCK_REFERENCE
+        if not set(action_clocks.values()) <= set(horizons):
+            raise ValueError('조치가 사용하는 관측 시점의 보관 예보가 필요합니다.')
+        if not archive_horizons and not set(models) <= set(available_clock_models(doc, plan_id)):
             raise ValueError('전날과 이틀 전 관측을 모두 보관한 예보를 선택해 주세요.')
-        other = 3 - horizon
-        by_horizon[other] = _saved_frames(doc, models, horizon=other)
+        for other in horizons:
+            if other != horizon:
+                by_horizon[other] = _saved_frames(doc, models, horizon=other)
         options = {key: (rules, {action: (model, h) for action, model in action_models.items()})
-                   for h, key in CLOCK_REFERENCE.items()}
+                   for h, key in CLOCK_REFERENCE.items() if h in horizons}
         options[CUSTOM] = (rules, {action: (action_models[action], action_clocks[action]) for action in keys})
     elif action_models is None:
         options = {key: (dict.fromkeys(keys, key), None) for key in COMMON}
