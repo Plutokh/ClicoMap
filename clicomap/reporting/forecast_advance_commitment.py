@@ -1,12 +1,14 @@
 """Compare advance cash commitments with a same-information service-day control."""
 from dataclasses import replace
 
-from clicomap.planning.forecast_advance_commitment import Service, Terms, replay
+from clicomap.planning.forecast_advance_commitment import Service, Terms, replay, validate_notice
 from clicomap.planning.forecast_budget_frontier import MAX_PLATEAUS, Outcome
 from clicomap.planning.forecast_decision import flags
 from clicomap.planning.forecast_funding_schedule import SHARED_ACCOUNT, planned_accounts, validate_releases
 
 from .forecast_action_rule_replay import CUSTOM
+from . import forecast_pause_review as pause_review
+from . import forecast_notice_review as notice_review
 from .forecast_vote_budget import budget_domain
 from .forecast_vote_budget_trace import adjusted_releases
 from .forecast_vote_replay import _saved_frames
@@ -89,7 +91,8 @@ def _validate_moves(request, moves, start, end):
     validate_releases(move_installments(releases, moves), accounts, start=start, end=end)
 
 
-def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_ordinary=None, changes=(), payout_moves=()):
+def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_ordinary=None, changes=(), payout_moves=(),
+            pause_reference=None, notice=None):
     if type(recheck) is not bool:
         raise ValueError('시행일에 전날 관측 예보로 다시 확인할지 알려주세요.')
     if target is not None and (type(target) is not int or not 0 <= target <= 999
@@ -111,13 +114,14 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
     delays = {key: term.refund_delay_days for key, term in terms.items() if term.refund_delay_days}
     immediate = {key: replace(term, refund_delay_days=0) for key, term in terms.items()} if delays else terms
 
-    def compare_method(method_terms, amendments=(), *, shift_payouts=False):
+    def compare_method(method_terms, amendments=(), *, shift_payouts=False, events=services, announcement=None):
         def run(budget, flexible=None):
             releases = installments if budget == current else adjusted_releases(request, budget)
             if shift_payouts:
                 releases = move_installments(releases, payout_moves)
-            return replay(services, method_terms, costs, budget, funding=request.get('funding'), releases=releases,
-                          exclusive=request['allocation'] == 'exclusive', flexible_after=flexible, changes=amendments)
+            return replay(events, method_terms, costs, budget, funding=request.get('funding'), releases=releases,
+                          exclusive=request['allocation'] == 'exclusive', flexible_after=flexible, changes=amendments,
+                          notice=announcement)
 
         current_result = run(current)
         if target is not None:
@@ -130,7 +134,7 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
 
     result = dict(amount=current, lower=lower, cap=cap, recheck=recheck, target=target, max_ordinary=max_ordinary,
                   terms=terms, changes=changes, refund_delays=delays)
-    calendars = doc.get('policy_replay', {}).get('request', {}).get('availability', {})
+    calendars = pause_review.calendars(doc)
     if closures := {action: calendars[action]['closed_windows'] for action in costs
                     if calendars.get(action, {}).get('closed_windows')}:
         result['closures'] = closures
@@ -148,4 +152,16 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
         if delays:
             methods[IMMEDIATE_REFUND] = compare_method(immediate, changes)
         methods[ADVANCE] = compare_method(terms, changes)
+    if pause_reference is not None:
+        original = pause_review.earlier_services(doc, services, costs, pause_reference)
+        moved = bool(payout_moves)
+        before = compare_method(terms, changes, shift_payouts=moved, events=original)
+        result['pause_review'] = pause_review.summarize(before, methods[EARLY_PAYMENT if moved else ADVANCE], pause_reference)
+    if notice is not None:
+        validate_notice(notice, costs, services[0].day, services[-1].day)
+        beforehand = [replace(item, operating=False) if notice.covers(item.day, item.action) else item for item in services]
+        moved = bool(payout_moves)
+        early = compare_method(terms, changes, shift_payouts=moved, events=beforehand)
+        dated = compare_method(terms, changes, shift_payouts=moved, announcement=notice)
+        result['notice_review'] = notice_review.build(notice, methods[EARLY_PAYMENT if moved else ADVANCE], early, dated)
     return dict(result, methods=methods)

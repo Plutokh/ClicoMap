@@ -25,6 +25,17 @@ class Revision:
 
 
 @dataclass(frozen=True)
+class PauseNotice:
+    action: str
+    start: str
+    end: str
+    announced: str
+
+    def covers(self, day, action):
+        return action == self.action and self.start <= day <= self.end
+
+
+@dataclass(frozen=True)
 class Service:
     day: str
     action: str
@@ -152,7 +163,17 @@ def _register(services, terms, costs, changes):
     return entries, events, decision_days, service_days, order, booked_terms
 
 
-def replay(services, terms, costs, budget, *, funding=None, releases=None, exclusive=False, flexible_after=None, changes=()):
+def validate_notice(notice, costs, first, last):
+    if not isinstance(notice, PauseNotice) or notice.action not in costs:
+        raise ValueError('중단 공지를 적용할 조치를 확인해 주세요.')
+    for day in (notice.announced, notice.start, notice.end):
+        _day(day)
+    if not first <= notice.announced <= notice.start <= notice.end <= last:
+        raise ValueError('공지일은 중단 시작일 이전이나 당일로, 모든 날짜는 비교 기간 안에서 지정해 주세요.')
+
+
+def replay(services, terms, costs, budget, *, funding=None, releases=None, exclusive=False, flexible_after=None, changes=(),
+           notice=None):
     """Post receipts before cancellations, due settlements, and new reservations."""
     services = tuple(services)
     if type(budget) is not int or not 0 <= budget <= 10**14:
@@ -166,6 +187,12 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
     _validate(services, terms, costs, accounts)
     ledger, events, decisions, due, order, booked_terms = _register(services, terms, costs, tuple(changes))
     first, last = min(events), max(events)
+    affected = []
+    if notice is not None:
+        validate_notice(notice, costs, first, last)
+        affected = sorted(identity for identity, row in ledger.items() if row['status'] is None and notice.covers(*identity))
+        for identity in affected:
+            ledger[identity]['notice_day'] = notice.announced
     if releases is None:
         installments = immediate_releases(first, accounts)
     elif not releases and budget == 0:
@@ -223,12 +250,12 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
             raise RuntimeError('Approved commitment exceeds released cash')
         return portions
 
-    def close(identity, spend, refund):
+    def close(identity, spend, refund, *, cancelled_on=None):
         parts = held.pop(identity)
         amount = sum(parts.values())
         remaining = refund
         lag = booked_terms[identity].refund_delay_days
-        credit_day = (_day(identity[0]) + timedelta(days=lag)).isoformat() if refund else None
+        credit_day = (_day(cancelled_on or identity[0]) + timedelta(days=lag)).isoformat() if refund else None
         for index, (key, used) in enumerate(parts.items(), 1):
             returned = refund * used // amount if index < len(parts) else remaining
             if returned and lag:
@@ -261,7 +288,12 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
 
     possible_credits = {(_day(day) + timedelta(days=spec.refund_delay_days)).isoformat()
                         for (day, _), spec in booked_terms.items() if spec.refund_krw and spec.refund_delay_days}
-    schedule = sorted(set(events) | decisions.keys() | payouts.keys() | {day for day in possible_credits if day <= last})
+    notice_days = set()
+    if notice is not None:
+        notice_days.add(notice.announced)
+        possible_credits.update((_day(notice.announced) + timedelta(days=booked_terms[key].refund_delay_days)).isoformat()
+                                for key in affected if booked_terms[key].refund_krw and booked_terms[key].refund_delay_days)
+    schedule = sorted(set(events) | decisions.keys() | payouts.keys() | notice_days | {day for day in possible_credits if day <= last})
     balances = []
     for when in schedule:
         for identity, key, amount in refund_queue.pop(when, ()):
@@ -271,6 +303,15 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
         for key, amount in payouts[when]:
             available[key] += amount
             unreleased[key] -= amount
+        if when in notice_days:
+            for identity in affected:
+                if identity not in held:
+                    continue
+                ledger[identity].update(status='notice_cancelled', cancelled_on=when)
+                close(identity, {}, booked_terms[identity].refund_krw, cancelled_on=when)
+                day, action = identity
+                if occupied.get(day) == action:
+                    occupied.pop(day)
         settled = False
         reserved_today = sorted((item for item in due[when] if (item.day, item.action) in held), key=order)
         for item in reserved_today:
@@ -286,7 +327,9 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
             identity = item.day, item.action
             record, term = ledger[identity], booked_terms[identity]
             today = item.day == when
-            if today and item.cancel:
+            if (notice_day := record.get('notice_day')) and when >= notice_day:
+                record['status'] = 'notice_avoided'
+            elif today and item.cancel:
                 record['status'] = 'cancelled'
             elif exclusive and (settled if today else item.day in occupied):
                 record['status'] = 'priority'

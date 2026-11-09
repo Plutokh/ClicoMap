@@ -101,8 +101,9 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
             operating_text=None,budget_choices=()):
     from clicomap.data_access.regional_forecast import REGIONS
     context=state['forecast_context']
+    had_policy = context.get('topic') == 'policy_replay' and 'replay_fields' in context
     if context.get('topic')!='policy_replay':
-        for key in ('replay_fields','replay_issues','requested_effects','replay_budget_draft','replay_budget_choices','replay_vote_draft','replay_action_rule_draft'):context.pop(key,None)
+        for key in ('replay_fields','replay_issues','requested_effects','replay_budget_draft','replay_budget_choices','replay_vote_draft','replay_action_rule_draft','pending_pause_review'):context.pop(key,None)
     if opening_budget is not None:
         context['replay_budget_draft'] = opening_budget
     if opening_vote is not None:
@@ -192,6 +193,9 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     budget_text,funding_changed=update_funding(calendar_text,fields,issues)
     common_threshold,actions_changed=update_actions(budget_text,fields,issues)
     calendar_changed=update_calendar(fields,issues,calendar_edits,calendar_issue) if not unsupported else False
+    changed_pauses = calendar_changed and any(field in ('pause', 'resume') for _, field, _ in calendar_edits)
+    if changed_pauses and had_policy:
+        context['pending_pause_review'] = True
     changed=changed or actions_changed or funding_changed or calendar_changed
     try:
         condition,stated=focus.interpret(common_threshold,allow_clock=True,parse_reference=False)
@@ -351,15 +355,24 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
             content=summarize_budget(result['document']['policy_replay'],previous_choice)
         else:
             content=summarize_choice(result['document']['policy_replay'],previous_choice)
+    pending_pause = context.pop('pending_pause_review', False)
     if action_draft:
         from .forecast_action_rule_opening import choice as make_choice
         from .forecast_action_rule_question import summarize as summarize_action
         context.pop('replay_action_rule_draft', None)
         reference = context.get('replay_choice') or action_draft.get('reference_choice')
         selected = make_choice(action_draft, reference, fields['rules'][0])
+        if pending_pause and (advance := selected['action_rule_review'].get('advance')) and state.get('history'):
+            from clicomap.reporting.forecast_pause_review import reference as pause_reference
+
+            earlier = state['history'][-1]['result'].get('document', {})
+            if comparison := pause_reference(earlier, result['document']):
+                view = 'summary' if changed_pauses and re.search(r'비교|차이', original_question) else None
+                selected['action_rule_review']['advance'] = {**advance, 'pause_reference': comparison, 'pause_view': view,
+                                                              'model_review': False}
         context['replay_choice'] = selected
         content = summarize_action(result['document'], selected)
-    if calendar_changed and any(field in ('pause', 'resume') for _, field, _ in calendar_edits):
+    if changed_pauses:
         content = ('운영 중단 일정을 바꿨습니다. 적용할 요일과 운영기간 조건은 결과에서 함께 확인할 수 있습니다.\n\n'
                    + content)
     if context.get('requested_effects'):

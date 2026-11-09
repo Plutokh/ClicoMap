@@ -100,7 +100,8 @@ def requested(text, choice):
         return None
     previous = previous or {}
     has_revision = 'advance' in previous and (advance_input.revision_input.header(query) or advance_input.refund_input.requested(query)
-                                              or advance_input.payout_input.requested(query) or query == advance_input.payout_input.CLEAR)
+                                              or advance_input.payout_input.requested(query) or query == advance_input.payout_input.CLEAR
+                                              or advance_input.notice_input.requested(query))
     if 'action_clocks' in previous and (query == advance_input.OPEN or previous.get('view') == 'advance' or has_revision):
         advance = advance_input.requested(query, previous)
         if advance is None and (match := _DATE.fullmatch(query)):

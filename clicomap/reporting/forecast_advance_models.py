@@ -19,7 +19,7 @@ def _policy(row):
     return evidence
 
 
-def build(doc, base, current):
+def build(doc, base, current, *, pause_reference=None):
     horizons = sorted(set(base['action_clocks'].values()) | ({1} if current['recheck'] else set()))
     models = archived.archived_clock_models(doc, horizons)
     if len(models) < 2:
@@ -44,16 +44,20 @@ def build(doc, base, current):
                                           action_clocks=base['action_clocks'], archive_horizons=horizons)
             replayed = compare(doc, alternative, current['terms'], recheck=current['recheck'], amount=current['amount'],
                                target=current['target'], max_ordinary=current['max_ordinary'], changes=current['changes'],
-                               payout_moves=moves)
+                               payout_moves=moves, pause_reference=pause_reference)
         metrics = {}
         for horizon in horizons:
             frame = frames[horizon][model]
             high, _, _ = flags(frame, doc['decision'], 'point')
             metrics[horizon] = dict(score(frame, high), cpu_ms=timings.get((model, horizon)))
-        rows.append(dict(model=model, label=archived.short_model(model), before=_policy(replayed['methods'][ADVANCE]),
-                         after=_policy(replayed['methods'][after_key]), metrics=metrics))
+        if pause_reference is not None:
+            before, after = (replayed['pause_review'][side] for side in ('before', 'after'))
+        else:
+            before, after = (_policy(replayed['methods'][key]) for key in (ADVANCE, after_key))
+        rows.append(dict(model=model, label=archived.short_model(model), before=before, after=after, metrics=metrics))
     omitted = [archived.short_model(model) for model in METHODS if model not in models
                and any(row['model'] == model and row['region'] == doc['region'] for row in doc['daily'])]
-    return dict(rows=rows, horizons=horizons, omitted=omitted, payout_changed=bool(moves), amount=current['amount'],
+    return dict(rows=rows, horizons=horizons, omitted=omitted, payout_changed=bool(moves), pause_changed=pause_reference is not None,
+                amount=current['amount'],
                 event_days=current['methods'][ADVANCE]['observed_high_days'], target=current['target'],
                 max_ordinary=current['max_ordinary'], archive_days=len(observed))
