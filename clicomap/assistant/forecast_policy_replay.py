@@ -275,7 +275,7 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     if action_draft:
         from .forecast_action_rule_opening import prompt as action_rule_prompt
         action_prompt_text, options = action_rule_prompt(
-            action_draft, fields['action_ids'], fields.get('allocation'), fields['rules'], fields.get('action_costs'))
+            action_draft, fields['action_ids'], fields.get('allocation'), fields['rules'], fields.get('action_costs'), fields['window'])
         if action_prompt_text:
             return say(state, action_prompt_text, options)
     selected=fields.get('models')

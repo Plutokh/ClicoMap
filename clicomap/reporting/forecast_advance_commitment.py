@@ -1,7 +1,7 @@
 """Compare advance cash commitments with a same-information service-day control."""
 from dataclasses import replace
 
-from clicomap.planning.forecast_advance_commitment import Service, Terms, replay, validate_notice
+from clicomap.planning.forecast_advance_commitment import Service, Terms, normalize_notices, replay
 from clicomap.planning.forecast_budget_frontier import MAX_PLATEAUS, Outcome
 from clicomap.planning.forecast_decision import flags
 from clicomap.planning.forecast_funding_schedule import SHARED_ACCOUNT, planned_accounts, validate_releases
@@ -106,6 +106,7 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
     services = _services(doc, comparison, recheck=recheck)
     if not services:
         raise ValueError('사전 확정을 비교할 시행일이 없습니다.')
+    notices = normalize_notices(notice, costs, services[0].day, services[-1].day)
     payout_moves = tuple(payout_moves)
     if payout_moves:
         _validate_moves(request, payout_moves, services[0].day, services[-1].day)
@@ -157,11 +158,11 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
         moved = bool(payout_moves)
         before = compare_method(terms, changes, shift_payouts=moved, events=original)
         result['pause_review'] = pause_review.summarize(before, methods[EARLY_PAYMENT if moved else ADVANCE], pause_reference)
-    if notice is not None:
-        validate_notice(notice, costs, services[0].day, services[-1].day)
-        beforehand = [replace(item, operating=False) if notice.covers(item.day, item.action) else item for item in services]
+    if notices:
+        beforehand = [replace(item, operating=False) if any(row.covers(item.day, item.action) for row in notices) else item
+                      for item in services]
         moved = bool(payout_moves)
         early = compare_method(terms, changes, shift_payouts=moved, events=beforehand)
-        dated = compare_method(terms, changes, shift_payouts=moved, announcement=notice)
-        result['notice_review'] = notice_review.build(notice, methods[EARLY_PAYMENT if moved else ADVANCE], early, dated)
+        dated = compare_method(terms, changes, shift_payouts=moved, announcement=notices)
+        result['notice_review'] = notice_review.build(notices, methods[EARLY_PAYMENT if moved else ADVANCE], early, dated)
     return dict(result, methods=methods)

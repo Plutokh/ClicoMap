@@ -1,4 +1,4 @@
-"""Compare one pause known before booking with notice on a specific date."""
+"""Compare operating pauses known before booking with the scheduled notices."""
 from .forecast_pause_review import OUTCOME
 
 
@@ -12,10 +12,12 @@ def matches_day(group, day):
     return day in (group['dated']['day'], group['dated'].get('cancelled_on'), group['dated'].get('refund_credit_day'))
 
 
-def build(notice, regular, early, dated):
+def build(notices, regular, early, dated):
     records = {REGULAR: regular, EARLY: early, DATED: dated}
     stats = {}
     balances = {}
+    by_notice = {(item.action, item.announced, item.start, item.end): dict(notice=item, cancelled=0, retained=0)
+                 for item in notices}
     for method, record in records.items():
         stats[method] = {key: record[key] for key in ('high', 'ordinary', 'spent_krw')}
         for row in record['balances']:
@@ -31,7 +33,12 @@ def build(notice, regular, early, dated):
             rows.append(dict(regular=old, early=before, dated=after))
         if after['status'] == 'notice_cancelled':
             cancelled.append(after)
-    return dict(notice=notice, stats=stats, rows=rows, balances=balances, cancelled=len(cancelled),
+            scope = (after['action'], after['notice_day'], after['notice_start'], after['notice_end'])
+            by_notice[scope]['cancelled'] += 1
+            by_notice[scope]['retained'] += after['spent_krw']
+    return dict(notices=notices, notice_breakdown=tuple(by_notice.values()), stats=stats, rows=rows, balances=balances,
+                dated_rows=dated['rows'],
+                cancelled=len(cancelled),
                 retained=sum(row['spent_krw'] for row in cancelled),
                 credited=sum(row.get('refund_credited_krw', 0) for row in cancelled),
                 pending=sum(row['refund_krw'] - row.get('refund_credited_krw', 0) for row in cancelled))

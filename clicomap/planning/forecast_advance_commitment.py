@@ -35,6 +35,9 @@ class PauseNotice:
         return action == self.action and self.start <= day <= self.end
 
 
+MAX_NOTICES = 12
+
+
 @dataclass(frozen=True)
 class Service:
     day: str
@@ -172,6 +175,17 @@ def validate_notice(notice, costs, first, last):
         raise ValueError('공지일은 중단 시작일 이전이나 당일로, 모든 날짜는 비교 기간 안에서 지정해 주세요.')
 
 
+def normalize_notices(value, costs, first, last):
+    if value is None:
+        return ()
+    candidates = (value,) if isinstance(value, PauseNotice) else value
+    if not isinstance(candidates, (tuple, list)) or len(candidates) > MAX_NOTICES:
+        raise ValueError(f'중단 공지는 한 번에 {MAX_NOTICES}건까지 비교할 수 있습니다.')
+    for notice in candidates:
+        validate_notice(notice, costs, first, last)
+    return tuple(sorted(set(candidates), key=lambda item: (item.announced, item.start, item.action, item.end)))
+
+
 def replay(services, terms, costs, budget, *, funding=None, releases=None, exclusive=False, flexible_after=None, changes=(),
            notice=None):
     """Post receipts before cancellations, due settlements, and new reservations."""
@@ -187,12 +201,15 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
     _validate(services, terms, costs, accounts)
     ledger, events, decisions, due, order, booked_terms = _register(services, terms, costs, tuple(changes))
     first, last = min(events), max(events)
-    affected = []
-    if notice is not None:
-        validate_notice(notice, costs, first, last)
-        affected = sorted(identity for identity, row in ledger.items() if row['status'] is None and notice.covers(*identity))
-        for identity in affected:
-            ledger[identity]['notice_day'] = notice.announced
+    notices = normalize_notices(notice, costs, first, last)
+    affected = {item.announced: [] for item in notices}
+    if notices:
+        for identity, row in sorted(ledger.items()):
+            if row['status'] is None:
+                applicable = next((item for item in notices if item.covers(*identity)), None)
+                if applicable is not None:
+                    row.update(notice_day=applicable.announced, notice_start=applicable.start, notice_end=applicable.end)
+                    affected[applicable.announced].append(identity)
     if releases is None:
         installments = immediate_releases(first, accounts)
     elif not releases and budget == 0:
@@ -288,12 +305,10 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
 
     possible_credits = {(_day(day) + timedelta(days=spec.refund_delay_days)).isoformat()
                         for (day, _), spec in booked_terms.items() if spec.refund_krw and spec.refund_delay_days}
-    notice_days = set()
-    if notice is not None:
-        notice_days.add(notice.announced)
-        possible_credits.update((_day(notice.announced) + timedelta(days=booked_terms[key].refund_delay_days)).isoformat()
-                                for key in affected if booked_terms[key].refund_krw and booked_terms[key].refund_delay_days)
-    schedule = sorted(set(events) | decisions.keys() | payouts.keys() | notice_days | {day for day in possible_credits if day <= last})
+    possible_credits.update((_day(day) + timedelta(days=booked_terms[key].refund_delay_days)).isoformat()
+                            for day, entries in affected.items() for key in entries
+                            if booked_terms[key].refund_krw and booked_terms[key].refund_delay_days)
+    schedule = sorted(set(events) | decisions.keys() | payouts.keys() | affected.keys() | {day for day in possible_credits if day <= last})
     balances = []
     for when in schedule:
         for identity, key, amount in refund_queue.pop(when, ()):
@@ -303,15 +318,14 @@ def replay(services, terms, costs, budget, *, funding=None, releases=None, exclu
         for key, amount in payouts[when]:
             available[key] += amount
             unreleased[key] -= amount
-        if when in notice_days:
-            for identity in affected:
-                if identity not in held:
-                    continue
-                ledger[identity].update(status='notice_cancelled', cancelled_on=when)
-                close(identity, {}, booked_terms[identity].refund_krw, cancelled_on=when)
-                day, action = identity
-                if occupied.get(day) == action:
-                    occupied.pop(day)
+        for identity in affected.get(when, ()):
+            if identity not in held:
+                continue
+            ledger[identity].update(status='notice_cancelled', cancelled_on=when)
+            close(identity, {}, booked_terms[identity].refund_krw, cancelled_on=when)
+            day, action = identity
+            if occupied.get(day) == action:
+                occupied.pop(day)
         settled = False
         reserved_today = sorted((item for item in due[when] if (item.day, item.action) in held), key=order)
         for item in reserved_today:

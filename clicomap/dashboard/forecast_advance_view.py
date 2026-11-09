@@ -97,15 +97,15 @@ def _payout_day(methods, value, day):
 def render(value, identity):
     from .conversation_workspace import _queue
 
-    if 'notice_review' in value:
-        from .forecast_notice_review_view import render as render_notice
-
-        render_notice(value, identity)
-        return
     if review := value.get('model_review'):
         from .forecast_advance_models_view import render as render_models
 
         render_models(review, identity)
+        return
+    if 'notice_review' in value:
+        from .forecast_notice_review_view import render as render_notice
+
+        render_notice(value, identity)
         return
     if 'pause_review' in value:
         from .forecast_pause_review_view import render as render_pause

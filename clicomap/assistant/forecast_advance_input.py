@@ -156,12 +156,21 @@ def split_opening(text, segments):
     change_issue = None
     refund_delays = {}
     refund_delay_issue = None
+    notices = []
+    notice_models = False
     requested_finance = False
     for raw, masked, separator in segments:
         clause = masked.strip()
         action, tail = _actor(clause)
         if clause.rstrip('.!?。！？') == OPEN:
             requested_finance = True
+        elif (notice := notice_input.requested(clause)) and notice[0]:
+            notices.extend(notice_input.queries(notice[0]))
+            requested_finance = True
+            active = active_revision = None
+        elif notices and notice_input.compares_models(clause):
+            notice_models = True
+            active = active_revision = None
         elif dated := _dated_change(clause):
             active_revision, issue = dated
             active = None
@@ -220,6 +229,8 @@ def split_opening(text, segments):
         result['refund_delays'] = refund_delays
     if refund_delay_issue:
         result['refund_delay_issue'] = refund_delay_issue
+    if notices:
+        result.update(notice_query=notice_input.unique(notices), notice_models=notice_models)
     if len(check) == 1:
         result['recheck'] = next(iter(check))
     return result, ''.join(remainder).strip(' ,，;；\r\n')
@@ -297,9 +308,16 @@ def requested(text, scope):
         return dict(terms={}, budget=prior if prior.get('mode') == 'fixed' else {})
     if previous is None:
         return None
+    if previous.get('notice_query'):
+        if text == notice_input.SUMMARY:
+            return {**previous, 'notice_models': False, 'focus_date': None, 'issue': None}
+        if notice_input.compares_models(text) or _MODEL_VIEW.fullmatch(text):
+            return {**previous, 'notice_models': True, 'focus_date': None, 'issue': None}
     if notice := notice_input.requested(text, previous.get('notice_query')):
         query, issue = notice
-        return {**previous, 'notice_query': query, 'pause_view': None, 'model_review': False,
+        keep_model_view = bool(previous.get('notice_query') and previous.get('notice_models'))
+        return {**previous, 'notice_query': query or previous.get('notice_query'), 'notice_models': keep_model_view,
+                'pause_view': None, 'model_review': False,
                 'focus_date': None, 'issue': issue}
     if pause := _PAUSE_VIEW.fullmatch(text):
         return {**previous, 'pause_view': 'models' if pause['models'] else 'summary', 'model_review': False,
@@ -400,10 +418,11 @@ def resolve(doc, base, scope, checked_amount):
         return 'prompt', '같은 지역과 기간의 기존 결과에서 운영 중단 일정을 먼저 바꿔 주세요.', (SUMMARY,)
     notice = None
     if query := scope.get('notice_query'):
-        if not query['announced']:
-            return 'prompt', notice_input.ASK_DAY, (SUMMARY,)
-        if query['action'] not in keys:
-            return 'prompt', '이 시행안에 포함된 조치 중 어느 조치를 중단할지 알려주세요.', (SUMMARY,)
+        if unknown := {row['action'] for row in notice_input.queries(query)} - set(keys):
+            labels = ' · '.join(RESPONSE_ACTIONS[action] for action in sorted(unknown))
+            return 'prompt', f'{labels}는 이 시행안에 없습니다. 포함된 조치의 중단 공지를 지정해 주세요.', (SUMMARY,)
+        if focus and scope.get('notice_focus_action') not in (None, *keys):
+            return 'prompt', '이 시행안에 포함된 조치의 날짜별 판단을 확인할 수 있습니다.', ()
         try:
             notice = notice_input.resolve(query, doc['start'], doc['end'])
         except ValueError as exc:
@@ -424,17 +443,32 @@ def resolve(doc, base, scope, checked_amount):
             prompt = '해당 날짜의 비교 기록이 없습니다.' if not dates else '어느 해의 시행일인지 알려주세요.'
             return 'prompt', prompt, tuple(f'{day} 근거 보기' for day in dates)
         result['focus'] = dates[0]
-    elif scope.get('model_review') or pause_view == 'models':
+    notice_models = notice and scope.get('notice_models')
+    if notice_models or (not focus and (scope.get('model_review') or pause_view == 'models')):
         from clicomap.reporting.forecast_advance_models import build
 
         try:
             result['model_review'] = build(doc, base, result, pause_reference=saved_pause if pause_view == 'models' else None)
+            if notice_models and focus:
+                result['model_review'].update(focus=result['focus'], focus_action=scope.get('notice_focus_action'))
         except ValueError as exc:
             return 'prompt', str(exc), (SUMMARY,)
     return 'advance', result, ()
 
 
 def summarize(result):
+    if review := result.get('model_review'):
+        if day := review.get('focus'):
+            action = RESPONSE_ACTIONS.get(review.get('focus_action'), '')
+            subject = f'{day} {action}'.strip()
+            return f'{subject}의 예보값과 예약·취소 판단을 나란히 표시했습니다. 확정 당시 잔액과 환급일도 확인할 수 있습니다.'
+        counts = ', '.join(f'{row["label"]} {row["after"]["high"]}일' for row in review['rows'])
+        if review.get('notices'):
+            return (f'같은 공지·지급·예약 조건에서 지정일 공지 시 고농도 대응은 {counts}입니다. '
+                    '예보별 취소 비용과 예측 오차는 결과에서 따로 확인할 수 있습니다.')
+        period = '중단 변경 후 ' if review.get('pause_changed') else ''
+        return (f'같은 총예산 {review["amount"]:,}원과 지급 조건에서 {period}고농도 대응은 {counts}입니다. '
+                '평상시 대응과 집행액, 고농도일 예측 오차·범위는 결과에서 함께 볼 수 있습니다.')
     if notice := result.get('notice_review'):
         from clicomap.reporting.forecast_notice_review import DATED, EARLY, matches_day
 
@@ -449,14 +483,11 @@ def summarize(result):
                                  for row in cancelled)
             return f'{day}의 예약 취소 내역입니다. {amounts}.'
         early, dated = (notice['stats'][label]['high'] for label in (EARLY, DATED))
-        return (f'예약 전에 알았으면 고농도 {early}일, 지정일에 알렸으면 {dated}일에 대응합니다. '
+        count = len(notice['notices'])
+        scope = f'중단 공지 {count}건을 함께 적용하면, ' if count > 1 else ''
+        return (f'{scope}예약 전에 알았으면 고농도 {early}일, 지정일에 알렸으면 {dated}일에 대응합니다. '
                 f'지정일 공지로 이미 잡힌 예약 {notice["cancelled"]}건을 취소했고 '
                 f'환급을 뺀 취소 비용은 {notice["retained"]:,}원입니다.')
-    if review := result.get('model_review'):
-        counts = ', '.join(f'{row["label"]} {row["after"]["high"]}일' for row in review['rows'])
-        period = '중단 변경 후 ' if review.get('pause_changed') else ''
-        return (f'같은 총예산 {review["amount"]:,}원과 지급 조건에서 {period}고농도 대응은 {counts}입니다. '
-                '평상시 대응과 집행액, 고농도일 예측 오차·범위는 결과에서 함께 볼 수 있습니다.')
     if pause := result.get('pause_review'):
         if day := result.get('focus'):
             changed = [row for row in pause['changed'] if row['after']['day'] == day]
