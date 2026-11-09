@@ -5,6 +5,7 @@ from io import StringIO
 
 import streamlit as st
 
+from clicomap.assistant.forecast_policy_budget_question import COMPARE_RULE_BUDGETS
 from clicomap.assistant.forecast_replay_diagnostics import MISSED_REASONS
 from clicomap.assistant.forecast_replay_rule_question import BACK_RULES, CONFIRM, CONFIRM_RULES, OPTIONS, PICK, pair_label
 from clicomap.planning.documents import fingerprint
@@ -57,8 +58,11 @@ def render(replay, scope, seal, context):
     else:
         st.info('선택한 범위에서 대응이나 집행액이 달라진 날은 없습니다.')
     st.caption('같은 예보의 어느 값을 경보에 사용할지 비교했습니다. 관측 농도는 고농도일 판정에 사용합니다.')
-    st.download_button('경보 비교 결과 저장', csv_report(pair, detail, context), 'alert-rule-comparison.csv', 'text/csv',
-                       key='rule_replay_export_'+identity, on_click='ignore')
+    save, budget = st.columns(2)
+    save.download_button('경보 비교 결과 저장', csv_report(pair, detail, context), 'alert-rule-comparison.csv', 'text/csv',
+                         key='rule_replay_export_'+identity, on_click='ignore')
+    budget.button('최소 예산 비교', key='rule_budget_link_'+identity, on_click=_queue,
+                  args=(COMPARE_RULE_BUDGETS,), width='stretch')
 
 
 def _status(entry):

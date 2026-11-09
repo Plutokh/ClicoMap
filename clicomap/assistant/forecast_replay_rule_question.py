@@ -33,8 +33,31 @@ def requested_rules(text, previous=None):
     if (len(tail) > 45 or re.search(r'\d|예산|기간|감축|건강|바꿔\s*줘|말고|제외|비교하지', tail)
             or not re.search(r'비교|차이|달라', tail) or not re.search(r'대응|비용|집행|놓친|시행', tail)):
         return None
+    rules = _rules(pair)
+    return dict(rule_comparison=True, rules=rules) if rules else None
+
+
+_BUDGET_SCOPE = re.compile(rf'(?:(?:그럼|그러면)\s*)?{_PAIR}\s*(?:(?:에서|으로)\s*(?:모두|각각|둘\s*다)?|(?:둘\s*다|모두|각각)(?:에서|로)?)\s*[,，]?\s*')
+
+
+def budget_scope(text):
+    text = text.strip()
+    match = _BUDGET_SCOPE.match(text)
+    if match and (rules := _rules(match)):
+        return rules, text[match.end():]
+    return [], text
+
+
+def budget_scopes(text):
+    for match in _BUDGET_SCOPE.finditer(text):
+        if not _rules(match) or (match.start() and text[match.start() - 1].isalnum()):
+            continue
+        yield match.span()
+
+
+def _rules(pair):
     rules = [next(key for key, pattern in _STATS.items() if re.fullmatch(pattern, pair[group])) for group in ('left', 'right')]
-    return dict(rule_comparison=True, rules=rules) if len(set(rules)) == 2 else None
+    return rules if len(set(rules)) == 2 else []
 
 
 def pair_label(pair):

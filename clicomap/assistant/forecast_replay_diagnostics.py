@@ -73,12 +73,20 @@ def try_respond(state, text, resources):
         return _view(state, text, summarize_rules(replay, rules), choice=rules)
     if text == BACK_RULES and (prior_choice or {}).get('rule_comparison'):
         return _view(state, text, '기존 대응 결과를 다시 표시합니다.')
-    from .forecast_policy_budget_question import BACK, looks_like_budget_target, requested_budget, summarize as summarize_budget
+    from .forecast_policy_budget_question import BACK, looks_like_budget_target, requested_budget, split_combined_budget, summarize as summarize_budget
     budget = requested_budget(text, prior_choice)
     if budget:
         return _view(state, text, summarize_budget(replay, budget), choice=budget)
     if text == BACK and (prior_choice or {}).get('budget_goal'):
+        if prior_choice.get('budget_rules'):
+            settings = {key: prior_choice[key] for key in ('target', 'max_ordinary', 'models', 'all_methods',
+                        'confirm_last', 'confirm_funding') if key in prior_choice}
+            scope = dict(rule_comparison=True, rules=prior_choice['budget_rules'], **settings)
+            return _view(state, text, '경보 기준별 대응 결과를 다시 표시합니다.', choice=scope)
         return _view(state, text, '기존 대응 일정과 비용을 다시 표시합니다.')
+    combined, _, choices = split_combined_budget(text, prior_choice)
+    if combined or choices:
+        return None
     if looks_like_budget_target(text):
         return _view(state, text, '비교할 조건을 먼저 저장한 뒤 목표를 따로 알려주세요. 예를 들어 “고농도일 5일 이상 대응하고 평상시 대응 12일 이하라면 최소 예산이 얼마야?”라고 물을 수 있습니다.')
     choice = requested_evidence(text, prior_choice) or requested_choice(text)
