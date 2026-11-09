@@ -6,14 +6,16 @@ import json
 
 
 def exports(result):
-    from clicomap.assistant.conversation_models import validate_result
-    validate_result(result)
-    if result['kind']=='forecast_review':
+    kind = result.get('kind') if isinstance(result, dict) else None
+    # These exporters replay and verify their own document before formatting.
+    if kind == 'forecast_review':
         from .forecast_review import exports as review_exports
         return review_exports(result)
-    if result['kind']=='pathway':
+    if kind == 'pathway':
         from .policy_pathways import exports as pathway_exports
         return pathway_exports(result)
+    from clicomap.assistant.conversation_models import validate_result
+    validate_result(result)
     if result['kind']=='capacity':
         from .support_capacity import exports_result
         return exports_result(result)

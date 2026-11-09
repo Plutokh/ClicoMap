@@ -544,5 +544,4 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_r
 
 def exports(result):
     from clicomap.reporting.conversation import exports as render
-    validate_result(result)
     return render(result)
