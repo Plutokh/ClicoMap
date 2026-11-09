@@ -1,7 +1,7 @@
 """Compare advance cash commitments with a same-information service-day control."""
 from dataclasses import replace
 
-from clicomap.planning.forecast_advance_commitment import Service, Terms, normalize_notices, replay
+from clicomap.planning.forecast_advance_commitment import Service, Terms, normalize_notices, prepare_replay
 from clicomap.planning.forecast_budget_frontier import MAX_PLATEAUS, Outcome
 from clicomap.planning.forecast_decision import flags
 from clicomap.planning.forecast_funding_schedule import SHARED_ACCOUNT, planned_accounts, validate_releases
@@ -10,6 +10,7 @@ from .forecast_action_rule_replay import CUSTOM
 from . import forecast_pause_review as pause_review
 from . import forecast_notice_review as notice_review
 from . import forecast_notice_search as notice_dates
+from . import forecast_notice_funding_review as notice_funding
 from .forecast_vote_budget import budget_domain
 from .forecast_vote_budget_trace import adjusted_releases
 from .forecast_vote_replay import _saved_frames
@@ -93,7 +94,7 @@ def _validate_moves(request, moves, start, end):
 
 
 def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_ordinary=None, changes=(), payout_moves=(),
-            pause_reference=None, notice=None, notice_search=None):
+            pause_reference=None, notice=None, notice_search=None, notice_budget=None):
     if type(recheck) is not bool:
         raise ValueError('시행일에 전날 관측 예보로 다시 확인할지 알려주세요.')
     if target is not None and (type(target) is not int or not 0 <= target <= 999
@@ -110,6 +111,9 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
     notices = normalize_notices(notice, costs, services[0].day, services[-1].day)
     if notice_search is not None and not notices:
         raise ValueError('공지일 후보를 비교할 기존 중단 공지를 먼저 알려주세요.')
+    if notice_budget is not None and notice_search is None:
+        raise ValueError('증액을 검토할 공지일 후보를 먼저 알려주세요.')
+    extended = notice_funding.extend_request(request, current, notice_budget) if notice_budget is not None else None
     payout_moves = tuple(payout_moves)
     if payout_moves:
         _validate_moves(request, payout_moves, services[0].day, services[-1].day)
@@ -118,23 +122,32 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
     delays = {key: term.refund_delay_days for key, term in terms.items() if term.refund_delay_days}
     immediate = {key: replace(term, refund_delay_days=0) for key, term in terms.items()} if delays else terms
 
-    def compare_method(method_terms, amendments=(), *, shift_payouts=False, events=services, announcement=None,
-                       budget_profile=True):
+    def flexible_date(shift_payouts):
+        if shift_payouts:
+            changed = next((row['target'] for row in payout_moves
+                            if (row['source'], row['account']) == (final, SHARED_ACCOUNT)), None)
+            if changed is not None:
+                return changed
+        return final or services[0].day
+
+    def ledger_run(method_terms, amendments, shift_payouts, events, announcement, payment_request):
+        prepared = prepare_replay(events, method_terms, costs, changes=amendments, notice=announcement)
+
         def run(budget, flexible=None):
-            releases = installments if budget == current else adjusted_releases(request, budget)
+            releases = installments if payment_request is request and budget == current else adjusted_releases(payment_request, budget)
             if shift_payouts:
                 releases = move_installments(releases, payout_moves)
-            return replay(events, method_terms, costs, budget, funding=request.get('funding'), releases=releases,
-                          exclusive=request['allocation'] == 'exclusive', flexible_after=flexible, changes=amendments,
-                          notice=announcement)
+            return prepared(budget, funding=request.get('funding'), releases=releases,
+                            exclusive=request['allocation'] == 'exclusive', flexible_after=flexible)
 
+        return run
+
+    def compare_method(method_terms, amendments=(), *, shift_payouts=False, events=services, announcement=None,
+                       budget_profile=True):
+        run = ledger_run(method_terms, amendments, shift_payouts, events, announcement, request)
         current_result = run(current)
         if target is not None and budget_profile:
-            flexible_day = final or services[0].day
-            if shift_payouts:
-                flexible_day = next((row['target'] for row in payout_moves
-                                     if (row['source'], row['account']) == (final, SHARED_ACCOUNT)), flexible_day)
-            current_result['intervals'] = _goal_profile(run, lower, cap, target, max_ordinary, flexible_day)
+            current_result['intervals'] = _goal_profile(run, lower, cap, target, max_ordinary, flexible_date(shift_payouts))
         return current_result
 
     result = dict(amount=current, lower=lower, cap=cap, recheck=recheck, target=target, max_ordinary=max_ordinary,
@@ -174,4 +187,28 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
                 return compare_method(terms, changes, shift_payouts=moved, announcement=announcements, budget_profile=False)
 
             result['notice_search'] = notice_dates.compare(notices, notice_search, dated, candidate)
+            if extended is not None:
+                used = 0
+
+                def profile(announcements, goal, ordinary):
+                    max_high = 0
+                    least_ordinary = None
+                    evaluate = ledger_run(terms, changes, moved, services, announcements, extended)
+
+                    def run(budget, flexible):
+                        nonlocal used, max_high, least_ordinary
+                        used += 1
+                        if used > notice_funding.MAX_REPLAYS:
+                            raise ValueError('검토할 공지일과 예산 구간이 많습니다. 후보 날짜나 총예산 상한을 좁혀 주세요.')
+                        row = evaluate(budget, flexible)
+                        max_high = max(max_high, row['high'])
+                        if row['high'] >= goal:
+                            least_ordinary = row['ordinary'] if least_ordinary is None else min(least_ordinary, row['ordinary'])
+                        return row
+
+                    intervals = _goal_profile(run, current, notice_budget, goal, ordinary, flexible_date(moved))
+                    return dict(intervals=tuple(intervals), maximum_high=max_high, minimum_ordinary=least_ordinary)
+
+                result['notice_search']['budget_review'] = notice_funding.assess(
+                    result['notice_search'], services, terms, current, notice_budget, flexible_date(moved), profile)
     return dict(result, methods=methods)

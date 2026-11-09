@@ -22,7 +22,7 @@ def _policy(row):
     return evidence
 
 
-def build(doc, base, current, *, pause_reference=None, notice_search=None):
+def build(doc, base, current, *, pause_reference=None, notice_search=None, notice_budget=None):
     horizons = sorted(set(base['action_clocks'].values()) | ({1} if current['recheck'] else set()))
     models = archived.archived_clock_models(doc, horizons)
     if len(models) < 2:
@@ -52,7 +52,8 @@ def build(doc, base, current, *, pause_reference=None, notice_search=None):
             replayed = compare(doc, effective, current['terms'], recheck=current['recheck'], amount=current['amount'],
                                target=current['target'] if notice_search is None else None,
                                max_ordinary=current['max_ordinary'] if notice_search is None else None, changes=current['changes'],
-                               payout_moves=moves, pause_reference=pause_reference, notice=notices, notice_search=notice_search)
+                               payout_moves=moves, pause_reference=pause_reference, notice=notices, notice_search=notice_search,
+                               notice_budget=notice_budget)
         if notice_search is not None:
             search_reports[model] = replayed['notice_search']
             continue

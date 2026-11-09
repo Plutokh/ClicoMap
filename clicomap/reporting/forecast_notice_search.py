@@ -3,6 +3,8 @@ from dataclasses import dataclass, replace
 from itertools import product
 from math import prod
 
+from . import forecast_notice_funding_review as funding_review
+
 
 MAX_CASES = 64
 OBJECTIVES = {'fee': '취소 비용 최소', 'spend': '순집행액 최소', 'high': '고농도 대응 최대'}
@@ -110,5 +112,9 @@ def across_models(searches, omitted):
     baseline = _envelope({model: report['baseline'] for model, report in searches.items()}, search)
     rows = [_envelope({model: outcomes[dates] for model, outcomes in indexed.items()}, search) for dates in keys]
     counts = {model: report['feasible'] for model, report in searches.items()}
-    return dict(_rank(base['notices'], search, baseline, rows), models=tuple(searches), omitted=omitted,
-                feasible_by_model=counts)
+    result = dict(_rank(base['notices'], search, baseline, rows), models=tuple(searches), omitted=omitted,
+                  feasible_by_model=counts)
+    if 'budget_review' in base:
+        result['budget_review'] = funding_review.across_models(
+            {model: report['budget_review'] for model, report in searches.items()}, result['rows'])
+    return result

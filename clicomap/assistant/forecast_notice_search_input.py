@@ -7,12 +7,15 @@ from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
 from clicomap.reporting.forecast_notice_search import MAX_CASES, Search
 
 from . import forecast_replay_pause as pause
-from .forecast_replay_actions import ACTION_PATTERN
+from .extraction_grounding import MONEY_NUM
+from .forecast_replay_actions import ACTION_PATTERN, read_cost
 
 
 OPEN = '공지일 후보 비교'
 MODELS = '같은 후보 예보별 비교'
 BASELINE = '기준 예보 후보 비교'
+BUDGET_BACK = '공지일 조합 보기'
+BUDGET_GUIDE = '어느 총예산까지 늘려 볼까요? 예를 들어 “예산을 8억원까지 늘리면 목표를 맞출 수 있어?”라고 물을 수 있습니다.'
 GUIDE = ('비교할 조치와 공지일의 범위 또는 날짜를 알려주세요. '
          '예를 들어 “공지일 후보 비교: 도로 살수 4월 2일부터 4일까지, 취소 비용 최소”라고 적을 수 있습니다.')
 _HEAD = re.compile(r'^(?:(?:그럼|그러면|이번에는)\s+)?(?:중단\s*)?공지(?:\s*일|\s*날짜)?\s*후보'
@@ -42,6 +45,16 @@ _DIAGNOSIS = re.compile(
     r'(?:어느|어떤)(?:예보|모델)(?:가|이|에서)?(?:공통)?(?:목표|조건)(?:를|을)?'
     r'(?:못맞췄어(?:요)?|못맞췄나요|충족하지못했어(?:요)?|미충족이야(?:요)?)|어떤조건이얼마나부족해(?:요)?)'
 )
+_BUDGET_HEAD = (r'^(?:(?:그럼|그러면)\s+)?(?:(?:같은\s*)?(?:공지(?:일)?\s*)?후보에서\s*)?'
+                r'(?:(?:현재|기존)\s*)?(?:총\s*)?예산(?:을|은|이|는)?\s*')
+_BUDGET_INTENT = re.compile(_BUDGET_HEAD + r'.*(?:까지|늘리|증액|올리|상한|한도)')
+_BUDGET_LIMIT = re.compile(
+    _BUDGET_HEAD + rf'(?:최대\s*)?(?P<money>{MONEY_NUM}\s*(?:원|억))\s*(?:까지|상한으로|한도로)\s*'
+    r'(?:(?:늘리면|올리면|증액하면|늘렸을\s*때|올렸을\s*때|늘려서|올려서)\s*)?'
+    r'(?:(?:같은\s*)?(?:목표|조건)(?:를|을|에)?\s*)?'
+    r'(?:(?:맞출|달성할|충족할)\s*수\s*(?:있어|있나요|있을까)(?:요)?|'
+    r'가능(?:해(?:요)?|할까(?:요)?|한지)|비교해\s*줘(?:요)?|검토해\s*줘(?:요)?)?[.!?。！？]?$')
+_BUDGET_REPLY = re.compile(rf'(?P<money>{MONEY_NUM}\s*(?:원|억))\s*(?:까지)?\s*(?:이?요)?[.!?。！？]?$')
 
 
 def compares_models(text):
@@ -50,6 +63,17 @@ def compares_models(text):
 
 def asks_diagnosis(text):
     return bool(_DIAGNOSIS.fullmatch(re.sub(r'\s+', '', text).rstrip('.!?。！？')))
+
+
+def budget_probe(text, *, followup=False):
+    if followup and (match := _BUDGET_REPLY.fullmatch(text)):
+        return read_cost('예산 ' + match['money'], '예산')
+    if _BUDGET_INTENT.match(text):
+        match = _BUDGET_LIMIT.fullmatch(text)
+        if not match:
+            return None, BUDGET_GUIDE
+        return read_cost('예산 ' + match['money'], '예산')
+    return None
 
 
 def _dates(text):

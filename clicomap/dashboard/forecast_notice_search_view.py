@@ -143,6 +143,11 @@ def render(value, identity):
     from .conversation_workspace import _queue
 
     review, amount = value['notice_search'], value['amount']
+    if 'budget_review' in review:
+        from .forecast_notice_funding_view import render as render_funding
+
+        render_funding(review, identity)
+        return
     models = review.get('models')
     _caption(review, amount)
     tabs = ['조합 요약']
