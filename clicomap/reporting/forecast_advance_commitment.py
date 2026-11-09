@@ -124,7 +124,7 @@ def explain_notice_edge(doc, comparisons, current, review, edge):
 
 
 def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_ordinary=None, changes=(), payout_moves=(),
-            pause_reference=None, notice=None, notice_search=None, notice_budget=None):
+            pause_reference=None, notice=None, notice_search=None, notice_budget=None, notice_case_amount=None):
     if type(recheck) is not bool:
         raise ValueError('시행일에 전날 관측 예보로 다시 확인할지 알려주세요.')
     if target is not None and (type(target) is not int or not 0 <= target <= 999
@@ -144,6 +144,11 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
     if notice_budget is not None and notice_search is None:
         raise ValueError('증액을 검토할 공지일 후보를 먼저 알려주세요.')
     extended = notice_funding.extend_request(request, current, notice_budget) if notice_budget is not None else None
+    if notice_case_amount is not None and (notice_search is None or notice_budget is not None):
+        raise ValueError('공지일 후보를 비교할 한 금액을 알려주세요.')
+    if notice_case_amount is not None and (type(notice_case_amount) is not int or notice_case_amount < current):
+        raise ValueError(f'공지일 부담을 비교할 총예산은 기존 {current:,}원 이상으로 알려주세요.')
+    fixed_request = notice_funding.extend_request(request, current, notice_case_amount) if notice_case_amount is not None else None
     payout_moves = tuple(payout_moves)
     if payout_moves:
         _validate_moves(request, payout_moves, services[0].day, services[-1].day)
@@ -205,7 +210,14 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
             def candidate(announcements):
                 return compare_method(terms, changes, shift_payouts=moved, announcement=announcements, budget_profile=False)
 
-            result['notice_search'] = notice_dates.compare(notices, notice_search, dated, candidate)
+            if fixed_request is not None and notice_case_amount != current:
+                def at_fixed_budget(announcements):
+                    run = _funding_runner(fixed_request, services, terms, costs, changes, announcements, payout_moves)
+                    return run(notice_case_amount)
+
+                result['notice_search'] = notice_dates.compare(notices, notice_search, at_fixed_budget(notices), at_fixed_budget)
+            else:
+                result['notice_search'] = notice_dates.compare(notices, notice_search, dated, candidate)
             if extended is not None:
                 used = 0
 

@@ -1,0 +1,117 @@
+"""Ground a burden comparison in the active notice candidates and a single amount."""
+from copy import deepcopy
+from fractions import Fraction
+import re
+
+from clicomap.reporting.forecast_advance_commitment import ADVANCE
+from clicomap.reporting.forecast_notice_response_weight import review
+
+from .extraction_grounding import MONEY_NUM
+from .forecast_replay_actions import read_cost
+from .forecast_response_weight_question import ASK, caption, weight_label
+
+
+CURRENT = '기존 예산으로 부담 비교'
+MINIMUM = '최소 충족 예산으로 부담 비교'
+EXACT = '부담 비교에는 범위 안의 총예산 한 금액을 알려주세요.'
+_HEAD = r'(?:(?:그럼|그러면)\s*)?(?:(?:부담\s*비교(?:에서|에는)?|이\s*비교에서)\s*)?'
+_AMOUNT = re.compile(_HEAD + rf'(?:총\s*)?(?:예산(?:은|을|이|는)?\s*)?(?P<money>{MONEY_NUM}\s*(?:원|억))'
+                     r'\s*(?:으로|로|이요|요)?\s*(?:비교해\s*줘(?:요)?|바꾸면)?[.!?。？！]?$')
+_EXPLICIT = re.compile(_HEAD + r'(?:총\s*)?예산\s*(?:은|을|이|는)?')
+
+
+def supports(choice):
+    settings = (choice or {}).get('action_rule_review', {})
+    advance = settings.get('advance') or {}
+    return bool(settings.get('view') == 'advance' and advance.get('notice_query') and advance.get('notice_search_query'))
+
+
+def _advance(choice):
+    return choice['action_rule_review']['advance']
+
+
+def budget_reply(text, previous):
+    if not previous or not previous.get('notice_weight'):
+        return None
+    parent = _advance(previous['previous_choice'])
+    if parent.get('notice_budget') is None:
+        return None
+    text = text.strip()
+    if text in (CURRENT, '기존 예산으로', '현재 예산으로'):
+        return dict(previous, notice_amount='current', budget_issue=None, switches=False)
+    if text in (MINIMUM, '최소 충족 예산으로', '최소 예산으로'):
+        return dict(previous, notice_amount='minimum', budget_issue=None, switches=False)
+    if match := _AMOUNT.fullmatch(text):
+        amount, issue = read_cost('예산 ' + match['money'], '예산')
+        return dict(previous, notice_amount=amount, budget_issue=issue, switches=False)
+    if _EXPLICIT.match(text) and ('부담' in text or previous.get('notice_amount') is None) and '까지' not in text:
+        return dict(previous, notice_amount=None, budget_issue=EXACT, switches=False)
+    return None
+
+
+def prepare(doc, scope, parent, previous, resolver):
+    result = dict(scope, notice_weight=True, previous_choice=parent)
+    old = previous or {}
+    for key in ('notice_amount', 'budget_issue'):
+        result.setdefault(key, old.get(key))
+    limit = _advance(parent).get('notice_budget')
+    amount = result['notice_amount']
+    if limit is None:
+        result['notice_amount'] = 'current'
+    elif type(amount) is int and amount > limit:
+        result.update(notice_amount=None, budget_issue=f'{limit:,}원 이하에서 비교할 총예산을 알려주세요.')
+    elif amount == 'minimum':
+        status, value, _ = resolver(doc, parent)
+        bounds = value.get('notice_search', {}).get('budget_review') if status == 'advance' else None
+        if bounds is None:
+            result.update(notice_amount=None, budget_issue=value if status == 'prompt' else EXACT)
+        elif (minimum := bounds['minimum']) is None:
+            result.update(notice_amount=None, budget_issue='검토 범위에 목표를 충족한 예산이 없습니다. 비교할 총예산을 직접 골라 주세요.')
+        else:
+            result['notice_amount'] = minimum
+    return result
+
+
+def _fixed_choice(scope):
+    choice = deepcopy(scope['previous_choice'])
+    advance = _advance(choice)
+    amount = scope['notice_amount']
+    for key in ('notice_budget', 'notice_budget_edge', 'notice_forecast_evidence', 'notice_search_diagnosis', 'focus_date'):
+        advance.pop(key, None)
+    advance['notice_case_amount'] = None if amount == 'current' else amount
+    return choice
+
+
+def resolve(doc, scope, resolver):
+    if scope['ratio'] is None:
+        return 'prompt', scope['issue'] or ASK, ()
+    if scope.get('notice_amount') is None:
+        limit = _advance(scope['previous_choice'])['notice_budget']
+        return 'prompt', (scope.get('budget_issue') or f'총예산을 {limit:,}원까지 검토했습니다. '
+                          '어느 한 금액에서 공지일 후보의 부담을 비교할까요?'), (CURRENT, MINIMUM)
+    status, value, options = resolver(doc, _fixed_choice(scope))
+    if status != 'advance' or 'notice_search' not in value:
+        return 'prompt', value if status == 'prompt' else EXACT, options if status == 'prompt' else ()
+    budget = value['amount'] if scope['notice_amount'] == 'current' else scope['notice_amount']
+    try:
+        report = review(value['notice_search'], value['methods'][ADVANCE]['observed_high_days'], budget, Fraction(scope['ratio']))
+    except ValueError as exc:
+        return 'prompt', str(exc), ()
+    return 'result', report, ()
+
+
+def summarize(doc, scope, resolver):
+    status, value, _ = resolve(doc, scope, resolver)
+    if status == 'prompt':
+        return value
+    base = f'총예산 {value["budget"]:,}원에서 공지일 후보 {len(value["cases"])}개를 비교했습니다.'
+    if not value['leaders']:
+        return f'{base} 기존 대응 목표를 모두 충족한 후보가 없습니다.'
+    if scope.get('switches'):
+        if not value['crossings']:
+            return f'{base} 검토한 배수 범위에서 최저 점수 공지일 조합은 바뀌지 않습니다.'
+        points = ', '.join(weight_label(item['weight']) for item in value['crossings'][:3])
+        extra = f' 외 {len(value["crossings"]) - 3}곳' if len(value['crossings']) > 3 else ''
+        return f'{base} 최저 점수인 공지일 조합이 바뀌는 배수는 {points}{extra}입니다.'
+    return (f'{base} 기존 목표를 충족한 {len(value["eligible"])}개 중 {len(value["leaders"])}개가 '
+            f'부담 점수 {caption(value["leaders"][0]["score"])}점으로 가장 낮았습니다.')

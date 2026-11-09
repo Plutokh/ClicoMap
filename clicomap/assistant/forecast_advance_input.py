@@ -475,10 +475,13 @@ def resolve(doc, base, scope, checked_amount):
         changes = revision_input.normalized(scope.get('changes', ()), terms, doc['start'], doc['end'])
         notice_budget = scope.get('notice_budget') if notice_search is not None else None
         notice_edge = scope.get('notice_budget_edge') if notice_budget is not None else None
+        fixed_case = 'notice_case_amount' in scope
+        case_amount = scope.get('notice_case_amount')
         result = reporting.compare(doc, base, terms, recheck=scope['recheck'], amount=amount,
-                                   target=target, max_ordinary=ordinary, changes=changes, payout_moves=moves,
-                                   pause_reference=saved_pause if pause_view else None, notice=notice, notice_search=notice_search,
-                                   notice_budget=notice_budget)
+                                   target=None if fixed_case else target, max_ordinary=None if fixed_case else ordinary,
+                                   changes=changes, payout_moves=moves, pause_reference=saved_pause if pause_view else None,
+                                   notice=notice, notice_search=notice_search, notice_budget=notice_budget,
+                                   notice_case_amount=case_amount)
     except ValueError as exc:
         return 'prompt', str(exc), (CLEAR_CHANGES,) if scope.get('changes') else ()
     if notice_search is not None and scope.get('notice_search_models'):
@@ -486,7 +489,7 @@ def resolve(doc, base, scope, checked_amount):
 
         try:
             result['notice_search'] = build(doc, base, result, notice_search=notice_search, notice_budget=notice_budget,
-                                            notice_edge=notice_edge)
+                                            notice_edge=notice_edge, notice_case_amount=case_amount)
         except ValueError as exc:
             return 'prompt', str(exc), (edge_input.BACK,) if notice_edge is not None else (notice_search_input.BASELINE,)
     elif notice_edge is not None:

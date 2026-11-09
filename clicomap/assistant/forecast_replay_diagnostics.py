@@ -54,17 +54,23 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
         return None
     context = state['forecast_context']
     prior_choice = context.get('replay_choice')
+    from . import forecast_action_rule_question as action_rule
+    from . import forecast_notice_response_weight_input as notice_weights
     from . import forecast_response_weight_question as weights
     previous_weight = prior_choice if (prior_choice or {}).get('response_weight') else None
     if previous_weight and text == weights.BACK:
         return _view(state, text, '이전 대응 결과를 다시 표시합니다.', choice=previous_weight.get('previous_choice'))
-    if weight := weights.requested(text, previous_weight):
+    if weight := weights.requested(text, previous_weight) or notice_weights.budget_reply(text, previous_weight):
         from .regional_forecast_intake import resolve_region
 
         region, issue = resolve_region(text, resources.get('regions', []))
         if issue or region and region != result['document']['region']:
             return None
         original = previous_weight.get('previous_choice') if previous_weight else prior_choice
+        if text != weights.FROM_BASE and notice_weights.supports(original):
+            resolver = action_rule.resolve if action_review_resolver is None else action_review_resolver
+            weight = notice_weights.prepare(result['document'], weight, original, previous_weight, resolver)
+            return _view(state, text, notice_weights.summarize(result['document'], weight, resolver), choice=weight)
         if text != weights.FROM_BASE and not previous_weight and (
                 (original and not (original.get('rule_comparison') and original.get('rules'))) or context.get('replay_clock')
                 or context.get('replay_comparison')):
@@ -77,7 +83,8 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
         if original and original.get('rule_comparison'):
             weight['rules'] = original['rules']
         return _view(state, text, weights.summary(replay, weight), choice=weight)
-    from . import forecast_action_rule_question as action_rule
+    if previous_weight:
+        prior_choice = previous_weight.get('previous_choice')
     if text == action_rule.BACK and (prior_choice or {}).get('action_rule_review'):
         return _view(state, text, '이전 대응 결과를 다시 표시합니다.', choice=prior_choice.get('previous_choice'))
     if action_choice := action_rule.requested(text, prior_choice):

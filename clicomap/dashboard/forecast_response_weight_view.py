@@ -35,13 +35,24 @@ def _side(leaders, pick):
     return label(rows[0]) + (f' 외 {len(rows) - 1}개' if len(rows) > 1 else '')
 
 
-def render(replay, scope, seal, context):
+def render(doc, scope, seal, context):
     from .conversation_workspace import _queue
 
     identity = seal[:12] + fingerprint(scope)[:8]
     title, back = st.columns([3, 2], vertical_alignment='center')
-    title.subheader('대응 부담 비교')
-    back.button('기존 일정 보기', on_click=_queue, args=(BACK,), key='response_weight_back_' + identity)
+    notice = scope.get('notice_weight')
+    title.subheader('공지일 후보의 부담' if notice else '대응 부담 비교')
+    back.button('공지일 비교로' if notice else '기존 일정 보기', on_click=_queue, args=(BACK,),
+                key='response_weight_back_' + identity)
+    if notice:
+        from .forecast_action_rule_view import _resolve_view
+        from .forecast_notice_response_weight_view import render as render_notice
+        from clicomap.planning.forecast_decision import label as event_label
+
+        notice_context = f'{doc["region_name"]} · {doc["start"]}–{doc["end"]} · {event_label(doc["decision"])}'
+        render_notice(doc, scope, notice_context, identity, _resolve_view, _queue)
+        return
+    replay = doc['policy_replay']
     st.caption(context)
     if scope['ratio'] is None:
         st.info(scope['issue'] or ASK)

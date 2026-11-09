@@ -133,7 +133,7 @@ def render_replay(result, *, focus=None, comparison=None, choice=None, clock=Non
     if (choice or {}).get('response_weight'):
         from .forecast_response_weight_view import render as render_weights
         context = f"{doc['region_name']} · {doc['start']}–{doc['end']} · {event_label(doc['decision'])} · {clock_label(doc['input_clock'])}"
-        render_weights(replay, choice, result['seal'], context)
+        render_weights(doc, choice, result['seal'], context)
         return
     if (choice or {}).get('action_rule_review'):
         from .forecast_action_rule_view import render as render_action_rules
