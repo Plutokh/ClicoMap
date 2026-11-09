@@ -67,6 +67,12 @@ def try_respond(state, text, resources):
     from .forecast_policy_choice_question import requested_choice, summarize as summarize_choice
     from .forecast_policy_rank_question import requested_evidence
     prior_choice = state['forecast_context'].get('replay_choice')
+    from .forecast_vote_question import BACK as VOTE_BACK, requested as requested_vote, summarize as summarize_vote
+    if text == VOTE_BACK and (prior_choice or {}).get('forecast_vote'):
+        return _view(state, text, '저장된 개별 예보의 대응 결과를 다시 표시합니다.')
+    vote = requested_vote(text, prior_choice)
+    if vote is not None and not re.search(r'새\s*질문|처음부터|다른\s*정책', text):
+        return _view(state, text, summarize_vote(result['document'], vote), choice=vote)
     from .forecast_replay_rule_question import BACK_RULES, requested_rules, summarize as summarize_rules
     rules = requested_rules(text, prior_choice)
     if rules:

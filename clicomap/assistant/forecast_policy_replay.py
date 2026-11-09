@@ -96,13 +96,15 @@ def _clock(text,previous):
     return next(iter(settings.values()),None),None
 
 
-def respond(state,text,resources,say,*,opening_budget=None,operating_text=None,budget_choices=()):
+def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,operating_text=None,budget_choices=()):
     from clicomap.data_access.regional_forecast import REGIONS
     context=state['forecast_context']
     if context.get('topic')!='policy_replay':
-        for key in ('replay_fields','replay_issues','requested_effects','replay_budget_draft','replay_budget_choices'):context.pop(key,None)
+        for key in ('replay_fields','replay_issues','requested_effects','replay_budget_draft','replay_budget_choices','replay_vote_draft'):context.pop(key,None)
     if opening_budget is not None:
         context['replay_budget_draft'] = opening_budget
+    if opening_vote is not None:
+        context['replay_vote_draft'] = opening_vote
     context['topic']='policy_replay'
     context.pop('navigate',None)
     context.pop('replay_diagnostics',None)
@@ -122,7 +124,7 @@ def respond(state,text,resources,say,*,opening_budget=None,operating_text=None,b
     original_question=text
     if joint_comparison or expand_rules:
         text=''
-    elif opening_budget is not None or budget_choices:
+    elif opening_budget is not None or opening_vote is not None or budget_choices:
         text = operating_text or ''
     elif expand_methods:
         text=COMPARE_ALL
@@ -288,6 +290,10 @@ def respond(state,text,resources,say,*,opening_budget=None,operating_text=None,b
         from .forecast_policy_budget_question import summarize as summarize_budget
         context['replay_choice'] = budget_draft
         content = summarize_budget(result['document']['policy_replay'], budget_draft)
+    if vote_draft := context.pop('replay_vote_draft', None):
+        from .forecast_vote_question import summarize as summarize_vote
+        context['replay_choice'] = vote_draft
+        content = summarize_vote(result['document'], vote_draft)
     if compare_clock:
         from clicomap.reporting.forecast_replay_clock import summarize as summarize_clock
         context['replay_clock']='paired'
@@ -304,7 +310,10 @@ def respond(state,text,resources,say,*,opening_budget=None,operating_text=None,b
         content = summarize_pair(result['document']['policy_replay'], choice)
     if expand_methods:
         context['replay_choice']=previous_choice
-        if previous_choice.get('budget_goal'):
+        if previous_choice.get('forecast_vote'):
+            from .forecast_vote_question import summarize as summarize_vote
+            content=summarize_vote(result['document'],previous_choice)
+        elif previous_choice.get('budget_goal'):
             from .forecast_policy_budget_question import summarize as summarize_budget
             content=summarize_budget(result['document']['policy_replay'],previous_choice)
         else:
