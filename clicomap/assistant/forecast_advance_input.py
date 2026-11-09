@@ -35,6 +35,8 @@ _FIELDS = re.compile(
     rf'(?P<paid>{_AMOUNT})(?:을|를)?\s*환급|(?P<full>전액\s*환급)|(?P<none>환급\s*없음)))'
 )
 _ACTION_PREFIX = re.compile(r'^(?:사전\s*확정(?:\s*조건)?\s*[:：]\s*)?')
+_FORECAST_EVIDENCE = re.compile(r'(?:(?:지금\s*)?비교에\s*쓴\s*|같은\s*조건의\s*)?'
+                                r'예보(?:의|별)?\s*(?:성능|정확도)\s*(?:근거(?:\s*보기)?|도?\s*비교해\s*줘(?:요)?)[.!?]?$')
 _ENDING = re.compile(r'(?:(?:하고|그리고|으로|로|씩)\s*)?(?:비교해\s*줘(?:요)?|검토해\s*줘(?:요)?|'
                      r'(?:낮춰|올려|바꿔|변경해)\s*줘(?:요)?|비교)?[.?!。！？]?')
 _KEYS = ('lead_days', 'hold_krw', 'refund_krw')
@@ -312,11 +314,15 @@ def requested(text, scope):
         return None
     if previous.get('notice_search_query') and previous.get('notice_budget') is not None:
         if text == edge_input.BACK:
-            return {**previous, 'notice_budget_edge': None, 'issue': None}
+            return {**previous, 'notice_budget_edge': None, 'notice_forecast_evidence': False, 'issue': None}
+        if _FORECAST_EVIDENCE.fullmatch(text):
+            return {**previous, 'notice_budget_edge': None, 'notice_forecast_evidence': True,
+                    'notice_search_diagnosis': False, 'focus_date': None, 'issue': None}
         if edge := edge_input.requested(text):
-            return {**previous, 'notice_budget_edge': edge, 'notice_search_diagnosis': False, 'focus_date': None, 'issue': None}
-    if previous.get('notice_budget_edge') is not None:
-        previous = {**previous, 'notice_budget_edge': None}
+            return {**previous, 'notice_budget_edge': edge, 'notice_forecast_evidence': False,
+                    'notice_search_diagnosis': False, 'focus_date': None, 'issue': None}
+    if previous.get('notice_budget_edge') is not None or previous.get('notice_forecast_evidence'):
+        previous = {**previous, 'notice_budget_edge': None, 'notice_forecast_evidence': False}
     if previous.get('notice_search_query'):
         if text == notice_search_input.BUDGET_BACK:
             return {**previous, 'notice_budget': None, 'notice_search_diagnosis': False, 'focus_date': None, 'issue': None}
@@ -489,6 +495,16 @@ def resolve(doc, base, scope, checked_amount):
             review['budget_edge'] = reporting.explain_notice_edge(doc, {None: base}, result, review, notice_edge)
         except ValueError as exc:
             return 'prompt', str(exc), (edge_input.BACK,)
+    if notice_budget is not None and scope.get('notice_forecast_evidence'):
+        review = result['notice_search']
+        if 'forecast_evidence' not in review:
+            from clicomap.reporting.forecast_advance_models import forecast_evidence
+
+            try:
+                review['forecast_evidence'] = forecast_evidence(doc, base, result)
+            except ValueError as exc:
+                return 'prompt', str(exc), (edge_input.BACK,)
+        review['show_forecast_evidence'] = True
     if notice_search is not None and scope.get('notice_search_diagnosis'):
         result['notice_search']['diagnosis'] = True
     if pause_available:
@@ -533,6 +549,10 @@ def summarize(result):
             from clicomap.reporting.forecast_notice_budget_edge import summary
 
             return summary(edge)
+        if search.get('show_forecast_evidence'):
+            compared = len({row['model'] for row in search['forecast_evidence']['rows']})
+            return (f'{compared}개 예보를 같은 날짜의 관측과 비교했습니다. '
+                    '자료 시점별 평균오차, 예측 범위의 포함률, 경보 미탐·오탐과 추론시간을 결과에서 볼 수 있습니다.')
         if budget := search.get('budget_review'):
             minimum = budget['minimum']
             if minimum is None:

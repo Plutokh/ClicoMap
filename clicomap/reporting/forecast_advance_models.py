@@ -1,5 +1,5 @@
 """Compare archived forecasts with one unchanged set of policy assumptions."""
-from clicomap.planning.forecast_decision import flags
+from clicomap.planning.forecast_decision import flags, label as decision_label, score as alert_score
 from clicomap.planning.regional_forecast_focus import METHODS
 
 from . import forecast_action_rule_replay as archived
@@ -22,7 +22,25 @@ def _policy(row):
     return evidence
 
 
-def build(doc, base, current, *, pause_reference=None, notice_search=None, notice_budget=None, notice_edge=None):
+def _budget_forecast_evidence(doc, frames, models, timings):
+    """Score the exact shared archive used to test the budget scenarios."""
+    decision = doc['decision']
+    rows = []
+    for horizon, matching in frames.items():
+        for model in models:
+            frame = matching[model]
+            high, _, _ = flags(frame, decision)
+            overall, event = score(frame, frame.date.notna()), score(frame, high)
+            alert = alert_score(frame, decision)
+            rows.append(dict(model=model, horizon=horizon, n=overall['n'], mae=overall['mae'], width=overall['width'],
+                             interval_score=overall['interval_score'], event_n=event['n'], event_hits=event['hits'],
+                             event_under_rate=event['under_rate'], misses=alert['fn'], false_alarms=alert['fp'],
+                             cpu_ms=timings.get((model, horizon))))
+    return dict(rows=rows, horizons=tuple(frames), threshold=decision_label(decision), rule=decision['rule'],
+                window=(doc['start'], doc['end']), timing_scope=doc.get('cost', {}).get('scope'))
+
+
+def _aligned_archives(doc, base, current):
     horizons = sorted(set(base['action_clocks'].values()) | ({1} if current['recheck'] else set()))
     models = archived.archived_clock_models(doc, horizons)
     if len(models) < 2:
@@ -34,10 +52,21 @@ def build(doc, base, current, *, pause_reference=None, notice_search=None, notic
         if (any(_identity(frame) != reference for frame in matching.values())
                 or tuple((day.date().isoformat(), concentration) for day, concentration, _ in reference) != observed):
             raise ValueError('예보마다 평가 날짜·관측값·관측 시점이 일치해야 비교할 수 있습니다.')
+    return models, frames, observed
+
+
+def forecast_evidence(doc, base, current):
+    models, frames, _ = _aligned_archives(doc, base, current)
+    return _budget_forecast_evidence(doc, frames, models, archived._timings(doc))
+
+
+def build(doc, base, current, *, pause_reference=None, notice_search=None, notice_budget=None, notice_edge=None):
+    models, frames, observed = _aligned_archives(doc, base, current)
+    horizons = list(frames)
     moves = [{key: row[key] for key in ('source', 'target', 'account')} for row in current.get('payout_moves', ())]
     notices = current.get('notice_review', {}).get('notices', ())
     after_key = EARLY_PAYMENT if moves else ADVANCE
-    timings = {(row['model'], row['horizon']): row['single_median_ms'] for row in doc.get('cost', {}).get('records', ())}
+    timings = archived._timings(doc)
     rows = []
     evidence = {}
     search_reports = {}
@@ -83,6 +112,8 @@ def build(doc, base, current, *, pause_reference=None, notice_search=None, notic
                and any(row['model'] == model and row['region'] == doc['region'] for row in doc['daily'])]
     if notice_search is not None:
         report = across_models(search_reports, omitted)
+        if notice_budget is not None:
+            report['forecast_evidence'] = _budget_forecast_evidence(doc, frames, models, timings)
         if notice_edge is not None:
             report['budget_edge'] = explain_notice_edge(doc, effective_models, current, report, notice_edge)
         return report

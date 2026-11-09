@@ -74,16 +74,24 @@ def render(review, identity):
     st.caption(f'{_won(budget["lower"])}–{_won(budget["upper"])} · 추가액 지급 {budget["payment_day"]}')
     if review.get('omitted'):
         st.caption('관측 시점 자료가 부족한 예보 · ' + ', '.join(review['omitted']))
+    panel = '공지 조합별'
+    evidence = review.get('forecast_evidence')
+    if models or evidence:
+        options = ('공지 조합별', *(['선택 조합 예보별'] if models else []), *(['예보 성능'] if evidence else []))
+        default = '예보 성능' if evidence and review.get('show_forecast_evidence') else panel
+        panel = st.segmented_control('증액 검토 보기', options, default=default, label_visibility='collapsed',
+                                     key='notice_funding_panel_' + identity) or default
+    if panel == '예보 성능':
+        from .forecast_notice_skill_view import render as render_evidence
+
+        render_evidence(evidence, identity)
+        return
     cases = sorted(budget['cases'], key=lambda row: (not row['intervals'], row['intervals'][:1], row['index']))
     years = len({day[:4] for row in cases for day in row['dates']}) > 1
     st.caption('공지일 순서 · ' + ' / '.join(_action_labels(review['notices'])))
     selected = st.selectbox('예산을 볼 공지일 조합', range(len(cases)), label_visibility='collapsed',
                             format_func=lambda index: f'{cases[index]["index"]} · {_short(cases[index], years)}',
                             key='notice_funding_case_' + identity)
-    panel = '공지 조합별'
-    if models:
-        panel = st.segmented_control('증액 검토 보기', ('공지 조합별', '선택 조합 예보별'), default=panel,
-                                     label_visibility='collapsed', key='notice_funding_panel_' + identity)
     if panel == '선택 조합 예보별':
         title = '예보'
         data = [(short_model(model), row) for model, row in cases[selected]['by_model'].items()]
