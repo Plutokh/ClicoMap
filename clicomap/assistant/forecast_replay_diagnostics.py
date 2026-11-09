@@ -47,7 +47,7 @@ def summarize(rows):
     return ' · '.join(f'{label} {counts[key]}일' for key, label in MISSED_REASONS.items() if counts[key])
 
 
-def try_respond(state, text, resources):
+def try_respond(state, text, resources, *, action_review_resolver=None):
     result = (state or {}).get('result') or {}
     replay = result.get('document', {}).get('policy_replay')
     if not replay or state.get('clarification'):
@@ -57,7 +57,8 @@ def try_respond(state, text, resources):
     if text == action_rule.BACK and (prior_choice or {}).get('action_rule_review'):
         return _view(state, text, '이전 대응 결과를 다시 표시합니다.', choice=prior_choice.get('previous_choice'))
     if action_choice := action_rule.requested(text, prior_choice):
-        return _view(state, text, action_rule.summarize(result['document'], action_choice), choice=action_choice)
+        answer = action_rule.summarize(result['document'], action_choice, resolver=action_review_resolver)
+        return _view(state, text, answer, choice=action_choice)
     from .forecast_clock_replay_question import MISSING, requests_comparison as requests_clock
     if requests_clock(text):
         from .forecast_policy_replay import MODEL_TEXT, RULES

@@ -170,10 +170,34 @@ def _dates(value):
     _table(entries, label='경보 기준에 따라 조치가 달라진 날')
 
 
+def _resolve_view(doc, choice, choice_digest=None):
+    from .conversation_workspace import NOTICE_BUDGET_VIEW_CACHE
+
+    scope = choice['action_rule_review']
+    advance = scope.get('advance') or {}
+    session = st.session_state
+    if scope['view'] != 'advance' or not advance.get('notice_search_query') or advance.get('notice_budget') is None:
+        session.pop(NOTICE_BUDGET_VIEW_CACHE, None)
+        return intake.resolve(doc, choice)
+
+    # Only the last successful render in this session is reused. The document
+    # contents and the complete choice, including the boundary, identify it.
+    key = (session.get('cw_thread_id'), fingerprint(doc), choice_digest or fingerprint(choice), id(intake.resolve))
+    cached = session.get(NOTICE_BUDGET_VIEW_CACHE)
+    if cached is not None and cached[0] == key:
+        return cached[1]
+    session.pop(NOTICE_BUDGET_VIEW_CACHE, None)
+    resolved = intake.resolve(doc, choice)
+    if resolved[0] == 'advance' and 'budget_review' in resolved[1].get('notice_search', {}):
+        session[NOTICE_BUDGET_VIEW_CACHE] = (key, resolved)
+    return resolved
+
+
 def render(doc, choice, seal, context):
     from .conversation_workspace import _queue
 
-    identity = seal[:12] + '_' + fingerprint(choice)[:8]
+    choice_digest = fingerprint(choice)
+    identity = seal[:12] + '_' + choice_digest[:8]
     title, back = st.columns([3, 2], vertical_alignment='center')
     scope = choice['action_rule_review']
     clock_view = 'action_clocks' in scope
@@ -197,7 +221,7 @@ def render(doc, choice, seal, context):
     title.subheader(heading)
     back.button('이전 결과', key='action_rule_back_' + identity, on_click=_queue, args=(intake.BACK,), width='stretch')
     st.caption(context)
-    status, value, choices = intake.resolve(doc, choice)
+    status, value, choices = _resolve_view(doc, choice, choice_digest)
     if status == 'prompt':
         st.info(value)
         if choices:

@@ -6,6 +6,7 @@ from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
 from clicomap.reporting import forecast_advance_commitment as reporting
 
 from . import forecast_advance_notice_input as notice_input, forecast_advance_payout_input as payout_input
+from . import forecast_notice_budget_edge_input as edge_input
 from . import forecast_notice_search_input as notice_search_input
 from . import forecast_advance_refund_input as refund_input, forecast_advance_revision_input as revision_input
 from .extraction_grounding import MONEY_NUM
@@ -34,6 +35,8 @@ _FIELDS = re.compile(
     rf'(?P<paid>{_AMOUNT})(?:을|를)?\s*환급|(?P<full>전액\s*환급)|(?P<none>환급\s*없음)))'
 )
 _ACTION_PREFIX = re.compile(r'^(?:사전\s*확정(?:\s*조건)?\s*[:：]\s*)?')
+_FORECAST_EVIDENCE = re.compile(r'(?:(?:지금\s*)?비교에\s*쓴\s*|같은\s*조건의\s*)?'
+                                r'예보(?:의|별)?\s*(?:성능|정확도)\s*(?:근거(?:\s*보기)?|도?\s*비교해\s*줘(?:요)?)[.!?]?$')
 _ENDING = re.compile(r'(?:(?:하고|그리고|으로|로|씩)\s*)?(?:비교해\s*줘(?:요)?|검토해\s*줘(?:요)?|'
                      r'(?:낮춰|올려|바꿔|변경해)\s*줘(?:요)?|비교)?[.?!。！？]?')
 _KEYS = ('lead_days', 'hold_krw', 'refund_krw')
@@ -309,9 +312,28 @@ def requested(text, scope):
         return dict(terms={}, budget=prior if prior.get('mode') == 'fixed' else {})
     if previous is None:
         return None
+    if previous.get('notice_search_query') and previous.get('notice_budget') is not None:
+        if text == edge_input.BACK:
+            return {**previous, 'notice_budget_edge': None, 'notice_forecast_evidence': False, 'issue': None}
+        if _FORECAST_EVIDENCE.fullmatch(text):
+            return {**previous, 'notice_budget_edge': None, 'notice_forecast_evidence': True,
+                    'notice_search_diagnosis': False, 'focus_date': None, 'issue': None}
+        if edge := edge_input.requested(text):
+            return {**previous, 'notice_budget_edge': edge, 'notice_forecast_evidence': False,
+                    'notice_search_diagnosis': False, 'focus_date': None, 'issue': None}
+    if previous.get('notice_budget_edge') is not None or previous.get('notice_forecast_evidence'):
+        previous = {**previous, 'notice_budget_edge': None, 'notice_forecast_evidence': False}
+    if previous.get('notice_search_query'):
+        if text == notice_search_input.BUDGET_BACK:
+            return {**previous, 'notice_budget': None, 'notice_search_diagnosis': False, 'focus_date': None, 'issue': None}
+        followup = previous.get('notice_budget') is not None or previous.get('issue') == notice_search_input.BUDGET_GUIDE
+        if probe := notice_search_input.budget_probe(text, followup=followup):
+            ceiling, issue = probe
+            return {**previous, 'notice_budget': ceiling, 'notice_search_diagnosis': False, 'focus_date': None, 'issue': issue}
     if previous.get('notice_search_query') and notice_search_input.asks_diagnosis(text):
         models = bool(previous.get('notice_search_models') or re.search(r'예보|모델|공통', text))
-        return {**previous, 'notice_search_models': models, 'notice_search_diagnosis': True, 'focus_date': None, 'issue': None}
+        return {**previous, 'notice_search_models': models, 'notice_search_diagnosis': True, 'notice_budget': None,
+                'focus_date': None, 'issue': None}
     models = notice_search_input.compares_models(text)
     if models or text == notice_search_input.BASELINE:
         issue = None if previous.get('notice_search_query') else notice_search_input.GUIDE
@@ -322,7 +344,7 @@ def requested(text, scope):
             issue = '먼저 각 조치의 중단 기간과 기준 공지일을 알려주세요. 그 일정에서 바꿀 공지일 후보를 비교할 수 있습니다.'
         keep_models = bool(previous.get('notice_search_query') and previous.get('notice_search_models'))
         return {**previous, 'notice_search_query': query or previous.get('notice_search_query'),
-                'notice_search_models': keep_models, 'notice_search_diagnosis': False, 'notice_models': False,
+                'notice_search_models': keep_models, 'notice_search_diagnosis': False, 'notice_budget': None, 'notice_models': False,
                 'pause_view': None, 'model_review': False, 'focus_date': None, 'issue': issue}
     if previous.get('notice_query'):
         if text == notice_input.SUMMARY:
@@ -388,7 +410,7 @@ def requested(text, scope):
             return _update_terms(previous, {action: {field: value}})
     if budget := requested_budget(text, previous.get('budget') or None):
         if not budget.get('trace') and budget.get('amount', {}).get('reference') != 'agreement_minimum':
-            return {**previous, 'budget': budget, 'focus_date': None, 'issue': None}
+            return {**previous, 'budget': budget, 'notice_budget': None, 'focus_date': None, 'issue': None}
     return None
 
 
@@ -451,18 +473,38 @@ def resolve(doc, base, scope, checked_amount):
             return 'prompt', str(exc), (SUMMARY,)
     try:
         changes = revision_input.normalized(scope.get('changes', ()), terms, doc['start'], doc['end'])
+        notice_budget = scope.get('notice_budget') if notice_search is not None else None
+        notice_edge = scope.get('notice_budget_edge') if notice_budget is not None else None
         result = reporting.compare(doc, base, terms, recheck=scope['recheck'], amount=amount,
                                    target=target, max_ordinary=ordinary, changes=changes, payout_moves=moves,
-                                   pause_reference=saved_pause if pause_view else None, notice=notice, notice_search=notice_search)
+                                   pause_reference=saved_pause if pause_view else None, notice=notice, notice_search=notice_search,
+                                   notice_budget=notice_budget)
     except ValueError as exc:
         return 'prompt', str(exc), (CLEAR_CHANGES,) if scope.get('changes') else ()
     if notice_search is not None and scope.get('notice_search_models'):
         from clicomap.reporting.forecast_advance_models import build
 
         try:
-            result['notice_search'] = build(doc, base, result, notice_search=notice_search)
+            result['notice_search'] = build(doc, base, result, notice_search=notice_search, notice_budget=notice_budget,
+                                            notice_edge=notice_edge)
         except ValueError as exc:
-            return 'prompt', str(exc), (notice_search_input.BASELINE,)
+            return 'prompt', str(exc), (edge_input.BACK,) if notice_edge is not None else (notice_search_input.BASELINE,)
+    elif notice_edge is not None:
+        review = result['notice_search']
+        try:
+            review['budget_edge'] = reporting.explain_notice_edge(doc, {None: base}, result, review, notice_edge)
+        except ValueError as exc:
+            return 'prompt', str(exc), (edge_input.BACK,)
+    if notice_budget is not None and scope.get('notice_forecast_evidence'):
+        review = result['notice_search']
+        if 'forecast_evidence' not in review:
+            from clicomap.reporting.forecast_advance_models import forecast_evidence
+
+            try:
+                review['forecast_evidence'] = forecast_evidence(doc, base, result)
+            except ValueError as exc:
+                return 'prompt', str(exc), (edge_input.BACK,)
+        review['show_forecast_evidence'] = True
     if notice_search is not None and scope.get('notice_search_diagnosis'):
         result['notice_search']['diagnosis'] = True
     if pause_available:
@@ -503,6 +545,24 @@ def summarize(result):
         count, feasible = len(search['rows']), search['feasible']
         models = len(search.get('models', ()))
         common = f'{models}개 예보 모두에서 ' if models else ''
+        if edge := search.get('budget_edge'):
+            from clicomap.reporting.forecast_notice_budget_edge import summary
+
+            return summary(edge)
+        if search.get('show_forecast_evidence'):
+            compared = len({row['model'] for row in search['forecast_evidence']['rows']})
+            return (f'{compared}개 예보를 같은 날짜의 관측과 비교했습니다. '
+                    '자료 시점별 평균오차, 예측 범위의 포함률, 경보 미탐·오탐과 추론시간을 결과에서 볼 수 있습니다.')
+        if budget := search.get('budget_review'):
+            minimum = budget['minimum']
+            if minimum is None:
+                structural = sum(case['structural'] for case in budget['cases'])
+                detail = (f'그중 {structural}개는 운영일과 발동 기준에서 가능한 고농도 대응일이 목표보다 적습니다.'
+                          if structural else '날짜 조합별 예산 구간을 결과에서 확인할 수 있습니다.')
+                return (f'총예산 {budget["lower"]:,}원부터 {budget["upper"]:,}원까지 비교했습니다. '
+                        f'{common}목표를 충족하는 조합이 없습니다. {detail}')
+            return (f'{common}목표를 충족하는 최소 총예산은 {minimum:,}원입니다. '
+                    f'검토 범위에서 {budget["feasible"]}개 조합에 목표를 충족하는 예산 구간이 있습니다.')
         if search.get('diagnosis'):
             index = diagnostic_case(search)
             row = search['rows'][index]

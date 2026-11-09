@@ -123,8 +123,10 @@ def requested(text, choice):
                                               or advance_input.notice_search_input.requested(query, previous['advance'].get('notice_search_query'))
                                               or advance_input.notice_search_input.compares_models(query)
                                               or (previous['advance'].get('notice_search_query')
-                                                  and advance_input.notice_search_input.asks_diagnosis(query))
-                                              or query == advance_input.notice_search_input.BASELINE)
+                                                  and (advance_input.notice_search_input.asks_diagnosis(query)
+                                                       or advance_input.notice_search_input.budget_probe(query)))
+                                              or query in (advance_input.notice_search_input.BASELINE,
+                                                           advance_input.notice_search_input.BUDGET_BACK))
     if 'action_clocks' in previous and (query == advance_input.OPEN or previous.get('view') == 'advance' or has_revision):
         advance = advance_input.requested(query, previous)
         if advance is None and previous.get('advance', {}).get('notice_query') and (detail := _notice_date(query)):
@@ -421,8 +423,8 @@ def configured_label(result):
     return '조치별 예보' if result['action_models'] is not None else '조치별 기준'
 
 
-def summarize(doc, choice):
-    status, value, _ = resolve(doc, choice)
+def summarize(doc, choice, *, resolver=None):
+    status, value, _ = (resolve if resolver is None else resolver)(doc, choice)
     if status == 'prompt':
         return value
     if status == 'advance':

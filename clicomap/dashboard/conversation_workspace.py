@@ -19,6 +19,8 @@ from .conversation_style import inject
 from .theme import palette,style_fig
 from .conversation_history import HistoryStore,browser_profile,new_id,copy_history
 
+NOTICE_BUDGET_VIEW_CACHE='cw_notice_budget_view'
+
 EXAMPLES=[
     ('예산 안에서 정책 조합 찾기','서울 강남구에서 공공지원금 예산 5억원으로 향후 3년간 어떤 정책을 실행하면 NOx를 가장 많이 줄일 수 있어? 단일 정책과 조합을 비교해줘'),
     ('감축 목표의 최소 지원금','NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘'),
@@ -135,7 +137,7 @@ def _save_history():
 def _reset_chat():
     _save_history()
     st.session_state.update(cw_state=new_state(),cw_thread_id=new_id(),cw_transcript=[],cw_next_view='대화')
-    for key in ('cw_pending','cw_reviews','cw_open_analysis','cw_history_saved','cw_history_select'):
+    for key in ('cw_pending','cw_reviews','cw_open_analysis','cw_history_saved','cw_history_select',NOTICE_BUDGET_VIEW_CACHE):
         st.session_state.pop(key,None)
 
 
@@ -147,6 +149,7 @@ def _open_history(record_id,analysis=False):
         st.session_state['cw_history_error']='이 기록을 열지 못했습니다. 현재 대화는 유지했습니다.';return
     st.session_state.pop('cw_pending',None)
     st.session_state.pop('cw_history_select',None)
+    st.session_state.pop(NOTICE_BUDGET_VIEW_CACHE,None)
     if analysis:
         st.session_state['cw_open_analysis']=saved
         st.session_state['cw_next_view']='결과'
@@ -206,9 +209,14 @@ def _send(text,resources,config,use_ai):
             cw_transcript=deepcopy(archived['transcript']),cw_thread_id=new_id())
         if not st.session_state['cw_transcript']:
             st.session_state['cw_transcript']=[dict(role='user',content=archived['state']['question']),dict(role='assistant',content=archived['state']['result']['summary'])]
+    def resolve_action_review(doc, choice):
+        from .forecast_action_rule_view import _resolve_view
+
+        return _resolve_view(doc, choice)
+
     with st.spinner('질문과 자료를 확인하고 있습니다…'):
         state=respond(st.session_state.get('cw_state'),text,resources,config=config,use_llm=use_ai,
-            today=datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat())
+            today=datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat(),action_review_resolver=resolve_action_review)
     st.session_state['cw_state']=state
     st.session_state['cw_transcript'].extend(deepcopy(state['messages'][-2:]))
     if state.get('result') and state['result']['kind'] in ('comparison','portfolio','requirements','calendar','capacity'):
