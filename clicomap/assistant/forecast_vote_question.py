@@ -161,14 +161,16 @@ def requested(text, prior=None):
 
 
 def _minimum_clause(text):
+    if wants_episode_budget(text):
+        return 'vote_episode_goal', episode_goal.requested(text, None, None, opening=True)
     if re.search(r'최소\s*(?:총\s*)?예산', text):
         goal = vote_budget.requested(text, None)
         if goal and goal['mode'] == 'minimum':
-            return goal
+            return 'vote_budget', goal
     return None
 
 
-def _compound_opening(text, separators, recognizes):
+def _compound_opening(text, separators, recognizes, *, only_episodes=False):
     if len(separators) < 2:
         return None, text
     first, last = separators[-2:]
@@ -178,7 +180,7 @@ def _compound_opening(text, separators, recognizes):
     tail = (text[first.end():last.start()].strip(), text[last.end():].strip())
     for vote_text, goal_text in (tail, tail[::-1]):
         goal = _minimum_clause(goal_text)
-        if not goal:
+        if not goal or only_episodes and goal[0] != 'vote_episode_goal':
             continue
         scope = requested(vote_text)
         if not scope or scope['recheck']:
@@ -190,7 +192,10 @@ def _compound_opening(text, separators, recognizes):
             if _minimum_clause(earlier) or previous_vote and not previous_vote['recheck']:
                 return {'recheck': True}, None
             start = separator.end()
-        return {**scope, 'vote_budget': goal}, operating
+        kind, target = goal
+        if kind == 'vote_episode_goal':
+            scope = _episode_reference(goal_text, scope)
+        return {**scope, kind: target}, operating
     return None, text
 
 
@@ -200,10 +205,18 @@ def split_opening(text):
 
     if not re.search(r'일치|동의|개\s*중|개\s*이상|예보\s*합의', text) or not recognizes(text):
         return None, text
-    separators = list(re.finditer(r'(?:[.!?。;；]\s+|[\r\n]+)', text))
+    boundary = r'[.!?。！？;；]\s+|[\r\n]+'
+    separators = list(re.finditer(boundary, text))
     scope, operating = _compound_opening(text, separators, recognizes)
     if scope is not None:
         return scope, operating
+    # Conversational joins are accepted only when both clauses are independently recognized.
+    if wants_episode_budget(text):
+        join = r'\s*[,，]?\s+(?:그리고|이때|그때|이\s*조건으로|같은\s*조건에서)\s+|[,，]\s*(?=예보\s*[0-9]+\s*개)'
+        joined = list(re.finditer(rf'{boundary}|{join}', text))
+        scope, operating = _compound_opening(text, joined, recognizes, only_episodes=True)
+        if scope is not None:
+            return scope, operating
     for separator in reversed(separators):
         leading = text[:separator.start()].strip()
         scope = requested(text[separator.end():])

@@ -94,6 +94,12 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     if replay_requested(action_operating):
         from .forecast_vote_question import split_opening
         opening_vote, vote_operating = split_opening(action_operating)
+    pending_vote = (state.get('forecast_context') or {}).get('replay_vote_draft') if active else None
+    if opening_vote is None and opening_action is None and pending_vote and 'vote_episode_goal' in pending_vote:
+        from .forecast_vote_question import requested as revise_vote
+
+        if revised_vote := revise_vote(text, pending_vote):
+            opening_vote, vote_operating = revised_vote, ''
     if opening_vote is None and opening_action is None and active and (state.get('forecast_context') or {}).get('topic')=='policy_replay':
         from .forecast_replay_diagnostics import try_respond as diagnose_replay
         diagnosed=diagnose_replay(state,text,resources,action_review_resolver=action_review_resolver)
@@ -174,6 +180,9 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
         if opening_vote and (vote_operating is None or opening_budget or choices):
             return _say(s, '운영 조건, 예보 합의 조건, 최소 예산 목표를 각각 문장으로 구분해 주세요. '
                         '합의 조건은 “예보 4개 중 2개 이상이 경보를 내면 대응해줘”처럼 적을 수 있습니다.')
+        if opening_action and opening_vote and 'vote_episode_goal' in opening_vote:
+            return _say(s, '고농도 첫날·이틀 안·지속일의 최소 예산은 조치에 같은 예보 합의 기준을 적용할 때 계산할 수 있습니다. '
+                        '조치마다 다른 예보 기준이나 관측 시점을 유지하려면, 먼저 조치별 대응일과 비용을 비교할 조건을 알려주세요.')
         return replay_respond(s, text, resources, _say, opening_budget=opening_budget, opening_vote=opening_vote,
                               opening_action=opening_action, operating_text=operating, budget_choices=choices)
     if conditional:
