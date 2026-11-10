@@ -54,10 +54,16 @@ def requested(text, previous=None):
         return dict(response_weight=True, ratio=None, issue=None)
     active = (previous or {}).get('response_weight')
     if text == PEAK or _PEAK.fullmatch(text):
-        return dict(previous or {}, response_weight=True, missed_peak=True, ratio=(previous or {}).get('ratio'),
+        peak = dict(previous or {}, response_weight=True, missed_peak=True, ratio=(previous or {}).get('ratio'),
                     switches=False, compare_notice_dates=False, issue=None)
+        peak.pop('notice_day', None)
+        peak.pop('missed_day', None)
+        return peak
     if active and previous.get('ratio') is not None and (text == SWITCHES or _SWITCH.fullmatch(text)):
-        return dict(previous, switches=True, missed_peak=False)
+        result = dict(previous, switches=True, missed_peak=False)
+        result.pop('notice_day', None)
+        result.pop('missed_day', None)
+        return result
     text = _SAME.sub('', text)
     if _OTHER_CHANGE.search(text):
         return None
@@ -132,7 +138,7 @@ def summary(replay, scope):
         matched = all(first[key] == second[key] for key in ('missed', 'ordinary', 'spent_krw'))
         controls = '미대응·기준 밖 대응 일수와 집행액이 같습니다. ' if matched else ''
         return (f'{plan_label(group)}의 같은 관측 날짜와 예산으로 비교했습니다. ' + controls +
-                f'{label(first)}는 {peak_label(first)}, {label(second)}는 {peak_label(second)}입니다.')
+                f'{label(first)} ({peak_label(first)}), {label(second)} ({peak_label(second)})입니다.')
     if scope.get('switches'):
         if not group['crossings']:
             return f'{plan_label(group)}에서 0배를 초과하는 검토 범위에는 최저 점수인 예보·경보가 바뀌는 배수가 없습니다.'

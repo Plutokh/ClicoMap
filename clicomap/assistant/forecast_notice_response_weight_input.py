@@ -39,7 +39,9 @@ def _advance(choice):
 
 def date_reply(text, previous):
     if previous and previous.get('notice_weight') and (text == DATES or _DATES.fullmatch(text)):
-        return dict(previous, compare_notice_dates=True, switches=False, missed_peak=False)
+        result = dict(previous, compare_notice_dates=True, switches=False, missed_peak=False)
+        result.pop('notice_day', None)
+        return result
     return None
 
 
@@ -96,11 +98,11 @@ def _fixed_choice(scope):
 
 
 def resolve(doc, scope, resolver):
-    if scope['ratio'] is None and not scope.get('missed_peak'):
+    if scope['ratio'] is None and not (scope.get('missed_peak') or scope.get('notice_day')):
         return 'prompt', scope['issue'] or ASK, ()
     if scope.get('notice_amount') is None:
         limit = _advance(scope['previous_choice'])['notice_budget']
-        peak_view = scope.get('missed_peak')
+        peak_view = scope.get('missed_peak') or scope.get('notice_day')
         choices = ('기존 예산으로', '최소 충족 예산으로') if peak_view else (CURRENT, MINIMUM)
         target = '공지일 후보의 미대응일 농도를' if peak_view else '공지일 후보의 부담을'
         return 'prompt', (scope.get('budget_issue') or f'총예산을 {limit:,}원까지 검토했습니다. '
@@ -112,6 +114,10 @@ def resolve(doc, scope, resolver):
     try:
         weight = Fraction(scope['ratio']) if scope['ratio'] is not None else None
         report = review(value['notice_search'], value['methods'][ADVANCE]['observed_high_days'], budget, weight)
+        if focus := scope.get('notice_day'):
+            from .forecast_notice_day_question import resolve as resolve_day
+
+            report['day_review'] = resolve_day(doc, value, report, focus)
     except ValueError as exc:
         return 'prompt', str(exc), ()
     return 'result', report, ()
@@ -121,6 +127,10 @@ def summarize(doc, scope, resolver):
     status, value, _ = resolve(doc, scope, resolver)
     if status == 'prompt':
         return value
+    if 'day_review' in value:
+        from .forecast_notice_day_question import summarize as summarize_day
+
+        return summarize_day(value['day_review'], value['budget'])
     base = f'총예산 {value["budget"]:,}원에서 공지일 후보 {len(value["cases"])}개를 비교했습니다.'
     if not value['eligible']:
         return f'{base} 기존 대응 목표를 모두 충족한 후보가 없습니다.'

@@ -61,6 +61,22 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     previous_weight = prior_choice if (prior_choice or {}).get('response_weight') else None
     if previous_weight and text == weights.BACK:
         return _view(state, text, '이전 대응 결과를 다시 표시합니다.', choice=previous_weight.get('previous_choice'))
+    if (previous_weight or {}).get('notice_weight'):
+        from .forecast_notice_day_question import requested as requested_notice_day
+
+        if detail := requested_notice_day(text, previous_weight):
+            resolver = action_rule.resolve if action_review_resolver is None else action_review_resolver
+            status, proof, _ = notice_weights.resolve(result['document'], detail, resolver)
+            if status == 'result' and 'day_review' in proof:
+                from .forecast_notice_day_question import summarize
+
+                value = proof['day_review']
+                detail['notice_day'].update(resolved=value.get('day'),
+                                            case=(value.get('case') or {}).get('index', detail['notice_day']['case']))
+                answer = summarize(value, proof['budget'])
+            else:
+                answer = proof if status == 'prompt' else notice_weights.summarize(result['document'], detail, resolver)
+            return _view(state, text, answer, choice=detail)
     if detail := missed_day.requested(text, previous_weight):
         if focus := detail.get('missed_day'):
             from fractions import Fraction

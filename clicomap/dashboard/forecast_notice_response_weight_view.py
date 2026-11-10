@@ -8,6 +8,7 @@ from clicomap.assistant.forecast_notice_response_weight_input import resolve
 from clicomap.assistant.forecast_response_weight_question import caption, peak_label, weight_label
 from clicomap.reporting.forecast_action_rule_replay import short_model
 
+from .forecast_notice_day_view import case_label, render as render_day
 from .forecast_notice_funding_view import _constraints
 from .forecast_notice_search_view import _action_labels
 from .forecast_notice_weight_dates_view import render as render_dates
@@ -68,6 +69,9 @@ def render(doc, scope, context, identity, resolver, queue):
     constraints = _constraints(value['settings'])
     st.caption(f'총예산 {_won(value["budget"])} · 목표 충족 {len(value["eligible"])}/{len(value["cases"])}개'
                + (f' · {constraints}' if constraints else ''))
+    if 'day_review' in value:
+        render_day(value['day_review'], value['budget'], identity, queue)
+        return
     years = len({day[:4] for row in value['cases'] for day in row['dates']}) > 1
     panel = None
     if not value['eligible']:
@@ -83,8 +87,11 @@ def render(doc, scope, context, identity, resolver, queue):
                                          key='notice_weight_panel_' + identity) or default
         if panel == '놓친 농도':
             rows = value['eligible']
-            selected = st.selectbox('농도를 비교할 공지일 조합', range(len(rows)), format_func=lambda i: _dates(rows[i], years),
-                                    label_visibility='collapsed', key='notice_weight_peak_case_' + identity)
+            chooser, drill = st.columns([3, 2], vertical_alignment='center')
+            selected = chooser.selectbox('농도를 비교할 공지일 조합', range(len(rows)), format_func=lambda i: case_label(rows[i]),
+                                         label_visibility='collapsed', key='notice_weight_peak_case_' + identity)
+            drill.button('날짜 근거', on_click=queue, args=(f'후보 {rows[selected]["index"]}번 날짜 근거',),
+                         key='notice_weight_peak_drill_' + identity)
             _table([{'예보': _model(row['model']), '미대응일': row['missed'], '놓친 최고 농도': peak_label(row)}
                     for row in rows[selected]['forecasts']], label='공지일 조합별 미대응 최고 관측 농도')
         if panel == '날짜·비용':

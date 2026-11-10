@@ -14,7 +14,7 @@ WHY = r'(?:놓쳤(?:어(?:요)?|나요|습니까)|대응(?:을)?\s*(?:못\s*했|
 END = r'[?!.。？！]?'
 QUERIES = (
     re.compile(rf'(?:그럼\s*)?왜\s*{POINT}(?:에|을|를|은|는)?\s*{WHY}{END}'),
-    re.compile(rf'{POINT}(?:에|은|는|을|를)?\s*(?:왜\s*{WHY}|(?:의\s*)?(?:미대응|놓친)\s*이유(?:가\s*뭐야|를?\s*알려\s*줘(?:요)?)?){END}'),
+    re.compile(rf'{POINT}(?:에|은|는|을|를)?\s*(?:왜\s*{WHY}|(?:의\s*)?(?:(?:미대응|놓친)\s*이유|판단\s*근거)(?:가\s*뭐야|를?\s*알려\s*줘(?:요)?)?){END}'),
 )
 REPLY = re.compile(rf'(?P<day>{DAY})(?:이요|이어요|입니다|이에요|이야|요)?{END}')
 REASONS = {
@@ -28,28 +28,32 @@ def requested(text, previous):
         return None
     if text == BACK and 'missed_day' in previous:
         return {key: value for key, value in previous.items() if key != 'missed_day'}
+    focus = day_focus(text, previous.get('missed_day'))
+    return dict(previous, missed_day=focus) if focus is not None else None
+
+
+def day_focus(text, previous=None):
     match = next((found for query in QUERIES if (found := query.fullmatch(text))), None)
-    focus = previous.get('missed_day') or {}
-    if not match and 'missed_day' in previous:
+    if not match and previous is not None:
         match = REPLY.fullmatch(text)
     if not match:
         return None
     token = match['day']
     if re.fullmatch(DAY, token):
         parts = tuple(map(int, re.findall(r'\d+', token)))
-        return dict(previous, missed_day={'parts': list(parts)})
-    return dict(previous, missed_day={'parts': [], 'repeat': focus.get('resolved')})
+        return {'parts': list(parts)}
+    return {'parts': [], 'repeat': (previous or {}).get('resolved')}
 
 
-def _choose_day(dates, focus, peaks):
+def _choose_day(dates, focus, peaks, *, many='두 안에서 놓친 최고 농도 날짜가 다릅니다.'):
     if not focus['parts']:
         if focus.get('repeat') in dates:
             return focus['repeat'], None, ()
         if len(peaks) == 1:
             return peaks[0], None, ()
         if not peaks:
-            return None, '비교한 안에서 관측 기준일을 놓친 기록이 없습니다. 확인할 날짜를 알려주세요.', ()
-        return None, '두 안에서 놓친 최고 농도 날짜가 다릅니다. 어느 날의 대응을 확인할까요?', peaks
+            return None, '이 비교에서 미대응 최고 농도를 확인할 날짜를 알려주세요.', ()
+        return None, f'{many} 어느 날의 대응을 확인할까요?', peaks
     parts = tuple(focus['parts'])
     try:
         target = date(*(parts if len(parts) == 3 else (2000, *parts))).isoformat()

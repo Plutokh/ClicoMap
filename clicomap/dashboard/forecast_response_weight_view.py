@@ -49,15 +49,21 @@ def render(doc, scope, seal, context):
     identity = seal[:12] + fingerprint(scope)[:8]
     title, back = st.columns([3, 2], vertical_alignment='center')
     notice = scope.get('notice_weight')
-    focus = scope.get('missed_day')
+    notice_day = scope.get('notice_day')
+    focus = scope.get('missed_day') or notice_day
     if focus:
-        title.subheader('미대응일 판단 근거')
+        title.subheader('공지일 후보의 날짜별 판단' if notice_day else '미대응일 판단 근거')
     elif scope.get('missed_peak'):
         title.subheader('공지일 후보의 미대응일 농도' if notice else '미대응일 농도 비교')
     else:
         title.subheader('공지일 후보의 부담' if notice else '대응 부담 비교')
-    back_label = '농도 비교로' if focus else '공지일 비교로' if notice else '기존 일정 보기'
-    back.button(back_label, on_click=_queue, args=(DAY_BACK if focus else BACK,),
+    back_label = '후보 비교로' if notice_day else '농도 비교로' if focus else '공지일 비교로' if notice else '기존 일정 보기'
+    command = DAY_BACK if focus else BACK
+    if notice_day:
+        from clicomap.assistant.forecast_notice_day_question import BACK as NOTICE_DAY_BACK
+
+        command = NOTICE_DAY_BACK
+    back.button(back_label, on_click=_queue, args=(command,),
                 key='response_weight_back_' + identity)
     if notice:
         from .forecast_action_rule_view import _resolve_view
