@@ -63,7 +63,7 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     notice_scope = (operation_view or {}).get('notice_scope')
     budget = notice_weights.budget_reply(text, notice_scope) if notice_scope and notice_scope['notice_amount'] is None else None
     scope = (dict(operation_view['forecast_operation_pair']) if budget else
-             notice_operation.requested(text, operation_view) or operation.requested(text, operation_view))
+             notice_operation.requested(text, operation_view, prior_choice) or operation.requested(text, operation_view))
     if scope:
         from .regional_forecast_intake import resolve_region
 

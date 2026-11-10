@@ -39,7 +39,7 @@ def _record(row):
                      100*float(error < 0), 100*float(error > 0)))
 
 
-def build(doc, pair):
+def build(doc, pair, *, all_metrics=False):
     first, second = validate_pair(pair)
     horizon = doc['input_clock']['horizon']
     ledgers = {name: {} for name in pair}
@@ -83,7 +83,7 @@ def build(doc, pair):
             bounds = np.quantile(selected[:, 1:]/selected[:, :1], [.025, .975], axis=0).T.tolist()
     intent = INTENT.get(doc.get('focus', {}).get('measure'), 'mae')
     rows = [dict(metric=key, label=label, unit=unit, change=float(totals[:, index+1].sum()/hits) if hits else None,
-                 range=bounds[index]) for index, (key, label, unit) in enumerate(METRICS) if index < 3 or key == intent]
+                 range=bounds[index]) for index, (key, label, unit) in enumerate(METRICS) if all_metrics or index < 3 or key == intent]
     return dict(pair=[first, second], horizon=horizon, pairs=int(hits), dates=int(dates), occupied_weeks=weeks,
                 draws=DRAWS, valid_draws=valid_count, block_days=BLOCK, rows=rows)
 

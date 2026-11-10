@@ -7,7 +7,7 @@ from streamlit.testing.v1 import AppTest
 from clicomap.assistant.conversation import respond
 from clicomap.assistant.forecast_action_rule_question import resolve as action_resolve
 from clicomap.assistant.forecast_notice_response_weight_input import resolve
-from clicomap.assistant.forecast_operation_question import BACK, DATES, SCORE
+from clicomap.assistant.forecast_operation_question import BACK, DATES
 from clicomap.planning.documents import fingerprint
 from clicomap.reporting.forecast_notice_operation import export
 from portfolio_support import ADVANCE_OPENING, resources
@@ -84,7 +84,16 @@ def test_notice_candidate_operation_reuses_confirmed_conditions_and_exact_observ
     assert {row['예보 관측 시점(일 전)'] for row in rows} == {'1', '2'}
     assert any(row['순집행액(원)'] != '0' for row in rows)
 
-    score = ask(active, SCORE)
+    overlap = report['response_overlap']
+    a, b = report['cases']
+    assert sum(overlap.values()) == report['high']
+    assert overlap['both'] + overlap['first_only'] == a['served']
+    assert overlap['both'] + overlap['second_only'] == b['served']
+    score = ask(active, '이틀 전 고농도일만 보면?')
+    assert '비선형 회귀 쪽이 2.31µg/m³ 낮았습니다' in score['messages'][-1]['content']
+    assert '**주의사항**' in score['messages'][-1]['content']
+    assert score['result'] == initial and score['revision'] == revision
+    assert ask(score, '예보 점수 차이와 추론시간 보기')['forecast_context']['replay_choice']['notice_scope']['notice_amount'] == 552_000_000
     assert score['forecast_context']['replay_choice']['forecast_operation_pair']['view'] == 'skill'
     assert ask(score, DATES)['forecast_context']['replay_choice']['forecast_operation_pair']['view'] == 'dates'
     returned = ask(score, BACK)
@@ -100,6 +109,7 @@ def test_notice_candidate_operation_reuses_confirmed_conditions_and_exact_observ
     app.run()
     assert not app.exception
     assert '첫 방법 − 둘째' in app.dataframe[0].value.columns
+    assert any('이틀 전 · 25일' in row.value for row in app.caption)
     assert any('차량 운행제한 이틀 전' in row.value and '도로 살수 전날' in row.value for row in app.caption)
     assert [row.label for row in app.get('download_button')] == ['달라진 날짜 CSV']
 

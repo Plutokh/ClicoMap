@@ -1,6 +1,7 @@
 """Clarify the notice candidate, forecast pair and exact budget before comparing."""
 import re
 
+from clicomap.reporting.forecast_notice_comparison_answer import answer
 from clicomap.reporting.forecast_notice_operation import build
 
 from . import forecast_notice_response_weight_input as weights
@@ -11,16 +12,59 @@ _REPLY = re.compile(r'(?:이요|요)?[?!.]?')
 EXPAND = '같은 후보 예보별 비교'
 
 
-def requested(text, previous):
-    from .forecast_operation_question import requested as operation
+_CLOCK_TEXT = r'이틀\s*전|2\s*일\s*전|전날|하루\s*전|1\s*일\s*전'
+_HORIZON = re.compile(_CLOCK_TEXT)
+_HIGH = re.compile(r'고농도일(?:\s*(?:만|의|기준|예보|오차|비교|에서|구간|포함률|과소|평균))')
+_ALL = re.compile(r'전체(?:\s*관측일)?|모든\s*관측일')
+_METRIC = {
+    'coverage': r'포함률|(?:예측|예보)\s*(?:범위|구간)(?:가|이|에)?\s*(?:잘|더\s*잘)\s*(?:맞|들)',
+    'interval': r'구간\s*점수', 'underprediction': r'과소\s*예측', 'mae': r'평균\s*(?:절대\s*)?오차|MAE',
+}
+_LENS_REPLY = re.compile(
+    rf'(?:(?:그럼|그러면)\s*)?(?:(?:{_CLOCK_TEXT})\s*(?:(?:과|와|이랑|,|및)\s*(?:{_CLOCK_TEXT})\s*)?(?:예보)?\s*)?'
+    r'(?:(?:전체\s*(?:관측일)?|고농도일)\s*(?:의\s*)?)?(?:예보\s*)?(?:범위\s*)?'
+    r'(?:(?:' + '|'.join(_METRIC.values()) + r')\s*)?(?:둘\s*다\s*)?(?:만|로|으로|은|는|도|기준으로)?\s*'
+    r'(?:보면|보여\s*줘(?:요)?|알려\s*줘(?:요)?|비교(?:해\s*줘(?:요)?)?)?[?!.]?', re.I)
 
+
+def requested(text, previous, active=None):
+    from .forecast_operation_question import OPEN, requested as operation
+
+    old = (previous or {}).get('forecast_operation_pair')
+    opened = bool((previous or {}).get('notice_scope'))
+    notice = opened or weights.supports((active or {}).get('previous_choice') if (active or {}).get('notice_weight') else active)
+    case = None
     if match := _CASE.fullmatch(text):
-        old = (previous or {}).get('forecast_operation_pair')
-        if old and previous.get('notice_scope') and _REPLY.fullmatch(match[2]):
-            return dict(old, case=int(match[1]))
-        if match[2] and (scope := operation(match[2], previous)) and not scope.get('from_base'):
-            return dict(scope, case=int(match[1]))
-    return None
+        case, text = int(match[1]), match[2]
+        if opened and _REPLY.fullmatch(text):
+            return dict(old, case=case)
+    if not notice and case is None:
+        return None
+    horizons = {2 if re.match(r'이틀|2', part) else 1 for part in _HORIZON.findall(text)}
+    subset = True if _HIGH.search(text) else False if _ALL.search(text) else None
+    metric = next((key for key, pattern in _METRIC.items() if re.search(pattern, text, re.I)), None)
+    scope = operation(text, previous)
+    if scope is None and notice and metric and re.search(r'대응|시행|집행|순집행액', text):
+        scope = operation(f'{OPEN} {text}', previous)
+    if scope is None and opened and (horizons or subset is not None or metric) and _LENS_REPLY.fullmatch(text):
+        scope = dict(old)
+    if scope is None or scope.get('from_base') or scope.get('back'):
+        return None
+    if case is not None:
+        scope['case'] = case
+    if notice:
+        for key in ('skill_horizon', 'skill_high', 'skill_metric'):
+            if key in (old or {}):
+                scope.setdefault(key, old[key])
+        if horizons:
+            scope['skill_horizon'] = next(iter(horizons)) if len(horizons) == 1 else None
+        if subset is not None:
+            scope['skill_high'] = subset
+        if metric:
+            scope['skill_metric'] = metric
+        if horizons or subset is not None or metric:
+            scope['view'] = 'skill'
+    return scope
 
 
 def prepare(doc, settings, previous, original, resolver, budget_reply=None):
@@ -61,12 +105,5 @@ def resolve(doc, current, report, settings):
     return dict(result=cached[1], case=case, candidates=cases)
 
 
-def summarize(value):
-    if 'prompt' in value:
-        return value['prompt']
-    report = value['result']
-    a, b = report['cases']
-    return (f'공지일 후보 {report["case"]}번 · 총예산 {report["budget"]:,}원. '
-            f'고농도일 {report["high"]}일 중 {a["name"]}은 {a["served"]}일, {b["name"]}은 {b["served"]}일에 '
-            f'모의 대응했습니다. 조치별 판정이나 비용이 달라진 기록은 {len(report["changed"])}건입니다. '
-            '예보 정확도는 사용한 관측 시점별로 확인할 수 있습니다.')
+def summarize(value, scope):
+    return value['prompt'] if 'prompt' in value else answer(value['result'], scope)

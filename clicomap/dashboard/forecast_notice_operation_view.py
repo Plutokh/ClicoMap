@@ -6,15 +6,13 @@ from clicomap.assistant.forecast_notice_response_weight_input import resolve
 from clicomap.assistant.forecast_operation_question import BACK
 from clicomap.planning.documents import fingerprint
 from clicomap.planning.forecast_decision import RESPONSE_ACTIONS, label
+from clicomap.reporting.forecast_notice_comparison_answer import CLOCK, LABEL
 from clicomap.reporting.forecast_notice_operation import export
 from clicomap.reporting.forecast_paired_uncertainty import NOTE, table
 
 from .forecast_notice_day_view import _cash_row, _choose, _signal_row, case_label
 from .forecast_operation_view import PANELS, _pick_models
 from .forecast_policy_budget_view import _table, _won
-
-
-_CLOCK = {1: '전날', 2: '이틀 전'}
 
 
 def _dates(report, identity):
@@ -34,14 +32,16 @@ def _dates(report, identity):
            label=f'{RESPONSE_ACTIONS[action]}의 날짜별 판단과 비용')
 
 
-def _skill(report, identity):
+def _skill(report, identity, settings):
     times = report['skill']
     horizons = tuple(times)
     clock, sample = st.columns([1, 1])
-    horizon = (clock.segmented_control('예보 관측 시점', horizons, default=horizons[0], format_func=_CLOCK.get,
+    requested = settings.get('skill_horizon')
+    default = requested if requested in horizons else horizons[0]
+    horizon = (clock.segmented_control('예보 관측 시점', horizons, default=default, format_func=CLOCK.get,
                                    label_visibility='collapsed', key='notice_operation_clock_' + identity)
-               if len(horizons) > 1 else horizons[0]) or horizons[0]
-    high = sample.segmented_control('비교할 관측일', (False, True), default=False,
+               if len(horizons) > 1 else default) or default
+    high = sample.segmented_control('비교할 관측일', (False, True), default=settings.get('skill_high', False),
                                     format_func=lambda value: '고농도일' if value else '전체',
                                     label_visibility='collapsed', key='notice_operation_sample_' + identity) or False
     current = times[horizon]
@@ -51,8 +51,10 @@ def _skill(report, identity):
         return
     names = ' − '.join(row['name'] for row in report['cases'])
     mae = ' / '.join(f'{score["mae"][row["model"]]:.2f}' for row in report['cases'])
-    st.caption(f'{_CLOCK[horizon]} · {score["evidence"]["dates"]}일 · {names} · 평균절대오차 {mae}µg/m³')
-    _table(table(score['evidence']), label='같은 관측일의 예보 점수 차이')
+    st.caption(f'{CLOCK[horizon]} · {score["evidence"]["dates"]}일 · {names} · 평균절대오차 {mae}µg/m³')
+    metric = settings.get('skill_metric', 'mae')
+    rows = sorted(table(score['evidence']), key=lambda row: row['지표'] != LABEL[metric])
+    _table(rows[:4], label='같은 관측일의 예보 점수 차이')
     speed = ' / '.join(f'{current["timing"][row["model"]]:.2f}ms' if row['model'] in current['timing'] else '미측정'
                        for row in report['cases'])
     st.caption(f'보관 CPU 추론 중앙값 {speed}. {NOTE}')
@@ -85,25 +87,28 @@ def render(doc, choice, seal):
             st.button('공지 후보를 예보별로 계산', on_click=_queue, args=(EXPAND,), key='notice_operation_expand_' + identity)
         return
     report = review['result']
-    times = [f'{RESPONSE_ACTIONS[action]} {_CLOCK[h]}' for action, h in report['clocks'].items()]
+    times = [f'{RESPONSE_ACTIONS[action]} {CLOCK[h]}' for action, h in report['clocks'].items()]
     if report['recheck']:
         times.append('재확인 전날')
     st.caption('사용 예보 · ' + ' / '.join(times))
     controls, selector = st.columns([4, 2], vertical_alignment='center')
-    default = choice['forecast_operation_pair']['view']
+    settings = choice['forecast_operation_pair']
+    default = settings['view']
     panel = controls.segmented_control('공지 후보 비교 보기', tuple(PANELS), default=default, format_func=PANELS.get,
                                        label_visibility='collapsed', key='notice_operation_panel_' + identity) or default
     with selector.popover('후보 선택'):
         _choose(dict(prompt='같은 예산에서 다른 공지일 후보 보기', candidates=review['candidates']), identity, _queue)
     if panel == 'skill':
-        _skill(report, identity)
+        _skill(report, identity, settings)
     elif panel == 'dates':
         _dates(report, identity)
     else:
         _table([{'예보': row['name'], '고농도 / 평상시 대응': f'{row["served"]}/{report["high"]}일 / {row["ordinary"]}일',
                  '순집행액': _won(row['spending']), '환급 입금 / 대기': f'{_won(row["credited"])} / {_won(row["pending"])}'}
                 for row in report['cases']], label='같은 예산과 공지일에서의 모의 대응과 비용')
-        st.caption('대응과 비용은 같은 공지·예산 조건에서 계산한 모의 결과입니다.')
+        overlap = report['response_overlap']
+        st.caption(f'고농도일 모의 대응 · 공통 {overlap["both"]}일 / 첫 예보만 {overlap["first_only"]}일 / '
+                   f'둘째만 {overlap["second_only"]}일 / 둘 다 미대응 {overlap["neither"]}일')
     if report['changed']:
         st.download_button('달라진 날짜 CSV', export(report, context), 'notice-operation-dates.csv', 'text/csv',
                            on_click='ignore', key='notice_operation_csv_' + identity)

@@ -28,7 +28,7 @@ def _skill(doc, pair, horizon, observations):
         count = sum(row['selected'] for row in sample) // len(pair)
         mae = {model: sum(abs(row['predicted'] - row['observed']) for row in sample
                           if row['model'] == model and row['selected']) / count for model in pair} if count else {}
-        scores[only_high] = dict(evidence=score_pair(dict(archived, daily=sample), pair), mae=mae)
+        scores[only_high] = dict(evidence=score_pair(dict(archived, daily=sample), pair, all_metrics=True), mae=mae)
     return dict(scores=scores, timing=timing)
 
 
@@ -40,7 +40,7 @@ def build(doc, current, report, case, pair):
     clocks = current['notice_day_context']['action_clocks']
     horizons = set(clocks.values()) | ({1} if current['recheck'] else set())
     skill = {horizon: _skill(doc, pair, horizon, observations) for horizon in sorted(horizons)}
-    groups, cases = {}, []
+    groups, cases, served_days = {}, [], []
     for model, comparison, ledger, revisions in candidate_replays(doc, current, report, case, pair):
         proof = match(comparison, ledger['rows'], revisions.get(model))
         if proof.keys() != {(day, action) for day in observations for action in clocks}:
@@ -48,6 +48,10 @@ def build(doc, current, report, case, pair):
         if any((item['observed'], item['observed_high']) != observations[day]
                for (day, _), item in proof.items()):
             raise ValueError('후보의 시행 원장과 예보에 쓰인 관측값이 다릅니다.')
+        high = {day for (day, _), item in proof.items() if item['observed_high'] and item['ledger']['status'] == 'responded'}
+        if len(high) != ledger['high']:
+            raise ValueError('고농도일 대응 일수와 날짜별 조치 원장이 일치하지 않습니다.')
+        served_days.append(high)
         append(groups, proof, model)
         cases.append(dict(model=model, name=short_model(model), served=ledger['high'], ordinary=ledger['ordinary'],
                           spending=ledger['spent_krw'], credited=ledger['refunded_krw'],
@@ -55,7 +59,10 @@ def build(doc, current, report, case, pair):
     changed = [(key, group) for key, group in groups.items()
                if len({tuple(item['ledger'].get(field) for field in FIELDS) for item in group['models']}) > 1]
     changed.sort(key=lambda entry: (not entry[1]['observed_high'], entry[0]))
-    return dict(case=case['index'], dates=case['dates'], notices=report['notices'], budget=report['budget'],
+    first, second = served_days
+    overlap = dict(both=len(first & second), first_only=len(first - second), second_only=len(second - first),
+                   neither=report['high'] - len(first | second))
+    return dict(case=case['index'], dates=case['dates'], notices=report['notices'], budget=report['budget'], response_overlap=overlap,
                 high=report['high'], cases=cases, changed=changed, skill=skill, clocks=clocks,
                 recheck=current['recheck'])
 

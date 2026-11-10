@@ -136,7 +136,7 @@ def summarize(doc, scope, resolver):
     if 'operation_review' in value:
         from .forecast_notice_operation_question import summarize as summarize_operation
 
-        return summarize_operation(value['operation_review'])
+        return summarize_operation(value['operation_review'], scope['notice_operation'])
     if 'day_review' in value:
         from .forecast_notice_day_question import summarize as summarize_day
 
