@@ -40,6 +40,7 @@ def _valid_updates(patch,regions,blocked=()):
 
 def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     s=deepcopy(state or new_state())
+    s.pop('policy_tradeoff',None)
     if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
     text=text.strip();today=today or date.today().isoformat();date.fromisoformat(today)
     old=s.get('result')
@@ -498,6 +499,9 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
 def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_review_resolver=None):
     if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
     date.fromisoformat(today or date.today().isoformat())
+    from .integrated_policy_tradeoff_question import try_respond as compare_tradeoff
+    tradeoff=compare_tradeoff(state,text.strip(),resources)
+    if tradeoff is not None:return tradeoff
     from .forecast_conversation import try_respond as forecast_respond,restore_policy
     forecast=forecast_respond(state,text.strip(),resources,today=today or date.today().isoformat(),
         action_review_resolver=action_review_resolver)

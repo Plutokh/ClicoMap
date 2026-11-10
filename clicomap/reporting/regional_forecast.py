@@ -271,11 +271,11 @@ def policy_replay_rows(document):
             for row in document['policy_replay']['scenarios']]
 
 
-def build(region, start, end, question, *, input_clock, focus=None, decision=None, display_intent='accuracy', policy_replay=None):
+def build(region, start, end, question, *, input_clock, focus=None, decision=None, display_intent='accuracy', policy_replay=None, contrast=None):
     from .forecast_review import score
     if not supports(region): raise ValueError('검증한6지역 또는 검증한6지역 전체를 선택하세요. 다른 지역을 대입하지 않습니다.')
     setting = clock.validate(input_clock)
-    if display_intent not in ('accuracy', 'compute_cost', 'decision', 'tradeoff', 'policy_replay'):
+    if display_intent not in ('accuracy', 'compute_cost', 'decision', 'tradeoff', 'policy_replay', 'uncertainty'):
         raise ValueError('정확도·계산시간·경보·대응 일정 중 목적을 확인하세요.')
     if display_intent=='policy_replay':
         policy_replay=decision_contract.validate_replay(policy_replay)
@@ -290,6 +290,8 @@ def build(region, start, end, question, *, input_clock, focus=None, decision=Non
     else: issue = None
     event = decision_contract.validate(decision)
     if issue: raise ValueError(issue)
+    if contrast is not None and display_intent != 'uncertainty':
+        raise ValueError('예보 차이는 별도 비교로 요청해 주세요.')
     if policy_replay and (event['event']!='absolute' or event['basis']!='condition' or event['rule'] not in policy_replay['rules']):
         raise ValueError('대응 일정의 농도와 경보 기준을 명시해 주세요.')
     a, b = date.fromisoformat(start), date.fromisoformat(end)
@@ -373,6 +375,15 @@ def build(region, start, end, question, *, input_clock, focus=None, decision=Non
             metrics=[metric('비교한 예보',len(comparison['methods']),'개','같은 운영안·경보·자료 시점'),
                      metric('관측 기준 해당일',main['event_days'],'일','질문의 농도 조건으로 관측 채점'),
                      metric('주 시행안 최다 대응',best,'일',main['scope'])]
+    elif display_intent == 'uncertainty':
+        from .forecast_paired_uncertainty import build as build_difference, summarize as summarize_difference
+
+        difference = build_difference(doc, contrast)
+        doc['paired_uncertainty'] = difference
+        summary = summarize_difference(difference, criterion['measure'])
+        metrics = [metric('비교한 지역·일', difference['pairs'], '지역·일', '두 예보의 동일 관측과 날짜'),
+                   metric('관측 날짜', difference['dates'], '일', '같은 날짜의 지역은 함께 채점'),
+                   metric('관측이 있는 주 묶음', difference['occupied_weeks'], '개', '비교 시작일부터 7일 단위')]
     elif display_intent == 'tradeoff':
         doc['tradeoffs'] = model_tradeoffs(doc)
         summary, metrics = _tradeoff_summary(doc, criterion)
@@ -417,6 +428,12 @@ def build(region, start, end, question, *, input_clock, focus=None, decision=Non
             from .forecast_replay_clock import NOTICE
             result['limitations'].append(NOTICE)
         result['limitations'].append(REPLAY_NOTICE)
+    if 'paired_uncertainty' in doc:
+        from .forecast_paired_uncertainty import NOTE
+
+        result['title'] = '같은 날짜에서 예보 차이 비교'
+        result['adapter_request']['fields']['review_model_pair'] = difference['pair']
+        result['limitations'].append(NOTE)
     result['seal'] = fingerprint(result)
     return result
 
@@ -424,7 +441,7 @@ def build(region, start, end, question, *, input_clock, focus=None, decision=Non
 def validate_result(result):
     d = result['document']
     if d.get('version') != VERSION: raise ValueError('지역 예측 검토 버전이 다릅니다.')
-    expected = build(d['region'], d['start'], d['end'], result['adapter_request']['question'], input_clock=d['input_clock'], focus=d['focus'], decision=d['decision'], display_intent=d['display_intent'], policy_replay=d.get('policy_replay',{}).get('request'))
+    expected = build(d['region'], d['start'], d['end'], result['adapter_request']['question'], input_clock=d['input_clock'], focus=d['focus'], decision=d['decision'], display_intent=d['display_intent'], policy_replay=d.get('policy_replay',{}).get('request'), contrast=d.get('paired_uncertainty',{}).get('pair'))
     if expected != result: raise ValueError('관측·예측·경보·표시 점수의 원자료 재생이 다릅니다.')
     return result
 
@@ -473,6 +490,10 @@ def exports(result):
         elif 'comparison' not in replay:comparison += '<h2>날짜별 대응·예산</h2>'+table(replay['daily'])
     if d.get('tradeoffs'):
         comparison = '<h2>같은 자료 시점의 모델 비교</h2>'+table(tradeoff_rows(d))
+    if 'paired_uncertainty' in d:
+        from .forecast_paired_uncertainty import NOTE, table as difference_table
+
+        comparison = '<h2>예보 차이 범위</h2><p>'+esc(NOTE)+'</p>'+table(difference_table(d['paired_uncertainty']))
     header = '<!doctype html><html lang="ko"><meta charset="utf-8"><title>'+esc(result['title'])+'</title><style>body{font:14px/1.6 system-ui;max-width:1400px;margin:32px auto}table{border-collapse:collapse}td,th{padding:6px;border:1px solid #ccc}pre{white-space:pre-wrap}</style><h1>'+esc(result['title'])+'</h1><p>'+esc(result['summary'])+'</p><h2>질문 조건</h2>'+table(result['inputs'])+comparison
     replay=d.get('policy_replay',{})
     if 'actions' in replay.get('request',{}) or 'comparison' in replay:

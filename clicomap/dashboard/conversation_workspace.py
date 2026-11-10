@@ -122,15 +122,16 @@ def _save_history():
     if st.session_state.get('cw_open_analysis'):return
     state=st.session_state['cw_state']
     if not st.session_state.get('cw_transcript'):return
-    from clicomap.planning.documents import fingerprint
-    signature=fingerprint(dict(thread=st.session_state['cw_thread_id'],state=state,reviews=st.session_state.get('cw_reviews',{})))
-    if st.session_state.get('cw_history_saved')==signature:return
+    from .conversation_history import save_signature
+
     try:
+        signature=save_signature(st.session_state['cw_thread_id'],state,st.session_state.get('cw_reviews',{}))
+        if st.session_state.get('cw_history_saved')==signature:return
         st.session_state['cw_history_store'].save(st.session_state['cw_history_owner'],st.session_state['cw_thread_id'],
             state,st.session_state.get('cw_reviews',{}),st.session_state['cw_transcript'])
         st.session_state['cw_history_saved']=signature
         if st.session_state.get('cw_history_durable'):st.session_state.pop('cw_history_error',None)
-    except (OSError,sqlite3.Error,ValueError,TypeError,KeyError):
+    except (OSError,sqlite3.Error,ValueError,TypeError,KeyError,MemoryError):
         st.session_state['cw_history_error']='기록의 자동 저장을 완료하지 못했습니다. 현재 대화는 유지되며 결과를 파일로 내려받을 수 있습니다.'
 
 
@@ -398,14 +399,14 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume
         else:col.button('조건 바꿔 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
 
 
-def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_comparison=None,replay_choice=None,replay_clock=None):
+def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_comparison=None,replay_choice=None,replay_clock=None,tradeoff=None):
     replay=result['document'].get('policy_replay',{}) if result['kind']=='forecast_review' else {}
     if replay and ('actions' in replay.get('request',{}) or 'comparison' in replay or 'clock_review' in replay or replay_focus or replay_comparison or replay_choice or replay_clock):
         from .regional_forecast_answer import render_replay
         bundle=_verified_exports(result)
         render_replay(result,focus=replay_focus,comparison=replay_comparison,choice=replay_choice,clock=replay_clock)
         view = replay_choice or {}
-        if not any(view.get(key) for key in ('budget_goal', 'rule_comparison', 'forecast_vote', 'action_rule_review', 'response_weight')):
+        if not any(view.get(key) for key in ('budget_goal', 'rule_comparison', 'forecast_vote', 'action_rule_review', 'response_weight', 'forecast_operation_pair', 'frontier_scope')):
             _downloads(result,back=True,conditions=True,resume_policy=resume_policy,verified_bundle=bundle)
         return
     if result['kind']=='forecast_review':
@@ -459,10 +460,17 @@ def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_co
         _downloads(result,review=review,back=True,conditions=True)
         return
     if result['kind']=='comparison':
+        from clicomap.assistant.integrated_policy_tradeoff_question import OPEN, supports
+        if tradeoff:
+            from .integrated_policy_tradeoff_view import render as render_tradeoff
+
+            validate_result(result)
+            render_tradeoff(result['document'],tradeoff,_queue)
+            return
         from .adaptive_result_board import render as render_board
         if review is None:review=_capture_review(result,st.session_state.get('cw_state',{}).get('extraction'))
         if review['result']!=result:raise ValueError('현재 계산과 종합 검토 기록이 다릅니다.')
-        render_board(review,compact=True)
+        render_board(review,compact=True,open_tradeoff=(lambda:_queue(OPEN)) if supports(result) else None)
         _downloads(result,review=review,back=True,conditions=True)
         return
     validate_result(result)
@@ -595,8 +603,10 @@ def render():
                 if state['result']['kind'] in ('comparison','portfolio','requirements','calendar','capacity') and review is None:
                     review=_capture_review(state['result'],state.get('extraction'))
                     if not archived:st.session_state.setdefault('cw_reviews',{})[revision]=review
+                from clicomap.assistant.integrated_policy_tradeoff_question import scope_for
+
                 replay_context=state.get('forecast_context') or {}
-                _result(state['result'],review,resume_policy=bool(state.get('forecast_policy')),
+                _result(state['result'],review,resume_policy=bool(state.get('forecast_policy')),tradeoff=scope_for(state['result'],state),
                     replay_focus=replay_context.get('replay_diagnostics'),replay_comparison=replay_context.get('replay_comparison'),
                     replay_choice=replay_context.get('replay_choice'),replay_clock=replay_context.get('replay_clock'))
             else:st.info('아직 이 질문의 계산 결과가 없습니다. 대화에서 필요한 조건을 정리해 주세요.')

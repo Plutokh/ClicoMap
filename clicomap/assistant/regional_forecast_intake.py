@@ -7,6 +7,8 @@ from clicomap.planning import forecast_input_clock as clock
 from clicomap.planning import regional_forecast_focus as focus
 from clicomap.planning import forecast_decision as decision
 
+from . import forecast_uncertainty_intake as uncertainty
+
 
 COST_REQUEST = r'계산\s*(?:시간|비용)|추론\s*(?:시간|비용)|연산\s*비용'
 QUALITY_REQUEST = r'정확도|오차|포함률|구간\s*(?:점수|폭)|범위\s*폭|과소|과대|편향'
@@ -40,6 +42,7 @@ def resolve_region(text, regions):
 def should_handle(state, text, resources):
     context = state.get('forecast_context', {})
     region, issue = resolve_region(text, resources.get('regions', []))
+    if uncertainty.requested(text) or context.get('review_display') == 'uncertainty': return True
     if _requests_tradeoff(text): return True
     if supports(region): return True
     if region:
@@ -72,7 +75,8 @@ def respond(state, text, resources, say):
         issues['pollutant'] = '이 원장은PM2.5 관측·예측입니다. 다른 물질을PM2.5 점수로 대신 답하지 않습니다. 비교할 물질을 확인해 주세요.'
     elif re.search(r'PM\s*2[.]5|초미세먼지', text, re.I): issues.pop('pollutant', None)
     interval = re.search(r'(\d+(?:[.]\d+)?)\s*%\s*(?:예측\s*)?(?:구간|범위|신뢰)|(?:구간|범위|신뢰)[^\n\d]{0,8}(\d+(?:[.]\d+)?)\s*%', text)
-    if interval:
+    contrast_requested = uncertainty.requested(text)
+    if interval and (not contrast_requested or re.search(r'예측\s*(?:구간|범위)', text)):
         if float(next(x for x in interval.groups() if x is not None)) == 90: issues.pop('interval', None)
         else: issues['interval'] = '이번 원장은 목표90% 범위만 보정·검증했습니다. 다른 포함 수준을 임의로 만들지 않습니다.90% 범위로 볼지 확인해 주세요.'
     elif re.search(r'90\s*%\s*기준', text): issues.pop('interval', None)
@@ -95,13 +99,31 @@ def respond(state, text, resources, say):
     if event_issue: issues['decision'] = event_issue
     wants_cost = _requests(COST_REQUEST, text)
     wants_alerts = _requests(decision.REQUEST, text)
-    if _requests_tradeoff(text):
+    if contrast_requested:
+        context['review_display'] = 'uncertainty'
+    elif text == uncertainty.BACK:
+        context['review_display'] = 'accuracy'
+    elif _requests_tradeoff(text):
         context['review_display'] = 'tradeoff'
-    elif wants_alerts or (event_stated and context.get('review_display') != 'tradeoff'):
+    elif wants_alerts or (event_stated and context.get('review_display') not in ('tradeoff', 'uncertainty')):
         context['review_display'] = 'decision'
     elif wants_cost: context['review_display'] = 'compute_cost'
-    elif {'measure', 'view'} & stated: context['review_display'] = 'accuracy'
+    elif {'measure', 'view'} & stated and context.get('review_display') != 'uncertainty': context['review_display'] = 'accuracy'
     context.setdefault('review_display', 'accuracy')
+    pair = None
+    if context['review_display'] == 'uncertainty':
+        pair, issue = uncertainty.models(text, context.get('review_model_pair', ()))
+        context['review_model_pair'] = pair
+        if issue: issues['pair'] = issue
+        else:
+            issues.pop('pair', None)
+            if '검증 원장이 없습니다' not in issues.get('reference', ''):
+                issues.pop('reference', None)
+            value['reference'] = pair[0]
+            if 'selected_weather' in pair and context['input_clock']['horizon'] == 2:
+                issues['availability'] = '기존 기상 예보는 전날 관측까지의 원장만 있습니다. 전날 기준이나 다른 예보를 선택해 주세요.'
+    else:
+        issues.pop('pair', None)
     if not context.get('region'): issues.setdefault('region', '어느 시도·시군구의 예측을 볼까요? 검증한6지역 전체도 선택할 수 있습니다.')
     elif not supports(context['region']):
         if context['review_display'] == 'tradeoff':
@@ -118,14 +140,14 @@ def respond(state, text, resources, say):
         issues['cost'] = '기존 기상 모형은 저장 예측을 재생해 이번 추론시간을 측정하지 않았습니다. 시간이 측정된Timestral·비선형 회귀·선형 회귀·최신 관측 유지 중 방법을 고르거나 정확도 보기로 바꿔주세요.'
     context['review_issues'] = issues
     if issues:
-        order = ('region', 'date', 'pollutant', 'clock', 'reference', 'criteria', 'decision', 'interval', 'availability', 'cost')
+        order = ('region', 'date', 'pollutant', 'clock', 'reference', 'pair', 'criteria', 'decision', 'interval', 'availability', 'cost')
         choices = ['점예측 기준으로 검토할게', '상한 기준으로 검토할게'] if 'decision' in issues else []
         if 'clock' in issues: choices = ['전날 관측까지 사용할게', '하루 지연으로 볼게']
         return say(state, ' '.join(issues[k] for k in order if k in issues), choices)
     try:
         from clicomap.reporting.regional_forecast import build
         state['result'] = build(context['region'], *context['review_window'], text, input_clock=context['input_clock'],
-            focus=value, decision=event, display_intent=context['review_display'])
+            focus=value, decision=event, display_intent=context['review_display'], **({'contrast': pair} if pair else {}))
     except (ValueError, OSError, KeyError, TypeError) as exc: return say(state, str(exc))
     context.pop('legacy_focus_source', None); context.pop('focus_issue', None)
     state['clarification'] = None
