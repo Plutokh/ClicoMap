@@ -98,13 +98,15 @@ def _fixed_choice(scope):
 
 
 def resolve(doc, scope, resolver):
-    if scope['ratio'] is None and not (scope.get('missed_peak') or scope.get('notice_day')):
+    operation = scope.get('notice_operation')
+    if scope['ratio'] is None and not (scope.get('missed_peak') or scope.get('notice_day') or operation):
         return 'prompt', scope['issue'] or ASK, ()
     if scope.get('notice_amount') is None:
         limit = _advance(scope['previous_choice'])['notice_budget']
         peak_view = scope.get('missed_peak') or scope.get('notice_day')
-        choices = ('기존 예산으로', '최소 충족 예산으로') if peak_view else (CURRENT, MINIMUM)
-        target = '공지일 후보의 미대응일 농도를' if peak_view else '공지일 후보의 부담을'
+        choices = ('기존 예산으로', '최소 충족 예산으로') if peak_view or operation else (CURRENT, MINIMUM)
+        target = ('같은 공지 후보의 예보와 대응을' if operation else '공지일 후보의 미대응일 농도를'
+                  if peak_view else '공지일 후보의 부담을')
         return 'prompt', (scope.get('budget_issue') or f'총예산을 {limit:,}원까지 검토했습니다. '
                           f'어느 한 금액에서 {target} 비교할까요?'), choices
     status, value, options = resolver(doc, _fixed_choice(scope))
@@ -118,6 +120,10 @@ def resolve(doc, scope, resolver):
             from .forecast_notice_day_question import resolve as resolve_day
 
             report['day_review'] = resolve_day(doc, value, report, focus)
+        if operation:
+            from .forecast_notice_operation_question import resolve as resolve_operation
+
+            report['operation_review'] = resolve_operation(doc, value, report, operation)
     except ValueError as exc:
         return 'prompt', str(exc), ()
     return 'result', report, ()
@@ -127,6 +133,10 @@ def summarize(doc, scope, resolver):
     status, value, _ = resolve(doc, scope, resolver)
     if status == 'prompt':
         return value
+    if 'operation_review' in value:
+        from .forecast_notice_operation_question import summarize as summarize_operation
+
+        return summarize_operation(value['operation_review'])
     if 'day_review' in value:
         from .forecast_notice_day_question import summarize as summarize_day
 
