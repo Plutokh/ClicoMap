@@ -20,6 +20,14 @@ def render():
     cases = load()
     case = st.selectbox('공개 시행 사례', cases, format_func=lambda item: item['name'])
     st.caption(case['implementation'])
+    if case['id'] == 'seoul_green_zone':
+        from .seoul_green_zone_view import render as render_daily
+
+        display = st.segmented_control('서울 사례의 근거', ('단속일 전후 원자료', '서울시 공표 집계'),
+                                       default='단속일 전후 원자료', required=True, label_visibility='collapsed')
+        if display == '단속일 전후 원자료':
+            render_daily()
+            return
     rows = case['series']
     series = st.selectbox('공표 지표', list(rows)) if len(rows) > 1 else next(iter(rows))
     chart = go.Figure(go.Bar(x=case['periods'], y=rows[series], name=series))
