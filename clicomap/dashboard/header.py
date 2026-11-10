@@ -53,8 +53,9 @@ def _render_content(default_mode: str = "Historical", *, compact: bool = False) 
 
     with col_title:
         st.markdown(
-            f'<div class="app-wordmark" style="font-size:23px;font-weight:750;color:{p["text"]};letter-spacing:-.04em;">ClicoMap<span style="color:{p["accent"]};">.</span></div>'
-            f'<div class="app-tagline" style="font-size:12px;color:{p["text_muted"]};">저감대책의 효과와 판단 근거</div>',
+            '<div class="app-brand"><span class="app-mark" aria-hidden="true"></span><div>'
+            f'<div class="app-wordmark" style="font-size:23px;font-weight:750;color:{p["text"]};letter-spacing:-.04em;">ClicoMap</div>'
+            f'<div class="app-tagline" style="font-size:12px;color:{p["text_muted"]};">대기환경 정책 검토</div></div></div>',
             unsafe_allow_html=True,
         )
 

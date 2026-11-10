@@ -1,5 +1,6 @@
 """Compact results for the forecast-agreement dispatch comparison."""
 import csv
+from html import escape
 from io import StringIO
 
 import streamlit as st
@@ -20,6 +21,19 @@ def _method_title(result):
 
 def _time(value):
     return f'{value:.3g}ms' if value is not None else '미측정 포함'
+
+
+def _comparison_table(result, reference):
+    methods = ((_method_title(result), result['stats']),
+               (_short_method(reference['label']), reference['stats']))
+    rows = ''.join(
+        f'<tr><th scope="row">{escape(name)}</th><td>{values["events_served"]}일</td>'
+        f'<td>{values["non_events_served"]}일</td><td>{_won(values["spent_krw"])}</td></tr>'
+        for name, values in methods
+    )
+    st.html('<table class="cw-comparison" aria-label="예보 합의와 단독 대응 비교"><thead><tr>'
+            '<th scope="col">예보 방식</th><th scope="col">고농도 대응</th><th scope="col">평상시 대응</th>'
+            '<th scope="col">모의 집행액</th></tr></thead><tbody>'+rows+'</tbody></table>')
 
 
 def _scope(result):
@@ -76,9 +90,11 @@ def render(doc, choice, seal, context):
     from .conversation_workspace import _queue
 
     identity = _view_identity(seal, choice)
-    title, back = st.columns([3, 2], vertical_alignment='center')
-    title.subheader('예보 합의에 따른 대응')
-    back.button('기존 대응 보기', key='vote_back_' + identity, on_click=_queue, args=(BACK,), width='stretch')
+    with st.container(key='cw_vote_heading'):
+        title, back = st.columns([3, 2], vertical_alignment='center')
+        title.subheader('예보 합의에 따른 대응')
+        with back, st.container(horizontal=True, horizontal_alignment='right'):
+            st.button('기존 대응 보기', key='vote_back_' + identity, on_click=_queue, args=(BACK,))
     st.caption(context)
     status, result, prompts = resolve(doc, choice)
     if status == 'prompt':
@@ -90,19 +106,23 @@ def render(doc, choice, seal, context):
     budget = result if status == 'budget' else None
     result = budget['vote'] if budget is not None else result
     stats = result['stats']
-    st.caption(f'{result["plan"]} · {RESPONSE_RULES[result["rule"]]} · 예산 한도 {_won(result["budget"])} · 관측 고농도일 {stats["observed_events"]}일')
+    st.html('<dl class="cw-facts" aria-label="시행안의 비교 조건">'
+            f'<div><dt>운영 조건</dt><dd>{escape(result["plan"])} · {RESPONSE_RULES[result["rule"]]}</dd></div>'
+            f'<div><dt>총예산 한도</dt><dd>{_won(result["budget"])}</dd></div>'
+            f'<div><dt>관측 고농도일</dt><dd>{stats["observed_events"]}일</dd></div></dl>')
     key = 'vote_reference_' + identity
     selected = baseline(result, choice.get('reference_model'))
-    model = st.selectbox('비교할 단독 예보', result['models'], index=result['models'].index(selected),
-                         format_func=lambda method: _short_method(result['baselines'][method]['label']),
-                         key=key, label_visibility='collapsed', on_change=_remember_reference,
-                         args=(identity, key, result['models']))
+    reference_control, views = (st, None) if budget is not None else st.columns([3, 2], vertical_alignment='center')
+    model = reference_control.selectbox('비교할 단독 예보', result['models'], index=result['models'].index(selected),
+                                        format_func=lambda method: _short_method(result['baselines'][method]['label']),
+                                        key=key, label_visibility='collapsed', on_change=_remember_reference,
+                                        args=(identity, key, result['models']))
     if budget is not None:
         from .forecast_vote_budget_view import render_budget
         render_budget(budget, model, context, identity)
         return
-    focus = st.segmented_control('예보 합의 결과 보기', ('대응·비용', '바뀐 날짜'), default='대응·비용', required=True,
-                                 key='vote_focus_' + identity, label_visibility='collapsed')
+    focus = views.segmented_control('예보 합의 결과 보기', ('대응·비용', '바뀐 날짜'), default='대응·비용', required=True,
+                                    key='vote_focus_' + identity, label_visibility='collapsed')
     reference = result['baselines'][model]
     if focus == '바뀐 날짜':
         rows = differences(result, model)
@@ -116,10 +136,7 @@ def render(doc, choice, seal, context):
         st.download_button('바뀐 날짜 전체 저장', dates_csv(result, model, rows, context),
                            'forecast-vote-dates.csv', 'text/csv', key='vote_dates_' + identity, on_click='ignore')
         return
-    _table([{'방식': name, '고농도 / 평상시': f'{values["events_served"]}일 / {values["non_events_served"]}일',
-             '가정 집행액': _won(values['spent_krw'])}
-            for name, values in ((_method_title(result), stats), (_short_method(reference['label']), reference['stats']))],
-           label='예보 합의와 단독 대응 비교')
+    _comparison_table(result, reference)
     st.caption(f'예보 1회 추론시간 기준 · 합의 {_time(result["timing"])}(개별 중앙값 합) · 단독 {_time(reference["timing"])}')
     st.caption('합의 개수는 조치별 발동 기준을 충족한 예보를 센 값입니다. 대응과 집행액은 보관 예보로 재현했습니다.')
     from clicomap.assistant.forecast_action_rule_question import OPEN as ACTION_RULES
@@ -127,6 +144,6 @@ def render(doc, choice, seal, context):
     save, budget = columns[:2]
     if len(columns) == 3:
         columns[2].button('조치별 기준', key='vote_action_rules_' + identity, on_click=_queue, args=(ACTION_RULES,), width='stretch')
-    save.download_button('개별 예보 결과 저장', summary_csv(result, context), 'forecast-vote-review.csv',
+    save.download_button('비교 CSV 저장', summary_csv(result, context), 'forecast-vote-review.csv',
                          'text/csv', key='vote_export_' + identity, on_click='ignore', width='stretch')
     budget.button('최소 예산 비교', key='vote_budget_open_' + identity, on_click=_queue, args=(OPEN,), width='stretch')

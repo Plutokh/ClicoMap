@@ -285,38 +285,56 @@ def _settings():
 
 
 def _welcome():
-    st.markdown('<div class="cw-hero"><div class="cw-kicker">ClicoMap · 지자체 정책 작업실</div><h1>어떤 미세먼지 정책을 검토할까요?</h1><p>지역과 예산, 시행기간 또는 감축 목표를 알려주세요.<br>필요한 조건을 함께 확인하고 정책 대안을 비교합니다.</p></div>',unsafe_allow_html=True)
+    st.markdown(
+        '<section class="cw-hero" aria-labelledby="cw-start-title">'
+        '<div class="cw-kicker">지자체 정책 검토</div>'
+        '<h1 id="cw-start-title">어떤 미세먼지 정책을 검토할까요?</h1>'
+        '<p>지역과 예산, 기간을 적어주세요. 감축 목표나 비교할 정책이 있다면 함께 알려주세요.</p>'
+        '</section>', unsafe_allow_html=True)
+
+
 def _examples():
     with st.container(key='cw_welcome'):
-        cols=st.columns(2)
+        st.markdown('<h2 class="cw-section-title">예시 질문</h2>',unsafe_allow_html=True)
+        cols=st.columns(2,gap='small')
         for i,(title,question) in enumerate(EXAMPLES):
-            cols[i%len(cols)].button(title,key=f'cw_example_{i}',help=question,on_click=_queue,args=(question,),width='stretch')
-    st.caption('공개 단가를 연결한 자동 배분은 경유버스 장치·LNG 보일러를 비교합니다. 기간별 실행계획에서는 산업·항만 등 직접 입력한 후보도 함께 비교할 수 있습니다.')
-    with st.expander('예시 예산의 참고 자료'):
-        st.markdown('[강남구 2025년 저소득층 보일러 지원](https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313): 확보 예산 3,600만 원, 가구당 지원 60만 원. 교체비 약 90만 원은 별도 총비용 참고치입니다.')
-        st.markdown('[서울시 2025년 운행경유차 배출가스 저감 예산](https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0069927.pdf?time=20260621093830): 서울시 전체 여러 세부사업을 합친 편성액 323억 9,600만 원, 10월 실적 249억 6,300만 원. 특정 자치구·버스 사업비가 아닙니다.')
-        st.markdown('[서울시 2025년 소규모 세탁소 VOC 저감시설](https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0069927.pdf?time=20260621093830): 사업비 4억 8,000만 원 편성(시비 80%·자부담 20%). 지원사업 범위와 실제 집행액은 구분해야 합니다.')
-        st.caption('예시의 5억 원과 연차별 1·2·3억 원은 사업 확대를 검토하기 위한 가상 공공지원 예산입니다. 실제 배정·집행액이 아닙니다. 고농도 이틀 대응에는 연간 예산을 임의 배분하지 않습니다.')
-    st.markdown('<div class="cw-footnote">모르는 값은 비워 두세요. 공개자료·계산값·가정·미확보 항목을 구분해 안내합니다.</div>',unsafe_allow_html=True)
+            cols[i//3].button(title,key=f'cw_example_{i}',help=question,on_click=_queue,args=(question,),width='stretch')
+
+
+def _example_sources():
+    with st.expander('검토 범위와 예시 출처'):
+        scope,sources=st.tabs(['검토 범위','예시 출처'])
+        with scope:
+            st.caption('공개 단가를 연결한 자동 배분은 경유버스 장치·LNG 보일러를 비교합니다. 기간별 실행계획에서는 산업·항만 등 직접 입력한 후보도 함께 비교할 수 있습니다.')
+            _capabilities()
+        with sources:
+            _example_budgets()
+
+
+def _example_budgets():
+    st.markdown('[강남구 2025년 저소득층 보일러 지원](https://www.gangnam.go.kr/board/B_000031/1074206/view.do?mid=ID01_0313): 확보 예산 3,600만 원, 가구당 지원 60만 원. 교체비 약 90만 원은 별도 총비용 참고치입니다.')
+    st.markdown('[서울시 2025년 운행경유차 배출가스 저감 예산](https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0069927.pdf?time=20260621093830): 서울시 전체 여러 세부사업을 합친 편성액 323억 9,600만 원, 10월 실적 249억 6,300만 원. 특정 자치구·버스 사업비가 아닙니다.')
+    st.markdown('[서울시 2025년 소규모 세탁소 VOC 저감시설](https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0069927.pdf?time=20260621093830): 사업비 4억 8,000만 원 편성(시비 80%·자부담 20%). 지원사업 범위와 실제 집행액은 구분해야 합니다.')
+    st.caption('예시의 5억 원과 연차별 1·2·3억 원은 사업 확대를 검토하기 위한 가상 공공지원 예산입니다. 실제 배정·집행액이 아닙니다. 고농도 이틀 대응에는 연간 예산을 임의 배분하지 않습니다.')
 
 
 def _capabilities():
-    with st.expander('어떤 정책과 결과를 검토할 수 있나요?'):
-        for c in CAPABILITIES:
-            st.markdown('**'+c['label']+'** · '+c['description'])
-            st.caption(' / '.join(c['outputs'])+(' · 분야별 조건 화면으로 연결' if c['mode']=='specialist' else ' · 대화에서 조건을 채우면 계산'))
-        st.caption('47개 정책 경로 검토와 현재 실행할 수 있는 계산 모델의 범위는 다릅니다. 연결하지 않은 효과나 건강편익을 임의로 생성하지 않습니다.')
+    for c in CAPABILITIES:
+        st.markdown('**'+c['label']+'** · '+c['description'])
+        st.caption(' / '.join(c['outputs'])+(' · 분야별 조건 화면으로 연결' if c['mode']=='specialist' else ' · 대화에서 조건을 채우면 계산'))
 
 
 def _chat(state):
-    if not state['messages']:_welcome();return
+    if not state['messages']:return
     with st.container(height=320,border=False,key='cw_chat_feed',autoscroll=True):
         transcript=st.session_state.get('cw_open_analysis',{}).get('transcript') if st.session_state.get('cw_open_analysis') else st.session_state.get('cw_transcript')
         results=[state.get('result')]+[h.get('result') for h in state.get('history',[])]
         by_summary={r['summary']:r for r in results if isinstance(r,dict) and r.get('summary')}
         question=''
         for m in (transcript or state['messages']):
-            with st.chat_message(m['role'],avatar=':material/eco:' if m['role']=='assistant' else None):
+            with st.chat_message(m['role']):
+                role='검토 답변' if m['role']=='assistant' else '질문'
+                st.html(f'<div class="cw-message-label">{role}</div>')
                 if m['role']=='assistant':
                     from .answer_presentation import render as render_answer
                     matched=by_summary.get(m['content']) or next((r for text,r in by_summary.items() if m['content'].endswith(text)),None)
@@ -573,14 +591,15 @@ def render():
             st.session_state['assistant_workflow']='기존 정책 분석'
         legacy();return
     with st.container(key='cw_shell'):
-        with st.container(key='cw_toolbar'):
-            left,middle,history,right=st.columns([4.5,1.5,1.5,1.5],vertical_alignment='center')
-        with left:st.markdown('<div class="cw-intro">정책 작업실 · 대화에서 결과까지</div>',unsafe_allow_html=True)
-        with middle:
-            if st.button('새 대화',key='cw_new',icon=':material/add:',width='stretch'):
-                _reset_chat();st.rerun()
-        with history:_history_menu()
-        with right:config,use_ai=_settings()
+        with st.container(key='cw_workbench'):
+            navigation,actions=st.columns([3,2],vertical_alignment='center',gap='small')
+            with actions,st.container(key='cw_toolbar'):
+                new,history,settings=st.columns(3,gap='small')
+                with new:
+                    if st.button('새 대화',key='cw_new',icon=':material/add:',width='stretch'):
+                        _reset_chat();st.rerun()
+                with history:_history_menu()
+                with settings:config,use_ai=_settings()
         if st.session_state.get('cw_history_error'):st.caption(st.session_state['cw_history_error'])
         resources,errors=_resources()
         for err in errors:st.caption(err)
@@ -593,7 +612,8 @@ def render():
         state=archived['state'] if archived else st.session_state['cw_state']
         if archived:
             st.info('과거 분석 기록을 보고 있습니다. 질문을 보내면 이 분석의 조건으로 새 대화를 시작하며 원래 기록은 유지합니다.')
-        st.segmented_control('작업공간',['대화','결과','조건·근거','대기·건강','내일 농도','AI·계산 검증'],required=True,key='cw_view',label_visibility='collapsed',width='stretch')
+        with navigation:
+            st.segmented_control('작업공간',['대화','결과','조건·근거','대기·건강','내일 농도','AI·계산 검증'],required=True,key='cw_view',label_visibility='collapsed')
         view=st.session_state['cw_view']
         if view=='결과':
             if state.get('result'):
@@ -606,9 +626,10 @@ def render():
                 from clicomap.assistant.integrated_policy_tradeoff_question import scope_for
 
                 replay_context=state.get('forecast_context') or {}
-                _result(state['result'],review,resume_policy=bool(state.get('forecast_policy')),tradeoff=scope_for(state['result'],state),
-                    replay_focus=replay_context.get('replay_diagnostics'),replay_comparison=replay_context.get('replay_comparison'),
-                    replay_choice=replay_context.get('replay_choice'),replay_clock=replay_context.get('replay_clock'))
+                with st.container(key='cw_result_body'):
+                    _result(state['result'],review,resume_policy=bool(state.get('forecast_policy')),tradeoff=scope_for(state['result'],state),
+                        replay_focus=replay_context.get('replay_diagnostics'),replay_comparison=replay_context.get('replay_comparison'),
+                        replay_choice=replay_context.get('replay_choice'),replay_clock=replay_context.get('replay_clock'))
             else:st.info('아직 이 질문의 계산 결과가 없습니다. 대화에서 필요한 조건을 정리해 주세요.')
         elif view=='조건·근거':_conditions(state)
         elif view=='대기·건강':
@@ -634,7 +655,12 @@ def render():
                 with st.expander('세부 실행조건을 표로 편집'):
                     render_inputs(state,resources,accept_pathway)
         if not state['messages'] and not archived and view=='대화':
-            _examples();_recent_threads();_capabilities()
+            with st.container(key='cw_start'):
+                introduction,examples=st.columns([5,6],gap='medium',vertical_alignment='center')
+                with introduction:_welcome()
+                with examples:_examples()
+            _recent_threads()
+            _example_sources()
         if state.get('history') and view=='조건·근거':
             with st.expander('이전 계산 기록'):
                 selected=st.selectbox('이전 계산 선택',range(len(state['history'])),format_func=lambda i:f"계산 {state['history'][i]['revision']} · {state['history'][i]['result']['title']}",key='cw_history_select')
@@ -646,7 +672,7 @@ def render():
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else '결과를 본 뒤에도 기간·예산·비교할 정책을 이어서 바꿀 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
         if state.get('route')=='forecast':footnote='보유 날짜의 전망과 관측을 대조합니다. 정책의 예산·시행 조건은 별도로 보존합니다.'
-        if view not in ('내일 농도','대기·건강','AI·계산 검증') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc')):
+        if state['messages'] and view not in ('내일 농도','대기·건강','AI·계산 검증') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc')):
             st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)
@@ -657,5 +683,5 @@ def render():
             st.html(RESULT_FOCUS_SCRIPT.replace('requestAnimationFrame(',marker+'requestAnimationFrame(',1),unsafe_allow_javascript=True)
     # Root-level Streamlit chat input is pinned to the viewport. Evidence and
     # long reports can grow without pushing the composer out of reach.
-    prompt=st.chat_input('지역·예산·기간을 적어주세요. 결과를 본 뒤 조건을 바꿔도 됩니다.',key='cw_message',max_chars=4000)
+    prompt=st.chat_input('지역·예산·기간 또는 바꿀 조건을 적어주세요.',key='cw_message',max_chars=4000)
     if prompt:_send(prompt,resources,config,use_ai)

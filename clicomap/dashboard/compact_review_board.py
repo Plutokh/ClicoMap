@@ -91,12 +91,23 @@ def requirements(review):
     if best is None:status+=' · 목표 충족 판정 보류' if doc['status']=='required_effect_unknown' else ' · 선언한 상한 내 목표 미충족'
     if doc['budget_gap_krw']:status+=' · 입력 예산 부족'
     if not b['complete_menu_optimal']:status+=' · 일부 후보만 평가'
+    targets=[{'물질':row['목표물질'],'목표 감축량 (t)':row['목표_t'],
+              '최소 추정 감축량 (t)':row['계산_최소경우_t'],'판정':row['판정']} for row in b['targets']]
     def plans():
-        _panels([('목표 충족',lambda:_rows(b['targets'])),('필요 대수·지원금',lambda:_rows(b['plans']))],
+        _panels([('목표 충족',lambda:_rows(targets)),('필요 대수·지원금',lambda:_rows(b['plans']))],
             'cw_requirements_details_'+review['result']['seal'],bounded=False)
-    metrics=[('최소 필요 지원예약액','판정 보류' if best is None else number(best['public_cost_krw']/10000)+'만원','연결한 후보·계수·선언한 가정의 설계 비교. 실제 총사업비와 구분합니다.'),
-        ('입력 예산 상한','상한 미설정' if r['budget_krw'] is None else number(r['budget_krw']/10000)+'만원','필요 규모를 역산하며 예산을 임의로 만들지 않습니다.'),
-        ('예산 부족액','판정 보류' if best is None else '상한 미설정' if r['budget_krw'] is None else number(doc['budget_gap_krw']/10000)+'만원','필요 지원액과 선언한 예산의 차이입니다.')]
+    metrics=[('최소 필요 지원예약액','판정 보류' if best is None else number(best['public_cost_krw']/10000)+'만원',
+              '연결한 정책 후보와 입력 조건에 따른 지원액입니다. 총사업비는 근거 탭에서 확인할 수 있습니다.')]
+    if r['budget_krw'] is not None:
+        metrics.extend([
+            ('입력 예산 상한',number(r['budget_krw']/10000)+'만원','검토에 적용한 공공지원금 한도입니다.'),
+            ('예산 부족액','판정 보류' if best is None else number(doc['budget_gap_krw']/10000)+'만원',
+             '필요 지원액과 입력 예산의 차이입니다.'),
+        ])
+    elif targets:
+        target=targets[0]
+        target_value=f'{target["물질"]} {number(target["목표 감축량 (t)"])}t' if len(targets)==1 else f'{len(targets)}종'
+        metrics.append(('감축 목표',target_value,'물질별 목표와 추정 감축량은 아래 표에서 확인할 수 있습니다.'))
     _shell(review,b['region']+' · 목표와 필요 지원규모',status,metrics,[
         ('목표·필요 규모',plans),('9종 공동 물질',lambda:_species(b['effects'],best)),
         ('과거 관측',lambda:_history(review['observations'],'cw_requirements_history_chart')),
