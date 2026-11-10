@@ -8,6 +8,7 @@ from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
 from .forecast_action_rule_replay import CLOCK_LABELS, CUSTOM, archived_clock_models, short_model
 from .forecast_advance_commitment import STATUS
 from .forecast_notice_day_evidence import candidate_replays, replay_case
+from .forecast_notice_clock_day import collect, summarize as summarize_day
 from .forecast_notice_model_evidence import match
 from .forecast_notice_weight_dates import FIELDS
 
@@ -54,7 +55,7 @@ def _meets(ledger, target):
     return ((low is None or ledger['high'] >= low) and (high is None or ledger['ordinary'] <= high))
 
 
-def build(doc, current, report, case, selected, action, mode):
+def build(doc, current, report, case, selected, action, mode, *, evidence_day=None):
     options = current['notice_day_context']
     change = counterfactual(options['action_clocks'], current['terms'], action, mode)
     if 'prompt' in change:
@@ -68,9 +69,10 @@ def build(doc, current, report, case, selected, action, mode):
     observations = report['observations']
     target = report['settings'].min_high, report['settings'].max_ordinary
     cases, changed = [], []
-    for model, before, base, revisions in candidate_replays(doc, current, report, case, selected):
+    baseline = candidate_replays(doc, current, report, case, selected, evidence_day=evidence_day)
+    for model, before, base, revisions in baseline:
         after, alt, alt_revisions = replay_case(doc, current, report, case, dict.fromkeys(change['clocks'], model),
-                                                change['clocks'], change['terms'])
+                                                change['clocks'], change['terms'], evidence_day=evidence_day)
         if before['budget_request'] != after['budget_request'] or alt['observed_high_days'] != report['high']:
             raise ValueError('두 시행안의 예산과 평가 기준이 일치하지 않습니다.')
         a = _proof(before, base, revisions, observations, model)
@@ -80,6 +82,8 @@ def build(doc, current, report, case, selected, action, mode):
         cases.append(dict(model=model, name=short_model(model), before=_compact(base), after=_compact(alt),
                           gained=len(new_high-old_high), lost=len(old_high-new_high),
                           meets_before=_meets(base,target), meets_after=_meets(alt,target)))
+        if evidence_day:
+            cases[-1]['day_records'] = collect(dict(before=a, after=b), evidence_day)
         for key, item in a.items():
             other = b[key]
             if _change(item) != _change(other):
@@ -88,6 +92,7 @@ def build(doc, current, report, case, selected, action, mode):
     changed.sort(key=lambda item: (not item['high'], item['day'], item['action'], item['model']))
     return dict(case=case['index'], budget=report['budget'], high=report['high'], action=action, mode=mode, models=cases,
                 changed=changed, recheck=current['recheck'], has_target=any(value is not None for value in target),
+                evidence_day=evidence_day, day_observed=observations[evidence_day][0] if evidence_day else None,
                 **{key: value for key, value in change.items() if key not in ('clocks', 'terms')})
 
 
@@ -100,6 +105,8 @@ def describe(report):
 def summarize(report):
     if 'prompt' in report:
         return report['prompt']
+    if report.get('evidence_day'):
+        return summarize_day(report)
     if report.get('joint'):
         from .forecast_notice_joint_clock import summarize as summarize_joint
 

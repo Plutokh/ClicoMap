@@ -91,6 +91,26 @@ def test_four_scenarios_under_the_same_budget_support_chat_and_a_single_result_s
             item['scenarios'][scenario] for item in report['models']]
     assert ask(joint,BACK)['forecast_context']['replay_choice']==origin
 
+    detail = ask(joint,'비선형 회귀에서 2월 14일 도로 살수는 왜 예산이 부족했어?')
+    day_choice = detail['forecast_context']['replay_choice']
+    assert day_choice['clock_origin']==origin and day_choice['clock_scope']['notice_amount']=='current'
+    assert '두 조치 함께' in detail['messages'][-1]['content']
+    assert '4,000,000원이 필요했고 3,000,000원을 쓸 수' in detail['messages'][-1]['content']
+    _, focused, _ = resolve(doc,day_choice['clock_scope'],resolver)
+    day_review = focused['clock_review']
+    assert day_review['evidence_day']=='2026-02-14'
+    assert [m['scenarios'] for m in day_review['models']]==[m['scenarios'] for m in report['models']]
+    for model in day_review['models']:
+        assert set(model['day_records']['water'])==set(SCENARIOS)
+    prior = ask(detail,'기존안에서 그날은 왜 시행하지 않았어?')
+    assert '4,000,000원이 필요했고 0원을 쓸 수' in prior['messages'][-1]['content']
+    assert ask(detail,'시점 비교 요약으로 돌아가기')['forecast_context']['replay_choice']==choice
+    missing = ask(joint,'그날은 왜 시행하지 않았어?')
+    assert '어느 날' in missing['messages'][-1]['content']
+    picked = ask(missing,'2월 14일')
+    assert picked['forecast_context']['replay_choice']['clock_scope']['notice_clock']['day_focus']['parts']==[2,14]
+    assert detail['result']==saved and detail['revision']==revision
+
     rows = list(csv.DictReader(StringIO(export(report).decode('utf-8-sig'))))
     totals = [row for row in rows if row['범위']=='요약']
     assert len(totals)==10 and all(row['총예산(원)']=='500000000' for row in totals)

@@ -5,6 +5,7 @@ from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
 from clicomap.reporting.forecast_action_rule_replay import short_model
 from clicomap.reporting.forecast_notice_clock import build
 
+from . import forecast_notice_clock_day_question as clock_day
 from .forecast_operation_question import _ONLY_PAIR
 from .forecast_uncertainty_intake import models as find_models
 
@@ -54,18 +55,21 @@ def requested(text, previous):
     operation = origin['forecast_operation_pair']
     old = active['notice_clock'] if active else dict(case=operation.get('case'), models=operation['models'],
                                                     action=None, mode=None)
-    single = {key: value for key, value in old.items() if key not in ('joint','actions')}
-    if text == JOINT:
-        settings = dict(old, joint=True, actions=[], action=None)
+    overview = {key: value for key, value in old.items() if key != 'day_focus'}
+    single = {key: value for key, value in overview.items() if key not in ('joint','actions')}
+    if active and text == clock_day.BACK and old.get('day_focus'):
+        settings = overview
+    elif text == JOINT:
+        settings = dict(overview, joint=True, actions=[], action=None)
     elif match := _JOINT_REQUEST.fullmatch(text):
         kind = match['kind']
         mode = 'observation' if kind.startswith('예보') else 'commitment' if kind.startswith('예약') else old['mode']
-        settings = dict(old, joint=True, actions=_pair(match), action=None, mode=mode)
+        settings = dict(overview, joint=True, actions=_pair(match), action=None, mode=mode)
     elif active and old.get('joint') and (match := _PAIR_ONLY.fullmatch(text.removeprefix('시점 비교 조치: '))):
         settings = dict(old, actions=_pair(match))
     elif match := _AMBIGUOUS.fullmatch(text):
         selected = _ACTIONS.get(match['action'])
-        settings = dict(single if selected else old, mode=None, action=selected or old.get('action'))
+        settings = dict(single if selected else overview, mode=None, action=selected or old.get('action'))
     elif match := _DIRECT.fullmatch(text):
         settings = dict(single, mode=MODES[match['request']], action=_ACTIONS[match['action']])
     elif match := _OBSERVE.fullmatch(text):
@@ -89,6 +93,10 @@ def requested(text, previous):
         if not chosen:
             return None
         settings = dict(old, models=chosen)
+        if old.get('day_focus'):
+            settings['day_focus'] = dict(old['day_focus'], model=None)
+    elif active and (focus := clock_day.requested(text, old.get('day_focus'))):
+        settings = dict(old, day_focus=focus)
     else:
         return None
     scope = dict(active or origin['notice_scope'])
@@ -125,21 +133,36 @@ def resolve(doc, current, report, settings):
     if not selected or not set(selected) <= set(options):
         return dict(prompt='관측 시점을 비교할 예보를 골라 주세요.', options=options, case=candidate)
     target = pair if joint else action
-    key = (number, tuple(selected), target, mode)
+    day = None
+    if focus := settings.get('day_focus'):
+        if not (observations := report.get('observations')):
+            return dict(prompt='현재 시점 비교에는 날짜별 관측과 판단 기록이 없습니다.', case_info=candidate)
+        day, prompt, options = clock_day.select_day(observations, focus)
+        if prompt:
+            return dict(prompt=prompt, choices=options, case_info=candidate)
+        side = clock_day.variant_for(focus, joint, target)
+        if side is None:
+            return dict(prompt='현재 시점 비교에서 계산한 변경안의 날짜를 알려주세요.', case_info=candidate)
+        if focus['action'] and focus['action'] not in actions:
+            return dict(prompt='현재 시행안에 포함된 조치의 날짜를 알려주세요.', case_info=candidate)
+        if focus['model'] and focus['model'] not in selected:
+            return dict(prompt='현재 시점 비교에 있는 예보로 날짜를 확인해 주세요.', options=selected, case_info=candidate)
+        focus = dict(focus, side=side)
+    key = (number, tuple(selected), target, mode, day)
     cached = current.get('_notice_clock')
     if cached is None or cached[0] != key:
         if joint:
             from clicomap.reporting.forecast_notice_joint_clock import build as build_joint
 
-            result = build_joint(doc, current, report, candidate, selected, target, mode)
+            result = build_joint(doc, current, report, candidate, selected, target, mode, evidence_day=day)
         else:
-            result = build(doc, current, report, candidate, selected, target, mode)
+            result = build(doc, current, report, candidate, selected, target, mode, evidence_day=day)
         cached = key, result
         current['_notice_clock'] = cached
     result = cached[1]
     if result.get('both'):
         result = dict(result, commands=tuple(label for label, value in MODES.items() if value == 'both'))
-    return dict(result, case_info=candidate)
+    return dict(result, case_info=candidate, day_focus=focus)
 
 
 def model_command(model):

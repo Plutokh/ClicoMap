@@ -14,9 +14,10 @@ def _dates(model, names, identity):
     if not rows:
         st.info('시행 판정·집행·환급이 달라진 날짜가 없습니다.')
         return
+    widget = 'notice_joint_clock_date_' + identity
     index = st.selectbox('달라진 날짜와 조치', range(len(rows)),
                          format_func=lambda i: f'{rows[i]["day"]} · {RESPONSE_ACTIONS[rows[i]["action"]]}',
-                         label_visibility='collapsed', key='notice_joint_clock_date_' + identity)
+                         label_visibility='collapsed', key=widget)
     item = rows[index]
     st.caption(f'{item["day"]} 관측 {item["observed"]:.1f}µg/m³ · {"고농도일" if item["high"] else "평상시"}')
     records = []
@@ -25,6 +26,11 @@ def _dates(model, names, identity):
         records.append({'변경안': names[key], '확정일 / 관측일': f'{row["decision_day"]} / {row["as_of"]}',
                         '판정': STATUS[row['status']], '순집행액': _won(row['spent_krw'])})
     _table(records, label='네 시점 조합의 날짜별 시행과 집행')
+    from .conversation_workspace import _queue
+    from .forecast_notice_clock_day_view import queue_selection
+
+    st.button('이날 판단 근거', on_click=queue_selection, args=(widget, rows, _queue, model['name']),
+              key='notice_joint_day_open_' + identity)
 
 
 def render(report, identity):

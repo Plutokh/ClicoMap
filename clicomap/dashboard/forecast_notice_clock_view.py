@@ -2,6 +2,7 @@
 import streamlit as st
 
 from clicomap.assistant.forecast_notice_clock_question import BACK, model_command, pair_command
+from clicomap.assistant.forecast_notice_clock_day_question import BACK as DAY_BACK
 from clicomap.assistant.forecast_notice_response_weight_input import resolve
 from clicomap.planning.documents import fingerprint
 from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
@@ -19,7 +20,7 @@ def _submit_pair(key, queue):
 
 
 def _actions(value, identity, queue):
-    if value.get('candidates'):
+    if value.get('candidates') or value.get('choices'):
         _choose(value, identity, queue)
         return
     st.info(value['prompt'])
@@ -36,14 +37,15 @@ def _actions(value, identity, queue):
                   on_click=queue, args=(label,))
 
 
-def _dates(report, identity):
+def _dates(report, identity, queue):
     changes = report['changed']
     if not changes:
         st.info('시행 판정·집행·환급이 달라진 날짜가 없습니다.')
         return
+    widget = 'notice_clock_date_' + identity
     index = st.selectbox('달라진 날짜와 조치', range(len(changes)),
                          format_func=lambda i: f'{changes[i]["day"]} · {RESPONSE_ACTIONS[changes[i]["action"]]} · {changes[i]["model"]}',
-                         label_visibility='collapsed', key='notice_clock_date_' + identity)
+                         label_visibility='collapsed', key=widget)
     item = changes[index]
     st.caption(f'{item["day"]} 관측 {item["observed"]:.1f}µg/m³ · {"고농도일" if item["high"] else "평상시"}')
     records = []
@@ -53,6 +55,10 @@ def _dates(report, identity):
         records.append({'조건': label, '확정일 / 관측일': f'{row["decision_day"]} / {row["as_of"]}',
                         '예보값': f'{part["signal"]:.1f}', '판정': STATUS[row['status']], '순집행액': _won(row['spent_krw'])})
     _table(records, label='시점 변경 전후의 조치 판정과 비용')
+    from .forecast_notice_clock_day_view import queue_selection
+
+    st.button('이날 판단 근거', on_click=queue_selection, args=(widget, changes, queue),
+              key='notice_clock_day_open_' + identity)
 
 
 def render(doc, choice, seal):
@@ -63,7 +69,9 @@ def render(doc, choice, seal):
     identity = seal[:12] + fingerprint(scope)[:8]
     title, back = st.columns([3, 2], vertical_alignment='center')
     title.subheader('판단 시점을 바꾸면')
-    back.button('예보 비교로', on_click=_queue, args=(BACK,), key='notice_clock_back_' + identity)
+    focus = scope.get('notice_clock', {}).get('day_focus')
+    back.button('시점 비교 요약으로' if focus else '예보 비교로', on_click=_queue,
+                args=(DAY_BACK if focus else BACK,), key='notice_clock_back_' + identity)
     st.caption(f'{doc["region_name"]} · {doc["start"]}–{doc["end"]}')
     status, value, commands = resolve(doc, scope, _resolve_view)
     if status == 'prompt':
@@ -75,6 +83,11 @@ def render(doc, choice, seal):
     if 'prompt' in report:
         _actions(report, identity, _queue)
         return
+    if report.get('evidence_day'):
+        from .forecast_notice_clock_day_view import render as render_day
+
+        render_day(report, identity)
+        return
     if report.get('joint'):
         from .forecast_notice_joint_clock_view import render as render_joint
 
@@ -85,7 +98,7 @@ def render(doc, choice, seal):
     panel = st.segmented_control('시점 비교 보기', ('대응·비용', '달라진 날'), default='대응·비용',
                                  label_visibility='collapsed', key='notice_clock_panel_' + identity)
     if panel == '달라진 날':
-        _dates(report, identity)
+        _dates(report, identity, _queue)
     else:
         rows = []
         for model in report['models']:

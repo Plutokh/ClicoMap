@@ -8,6 +8,7 @@ from .forecast_action_rule_replay import archived_clock_models, short_model
 from .forecast_advance_commitment import STATUS
 from .forecast_notice_clock import _change, _compact, _meets, _proof, counterfactual
 from .forecast_notice_day_evidence import candidate_replays, replay_case
+from .forecast_notice_clock_day import collect
 
 
 SCENARIOS = ('base', 'first', 'second', 'joint')
@@ -43,7 +44,7 @@ def _changes(current, pair, mode):
     return dict(variants=variants, timings=timings)
 
 
-def build(doc, current, report, case, selected, pair, mode):
+def build(doc, current, report, case, selected, pair, mode, *, evidence_day=None):
     change = _changes(current, pair, mode)
     if 'prompt' in change:
         return change
@@ -59,11 +60,13 @@ def build(doc, current, report, case, selected, pair, mode):
     observations = report['observations']
     target = report['settings'].min_high, report['settings'].max_ordinary
     models = []
-    for model, comparison, baseline, revisions in candidate_replays(doc, current, report, case, selected):
+    baseline_runs = candidate_replays(doc, current, report, case, selected, evidence_day=evidence_day)
+    for model, comparison, baseline, revisions in baseline_runs:
         ledgers = {'base': baseline}
         proof = {'base': _proof(comparison, baseline, revisions, observations, model)}
         for scenario, (clocks, terms) in variants.items():
-            other, ledger, revised = replay_case(doc, current, report, case, dict.fromkeys(clocks, model), clocks, terms)
+            other, ledger, revised = replay_case(doc, current, report, case, dict.fromkeys(clocks, model), clocks, terms,
+                                                 evidence_day=evidence_day)
             if other['budget_request'] != comparison['budget_request'] or ledger['observed_high_days'] != report['high']:
                 raise ValueError('두 조치 비교에는 같은 예산과 날짜별 관측이 필요합니다.')
             ledgers[scenario] = ledger
@@ -79,9 +82,12 @@ def build(doc, current, report, case, selected, pair, mode):
         changed.sort(key=lambda row: (not row['high'], row['day'], row['action']))
         models.append(dict(model=model, name=short_model(model), scenarios=summary, goals=goals,
                            interaction=interaction(summary), changed=changed))
+        if evidence_day:
+            models[-1]['day_records'] = collect(proof, evidence_day)
     return dict(joint=True, actions=pair, mode=mode, case=case['index'], budget=report['budget'], models=models,
                 timings=change['timings'], high=report['high'], has_target=any(value is not None for value in target),
-                recheck=current['recheck'])
+                recheck=current['recheck'], evidence_day=evidence_day,
+                day_observed=observations[evidence_day][0] if evidence_day else None)
 
 
 def summarize(report):
