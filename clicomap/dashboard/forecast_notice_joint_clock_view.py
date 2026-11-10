@@ -3,10 +3,11 @@ import streamlit as st
 
 from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
 from clicomap.reporting.forecast_advance_commitment import STATUS
-from clicomap.reporting.forecast_notice_clock import MODE_LABELS, describe
+from clicomap.reporting.forecast_notice_clock import MODE_LABELS, describe, episode_labels
 from clicomap.reporting.forecast_notice_joint_clock import SCENARIOS, export, labels
 
 from .forecast_policy_budget_view import _table, _won
+from .forecast_episode_response_view import render as render_episodes
 
 
 def _dates(model, names, identity):
@@ -33,7 +34,7 @@ def _dates(model, names, identity):
               key='notice_joint_day_open_' + identity)
 
 
-def render(report, identity):
+def render(report, identity, context=''):
     names = labels(report)
     st.caption(f'{MODE_LABELS[report["mode"]]} · 같은 지급일과 중단 공지')
     models = {row['model']: row for row in report['models']}
@@ -46,8 +47,13 @@ def render(report, identity):
         chosen = first
         right = st
     model = models[chosen or first]
-    panel = right.segmented_control('조합 결과', ('조합 비교', '달라진 날'), default='조합 비교',
+    panels = ('조합 비교', '고농도 흐름', '달라진 날') if 'episodes' in report else ('조합 비교', '달라진 날')
+    default = '고농도 흐름' if report.get('episode_view') and 'episodes' in report else '조합 비교'
+    panel = right.segmented_control('조합 결과', panels, default=default,
                                     label_visibility='collapsed', key='notice_joint_clock_panel_' + identity)
+    if panel == '고농도 흐름':
+        render_episodes(report['episodes'], episode_labels(report, model['model']), context, report['budget'], identity)
+        return
     if panel == '달라진 날':
         _dates(model, names, identity + model['model'])
     else:

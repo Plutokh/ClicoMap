@@ -90,6 +90,18 @@ def test_four_scenarios_under_the_same_budget_support_chat_and_a_single_result_s
         assert [item['after'] for item in evidence['clock_review']['models']]==[
             item['scenarios'][scenario] for item in report['models']]
     assert ask(joint,BACK)['forecast_context']['replay_choice']==origin
+    episodes = ask(joint,'고농도 첫날과 이틀 안 대응을 비교해줘')
+    episode_choice = episodes['forecast_context']['replay_choice']
+    assert episode_choice['clock_origin'] == origin
+    assert episode_choice['clock_scope']['notice_clock']['episode_view']
+    assert episodes['result'] == saved and episodes['revision'] == revision
+    assert '두 조치 함께' in episodes['messages'][-1]['content']
+    assert '이틀 안 대응' in episodes['messages'][-1]['content']
+    _, episode_value, _ = resolve(doc, episode_choice['clock_scope'], resolver)
+    episode_report = episode_value['clock_review']
+    assert episode_report['episodes']['totals'] == dict(first=10, within_two=10, continued=15)
+    assert episode_report['episodes']['cases']['timestral_pm:base'] == dict(first=1, within_two=4, continued=8)
+    assert episode_report['episodes']['cases']['boosted_pm:base'] == dict(first=2, within_two=5, continued=8)
 
     detail = ask(joint,'비선형 회귀에서 2월 14일 도로 살수는 왜 예산이 부족했어?')
     day_choice = detail['forecast_context']['replay_choice']
@@ -120,10 +132,14 @@ def test_four_scenarios_under_the_same_budget_support_chat_and_a_single_result_s
 
     app = AppTest.from_string('import streamlit as st\n'
                               'from clicomap.dashboard.forecast_notice_joint_clock_view import render\n'
-                              'render(st.session_state.report, "clock")',default_timeout=60)
+                              'render(st.session_state.report, "clock", "당진")',default_timeout=60)
     app.session_state['report'] = report
     app.run()
     assert not app.exception and len(app.dataframe[0].value)==4
     assert [button.label for button in app.get('download_button')]==['시점 조합 CSV']
     app.segmented_control[1].set_value('달라진 날').run()
     assert not app.exception and len(app.dataframe[0].value)==4
+    app.session_state['report'] = episode_report
+    app.segmented_control[1].set_value('고농도 흐름').run()
+    assert not app.exception and app.dataframe[0].value['첫날 대응'].iloc[0]=='1/10'
+    assert [button.label for button in app.get('download_button')]==['고농도 날짜 근거 CSV']

@@ -7,6 +7,7 @@ from clicomap.planning.forecast_replay_changes import scenario_key
 from clicomap.planning.regional_forecast_focus import METHODS
 
 from .forecast_action_rule_replay import short_model
+from .forecast_episode_response import build as episode_response
 from .forecast_paired_uncertainty import build as differences, validate_pair
 
 
@@ -101,9 +102,10 @@ def build(doc, pair, index=0):
     high = sum(row['high'] for row in days)
     timing = {item['model']: item['single_median_ms'] for item in doc['cost']['records']
               if item['horizon'] == doc['input_clock']['horizon']}
-    cases = []
+    cases, responses = [], {}
     for position, scenario in enumerate(group['alternatives']):
         method = scenario['model']
+        responses[method] = {row['day'] for row in days if row['alternatives'][position]['responded']}
         served = sum(row['high'] and row['alternatives'][position]['responded'] for row in days)
         ordinary = sum(not row['high'] and row['alternatives'][position]['responded'] for row in days)
         spent = sum(row['alternatives'][position]['spent_krw'] for row in days)
@@ -120,7 +122,8 @@ def build(doc, pair, index=0):
     if first_only - second_only != cases[0]['served'] - cases[1]['served']:
         raise ValueError('달라진 날짜와 고농도 대응일 차이가 일치하지 않습니다.')
     evidence = differences(dict(doc, daily=[dict(row, selected=True) for row in archived], focus={'measure': 'error'}), pair)
-    return dict(group=group['title'], budget=budget, high=high, days=len(days), cases=cases, changed=changed,
+    episodes = episode_response(doc, {row['day']: (row['observed'], row['high']) for row in days}, responses)
+    return dict(group=group['title'], budget=budget, high=high, days=len(days), cases=cases, changed=changed, episodes=episodes,
                 first_only=first_only, second_only=second_only, evidence=evidence)
 
 

@@ -13,6 +13,7 @@ from clicomap.reporting.forecast_paired_uncertainty import NOTE, table
 
 from .forecast_notice_day_view import _cash_row, _choose, _signal_row, case_label
 from .forecast_operation_view import PANELS, _pick_models
+from .forecast_episode_response_view import render as render_episodes
 from .forecast_policy_budget_view import _table, _won
 
 
@@ -85,7 +86,7 @@ def render(doc, choice, seal):
     if 'prompt' in review:
         _choose(review, identity, _queue)
         if review.get('options'):
-            _pick_models(review, identity, _queue)
+            _pick_models(review, identity, _queue, choice['forecast_operation_pair']['view'])
         elif review.get('expand'):
             st.button('공지 후보를 예보별로 계산', on_click=_queue, args=(EXPAND,), key='notice_operation_expand_' + identity)
         return
@@ -94,15 +95,20 @@ def render(doc, choice, seal):
     if report['recheck']:
         times.append('재확인 전날')
     st.caption('사용 예보 · ' + ' / '.join(times))
-    controls, selector = st.columns([4, 2], vertical_alignment='center')
     settings = choice['forecast_operation_pair']
     default = settings['view']
-    panel = controls.segmented_control('공지 후보 비교 보기', tuple(PANELS), default=default, format_func=PANELS.get,
-                                       label_visibility='collapsed', key='notice_operation_panel_' + identity) or default
-    with selector.popover('비교 옵션'):
-        st.button('한 조치의 판단 시점', on_click=_queue, args=(CLOCK_COMPARE,), key='notice_operation_clock_compare_' + identity)
-        st.button('두 조치의 판단 시점', on_click=_queue, args=(JOINT,), key='notice_operation_joint_clock_' + identity)
-        _choose(dict(prompt='같은 예산에서 다른 공지일 후보 보기', candidates=review['candidates']), identity, _queue)
+    with st.container(key='cw_operation_controls'):
+        controls, selector = st.columns([4, 2], vertical_alignment='center')
+        panel = controls.segmented_control('공지 후보 비교 보기', tuple(PANELS), default=default, format_func=PANELS.get,
+                                           label_visibility='collapsed', key='notice_operation_panel_' + identity) or default
+        with selector.popover('비교 옵션'):
+            st.button('한 조치의 판단 시점', on_click=_queue, args=(CLOCK_COMPARE,), key='notice_operation_clock_compare_' + identity)
+            st.button('두 조치의 판단 시점', on_click=_queue, args=(JOINT,), key='notice_operation_joint_clock_' + identity)
+            _choose(dict(prompt='같은 예산에서 다른 공지일 후보 보기', candidates=review['candidates']), identity, _queue)
+    if panel == 'episodes':
+        names = {row['model']: row['name'] for row in report['cases']}
+        render_episodes(report['episodes'], names, f'{context} · 후보 {report["case"]}번', report['budget'], identity)
+        return
     if panel == 'skill':
         _skill(report, identity, settings)
     elif panel == 'dates':

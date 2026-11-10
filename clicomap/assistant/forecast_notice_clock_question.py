@@ -6,7 +6,7 @@ from clicomap.reporting.forecast_action_rule_replay import short_model
 from clicomap.reporting.forecast_notice_clock import build
 
 from . import forecast_notice_clock_day_question as clock_day
-from .forecast_operation_question import _ONLY_PAIR
+from .forecast_operation_question import _ONLY_PAIR, _UNKNOWN, episode_request
 from .forecast_uncertainty_intake import models as find_models
 
 
@@ -95,6 +95,13 @@ def requested(text, previous):
         settings = dict(old, models=chosen)
         if old.get('day_focus'):
             settings['day_focus'] = dict(old['day_focus'], model=None)
+    elif active and episode_request(text):
+        settings = dict(overview, episode_view=True)
+        named, _ = find_models(text)
+        if _UNKNOWN.search(text):
+            settings['models'] = []
+        elif set(named) - set(old['models']):
+            settings['models'] = named
     elif active and (focus := clock_day.requested(text, old.get('day_focus'))):
         settings = dict(old, day_focus=focus)
     else:
@@ -150,7 +157,7 @@ def resolve(doc, current, report, settings):
         focus = dict(focus, side=side)
     key = (number, tuple(selected), target, mode, day)
     cached = current.get('_notice_clock')
-    if cached is None or cached[0] != key:
+    if cached is None or cached[0] != key or not ({'episodes', 'prompt'} & cached[1].keys()):
         if joint:
             from clicomap.reporting.forecast_notice_joint_clock import build as build_joint
 
@@ -162,7 +169,7 @@ def resolve(doc, current, report, settings):
     result = cached[1]
     if result.get('both'):
         result = dict(result, commands=tuple(label for label, value in MODES.items() if value == 'both'))
-    return dict(result, case_info=candidate, day_focus=focus)
+    return dict(result, case_info=candidate, day_focus=focus, episode_view=bool(settings.get('episode_view')))
 
 
 def model_command(model):

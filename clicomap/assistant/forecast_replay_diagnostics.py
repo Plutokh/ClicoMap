@@ -72,6 +72,12 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
         resolver = action_rule.resolve if action_review_resolver is None else action_review_resolver
         scope = timing['clock_scope']
         document = result['document']
+        if scope.get('notice_clock', {}).get('episode_view'):
+            from .regional_forecast_intake import resolve_region
+
+            region, issue = resolve_region(text, resources.get('regions', []))
+            if issue or region and region != document['region']:
+                return None
         scope = notice_weights.prepare(document, scope, scope['previous_choice'], scope, resolver)
         answer = notice_weights.summarize(document, scope, resolver)
         return _view(state, text, answer, choice=dict(timing, clock_scope=scope))

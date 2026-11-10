@@ -6,6 +6,7 @@ from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
 
 from .forecast_action_rule_replay import archived_clock_models, short_model
 from .forecast_advance_commitment import STATUS
+from .forecast_episode_response import build as episode_response, response_dates
 from .forecast_notice_clock import _change, _compact, _meets, _proof, counterfactual
 from .forecast_notice_day_evidence import candidate_replays, replay_case
 from .forecast_notice_clock_day import collect
@@ -59,7 +60,7 @@ def build(doc, current, report, case, selected, pair, mode, *, evidence_day=None
                     options=tuple(row['model'] for row in case['forecasts'] if row['model'] in eligible))
     observations = report['observations']
     target = report['settings'].min_high, report['settings'].max_ordinary
-    models = []
+    models, responses = [], {}
     baseline_runs = candidate_replays(doc, current, report, case, selected, evidence_day=evidence_day)
     for model, comparison, baseline, revisions in baseline_runs:
         ledgers = {'base': baseline}
@@ -72,6 +73,7 @@ def build(doc, current, report, case, selected, pair, mode, *, evidence_day=None
             ledgers[scenario] = ledger
             proof[scenario] = _proof(other, ledger, revised, observations, model)
         summary = {key: _compact(ledger) for key, ledger in ledgers.items()}
+        responses.update({f'{model}:{key}': response_dates(values) for key, values in proof.items()})
         goals = {key: _meets(ledger, target) for key, ledger in ledgers.items()}
         changed = []
         for (day, action), first in proof['base'].items():
@@ -86,7 +88,7 @@ def build(doc, current, report, case, selected, pair, mode, *, evidence_day=None
             models[-1]['day_records'] = collect(proof, evidence_day)
     return dict(joint=True, actions=pair, mode=mode, case=case['index'], budget=report['budget'], models=models,
                 timings=change['timings'], high=report['high'], has_target=any(value is not None for value in target),
-                recheck=current['recheck'], evidence_day=evidence_day,
+                recheck=current['recheck'], evidence_day=evidence_day, episodes=episode_response(doc, observations, responses),
                 day_observed=observations[evidence_day][0] if evidence_day else None)
 
 

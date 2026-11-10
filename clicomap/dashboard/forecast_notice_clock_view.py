@@ -7,10 +7,11 @@ from clicomap.assistant.forecast_notice_response_weight_input import resolve
 from clicomap.planning.documents import fingerprint
 from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
 from clicomap.reporting.forecast_advance_commitment import STATUS
-from clicomap.reporting.forecast_notice_clock import MODE_LABELS, describe, export
+from clicomap.reporting.forecast_notice_clock import MODE_LABELS, describe, episode_labels, export
 
 from .forecast_notice_day_view import _choose, case_label
 from .forecast_policy_budget_view import _table, _won
+from .forecast_episode_response_view import render as render_episodes
 
 
 def _submit_pair(key, queue):
@@ -72,7 +73,8 @@ def render(doc, choice, seal):
     focus = scope.get('notice_clock', {}).get('day_focus')
     back.button('시점 비교 요약으로' if focus else '예보 비교로', on_click=_queue,
                 args=(DAY_BACK if focus else BACK,), key='notice_clock_back_' + identity)
-    st.caption(f'{doc["region_name"]} · {doc["start"]}–{doc["end"]}')
+    context = f'{doc["region_name"]} · {doc["start"]}–{doc["end"]}'
+    st.caption(context)
     status, value, commands = resolve(doc, scope, _resolve_view)
     if status == 'prompt':
         _actions(dict(prompt=value, commands=commands), identity, _queue)
@@ -83,6 +85,7 @@ def render(doc, choice, seal):
     if 'prompt' in report:
         _actions(report, identity, _queue)
         return
+    context += f' · 공지 후보 {report["case"]}번 · {MODE_LABELS[report["mode"]]}'
     if report.get('evidence_day'):
         from .forecast_notice_clock_day_view import render as render_day
 
@@ -91,12 +94,17 @@ def render(doc, choice, seal):
     if report.get('joint'):
         from .forecast_notice_joint_clock_view import render as render_joint
 
-        render_joint(report, identity)
+        render_joint(report, identity, context)
         return
     before, after = describe(report)
     st.caption(f'{RESPONSE_ACTIONS[report["action"]]} · {MODE_LABELS[report["mode"]]} · {before} → {after}')
-    panel = st.segmented_control('시점 비교 보기', ('대응·비용', '달라진 날'), default='대응·비용',
+    panels = ('대응·비용', '고농도 흐름', '달라진 날') if 'episodes' in report else ('대응·비용', '달라진 날')
+    default = '고농도 흐름' if report.get('episode_view') and 'episodes' in report else '대응·비용'
+    panel = st.segmented_control('시점 비교 보기', panels, default=default,
                                  label_visibility='collapsed', key='notice_clock_panel_' + identity)
+    if panel == '고농도 흐름':
+        render_episodes(report['episodes'], episode_labels(report), context, report['budget'], identity)
+        return
     if panel == '달라진 날':
         _dates(report, identity, _queue)
     else:

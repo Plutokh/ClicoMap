@@ -134,6 +134,10 @@ def inject():
     [class*="st-key-cw_compact_panel_"]>[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]) {{overflow:hidden;}}
     [data-testid="stElementContainer"]:has(.cw-tradeoff-mobile) {{display:none;}}
     @media(max-width:600px){{
+      .st-key-cw_operation_controls [data-testid="stColumn"]:first-child {{flex:1 1 auto!important;}}
+      .st-key-cw_operation_controls [data-testid="stColumn"]:last-child {{flex:0 0 auto!important;}}
+      .st-key-cw_operation_controls [role="radio"] {{padding-inline:4px;}}
+      .st-key-cw_operation_controls [role="radio"] p {{font-size:11px;}}
       .st-key-cw_tradeoff_grid,.st-key-cw_replay_model_grid,.st-key-cw_replay_choice_grid,.st-key-cw_replay_rank_grid,.st-key-cw_replay_budget_grid {{display:none;}}
       .cw-replay-choice-mobile {{max-height:155px;overflow-y:auto;}}
       [data-testid="stElementContainer"]:has(.cw-tradeoff-mobile) {{display:block;}}

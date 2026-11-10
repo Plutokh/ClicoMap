@@ -6,6 +6,7 @@ from clicomap.planning.forecast_decision import RESPONSE_ACTIONS, RESPONSE_RULES
 
 from .forecast_action_rule_replay import short_model
 from .forecast_advance_commitment import STATUS
+from .forecast_episode_response import build as episode_response, response_dates
 from .forecast_notice_day_evidence import candidate_replays
 from .forecast_notice_model_evidence import append, match
 from .forecast_notice_weight_dates import FIELDS
@@ -40,7 +41,7 @@ def build(doc, current, report, case, pair):
     clocks = current['notice_day_context']['action_clocks']
     horizons = set(clocks.values()) | ({1} if current['recheck'] else set())
     skill = {horizon: _skill(doc, pair, horizon, observations) for horizon in sorted(horizons)}
-    groups, cases, served_days = {}, [], []
+    groups, cases, responses = {}, [], {}
     for model, comparison, ledger, revisions in candidate_replays(doc, current, report, case, pair):
         proof = match(comparison, ledger['rows'], revisions.get(model))
         if proof.keys() != {(day, action) for day in observations for action in clocks}:
@@ -48,10 +49,11 @@ def build(doc, current, report, case, pair):
         if any((item['observed'], item['observed_high']) != observations[day]
                for (day, _), item in proof.items()):
             raise ValueError('후보의 시행 원장과 예보에 쓰인 관측값이 다릅니다.')
-        high = {day for (day, _), item in proof.items() if item['observed_high'] and item['ledger']['status'] == 'responded'}
+        served = response_dates(proof)
+        high = {day for day in served if observations[day][1]}
         if len(high) != ledger['high']:
             raise ValueError('고농도일 대응 일수와 날짜별 조치 원장이 일치하지 않습니다.')
-        served_days.append(high)
+        responses[model] = served
         append(groups, proof, model)
         cases.append(dict(model=model, name=short_model(model), served=ledger['high'], ordinary=ledger['ordinary'],
                           spending=ledger['spent_krw'], credited=ledger['refunded_krw'],
@@ -59,11 +61,12 @@ def build(doc, current, report, case, pair):
     changed = [(key, group) for key, group in groups.items()
                if len({tuple(item['ledger'].get(field) for field in FIELDS) for item in group['models']}) > 1]
     changed.sort(key=lambda entry: (not entry[1]['observed_high'], entry[0]))
-    first, second = served_days
+    first, second = ({day for day in responses[model] if observations[day][1]} for model in pair)
     overlap = dict(both=len(first & second), first_only=len(first - second), second_only=len(second - first),
                    neither=report['high'] - len(first | second))
     return dict(case=case['index'], dates=case['dates'], notices=report['notices'], budget=report['budget'], response_overlap=overlap,
                 high=report['high'], cases=cases, changed=changed, skill=skill, clocks=clocks,
+                episodes=episode_response(doc, observations, responses),
                 recheck=current['recheck'])
 
 
