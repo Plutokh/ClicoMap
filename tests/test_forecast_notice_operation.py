@@ -84,6 +84,29 @@ def test_notice_candidate_operation_reuses_confirmed_conditions_and_exact_observ
     assert {row['예보 관측 시점(일 전)'] for row in rows} == {'1', '2'}
     assert any(row['순집행액(원)'] != '0' for row in rows)
 
+    from clicomap.assistant.forecast_notice_day_question import BACK as DAY_BACK, CASH
+
+    cash_prompt = ask(active, CASH)
+    assert '어느 시행일' in cash_prompt['messages'][-1]['content']
+    cash_result = ask(cash_prompt, '4월 4일')
+    cash_choice = cash_result['forecast_context']['replay_choice']
+    assert cash_choice['notice_return'] == choice
+    assert cash_choice['notice_day']['case'] == case['index']
+    assert cash_choice['notice_amount'] == 552_000_000
+    assert cash_result['result'] == initial and cash_result['revision'] == revision
+    _, cash_value, _ = resolve(doc, cash_choice, resolver)
+    assert cash_value['day_review']['day'] == '2026-04-04'
+    group = cash_value['day_review']['evidence']['2026-04-04', 'water']['models']
+    assert [row['model'] for row in group] == ['timestral_pm', 'boosted_pm']
+    assert group[0]['ledger']['cash_evidence']['decision']['required_krw'] == 4_000_000
+    assert 'service' not in group[0]['ledger']['cash_evidence']
+    cash_follow = ask(cash_result, '그날은 왜 예산이 부족했어?')
+    assert cash_follow['forecast_context']['replay_choice']['notice_day']['resolved'] == '2026-04-04'
+    assert ask(cash_follow, DAY_BACK)['forecast_context']['replay_choice'] == choice
+    water_cash = ask(active, '4월 4일 도로 살수 예산 흐름 보기')
+    assert '도로 살수에 사용 가능한 계정' in water_cash['messages'][-1]['content']
+    assert '공지 후 예약 취소' in water_cash['messages'][-1]['content']
+
     overlap = report['response_overlap']
     a, b = report['cases']
     assert sum(overlap.values()) == report['high']

@@ -106,12 +106,12 @@ def _validate_moves(request, moves, start, end):
 def _funding_runner(request, events, terms, costs, changes, notice, moves=()):
     prepared = prepare_replay(events, terms, costs, changes=changes, notice=notice)
 
-    def run(budget, flexible=None):
+    def run(budget, flexible=None, *, evidence_day=None):
         releases = adjusted_releases(request, budget)
         if moves:
             releases = move_installments(releases, moves)
         return prepared(budget, funding=request.get('funding'), releases=releases,
-                        exclusive=request['allocation'] == 'exclusive', flexible_after=flexible)
+                        exclusive=request['allocation'] == 'exclusive', flexible_after=flexible, evidence_day=evidence_day)
 
     return run
 

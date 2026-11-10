@@ -15,7 +15,7 @@ from .forecast_operation_view import PANELS, _pick_models
 from .forecast_policy_budget_view import _table, _won
 
 
-def _dates(report, identity):
+def _dates(report, identity, queue):
     changed = report['changed']
     if not changed:
         st.info('조치 판정·예약·집행·환급 기록에 차이가 없습니다.')
@@ -30,6 +30,8 @@ def _dates(report, identity):
     _table([record(dict(row, model_label=case['name']))
             for case, row in zip(report['cases'], group['models'], strict=True)],
            label=f'{RESPONSE_ACTIONS[action]}의 날짜별 판단과 비용')
+    st.button('이날 예산 흐름', on_click=queue, args=(f'{day} {RESPONSE_ACTIONS[action]} 예산 흐름 보기',),
+              key='notice_operation_cash_open_' + identity)
 
 
 def _skill(report, identity, settings):
@@ -101,7 +103,7 @@ def render(doc, choice, seal):
     if panel == 'skill':
         _skill(report, identity, settings)
     elif panel == 'dates':
-        _dates(report, identity)
+        _dates(report, identity, _queue)
     else:
         _table([{'예보': row['name'], '고농도 / 평상시 대응': f'{row["served"]}/{report["high"]}일 / {row["ordinary"]}일',
                  '순집행액': _won(row['spending']), '환급 입금 / 대기': f'{_won(row["credited"])} / {_won(row["pending"])}'}

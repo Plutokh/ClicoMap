@@ -9,7 +9,7 @@ from .forecast_notice_weight_dates import compact
 from .forecast_vote_replay import _saved_frames
 
 
-def candidate_replays(doc, result, report, case, pair=None):
+def candidate_replays(doc, result, report, case, pair=None, *, evidence_day=None):
     options = result['notice_day_context']
     recheck = result['recheck']
     clocks = options['action_clocks']
@@ -31,7 +31,7 @@ def candidate_replays(doc, result, report, case, pair=None):
         services = _services(doc, comparison, recheck=recheck)
         run = _funding_runner(request, services, result['terms'], costs, result['changes'],
                               notices, result.get('payout_moves', ()))
-        ledger = run(budget)
+        ledger = run(budget, evidence_day=evidence_day)
         counts = ledger['high'], ledger['ordinary'], ledger['spent_krw']
         expected = report['high'] - forecast['missed'], forecast['ordinary'], forecast['spending']
         if (counts != expected or ledger['observed_high_days'] != report['high']
@@ -41,10 +41,10 @@ def candidate_replays(doc, result, report, case, pair=None):
         yield model, comparison, ledger, revisions
 
 
-def compare(doc, result, report, case, day):
+def compare(doc, result, report, case, day, pair=None):
     clocks = result['notice_day_context']['action_clocks']
     evidence = {}
-    for model, comparison, ledger, revisions in candidate_replays(doc, result, report, case):
+    for model, comparison, ledger, revisions in candidate_replays(doc, result, report, case, pair, evidence_day=day):
         models = comparison['variants'][archived.CUSTOM]['action_models']
         day_rows = [row for row in ledger['rows'] if row['day'] == day]
         if len(day_rows) != len(clocks):

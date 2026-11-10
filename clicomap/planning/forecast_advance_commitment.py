@@ -254,25 +254,25 @@ def prepare_replay(services, terms, costs, *, changes=(), notice=None):
     _validate(services, terms, costs, {})
     schedule = _prepare(services, terms, costs, changes, notice)
 
-    def run(budget, *, funding=None, releases=None, exclusive=False, flexible_after=None):
+    def run(budget, *, funding=None, releases=None, exclusive=False, flexible_after=None, evidence_day=None):
         accounts = _accounts(budget, funding)
         _validate_accounts(accounts, costs)
-        return _settle(schedule, budget, accounts, funding, releases, exclusive, flexible_after)
+        return _settle(schedule, budget, accounts, funding, releases, exclusive, flexible_after, evidence_day)
 
     return run
 
 
 def replay(services, terms, costs, budget, *, funding=None, releases=None, exclusive=False, flexible_after=None, changes=(),
-           notice=None):
+           notice=None, evidence_day=None):
     """Post receipts before cancellations, due settlements, and new reservations."""
     services = tuple(services)
     accounts = _accounts(budget, funding)
     _validate(services, terms, costs, accounts)
     schedule = _prepare(services, terms, costs, changes, notice)
-    return _settle(schedule, budget, accounts, funding, releases, exclusive, flexible_after)
+    return _settle(schedule, budget, accounts, funding, releases, exclusive, flexible_after, evidence_day)
 
 
-def _settle(schedule, budget, accounts, funding, releases, exclusive, flexible_after):
+def _settle(schedule, budget, accounts, funding, releases, exclusive, flexible_after, evidence_day):
     first, last = schedule.first, schedule.last
     costs, events, booked_terms = schedule.costs, schedule.events, schedule.booked_terms
     ledger = {identity: row.copy() for identity, row in schedule.entries.items()}
@@ -324,6 +324,22 @@ def _settle(schedule, budget, accounts, funding, releases, exclusive, flexible_a
             reason = 'budget'
         return buckets, balance, pending, next_refund, reason
 
+    def record_cash(identity, stage, when, buckets, required):
+        own = sum(held.get(identity, {}).get(key, 0) for key in buckets)
+        committed = sum(parts.get(key, 0) for parts in held.values() for key in buckets)
+        later = sum(unreleased[key] for key in buckets)
+        paid = sum(accounts[key] for key in buckets) - later
+        balance = sum(available[key] for key in buckets)
+        pending = sum(awaiting[key] for key in buckets)
+        spent = sum(net_spend[key] for key in buckets)
+        if paid != balance + committed + pending + spent:
+            raise RuntimeError('Eligible accounts must reconcile before each recorded cash check')
+        ledger[identity].setdefault('cash_evidence', {})[stage] = dict(
+            date=when, accounts=tuple(buckets), required_krw=required, paid_krw=paid, unreleased_krw=later,
+            available_krw=balance, held_self_krw=own, held_other_krw=committed - own,
+            pending_refund_krw=pending, spent_krw=spent,
+        )
+
     def debit(buckets, amount):
         portions = {}
         for key in buckets:
@@ -362,6 +378,8 @@ def _settle(schedule, budget, accounts, funding, releases, exclusive, flexible_a
         record, term = ledger[identity], booked_terms[identity]
         remaining = costs[item.action] - record['hold_krw']
         buckets, balance, pending, next_refund, reason = cash_status(item.action, remaining, when)
+        if item.day == evidence_day:
+            record_cash(identity, 'service', when, buckets, remaining)
         record['service_available_krw'] = balance
         if pending:
             record.update(service_pending_refund_krw=pending, service_next_refund_day=next_refund)
@@ -420,6 +438,8 @@ def _settle(schedule, budget, accounts, funding, releases, exclusive, flexible_a
                                   decision_next_refund_day=record['service_next_refund_day'])
             else:
                 buckets, balance, pending, next_refund, reason = cash_status(item.action, term.hold_krw, when)
+                if item.day == evidence_day:
+                    record_cash(identity, 'decision', when, buckets, term.hold_krw)
                 record['decision_available_krw'] = balance
                 if pending:
                     record.update(decision_pending_refund_krw=pending, decision_next_refund_day=next_refund)

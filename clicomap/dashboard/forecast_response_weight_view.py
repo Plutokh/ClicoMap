@@ -57,7 +57,7 @@ def render(doc, scope, seal, context):
         title.subheader('공지일 후보의 미대응일 농도' if notice else '미대응일 농도 비교')
     else:
         title.subheader('공지일 후보의 부담' if notice else '대응 부담 비교')
-    back_label = '후보 비교로' if notice_day else '농도 비교로' if focus else '공지일 비교로' if notice else '기존 일정 보기'
+    back_label = '예보 비교로' if scope.get('notice_return') else '후보 비교로' if notice_day else '농도 비교로' if focus else '공지일 비교로' if notice else '기존 일정 보기'
     command = DAY_BACK if focus else BACK
     if notice_day:
         from clicomap.assistant.forecast_notice_day_question import BACK as NOTICE_DAY_BACK

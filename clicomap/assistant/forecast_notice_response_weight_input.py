@@ -107,7 +107,8 @@ def resolve(doc, scope, resolver):
         peak_view = scope.get('missed_peak') or scope.get('notice_day')
         choices = ('기존 예산으로', '최소 충족 예산으로') if peak_view or operation or frontier is not None else (CURRENT, MINIMUM)
         target = ('공지일 후보의 대응일과 비용을' if frontier is not None else '같은 공지 후보의 예보와 대응을'
-                  if operation else '공지일 후보의 미대응일 농도를'
+                  if operation else '공지일 후보의 날짜별 예산을'
+                  if (scope.get('notice_day') or {}).get('cash') else '공지일 후보의 미대응일 농도를'
                   if peak_view else '공지일 후보의 부담을')
         return 'prompt', (scope.get('budget_issue') or f'총예산을 {limit:,}원까지 검토했습니다. '
                           f'어느 한 금액에서 {target} 비교할까요?'), choices
