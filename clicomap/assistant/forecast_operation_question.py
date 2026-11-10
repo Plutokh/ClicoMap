@@ -2,7 +2,8 @@
 import re
 
 from clicomap.planning.regional_forecast_focus import METHODS
-from clicomap.reporting.forecast_operation_comparison import build, groups, summary
+from clicomap.reporting.forecast_operation_comparison import build, cash_days, groups, summary
+from . import forecast_operation_cash_question as cash
 from .forecast_policy_replay import MODEL_TEXT
 from .forecast_uncertainty_intake import models
 
@@ -26,6 +27,8 @@ _UNKNOWN = re.compile(r'Chronos|TimesFM|LSTM|GRU|ARIMA|Prophet|TFT|N.?BEATS|N.?H
 def requested(text, previous=None):
     old = (previous or {}).get('forecast_operation_pair')
     if old is not None:
+        if not previous.get('notice_scope') and (focus := cash.requested(text, old.get('cash_focus'))):
+            return dict(old, view='cash', cash_focus=focus)
         if text == BACK:
             return {'back': True}
         if text in (DATES, '달라진 날짜도 보여줘', SCORE):
@@ -65,6 +68,9 @@ def review(doc, scope):
     index = scope['index']
     if not 0 <= index < len(choices):
         return dict(prompt='표시된 시행안 번호를 골라 주세요.', groups=choices)
+    if scope['view'] == 'cash':
+        checked = cash_days(doc, pair, choices[index])
+        return dict(cash=cash.review(checked, choices[index], replay['request']['budget_krw'], scope['cash_focus']))
     return dict(report=build(doc, pair, index), groups=choices)
 
 
@@ -73,6 +79,8 @@ def summarize(doc, scope):
         value = review(doc, scope)
     except ValueError as exc:
         return str(exc)
+    if 'cash' in value:
+        return cash.summarize(value['cash'])
     if 'prompt' in value:
         return value['prompt']
     report = value['report']

@@ -85,6 +85,10 @@ def _changed(row):
     return a['responded'] != b['responded'] or _actions(a) != _actions(b)
 
 
+def cash_days(doc, pair, group):
+    return _checked_days(doc, pair, group, _forecast_rows(doc, pair))
+
+
 def build(doc, pair, index=0):
     replay = doc['policy_replay']
     available = groups(replay, pair)

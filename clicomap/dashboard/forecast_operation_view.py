@@ -33,7 +33,7 @@ def _pick_group(groups, index, identity, queue):
         st.button('이 시행안 보기', on_click=queue, args=(f'시행안 {selected+1}번',), key='operation_confirm_'+identity)
 
 
-def _dates(report, identity):
+def _dates(report, identity, queue):
     rows = report['changed']
     if not rows:
         st.info('같은 시행안에서 대응 여부나 조치가 달라진 날짜가 없습니다.')
@@ -51,6 +51,7 @@ def _dates(report, identity):
     _table([{'예보': case['name'], '예보값(µg/m³)': f'{entry["forecast"]:.1f}', '판정': STATUS[entry['reason']],
              '집행 전 가용액': _won(entry.get('available_krw', entry['remaining_krw']) + entry['spent_krw'])}
             for case, entry in zip(report['cases'], row['alternatives'], strict=True)], label='해당일의 예보와 모의 시행')
+    st.button('이날까지 예산 사용', on_click=queue, args=(f'{row["day"]} 이전 예산 사용 내역',), key='operation_cash_open_'+identity)
 
 
 def render(doc, scope, seal, context):
@@ -66,6 +67,11 @@ def render(doc, scope, seal, context):
         value = review(doc, settings)
     except ValueError as exc:
         st.info(str(exc))
+        return
+    if 'cash' in value:
+        from .forecast_operation_cash_view import render as render_cash
+
+        render_cash(value['cash'], identity, _queue, context)
         return
     if 'prompt' in value:
         st.info(value['prompt'])
@@ -86,7 +92,7 @@ def render(doc, scope, seal, context):
         with selector:
             _pick_group(value['groups'], settings['index'], identity, _queue)
     if panel == 'dates':
-        _dates(report, identity)
+        _dates(report, identity, _queue)
     elif panel == 'skill':
         names = ' − '.join(row['name'] for row in report['cases'])
         st.caption(names + ' · 전체 관측에서 차이 계산')
