@@ -21,7 +21,15 @@ from clicomap.assistant.conversation_state import result_revision
 STATE_KEYS = frozenset(('messages','fields','route','clarification','result','revision',
     'history','question','interpreter','extraction','extraction_history',
     'pending_recheck','pending_cost','pending_fixed_quantity','explanation','explanation_only_scope',
-    'forecast_context','forecast_policy','result_revision'))
+    'forecast_context','forecast_policy','result_revision','policy_tradeoff'))
+
+
+def save_signature(thread, state, reviews):
+    digest = hashlib.sha256()
+    encoder = json.JSONEncoder(ensure_ascii=False, sort_keys=True, allow_nan=False, separators=(',', ':'))
+    for chunk in encoder.iterencode(dict(thread=thread, state=state, reviews=reviews)):
+        digest.update(chunk.encode('utf-8'))
+    return digest.hexdigest()
 
 
 def identifier(value):

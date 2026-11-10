@@ -45,7 +45,7 @@ def _lineage(review):
                 이유=p.get('reason','')) for p in proposals])
 
 
-def render(review,*,compact=False):
+def render(review,*,compact=False,open_tradeoff=None):
     validate(review);b=build(review);p=palette();result=review['result'];doc=result['document'];descriptor=b['purpose']
     fixed=b['fixed'];portfolio=result['kind']=='portfolio'
     effect_lookup={(r['plan_id'],r['pollutant']):r for r in b['effects']}
@@ -185,7 +185,12 @@ def render(review,*,compact=False):
     panels=dict(allocation=allocation,effects=effects,physics=physics,history=history,evidence=evidence)
     if compact:
         with st.container(key='cw_adaptive_board'):
-            st.subheader(b['region']+' · '+descriptor['title'])
+            if open_tradeoff:
+                title, choice = st.columns([3, 2], vertical_alignment='center')
+                title.subheader(b['region']+' · '+descriptor['title'])
+                choice.button('감축·비용 비교', on_click=open_tradeoff, key='cw_open_policy_tradeoff')
+            else:
+                st.subheader(b['region']+' · '+descriptor['title'])
             status=next((STATUS_LABELS.get(r['status'],r['status']) for r in b['allocation_rows'] if r['focused']),'대안별 조건 확인')
             st.caption(b['period']+' · '+b['headline']+' · '+status+' · '+('지정 물량 유지' if fixed else '입력 후보 안의 조건부 비교'))
             with st.container(key='cw_compact_summary'):
