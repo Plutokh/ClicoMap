@@ -8,15 +8,13 @@ from clicomap.reporting.forecast_vote_episode import compare as compare_episodes
 from clicomap.reporting.forecast_vote_replay import available_models, review
 
 from . import forecast_vote_budget_question as vote_budget
+from . import forecast_vote_episode_goal_question as episode_goal
 
 
 START = '예보 합의 조건 비교'
 BACK = '개별 예보 대응 결과로 돌아가기'
 SAVED = '저장된 예보 모두 사용'
 EPISODE_BACK = '고농도 흐름 전의 예산 결과 보기'
-EPISODE_BUDGET_NOTICE = ('시작·지속 구간별 최소 예산은 아직 계산할 수 없습니다. '
-                         '현재 최소 예산은 전체 고농도 대응일을 기준으로 계산합니다. '
-                         '비교할 금액에서 첫날·이틀 안·지속일 대응을 확인하려면 “고농도 대응 흐름 보기”를 선택해 주세요.')
 _NUMBERS = {'한': 1, '두': 2, '세': 3, '네': 4, '다섯': 5}
 _COUNT = r'[0-9]{1,2}|한|두|세|네|다섯'
 _ACTION = (r'(?:대응|시행)(?:해\s*줘|해\s*주세요|하면(?:\s*어때)?|했을\s*때|할까|하기|하는지\s*비교해\s*줘|'
@@ -35,19 +33,25 @@ def wants_episodes(text):
 def wants_episode_budget(text):
     from .forecast_operation_question import episode_budget_request
 
-    return episode_budget_request(text) or bool(re.search(r'합의|단독\s*예보', text) and episode_budget_request('고농도 '+text))
+    return text == episode_goal.OPEN or episode_budget_request(text) or bool(
+        re.search(r'합의|단독\s*예보', text) and episode_budget_request('고농도 '+text))
 
 
-def _episode_view(text, scope):
+def _episode_reference(text, scope):
     from .forecast_operation_question import _UNKNOWN
     from .forecast_uncertainty_intake import models
 
-    view = dict(scope, vote_episode=True)
+    view = dict(scope)
     selected, _ = models(text)
     if len(selected) == 1 and not _UNKNOWN.search(text):
         view['reference_model'] = selected[0]
     elif selected or _UNKNOWN.search(text):
         view['reference_model'] = 'unknown'
+    return view
+
+
+def _episode_view(text, scope):
+    view = dict(_episode_reference(text, scope), vote_episode=True)
     settings = scope.get('vote_budget')
     if settings and (settings['mode'] != 'fixed' or settings.get('trace')):
         kept = {key: value for key, value in settings.items() if key != 'trace'}
@@ -93,16 +97,21 @@ def requested(text, prior=None):
     old = prior if prior.get('forecast_vote') else {}
     rule, remainder = _named_rule(query, prefix=True)
     if old:
-        if wants_episode_budget(query):
-            return None
+        if query == episode_goal.BACK and old.get('vote_episode_goal'):
+            return {key: value for key, value in old.items() if key != 'vote_episode_goal'}
+        goal = episode_goal.requested(query, old.get('vote_episode_goal'), old.get('vote_budget'),
+                                      opening=wants_episode_budget(query))
+        if goal is not None:
+            return dict(_episode_reference(query, old), vote_episode_goal=goal)
         if query == EPISODE_BACK and old.get('vote_episode'):
             return {key: value for key, value in old.items() if key != 'vote_episode'}
         if query == vote_budget.RETURN:
             return {key: value for key, value in old.items() if key not in ('vote_budget', 'vote_episode')}
         if wants_episodes(query):
-            return _episode_view(query, old)
+            return _episode_view(query, {key: value for key, value in old.items() if key != 'vote_episode_goal'})
         if budget := vote_budget.requested(query, old.get('vote_budget')):
             view = dict(old, vote_budget=budget)
+            view.pop('vote_episode_goal', None)
             if budget['mode'] != 'fixed' or budget.get('trace'):
                 view.pop('vote_episode', None)
             return view
@@ -236,6 +245,8 @@ def resolve(doc, scope):
         result = review(doc, models=models, required=required, rule=rule, plan=scope['budget_plan'])
     except ValueError as exc:
         return 'prompt', str(exc), ()
+    if 'vote_episode_goal' in scope:
+        return episode_goal.resolve(doc, result, baseline(result, scope.get('reference_model')), scope['vote_episode_goal'])
     if scope.get('vote_budget'):
         return vote_budget.resolve(result, scope['vote_budget'], doc=doc, reference=baseline(result, scope.get('reference_model')))
     return 'result', result, ()
@@ -251,6 +262,8 @@ def summarize(doc, scope):
     status, value, _ = resolve(doc, scope)
     if status == 'prompt':
         return value
+    if status == 'episode_goal':
+        return episode_goal.summarize(value)
     preferred = scope.get('reference_model')
     if scope.get('vote_episode'):
         budget = value if status == 'budget' else None
