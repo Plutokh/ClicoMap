@@ -116,6 +116,10 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     context.pop('replay_diagnostics',None)
     previous_view=context.pop('replay_comparison',{})
     previous_choice=context.pop('replay_choice',None)
+    if (previous_choice or {}).get('forecast_operation_pair'):
+        return_view = previous_choice['return_view']
+        previous_view = return_view['comparison'] or previous_view
+        previous_choice = return_view['choice']
     context.pop('replay_clock',None)
     from .forecast_clock_replay_question import MISSING, requests_comparison as requests_clock
     compare_clock=requests_clock(text)

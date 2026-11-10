@@ -54,6 +54,31 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
         return None
     context = state['forecast_context']
     prior_choice = context.get('replay_choice')
+    from . import forecast_operation_question as operation
+
+    operation_view = prior_choice if (prior_choice or {}).get('forecast_operation_pair') else None
+    if scope := operation.requested(text, operation_view):
+        from .regional_forecast_intake import resolve_region
+
+        document = result['document']
+        region, issue = resolve_region(text, resources.get('regions', []))
+        if issue or region and region != document['region']:
+            return None
+        previous = operation_view['return_view'] if operation_view else dict(
+            choice=prior_choice, comparison=context.get('replay_comparison'),
+            clock=context.get('replay_clock'), filter_name=context.get('replay_diagnostics'))
+        if scope.get('back'):
+            return _view(state, text, '이전 대응 결과를 다시 표시합니다.', **previous)
+        if not operation_view and not scope['from_base']:
+            extra = previous['choice'] or {}
+            if (any(extra.get(key) for key in ('action_rule_review', 'forecast_vote', 'budget_goal', 'notice_weight'))
+                    or previous['clock'] or previous['comparison']):
+                return _view(state, text, '현재 결과에는 별도로 설정한 비교 조건이 있습니다. 기본 시행안에서 확인하려면 '
+                             '“저장된 시행안으로 예보 정확도와 대응 차이 비교”라고 알려주세요.', **previous)
+        return _view(state, text, operation.summarize(document, scope),
+                     choice=dict(forecast_operation_pair=scope, return_view=previous))
+    if operation_view:
+        prior_choice = operation_view['return_view']['choice']
     from . import forecast_action_rule_question as action_rule
     from . import forecast_missed_day_question as missed_day
     from . import forecast_notice_response_weight_input as notice_weights

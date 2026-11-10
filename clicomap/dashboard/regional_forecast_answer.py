@@ -130,6 +130,12 @@ def render_replay(result, *, focus=None, comparison=None, choice=None, clock=Non
                                                        policy_replay_rows, replay_action_scope)
 
     doc=result['document'];replay=doc['policy_replay'];request=replay['request']
+    if (choice or {}).get('forecast_operation_pair'):
+        from .forecast_operation_view import render as render_operation
+
+        context = f"{doc['region_name']} · {doc['start']}–{doc['end']} · {event_label(doc['decision'])} · {clock_label(doc['input_clock'])}"
+        render_operation(doc, choice, result['seal'], context)
+        return
     if (choice or {}).get('response_weight'):
         from .forecast_response_weight_view import render as render_weights
         context = f"{doc['region_name']} · {doc['start']}–{doc['end']} · {event_label(doc['decision'])} · {clock_label(doc['input_clock'])}"

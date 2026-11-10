@@ -1,9 +1,6 @@
 """Recognize an explicit request for uncertainty in a difference between forecasts."""
 import re
 
-from .forecast_policy_replay import MODEL_TEXT
-
-
 OPEN = '두 예보 차이의 불확실성 비교'
 BACK = '기존 예보 점수 보기'
 ASK = '비교할 예보 두 가지를 순서대로 알려주세요. 예를 들어 “Timestral과 비선형 회귀”라고 적어주세요.'
@@ -19,6 +16,8 @@ def requested(text):
 
 
 def models(text, previous=()):
+    from .forecast_policy_replay import MODEL_TEXT
+
     found = []
     for model, pattern in MODEL_TEXT.items():
         found.extend((item.start(), model) for item in re.finditer(pattern, text, re.I)
