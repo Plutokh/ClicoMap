@@ -354,6 +354,22 @@ def render(result):
     from .answer_presentation import wants_methods,render as render_answer
     forecast_bundle(result); d = result['document']; f = d['focus']; event = d['decision']
     if d['display_intent']=='policy_replay':return render_replay(result)
+    if 'paired_uncertainty' in d:
+        from clicomap.assistant.forecast_uncertainty_intake import BACK
+        from clicomap.reporting.forecast_paired_uncertainty import NOTE, table
+        from .conversation_workspace import _queue
+        from .forecast_policy_budget_view import _table
+
+        heading, action = st.columns([3, 2], vertical_alignment='center')
+        heading.subheader('예보 차이의 불확실성')
+        action.button('기존 점수 보기', on_click=_queue, args=(BACK,), key='uncertainty_back_'+result['seal'][:12])
+        pair = d['paired_uncertainty']
+        names = ' − '.join(SHORT[model] for model in pair['pair'])
+        st.caption(f"{d['region_name']} · {d['start']}–{d['end']} · {clock_label(d['input_clock'])} · {focus_label(f)}")
+        st.caption(f'{names} · {pair["pairs"]:,}지역·일 / {pair["dates"]}날짜')
+        _table(table(pair), label='같은 날짜에서의 예보 점수 차이')
+        st.caption(NOTE)
+        return
     methods_requested=wants_methods(result['adapter_request']['question'])
     st.subheader('과거 자료로 예측 확인')
     method=(' · '+SHORT[f['reference']]) if methods_requested else ''

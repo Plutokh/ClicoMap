@@ -75,6 +75,11 @@ def _say(s, prompt, choices=(), reason='농도 전망의 날짜·근거와 정�
 
 def try_respond(state, text, resources, *, today, action_review_resolver=None):
     active = (state or {}).get('route') == 'forecast'
+    from .forecast_uncertainty_intake import BACK as UNCERTAINTY_BACK, models as uncertainty_models, requested as requests_uncertainty
+
+    uncertainty = requests_uncertainty(text)
+    uncertainty_reply = (active and (state.get('forecast_context') or {}).get('review_display') == 'uncertainty'
+                         and (text == UNCERTAINTY_BACK or bool(uncertainty_models(text)[0])))
     from .forecast_policy_replay import recognizes as replay_requested, followup as replay_continues, respond as replay_respond
     opening_action, action_operating = None, text
     pending_action = (state.get('forecast_context') or {}).get('replay_action_rule_draft') if active else None
@@ -103,7 +108,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     if opening_budget is None:
         opening_budget, operating, choices = split_combined_budget(intake, draft)
     replay = bool(opening_action or opening_vote or opening_budget or choices) or is_replay_opening or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
-                                      and text not in (LATEST,MODELS,RESUME) and replay_continues(text))
+                                      and not uncertainty and text not in (LATEST,MODELS,RESUME) and replay_continues(text))
     from .forecast_review_intake import requested as review_requested,respond as review_respond,period as review_period
     review_followup=active and (state.get('forecast_context') or {}).get('topic')=='review' and review_requested(text,state.get('forecast_context') or {})
     review_region_followup=False
@@ -126,7 +131,8 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     # A policy's concentration response belongs to the IAM intake, not a baseline forecast.
     if not (conditional or conditional_followup or replay) and re.search(POLICY,text,re.I):
         return None
-    if not (model or forecast or conditional or conditional_followup or continuation or replay or text in (LATEST,MODELS)):
+    if not (model or forecast or conditional or conditional_followup or continuation or replay or uncertainty
+            or uncertainty_reply or text in (LATEST,MODELS)):
         return None
     s = deepcopy(state or dict(messages=[],fields={},route=None,clarification=None,result=None,revision=0,history=[],question=''))
     if not active and s.get('route'):
@@ -138,6 +144,9 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     inherited = None if fresh else s.get('fields',{}).get('region')
     context = deepcopy(s.get('forecast_context',{})) if active and not fresh else dict(region=inherited)
     prior=s.get('result') or {}
+    if uncertainty and (document := prior.get('document', {})).get('policy_replay'):
+        context.update(region=document['region'], review_window=[document['start'], document['end']],
+                       input_clock=document['input_clock'], review_focus=document['focus'])
     if context.get('topic')=='review' and not context.get('review_focus') and prior.get('kind')=='forecast_review':
         context['legacy_focus_source']=prior['adapter_request']['question']
     s.update(result=None,revision=s.get('revision',0)+1,route='forecast',fields={},question=text,interpreter='local')
@@ -177,8 +186,8 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
         return _say(s,'발령 조건의 추가 설명을 원문과 함께 보존했습니다. 해당 기간의 관측·예보·확률과 정책을 실행한 날짜의 연결이 있어야 '
                     '발령 횟수·총비용·감축량을 계산할 수 있습니다. 발령 조건을 무시한 고정 기간 계산으로 바꾸지 않습니다. '
                     '별도 정책을 검토하려면 “새 질문”으로 지역·기간·정책을 알려주세요.',[MODELS])
-    review=(review_requested(text,context) or review_region_followup) and not re.search(r'내일|오늘|모레',text)
-    if text==MODELS or (model and context.get('topic')!='review' and review_period(text)[0] is None):review=False
+    review=(review_requested(text,context) or review_region_followup or uncertainty or uncertainty_reply) and not re.search(r'내일|오늘|모레',text)
+    if text==MODELS or (model and not uncertainty and context.get('topic')!='review' and review_period(text)[0] is None):review=False
     if context.get('topic')=='review' and re.search(r'현재|실시간',text):
         return _say(s,'실제 자료 공개 시각을 검증한 실시간 예보가 아닙니다. 과거 관측과의 비교이며 공식 예보·정책 발령에 그대로 사용하지 않습니다.')
     if context.get('topic')=='review' and re.search(r'건강|편익|인과',text):
