@@ -29,17 +29,25 @@ _CHANGE = re.compile(r'새\s*질문|처음부터|다른\s*정책|비교(?:를|�
 _EPISODE = re.compile(r'첫\s*날|첫\s*고농도|처음|시작|(?:이틀|2\s*일)\s*(?:안|이내)|이어|지속|연속')
 _READ = re.compile(r'비교|보여|알려|몇\s*(?:일|건)|얼마나|놓친|놓쳤|대응(?:은|했)|시행(?:은|했)')
 _EPISODE_CHANGE = re.compile(r'앞당기|우선해|우선하면|줄이면|늘리면|때만|(?:대응|시행)해\s*줘')
+_EPISODE_BUDGET = re.compile(r'최소\s*(?:총\s*)?예산|예산\s*(?:최소화|최적화)|'
+                             r'필요한\s*(?:최소\s*)?(?:예산|금액)|얼마(?:가|를)?\s*(?:필요|써야|들어)')
 _IMPACT = re.compile(r'감축|저감|배출량|건강|농도\s*(?:변화|차이)|(?<!고)농도(?:가|는|를)\s*얼마나')
 
 
+def episode_budget_request(text):
+    return bool('고농도' in text and _EPISODE.search(text) and _OPERATION.search(text) and _EPISODE_BUDGET.search(text))
+
+
 def episode_request(text):
-    if any(pattern.search(text) for pattern in (EDIT, _CHANGE, _EPISODE_CHANGE, _IMPACT)):
+    if episode_budget_request(text) or any(pattern.search(text) for pattern in (EDIT, _CHANGE, _EPISODE_CHANGE, _IMPACT)):
         return False
     return (text == EPISODES or text.startswith(EPISODES + ' ') or
             bool('고농도' in text and _EPISODE.search(text) and _READ.search(text) and re.search(r'대응|시행|놓쳤|놓친', text)))
 
 
 def requested(text, previous=None):
+    if episode_budget_request(text):
+        return None
     old = (previous or {}).get('forecast_operation_pair')
     if old is not None:
         if not previous.get('notice_scope') and (focus := cash.requested(text, old.get('cash_focus'))):

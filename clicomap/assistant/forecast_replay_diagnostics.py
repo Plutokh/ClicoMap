@@ -106,6 +106,22 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     if frontier_view:
         prior_choice = prior_choice['return_view']['choice']
 
+    if (prior_choice or {}).get('forecast_vote'):
+        from . import forecast_vote_question as vote_question
+
+        episode_budget = vote_question.wants_episode_budget(text)
+        if episode_budget or prior_choice.get('vote_episode') or vote_question.wants_episodes(text):
+            vote = prior_choice if episode_budget else vote_question.requested(text, prior_choice)
+            if vote is not None:
+                from .regional_forecast_intake import resolve_region
+
+                document = result['document']
+                region, issue = resolve_region(text, resources.get('regions', []))
+                if issue or region and region != document['region']:
+                    return None
+                answer = vote_question.EPISODE_BUDGET_NOTICE if episode_budget else vote_question.summarize(document, vote)
+                return _view(state, text, answer, choice=vote)
+
     operation_view = prior_choice if (prior_choice or {}).get('forecast_operation_pair') else None
     notice_scope = (operation_view or {}).get('notice_scope')
     if text == notice_day.BACK and (prior_choice or {}).get('notice_return'):

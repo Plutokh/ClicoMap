@@ -99,11 +99,29 @@ def test_budget_questions_keep_agreement_selected_reference_and_payment_dates(mo
     assert (comparison['lower'], comparison['upper'], comparison['final_payment']) == (200_000_000, 500_000_000, '2025-03-01')
     assert comparison['fixed_releases'][0]['amount_krw'] == 200_000_000
     assert len(comparison['methods']) == 5 and comparison['target'] == 5 and comparison['max_ordinary'] == 12
+    choice = ask(ready, '고농도 첫날에 얼마나 대응했어?', config=object(), use_llm=True)
+    assert '어느 금액' in choice['messages'][-1]['content']
+    assert choice['forecast_context']['replay_choice']['vote_budget']['amount'] == {'reference': 'choose'}
+    episodes = ask(choice, '3억 2천만 원', config=object(), use_llm=True)
+    reply = episodes['messages'][-1]['content']
+    assert '같은 예산 320,000,000원' in reply and '이틀 안 대응' in reply
+    assert episodes['result'] == frozen and episodes['revision'] == entered['revision']
+    episode_scope = episodes['forecast_context']['replay_choice']
+    assert episode_scope['vote_episode'] and episode_scope['reference_model'] == 'timestral_pm'
+    restored = ask(episodes, '고농도 흐름 전의 예산 결과 보기')
+    restored_scope = restored['forecast_context']['replay_choice']
+    assert 'vote_episode' not in restored_scope and restored_scope['vote_budget'] == episode_scope['vote_budget']
     fixed = ask(ready, '3억 2천만 원이면 두 방식 다 돼?')
     assert '320,000,000원' in fixed['messages'][-1]['content']
     assert fixed['result'] == frozen
     status, result, _ = resolve(frozen['document'], fixed['forecast_context']['replay_choice'])
     assert status == 'budget' and result['amount'] == 320_000_000
+    fixed_episode = ask(fixed, 'Timestral과 합의의 고농도 첫날과 이틀 안 대응을 비교해줘')
+    assert fixed_episode['messages'][-1]['content'] == reply
+    minimum_episode = ask(fixed_episode, '고농도 첫날 3번 대응에 필요한 최소 예산을 계산해줘', config=object(), use_llm=True)
+    assert '시작·지속 구간별 최소 예산은 아직 계산할 수 없습니다' in minimum_episode['messages'][-1]['content']
+    assert minimum_episode['forecast_context']['replay_choice'] == fixed_episode['forecast_context']['replay_choice']
+    assert minimum_episode['result'] == frozen
     change = ask(fixed, '단독 예보는 최신 관측 유지로')
     assert '최신 관측 유지' in change['messages'][-1]['content']
     assert change['forecast_context']['replay_choice']['vote_budget']['amount'] == {'amount': 320_000_000}

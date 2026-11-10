@@ -6,13 +6,15 @@ from io import StringIO
 import streamlit as st
 
 from clicomap.assistant.forecast_replay_diagnostics import MISSED_REASONS
-from clicomap.assistant.forecast_vote_question import BACK, baseline, resolve
+from clicomap.assistant.forecast_vote_question import BACK, EPISODE_BACK, baseline, resolve
 from clicomap.assistant.forecast_vote_budget_question import OPEN
 from clicomap.planning.documents import fingerprint
 from clicomap.planning.forecast_decision import RESPONSE_ACTIONS, RESPONSE_RULES
+from clicomap.reporting.forecast_vote_episode import compare as episode_report
 from clicomap.reporting.forecast_vote_replay import differences
 
 from .forecast_policy_budget_view import _short_method, _table, _won
+from .forecast_episode_response_view import render as render_episodes
 
 
 def _method_title(result):
@@ -86,6 +88,16 @@ def _remember_reference(identity, key, models):
         context['replay_choice'] = {**current, 'reference_model': selected}
 
 
+def _episodes(doc, vote, model, context, identity, budget=None):
+    try:
+        report, labels, amount = episode_report(doc, vote, model, budget)
+    except ValueError as exc:
+        st.info(str(exc))
+        return
+    replay_context = f'{context} · {vote["plan"]} · {RESPONSE_RULES[vote["rule"]]}'
+    render_episodes(report, labels, replay_context, amount, identity)
+
+
 def render(doc, choice, seal, context):
     from .conversation_workspace import _queue
 
@@ -106,9 +118,12 @@ def render(doc, choice, seal, context):
     budget = result if status == 'budget' else None
     result = budget['vote'] if budget is not None else result
     stats = result['stats']
+    episode_budget = budget is not None and choice.get('vote_episode') and budget['amount'] is not None
+    amount = budget['amount'] if episode_budget else result['budget']
+    budget_label = '비교 예산' if episode_budget else '총예산 한도'
     st.html('<dl class="cw-facts" aria-label="시행안의 비교 조건">'
             f'<div><dt>운영 조건</dt><dd>{escape(result["plan"])} · {RESPONSE_RULES[result["rule"]]}</dd></div>'
-            f'<div><dt>총예산 한도</dt><dd>{_won(result["budget"])}</dd></div>'
+            f'<div><dt>{budget_label}</dt><dd>{_won(amount)}</dd></div>'
             f'<div><dt>관측 고농도일</dt><dd>{stats["observed_events"]}일</dd></div></dl>')
     key = 'vote_reference_' + identity
     selected = baseline(result, choice.get('reference_model'))
@@ -118,12 +133,20 @@ def render(doc, choice, seal, context):
                                         key=key, label_visibility='collapsed', on_change=_remember_reference,
                                         args=(identity, key, result['models']))
     if budget is not None:
+        if episode_budget:
+            _episodes(doc, result, model, context, identity, budget)
+            st.button('예산 결과로', key='vote_episode_back_'+identity, on_click=_queue, args=(EPISODE_BACK,))
+            return
         from .forecast_vote_budget_view import render_budget
         render_budget(budget, model, context, identity)
         return
-    focus = views.segmented_control('예보 합의 결과 보기', ('대응·비용', '바뀐 날짜'), default='대응·비용', required=True,
+    default = '고농도 흐름' if choice.get('vote_episode') else '대응·비용'
+    focus = views.segmented_control('예보 합의 결과 보기', ('대응·비용', '고농도 흐름', '바뀐 날짜'), default=default, required=True,
                                     key='vote_focus_' + identity, label_visibility='collapsed')
     reference = result['baselines'][model]
+    if focus == '고농도 흐름':
+        _episodes(doc, result, model, context, identity)
+        return
     if focus == '바뀐 날짜':
         rows = differences(result, model)
         st.caption(f'대응 조치가 바뀐 날짜 {len(rows)}일 · 관측 고농도일 {sum(row["event"] for row in rows)}일'

@@ -87,6 +87,23 @@ def test_follow_up_confirms_rule_and_pool_then_keeps_saved_policy_and_reports(mo
     assert len(saved) == len(rows) and all('차량 운행제한' in row['조치별 동의 예보 수'] for row in saved)
     assert ask(confirmed, BACK)['result'] == frozen
 
+    focused = ask(confirmed, '합의 방식의 첫날과 이틀 안 대응은 어땠어?', use_llm=True, config=object())
+    selected = focused['forecast_context']['replay_choice']
+    assert selected['vote_episode'] and selected['required'] == 2 and selected['rule'] == 'upper'
+    assert '같은 예산 500,000,000원' in focused['messages'][-1]['content']
+    assert '첫날 대응' in focused['messages'][-1]['content'] and '이틀 안 대응' in focused['messages'][-1]['content']
+    assert focused['result'] == frozen and focused['revision'] == start['revision']
+
+    from streamlit.testing.v1 import AppTest
+
+    app = AppTest.from_string('import streamlit as st\nfrom clicomap.dashboard.forecast_vote_view import render\n'
+                              'render(st.session_state.doc, st.session_state.choice, "seal", "당진")', default_timeout=60)
+    app.session_state['doc'], app.session_state['choice'] = frozen['document'], selected
+    app.run()
+    assert not app.exception and app.segmented_control[0].value == '고농도 흐름'
+    assert list(app.dataframe[0].value.columns) == ['예보·변경안', '첫날 대응', '이틀 안 대응', '지속일 대응']
+    assert [row.label for row in app.get('download_button')] == ['고농도 날짜 근거 CSV']
+
 
 def test_initial_question_preserves_agreement_across_policy_confirmation():
     start = ask(None, OPERATING.replace('전날 관측까지, ', '') + ' 점예측 기준. ' + VOTE)

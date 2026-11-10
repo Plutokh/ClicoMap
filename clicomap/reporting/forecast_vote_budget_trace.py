@@ -63,15 +63,11 @@ def _paired_rows(before, after, actions):
     return rows
 
 
-def trace_budget_change(doc, vote, comparison, method, amounts):
-    """Re-run both amounts with frozen dispatch inputs, then reconcile the budget interval result."""
-    start, end = amounts
-    if start == end:
-        raise ValueError('날짜별 차이를 보려면 서로 다른 두 금액을 알려주세요.')
+def replay_budget_amounts(doc, vote, comparison, method, amounts, *, record_cash=False):
+    """Replay the requested amounts and check them against the certified intervals."""
     request = vote['budget_request']
     budgets = [(amount, adjusted_releases(request, amount)) for amount in amounts]
     _, _, actions, mode, funding, _, availability = _plan(doc, vote['plan_id'])
-    names = [action['action'] for action in actions]
     if method == AGREEMENT:
         lead, *others = _saved_frames(doc, vote['models']).values()
         agreement = (others, vote['required'])
@@ -82,18 +78,27 @@ def trace_budget_change(doc, vote, comparison, method, amounts):
     profile = comparison['methods'][method]
     for amount, releases in budgets:
         stats, daily = replay_portfolio(lead, doc['decision'], amount, vote['rule'], actions, mode, funding=funding,
-            releases=releases, availability=availability, agreement=agreement, record_cash=True)
+            releases=releases, availability=availability, agreement=agreement, record_cash=record_cash)
         point = outcome_at_budget(profile, amount)
         if (stats['events_served'], stats['non_events_served'], stats['spent_krw']) != (point.events, point.ordinary, point.spent):
             raise ValueError('예산 구간의 대응일과 일별 집행 원장이 일치하는지 확인해 주세요.')
         records.append((stats, daily))
-    (old, before), (new, after) = records
+    return records
+
+
+def trace_budget_change(doc, vote, comparison, method, amounts):
+    """Explain what changed between two amounts, including per-action cash."""
+    start, end = amounts
+    if start == end:
+        raise ValueError('날짜별 차이를 보려면 서로 다른 두 금액을 알려주세요.')
+    (old, before), (new, after) = replay_budget_amounts(doc, vote, comparison, method, amounts, record_cash=True)
+    names = vote['actions']
     rows = _paired_rows(before, after, names)
     gains = [row for row in rows if row['event'] and not row['old_actions'] and row['new_actions']]
     losses = [row for row in rows if row['event'] and row['old_actions'] and not row['new_actions']]
     if len(gains) - len(losses) != new['events_served'] - old['events_served']:
         raise ValueError('고농도일 대응 변화와 날짜별 원장이 일치하는지 확인해 주세요.')
-    return dict(method=method, label=profile['label'], amounts=amounts, old=old, new=new, rows=rows, gains=gains, losses=losses,
+    return dict(method=method, label=comparison['methods'][method]['label'], amounts=amounts, old=old, new=new, rows=rows, gains=gains, losses=losses,
                 actions=names, final_payment=comparison['final_payment'], fixed=comparison['lower'])
 
 

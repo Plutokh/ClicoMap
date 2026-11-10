@@ -4,6 +4,7 @@ from io import StringIO
 
 import streamlit as st
 
+from clicomap.assistant.forecast_operation_question import EPISODES
 from clicomap.assistant.forecast_vote_budget_question import OPEN, RETURN
 from clicomap.assistant.forecast_vote_trace_question import OPEN as TRACE_OPEN
 from clicomap.planning.forecast_decision import RESPONSE_ACTIONS, RESPONSE_RULES
@@ -94,6 +95,7 @@ def render_budget(value, reference, context, identity):
         next_view.button('같은 금액 비교', key='vote_budget_fixed_' + identity, on_click=_queue, args=(SAME,), width='stretch')
     else:
         next_view.button('최소 예산 비교', key='vote_budget_min_' + identity, on_click=_queue, args=(OPEN,), width='stretch')
-    trace, back = st.columns(2)
+    trace, episodes, back = st.columns(3)
     trace.button('날짜별 차이', key='vote_budget_trace_open_' + identity, on_click=_queue, args=(TRACE_OPEN,), width='stretch')
+    episodes.button('고농도 흐름', key='vote_budget_episodes_' + identity, on_click=_queue, args=(EPISODES,), width='stretch')
     back.button('대응·비용 보기', key='vote_budget_back_' + identity, on_click=_queue, args=(RETURN,), width='stretch')
