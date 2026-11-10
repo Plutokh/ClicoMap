@@ -53,8 +53,9 @@ def test_calendar_board_presents_fuel_cost_and_separate_observations_with_downlo
     result=app.session_state['cw_state']['result'];assert result['kind']=='calendar'
     assert len(app.get('download_button'))==3
     assert {'cw_calendar_past_chart','cw_calendar_energy_chart'}<={c.key for c in app.get('plotly_chart')}
-    assert app.tabs[0].label=='9종 공동 물질'  # Fixed-effect question starts with emissions.
-    assert {'연료·변동비','과거 관측','근거·가정'}<={t.label for t in app.tabs}
+    assert app.tabs[0].label=='계산 과정'
+    assert {'9종 공동 물질','연료·변동비','과거 관측','근거·가정'}<={t.label for t in app.tabs}
+    assert any(widget.label=='확인할 월' for widget in app.selectbox)
     assert any(len(t.value)==9 and '물질' in t.value.columns for t in app.dataframe)
     assert any('모델에전달' in t.value.columns for t in app.dataframe)
     assert all(m.label!='공공지원 예산 상한' for m in app.metric)  # No invented budget.

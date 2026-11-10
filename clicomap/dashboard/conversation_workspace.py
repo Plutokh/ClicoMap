@@ -289,7 +289,7 @@ def _welcome():
         '<section class="cw-hero" aria-labelledby="cw-start-title">'
         '<div class="cw-kicker">지자체 정책 검토</div>'
         '<h1 id="cw-start-title">어떤 미세먼지 정책을 검토할까요?</h1>'
-        '<p>지역과 예산, 기간을 적어주세요. 감축 목표나 비교할 정책이 있다면 함께 알려주세요.</p>'
+        '<p>지역과 예산, 기간을 적어주세요. 정책 모형이 실행 물량과 배출 변화를 계산하고, 사용한 조건과 근거를 함께 보여줍니다.</p>'
         '</section>', unsafe_allow_html=True)
 
 
@@ -608,12 +608,13 @@ def render():
         transition=st.session_state.pop('cw_next_view',None)
         if transition:st.session_state['cw_view']=transition
         st.session_state.setdefault('cw_view','내일 농도' if st.query_params.get('view')=='outlook' else '대화')
+        if st.session_state['cw_view']=='AI·계산 검증':st.session_state['cw_view']='모형 검증'
         archived=st.session_state.get('cw_open_analysis')
         state=archived['state'] if archived else st.session_state['cw_state']
         if archived:
             st.info('과거 분석 기록을 보고 있습니다. 질문을 보내면 이 분석의 조건으로 새 대화를 시작하며 원래 기록은 유지합니다.')
         with navigation:
-            st.segmented_control('작업공간',['대화','결과','조건·근거','대기·건강','내일 농도','AI·계산 검증'],required=True,key='cw_view',label_visibility='collapsed')
+            st.segmented_control('작업공간',['대화','결과','조건·근거','대기·건강','내일 농도','모형 검증'],required=True,key='cw_view',label_visibility='collapsed')
         view=st.session_state['cw_view']
         if view=='결과':
             if state.get('result'):
@@ -638,7 +639,7 @@ def render():
         elif view=='내일 농도':
             from .next_day_pm import render as render_outlook
             render_outlook(resources['regions'],state.get('fields',{}).get('region'))
-        elif view=='AI·계산 검증':
+        elif view=='모형 검증':
             from .ai_model_assurance import render as render_assurance
             render_assurance(state)
         else:
@@ -672,7 +673,7 @@ def render():
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else '결과를 본 뒤에도 기간·예산·비교할 정책을 이어서 바꿀 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
         if state.get('route')=='forecast':footnote='보유 날짜의 전망과 관측을 대조합니다. 정책의 예산·시행 조건은 별도로 보존합니다.'
-        if state['messages'] and view not in ('내일 농도','대기·건강','AI·계산 검증') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc')):
+        if state['messages'] and view not in ('내일 농도','대기·건강','모형 검증') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc')):
             st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)

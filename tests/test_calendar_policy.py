@@ -80,3 +80,20 @@ def test_a_known_boiler_co_target_is_not_claimed_optimal_over_unassessed_vehicle
     assert doc['complete_menu_optimal'] is False and doc['unassessed_actions']
     from clicomap.reporting.calendar_policy import summary
     assert '전체 연결 후보의 최적해는 확인 전' in summary(doc)
+
+
+def test_monthly_process_matches_saved_scenarios_and_preserves_unknown_effects():
+    from clicomap.reporting.calendar_process import build
+
+    doc=assess(material(),request(bus_quantity=3,lead_days=None,lead_months=2))
+    plan=chosen(doc)
+    units=doc['unit_response']
+    for case in units['scenarios']:
+        trace=build(doc,plan,case,'NOx')
+        assert trace['active_start']=='2027-01-01'
+        assert [row['reduction_kg'] for row in trace['rows'][:2]]==[0,0]
+        assert sum(row['reduction_kg'] for row in trace['rows'])==pytest.approx(plan['scenario_effects_kg'][case['id']]['NOx'])
+        assert sum(row['vehicle_km'] for row in trace['rows'])==pytest.approx(3*units['unit_vehicle_vkt_km'])
+        partial=build(doc,plan,case,'CO')
+        assert partial['reduction_kg'] is None and all(row['reduction_kg'] is None for row in partial['rows'])
+        assert any(row['boiler_reduction_kg'] for row in partial['rows'])

@@ -5,9 +5,13 @@ from clicomap.assistant.assurance import WORKFLOW,status
 
 
 def render(state):
-    st.subheader('AI는 질문을 해석하고, 계산 모델이 수치를 만듭니다')
-    st.caption('LLM의 해석은 달라질 수 있습니다. 최종 수치·요약은 확인된 조건의 계산 기록에서 만들고 재현 검사합니다.')
-    workflow,current,limits=st.tabs(['작동 흐름','이번 질문 검토','보장 범위·한계'])
+    from .policy_process_cases import render as render_cases
+
+    st.subheader('정책 모형의 계산과 검증 근거')
+    st.caption('공개 시행 기록과 관측을 확인하고, 이번 질문에 사용한 입력과 계산을 대조합니다.')
+    cases,workflow,current,limits=st.tabs(['공개 사례','작동 흐름','이번 질문 검토','보장 범위·한계'])
+    with cases:
+        render_cases()
     with workflow:
         st.dataframe(WORKFLOW,hide_index=True,width='stretch',height=215)
         st.info('AI 제안은 원문·단위·지원 범위를 확인한 뒤 사용합니다. 검증 불일치나 필수 조건 누락을 찾으면 계산을 보류하고 다시 묻습니다.')

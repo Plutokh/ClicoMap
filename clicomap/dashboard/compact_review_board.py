@@ -10,10 +10,10 @@ from .theme import style_fig
 
 
 def _panels(items, key, *, bounded=True):
-    for index,(tab, (_, render)) in enumerate(zip(st.tabs([label for label, _ in items],key=key,default=items[0][0]),items)):
+    for index,(tab, (label, render)) in enumerate(zip(st.tabs([label for label, _ in items],key=key,default=items[0][0]),items)):
         with tab:
             if bounded:
-                with st.container(height=205,border=False,key=f'cw_compact_panel_{key}_{index}'):render()
+                with st.container(height=268 if label=='계산 과정' else 205,border=False,key=f'cw_compact_panel_{key}_{index}'):render()
             else:render()
 
 
@@ -116,6 +116,7 @@ def requirements(review):
 
 
 def calendar(review):
+    from .calendar_process_view import render as process
     from clicomap.reporting.calendar_policy import present_review
     from clicomap.reporting.portfolio_evidence import cost_components,components
     b=present_review(review);doc=review['result']['document'];r=doc['request'];best=b['best']
@@ -172,4 +173,5 @@ def calendar(review):
         ('과거 관측',lambda:_history(review['observations'],'cw_calendar_past_chart')),
         ('근거·가정',evidence)]
     if r['mode']=='fixed_effect':panels[0],panels[1]=panels[1],panels[0]
+    panels.insert(0,('계산 과정',lambda:process(doc,best,review['result']['seal'])))
     _shell(review,b['title'],status,metrics,panels)
