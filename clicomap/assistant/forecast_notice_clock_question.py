@@ -10,6 +10,7 @@ from .forecast_uncertainty_intake import models as find_models
 
 
 OPEN = '하루 일찍 판단하면'
+JOINT = '두 조치의 판단 시점을 함께 비교'
 BACK = '예보·대응 비교로 돌아가기'
 MODES = {'예보 관측 시점만 비교': 'observation', '예약 확정일을 하루 앞당겨 비교': 'commitment',
          '예보와 예약 확정일을 함께 앞당겨 비교': 'both'}
@@ -26,6 +27,21 @@ _AMBIGUOUS = re.compile(rf'(?:그럼\s*)?(?:(?P<action>{_ACTION})(?:의|은|는|
                         rf'(?:어떻게\s*달라(?:져(?:요)?|지나요)|비교(?:해\s*줘(?:요)?)?))?{_END}')
 _PICK = re.compile(rf'(?P<action>{_ACTION})(?:으로|로|이요|요|만)?{_END}')
 
+_PAIR = rf'(?P<first>{_ACTION})\s*(?:과|와|,|랑|및)\s*(?P<second>{_ACTION})'
+_PAIR_ONLY = re.compile(rf'{_PAIR}(?:으로|로|이요|요)?{_END}')
+_JOINT_REQUEST = re.compile(rf'{_PAIR}(?:의)?\s*(?P<kind>판단|예보\s*(?:관측)?|예약\s*확정)\s*시점(?:을|은|의)?\s*'
+                            r'(?:각각(?:\s*따로)?\s*바꿀\s*때와\s*(?:함께|같이)\s*바꿀\s*때|'
+                            rf'각각(?:과|\s*그리고)\s*(?:함께|같이)|(?:함께|같이|동시에))\s*(?:같은\s*예산에서\s*)?'
+                            rf'비교(?:해\s*줘(?:요)?)?{_END}')
+
+
+def pair_command(pair):
+    return '시점 비교 조치: ' + ', '.join(RESPONSE_ACTIONS[action] for action in pair)
+
+
+def _pair(match):
+    return [_ACTIONS[match[name]] for name in ('first','second')]
+
 
 def requested(text, previous):
     state = previous or {}
@@ -38,16 +54,31 @@ def requested(text, previous):
     operation = origin['forecast_operation_pair']
     old = active['notice_clock'] if active else dict(case=operation.get('case'), models=operation['models'],
                                                     action=None, mode=None)
-    if match := _AMBIGUOUS.fullmatch(text):
-        settings = dict(old, mode=None, action=_ACTIONS.get(match['action']) or old.get('action'))
+    single = {key: value for key, value in old.items() if key not in ('joint','actions')}
+    if text == JOINT:
+        settings = dict(old, joint=True, actions=[], action=None)
+    elif match := _JOINT_REQUEST.fullmatch(text):
+        kind = match['kind']
+        mode = 'observation' if kind.startswith('예보') else 'commitment' if kind.startswith('예약') else old['mode']
+        settings = dict(old, joint=True, actions=_pair(match), action=None, mode=mode)
+    elif active and old.get('joint') and (match := _PAIR_ONLY.fullmatch(text.removeprefix('시점 비교 조치: '))):
+        settings = dict(old, actions=_pair(match))
+    elif match := _AMBIGUOUS.fullmatch(text):
+        selected = _ACTIONS.get(match['action'])
+        settings = dict(single if selected else old, mode=None, action=selected or old.get('action'))
     elif match := _DIRECT.fullmatch(text):
-        settings = dict(old, mode=MODES[match['request']], action=_ACTIONS[match['action']])
+        settings = dict(single, mode=MODES[match['request']], action=_ACTIONS[match['action']])
     elif match := _OBSERVE.fullmatch(text):
-        settings = dict(old, mode='observation', action=_ACTIONS[match['action']])
+        settings = dict(single, mode='observation', action=_ACTIONS[match['action']])
     elif active and text in MODES:
         settings = dict(old, mode=MODES[text])
     elif active and (match := _PICK.fullmatch(text)):
-        settings = dict(old, action=_ACTIONS[match['action']])
+        selected = _ACTIONS[match['action']]
+        actions = old.get('actions', ())
+        if old.get('joint'):
+            settings = dict(old, actions=[actions[0],selected] if len(actions)==1 and actions[0]!=selected else [selected])
+        else:
+            settings = dict(old, action=selected)
     elif active and (match := _CASE.fullmatch(text)):
         settings = dict(old, case=int(match[1]))
     elif active and text.startswith('시점 비교 예보: '):
@@ -67,12 +98,19 @@ def requested(text, previous):
 
 def resolve(doc, current, report, settings):
     mode = settings['mode']
+    joint = settings.get('joint')
     if mode is None:
-        return dict(prompt='하루 일찍 무엇을 정할까요? 예보에 반영할 관측 시점과 예약을 확정하는 날짜를 따로 비교할 수 있습니다.',
-                    commands=tuple(MODES))
+        prompt = ('두 조치에서 어떤 시점을 바꿀까요? 관측 시점과 예약 확정일을 따로 비교할 수 있습니다.' if joint else
+                  '하루 일찍 무엇을 정할까요? 예보에 반영할 관측 시점과 예약을 확정하는 날짜를 따로 비교할 수 있습니다.')
+        return dict(prompt=prompt, commands=tuple(MODES))
     actions = tuple(current['notice_day_context']['action_clocks'])
     action = settings['action']
-    if action not in actions:
+    if joint:
+        pair = tuple(settings.get('actions') or (actions if len(actions)==2 else ()))
+        if len(pair) != 2 or len(set(pair)) != 2 or not set(pair) <= set(actions):
+            return dict(prompt='각각 바꾼 경우와 함께 바꾼 경우를 볼 조치 두 개를 골라 주세요.',
+                        pair_options=actions, selected=tuple(key for key in dict.fromkeys(pair) if key in actions)[:2])
+    elif action not in actions:
         return dict(prompt='어느 조치의 시점을 비교할까요?', commands=tuple(RESPONSE_ACTIONS[key] for key in actions))
     candidates = report['cases']
     number = settings['case']
@@ -86,10 +124,16 @@ def resolve(doc, current, report, settings):
     options = tuple(row['model'] for row in candidate['forecasts'] if row['model'])
     if not selected or not set(selected) <= set(options):
         return dict(prompt='관측 시점을 비교할 예보를 골라 주세요.', options=options, case=candidate)
-    key = (number, tuple(selected), action, mode)
+    target = pair if joint else action
+    key = (number, tuple(selected), target, mode)
     cached = current.get('_notice_clock')
     if cached is None or cached[0] != key:
-        result = build(doc, current, report, candidate, selected, action, mode)
+        if joint:
+            from clicomap.reporting.forecast_notice_joint_clock import build as build_joint
+
+            result = build_joint(doc, current, report, candidate, selected, target, mode)
+        else:
+            result = build(doc, current, report, candidate, selected, target, mode)
         cached = key, result
         current['_notice_clock'] = cached
     result = cached[1]

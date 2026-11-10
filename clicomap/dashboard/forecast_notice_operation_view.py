@@ -1,7 +1,7 @@
 """Show simulated operations and separate forecast scores for a notice candidate."""
 import streamlit as st
 
-from clicomap.assistant.forecast_notice_clock_question import OPEN as CLOCK_COMPARE
+from clicomap.assistant.forecast_notice_clock_question import JOINT, OPEN as CLOCK_COMPARE
 from clicomap.assistant.forecast_notice_operation_question import EXPAND
 from clicomap.assistant.forecast_notice_response_weight_input import resolve
 from clicomap.assistant.forecast_operation_question import BACK
@@ -100,7 +100,8 @@ def render(doc, choice, seal):
     panel = controls.segmented_control('공지 후보 비교 보기', tuple(PANELS), default=default, format_func=PANELS.get,
                                        label_visibility='collapsed', key='notice_operation_panel_' + identity) or default
     with selector.popover('비교 옵션'):
-        st.button('판단 시점 바꾸기', on_click=_queue, args=(CLOCK_COMPARE,), key='notice_operation_clock_compare_' + identity)
+        st.button('한 조치의 판단 시점', on_click=_queue, args=(CLOCK_COMPARE,), key='notice_operation_clock_compare_' + identity)
+        st.button('두 조치의 판단 시점', on_click=_queue, args=(JOINT,), key='notice_operation_joint_clock_' + identity)
         _choose(dict(prompt='같은 예산에서 다른 공지일 후보 보기', candidates=review['candidates']), identity, _queue)
     if panel == 'skill':
         _skill(report, identity, settings)

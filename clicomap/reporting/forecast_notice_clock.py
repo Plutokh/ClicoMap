@@ -100,6 +100,10 @@ def describe(report):
 def summarize(report):
     if 'prompt' in report:
         return report['prompt']
+    if report.get('joint'):
+        from .forecast_notice_joint_clock import summarize as summarize_joint
+
+        return summarize_joint(report)
     before, after = describe(report)
     title = f'{report["case"]}번 후보 · {RESPONSE_ACTIONS[report["action"]]} · 같은 예산 {report["budget"]:,}원'
     rows = []

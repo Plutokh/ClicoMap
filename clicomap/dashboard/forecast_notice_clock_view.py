@@ -1,7 +1,7 @@
 """Compact comparison of the same candidate at two decision timings."""
 import streamlit as st
 
-from clicomap.assistant.forecast_notice_clock_question import BACK, model_command
+from clicomap.assistant.forecast_notice_clock_question import BACK, model_command, pair_command
 from clicomap.assistant.forecast_notice_response_weight_input import resolve
 from clicomap.planning.documents import fingerprint
 from clicomap.planning.forecast_decision import RESPONSE_ACTIONS
@@ -12,11 +12,24 @@ from .forecast_notice_day_view import _choose, case_label
 from .forecast_policy_budget_view import _table, _won
 
 
+def _submit_pair(key, queue):
+    pair = st.session_state[key]
+    if len(pair) == 2:
+        queue(pair_command(pair))
+
+
 def _actions(value, identity, queue):
     if value.get('candidates'):
         _choose(value, identity, queue)
         return
     st.info(value['prompt'])
+    if options := value.get('pair_options'):
+        key = 'notice_joint_pair_' + identity
+        chosen = st.multiselect('시점 비교 조치', options, default=value['selected'], max_selections=2,
+                                format_func=RESPONSE_ACTIONS.get, key=key, label_visibility='collapsed')
+        st.button('두 조치 비교', on_click=_submit_pair, args=(key,queue), key='notice_joint_submit_' + identity,
+                  disabled=len(chosen)!=2)
+        return
     commands = value.get('commands', ()) or tuple(model_command(item) for item in value.get('options', ()))
     for index, label in enumerate(commands):
         st.button(label.removeprefix('시점 비교 예보: '), key=f'notice_clock_clarify_{identity}_{index}',
@@ -61,6 +74,11 @@ def render(doc, choice, seal):
     st.caption(f'총예산 {_won(value["budget"])}' + (f' · 기존 {case_label(candidate)}' if candidate else ''))
     if 'prompt' in report:
         _actions(report, identity, _queue)
+        return
+    if report.get('joint'):
+        from .forecast_notice_joint_clock_view import render as render_joint
+
+        render_joint(report, identity)
         return
     before, after = describe(report)
     st.caption(f'{RESPONSE_ACTIONS[report["action"]]} · {MODE_LABELS[report["mode"]]} · {before} → {after}')
