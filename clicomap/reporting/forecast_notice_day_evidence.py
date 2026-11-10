@@ -9,35 +9,40 @@ from .forecast_notice_weight_dates import compact
 from .forecast_vote_replay import _saved_frames
 
 
-def candidate_replays(doc, result, report, case, pair=None, *, evidence_day=None):
+def replay_case(doc, result, report, case, models, clocks, terms, *, evidence_day=None):
     options = result['notice_day_context']
     recheck = result['recheck']
-    clocks = options['action_clocks']
+    unique = tuple(dict.fromkeys(models.values()))
     horizons = sorted(set(clocks.values()) | ({1} if recheck else set()))
     notices = tuple(replace(notice, announced=value)
                     for notice, value in zip(report['notices'], case['dates'], strict=True))
     budget = report['budget']
+    comparison = archived.review(doc, models=list(unique), required=1, rules=options['rules'], plan=options['plan'],
+                                 action_models=models, action_clocks=clocks, archive_horizons=horizons)
+    request = extend_request(comparison['budget_request'], result['amount'], budget)
+    costs = {row['action']: row['daily_cost_krw'] for row in request['actions']}
+    services = _services(doc, comparison, recheck=recheck)
+    run = _funding_runner(request, services, terms, costs, result['changes'], notices, result.get('payout_moves', ()))
+    ledger = run(budget, evidence_day=evidence_day)
+    return comparison, ledger, _saved_frames(doc, unique, horizon=1) if recheck else {}
+
+
+def candidate_replays(doc, result, report, case, pair=None, *, evidence_day=None):
+    options = result['notice_day_context']
+    clocks = options['action_clocks']
     forecasts = {row['model']: row for row in case['forecasts']}
     if pair is not None and not set(pair) <= forecasts.keys():
         raise ValueError('이 공지일 후보에서 계산된 예보를 선택해 주세요.')
     for model in forecasts if pair is None else pair:
         forecast = forecasts[model]
         models = dict.fromkeys(clocks, model) if model else options['action_models']
-        comparison = archived.review(doc, models=list(dict.fromkeys(models.values())), required=1,
-                                     rules=options['rules'], plan=options['plan'], action_models=models,
-                                     action_clocks=clocks, archive_horizons=horizons)
-        request = extend_request(comparison['budget_request'], result['amount'], budget)
-        costs = {row['action']: row['daily_cost_krw'] for row in request['actions']}
-        services = _services(doc, comparison, recheck=recheck)
-        run = _funding_runner(request, services, result['terms'], costs, result['changes'],
-                              notices, result.get('payout_moves', ()))
-        ledger = run(budget, evidence_day=evidence_day)
+        comparison, ledger, revisions = replay_case(doc, result, report, case, models, clocks, result['terms'],
+                                                   evidence_day=evidence_day)
         counts = ledger['high'], ledger['ordinary'], ledger['spent_krw']
         expected = report['high'] - forecast['missed'], forecast['ordinary'], forecast['spending']
         if (counts != expected or ledger['observed_high_days'] != report['high']
                 or 'trace' in forecast and compact(ledger) != forecast['trace']):
             raise ValueError('선택한 후보의 일별 기록이 같은 예산의 비교 결과와 일치하지 않습니다.')
-        revisions = _saved_frames(doc, tuple(dict.fromkeys(models.values())), horizon=1) if recheck else {}
         yield model, comparison, ledger, revisions
 
 

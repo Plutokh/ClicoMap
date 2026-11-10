@@ -61,6 +61,23 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     from . import forecast_notice_frontier_question as frontier
     from . import forecast_notice_day_question as notice_day
 
+    from . import forecast_notice_clock_question as notice_clock
+
+    clock_view = (prior_choice or {}).get('clock_scope')
+    fixed = notice_weights.budget_reply(text, clock_view) if clock_view and clock_view['notice_amount'] is None else None
+    timing = dict(prior_choice, clock_scope=fixed) if fixed else notice_clock.requested(text, prior_choice)
+    if timing:
+        if timing.get('back'):
+            return _view(state, text, '같은 공지 후보의 예보와 대응 비교를 다시 표시합니다.', choice=prior_choice['clock_origin'])
+        resolver = action_rule.resolve if action_review_resolver is None else action_review_resolver
+        scope = timing['clock_scope']
+        document = result['document']
+        scope = notice_weights.prepare(document, scope, scope['previous_choice'], scope, resolver)
+        answer = notice_weights.summarize(document, scope, resolver)
+        return _view(state, text, answer, choice=dict(timing, clock_scope=scope))
+    if clock_view:
+        prior_choice = prior_choice['clock_origin']
+
     frontier_view = (prior_choice or {}).get('frontier_scope')
     reply = notice_weights.budget_reply(text, frontier_view) if frontier_view and frontier_view['notice_amount'] is None else None
     ranking = dict(frontier_view['frontier']) if reply else frontier.requested(text, prior_choice)

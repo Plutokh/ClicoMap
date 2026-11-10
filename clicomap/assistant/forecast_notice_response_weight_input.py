@@ -100,14 +100,16 @@ def _fixed_choice(scope):
 def resolve(doc, scope, resolver):
     operation = scope.get('notice_operation')
     frontier = scope.get('frontier')
-    if scope['ratio'] is None and not (scope.get('missed_peak') or scope.get('notice_day') or operation or frontier is not None):
+    clock = scope.get('notice_clock')
+    if scope['ratio'] is None and not (scope.get('missed_peak') or scope.get('notice_day') or operation or clock or frontier is not None):
         return 'prompt', scope['issue'] or ASK, ()
     if scope.get('notice_amount') is None:
         limit = _advance(scope['previous_choice'])['notice_budget']
         peak_view = scope.get('missed_peak') or scope.get('notice_day')
-        choices = ('기존 예산으로', '최소 충족 예산으로') if peak_view or operation or frontier is not None else (CURRENT, MINIMUM)
+        choices = ('기존 예산으로', '최소 충족 예산으로') if peak_view or operation or clock or frontier is not None else (CURRENT, MINIMUM)
         target = ('공지일 후보의 대응일과 비용을' if frontier is not None else '같은 공지 후보의 예보와 대응을'
-                  if operation else '공지일 후보의 날짜별 예산을'
+                  if operation else '공지 후보의 판단 시점을'
+                  if clock else '공지일 후보의 날짜별 예산을'
                   if (scope.get('notice_day') or {}).get('cash') else '공지일 후보의 미대응일 농도를'
                   if peak_view else '공지일 후보의 부담을')
         return 'prompt', (scope.get('budget_issue') or f'총예산을 {limit:,}원까지 검토했습니다. '
@@ -127,6 +129,10 @@ def resolve(doc, scope, resolver):
             from .forecast_notice_operation_question import resolve as resolve_operation
 
             report['operation_review'] = resolve_operation(doc, value, report, operation)
+        if clock:
+            from .forecast_notice_clock_question import resolve as resolve_clock
+
+            report['clock_review'] = resolve_clock(doc, value, report, clock)
         if frontier is not None:
             from .forecast_notice_frontier_question import resolve as resolve_frontier
 
@@ -144,6 +150,9 @@ def summarize(doc, scope, resolver):
         from .forecast_notice_frontier_question import summarize as summarize_frontier
 
         return summarize_frontier(value['frontier_review'])
+    if 'clock_review' in value:
+        from clicomap.reporting.forecast_notice_clock import summarize as summarize_clock
+        return summarize_clock(value['clock_review'])
     if 'operation_review' in value:
         from .forecast_notice_operation_question import summarize as summarize_operation
 
