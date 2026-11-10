@@ -130,6 +130,11 @@ def render_replay(result, *, focus=None, comparison=None, choice=None, clock=Non
                                                        policy_replay_rows, replay_action_scope)
 
     doc=result['document'];replay=doc['policy_replay'];request=replay['request']
+    if (choice or {}).get('frontier_scope'):
+        from .forecast_notice_frontier_view import render as render_frontier
+
+        render_frontier(doc, choice, result['seal'])
+        return
     if (choice or {}).get('notice_scope'):
         from .forecast_notice_operation_view import render as render_notice_operation
 

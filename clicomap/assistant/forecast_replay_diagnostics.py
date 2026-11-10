@@ -58,6 +58,29 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     from . import forecast_notice_operation_question as notice_operation
     from . import forecast_notice_response_weight_input as notice_weights
     from . import forecast_operation_question as operation
+    from . import forecast_notice_frontier_question as frontier
+
+    frontier_view = (prior_choice or {}).get('frontier_scope')
+    reply = notice_weights.budget_reply(text, frontier_view) if frontier_view and frontier_view['notice_amount'] is None else None
+    ranking = dict(frontier_view['frontier']) if reply else frontier.requested(text, prior_choice)
+    if ranking is not None:
+        from .regional_forecast_intake import resolve_region
+
+        document = result['document']
+        region, issue = resolve_region(text, resources.get('regions', []))
+        if issue or region and region != document['region']:
+            return None
+        previous = prior_choice['return_view'] if frontier_view else dict(
+            choice=prior_choice, comparison=context.get('replay_comparison'),
+            clock=context.get('replay_clock'), filter_name=context.get('replay_diagnostics'))
+        if ranking.get('back'):
+            return _view(state, text, '절충 비교 전 결과를 다시 표시합니다.', **previous)
+        resolver = action_rule.resolve if action_review_resolver is None else action_review_resolver
+        scope = frontier.prepare(document, prior_choice, ranking, resolver, reply)
+        answer = notice_weights.summarize(document, scope, resolver)
+        return _view(state, text, answer, choice=dict(frontier_scope=scope, return_view=previous))
+    if frontier_view:
+        prior_choice = prior_choice['return_view']['choice']
 
     operation_view = prior_choice if (prior_choice or {}).get('forecast_operation_pair') else None
     notice_scope = (operation_view or {}).get('notice_scope')
