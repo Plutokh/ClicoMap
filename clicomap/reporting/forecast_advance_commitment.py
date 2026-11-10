@@ -24,6 +24,16 @@ EARLY_PAYMENT = '지급만 앞당김'
 BOTH_EARLY = '지급 앞당김 + 당일 환급'
 MOVED_METHODS = (EARLY_PAYMENT, BOTH_EARLY)
 
+STATUS = {
+    'rule': '경보 기준 미충족', 'calendar': '운영일 제외', 'priority': '같은 시행일의 다른 조치 우선',
+    'decision_release': '확정일에 지급 전', 'decision_budget': '확정일 잔액 부족',
+    'decision_refund': '확정일에 환급 대기', 'decision_release_refund': '확정일에 지급·환급 대기',
+    'service_release': '시행일에 지급 전', 'service_budget': '시행일 잔액 부족',
+    'service_refund': '시행일에 환급 대기', 'service_release_refund': '시행일에 지급·환급 대기',
+    'cancelled': '재확인 후 취소', 'responded': '시행',
+    'notice_cancelled': '공지 후 예약 취소', 'notice_avoided': '공지 후 예약 제외',
+}
+
 
 def _revision(doc, actions, variant, dates):
     frames = _saved_frames(doc, tuple(dict.fromkeys(variant['action_models'].values())), horizon=1)

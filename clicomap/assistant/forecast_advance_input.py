@@ -510,6 +510,8 @@ def resolve(doc, base, scope, checked_amount):
                 return 'prompt', str(exc), (edge_input.BACK,)
         review['show_forecast_evidence'] = True
     if notice_search is not None and fixed_case:
+        result['notice_day_context'] = dict(plan=base['plan_id'], action_clocks=base['action_clocks'],
+                                            action_models=base['action_models'], rules=base['variants'][reporting.CUSTOM]['rules'])
         result['notice_search']['observations'] = {row['date']: (row['observed'], row['observed_event'])
                                                   for row in base['variants'][reporting.CUSTOM]['daily']}
     if notice_search is not None and scope.get('notice_search_diagnosis'):

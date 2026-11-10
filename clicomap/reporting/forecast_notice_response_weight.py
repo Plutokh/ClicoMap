@@ -2,7 +2,7 @@
 from fractions import Fraction
 from itertools import combinations
 
-from clicomap.planning.forecast_response_weight import MAX_WEIGHT
+from clicomap.planning.forecast_response_weight import MAX_WEIGHT, highest_missed
 
 
 def _upper_lines(records):
@@ -39,10 +39,12 @@ def _turns(cases):
 
 
 def review(search, observed_high, budget, weight):
-    if not isinstance(weight, Fraction) or not 0 <= weight <= MAX_WEIGHT:
+    if weight is not None and (not isinstance(weight, Fraction) or not 0 <= weight <= MAX_WEIGHT):
         raise ValueError(f'기준일 미대응 부담을 0~{MAX_WEIGHT:,}배 사이로 알려주세요.')
     models = search.get('models')
     settings = search['settings']
+    observations = search.get('observations') or {}
+    events = {day: value for day, (value, high) in observations.items() if high}
     cases = []
     for index, row in enumerate(sorted(search['rows'], key=lambda row: row['dates']), 1):
         sources = {model: row['by_model'][model] for model in models} if models else {None: row}
@@ -56,18 +58,26 @@ def review(search, observed_high, budget, weight):
             meets.append((settings.min_high is None or value['high'] >= settings.min_high)
                          and (settings.max_ordinary is None or ordinary <= settings.max_ordinary))
             forecast = dict(model=model, missed=missed, ordinary=ordinary, spending=spending,
-                            score=missed * weight + ordinary)
+                            score=missed * weight + ordinary if weight is not None else None)
             if 'trace' in value:
-                forecast['trace'] = value['trace']
+                trace = value['trace']
+                forecast['trace'] = trace
+                if observations:
+                    served = {day for day, _, status, *_ in trace if status == 'responded'}
+                    missing = [(day, obs) for day, obs in events.items() if day not in served]
+                    if len(missing) != missed:
+                        raise ValueError('미대응일의 농도와 일수가 일치하지 않습니다.')
+                    forecast['peak'] = highest_missed(missing)
             forecasts.append(forecast)
         if row['feasible'] != all(meets):
             raise ValueError('공지일 후보의 목표 판정과 예보별 일수가 일치하지 않습니다.')
-        worst = max(value['score'] for value in forecasts)
+        worst = max(value['score'] for value in forecasts) if weight is not None else None
         cases.append(dict(index=index, dates=row['dates'], feasible=all(meets), forecasts=forecasts,
-                          score=worst, limiting=[value for value in forecasts if value['score'] == worst]))
-    eligible = sorted((case for case in cases if case['feasible']), key=lambda case: (case['score'], case['index']))
+                          score=worst, limiting=[value for value in forecasts if worst is not None and value['score'] == worst]))
+    eligible = sorted((case for case in cases if case['feasible']),
+                      key=lambda case: (case['score'] if weight is not None else 0, case['index']))
     floor = eligible[0]['score'] if eligible else None
     return dict(budget=budget, weight=weight, high=observed_high, models=models, notices=search['notices'],
                 settings=settings, cases=cases, eligible=eligible, observations=search.get('observations'),
-                leaders=[case for case in eligible if case['score'] == floor],
-                crossings=list(_turns(eligible)) if len(eligible) > 1 else [])
+                leaders=[case for case in eligible if floor is not None and case['score'] == floor],
+                crossings=list(_turns(eligible)) if weight is not None and len(eligible) > 1 else [])

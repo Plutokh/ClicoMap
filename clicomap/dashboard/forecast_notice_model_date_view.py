@@ -15,18 +15,21 @@ from .forecast_policy_budget_view import _table
 PANEL = '날짜별 판단'
 
 
-def export(key, group):
+def export(key, group, *, case=None, budget=None):
     day, action = key
     stream = StringIO(newline='')
     writer = csv.writer(stream)
-    writer.writerow(['시행일', '조치', '예보', '관측 농도(µg/m³)', '실측 고농도일', '조치 발동 기준', '예보값 종류',
+    fields = ['후보 번호', '총예산(원)'] if case is not None else []
+    writer.writerow([*fields, '시행일', '조치', '예보', '관측 농도(µg/m³)', '실측 고농도일', '조치 발동 기준', '예보값 종류',
                      '예약에 사용한 예보(µg/m³)', '마지막 사용 관측일', '경보 기준 충족', '재확인 예보(µg/m³)',
                      '재확인 마지막 관측일', '예약·시행 판정', '확정일', '확정 전 가용 잔액(원)', '확정일 환급 대기액(원)',
                      '시행 전 가용 잔액(원)', '예약금(원)', '적용 공지일', '실제 취소일', '환급 예정일',
                      '환급 예정액(원)', '기간 내 입금액(원)', '조치 순집행액(원)'])
     for item in group['models']:
         row = item['ledger']
-        writer.writerow([day, RESPONSE_ACTIONS[action], short_model(item['model']), group['observed'], int(group['observed_high']),
+        model = item.get('model_label') or short_model(item['model'])
+        prefix = [case, budget] if case is not None else []
+        writer.writerow([*prefix, day, RESPONSE_ACTIONS[action], model, group['observed'], int(group['observed_high']),
                          group['trigger'], RESPONSE_RULES[group['field']], item['signal'], row['as_of'], int(item['initial_eligible']),
                          item['recheck'], item['recheck_as_of'], STATUS[row['status']], row['decision_day'],
                          row.get('decision_available_krw'), row.get('decision_pending_refund_krw', 0),

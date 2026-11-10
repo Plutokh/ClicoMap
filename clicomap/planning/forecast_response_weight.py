@@ -2,6 +2,7 @@
 from collections import defaultdict
 from fractions import Fraction
 from itertools import combinations
+from math import isfinite
 
 from .forecast_replay_changes import scenario_key
 
@@ -26,6 +27,17 @@ def _checked_rows(replay):
     return scenarios, ledgers
 
 
+def highest_missed(readings):
+    readings = sorted(readings)
+    if not readings:
+        return None
+    if any(not isfinite(value) for _, value in readings):
+        raise ValueError('미대응일의 관측 농도를 확인해 주세요.')
+    peak = max(value for _, value in readings)
+    dates = [day for day, value in readings if value == peak]
+    return dict(observed=peak, date=dates[0], days=len(dates))
+
+
 def _scored(row, ledger, budget, weight):
     events = sum(item['observed_event'] for item in ledger.values())
     high = sum(item['observed_event'] and item['responded'] for item in ledger.values())
@@ -35,8 +47,10 @@ def _scored(row, ledger, budget, weight):
             ('days', 'observed_events', 'events_served', 'non_events_served', 'spent_krw')) or not 0 <= spent <= budget):
         raise ValueError('일별 대응 기록과 기간 합계 또는 예산이 일치하지 않습니다.')
     missed = events - high
+    peak = highest_missed((day, item['observed']) for day, item in ledger.items()
+                          if item['observed_event'] and not item['responded'])
     return dict(model=row['model'], label=row['label'], rule=row['rule'], missed=missed, ordinary=ordinary,
-                score=missed * weight + ordinary, spent_krw=spent)
+                score=missed * weight + ordinary if weight is not None else None, spent_krw=spent, peak=peak)
 
 
 def _crossings(rows):
@@ -51,7 +65,7 @@ def _crossings(rows):
 
 def review(replay, weight, *, rules=None):
     """Keep separate plans, payment profiles and calendars out of each other's ranking."""
-    if not isinstance(weight, Fraction) or not 0 <= weight <= MAX_WEIGHT:
+    if weight is not None and (not isinstance(weight, Fraction) or not 0 <= weight <= MAX_WEIGHT):
         raise ValueError(f'고농도일 미대응 부담을 0~{MAX_WEIGHT:,}배 사이로 알려주세요.')
     scenarios, ledgers = _checked_rows(replay)
     groups = defaultdict(list)
@@ -74,11 +88,12 @@ def review(replay, weight, *, rules=None):
             reference = identity
             rows.append(_scored(row, ledger, budget, weight))
         # Monetary spending is shown separately and never breaks a burden-score tie.
-        rows.sort(key=lambda row: (row['score'], row['label'], row['rule']))
-        leaders = [row for row in rows if row['score'] == rows[0]['score']]
-        result.append(dict(plan=first.get('plan', '지정 조치'), release=first.get('release_profile'),
+        rows.sort(key=lambda row: (row['score'] if weight is not None else 0, row['label'], row['rule']))
+        leaders = [row for row in rows if weight is not None and row['score'] == rows[0]['score']]
+        result.append(dict(plan=first.get('plan', '지정 조치'), plan_id=first.get('plan_id'),
+                           release=first.get('release_profile'),
                            calendar=first.get('calendar_profile'), days=first['days'], high=first['observed_events'],
-                           rows=rows, leaders=leaders, crossings=list(_crossings(rows))))
+                           rows=rows, leaders=leaders, crossings=list(_crossings(rows)) if weight is not None else []))
     if not result:
         raise ValueError(INSUFFICIENT)
     result.sort(key=lambda row: (row['release'] == 'upfront', row['calendar'] == 'open'))

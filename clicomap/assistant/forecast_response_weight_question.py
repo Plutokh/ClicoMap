@@ -1,5 +1,6 @@
 """Read explicit burden weights without editing a sealed policy scenario."""
 from fractions import Fraction
+from itertools import combinations
 import re
 
 from clicomap.planning.forecast_decision import RESPONSE_RULES
@@ -10,6 +11,7 @@ OPEN = '기준일 미대응과 기준 밖 시행 부담 비교'
 FROM_BASE = '기존 일정에서 부담 비교'
 BACK = '기존 대응 일정과 비용 보기'
 SWITCHES = '순위가 바뀌는 배수 보기'
+PEAK = '놓친 날의 최고 관측 농도 비교'
 ASK = '기준 밖 시행 1일에 비해 기준일 미대응 1일의 부담을 몇 배로 볼까요? 예를 들어 “2배”라고 알려주세요.'
 _HIGH = (r'(?:고농도(?:일)?|기준\s*해당일|기준일)(?:에|을|를)?\s*(?:미대응(?:한\s*날)?|놓치(?:는\s*(?:게|것|날)|면)|'
          r'대응(?:을)?\s*(?:못한|못하는\s*(?:게|것)|하지\s*못한)\s*(?:날)?)')
@@ -31,6 +33,14 @@ _SWITCH = re.compile(r'(?:그럼\s*)?(?:몇\s*배부터|어느\s*배수에서)\s
                      r'(?:바뀌어|달라져)(?:요)?[.!?。？！]?')
 
 
+_PEAK = re.compile(
+    r'(?:(?:그럼|그러면)\s*)?(?:고농도일\s*(?:중|가운데)\s*)?'
+    r'(?:놓친|미대응(?:한)?|대응(?:을)?\s*(?:하지\s*)?못한)\s*(?:날|기준일)(?:의|\s*중(?:에)?)?\s*'
+    r'(?:최고|최대|가장\s*높은|가장\s*높았던)\s*(?:관측\s*)?(?:농도|PM\s*2[.]5)'
+    r'(?:도|는|를)?\s*(?:비교(?:해\s*줘(?:요)?)?|알려\s*줘(?:요)?|보여\s*줘(?:요)?|뭐야|얼마야)?[.!?。？！]?'
+)
+
+
 def _choice(raw):
     raw = _WORDS.get(raw, raw)
     weight = Fraction(raw)
@@ -43,8 +53,17 @@ def requested(text, previous=None):
     if text in (OPEN, FROM_BASE):
         return dict(response_weight=True, ratio=None, issue=None)
     active = (previous or {}).get('response_weight')
+    if text == PEAK or _PEAK.fullmatch(text):
+        peak = dict(previous or {}, response_weight=True, missed_peak=True, ratio=(previous or {}).get('ratio'),
+                    switches=False, compare_notice_dates=False, issue=None)
+        peak.pop('notice_day', None)
+        peak.pop('missed_day', None)
+        return peak
     if active and previous.get('ratio') is not None and (text == SWITCHES or _SWITCH.fullmatch(text)):
-        return dict(previous, switches=True)
+        result = dict(previous, switches=True, missed_peak=False)
+        result.pop('notice_day', None)
+        result.pop('missed_day', None)
+        return result
     text = _SAME.sub('', text)
     if _OTHER_CHANGE.search(text):
         return None
@@ -84,14 +103,42 @@ def plan_label(group):
     return ' · '.join(parts)
 
 
+def peak_label(row):
+    peak = row.get('peak')
+    if peak is None:
+        return '미대응 없음' if row['missed'] == 0 else '관측 근거 부족'
+    dates = peak['date'] + (f' 외 {peak["days"] - 1}일' if peak['days'] > 1 else '')
+    return f'{peak["observed"]:.1f}µg/m³ ({dates})'
+
+
+def _peak_value(row):
+    return row['peak']['observed'] if row['peak'] else -1
+
+
+def peak_pair(rows):
+    matched = [(abs(_peak_value(a) - _peak_value(b)), a, b) for a, b in combinations(rows, 2)
+               if (a['missed'], a['ordinary'], a['spent_krw']) == (b['missed'], b['ordinary'], b['spent_krw'])]
+    if matched and (witness := max(matched, key=lambda item: item[0]))[0] > 0:
+        return witness[1], witness[2]
+    ordered = sorted(rows, key=_peak_value)
+    return ordered[0], ordered[-1]
+
+
 def summary(replay, scope):
-    if scope['ratio'] is None:
+    peak_view = scope.get('missed_peak')
+    if scope['ratio'] is None and not peak_view:
         return scope['issue'] or ASK
     try:
-        result = review(replay, Fraction(scope['ratio']), rules=scope.get('rules'))
+        result = review(replay, Fraction(scope['ratio']) if scope['ratio'] is not None else None, rules=scope.get('rules'))
     except ValueError as exc:
         return str(exc)
     group = result['groups'][0]
+    if peak_view:
+        first, second = peak_pair(group['rows'])
+        matched = all(first[key] == second[key] for key in ('missed', 'ordinary', 'spent_krw'))
+        controls = '미대응·기준 밖 대응 일수와 집행액이 같습니다. ' if matched else ''
+        return (f'{plan_label(group)}의 같은 관측 날짜와 예산으로 비교했습니다. ' + controls +
+                f'{label(first)} ({peak_label(first)}), {label(second)} ({peak_label(second)})입니다.')
     if scope.get('switches'):
         if not group['crossings']:
             return f'{plan_label(group)}에서 0배를 초과하는 검토 범위에는 최저 점수인 예보·경보가 바뀌는 배수가 없습니다.'
