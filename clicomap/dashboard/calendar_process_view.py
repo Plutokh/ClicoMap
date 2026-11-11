@@ -3,7 +3,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from clicomap.reporting.calendar_policy import SHAPES
-from clicomap.reporting.calendar_process import build
+from clicomap.reporting.calendar_process import build, compare
+from clicomap.reporting.fiscal_ledger import LABELS as FUND_LABELS
 from clicomap.reporting.policy_portfolio import number
 from clicomap.scenarios.emission_inventory import SPECIES
 
@@ -49,6 +50,33 @@ def _detail(trace, row, doc, plan, pollutant, activity_shape):
              '순감축 (kg)': row[f'{key}_reduction_kg']} for key, name in zip(('bus', 'boiler'), trace['action_names'], strict=True)])
 
 
+def _comparison(doc, plan, case, pollutant, key):
+    options = {item['id']: item for item in doc['candidates'] if item['id'] != plan['id']}
+    reference_id = st.selectbox('기준 실행안', list(options), format_func=lambda item: options[item]['name'], key=key+'_reference')
+    reference = options[reference_id]
+    try:
+        delta = compare(doc, plan, reference, case, pollutant)
+    except ValueError as exc:
+        st.info(str(exc))
+        return
+    st.caption(f'기준 실행안 → {plan["name"]} · 같은 일정과 활동 조건 적용')
+    reduction = delta['reduction_kg']
+    effect = '근거 확인 필요' if reduction is None else f'{number(reduction)}kg'
+    st.write(f'지원예약액 차이 **{number(delta["cost_delta"])}원** · {pollutant} 순감축량 차이 **{effect}**')
+    _table([{'조치': action['name'], '기준 대수': action['before'], '선택 대수': action['after'],
+             '지원예약액 차이 (원)': action['cost_delta']} for action in delta['actions']])
+    if plan.get('resource_ledger'):
+        ref_funds = {item['id']: item['amount'] for item in reference['resource_ledger']}
+        _table([{'재원': FUND_LABELS[item['id']], '한도 (원)': item['limit'], '기준 예약액 (원)': ref_funds[item['id']],
+                 '선택 예약액 (원)': item['amount'], '선택안 잔액 (원)': item['limit']-item['amount']}
+                for item in plan['resource_ledger']])
+    st.caption('차이는 선택안에서 기준 실행안을 뺀 값입니다. 양수 순감축량 차이는 감축이 늘었다는 뜻입니다.')
+    _table([{'월': row['month'], '주행거리 차이 (km)': row['vehicle_km'],
+             '교체 후 가스 차이 (m³)': row['gas_after_m3'], '차량 순감축 차이 (kg)': row['bus_reduction_kg'],
+             '보일러 순감축 차이 (kg)': row['boiler_reduction_kg'], '전체 순감축 차이 (kg)': row['reduction_kg']}
+            for row in delta['rows']], height=170)
+
+
 def render(doc, plan, seal):
     if plan is None:
         st.info('비교할 실행안이 정해지면 월별 활동과 배출 계산을 표시합니다. 실행 대안·목표 탭에서 판정 근거를 확인하세요.')
@@ -76,6 +104,11 @@ def render(doc, plan, seal):
         first_active = next((i for i, row in enumerate(rows) if row['active_days']), 0)
         month = st.selectbox('확인할 월', list(periods), index=first_active, key=key+'_month')
         _detail(trace, periods[month], doc, plan, pollutant, case['activity_shape'])
+    if len(doc['candidates']) > 1:
+        comparison = summary.popover('실행안 차이 보기', key=key+'_compare', on_change='rerun')
+        if comparison.open:
+            with comparison:
+                _comparison(doc, plan, case, pollutant, key)
     chart = go.Figure()
     for arm, qty, label in zip(('bus', 'boiler'), trace['quantities'], trace['action_names'], strict=True):
         values = [row[f'{arm}_reduction_kg'] for row in rows]

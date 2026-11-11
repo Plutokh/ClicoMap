@@ -65,3 +65,25 @@ def build(doc, plan, case, pollutant):
                 warranty_km=vehicle['warranty_km'], vehicle_factor=road, vehicle_control=control,
                 annual_reference_gas=values['annual_reference_gas_m3'], reference_efficiency=values['reference_efficiency'],
                 policy_efficiency=values['policy_efficiency'], boiler_factors=(heat_before, heat_after), boiler_proxy=bool(proxy))
+
+
+def compare(doc, plan, reference, case, pollutant):
+    """Compare two saved execution plans under the same activity case."""
+    current = build(doc, plan, case, pollutant)
+    baseline = build(doc, reference, case, pollutant)
+    actions = []
+    for name, rate, before, after in zip(current['action_names'], current['unit_costs'],
+                                         baseline['quantities'], current['quantities'], strict=True):
+        actions.append(dict(name=name, before=before, after=after, cost_delta=rate * (after - before)))
+    cost_delta = plan['public_cost_krw'] - reference['public_cost_krw']
+    if cost_delta != sum(action['cost_delta'] for action in actions):
+        raise ValueError('조치별 지원예약액 차이와 두 실행안의 합계 차이가 다릅니다.')
+
+    def difference(before, after):
+        return None if before is None or after is None else after - before
+
+    fields = ('vehicle_km', 'gas_after_m3', 'bus_reduction_kg', 'boiler_reduction_kg', 'reduction_kg')
+    rows = [dict(month=after['month'], **{field: difference(before[field], after[field]) for field in fields})
+            for before, after in zip(baseline['rows'], current['rows'], strict=True)]
+    return dict(actions=actions, rows=rows, cost_delta=cost_delta,
+                reduction_kg=difference(baseline['reduction_kg'], current['reduction_kg']))

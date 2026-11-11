@@ -97,3 +97,23 @@ def test_monthly_process_matches_saved_scenarios_and_preserves_unknown_effects()
         partial=build(doc,plan,case,'CO')
         assert partial['reduction_kg'] is None and all(row['reduction_kg'] is None for row in partial['rows'])
         assert any(row['boiler_reduction_kg'] for row in partial['rows'])
+
+
+def test_saved_execution_comparison_reconciles_budget_and_monthly_changes():
+    from clicomap.planning.funded_calendar_policy import assess as funded_assess
+    from clicomap.reporting.calendar_process import compare
+    from fiscal_support import request as funded_request
+
+    doc = funded_assess(material(), funded_request(lead_days=None, lead_months=2))
+    plan = chosen(doc)
+    reference = next(candidate for candidate in doc['candidates'] if candidate['quantities'] == [0, 33])
+    case = doc['unit_response']['scenarios'][0]
+    delta = compare(doc, plan, reference, case, 'NOx')
+    assert [item['cost_delta'] for item in delta['actions']] == [15_775_000, 0]
+    assert delta['cost_delta'] == plan['public_cost_krw'] - reference['public_cost_krw']
+    assert sum(row['reduction_kg'] for row in delta['rows']) == pytest.approx(delta['reduction_kg'])
+    assert [row['reduction_kg'] for row in delta['rows'][:2]] == [0, 0]
+    assert all(row['gas_after_m3'] == 0 for row in delta['rows'])
+    unknown = compare(doc, plan, reference, case, 'CO')
+    assert unknown['reduction_kg'] is None
+    assert all(row['reduction_kg'] is None and row['boiler_reduction_kg'] == 0 for row in unknown['rows'])
