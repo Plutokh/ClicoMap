@@ -1,0 +1,374 @@
+{
+  "protocol_sha256": "3c69541fdd345ca39d42624ee9d10db7cae7491be26b46e7964aeec7296b5523",
+  "ledger_sha256": "a8a6b327a94d29ad3a36ca894fc20cfc9c064bd50f0a7d814b9cbf807a938bcc",
+  "sources": [
+    {
+      "file": "airkorea-stations-2016-05.bin",
+      "url": "https://www.airkorea.or.kr/web/lastAmbHourDataExcel_",
+      "form": {
+        "mang_code": "3",
+        "district": "033",
+        "from_date": "2016-05-01",
+        "to_date": "2016-05-31",
+        "station_list_": "632132,632161",
+        "station_list_cnt": "1",
+        "flag": "Y"
+      },
+      "bytes": 273408,
+      "sha256": "4b6d215bc3ead6eb77013f12cf91f3fa43ac5a5768484a9ec386c5a04e4875b7",
+      "source_rows": 1488
+    },
+    {
+      "file": "airkorea-stations-2016-06.bin",
+      "url": "https://www.airkorea.or.kr/web/lastAmbHourDataExcel_",
+      "form": {
+        "mang_code": "3",
+        "district": "033",
+        "from_date": "2016-06-01",
+        "to_date": "2016-06-30",
+        "station_list_": "632132,632161",
+        "station_list_cnt": "1",
+        "flag": "Y"
+      },
+      "bytes": 267264,
+      "sha256": "746ba31ebf0dff36e899e60cd0a7e3248783f3b865611f8375d24eb2025dccfb",
+      "source_rows": 1440
+    },
+    {
+      "file": "airkorea-stations-2016-07.bin",
+      "url": "https://www.airkorea.or.kr/web/lastAmbHourDataExcel_",
+      "form": {
+        "mang_code": "3",
+        "district": "033",
+        "from_date": "2016-07-01",
+        "to_date": "2016-07-31",
+        "station_list_": "632132,632161",
+        "station_list_cnt": "1",
+        "flag": "Y"
+      },
+      "bytes": 274944,
+      "sha256": "e0261fab26a9e3df8846f782ea9ad7e50f67b3f9173423efdfa02a48cc898563",
+      "source_rows": 1488
+    },
+    {
+      "file": "airkorea-stations-2017-05.bin",
+      "url": "https://www.airkorea.or.kr/web/lastAmbHourDataExcel_",
+      "form": {
+        "mang_code": "3",
+        "district": "033",
+        "from_date": "2017-05-01",
+        "to_date": "2017-05-31",
+        "station_list_": "632132,632161",
+        "station_list_cnt": "1",
+        "flag": "Y"
+      },
+      "bytes": 272896,
+      "sha256": "f09e39a4f78ea74d31b7fbf14954e98cf8274a426ccfd7bc4ccf83ab3c39c2f7",
+      "source_rows": 1488
+    },
+    {
+      "file": "airkorea-stations-2017-06.bin",
+      "url": "https://www.airkorea.or.kr/web/lastAmbHourDataExcel_",
+      "form": {
+        "mang_code": "3",
+        "district": "033",
+        "from_date": "2017-06-01",
+        "to_date": "2017-06-30",
+        "station_list_": "632132,632161",
+        "station_list_cnt": "1",
+        "flag": "Y"
+      },
+      "bytes": 266752,
+      "sha256": "86354ea4ee21e179c68ffda7e92b1b7f2d2fb532ff25164a5fa5b4d62cb48ec9",
+      "source_rows": 1440
+    },
+    {
+      "file": "airkorea-stations-2017-07.bin",
+      "url": "https://www.airkorea.or.kr/web/lastAmbHourDataExcel_",
+      "form": {
+        "mang_code": "3",
+        "district": "033",
+        "from_date": "2017-07-01",
+        "to_date": "2017-07-31",
+        "station_list_": "632132,632161",
+        "station_list_cnt": "1",
+        "flag": "Y"
+      },
+      "bytes": 271872,
+      "sha256": "8017b024f314fe454ef18d68f475dccf232fad3beab9e4d42dcd506f8e454eed",
+      "source_rows": 1488
+    }
+  ],
+  "summary": {
+    "NO2": {
+      "months": {
+        "2016-05": {
+          "days": 27,
+          "possible_days": 31,
+          "eligible": true,
+          "near": 15.113439955106625,
+          "reference": 16.48526936026936,
+          "gap": -1.371829405162738
+        },
+        "2016-06": {
+          "days": 30,
+          "possible_days": 30,
+          "eligible": true,
+          "near": 13.630587453482194,
+          "reference": 14.776002696134274,
+          "gap": -1.1454152426520847
+        },
+        "2016-07": {
+          "days": 31,
+          "possible_days": 31,
+          "eligible": true,
+          "near": 10.583870967741937,
+          "reference": 12.917025089605731,
+          "gap": -2.333154121863799
+        },
+        "2017-05": {
+          "days": 27,
+          "possible_days": 31,
+          "eligible": true,
+          "near": 14.0215005105356,
+          "reference": 14.793720412141464,
+          "gap": -0.7722199016058665
+        },
+        "2017-06": {
+          "days": 30,
+          "possible_days": 30,
+          "eligible": true,
+          "near": 11.43317859041543,
+          "reference": 12.991809068124859,
+          "gap": -1.5586304777094255
+        },
+        "2017-07": {
+          "days": 28,
+          "possible_days": 31,
+          "eligible": true,
+          "near": 11.635996444032159,
+          "reference": 12.902713358070505,
+          "gap": -1.2667169140383427
+        }
+      },
+      "may_to_june": {
+        "2016": {
+          "near": -1.4828525016244303,
+          "reference": -1.709266664135086,
+          "gap": 0.22641416251065327
+        },
+        "2017": {
+          "near": -2.588321920120169,
+          "reference": -1.801911344016606,
+          "gap": -0.786410576103559
+        }
+      },
+      "june_to_july": {
+        "2016": {
+          "near": -3.046716485740257,
+          "reference": -1.8589776065285424,
+          "gap": -1.1877388792117143
+        },
+        "2017": {
+          "near": 0.20281785361672888,
+          "reference": -0.08909571005435346,
+          "gap": 0.2919135636710828
+        }
+      },
+      "seasonal_gap_change": -1.0128247386142122,
+      "excluding_first_five_june_days": {
+        "2016": {
+          "near": -1.5767350109279974,
+          "reference": -2.0757327915748984,
+          "gap": 0.4989977806469029
+        },
+        "2017": {
+          "near": -2.3783528687037503,
+          "reference": -1.3468828637249697,
+          "gap": -1.0314700049787775
+        }
+      },
+      "seasonal_gap_change_excluding_first_five": -1.5304677856256803
+    },
+    "PM25": {
+      "months": {
+        "2016-05": {
+          "days": 31,
+          "possible_days": 31,
+          "eligible": true,
+          "near": 32.281754478635705,
+          "reference": 27.336284474733947,
+          "gap": 4.94547000390176
+        },
+        "2016-06": {
+          "days": 29,
+          "possible_days": 30,
+          "eligible": true,
+          "near": 29.663715391108276,
+          "reference": 25.56677240668797,
+          "gap": 4.096942984420298
+        },
+        "2016-07": {
+          "days": 25,
+          "possible_days": 31,
+          "eligible": true,
+          "near": 24.453004830917877,
+          "reference": 19.766830478700044,
+          "gap": 4.686174352217831
+        },
+        "2017-05": {
+          "days": 25,
+          "possible_days": 31,
+          "eligible": true,
+          "near": 29.51223125336398,
+          "reference": 21.885653065470002,
+          "gap": 7.626578187893978
+        },
+        "2017-06": {
+          "days": 23,
+          "possible_days": 30,
+          "eligible": true,
+          "near": 23.732119498637758,
+          "reference": 21.912308740574584,
+          "gap": 1.8198107580631713
+        },
+        "2017-07": {
+          "days": 22,
+          "possible_days": 31,
+          "eligible": true,
+          "near": 21.323183058706775,
+          "reference": 20.184687216604214,
+          "gap": 1.1384958421025615
+        }
+      },
+      "may_to_june": {
+        "2016": {
+          "near": -2.6180390875274284,
+          "reference": -1.7695120680459766,
+          "gap": -0.8485270194814625
+        },
+        "2017": {
+          "near": -5.780111754726221,
+          "reference": 0.02665567510458189,
+          "gap": -5.806767429830806
+        }
+      },
+      "june_to_july": {
+        "2016": {
+          "near": -5.2107105601904,
+          "reference": -5.799941927987927,
+          "gap": 0.5892313677975336
+        },
+        "2017": {
+          "near": -2.408936439930983,
+          "reference": -1.7276215239703703,
+          "gap": -0.6813149159606098
+        }
+      },
+      "seasonal_gap_change": -4.958240410349344,
+      "excluding_first_five_june_days": {
+        "2016": {
+          "near": -1.3913743472301157,
+          "reference": -0.737032309406267,
+          "gap": -0.6543420378238523
+        },
+        "2017": {
+          "near": -4.572135617370172,
+          "reference": 1.6169742084129908,
+          "gap": -6.1891098257831665
+        }
+      },
+      "seasonal_gap_change_excluding_first_five": -5.534767787959314
+    },
+    "SO2": {
+      "months": {
+        "2016-05": {
+          "days": 27,
+          "possible_days": 31,
+          "eligible": true,
+          "near": 2.075585217251884,
+          "reference": 2.310044893378227,
+          "gap": -0.23445967612634278
+        },
+        "2016-06": {
+          "days": 30,
+          "possible_days": 30,
+          "eligible": true,
+          "near": 2.0661861092124254,
+          "reference": 2.1667133743449534,
+          "gap": -0.10052726513252828
+        },
+        "2016-07": {
+          "days": 31,
+          "possible_days": 31,
+          "eligible": true,
+          "near": 1.8188172043010755,
+          "reference": 1.902150537634409,
+          "gap": -0.08333333333333334
+        },
+        "2017-05": {
+          "days": 27,
+          "possible_days": 31,
+          "eligible": true,
+          "near": 2.6434140907825117,
+          "reference": 2.7323285064513136,
+          "gap": -0.08891441566880166
+        },
+        "2017-06": {
+          "days": 30,
+          "possible_days": 30,
+          "eligible": true,
+          "near": 1.4099576592997645,
+          "reference": 1.9735541505278347,
+          "gap": -0.5635964912280701
+        },
+        "2017-07": {
+          "days": 28,
+          "possible_days": 31,
+          "eligible": true,
+          "near": 1.207888837353123,
+          "reference": 1.1650239641311069,
+          "gap": 0.04286487322201606
+        }
+      },
+      "may_to_june": {
+        "2016": {
+          "near": -0.009399108039458426,
+          "reference": -0.14333151903327357,
+          "gap": 0.13393241099381448
+        },
+        "2017": {
+          "near": -1.2334564314827472,
+          "reference": -0.758774355923479,
+          "gap": -0.47468207555926845
+        }
+      },
+      "june_to_july": {
+        "2016": {
+          "near": -0.24736890491134989,
+          "reference": -0.26456283671054437,
+          "gap": 0.017193931799194942
+        },
+        "2017": {
+          "near": -0.20206882194664155,
+          "reference": -0.8085301863967278,
+          "gap": 0.6064613644500861
+        }
+      },
+      "seasonal_gap_change": -0.6086144865530829,
+      "excluding_first_five_june_days": {
+        "2016": {
+          "near": -0.019495219530306862,
+          "reference": -0.1966555108309498,
+          "gap": 0.17716029130064215
+        },
+        "2017": {
+          "near": -1.2397982329561277,
+          "reference": -0.8740635258179119,
+          "gap": -0.36573470713821593
+        }
+      },
+      "seasonal_gap_change_excluding_first_five": -0.542894998438858
+    }
+  }
+}

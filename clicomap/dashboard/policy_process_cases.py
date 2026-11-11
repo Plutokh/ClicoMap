@@ -35,6 +35,11 @@ def render():
 
         render_actions(case)
         return
+    if case['id'] == 'yeongdong_shutdown_2017':
+        from .coal_shutdown_case import render as render_shutdown
+
+        render_shutdown()
+        return
     if case['id'] == 'seoul_green_zone':
         from .seoul_green_zone_view import render as render_daily
 

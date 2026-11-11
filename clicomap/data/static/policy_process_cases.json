@@ -254,6 +254,11 @@
       "source": "https://council.chungnam.go.kr/kr/bbs/download.do?bbs_id=buReport&uid=08FF146BF546DB26FC1BA14DD4FBC820"
     },
     {
+      "id": "yeongdong_shutdown_2017",
+      "name": "강원 영동 · 석탄발전 가동중단과 주변 관측",
+      "implementation": "2017년 6월 노후 석탄발전 일시 가동중단 · 강릉 옥천동과 삼척 남양동1 비교"
+    },
+    {
       "id": "namjeju_bio_2014",
       "name": "제주 남제주 · 바이오중유 도입과 발전·배출 변화",
       "implementation": "2014년 바이오중유 시험 도입 · 기력발전소 전체 200MW의 2012~2015년 공표 실적",
