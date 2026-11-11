@@ -130,10 +130,22 @@ def inject():
     .st-key-cw_compact_summary [data-testid="stMetricValue"] {{font-size:20px!important;}}
     .st-key-cw_compact_result_summary [data-testid="stMetricValue"] {{font-size:20px!important;}}
     .st-key-cw_compact_result_summary [data-testid="stMetric"] {{padding:4px 12px!important;}}
+    .cw-policy-flow {{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0!important;margin:0!important;border-block:1px solid var(--cw-rule);background:var(--cw-rail);}}
+    .cw-policy-flow li {{min-width:0;margin:0!important;padding:6px 12px;position:relative;overflow-wrap:anywhere;}}
+    .cw-policy-flow li+li {{border-inline-start:1px solid var(--cw-rule);}}
+    .cw-policy-flow li+li::before {{content:'›';position:absolute;left:-5px;top:calc(50% - 10px);background:var(--cw-rail);color:{p['accent']};}}
+    .cw-policy-flow span {{display:block;font-size:11px;color:{p['text_muted']};}}
+    .cw-policy-flow strong {{display:block;font-size:14px;color:{p['text']};font-variant-numeric:tabular-nums;}}
     [class*="st-key-cw_compact_panel_"] {{overflow-x:hidden!important;}}
     [class*="st-key-cw_compact_panel_"]>[data-testid="stElementContainer"]:has([data-testid="stDataFrame"]) {{overflow:hidden;}}
     [data-testid="stElementContainer"]:has(.cw-tradeoff-mobile) {{display:none;}}
     @media(max-width:600px){{
+      [class*="st-key-cw_compact_panel_"] [role="radiogroup"] {{flex-wrap:wrap;}}
+      [class*="st-key-cw_compact_panel_"] [role="radio"] p {{font-size:11px;}}
+      body:has(.st-key-cw_shell) .st-key-cw_process_toolbar [data-testid="stHorizontalBlock"] {{flex-wrap:wrap!important;}}
+      body:has(.st-key-cw_shell) .st-key-cw_process_toolbar [data-testid="stColumn"]:first-child {{flex:1 1 100%!important;}}
+      .cw-policy-flow li {{padding:5px 8px;}}
+      .cw-policy-flow strong {{font-size:12px;}}
       .st-key-cw_operation_controls [data-testid="stColumn"]:first-child {{flex:1 1 auto!important;}}
       .st-key-cw_operation_controls [data-testid="stColumn"]:last-child {{flex:0 0 auto!important;}}
       .st-key-cw_operation_controls [role="radio"] {{padding-inline:4px;}}

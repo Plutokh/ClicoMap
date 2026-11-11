@@ -13,7 +13,7 @@ def _panels(items, key, *, bounded=True):
     for index,(tab, (label, render)) in enumerate(zip(st.tabs([label for label, _ in items],key=key,default=items[0][0]),items)):
         with tab:
             if bounded:
-                with st.container(height=268 if label=='계산 과정' else 205,border=False,key=f'cw_compact_panel_{key}_{index}'):render()
+                with st.container(height=270 if label=='계산 과정' else 205,border=False,key=f'cw_compact_panel_{key}_{index}'):render()
             else:render()
 
 

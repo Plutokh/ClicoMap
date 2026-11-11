@@ -60,5 +60,23 @@ def test_calendar_board_presents_fuel_cost_and_separate_observations_with_downlo
     assert any('모델에전달' in t.value.columns for t in app.dataframe)
     assert all(m.label!='공공지원 예산 상한' for m in app.metric)  # No invented budget.
     assert result['document']['request']['gas_price_krw_m3']==1200
+    key='cw_calendar_process_'+result['seal']
+    assert [w.options for w in app.selectbox if w.label=='활동 조건']==[['월별 비중','일별 균등']]
+    plot=next(c for c in app.get('plotly_chart') if c.key==key+'_chart')
+    lines=json.loads(plot.proto.spec)['data']
+    assert [line['name'] for line in lines]==['기준 배출','실행안 배출']
+    doc=result['document']
+    selected=next(row for row in doc['candidates'] if row['id']==doc['display_plan_id'])
+    reduction=selected['scenario_effects_kg']['national_monthly__speed_20']['NOx']
+    assert sum(lines[0]['y'])-sum(lines[1]['y'])==pytest.approx(reduction)
+    app.segmented_control(key=key+'_step').set_value('예산·실행량').run()
+    assert not app.exception and any('지원예약액 6,000만원' in c.value for c in app.caption)
+    app.segmented_control(key=key+'_step').set_value('준비·활동량').run()
+    activity=next(w for w in app.selectbox if w.label=='활동 항목')
+    activity.set_value('보일러 가스').run()
+    assert any(c.key==key+'_'+selected['id']+'_activity_chart' for c in app.get('plotly_chart'))
+    app.segmented_control(key=key+'_step').set_value('농도·건강').run()
+    assert not app.exception and any('대기화학 계산이 필요' in c.value for c in app.caption)
+    assert not any(c.key==key+'_chart' for c in app.get('plotly_chart'))
     app.chat_input(key='cw_message').set_value('기간을3개월로 바꿔줘').run()
     assert not app.exception and app.session_state['cw_state']['result']['document']['request']['end']=='2027-01-31'

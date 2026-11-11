@@ -48,17 +48,21 @@ def build(doc, plan, case, pollutant):
         bus_delta = None if bus_before is None else bus_before-bus_after
         boiler_delta = None if boiler_before is None else boiler_before-boiler_after
         delta = None if bus_delta is None or boiler_delta is None else bus_delta+boiler_delta
+        reference = None if delta is None else bus_before+boiler_before
+        scenario_emissions = None if delta is None else bus_after+boiler_after
         rows.append(dict(month=f'{month["year"]}-{month["month"]:02}', active_days=month['active_days'],
                          vehicle_km=vehicle_km, gas_before_m3=gas_before, gas_after_m3=gas_after, vehicle_aging=aging,
                          bus_before_kg=bus_before, bus_after_kg=bus_after, bus_reduction_kg=bus_delta,
                          boiler_before_kg=boiler_before, boiler_after_kg=boiler_after, boiler_reduction_kg=boiler_delta,
-                         reduction_kg=delta))
+                         reference_kg=reference, scenario_kg=scenario_emissions, reduction_kg=delta))
     total = None if any(row['reduction_kg'] is None for row in rows) else fsum(row['reduction_kg'] for row in rows)
     saved = plan['scenario_effects_kg'][scenario][pollutant]
     if (total is None) != (saved is None) or total is not None and not isclose(total, saved, rel_tol=1e-9, abs_tol=1e-7):
         raise ValueError('월별 계산과 저장된 감축량을 대조하지 못했습니다.')
-    return dict(rows=rows, reduction_kg=saved, quantities=plan['quantities'],
-                unit_costs=[action['public_cost_krw'] for action in units['actions']],
+    unit_costs = [action['public_cost_krw'] for action in units['actions']]
+    if sum(q*rate for q, rate in zip(plan['quantities'], unit_costs, strict=True)) != plan['public_cost_krw']:
+        raise ValueError('실행량과 대당 지원액을 저장된 합계와 대조하지 못했습니다.')
+    return dict(rows=rows, reduction_kg=saved, quantities=plan['quantities'], unit_costs=unit_costs,
                 action_names=[bus['name'], boiler['name']],
                 lead_days=values['lead_days'], active_start=units['calendar']['active_start'],
                 distance_per_day=values['daily_km'], distance_basis=values['daily_basis'], vehicle_month=values['vehicle_month'],
