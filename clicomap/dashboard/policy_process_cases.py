@@ -45,6 +45,11 @@ def render():
 
         render_iot(case)
         return
+    if case['id'] == 'kei_small_facility_replacements':
+        from .industrial_installation_case import render as render_industry
+
+        render_industry(case)
+        return
     if case['id'] == 'seoul_green_zone':
         from .seoul_green_zone_view import render as render_daily
 

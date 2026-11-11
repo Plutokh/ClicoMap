@@ -294,6 +294,30 @@
       "source_pages": {"사업비·대상·지급": 1, "준공심사": 2, "연간 집행표": 3},
       "source_sha256": "17c3a639b2c54a5628c9eb156b23362fac49b1a1ea52bde2aacfa867f61d6fdb",
       "monitoring_source": "https://www.gimpo.go.kr/portal/contents.do?key=11200"
+    },
+    {
+      "id": "kei_small_facility_replacements",
+      "name": "소규모 사업장 · 방지시설 설치 실적과 비용효과",
+      "implementation": "2021~2023년 방지시설과 IoT를 함께 설치한 사업 · 설치비와 배출 자료를 연결한 한국환경연구원 분석",
+      "eligible_installations": 6545,
+      "matched_installations": 3582,
+      "assumed_days_per_year": 247,
+      "assumed_hours_per_day": 8,
+      "facilities": [
+        {"name": "여과집진", "installations": 1402, "mean_installation_krw": 78645443, "mean_capacity_m3_min": 471, "lifetime_years": 13, "tonnes_per_billion": {"TSP": 111.5}},
+        {"name": "흡수", "installations": 670, "mean_installation_krw": 130474320, "mean_capacity_m3_min": 695, "lifetime_years": 12.5, "tonnes_per_billion": {"SOx": 8.2}},
+        {"name": "흡착", "installations": 603, "mean_installation_krw": 48987353, "mean_capacity_m3_min": 375, "lifetime_years": 12.4, "tonnes_per_billion": {"THC": 328.6}},
+        {"name": "여과·흡착", "installations": 573, "mean_installation_krw": 53175951, "mean_capacity_m3_min": 394, "lifetime_years": 12.8, "tonnes_per_billion": {"TSP": 20.1, "THC": 117.2}},
+        {"name": "원심력집진", "installations": 106, "mean_installation_krw": 59489827, "mean_capacity_m3_min": 322, "lifetime_years": 15.7, "tonnes_per_billion": {"TSP": 93.1}},
+        {"name": "전기집진", "installations": 55, "mean_installation_krw": 357189527, "mean_capacity_m3_min": 377, "lifetime_years": 8.6, "lifetime_sample": 7, "tonnes_per_billion": {"TSP": 19.9}},
+        {"name": "촉매반응(RCO·SCR 집계)", "installations": 35, "mean_installation_krw": 566557914, "mean_capacity_m3_min": 412, "lifetime_years": 14, "lifetime_sample": 1, "tonnes_per_billion": {"NOx": 11.5, "THC": 253.4}},
+        {"name": "축열식 열산화(RTO)", "installations": 30, "mean_installation_krw": 584456600, "mean_capacity_m3_min": 762, "lifetime_years": 10.3, "lifetime_sample": 3, "tonnes_per_billion": {"THC": 717.0}},
+        {"name": "세정", "installations": 30, "mean_installation_krw": 125418089, "mean_capacity_m3_min": 595, "lifetime_years": 11.6, "tonnes_per_billion": {"TSP": 34.7}},
+        {"name": "기타(여러 설비 집계)", "installations": 78, "mean_installation_krw": 75666546, "mean_capacity_m3_min": 396, "lifetime_years": 6.3, "lifetime_sample": 3, "tonnes_per_billion": {"TSP": 29.2, "NOx": 10.3}}
+      ],
+      "source": "https://www.kei.re.kr/elibList.es?act=view&c_id=769566&class_id=&elibName=researchreport&keyField=&keyWord=&mid=a10101000000&nPage=1&rn=9",
+      "source_sha256": "8b038f1c15e4d35602a58354c5312573bcd1ec31c265422d90339ce8d0e0212c",
+      "source_pages": {"설치비 표 4-11": 66, "가동 가정과 수명 표 4-13": 68, "비용효과 표 4-14": 69}
     }
   ]
 }
