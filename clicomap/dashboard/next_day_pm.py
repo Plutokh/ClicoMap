@@ -72,7 +72,7 @@ def render(regions, preferred_region=None):
     with basis:
         from .adopted_model_view import render as render_adopted
 
-        render_adopted(evaluation)
+        render_adopted(evaluation, forecasts, region_names=names, fixed_region=region)
 
 
 def load_pm_only_study(directory=None):

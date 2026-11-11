@@ -4,7 +4,7 @@ import streamlit as st
 from clicomap.assistant.assurance import WORKFLOW,status
 
 
-def render(state):
+def render(state, regions=()):
     from .policy_process_cases import render as render_cases
 
     st.subheader('모형 검증과 계산 근거')
@@ -16,7 +16,7 @@ def render(state):
         with adopted:
             from .adopted_model_view import render_overview
 
-            render_overview()
+            render_overview(regions, state.get('fields', {}).get('region'))
     with cases:
         render_cases()
     if research.open:

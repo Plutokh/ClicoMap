@@ -7,6 +7,9 @@ import streamlit as st
 
 from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.pm_outlook import load_outlook
+from clicomap.reporting.outlook_validation import (
+    holdout_rows, national_range_summary, regional_daily, regional_range_summary,
+)
 
 from .theme import style_fig
 
@@ -40,10 +43,83 @@ def monthly_csv(rows):
     return stream.getvalue().encode('utf-8-sig')
 
 
-def render(evaluation, *, show_months=False):
+def regional_figure(daily):
+    figure = go.Figure()
+    figure.add_scatter(x=daily.date, y=daily.hybrid_lower, mode='lines', line=dict(width=0),
+                       hoverinfo='skip', showlegend=False, connectgaps=False)
+    figure.add_scatter(x=daily.date, y=daily.hybrid_upper, mode='lines', line=dict(width=0),
+                       fill='tonexty', fillcolor='rgba(73,125,121,0.20)', name='예상 범위',
+                       customdata=daily.hybrid_lower, connectgaps=False,
+                       hovertemplate='범위 %{customdata:.1f}–%{y:.1f}<extra></extra>')
+    figure.add_scatter(x=daily.date, y=daily.center, mode='lines', name='예상 농도',
+                       line=dict(color='#497d79', dash='dot'), connectgaps=False,
+                       hovertemplate='예상 %{y:.1f}<extra></extra>')
+    figure.add_scatter(x=daily.date, y=daily.observed, mode='lines', name='실제 관측',
+                       line=dict(color='#202e38'), connectgaps=False,
+                       hovertemplate='관측 %{y:.1f}<extra></extra>')
+    for label, field, color, symbol in [('상한 초과', 'above_upper', '#a84e2a', 'triangle-up'),
+                                        ('하한 미만', 'below_lower', '#4a6a96', 'triangle-down')]:
+        misses = daily.loc[daily[field].fillna(False)]
+        figure.add_scatter(x=misses.date, y=misses.observed, mode='markers', name=label,
+                           marker=dict(color=color, symbol=symbol, size=7), hoverinfo='skip')
+    figure.update_layout(height=196, margin=dict(l=0, r=8, t=6, b=0), hovermode='x unified',
+                         legend=dict(orientation='h', y=-.21, font=dict(size=10)),
+                         yaxis=dict(title='µg/m³', rangemode='tozero'), xaxis=dict(tickformat='%m/%d'))
+    return style_fig(figure)
+
+
+def render_regional(rows, protocol, region, name, key):
+    daily = regional_daily(rows, protocol, region)
+    summary = regional_range_summary(daily)
+    count, hits = summary['observed'], summary['within']
+    high, high_hits = summary['high'], summary['high_within']
+    if not count:
+        st.info(f'{name}의 검증 기간에는 예측과 짝지을 수 있는 유효 관측이 없습니다.')
+        return
+    st.markdown(f'**{name}** · 평균 절대오차 **{summary["mae"]:.2f} µg/m³** · '
+                f'전체 범위 포함 **{hits}/{count}일 ({hits/count:.1%})**')
+    st.caption(f'예측 {summary["forecasts"]}일 중 유효 관측 {count}일 · '
+               f'상한 초과 {summary["above"]}일 · 하한 미만 {summary["below"]}일')
+    if high:
+        bias = summary['high_bias']
+        direction = '낮았습니다' if bias < 0 else '높았습니다' if bias > 0 else '같았습니다'
+        st.caption(f'고농도일 포함 {high_hits}/{high}일 ({high_hits/high:.1%}) · '
+                   f'고농도 상한 초과 {summary["high_above"]}일 · '
+                   f'중심 예측은 관측보다 평균 {abs(bias):.2f} µg/m³ {direction}.')
+    else:
+        st.caption('지역 학습 기준을 초과한 유효 관측이 없어 고농도일 포함률을 계산할 수 없습니다.')
+    st.plotly_chart(regional_figure(daily), theme=None, width='stretch', key=key+'_chart',
+                    config={'displayModeBar': False})
+    st.caption('고농도 기준은 해당 지역 학습기간의 상위 20%입니다. 관측이 비어 있는 날은 포함률 계산에서 제외합니다.')
+    st.download_button('지역별 검증 자료 CSV', daily.to_csv(index=False).encode('utf-8-sig'),
+                       f'outlook-validation-{region}.csv', 'text/csv', key=key+'_csv', on_click='ignore')
+
+
+def render(evaluation, forecasts, *, show_months=False, region_names=None, preferred_region=None,
+           fixed_region=None):
     protocol = evaluation['protocol']
     adopted = evaluation['by_period']['all']['hybrid']
     start, end = protocol['evaluation_start'], protocol['evaluation_end']
+    switch, settings = st.columns([3, 2], vertical_alignment='center')
+    scope = switch.segmented_control('검증 범위', ['전국 요약', '지역별 관측 대조'], default='전국 요약',
+                                     required=True, label_visibility='collapsed', key='adopted_validation_scope')
+    holdout = holdout_rows(forecasts, protocol)
+    if scope == '지역별 관측 대조':
+        names = {code: (region_names or {}).get(code, code) for code in holdout.region.unique()}
+        codes = sorted(names, key=names.__getitem__)
+        if not codes:
+            st.info('지역별 검증 자료를 열 수 없습니다.')
+            return
+        region = fixed_region
+        if region is None:
+            default = preferred_region if preferred_region in codes else '11680'
+            region = settings.selectbox('검증 지역', codes, index=codes.index(default) if default in codes else 0,
+                                        format_func=names.__getitem__, label_visibility='collapsed',
+                                        key='adopted_validation_region')
+        st.caption(f'다음날 PM2.5 과거 재현 · {start}~{end} · AirKorea 잠정 관측')
+        render_regional(holdout, protocol, region, names.get(region, region), 'adopted_regional')
+        return
+
     st.caption(f'다음날 PM2.5 과거 재현 · {start}~{end} · 전국 {adopted["regions"]}개 시군구 · '
                f'관측 {adopted["n"]:,}건 중 고농도 {adopted["high_n"]:,}건')
     error, overall, high = st.columns(3)
@@ -57,9 +133,12 @@ def render(evaluation, *, show_months=False):
         relation = f'목표보다 {abs(difference):.1f}%p ' + ('낮았습니다.' if difference < 0 else '높았습니다.')
     st.caption(f'예측 범위 목표는 90%입니다. 실제 전체 포함률은 {relation} '
                '포함률은 지역별 값의 중앙값입니다.')
-    rows = monthly_scores(evaluation)
+    totals = national_range_summary(holdout)
+    st.caption(f'목표 달성 {totals["regions_at_target"]}/{totals["regions"]}개 시군구 · '
+               f'범위 밖 관측은 상한 초과 {totals["above"]:,}건, 하한 미만 {totals["below"]:,}건')
+    months = monthly_scores(evaluation)
     if show_months:
-        st.plotly_chart(monthly_figure(rows), theme=None, width='stretch', key='cw_adopted_monthly_skill',
+        st.plotly_chart(monthly_figure(months), theme=None, width='stretch', key='cw_adopted_monthly_skill',
                         config={'displayModeBar': False})
         st.caption('월별 포함률 · 점선은 목표 90% · 고농도는 각 지역 학습기간의 상위 20% 기준 초과')
     with st.popover('채택 근거와 검증 범위'):
@@ -74,15 +153,16 @@ def render(evaluation, *, show_months=False):
                  '각 시군구의 2018~2023년 학습 관측 상위 20%입니다.')
         st.write('이 검증은 과거 관측과 기상 재분석을 사용했습니다. 실시간 자료가 들어온 시각과 '
                  '여름·가을의 동일 모형 성능은 추가 확인이 필요합니다.')
-        st.download_button('채택 모형 월별 검증 CSV', monthly_csv(rows), 'adopted-outlook-monthly-validation.csv',
+        st.download_button('채택 모형 월별 검증 CSV', monthly_csv(months), 'adopted-outlook-monthly-validation.csv',
                            'text/csv', key='adopted_model_monthly_csv', on_click='ignore')
 
 
-def render_overview():
+def render_overview(regions=(), preferred_region=None):
     try:
-        _, _, evaluation = load_outlook(DataPaths.from_environment())
+        forecasts, _, evaluation = load_outlook(DataPaths.from_environment())
     except (OSError, ValueError, KeyError, TypeError):
         st.info('이 환경에서는 검증된 다음날 농도 자료를 열 수 없습니다.')
         return
-    render(evaluation, show_months=True)
+    names = {str(row['code']): row['name'] for row in regions}
+    render(evaluation, forecasts, show_months=True, region_names=names, preferred_region=preferred_region)
     st.caption('위 수치는 농도 예측의 성능입니다. 정책 효과는 공개 사례와 이번 질문의 계산 근거에서 별도로 확인할 수 있습니다.')

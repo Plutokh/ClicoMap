@@ -641,7 +641,7 @@ def render():
             render_outlook(resources['regions'],state.get('fields',{}).get('region'))
         elif view=='모형 검증':
             from .ai_model_assurance import render as render_assurance
-            render_assurance(state)
+            render_assurance(state, resources['regions'])
         else:
             _chat(state)
             if state.get('route')=='pathway' and not archived:
