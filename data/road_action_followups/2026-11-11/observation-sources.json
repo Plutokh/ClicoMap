@@ -1,0 +1,1174 @@
+{
+  "source": "https://www.cleanroad.or.kr/main/dataOpen.do",
+  "queries": [
+    {
+      "province": "강원",
+      "province_code": "42",
+      "road": "중앙로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "0d36d7206ef02a-1.html",
+          "page": 1,
+          "sha256": "59f1b1234477d644fdbce28a535620a079009f99526525cd42dad93b76455302"
+        }
+      ],
+      "returned": 3,
+      "exact": 3,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "경안로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "ab7566e022f1bb-1.html",
+          "page": 1,
+          "sha256": "9371553f9b9c63cd8b0bbaf5e343fd23fd1f458f6e512d5fd12a0c731338a84f"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "계수로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "f7f892545bb68f-1.html",
+          "page": 1,
+          "sha256": "2cf6f0a9501f3686148c3890c7583472855dcebc2878b3bea8706ad2529aca55"
+        }
+      ],
+      "returned": 5,
+      "exact": 5,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "고암길",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "da84acd5dd6af9-1.html",
+          "page": 1,
+          "sha256": "37990321d141622e2555ad2c4f158f0941cff0264d463c263291ade8731cec06"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "광주대로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "43e1ca5277a4fc-1.html",
+          "page": 1,
+          "sha256": "1db0182677129c36fd495ab31e4ac60a26085efbc260920f27193d4bdfc7d5af"
+        }
+      ],
+      "returned": 9,
+      "exact": 9,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "교육원로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "22c585f3ba1df7-1.html",
+          "page": 1,
+          "sha256": "9b93f9980f57c67bfeeb0598b5fd219e5d6abbf96ce603aaf1e9c996659fa403"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "구갈로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "3345fd26560dbe-1.html",
+          "page": 1,
+          "sha256": "e66593da129edda0f7431ca27b6c3f295930e61921556175133c6ec75c1f6809"
+        }
+      ],
+      "returned": 9,
+      "exact": 9,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "궐리사로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "b45ad6db4d7c0c-1.html",
+          "page": 1,
+          "sha256": "510ee9e0b7d961ecfcdf76f24784dfb2ba84f5cddb985647cd1e376e01e8ef88"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "금오로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "dd526a69e5b071-1.html",
+          "page": 1,
+          "sha256": "c9ebe8fca2062280a69b56f84d4e2c512e1233a2e07c893452a1a4d97b74dd51"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "기흥로116번길",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "c014400be70e7f-1.html",
+          "page": 1,
+          "sha256": "e8f3c74705530a780828b57f233352082f5bc551af3a98a1952b3ae3fb1ba518"
+        }
+      ],
+      "returned": 9,
+      "exact": 9,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "대은로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "16b85723d6ee5f-1.html",
+          "page": 1,
+          "sha256": "40308ee4547758173df47f17ba72661dd0fbee3b7bc3ce174c5d0b6af3179b8a"
+        }
+      ],
+      "returned": 5,
+      "exact": 5,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "덕영대로1190번길",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "058d077ceda01a-1.html",
+          "page": 1,
+          "sha256": "46bdb1688d43fd853d5fee560e3bf8b2655d38293f07984774e014dc929d9c22"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "돌문로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "e9431044956002-1.html",
+          "page": 1,
+          "sha256": "d9b6588d714c7afa33ebad5436bff68c80caf1ba300db6ebbc162a1dfe35bc81"
+        }
+      ],
+      "returned": 8,
+      "exact": 8,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "만안로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "8e9b656253f643-1.html",
+          "page": 1,
+          "sha256": "51d346ecec3cdf889d6fc75511f1dbf4f6b2b94ea7b6722eda24f1fd4bfc366c"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "박달로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "3ab0533ffe3ea9-1.html",
+          "page": 1,
+          "sha256": "5b709f872e650b75c83070b5f34f35cb797613e4388c2327344d16299dbe3dee"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "복지로",
+      "pages": 2,
+      "source_pages": [
+        {
+          "file": "288a0071c2a157-1.html",
+          "page": 1,
+          "sha256": "ec9037c53fea95d318a07b178d2b0cb743af144e34db2ac029a924f721d55b26"
+        },
+        {
+          "file": "288a0071c2a157-2.html",
+          "page": 2,
+          "sha256": "6ab81151e16a07e7d64b1aab9d33d06cad7f8569340bc35bea671e2eb38a242d"
+        }
+      ],
+      "returned": 12,
+      "exact": 12,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "북한산로",
+      "pages": 2,
+      "source_pages": [
+        {
+          "file": "57b85cd5c5474e-1.html",
+          "page": 1,
+          "sha256": "b909ac10394cc7852215c83f1cd9ba31ad5e6a8489fae2b12f2f0d7e76b0a4b8"
+        },
+        {
+          "file": "57b85cd5c5474e-2.html",
+          "page": 2,
+          "sha256": "85ff4af55318e7cb9710a91118533003c76971fde8d9898844fb6599c121b97c"
+        }
+      ],
+      "returned": 12,
+      "exact": 12,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "비전2로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "5999c116ba44e3-1.html",
+          "page": 1,
+          "sha256": "b88395ce72aca82e11ebce70ab833daa02833dd6be506898e518222b10ec351d"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "산단로",
+      "pages": 4,
+      "source_pages": [
+        {
+          "file": "0fb0fa5ce159e6-1.html",
+          "page": 1,
+          "sha256": "34fc31b316d67f47b5a3976fea225e7e919b9c702298ee757cefc9ee1c7b2b02"
+        },
+        {
+          "file": "0fb0fa5ce159e6-2.html",
+          "page": 2,
+          "sha256": "97fb062047c01a94d14aa052826615eea94f5ee0ccbc5245ab10b0ee860de6e6"
+        },
+        {
+          "file": "0fb0fa5ce159e6-3.html",
+          "page": 3,
+          "sha256": "1a70963de4e3133e5682406062037c7b5e033abf731e8a043da538b31c065ee0"
+        },
+        {
+          "file": "0fb0fa5ce159e6-4.html",
+          "page": 4,
+          "sha256": "a50501bab19bff2117de6c09c3a2394ccd966453684edc5d36b324422413be8e"
+        }
+      ],
+      "returned": 32,
+      "exact": 18,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "소원로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "2f49be148f377b-1.html",
+          "page": 1,
+          "sha256": "f789d6aaf3ad04d8016bd6ccfed44981df4d70e7d448339823e6fe86c94a2189"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "원평로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "b9f056a9cf01ad-1.html",
+          "page": 1,
+          "sha256": "3018fe17bae91627a0f089628b713843546447776b98407f09fe518f854c86e3"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "월곶중앙로14번길",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "7fa0911381c90e-1.html",
+          "page": 1,
+          "sha256": "08fcddd351b569a765e6824197ad68160bf903e057a29763e54d80c753d1c855"
+        }
+      ],
+      "returned": 5,
+      "exact": 5,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "월드고양로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "9b881859ecbc75-1.html",
+          "page": 1,
+          "sha256": "26dff729c349ddc349f9e74351e87a0ec4ea8628aeee50c72172d2c9bc1d5d43"
+        }
+      ],
+      "returned": 5,
+      "exact": 5,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "은빛로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "857bff13c914d2-1.html",
+          "page": 1,
+          "sha256": "eb830d246101ec1b22e58cf44cad6de31ca292e4926e1a3b8eaeca46a5ad1ab9"
+        }
+      ],
+      "returned": 2,
+      "exact": 2,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "주화로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "546ef5efd8fedc-1.html",
+          "page": 1,
+          "sha256": "01894512dc4135a36588daabee3c43e160a74de886e4a7bda04ea83132c46b90"
+        }
+      ],
+      "returned": 5,
+      "exact": 5,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "체육로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "a33bd21c5e597c-1.html",
+          "page": 1,
+          "sha256": "01963891e323f7dd4568bff259c91df39a9e6c1ca22b06d2f1a15471b1b67bd4"
+        }
+      ],
+      "returned": 4,
+      "exact": 4,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "충훈로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "bd1473747988b9-1.html",
+          "page": 1,
+          "sha256": "c422f6cf0316616be86615fb6d6b12035b86cdbc80230299cfd8dc2add932c4d"
+        }
+      ],
+      "returned": 5,
+      "exact": 5,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "평남로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "46907dee83b228-1.html",
+          "page": 1,
+          "sha256": "98a57b4aa9f43a8f4793572e673f24c5deb2fa6eb6981cafb98600bd938f0780"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "평택5로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "f64fde197a4f37-1.html",
+          "page": 1,
+          "sha256": "5ab5d6856aa91ebeb1f53cac5f28998f727f21268729eddc46d7e997cf130ed6"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "포일세거리로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "1e3cee623f0268-1.html",
+          "page": 1,
+          "sha256": "27673d57565c355521d8f1af2bca9b873f933bd2a373dfe518f9e83dfdd186b5"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "헤이리로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "685c6e15f93b32-1.html",
+          "page": 1,
+          "sha256": "c055a3ffead32b5be2ca2e35a86e2cd919c660f08dfde7d04322b49f5e8280fa"
+        }
+      ],
+      "returned": 4,
+      "exact": 4,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "경기",
+      "province_code": "41",
+      "road": "황고개로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "5bde53d1402530-1.html",
+          "page": 1,
+          "sha256": "77a0588ff779e5af17768b2703d8f5c32073f5ee7b6ae2204c6a99bb7abb75a6"
+        }
+      ],
+      "returned": 4,
+      "exact": 4,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "광주",
+      "province_code": "12",
+      "road": "사암로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "2abd2c971d0085-1.html",
+          "page": 1,
+          "sha256": "e52f000b007247d22bf209e6cbf65fe2ecbcb28600be572f8631579d2c9532af"
+        }
+      ],
+      "returned": 4,
+      "exact": 0,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "광주",
+      "province_code": "12",
+      "road": "운천로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "f3a99a39faac4b-1.html",
+          "page": 1,
+          "sha256": "450aef3036ead7ad6ee288fc85b4bb9af31ef5518c7542864eac78957a6baf53"
+        }
+      ],
+      "returned": 4,
+      "exact": 0,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "대구",
+      "province_code": "27",
+      "road": "검단공단로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "594b618e77002a-1.html",
+          "page": 1,
+          "sha256": "8f8f181f2df0000165be96458f167df49c81b785782735a1c7db7d386e29f9b3"
+        }
+      ],
+      "returned": 5,
+      "exact": 5,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "대구",
+      "province_code": "27",
+      "road": "구리로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "96e574c3d19753-1.html",
+          "page": 1,
+          "sha256": "e7a00fc7ba053caa7e8ccd97126a650dd64565cf584c5319b053bb371ad69d51"
+        }
+      ],
+      "returned": 5,
+      "exact": 5,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "대구",
+      "province_code": "27",
+      "road": "대덕로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "ff0eae0aa7eca0-1.html",
+          "page": 1,
+          "sha256": "da98a30f8c16462217bfe24a532a509e378cc80621b24c9ab40810a2958ece7c"
+        }
+      ],
+      "returned": 5,
+      "exact": 5,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "대구",
+      "province_code": "27",
+      "road": "동덕로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "2210fa8b816c12-1.html",
+          "page": 1,
+          "sha256": "4caf6891ec4d6ea46ee40b09e0aef6168646aabbed427c4b78690180327e440a"
+        }
+      ],
+      "returned": 5,
+      "exact": 5,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "대구",
+      "province_code": "27",
+      "road": "조암로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "ad530c3705afab-1.html",
+          "page": 1,
+          "sha256": "da84a41abe35b5adaae37182f23b3ca8fb0bb226613b23a566cf7105971a0e8d"
+        }
+      ],
+      "returned": 5,
+      "exact": 5,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "대구",
+      "province_code": "27",
+      "road": "테크노공원로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "d7d3e50c6f2600-1.html",
+          "page": 1,
+          "sha256": "d081522b787629689e3725358e39bf37a6acb2718074f69087af0f606bc4161d"
+        }
+      ],
+      "returned": 5,
+      "exact": 5,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "서울",
+      "province_code": "11",
+      "road": "가로공원로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "b77a86ae5ef300-1.html",
+          "page": 1,
+          "sha256": "24aa1c6946bf522d4dbc72d2baf60c5c76444fd28ead476bdb463bbb6a5855a0"
+        }
+      ],
+      "returned": 8,
+      "exact": 8,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "서울",
+      "province_code": "11",
+      "road": "뚝섬로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "cb00cd1f30771d-1.html",
+          "page": 1,
+          "sha256": "ca6e881c4df278bee4af4c1765781843a157bd601eb67eea1a44da3c6e5b70bc"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "서울",
+      "province_code": "11",
+      "road": "목동로3길",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "f4a89609772aa5-1.html",
+          "page": 1,
+          "sha256": "fbc8107b3a0b6e0c823c1383c1f1da70157b8e84516eade528250a44fcf5d711"
+        }
+      ],
+      "returned": 4,
+      "exact": 4,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "서울",
+      "province_code": "11",
+      "road": "신정로7길",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "b4d7d895e6c400-1.html",
+          "page": 1,
+          "sha256": "3a9b99e294fa5b37ab72a12a3b54586e7b6e982801fd62c22178428731f1f60f"
+        }
+      ],
+      "returned": 4,
+      "exact": 4,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "서울",
+      "province_code": "11",
+      "road": "신정이펜1로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "e3b8433a8aaa7f-1.html",
+          "page": 1,
+          "sha256": "3007aca1e0a0db74fa5a0641a9e60034c8252162a04839b56a411276cd56d2ac"
+        }
+      ],
+      "returned": 4,
+      "exact": 4,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "서울",
+      "province_code": "11",
+      "road": "양녕로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "cc8548e5c83134-1.html",
+          "page": 1,
+          "sha256": "15248b08d30bb7c60a497cfc8f65b23f6c2ba8ebde5170967ae363c75bc17889"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "인천",
+      "province_code": "28",
+      "road": "새벌로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "6584b404906427-1.html",
+          "page": 1,
+          "sha256": "60edd164f2158533839ab55c81668b3ffdf8bf3c06f7fb74eddb2c48b4e2e39f"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "인천",
+      "province_code": "28",
+      "road": "석남로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "2bd7a9f3249e65-1.html",
+          "page": 1,
+          "sha256": "ff219d8ccb5f67b7d3c423eed5d5a0da3a054e148210f3ca42878e623751fce7"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "인천",
+      "province_code": "28",
+      "road": "솔빛로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "9347bfd65e63f9-1.html",
+          "page": 1,
+          "sha256": "8fc535cf04ec5b40967b29f0e7d2238714529a384280ffe737111e9bb4fdfef9"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "인천",
+      "province_code": "28",
+      "road": "송림로",
+      "pages": 2,
+      "source_pages": [
+        {
+          "file": "74d7b67a334505-1.html",
+          "page": 1,
+          "sha256": "484a0a88305ed8edbdf9a485c8c19a1c1a9d9d7bbef725b7ec64b71c48aa067b"
+        },
+        {
+          "file": "74d7b67a334505-2.html",
+          "page": 2,
+          "sha256": "18ba1f3956cc6d0d4180fa34246a263dfd0748c0bc50e5b7d205e9f72cd12e99"
+        }
+      ],
+      "returned": 16,
+      "exact": 16,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "인천",
+      "province_code": "28",
+      "road": "신도시남로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "a1bf0cd4b0c418-1.html",
+          "page": 1,
+          "sha256": "04a8ee2edbe6f7e25756691743ab18a5a4c0cde06c220510e593146a436af464"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "인천",
+      "province_code": "28",
+      "road": "청라사파이어로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "47da95a740a92a-1.html",
+          "page": 1,
+          "sha256": "b8eae6b35b689b057f651514252d6c6c1fd9a6cef56c0310742aecf4d9018a50"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "인천",
+      "province_code": "28",
+      "road": "청라에메랄드로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "e0e5f8ab90e620-1.html",
+          "page": 1,
+          "sha256": "2f08076827b457626a0d1a89e10250096a26e5e7e4be94fd33f83043d4a0f213"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "인천",
+      "province_code": "28",
+      "road": "축항대로86번길",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "76c738ff2febce-1.html",
+          "page": 1,
+          "sha256": "f3c9671a674809f8416eb7baa9f66e1bad3970a25c1a3ead210cfb2c1a743e72"
+        }
+      ],
+      "returned": 9,
+      "exact": 9,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "인천",
+      "province_code": "28",
+      "road": "하늘중앙로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "316cc36f8d9e09-1.html",
+          "page": 1,
+          "sha256": "db49d19a99a50abf59a11f1cef2b3297fedc56aa5cdcf22cc67d789396539bcb"
+        }
+      ],
+      "returned": 7,
+      "exact": 7,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "충남",
+      "province_code": "44",
+      "road": "계백로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "865c3d66ae850d-1.html",
+          "page": 1,
+          "sha256": "d4a395d8205635dee55245fdb0ab36d5daca7777aa9a1df684c9cc3c90d3bf02"
+        }
+      ],
+      "returned": 6,
+      "exact": 6,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "충남",
+      "province_code": "44",
+      "road": "금성로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "d4ea9d29841697-1.html",
+          "page": 1,
+          "sha256": "a8b23308a3d7299e7e119a982aea590801824e4b20aae9709c6655d601b6d0f7"
+        }
+      ],
+      "returned": 4,
+      "exact": 4,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "충남",
+      "province_code": "44",
+      "road": "문화예술로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "0309ac47285dc5-1.html",
+          "page": 1,
+          "sha256": "2ecc56232c3f528e0c0d9659d82afe33e6a59cfa81e3fa24906c9c3a18e94134"
+        }
+      ],
+      "returned": 6,
+      "exact": 6,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "충남",
+      "province_code": "44",
+      "road": "번영1로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "3632cbcaca1ac9-1.html",
+          "page": 1,
+          "sha256": "9f2faeca93279a470eea02c709c579009548899208fd7df651b1a597f2f01e09"
+        }
+      ],
+      "returned": 6,
+      "exact": 6,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "충남",
+      "province_code": "44",
+      "road": "사비로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "2c635956c20cba-1.html",
+          "page": 1,
+          "sha256": "f2f6645bd27abd229ba0ec52fdf38cfcf7de242c73a2e28946f7cdd4b4094c50"
+        }
+      ],
+      "returned": 6,
+      "exact": 6,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "충남",
+      "province_code": "44",
+      "road": "성왕로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "bd049f1606b99a-1.html",
+          "page": 1,
+          "sha256": "e3874c38599bb181ead9ef5f42bedfb2f45a418c9ce8de7445520c2ae4b5f119"
+        }
+      ],
+      "returned": 6,
+      "exact": 6,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "충남",
+      "province_code": "44",
+      "road": "중앙로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "175861c1db96d7-1.html",
+          "page": 1,
+          "sha256": "c8df721f20becf6b91607ce8f54121393362b76157f6fad58c3017cf7c209055"
+        }
+      ],
+      "returned": 8,
+      "exact": 8,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "충남",
+      "province_code": "44",
+      "road": "칠갑산로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "94d267617239e0-1.html",
+          "page": 1,
+          "sha256": "5c8703fbd653709630898095b89a40bfe6df3eb3c11725a77defb08b51731280"
+        }
+      ],
+      "returned": 6,
+      "exact": 6,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "충북",
+      "province_code": "43",
+      "road": "과학산업2로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "88546abd54f4ed-1.html",
+          "page": 1,
+          "sha256": "a8652de0d03bdc5324a988c303ba9e26dd1bc3b06670f4353373fc99431df443"
+        }
+      ],
+      "returned": 4,
+      "exact": 4,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "충북",
+      "province_code": "43",
+      "road": "서부로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "00a3abadbc8730-1.html",
+          "page": 1,
+          "sha256": "72424ee57c7ba396c04ab7ee4016d1258977a0a5e5b2240d1ee3f1f86e44bb2b"
+        }
+      ],
+      "returned": 4,
+      "exact": 4,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "충북",
+      "province_code": "43",
+      "road": "오송생명1로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "062570eb5302e6-1.html",
+          "page": 1,
+          "sha256": "272ccf2ce93f6254cee43f54a006f4433632ca4cc3827db202bb2a582ca7626c"
+        }
+      ],
+      "returned": 4,
+      "exact": 4,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    },
+    {
+      "province": "충북",
+      "province_code": "43",
+      "road": "임꺽정로",
+      "pages": 1,
+      "source_pages": [
+        {
+          "file": "1af255c19daed8-1.html",
+          "page": 1,
+          "sha256": "3a1930cfdaca4644d14ba5a34462c0799ee0ed6274c3a16e81781ad879aefe11"
+        }
+      ],
+      "returned": 2,
+      "exact": 2,
+      "start": "2026-01-01",
+      "end": "2026-10-31"
+    }
+  ]
+}

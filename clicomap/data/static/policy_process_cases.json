@@ -229,6 +229,12 @@
       }
     },
     {
+      "id": "cleanroad_followups_2026",
+      "name": "전국 · 도로먼지 알림과 동일 구간 재측정",
+      "implementation": "한국환경공단 클린로드 · 2026년 1~2분기 초과 알림",
+      "source": "https://www.cleanroad.or.kr/main/refList.do"
+    },
+    {
       "id": "chungnam_seasonal_control",
       "name": "충남 · 계절관리제와 도로 청소",
       "implementation": "6차 계절관리제 기간 도로 청소 58개 구간 · 공표 누적 19,247km",

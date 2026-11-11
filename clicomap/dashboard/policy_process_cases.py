@@ -30,6 +30,11 @@ def render():
 
         render_road_cleaning(case)
         return
+    if case['id'] == 'cleanroad_followups_2026':
+        from .road_action_followups_view import render as render_actions
+
+        render_actions(case)
+        return
     if case['id'] == 'seoul_green_zone':
         from .seoul_green_zone_view import render as render_daily
 
