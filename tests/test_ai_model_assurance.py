@@ -73,5 +73,6 @@ def test_assurance_workspace_discloses_scope_and_current_check(monkeypatch):
     assert not app.exception and len(app.chat_input)==1
     assert any('보장은 하지 않습니다' in w.value for w in app.warning)
     assert any('실행 코드·도구 호출' in m.value for m in app.markdown)
-    assert len(app.dataframe[0].value)==4
+    workflow=next(tab for tab in app.tabs if tab.label=='작동 흐름')
+    assert len(workflow.dataframe[0].value)==4
     assert app.tabs[0].label=='공개 사례' and app.selectbox[0].value['id']=='seoul_green_zone'

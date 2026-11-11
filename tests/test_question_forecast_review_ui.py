@@ -27,7 +27,8 @@ def test_period_review_reaches_compact_results_history_and_assurance(monkeypatch
     assert not app.exception and app.session_state['cw_view']=='조건·근거'
     app.segmented_control(key='cw_view').set_value('모형 검증').run()
     assert not app.exception
-    assert '동결 예측9종' in str(app.dataframe[1].value)
+    current=next(tab for tab in app.tabs if tab.label=='이번 질문 검토')
+    assert '동결 예측9종' in str(current.dataframe[0].value)
 
 
 def test_legacy_seven_method_result_still_renders_without_new_unavailable_choices():

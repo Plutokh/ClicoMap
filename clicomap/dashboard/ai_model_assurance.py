@@ -9,9 +9,13 @@ def render(state):
 
     st.subheader('정책 모형의 계산과 검증 근거')
     st.caption('공개 시행 기록과 관측을 확인하고, 이번 질문에 사용한 입력과 계산을 대조합니다.')
-    cases,workflow,current,limits=st.tabs(['공개 사례','작동 흐름','이번 질문 검토','보장 범위·한계'])
+    cases,comparison,workflow,current,limits=st.tabs(['공개 사례','일반 LLM 비교','작동 흐름','이번 질문 검토','보장 범위·한계'])
     with cases:
         render_cases()
+    with comparison:
+        from .llm_comparison_view import render as render_comparison
+
+        render_comparison()
     with workflow:
         st.dataframe(WORKFLOW,hide_index=True,width='stretch',height=215)
         st.info('AI 제안은 원문·단위·지원 범위를 확인한 뒤 사용합니다. 검증 불일치나 필수 조건 누락을 찾으면 계산을 보류하고 다시 묻습니다.')

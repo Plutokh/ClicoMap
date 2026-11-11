@@ -1,0 +1,11 @@
+{
+  "provider": "ChatGPT web",
+  "model": "Default (guest session, underlying model version undisclosed)",
+  "sent_at": "2026-11-11T01:00:10.795Z",
+  "observed_at": "2026-11-11T01:01:04.142Z",
+  "prompt_sha256": "1e81f160fe5fe2e4578acf9e3f4bd95da2e67413acd76a21904c8bde85cd1a79",
+  "response_sha256": "bdbaaf7e6b8fd7787472060e704039996f18b735b6e63dcc6a618a11b0722a82",
+  "dispatch": "dispatched",
+  "search_requested": false,
+  "assistant_complete": true
+}
