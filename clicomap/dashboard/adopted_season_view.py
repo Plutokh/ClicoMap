@@ -28,7 +28,7 @@ def event_figure(days):
     return style_fig(chart)
 
 
-def render(rows, study):
+def render(rows, study, trace):
     scores = regional_range_summary(rows.join(range_flags(rows)))
     n, high = scores['observed'], scores['high']
     if not n:
@@ -53,6 +53,12 @@ def render(rows, study):
                         config={'displayModeBar': False})
     st.caption('고농도는 각 구의 학습기간 상위 20% 기준 초과입니다. 같은 날 여러 구의 관측은 함께 움직일 수 있습니다.')
     with st.popover('5월 검증 기준과 자료'):
+        mean = trace.mean()
+        st.markdown(f'**5월 2일 중심 예측 계산 · 25개 구 평균**  \n'
+                    f'학습 기준값 {mean.intercept:.2f} · 과거 농도 {mean.prior_pm:+.2f} · '
+                    f'달력 {mean.calendar:+.2f} · 전날 기상 {mean.weather:+.2f} '
+                    f'→ 중심 예측 {mean.center:.2f} µg/m³')
+        st.caption('모형 안에서 각 입력이 더하거나 뺀 값을 반올림해 표시했습니다. 실제 농도가 오른 원인을 확인하려면 별도의 근거가 필요합니다.')
         base, adopted = (study['pooled'][key] for key in ('baseline', 'hybrid'))
         st.write(f'고농도일 중심 예측과 관측의 평균 차이는 {scores["high_bias"]:+.1f} µg/m³였습니다. '
                  f'같은 중심 예측의 기존 범위와 비교하면 고농도 포함이 {base["high_inside"]}/{high}건에서 '
@@ -63,3 +69,6 @@ def render(rows, study):
                  '추가 확인이 필요합니다. 1~4월 전국 요약은 시군구별 포함률의 중앙값입니다.')
         st.download_button('서울 5월 일별 검증 CSV', rows.to_csv(index=False).encode('utf-8-sig'),
                            'outlook-validation-seoul-may.csv', 'text/csv', key='cw_adopted_may_csv', on_click='ignore')
+        st.download_button('5월 2일 계산 과정 CSV', trace.to_csv().encode('utf-8-sig'),
+                           'outlook-validation-seoul-may02-trace.csv', 'text/csv',
+                           key='cw_adopted_may_trace_csv', on_click='ignore')

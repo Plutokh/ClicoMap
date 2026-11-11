@@ -131,6 +131,12 @@
   "high_regions": 25,
   "files": {
     "forecast-ledger.parquet": "4ef39e965184bd42dc8c7fc86850fcad55341ce68173a2435cebbda864ec9229",
-    "regional-metrics.csv": "0bac2cf33f2faf7898df4ed6a7034be0a6e9d1641839be5e210a78a5e64f711c"
+    "regional-metrics.csv": "0bac2cf33f2faf7898df4ed6a7034be0a6e9d1641839be5e210a78a5e64f711c",
+    "may02-point-trace.csv": "8e8bf7b7556ca0e1ac0ea0014600bd9f3841d9766d19c6fceedfda99f544205e"
+  },
+  "event_trace": {
+    "date": "2026-05-02",
+    "rows": 25,
+    "meaning": "Additive fitted-model contributions relative to the training standardization. Correlated inputs and observed errors do not identify causes."
   }
 }

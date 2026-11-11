@@ -3,12 +3,14 @@ from hashlib import sha256
 from io import BytesIO
 import json
 
+import numpy as np
 import pandas as pd
 
 from .paths import REPOSITORY
 
 
 BUNDLE = REPOSITORY/'data/adopted_outlook_seasonal/2026-11-11'
+TRACE_TERMS = ('intercept', 'prior_pm', 'calendar', 'weather', 'floor')
 
 
 def load_may(parent, paths):
@@ -29,4 +31,18 @@ def load_may(parent, paths):
     first_day = ledger.loc[ledger.date.eq(pd.Timestamp(start)), 'region'].nunique()
     if not first_day or first_day != study['may_first_day_unchanged_regions']:
         raise ValueError('5월 검증 자료에서 재현한 첫 날짜의 지역 수를 확인하세요.')
-    return ledger, study
+    trace_file = 'may02-point-trace.csv'
+    trace_bytes = (BUNDLE/trace_file).read_bytes().replace(b'\r\n', b'\n')
+    if sha256(trace_bytes).hexdigest() != study['files'][trace_file]:
+        raise ValueError('중심 예측 계산 기록이 변경됐습니다.')
+    trace = pd.read_csv(BytesIO(trace_bytes), dtype={'region': str}).set_index('region').sort_index()
+    event = study['event_trace']
+    case = ledger.loc[ledger.date.eq(pd.Timestamp(event['date']))].set_index('region').sort_index()
+    terms = trace[list(TRACE_TERMS)]
+    outputs = ['previous', 'center', 'hybrid_upper', 'observed']
+    if (len(trace) != event['rows'] or not trace.index.is_unique or not trace.index.equals(case.index)
+            or not np.isfinite(terms).all().all()
+            or not np.allclose(terms.sum(axis=1), case.center, rtol=1e-9, atol=1e-9)
+            or not np.allclose(trace[outputs], case[outputs], rtol=1e-9, atol=1e-9)):
+        raise ValueError('중심 예측 계산 기록과 일별 예측 원장을 확인하세요.')
+    return ledger, study, trace

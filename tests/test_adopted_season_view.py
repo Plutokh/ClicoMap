@@ -11,7 +11,7 @@ from clicomap.data_access.pm_outlook import load_outlook
 def test_may_data_is_bound_to_the_same_model_and_corroborated_weather():
     paths = DataPaths.from_environment()
     forecasts, _, parent = load_outlook(paths)
-    ledger, study = pm_outlook_seasonal.load_may(parent, paths)
+    ledger, study, trace = pm_outlook_seasonal.load_may(parent, paths)
     april_issue = forecasts.loc[forecasts.date.eq(pd.Timestamp('2026-05-01'))].set_index('region')
     first = ledger.loc[ledger.date.eq(pd.Timestamp('2026-05-01'))].set_index('region')
     assert len(first) == len(first.index.intersection(april_issue.index)) == 24
@@ -30,6 +30,8 @@ def test_may_data_is_bound_to_the_same_model_and_corroborated_weather():
     assert (severe.total, severe.above, severe.hits) == (25, 25, 0)
     assert severe.observed == pytest.approx(45.84)
     assert severe.center == pytest.approx(17.926312, abs=1e-6)
+    assert trace[list(pm_outlook_seasonal.TRACE_TERMS)].sum(axis=1).mean() == pytest.approx(severe.center)
+    assert trace.weather.mean() == pytest.approx(-2.1308613)
 
 
 def test_loader_rejects_a_different_archive_or_drifted_observations(monkeypatch, tmp_path):
@@ -38,7 +40,7 @@ def test_loader_rejects_a_different_archive_or_drifted_observations(monkeypatch,
     with pytest.raises(ValueError, match='연결'):
         pm_outlook_seasonal.load_may({**parent, 'files': {}}, paths)
     bundle = pm_outlook_seasonal.BUNDLE
-    for file in ('evaluation.json', 'weather-parity.json'):
+    for file in ('evaluation.json', 'weather-parity.json', 'may02-point-trace.csv'):
         text = (bundle/file).read_bytes().replace(b'\r\n', b'\n')
         (tmp_path/file).write_bytes(text.replace(b'\n', b'\r\n'))
     (tmp_path/'forecast-ledger.parquet').write_bytes((bundle/'forecast-ledger.parquet').read_bytes())
@@ -60,4 +62,5 @@ def test_adopted_view_exposes_the_seasonal_miss_with_its_daily_evidence():
     assert not app.exception
     assert [m.value for m in app.metric] == ['6.19 µg/m³', '77.7%', '19/45건']
     assert any('05월 02일' in m.value and '25개 구가 예상 상한' in m.value and '45.8' in m.value for m in app.markdown)
-    assert len(app.get('plotly_chart')) == len(app.get('download_button')) == 1
+    assert any('과거 농도 -1.42' in item.value and '전날 기상 -2.13' in item.value for item in app.markdown)
+    assert len(app.get('plotly_chart')) == 1 and len(app.get('download_button')) == 2
