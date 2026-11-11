@@ -178,9 +178,8 @@ def inject():
       body:has(.st-key-cw_shell) [data-testid="stMainBlockContainer"] {{padding-left:12px!important;padding-right:12px!important;}}
       body:has(.st-key-cw_shell) [data-testid="stHorizontalBlock"] {{flex-wrap:nowrap!important;gap:6px!important;}}
       body:has(.st-key-cw_shell) [data-testid="stColumn"] {{min-width:0!important;flex:1 1 0!important;}}
-      body:has(.st-key-cw_shell) .st-key-app_navigation [data-testid="stColumn"]:nth-child(1) {{flex:.8 1 0!important;}}
-      body:has(.st-key-cw_shell) .st-key-app_navigation [data-testid="stColumn"]:nth-child(2) {{flex:2.2 1 0!important;}}
-      body:has(.st-key-cw_shell) .st-key-app_navigation [data-testid="stColumn"]:nth-child(3) {{flex:.6 1 0!important;}}
+      body:has(.st-key-cw_shell) .st-key-app_navigation [data-testid="stColumn"]:first-child {{flex:1 1 auto!important;}}
+      body:has(.st-key-cw_shell) .st-key-app_navigation [data-testid="stColumn"]:last-child {{flex:0 0 64px!important;}}
       body:has(.st-key-cw_shell) .app-wordmark {{font-size:18px!important;}}
       body:has(.st-key-cw_shell) .app-tagline {{display:none;}}
       body:has(.st-key-cw_shell) .st-key-app_navigation p {{font-size:11px;white-space:nowrap;}}

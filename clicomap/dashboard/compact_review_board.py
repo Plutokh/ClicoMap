@@ -117,7 +117,7 @@ def requirements(review):
 
 def calendar(review):
     from .calendar_process_view import render as process
-    from clicomap.reporting.calendar_policy import present_review
+    from clicomap.reporting.calendar_policy import present_review, public_rate_sources
     from clicomap.reporting.portfolio_evidence import cost_components,components
     b=present_review(review);doc=review['result']['document'];r=doc['request'];best=b['best']
     diagnostic=bool(best and doc.get('diagnostic_plan_id')==best['id'])
@@ -157,8 +157,16 @@ def calendar(review):
             chart.add_scatter(x=[f"{row['year']}-{row['month']:02}" for row in b['monthly']],y=[q*row[field] for row in b['monthly']],name=label,mode='lines+markers')
         chart.update_layout(height=140,yaxis_title='기준 가스 (m³)',margin=dict(l=5,r=5,t=5,b=5),legend=dict(orientation='h',y=-.2))
         st.plotly_chart(style_fig(chart),theme=None,width='stretch',key='cw_calendar_energy_chart',config={'displayModeBar':False})
+    def energy_costs():
+        rates=public_rate_sources(doc)
+        if rates:
+            with st.popover('공시 단가·공급열량 출처'):
+                st.caption('2026년 11월 공시 단가를 고정한 참고 계산입니다. 실제 월별 단가와 수혜가구 할인은 별도 확인이 필요합니다.')
+                for title,url in rates:
+                    st.link_button(title,url)
+        _rows([row for row in b['energy'] if best and row['대안']==best['name']] or b['energy'])
     def energy():
-        _panels([('월별 연료량',energy_curve),('연료·변동비 절감',lambda:_rows([row for row in b['energy'] if best and row['대안']==best['name']] or b['energy'])),
+        _panels([('연료·변동비 절감',energy_costs),('월별 연료량',energy_curve),
             ('대당 월별 활동',lambda:_rows(b['monthly']))],'cw_calendar_energy_details_'+review['result']['seal'],bounded=False)
     extra=[('비용 구성',cost_components(doc)),('부분 효과와 필요한 근거',components(doc)),
         ('증가하는 물질',b['adverse_effects']),('모든 대안의 공동 물질',b['effects'])]

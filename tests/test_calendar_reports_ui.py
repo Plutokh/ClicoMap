@@ -17,8 +17,8 @@ from municipal_support import context
 QUESTION='서울 강남구에서2026-11-01부터6개월간 LNG 보일러100대를 교체하는 효과를 계산해줘. 가스단가1200원/m³'
 
 
-def calculation():
-    r=resources();s=respond(new_state(),QUESTION,r,today='2026-10-29')
+def calculation(question=QUESTION):
+    r=resources();s=respond(new_state(),question,r,today='2026-10-29')
     s=respond(s,CONFIRM,r,today='2026-10-29');assert s['result'],s['clarification']
     return s,r
 
@@ -80,3 +80,26 @@ def test_calendar_board_presents_fuel_cost_and_separate_observations_with_downlo
     assert not any(c.key==key+'_chart' for c in app.get('plotly_chart'))
     app.chat_input(key='cw_message').set_value('기간을3개월로 바꿔줘').run()
     assert not app.exception and app.session_state['cw_state']['result']['document']['request']['end']=='2027-01-31'
+
+
+def test_public_tariff_fills_unpriced_reference_without_modifying_the_calculation():
+    from clicomap.reporting.calendar_policy import energy, public_rate_sources
+    from clicomap.reporting.public_heating_rates import available, cost_range
+
+    state,_=calculation(QUESTION.split('. 가스단가')[0])
+    result=state['result']
+    doc=result['document']
+    plan=next(p for p in doc['candidates'] if p['id']==doc['display_plan_id'])
+    assert doc['request']['gas_price_krw_m3'] is None
+    assert not any(v['variable_cost_reduction_krw'] is not None for v in plan['energy_by_shape'].values())
+    assert len(public_rate_sources(doc))==3
+    rows=[row for row in energy(doc) if row['대안']==plan['name']]
+    assert all('22.5268원/MJ' in row['비용범위'] for row in rows)
+    assert cost_range(100)==pytest.approx([92359.88,100018.992])
+    assert not available(doc['request'] | {'region':'11650'})
+    assert not available(doc['request'] | {'start':'2026-10-31'})
+    assert not available(doc['request'] | {'gas_price_krw_m3':1200})
+    packet=exports(result)
+    assert '공시단가 고정 가정 변동비' in packet['csv'].decode('utf-8-sig')
+    assert '코원에너지서비스 서울 주택용 난방 요금표' in packet['html']
+    assert json.loads(packet['json'])==result

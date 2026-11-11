@@ -24,9 +24,14 @@ theme.inject_css()
 
 
 def main() -> None:
-    # Section A — 헤더
-    default_mode = 'Scenario' if st.session_state.get('planning_pending_import') else 'Assistant'
-    mode = header.render(default_mode=st.session_state.get("view_mode", default_mode), compact=True)
+    if st.session_state.get('planning_pending_import'):
+        st.session_state['view_mode'] = 'Scenario'
+        st.session_state['_import_workspace_open'] = True
+    mode = st.session_state.get('view_mode', 'Assistant')
+    if mode != 'EmissionForecast' and not (mode == 'Scenario' and st.session_state.get('_import_workspace_open')):
+        mode = 'Assistant'
+    st.session_state['view_mode'] = mode
+    header.render(default_mode=mode, compact=True)
 
     if mode == "Assistant":
         from clicomap.dashboard.conversation_workspace import render as render_assistant
@@ -42,10 +47,6 @@ def main() -> None:
         from clicomap.dashboard.emission_forecast import render as render_emission_forecast
         render_emission_forecast()
         return
-
-    from clicomap.dashboard.data_explorer import render as render_data_explorer
-    render_data_explorer(mode)
-
 
 if __name__ == "__main__":
     main()
