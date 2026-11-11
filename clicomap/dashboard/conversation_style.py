@@ -108,8 +108,29 @@ def inject():
     .cw-result-trace strong {{font-size:12px;color:var(--cw-ink);font-variant-numeric:tabular-nums;
       display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;}}
     .st-key-cw_welcome [role="radio"] p {{font-size:12px;white-space:nowrap;}}
+    .st-key-cw_mode_nav button {{min-height:31px!important;white-space:nowrap;}}
+    .cw-location {{font-size:12px;font-weight:600;color:var(--cw-ink);border-inline-start:1px solid var(--cw-rule);padding-inline:10px;white-space:nowrap;}}
+    .st-key-cw_analysis_split .st-key-cw_primary_sector {{position:relative;border:1px solid var(--cw-rule);border-radius:4px;padding:6px 10px 5px;background:var(--cw-paper);}}
+    .st-key-cw_analysis_split .st-key-cw_primary_sector [data-testid="stVerticalBlock"] {{gap:.38rem;}}
+    .st-key-cw_analysis_split .st-key-cw_primary_sector .st-key-cw_sector_open_result {{position:absolute;top:5px;right:8px;z-index:2;width:max-content;}}
+    .st-key-cw_analysis_split .st-key-cw_primary_sector h3 {{padding-right:78px!important;}}
+    .st-key-cw_analysis_split .st-key-cw_primary_sector [data-testid="stColumn"]:has(.st-key-cw_to_conditions),
+    .st-key-cw_analysis_split .st-key-cw_primary_sector [data-testid="stColumn"]:has(.st-key-cw_to_chat) {{display:none;}}
+    .st-key-cw_sectors [class*="st-key-cw_sector_"]:has(.cw-sector-copy) {{position:relative;border:1px solid var(--cw-rule);border-radius:4px;}}
+    .st-key-cw_sectors [data-testid="stElementContainer"][class*="st-key-cw_sector_open_"] {{position:absolute!important;inset:0;z-index:2;}}
+    .st-key-cw_sectors [class*="st-key-cw_sector_open_"] :is([data-testid="stButton"],button) {{height:100%;}}
+    .st-key-cw_sectors [class*="st-key-cw_sector_open_"] button {{height:100%;border:0;background:transparent!important;box-shadow:none!important;}}
+    .st-key-cw_sectors [class*="st-key-cw_sector_open_"] button p {{opacity:0;}}
+    .st-key-cw_sectors [class*="st-key-cw_sector_open_"] button:focus-visible {{outline:2px solid var(--cw-accent);outline-offset:-2px;}}
+    .cw-sector-copy {{min-height:74px;padding:10px 26px 9px 12px;position:relative;display:grid;align-content:center;gap:4px;}}
+    .st-key-cw_sectors [class*="st-key-cw_sector_"]:has(> [class*="st-key-cw_sector_open_"] button:hover) .cw-sector-copy {{background:var(--cw-rail);}}
+    .cw-sector-copy span,.cw-sector-copy small {{color:{p['text_muted']};font-size:11px;line-height:1.25;}}
+    .cw-sector-copy strong {{font-size:14px;line-height:1.25;color:var(--cw-ink);font-variant-numeric:tabular-nums;}}
+    .cw-sector-copy .cw-sector-arrow {{position:absolute;right:10px;top:10px;font-size:14px;color:var(--cw-accent);}}
     @media(max-height:780px) and (min-width:701px){{
-      .st-key-cw_result_body [class*="st-key-cw_compact_panel_"] {{height:158px!important;}}
+      .st-key-cw_result_body [data-testid="stLayoutWrapper"]:has(> [class*="st-key-cw_compact_panel_"]),
+      .st-key-cw_result_body [class*="st-key-cw_compact_panel_"] {{height:153px!important;max-height:153px!important;min-height:0!important;}}
+      .st-key-cw_analysis_split .st-key-cw_primary_sector {{max-height:calc(100dvh - 281px);overflow-y:auto;overscroll-behavior:contain;}}
       .st-key-cw_result_body [data-testid="stVerticalBlock"] {{gap:.4rem;}}
       .st-key-cw_shell,.st-key-cw_result_body {{padding-bottom:0;}}
     }}
@@ -119,6 +140,13 @@ def inject():
       .st-key-cw_conversation_panes .st-key-cw_chat_feed {{height:clamp(165px,35dvh,270px)!important;}}
       .st-key-cw_context_rail {{max-height:155px;}}
       .cw-result-trace {{grid-template-columns:repeat(2,minmax(0,1fr));}}
+      .st-key-cw_analysis_split [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .st-key-cw_sectors) {{display:grid;grid-template-columns:minmax(0,1fr);}}
+      .st-key-cw_analysis_split [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .st-key-cw_sectors)>[data-testid="stColumn"] {{width:100%!important;}}
+      .st-key-cw_sectors {{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important;}}
+      .st-key-cw_analysis_split .st-key-cw_primary_sector :is([role="tablist"],[role="tabpanel"]) {{display:none!important;}}
+      .cw-sector-copy {{min-height:56px;padding:6px 20px 6px 8px;gap:2px;}}
+      .cw-sector-copy strong {{font-size:12px;}}
+      .cw-sector-copy .cw-sector-arrow {{right:6px;top:6px;}}
     }}
     .cw-footnote {{font-size:12px;line-height:1.6;color:{p['text_faint']};margin-top:4px;}}
     .cw-board-top {{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 12px;}}

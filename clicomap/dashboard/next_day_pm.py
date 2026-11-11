@@ -25,7 +25,7 @@ def render(regions, preferred_region=None):
     heading.subheader('내일 예상 농도와 범위')
     with settings.popover('지역·기준일 선택',width='stretch'):
         region=st.selectbox('지역',codes,index=codes.index(default) if default in codes else 0,
-                              format_func=lambda code:names.get(code,code),key='outlook_region')
+                              format_func=lambda code:names.get(code,code),key='outlook_region_'+str(preferred_region or 'browse'))
         local=forecasts.loc[forecasts.region.eq(region)].set_index('date').sort_index()
         day=pd.Timedelta(days=1)
         dates=(local.index-day).date[::-1].tolist()

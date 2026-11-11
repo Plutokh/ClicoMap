@@ -25,7 +25,7 @@ def test_period_review_reaches_compact_results_history_and_assurance(monkeypatch
     assert app.metric[2].value=='0/1 지역·일'
     app.button(key='cw_to_conditions').click().run()
     assert not app.exception and app.session_state['cw_view']=='조건·근거'
-    app.segmented_control(key='cw_view').set_value('모형 검증').run()
+    app.button(key='cw_browse_validation').click().run()
     assert not app.exception
     current=next(tab for tab in app.tabs if tab.label=='이번 질문 검토')
     assert '동결 예측9종' in str(current.dataframe[0].value)

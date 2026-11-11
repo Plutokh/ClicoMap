@@ -38,6 +38,28 @@ def test_pyeongtaek_plant_question_does_not_trigger_taxi_intake():
     assert '발전·에너지' in state['scope_guidance']['topics']
 
 
+def test_prediction_dates_allow_region_between_year_and_month():
+    state = ask('2025년 서울 강남구 2월의 관측값과 전날 예측값을 같은 날짜별로 보여줘요.')
+    assert state['route'] == 'forecast'
+    assert state['result']['kind'] == 'forecast_review'
+    assert state['forecast_context']['review_window'] == ['2025-02-01', '2025-02-28']
+    assert state['result']['document']['focus']['view'] == 'series'
+
+
+def test_consecutive_high_days_require_matching_question_and_scope():
+    from clicomap.assistant.forecast_review_intake import REVIEW_DAYS
+
+    state = ask('2025년 2월 서울 강남구에서 이틀 연속 고농도를 하루 전에 얼마나 맞혔는지 실측과 비교해 주세요.')
+    assert state['result'] is None
+    assert state['clarification']['choices'] == [REVIEW_DAYS]
+    next_state = ask('부산 강서구도 같은 날짜로 확인하고 싶어요.', state)
+    assert next_state['result'] is None
+    assert next_state['forecast_context']['review_window'] == ['2025-02-01', '2025-02-28']
+    assert next_state['forecast_context']['region'] == '26440'
+    answer = ask(REVIEW_DAYS, next_state)
+    assert answer['result']['kind'] == 'forecast_review'
+
+
 def test_voc_natural_language_pair_reaches_the_existing_material_balance():
     result = ask('인천 남동구에서 도료 1,000L를 450g/L에서 180g/L로 바꾸면 VOC가 얼마나 달라져요?')['result']
     assert result['kind'] == 'voc'
@@ -87,3 +109,14 @@ def test_example_stays_editable_until_submission_and_opens_result(monkeypatch):
     assert not app.exception
     assert app.session_state['cw_view'] == '결과'
     assert any('검토 조건부터 판정까지' in element.proto.body for element in app.get('html'))
+    seal = app.session_state['cw_state']['result']['seal']
+    assert all(app.button(key='cw_sector_open_'+key) for key in ('result','evidence','health','outlook','validation'))
+    assert not any(group.key == 'cw_view' for group in app.get('button_group'))
+    app.button(key='cw_sector_open_evidence').click().run()
+    assert app.session_state['cw_view'] == '조건·근거' and app.tabs[0].label == '입력값'
+    app.button(key='cw_nav_analysis').click().run()
+    assert app.session_state['cw_view'] == '결과'
+    app.button(key='cw_sector_open_result').click().run()
+    assert app.session_state['cw_view'] == '결과 상세' and not app.exception
+    app.button(key='cw_nav_analysis').click().run()
+    assert app.session_state['cw_state']['result']['seal'] == seal

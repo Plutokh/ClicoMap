@@ -10,6 +10,8 @@ MONTHS=r'(20\d{2})\s*년\s*(\d{1,2})\s*(?:월\s*(?:부터|~|에서|–|-)|[~–-
 
 FUTURE_WINDOW = (r'(?:내년|내후년)(?:의)?\s*(?:(?:초|말|상반기|하반기|\d{1,2}\s*월)(?:의)?\s*)?'
                  r'(?:(?:대기\s*(?:질|농도)|PM\s*2[.]5|초미세먼지|미세먼지|농도)(?:의|를|가|는)?\s*)?(?:예측|전망|예보)')
+EPISODE = re.compile(r'(?:이틀|사흘|나흘|\d+\s*일)\s*연속|연속\s*(?:이틀|사흘|나흘|\d+\s*일)')
+REVIEW_DAYS = '하루씩 고농도 여부를 비교할게요'
 
 
 def resolve_region(text,regions):
@@ -26,6 +28,9 @@ def period(text,previous=None):
     if re.search(FUTURE_WINDOW,text,re.I):
         return None,'연간 미래 농도 전망은 현재 제공 범위 밖입니다. 예측 정확도는 같은 날짜의 예측과 관측을 비교합니다. 과거 비교를 원하시면 지역과 같은 기간을 알려주세요.'
     text=re.sub(r'(?<!\d)(20\d{2})[-./](\d{1,2})(?!\d|[-./]\d)',lambda m:m[1]+'년'+m[2]+'월',text)
+    if len(re.findall(r'20\d{2}\s*년',text))==1 and len(re.findall(r'\d{1,2}\s*월',text))==1:
+        # A region can sit between an explicitly stated year and month.
+        text=re.sub(r'(20\d{2}\s*년)\s+[가-힣\s]{1,28}?(?:시|도|군|구)(?:의|에서|은|는)?\s+(?=\d{1,2}\s*월)',r'\1 ',text,count=1)
     if not re.search(r'20\d{2}',text) and re.search(r'\d{1,2}\s*월',text):
         if not previous or previous[0][:4]!=previous[1][:4]:return None,'월·일의 연도를 알려주세요. 이전 비교 기간에서 한 연도로 정할 수 없습니다.'
         at=re.search(r'\d{1,2}\s*월',text).start();text=text[:at]+previous[0][:4]+'년'+text[at:]
@@ -72,6 +77,19 @@ def requested(text,context):
 
 
 def respond(state,text,resources,say):
+    context=state['forecast_context']
+    if text==REVIEW_DAYS:
+        context.pop('episode_review',None)
+    elif EPISODE.search(text) or context.get('episode_review'):
+        context.update(topic='review',episode_review=True)
+        region, issue=resolve_region(text,resources.get('regions',[]))
+        if region:context['region']=region
+        elif issue:context.pop('region',None)
+        window,date_issue=period(text,context.get('review_window'))
+        if window:context['review_window']=list(window)
+        elif date_issue:context.pop('review_window',None)
+        if issue or date_issue:return say(state,str(issue or date_issue))
+        return say(state,'연속 구간 전체를 맞혔는지 평가하려면 첫날 전에 발행한 이틀치 예보가 필요합니다. 현재 연결된 일별 비교로는 날짜마다 그 전날의 예측을 실제 관측과 대조할 수 있습니다. 먼저 일별로 비교할까요?', [REVIEW_DAYS])
     from .regional_forecast_intake import should_handle,respond as regional_respond
     if should_handle(state,text,resources):return regional_respond(state,text,resources,say)
     if state['forecast_context'].pop('review_regional_mode',False):

@@ -9,7 +9,7 @@ LATEST = '최근 보유일의 예측·실측 비교'
 MODELS = '예측 모델 비교를 볼게요'
 RESUME = '이전 정책 검토로 돌아가기'
 SAVED_POLICY_KEYS = ('fields','route','clarification','question','pending_recheck','pending_cost','pending_fixed_quantity',
-                     'extraction','extraction_history','interpreter','explanation','explanation_only_scope')
+                     'extraction','extraction_history','interpreter','explanation','explanation_only_scope','scope_guidance')
 SUBJECT = r'PM\s*2[.]5|초미세먼지|미세먼지|농도|대기질|고농도|급상승'
 PREDICT = r'예측|예상|전망|범위|내일|오늘|어떨|나빠|맞혔|맞췄|과소|과대|편향|오차|포함률|구간\s*점수|예보|확률|정확|미탐|오탐|놓친|놓쳤|경보'
 POLICY = (r'예산|지원금|규제|운행제한|운행\s*제한|가동\s*조정|청소차|살수|보일러\s*지원|집진|대중교통|시행|사업비|'
@@ -115,7 +115,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
         opening_budget, operating, choices = split_combined_budget(intake, draft)
     replay = bool(opening_action or opening_vote or opening_budget or choices) or is_replay_opening or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
                                       and not uncertainty and text not in (LATEST,MODELS,RESUME) and replay_continues(text))
-    from .forecast_review_intake import requested as review_requested,respond as review_respond,period as review_period
+    from .forecast_review_intake import REVIEW_DAYS,requested as review_requested,respond as review_respond,period as review_period
     review_followup=active and (state.get('forecast_context') or {}).get('topic')=='review' and review_requested(text,state.get('forecast_context') or {})
     review_region_followup=False
     if active and (state.get('forecast_context') or {}).get('topic')=='review':
@@ -125,6 +125,8 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     model = bool(re.search(r'Timestral|미세\s*조정|파인\s*튜닝|fine.?tun',text,re.I))
     from clicomap.planning.forecast_input_clock import recognizes as clock_requested
     forecast = bool((re.search(SUBJECT,text,re.I) or clock_requested(text) and re.search(r'관측\s*자료',text)) and re.search(PREDICT,text,re.I))
+    retrospective = bool(re.search(r'20\d{2}\s*년|20\d{2}[-./]\d',text) and re.search(r'관측|실측',text)
+                         and re.search(r'예측|예보',text) and review_requested(text,{}))
     conditional = bool(re.search(SUBJECT,text,re.I) and re.search(POLICY,text,re.I)
                        and re.search(r'넘으면|넘을\s*때|이상일\s*때|이상이면|초과하면|높으면|나쁜\s*날만|나쁨일\s*때|발령되면|예보면|고농도일?에만|확률.*(?:넘|이상)',text))
     conditional_followup = (active and (state.get('forecast_context') or {}).get('topic')=='conditional'
@@ -137,8 +139,8 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     # A policy's concentration response belongs to the IAM intake, not a baseline forecast.
     if not (conditional or conditional_followup or replay) and re.search(POLICY,text,re.I):
         return None
-    if not (model or forecast or conditional or conditional_followup or continuation or replay or uncertainty
-            or uncertainty_reply or text in (LATEST,MODELS)):
+    if not (model or forecast or retrospective or conditional or conditional_followup or continuation or replay or uncertainty
+            or uncertainty_reply or active and text==REVIEW_DAYS or text in (LATEST,MODELS)):
         return None
     s = deepcopy(state or dict(messages=[],fields={},route=None,clarification=None,result=None,revision=0,history=[],question=''))
     if not active and s.get('route'):
@@ -158,7 +160,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     s.update(result=None,revision=s.get('revision',0)+1,route='forecast',fields={},question=text,interpreter='local')
     s['extraction']=dict(interpreter='local_forecast',local_updates={},ai_updates={},conflicts=[],proposals=[])
     s.pop('extraction_history',None)
-    for key in ('pending_recheck','pending_cost','pending_fixed_quantity','explanation','explanation_only_scope'):
+    for key in ('pending_recheck','pending_cost','pending_fixed_quantity','explanation','explanation_only_scope','scope_guidance'):
         s.pop(key,None)
     s.setdefault('messages',[]).append(dict(role='user',content=text))
     s['forecast_context'] = context
@@ -195,7 +197,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
         return _say(s,'발령 조건의 추가 설명을 원문과 함께 보존했습니다. 해당 기간의 관측·예보·확률과 정책을 실행한 날짜의 연결이 있어야 '
                     '발령 횟수·총비용·감축량을 계산할 수 있습니다. 발령 조건을 무시한 고정 기간 계산으로 바꾸지 않습니다. '
                     '별도 정책을 검토하려면 “새 질문”으로 지역·기간·정책을 알려주세요.',[MODELS])
-    review=(review_requested(text,context) or review_region_followup or uncertainty or uncertainty_reply) and not re.search(r'내일|오늘|모레',text)
+    review=(review_requested(text,context) or review_region_followup or uncertainty or uncertainty_reply or active and text==REVIEW_DAYS) and not re.search(r'내일|오늘|모레',text)
     if text==MODELS or (model and not uncertainty and context.get('topic')!='review' and review_period(text)[0] is None):review=False
     if context.get('topic')=='review' and re.search(r'현재|실시간',text):
         return _say(s,'실제 자료 공개 시각을 검증한 실시간 예보가 아닙니다. 과거 관측과의 비교이며 공식 예보·정책 발령에 그대로 사용하지 않습니다.')

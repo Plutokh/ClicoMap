@@ -19,6 +19,7 @@ from .conversation_style import inject
 from .theme import palette,style_fig
 from .conversation_history import HistoryStore,browser_profile,new_id,copy_history
 from .policy_workbench import FOLLOWUPS,render_context,render_examples,render_followups,render_trace
+from . import analysis_sectors
 
 NOTICE_BUDGET_VIEW_CACHE='cw_notice_budget_view'
 
@@ -606,6 +607,37 @@ def _conditions(state):
     cols[1].button('기간 변경하기',key='cw_edit_period',on_click=_queue,args=('평가기간을 바꾸고 싶어요',),width='stretch')
 
 
+def _current_result(state, archived, *, split):
+    result=state.get('result')
+    if not result:
+        st.info('아직 이 질문의 계산 결과가 없습니다. 대화에서 필요한 조건을 정리해 주세요.')
+        return
+    reviews=archived['reviews'] if archived else st.session_state.get('cw_reviews',{})
+    revision=str(result_revision(state))
+    review=reviews.get(revision)
+    if result['kind'] in ('comparison','portfolio','requirements','calendar','capacity') and review is None:
+        review=_capture_review(result,state.get('extraction'))
+        if not archived:st.session_state.setdefault('cw_reviews',{})[revision]=review
+    from clicomap.assistant.integrated_policy_tradeoff_question import scope_for
+
+    replay=state.get('forecast_context') or {}
+    with st.container(key='cw_result_body'):
+        render_trace(result)
+        if split:
+            with st.container(key='cw_analysis_split'):
+                primary,side=st.columns([3,1],gap='small')
+        else:
+            primary=st.container()
+        with primary,st.container(key='cw_primary_sector'):
+            if split:
+                st.button('결과 상세',key='cw_sector_open_result',type='tertiary',on_click=analysis_sectors.open_view,args=('결과 상세',))
+            _result(result,review,resume_policy=bool(state.get('forecast_policy')),tradeoff=scope_for(result,state),
+                    replay_focus=replay.get('replay_diagnostics'),replay_comparison=replay.get('replay_comparison'),
+                    replay_choice=replay.get('replay_choice'),replay_clock=replay.get('replay_clock'))
+        if split:
+            with side:analysis_sectors.render(result,state,review)
+
+
 def render():
     inject()
     st.session_state.setdefault('cw_state',new_state())
@@ -642,36 +674,20 @@ def render():
         state=archived['state'] if archived else st.session_state['cw_state']
         if archived:
             st.info('과거 분석 기록을 보고 있습니다. 질문을 보내면 이 분석의 조건으로 새 대화를 시작하며 원래 기록은 유지합니다.')
-        with navigation:
-            st.segmented_control('작업공간',['대화','결과','조건·근거','대기·건강','내일 농도','모형 검증'],required=True,key='cw_view',label_visibility='collapsed')
         view=st.session_state['cw_view']
-        if view=='결과':
-            if state.get('result'):
-                reviews=archived['reviews'] if archived else st.session_state.get('cw_reviews',{})
-                revision=str(result_revision(state))
-                review=reviews.get(revision)
-                if state['result']['kind'] in ('comparison','portfolio','requirements','calendar','capacity') and review is None:
-                    review=_capture_review(state['result'],state.get('extraction'))
-                    if not archived:st.session_state.setdefault('cw_reviews',{})[revision]=review
-                from clicomap.assistant.integrated_policy_tradeoff_question import scope_for
-
-                replay_context=state.get('forecast_context') or {}
-                with st.container(key='cw_result_body'):
-                    render_trace(state['result'])
-                    _result(state['result'],review,resume_policy=bool(state.get('forecast_policy')),tradeoff=scope_for(state['result'],state),
-                        replay_focus=replay_context.get('replay_diagnostics'),replay_comparison=replay_context.get('replay_comparison'),
-                        replay_choice=replay_context.get('replay_choice'),replay_clock=replay_context.get('replay_clock'))
-            else:st.info('아직 이 질문의 계산 결과가 없습니다. 대화에서 필요한 조건을 정리해 주세요.')
+        with navigation:analysis_sectors.navigation(view,bool(state.get('result')))
+        if view in ('결과','결과 상세'):
+            _current_result(state,archived,split=view=='결과')
         elif view=='조건·근거':_conditions(state)
         elif view=='대기·건강':
             from .regional_iam import render as render_iam
             render_iam(state,compact=True)
         elif view=='내일 농도':
             from .next_day_pm import render as render_outlook
-            render_outlook(resources['regions'],state.get('fields',{}).get('region'))
+            render_outlook(resources['regions'],analysis_sectors.result_region(state))
         elif view=='모형 검증':
             from .ai_model_assurance import render as render_assurance
-            render_assurance(state, resources['regions'])
+            render_assurance(state, resources['regions'], current=bool(st.session_state.get('cw_assurance_focus')))
         else:
             _chat(state,resources['regions'])
             if state.get('route')=='pathway' and not archived:
@@ -706,12 +722,12 @@ def render():
         if state.get('route')=='forecast':footnote='보유 날짜의 전망과 관측을 대조합니다. 정책의 예산·시행 조건은 별도로 보존합니다.'
         if state['messages'] and view not in ('내일 농도','대기·건강','모형 검증') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc','industry_reference')):
             st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
-        if transition in ('결과','조건·근거'):
+        if transition in ('결과','결과 상세','조건·근거','대기·건강','내일 농도','모형 검증'):
             revision=state.get('revision',0)
             revision=revision if type(revision) is int else 0
             # Change only a trusted integer marker so Streamlit reruns this
             # script for consecutive calculations in the same result view.
-            marker=f'// cw revision {revision}, view {int(transition=="조건·근거")}\n'
+            marker=f'// cw revision {revision}, {transition}\n'
             st.html(RESULT_FOCUS_SCRIPT.replace('requestAnimationFrame(',marker+'requestAnimationFrame(',1),unsafe_allow_javascript=True)
     # Root-level Streamlit chat input is pinned to the viewport. Evidence and
     # long reports can grow without pushing the composer out of reach.
