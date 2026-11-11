@@ -5,11 +5,11 @@ import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from clicomap.dashboard.adopted_model_view import monthly_csv, monthly_scores, regional_figure
+from clicomap.dashboard.adopted_model_view import monthly_scores, regional_figure
 from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.pm_outlook import load_outlook
 from clicomap.reporting.outlook_validation import (
-    holdout_rows, national_range_summary, regional_daily, regional_range_summary,
+    holdout_rows, monthly_csv, national_range_summary, regional_daily, regional_range_summary, threshold_summary,
 )
 
 
@@ -44,6 +44,8 @@ def test_default_summary_exposes_measured_coverage_and_not_candidate_rankings():
     assert any('목표보다 4.7%p 낮았습니다' in item.value for item in app.caption)
     assert any('29.90' in item.value and '39.37' in item.value for item in app.markdown)
     assert any('32/250개' in item.value and '691건' in item.value and '3,801건' in item.value for item in app.caption)
+    assert any('4,186건' in item.value and '3,585건' in item.value and '1,895건' in item.value for item in app.markdown)
+    assert any('809건' in item.value and '에어코리아 예보 등급' in item.value for item in app.markdown)
 
 
 def test_regional_misses_are_traceable_to_the_adopted_holdout_days():
@@ -91,3 +93,13 @@ def test_missing_labels_stay_unscored_and_equal_bounds_are_included():
     counts = regional_range_summary(daily)
     assert (counts['forecasts'], counts['observed'], counts['within'], counts['high']) == (3, 2, 2, 0)
     assert pd.isna(counts['high_bias'])
+
+
+def test_threshold_reconciles_bounds_and_point_exceedances_without_rounding():
+    rows = pd.DataFrame(dict(date=pd.to_datetime(['2026-05-02']*5),
+                             observed=[35., 35.01, 50., None, 60.], center=[36., 30., 40., 50., None],
+                             hybrid_lower=20., hybrid_upper=[40., 35.01, 45., 60., 70.]))
+    assert threshold_summary(rows) == {
+        'observed': 3, 'within': 2, 'mae': pytest.approx(16.01/3), 'high': 2, 'high_dates': 1,
+        'high_within': 1, 'high_above': 1, 'high_point': 1, 'false_high_point': 1,
+    }

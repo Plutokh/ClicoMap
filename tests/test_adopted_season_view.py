@@ -6,6 +6,7 @@ from clicomap.dashboard.adopted_season_view import high_event_days
 from clicomap.data_access import pm_outlook_seasonal
 from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.pm_outlook import load_outlook
+from clicomap.reporting.outlook_validation import holdout_rows, monthly_seoul_scores
 
 
 def test_may_data_is_bound_to_the_same_model_and_corroborated_weather():
@@ -57,10 +58,26 @@ def test_adopted_view_exposes_the_seasonal_miss_with_its_daily_evidence():
         default_timeout=20,
     ).run()
     assert not app.exception
-    assert any('고농도 관측 45건 중 19건' in item.value for item in app.caption)
+    assert any('날짜는 총 1일' in item.value and '관측 25건' in item.value and '든 것은 0건' in item.value
+               for item in app.caption)
     app.get('button_group')[0].set_value('서울 5월 검증').run()
     assert not app.exception
     assert [m.value for m in app.metric] == ['6.19 µg/m³', '77.7%', '19/45건']
     assert any('05월 02일' in m.value and '25개 구가 예상 상한' in m.value and '45.8' in m.value for m in app.markdown)
     assert any('과거 농도 -1.42' in item.value and '전날 기상 -2.13' in item.value for item in app.markdown)
-    assert len(app.get('plotly_chart')) == 1 and len(app.get('download_button')) == 2
+    assert any('35 µg/m³ 초과 관측' in item.value and '0/25건' in item.value for item in app.markdown)
+    monthly = app.dataframe[0].value
+    assert monthly['35 초과 범위 포함'].tolist() == ['34/69건', '170/187건', '317/319건', '74/74건', '0/25건']
+    assert len(app.get('plotly_chart')) == 1 and len(app.get('download_button')) == 3
+
+
+def test_seoul_monthly_comparison_uses_the_same_region_set_and_no_overlapping_days():
+    paths = DataPaths.from_environment()
+    forecasts, _, evaluation = load_outlook(paths)
+    may, _, _ = pm_outlook_seasonal.load_may(evaluation, paths)
+    months = monthly_seoul_scores(holdout_rows(forecasts, evaluation['protocol']), may)
+    assert [month['period'] for month in months] == [f'2026-0{i}' for i in range(1, 6)]
+    assert [month['observed'] for month in months] == [744, 693, 770, 740, 772]
+    assert [month['high_point'] for month in months][-1] == 0
+    assert [month['high_dates'] for month in months] == [3, 10, 19, 6, 1]
+    assert [month['mae'] for month in months][-1] < min(month['mae'] for month in months[:-1])

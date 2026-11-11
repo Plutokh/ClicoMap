@@ -1,5 +1,11 @@
 """Diagnostics derived from the paired ledger for the adopted PM2.5 outlook."""
+import csv
+from io import StringIO
+
 import pandas as pd
+
+
+PM25_THRESHOLD = 35
 
 
 def holdout_rows(forecasts, protocol):
@@ -49,3 +55,37 @@ def regional_range_summary(daily):
         'mae': (daily.center - daily.observed).abs().mean(),
         'high_bias': (high.center - high.observed).mean(),
     }
+
+
+def threshold_summary(rows):
+    paired = rows.dropna(subset=['observed', 'center', 'hybrid_lower', 'hybrid_upper'])
+    high = paired.observed.gt(PM25_THRESHOLD)
+    predicted_high = paired.center.gt(PM25_THRESHOLD)
+    upper_miss = paired.observed.gt(paired.hybrid_upper)
+    inside = paired.observed.between(paired.hybrid_lower, paired.hybrid_upper)
+    return {
+        'observed': len(paired),
+        'within': int(inside.sum()),
+        'mae': paired.observed.sub(paired.center).abs().mean(),
+        'high': int(high.sum()),
+        'high_dates': paired.loc[high, 'date'].nunique(),
+        'high_within': int((high & inside).sum()),
+        'high_above': int((high & upper_miss).sum()),
+        'high_point': int((high & predicted_high).sum()),
+        'false_high_point': int((~high & predicted_high).sum()),
+    }
+
+
+def monthly_seoul_scores(holdout, may):
+    seoul = holdout.loc[holdout.region.isin(may.region.unique())]
+    periods = pd.concat([seoul, may], ignore_index=True)
+    return [{'period': month, **threshold_summary(rows)}
+            for month, rows in periods.groupby(periods.date.dt.strftime('%Y-%m'))]
+
+
+def monthly_csv(rows):
+    stream = StringIO(newline='')
+    writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+    writer.writeheader()
+    writer.writerows(rows)
+    return stream.getvalue().encode('utf-8-sig')

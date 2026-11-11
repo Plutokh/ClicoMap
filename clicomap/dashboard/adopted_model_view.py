@@ -1,7 +1,4 @@
 """Verification of the forecast actually used in the historical outlook."""
-import csv
-from io import StringIO
-
 import plotly.graph_objects as go
 import streamlit as st
 
@@ -9,7 +6,7 @@ from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.pm_outlook import load_outlook
 from clicomap.data_access.pm_outlook_seasonal import load_may
 from clicomap.reporting.outlook_validation import (
-    holdout_rows, national_range_summary, regional_daily, regional_range_summary,
+    holdout_rows, monthly_csv, national_range_summary, regional_daily, regional_range_summary, threshold_summary,
 )
 
 from .theme import style_fig
@@ -34,14 +31,6 @@ def monthly_figure(rows):
                          yaxis=dict(title='포함률', range=[0, 105], ticksuffix='%'),
                          xaxis=dict(type='category'))
     return style_fig(figure)
-
-
-def monthly_csv(rows):
-    stream = StringIO(newline='')
-    writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
-    writer.writeheader()
-    writer.writerows(rows)
-    return stream.getvalue().encode('utf-8-sig')
 
 
 def regional_figure(daily):
@@ -114,7 +103,7 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
     if scope == '서울 5월 검증' and may is not None:
         from .adopted_season_view import render as render_may
 
-        render_may(*may)
+        render_may(*may, holdout_rows(forecasts, protocol))
         return
     holdout = holdout_rows(forecasts, protocol)
     if scope == '지역별 관측 대조':
@@ -139,7 +128,8 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
     error.metric('평균 절대오차', f'{adopted["mae"]:.2f} µg/m³',
                  help='예측값과 실제 관측값의 차이 크기를 평균한 값입니다.')
     overall.metric('전체 범위 포함률', f'{adopted["coverage"]:.1%}')
-    high.metric('고농도일 범위 포함률', f'{adopted["high_coverage"]:.1%}')
+    high.metric('지역 고농도 범위 포함률', f'{adopted["high_coverage"]:.1%}',
+                help='각 지역의 학습기간 상위 20% 기준을 초과한 관측을 평가합니다.')
     difference = 100*(adopted['coverage']-.90)
     relation = '목표와 같은 수준이었습니다.'
     if round(abs(difference), 1):
@@ -149,9 +139,16 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
     totals = national_range_summary(holdout)
     st.caption(f'목표 달성 {totals["regions_at_target"]}/{totals["regions"]}개 시군구 · '
                f'범위 밖 관측은 상한 초과 {totals["above"]:,}건, 하한 미만 {totals["below"]:,}건')
+    threshold = threshold_summary(holdout)
+    if threshold['high']:
+        st.markdown(f'**PM2.5 35 µg/m³ 초과 관측 {threshold["high"]:,}건** 중 '
+                    f'예상 범위에 든 것은 **{threshold["high_within"]:,}건**, '
+                    f'중심 예측이 35를 넘은 것은 **{threshold["high_point"]:,}건**입니다.')
     if may is not None:
-        recent = may[1]['pooled']['hybrid']
-        st.caption(f'별도 서울 5월 검증에서는 고농도 관측 {recent["high_n"]}건 중 {recent["high_inside"]}건을 포함했습니다.')
+        recent = threshold_summary(may[0])
+        if recent['high']:
+            st.caption(f'서울 5월에 35를 초과한 날짜는 총 {recent["high_dates"]}일이며, '
+                       f'해당 관측 {recent["high"]}건 중 예상 범위에 든 것은 {recent["high_within"]}건입니다.')
     months = monthly_scores(evaluation)
     if show_months:
         st.plotly_chart(monthly_figure(months), theme=None, width='stretch', key='cw_adopted_monthly_skill',
@@ -167,6 +164,10 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
                  f'{baseline["interval_score"]:.2f} → {adopted["interval_score"]:.2f}였습니다. 구간 점수는 낮을수록 좋습니다.')
         st.write('2025년 자료로 결합 방식을 정한 뒤 2026년 1~4월 자료로 평가했습니다. 고농도 기준은 '
                  '각 시군구의 2018~2023년 학습 관측 상위 20%입니다.')
+        st.write(f'35 초과 비교는 유효 관측을 지역·일 단위로 합산합니다. 중심 예측이 35를 넘었지만 '
+                 f'관측은 35 이하였던 경우는 {threshold["false_high_point"]:,}건입니다. '
+                 '35는 국내 PM2.5 일평균 예보 등급 경계를 참고했습니다. 이 검증에서는 소수점 관측을 그대로 사용합니다. '
+                 '[에어코리아 예보 등급](https://www.airkorea.or.kr/web/dustForecast)')
         st.write('이 검증은 과거 관측과 기상 재분석을 사용했습니다. 실시간 자료가 들어온 시각과 '
                  '여름·가을의 동일 모형 성능은 추가 확인이 필요합니다.')
         st.download_button('채택 모형 월별 검증 CSV', monthly_csv(months), 'adopted-outlook-monthly-validation.csv',
