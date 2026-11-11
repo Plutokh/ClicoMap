@@ -1,0 +1,160 @@
+"""Build a replayable answer from published incinerator records."""
+import re
+
+from clicomap.data_access import yangpyeong_stack_history as yangpyeong
+from clicomap.data_access import yeongwol_filter_payments as payments
+from clicomap.data_access import yeongwol_incinerator_activity as yeongwol
+from clicomap.planning.documents import fingerprint
+
+
+KIND = 'incinerator_reference'
+CASES = {'영월': 'yeongwol_filter_payments_2021_2024', '양평': 'yangpyeong_stack_history'}
+DEFAULT_YEARS = (2023, 2024)
+
+
+def _source(title, url):
+    return dict(title=title, url=url)
+
+
+def _metric(label, value, unit, basis, source=''):
+    return dict(label=label, value=value, unit=unit, basis=basis, source=source)
+
+
+def _yeongwol(years):
+    case = payments.load()
+    activity = yeongwol.load()
+    completion = next(row['completed'] for row in case['records'] if row['id'] == '202300112230')
+    report = yeongwol.compare_activity(activity['rows'], case['site_address'], completion)
+    flows = yeongwol.project_cashflow(case['records'], activity['verified_projects'])
+    outsourcing = {key: yeongwol.reconcile_outsourcing(activity[key])['payments_by_month']
+                   for key in yeongwol.OUTSOURCING_LABELS}
+    sources, metrics, rows = [], [], []
+    for row in report['rows']:
+        year = row['year']
+        if year not in years:
+            continue
+        source = row['source']['url']
+        address = '교체 계약 주소와 일치' if row['address_match'] else '과거 원표 주소·허가일 대조 필요'
+        sources.append(_source(f'{year}년 영월 공공소각 통계', source))
+        metrics.append(_metric(f'영월 {year}년 소각량', row['treated_tonnes'], '톤', address, source))
+        metrics.append(_metric(f'영월 {year}년 시설 유지관리비', row['maintenance_million_krw'], '백만원', '전국 폐기물 통계', source))
+    ledgers = (*flows.items(), *outsourcing.items())
+    for scope, ledger in ledgers:
+        label = payments.LABELS.get(scope) or yeongwol.OUTSOURCING_LABELS[scope]
+        selected = [dict(구분=label, 계약번호='', 지급월=month, 지급액_원=amount)
+                    for month, amount in ledger.items() if int(month[:4]) in years]
+        if selected:
+            source = ''
+            if scope in outsourcing:
+                contract = activity[scope]
+                source = contract['source']['url']
+                for row in selected:
+                    row['계약번호'] = contract['contract_id']
+                sources.append(_source(f'영월군 {label} 변경계약·지급 장부', source))
+            else:
+                matching_ids = {record['id'] for record in case['records'] if record['scope'] == scope}
+                sources.extend(_source(f'영월군 계약 {record["id"]} 지급 장부', record['source']['url'])
+                               for record in activity['verified_projects'] if record['id'] in matching_ids and
+                               any(int(item['day'][:4]) in years for item in record['payments']))
+            rows.extend(selected)
+            metrics.append(_metric(f'영월 {label} 확인 지급액', sum(row['지급액_원'] for row in selected),
+                                   '원', '선택 연도 실제 지급월 합계', source))
+    limit = '영월 교체 효과를 계산하려면 같은 주소·허가일의 가동 전후 배출구 농도·유량과 처리량이 필요합니다. 실제 위탁 반입량과 처리처 배출은 추가 자료가 필요합니다.'
+    available = {row['year'] for row in report['rows']}
+    available.update(int(month[:4]) for _, ledger in ledgers for month in ledger)
+    return metrics, {'영월 월별 확인 지급': rows}, sources, limit, available
+
+
+def _yangpyeong(years):
+    stack, _ = yangpyeong.load()
+    disposal, _ = yangpyeong.load_sludge()
+    measures = tuple(yangpyeong.MEASURES)[:3]
+    series = {name: {row['year']: row['mean'] for row in yangpyeong.series(stack, name)} for name in measures}
+    sources, metrics, stack_rows, disposal_rows = [], [], [], []
+    for year in years:
+        if year in yangpyeong.INCINERATED_TONNES:
+            report = yangpyeong.WASTE_REPORTS.get(year)
+            source = yangpyeong.WASTE_SOURCE.format(report[0]) if report else yangpyeong.INCINERATOR_SOURCE
+            sources.append(_source(f'{year}년 양평 소각시설 공표 자료', source))
+            metrics.append(_metric(f'양평 {year}년 소각량', yangpyeong.INCINERATED_TONNES[year], '톤', '소각로 전체 실적', source))
+            if year in yangpyeong.INCINERATOR_MAINTENANCE_MILLION_KRW:
+                metrics.append(_metric(f'양평 {year}년 시설 유지관리비', yangpyeong.INCINERATOR_MAINTENANCE_MILLION_KRW[year], '백만원', '전국 폐기물 통계', source))
+        if year in series[measures[0]]:
+            stack_rows.extend(dict(연도=year, 물질=name, 공표_평균=series[name][year], 단위=yangpyeong.MEASURES[name][1]) for name in measures)
+            start, end = f'{year}-01', f'{year}-12'
+            totals = yangpyeong.sludge_totals(disposal, start, end)
+            metrics.append(_metric(f'양평 {year}년 하수처리장 처분비', totals['cost_krw'], '원', '하수처리장 1곳 월별 실적 합계', yangpyeong.SLUDGE_SOURCE))
+            disposal_rows.extend(dict(월=row['month'], 처분량_톤=float(row['disposed_t']), 처분비_원=int(row['reported_cost_krw']))
+                                 for row in disposal if start <= row['month'] <= end)
+        if year == 2026:
+            sources.append(_source('양평군 2026년 1차 추경 예산서', yangpyeong.BUDGET_SOURCE))
+            metrics.append(_metric('양평 2026년 소각시설 운영 예산', yangpyeong.OPERATING_TOTAL[1], '원', '1차 추경 편성액', yangpyeong.BUDGET_SOURCE))
+    if stack_rows:
+        sources.extend((_source('양평 굴뚝 1번 연간 공표 관측', yangpyeong.SOURCE),
+                        _source('양평 하수처리장 월별 처분 자료', yangpyeong.SLUDGE_SOURCE),
+                        _source('양평군 계절관리제 이행 발표', yangpyeong.POLICY_SOURCE)))
+    limit = '양평의 정책 감축량은 같은 시각의 농도·유량·가동 기록을 맞춰야 계산할 수 있습니다. PM2.5는 입경별 자료가 필요합니다. 하수처리장 처분비와 소각로 유지관리비는 각 집계 범위를 확인하세요.'
+    available = set(yangpyeong.INCINERATED_TONNES) | set(series[measures[0]]) | {2026}
+    return metrics, {'양평 배출구 1번 연간 공표 평균': stack_rows, '양평 하수처리장 월별 처분': disposal_rows}, sources, limit, available
+
+
+def build(sites, years, question):
+    if not sites or len(sites) != len(set(sites)) or set(sites) - CASES.keys():
+        raise ValueError('공개 자료에서 조회할 소각시설을 확인해 주세요.')
+    if not years or years != sorted(set(years)) or any(type(year) is not int or not 1900 <= year <= 2099 for year in years):
+        raise ValueError('조회할 연도를 확인해 주세요.')
+    metrics, tables, sources, limits, sentences = [], {}, [], [], []
+    for site in sites:
+        selected, detail, used, limit, available = (_yeongwol if site == '영월' else _yangpyeong)(years)
+        metrics.extend(selected)
+        tables.update({title: rows for title, rows in detail.items() if rows})
+        sources.extend(used)
+        limits.append(limit)
+        if selected:
+            first = selected[0]
+            amount = f"{first['value']:,.1f}" if isinstance(first['value'], float) else f"{first['value']:,}"
+            sentences.append(f"{first['label']}은 {amount}{first['unit']}입니다.")
+        else:
+            sentences.append(f"{site}의 요청 연도에 연결된 공표 실적을 찾지 못했습니다.")
+        unlinked = sorted(set(years) - available)
+        if selected and unlinked:
+            sentences.append(f"{site}의 {', '.join(map(str, unlinked))}년 실적은 추가 자료가 필요합니다.")
+        if site == '양평' and 2025 in years:
+            sentences.append('양평의 2025년 굴뚝·하수처리장 기록은 확보했고, 소각로 연간 처리량과 유지관리비는 2024년까지 확인했습니다.')
+        if site == '영월' and 2025 in years:
+            sentences.append('영월의 2025년 자료에는 위탁 계약 지급 기록이 있으며, 소각로 연간 처리량은 2024년까지 확인했습니다.')
+    if '영월' in sites and 2024 in years:
+        for key, label in yeongwol.OUTSOURCING_LABELS.items():
+            ledger = yeongwol.reconcile_outsourcing(yeongwol.load()[key])
+            amount = sum(value for month, value in ledger['payments_by_month'].items() if month.startswith('2024-'))
+            total = ledger['paid_krw']
+            scope = f' 해당 계약의 전 기간 지급액은 {total:,}원입니다.' if amount != total else ''
+            sentences.append(f'영월의 2024년 {label} 실제 지급은 {amount:,}원입니다.{scope}')
+    if '양평' in sites and {2023, 2024} <= set(years):
+        rows = [row for row in tables['양평 배출구 1번 연간 공표 평균'] if row['물질'] == '총부유먼지(TSP)' and row['연도'] in (2023, 2024)]
+        change = yangpyeong.change_pct(rows[0]['공표_평균'], rows[1]['공표_평균'])
+        mass = yangpyeong.INCINERATED_TONNES
+        growth = yangpyeong.change_pct(mass[2023], mass[2024])
+        sentences.append(f'2024년 소각량은 {mass[2024]:,.1f}톤으로 전년보다 {growth:.1f}% 늘었습니다.')
+        sentences.append(f'양평의 2023년 대비 2024년 굴뚝 총부유먼지 공표 평균 변화는 {change:+.1f}%입니다.')
+    if re.search(r'(?<!\d)(?:1[0-2]|0?[1-9])\s*월', question):
+        limits.append('요약은 연간 실적입니다. 월별 지급액과 처분 실적은 아래 표에서 해당 월을 확인할 수 있습니다.')
+    label = '·'.join(sites)
+    inputs = [_metric('시설', label, '', '질문에서 지정한 공개 사례'),
+              _metric('조회 연도', ', '.join(map(str, years)), '년', '공표 자료의 집계 기간')]
+    limits.append('지역 대기농도나 건강편익을 평가하려면 배출 변화와 함께 지역 관측·기상·노출 자료가 필요합니다.')
+    document = dict(case_ids=[CASES[site] for site in sites], source_snapshot={'sources': sources},
+                    method='연도별 공표값과 실제 지급 내역을 조회하고, 확인된 지급과 처분 자료를 선택 기간에 합산합니다.')
+    result = dict(kind=KIND, title=label+' 소각시설 · 공개 실적과 감축 근거',
+                  summary=' '.join([*sentences, *limits]), metrics=metrics, inputs=inputs,
+                  rows=[], tables=tables, limitations=limits, document=document,
+                  adapter_request=dict(fields=dict(sites=list(sites), years=list(years)), question=question))
+    result['seal'] = fingerprint(result)
+    return result
+
+
+def validate_result(result):
+    request = result['adapter_request']
+    fields = request['fields']
+    if build(fields['sites'], fields['years'], request['question']) != result:
+        raise ValueError('소각시설 공개 실적과 계산 기록이 일치하지 않습니다.')

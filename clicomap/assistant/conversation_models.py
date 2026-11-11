@@ -346,6 +346,9 @@ def validate_result(result):
     if result.get('kind')=='industry_reference':
         from clicomap.reporting.industrial_installation import validate_result as check_industry
         return check_industry(result)
+    if result.get('kind') == 'incinerator_reference':
+        from clicomap.reporting.incinerator_reference import validate_result as check_incinerator
+        return check_incinerator(result)
     if result.get('kind')=='forecast':
         from clicomap.reporting.forecast_outlook import validate_result as check_forecast
         return check_forecast(result)

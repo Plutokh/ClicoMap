@@ -7,6 +7,7 @@ from pathlib import Path
 
 
 DATA = Path(__file__).resolve().parents[1]/'data/static/yeongwol_incinerator_activity.json'
+OUTSOURCING_LABELS = {'annual_outsourcing': '생활폐기물 연간 위탁처리', 'outsourcing': '소각폐기물 하반기 위탁처리'}
 
 
 def compare_activity(rows, address, completion_date):
@@ -58,7 +59,18 @@ def _cash_ledger(payments, contract_total):
 
 
 def reconcile_outsourcing(contract):
-    if contract['original_krw'] + contract['amendment_krw'] != contract['amended_krw']:
+    total = contract['original_krw']
+    if 'amendments' in contract:
+        last_day = None
+        for change in contract['amendments']:
+            day = date.fromisoformat(change['day'])
+            total += change['delta_krw']
+            if total != change['total_krw'] or last_day and day <= last_day:
+                raise ValueError('위탁처리 변경계약의 회차와 금액을 확인해 주세요.')
+            last_day = day
+    else:
+        total += contract['amendment_krw']
+    if total != contract['amended_krw']:
         raise ValueError('위탁처리 변경 계약금액을 확인해 주세요.')
     return _cash_ledger(contract['payments'], contract['amended_krw'])
 
@@ -81,5 +93,6 @@ def project_cashflow(contracts, registers):
 @lru_cache(maxsize=1)
 def load():
     data = json.loads(DATA.read_text(encoding='utf-8'))
-    reconcile_outsourcing(data['outsourcing'])
+    for key in OUTSOURCING_LABELS:
+        reconcile_outsourcing(data[key])
     return data

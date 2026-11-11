@@ -4,7 +4,7 @@ import streamlit as st
 
 from clicomap.data_access.yeongwol_filter_payments import LABELS, load, reconcile
 from clicomap.data_access.yeongwol_incinerator_activity import (
-    compare_activity, load as load_activity, project_cashflow, reconcile_outsourcing,
+    OUTSOURCING_LABELS, compare_activity, load as load_activity, project_cashflow, reconcile_outsourcing,
 )
 from .theme import palette, style_fig
 
@@ -50,19 +50,30 @@ def _activity(case, completion):
         st.caption('2021~2022년은 지번과 허가일 표기가 다릅니다. 원표 값은 함께 제시하고 배출구 연속성은 별도로 확인합니다.')
 
 
-def _outsourcing(contract):
+def _outsourcing(register):
+    annual = register['annual_outsourcing']
+    annual_ledger = reconcile_outsourcing(annual)
+    contract = register['outsourcing']
     ledger = reconcile_outsourcing(contract)
-    st.caption(f"2024년 하반기 위탁처리 · 최초 {contract['original_krw'] / 1e6:,.1f}백만원 → "
+    st.caption(f"생활폐기물 연간 위탁 계약 지급 {annual_ledger['paid_krw']:,}원 · 계약번호 {annual['contract_id']}")
+    st.caption(f"소각폐기물 하반기 위탁 · 최초 {contract['original_krw'] / 1e6:,.1f}백만원 → "
                f"변경 계약 {contract['amended_krw'] / 1e6:,.1f}백만원 → 지급 {ledger['paid_krw'] / 1e6:,.1f}백만원")
-    payments = ledger['payments_by_month']
-    chart = go.Figure(go.Bar(x=list(payments), y=[amount/1e6 for amount in payments.values()],
-                             marker_color=palette()['accent'], hovertemplate='%{x} · %{y:,.2f}백만원<extra></extra>'))
-    chart.update_layout(height=145, yaxis_title='월 지급액 (백만원)', xaxis_type='category', margin=dict(l=4, r=8, t=5, b=3))
+    chart = go.Figure()
+    for key, entry, color in zip(OUTSOURCING_LABELS, (annual_ledger, ledger), ('accent', 'text_muted'), strict=True):
+        payments = entry['payments_by_month']
+        chart.add_bar(x=list(payments), y=[amount/1e6 for amount in payments.values()], name=OUTSOURCING_LABELS[key],
+                      marker_color=palette()[color], hovertemplate='%{x|%Y-%m} · %{y:,.2f}백만원<extra>%{fullData.name}</extra>')
+    chart.update_layout(height=170, barmode='group', yaxis_title='월 지급액 (백만원)', xaxis_type='date',
+                        legend=dict(orientation='h', y=1.25), margin=dict(l=4, r=8, t=10, b=3))
     st.plotly_chart(style_fig(chart), theme=None, width='stretch', key='cw_yeongwol_outsourcing_chart',
                     config={'displayModeBar': False})
-    st.caption(f"{contract['amended_date']} 변경 계약은 예정 물량 {contract['reduction_planned_tonnes']:,}톤 감량과 분담비율 변경을 기록했습니다. "
+    dates = ' · '.join(annual['shutdown_change_dates'])
+    st.caption(f'연간 계약의 {dates} 변경 사유에 소각시설 가동중지가 기록돼 있습니다.')
+    st.caption(f"하반기 계약은 {contract['amended_date']}에 예정 물량 {contract['reduction_planned_tonnes']:,}톤 감량과 분담비율 변경을 기록했습니다. "
                '실제 위탁 반입량과 처리처 배출을 확인해야 처리 장소가 바뀐 영향까지 계산할 수 있습니다.')
-    st.link_button('영월군 위탁처리 변경 계약·지급 원문', contract['source']['url'])
+    source_a, source_b = st.columns(2)
+    source_a.link_button('연간 위탁처리 계약 원문', annual['source']['url'])
+    source_b.link_button('하반기 위탁처리 계약 원문', contract['source']['url'])
 
 
 def render():
@@ -93,7 +104,7 @@ def render():
         completed = next(row['completed'] for row in records if row['id'] == '202300112230')
         _activity(case, completed)
     with outsourced:
-        _outsourcing(register['outsourcing'])
+        _outsourcing(register)
     with details:
         by_id = {item['id']: item for item in register['verified_projects']}
         st.dataframe([{'구분': LABELS[row['scope']], '항목': row['label'], '계약일': row['signed'],

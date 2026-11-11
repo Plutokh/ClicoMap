@@ -288,5 +288,138 @@
         "url": "https://www.yw.go.kr/confin/contract/continfo/status/conservice?ctrtAcctBookMngNo=202400212085"
       }
     }
-  ]
+  ],
+  "annual_outsourcing": {
+    "contract_id": "202400210418",
+    "original_krw": 386099800,
+    "amended_krw": 1011479500,
+    "amendments": [
+      {
+        "day": "2024-06-13",
+        "delta_krw": 151837000,
+        "total_krw": 537936800
+      },
+      {
+        "day": "2024-08-12",
+        "delta_krw": 108455000,
+        "total_krw": 646391800
+      },
+      {
+        "day": "2024-10-08",
+        "delta_krw": 151837000,
+        "total_krw": 798228800
+      },
+      {
+        "day": "2024-12-28",
+        "delta_krw": 213250700,
+        "total_krw": 1011479500
+      }
+    ],
+    "shutdown_change_dates": [
+      "2024-08-12",
+      "2024-10-08"
+    ],
+    "payments": [
+      {
+        "day": "2024-03-13",
+        "advance_krw": 0,
+        "progress_krw": 103975800,
+        "final_krw": 0,
+        "cumulative_krw": 103975800,
+        "balance_krw": 907503700
+      },
+      {
+        "day": "2024-04-11",
+        "advance_krw": 0,
+        "progress_krw": 86471170,
+        "final_krw": 0,
+        "cumulative_krw": 190446970,
+        "balance_krw": 821032530
+      },
+      {
+        "day": "2024-05-12",
+        "advance_krw": 0,
+        "progress_krw": 107088460,
+        "final_krw": 0,
+        "cumulative_krw": 297535430,
+        "balance_krw": 713944070
+      },
+      {
+        "day": "2024-06-21",
+        "advance_krw": 0,
+        "progress_krw": 163721500,
+        "final_krw": 0,
+        "cumulative_krw": 461256930,
+        "balance_krw": 550222570
+      },
+      {
+        "day": "2024-09-04",
+        "advance_krw": 0,
+        "progress_krw": 74924730,
+        "final_krw": 0,
+        "cumulative_krw": 536181660,
+        "balance_krw": 475297840
+      },
+      {
+        "day": "2024-09-04",
+        "advance_krw": 0,
+        "progress_krw": 33530270,
+        "final_krw": 0,
+        "cumulative_krw": 569711930,
+        "balance_krw": 441767570
+      },
+      {
+        "day": "2024-09-04",
+        "advance_krw": 0,
+        "progress_krw": 62660960,
+        "final_krw": 0,
+        "cumulative_krw": 632372890,
+        "balance_krw": 379106610
+      },
+      {
+        "day": "2024-10-17",
+        "advance_krw": 0,
+        "progress_krw": 14018910,
+        "final_krw": 0,
+        "cumulative_krw": 646391800,
+        "balance_krw": 365087700
+      },
+      {
+        "day": "2024-10-17",
+        "advance_krw": 0,
+        "progress_krw": 129302360,
+        "final_krw": 0,
+        "cumulative_krw": 775694160,
+        "balance_krw": 235785340
+      },
+      {
+        "day": "2024-10-17",
+        "advance_krw": 0,
+        "progress_krw": 17146570,
+        "final_krw": 0,
+        "cumulative_krw": 792840730,
+        "balance_krw": 218638770
+      },
+      {
+        "day": "2024-12-31",
+        "advance_krw": 0,
+        "progress_krw": 0,
+        "final_krw": 213250700,
+        "cumulative_krw": 1006091430,
+        "balance_krw": 5388070
+      },
+      {
+        "day": "2024-12-31",
+        "advance_krw": 0,
+        "progress_krw": 0,
+        "final_krw": 5388070,
+        "cumulative_krw": 1011479500,
+        "balance_krw": 0
+      }
+    ],
+    "source": {
+      "url": "https://www.yw.go.kr/confin/contract/continfo/status/conservice?ctrtAcctBookMngNo=202400210418",
+      "sha256": "4c318bd7c1f730bf013e0cf24a5b2752a0b229682aaec28dc6ff8cd2b4b8e883"
+    }
+  }
 }

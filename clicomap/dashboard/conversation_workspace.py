@@ -453,6 +453,11 @@ def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_co
         render_reference(result)
         _downloads(result,back=True,conditions=True)
         return
+    if result['kind'] == 'incinerator_reference':
+        from .incinerator_reference_result import render as render_incinerator
+        render_incinerator(result)
+        _downloads(result, back=True, conditions=True)
+        return
     if result['kind'] in ('shore','voc'):
         validate_result(result)
         from .compact_domain_result import render as render_domain

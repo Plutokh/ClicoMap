@@ -19,6 +19,10 @@ def load():
 def render():
     cases = load()
     case = st.selectbox('공개 시행 사례', cases, format_func=lambda item: item['name'])
+    render_case(case)
+
+
+def render_case(case):
     st.caption(case['implementation'])
     if case['id'] == 'namjeju_bio_2014':
         from .plant_process_view import render as render_plant
