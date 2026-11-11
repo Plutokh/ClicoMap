@@ -134,6 +134,11 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
             region = settings.selectbox('검증 지역', codes, index=codes.index(default) if default in codes else 0,
                                         format_func=names.__getitem__, label_visibility='collapsed',
                                         key='adopted_validation_region')
+        if show_months:
+            from .adopted_local_season_view import render_if_available
+
+            if render_if_available(evaluation, region, names.get(region, region), regional_figure):
+                return
         st.caption(f'다음날 PM2.5 과거 재현 · {start}~{end} · AirKorea 잠정 관측')
         render_regional(holdout, protocol, region, names.get(region, region), 'adopted_regional')
         return
