@@ -1,12 +1,17 @@
 """Translate a dated observation comparison into user-facing evidence."""
 from clicomap.data_access import cheongju_incinerator as data
+from clicomap.data_access import cheongju_incinerator_annual as annual_data
 
 
 DAILY_TABLE = '청주 소각로 일별 공개 기록'
 PAIR_TABLE = '청주 두 소각로의 같은 날 비교'
 COVERAGE_TABLE = '청주 소각로별 자료 범위'
+ANNUAL_TABLE = '청주 두 소각로의 연간 처리량·유지관리비'
 LIMIT = ('굴뚝 농도 차이는 같은 날짜의 관측입니다. 배출량을 구하려면 같은 시간의 배출가스 유량과 가동시간이 필요합니다. '
          '정책 감축량이나 비용효과는 시행일·운영일지·실제 지출과 비교 기준을 대조한 뒤 평가할 수 있습니다.')
+ANNUAL_LIMIT = ('전국 폐기물 통계의 유지관리비는 두 소각로를 합한 연간 명목 금액입니다. '
+                '톤당 비용은 같은 연도의 유지관리비를 처리량으로 나눴습니다. 호기별·일별 비용과 가동 조정 추가 지출에는 별도 장부가 필요합니다.')
+PERMIT_LIMIT = '2021년의 시설명과 허가일 표기가 이후 원표와 달라, 2022년 이후와의 증감 계산에서 제외했습니다.'
 
 
 def review(selection):
@@ -46,3 +51,29 @@ def review(selection):
                            CO_ppm=row['co_ppm'], 먼지_mg_m3=row['dust_mg_m3']) for row in evidence['days']],
     }
     return evidence, tables, summary
+
+
+def annual_review(selection):
+    rows = annual_data.series(selection['years'])
+    table = [dict(연도=row['year'], 처리량_톤=row['treated_tonnes'], 유지관리비_백만원=row['maintenance_million_krw'],
+                  톤당_유지관리비_원=row['maintenance_krw_per_tonne'], 공표_시설명=row['facility'], 공표_주소=row['address'],
+                  공표_허가일=row['permit_date_as_reported'], 원표_행=row['row'],
+                  비교_범위='두 호기 표기 일치' if row['comparable'] else '시설명·허가일 대조 필요', 출처=row['source'])
+             for row in rows]
+    summary = []
+    if rows:
+        last = rows[-1]
+        summary.append(f"청주권 광역소각시설의 {last['year']}년 처리량은 {last['treated_tonnes']:,.1f}톤, "
+                       f"유지관리비는 {last['maintenance_million_krw'] / 100:,.2f}억 원, 톤당 약 {last['maintenance_krw_per_tonne']:,}원입니다.")
+        compared = [row for row in rows if row['comparable']]
+        if len(compared) > 1:
+            first, last = compared[0], compared[-1]
+            growth = 100 * (last['treated_tonnes'] / first['treated_tonnes'] - 1)
+            cost_change = last['maintenance_million_krw'] - first['maintenance_million_krw']
+            cost_text = f'{cost_change:+,}백만원 변했습니다.' if cost_change else '공표값이 같습니다.'
+            summary.append(f"{first['year']}년 대비 {last['year']}년 처리량은 {growth:+.1f}%이고, 유지관리비는 {cost_text}")
+    missing = sorted(set(selection['years']) - {row['year'] for row in rows})
+    if missing:
+        names = ', '.join(map(str, missing))
+        summary.append(f'청주의 {names}년 연간 처리량·유지관리비는 연결된 원표에서 확인하지 못했습니다.')
+    return rows, table, summary

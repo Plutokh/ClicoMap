@@ -7,7 +7,10 @@ from plotly.subplots import make_subplots
 import streamlit as st
 
 from clicomap.data_access import cheongju_incinerator as data
-from clicomap.reporting.cheongju_incinerator_evidence import COVERAGE_TABLE, DAILY_TABLE, LIMIT, PAIR_TABLE, review
+from clicomap.data_access.cheongju_incinerator_annual import YEARS
+from clicomap.reporting.cheongju_incinerator_evidence import (
+    ANNUAL_LIMIT, COVERAGE_TABLE, DAILY_TABLE, LIMIT, PAIR_TABLE, PERMIT_LIMIT, annual_review, review,
+)
 from .theme import palette, style_fig
 
 
@@ -40,14 +43,56 @@ def _figure(rows, furnaces, measure):
     return style_fig(figure)
 
 
-def render(selection=None, *, show_summary=True):
+def _render_annual(selection):
+    rows, table, summary = annual_review(selection)
+    if not rows:
+        st.caption(' '.join(summary))
+        st.caption('연간 공공소각 원표는 2021~2024년 자료를 연결했습니다.')
+        return
+    figure = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=.12)
+    colors = palette()
+    for axis, field, label in ((1, 'treated_tonnes', '연간 처리량 (톤)'),
+                               (2, 'maintenance_million_krw', '유지관리비 (백만원)')):
+        for comparable, name, color in ((True, '시설명·허가일 일치', colors['accent']),
+                                         (False, '시설 표기 대조 필요', colors['text_muted'])):
+            group = [row for row in rows if row['comparable'] == comparable]
+            if group:
+                figure.add_trace(go.Scatter(x=[row['year'] for row in group], y=[row[field] for row in group], name=name,
+                                            legendgroup=name, showlegend=axis == 1, line=dict(color=color),
+                                            mode='lines+markers' if comparable else 'markers',
+                                            marker=dict(size=8, symbol='circle' if comparable else 'diamond-open')),
+                                 row=axis, col=1)
+        figure.update_yaxes(title_text=label, row=axis, col=1)
+    figure.update_xaxes(tickmode='array', tickvals=[row['year'] for row in rows])
+    figure.update_layout(height=300, legend=dict(orientation='h', y=1.2), margin=dict(l=4, r=8, t=20, b=8))
+    st.plotly_chart(style_fig(figure), theme=None, width='stretch', key='cw_cheongju_annual_chart', config={'displayModeBar': False})
+    if any(not row['comparable'] for row in rows):
+        st.caption(PERMIT_LIMIT)
+    st.caption(ANNUAL_LIMIT)
+    with st.expander('연도별 금액과 전국 폐기물 원표'):
+        st.dataframe(table, hide_index=True, width='stretch',
+                     column_config={'출처': st.column_config.LinkColumn(display_text='해당 연도 원표 열기')})
+
+
+def render(selection=None, *, annual=None, show_summary=True):
     selection = selection or data.default_selection()
-    selected, comparison, quality = st.tabs(['처리량과 굴뚝 농도', '같은 날 비교', '원자료와 해석'])
+    daily_tabs = ['처리량과 굴뚝 농도', '같은 날 비교', '원자료와 해석']
+    annual_tab = None
+    if annual is None:
+        selected, comparison, quality = st.tabs(daily_tabs)
+    elif annual['priority']:
+        annual_tab, selected, comparison, quality = st.tabs(['연간 비용·처리량', *daily_tabs])
+    else:
+        selected, comparison, quality, annual_tab = st.tabs([*daily_tabs, '연간 비용·처리량'])
     evidence, tables, summary = review(selection)
     if show_summary:
         st.caption(' '.join(summary))
+    if annual_tab is not None:
+        with annual_tab:
+            _render_annual(annual)
     with selected:
-        st.caption(f"조회 기간 {selection['start']} ~ {selection['end']} · {' · '.join(selection['furnaces'])}")
+        label = '일별 참고 기간' if annual and annual['priority'] else '조회 기간'
+        st.caption(f"{label} {selection['start']} ~ {selection['end']} · {' · '.join(selection['furnaces'])}")
         if any(row['recorded_days'] for row in evidence['coverage']):
             measures = list(data.MEASURES)
             measure = st.selectbox('표시할 오염물질', measures, index=measures.index(selection['measure']),
@@ -78,3 +123,7 @@ def render(selection=None, *, show_summary=True):
         st.caption('공개 파일 248행을 날짜와 소각로로 맞춰 같은 값이 반복된 37행을 정리했습니다. 2024년 12월에는 2호기 기록이 없습니다.')
         st.caption(LIMIT)
         st.link_button('공공데이터포털 원자료와 과거 파일', data.SOURCE)
+
+
+def render_catalog(daily=None, annual=None):
+    render(daily, annual=annual or dict(years=list(YEARS), priority=False))

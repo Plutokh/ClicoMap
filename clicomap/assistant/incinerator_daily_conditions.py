@@ -4,6 +4,7 @@ from datetime import date
 import re
 
 from clicomap.data_access import cheongju_incinerator as data
+from clicomap.data_access import cheongju_incinerator_annual as annual_data
 
 
 SEPARATOR = r'(?:부터|에서|[~∼–—-])'
@@ -19,7 +20,9 @@ MEASURE_NAMES = {'질소산화물': 'nox_ppm', 'nox': 'nox_ppm', '황산화물':
                  '염화수소': 'hcl_ppm', 'hcl': 'hcl_ppm', '일산화탄소': 'co_ppm', 'co': 'co_ppm',
                  '먼지': 'dust_mg_m3', 'tsp': 'dust_mg_m3'}
 FOLLOW_UP = re.compile(rf'^\s*(?:그럼\s*|그러면\s*|그렇다면\s*)?(?:\d{{1,2}}\s*(?:월|일|호기|{SEPARATOR})|두\s*(?:호기|소각로)|'
-                       r'양쪽|모든\s*(?:호기|소각로)|질소산화물|황산화물|염화수소|일산화탄소|NOx|SOx|HCl|CO|먼지|TSP)', re.I)
+                       r'양쪽|모든\s*(?:호기|소각로)|연간|연도별|운영비|유지관리비|질소산화물|황산화물|염화수소|일산화탄소|NOx|SOx|HCl|CO|먼지|TSP)', re.I)
+ANNUAL = re.compile(r'연간|연도별|연도\s*단위|유지\s*관리비|운영비|결산|연평균')
+DAILY = re.compile(r'일별|같은\s*날|농도|굴뚝|\d\s*호기')
 
 
 def _require_range(matches, text):
@@ -88,3 +91,13 @@ def select(text, years, previous):
     measures = MEASURE_PATTERN.findall(text)
     measure = MEASURE_NAMES[measures[-1].lower().replace(' ', '')] if measures else previous['measure'] if previous else 'nox_ppm'
     return dict(start=start.isoformat(), end=end.isoformat(), furnaces=furnaces, measure=measure)
+
+
+def annual_selection(text, years, previous):
+    dated = ISO.search(text) or MONTH.search(text) or DAY_FOLLOW_UP.search(text)
+    explicit = ANNUAL.search(text)
+    inherited = previous and previous['priority']
+    priority = bool(not dated and (explicit or years and not DAILY.search(text) and not MEASURE_PATTERN.search(text)
+                                   and (not previous or inherited)))
+    selected = years or (previous['years'] if inherited else list(annual_data.YEARS))
+    return dict(years=list(selected) if priority else list(annual_data.YEARS), priority=priority)

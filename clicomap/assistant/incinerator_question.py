@@ -60,19 +60,30 @@ def try_respond(previous, text, today):
         chosen_years = sorted(years) if years else list(fields.get('years', DEFAULT_YEARS))
         state['fields']['years'] = chosen_years
         daily = None
+        annual = None
         if '청주' in sites:
             try:
-                daily = daily_conditions.select(text, sorted(years), fields.get('daily'))
+                annual = daily_conditions.annual_selection(text, sorted(years), fields.get('annual'))
+                daily_years = sorted(years)
+                if annual['priority']:
+                    requested = annual['years']
+                    interval = list(range(requested[0], requested[-1]+1))
+                    daily_years = interval if requested == interval else requested[-1:]
+                daily = daily_conditions.select(text, daily_years, fields.get('daily'))
             except ValueError as error:
                 if fields.get('daily'):
                     state['fields']['daily'] = fields['daily']
+                if fields.get('annual'):
+                    state['fields']['annual'] = fields['annual']
                 state['messages'].append(dict(role='assistant', content=str(error)))
                 return state
             state['fields']['daily'] = daily
+            state['fields']['annual'] = annual
             if len(sites) == 1:
-                state['fields']['years'] = chosen_years = list(range(int(daily['start'][:4]), int(daily['end'][:4])+1))
+                chosen_years = annual['years'] if annual['priority'] else list(range(int(daily['start'][:4]), int(daily['end'][:4])+1))
+                state['fields']['years'] = chosen_years
         try:
-            state['result'] = build(sites, chosen_years, text, daily=daily)
+            state['result'] = build(sites, chosen_years, text, daily=daily, annual=annual)
         except (OSError, ValueError, KeyError):
             message = '소각시설 공개 자료를 확인할 수 없습니다. 자료를 확인한 뒤 다시 조회해 주세요.'
         else:

@@ -9,7 +9,8 @@ from clicomap.assistant.conversation_models import validate_result
 from clicomap.data_access import cheongju_incinerator as data
 from clicomap.dashboard.cheongju_incinerator_case import _figure
 from clicomap.planning.documents import fingerprint
-from clicomap.reporting.cheongju_incinerator_evidence import COVERAGE_TABLE, DAILY_TABLE, PAIR_TABLE
+from clicomap.reporting.cheongju_incinerator_evidence import ANNUAL_TABLE, COVERAGE_TABLE, DAILY_TABLE, PAIR_TABLE, PERMIT_LIMIT
+from clicomap.reporting.incinerator_reference import build
 from portfolio_support import resources
 
 
@@ -48,12 +49,44 @@ def test_february_uses_only_same_dates_and_exports_both_values():
     assert len(result['tables'][DAILY_TABLE]) == 56
     assert json.loads(exports(result)['json']) == result
     assert 'https://www.data.go.kr/data/15140933/fileData.do' in exports(result)['html']
+    assert len(result['tables'][ANNUAL_TABLE]) == 4
+    assert '114.07억 원' not in result['summary']
     altered = deepcopy(result)
     altered['tables'][PAIR_TABLE][0]['비교일수'] += 1
     altered.pop('seal')
     altered['seal'] = fingerprint(altered)
     with pytest.raises(ValueError, match='일치하지 않습니다'):
         validate_result(altered)
+
+
+def test_annual_totals_use_one_workbook_row_and_preserve_reporting_scope():
+    state = ask('청주 소각시설 2023년과 2024년 연간 처리량과 유지관리비를 비교해줘')
+    result = state['result']
+    assert result['adapter_request']['fields']['annual'] == {'years': [2023, 2024], 'priority': True}
+    assert '126,989.3톤' in result['summary'] and '114.07억 원' in result['summary']
+    assert '2023년 대비 2024년 처리량은 +3.3%' in result['summary']
+    assert '유지관리비는 공표값이 같습니다' in result['summary']
+    assert result['tables'][ANNUAL_TABLE][1]['톤당_유지관리비_원'] == 89_826
+    assert result['tables'][ANNUAL_TABLE][1]['원표_행'] == 87
+    assert '호기별·일별 비용' in exports(result)['html']
+
+    older = ask('2021년은?', state)['result']
+    assert older['tables'][ANNUAL_TABLE][0]['비교_범위'] == '시설명·허가일 대조 필요'
+    assert PERMIT_LIMIT in older['limitations']
+    missing = ask('2025년은?', state)['result']
+    assert ANNUAL_TABLE not in missing['tables']
+    assert '2025년 연간 처리량·유지관리비는 연결된 원표에서 확인하지 못했습니다' in missing['summary']
+    monthly = ask('2024년 12월 운영비는?', state)['result']
+    assert not monthly['adapter_request']['fields']['annual']['priority']
+    assert '일별 운영비' in monthly['summary'] and '114.07억 원' not in monthly['summary']
+    mixed = ask('청주 소각시설 2024년 유지관리비와 NOx 농도를 알려줘')['result']
+    assert mixed['adapter_request']['fields']['daily']['end'] == '2024-12-31'
+    assert PAIR_TABLE not in mixed['tables']
+    old_result = build(['청주'], [2025], QUESTION, daily={
+        'start': '2025-02-01', 'end': '2025-02-28', 'furnaces': ['1호기', '2호기'], 'measure': 'nox_ppm',
+    })
+    assert 'annual' not in old_result['adapter_request']['fields']
+    validate_result(old_result)
 
 
 def test_followups_and_incomplete_coverage_do_not_silently_change_dates():

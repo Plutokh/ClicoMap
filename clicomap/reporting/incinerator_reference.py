@@ -111,7 +111,7 @@ def _yangpyeong(years):
                      '양평군 소각시설 운영·증설 결산': settlement_rows}, sources, limit, available
 
 
-def build(sites, years, question, *, daily=None):
+def build(sites, years, question, *, daily=None, annual=None):
     if not sites or len(sites) != len(set(sites)) or set(sites) - CASES.keys():
         raise ValueError('공개 자료에서 조회할 소각시설을 확인해 주세요.')
     if not years or years != sorted(set(years)) or any(type(year) is not int or not 1900 <= year <= 2099 for year in years):
@@ -121,7 +121,23 @@ def build(sites, years, question, *, daily=None):
         if site == '청주':
             _, detail, summary = cheongju.review(daily)
             tables.update({title: rows for title, rows in detail.items() if rows})
-            sentences.extend(summary)
+            if annual is None or not annual['priority']:
+                sentences.extend(summary)
+            if annual is not None:
+                annual_rows, annual_table, annual_summary = cheongju.annual_review(annual)
+                if annual_table:
+                    tables[cheongju.ANNUAL_TABLE] = annual_table
+                for row in annual_rows:
+                    sources.append(_source(f"{row['year']}년 전국 폐기물 통계 · 공공소각 {row['row']}행", row['source']))
+                if annual['priority']:
+                    sentences.extend(annual_summary)
+                    if len(daily['furnaces']) == 1:
+                        sentences.append('연간 비용은 시설 전체 집계로, 호기별 비용은 확인하지 못했습니다.')
+                    if re.search(r'굴뚝|농도|NOx|SOx|질소산화물|황산화물|염화수소|일산화탄소|먼지', question, re.I):
+                        sentences.extend(summary)
+                if any(not row['comparable'] for row in annual_rows):
+                    limits.append(cheongju.PERMIT_LIMIT)
+                limits.append(cheongju.ANNUAL_LIMIT)
             sources.append(_source('청주도시공사 소각장 일일대기질 원자료 · 2024년 12월~2025년 3월', cheongju.data.SOURCE))
             limits.append(cheongju.LIMIT)
             continue
@@ -175,19 +191,32 @@ def build(sites, years, question, *, daily=None):
     fields = dict(sites=list(sites), years=list(years))
     if daily is not None:
         fields['daily'] = daily
+        if annual is not None:
+            fields['annual'] = annual
+            inputs.append(_metric('청주 연간 자료', ', '.join(map(str, annual['years'])), '년',
+                                  '요청 연도' if annual['priority'] else '비교를 위한 별도 연간 자료'))
+            document['cheongju_annual_extract_sha256'] = cheongju.annual_data.HASH
         if re.search(r'초미세먼지|미세먼지|PM\s*2\s*\.?\s*5|PM\s*10|암모니아|NH\s*3', question, re.I):
             sentences.insert(0, '청주 원자료에는 PM2.5·PM10 입경별 농도와 암모니아 측정값이 없습니다. 확인된 굴뚝 항목을 아래에 제시합니다.')
         if re.search(r'배출\s*(?:총량|량)|감축\s*량|(?<![a-z])kg(?![a-z])|킬로그램', question, re.I):
             sentences.insert(0, '배출량과 감축량을 계산하려면 날짜별 굴뚝 농도와 같은 시간의 배출가스 유량·가동시간이 필요합니다.')
-        if re.search(r'비용|운영비|사업비|지출|경제성', question):
+        if re.search(r'비용|운영비|사업비|지출|경제성', question) and (annual is None or not annual['priority']):
             sentences.insert(0, '이 기간의 일별 운영비나 가동 조정에 든 실제 지출은 확인되지 않았습니다.')
-        inputs.extend((_metric('청주 조회 기간', f"{daily['start']}~{daily['end']}", '', '요청한 날짜 범위'),
+        if annual and annual['priority'] and re.search(r'지출|집행|결산|사업비', question):
+            sentences.append('운영 결산이나 개별 공사비는 별도 지급 장부를 확인해야 합니다.')
+        daily_label = '청주 일별 자료 기간' if annual is not None else '청주 조회 기간'
+        inputs.extend((_metric(daily_label, f"{daily['start']}~{daily['end']}", '', '참고로 표시한 날짜 범위' if annual and annual['priority'] else '요청한 날짜 범위'),
                        _metric('청주 소각로', '·'.join(daily['furnaces']), '', '공표 자료의 호기 구분')))
         document['cheongju_extract_sha256'] = cheongju.data.HASH
         document['cheongju_source_hashes'] = cheongju.data.RAW_HASHES
         daily_method = '청주는 날짜와 소각로로 기록을 맞추고 처리량이 양수이며 농도 5종 중 값이 있는 날을 비교합니다.'
         document['method'] = daily_method if sites == ['청주'] else document['method'] + ' ' + daily_method
-    result = dict(kind=KIND, title=label+' 소각시설 · 공개 실적과 감축 근거',
+        if annual is not None:
+            document['method'] += ' 연간 톤당 유지관리비는 공표된 같은 연도의 연간 유지관리비를 시설 처리량으로 나눕니다.'
+    title = label+' 소각시설 · 공개 실적과 감축 근거'
+    if sites == ['청주'] and annual is not None and annual['priority']:
+        title = '청주 소각시설 · 연간 처리량과 유지관리비'
+    result = dict(kind=KIND, title=title,
                   summary=' '.join(sentences if sites == ['청주'] else [*sentences, *limits]), metrics=metrics, inputs=inputs,
                   rows=[], tables=tables, limitations=limits, document=document,
                   adapter_request=dict(fields=fields, question=question))
@@ -198,5 +227,5 @@ def build(sites, years, question, *, daily=None):
 def validate_result(result):
     request = result['adapter_request']
     fields = request['fields']
-    if build(fields['sites'], fields['years'], request['question'], daily=fields.get('daily')) != result:
+    if build(fields['sites'], fields['years'], request['question'], daily=fields.get('daily'), annual=fields.get('annual')) != result:
         raise ValueError('소각시설 공개 실적과 계산 기록이 일치하지 않습니다.')
