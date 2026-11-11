@@ -323,6 +323,11 @@
       "id": "yeongwol_filter_payments_2021_2024",
       "name": "영월 소각시설 · 여과집진기 교체와 정비 지급 실적",
       "implementation": "2021~2024년 · 영월군 공개 계약의 실제 지급총액과 공사 일정"
+    },
+    {
+      "id": "yangpyeong_stack_history",
+      "name": "양평 하수찌꺼기 소각시설 · 굴뚝 관측과 가동 조정",
+      "implementation": "2019~2025년 · 배출구 1번의 오염물질·가동 조건과 제5차 계절관리제 이행 기록"
     }
   ]
 }

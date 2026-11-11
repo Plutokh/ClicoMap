@@ -55,6 +55,11 @@ def render():
 
         render_payments()
         return
+    if case['id'] == 'yangpyeong_stack_history':
+        from .yangpyeong_stack_case import render as render_stack_history
+
+        render_stack_history()
+        return
     if case['id'] == 'seoul_green_zone':
         from .seoul_green_zone_view import render as render_daily
 
