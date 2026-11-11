@@ -7,6 +7,7 @@ import streamlit as st
 
 from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.pm_outlook import load_outlook
+from clicomap.data_access.pm_outlook_seasonal import load_may
 from clicomap.reporting.outlook_validation import (
     holdout_rows, national_range_summary, regional_daily, regional_range_summary,
 )
@@ -100,9 +101,21 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
     protocol = evaluation['protocol']
     adopted = evaluation['by_period']['all']['hybrid']
     start, end = protocol['evaluation_start'], protocol['evaluation_end']
+    try:
+        may = load_may(evaluation, DataPaths.from_environment())
+    except (OSError, ValueError, KeyError, TypeError):
+        may = None
+    scopes = ['전국 요약', '지역별 관측 대조']
+    if may is not None:
+        scopes.append('서울 5월 검증')
     switch, settings = st.columns([3, 2], vertical_alignment='center')
-    scope = switch.segmented_control('검증 범위', ['전국 요약', '지역별 관측 대조'], default='전국 요약',
+    scope = switch.segmented_control('검증 범위', scopes, default='전국 요약',
                                      required=True, label_visibility='collapsed', key='adopted_validation_scope')
+    if scope == '서울 5월 검증' and may is not None:
+        from .adopted_season_view import render as render_may
+
+        render_may(*may)
+        return
     holdout = holdout_rows(forecasts, protocol)
     if scope == '지역별 관측 대조':
         names = {code: (region_names or {}).get(code, code) for code in holdout.region.unique()}
@@ -136,6 +149,9 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
     totals = national_range_summary(holdout)
     st.caption(f'목표 달성 {totals["regions_at_target"]}/{totals["regions"]}개 시군구 · '
                f'범위 밖 관측은 상한 초과 {totals["above"]:,}건, 하한 미만 {totals["below"]:,}건')
+    if may is not None:
+        recent = may[1]['pooled']['hybrid']
+        st.caption(f'별도 서울 5월 검증에서는 고농도 관측 {recent["high_n"]}건 중 {recent["high_inside"]}건을 포함했습니다.')
     months = monthly_scores(evaluation)
     if show_months:
         st.plotly_chart(monthly_figure(months), theme=None, width='stretch', key='cw_adopted_monthly_skill',
