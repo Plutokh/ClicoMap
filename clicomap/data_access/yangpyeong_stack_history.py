@@ -43,6 +43,43 @@ OPERATING_BUDGET = {
 }
 OPERATING_TOTAL = (1_390_158_000, 2_206_600_000)
 
+# 양평군 결산서, 하수도사업 특별회계 환경사업소 부서 성과 및 사업별조서.
+SETTLEMENTS = {
+    2023: dict(post=275375, attachment=198597, operating_page=352, expansion_page=354,
+               budget_krw=2_197_072_000, spent_krw=2_062_987_020, balance_krw=134_084_980,
+               sha256='76b48129741841927dfae1e0aaa232ce8d67117dedb03b2be499fc828e9bca39'),
+    2024: dict(post=291337, attachment=220738, operating_page=362, expansion_page=363,
+               budget_krw=2_100_000_000, spent_krw=1_993_273_650, balance_krw=106_726_350,
+               sha256='9092c7f882b1e406fd58ef2b629400785861a7f202554b041b910c1545bf6f3c'),
+    2025: dict(post=313044, attachment=251115, operating_page=381, expansion_page=382,
+               budget_krw=2_092_000_000, spent_krw=2_027_537_260, balance_krw=64_462_740,
+               sha256='17e4eff22433881a1f319e5989bd4066584178e12425103f2a299323ed4955d2'),
+}
+EXPANSION_CARRYOVER_KRW = 322_950_000
+
+
+def settlement_url(record):
+    return f"https://www.yp21.go.kr/www/selectBbsNttView.do?bbsNo=13&key=1149&nttNo={record['post']}"
+
+
+def settlement_rows(years):
+    rows = []
+    for year in years:
+        if year not in SETTLEMENTS:
+            continue
+        record = SETTLEMENTS[year]
+        budget, spent, balance = (record[key] for key in ('budget_krw', 'spent_krw', 'balance_krw'))
+        if budget != spent + balance:
+            raise ValueError('양평 소각시설 운영 지출액과 집행잔액을 확인해 주세요.')
+        tonnes = INCINERATED_TONNES.get(year)
+        rows.append(dict(year=year, budget_krw=budget, spent_krw=spent, balance_krw=balance,
+                         expansion_budget_krw=EXPANSION_CARRYOVER_KRW, expansion_carryover_krw=EXPANSION_CARRYOVER_KRW,
+                         expansion_spent_krw=0,  # 지출액 공란, 예산현액 전액 이월, 집행잔액·반납액 없음
+                         operating_cost_per_tonne_krw=round(spent / tonnes) if tonnes else None,
+                         source=settlement_url(record), pdf_page=record['operating_page'],
+                         expansion_pdf_page=record['expansion_page']))
+    return rows
+
 
 def load():
     extract = DATA.read_bytes().replace(b'\r\n', b'\n')

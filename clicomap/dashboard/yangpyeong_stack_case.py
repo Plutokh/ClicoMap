@@ -20,12 +20,21 @@ def figure(values, unit, show_extrema):
 
 
 def _budget():
+    st.caption('2023~2025년 소각시설 운영 결산 · 단위 백만원')
+    settled = history.settlement_rows(history.SETTLEMENTS)
+    st.dataframe([
+        {'회계연도': row['year'], '운영 예산현액': row['budget_krw'] / 1e6,
+         '운영 실제 지출': row['spent_krw'] / 1e6, '운영 집행잔액': row['balance_krw'] / 1e6,
+         '증설 이월액': row['expansion_carryover_krw'] / 1e6, '결산서': row['source']}
+        for row in settled
+    ], hide_index=True, width='stretch', column_config={'결산서': st.column_config.LinkColumn(display_text='양평군 원문')})
+    st.caption('2023~2025년 증설사업비 322.95백만원은 각 결산에서 전액 다음 해로 이월됐습니다. 운영 결산은 시설 전체 비용이며 계절관리제에 추가로 든 비용은 별도 집행 자료가 필요합니다.')
     st.caption('2026년 양평군 운영 예산 · 단위 백만원')
     st.dataframe([
         {'항목': label, '본예산': initial / 1e6, '1차 추경': amended / 1e6}
         for label, (initial, amended) in (*history.OPERATING_BUDGET.items(), ('시설 운영 전체', history.OPERATING_TOTAL))
     ], hide_index=True, width='stretch')
-    st.caption('시설 운영 전체에는 표에 생략한 경비가 포함됩니다. 실제 지급액과 계절관리제에 추가로 든 비용은 확인이 필요합니다.')
+    st.caption('시설 운영 전체에는 표에 생략한 경비가 포함됩니다. 2026년 자료는 편성액입니다.')
     st.link_button('양평군 2026년 1차 추경 예산서', history.BUDGET_SOURCE)
 
 
@@ -104,5 +113,5 @@ def render():
 
     with st.popover('소각량·월별 처분비'):
         _operations()
-    with st.popover('시설 운영 예산'):
+    with st.popover('시설 운영 예산·결산'):
         _budget()

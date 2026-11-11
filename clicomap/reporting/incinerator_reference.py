@@ -70,7 +70,8 @@ def _yangpyeong(years):
     disposal, _ = yangpyeong.load_sludge()
     measures = tuple(yangpyeong.MEASURES)[:3]
     series = {name: {row['year']: row['mean'] for row in yangpyeong.series(stack, name)} for name in measures}
-    sources, metrics, stack_rows, disposal_rows = [], [], [], []
+    sources, metrics, stack_rows, disposal_rows, settlement_rows = [], [], [], [], []
+    settlements = {row['year']: row for row in yangpyeong.settlement_rows(years)}
     for year in years:
         if year in yangpyeong.INCINERATED_TONNES:
             report = yangpyeong.WASTE_REPORTS.get(year)
@@ -89,13 +90,24 @@ def _yangpyeong(years):
         if year == 2026:
             sources.append(_source('양평군 2026년 1차 추경 예산서', yangpyeong.BUDGET_SOURCE))
             metrics.append(_metric('양평 2026년 소각시설 운영 예산', yangpyeong.OPERATING_TOTAL[1], '원', '1차 추경 편성액', yangpyeong.BUDGET_SOURCE))
+        if year in settlements:
+            row = settlements[year]
+            sources.append(_source(f"양평군 {year}년 결산서 · PDF {row['pdf_page']}쪽·{row['expansion_pdf_page']}쪽", row['source']))
+            metrics.append(_metric(f'양평 {year}년 소각시설 운영 지출액', row['spent_krw'], '원', '양평군 결산의 실제 지출', row['source']))
+            settlement_rows.append(dict(회계연도=year, 운영_예산현액_원=row['budget_krw'], 운영_실제지출_원=row['spent_krw'],
+                                        운영_집행잔액_원=row['balance_krw'], 증설_예산현액_원=row['expansion_budget_krw'],
+                                        증설_지출_원=row['expansion_spent_krw'],
+                                        증설_다음연도_이월액_원=row['expansion_carryover_krw'],
+                                        운영_지출_원_톤=row['operating_cost_per_tonne_krw'] or '소각량 추가 확인',
+                                        운영_원표_PDF쪽=row['pdf_page'], 증설_원표_PDF쪽=row['expansion_pdf_page'], 출처=row['source']))
     if stack_rows:
         sources.extend((_source('양평 굴뚝 1번 연간 공표 관측', yangpyeong.SOURCE),
                         _source('양평 하수처리장 월별 처분 자료', yangpyeong.SLUDGE_SOURCE),
                         _source('양평군 계절관리제 이행 발표', yangpyeong.POLICY_SOURCE)))
-    limit = '양평의 정책 감축량은 같은 시각의 농도·유량·가동 기록을 맞춰야 계산할 수 있습니다. PM2.5는 입경별 자료가 필요합니다. 하수처리장 처분비와 소각로 유지관리비는 각 집계 범위를 확인하세요.'
-    available = set(yangpyeong.INCINERATED_TONNES) | set(series[measures[0]]) | {2026}
-    return metrics, {'양평 배출구 1번 연간 공표 평균': stack_rows, '양평 하수처리장 월별 처분': disposal_rows}, sources, limit, available
+    limit = '양평의 정책 감축량은 같은 시각의 농도·유량·가동 기록을 맞춰야 계산할 수 있습니다. PM2.5는 입경별 자료가 필요합니다. 운영 지출액·전국 통계 유지관리비·하수처리장 처분비는 각각의 집계입니다.'
+    available = set(yangpyeong.INCINERATED_TONNES) | set(series[measures[0]]) | set(yangpyeong.SETTLEMENTS) | {2026}
+    return metrics, {'양평 배출구 1번 연간 공표 평균': stack_rows, '양평 하수처리장 월별 처분': disposal_rows,
+                     '양평군 소각시설 운영·증설 결산': settlement_rows}, sources, limit, available
 
 
 def build(sites, years, question):
@@ -120,7 +132,7 @@ def build(sites, years, question):
         if selected and unlinked:
             sentences.append(f"{site}의 {', '.join(map(str, unlinked))}년 실적은 추가 자료가 필요합니다.")
         if site == '양평' and 2025 in years:
-            sentences.append('양평의 2025년 굴뚝·하수처리장 기록은 확보했고, 소각로 연간 처리량과 유지관리비는 2024년까지 확인했습니다.')
+            sentences.append('양평의 2025년 굴뚝·하수처리장·운영 지출 기록은 확보했고, 전국 폐기물 통계의 소각량과 유지관리비는 2024년까지 확인했습니다.')
         if site == '영월' and 2025 in years:
             sentences.append('영월의 2025년 자료에는 위탁 계약 지급 기록이 있으며, 소각로 연간 처리량은 2024년까지 확인했습니다.')
     if '영월' in sites and 2024 in years:
@@ -137,6 +149,12 @@ def build(sites, years, question):
         growth = yangpyeong.change_pct(mass[2023], mass[2024])
         sentences.append(f'2024년 소각량은 {mass[2024]:,.1f}톤으로 전년보다 {growth:.1f}% 늘었습니다.')
         sentences.append(f'양평의 2023년 대비 2024년 굴뚝 총부유먼지 공표 평균 변화는 {change:+.1f}%입니다.')
+    settlements = tables.get('양평군 소각시설 운영·증설 결산')
+    if settlements and re.search(r'비용|예산|지출|결산|사업비|운영비|경제성', question):
+        expenses = ' · '.join(f"{row['회계연도']}년 {row['운영_실제지출_원']:,}원" for row in settlements)
+        sentences.append(f'양평 소각시설 운영 실제 지출은 {expenses}입니다.')
+    if settlements and re.search(r'증설|투자|사업비', question):
+        limits.append('증설 지출란은 공란이며 예산현액 전액을 다음 해로 넘겨 결산상 해당 연도 지출을 0원으로 확인했습니다. 이월액은 연도별 새 지출에 포함하지 않습니다.')
     if re.search(r'(?<!\d)(?:1[0-2]|0?[1-9])\s*월', question):
         limits.append('요약은 연간 실적입니다. 월별 지급액과 처분 실적은 아래 표에서 해당 월을 확인할 수 있습니다.')
     label = '·'.join(sites)

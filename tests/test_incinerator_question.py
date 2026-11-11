@@ -52,11 +52,24 @@ def test_yangpyeong_followup_changes_year_and_keeps_cost_scopes():
     assert changed['result']['adapter_request']['fields']['years'] == [2025]
     assert changed['history'][-1]['result'] == first['result']
     assert '2024년까지 확인' in changed['result']['summary']
-    assert {row['label'] for row in changed['result']['metrics']} == {'양평 2025년 하수처리장 처분비'}
+    assert {row['label'] for row in changed['result']['metrics']} == {
+        '양평 2025년 하수처리장 처분비', '양평 2025년 소각시설 운영 지출액',
+    }
     assert '양평 하수처리장 월별 처분' in exports(changed['result'])['html']
     assert json.loads(exports(changed['result'])['json']) == changed['result']
     budget = ask('올해는?', changed)['result']
     assert budget['metrics'][0]['basis'] == '1차 추경 편성액'
+
+
+def test_yangpyeong_settlements_preserve_cash_spending_and_carryover():
+    result = ask('양평군 소각시설의 2023~2025년 운영비와 증설 사업비를 알려줘')['result']
+    rows = result['tables']['양평군 소각시설 운영·증설 결산']
+    assert [row['운영_실제지출_원'] for row in rows] == [2_062_987_020, 1_993_273_650, 2_027_537_260]
+    assert [row['운영_지출_원_톤'] for row in rows] == [180_802, 164_701, '소각량 추가 확인']
+    assert all(row['운영_예산현액_원'] == row['운영_실제지출_원'] + row['운영_집행잔액_원'] for row in rows)
+    assert all(row['증설_지출_원'] == 0 and row['증설_다음연도_이월액_원'] == 322_950_000 for row in rows)
+    assert '예산현액 전액' in result['summary']
+    assert '1,993,273,650원' in result['summary']
 
 
 def test_historical_records_do_not_override_future_or_other_policies():
