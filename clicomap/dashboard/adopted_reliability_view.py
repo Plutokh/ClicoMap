@@ -34,6 +34,14 @@ def extension_scores(evaluation, may, names):
 
 
 def render_extension(evaluation, may, names):
+    choices = ('5~7월 검증', '8~10월 경주 검증', '8~10월 서울 강수 민감도')
+    period = st.segmented_control('추가 평가 기간', choices, default=choices[0], required=True,
+                                  label_visibility='collapsed', key='adopted_extension_period')
+    if period != choices[0]:
+        from .adopted_autumn_view import render
+
+        render('gyeongju' if period == choices[1] else 'seoul', evaluation, names)
+        return
     st.caption('2026년 5~7월 · 이전 평가와 겹치지 않는 기간에 같은 다음날 예측 모형을 적용했습니다.')
     rows, unavailable = extension_scores(evaluation, may, names)
     if unavailable:
