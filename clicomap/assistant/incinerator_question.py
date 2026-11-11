@@ -20,6 +20,13 @@ HYPOTHETICAL = re.compile(
 OTHER_POLICY = re.compile(r'차량\s*(?:교체|운행)|전기버스|보일러|육상전력|항만')
 RELATIVE_YEAR = {'올해': 0, '작년': -1, '재작년': -2}
 FOLLOW_UP = re.compile(r'^\s*(?:그럼\s*|그렇다면\s*)?(?:(?:19|20)\d{2}\s*년|올해|작년|재작년|(?:영월|양평|청주)(?:군|시)?(?:은|도|의|\s))')
+RECORD_FOCUS = (
+    ('contracts', r'계약금|설치와\s*정비|(?:교체|설치).{0,14}(?:지급|공사비)'),
+    ('operating', r'공사비\s*말고|지급된\s*운영비|운영비만|운영비.{0,5}결산|결산.{0,5}운영비'),
+    ('observations', r'자료에\s*있는\s*날짜|정비\s*전후라고\s*가정하지\s*말고'),
+    ('sources', r'자료를\s*받은\s*날짜|공표\s*대상\s*연도|원자료.{0,8}표에서'),
+)
+DIFFERENT_PLACE = re.compile(r'(?:서울|부산|울산|광주|인천|제주|대구|대전|세종|수원|용인|강릉|충주|포항)(?:시|에서|의|\s)')
 
 
 def try_respond(previous, text, today):
@@ -28,7 +35,9 @@ def try_respond(previous, text, today):
     historical = bool(sites and SUBJECT.search(text))
     prior_fields = previous['fields'] if continuing else {}
     daily_followup = '청주' in (sites or prior_fields.get('sites', ())) and daily_conditions.FOLLOW_UP.search(text)
-    if HYPOTHETICAL.search(text) or OTHER_POLICY.search(text) or not (historical or continuing and (FOLLOW_UP.search(text) or daily_followup)):
+    focus = next((kind for kind, pattern in RECORD_FOCUS if re.search(pattern, text)), None)
+    followup = continuing and (FOLLOW_UP.search(text) or daily_followup or focus and not DIFFERENT_PLACE.search(text))
+    if HYPOTHETICAL.search(text) or OTHER_POLICY.search(text) or not (historical or followup):
         return None
 
     from .conversation import new_state
@@ -82,8 +91,10 @@ def try_respond(previous, text, today):
             if len(sites) == 1:
                 chosen_years = annual['years'] if annual['priority'] else list(range(int(daily['start'][:4]), int(daily['end'][:4])+1))
                 state['fields']['years'] = chosen_years
+        if '청주' not in sites and (focus or fields.get('focus')):
+            state['fields']['focus'] = focus or fields['focus']
         try:
-            state['result'] = build(sites, chosen_years, text, daily=daily, annual=annual)
+            state['result'] = build(sites, chosen_years, text, daily=daily, annual=annual, focus=state['fields'].get('focus'))
         except (OSError, ValueError, KeyError):
             message = '소각시설 공개 자료를 확인할 수 없습니다. 자료를 확인한 뒤 다시 조회해 주세요.'
         else:

@@ -343,6 +343,9 @@ MODELS={'comparison':comparison,'portfolio':portfolio,'indoor':indoor,'voc':voc,
 
 def validate_result(result):
     if not isinstance(result,dict):raise ValueError('계산 결과를 확인하세요.')
+    if result.get('kind')=='stack_mass':
+        from .stack_mass_question import validate_result as check_stack
+        return check_stack(result)
     if result.get('kind')=='industry_reference':
         from clicomap.reporting.industrial_installation import validate_result as check_industry
         return check_industry(result)

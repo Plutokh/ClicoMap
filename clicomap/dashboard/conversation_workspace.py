@@ -18,16 +18,9 @@ from . import planning_data as data
 from .conversation_style import inject
 from .theme import palette,style_fig
 from .conversation_history import HistoryStore,browser_profile,new_id,copy_history
+from .policy_workbench import FOLLOWUPS,render_context,render_examples,render_followups,render_trace
 
 NOTICE_BUDGET_VIEW_CACHE='cw_notice_budget_view'
-
-EXAMPLES=[
-    ('예산 안에서 정책 조합 찾기','서울 강남구에서 공공지원금 예산 5억원으로 향후 3년간 어떤 정책을 실행하면 NOx를 가장 많이 줄일 수 있어? 단일 정책과 조합을 비교해줘'),
-    ('감축 목표의 최소 지원금','NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘'),
-    ('고농도 기간의 대응책 비교','울산 남구에서 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘. 필요한 비용 자료도 알려줘'),
-    ('연차별 예산과 효과 시차 검토','서울 강남구 보일러 지원을 3년간 첫해 1억원, 둘째 해 2억원, 셋째 해 3억원으로 단계적으로 확대하면 비용과 효과가 어떻게 달라져?'),
-    ('산업과 난방 정책 함께 설계','서울 강남구에서 2년 동안 첫해 1억원, 둘째 해 2억원으로 사업장 방지시설과 친환경 보일러를 함께 검토해줘. NOx와 PM2.5 목표 및 시공 가능 물량을 고려해줘.'),
-    ('정책의 건강영향까지 검토','서울 강남구에서 보일러 지원에 3년간 5억원을 쓰면 주민 건강편익까지 알 수 있어? 어떤 근거가 더 필요한지도 알려줘')]
 
 # Trusted, static UI code only. No question, model output or connection setting
 # is interpolated here. A new result must be visible and announced to keyboard
@@ -38,8 +31,9 @@ requestAnimationFrame(() => {
   if (input?.getAttribute('data-testid') === 'stChatInputTextArea') input.blur();
   const title = document.querySelector('.cw-board-title, .cw-answer h2, .st-key-cw_shell h3');
   if (title) { title.setAttribute('tabindex', '-1'); title.focus({preventScroll: true}); }
-  const main = document.querySelector('[data-testid="stAppScrollToBottomContainer"], [data-testid="stMain"]');
-  if (main) main.scrollTo({top: 0, behavior: 'auto'});
+  for (const main of document.querySelectorAll('[data-testid="stAppScrollToBottomContainer"], [data-testid="stMain"]')) {
+    main.scrollTo({top: 0, behavior: 'auto'});
+  }
 });
 </script>'''
 
@@ -198,9 +192,9 @@ def _recent_threads():
     try:threads=st.session_state['cw_history_store'].threads(st.session_state['cw_history_owner'])[:3]
     except (OSError,sqlite3.Error,ValueError):return
     if not threads:return
-    st.markdown('**이전 검토 이어가기**')
-    for thread in threads:
-        st.button(thread['title'],key='cw_recent_'+thread['id'],on_click=_open_history,args=(thread['id'],),icon=':material/chat_bubble_outline:',width='stretch')
+    with st.popover('이전 검토 이어가기'):
+        for thread in threads:
+            st.button(thread['title'],key='cw_recent_'+thread['id'],on_click=_open_history,args=(thread['id'],),icon=':material/chat_bubble_outline:',width='stretch')
 
 
 def _send(text,resources,config,use_ai):
@@ -289,20 +283,12 @@ def _welcome():
         '<section class="cw-hero" aria-labelledby="cw-start-title">'
         '<div class="cw-kicker">지자체 정책 검토</div>'
         '<h1 id="cw-start-title">어떤 미세먼지 정책을 검토할까요?</h1>'
-        '<p>지역과 예산, 기간을 적어주세요. 정책 모형이 실행 물량과 배출 변화를 계산하고, 사용한 조건과 근거를 함께 보여줍니다.</p>'
+        '<p>비교할 사업이나 알고 싶은 효과를 적어주세요. 지역·기간·예산은 아는 만큼만 입력해도 됩니다.</p>'
         '</section>', unsafe_allow_html=True)
 
 
-def _examples():
-    with st.container(key='cw_welcome'):
-        st.markdown('<h2 class="cw-section-title">예시 질문</h2>',unsafe_allow_html=True)
-        cols=st.columns(2,gap='small')
-        for i,(title,question) in enumerate(EXAMPLES):
-            cols[i//3].button(title,key=f'cw_example_{i}',help=question,on_click=_queue,args=(question,),width='stretch')
-
-
 def _example_sources():
-    with st.expander('검토 범위와 예시 출처'):
+    with st.popover('검토 범위와 예시 출처'):
         scope,sources=st.tabs(['검토 범위','예시 출처'])
         with scope:
             st.caption('공개 단가를 연결한 자동 배분은 경유버스 장치·LNG 보일러를 비교합니다. 기간별 실행계획에서는 산업·항만 등 직접 입력한 후보도 함께 비교할 수 있습니다.')
@@ -324,8 +310,7 @@ def _capabilities():
         st.caption(' / '.join(c['outputs'])+(' · 분야별 조건 화면으로 연결' if c['mode']=='specialist' else ' · 대화에서 조건을 채우면 계산'))
 
 
-def _chat(state):
-    if not state['messages']:return
+def _chat_feed(state):
     with st.container(height=320,border=False,key='cw_chat_feed',autoscroll=True):
         transcript=st.session_state.get('cw_open_analysis',{}).get('transcript') if st.session_state.get('cw_open_analysis') else st.session_state.get('cw_transcript')
         results=[state.get('result')]+[h.get('result') for h in state.get('history',[])]
@@ -341,25 +326,38 @@ def _chat(state):
                     render_answer(m['content'],question=question,result=matched)
                 else:
                     question=m['content'];st.markdown(m['content'])
+
+
+def _chat_actions(state,regions):
+    render_context(state,regions)
     clarification=state.get('clarification')
     if clarification:
         st.caption(clarification['reason'])
         with st.container(key='cw_choices'):
             choices=clarification.get('choices',[])
-            cols=st.columns(min(2,len(choices))) if choices else []
-            for i,choice in enumerate(choices):cols[i%len(cols)].button(choice,key=f'cw_choice_{state["revision"]}_{i}',on_click=_queue,args=(choice,),width='stretch')
+            for i,choice in enumerate(choices):st.button(choice,key=f'cw_choice_{state["revision"]}_{i}',on_click=_queue,args=(choice,),width='stretch')
     if state.get('route')=='specialist':
-        st.button('같은 질문으로 세부 모델 열기',key='cw_specialist',type='primary',on_click=_open_specialist)
+        st.button('같은 질문으로 세부 모델 열기',key='cw_specialist',on_click=_open_specialist,width='stretch')
     if state.get('route')=='forecast':
         if state.get('forecast_context',{}).get('navigate'):
             st.button('예측 모델 비교 화면 열기',key='cw_forecast_models',on_click=_open_forecast_models,width='stretch')
         if state.get('forecast_policy'):
             from clicomap.assistant.forecast_conversation import RESUME
             st.button(RESUME,key='cw_forecast_resume',on_click=_queue,args=(RESUME,),width='stretch')
-    elif state.get('route')!='pathway':
-        st.button('예산·실행 시점을 나눠 검토',key='cw_open_pathway',on_click=_queue,args=('기간별 실행계획 열기',))
+    elif state.get('route') in ('comparison','portfolio') and not clarification:
+        st.button('예산·실행 시점을 나눠 검토',key='cw_open_pathway',on_click=_queue,args=('기간별 실행계획 열기',),width='stretch')
     if state.get('result'):
-        st.button('계산 결과 보기',key='cw_show_result',on_click=lambda:st.session_state.update(cw_next_view='결과'))
+        st.button('계산 결과 보기',key='cw_show_result',on_click=lambda:st.session_state.update(cw_next_view='결과'),width='stretch')
+
+
+def _chat(state,regions):
+    if not state['messages']:return
+    with st.container(key='cw_conversation_panes'):
+        transcript,review=st.columns([7,3],gap='medium')
+        with transcript:_chat_feed(state)
+        with review,st.container(key='cw_context_rail',border=True):
+            st.markdown('**현재 검토**')
+            _chat_actions(state,regions)
 
 
 def _interpretation(state):
@@ -405,7 +403,7 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume
         bundle=brief_exports(review)
     else:bundle=_verified_exports(result)
     with st.container(key=prefix+'_exports'):
-        cols=st.columns(3+int(back)+int(conditions))
+        cols=st.columns(3+int(back)+int(conditions)+int(back and result['kind'] in FOLLOWUPS))
     cols[0].download_button('보고서 받기',bundle['html'],'policy-review.html','text/html',key=prefix+'_html',icon=':material/download:',width='stretch',on_click='ignore')
     cols[1].download_button('결과 표 저장',bundle['csv'],'policy-results.csv','text/csv',key=prefix+'_csv',width='stretch',on_click='ignore')
     cols[2].download_button('계산 조건 저장',bundle['json'],'policy-calculation.json','application/json',key=prefix+'_json',width='stretch',on_click='ignore')
@@ -416,9 +414,26 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume
             from clicomap.assistant.forecast_conversation import RESUME
             col.button(RESUME,key='cw_forecast_resume',on_click=_queue,args=(RESUME,),width='stretch')
         else:col.button('조건 바꿔 대화하기',key='cw_to_chat',on_click=lambda:st.session_state.update(cw_next_view='대화'),width='stretch')
+        if result['kind'] in FOLLOWUPS:
+            with cols[-1]:render_followups(result['kind'])
 
 
 def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_comparison=None,replay_choice=None,replay_clock=None,tradeoff=None):
+    if result['kind']=='stack_mass':
+        validate_result(result)
+        st.subheader(result['title'])
+        st.caption(result['summary'])
+        for col, metric in zip(st.columns(3), result['metrics']):
+            col.metric(metric['label'], f"{metric['value']:,.4g} kg", help=metric['basis'])
+        steps, evidence=st.tabs(['계산 과정','자료·해석 범위'])
+        with steps:
+            st.caption(result['document']['method'])
+            st.dataframe(result['tables']['계산식에 사용한 전후 값'],hide_index=True,width='stretch',height=94)
+        with evidence:
+            for note in result['limitations']:st.caption(note)
+            for source in result['document']['source_snapshot']['sources']:st.link_button(source['title'],source['url'])
+        _downloads(result,back=True,conditions=True)
+        return
     replay=result['document'].get('policy_replay',{}) if result['kind']=='forecast_review' else {}
     if replay and ('actions' in replay.get('request',{}) or 'comparison' in replay or 'clock_review' in replay or replay_focus or replay_comparison or replay_choice or replay_clock):
         from .regional_forecast_answer import render_replay
@@ -557,24 +572,27 @@ def _conditions(state):
         basis(result,height=350)
         return
     if result:
-        st.caption('공개 기준값·질문에서 제공한 값·산술 유도·가정을 함께 표시합니다. 값을 바꾸려면 아래 대화창에서 알려주세요.')
-        table=pd.DataFrame(result['inputs']).rename(columns=dict(label='항목',value='값',unit='단위',basis='구분',source='근거'))
-        table['값']=table['값'].map(_display)
-        st.dataframe(table,hide_index=True,width='stretch')
-        st.subheader('해석할 때 확인할 점')
-        for note in result['limitations']:st.markdown('- '+note)
+        inputs, sources_panel, limits, versions = st.tabs(['입력값', '출처', '해석 범위', '자료 버전'])
+        with inputs:
+            st.caption('공개 기준값·질문에서 제공한 값·산술 유도·가정을 표시합니다.')
+            table=pd.DataFrame(result['inputs'],columns=['label','value','unit','basis','source']).rename(columns=dict(label='항목',value='값',unit='단위',basis='구분',source='근거'))
+            table['값']=table['값'].map(_display)
+            st.dataframe(table,hide_index=True,width='stretch',height=200)
+        with limits,st.container(height=205,border=False):
+            for note in result['limitations']:st.markdown('- '+note)
         doc=result['document']
         sources=(doc['evidence']['sources']+doc['evidence']['reused_sources']) if result['kind']=='regional_iam' else doc.get('source_snapshot',{}).get('sources',doc.get('source_snapshot',{}).get('catalog',{}).get('sources',[]))
-        if sources or result['kind']=='comparison':
-            st.subheader('출처 확인')
-            if result['kind']=='comparison':st.link_button('CAPSS 공식 배출 통계 안내','https://www.air.go.kr/capss/emission/year.do?menuId=29')
-            joint=doc.get('versions',{}).get('integrated_inventory',{})
-            if isinstance(joint,dict) and isinstance(joint.get('source_url'),str) and urlsplit(joint['source_url']).scheme in ('http','https'):
-                st.link_button('사용한 2023년 공식 상세 배출자료',joint['source_url'])
-            for i,source in enumerate(sources):
-                if isinstance(source,dict) and isinstance(source.get('url'),str) and urlsplit(source['url']).scheme in ('http','https'):
-                    st.link_button(source.get('title',source.get('id','출처 자료'))[:140],source['url'])
-        with st.expander('계산 모델·자료 버전'):
+        with sources_panel,st.container(height=205,border=False):
+            if sources or result['kind']=='comparison':
+                if result['kind']=='comparison':st.link_button('CAPSS 공식 배출 통계 안내','https://www.air.go.kr/capss/emission/year.do?menuId=29')
+                joint=doc.get('versions',{}).get('integrated_inventory',{})
+                if isinstance(joint,dict) and isinstance(joint.get('source_url'),str) and urlsplit(joint['source_url']).scheme in ('http','https'):
+                    st.link_button('사용한 2023년 공식 상세 배출자료',joint['source_url'])
+                for source in sources:
+                    if isinstance(source,dict) and isinstance(source.get('url'),str) and urlsplit(source['url']).scheme in ('http','https'):
+                        st.link_button(source.get('title',source.get('id','출처 자료'))[:140],source['url'])
+            else:st.caption('이 결과의 자료 출처는 입력값의 근거 열에서 확인할 수 있습니다.')
+        with versions,st.container(height=205,border=False):
             st.write(doc.get('method',doc.get('model',doc.get('model_version',''))))
             st.json(doc.get('data_versions',doc.get('versions',{})),expanded=False)
     elif state.get('fields'):
@@ -639,6 +657,7 @@ def render():
 
                 replay_context=state.get('forecast_context') or {}
                 with st.container(key='cw_result_body'):
+                    render_trace(state['result'])
                     _result(state['result'],review,resume_policy=bool(state.get('forecast_policy')),tradeoff=scope_for(state['result'],state),
                         replay_focus=replay_context.get('replay_diagnostics'),replay_comparison=replay_context.get('replay_comparison'),
                         replay_choice=replay_context.get('replay_choice'),replay_clock=replay_context.get('replay_clock'))
@@ -654,7 +673,7 @@ def render():
             from .ai_model_assurance import render as render_assurance
             render_assurance(state, resources['regions'])
         else:
-            _chat(state)
+            _chat(state,resources['regions'])
             if state.get('route')=='pathway' and not archived:
                 from .policy_pathway_workspace import render_inputs
                 def accept_pathway(request):
@@ -670,9 +689,10 @@ def render():
             with st.container(key='cw_start'):
                 introduction,examples=st.columns([5,6],gap='medium',vertical_alignment='center')
                 with introduction:_welcome()
-                with examples:_examples()
-            _recent_threads()
-            _example_sources()
+                with examples:render_examples()
+            with st.container(key='cw_start_actions',horizontal=True):
+                _recent_threads()
+                _example_sources()
         if state.get('history') and view=='조건·근거':
             with st.expander('이전 계산 기록'):
                 selected=st.selectbox('이전 계산 선택',range(len(state['history'])),format_func=lambda i:f"계산 {state['history'][i]['revision']} · {state['history'][i]['result']['title']}",key='cw_history_select')
@@ -695,5 +715,6 @@ def render():
             st.html(RESULT_FOCUS_SCRIPT.replace('requestAnimationFrame(',marker+'requestAnimationFrame(',1),unsafe_allow_javascript=True)
     # Root-level Streamlit chat input is pinned to the viewport. Evidence and
     # long reports can grow without pushing the composer out of reach.
-    prompt=st.chat_input('지역·예산·기간 또는 바꿀 조건을 적어주세요.',key='cw_message',max_chars=4000)
+    placeholder='바꿀 조건이나 더 알고 싶은 내용을 적어주세요.' if state['messages'] else '검토하고 싶은 사업이나 궁금한 점을 적어주세요.'
+    prompt=st.chat_input(placeholder,key='cw_message',max_chars=4000)
     if prompt:_send(prompt,resources,config,use_ai)

@@ -99,7 +99,9 @@ def test_recommendations_are_policy_decisions_and_audit_follows_chat_controls(se
     monkeypatch.setattr(ui,'_settings',lambda:(object(),True))
     monkeypatch.setattr(provider,'request_json',lambda *args,**kwargs:dict(route='portfolio',updates=[]))
     a=app()
-    assert all('나라호' not in title+question and '실내' not in title+question for title,question in ui.EXAMPLES)
+    from clicomap.dashboard.policy_workbench import EXAMPLES
+
+    assert all('나라호' not in title+question and '실내' not in title+question for group in EXAMPLES.values() for title,question in group)
     submit(a,'NOx 최소100kg을 가장 적은 공공지원금으로 달성해줘')
     assert a.session_state['cw_state']['fields']['nox_minimum_tonnes']==.1
     main=list(a.main)

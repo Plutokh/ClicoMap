@@ -126,12 +126,14 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
     short_days,short_issue=short_period(t)
     if short_days is not None:fields['days']=short_days
     if short_issue:fields.pop('days',None);issues.append(short_issue)
-    n=_num(t,r'(?:향후\s*|앞으로\s*|기간\s*)?(-?\d+)\s*년\s*(?:간|동안|비교|투자|계획|예산|으로|$)')
-    if n is None:n=_num(t,r'(?:향후|앞으로|기간)\s*(-?\d+)\s*년')
-    if n is None:n=_num(t,r'기간\s*(?:은|는|이|가|을|를)?\s*(-?\d+)\s*년(?:이야|입니다|이에요|예요|이요|으로|간|동안|$)')
+    years_text=re.sub(r'(?<!\d)\d+\s*년\s*(?:전체|동안|간)?\s*(?:은|는|이|가)?\s*(?:아니라|아니고|말고)\s*', ' ', t)
+    n=_num(years_text,r'(?:향후\s*|앞으로\s*|기간\s*)?(-?\d+)\s*년\s*(?:간|동안|비교|투자|계획|예산|으로|$)')
+    if n is None:n=_num(years_text,r'(?:향후|앞으로|기간)\s*(-?\d+)\s*년')
+    if n is None:n=_num(years_text,r'기간\s*(?:은|는|이|가|을|를)?\s*(-?\d+)\s*년(?:이야|입니다|이에요|예요|이요|으로|간|동안|$)')
     if n is not None and abs(n)<100:fields['years']=n
     if 'years' not in fields:
-        value=natural_years(t)
+        value=natural_years(years_text)
+        if value is None and years_text!=t and re.search(r'(?:내년|올해)\s*한\s*해\s*(?:예산|사업비|동안)',years_text):value=1
         if value is not None:fields['years']=value
     if re.search(r'장기|전기차|전기버스|산업\s*저감시설|시설\s*투자',t):fields['group']='long'
     elif re.search(r'단기|차량.*(?:규제|제한)|통행.*규제|가동\s*조정|이틀|사흘',t):fields['group']='short'
@@ -245,7 +247,7 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
       'policy_cadr':r'(?:대안|교체|후|신규)\s*CADR\s*(-?[\d,.]+)',
       'base_power_w':r'(?:기준|기존)\s*전력\s*(-?[\d,.]+)', 'policy_power_w':r'(?:대안|신규)\s*전력\s*(-?[\d,.]+)',
       'tariff':r'(?:전력단가|전기요금|단가)\s*(-?[\d,.]+)\s*원',
-      'quantity':r'(?:사용량|용제|도료)\s*(-?[\d,.]+)\s*(?:L|리터|kg)',
+      'quantity':r'(?:사용량|용제|도료)\s*(?:연간?|한\s*해에)?\s*(-?[\d,.]+)\s*(?:L|리터|kg)',
       'base_content':r'(?:기준|기존|전)\s*(?:함유량|함유|VOC)?\s*(-?[\d,.]+)\s*(?:g/L|질량%)',
       'policy_content':r'(?:대안|신규|후)\s*(?:함유량|함유|VOC)?\s*(-?[\d,.]+)\s*(?:g/L|질량%)',
       'base_airborne':r'(?:기준|기존|전)\s*(?:공기)?배출(?:분율|률)\s*(-?[\d,.]+)\s*%',
@@ -255,7 +257,7 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         if v is not None:fields[key]=v
     sided_quantity=False
     for key,role in [('base_quantity','기준|기존'),('policy_quantity','대안|신규')]:
-        matches=list(re.finditer(r'(?:'+role+r')\s*(?:도료\s*|용제\s*)?사용량\s*(?:은|는|을|를|:)?\s*(-?[\d,.]+)\s*(L|리터|kg)',t,re.I))
+        matches=list(re.finditer(r'(?:'+role+r')\s*(?:장비|제품|기기)?\s*(?:은|는|의)?\s*(?:(?:세탁)?용제|도료)?\s*(?:사용량)?\s*(?:은|는|을|를|:)?\s*(-?[\d,.]+)\s*(L|리터|kg)(?![A-Za-z/])',t,re.I))
         sided_quantity=sided_quantity or bool(matches)
         values={(float(m[1].replace(',','')),'kg' if m[2].lower()=='kg' else 'L') for m in matches}
         if len(values)>1:
@@ -267,6 +269,13 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         unit=re.search(patterns['quantity'],t,re.I)[0]
         fields['quantity_unit']='kg' if re.search('kg',unit,re.I) else 'L'
     if route=='voc' or re.search(r'도료|용제|도장|VOC\s*함유',t,re.I):
+        # A single literal "from X g/L to Y g/L" is an ordered pair.
+        # Keep explicitly labelled values and defer mixed or competing pairs.
+        pairs=list(re.finditer(r'(-?[\d,.]+)\s*(g\s*/\s*L|질량\s*%)\s*(?:에서|→)\s*(-?[\d,.]+)\s*\2\s*(?:으로|로|로부터|까지|(?=[,.?]|$))',t,re.I))
+        if len(pairs)==1:
+            match=pairs[0]
+            fields.setdefault('base_content',float(match[1].replace(',','')))
+            fields.setdefault('policy_content',float(match[3].replace(',','')))
         if re.search(r'(?<![A-Za-z])g\s*/\s*L',t,re.I) and re.search(r'질량\s*%',t):
             from .novice_language import InputIssue
             issues.append(InputIssue('기준·대안의 함유량 단위체계가 다릅니다. 한 값을 다른 단위로 자동 간주하지 않습니다. 같은 g/L 또는 질량% 체계로 각각의 사용량·함유량을 알려주세요.','voc_basis'))

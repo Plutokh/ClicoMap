@@ -19,12 +19,20 @@ def render(result):
         return
     values, history = st.tabs(['요청 연도 자료', '전체 사례와 시계열'])
     with values:
-        if result['metrics']:
+        tables = result['tables']
+        focus = fields.get('focus')
+        labels = {'contracts': '영월 교체·정비 계약금과 지급액', 'operating': '양평군 소각시설 운영·증설 결산',
+                  'observations': '양평 배출구 1번 연간 공표 평균'}
+        selected_table = labels.get(focus)
+        if selected_table in tables:
+            st.dataframe(tables[selected_table], hide_index=True, width='stretch', height=157)
+        elif result['metrics']:
             st.dataframe([dict(항목=row['label'], 값=row['value'], 단위=row['unit'], 근거=row['basis'])
-                          for row in result['metrics']], hide_index=True, width='stretch')
-        for label, rows in result['tables'].items():
-            with st.expander(label):
-                st.dataframe(rows, hide_index=True, width='stretch')
+                          for row in result['metrics']], hide_index=True, width='stretch', height=157)
+        with st.popover('다른 공개 표 보기'):
+            for label, rows in tables.items():
+                with st.expander(label):
+                    st.dataframe(rows, hide_index=True, width='stretch')
     with history:
         catalog = {case['id']: case for case in load()}
         cases = [catalog[case_id] for case_id in result['document']['case_ids']]

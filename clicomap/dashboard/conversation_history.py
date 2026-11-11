@@ -21,7 +21,7 @@ from clicomap.assistant.conversation_state import result_revision
 STATE_KEYS = frozenset(('messages','fields','route','clarification','result','revision',
     'history','question','interpreter','extraction','extraction_history',
     'pending_recheck','pending_cost','pending_fixed_quantity','explanation','explanation_only_scope',
-    'forecast_context','forecast_policy','result_revision','policy_tradeoff'))
+    'forecast_context','forecast_policy','result_revision','policy_tradeoff','scope_guidance'))
 
 
 def save_signature(thread, state, reviews):

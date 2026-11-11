@@ -41,6 +41,7 @@ def _valid_updates(patch,regions,blocked=()):
 def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     s=deepcopy(state or new_state())
     s.pop('policy_tradeoff',None)
+    previous_guidance=s.pop('scope_guidance',None)
     if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
     text=text.strip();today=today or date.today().isoformat();date.fromisoformat(today)
     old=s.get('result')
@@ -253,6 +254,9 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
         route=old_route;patch.pop('policy',None)
     unparsed_followup=bool(old_route and route is None and not patch and not fresh and text not in choices)
     if unparsed_followup:route=old_route
+    if previous_guidance and not fresh and old_route in ('help',None,'specialist') and route=='comparison' and not patch.get('policy'):
+        if re.match(r'^\s*(?:그럼\s*|아니[요, ]*|이번엔\s*)?(?:\d+\s*년|내년|올해|기간|예산|비용|대상\s*지역)',text):
+            route=old_route
     from .vehicle_policy_intake import explicit_selection
     resolving_vehicle_scope=('vehicle_scope' in old_fields.get('unmodeled_conditions','').split('|') and explicit_selection(text))
     changed=(old_route is not None and route!=old_route and not resolving_vehicle_scope) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
@@ -465,6 +469,22 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
             decision['prompt']+=' 원래 기준의 판정과 별도로 재정상 지원 물량만 검토할 수도 있습니다.'
         s['clarification']=decision
         return _say(s,note+decision['prompt'])
+    if route in ('help', None, 'specialist'):
+        from .policy_navigation import guidance
+
+        previous_scope=None if fresh else previous_guidance
+        scoped=guidance(text,previous_scope,region_known=bool(f.get('region')))
+        if scoped:
+            if 'budget_million' not in f and scoped['purpose']=='예산·실행 가능성':
+                from .extraction_grounding import find_money, money_amounts
+
+                if len(set(money_amounts(text)))==1 and (amount:=find_money(text,r'(?:대기질\s*)?사업비(?:가)?')) is not None and amount>=0:
+                    f['budget_million']=amount
+                    s['extraction']['local_updates']['budget_million']=amount
+                    s['extraction']['applied_fields']['budget_million']=amount
+            s['scope_guidance']=scoped
+            s['clarification']=dict(prompt=scoped['prompt'],choices=[],reason='대상과 자료가 일치하는 범위에서 계산할 수 있습니다.')
+            return _say(s,note+scoped['answer'])
     if unparsed_followup and not patch:
         prompt=prior_prompt or '현재 조건은 유지했습니다. 바꾸려는 조건이나 확인할 결과를 조금 더 구체적으로 알려주세요.'
         s['clarification']=dict(prompt=prompt,choices=prior_choices,reason='뜻이 분명하지 않은 후속 문장 때문에 이전 조건을 지우거나 같은 결과를 새로 계산하지 않습니다.')
@@ -514,7 +534,10 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_r
     from .industrial_reference_question import try_respond as industry_reference
     industrial=industry_reference(state,text.strip())
     if industrial is not None:return industrial
-    if (state or {}).get('route') in ('industry_reference', 'incinerator_reference'):
+    from .stack_mass_question import try_respond as stack_mass
+    stack=stack_mass(state,text.strip())
+    if stack is not None:return stack
+    if (state or {}).get('route') in ('industry_reference', 'incinerator_reference', 'stack_mass'):
         state=deepcopy(state)
         state.update(route=None,fields={},clarification=None)
     from .policy_explanations import classify,mixed,render,explain_only,VERSION

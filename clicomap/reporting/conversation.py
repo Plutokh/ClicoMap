@@ -50,9 +50,10 @@ def exports(result):
         writer.writerow(['항목','값','단위','구분'])
         for row in result['metrics']:
             writer.writerow(safe([row['label'],row['value'],row['unit'],row['basis']]))
-        if result['kind'] in ('industry_reference', 'incinerator_reference'):
+        if result['kind'] in ('industry_reference', 'incinerator_reference', 'stack_mass'):
             extra=''
-            table_basis = '공표 관측·지급 기록' if result['kind'] == 'incinerator_reference' else '공개자료와 가동조건'
+            table_basis = {'incinerator_reference': '공표 관측·지급 기록', 'industry_reference': '공개자료와 가동조건',
+                           'stack_mass': '질문 입력으로 계산'}[result['kind']]
             for title,data in result['tables'].items():
                 if data:extra+='<h2>'+esc(title)+'</h2>'+table(data,list(data[0]))
                 for row in data:writer.writerow(safe([title,json.dumps(row,ensure_ascii=False),'',table_basis]))

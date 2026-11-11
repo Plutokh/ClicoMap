@@ -111,7 +111,32 @@ def _yangpyeong(years):
                      '양평군 소각시설 운영·증설 결산': settlement_rows}, sources, limit, available
 
 
-def build(sites, years, question, *, daily=None, annual=None):
+def _focus(sites, years, focus, tables, sources, sentences):
+    if focus == 'contracts' and '영월' in sites:
+        records = [r for r in payments.load()['records'] if int(r['signed'][:4]) in years]
+        by_id = {r['id']: r['source']['url'] for r in yeongwol.load()['verified_projects']}
+        rows = [dict(구분=payments.LABELS[r['scope']], 항목=r['label'], 계약일=r['signed'],
+                     계약금_원=r['contracted_krw'], 계약기간_누적지급_원=r['paid_krw'], 출처=by_id[r['id']]) for r in records]
+        if not rows:
+            return ['선택한 연도의 교체·정비 계약을 확인하지 못했습니다.']
+        tables['영월 교체·정비 계약금과 지급액'] = rows
+        sources.extend(_source(row['항목'], row['출처']) for row in rows)
+        return [f"{label} 확인 계약금 {sum(row['계약금_원'] for row in rows if row['구분'] == label):,}원, "
+                f"해당 계약 누적 지급액 {sum(row['계약기간_누적지급_원'] for row in rows if row['구분'] == label):,}원입니다."
+                for label in dict.fromkeys(row['구분'] for row in rows)]
+    if focus == 'operating' and '양평' in sites:
+        records = tables.get('양평군 소각시설 운영·증설 결산', [])
+        if records:
+            return [f"양평 소각시설 운영 결산은 {row['회계연도']}년 실제 지출 {row['운영_실제지출_원']:,}원입니다. 증설 공사비와 별도입니다." for row in records]
+        return ['선택한 연도의 양평 소각시설 운영 결산을 확인하지 못했습니다.']
+    if focus == 'observations' and '양평' in sites:
+        return ['양평 자료는 같은 배출구에서 공표한 연간 평균끼리 비교합니다. 이 기록으로 정비일 전후의 일별 차이는 확인할 수 없습니다.']
+    if focus == 'sources':
+        return ['조회 연도는 자료의 대상 기간입니다. 결산 원표 쪽수와 공표 항목은 아래 표에서 확인할 수 있습니다. 수집일을 별도로 확인할 수 없는 원문에는 날짜를 덧붙이지 않았습니다.']
+    return sentences
+
+
+def build(sites, years, question, *, daily=None, annual=None, focus=None):
     if not sites or len(sites) != len(set(sites)) or set(sites) - CASES.keys():
         raise ValueError('공개 자료에서 조회할 소각시설을 확인해 주세요.')
     if not years or years != sorted(set(years)) or any(type(year) is not int or not 1900 <= year <= 2099 for year in years):
@@ -216,6 +241,11 @@ def build(sites, years, question, *, daily=None, annual=None):
     title = label+' 소각시설 · 공개 실적과 감축 근거'
     if sites == ['청주'] and annual is not None and annual['priority']:
         title = '청주 소각시설 · 연간 처리량과 유지관리비'
+    if focus is not None:
+        if focus not in ('contracts', 'operating', 'observations', 'sources'):
+            raise ValueError('조회할 소각시설 자료 항목을 확인해 주세요.')
+        fields['focus'] = focus
+        sentences = _focus(sites, years, focus, tables, sources, sentences)
     result = dict(kind=KIND, title=title,
                   summary=' '.join(sentences if sites == ['청주'] else [*sentences, *limits]), metrics=metrics, inputs=inputs,
                   rows=[], tables=tables, limitations=limits, document=document,
@@ -227,5 +257,5 @@ def build(sites, years, question, *, daily=None, annual=None):
 def validate_result(result):
     request = result['adapter_request']
     fields = request['fields']
-    if build(fields['sites'], fields['years'], request['question'], daily=fields.get('daily'), annual=fields.get('annual')) != result:
+    if build(fields['sites'], fields['years'], request['question'], daily=fields.get('daily'), annual=fields.get('annual'), focus=fields.get('focus')) != result:
         raise ValueError('소각시설 공개 실적과 계산 기록이 일치하지 않습니다.')
