@@ -20,7 +20,7 @@
 
 ## 화면과 재현
 
-모형 검증의 일반 LLM 비교 탭에 전체 점수와 문항별 대조를 추가했다. 문항별 화면에는 입력 관측과 세 방식의 예측, 실제 다음날 농도를 함께 표시한다. 고농도일만 추려서 놓침을 확인할 수 있다. 입력 원문·답안 원문·24문항의 관측과 예측 CSV를 다운로드할 수 있다.
+모형 검증의 첫 화면은 서비스가 채택한 결합 모형의 성능을 보여준다. 일반 LLM 시험의 전체 점수와 문항별 대조는 연구 비교 탭에서 확인할 수 있다. 문항별 화면에는 입력 관측과 세 방식의 예측, 실제 다음날 농도를 함께 표시한다. 고농도일만 추려서 놓침을 확인할 수 있다. 입력 원문·답안 원문·24문항의 관측과 예측 CSV를 다운로드할 수 있다.
 
 ```powershell
 .\.venv-policy\Scripts\python.exe scripts/research/prepare_llm_policy_benchmark.py --replies data/model_comparison/2026-11-11/external-replies.json --output tmp/llm-comparison-reproduced
