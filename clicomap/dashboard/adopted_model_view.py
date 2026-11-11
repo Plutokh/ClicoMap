@@ -95,12 +95,19 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
     except (OSError, ValueError, KeyError, TypeError):
         may = None
     scopes = ['전국 요약', '지역별 관측 대조']
+    if show_months:
+        scopes.append('고농도 이탈 사례')
     if may is not None:
         scopes.extend(['서울 월별 대조', '서울 5월 검증'])
-    switch, settings = st.columns([3, 2], vertical_alignment='center')
+    switch, settings = (st, st) if show_months else st.columns([3, 2], vertical_alignment='center')
     scope = switch.segmented_control('검증 범위', scopes, default='전국 요약',
                                      required=True, label_visibility='collapsed', key='adopted_validation_scope')
     holdout = holdout_rows(forecasts, protocol)
+    if scope == '고농도 이탈 사례':
+        from .adopted_high_events_view import render as render_events
+
+        render_events(holdout, region_names or {}, evaluation['files']['forecast_days.parquet'])
+        return
     if scope == '서울 월별 대조' and may is not None:
         from .adopted_season_view import render_monthly
 

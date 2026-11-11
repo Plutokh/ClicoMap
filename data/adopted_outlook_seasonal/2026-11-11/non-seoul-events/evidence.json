@@ -1,0 +1,24 @@
+{
+  "trace_sha256": "579cadd0c768b1da6a161425fdaf749c3c97affe0e1337179cc175945bd7e2c6",
+  "protocol_sha256": "74b2a987d6dcbb18be6d938e696b8eb73e1cd76af7841b3f4cf2c02450b38a42",
+  "notices": {
+    "2026-01-15": {
+      "province": "41",
+      "region": "경기 중부권",
+      "issued": "1월 15일 16시",
+      "concentration": 78,
+      "publisher": "수원시",
+      "url": "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1042&seq=20260115162656966",
+      "source_sha256": "f5c479293c7035517d2ced57e73026ccab4aefd349c28a763ef7d00d8e8f484c"
+    },
+    "2026-03-24": {
+      "province": "47",
+      "region": "경북 동남권",
+      "issued": "3월 24일 24시",
+      "concentration": 81,
+      "publisher": "경북 보건환경연구원",
+      "url": "https://www.gb.go.kr/Sub/open_contents/section/inhen/page.do?BD_CODE=inhen_notice_A&B_LEVEL=0&B_NUM=260572501&B_STEP=260572500&Start=20&V_NUM=1329&cmd=2&mnu_uid=5271",
+      "source_sha256": "d15c9a04b50bcd430d154a2953053575c50ccf66395ba816ae5feb021ec7ef33"
+    }
+  }
+}
