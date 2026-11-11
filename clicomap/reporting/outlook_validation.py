@@ -76,9 +76,9 @@ def threshold_summary(rows):
     }
 
 
-def monthly_seoul_scores(holdout, may):
+def monthly_seoul_scores(holdout, may, summer=None):
     seoul = holdout.loc[holdout.region.isin(may.region.unique())]
-    periods = pd.concat([seoul, may], ignore_index=True)
+    periods = pd.concat([seoul, may, summer], ignore_index=True)
     return [{'period': month, **threshold_summary(rows)}
             for month, rows in periods.groupby(periods.date.dt.strftime('%Y-%m'))]
 

@@ -4,7 +4,7 @@ import streamlit as st
 
 from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.pm_outlook import load_outlook
-from clicomap.data_access.pm_outlook_seasonal import load_may
+from clicomap.data_access.pm_outlook_seasonal import load_may, load_summer
 from clicomap.reporting.outlook_validation import (
     holdout_rows, monthly_csv, national_range_summary, regional_daily, regional_range_summary, threshold_summary,
 )
@@ -96,16 +96,25 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
         may = None
     scopes = ['전국 요약', '지역별 관측 대조']
     if may is not None:
-        scopes.append('서울 5월 검증')
+        scopes.extend(['서울 월별 대조', '서울 5월 검증'])
     switch, settings = st.columns([3, 2], vertical_alignment='center')
     scope = switch.segmented_control('검증 범위', scopes, default='전국 요약',
                                      required=True, label_visibility='collapsed', key='adopted_validation_scope')
+    holdout = holdout_rows(forecasts, protocol)
+    if scope == '서울 월별 대조' and may is not None:
+        from .adopted_season_view import render_monthly
+
+        try:
+            summer = load_summer(may[0], may[1])
+        except (OSError, ValueError, KeyError, TypeError):
+            summer = None
+        render_monthly(holdout, may[0], summer)
+        return
     if scope == '서울 5월 검증' and may is not None:
         from .adopted_season_view import render as render_may
 
-        render_may(*may, holdout_rows(forecasts, protocol))
+        render_may(*may)
         return
-    holdout = holdout_rows(forecasts, protocol)
     if scope == '지역별 관측 대조':
         names = {code: (region_names or {}).get(code, code) for code in holdout.region.unique()}
         codes = sorted(names, key=names.__getitem__)

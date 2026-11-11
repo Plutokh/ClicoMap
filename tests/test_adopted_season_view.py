@@ -1,3 +1,7 @@
+import csv
+from io import StringIO
+import json
+
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -6,7 +10,7 @@ from clicomap.dashboard.adopted_season_view import high_event_days
 from clicomap.data_access import pm_outlook_seasonal
 from clicomap.data_access.paths import DataPaths
 from clicomap.data_access.pm_outlook import load_outlook
-from clicomap.reporting.outlook_validation import holdout_rows, monthly_seoul_scores
+from clicomap.reporting.outlook_validation import holdout_rows, monthly_csv, monthly_seoul_scores, threshold_summary
 
 
 def test_may_data_is_bound_to_the_same_model_and_corroborated_weather():
@@ -66,9 +70,18 @@ def test_adopted_view_exposes_the_seasonal_miss_with_its_daily_evidence():
     assert any('05월 02일' in m.value and '25개 구가 예상 상한' in m.value and '45.8' in m.value for m in app.markdown)
     assert any('과거 농도 -1.42' in item.value and '전날 기상 -2.13' in item.value for item in app.markdown)
     assert any('35 µg/m³ 초과 관측' in item.value and '0/25건' in item.value for item in app.markdown)
+    assert len(app.get('plotly_chart')) == 1 and len(app.get('download_button')) == 2
+
+    app.get('button_group')[0].set_value('서울 월별 대조').run()
+    assert not app.exception
     monthly = app.dataframe[0].value
-    assert monthly['35 초과 범위 포함'].tolist() == ['34/69건', '170/187건', '317/319건', '74/74건', '0/25건']
-    assert len(app.get('plotly_chart')) == 1 and len(app.get('download_button')) == 3
+    assert monthly['35 초과 범위 포함'].tolist() == [
+        '34/69건', '170/187건', '317/319건', '74/74건', '0/25건', '해당 관측 없음', '해당 관측 없음',
+    ]
+    assert monthly['전체 범위 포함률'].tolist()[-2:] == ['94.5%', '93.9%']
+    assert any('1,437/1,525건 (94.2%)' in item.value for item in app.markdown)
+    assert any('35 µg/m³ 초과 관측이 0건' in item.value for item in app.caption)
+    assert len(app.get('download_button')) == 2
 
 
 def test_seoul_monthly_comparison_uses_the_same_region_set_and_no_overlapping_days():
@@ -81,3 +94,39 @@ def test_seoul_monthly_comparison_uses_the_same_region_set_and_no_overlapping_da
     assert [month['high_point'] for month in months][-1] == 0
     assert [month['high_dates'] for month in months] == [3, 10, 19, 6, 1]
     assert [month['mae'] for month in months][-1] < min(month['mae'] for month in months[:-1])
+
+
+def test_summer_uses_the_same_model_and_complete_observation_dates(tmp_path, monkeypatch):
+    paths = DataPaths.from_environment()
+    forecasts, _, evaluation = load_outlook(paths)
+    may, study, _ = pm_outlook_seasonal.load_may(evaluation, paths)
+    summer = pm_outlook_seasonal.load_summer(may, study)
+    assert len(summer) == 1525 and summer.date.nunique() == 61 and summer.region.nunique() == 25
+    summary = threshold_summary(summer)
+    assert (summary['within'], summary['high'], summary['high_dates']) == (1437, 0, 0)
+    assert summary['mae'] == pytest.approx(4.03099615159)
+    months = monthly_seoul_scores(holdout_rows(forecasts, evaluation['protocol']), may, summer)
+    rows = list(csv.DictReader(StringIO(monthly_csv(months).decode('utf-8-sig'))))
+    assert [row['period'] for row in rows] == [f'2026-0{i}' for i in range(1, 8)]
+    assert [row['observed'] for row in rows][-2:] == ['750', '775']
+
+    source = pm_outlook_seasonal.BUNDLE/'summer'
+    alternate = tmp_path/'summer'
+    alternate.mkdir()
+    for file in ('evaluation.json', 'weather-evidence.json', 'validation-protocol.json'):
+        text = (source/file).read_bytes().replace(b'\r\n', b'\n')
+        (alternate/file).write_bytes(text.replace(b'\n', b'\r\n'))
+    ledger = alternate/'forecast-ledger.parquet'
+    ledger.write_bytes((source/ledger.name).read_bytes())
+    monkeypatch.setattr(pm_outlook_seasonal, 'BUNDLE', tmp_path)
+    assert len(pm_outlook_seasonal.load_summer(may, study)) == 1525
+    ledger.write_bytes(b'drift')
+    with pytest.raises(ValueError, match='변경'):
+        pm_outlook_seasonal.load_summer(may, study)
+
+    manifest = alternate/'evaluation.json'
+    altered = json.loads(manifest.read_text(encoding='utf-8'))
+    altered['inference']['context_days'] = 95
+    manifest.write_text(json.dumps(altered), encoding='utf-8')
+    with pytest.raises(ValueError, match='연결'):
+        pm_outlook_seasonal.load_summer(may, study)

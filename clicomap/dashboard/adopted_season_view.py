@@ -30,7 +30,38 @@ def event_figure(days):
     return style_fig(chart)
 
 
-def render(rows, study, trace, holdout):
+def render_monthly(holdout, may, summer):
+    months = monthly_seoul_scores(holdout, may, summer)
+    end_month = int(months[-1]['period'][-2:])
+    st.caption(f'다음날 PM2.5 검증 · 같은 서울 25개 구 · 2026년 1–{end_month}월')
+    if summer is None:
+        st.info('6–7월 검증 자료를 확인할 수 없어 1–5월 자료를 표시합니다.')
+    else:
+        recent = threshold_summary(summer)
+        st.markdown(f'**6~7월** · 평균 절대오차 **{recent["mae"]:.2f} µg/m³** · '
+                    f'예상 범위에 **{recent["within"]:,}/{recent["observed"]:,}건 '
+                    f'({recent["within"]/recent["observed"]:.1%})** 포함')
+        if not recent['high']:
+            st.caption('6~7월에는 35 µg/m³ 초과 관측이 0건이어서 해당 농도에서의 성능은 평가할 수 없습니다.')
+    st.dataframe([{'월': month['period'], '유효 관측': month['observed'],
+                   '평균 절대오차 (µg/m³)': f'{month["mae"]:.2f}' if month['observed'] else '관측 없음',
+                   '전체 범위 포함률': f'{month["within"]/month["observed"]:.1%}' if month['observed'] else '관측 없음',
+                   '35 초과 범위 포함': f'{month["high_within"]}/{month["high"]}건' if month['high'] else '해당 관측 없음',
+                   '35 초과 날짜 수': month['high_dates']} for month in months],
+                 width='stretch', hide_index=True)
+    local_period = f'5–{end_month}월' if end_month > 5 else '5월'
+    st.caption(f'관측은 1–4월 에어코리아, {local_period} 서울시 잠정 자료입니다. '
+               '두 자료는 집계 정밀도가 다릅니다. 날짜 수는 여러 구에서 같은 날 초과했을 때 한 번만 셉니다.')
+    with st.popover('서울 검증 자료 다운로드'):
+        st.download_button(f'서울 1~{end_month}월 월별 검증 CSV', monthly_csv(months), 'outlook-validation-seoul-monthly.csv',
+                           'text/csv', key='cw_adopted_seoul_monthly_csv', on_click='ignore')
+        if summer is not None:
+            st.download_button('서울 6~7월 일별 검증 CSV', summer.to_csv(index=False).encode('utf-8-sig'),
+                               'outlook-validation-seoul-summer-daily.csv', 'text/csv',
+                               key='cw_adopted_seoul_summer_csv', on_click='ignore')
+
+
+def render(rows, study, trace):
     scores = regional_range_summary(rows.join(range_flags(rows)))
     n, high = scores['observed'], scores['high']
     if not n:
@@ -59,18 +90,6 @@ def render(rows, study, trace, holdout):
         st.plotly_chart(event_figure(days), theme=None, width='stretch', key='cw_adopted_may_events',
                         config={'displayModeBar': False})
     st.caption('고농도는 각 구의 학습기간 상위 20% 기준 초과입니다. 같은 날 여러 구의 관측은 함께 움직일 수 있습니다.')
-    with st.popover('같은 서울 25개 구 월별 대조', width='stretch'):
-        months = monthly_seoul_scores(holdout, rows)
-        st.dataframe([{'월': month['period'], '유효 관측': month['observed'],
-                       '평균 절대오차 (µg/m³)': f'{month["mae"]:.2f}' if month['observed'] else '관측 없음',
-                       '전체 범위 포함률': f'{month["within"]/month["observed"]:.1%}' if month['observed'] else '관측 없음',
-                       '35 초과 범위 포함': f'{month["high_within"]}/{month["high"]}건' if month['high'] else '해당 관측 없음',
-                       '35 초과 날짜 수': month['high_dates']} for month in months],
-                     width='stretch', hide_index=True)
-        st.caption('같은 모형과 서울 25개 구를 사용해 월별로 대조했습니다. 관측은 1~4월 에어코리아, '
-                   '5월 서울시 잠정 자료이며 집계 정밀도가 다릅니다. 35 초과 관측은 같은 날 여러 구에서 발생할 수 있습니다.')
-        st.download_button('서울 1~5월 월별 검증 CSV', monthly_csv(months), 'outlook-validation-seoul-monthly.csv',
-                           'text/csv', key='cw_adopted_seoul_monthly_csv', on_click='ignore')
     with st.popover('5월 검증 기준과 자료'):
         mean = trace.mean()
         st.markdown(f'**5월 2일 중심 예측 계산 · 25개 구 평균**  \n'
