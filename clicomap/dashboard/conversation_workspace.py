@@ -383,7 +383,8 @@ def _open_specialist():
 
 
 def _open_forecast_models():
-    st.session_state.update(cw_next_view='내일 농도',outlook_compare_view='미세조정 검토',outlook_open_models=True)
+    st.session_state.update(cw_next_view='내일 농도',outlook_tab='채택 모형 검증',
+                            outlook_compare_view='미세조정 검토',outlook_open_models=True)
 
 
 def _verified_exports(result):

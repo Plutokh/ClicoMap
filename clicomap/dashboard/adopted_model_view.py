@@ -90,19 +90,25 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
     protocol = evaluation['protocol']
     adopted = evaluation['by_period']['all']['hybrid']
     start, end = protocol['evaluation_start'], protocol['evaluation_end']
+    paths = DataPaths.from_environment()
     try:
-        may = load_may(evaluation, DataPaths.from_environment())
+        may = load_may(evaluation, paths)
     except (OSError, ValueError, KeyError, TypeError):
         may = None
     scopes = ['전국 요약', '지역별 관측 대조']
     if show_months:
         scopes.append('고농도 이탈 사례')
     if may is not None:
-        scopes.extend(['서울 월별 대조', '서울 5월 검증'])
+        scopes.extend(['다른 기간 검증', '서울 월별 대조', '서울 5월 검증'])
     switch, settings = (st, st) if show_months else st.columns([3, 2], vertical_alignment='center')
     scope = switch.segmented_control('검증 범위', scopes, default='전국 요약',
                                      required=True, label_visibility='collapsed', key='adopted_validation_scope')
     holdout = holdout_rows(forecasts, protocol)
+    if scope == '다른 기간 검증':
+        from .adopted_reliability_view import render_extension
+
+        render_extension(evaluation, may, region_names or {})
+        return
     if scope == '고농도 이탈 사례':
         from .adopted_high_events_view import render as render_events
 
@@ -134,7 +140,7 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
             region = settings.selectbox('검증 지역', codes, index=codes.index(default) if default in codes else 0,
                                         format_func=names.__getitem__, label_visibility='collapsed',
                                         key='adopted_validation_region')
-        if show_months:
+        if show_months or fixed_region is not None:
             from .adopted_local_season_view import render_if_available
 
             if render_if_available(evaluation, region, names.get(region, region), regional_figure):
@@ -162,14 +168,17 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
                f'범위 밖 관측은 상한 초과 {totals["above"]:,}건, 하한 미만 {totals["below"]:,}건')
     threshold = threshold_summary(holdout)
     if threshold['high']:
-        st.markdown(f'**PM2.5 35 µg/m³ 초과 관측 {threshold["high"]:,}건** 중 '
-                    f'예상 범위에 든 것은 **{threshold["high_within"]:,}건**, '
-                    f'중심 예측이 35를 넘은 것은 **{threshold["high_point"]:,}건**입니다.')
+        high_count = threshold['high']
+        range_hits, point_hits = threshold['high_within'], threshold['high_point']
+        st.markdown(f'**PM2.5 35 µg/m³ 초과 관측 {high_count:,}건** 중 예상 범위에 든 것은 '
+                    f'**{range_hits:,}건 ({range_hits/high_count:.1%})**, '
+                    f'중심 예측으로 35 초과를 포착한 것은 **{point_hits:,}건 ({point_hits/high_count:.1%})**.')
     if may is not None:
         recent = threshold_summary(may[0])
         if recent['high']:
             st.caption(f'서울 5월에 35를 초과한 날짜는 총 {recent["high_dates"]}일이며, '
-                       f'해당 관측 {recent["high"]}건 중 예상 범위에 든 것은 {recent["high_within"]}건입니다.')
+                       f'해당 관측 {recent["high"]}건 중 예상 범위에 든 것은 {recent["high_within"]}건입니다. '
+                       '「다른 기간 검증」에서 지역별 결과를 확인할 수 있습니다.')
     months = monthly_scores(evaluation)
     if show_months:
         st.plotly_chart(monthly_figure(months), theme=None, width='stretch', key='cw_adopted_monthly_skill',
@@ -189,8 +198,8 @@ def render(evaluation, forecasts, *, show_months=False, region_names=None, prefe
                  f'관측은 35 이하였던 경우는 {threshold["false_high_point"]:,}건입니다. '
                  '35는 국내 PM2.5 일평균 예보 등급 경계를 참고했습니다. 이 검증에서는 소수점 관측을 그대로 사용합니다. '
                  '[에어코리아 예보 등급](https://www.airkorea.or.kr/web/dustForecast)')
-        st.write('이 검증은 과거 관측과 기상 재분석을 사용했습니다. 실시간 자료가 들어온 시각과 '
-                 '여름·가을의 동일 모형 성능은 추가 확인이 필요합니다.')
+        st.write('이 검증은 과거 관측과 기상 재분석을 사용했습니다. 실제 제공 시각 기준 성능과 '
+                 '8월 이후의 동일 모형 성능은 추가 확인이 필요합니다.')
         st.download_button('채택 모형 월별 검증 CSV', monthly_csv(months), 'adopted-outlook-monthly-validation.csv',
                            'text/csv', key='adopted_model_monthly_csv', on_click='ignore')
 

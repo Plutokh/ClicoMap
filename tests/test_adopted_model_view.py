@@ -44,7 +44,8 @@ def test_default_summary_exposes_measured_coverage_and_not_candidate_rankings():
     assert any('목표보다 4.7%p 낮았습니다' in item.value for item in app.caption)
     assert any('29.90' in item.value and '39.37' in item.value for item in app.markdown)
     assert any('32/250개' in item.value and '691건' in item.value and '3,801건' in item.value for item in app.caption)
-    assert any('4,186건' in item.value and '3,585건' in item.value and '1,895건' in item.value for item in app.markdown)
+    assert any('4,186건' in item.value and '3,585건 (85.6%)' in item.value
+               and '1,895건 (45.3%)' in item.value for item in app.markdown)
     assert any('809건' in item.value and '에어코리아 예보 등급' in item.value for item in app.markdown)
 
 
@@ -80,6 +81,23 @@ def test_region_can_be_changed_without_loading_a_different_model():
     assert any('99/120일 (82.5%)' in item.value for item in app.markdown)
     assert any('22/26일 (84.6%)' in item.value and '상한 초과 4일' in item.value for item in app.caption)
     assert len(app.get('plotly_chart')) == len(app.get('download_button')) == 1
+
+
+def test_later_period_exposes_failures_and_does_not_score_absent_high_days():
+    app = AppTest.from_string(
+        'from clicomap.dashboard.adopted_model_view import render_overview\nrender_overview()',
+        default_timeout=20,
+    ).run()
+    app.get('button_group')[0].set_value('다른 기간 검증').run()
+    assert not app.exception
+    table = app.dataframe[0].value.set_index('지역')
+    assert table.loc['서울 25개 구'].to_dict() == {
+        '예측·관측 짝': '2,297건', '평균 절대오차 (µg/m³)': '4.76', '전체 범위 포함': '88.7%',
+        '짝 중 35 초과 관측': '25건 · 1일', '35 초과 범위 포함': '0/25건', '35 초과 중심 포착': '0/25건',
+    }
+    assert table.loc['수원 팔달구', '35 초과 범위 포함'] == '0/1건'
+    assert table.loc['경주', '35 초과 범위 포함'] == '해당 관측 없음'
+    assert len(app.get('download_button')) == 1
 
 
 def test_missing_labels_stay_unscored_and_equal_bounds_are_included():
