@@ -280,6 +280,20 @@
       "evidence": "한국남부발전 월별 보고 배출량과 실제 발전량 공시",
       "role": "발전량·집약도·총배출의 변화 과정을 확인합니다. 연료 전환 기여는 추가 자료로 검증해야 합니다.",
       "source": "https://www.data.go.kr/data/15099713/fileData.do"
+    },
+    {
+      "id": "incheon_seogu_iot_2025",
+      "name": "인천 서구(2025년 당시) · 사업장 IoT 설치 지원",
+      "implementation": "2025년 1~12월 · 소규모 대기배출 사업장 측정기기 설치 지원 및 기술진단",
+      "public_budget_krw": {"국비": 328000000, "시비": 131200000, "구비": 131200000},
+      "public_paid_krw": 583794000,
+      "sites": {"신청": 149, "승인": 133, "준공·지급": 132},
+      "annual_ledger": {"total_krw": 714000000, "private_other_krw": 130000000},
+      "minimum_operating_years": 3,
+      "source": "https://www.seohae.go.kr/open_content/headman/sub/result/202504/4-5.pdf",
+      "source_pages": {"사업비·대상·지급": 1, "준공심사": 2, "연간 집행표": 3},
+      "source_sha256": "17c3a639b2c54a5628c9eb156b23362fac49b1a1ea52bde2aacfa867f61d6fdb",
+      "monitoring_source": "https://www.gimpo.go.kr/portal/contents.do?key=11200"
     }
   ]
 }

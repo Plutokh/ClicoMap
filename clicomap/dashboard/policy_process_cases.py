@@ -40,6 +40,11 @@ def render():
 
         render_shutdown()
         return
+    if case['id'] == 'incheon_seogu_iot_2025':
+        from .incheon_iot_case import render as render_iot
+
+        render_iot(case)
+        return
     if case['id'] == 'seoul_green_zone':
         from .seoul_green_zone_view import render as render_daily
 
