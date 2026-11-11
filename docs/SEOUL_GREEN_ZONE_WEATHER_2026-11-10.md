@@ -34,4 +34,4 @@
 .\.venv-policy\Scripts\python.exe scripts/research/reproduce_seoul_green_zone_weather.py --output tmp/seoul-green-zone-weather-reproduced.json
 ```
 
-기본 입력은 기존 일별 관측 파일과 로컬 ERA5 일별 재분석 parquet다. 기상 원자료와 parquet, 프로토콜, 관측 산출물의 해시를 기상 산출물에 기록한다. 화면은 작은 산출물만 사용하므로 재현용 parquet가 없어도 열린다.
+기본 입력은 기존 일별 관측 파일과 로컬 ERA5 일별 재분석 parquet다. 기상 원자료와 parquet, 프로토콜, 관측 산출물의 해시를 기상 산출물에 기록한다. JSON 텍스트 입력의 해시는 줄바꿈을 LF로 맞춘 UTF-8 내용으로 계산하며 원본 xlsx와 parquet의 해시는 파일 바이트를 사용한다. 화면은 작은 산출물만 사용하므로 재현용 parquet가 없어도 열린다.

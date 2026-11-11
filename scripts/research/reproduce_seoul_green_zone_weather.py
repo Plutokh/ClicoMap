@@ -119,8 +119,8 @@ def build(protocol_path, observations_path, weather_path):
                 placebo=contrast(daily, pairs, outcome, reference, 'placebo', 'before', minimum))
     weather_rows = {day: {feature: float(value) for feature, value in row.items()}
                     for day, row in weather.iterrows()}
-    return dict(protocol=protocol, protocol_sha256=sha256(protocol_path.read_bytes()).hexdigest(),
-                observations_sha256=sha256(observations_path.read_bytes()).hexdigest(),
+    return dict(protocol=protocol, protocol_sha256=sha256(protocol_path.read_text(encoding='utf-8').encode()).hexdigest(),
+                observations_sha256=sha256(observations_path.read_text(encoding='utf-8').encode()).hexdigest(),
                 weather_source=ERA5, weather_file_sha256=sha256(weather_path.read_bytes()).hexdigest(),
                 weather_raw_sha256=raw_digests, scales=scale, diagnostics=diagnostics,
                 pairs=pairs, weather=weather_rows, metrics=metrics)

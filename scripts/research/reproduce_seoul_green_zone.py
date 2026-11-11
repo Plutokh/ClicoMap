@@ -164,7 +164,8 @@ def build(protocol_path, raw):
             metrics[name][reference] = dict(main=comparison(timeline, groups, 'before', 'after', name in TRAFFIC),
                  placebo=comparison(timeline, groups, 'placebo', 'before', name in TRAFFIC))
     rows = timeline.reset_index().astype(object).where(pd.notna(timeline.reset_index()), None).to_dict('records')
-    return dict(protocol=protocol, protocol_sha256=digest(protocol_path), sources=sources, traffic_sites=selected,
+    return dict(protocol=protocol, protocol_sha256=sha256(protocol_path.read_text(encoding='utf-8').encode()).hexdigest(),
+                sources=sources, traffic_sites=selected,
                 air_sites=pd.concat(air_sites).drop_duplicates().to_dict('records'), metrics=metrics, daily=rows)
 
 

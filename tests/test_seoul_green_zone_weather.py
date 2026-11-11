@@ -25,7 +25,7 @@ def test_matching_uses_distinct_days_and_keeps_maximum_feasible_pairs():
 
 def test_pair_export_retains_outcomes_weather_and_validity():
     case, weather = view.load(), view.load_weather()
-    assert weather['observations_sha256'] == sha256(view.DATA.read_bytes()).hexdigest()
+    assert weather['observations_sha256'] == sha256(view.DATA.read_text(encoding='utf-8').encode()).hexdigest()
     assert len(weather['weather']) == 168
     rows = list(csv.DictReader(StringIO(view.export(view.weather_pair_rows(
         case, weather, 'traffic_hours', 'reference')).decode('utf-8-sig'))))
