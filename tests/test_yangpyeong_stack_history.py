@@ -41,3 +41,13 @@ def test_budget_rows_are_not_a_second_total():
     assert history.OPERATING_BUDGET['대기오염 방지 약품'] == (100_000_000, 135_600_000)
     assert history.OPERATING_TOTAL == (1_390_158_000, 2_206_600_000)
     assert all(sum(column) < total for column, total in zip(zip(*history.OPERATING_BUDGET.values()), history.OPERATING_TOTAL))
+
+
+def test_site_incineration_and_plant_disposal_have_different_boundaries():
+    rows, _ = history.load_sludge()
+    assert len(rows) == 84
+    assert history.INCINERATED_TONNES[2023] == 11_410
+    assert 2024 not in history.INCINERATED_TONNES
+    assert history.sludge_totals(rows, '2023-01', '2023-12')['disposed_t'] == 5246.36
+    season = history.sludge_totals(rows, '2023-12', '2024-03')
+    assert season == {'disposed_t': 1775.34, 'cost_krw': 271737060, 'cost_per_t': pytest.approx(153061.9825)}

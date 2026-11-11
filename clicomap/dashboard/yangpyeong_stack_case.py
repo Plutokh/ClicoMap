@@ -29,6 +29,37 @@ def _budget():
     st.link_button('양평군 2026년 1차 추경 예산서', history.BUDGET_SOURCE)
 
 
+def _operations():
+    try:
+        rows, extract = history.load_sludge()
+    except (OSError, ValueError):
+        st.info('양평 하수처리시설의 월별 처분 자료를 읽을 수 없습니다.')
+        return
+    st.caption('같은 부지의 두 집계 · 옥천면 경강로 1496')
+    st.dataframe([
+        {'연도': year,
+         '소각로 소각량 (톤)': history.INCINERATED_TONNES.get(year),
+         '하수처리장 처분량 (톤)': total['disposed_t'],
+         '하수처리장 처분비 (백만원)': total['cost_krw'] / 1e6}
+        for year in range(2019, 2026)
+        for total in [history.sludge_totals(rows, f'{year}-01', f'{year}-12')]
+    ], hide_index=True, width='stretch')
+    st.caption('군이 공개한 소각량은 소각로 전체 실적이며 2023년까지 확인했습니다. '
+               '월별 처분비와 처분량은 양평 하수처리장 1곳에서 집계한 값입니다.')
+    st.dataframe([
+        {'겨울 기간': f'{year}년 12월~{year + 1}년 3월',
+         '하수처리장 처분량 (톤)': total['disposed_t'],
+         '하수처리장 처분비 (백만원)': total['cost_krw'] / 1e6,
+         '평균 처분비 (원/톤)': round(total['cost_per_t']) if total['cost_per_t'] is not None else None}
+        for year in (2022, 2023, 2024)
+        for total in [history.sludge_totals(rows, f'{year}-12', f'{year + 1}-03')]
+    ], hide_index=True, width='stretch')
+    st.caption('기간별 평균 처분비는 처분비 합계를 처분량 합계로 나눴습니다. 가동 조정으로 늘거나 줄어든 비용을 구하려면 처분 방식별 실적과 정산 내역이 필요합니다.')
+    st.link_button('양평군 소각시설 운영 실적', history.INCINERATOR_SOURCE)
+    st.link_button('한국환경공단 월별 찌꺼기 처분 원자료', history.SLUDGE_SOURCE)
+    st.download_button('월별 하수찌꺼기 처분 CSV', extract, 'yangpyeong-sludge-disposal.csv', 'text/csv', on_click='ignore')
+
+
 def render():
     try:
         rows, extract = history.load()
@@ -49,7 +80,7 @@ def render():
                     key='cw_yangpyeong_stack_chart', config={'displayModeBar': False})
     st.caption('양평군은 제5차 계절관리제에 겨울철 월 1회 이상 가동을 멈추고 배출농도 관리기준을 강화했습니다. '
                '차트의 연도별 집계에는 계절관리제 기간이 섞여 있습니다.')
-    st.caption('정책 감축량을 구하려면 가동·정지 일시와 같은 시각의 농도·유량이 필요합니다.')
+    st.caption('2023년 소각로 처리량은 11,410톤입니다. 정책 감축량을 구하려면 가동·정지 일시와 같은 시각의 농도·유량이 필요합니다.')
 
     with st.popover('관측 원본과 계산 기준'):
         st.write('공표 최솟값·최댓값은 관측 범위입니다. 2025년 11월 2일 기준 공개 파일은 '
@@ -57,11 +88,15 @@ def render():
         st.write('총부유먼지와 유량의 단위는 공표 파일 표기를 따랐습니다. 질량 계산에는 '
                  '농도와 유량의 단위·산소 보정 기준을 맞추고 시간 구간별로 곱해 합산해야 합니다. '
                  '초미세먼지 배출량은 별도의 입경별 자료가 필요합니다.')
+        st.write('군 시설 페이지의 ‘2023년 기준자료’에 표시된 먼지·NOx·SOx·염화수소·CO 값은 '
+                 '공공데이터포털 파일의 2022년 평균과 일치합니다. 그래프에는 측정기간 열이 있는 포털 원자료를 사용했습니다.')
         st.dataframe([{'연도': row['year'], '평균': row['mean'], '최솟값': row['minimum'], '최댓값': row['maximum']}
                       for row in values], hide_index=True, width='stretch')
         st.link_button('공공데이터포털 관측 원본', history.SOURCE)
         st.link_button('양평군 계절관리제 이행 자료', history.POLICY_SOURCE)
         st.download_button('화면에 연결된 관측 CSV', extract, 'yangpyeong-outlet-1-summary.csv', 'text/csv', on_click='ignore')
 
+    with st.popover('소각량·월별 처분비'):
+        _operations()
     with st.popover('시설 운영 예산'):
         _budget()

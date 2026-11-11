@@ -2,7 +2,7 @@
 import csv
 from hashlib import sha256
 from io import StringIO
-from math import isfinite
+from math import fsum, isfinite
 from pathlib import Path
 
 
@@ -12,6 +12,13 @@ SOURCE_SHA256 = '929956849aa8dd74de8f3f4c33d05fe00ca21e47228340684576866c2fc30b7
 EXTRACT_SHA256 = '8a1b16c0756ce9042ee8c8d2f36629ac45d50e2da04d76debea66b515da68180'
 POLICY_SOURCE = 'https://www.yp21.go.kr/www/selectBbsNttView.do?key=1112&bbsNo=2&nttNo=278465'
 BUDGET_SOURCE = 'https://www.yp21.go.kr/site/www/download/cts4662_file00.pdf'
+INCINERATOR_SOURCE = 'https://www.yp21.go.kr/env/contents.do?key=2008'
+INCINERATOR_SOURCE_SHA256 = 'd45f55e94c90d77857d4140e775d1ea33c1110b17677ba2e504e6e7c7d0ba451'
+SLUDGE_SOURCE = 'https://www.hasudoinfo.or.kr/cms/lay1/WS10000008/program.do?viewType=sludge'
+SLUDGE_SOURCE_SHA256 = '23d7b26e34e8bdb38640354a5d582224454f1a9379548b090a5d77249346c6bd'
+SLUDGE_EXTRACT_SHA256 = 'f7569ad56002012b05da0d7583a09c3377601ad17fe87c8653e9e097903553b6'
+
+INCINERATED_TONNES = {2019: 10_597, 2020: 11_585, 2021: 12_100, 2022: 11_486, 2023: 11_410}
 
 # Column prefixes are the public portal's field names, including its unit notation.
 MEASURES = {
@@ -59,3 +66,21 @@ def series(rows, measure):
 
 def change_pct(previous, current):
     return 100 * (current - previous) / previous if previous > 0 else None
+
+
+def load_sludge():
+    extract = DATA.with_name('yangpyeong_sludge_disposal.csv').read_bytes().replace(b'\r\n', b'\n')
+    if sha256(extract).hexdigest() != SLUDGE_EXTRACT_SHA256:
+        raise ValueError('양평 하수처리시설 처분 자료의 식별값을 확인하지 못했습니다.')
+    rows = tuple(csv.DictReader(StringIO(extract.decode('utf-8-sig'))))
+    expected = tuple(f'{year}-{month:02d}' for year in range(2019, 2026) for month in range(1, 13))
+    if tuple(row['month'] for row in rows) != expected:
+        raise ValueError('양평 하수처리시설 처분 자료의 집계기간을 대조하지 못했습니다.')
+    return rows, extract
+
+
+def sludge_totals(rows, start, end):
+    period = [row for row in rows if start <= row['month'] <= end]
+    disposed = round(fsum(float(row['disposed_t']) for row in period), 3)
+    cost = sum(int(row['reported_cost_krw']) for row in period)
+    return dict(disposed_t=disposed, cost_krw=cost, cost_per_t=cost / disposed if disposed > 0 else None)
