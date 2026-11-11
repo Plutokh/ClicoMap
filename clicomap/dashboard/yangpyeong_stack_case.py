@@ -39,13 +39,14 @@ def _operations():
     st.dataframe([
         {'연도': year,
          '소각로 소각량 (톤)': history.INCINERATED_TONNES.get(year),
+         '소각로 유지관리비 (백만원)': history.INCINERATOR_MAINTENANCE_MILLION_KRW.get(year),
          '하수처리장 처분량 (톤)': total['disposed_t'],
          '하수처리장 처분비 (백만원)': total['cost_krw'] / 1e6}
         for year in range(2019, 2026)
         for total in [history.sludge_totals(rows, f'{year}-01', f'{year}-12')]
     ], hide_index=True, width='stretch')
-    st.caption('군이 공개한 소각량은 소각로 전체 실적이며 2023년까지 확인했습니다. '
-               '월별 처분비와 처분량은 양평 하수처리장 1곳에서 집계한 값입니다.')
+    st.caption('소각로 전체 소각량은 2024년까지, 유지관리비는 2021~2024년 실적을 확인했습니다. '
+               '하수처리장 1곳의 처분비는 별도 집계이며 소각로 유지관리비에 합산하지 않습니다.')
     st.dataframe([
         {'겨울 기간': f'{year}년 12월~{year + 1}년 3월',
          '하수처리장 처분량 (톤)': total['disposed_t'],
@@ -56,6 +57,8 @@ def _operations():
     ], hide_index=True, width='stretch')
     st.caption('기간별 평균 처분비는 처분비 합계를 처분량 합계로 나눴습니다. 가동 조정으로 늘거나 줄어든 비용을 구하려면 처분 방식별 실적과 정산 내역이 필요합니다.')
     st.link_button('양평군 소각시설 운영 실적', history.INCINERATOR_SOURCE)
+    for year, (report, row) in history.WASTE_REPORTS.items():
+        st.link_button(f'{year}년 전국 폐기물 통계 · 공공소각 {row}행', history.WASTE_SOURCE.format(report))
     st.link_button('한국환경공단 월별 찌꺼기 처분 원자료', history.SLUDGE_SOURCE)
     st.download_button('월별 하수찌꺼기 처분 CSV', extract, 'yangpyeong-sludge-disposal.csv', 'text/csv', on_click='ignore')
 
@@ -80,7 +83,10 @@ def render():
                     key='cw_yangpyeong_stack_chart', config={'displayModeBar': False})
     st.caption('양평군은 제5차 계절관리제에 겨울철 월 1회 이상 가동을 멈추고 배출농도 관리기준을 강화했습니다. '
                '차트의 연도별 집계에는 계절관리제 기간이 섞여 있습니다.')
-    st.caption('2023년 소각로 처리량은 11,410톤입니다. 정책 감축량을 구하려면 가동·정지 일시와 같은 시각의 농도·유량이 필요합니다.')
+    before, after = (history.INCINERATED_TONNES[year] for year in (2023, 2024))
+    activity_change = history.change_pct(before, after)
+    st.caption(f'소각로 처리량 {before:,.1f} → {after:,.1f}톤 ({activity_change:+.1f}%). '
+               '정책 감축량을 구하려면 가동·정지 일시와 같은 시각의 농도·유량이 필요합니다.')
 
     with st.popover('관측 원본과 계산 기준'):
         st.write('공표 최솟값·최댓값은 관측 범위입니다. 2025년 11월 2일 기준 공개 파일은 '

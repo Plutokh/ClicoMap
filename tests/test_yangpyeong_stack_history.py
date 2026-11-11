@@ -46,8 +46,10 @@ def test_budget_rows_are_not_a_second_total():
 def test_site_incineration_and_plant_disposal_have_different_boundaries():
     rows, _ = history.load_sludge()
     assert len(rows) == 84
-    assert history.INCINERATED_TONNES[2023] == 11_410
-    assert 2024 not in history.INCINERATED_TONNES
+    assert history.INCINERATED_TONNES[2023] == 11_410.2
+    assert history.INCINERATED_TONNES[2024] == 12_102.4
+    assert history.INCINERATOR_MAINTENANCE_MILLION_KRW[2024] == 2634
+    assert 2025 not in history.INCINERATED_TONNES
     assert history.sludge_totals(rows, '2023-01', '2023-12')['disposed_t'] == 5246.36
     season = history.sludge_totals(rows, '2023-12', '2024-03')
     assert season == {'disposed_t': 1775.34, 'cost_krw': 271737060, 'cost_per_t': pytest.approx(153061.9825)}
