@@ -58,6 +58,12 @@ def exports(result):
                 for row in data:writer.writerow(safe([title,json.dumps(row,ensure_ascii=False),'',table_basis]))
             for row in result['inputs']:writer.writerow(safe([row['label'],row['value'],row['unit'],row['basis']+' · '+row['source']]))
             html=html.replace('<h2>사용한 조건과 근거</h2>',extra+'<h2>사용한 조건과 근거</h2>',1)
+            doc = result['document']
+            if 'cheongju_extract_sha256' in doc:
+                method = '<p>'+esc(doc['method'])+'</p>'
+                links = ''.join('<li><a href="'+esc(source['url'])+'">'+esc(source['title'])+'</a></li>'
+                                for source in doc['source_snapshot']['sources'] if source['url'].startswith('https://'))
+                html = html.replace('<h2>해석 범위</h2>', method+'<ul>'+links+'</ul><h2>해석 범위</h2>', 1)
         if result['kind']=='voc' or result['kind']=='shore' and result.get('adapter_request',{}).get('fields',{}).get('shore_mode')=='load_scenario_v1':
             extra=''
             for title,data in result.get('tables',{}).items():

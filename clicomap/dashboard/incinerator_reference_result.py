@@ -9,6 +9,12 @@ def render(result):
     validate_result(result)
     st.subheader(result['title'])
     st.caption(result['summary'])
+    daily = result['adapter_request']['fields'].get('daily')
+    if result['document']['case_ids'] == ['cheongju_incinerator_days']:
+        from .cheongju_incinerator_case import render as render_daily
+
+        render_daily(daily, show_summary=False)
+        return
     values, history = st.tabs(['요청 연도 자료', '전체 사례와 시계열'])
     with values:
         if result['metrics']:
@@ -22,4 +28,4 @@ def render(result):
         cases = [catalog[case_id] for case_id in result['document']['case_ids']]
         selected = cases[0] if len(cases) == 1 else st.selectbox(
             '시설 선택', cases, format_func=lambda case: case['name'], key='cw_incinerator_site')
-        render_case(selected)
+        render_case(selected, daily=daily)

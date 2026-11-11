@@ -5,10 +5,11 @@ from clicomap.data_access import yangpyeong_stack_history as yangpyeong
 from clicomap.data_access import yeongwol_filter_payments as payments
 from clicomap.data_access import yeongwol_incinerator_activity as yeongwol
 from clicomap.planning.documents import fingerprint
+from . import cheongju_incinerator_evidence as cheongju
 
 
 KIND = 'incinerator_reference'
-CASES = {'영월': 'yeongwol_filter_payments_2021_2024', '양평': 'yangpyeong_stack_history'}
+CASES = {'영월': 'yeongwol_filter_payments_2021_2024', '양평': 'yangpyeong_stack_history', '청주': 'cheongju_incinerator_days'}
 DEFAULT_YEARS = (2023, 2024)
 
 
@@ -110,13 +111,20 @@ def _yangpyeong(years):
                      '양평군 소각시설 운영·증설 결산': settlement_rows}, sources, limit, available
 
 
-def build(sites, years, question):
+def build(sites, years, question, *, daily=None):
     if not sites or len(sites) != len(set(sites)) or set(sites) - CASES.keys():
         raise ValueError('공개 자료에서 조회할 소각시설을 확인해 주세요.')
     if not years or years != sorted(set(years)) or any(type(year) is not int or not 1900 <= year <= 2099 for year in years):
         raise ValueError('조회할 연도를 확인해 주세요.')
     metrics, tables, sources, limits, sentences = [], {}, [], [], []
     for site in sites:
+        if site == '청주':
+            _, detail, summary = cheongju.review(daily)
+            tables.update({title: rows for title, rows in detail.items() if rows})
+            sentences.extend(summary)
+            sources.append(_source('청주도시공사 소각장 일일대기질 원자료 · 2024년 12월~2025년 3월', cheongju.data.SOURCE))
+            limits.append(cheongju.LIMIT)
+            continue
         selected, detail, used, limit, available = (_yeongwol if site == '영월' else _yangpyeong)(years)
         metrics.extend(selected)
         tables.update({title: rows for title, rows in detail.items() if rows})
@@ -155,18 +163,34 @@ def build(sites, years, question):
         sentences.append(f'양평 소각시설 운영 실제 지출은 {expenses}입니다.')
     if settlements and re.search(r'증설|투자|사업비', question):
         limits.append('증설 지출란은 공란이며 예산현액 전액을 다음 해로 넘겨 결산상 해당 연도 지출을 0원으로 확인했습니다. 이월액은 연도별 새 지출에 포함하지 않습니다.')
-    if re.search(r'(?<!\d)(?:1[0-2]|0?[1-9])\s*월', question):
-        limits.append('요약은 연간 실적입니다. 월별 지급액과 처분 실적은 아래 표에서 해당 월을 확인할 수 있습니다.')
+    if sites != ['청주'] and re.search(r'(?<!\d)(?:1[0-2]|0?[1-9])\s*월', question):
+        limits.append('영월·양평 자료는 연간 실적으로 요약했습니다. 월별 지급액과 처분 실적은 아래 표에서 확인할 수 있습니다.' if daily
+                      else '요약은 연간 실적입니다. 월별 지급액과 처분 실적은 아래 표에서 해당 월을 확인할 수 있습니다.')
     label = '·'.join(sites)
     inputs = [_metric('시설', label, '', '질문에서 지정한 공개 사례'),
               _metric('조회 연도', ', '.join(map(str, years)), '년', '공표 자료의 집계 기간')]
     limits.append('지역 대기농도나 건강편익을 평가하려면 배출 변화와 함께 지역 관측·기상·노출 자료가 필요합니다.')
     document = dict(case_ids=[CASES[site] for site in sites], source_snapshot={'sources': sources},
                     method='연도별 공표값과 실제 지급 내역을 조회하고, 확인된 지급과 처분 자료를 선택 기간에 합산합니다.')
+    fields = dict(sites=list(sites), years=list(years))
+    if daily is not None:
+        fields['daily'] = daily
+        if re.search(r'초미세먼지|미세먼지|PM\s*2\s*\.?\s*5|PM\s*10|암모니아|NH\s*3', question, re.I):
+            sentences.insert(0, '청주 원자료에는 PM2.5·PM10 입경별 농도와 암모니아 측정값이 없습니다. 확인된 굴뚝 항목을 아래에 제시합니다.')
+        if re.search(r'배출\s*(?:총량|량)|감축\s*량|(?<![a-z])kg(?![a-z])|킬로그램', question, re.I):
+            sentences.insert(0, '배출량과 감축량을 계산하려면 날짜별 굴뚝 농도와 같은 시간의 배출가스 유량·가동시간이 필요합니다.')
+        if re.search(r'비용|운영비|사업비|지출|경제성', question):
+            sentences.insert(0, '이 기간의 일별 운영비나 가동 조정에 든 실제 지출은 확인되지 않았습니다.')
+        inputs.extend((_metric('청주 조회 기간', f"{daily['start']}~{daily['end']}", '', '요청한 날짜 범위'),
+                       _metric('청주 소각로', '·'.join(daily['furnaces']), '', '공표 자료의 호기 구분')))
+        document['cheongju_extract_sha256'] = cheongju.data.HASH
+        document['cheongju_source_hashes'] = cheongju.data.RAW_HASHES
+        daily_method = '청주는 날짜와 소각로로 기록을 맞추고 처리량이 양수이며 농도 5종 중 값이 있는 날을 비교합니다.'
+        document['method'] = daily_method if sites == ['청주'] else document['method'] + ' ' + daily_method
     result = dict(kind=KIND, title=label+' 소각시설 · 공개 실적과 감축 근거',
-                  summary=' '.join([*sentences, *limits]), metrics=metrics, inputs=inputs,
+                  summary=' '.join(sentences if sites == ['청주'] else [*sentences, *limits]), metrics=metrics, inputs=inputs,
                   rows=[], tables=tables, limitations=limits, document=document,
-                  adapter_request=dict(fields=dict(sites=list(sites), years=list(years)), question=question))
+                  adapter_request=dict(fields=fields, question=question))
     result['seal'] = fingerprint(result)
     return result
 
@@ -174,5 +198,5 @@ def build(sites, years, question):
 def validate_result(result):
     request = result['adapter_request']
     fields = request['fields']
-    if build(fields['sites'], fields['years'], request['question']) != result:
+    if build(fields['sites'], fields['years'], request['question'], daily=fields.get('daily')) != result:
         raise ValueError('소각시설 공개 실적과 계산 기록이 일치하지 않습니다.')

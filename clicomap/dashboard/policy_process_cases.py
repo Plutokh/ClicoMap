@@ -22,7 +22,7 @@ def render():
     render_case(case)
 
 
-def render_case(case):
+def render_case(case, *, daily=None):
     st.caption(case['implementation'])
     if case['id'] == 'namjeju_bio_2014':
         from .plant_process_view import render as render_plant
@@ -63,6 +63,11 @@ def render_case(case):
         from .yangpyeong_stack_case import render as render_stack_history
 
         render_stack_history()
+        return
+    if case['id'] == 'cheongju_incinerator_days':
+        from .cheongju_incinerator_case import render as render_daily
+
+        render_daily(daily)
         return
     if case['id'] == 'seoul_green_zone':
         from .seoul_green_zone_view import render as render_daily

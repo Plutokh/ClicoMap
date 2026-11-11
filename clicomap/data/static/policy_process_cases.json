@@ -328,6 +328,11 @@
       "id": "yangpyeong_stack_history",
       "name": "양평 하수찌꺼기 소각시설 · 굴뚝 관측과 가동 조정",
       "implementation": "2019~2025년 · 배출구 1번의 오염물질·가동 조건과 제5차 계절관리제 이행 기록"
+    },
+    {
+      "id": "cheongju_incinerator_days",
+      "name": "청주권 광역소각시설 · 호기별 일일 처리량과 굴뚝 관측",
+      "implementation": "2024년 12월~2025년 3월 · 1·2호기의 날짜별 처리량과 오염물질 농도 5종"
     }
   ]
 }
