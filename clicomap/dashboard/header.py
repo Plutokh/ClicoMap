@@ -31,7 +31,6 @@ def _open_emission_research():
 
 def _open_assistant():
     st.session_state['view_mode'] = 'Assistant'
-    st.session_state.pop('_import_workspace_open', None)
 
 
 def render(default_mode: str = "Historical", *, compact: bool = False) -> str:

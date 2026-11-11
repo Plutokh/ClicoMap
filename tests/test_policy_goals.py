@@ -46,9 +46,10 @@ def select_goal(app, mode):
 
 
 def test_first_visit_uses_small_action_form(app):
-    fresh = AppTest.from_file(str(ROOT / 'clicomap/app.py'), default_timeout=90).run()
+    fresh = AppTest.from_file(str(ROOT / 'clicomap/app.py'), default_timeout=90)
+    fresh.session_state['view_mode'] = 'Scenario'
+    fresh.run()
     assert not fresh.exception
-    fresh.radio(key='view_mode').set_value('Scenario').run()
     assert fresh.radio(key='long_term_rp_input_mode').value == 'policy_action_v1'
     assert fresh.number_input(key='long_term_rp_action_amount').value == 0.
     assert not any(s.key == 'long_term_rp_coverage' for s in fresh.slider)

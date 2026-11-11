@@ -26,9 +26,8 @@ theme.inject_css()
 def main() -> None:
     if st.session_state.get('planning_pending_import'):
         st.session_state['view_mode'] = 'Scenario'
-        st.session_state['_import_workspace_open'] = True
     mode = st.session_state.get('view_mode', 'Assistant')
-    if mode != 'EmissionForecast' and not (mode == 'Scenario' and st.session_state.get('_import_workspace_open')):
+    if mode not in ('Assistant', 'Scenario', 'EmissionForecast'):
         mode = 'Assistant'
     st.session_state['view_mode'] = mode
     header.render(default_mode=mode, compact=True)
