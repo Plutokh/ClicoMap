@@ -50,6 +50,13 @@ def exports(result):
         writer.writerow(['항목','값','단위','구분'])
         for row in result['metrics']:
             writer.writerow(safe([row['label'],row['value'],row['unit'],row['basis']]))
+        if result['kind']=='industry_reference':
+            extra=''
+            for title,data in result['tables'].items():
+                if data:extra+='<h2>'+esc(title)+'</h2>'+table(data,list(data[0]))
+                for row in data:writer.writerow(safe([title,json.dumps(row,ensure_ascii=False),'','공개자료와 가동조건']))
+            for row in result['inputs']:writer.writerow(safe([row['label'],row['value'],row['unit'],row['basis']+' · '+row['source']]))
+            html=html.replace('<h2>사용한 조건과 근거</h2>',extra+'<h2>사용한 조건과 근거</h2>',1)
         if result['kind']=='voc' or result['kind']=='shore' and result.get('adapter_request',{}).get('fields',{}).get('shore_mode')=='load_scenario_v1':
             extra=''
             for title,data in result.get('tables',{}).items():

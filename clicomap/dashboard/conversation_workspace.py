@@ -448,6 +448,11 @@ def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_co
         from .policy_pathway_workspace import render_result
         render_result(result);_downloads(result,back=True)
         return
+    if result['kind']=='industry_reference':
+        from .industrial_reference_result import render as render_reference
+        render_reference(result)
+        _downloads(result,back=True,conditions=True)
+        return
     if result['kind'] in ('shore','voc'):
         validate_result(result)
         from .compact_domain_result import render as render_domain
@@ -674,7 +679,7 @@ def render():
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else '결과를 본 뒤에도 기간·예산·비교할 정책을 이어서 바꿀 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
         if state.get('route')=='forecast':footnote='보유 날짜의 전망과 관측을 대조합니다. 정책의 예산·시행 조건은 별도로 보존합니다.'
-        if state['messages'] and view not in ('내일 농도','대기·건강','모형 검증') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc')):
+        if state['messages'] and view not in ('내일 농도','대기·건강','모형 검증') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc','industry_reference')):
             st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
         if transition in ('결과','조건·근거'):
             revision=state.get('revision',0)

@@ -507,6 +507,12 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_r
         action_review_resolver=action_review_resolver)
     if forecast is not None:return forecast
     if (state or {}).get('route')=='forecast':state=restore_policy(state)
+    from .industrial_reference_question import try_respond as industry_reference
+    industrial=industry_reference(state,text.strip())
+    if industrial is not None:return industrial
+    if (state or {}).get('route')=='industry_reference':
+        state=deepcopy(state)
+        state.update(route=None,fields={},clarification=None)
     from .policy_explanations import classify,mixed,render,explain_only,VERSION
     card=classify(text.strip())
     if card and not mixed(text) and (state or {}).get('route')!='regional_iam' and not re.search(r'공개.{0,15}사례',text):
