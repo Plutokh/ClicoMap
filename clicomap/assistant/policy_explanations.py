@@ -11,6 +11,7 @@ SOURCES={
     'epa_roads':('US EPA · 포장도로 배출계수','https://www.epa.gov/sites/default/files/2020-10/documents/13.2.1_paved_roads.pdf'),
     'kdi':('KDI · 이전비용·경제성 용어','https://infrainfo.kdi.re.kr/pv/intrcn/termIntrcn.do'),
     'seoul_road':('서울연구원 · 미세먼지 저감 위한 도로청소 개선방안(2019)','https://www.si.re.kr/bbs/view.do?key=2024100039&pstSn=1904230008'),
+    'road_cleaning_2023':('환경부 · 집중관리도로 청소 전후 측정(2023)','https://epts.kdi.re.kr/archive/frwdHist/view2?EPIC_NUM=237859'),
 }
 CARDS={
     'precursor_conversion':dict(
@@ -35,9 +36,9 @@ CARDS={
         boundary='지원금만으로 B/C나 사회적 순편익을 만들지 않으며 정식 예비타당성조사를 대신하지 않습니다.',sources=('kdi',)),
     'road_collection_boundary':dict(
         answer='청소차가 수거한 먼지 무게를 대기 중 PM2.5 배출 감축량과 같다고 볼 수는 없습니다. 입경별 구성과 실제 다시 날리는 비율이 다르고, 청소 과정이나 차량 운행에서 배출이 추가될 수도 있습니다.',
-        action='수거량·청소거리와 대기 배출 변화는 별도로 표시합니다. 입도 부피 비율을 실제 입자 질량 실측으로 바꾸지 않습니다.',
+        action='수거량·청소거리와 대기 배출 변화를 구분하고, 입자 질량에는 직접 측정한 값을 사용합니다. 모형 검증의 공개 사례에서 제4차 계절관리제의 도로 PM10 측정과 시도별 청소거리를 확인할 수 있습니다.',
         needed='청소 전후 같은 도로의 입자 부하·교통량·기상, 추가 청소거리와 차량 배출, 비교 가능한 대조기간',
-        boundary='서울 연구의 수거·입도 자료는 특정 도로의 조사이며 다른 지역의 정책 인과효과나 주민 건강편익을 직접 검증하지 않습니다.',sources=('seoul_road','epa_roads')),
+        boundary='서울 연구의 수거·입도 자료는 특정 도로의 조사이며 다른 지역의 정책 인과효과나 주민 건강편익을 직접 검증하지 않습니다.',sources=('seoul_road','road_cleaning_2023','epa_roads')),
 }
 
 

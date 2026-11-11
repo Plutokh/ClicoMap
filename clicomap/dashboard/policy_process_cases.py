@@ -25,6 +25,11 @@ def render():
 
         render_plant()
         return
+    if case['id'] == 'national_road_cleaning_2023':
+        from .road_cleaning_case import render as render_road_cleaning
+
+        render_road_cleaning(case)
+        return
     if case['id'] == 'seoul_green_zone':
         from .seoul_green_zone_view import render as render_daily
 

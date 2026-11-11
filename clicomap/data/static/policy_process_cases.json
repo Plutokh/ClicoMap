@@ -57,6 +57,178 @@
       "source": "https://airkorea.or.kr/portal/web/board/7/7281/?pMENU_NO=161&page=2"
     },
     {
+      "id": "national_road_cleaning_2023",
+      "name": "전국 · 집중관리도로 청소 전후 PM10",
+      "implementation": "제4차 미세먼지 계절관리제 · 2022.12.1.~2023.3.31.",
+      "source": "https://epts.kdi.re.kr/archive/frwdHist/view2?EPIC_NUM=237859",
+      "report_date": "2023-04-26",
+      "attachment_sha256": "5265c443beda3ef545f00b116a170d0008934432c4d4d1a379091d16388fb0ef",
+      "attachment_file_id": "256842",
+      "attachment_file_seq": 2,
+      "field": {
+        "roads": 43,
+        "regions": [
+          "서울",
+          "인천",
+          "경기",
+          "대전"
+        ],
+        "pre_minutes": [
+          10,
+          30
+        ],
+        "post_minutes": [
+          30,
+          60
+        ],
+        "seasons": [
+          {
+            "name": "제3차 계절관리제",
+            "before": 162,
+            "after": 109,
+            "published_drop_pct": 37.0
+          },
+          {
+            "name": "제4차 계절관리제",
+            "before": 141,
+            "after": 73,
+            "published_drop_pct": 43.7
+          }
+        ]
+      },
+      "program": {
+        "previous_cleaned_km": 273412,
+        "report_national": {
+          "region": "전국",
+          "roads": 495,
+          "designated_km": 2003.3,
+          "cleaned_km": 306657
+        },
+        "regions": [
+          {
+            "region": "서울특별시",
+            "roads": 59,
+            "designated_km": 233.2,
+            "cleaned_km": 98121
+          },
+          {
+            "region": "부산광역시",
+            "roads": 27,
+            "designated_km": 81.9,
+            "cleaned_km": 39572
+          },
+          {
+            "region": "대구광역시",
+            "roads": 22,
+            "designated_km": 49.3,
+            "cleaned_km": 24300
+          },
+          {
+            "region": "인천광역시",
+            "roads": 26,
+            "designated_km": 95.7,
+            "cleaned_km": 19770
+          },
+          {
+            "region": "광주광역시",
+            "roads": 7,
+            "designated_km": 38.8,
+            "cleaned_km": 16294
+          },
+          {
+            "region": "대전광역시",
+            "roads": 9,
+            "designated_km": 32.6,
+            "cleaned_km": 4678
+          },
+          {
+            "region": "울산광역시",
+            "roads": 16,
+            "designated_km": 40.3,
+            "cleaned_km": 7436
+          },
+          {
+            "region": "세종특별자치시",
+            "roads": 2,
+            "designated_km": 20.6,
+            "cleaned_km": 2380
+          },
+          {
+            "region": "경기도",
+            "roads": 128,
+            "designated_km": 483.9,
+            "cleaned_km": 25550
+          },
+          {
+            "region": "강원도",
+            "roads": 19,
+            "designated_km": 78.2,
+            "cleaned_km": 2998
+          },
+          {
+            "region": "충청북도",
+            "roads": 18,
+            "designated_km": 97.2,
+            "cleaned_km": 1894
+          },
+          {
+            "region": "충청남도",
+            "roads": 37,
+            "designated_km": 183.4,
+            "cleaned_km": 15233
+          },
+          {
+            "region": "전라북도",
+            "roads": 38,
+            "designated_km": 159.0,
+            "cleaned_km": 11052
+          },
+          {
+            "region": "전라남도",
+            "roads": 15,
+            "designated_km": 51.0,
+            "cleaned_km": 1410
+          },
+          {
+            "region": "경상북도",
+            "roads": 36,
+            "designated_km": 165.2,
+            "cleaned_km": 14931
+          },
+          {
+            "region": "경상남도",
+            "roads": 34,
+            "designated_km": 178.8,
+            "cleaned_km": 20368
+          },
+          {
+            "region": "제주특별자치도",
+            "roads": 2,
+            "designated_km": 14.2,
+            "cleaned_km": 670
+          }
+        ],
+        "vehicle_counts": {
+          "진공노면": 1116,
+          "분진흡입": 282,
+          "고압살수": 396
+        },
+        "published_pm10_estimate_t": 260,
+        "cleaning_min_daily_frequency": [
+          {
+            "period": "12~2월",
+            "passes": 2
+          },
+          {
+            "period": "3월",
+            "passes": 3
+          }
+        ],
+        "four_year_purchase_support_krw": 89100000000,
+        "four_year_supported_vehicles": 690
+      }
+    },
+    {
       "id": "chungnam_seasonal_control",
       "name": "충남 · 계절관리제와 도로 청소",
       "implementation": "6차 계절관리제 기간 도로 청소 58개 구간 · 공표 누적 19,247km",
