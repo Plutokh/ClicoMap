@@ -30,3 +30,14 @@
 - [한국남동발전 영동 연혁](https://www.koenergy.kr/kosep/hw/br/yd/ydhw03/main.do?menuCd=BR04020202)
 - [에어코리아 최종확정자료 다운로드](https://www.airkorea.or.kr/web/last_amb_hour_data?pMENU_NO=125)
 - [에어코리아 물질별 단위](https://m.airkorea.or.kr/info/standard/in)
+## 기상과 배경농도를 반영한 비교
+
+`weather-daily.csv`에는 에어코리아 두 측정소와 같은 시간의 백령도 PM2.5, 기상청 강릉 ASOS 105와 삼척 AWS 876의 일별 관측이 들어 있다. `weather-comparison.json`에 원자료 조회 조건과 SHA-256을 기록했다. 일 최저·최고 기온, 평균 풍속, 최대 순간 풍속의 두 지점 차이를 사용했다. 강수량은 관측값과 공란을 그대로 보존했다. 공란의 의미를 두 지점에서 일관되게 확인할 수 없어 강수량은 계산에서 제외했다.
+
+세 계산은 같은 102일을 사용했으며 2017년 6월은 20일이 포함됐다. 강릉과 삼척 간 격차의 6월×2017년 항은 보정 전 −4.94 µg/m³, 기상 반영 후 −2.70 µg/m³, 배경 PM2.5까지 반영하면 −3.06 µg/m³였다. 한 주씩 제외하는 방식으로 비교하면 최종 보정값은 −4.90에서 −0.88 µg/m³까지 달라졌다. 두 지점의 관측 격차를 설명하는 분석이며, 가동중단의 인과 효과를 별도로 식별할 수 없다. 인용 연구의 비교 설계와 기상 항목은 여기서 사용한 것과 차이가 있다.
+
+정리한 일별 자료에서 보정값을 다시 계산할 수 있다.
+
+```powershell
+.venv-policy/Scripts/python.exe scripts/research/reproduce_yeongdong_weather.py
+```

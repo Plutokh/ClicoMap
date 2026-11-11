@@ -6,6 +6,7 @@ from streamlit.testing.v1 import AppTest
 from clicomap.dashboard import coal_shutdown_case
 from clicomap.dashboard.policy_process_cases import load as load_cases
 from scripts.research.reproduce_yeongdong_shutdown import daily_pairs
+from scripts.research.reproduce_yeongdong_weather import compute as compute_weather
 
 
 def test_observations_match_same_hour_and_never_fill_a_missing_day():
@@ -54,6 +55,19 @@ def test_ledger_rejects_a_changed_csv_and_allows_windows_line_endings(monkeypatc
         coal_shutdown_case.load()
 
 
+def test_weather_sensitivity_recomputes_from_matched_public_observations():
+    record, ledger = coal_shutdown_case.load_weather()
+    reproduced = compute_weather(ledger)
+    assert {key: record[key] for key in reproduced} == reproduced
+    assert reproduced['matched_days'] == 102
+    assert reproduced['days_by_month'] == {'2016-05': 30, '2016-06': 27, '2017-05': 25, '2017-06': 20}
+    estimates = reproduced['estimates']
+    assert estimates['observed_gap']['gap_change_ug_m3'] == pytest.approx(-4.94142873)
+    assert estimates['weather_and_background']['gap_change_ug_m3'] == pytest.approx(-3.05577179)
+    assert record['meteorology']['rainfall_numeric_days_both_sites'] == 36
+    assert sum(source['source_rows'] for source in record['meteorology']['sources']) == 244
+
+
 def test_case_from_public_cases_switches_between_observation_calculation_and_sources():
     app = AppTest.from_string('from clicomap.dashboard.policy_process_cases import render\nrender()',
                               default_timeout=25).run()
@@ -66,9 +80,12 @@ def test_case_from_public_cases_switches_between_observation_calculation_and_sou
     app.get('button_group')[0].set_value('비교 계산').run()
     assert not app.exception
     assert any('-4.96 µg/m³' in item.value for item in app.markdown)
+    assert any('기상·배경농도 반영 후 -3.06 µg/m³' in item.value for item in app.markdown)
+    assert any('같은 102일' in item.value and '-4.94 µg/m³' in item.value for item in app.caption)
     assert app.dataframe[0].value['유효 관측일'].tolist() == ['31/31일', '29/30일', '25/31일', '23/30일']
     app.selectbox(key='yeongdong_pollutant').set_value('NO2').run()
     assert any('-1.01 ppb' in item.value for item in app.markdown)
+    assert all('기상·배경농도 반영 후' not in item.value for item in app.markdown)
     app.get('button_group')[0].set_value('시행·연구 근거').run()
     assert not app.exception
     assert any('가동중단 대상 8기' in item.value and '2,845 MW' in item.value for item in app.markdown)
