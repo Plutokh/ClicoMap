@@ -50,6 +50,11 @@ def render():
 
         render_industry(case)
         return
+    if case['id'] == 'yeongwol_filter_payments_2021_2024':
+        from .yeongwol_filter_case import render as render_payments
+
+        render_payments()
+        return
     if case['id'] == 'seoul_green_zone':
         from .seoul_green_zone_view import render as render_daily
 

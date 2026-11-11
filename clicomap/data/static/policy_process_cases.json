@@ -318,6 +318,11 @@
       "source": "https://www.kei.re.kr/elibList.es?act=view&c_id=769566&class_id=&elibName=researchreport&keyField=&keyWord=&mid=a10101000000&nPage=1&rn=9",
       "source_sha256": "8b038f1c15e4d35602a58354c5312573bcd1ec31c265422d90339ce8d0e0212c",
       "source_pages": {"설치비 표 4-11": 66, "가동 가정과 수명 표 4-13": 68, "비용효과 표 4-14": 69}
+    },
+    {
+      "id": "yeongwol_filter_payments_2021_2024",
+      "name": "영월 소각시설 · 여과집진기 교체와 정비 지급 실적",
+      "implementation": "2021~2024년 · 영월군 공개 계약의 실제 지급총액과 공사 일정"
     }
   ]
 }
