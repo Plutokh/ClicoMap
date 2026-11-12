@@ -424,6 +424,12 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume
 
 
 def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_comparison=None,replay_choice=None,replay_clock=None,tradeoff=None):
+    if result['kind']=='exhaust_balance':
+        from .exhaust_balance_result import render as render_exhaust
+
+        render_exhaust(result)
+        _downloads(result,back=True,conditions=True)
+        return
     if result['kind']=='road_hourly_case':
         from .road_hourly_result import render as render_hourly
 
@@ -630,7 +636,7 @@ def _conditions(state):
         pending=set((state.get('pending_recheck') or {}).get('keys',[]))
         st.dataframe([dict(항목=LABELS.get(k,k),값='재확인 중 · 계산에 사용 보류' if k in pending else _display(v)) for k,v in state['fields'].items() if k not in ('illustrative','reference_period')],hide_index=True)
     else:st.info('먼저 검토할 정책을 대화창에 적어주세요.')
-    if result and result['kind'] in ('road_observation', 'road_cleaning_study', 'road_hourly_case'):
+    if result and result['kind'] in ('road_observation', 'road_cleaning_study', 'road_hourly_case', 'exhaust_balance'):
         return
     cols=st.columns(2)
     cols[0].button('예산 변경하기',key='cw_edit_budget',on_click=_queue,args=('예산을 바꾸고 싶어요',),width='stretch')
@@ -724,6 +730,10 @@ def render():
                 from .road_hourly_result import render_validation
 
                 render_validation(state['result'])
+            elif current and (state.get('result') or {}).get('kind')=='exhaust_balance':
+                from .exhaust_balance_result import render_validation as render_exhaust_validation
+
+                render_exhaust_validation(state['result'])
             else:
                 from .ai_model_assurance import render as render_assurance
 
@@ -759,6 +769,9 @@ def render():
         if view=='대화':_interpretation(state)
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else '결과를 본 뒤에도 기간·예산·비교할 정책을 이어서 바꿀 수 있습니다.'
         if state.get('route')=='road_hourly_case':footnote='대화에서 비교할 측정소·시각·물질을 바꿀 수 있습니다.'
+        if state.get('route')=='exhaust_balance':
+            footnote=('대화에서 비교할 물질과 두 계절을 바꿀 수 있습니다.' if state['fields'].get('mode')=='published'
+                      else '대화에서 순농도·환기량·가동시간의 기준 대비 비율을 바꿀 수 있습니다.')
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
         if state.get('route')=='forecast':footnote='보유 날짜의 전망과 관측을 대조합니다. 정책의 예산·시행 조건은 별도로 보존합니다.'
         if state['messages'] and view not in ('내일 농도','대기·건강','모형 검증','기록 비교') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc','industry_reference')):

@@ -346,6 +346,9 @@ def validate_result(result):
     if result.get('kind')=='stack_mass':
         from .stack_mass_question import validate_result as check_stack
         return check_stack(result)
+    if result.get('kind')=='exhaust_balance':
+        from clicomap.reporting.exhaust_balance import validate_result as check_exhaust
+        return check_exhaust(result)
     if result.get('kind')=='road_treatment':
         from clicomap.reporting.road_treatment import validate_result as check_treatment
         return check_treatment(result)

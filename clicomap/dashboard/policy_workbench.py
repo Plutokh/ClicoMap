@@ -49,6 +49,7 @@ FOLLOWUPS = {
     'road_observation': ('2025년만 보여주세요.', '전체 기간으로 보여주세요.', '도로 목록을 보여주세요.'),
     'road_cleaning_study': ('같은 조사에서 서울 전체를 보여주세요.', '조사 전체를 청소차 유형별로 보여주세요.'),
     'road_hourly_case': ('동작대로 중앙차로와 비교해줘', '06시 관측도 포함해줘', '측정소 시각을 +1시간 옮겨줘'),
+    'exhaust_balance': ('순농도 30% 감소로 봐줘', '가동시간 20% 감소도 적용해줘', '평창 산란계사 PM2.5 겨울과 여름 공개자료를 보여줘'),
 }
 
 
@@ -127,6 +128,7 @@ def render_trace(result):
         'road_observation': '지역·기간 → 동일 구간·방향 → 실제 측정값',
         'road_cleaning_study': '지역·차량·측정일 → 전후 관측 → 구간별 감소율',
         'road_hourly_case': '현장 농도·교통 → 같은 시각 대응 → 전후 변화 비교',
+        'exhaust_balance': '입기·배기 농도 → 환기량 → 시간당·기간 배출',
         'forecast_review': '발행 당시 예측 ↔ 같은 날짜 관측',
         'forecast': '기준일 관측 → 다음 날 전망 범위',
         'regional_iam': '배출 → 농도 → 노출·건강',
@@ -140,12 +142,16 @@ def render_trace(result):
         'road_observation': '공개 관측과 작업 등록 · 인과 판정 별도',
         'road_cleaning_study': '환경부 현장 측정 · 대조 구간 미확보',
         'road_hourly_case': '현장·측정소 관측 · 대조 구간 미확인',
+        'exhaust_balance': '사용자 조건 · 평창 자료는 별도 참고',
         'forecast_review': '과거 검증 · 시행 효과 별도',
         'forecast': '예상 범위 · 발령 기준과 별도',
         'regional_iam': '농도·건강 적용 범위 확인',
         'voc': '함유량과 실제 공기 방출 구분',
     }
     kind = result['kind']
+    if kind=='exhaust_balance' and result['document']['mode']=='published':
+        methods[kind]='공표 농도·배출계수 → 동일 물질의 계절 대조'
+        boundaries[kind]='단일 계사 관측 · 계절별 연율 배출계수'
     if kind not in methods:
         return
     inputs = result.get('inputs', [])

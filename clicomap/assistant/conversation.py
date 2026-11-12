@@ -630,10 +630,13 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_r
     from .industrial_reference_question import try_respond as industry_reference
     industrial=industry_reference(state,text.strip())
     if industrial is not None:return industrial
+    from .exhaust_balance_question import try_respond as exhaust_balance
+    exhaust=exhaust_balance(state,text.strip(),regions)
+    if exhaust is not None:return exhaust
     from .stack_mass_question import try_respond as stack_mass
     stack=stack_mass(state,text.strip())
     if stack is not None:return stack
-    if (state or {}).get('route') in ('industry_reference', 'incinerator_reference', 'stack_mass', 'road_treatment', 'road_observation', 'road_cleaning_study', 'road_hourly_case'):
+    if (state or {}).get('route') in ('industry_reference', 'incinerator_reference', 'stack_mass', 'road_treatment', 'road_observation', 'road_cleaning_study', 'road_hourly_case', 'exhaust_balance'):
         state=deepcopy(state)
         state.update(route=None,fields={},clarification=None)
     from .policy_explanations import classify,mixed,render,explain_only,VERSION
