@@ -424,6 +424,12 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume
 
 
 def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_comparison=None,replay_choice=None,replay_clock=None,tradeoff=None):
+    if result['kind']=='road_treatment':
+        from .road_treatment_result import render as render_treatment
+
+        render_treatment(result)
+        _downloads(result,back=True,conditions=True)
+        return
     if result['kind']=='stack_mass':
         validate_result(result)
         st.subheader(result['title'])

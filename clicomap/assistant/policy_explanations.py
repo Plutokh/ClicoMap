@@ -12,6 +12,8 @@ SOURCES={
     'kdi':('KDI · 이전비용·경제성 용어','https://infrainfo.kdi.re.kr/pv/intrcn/termIntrcn.do'),
     'seoul_road':('서울연구원 · 미세먼지 저감 위한 도로청소 개선방안(2019)','https://www.si.re.kr/bbs/view.do?key=2024100039&pstSn=1904230008'),
     'road_cleaning_2023':('환경부 · 집중관리도로 청소 전후 측정(2023)','https://epts.kdi.re.kr/archive/frwdHist/view2?EPIC_NUM=237859'),
+    'keco_road_measurement':('한국환경공단 · 도로 재비산먼지 이동측정','https://www.keco.or.kr/web/lay1/S1T166C1022/contents.do'),
+    'epa_sensor_siting':('US EPA · 대기 센서 설치 위치와 병행측정','https://www.epa.gov/air-sensor-toolbox/guide-siting-and-installing-air-sensors'),
 }
 CARDS={
     'precursor_conversion':dict(
@@ -39,11 +41,26 @@ CARDS={
         action='수거량·청소거리와 대기 배출 변화를 구분하고, 입자 질량에는 직접 측정한 값을 사용합니다. 모형 검증의 공개 사례에서 제4차 계절관리제의 도로 PM10 측정과 시도별 청소거리를 확인할 수 있습니다.',
         needed='청소 전후 같은 도로의 입자 부하·교통량·기상, 추가 청소거리와 차량 배출, 비교 가능한 대조기간',
         boundary='서울 연구의 수거·입도 자료는 특정 도로의 조사이며 다른 지역의 정책 인과효과나 주민 건강편익을 직접 검증하지 않습니다.',sources=('seoul_road','road_cleaning_2023','epa_roads')),
+    'road_treatment_transfer':dict(
+        answer='다른 포장에 시험 결과를 그대로 적용하기는 어렵습니다. 약제가 묻은 노면의 입자 부하, 교통량·차종, 강우와 건조 상태가 달라지면 약효와 지속 기간도 달라질 수 있습니다.',
+        action='같은 약제·살포량을 사용해 새 포장에서 전후를 비교하고, 가능하면 같은 시간에 살포하지 않은 유사 구간을 함께 측정하세요.',
+        needed='포장 종류와 상태, 살포량·시각, 시간별 재비산 PM10과 배경 농도, 교통·강우·노면 수분',
+        boundary='공단의 이동측정값은 재비산 PM10 농도입니다. 다른 포장의 PM2.5나 배출 감축률로 환산할 수 없습니다.',
+        sources=('keco_road_measurement','epa_roads')),
+    'paired_sensor_comparability':dict(
+        answer='두 지점의 값은 같은 시간과 입경, 평균 시간으로 맞춰 나란히 볼 수 있습니다. 센서 높이와 위치가 다르면 센서 자체의 차이와 실제 장소의 차이를 관측값만으로 구분하기 어렵습니다.',
+        action='학교 이용자의 노출을 보려면 실제 활동 위치를 대표하는 지점을, 현장 배출 영향을 보려면 같은 높이에서 배출원 쪽과 배경 쪽을 함께 봅니다. 기기 편차는 같은 위치·높이에서 동시에 재어 먼저 확인합니다.',
+        needed='각 센서의 높이·위치·기종, 측정 시각·입경·평균 시간·유효자료, 습도·풍향, 가능하면 기준기기와 같은 위치에서 잰 자료',
+        boundary='한 지점의 농도를 다른 지점의 주민 노출이나 사업의 인과효과로 바로 해석하지 않습니다.',sources=('epa_sensor_siting',)),
 }
 
 
 def classify(text):
     n=re.sub(r'\s+','',text).lower()
+    if re.search(r'먼지저감제|먼지억제제|약제',n) and re.search(r'포장종류|다른포장|다른노면',n) and re.search(r'적용|옮겨|전용',n):
+        return 'road_treatment_transfer'
+    if re.search(r'센서|측정기',n) and re.search(r'높이|운동장.{0,30}정문',n) and re.search(r'비교가능|비교할수|어느걸|어느쪽|값이다르|높이가달',n):
+        return 'paired_sensor_comparability'
     if re.search(r'도로청소|청소차|도로먼지|수거한먼지|먼지수거',n) and re.search(r'무게|수거량|수거한|다시날리|재비산|순효과|대기중|배출감축량이라고',n):
         return 'road_collection_boundary'
     pm=bool(re.search(r'미세먼지|먼지|pm2\.?5|초미세',n))

@@ -533,6 +533,10 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_r
         action_review_resolver=action_review_resolver)
     if forecast is not None:return forecast
     if (state or {}).get('route')=='forecast':state=restore_policy(state)
+    from .road_treatment_question import try_respond as road_treatment
+
+    treatment = road_treatment(state,text.strip(),resources['regions'])
+    if treatment is not None:return treatment
     from .incinerator_question import try_respond as incinerator_reference
     from .waste_scope_question import try_respond as clarify_waste_scope
 
@@ -547,7 +551,7 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_r
     from .stack_mass_question import try_respond as stack_mass
     stack=stack_mass(state,text.strip())
     if stack is not None:return stack
-    if (state or {}).get('route') in ('industry_reference', 'incinerator_reference', 'stack_mass'):
+    if (state or {}).get('route') in ('industry_reference', 'incinerator_reference', 'stack_mass', 'road_treatment'):
         state=deepcopy(state)
         state.update(route=None,fields={},clarification=None)
     from .policy_explanations import classify,mixed,render,explain_only,VERSION
