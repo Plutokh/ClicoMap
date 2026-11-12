@@ -86,8 +86,9 @@ def test_school_area_minimum_share_blocks_unconstrained_ranking(monkeypatch):
 
 
 def test_unclear_mass_in_guidance_does_not_become_minimum_reduction(monkeypatch):
-    stub(monkeypatch,'portfolio',('pm25_minimum_tonnes',.01,'목표는 직접 배출 PM2.5 10kg'))
-    state = ask('목표는 직접 배출 PM2.5 10kg입니다.')
+    text='지원 목표의 PM2.5 10kg이라는 항목을 검토 중이에요.'
+    stub(monkeypatch,'portfolio',('pm25_minimum_tonnes',.01,'목표의 PM2.5 10kg'))
+    state = ask(text)
     assert state['result'] is None
     assert 'pm25_minimum_tonnes' not in state['fields']
     assert any(p['key']=='pm25_minimum_tonnes' and p['status']=='ignored' for p in state['extraction']['proposals'])

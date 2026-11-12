@@ -8,6 +8,7 @@ VERSION='policy_explanation_v1'
 SOURCES={
     'nair':('국가미세먼지정보센터 · 대기오염물질','https://www.air.go.kr/contents/view.do?contentsId=10&menuId=42'),
     'epa':('EPA · PM2.5 전구물질 지침(2019)','https://www.epa.gov/sites/default/files/2019-05/documents/transmittal_memo_and_pm25_precursor_demo_guidance_5_30_19.pdf'),
+    'epa_scenario':('EPA · 대기질 정책의 모형 평가 지침','https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100W5V2.TXT'),
     'epa_roads':('US EPA · 포장도로 배출계수','https://www.epa.gov/sites/default/files/2020-10/documents/13.2.1_paved_roads.pdf'),
     'kdi':('KDI · 이전비용·경제성 용어','https://infrainfo.kdi.re.kr/pv/intrcn/termIntrcn.do'),
     'seoul_road':('서울연구원 · 미세먼지 저감 위한 도로청소 개선방안(2019)','https://www.si.re.kr/bbs/view.do?key=2024100039&pstSn=1904230008'),
@@ -21,6 +22,12 @@ CARDS={
         action='물질별 배출 변화와 함께 증가하거나 미평가된 물질을 각각 비교할 수 있습니다.',
         needed='공간·계절별 배출 변화, 기상·성분 관측, 적용 범위를 검증한 화학수송 모형 또는 반응함수',
         boundary='현재 이 설명은 해당 지역의 2차 생성·농도 효과를 계산하거나 현장 효과를 검증한 결과가 아닙니다.',sources=('nair','epa')),
+    'joint_concentration':dict(
+        answer='두 조치의 합산 가능성은 기준, A만 시행, B만 시행, A·B 동시 시행을 같은 기상·지역·시간에서 비교해 판단합니다. 전구물질이 함께 변하면 2차 입자 생성 반응도 달라질 수 있습니다.',
+        action='각 경우의 개선량은 기준 농도에서 해당 농도를 뺀 값입니다. 동시 시행 개선량에서 두 개별 개선량의 합을 빼면 상호작용을 확인할 수 있습니다. 차이가 모형 불확실성보다 작을 때 합산 근사를 검토할 수 있습니다.',
+        needed='배출원별 전후 배출량, 계절별 기상과 배경농도, 동일한 조건에서 비교한 네 가지 농도와 그 불확실성',
+        boundary='여기서는 비교 방법을 안내합니다. 질문에 나온 사업장의 실제 농도 개선량은 네 가지 결과가 있어야 판단할 수 있습니다.',
+        sources=('epa','epa_scenario')),
     'observation_mass_boundary':dict(
         answer='측정소 농도와 지역 전체 배출량은 단위와 공간 범위가 다릅니다. PM10 관측만으로 시 전체 PM2.5 배출 감축 톤수를 바로 정할 수 없습니다.',
         action='과거 관측은 같은 측정소·기간과 유효자료 범위를 확인해 배경 정보로 비교합니다.',
@@ -65,6 +72,8 @@ def classify(text):
         return 'road_collection_boundary'
     pm=bool(re.search(r'미세먼지|먼지|pm2\.?5|초미세',n))
     precursor=bool(re.search(r'sox|황산화|nox|질소산화|암모니아|nh3|용제|voc|2차생성',n))
+    if (pm or precursor) and re.search(r'농도(?:효과|개선|감소|변화)',n) and re.search(r'동시|같이|함께|두조치',n) and re.search(r'더해도|합쳐도|합산|그대로더',n):
+        return 'joint_concentration'
     boundary=(bool(re.search(r'pm10',n)) and pm and bool(re.search(r'계산해도|같은지표|줄인것으로|어떻게다른',n))) or (pm and bool(re.search(r'농도|관측소|ug/m3|µg/m3|㎍',n)) and '배출' in n and bool(re.search(r'환산|어떻게다른|같은지표',n)))
     if boundary:return 'observation_mass_boundary'
     judgement=bool(re.search(r'같은비율|같은양|같은질량|단순히더|더하면|더해도|합쳐도|그대로|합산|항상|바로줄|왜|어떤자료|보고하면|보고해도|줄인것으로',n))

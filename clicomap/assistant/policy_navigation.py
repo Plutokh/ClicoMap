@@ -77,6 +77,13 @@ def _specific_step(text, topics):
 def guidance(text, previous=None, *, region_known=False):
     """Keep the last named policy when the user only supplies a condition."""
     previous = previous or {}
+    if (re.search(r'(?:먼지|배출|감축)\s*\d+(?:\.\d+)?(?![\d.])(?=\s|을|를|이|가|은|는|$)', text)
+            and re.search(r'단위|물질',text) and re.search(r'불명확|모호|무슨\s*단위|확인\s*질문',text)):
+        prompt='어떤 물질을 어떤 단위로, 어느 지역·기간에 줄이는 목표인가요?'
+        detail=('먼저 PM10·PM2.5 중 어느 물질인지와 10의 단위를 확인합니다. '
+                'kg·톤이면 배출 질량, µg/m³이면 공기 중 농도입니다. '
+                '그다음 줄여야 할 양인지 시행 후 지켜야 할 상한인지와 기준 기간을 확인합니다.')
+        return dict(topics=[],purpose='배출 변화',chosen_priority=None,prompt=prompt,answer=detail+'\n\n'+prompt)
     topics = [label for label, pattern, _, _ in TOPICS if re.search(pattern, text, re.I)]
     purposes = [(label, detail) for pattern, label, detail in PURPOSES if re.search(pattern, text)]
     if not topics:

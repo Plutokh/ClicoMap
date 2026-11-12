@@ -89,31 +89,68 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     pending=_pending_field(prior_prompt)
     if s.get('pending_fixed_quantity'):pending=s['pending_fixed_quantity']+'_quantity'
     if previous_recheck and len(previous_recheck['keys'])==1:pending=previous_recheck['keys'][0]
-    from .feasibility_intake import choices as feasibility_choices,nonincrease,resolve_mass_role,INTENT
+    from .feasibility_intake import choices as feasibility_choices,nonincrease,resolve_mass_role,declared_mass,update_cap_check,INTENT
+    mass_entry=declared_mass(text)
+    if previous_recheck and previous_recheck.get('context',{}).get('declared_target') and re.search(r'새\s*질문|처음부터|다른\s*정책',text):
+        previous_recheck=None;pending=None
+        old_fields.pop('feasibility_recheck',None)
+    confirmed_mass=None
     if previous_recheck and previous_recheck.get('origin')=='feasibility_recheck':
         item=previous_recheck['context'];resolved=False
         if item['kind'] in ('ambiguous_mass_role','invalid_mass'):
             answer=resolve_mass_role(item,text)
             if answer['status']=='confirmed_reduction':patch[item['field']]=answer['tonnes'];resolved=True
             elif answer['status']=='absolute_emission_cap_unavailable':
-                previous_recheck['prompt']='배출량 상한은 기준 배출량과 평가 범위가 필요합니다. 현재 감축 목표로 바꾸지 않습니다. 감축 목표라면 물질·양·단위를 명시해 주세요.'
+                if item.get('declared_target'):
+                    item=dict(item,confirmed_cap=True,amount=answer['amount'],unit=answer['unit'])
+                else:
+                    previous_recheck['prompt']='배출량 상한은 기준 배출량과 평가 범위가 필요합니다. 현재 감축 목표로 바꾸지 않습니다. 감축 목표라면 물질·양·단위를 명시해 주세요.'
         elif item['kind'].startswith('nonincrease_'):
             positive,_,released=nonincrease(text)
             if item['field'] in positive:patch[item['field']]=0.;resolved=True
             elif item['species'] in released:
                 old_fields.pop(item['field'],None);patch['released_nonincrease']='|'.join(sorted(set(filter(None,old_fields.get('released_nonincrease','').split('|')))|set(released)));resolved=True
         if resolved:
-            route=old_route or 'portfolio';patch.pop('policy',None);patch.pop('specialist_kind',None)
-            remaining=[x for x in json.loads(old_fields.get('feasibility_recheck','[]')) if x!=item]
+            if item.get('declared_target'):
+                route=old_route or (route if route=='portfolio' or patch.get('policy') else None)
+                confirmed_mass=(item['species'],patch[item['field']])
+            else:
+                route=old_route or 'portfolio';patch.pop('policy',None);patch.pop('specialist_kind',None)
+            remaining=[x for x in json.loads(old_fields.get('feasibility_recheck','[]')) if x['field']!=item['field']]
             if remaining:old_fields['feasibility_recheck']=json.dumps(remaining,ensure_ascii=False,separators=(',',':'))
             else:old_fields.pop('feasibility_recheck',None)
             patch.pop('feasibility_recheck',None)
             issues=[i for i in issues if getattr(i,'feasibility_context',None)!=item]
             previous_recheck=None;pending=None
         else:
+            if item.get('declared_target'):
+                kept=_valid_updates(patch,resources['regions'],{'minimum_tonnes',item['field'],'feasibility_recheck'})
+                if item.get('confirmed_cap'):
+                    scope_keys={'region','days','years','start','calendar_end','period_months','policy','execution_focus'}
+                    scope_changed=any(old_fields.get(key)!=kept[key] for key in scope_keys&kept.keys())
+                    item=update_cap_check(item,text,scope_changed)
+                    previous_recheck.update(context=item,prompt=item['prompt'])
+                old_fields.update(kept)
+                old_fields['feasibility_recheck']=json.dumps([item],ensure_ascii=False,separators=(',',':'))
+                s['extraction'].update(local_updates=deepcopy(kept),applied_fields=deepcopy(old_fields))
+                if previous_guidance:s['scope_guidance']=previous_guidance
             s['fields']=old_fields;s['route']=old_route;s['pending_recheck']=previous_recheck
             prompt=previous_recheck['prompt'];s['clarification']=dict(prompt=prompt,choices=feasibility_choices(item),reason='감축량과 배출상한 또는 제약의 적용 여부를 임의로 정하지 않습니다.')
             return _say(s,prompt)
+    if mass_entry and not confirmed_mass:
+        field=mass_entry['field']
+        if 'tonnes' in mass_entry:
+            patch[field]=mass_entry['tonnes']
+        elif not any(getattr(issue,'feasibility_context',{}).get('field')==field for issue in issues):
+            from .novice_language import InputIssue
+
+            patch.pop(field,None);patch.pop('minimum_tonnes',None)
+            old_fields.pop(field,None);old_fields.pop('minimum_tonnes',None)
+            patch['feasibility_recheck']=json.dumps([mass_entry],ensure_ascii=False,separators=(',',':'))
+            issue=InputIssue(mass_entry['prompt'],field)
+            issue.feasibility_context=mass_entry
+            issues.append(issue)
+            if previous_guidance:s['scope_guidance']=previous_guidance
     simple=re.fullmatch(r'\s*(-?\d+(?:\.\d+)?)\s*%?\s*',text)
     if simple and pending=='budget_million':
         s['fields']=old_fields;s['route']=old_route
@@ -495,6 +532,12 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
         from .policy_navigation import guidance
 
         previous_scope=None if fresh else previous_guidance
+        if confirmed_mass:
+            species,tonnes=confirmed_mass
+            prompt='이 목표를 적용할 사업이나 배출원과 평가 기간을 알려주세요.'
+            if previous_scope:s['scope_guidance']=previous_scope
+            s['clarification']=dict(prompt=prompt,choices=[],reason='확인한 감축량을 해당 정책과 같은 기간에 적용합니다.')
+            return _say(s,f'{species} {tonnes*1000:g}kg 감축 목표로 기록했습니다. '+prompt)
         scoped=guidance(text,previous_scope,region_known=bool(f.get('region')))
         if scoped:
             if 'budget_million' not in f and scoped['purpose']=='예산·실행 가능성':
