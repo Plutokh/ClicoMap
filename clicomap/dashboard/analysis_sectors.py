@@ -85,6 +85,8 @@ def _validation(result, review):
     if result['kind']=='road_cleaning_study':
         count = len(result['tables']['도로별 청소 전후 측정'])
         return f'청소 전후 {count}구간', '이동측정 PM10 · 대조 구간 미확보'
+    if result['kind']=='road_hourly_case':
+        return '공개 시간 관측', '비교 측정소 6곳 · 대조 구간 미확인'
     months = (review or {}).get('observations', {}).get('monthly', [])
     recent = next((row for row in reversed(months) if row['pm25'] is not None), None)
     if recent:
@@ -111,7 +113,7 @@ def summaries(result, state, review=None):
         'evidence': (f'입력·근거 {inputs}개' if inputs else '사용한 자료 확인', '조건, 출처와 가정'),
         'validation': _validation(result, review),
     }
-    if result['kind'] != 'voc':
+    if result['kind'] not in ('voc', 'road_hourly_case'):
         notes.update(health=_health(result), outlook=_outlook(result, result_region(state)))
     return notes
 

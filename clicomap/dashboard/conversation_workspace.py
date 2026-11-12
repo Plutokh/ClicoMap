@@ -424,6 +424,12 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume
 
 
 def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_comparison=None,replay_choice=None,replay_clock=None,tradeoff=None):
+    if result['kind']=='road_hourly_case':
+        from .road_hourly_result import render as render_hourly
+
+        render_hourly(result)
+        _downloads(result,back=True,conditions=True)
+        return
     if result['kind']=='road_cleaning_study':
         from .road_cleaning_study_result import render as render_cleaning_study
 
@@ -624,7 +630,7 @@ def _conditions(state):
         pending=set((state.get('pending_recheck') or {}).get('keys',[]))
         st.dataframe([dict(항목=LABELS.get(k,k),값='재확인 중 · 계산에 사용 보류' if k in pending else _display(v)) for k,v in state['fields'].items() if k not in ('illustrative','reference_period')],hide_index=True)
     else:st.info('먼저 검토할 정책을 대화창에 적어주세요.')
-    if result and result['kind'] in ('road_observation', 'road_cleaning_study'):
+    if result and result['kind'] in ('road_observation', 'road_cleaning_study', 'road_hourly_case'):
         return
     cols=st.columns(2)
     cols[0].button('예산 변경하기',key='cw_edit_budget',on_click=_queue,args=('예산을 바꾸고 싶어요',),width='stretch')
@@ -713,8 +719,15 @@ def render():
             from .next_day_pm import render as render_outlook
             render_outlook(resources['regions'],analysis_sectors.result_region(state))
         elif view=='모형 검증':
-            from .ai_model_assurance import render as render_assurance
-            render_assurance(state, resources['regions'], current=bool(st.session_state.get('cw_assurance_focus')))
+            current=bool(st.session_state.get('cw_assurance_focus'))
+            if current and (state.get('result') or {}).get('kind')=='road_hourly_case':
+                from .road_hourly_result import render_validation
+
+                render_validation(state['result'])
+            else:
+                from .ai_model_assurance import render as render_assurance
+
+                render_assurance(state, resources['regions'], current=current)
         else:
             _chat(state,resources['regions'])
             if state.get('route')=='pathway' and not archived:
@@ -745,6 +758,7 @@ def render():
                 st.write(old['summary']);_downloads(old,'cw_past_'+str(old_revision),st.session_state.get('cw_reviews',{}).get(str(old_revision)))
         if view=='대화':_interpretation(state)
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else '결과를 본 뒤에도 기간·예산·비교할 정책을 이어서 바꿀 수 있습니다.'
+        if state.get('route')=='road_hourly_case':footnote='대화에서 비교할 측정소·시각·물질을 바꿀 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
         if state.get('route')=='forecast':footnote='보유 날짜의 전망과 관측을 대조합니다. 정책의 예산·시행 조건은 별도로 보존합니다.'
         if state['messages'] and view not in ('내일 농도','대기·건강','모형 검증','기록 비교') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc','industry_reference')):

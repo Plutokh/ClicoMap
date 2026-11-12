@@ -528,9 +528,13 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_r
     from .integrated_policy_tradeoff_question import try_respond as compare_tradeoff
     tradeoff=compare_tradeoff(state,text.strip(),resources)
     if tradeoff is not None:return tradeoff
-    from .road_cleaning_study_question import try_respond as road_cleaning_study
+    from .road_hourly_question import try_respond as road_hourly
 
     regions = resources.get('regions', ())
+    hourly = road_hourly(state, text.strip(), regions)
+    if hourly is not None:return hourly
+    from .road_cleaning_study_question import try_respond as road_cleaning_study
+
     field_study = road_cleaning_study(state, text.strip(), regions)
     if field_study is not None:return field_study
     from .road_observation_question import try_respond as road_observation
@@ -560,7 +564,7 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_r
     from .stack_mass_question import try_respond as stack_mass
     stack=stack_mass(state,text.strip())
     if stack is not None:return stack
-    if (state or {}).get('route') in ('industry_reference', 'incinerator_reference', 'stack_mass', 'road_treatment', 'road_observation', 'road_cleaning_study'):
+    if (state or {}).get('route') in ('industry_reference', 'incinerator_reference', 'stack_mass', 'road_treatment', 'road_observation', 'road_cleaning_study', 'road_hourly_case'):
         state=deepcopy(state)
         state.update(route=None,fields={},clarification=None)
     from .policy_explanations import classify,mixed,render,explain_only,VERSION

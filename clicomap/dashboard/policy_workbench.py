@@ -48,6 +48,7 @@ FOLLOWUPS = {
                        'km당 살포비 [금액]원, 회당 별도 출동비 [금액]원'),
     'road_observation': ('2025년만 보여주세요.', '전체 기간으로 보여주세요.', '도로 목록을 보여주세요.'),
     'road_cleaning_study': ('같은 조사에서 서울 전체를 보여주세요.', '조사 전체를 청소차 유형별로 보여주세요.'),
+    'road_hourly_case': ('동작대로 중앙차로와 비교해줘', '06시 관측도 포함해줘', '측정소 시각을 +1시간 옮겨줘'),
 }
 
 
@@ -125,6 +126,7 @@ def render_trace(result):
         'road_treatment': '살포 일정 → 중복 제외 → 유효 거리·일',
         'road_observation': '지역·기간 → 동일 구간·방향 → 실제 측정값',
         'road_cleaning_study': '지역·차량·측정일 → 전후 관측 → 구간별 감소율',
+        'road_hourly_case': '현장 농도·교통 → 같은 시각 대응 → 전후 변화 비교',
         'forecast_review': '발행 당시 예측 ↔ 같은 날짜 관측',
         'forecast': '기준일 관측 → 다음 날 전망 범위',
         'regional_iam': '배출 → 농도 → 노출·건강',
@@ -137,6 +139,7 @@ def render_trace(result):
         'road_treatment': '사용자 가정 · 실측 PM 효과 별도',
         'road_observation': '공개 관측과 작업 등록 · 인과 판정 별도',
         'road_cleaning_study': '환경부 현장 측정 · 대조 구간 미확보',
+        'road_hourly_case': '현장·측정소 관측 · 대조 구간 미확인',
         'forecast_review': '과거 검증 · 시행 효과 별도',
         'forecast': '예상 범위 · 발령 기준과 별도',
         'regional_iam': '농도·건강 적용 범위 확인',
