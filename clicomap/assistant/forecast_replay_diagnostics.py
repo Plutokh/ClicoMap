@@ -72,6 +72,12 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
         resolver = action_rule.resolve if action_review_resolver is None else action_review_resolver
         scope = timing['clock_scope']
         document = result['document']
+        if scope.get('notice_clock', {}).get('episode_view'):
+            from .regional_forecast_intake import resolve_region
+
+            region, issue = resolve_region(text, resources.get('regions', []))
+            if issue or region and region != document['region']:
+                return None
         scope = notice_weights.prepare(document, scope, scope['previous_choice'], scope, resolver)
         answer = notice_weights.summarize(document, scope, resolver)
         return _view(state, text, answer, choice=dict(timing, clock_scope=scope))
@@ -99,6 +105,21 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
         return _view(state, text, answer, choice=dict(frontier_scope=scope, return_view=previous))
     if frontier_view:
         prior_choice = prior_choice['return_view']['choice']
+
+    if (prior_choice or {}).get('forecast_vote'):
+        from . import forecast_vote_question as vote_question
+
+        episode_budget = vote_question.wants_episode_budget(text)
+        if episode_budget or prior_choice.get('vote_episode_goal') or prior_choice.get('vote_episode') or vote_question.wants_episodes(text):
+            vote = vote_question.requested(text, prior_choice)
+            if vote is not None:
+                from .regional_forecast_intake import resolve_region
+
+                document = result['document']
+                region, issue = resolve_region(text, resources.get('regions', []))
+                if issue or region and region != document['region']:
+                    return None
+                return _view(state, text, vote_question.summarize(document, vote), choice=vote)
 
     operation_view = prior_choice if (prior_choice or {}).get('forecast_operation_pair') else None
     notice_scope = (operation_view or {}).get('notice_scope')

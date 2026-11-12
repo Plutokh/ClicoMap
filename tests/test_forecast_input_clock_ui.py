@@ -63,8 +63,10 @@ def test_clock_conversation_reaches_compact_result_and_exports_without_real_llm(
     assert len(app.dataframe[0].value)==4 and len(app.get('download_button'))==3 and len(app.chat_input)==1
     app.chat_input(key='cw_message').set_value('지연 없이 비교해줘').run()
     assert not app.exception and app.session_state['cw_state']['result']['document']['input_clock']['horizon']==1
-    app.segmented_control(key='cw_view').set_value('AI·계산 검증').run()
-    assert not app.exception and '동결 예측4종' in str(app.dataframe[1].value)
+    app.button(key='cw_sector_open_validation').click().run()
+    assert not app.exception
+    current=next(tab for tab in app.tabs if tab.label=='이번 질문 검토')
+    assert '동결 예측4종' in str(current.dataframe[0].value)
 
 
 def test_compute_cost_question_changes_purpose_without_losing_region_clock_or_reference():

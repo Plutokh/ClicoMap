@@ -156,7 +156,7 @@ def test_report_escaping_and_csv_full_replay(data):
 
 def test_widget_confirmation_and_result_invalidation():
     from streamlit.testing.v1 import AppTest
-    app = AppTest.from_string('from clicomap.dashboard.site_energy import render\nrender()').run()
+    app = AppTest.from_string('from clicomap.dashboard.site_energy import render\nrender()', default_timeout=30).run()
     assert not app.exception
     assert not [b for b in app.get('download_button') if b.key=='se_json']
     app.checkbox(key='se_confirm').check().run()

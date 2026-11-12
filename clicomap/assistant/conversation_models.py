@@ -343,6 +343,30 @@ MODELS={'comparison':comparison,'portfolio':portfolio,'indoor':indoor,'voc':voc,
 
 def validate_result(result):
     if not isinstance(result,dict):raise ValueError('계산 결과를 확인하세요.')
+    if result.get('kind')=='stack_mass':
+        from .stack_mass_question import validate_result as check_stack
+        return check_stack(result)
+    if result.get('kind')=='exhaust_balance':
+        from clicomap.reporting.exhaust_balance import validate_result as check_exhaust
+        return check_exhaust(result)
+    if result.get('kind')=='road_treatment':
+        from clicomap.reporting.road_treatment import validate_result as check_treatment
+        return check_treatment(result)
+    if result.get('kind')=='road_observation':
+        from clicomap.reporting.road_observation import validate_result as check_road_observation
+        return check_road_observation(result)
+    if result.get('kind')=='road_cleaning_study':
+        from clicomap.reporting.road_cleaning_study import validate_result as check_cleaning_study
+        return check_cleaning_study(result)
+    if result.get('kind')=='road_hourly_case':
+        from clicomap.reporting.road_hourly_case import validate_result as check_hourly
+        return check_hourly(result)
+    if result.get('kind')=='industry_reference':
+        from clicomap.reporting.industrial_installation import validate_result as check_industry
+        return check_industry(result)
+    if result.get('kind') == 'incinerator_reference':
+        from clicomap.reporting.incinerator_reference import validate_result as check_incinerator
+        return check_incinerator(result)
     if result.get('kind')=='forecast':
         from clicomap.reporting.forecast_outlook import validate_result as check_forecast
         return check_forecast(result)

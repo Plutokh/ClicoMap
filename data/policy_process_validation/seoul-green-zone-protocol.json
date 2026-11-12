@@ -1,0 +1,12 @@
+{
+  "case": "seoul_green_zone",
+  "cutoff": "2019-12-01",
+  "reference_year": 2018,
+  "months": [10, 11, 12],
+  "windows": {"placebo": ["10-06", "11-02"], "before": ["11-03", "11-30"], "after": ["12-01", "12-28"]},
+  "traffic_groups": {"center": "A-", "reference": "D-"},
+  "air_groups": {"center": ["111121", "111123"], "reference": ["111251", "111311"], "neighbors": ["111131", "111142"]},
+  "alignment": "Traffic requires both directions with 24 observed hours, excluding suspect all-zero directions. Require unchanged detector names and direction labels. The original perfect-coverage gate found no center sites. Before calculating changes, amend using coverage only: alternate center/reference candidates ranked by minimum matched calendar coverage, then total coverage and site code. Add a detector only if all selected sites retain at least 21 paired dates in each 28-day block. No location change verification for worksheets without coordinates. Air quality requires urban stations, fixed addresses, at least 18 hourly values, all group stations and paired calendar dates across years.",
+  "statistics": "Year-wise before/after change for each group, center minus reference change, then 2019 minus 2018 differential. Traffic uses percentage point differences in percentage change of mean passages, retaining the same panel for full day, official 06:00–21:00 enforcement hours and other hours. Air uses additive differences in group mean. Repeat on the October–November placebo windows. Keep holidays in both years.",
+  "limits": "2019 before-period already included July pilot. December seasonal measures, spillover, holiday effects and spatial weather/chemistry can change results. TOPIS center is a road-detector classification and does not recreate the 45-camera enforcement count or measure 5th-grade trips or VKT. Published case statistics are not used to calibrate coefficients."
+}

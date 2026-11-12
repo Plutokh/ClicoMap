@@ -1,7 +1,7 @@
 """Compact comparison of archived prediction skill and simulated dispatch."""
 import streamlit as st
 
-from clicomap.assistant.forecast_operation_question import BACK, OPEN, review
+from clicomap.assistant.forecast_operation_question import BACK, EPISODES, OPEN, review
 from clicomap.assistant.forecast_policy_replay import COMPARE_REPLAY
 from clicomap.planning.documents import fingerprint
 from clicomap.reporting.forecast_action_rule_replay import short_model
@@ -9,19 +9,21 @@ from clicomap.reporting.forecast_operation_comparison import STATUS, export, row
 from clicomap.reporting.forecast_paired_uncertainty import NOTE, table
 
 from .forecast_policy_budget_view import _table, _won
+from .forecast_episode_response_view import render as render_episodes
 
 
-PANELS = {'overview': '대응·비용', 'dates': '달라진 날', 'skill': '오차·추론'}
+PANELS = {'overview': '대응·비용', 'episodes': '고농도 흐름', 'dates': '달라진 날', 'skill': '오차·추론'}
 
 
-def _pick_models(value, identity, queue):
+def _pick_models(value, identity, queue, view='overview'):
     options, proposed = value['options'], value['proposed']
     first_col, second_col = st.columns(2)
     first = first_col.selectbox('첫 예보', options, index=options.index(proposed[0]) if proposed and proposed[0] in options else 0,
                                 format_func=short_model, key='operation_first_'+identity)
     others = [model for model in options if model != first]
     second = second_col.selectbox('둘째 예보', others, format_func=short_model, key='operation_second_'+identity)
-    st.button('두 예보 비교', on_click=queue, args=(f'{OPEN} {short_model(first)}와 {short_model(second)}',),
+    command = EPISODES if view == 'episodes' else OPEN
+    st.button('두 예보 비교', on_click=queue, args=(f'{command} {short_model(first)}와 {short_model(second)}',),
               key='operation_pair_'+identity)
 
 
@@ -76,7 +78,7 @@ def render(doc, scope, seal, context):
     if 'prompt' in value:
         st.info(value['prompt'])
         if value.get('options'):
-            _pick_models(value, identity, _queue)
+            _pick_models(value, identity, _queue, settings['view'])
         elif value.get('groups'):
             _pick_group(value['groups'], 0, identity, _queue)
         elif value.get('expand'):
@@ -84,13 +86,17 @@ def render(doc, scope, seal, context):
         return
     report = value['report']
     st.caption(f'{report["group"]} · 총예산 {_won(report["budget"])} · 관측 기준 {report["high"]}일')
-    controls, selector = st.columns([4, 2], vertical_alignment='center')
-    with controls:
-        panel = st.segmented_control('비교 보기', tuple(PANELS), default=settings['view'], format_func=PANELS.get,
-                                     label_visibility='collapsed', key='operation_panel_'+identity) or settings['view']
-    if len(value['groups']) > 1:
-        with selector:
-            _pick_group(value['groups'], settings['index'], identity, _queue)
+    with st.container(key='cw_operation_controls'):
+        controls, selector = (st, None) if len(value['groups']) == 1 else st.columns([4, 2], vertical_alignment='center')
+        panel = controls.segmented_control('비교 보기', tuple(PANELS), default=settings['view'], format_func=PANELS.get,
+                                           label_visibility='collapsed', key='operation_panel_'+identity) or settings['view']
+        if selector is not None:
+            with selector:
+                _pick_group(value['groups'], settings['index'], identity, _queue)
+    if panel == 'episodes':
+        names = {row['model']: row['name'] for row in report['cases']}
+        render_episodes(report['episodes'], names, context, report['budget'], identity)
+        return
     if panel == 'dates':
         _dates(report, identity, _queue)
     elif panel == 'skill':

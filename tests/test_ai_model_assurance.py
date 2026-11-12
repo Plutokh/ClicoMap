@@ -69,8 +69,15 @@ def test_assurance_workspace_discloses_scope_and_current_check(monkeypatch):
     monkeypatch.setattr(ui,'_settings',lambda:(None,False))
     monkeypatch.setattr(ui,'_resources',lambda:(resources(),[]))
     app=AppTest.from_string('from clicomap.dashboard.conversation_workspace import render\nrender()').run(timeout=30)
-    app.segmented_control(key='cw_view').set_value('AI·계산 검증').run(timeout=30)
+    app.button(key='cw_browse_validation').click().run(timeout=30)
     assert not app.exception and len(app.chat_input)==1
     assert any('보장은 하지 않습니다' in w.value for w in app.warning)
     assert any('실행 코드·도구 호출' in m.value for m in app.markdown)
-    assert len(app.dataframe[0].value)==4
+    workflow=next(tab for tab in app.tabs if tab.label=='작동 흐름')
+    assert len(workflow.dataframe[0].value)==4
+    assert app.tabs[0].label=='채택 모형'
+    assert app.tabs[0].metric[1].value=='85.3%'
+    cases=next(tab for tab in app.tabs if tab.label=='공개 사례')
+    assert cases.selectbox[0].value['id']=='seoul_green_zone'
+    research=next(tab for tab in app.tabs if tab.label=='연구 비교')
+    assert not research.dataframe

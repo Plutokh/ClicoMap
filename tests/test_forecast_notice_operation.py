@@ -147,6 +147,13 @@ def test_notice_candidate_operation_reuses_confirmed_conditions_and_exact_observ
     assert ask(score, '예보 점수 차이와 추론시간 보기')['forecast_context']['replay_choice']['notice_scope']['notice_amount'] == 552_000_000
     assert score['forecast_context']['replay_choice']['forecast_operation_pair']['view'] == 'skill'
     assert ask(score, DATES)['forecast_context']['replay_choice']['forecast_operation_pair']['view'] == 'dates'
+    episodes = ask(score, '고농도가 시작하는 날과 이어지는 날의 대응을 비교해줘')
+    episode_choice = episodes['forecast_context']['replay_choice']
+    assert episode_choice['forecast_operation_pair']['view'] == 'episodes'
+    assert episode_choice['notice_scope']['notice_amount'] == 552_000_000
+    assert episode_choice['forecast_operation_pair']['case'] == case['index']
+    assert '552,000,000원' in episodes['messages'][-1]['content'] and '이틀 안 대응' in episodes['messages'][-1]['content']
+    assert ask(episodes, '이틀 전 고농도일만 보면?')['forecast_context']['replay_choice']['forecast_operation_pair']['view'] == 'skill'
     returned = ask(score, BACK)
     assert returned['forecast_context']['replay_choice'] == state['forecast_context']['replay_choice']
     assert returned['result'] == initial and compare.call_count == 1

@@ -10,6 +10,8 @@ MODEL_LABELS = {
     'voc':'VOC 공개 근거·제품 전환 계산',
     'shore':'육상전력 공개 기록 계산',
     'regional_iam':'지역 대기·건강 공개 사례 및 연결 검토',
+    'industry_reference':'공개 방지시설 설치 기록과 가동조건별 감축 환산',
+    'incinerator_reference':'소각시설의 공표 관측과 월별 비용 집계',
 }
 
 WORKFLOW = [

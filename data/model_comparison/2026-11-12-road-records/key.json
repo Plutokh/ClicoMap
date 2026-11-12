@@ -1,0 +1,64 @@
+{
+  "R01": {
+    "observations": 9,
+    "direction_counts": [
+      9
+    ],
+    "matched_alerts": 1,
+    "completion": "2025-03-24 21:00",
+    "next": "2025-05-28 13:55",
+    "next_pm10": 10,
+    "lag_days": 64.7,
+    "year_counts": {
+      "2025": 9
+    },
+    "causal_effect_verified": false
+  },
+  "R02": {
+    "observations": 1,
+    "direction_counts": [
+      1
+    ],
+    "matched_alerts": 1,
+    "completion": "2025-03-24 21:00",
+    "next": null,
+    "next_pm10": null,
+    "lag_days": null,
+    "year_counts": {
+      "2025": 1
+    },
+    "causal_effect_verified": false
+  },
+  "R03": {
+    "observations": 10,
+    "direction_counts": [
+      1,
+      9
+    ],
+    "matched_alerts": 0,
+    "completion": null,
+    "next": null,
+    "next_pm10": null,
+    "lag_days": null,
+    "year_counts": {
+      "2025": 10
+    },
+    "causal_effect_verified": false
+  },
+  "R04": {
+    "observations": 9,
+    "direction_counts": [
+      9
+    ],
+    "matched_alerts": 0,
+    "completion": null,
+    "next": null,
+    "next_pm10": null,
+    "lag_days": null,
+    "year_counts": {
+      "2025": 4,
+      "2026": 5
+    },
+    "causal_effect_verified": false
+  }
+}

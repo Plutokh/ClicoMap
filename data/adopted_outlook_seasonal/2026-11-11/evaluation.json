@@ -1,0 +1,142 @@
+{
+  "protocol": {
+    "study": "Fixed adopted next-day PM2.5 outlook, first post-January-April seasonal check",
+    "created_local_date": "2026-11-11",
+    "targets": {
+      "start": "2026-05-01",
+      "end": "2026-05-31",
+      "scope": "Seoul 25 districts"
+    },
+    "observation_source": "Seoul official station daily PM2.5, provisional whole numbers, already obtained for separate studies; no verification of valid hours from that feed",
+    "historical_observations": "Use existing AirKorea-derived 2018-April 2026 inputs before May 1; switch to Seoul feed for both past inputs and target after April, with no May data used for fitting or model selection",
+    "weather": "NCAR final ERA5 surface analysis or same-product corroborated copy. Fixed original 0.25-degree cells and polygon weights, original KST 01-24 hour-ending convention, no weather substitutes. Read previous-day features only.",
+    "weather_overlap_before_scoring": {
+      "from": "2026-04-29",
+      "to": "2026-04-30",
+      "max_absolute_difference": {
+        "temperature_2m_c": 0.02,
+        "dewpoint_temperature_2m_c": 0.02,
+        "u10_ms": 0.03,
+        "v10_ms": 0.03,
+        "wind_speed_mean_ms": 0.03,
+        "surface_pressure_hpa": 0.05,
+        "pblh_m": 2.0,
+        "precipitation_mm": 0.15
+      }
+    },
+    "center": "Reuse each Seoul district's archived regional model choice, alpha, feature recipe and historical fit ending June 2024",
+    "control_range": "Reuse H2 2024 residual radius with a lower concentration floor at zero",
+    "adopted_range": "Translate unchanged Timestral 28M q05-q50 and q95-q50 offsets around the same center, lower concentration floor at zero, 96 days of prior PM only",
+    "score_only": "Pair eligible prior-day and target-day PM from named sources. No replacement of unavailable target. Report dates, region-days and high event dates, MAE, coverage, interval score, width, high-day bias and lower/upper misses, split by district and pooled. High = strict exceedance of frozen 2018\u20132023 eligible regional P80. Keep point forecasts identical for the two ranges.",
+    "limits": "Post-hoc retrospective source transition check; no change to adopted model or live operation claim; observations of the same calendar day are spatially dependent; earlier Seoul records were available to previous studies; this is the first check using the fixed adopted model and new-season ERA5 combination. No policy-effect interpretation."
+  },
+  "inputs": {
+    "protocol_sha256": "25fa6f3e8743e6386f39b6acf9ec294a4b1f1175704e3a9f534c5c47a3333d97",
+    "weather_parity_sha256": "fdf1563fc347cb29b3466399a2663a80f3a8c92e3f7e536b493d1e788344b63d",
+    "may_weather_sha256": "40fdc93e09760cbbcb8b358cd7c6bc04e80acdff2418f3de4a0c1c2d8be02c0f",
+    "seoul_observations_sha256": "a93a890fd14556ac9efe147c6cccd02f39538272bdaa8b3e0a30b477d15b9f21",
+    "january_april_input_sha256": {
+      "forecast_days.parquet": "6f120b959c159f677e9bebe7ea513610cd5202fc6511c2c3f4e7199e9eb32d8d",
+      "observations.parquet": "2556a45f9a1d38c15ed99bc5a9348bd9033b8c04999e0b9deee4e3e766f77dbb",
+      "regional_metrics.csv": "82b1662b966b0911c9152bf5d617c79163ac1122932808766a86bc03575825ef"
+    },
+    "model_selection_sha256": "c857b3610ddd237bfd224021950085af60876d834353ed720a17809bbf0700f2",
+    "overlap_observation_scope": "AirKorea derived January-April 2026",
+    "historical_training_inputs": {
+      "clicomap/data/processed/pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+      "clicomap/data/processed/weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+      "tmp/planning/regional-evidence/sources/airkorea-2026-reviewed.zip": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+      "clicomap/data/processed/station_boundary_crosswalk.parquet": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+      "clicomap/data/processed/era5_validation_2026/era5_sgg_daily_kst_2026-01_2026-02.csv": "a1cc88e61cd02bed8db85ccd57a0b9814a06e19f408797cf1ae878da506bf75d",
+      "tmp/planning/regional-evidence/spring-weather/era5_sgg_daily_kst_2026-03_2026-04.csv": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780"
+    },
+    "panel_quality": {
+      "observed_rows": 76825,
+      "weather_rows": 76825,
+      "valid_pm_days": 75367,
+      "weather_qualified_rows": 76825,
+      "weather_unmatched_rows": 0,
+      "region_count": 25,
+      "duplicate_keys": 0
+    },
+    "replayed_frozen_center_rows": 2988,
+    "pairs_sha256": "c728cab80351ee20325cc9313cb1065e395700729cc2c6e772b926bc3c7a2f1e",
+    "contexts_sha256": "2b4184fa85f85b62cb0578a4552910049d5d7e1ef8c4853112b184e5b83e2357",
+    "weather_parity_original_sha256": "66957c5ee056dd45aa8f914ee7cac01c288abf2c33197d4e88e062e94961914d"
+  },
+  "inference": {
+    "code_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+    "weights_revision": "49b26409ac87b5935539a5d8ffe7f397b720db47",
+    "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+    "config_sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+    "package": "1.0.0",
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "threads": 6,
+    "batch_size": 128,
+    "context_days": 96,
+    "seconds": 2.8439999999973224,
+    "input_sha256": "2b4184fa85f85b62cb0578a4552910049d5d7e1ef8c4853112b184e5b83e2357",
+    "keys_sha256": "c728cab80351ee20325cc9313cb1065e395700729cc2c6e772b926bc3c7a2f1e",
+    "forecast_sha256": "5524f3cfbfaed68cf408d00a2003e998fd874b9caaf913ce411acf28b603051c"
+  },
+  "may_first_day_unchanged_regions": 24,
+  "regions": 25,
+  "pooled": {
+    "baseline": {
+      "n": 772,
+      "days": 31,
+      "high_n": 45,
+      "high_days": 4,
+      "mae": 6.185997411841706,
+      "high_bias": -20.94635785290029,
+      "coverage": 0.8562176165803109,
+      "high_coverage": 0.1111111111111111,
+      "high_inside": 5,
+      "above": 73,
+      "below": 38,
+      "high_above": 40,
+      "high_below": 0,
+      "width": 19.572912769618203,
+      "interval_score": 43.14616137024825
+    },
+    "hybrid": {
+      "n": 772,
+      "days": 31,
+      "high_n": 45,
+      "high_days": 4,
+      "mae": 6.185997411841706,
+      "high_bias": -20.94635785290029,
+      "coverage": 0.7772020725388601,
+      "high_coverage": 0.4222222222222222,
+      "high_inside": 19,
+      "above": 28,
+      "below": 144,
+      "high_above": 26,
+      "high_below": 0,
+      "width": 26.517192481390886,
+      "interval_score": 41.00295790483587
+    }
+  },
+  "district_medians": {
+    "baseline": {
+      "coverage": 0.8709677419354839,
+      "high_coverage": 0.0
+    },
+    "hybrid": {
+      "coverage": 0.7741935483870968,
+      "high_coverage": 0.3333333333333333
+    }
+  },
+  "high_regions": 25,
+  "files": {
+    "forecast-ledger.parquet": "4ef39e965184bd42dc8c7fc86850fcad55341ce68173a2435cebbda864ec9229",
+    "regional-metrics.csv": "0bac2cf33f2faf7898df4ed6a7034be0a6e9d1641839be5e210a78a5e64f711c",
+    "may02-point-trace.csv": "8e8bf7b7556ca0e1ac0ea0014600bd9f3841d9766d19c6fceedfda99f544205e"
+  },
+  "event_trace": {
+    "date": "2026-05-02",
+    "rows": 25,
+    "meaning": "Additive fitted-model contributions relative to the training standardization. Correlated inputs and observed errors do not identify causes."
+  }
+}

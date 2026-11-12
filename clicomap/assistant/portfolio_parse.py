@@ -16,6 +16,20 @@ CONFIRM='공개 근거·대용값으로 예비 비교'
 MENU='연결된 차량 장치·LNG 보일러로 검토'
 
 
+def supports_suggested_route(text, fields):
+    """A display preference or an emissions mention does not choose this model."""
+    if (fields.get('execution_scope') == 'outside_supported_menu'
+            or fields.get('decision_context') not in (None, 'emissions_only')
+            or re.search(r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스',text)):
+        return False
+    if fields.get('execution_focus') or fields.get('portfolio_menu') == 'supported':
+        return True
+    if fields.get('objective') == 'min_cost':
+        return any(key.endswith('minimum_tonnes') and value is not None for key,value in fields.items())
+    return (fields.get('objective') == 'max_reduction' and fields.get('budget_million') is not None
+            and fields.get('portfolio_goal') is not None)
+
+
 def extract(text,continue_portfolio=False):
     fields={}
     explicit=bool(re.search(r'정책\s*조합|포트폴리오|어떤\s*정책|어느\s*정책|무슨\s*정책|정책[^.\n]{0,20}(?:추천|최적|최고|가장\s*좋|골라)|효과적인\s*정책|동시\s*저감|(?:예산|지원금).{0,50}보일러|보일러.{0,50}(?:예산|조합|비교)',text,re.I))

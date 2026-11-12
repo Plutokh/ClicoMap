@@ -126,7 +126,22 @@ def render(review,*,compact=False,open_tradeoff=None):
                 _table([dict(정책=c['name'],지정대수=c['quantity'],물질=c['pollutant'],최소경우_t=c['minimum_tonnes'],최대경우_t=c['maximum_tonnes'],상태=STATUS_LABELS.get(c['status'],c['status'])) for c in b['contribution_effects']])
                 st.caption('같은 요청 대수와 경우의 직접 배출 귀속입니다. 배출 합산과 화학반응·건강편익을 구분합니다.')
     def physics():
-        _heading('C','무엇을 계산했는지 확인','실행량·기간·활동량·계수·유지 범위')
+        if not compact:
+            _heading('C','무엇을 계산했는지 확인','실행량·기간·활동량·계수·유지 범위')
+        focus=next((r for r in b['allocation_rows'] if r['focused']),None)
+        if focus:
+            effect=effect_lookup.get((focus['id'],b['primary']),{})
+            minimum,maximum=effect.get('minimum_tonnes'),effect.get('maximum_tonnes')
+            impact='효과 근거 필요'
+            if minimum is not None and maximum is not None:
+                impact=number(minimum)+' t' if minimum==maximum else f'{number(minimum)} ~ {number(maximum)} t'
+            cost=focus['cost_krw']
+            steps=[(focus['cost_label'], '비용 근거 필요' if cost is None else number(cost/10000)+'만원'),
+                   ('실행 조건',focus['quantity_text']),
+                   (b['primary']+' 순감축',impact)]
+            st.html('<ol class="cw-policy-flow" role="list" aria-label="실행안 계산 흐름">' + ''.join(
+                f'<li><span>{escape(label)}</span><strong>{escape(value)}</strong></li>'
+                for label,value in steps) + '</ol>')
         if portfolio:st.caption('지정 물량은 그대로 산정합니다. 예산 대안 선택은 정수계획(MILP)으로 계산합니다. 차량 속도함수·열화와 보일러 동일 열서비스 연료량을 반영합니다.')
         for label,rows in b['physics_tables'].items():
             with st.expander(label):_table(rows)

@@ -1,0 +1,385 @@
+{
+  "paired_region_days": 500,
+  "passed": true,
+  "checks": {
+    "temperature_2m_c": {
+      "max_absolute": 3.3065620431926845e-05,
+      "mean_absolute": 2.1616433779126254e-05,
+      "tolerance": 0.02,
+      "passed": true
+    },
+    "dewpoint_temperature_2m_c": {
+      "max_absolute": 7.2484237943371e-05,
+      "mean_absolute": 7.057195790481963e-05,
+      "tolerance": 0.02,
+      "passed": true
+    },
+    "u10_ms": {
+      "max_absolute": 4.9970538817945e-09,
+      "mean_absolute": 2.6411126580038606e-09,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    "v10_ms": {
+      "max_absolute": 4.988190527299707e-09,
+      "mean_absolute": 2.3237306170133255e-09,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    "wind_speed_mean_ms": {
+      "max_absolute": 4.999982428088856e-09,
+      "mean_absolute": 2.3223655705173486e-09,
+      "tolerance": 0.03,
+      "passed": true
+    },
+    "surface_pressure_hpa": {
+      "max_absolute": 0.000325525778634983,
+      "mean_absolute": 0.0003043620648832075,
+      "tolerance": 0.05,
+      "passed": true
+    },
+    "pblh_m": {
+      "max_absolute": 6.356489734571369e-06,
+      "mean_absolute": 1.6348866571433974e-06,
+      "tolerance": 2.0,
+      "passed": true
+    },
+    "precipitation_mm": {
+      "max_absolute": 0.0020057432142353004,
+      "mean_absolute": 0.00022441632894489328,
+      "tolerance": 0.15,
+      "passed": true
+    }
+  },
+  "sources": [
+    {
+      "file": "202604-t2m.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_167_2t.ll025sc.2026040100_2026043023.nc.dds",
+      "bytes": 514,
+      "sha256": "3286c64ec93aa00cf1c98196592b921b6ef9405bbd2e559fc23f8868a87d9a38"
+    },
+    {
+      "file": "202604-t2m.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_167_2t.ll025sc.2026040100_2026043023.nc.das",
+      "bytes": 2914,
+      "sha256": "09fdf28247c04cb27af12202f7357229abd6048c68ba063af36c2b9654311ed3"
+    },
+    {
+      "file": "202604-t2m.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_167_2t.ll025sc.2026040100_2026043023.nc.dods?VAR_2T%5B664%3A1%3A719%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 215464,
+      "sha256": "fcf9ad7be604121c5c4884e7a49407ad44dec3a1a5ef1cd97cbd8faf5bc7b2ad"
+    },
+    {
+      "file": "202604-d2m.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_168_2d.ll025sc.2026040100_2026043023.nc.dds",
+      "bytes": 514,
+      "sha256": "062beca02bcd9ae712dd2f42184af2707ddccd6292d50a9d969da7d189056795"
+    },
+    {
+      "file": "202604-d2m.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_168_2d.ll025sc.2026040100_2026043023.nc.das",
+      "bytes": 2923,
+      "sha256": "4b0dd1f4298d92fd1e46289dc40231c7387dc0f31d56b706b17a27fd6d577935"
+    },
+    {
+      "file": "202604-d2m.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_168_2d.ll025sc.2026040100_2026043023.nc.dods?VAR_2D%5B664%3A1%3A719%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 215464,
+      "sha256": "513ab47ca86096841f1506d36a380d7d6e5a8fdc770baccddcea2920e8678b26"
+    },
+    {
+      "file": "202604-sp.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_134_sp.ll025sc.2026040100_2026043023.nc.dds",
+      "bytes": 506,
+      "sha256": "3dd15b51b131c3915491000f585c0772ccf35f93e180612600d1edcb81769117"
+    },
+    {
+      "file": "202604-sp.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_134_sp.ll025sc.2026040100_2026043023.nc.das",
+      "bytes": 2903,
+      "sha256": "93ea25e761fb388be479049a359e7879e92b2ed65d39c59ebc6a15f5b6ea07d3"
+    },
+    {
+      "file": "202604-sp.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_134_sp.ll025sc.2026040100_2026043023.nc.dods?SP%5B664%3A1%3A719%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 215456,
+      "sha256": "ba6e25f78c8682a3808d8dec0e3cd47eaf05dd4418f59724def6dd62839d039b"
+    },
+    {
+      "file": "202604-u10.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_165_10u.ll025sc.2026040100_2026043023.nc.dds",
+      "bytes": 517,
+      "sha256": "c171ff79729ae7d7d7018c4eed846a2411bcc8c8c9d3151e4bc472c5c261bb57"
+    },
+    {
+      "file": "202604-u10.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_165_10u.ll025sc.2026040100_2026043023.nc.das",
+      "bytes": 2932,
+      "sha256": "acc01455a7cc84107a90afd8273035ce11060307aae7ea311b250f389628eaa0"
+    },
+    {
+      "file": "202604-u10.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_165_10u.ll025sc.2026040100_2026043023.nc.dods?VAR_10U%5B664%3A1%3A719%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 215467,
+      "sha256": "f882d1134df96c6e5b22934befe0749495d02aca88330adddefd08637dd43a64"
+    },
+    {
+      "file": "202604-v10.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_166_10v.ll025sc.2026040100_2026043023.nc.dds",
+      "bytes": 517,
+      "sha256": "486daf3f3bba8778d866c3b1dba46160472408c830038634c96dca76dfbdfad1"
+    },
+    {
+      "file": "202604-v10.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_166_10v.ll025sc.2026040100_2026043023.nc.das",
+      "bytes": 2932,
+      "sha256": "243ff939927b2cd9a596bd29c18e913a8f187f7102084d41e102c6ba951bf210"
+    },
+    {
+      "file": "202604-v10.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_166_10v.ll025sc.2026040100_2026043023.nc.dods?VAR_10V%5B664%3A1%3A719%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 215467,
+      "sha256": "a4712eb287a2da86cd8caa0d07797d7156ccb1d310b13b8b2352a31038698f2f"
+    },
+    {
+      "file": "202604-blh.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_159_blh.ll025sc.2026040100_2026043023.nc.dds",
+      "bytes": 509,
+      "sha256": "48520ca0dd012dfbe9694bb2ea2e0666cec6e79f5f07d81fae34aa6f7fe60dcd"
+    },
+    {
+      "file": "202604-blh.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_159_blh.ll025sc.2026040100_2026043023.nc.das",
+      "bytes": 2912,
+      "sha256": "5500e831579d7dd1420a4627f58a2113ca418e189884153dfec65816889326d4"
+    },
+    {
+      "file": "202604-blh.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202604/e5.oper.an.sfc.128_159_blh.ll025sc.2026040100_2026043023.nc.dods?BLH%5B664%3A1%3A719%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 215459,
+      "sha256": "8b504e361e6c26ca5f77a2e21067e193bf856ea02fa8e96b8eb3dc15cafcc30a"
+    },
+    {
+      "file": "202605-t2m.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_167_2t.ll025sc.2026050100_2026053123.nc.dds",
+      "bytes": 514,
+      "sha256": "157d48976d456d26b662b17a7950ffdbae8077f112fb6b6ed5cf0e39e70802b4"
+    },
+    {
+      "file": "202605-t2m.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_167_2t.ll025sc.2026050100_2026053123.nc.das",
+      "bytes": 2912,
+      "sha256": "0fa1d44e0ea56e7ba57fb045cd7dd6b20a6ee5a0a217b8b0f036d5478b8f21ab"
+    },
+    {
+      "file": "202605-t2m.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_167_2t.ll025sc.2026050100_2026053123.nc.dods?VAR_2T%5B0%3A1%3A743%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 2851882,
+      "sha256": "31dcb76d456b35afbcfc0b20a6bd10788487fc9da5caf0ad08a8e0614b2da99b"
+    },
+    {
+      "file": "202605-d2m.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_168_2d.ll025sc.2026050100_2026053123.nc.dds",
+      "bytes": 514,
+      "sha256": "b8bb1014cf26fe0e6b79bc8639c8e6b9c949fa838f167a7853092f171c3dec23"
+    },
+    {
+      "file": "202605-d2m.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_168_2d.ll025sc.2026050100_2026053123.nc.das",
+      "bytes": 2922,
+      "sha256": "209389ee864a42b43c8e8652964dc748d639e974ccf39764db4c2685e48e4f22"
+    },
+    {
+      "file": "202605-d2m.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_168_2d.ll025sc.2026050100_2026053123.nc.dods?VAR_2D%5B0%3A1%3A743%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 2851882,
+      "sha256": "305a22c4a47cb42797713d7c6e199046f9e8097b95498a40bea1e7b7cb5825d3"
+    },
+    {
+      "file": "202605-sp.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_134_sp.ll025sc.2026050100_2026053123.nc.dds",
+      "bytes": 506,
+      "sha256": "054b5bd03bfed98e9213cde1b3ffccdfb05a1f3d4ff783418a2073519001913c"
+    },
+    {
+      "file": "202605-sp.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_134_sp.ll025sc.2026050100_2026053123.nc.das",
+      "bytes": 2904,
+      "sha256": "f67b463bcbac4db35d8550a86251aa25e77401c983d63f6e05e0696ef0a5020f"
+    },
+    {
+      "file": "202605-sp.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_134_sp.ll025sc.2026050100_2026053123.nc.dods?SP%5B0%3A1%3A743%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 2851874,
+      "sha256": "e62074d03245d9cad526bb64bcfb8c458f4bb5f7f3eac0e5bacb4b42f5ea5689"
+    },
+    {
+      "file": "202605-u10.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_165_10u.ll025sc.2026050100_2026053123.nc.dds",
+      "bytes": 517,
+      "sha256": "b56957bcc25e8f0c7cd9a9127c8c787c145b3a735399423f6bd6ac71a319b003"
+    },
+    {
+      "file": "202605-u10.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_165_10u.ll025sc.2026050100_2026053123.nc.das",
+      "bytes": 2932,
+      "sha256": "f76bfcb39b889deab9e42186380bafdcbd7df256999e3a37bcd28377c6905b0a"
+    },
+    {
+      "file": "202605-u10.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_165_10u.ll025sc.2026050100_2026053123.nc.dods?VAR_10U%5B0%3A1%3A743%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 2851885,
+      "sha256": "ea7290974f56d57f860131e99457acf13f1558ee8b86c9de87e3fa9637869a4f"
+    },
+    {
+      "file": "202605-v10.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_166_10v.ll025sc.2026050100_2026053123.nc.dds",
+      "bytes": 517,
+      "sha256": "27a1d1e3e0ae9caaf5ce624195707a986d4a697dc1409a67d189459518349632"
+    },
+    {
+      "file": "202605-v10.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_166_10v.ll025sc.2026050100_2026053123.nc.das",
+      "bytes": 2931,
+      "sha256": "64a8613c61977314055b454840a22461741e14bad801f0237f77c6bdd8721d64"
+    },
+    {
+      "file": "202605-v10.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_166_10v.ll025sc.2026050100_2026053123.nc.dods?VAR_10V%5B0%3A1%3A743%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 2851885,
+      "sha256": "e96d890c19bfa991e3399e5b54e78f66ab372779993c98eb75bea3db8070e0f2"
+    },
+    {
+      "file": "202605-blh.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_159_blh.ll025sc.2026050100_2026053123.nc.dds",
+      "bytes": 509,
+      "sha256": "6d7204ed97f92eebf7172d54a7cdea8de1bd08dc0a4a32030486675c207c918d"
+    },
+    {
+      "file": "202605-blh.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_159_blh.ll025sc.2026050100_2026053123.nc.das",
+      "bytes": 2912,
+      "sha256": "344069392cc6edd27e66d118b68b11f10a3de24a71406b88e8215c65d6aab0f5"
+    },
+    {
+      "file": "202605-blh.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.an.sfc/202605/e5.oper.an.sfc.128_159_blh.ll025sc.2026050100_2026053123.nc.dods?BLH%5B0%3A1%3A743%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 2851877,
+      "sha256": "b57afeb2dafaab55047d619bc189486c43e44d10f211c8c11c538611fe3a0128"
+    },
+    {
+      "file": "2026041606-lsp.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202604/e5.oper.fc.sfc.accumu.128_142_lsp.ll025sc.2026041606_2026050106.nc.dds",
+      "bytes": 735,
+      "sha256": "ac7bc934a3a9de047746558beda7c3b596c985cfab2fa429929663224c82ca5d"
+    },
+    {
+      "file": "2026041606-lsp.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202604/e5.oper.fc.sfc.accumu.128_142_lsp.ll025sc.2026041606_2026050106.nc.das",
+      "bytes": 3364,
+      "sha256": "a1db85c0cfe4da1b1d2f6bdb5fd66dbfa825f7d4e1f48b2aff22772cefc72711"
+    },
+    {
+      "file": "2026041606-lsp.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202604/e5.oper.fc.sfc.accumu.128_142_lsp.ll025sc.2026041606_2026050106.nc.dods?LSP%5B24%3A1%3A29%5D%5B0%3A1%3A11%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 276695,
+      "sha256": "41e57aa2410e78150912d303a6182c96d75d0e3c766b0a83aab86a8710ff1ea3"
+    },
+    {
+      "file": "2026041606-cp.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202604/e5.oper.fc.sfc.accumu.128_143_cp.ll025sc.2026041606_2026050106.nc.dds",
+      "bytes": 732,
+      "sha256": "71c51b2a5e1cd2202c1c2c198f7e013edabc51c74fc085ea2d07f65e840cca44"
+    },
+    {
+      "file": "2026041606-cp.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202604/e5.oper.fc.sfc.accumu.128_143_cp.ll025sc.2026041606_2026050106.nc.das",
+      "bytes": 3359,
+      "sha256": "66bec391fd134a2a3440f68cbc67806150265d48d59cf33370f3a8487367c4f7"
+    },
+    {
+      "file": "2026041606-cp.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202604/e5.oper.fc.sfc.accumu.128_143_cp.ll025sc.2026041606_2026050106.nc.dods?CP%5B24%3A1%3A29%5D%5B0%3A1%3A11%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 276692,
+      "sha256": "194ce3c62a45c05ac8328594c9f8b98fdb4a3f040b9a6f00e985e6e9895233f1"
+    },
+    {
+      "file": "2026050106-lsp.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202605/e5.oper.fc.sfc.accumu.128_142_lsp.ll025sc.2026050106_2026051606.nc.dds",
+      "bytes": 735,
+      "sha256": "0dc335ec107af3d0eeb9c21a7d72952b05482dc0876781d1265ad7442a0497f6"
+    },
+    {
+      "file": "2026050106-lsp.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202605/e5.oper.fc.sfc.accumu.128_142_lsp.ll025sc.2026050106_2026051606.nc.das",
+      "bytes": 3365,
+      "sha256": "2524a36f7dd969a47f35b7cf68aa8e311128a1cb703f146c2897ac8ff93a2fc0"
+    },
+    {
+      "file": "2026050106-lsp.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202605/e5.oper.fc.sfc.accumu.128_142_lsp.ll025sc.2026050106_2026051606.nc.dods?LSP%5B0%3A1%3A29%5D%5B0%3A1%3A11%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 1379257,
+      "sha256": "369efce72ae605d04508e33c6273d078fb76f8cecba456e56f66340b7e055f04"
+    },
+    {
+      "file": "2026050106-cp.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202605/e5.oper.fc.sfc.accumu.128_143_cp.ll025sc.2026050106_2026051606.nc.dds",
+      "bytes": 732,
+      "sha256": "36e4327c08510eb0f35ba49c5d6976bf8e1234a5251abb1bf54a4de1b8d18b0c"
+    },
+    {
+      "file": "2026050106-cp.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202605/e5.oper.fc.sfc.accumu.128_143_cp.ll025sc.2026050106_2026051606.nc.das",
+      "bytes": 3359,
+      "sha256": "99b3476429116e291d1d292a6b552d219e4aaa2a73bcacc4dffe53ce6f3cae16"
+    },
+    {
+      "file": "2026050106-cp.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202605/e5.oper.fc.sfc.accumu.128_143_cp.ll025sc.2026050106_2026051606.nc.dods?CP%5B0%3A1%3A29%5D%5B0%3A1%3A11%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 1379254,
+      "sha256": "9a253ffe6ca273574e27f79d086c2249014a239c164b629238d8d13a654c0cc9"
+    },
+    {
+      "file": "2026051606-lsp.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202605/e5.oper.fc.sfc.accumu.128_142_lsp.ll025sc.2026051606_2026060106.nc.dds",
+      "bytes": 735,
+      "sha256": "c7782505e8a0d3fd8920ca9777855b61207513f2b627106ee4327d8826926c9f"
+    },
+    {
+      "file": "2026051606-lsp.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202605/e5.oper.fc.sfc.accumu.128_142_lsp.ll025sc.2026051606_2026060106.nc.das",
+      "bytes": 3365,
+      "sha256": "ba7f2d880d764291e2c345fb428aae6e929561b29339a5e1f01f5fea4a92f54c"
+    },
+    {
+      "file": "2026051606-lsp.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202605/e5.oper.fc.sfc.accumu.128_142_lsp.ll025sc.2026051606_2026060106.nc.dods?LSP%5B0%3A1%3A31%5D%5B0%3A1%3A11%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 1471137,
+      "sha256": "09f60a21a1d55ca3e62dbe69ed5413dea0d90aa70ad1b4eb8b1b731d307a9a76"
+    },
+    {
+      "file": "2026051606-cp.dds",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202605/e5.oper.fc.sfc.accumu.128_143_cp.ll025sc.2026051606_2026060106.nc.dds",
+      "bytes": 732,
+      "sha256": "e5c7da6f4eff7af53612027f59f436a72c81aff9579ff6286d678b35f7feb6f6"
+    },
+    {
+      "file": "2026051606-cp.das",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202605/e5.oper.fc.sfc.accumu.128_143_cp.ll025sc.2026051606_2026060106.nc.das",
+      "bytes": 3359,
+      "sha256": "0c7abc96121e2c72d903f89ba3bb8bbb3c1572acdafb4c42b96f2b5515a27a0c"
+    },
+    {
+      "file": "2026051606-cp.dods",
+      "url": "https://tds.gdex.ucar.edu/thredds/dodsC/files/g/d633000/e5.oper.fc.sfc.accumu/202605/e5.oper.fc.sfc.accumu.128_143_cp.ll025sc.2026051606_2026060106.nc.dods?CP%5B0%3A1%3A31%5D%5B0%3A1%3A11%5D%5B204%3A1%3A232%5D%5B496%3A1%3A528%5D",
+      "bytes": 1471134,
+      "sha256": "fb5c5e1eea334cc7cc5d61b54b8fc7c069fdd864a9935685c5f7e451f1a9464d"
+    }
+  ],
+  "cds_control_sha256": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780",
+  "grid_minimum_area_coverage": 0.9999999999998369,
+  "precipitation_definition": "NCAR LSP + CP, one-hour values ending at forecast_initial_time + forecast_hour",
+  "may_rows": 7750,
+  "may_file_sha256": "40fdc93e09760cbbcb8b358cd7c6bc04e80acdff2418f3de4a0c1c2d8be02c0f"
+}

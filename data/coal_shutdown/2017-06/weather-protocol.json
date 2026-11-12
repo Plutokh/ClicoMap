@@ -1,0 +1,13 @@
+{
+  "case": "Yeongdong June 2017 shutdown, sensitivity of the paired-station PM2.5 contrast",
+  "seasons": ["2016-05", "2016-06", "2017-05", "2017-06"],
+  "response": "daily PM2.5 mean difference between Gangneung Okcheon-dong and Samcheok Namyang-dong 1, based on at least 18 simultaneous valid hours",
+  "reference": "Baengnyeong AirKorea national background site 831492. Average its observations only at hours when both comparison sites also report PM2.5. Require at least 18 such hours on a date.",
+  "weather": "KMA 105 Gangneung and KMA 876 Samcheok, local daily data. Include differences (Gangneung minus Samcheok) in daily min/max air temperature and daily mean/max wind speed. Include rainfall only if both official source representations distinguish dry days from missing data. Never substitute weather stations or impute.",
+  "estimator": "OLS with intercept, year 2017, June, and their interaction. The interaction is the reported seasonal difference. Compare the interaction first without controls, then with the shared background reading, then with weather as separate weather-only and combined specifications if exact weather inputs are obtainable. Weather checks use the same dates for all four specifications. A common background covariate on the daily gap allows the two sites to respond differently to background pollution.",
+  "sample": "Use complete same-date rows for each nested comparison. Require at least 20 observations in each of the four month cells. Show the raw contrast on all eligible paired dates as well as the raw contrast on each smaller common sample. Reject rank-deficient fits.",
+  "sensitivity": "For each displayed fit recompute omitting each consecutive seven-day block within each month in turn. Report the resulting min and max as a sensitivity range only. Require at least 13 dates in each cell after removing a block.",
+  "scope": "Retrospective descriptive sensitivity for two stations and one policy episode, conditioned on historical background and available weather. The background station is a proxy for shared regional pollution. A fitted contrast does not establish source attribution, a causal concentration reduction, forecast skill, or nationwide applicability.",
+  "known_before_fit": {"all_valid_airkorea_paired_contrast_ugm3_rounded": -4.96, "published_yi_sung_2018_table4_coefficients_ugm3": [-3.591, -3.704, -3.801]},
+  "weather_field_harmonization_before_weather_fit": "AWS publishes daily maximum instantaneous wind rather than daily maximum sustained wind in this report. Match the maximum instantaneous wind field at both stations. The paper's maximum wind definition could not be verified at that granularity. The background-only result was already computed before this clarification."
+}

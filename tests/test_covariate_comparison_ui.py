@@ -15,6 +15,8 @@ def test_observed_input_view_shows_all_variants_costs_and_scope_without_replacin
 
 def test_full_period_input_view_keeps_default_outlook_and_no_ignored_season_selector():
     app=AppTest.from_string("from clicomap.dashboard.next_day_pm import render\nrender([{'code':'11680','name':'서울 강남구'}])").run(timeout=30)
+    assert not any(widget.key=='outlook_compare_view' for widget in app.selectbox)
+    app.toggle(key='outlook_open_models').set_value(True).run(timeout=30)
     app.selectbox(key='outlook_compare_view').set_value('Timestral 입력 검토').run(timeout=30)
     app.selectbox(key='outlook_compare_period').set_value('2026년 5~10월 · 서울 잠정자료').run(timeout=30)
     assert not app.exception and not any(s.key=='outlook_seoul_season' for s in app.selectbox)

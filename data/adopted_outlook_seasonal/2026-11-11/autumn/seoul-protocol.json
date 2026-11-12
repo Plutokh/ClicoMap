@@ -1,0 +1,8 @@
+{
+  "status": "separate sensitivity experiment; the adopted-model 0.30 µg/m³ source replacement criterion remains failed",
+  "frozen_recipe": "Reuse the archived model and thresholds. Neither late-season observations nor the July discrepancy adjust coefficients, scoring thresholds or the original source admission rule.",
+  "weather_perturbation": "Treat each nonnegative hourly Open-Meteo ERA5 precipitation grid value as an observation rounded to the nearest 0.1 mm for sensitivity purposes. The plausible range is [max(0,value-0.05), value+0.05] mm. Aggregate with the existing district-area weights and KST hour-ending days. Check enclosure against all 775 matched NCAR district-days in July. Keep other Open-Meteo weather fields fixed.",
+  "prediction_envelope": "Use the exact extrema of the frozen raw precipitation and log1p terms, including any internal stationary point and the concentration floor. Keep the same 96 previous PM values and Timestral offsets. Propagate each point envelope to the metrics without imposing a probability distribution over rainfall.",
+  "assessment": "Report all target pairs, high counts for regional training P80 and strict observed PM2.5 >35 µg/m³, nominal scores, coverage possible and guaranteed under the rounding envelope, and interval score and absolute error extrema. Report independent dates as well as number of district-day pairs.",
+  "limitations": "Bounds describe the supplied precipitation rounding hypothesis. Differences from ERA5T revisions, gridding, other meteorological inputs and provisional PM2.5 observations are outside this perturbation. These are not additional forecast confidence intervals, real-time operational tests, or evidence for policy effects."
+}

@@ -135,7 +135,9 @@ def _render_inputs(state,resources,on_ready):
     carry=st.checkbox('남는 예산을 다음 연차로 이월',value=saved['carryover'] if saved else draft.get('literal_operations',{}).get('carryover',{}).get('value',True),disabled=bool(saved and fiscal_schema(saved)>=3),key='pathway_carry_'+suffix)
     if saved and fiscal_schema(saved)>=3:st.caption('이 계획은 계정별 이월·소멸 조건을 적용합니다. 전체 계정의 이월 여부는 대화로 바꾸거나 입력 파일에서 계정별 조건을 조정할 수 있습니다.')
     policy_text=state.get('question','')
-    other=bool(__import__('re').search(r'산업|집진|방지시설|항만|육상전원|도로|물청소|음식점|조리매연|농가|암모니아',policy_text))
+    from clicomap.assistant.pathway_conversation import includes_other_policy
+
+    other=includes_other_policy(policy_text)
     kind=saved['provenance']['kind'] if saved else None
     basis_options=['공개 참고 후보','직접 사업 설계','공개 참고와 직접 설계 함께']
     basis_index=2 if kind=='mixed_public_and_declared' else 1 if other or kind=='user_declared' else 0

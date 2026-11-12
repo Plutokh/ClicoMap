@@ -1,0 +1,8 @@
+{
+  "period": ["2026-08-01", "2026-10-31"],
+  "districts": ["41115", "47130"],
+  "selection": "Use the same Suwon Paldal and Gyeongju cohorts as the registered May–July study. Station observations for the new period have already been collected; do not infer >35 skill from periods without any observed exceedance.",
+  "weather": "Reuse the Suwon cell in the Seoul archive and request only the six Gyeongju cells that intersect its polygon. Use nearest ERA5 native cells with no elevation downscaling and maintain identical KST 01–24 daily aggregation. Compare July using all 31 days in each district, reporting the model center displacement and weather differences separately.",
+  "source_gate": "Require the same field thresholds and maximum 0.30 µg/m³ center displacement criterion as in the Seoul adoption protocol. If failed, report a separate precipitation-only sensitivity evaluation without promoting the source as equivalent.",
+  "model": "Use the frozen district selection, coefficients, pre-2025 calibration and Timestral offsets. Reconcile all prior archived points and forecast-boundary intervals without adjusting on August–October. Evaluate the identical >35 and district P80 definitions."
+}

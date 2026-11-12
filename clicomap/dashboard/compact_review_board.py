@@ -10,10 +10,10 @@ from .theme import style_fig
 
 
 def _panels(items, key, *, bounded=True):
-    for index,(tab, (_, render)) in enumerate(zip(st.tabs([label for label, _ in items],key=key,default=items[0][0]),items)):
+    for index,(tab, (label, render)) in enumerate(zip(st.tabs([label for label, _ in items],key=key,default=items[0][0]),items)):
         with tab:
             if bounded:
-                with st.container(height=205,border=False,key=f'cw_compact_panel_{key}_{index}'):render()
+                with st.container(height=270 if label=='계산 과정' else 205,border=False,key=f'cw_compact_panel_{key}_{index}'):render()
             else:render()
 
 
@@ -91,12 +91,23 @@ def requirements(review):
     if best is None:status+=' · 목표 충족 판정 보류' if doc['status']=='required_effect_unknown' else ' · 선언한 상한 내 목표 미충족'
     if doc['budget_gap_krw']:status+=' · 입력 예산 부족'
     if not b['complete_menu_optimal']:status+=' · 일부 후보만 평가'
+    targets=[{'물질':row['목표물질'],'목표 감축량 (t)':row['목표_t'],
+              '최소 추정 감축량 (t)':row['계산_최소경우_t'],'판정':row['판정']} for row in b['targets']]
     def plans():
-        _panels([('목표 충족',lambda:_rows(b['targets'])),('필요 대수·지원금',lambda:_rows(b['plans']))],
+        _panels([('목표 충족',lambda:_rows(targets)),('필요 대수·지원금',lambda:_rows(b['plans']))],
             'cw_requirements_details_'+review['result']['seal'],bounded=False)
-    metrics=[('최소 필요 지원예약액','판정 보류' if best is None else number(best['public_cost_krw']/10000)+'만원','연결한 후보·계수·선언한 가정의 설계 비교. 실제 총사업비와 구분합니다.'),
-        ('입력 예산 상한','상한 미설정' if r['budget_krw'] is None else number(r['budget_krw']/10000)+'만원','필요 규모를 역산하며 예산을 임의로 만들지 않습니다.'),
-        ('예산 부족액','판정 보류' if best is None else '상한 미설정' if r['budget_krw'] is None else number(doc['budget_gap_krw']/10000)+'만원','필요 지원액과 선언한 예산의 차이입니다.')]
+    metrics=[('최소 필요 지원예약액','판정 보류' if best is None else number(best['public_cost_krw']/10000)+'만원',
+              '연결한 정책 후보와 입력 조건에 따른 지원액입니다. 총사업비는 근거 탭에서 확인할 수 있습니다.')]
+    if r['budget_krw'] is not None:
+        metrics.extend([
+            ('입력 예산 상한',number(r['budget_krw']/10000)+'만원','검토에 적용한 공공지원금 한도입니다.'),
+            ('예산 부족액','판정 보류' if best is None else number(doc['budget_gap_krw']/10000)+'만원',
+             '필요 지원액과 입력 예산의 차이입니다.'),
+        ])
+    elif targets:
+        target=targets[0]
+        target_value=f'{target["물질"]} {number(target["목표 감축량 (t)"])}t' if len(targets)==1 else f'{len(targets)}종'
+        metrics.append(('감축 목표',target_value,'물질별 목표와 추정 감축량은 아래 표에서 확인할 수 있습니다.'))
     _shell(review,b['region']+' · 목표와 필요 지원규모',status,metrics,[
         ('목표·필요 규모',plans),('9종 공동 물질',lambda:_species(b['effects'],best)),
         ('과거 관측',lambda:_history(review['observations'],'cw_requirements_history_chart')),
@@ -105,7 +116,8 @@ def requirements(review):
 
 
 def calendar(review):
-    from clicomap.reporting.calendar_policy import present_review
+    from .calendar_process_view import render as process
+    from clicomap.reporting.calendar_policy import present_review, public_rate_sources
     from clicomap.reporting.portfolio_evidence import cost_components,components
     b=present_review(review);doc=review['result']['document'];r=doc['request'];best=b['best']
     diagnostic=bool(best and doc.get('diagnostic_plan_id')==best['id'])
@@ -145,8 +157,16 @@ def calendar(review):
             chart.add_scatter(x=[f"{row['year']}-{row['month']:02}" for row in b['monthly']],y=[q*row[field] for row in b['monthly']],name=label,mode='lines+markers')
         chart.update_layout(height=140,yaxis_title='기준 가스 (m³)',margin=dict(l=5,r=5,t=5,b=5),legend=dict(orientation='h',y=-.2))
         st.plotly_chart(style_fig(chart),theme=None,width='stretch',key='cw_calendar_energy_chart',config={'displayModeBar':False})
+    def energy_costs():
+        rates=public_rate_sources(doc)
+        if rates:
+            with st.popover('공시 단가·공급열량 출처'):
+                st.caption('2026년 11월 공시 단가를 고정한 참고 계산입니다. 실제 월별 단가와 수혜가구 할인은 별도 확인이 필요합니다.')
+                for title,url in rates:
+                    st.link_button(title,url)
+        _rows([row for row in b['energy'] if best and row['대안']==best['name']] or b['energy'])
     def energy():
-        _panels([('월별 연료량',energy_curve),('연료·변동비 절감',lambda:_rows([row for row in b['energy'] if best and row['대안']==best['name']] or b['energy'])),
+        _panels([('연료·변동비 절감',energy_costs),('월별 연료량',energy_curve),
             ('대당 월별 활동',lambda:_rows(b['monthly']))],'cw_calendar_energy_details_'+review['result']['seal'],bounded=False)
     extra=[('비용 구성',cost_components(doc)),('부분 효과와 필요한 근거',components(doc)),
         ('증가하는 물질',b['adverse_effects']),('모든 대안의 공동 물질',b['effects'])]
@@ -161,4 +181,5 @@ def calendar(review):
         ('과거 관측',lambda:_history(review['observations'],'cw_calendar_past_chart')),
         ('근거·가정',evidence)]
     if r['mode']=='fixed_effect':panels[0],panels[1]=panels[1],panels[0]
+    panels.insert(0,('계산 과정',lambda:process(doc,best,review['result']['seal'])))
     _shell(review,b['title'],status,metrics,panels)

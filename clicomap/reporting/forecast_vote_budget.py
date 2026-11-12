@@ -22,7 +22,7 @@ def budget_domain(request):
     return floor, cap, final
 
 
-def review_vote_budgets(result, target, max_ordinary):
+def review_vote_budgets(result, target, max_ordinary, *, response_cohorts=None):
     """Apply the existing cash ledger to vote eligibility and each individual eligibility trace."""
     rule = result['rule']
     request = result['budget_request']
@@ -33,7 +33,8 @@ def review_vote_budgets(result, target, max_ordinary):
     for method, label, stats, daily in methods:
         replay['scenarios'].append(dict(stats, **identity, model=method, label=label, plan=result['plan']))
         replay['daily'].extend(dict(row, **identity, model=method) for row in daily)
-    comparison = compare_forecasts(replay, rule, target if target is not None else 0, max_ordinary)
+    comparison = compare_forecasts(replay, rule, target if target is not None else 0, max_ordinary,
+                                   response_cohorts=response_cohorts)
     base, = comparison['cases']
     plan, = comparison['common']
     if (base['lower'], base['upper'], base['final_payment']) != budget_domain(request):

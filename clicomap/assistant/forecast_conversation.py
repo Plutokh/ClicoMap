@@ -9,7 +9,7 @@ LATEST = '최근 보유일의 예측·실측 비교'
 MODELS = '예측 모델 비교를 볼게요'
 RESUME = '이전 정책 검토로 돌아가기'
 SAVED_POLICY_KEYS = ('fields','route','clarification','question','pending_recheck','pending_cost','pending_fixed_quantity',
-                     'extraction','extraction_history','interpreter','explanation','explanation_only_scope')
+                     'extraction','extraction_history','interpreter','explanation','explanation_only_scope','scope_guidance')
 SUBJECT = r'PM\s*2[.]5|초미세먼지|미세먼지|농도|대기질|고농도|급상승'
 PREDICT = r'예측|예상|전망|범위|내일|오늘|어떨|나빠|맞혔|맞췄|과소|과대|편향|오차|포함률|구간\s*점수|예보|확률|정확|미탐|오탐|놓친|놓쳤|경보'
 POLICY = (r'예산|지원금|규제|운행제한|운행\s*제한|가동\s*조정|청소차|살수|보일러\s*지원|집진|대중교통|시행|사업비|'
@@ -49,16 +49,26 @@ def restore_policy(state):
     return s
 
 
-def _dates(text, today):
+PARTIAL_DAY = re.compile(r'(?<!\d)(\d{1,2})\s*월\s*(\d{1,2})\s*일')
+DATE_ROLE = re.compile(r'(대상일|기준일|관측일)(?!(?:이|가|은|는)?\s*아(?:니|닙|닌))')
+
+
+def _dates(text, today, previous=None):
     full = re.findall(r'(?<!\d)(20\d{2})\s*(?:년\s*|[-./])(\d{1,2})\s*(?:월\s*|[-./])(\d{1,2})\s*일?',text)
-    if len(full)>1:
+    partial = PARTIAL_DAY.findall(text) if not full and (previous or DATE_ROLE.search(text)) else []
+    if len(full)>1 or len(partial)>1:
         return None,'하루 앞 전망은 대상일 한 날짜씩 확인합니다. 먼저 볼 날짜를 알려주세요.'
-    if full:
-        try: explicit = date(*map(int,full[0]))
+    if full or partial:
+        if partial and not previous:
+            return None,'예측 날짜의 연도도 알려주세요. 예를 들어 2026년 3월 5일 대상일입니다.'
+        parts = full[0] if full else (previous[:4], *partial[0])
+        try: explicit = date(*map(int,parts))
         except ValueError:return None,'달력에 없는 날짜입니다. 예측 대상일을 다시 알려주세요.'
-        if re.search(r'기준|관측일',text):return (explicit+timedelta(days=1)).isoformat(),None
-        if re.search(r'내일|오늘',text):
+        roles = set(DATE_ROLE.findall(text))
+        basis = bool(roles & {'기준일', '관측일'} or not roles and re.search(r'기준(?!일)', text))
+        if '대상일' in roles and basis or re.search(r'내일|오늘',text) and not roles and not basis:
             return None,'적어주신 날짜가 관측 기준일인가요, 예측 대상일인가요? 예: 2026-04-29 기준일 또는 2026-04-30 대상일.'
+        if basis:return (explicit+timedelta(days=1)).isoformat(),None
         return explicit.isoformat(),None
     if '모레' in text:return (date.fromisoformat(today)+timedelta(days=2)).isoformat(),None
     if '내일' in text:return (date.fromisoformat(today)+timedelta(days=1)).isoformat(),None
@@ -94,6 +104,12 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     if replay_requested(action_operating):
         from .forecast_vote_question import split_opening
         opening_vote, vote_operating = split_opening(action_operating)
+    pending_vote = (state.get('forecast_context') or {}).get('replay_vote_draft') if active else None
+    if opening_vote is None and opening_action is None and pending_vote and 'vote_episode_goal' in pending_vote:
+        from .forecast_vote_question import requested as revise_vote
+
+        if revised_vote := revise_vote(text, pending_vote):
+            opening_vote, vote_operating = revised_vote, ''
     if opening_vote is None and opening_action is None and active and (state.get('forecast_context') or {}).get('topic')=='policy_replay':
         from .forecast_replay_diagnostics import try_respond as diagnose_replay
         diagnosed=diagnose_replay(state,text,resources,action_review_resolver=action_review_resolver)
@@ -109,7 +125,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
         opening_budget, operating, choices = split_combined_budget(intake, draft)
     replay = bool(opening_action or opening_vote or opening_budget or choices) or is_replay_opening or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
                                       and not uncertainty and text not in (LATEST,MODELS,RESUME) and replay_continues(text))
-    from .forecast_review_intake import requested as review_requested,respond as review_respond,period as review_period
+    from .forecast_review_intake import MISSING_DAYS,REVIEW_DAYS,requested as review_requested,respond as review_respond,period as review_period
     review_followup=active and (state.get('forecast_context') or {}).get('topic')=='review' and review_requested(text,state.get('forecast_context') or {})
     review_region_followup=False
     if active and (state.get('forecast_context') or {}).get('topic')=='review':
@@ -119,20 +135,23 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     model = bool(re.search(r'Timestral|미세\s*조정|파인\s*튜닝|fine.?tun',text,re.I))
     from clicomap.planning.forecast_input_clock import recognizes as clock_requested
     forecast = bool((re.search(SUBJECT,text,re.I) or clock_requested(text) and re.search(r'관측\s*자료',text)) and re.search(PREDICT,text,re.I))
+    retrospective = bool(re.search(r'20\d{2}\s*년|20\d{2}[-./]\d',text) and re.search(r'관측|실측',text)
+                         and re.search(r'예측|예보',text) and review_requested(text,{}))
     conditional = bool(re.search(SUBJECT,text,re.I) and re.search(POLICY,text,re.I)
                        and re.search(r'넘으면|넘을\s*때|이상일\s*때|이상이면|초과하면|높으면|나쁜\s*날만|나쁨일\s*때|발령되면|예보면|고농도일?에만|확률.*(?:넘|이상)',text))
     conditional_followup = (active and (state.get('forecast_context') or {}).get('topic')=='conditional'
                             and not re.search(r'새\s*질문|처음부터|다른\s*정책',text)
                             and text not in (LATEST,MODELS,RESUME) and not model)
-    continuation = active and (review_followup or review_region_followup or text in (LATEST,MODELS,RESUME,'90% 기준으로 볼게요') or
+    daily_date_reply = active and (state.get('forecast_context') or {}).get('topic')=='daily' and PARTIAL_DAY.search(text) and DATE_ROLE.search(text)
+    continuation = active and (daily_date_reply or review_followup or review_region_followup or text in (LATEST,MODELS,RESUME,'90% 기준으로 볼게요') or
         bool(re.search(r'예측|예상|전망|범위|과소예측|포함률|정확도|확률|예보|관측|오차',text)) or
         bool(re.fullmatch(r'[\s0-9년월일./-]*(?:기준일|대상일)?[\s0-9년월일./-]*(?:이야|입니다|이에요|야|는)?',text)) or
         bool(re.fullmatch(r'(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주)[가-힣\s]*(?:야|요)?',text)))
     # A policy's concentration response belongs to the IAM intake, not a baseline forecast.
     if not (conditional or conditional_followup or replay) and re.search(POLICY,text,re.I):
         return None
-    if not (model or forecast or conditional or conditional_followup or continuation or replay or uncertainty
-            or uncertainty_reply or text in (LATEST,MODELS)):
+    if not (model or forecast or retrospective or conditional or conditional_followup or continuation or replay or uncertainty
+            or uncertainty_reply or active and text==REVIEW_DAYS or text in (LATEST,MODELS)):
         return None
     s = deepcopy(state or dict(messages=[],fields={},route=None,clarification=None,result=None,revision=0,history=[],question=''))
     if not active and s.get('route'):
@@ -152,7 +171,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     s.update(result=None,revision=s.get('revision',0)+1,route='forecast',fields={},question=text,interpreter='local')
     s['extraction']=dict(interpreter='local_forecast',local_updates={},ai_updates={},conflicts=[],proposals=[])
     s.pop('extraction_history',None)
-    for key in ('pending_recheck','pending_cost','pending_fixed_quantity','explanation','explanation_only_scope'):
+    for key in ('pending_recheck','pending_cost','pending_fixed_quantity','explanation','explanation_only_scope','scope_guidance'):
         s.pop(key,None)
     s.setdefault('messages',[]).append(dict(role='user',content=text))
     s['forecast_context'] = context
@@ -174,6 +193,9 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
         if opening_vote and (vote_operating is None or opening_budget or choices):
             return _say(s, '운영 조건, 예보 합의 조건, 최소 예산 목표를 각각 문장으로 구분해 주세요. '
                         '합의 조건은 “예보 4개 중 2개 이상이 경보를 내면 대응해줘”처럼 적을 수 있습니다.')
+        if opening_action and opening_vote and 'vote_episode_goal' in opening_vote:
+            return _say(s, '고농도 첫날·이틀 안·지속일의 최소 예산은 조치에 같은 예보 합의 기준을 적용할 때 계산할 수 있습니다. '
+                        '조치마다 다른 예보 기준이나 관측 시점을 유지하려면, 먼저 조치별 대응일과 비용을 비교할 조건을 알려주세요.')
         return replay_respond(s, text, resources, _say, opening_budget=opening_budget, opening_vote=opening_vote,
                               opening_action=opening_action, operating_text=operating, budget_choices=choices)
     if conditional:
@@ -186,7 +208,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
         return _say(s,'발령 조건의 추가 설명을 원문과 함께 보존했습니다. 해당 기간의 관측·예보·확률과 정책을 실행한 날짜의 연결이 있어야 '
                     '발령 횟수·총비용·감축량을 계산할 수 있습니다. 발령 조건을 무시한 고정 기간 계산으로 바꾸지 않습니다. '
                     '별도 정책을 검토하려면 “새 질문”으로 지역·기간·정책을 알려주세요.',[MODELS])
-    review=(review_requested(text,context) or review_region_followup or uncertainty or uncertainty_reply) and not re.search(r'내일|오늘|모레',text)
+    review=(review_requested(text,context) or review_region_followup or uncertainty or uncertainty_reply or active and text==REVIEW_DAYS) and not re.search(r'내일|오늘|모레',text)
     if text==MODELS or (model and not uncertainty and context.get('topic')!='review' and review_period(text)[0] is None):review=False
     if context.get('topic')=='review' and re.search(r'현재|실시간',text):
         return _say(s,'실제 자료 공개 시각을 검증한 실시간 예보가 아닙니다. 과거 관측과의 비교이며 공식 예보·정책 발령에 그대로 사용하지 않습니다.')
@@ -198,6 +220,11 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
                     '출력부 미세조정은 일부 기간의 범위를 소폭 개선했지만 급상승을 놓쳐 기본 모델을 유지했습니다. '
                     '모델 비교 화면에서 기간별 결과와 미세조정·추가 입력의 근거를 확인해 주세요.',[LATEST])
     if review:
+        if context.get('topic')=='review' and MISSING_DAYS.search(text):
+            s = review_respond(s,text,resources,_say)
+            if s.get('result'):
+                s['messages'][-1]['content'] += ' 관측이 없는 날짜는 보간하지 않고 실제 관측이 있는 비교 건수와 구분했습니다.'
+            return s
         from .regional_forecast_intake import should_handle as regional_review
         if regional_review(s,text,resources):return review_respond(s,text,resources,_say)
     if '확률' in text:
@@ -221,7 +248,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     elif re.search(r'서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주',text):
         context.pop('region',None)
         return _say(s,'지역을 확인하지 못했습니다. 시도와 시군구를 함께 알려주세요.')
-    target, issue = _dates(text,today)
+    target, issue = _dates(text,today,context.get('target_date'))
     if issue:
         context.pop('target_date',None)
         return _say(s,issue)

@@ -21,7 +21,7 @@ from clicomap.assistant.conversation_state import result_revision
 STATE_KEYS = frozenset(('messages','fields','route','clarification','result','revision',
     'history','question','interpreter','extraction','extraction_history',
     'pending_recheck','pending_cost','pending_fixed_quantity','explanation','explanation_only_scope',
-    'forecast_context','forecast_policy','result_revision','policy_tradeoff'))
+    'forecast_context','forecast_policy','result_revision','policy_tradeoff','scope_guidance'))
 
 
 def save_signature(thread, state, reviews):
@@ -178,8 +178,9 @@ class HistoryStore:
         if type(offset) is not int or offset<0:raise ValueError('기록 페이지를 확인해 주세요.')
         with self._db() as db:
             self._scope_cache(db,owner)
-            return [dict(r) for r in db.execute('SELECT a.id,a.thread_id,a.title,a.saved,a.revision,t.title AS question,s.label AS scope FROM analyses a JOIN threads t ON a.owner=t.owner AND a.thread_id=t.id LEFT JOIN analysis_scopes s ON a.owner=s.owner AND a.id=s.id WHERE a.owner=? AND (a.title LIKE ? OR t.title LIKE ? OR s.label LIKE ?) ORDER BY a.saved DESC,a.revision DESC LIMIT 100 OFFSET ?',
-                (owner,'%'+query+'%','%'+query+'%','%'+query+'%',offset))]
+            pattern='%'+query+'%'
+            return [dict(r) for r in db.execute('SELECT a.id,a.thread_id,a.title,a.saved,a.revision,t.title AS question,s.label AS scope FROM analyses a JOIN threads t ON a.owner=t.owner AND a.thread_id=t.id LEFT JOIN analysis_scopes s ON a.owner=s.owner AND a.id=s.id WHERE a.owner=? AND (a.title LIKE ? OR t.title LIKE ? OR s.label LIKE ? OR substr(a.saved,1,10) LIKE ?) ORDER BY a.saved DESC,a.revision DESC LIMIT 100 OFFSET ?',
+                (owner,pattern,pattern,pattern,pattern,offset))]
 
     def load(self,owner,record_id,*,analysis=False):
         identifier(owner);identifier(record_id)

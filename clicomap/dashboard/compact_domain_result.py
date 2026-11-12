@@ -74,7 +74,11 @@ def _shore(result):
 
 def _voc(result):
     doc=result['document'];x=doc['result'];material=doc['request']['mode']=='material_scenario'
-    status='명시 사용량·함유량의 물질수지 · 공기 방출·대기화학·건강은 별도' if material else '선택한 사업·연도의 공개 산정식 재계산 · 현장 실측 감축량과 별도'
+    if material:
+        status = ('질문에서 정한 배출분율을 적용한 조건부 계산' if x['complete'] else
+                  '대기 방출량을 비교하려면 기준과 대안의 배출분율을 알려주세요.')
+    else:
+        status = '선택한 사업·연도의 공개 산정식을 재계산한 결과'
     def balances():
         if material:
             rows=[{'구분':label,'함유 VOC(kg)':x[prefix+'_contained_voc_kg'],'조건부 공기방출(kg)':_display(x[prefix+'_conditional_air_voc_kg']) if x[prefix+'_conditional_air_voc_kg'] is not None else '공기배출분율 필요'} for prefix,label in [('base','기준'),('policy','대안')]]

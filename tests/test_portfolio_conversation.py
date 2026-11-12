@@ -18,9 +18,9 @@ def calculated():
     return s,r
 
 
-def test_revised_budget_example_uses_declared_budget_and_marks_capacity_as_assumed():
-    from clicomap.dashboard.conversation_workspace import EXAMPLES
-    r=resources();s=respond(new_state(),EXAMPLES[0][1],r,today='2026-10-28')
+def test_declared_budget_and_assumed_capacity_are_separate():
+    question='서울 강남구에서 공공지원금 예산 5억원으로 향후 3년간 어떤 정책을 실행하면 NOx를 가장 많이 줄일 수 있어? 단일 정책과 조합을 비교해줘'
+    r=resources();s=respond(new_state(),question,r,today='2026-10-28')
     assert CONFIRM in s['clarification']['choices']
     s=respond(s,CONFIRM,r,today='2026-10-28')
     assert s['result'],s['clarification']

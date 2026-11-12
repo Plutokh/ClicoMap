@@ -5,6 +5,11 @@ result documents remain byte-compatible. Required clarification is not hidden.
 """
 import re
 
+from clicomap.reporting.policy_portfolio import number
+
+
+POLICY_COST_RESULTS = {'calendar', 'capacity', 'portfolio', 'requirements'}
+
 NOTICES = (
     ('사용자가 정한 비용으로 보관 예측을 재현한 가상 일정입니다. 공식 발령 기록과 정책의 농도·건강 효과는 별도 근거가 필요합니다.',
      '입력한 비용과 과거 예측으로 가상의 일정을 비교했습니다. 실제 발령 기록과 농도·건강 효과는 별도 자료가 필요합니다.'),
@@ -20,6 +25,10 @@ NOTICES = (
      '지정한 물량을 계산한 결과입니다. 실제 효과나 지원 대상 적합성, 다른 정책보다 유리한지는 별도로 확인해야 합니다.'),
     ('명시한 공동 경계와 가정 범위의 비교이며 농도·건강편익은 별도 단계입니다.',
      '입력한 범위와 가정으로 비교했습니다. 배출 감축량이 지역 농도나 건강편익으로 바로 이어지는 것은 아닙니다.'),
+    ('현재 관내 지원자격·재고·시공 가능성과 실제 전체 사업비는 확인 전입니다.',
+     '실제 지원자격, 설치 가능 물량과 총사업비는 별도 확인이 필요합니다.'),
+    ('연결한 후보·공개 계수·명시한 가정 안의 역산이며, 관내 적격 재고·시공 가능성과 실제 총사업비는 확인 전입니다.',
+     '연결한 후보와 가정에서 산정한 지원예약액입니다. 실제 지원자격, 설치 가능 물량과 총사업비는 별도 확인이 필요합니다.'),
 )
 
 
@@ -38,9 +47,88 @@ def wants_methods(question):
     return bool(re.search(r'Timestral|Grok|GPT|LLM|알고리즘|회귀|Ridge|모델|모형|(?:계산|예측)\s*(?:원리|방식|방법)|어떻게\s*(?:계산|예측)',question,re.I))
 
 
+def calculation_inputs(result):
+    """Return short, labelled lines from the calculation record, in display order."""
+    kind = result['kind']
+    doc = result['document']
+    if kind == 'voc' and doc['request']['mode'] == 'material_scenario' and len(doc['rows']) == 1:
+        row = doc['rows'][0]
+        base, policy = (row[key]['input_snapshot'] for key in ('base', 'policy'))
+
+        def pair(key, units):
+            return ' → '.join('확인 필요' if side[key] is None else f'{number(side[key])}{units[side["basis"]]}'
+                              for side in (base, policy))
+
+        lines = [('도료 사용량', pair('quantity', {'volume': 'L', 'mass': 'kg'})),
+                 ('VOC 함유량', pair('content', {'volume': 'g/L', 'mass': '%'}))]
+        if any(side['airborne_pct'] is not None for side in (base, policy)):
+            lines.append(('공기배출분율', pair('airborne_pct', {'volume': '%', 'mass': '%'})+' · 입력 가정'))
+        return lines
+    if kind not in POLICY_COST_RESULTS:
+        return []
+    req = doc['request']
+    lines = []
+    if req['budget_krw'] is not None:
+        lines.append(('공공지원 예산 한도', number(req['budget_krw'])+'원'))
+    if kind == 'capacity':
+        if req['boiler_fund_krw'] is not None:
+            lines.append(('보일러 전용 재원', number(req['boiler_fund_krw'])+'원'))
+        rate = doc['rate']
+        basis = '사용자 지정' if rate['basis'] == 'user_unit_design' else '2025년 강남구 공개 참고값'
+        lines.append(('보일러 공공지원금', f'대당 {number(rate["value_krw"])}원 · {basis}'))
+        return lines
+    if kind == 'calendar':
+        lines.append(('평가기간', req['start']+' ~ '+req['end']))
+    elif req.get('years') is not None:
+        lines.append(('평가기간', number(req['years'])+'년'))
+    unit = doc['unit_response']
+    focus = req.get('policy_focus')
+    if focus != 'boiler' and req.get('bus_quantity') != 0:
+        support = unit['resolved']['support']
+        lines.append(('버스 장치 지원금', f'대당 {number(support["grant_krw"])}원 + 유지관리 예약액 '
+                      f'{number(support["maintenance_reserve_krw"])}원 · 공개 참고값'))
+    if focus != 'vehicle' and req.get('boiler_quantity') != 0:
+        boiler = next(action for action in unit['actions'] if action['id'] == 'lng_boiler')
+        lines.append(('보일러 공공지원금', f'대당 {number(boiler["public_cost_krw"])}원 · 공개 참고값'))
+        if req.get('gas_price_krw_m3') is not None:
+            lines.append(('보일러 가스 변동단가', number(req['gas_price_krw_m3'])+'원/m³ · 사용자 지정'))
+    return lines
+
+
+def _bullets(lines):
+    return '\n'.join(f'- **{label}** · {value}' for label, value in lines)
+
+
+def _voc_sections(result, inputs):
+    doc = result['document']
+    values = doc['result']
+    base, policy = (values[key+'_contained_voc_kg'] for key in ('base', 'policy'))
+    rows = [('함유 VOC', f'**{number(base)}kg → {number(policy)}kg**')]
+    change = values['conditional_air_voc_change_kg']
+    if change is not None:
+        base, policy = (values[key+'_conditional_air_voc_kg'] for key in ('base', 'policy'))
+        direction = '변화 없음' if not change else f'{number(abs(change))}kg '+('감소' if change > 0 else '증가')
+        rows.append(('공기방출 VOC', f'**{number(base)}kg → {number(policy)}kg** ({direction})'))
+    body = _bullets(rows)+'\n\n**적용 변수** · 기준 → 대안\n\n'+_bullets(inputs)
+    if change is None:
+        body += '\n\n공기방출량도 비교하려면 기준과 대안의 배출분율을 알려주세요.'
+    return body, ['입력한 사용량·함유량과 배출분율에 따른 계산입니다.'] if change is not None else []
+
+
 def result_sections(result,question=''):
     text=result['summary']
-    if result.get('kind')!='forecast_review' or result['document'].get('display_intent') in ('tradeoff','policy_replay') or wants_methods(question):
+    if wants_methods(question):
+        return sections(text)
+    inputs = calculation_inputs(result)
+    if result['kind'] == 'voc' and inputs and not result.get('tables', {}).get('명시 목표의 판정'):
+        return _voc_sections(result, inputs)
+    if inputs:
+        body, notes = sections(text)
+        first, *details = re.split(r'(?<=\.)\s+', body)
+        if details:
+            first += '\n\n'+'\n'.join('- '+part for part in details if part)
+        return first+'\n\n**적용 변수**\n\n'+_bullets(inputs), notes
+    if result.get('kind')!='forecast_review' or result['document'].get('display_intent') in ('tradeoff','policy_replay'):
         return sections(text)
     d=result['document'];f=d.get('focus')
     if not f or not d.get('focus_scores'):return sections(text)
@@ -79,7 +167,13 @@ def result_sections(result,question=''):
 
 
 def message_sections(text,*,question='',result=None):
-    if result is None or not text.endswith(result['summary']):return sections(text)
+    if result is None or not text.endswith(result['summary']):
+        body, notes = sections(text)
+        if len(body) > 180 and body.endswith('할까요?') and ('설치' in body or '준비기간' in body or '지원예약액' in body):
+            first, *details = re.split(r'(?<=\.)\s+', body)
+            if len(details) > 1:
+                body = first+'\n\n'+'\n'.join('- '+part for part in details[:-1])+'\n\n'+details[-1]
+        return body, notes
     body,notes=result_sections(result,question)
     prefix=text[:-len(result['summary'])].strip()
     return body,([prefix] if prefix else [])+notes
@@ -91,3 +185,12 @@ def render(text,*,question='',result=None):
     st.markdown(body)
     if notes:
         st.markdown('\n\n**주의사항**\n\n'+'\n'.join('- '+note for note in notes))
+
+
+def render_calculation_inputs(result):
+    import streamlit as st
+
+    lines = calculation_inputs(result)
+    if lines:
+        with st.popover('적용 변수'):
+            st.markdown(_bullets(lines))

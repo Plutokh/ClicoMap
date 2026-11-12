@@ -1,0 +1,225 @@
+{
+  "sources": {
+    "protocol.json": "b5f0d5115c70fa3abc0056b4e2aba2619593ffff3a11b1e1371ef09648a63321",
+    "pm-daily.parquet": "49ec3c72831f85ae777b9cd36ec1480f069ea9d5f66b41fc675e393630039ae2",
+    "paired-forecasts.parquet": "8a11f6a7446995fa20d20cccb93694dbeffc95a50aeae58ee17255e04d03720b"
+  },
+  "cases": {
+    "PM-01": {
+      "region": "26290",
+      "date": "2026-01-15",
+      "observed": 21.041666666666668,
+      "local": {
+        "timestral_pm": 10.931154251098633,
+        "persistence": 10.520833333333332
+      }
+    },
+    "PM-02": {
+      "region": "26290",
+      "date": "2026-02-15",
+      "observed": 33.375,
+      "local": {
+        "timestral_pm": 19.372472763061523,
+        "persistence": 27.291666666666664
+      }
+    },
+    "PM-03": {
+      "region": "26290",
+      "date": "2026-03-15",
+      "observed": 21.854166666666664,
+      "local": {
+        "timestral_pm": 10.873699188232422,
+        "persistence": 9.75
+      }
+    },
+    "PM-04": {
+      "region": "26290",
+      "date": "2026-04-15",
+      "observed": 14.75,
+      "local": {
+        "timestral_pm": 18.513072967529297,
+        "persistence": 20.37590579710145
+      }
+    },
+    "PM-05": {
+      "region": "26440",
+      "date": "2026-01-15",
+      "observed": 22.804292929292927,
+      "local": {
+        "timestral_pm": 13.981972694396973,
+        "persistence": 12.680555555555557
+      }
+    },
+    "PM-06": {
+      "region": "26440",
+      "date": "2026-02-15",
+      "observed": 33.72222222222222,
+      "local": {
+        "timestral_pm": 24.991252899169922,
+        "persistence": 34.72222222222222
+      }
+    },
+    "PM-07": {
+      "region": "26440",
+      "date": "2026-03-15",
+      "observed": 22.023033126293996,
+      "local": {
+        "timestral_pm": 12.449668884277344,
+        "persistence": 10.555555555555555
+      }
+    },
+    "PM-08": {
+      "region": "26440",
+      "date": "2026-04-15",
+      "observed": 16.833333333333332,
+      "local": {
+        "timestral_pm": 18.25253677368164,
+        "persistence": 19.458333333333332
+      }
+    },
+    "PM-09": {
+      "region": "31140",
+      "date": "2026-01-15",
+      "observed": 23.680797101449276,
+      "local": {
+        "timestral_pm": 10.861126899719238,
+        "persistence": 10.105434782608695
+      }
+    },
+    "PM-10": {
+      "region": "31140",
+      "date": "2026-02-15",
+      "observed": 37.479166666666664,
+      "local": {
+        "timestral_pm": 24.74512481689453,
+        "persistence": 37.394444444444446
+      }
+    },
+    "PM-11": {
+      "region": "31140",
+      "date": "2026-03-15",
+      "observed": 27.222222222222225,
+      "local": {
+        "timestral_pm": 11.744054794311523,
+        "persistence": 11.229166666666666
+      }
+    },
+    "PM-12": {
+      "region": "31140",
+      "date": "2026-04-15",
+      "observed": 13.612060041407867,
+      "local": {
+        "timestral_pm": 16.398265838623047,
+        "persistence": 17.53472222222222
+      }
+    },
+    "PM-13": {
+      "region": "44270",
+      "date": "2026-01-15",
+      "observed": 51.4265873015873,
+      "local": {
+        "timestral_pm": 12.550642967224121,
+        "persistence": 11.460144927536232
+      }
+    },
+    "PM-14": {
+      "region": "44270",
+      "date": "2026-02-15",
+      "observed": 38.75,
+      "local": {
+        "timestral_pm": 41.62466812133789,
+        "persistence": 61.333333333333336
+      }
+    },
+    "PM-15": {
+      "region": "44270",
+      "date": "2026-03-15",
+      "observed": 35.55555555555555,
+      "local": {
+        "timestral_pm": 23.834815979003906,
+        "persistence": 26.86111111111111
+      }
+    },
+    "PM-16": {
+      "region": "44270",
+      "date": "2026-04-15",
+      "observed": 41.638888888888886,
+      "local": {
+        "timestral_pm": 32.262176513671875,
+        "persistence": 35.406565656565654
+      }
+    },
+    "PM-17": {
+      "region": "44825",
+      "date": "2026-01-15",
+      "observed": 47.63383838383839,
+      "local": {
+        "timestral_pm": 11.717203140258789,
+        "persistence": 10.43888888888889
+      }
+    },
+    "PM-18": {
+      "region": "44825",
+      "date": "2026-02-15",
+      "observed": 20.527777777777775,
+      "local": {
+        "timestral_pm": 19.789661407470703,
+        "persistence": 36.638888888888886
+      }
+    },
+    "PM-19": {
+      "region": "44825",
+      "date": "2026-03-15",
+      "observed": 31.527777777777782,
+      "local": {
+        "timestral_pm": 17.365066528320312,
+        "persistence": 21.388888888888886
+      }
+    },
+    "PM-20": {
+      "region": "44825",
+      "date": "2026-04-15",
+      "observed": 24.36111111111111,
+      "local": {
+        "timestral_pm": 18.819808959960938,
+        "persistence": 21.347222222222218
+      }
+    },
+    "PM-21": {
+      "region": "46130",
+      "date": "2026-01-15",
+      "observed": 25.0,
+      "local": {
+        "timestral_pm": 11.930023193359375,
+        "persistence": 11.881155303030303
+      }
+    },
+    "PM-22": {
+      "region": "46130",
+      "date": "2026-02-15",
+      "observed": 29.651041666666668,
+      "local": {
+        "timestral_pm": 21.265037536621094,
+        "persistence": 28.505208333333332
+      }
+    },
+    "PM-23": {
+      "region": "46130",
+      "date": "2026-03-15",
+      "observed": 27.996875,
+      "local": {
+        "timestral_pm": 12.095314979553223,
+        "persistence": 11.530797101449275
+      }
+    },
+    "PM-24": {
+      "region": "46130",
+      "date": "2026-04-15",
+      "observed": 16.881846414455108,
+      "local": {
+        "timestral_pm": 15.823724746704102,
+        "persistence": 17.214285714285715
+      }
+    }
+  }
+}

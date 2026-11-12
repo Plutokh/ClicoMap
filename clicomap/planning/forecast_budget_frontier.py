@@ -25,9 +25,10 @@ class Outcome:
     ordinary: int
     spent: int
     funding_spent: tuple[tuple[str, int], ...] = ()
+    episodes: int | None = None
 
 
-def _cash_path(days, budget, installments, dedicated, reserved_by_date, exclusive, top_up):
+def _cash_path(days, budget, installments, dedicated, reserved_by_date, exclusive, top_up, response_cohorts):
     """Return the result and the first additional budget that can change a decision."""
     final_date = installments[-1][0]
     fixed = dict(installments[:-1])
@@ -35,6 +36,7 @@ def _cash_path(days, budget, installments, dedicated, reserved_by_date, exclusiv
     reserve_total = sum(dedicated.values())
     released = shared_spent = events = ordinary = 0
     next_break = None
+    episode_hits = set()
     for date, event, offers in days:
         flexible = date >= final_date
         released = budget - reserve_total if flexible else released + fixed.get(date, 0)
@@ -60,16 +62,22 @@ def _cash_path(days, budget, installments, dedicated, reserved_by_date, exclusiv
         if responded:
             events += event
             ordinary += not event
+            if response_cohorts is not None and date in response_cohorts:
+                episode_hits.add(response_cohorts[date])
     earmarked_spent = {action: amount - reserved[action] for action, amount in dedicated.items()}
     spending = tuple(sorted({'shared': shared_spent, **earmarked_spent}.items())) if dedicated else ()
-    return Outcome(events, ordinary, shared_spent + sum(earmarked_spent.values()), spending), next_break
+    episodes = len(episode_hits) if response_cohorts is not None else None
+    return Outcome(events, ordinary, shared_spent + sum(earmarked_spent.values()), spending, episodes), next_break
 
 
-def plateaus(days, lower, upper, installments, *, exclusive=False, reserved_releases=(), top_up=True):
+def plateaus(days, lower, upper, installments, *, exclusive=False, reserved_releases=(), top_up=True,
+             response_cohorts=None):
     """Follow every affordability breakpoint, preserving gaps and nonmonotone response."""
     if not days or any(a.date >= b.date for a, b in zip(days, days[1:])):
         raise ValueError('예산을 비교할 일별 기록은 날짜순이며 중복이 없어야 합니다.')
     dates = {day.date for day in days}
+    if response_cohorts is not None and not response_cohorts.keys() <= {day.date for day in days if day.event}:
+        raise ValueError('고농도 대응 목표의 날짜는 같은 원장의 관측 고농도일이어야 합니다.')
     if (not installments or any(a[0] >= b[0] for a, b in zip(installments, installments[1:]))
             or not {date for date, _ in installments} <= dates
             or any(type(value) is not int or value < 0 for _, value in installments)):
@@ -98,7 +106,8 @@ def plateaus(days, lower, upper, installments, *, exclusive=False, reserved_rele
     while start <= upper:
         if len(result) == MAX_PLATEAUS:
             raise ValueError('예산 구간에서 변경 지점이 너무 많습니다. 범위를 좁혀 다시 비교해 주세요.')
-        outcome, next_break = _cash_path(normalized, start, installments, dedicated, reserved_by_date, exclusive, top_up)
+        outcome, next_break = _cash_path(normalized, start, installments, dedicated, reserved_by_date,
+                                        exclusive, top_up, response_cohorts)
         end = min(upper, next_break - 1) if next_break is not None else upper
         result.append((start, end, outcome))
         start = end + 1
