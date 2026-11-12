@@ -103,11 +103,15 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     context=state['forecast_context']
     had_policy = context.get('topic') == 'policy_replay' and 'replay_fields' in context
     if context.get('topic')!='policy_replay':
-        for key in ('replay_fields','replay_issues','requested_effects','replay_budget_draft','replay_budget_choices','replay_vote_draft','replay_action_rule_draft','pending_pause_review'):context.pop(key,None)
+        for key in ('replay_fields','replay_issues','requested_effects','replay_budget_draft','replay_budget_choices','replay_vote_draft','replay_vote_question','replay_action_rule_draft','pending_pause_review'):context.pop(key,None)
     if opening_budget is not None:
         context['replay_budget_draft'] = opening_budget
     if opening_vote is not None:
         context['replay_vote_draft'] = opening_vote
+        if 'vote_episode_goal' in opening_vote and operating_text:
+            context['replay_vote_question'] = text
+        elif 'vote_episode_goal' not in opening_vote:
+            context.pop('replay_vote_question', None)
     if opening_action is not None:
         context['replay_action_rule_draft'] = opening_action
     action_draft = context.get('replay_action_rule_draft')
@@ -259,6 +263,17 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
         action_draft = resume_action(choice, fields, original_question, model_changed=bool(models and 'models' not in issues))
         if action_draft:
             context['replay_action_rule_draft'] = action_draft
+    if ('vote_episode_goal' in choice and (changed or issues) and not (
+            opening_budget or opening_vote or opening_action or budget_choices or compare_clock
+            or joint_comparison or expand_rules or expand_methods)):
+        context['replay_vote_draft'] = choice
+    pending_vote = context.get('replay_vote_draft')
+    old_fields = context.get('replay_fields', {})
+    if pending_vote and 'vote_episode_goal' in pending_vote and any(
+            fields.get(key) != old_fields.get(key) for key in ('budget_krw', 'releases', 'funding_draft', 'window')):
+        goal = {key: value for key, value in pending_vote['vote_episode_goal'].items()
+                if key not in ('confirm_last', 'confirm_funding')}
+        context['replay_vote_draft'] = {**pending_vote, 'vote_episode_goal': goal}
     context.update(replay_fields=fields,replay_issues=issues)
     if 'budget_goal' in issues:
         return say(state, issues['budget_goal'], context['replay_budget_choices'])
@@ -288,7 +303,7 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
                    [COMPARE_ALL,STOP_COMPARE])
     if asks_effects and not changed:
         return say(state,'현재 계산은 대응 날짜와 비용을 비교합니다. 조치로 줄어드는 배출·농도·건강 피해를 보려면 지역과 조치별 실제 감축 근거가 필요합니다.')
-    if not changed and opening_action is None and not re.search(r'비교|다시\s*계산|결과',text):
+    if not changed and opening_action is None and opening_vote is None and not re.search(r'비교|다시\s*계산|결과',text):
         return say(state,'현재 조건을 유지했습니다. 예산·하루 운영비·경보 기준 중 바꿀 항목을 알려주세요.')
     request=dict(request_actions(fields,structured=bool({'releases','availability'} & fields.keys())),budget_krw=fields['budget_krw'],rules=fields['rules'],**funding)
     for key in ('releases','availability'):
@@ -313,7 +328,7 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     from clicomap.reporting.forecast_replay_coverage import ReplayCoverageGap
     from clicomap.reporting.regional_forecast import build
     try:
-        question = action_draft['question'] if action_draft else original_question
+        question = action_draft['question'] if action_draft else context.get('replay_vote_question', original_question)
         result=build(fields['region'],*fields['window'],question,input_clock=fields['clock'],
                      decision=event,display_intent='policy_replay',policy_replay=request)
     except ReplayCoverageGap as exc:
@@ -335,6 +350,7 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
         from .forecast_vote_question import summarize as summarize_vote
         context['replay_choice'] = vote_draft
         content = summarize_vote(result['document'], vote_draft)
+    context.pop('replay_vote_question', None)
     if compare_clock:
         from clicomap.reporting.forecast_replay_clock import summarize as summarize_clock
         context['replay_clock']='paired'

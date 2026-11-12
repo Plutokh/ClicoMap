@@ -1,0 +1,13 @@
+{
+  "case": "2017년 6월 영동 석탄발전 가동중단 주변 관측",
+  "frozen_on": "2026-11-11",
+  "intervention": {"start_kst": "2017-06-01", "end_kst": "2017-06-30", "national_units": 8, "yeongdong_units": 2},
+  "sites": {"632132": {"role": "near", "label": "강릉 옥천동", "study_distance_km": 7}, "632161": {"role": "reference", "label": "삼척 남양동", "study_distance_km": 40}},
+  "months": ["2016-05", "2016-06", "2016-07", "2017-05", "2017-06", "2017-07"],
+  "identity_rule": "Use the two original study locations and fixed AirKorea station IDs. Verify historic site and network metadata before attributing the data to the two sites. Retain only final data and track valid hours by pollutant. Do not substitute other sites or add dates to match the published result.",
+  "pollutants": {"PM25": {"field": "PM25", "factor": 1, "unit": "µg/m³"}, "NO2": {"field": "NO2", "factor": 1000, "unit": "ppb"}, "SO2": {"field": "SO2", "factor": 1000, "unit": "ppb"}},
+  "validity": "Korea time hour-ending 01–24. Blank, dash and -999 are missing; zero is a valid concentration. Require at least 18 simultaneous nonmissing hours at the two sites per pollutant per day, and at least 20 valid days per full month for a monthly comparison. No interpolation.",
+  "primary": "For each year, subtract the Samcheok daily mean from the Gangneung daily mean using the same eligible hours at both sites. Take equal daily weights. Report the May to June change in that gap in 2017 and 2016 separately, then subtract the 2016 change from the 2017 change. Also report each site's actual means and counts.",
+  "sensitivity": "Compare the same months excluding the first five June days in both years, and June to July separately for each year. Report daily concentrations and site gap. The July comparison covers the historical period after the temporary window and does not assert that all units resumed operation.",
+  "interpretation": "This is an independent descriptive replay on updated final records with paired-hour completeness rules. Yi and Sung 2018 used their own daily records and regressions with season, year and optional weather/background controls; present their estimate separately. Evidence on shared trends, station relocation, weather, background, generation replacement and per-unit operation is needed for direct causal attribution. No price, health or local causal effect is imputed."
+}

@@ -20,7 +20,7 @@ from clicomap.reporting.project_report import report_html
 
 
 def test_research_first_comparison_b_copy_and_stale_results(app):
-    assert app.radio(key='view_mode').value == 'Scenario'
+    assert app.session_state['view_mode'] == 'Scenario'
     assert app.radio(key='pw_mode').value == 'research'
     assert not app.metric and doc(app)['calculation'] is None
     app.number_input(key='pw_rate_A').set_value(10.).run()
@@ -168,12 +168,13 @@ def test_hidden_reference_and_b_values_survive_unrelated_edits(app):
     assert app.number_input(key='pw_rate_reference').value == 10
 
 
-def test_top_navigation_restores_active_workflow(app):
+def test_workspace_switch_restores_active_workflow(app):
     emissions(app)
     add_policy(app)
-    app.radio(key='view_mode').set_value('Historical').run()
-    assert not app.exception
-    app.radio(key='view_mode').set_value('Scenario').run()
+    app.button(key='open_assistant').click().run()
+    assert not app.exception and len(app.chat_input) == 1
+    app.session_state['view_mode'] = 'Scenario'
+    app.run()
     assert app.radio(key='pw_mode').value == 'emissions'
     assert len(doc(app, 'emissions')['draft']['plans']['A']) == 1
 

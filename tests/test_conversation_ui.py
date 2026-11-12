@@ -1,5 +1,4 @@
 import pytest
-from pathlib import Path
 from streamlit.testing.v1 import AppTest
 from streamlit.proto.RootContainer_pb2 import RootContainer
 from clicomap.dashboard import conversation_workspace as ui
@@ -50,6 +49,10 @@ def test_new_conversation_clears_context_and_preserves_session_credentials(app):
 
 
 def test_public_app_entry_is_conversation_not_an_empty_planning_form():
-    a=AppTest.from_file(str(Path(__file__).resolve().parents[1]/'clicomap/app.py'),default_timeout=90).run()
-    assert not a.exception and a.radio(key='view_mode').value=='Assistant'
+    a=AppTest.from_string('from clicomap.app import main\nmain()',default_timeout=90).run()
+    assert not a.exception and a.session_state['view_mode']=='Assistant'
+    assert not any(r.key=='view_mode' for r in a.radio)
     assert len(a.chat_input)==1 and not any(getattr(x,'key',None)=='pw_mode' for x in a.radio)
+    a.session_state['view_mode']='Historical'
+    a.run()
+    assert a.session_state['view_mode']=='Assistant' and len(a.chat_input)==1

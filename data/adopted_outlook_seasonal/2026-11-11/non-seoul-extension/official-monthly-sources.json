@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "month": "2026-05",
+      "url": "https://airkorea.or.kr/jfile/readDownloadFile.do?fileId=1a1aea412124&fileSeq=1",
+      "archive_sha256": "5f790d2e9ec66af53ac844baf572c5c29adafbee2b9b231b67abead4a8d7ce5a",
+      "member": "5월 작성파일/3.1.5 측정소 '26년 5월_수정.xlsx",
+      "member_sha256": "59492d63fa1f19f6e8a56ebcc33e0f787cf5a6f77c24b5f1074a57db2619b23f",
+      "sheet": "PM-2.5"
+    },
+    {
+      "month": "2026-06",
+      "url": "https://airkorea.or.kr/jfile/readDownloadFile.do?fileId=1a1aea4411532&fileSeq=1",
+      "archive_sha256": "73bea94c39256d2a930093d67eb7cf43215a2c865f1e08dc3ac4ce372b6a03ca",
+      "member": "3.1.5 측정소 '26년 6월.xlsx",
+      "member_sha256": "c181f02cc2595f83b190bae118004cd7269f9f05a67f7d6cca031318d5fef501",
+      "sheet": "PM-2.5"
+    }
+  ],
+  "rows": 12,
+  "scope": "공식 월보 측정소별 PM2.5 월 집계 및 일평균 최고일. 일별 시계열을 대신할 수 없다. 월보 측정소 최고일이 같더라도 해당 날짜에 다른 지점이 없어 두 곳만 포함하는지 검증하기 전에는 시군구 수치로 해석하지 않는다.",
+  "ledger_sha256": "d3473d24e000685e7bd2dbe10e3640874436f6b6093636abb19486a8d6d89182"
+}

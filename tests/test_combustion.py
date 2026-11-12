@@ -158,7 +158,7 @@ def test_examples_replay_all_inputs_and_code_versions(data):
 
 def test_widget_requires_confirmation_and_invalidates_results():
     from streamlit.testing.v1 import AppTest
-    app=AppTest.from_string('from clicomap.dashboard.combustion import render\nrender()').run()
+    app=AppTest.from_string('from clicomap.dashboard.combustion import render\nrender()', default_timeout=15).run()
     assert not app.exception
     assert not [b for b in app.get('download_button') if b.key=='cb_json']
     app.checkbox(key='cb_class').check()

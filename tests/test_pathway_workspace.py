@@ -44,8 +44,10 @@ def test_industry_context_does_not_substitute_public_bus_or_boiler(monkeypatch):
 
 
 def test_industry_question_can_choose_mixed_candidates_without_fabricating_values(monkeypatch):
+    from clicomap.dashboard.policy_workbench import EXAMPLES
+
     a=app(monkeypatch)
-    question=ui.EXAMPLES[4][1]
+    question=EXAMPLES['집행 일정'][1][1]
     a.chat_input(key='cw_message').set_value(question).run()
     assert a.radio(key='pathway_basis_1').value=='직접 사업 설계'
     a.radio(key='pathway_basis_1').set_value('공개 참고와 직접 설계 함께').run()
@@ -79,8 +81,10 @@ def test_industry_question_can_choose_mixed_candidates_without_fabricating_value
 
 
 def test_expanded_budget_example_runs_as_declared_scenario(monkeypatch):
+    from clicomap.dashboard.policy_workbench import EXAMPLES
+
     a=app(monkeypatch)
-    a.chat_input(key='cw_message').set_value(ui.EXAMPLES[3][1]).run()
+    a.chat_input(key='cw_message').set_value(EXAMPLES['집행 일정'][0][1]).run()
     assert not a.exception and not a.button(key='pathway_run_1').disabled
     a.button(key='pathway_run_1').click().run()
     assert not a.exception and a.session_state['cw_view']=='결과'

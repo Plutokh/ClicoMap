@@ -1,0 +1,12 @@
+{
+  "purpose": "Diagnose missed next-day high PM2.5 events outside Seoul using the fixed adopted model",
+  "period": "2026-01-01 through 2026-04-30 inclusive; the archived nationwide independent holdout",
+  "strata": {"winter": ["2026-01-01", "2026-02-28"], "spring": ["2026-03-01", "2026-04-30"]},
+  "unit": "one observed district-day with finite verified observed, previous, center, lower and upper values",
+  "location_scope": "all archived non-Seoul districts (codes not starting with 11); keep district codes and historical names",
+  "threshold": "Strict PM2.5 >35 µg/m³ using source precision. Equality with the forecast limit is an interval hit.",
+  "selection": "Show all dates and regional rows. In each season highlight the date with greatest count of high observations above the adopted upper bound; earliest date breaks ties. Highlight the province with most such misses for that date; province code breaks ties. Never represent these intentionally severe dates as average forecast quality.",
+  "coverage": "Use matched observed district-days as denominator. Preserve missing observations and distinguish every high occurrence, point forecast above 35, interval hits, upper misses, and lower misses. Show valid district count on the selected date. Count each calendar date once across districts.",
+  "reproduction": "Keep frozen forecast center, range and model selection. For selected severe examples independently reconstruct the fixed model contributions to center and separate the Timestral upper increment. Attach contemporaneous official evidence only after deterministic selection, with forecast issue or observation time where available.",
+  "scope": "This retrospective audit measures how often the model missed observed high PM2.5. It does not establish why pollution rose, real-time data availability, or causal policy effects. Date selection is for failure diagnosis, not an additional test of model accuracy."
+}

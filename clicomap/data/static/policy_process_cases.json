@@ -1,0 +1,338 @@
+{
+  "cases": [
+    {
+      "id": "seoul_green_zone",
+      "name": "서울 한양도성 · 5등급 차량 운행제한",
+      "implementation": "2019년 7월 시범 운영, 12월 과태료 부과 · 한양도성 45개 진출입 지점",
+      "evidence": "서울시가 집계한 주말 포함 일평균 통행량 · 2019년 7월과 2021년 12월",
+      "role": "차량 활동량 대조에 사용 가능. 일별 등급별 통행·비교 도로·이동거리·동시 정책 자료는 추가 확인이 필요합니다.",
+      "periods": [
+        "2019년 7월",
+        "2021년 12월"
+      ],
+      "unit": "통행/일",
+      "series": {
+        "5등급 전체": [
+          15506,
+          6426
+        ],
+        "5등급 저감장치 미부착": [
+          10798,
+          217
+        ],
+        "전체 통행": [
+          796717,
+          721218
+        ]
+      },
+      "source": "https://news.seoul.go.kr/traffic/archives/507241"
+    },
+    {
+      "id": "national_seasonal_control",
+      "name": "전국 · 미세먼지 계절관리제",
+      "implementation": "매년 12월~이듬해 3월 · 발전·산업·수송 등 동시 조치",
+      "evidence": "환경부 공표 기간별 전국 평균 PM2.5 · 시행 전과 1~6차",
+      "role": "관측 추세와 모형의 농도 재현을 비교할 근거입니다. 개별 조치의 기여는 기상·국외 유입과 날짜별 실제 조치를 함께 확인해야 합니다.",
+      "periods": [
+        "시행 전",
+        "1차",
+        "2차",
+        "3차",
+        "4차",
+        "5차",
+        "6차"
+      ],
+      "unit": "µg/m³",
+      "series": {
+        "전국 평균 PM2.5": [
+          33.4,
+          24.4,
+          23.7,
+          23.2,
+          24.6,
+          21.0,
+          20.3
+        ]
+      },
+      "source": "https://airkorea.or.kr/portal/web/board/7/7281/?pMENU_NO=161&page=2"
+    },
+    {
+      "id": "national_road_cleaning_2023",
+      "name": "전국 · 집중관리도로 청소 전후 PM10",
+      "implementation": "제4차 미세먼지 계절관리제 · 2022.12.1.~2023.3.31.",
+      "source": "https://epts.kdi.re.kr/archive/frwdHist/view2?EPIC_NUM=237859",
+      "report_date": "2023-04-26",
+      "attachment_sha256": "5265c443beda3ef545f00b116a170d0008934432c4d4d1a379091d16388fb0ef",
+      "attachment_file_id": "256842",
+      "attachment_file_seq": 2,
+      "field": {
+        "roads": 43,
+        "regions": [
+          "서울",
+          "인천",
+          "경기",
+          "대전"
+        ],
+        "pre_minutes": [
+          10,
+          30
+        ],
+        "post_minutes": [
+          30,
+          60
+        ],
+        "seasons": [
+          {
+            "name": "제3차 계절관리제",
+            "before": 162,
+            "after": 109,
+            "published_drop_pct": 37.0
+          },
+          {
+            "name": "제4차 계절관리제",
+            "before": 141,
+            "after": 73,
+            "published_drop_pct": 43.7
+          }
+        ]
+      },
+      "program": {
+        "previous_cleaned_km": 273412,
+        "report_national": {
+          "region": "전국",
+          "roads": 495,
+          "designated_km": 2003.3,
+          "cleaned_km": 306657
+        },
+        "regions": [
+          {
+            "region": "서울특별시",
+            "roads": 59,
+            "designated_km": 233.2,
+            "cleaned_km": 98121
+          },
+          {
+            "region": "부산광역시",
+            "roads": 27,
+            "designated_km": 81.9,
+            "cleaned_km": 39572
+          },
+          {
+            "region": "대구광역시",
+            "roads": 22,
+            "designated_km": 49.3,
+            "cleaned_km": 24300
+          },
+          {
+            "region": "인천광역시",
+            "roads": 26,
+            "designated_km": 95.7,
+            "cleaned_km": 19770
+          },
+          {
+            "region": "광주광역시",
+            "roads": 7,
+            "designated_km": 38.8,
+            "cleaned_km": 16294
+          },
+          {
+            "region": "대전광역시",
+            "roads": 9,
+            "designated_km": 32.6,
+            "cleaned_km": 4678
+          },
+          {
+            "region": "울산광역시",
+            "roads": 16,
+            "designated_km": 40.3,
+            "cleaned_km": 7436
+          },
+          {
+            "region": "세종특별자치시",
+            "roads": 2,
+            "designated_km": 20.6,
+            "cleaned_km": 2380
+          },
+          {
+            "region": "경기도",
+            "roads": 128,
+            "designated_km": 483.9,
+            "cleaned_km": 25550
+          },
+          {
+            "region": "강원도",
+            "roads": 19,
+            "designated_km": 78.2,
+            "cleaned_km": 2998
+          },
+          {
+            "region": "충청북도",
+            "roads": 18,
+            "designated_km": 97.2,
+            "cleaned_km": 1894
+          },
+          {
+            "region": "충청남도",
+            "roads": 37,
+            "designated_km": 183.4,
+            "cleaned_km": 15233
+          },
+          {
+            "region": "전라북도",
+            "roads": 38,
+            "designated_km": 159.0,
+            "cleaned_km": 11052
+          },
+          {
+            "region": "전라남도",
+            "roads": 15,
+            "designated_km": 51.0,
+            "cleaned_km": 1410
+          },
+          {
+            "region": "경상북도",
+            "roads": 36,
+            "designated_km": 165.2,
+            "cleaned_km": 14931
+          },
+          {
+            "region": "경상남도",
+            "roads": 34,
+            "designated_km": 178.8,
+            "cleaned_km": 20368
+          },
+          {
+            "region": "제주특별자치도",
+            "roads": 2,
+            "designated_km": 14.2,
+            "cleaned_km": 670
+          }
+        ],
+        "vehicle_counts": {
+          "진공노면": 1116,
+          "분진흡입": 282,
+          "고압살수": 396
+        },
+        "published_pm10_estimate_t": 260,
+        "cleaning_min_daily_frequency": [
+          {
+            "period": "12~2월",
+            "passes": 2
+          },
+          {
+            "period": "3월",
+            "passes": 3
+          }
+        ],
+        "four_year_purchase_support_krw": 89100000000,
+        "four_year_supported_vehicles": 690
+      }
+    },
+    {
+      "id": "cleanroad_followups_2026",
+      "name": "전국 · 도로먼지 알림과 동일 구간 재측정",
+      "implementation": "한국환경공단 클린로드 · 2026년 1~2분기 초과 알림",
+      "source": "https://www.cleanroad.or.kr/main/refList.do"
+    },
+    {
+      "id": "chungnam_seasonal_control",
+      "name": "충남 · 계절관리제와 도로 청소",
+      "implementation": "6차 계절관리제 기간 도로 청소 58개 구간 · 공표 누적 19,247km",
+      "evidence": "충남도의회 제출 자료의 5·6차 도내 PM2.5 평균",
+      "role": "운영 실적과 지역 관측을 나란히 보는 사례입니다. 구간별 시행일과 비산먼지, 교통량 및 비교 구간을 연결해야 청소 효과를 검증할 수 있습니다.",
+      "periods": [
+        "5차",
+        "6차"
+      ],
+      "unit": "µg/m³",
+      "series": {
+        "충남 평균 PM2.5": [
+          24.7,
+          22.0
+        ]
+      },
+      "source": "https://council.chungnam.go.kr/kr/bbs/download.do?bbs_id=buReport&uid=08FF146BF546DB26FC1BA14DD4FBC820"
+    },
+    {
+      "id": "yeongdong_shutdown_2017",
+      "name": "강원 영동 · 석탄발전 가동중단과 주변 관측",
+      "implementation": "2017년 6월 노후 석탄발전 일시 가동중단 · 강릉 옥천동과 삼척 남양동1 비교"
+    },
+    {
+      "id": "namjeju_bio_2014",
+      "name": "제주 남제주 · 바이오중유 도입과 발전·배출 변화",
+      "implementation": "2014년 바이오중유 시험 도입 · 기력발전소 전체 200MW의 2012~2015년 공표 실적",
+      "periods": [
+        "2012",
+        "2013",
+        "2014",
+        "2015"
+      ],
+      "series": {
+        "연간 발전량": [
+          1310,
+          1312,
+          1321,
+          1332
+        ]
+      },
+      "unit": "GWh",
+      "evidence": "한국남부발전 월별 보고 배출량과 실제 발전량 공시",
+      "role": "발전량·집약도·총배출의 변화 과정을 확인합니다. 연료 전환 기여는 추가 자료로 검증해야 합니다.",
+      "source": "https://www.data.go.kr/data/15099713/fileData.do"
+    },
+    {
+      "id": "incheon_seogu_iot_2025",
+      "name": "인천 서구(2025년 당시) · 사업장 IoT 설치 지원",
+      "implementation": "2025년 1~12월 · 소규모 대기배출 사업장 측정기기 설치 지원 및 기술진단",
+      "public_budget_krw": {"국비": 328000000, "시비": 131200000, "구비": 131200000},
+      "public_paid_krw": 583794000,
+      "sites": {"신청": 149, "승인": 133, "준공·지급": 132},
+      "annual_ledger": {"total_krw": 714000000, "private_other_krw": 130000000},
+      "minimum_operating_years": 3,
+      "source": "https://www.seohae.go.kr/open_content/headman/sub/result/202504/4-5.pdf",
+      "source_pages": {"사업비·대상·지급": 1, "준공심사": 2, "연간 집행표": 3},
+      "source_sha256": "17c3a639b2c54a5628c9eb156b23362fac49b1a1ea52bde2aacfa867f61d6fdb",
+      "monitoring_source": "https://www.gimpo.go.kr/portal/contents.do?key=11200"
+    },
+    {
+      "id": "kei_small_facility_replacements",
+      "name": "소규모 사업장 · 방지시설 설치 실적과 비용효과",
+      "implementation": "2021~2023년 방지시설과 IoT를 함께 설치한 사업 · 설치비와 배출 자료를 연결한 한국환경연구원 분석",
+      "eligible_installations": 6545,
+      "matched_installations": 3582,
+      "assumed_days_per_year": 247,
+      "assumed_hours_per_day": 8,
+      "facilities": [
+        {"name": "여과집진", "installations": 1402, "mean_installation_krw": 78645443, "mean_capacity_m3_min": 471, "lifetime_years": 13, "tonnes_per_billion": {"TSP": 111.5}},
+        {"name": "흡수", "installations": 670, "mean_installation_krw": 130474320, "mean_capacity_m3_min": 695, "lifetime_years": 12.5, "tonnes_per_billion": {"SOx": 8.2}},
+        {"name": "흡착", "installations": 603, "mean_installation_krw": 48987353, "mean_capacity_m3_min": 375, "lifetime_years": 12.4, "tonnes_per_billion": {"THC": 328.6}},
+        {"name": "여과·흡착", "installations": 573, "mean_installation_krw": 53175951, "mean_capacity_m3_min": 394, "lifetime_years": 12.8, "tonnes_per_billion": {"TSP": 20.1, "THC": 117.2}},
+        {"name": "원심력집진", "installations": 106, "mean_installation_krw": 59489827, "mean_capacity_m3_min": 322, "lifetime_years": 15.7, "tonnes_per_billion": {"TSP": 93.1}},
+        {"name": "전기집진", "installations": 55, "mean_installation_krw": 357189527, "mean_capacity_m3_min": 377, "lifetime_years": 8.6, "lifetime_sample": 7, "tonnes_per_billion": {"TSP": 19.9}},
+        {"name": "촉매반응(RCO·SCR 집계)", "installations": 35, "mean_installation_krw": 566557914, "mean_capacity_m3_min": 412, "lifetime_years": 14, "lifetime_sample": 1, "tonnes_per_billion": {"NOx": 11.5, "THC": 253.4}},
+        {"name": "축열식 열산화(RTO)", "installations": 30, "mean_installation_krw": 584456600, "mean_capacity_m3_min": 762, "lifetime_years": 10.3, "lifetime_sample": 3, "tonnes_per_billion": {"THC": 717.0}},
+        {"name": "세정", "installations": 30, "mean_installation_krw": 125418089, "mean_capacity_m3_min": 595, "lifetime_years": 11.6, "tonnes_per_billion": {"TSP": 34.7}},
+        {"name": "기타(여러 설비 집계)", "installations": 78, "mean_installation_krw": 75666546, "mean_capacity_m3_min": 396, "lifetime_years": 6.3, "lifetime_sample": 3, "tonnes_per_billion": {"TSP": 29.2, "NOx": 10.3}}
+      ],
+      "source": "https://www.kei.re.kr/elibList.es?act=view&c_id=769566&class_id=&elibName=researchreport&keyField=&keyWord=&mid=a10101000000&nPage=1&rn=9",
+      "source_sha256": "8b038f1c15e4d35602a58354c5312573bcd1ec31c265422d90339ce8d0e0212c",
+      "source_pages": {"설치비 표 4-11": 66, "가동 가정과 수명 표 4-13": 68, "비용효과 표 4-14": 69}
+    },
+    {
+      "id": "yeongwol_filter_payments_2021_2024",
+      "name": "영월 소각시설 · 여과집진기 교체와 정비 지급 실적",
+      "implementation": "2021~2024년 · 영월군 공개 계약의 실제 지급총액과 공사 일정"
+    },
+    {
+      "id": "yangpyeong_stack_history",
+      "name": "양평 하수찌꺼기 소각시설 · 굴뚝 관측과 가동 조정",
+      "implementation": "2019~2025년 · 배출구 1번의 오염물질·가동 조건과 제5차 계절관리제 이행 기록"
+    },
+    {
+      "id": "cheongju_incinerator_days",
+      "name": "청주권 광역소각시설 · 호기별 일일 처리량과 굴뚝 관측",
+      "implementation": "2024년 12월~2025년 3월 · 1·2호기의 날짜별 처리량과 오염물질 농도 5종"
+    }
+  ]
+}

@@ -231,7 +231,8 @@ def _selection(doc, scope, previous, plan):
     if chosen in available:
         return [chosen], 1, None
     if not chosen and not scope.get('use_single') and previous.get('forecast_vote'):
-        status, vote, options = resolve_vote(doc, {key: val for key, val in previous.items() if key != 'vote_budget'})
+        agreement = {key: val for key, val in previous.items() if key not in ('vote_budget', 'vote_episode_goal')}
+        status, vote, options = resolve_vote(doc, agreement)
         if status == 'result':
             return vote['models'], vote['required'], None
         if len(available) == 1:

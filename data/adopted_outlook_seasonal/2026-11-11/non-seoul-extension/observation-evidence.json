@@ -1,0 +1,284 @@
+{
+  "stations": {
+    "stations": {
+      "131111": {
+        "sgg_code": "41115",
+        "name": "신풍동",
+        "address": "수원시 팔달구 신풍로23번길 68 (선경도서관)",
+        "longitude": 127.01047,
+        "latitude": 37.2838,
+        "tm_x": 200928,
+        "tm_y": 420509
+      },
+      "131112": {
+        "sgg_code": "41115",
+        "name": "인계동",
+        "address": "수원시 팔달구 효원로 241 (수원시청)",
+        "longitude": 127.02917,
+        "latitude": 37.26342,
+        "tm_x": 202587,
+        "tm_y": 418248
+      },
+      "437122": {
+        "sgg_code": "47130",
+        "name": "성건동",
+        "address": "경주시 금성로 370 (성건동행정복지센터)",
+        "longitude": 129.207283,
+        "latitude": 35.850766,
+        "tm_x": 399407,
+        "tm_y": 263736
+      },
+      "437123": {
+        "sgg_code": "47130",
+        "name": "보덕동",
+        "address": "경주시 경감로 587-18 (경주스마트미디어센터)",
+        "longitude": 129.287,
+        "latitude": 35.8351,
+        "tm_x": 406650,
+        "tm_y": 262163
+      },
+      "437124": {
+        "sgg_code": "47130",
+        "name": "안강읍",
+        "address": "경주시 안강읍 비화동길 9-40 (대한노인회안강복지회관)",
+        "longitude": 129.227,
+        "latitude": 35.9907,
+        "tm_x": 400834,
+        "tm_y": 279307
+      },
+      "437125": {
+        "sgg_code": "47130",
+        "name": "외동읍",
+        "address": "경주시 외동읍 입실로3길 31 (외동읍보건지소)",
+        "longitude": 129.3236,
+        "latitude": 35.7157,
+        "tm_x": 410272,
+        "tm_y": 248990
+      }
+    },
+    "source": {
+      "archive_sha256": "5f790d2e9ec66af53ac844baf572c5c29adafbee2b9b231b67abead4a8d7ce5a",
+      "member": "5월 작성파일/4. 대기환경측정망제원 '26년 5월.xlsx",
+      "member_sha256": "f3619ee04d323a74c7a0b07929a1eb26e1d5c5b3d863b663aae43b00d206d8c9",
+      "sheet": "제원"
+    }
+  },
+  "receipts": [
+    {
+      "url": "https://www.airkorea.or.kr/web/pollution/getRealChart",
+      "form": {
+        "dateDiv": "1",
+        "stationCode": 131111,
+        "from_date": "2026050100",
+        "to_date": "2026062923"
+      },
+      "sha256": "e543595e57fdb1e403cbfd5c101e81e3ea10dad2ee588f9138352ed4f9a98505",
+      "page_url": "https://www.airkorea.or.kr/web/realSearch?pMENU_NO=97&station=131111&stationId=stationCode0&tm_x=200928&tm_y=420509",
+      "station_code": "131111",
+      "station_name": "신풍동",
+      "station_address": "경기 수원시 팔달구 신풍로 23번길 68 선경도서관",
+      "rows": 1440,
+      "numeric_pm25": 1363,
+      "final_confirmed": 0
+    },
+    {
+      "url": "https://www.airkorea.or.kr/web/pollution/getRealChart",
+      "form": {
+        "dateDiv": "1",
+        "stationCode": 131111,
+        "from_date": "2026063000",
+        "to_date": "2026073123"
+      },
+      "sha256": "5504a4e739143a7568a52ae0d530be73290c3e6ce52150b44d0cac3552edf1ae",
+      "page_url": "https://www.airkorea.or.kr/web/realSearch?pMENU_NO=97&station=131111&stationId=stationCode0&tm_x=200928&tm_y=420509",
+      "station_code": "131111",
+      "station_name": "신풍동",
+      "station_address": "경기 수원시 팔달구 신풍로 23번길 68 선경도서관",
+      "rows": 768,
+      "numeric_pm25": 756,
+      "final_confirmed": 0
+    },
+    {
+      "url": "https://www.airkorea.or.kr/web/pollution/getRealChart",
+      "form": {
+        "dateDiv": "1",
+        "stationCode": 131112,
+        "from_date": "2026050100",
+        "to_date": "2026062923"
+      },
+      "sha256": "10407d7fd39039b58b332000e790a2502d2554ebe41ad57546fa9bb259f1e546",
+      "page_url": "https://www.airkorea.or.kr/web/realSearch?pMENU_NO=97&station=131112&stationId=stationCode0&tm_x=202587&tm_y=418248",
+      "station_code": "131112",
+      "station_name": "인계동",
+      "station_address": "경기 수원시 팔달구 효원로 241 수원시청",
+      "rows": 1440,
+      "numeric_pm25": 1383,
+      "final_confirmed": 0
+    },
+    {
+      "url": "https://www.airkorea.or.kr/web/pollution/getRealChart",
+      "form": {
+        "dateDiv": "1",
+        "stationCode": 131112,
+        "from_date": "2026063000",
+        "to_date": "2026073123"
+      },
+      "sha256": "feb3688581ee0fbd42320e5c832eca75beeb63c4b51e51b7c23858c0840f3cef",
+      "page_url": "https://www.airkorea.or.kr/web/realSearch?pMENU_NO=97&station=131112&stationId=stationCode0&tm_x=202587&tm_y=418248",
+      "station_code": "131112",
+      "station_name": "인계동",
+      "station_address": "경기 수원시 팔달구 효원로 241 수원시청",
+      "rows": 768,
+      "numeric_pm25": 759,
+      "final_confirmed": 0
+    },
+    {
+      "url": "https://www.airkorea.or.kr/web/pollution/getRealChart",
+      "form": {
+        "dateDiv": "1",
+        "stationCode": 437122,
+        "from_date": "2026050100",
+        "to_date": "2026062923"
+      },
+      "sha256": "8305ce72a1240889ee8e3fe2d8187009a8a228ff78c41f680852dcc54953ec9b",
+      "page_url": "https://www.airkorea.or.kr/web/realSearch?pMENU_NO=97&station=437122&stationId=stationCode0&tm_x=399407&tm_y=263736",
+      "station_code": "437122",
+      "station_name": "성건동",
+      "station_address": "경북 경주시 성건동 667-3(성건동주민센터) 성건동주민센터",
+      "rows": 1440,
+      "numeric_pm25": 1435,
+      "final_confirmed": 0
+    },
+    {
+      "url": "https://www.airkorea.or.kr/web/pollution/getRealChart",
+      "form": {
+        "dateDiv": "1",
+        "stationCode": 437122,
+        "from_date": "2026063000",
+        "to_date": "2026073123"
+      },
+      "sha256": "156b709cbb71758d6f0585d8fb86e3216c5161dbf2a8f17920d1969e15a78951",
+      "page_url": "https://www.airkorea.or.kr/web/realSearch?pMENU_NO=97&station=437122&stationId=stationCode0&tm_x=399407&tm_y=263736",
+      "station_code": "437122",
+      "station_name": "성건동",
+      "station_address": "경북 경주시 성건동 667-3(성건동주민센터) 성건동주민센터",
+      "rows": 768,
+      "numeric_pm25": 767,
+      "final_confirmed": 0
+    },
+    {
+      "url": "https://www.airkorea.or.kr/web/pollution/getRealChart",
+      "form": {
+        "dateDiv": "1",
+        "stationCode": 437123,
+        "from_date": "2026050100",
+        "to_date": "2026062923"
+      },
+      "sha256": "5b78de125ac6887d6c308361ff5ed0a75654d992b3e9fa7d555e67fa14bd6303",
+      "page_url": "https://www.airkorea.or.kr/web/realSearch?pMENU_NO=97&station=437123&stationId=stationCode0&tm_x=406650&tm_y=262163",
+      "station_code": "437123",
+      "station_name": "보덕동",
+      "station_address": "경북 경주시 경감로 587-18 경주스마트미디어센터 지상",
+      "rows": 1440,
+      "numeric_pm25": 1427,
+      "final_confirmed": 0
+    },
+    {
+      "url": "https://www.airkorea.or.kr/web/pollution/getRealChart",
+      "form": {
+        "dateDiv": "1",
+        "stationCode": 437123,
+        "from_date": "2026063000",
+        "to_date": "2026073123"
+      },
+      "sha256": "6c6d7699f5eb79460f994b7946055f18771280a64dc9c8aad85fb84340c190b3",
+      "page_url": "https://www.airkorea.or.kr/web/realSearch?pMENU_NO=97&station=437123&stationId=stationCode0&tm_x=406650&tm_y=262163",
+      "station_code": "437123",
+      "station_name": "보덕동",
+      "station_address": "경북 경주시 경감로 587-18 경주스마트미디어센터 지상",
+      "rows": 768,
+      "numeric_pm25": 723,
+      "final_confirmed": 0
+    },
+    {
+      "url": "https://www.airkorea.or.kr/web/pollution/getRealChart",
+      "form": {
+        "dateDiv": "1",
+        "stationCode": 437124,
+        "from_date": "2026050100",
+        "to_date": "2026062923"
+      },
+      "sha256": "96861045a6f6e1978134ba8c5e2678a6e14b6a8b7172b06542fdbf1bd498aae6",
+      "page_url": "https://www.airkorea.or.kr/web/realSearch?pMENU_NO=97&station=437124&stationId=stationCode0&tm_x=400834&tm_y=279307",
+      "station_code": "437124",
+      "station_name": "안강읍",
+      "station_address": "경북 경주시 안강읍 비화동길 9-40 대한노인회 경주시지회 안강읍분회 옥상",
+      "rows": 1440,
+      "numeric_pm25": 1364,
+      "final_confirmed": 0
+    },
+    {
+      "url": "https://www.airkorea.or.kr/web/pollution/getRealChart",
+      "form": {
+        "dateDiv": "1",
+        "stationCode": 437124,
+        "from_date": "2026063000",
+        "to_date": "2026073123"
+      },
+      "sha256": "4bdba5826fe9a6f6a04e91bda7dc04083b0d0d9e64f09132dc68a314da71bbe6",
+      "page_url": "https://www.airkorea.or.kr/web/realSearch?pMENU_NO=97&station=437124&stationId=stationCode0&tm_x=400834&tm_y=279307",
+      "station_code": "437124",
+      "station_name": "안강읍",
+      "station_address": "경북 경주시 안강읍 비화동길 9-40 대한노인회 경주시지회 안강읍분회 옥상",
+      "rows": 768,
+      "numeric_pm25": 726,
+      "final_confirmed": 0
+    },
+    {
+      "url": "https://www.airkorea.or.kr/web/pollution/getRealChart",
+      "form": {
+        "dateDiv": "1",
+        "stationCode": 437125,
+        "from_date": "2026050100",
+        "to_date": "2026062923"
+      },
+      "sha256": "64a9a04ebac858108561b85228e5f3b4567da265f70efead84c9364ec21aa342",
+      "page_url": "https://www.airkorea.or.kr/web/realSearch?pMENU_NO=97&station=437125&stationId=stationCode0&tm_x=410272&tm_y=248990",
+      "station_code": "437125",
+      "station_name": "외동읍",
+      "station_address": "경북 경주시 외동읍 입실로3길 31 외동보건지소 옥상",
+      "rows": 1440,
+      "numeric_pm25": 1435,
+      "final_confirmed": 0
+    },
+    {
+      "url": "https://www.airkorea.or.kr/web/pollution/getRealChart",
+      "form": {
+        "dateDiv": "1",
+        "stationCode": 437125,
+        "from_date": "2026063000",
+        "to_date": "2026073123"
+      },
+      "sha256": "d52e972f1b1389259913b11191c51709915802ac868960f9ac20e00627292d40",
+      "page_url": "https://www.airkorea.or.kr/web/realSearch?pMENU_NO=97&station=437125&stationId=stationCode0&tm_x=410272&tm_y=248990",
+      "station_code": "437125",
+      "station_name": "외동읍",
+      "station_address": "경북 경주시 외동읍 입실로3길 31 외동보건지소 옥상",
+      "rows": 768,
+      "numeric_pm25": 738,
+      "final_confirmed": 0
+    }
+  ],
+  "rows": 184,
+  "hourly_rows": 13248,
+  "confirmed_hours": 0,
+  "missing_pm25_hours": 372,
+  "missing_district_days": 1,
+  "station_days_below_18": 22,
+  "official_monthly_station_checks": 12,
+  "files": {
+    "district-days.csv": "59a939ad20568271104e73061c3a0272d43374a51c6627e5ae82923233db5086",
+    "station-days.csv": "e61e9291c085cb610c052d31cc6de3a7cd3c28bdb7b33df5aa86474517e5f077",
+    "official-monthly-comparison.csv": "18341a5aa42abf700c3fb329f1b1a5f6055b86853c1b0e71ae1360b7b2e5e56a"
+  }
+}

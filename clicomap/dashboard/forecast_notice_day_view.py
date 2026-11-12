@@ -66,7 +66,11 @@ def render(value, budget, identity, queue):
     st.caption(f'{day} 관측 {value["observed"]:.1f}µg/m³ ({event})')
     choices = value['evidence']
     keys = tuple(choices)
-    default = next((key for key in keys if any(row['ledger']['status'] == 'notice_cancelled'
+    from clicomap.reporting.forecast_notice_cash_evidence import preferred
+    from .forecast_notice_cash_view import render as render_cash
+
+    default = preferred(choices, value.get('action')) if value.get('cash') else next((key for key in keys if any(
+        row['ledger']['status'] == 'notice_cancelled'
                    for row in choices[key]['models'])), keys[0])
     action = st.segmented_control('조치', [key[1] for key in keys], default=default[1],
                                   format_func=RESPONSE_ACTIONS.get, label_visibility='collapsed',
@@ -74,8 +78,12 @@ def render(value, budget, identity, queue):
     group = choices[day, action]
     sample = group['models'][0]['ledger']
     st.caption(f'{group["trigger"]} · {RESPONSE_RULES[group["field"]]} · 확정일 {sample["decision_day"]} · 사용 관측 {sample["as_of"]}')
-    panel = st.segmented_control('당일 근거 보기', ('예보·판정', '예약·환급'), default='예보·판정',
+    panel = st.segmented_control('당일 근거 보기', ('예보·판정', '예약·환급', '예산 흐름'),
+                                 default='예산 흐름' if value.get('cash') else '예보·판정',
                                  label_visibility='collapsed', key='notice_day_panel_' + identity)
+    if panel == '예산 흐름':
+        render_cash(value, group, action, budget, identity)
+        return
     cash = panel == '예약·환급'
     _table([(_cash_row if cash else _signal_row)(item) for item in group['models']],
            label='공지 후보의 예약·환급 근거' if cash else '공지 후보의 예보·판정 근거')

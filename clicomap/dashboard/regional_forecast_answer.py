@@ -135,6 +135,11 @@ def render_replay(result, *, focus=None, comparison=None, choice=None, clock=Non
 
         render_frontier(doc, choice, result['seal'])
         return
+    if (choice or {}).get('clock_scope'):
+        from .forecast_notice_clock_view import render as render_notice_clock
+
+        render_notice_clock(doc, choice, result['seal'])
+        return
     if (choice or {}).get('notice_scope'):
         from .forecast_notice_operation_view import render as render_notice_operation
 

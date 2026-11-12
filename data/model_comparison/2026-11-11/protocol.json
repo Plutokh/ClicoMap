@@ -1,0 +1,42 @@
+{
+  "design": "First actual ChatGPT web reply to the previously frozen 24-case packet. No response selection or retry.",
+  "dates": [
+    "2026-01-15",
+    "2026-02-15",
+    "2026-03-15",
+    "2026-04-15"
+  ],
+  "regions": {
+    "26290": "부산 남구",
+    "26440": "부산 강서구",
+    "31140": "울산 남구",
+    "44270": "충남 당진시",
+    "44825": "충남 태안군",
+    "46130": "전남 여수시"
+  },
+  "input": "Each case has only 96 consecutive PM2.5 observations and an anonymous case ID. Missing values retained.",
+  "context_blind_fields": [
+    "region",
+    "date",
+    "next_day_observation",
+    "local_predictions"
+  ],
+  "high_threshold": 35,
+  "ordinary_cases": 18,
+  "high_cases": 6,
+  "reply_transport": "ChatGPT web guest session; Default model selected, engine version undisclosed",
+  "tools_instruction": "Search and external tools forbidden in the fixed prompt. No external tool provenance claimed.",
+  "tuning_on_test": false,
+  "replicates": 1,
+  "missing_comparators": [
+    "Claude, user deferred connection"
+  ],
+  "limits": [
+    "24 fixed cases in six selected regions, not a representative national sample",
+    "Overlapping 96-day contexts and cross-region dependence",
+    "No policy interventions, weather or health-benefit questions in this test",
+    "Univariate Timestral alone is not the full ClicoMap policy or forecasting system",
+    "Underlying pretraining histories and ChatGPT engine version not controlled"
+  ],
+  "text_hash_normalization": "UTF-8 with universal newlines converted to LF"
+}

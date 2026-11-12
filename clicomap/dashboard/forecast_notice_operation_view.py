@@ -1,6 +1,7 @@
 """Show simulated operations and separate forecast scores for a notice candidate."""
 import streamlit as st
 
+from clicomap.assistant.forecast_notice_clock_question import JOINT, OPEN as CLOCK_COMPARE
 from clicomap.assistant.forecast_notice_operation_question import EXPAND
 from clicomap.assistant.forecast_notice_response_weight_input import resolve
 from clicomap.assistant.forecast_operation_question import BACK
@@ -12,10 +13,11 @@ from clicomap.reporting.forecast_paired_uncertainty import NOTE, table
 
 from .forecast_notice_day_view import _cash_row, _choose, _signal_row, case_label
 from .forecast_operation_view import PANELS, _pick_models
+from .forecast_episode_response_view import render as render_episodes
 from .forecast_policy_budget_view import _table, _won
 
 
-def _dates(report, identity):
+def _dates(report, identity, queue):
     changed = report['changed']
     if not changed:
         st.info('조치 판정·예약·집행·환급 기록에 차이가 없습니다.')
@@ -30,6 +32,8 @@ def _dates(report, identity):
     _table([record(dict(row, model_label=case['name']))
             for case, row in zip(report['cases'], group['models'], strict=True)],
            label=f'{RESPONSE_ACTIONS[action]}의 날짜별 판단과 비용')
+    st.button('이날 예산 흐름', on_click=queue, args=(f'{day} {RESPONSE_ACTIONS[action]} 예산 흐름 보기',),
+              key='notice_operation_cash_open_' + identity)
 
 
 def _skill(report, identity, settings):
@@ -82,7 +86,7 @@ def render(doc, choice, seal):
     if 'prompt' in review:
         _choose(review, identity, _queue)
         if review.get('options'):
-            _pick_models(review, identity, _queue)
+            _pick_models(review, identity, _queue, choice['forecast_operation_pair']['view'])
         elif review.get('expand'):
             st.button('공지 후보를 예보별로 계산', on_click=_queue, args=(EXPAND,), key='notice_operation_expand_' + identity)
         return
@@ -91,17 +95,24 @@ def render(doc, choice, seal):
     if report['recheck']:
         times.append('재확인 전날')
     st.caption('사용 예보 · ' + ' / '.join(times))
-    controls, selector = st.columns([4, 2], vertical_alignment='center')
     settings = choice['forecast_operation_pair']
     default = settings['view']
-    panel = controls.segmented_control('공지 후보 비교 보기', tuple(PANELS), default=default, format_func=PANELS.get,
-                                       label_visibility='collapsed', key='notice_operation_panel_' + identity) or default
-    with selector.popover('후보 선택'):
-        _choose(dict(prompt='같은 예산에서 다른 공지일 후보 보기', candidates=review['candidates']), identity, _queue)
+    with st.container(key='cw_operation_controls'):
+        controls, selector = st.columns([4, 2], vertical_alignment='center')
+        panel = controls.segmented_control('공지 후보 비교 보기', tuple(PANELS), default=default, format_func=PANELS.get,
+                                           label_visibility='collapsed', key='notice_operation_panel_' + identity) or default
+        with selector.popover('비교 옵션'):
+            st.button('한 조치의 판단 시점', on_click=_queue, args=(CLOCK_COMPARE,), key='notice_operation_clock_compare_' + identity)
+            st.button('두 조치의 판단 시점', on_click=_queue, args=(JOINT,), key='notice_operation_joint_clock_' + identity)
+            _choose(dict(prompt='같은 예산에서 다른 공지일 후보 보기', candidates=review['candidates']), identity, _queue)
+    if panel == 'episodes':
+        names = {row['model']: row['name'] for row in report['cases']}
+        render_episodes(report['episodes'], names, f'{context} · 후보 {report["case"]}번', report['budget'], identity)
+        return
     if panel == 'skill':
         _skill(report, identity, settings)
     elif panel == 'dates':
-        _dates(report, identity)
+        _dates(report, identity, _queue)
     else:
         _table([{'예보': row['name'], '고농도 / 평상시 대응': f'{row["served"]}/{report["high"]}일 / {row["ordinary"]}일',
                  '순집행액': _won(row['spending']), '환급 입금 / 대기': f'{_won(row["credited"])} / {_won(row["pending"])}'}

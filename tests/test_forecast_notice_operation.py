@@ -84,6 +84,57 @@ def test_notice_candidate_operation_reuses_confirmed_conditions_and_exact_observ
     assert {row['예보 관측 시점(일 전)'] for row in rows} == {'1', '2'}
     assert any(row['순집행액(원)'] != '0' for row in rows)
 
+    from clicomap.assistant.forecast_notice_day_question import BACK as DAY_BACK, CASH
+
+    cash_prompt = ask(active, CASH)
+    assert '어느 시행일' in cash_prompt['messages'][-1]['content']
+    cash_result = ask(cash_prompt, '4월 4일')
+    cash_choice = cash_result['forecast_context']['replay_choice']
+    assert cash_choice['notice_return'] == choice
+    assert cash_choice['notice_day']['case'] == case['index']
+    assert cash_choice['notice_amount'] == 552_000_000
+    assert cash_result['result'] == initial and cash_result['revision'] == revision
+    _, cash_value, _ = resolve(doc, cash_choice, resolver)
+    assert cash_value['day_review']['day'] == '2026-04-04'
+    group = cash_value['day_review']['evidence']['2026-04-04', 'water']['models']
+    assert [row['model'] for row in group] == ['timestral_pm', 'boosted_pm']
+    assert group[0]['ledger']['cash_evidence']['decision']['required_krw'] == 4_000_000
+    assert 'service' not in group[0]['ledger']['cash_evidence']
+    cash_follow = ask(cash_result, '그날은 왜 예산이 부족했어?')
+    assert cash_follow['forecast_context']['replay_choice']['notice_day']['resolved'] == '2026-04-04'
+    assert ask(cash_follow, DAY_BACK)['forecast_context']['replay_choice'] == choice
+    water_cash = ask(active, '4월 4일 도로 살수 예산 흐름 보기')
+    assert '도로 살수에 사용 가능한 계정' in water_cash['messages'][-1]['content']
+    assert '공지 후 예약 취소' in water_cash['messages'][-1]['content']
+
+    from clicomap.assistant.forecast_notice_clock_question import BACK as CLOCK_BACK, MODES
+
+    clock = ask(active, '하루 일찍 판단하면 같은 예산에서 대응이 어떻게 달라져?')
+    assert '무엇을 정할까요' in clock['messages'][-1]['content']
+    clock = ask(clock, next(label for label, mode in MODES.items() if mode == 'observation'))
+    assert '어느 조치' in clock['messages'][-1]['content']
+    clock = ask(clock, '도로 살수')
+    clock_scope = clock['forecast_context']['replay_choice']['clock_scope']
+    status, comparison, _ = resolve(doc, clock_scope, resolver)
+    assert status == 'result' and comparison['budget'] == 552_000_000
+    timing = comparison['clock_review']
+    assert timing['case'] == case['index'] and timing['mode'] == 'observation'
+    assert (timing['clock_before'], timing['clock_after'], timing['lead_before'], timing['lead_after']) == (1, 2, 1, 1)
+    assert timing['recheck'] and [v['model'] for v in timing['models']] == choice['forecast_operation_pair']['models']
+    assert clock['result'] == initial and clock['revision'] == revision
+    assert timing['changed'] and any(v['action'] == 'water' for v in timing['changed'])
+    assert all(v['before']['ledger']['decision_day'] == v['after']['ledger']['decision_day'] for v in timing['changed'])
+    assert ask(clock, CLOCK_BACK)['forecast_context']['replay_choice'] == choice
+
+    booking = ask(active, '도로 살수 예약 확정일을 하루 앞당겨 비교')
+    assert '시행 2일 전 확정에 사용할 수 없습니다' in booking['messages'][-1]['content']
+    both = ask(booking, next(label for label, mode in MODES.items() if mode == 'both'))
+    both_scope = both['forecast_context']['replay_choice']['clock_scope']
+    _, comparison, _ = resolve(doc, both_scope, resolver)
+    timing = comparison['clock_review']
+    assert (timing['clock_before'], timing['clock_after'], timing['lead_before'], timing['lead_after']) == (1, 2, 1, 2)
+    assert any(v['before']['ledger']['decision_day'] != v['after']['ledger']['decision_day'] for v in timing['changed'])
+
     overlap = report['response_overlap']
     a, b = report['cases']
     assert sum(overlap.values()) == report['high']
@@ -96,6 +147,13 @@ def test_notice_candidate_operation_reuses_confirmed_conditions_and_exact_observ
     assert ask(score, '예보 점수 차이와 추론시간 보기')['forecast_context']['replay_choice']['notice_scope']['notice_amount'] == 552_000_000
     assert score['forecast_context']['replay_choice']['forecast_operation_pair']['view'] == 'skill'
     assert ask(score, DATES)['forecast_context']['replay_choice']['forecast_operation_pair']['view'] == 'dates'
+    episodes = ask(score, '고농도가 시작하는 날과 이어지는 날의 대응을 비교해줘')
+    episode_choice = episodes['forecast_context']['replay_choice']
+    assert episode_choice['forecast_operation_pair']['view'] == 'episodes'
+    assert episode_choice['notice_scope']['notice_amount'] == 552_000_000
+    assert episode_choice['forecast_operation_pair']['case'] == case['index']
+    assert '552,000,000원' in episodes['messages'][-1]['content'] and '이틀 안 대응' in episodes['messages'][-1]['content']
+    assert ask(episodes, '이틀 전 고농도일만 보면?')['forecast_context']['replay_choice']['forecast_operation_pair']['view'] == 'skill'
     returned = ask(score, BACK)
     assert returned['forecast_context']['replay_choice'] == state['forecast_context']['replay_choice']
     assert returned['result'] == initial and compare.call_count == 1

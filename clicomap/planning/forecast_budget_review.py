@@ -71,7 +71,8 @@ def _tradeoff(profiles, target, max_ordinary):
                 with_high=with_high, intervals=intervals)
 
 
-def review(replay, rule, target, max_ordinary=None, *, top_up_override=None, include_profiles=False):
+def review(replay, rule, target, max_ordinary=None, *, top_up_override=None, include_profiles=False,
+           response_cohorts=None):
     """Keep dedicated funding, calendars and all earlier shared releases fixed."""
     request = replay['request']
     funding = request.get('funding')
@@ -125,9 +126,11 @@ def review(replay, rule, target, max_ordinary=None, *, top_up_override=None, inc
         if len(days) != row['days'] or sum(day.event for day in days) != row['observed_events']:
             raise ValueError('일별 기록의 관측일과 요약이 일치하지 않습니다.')
         results = plateaus(days, lower, cap, shared or [(start, 0)], exclusive=exclusive,
-                          reserved_releases=reserved, top_up=top_up)
+                          reserved_releases=reserved, top_up=top_up, response_cohorts=response_cohorts)
         breakdown = tuple(sorted((item['account'], item['spent_krw']) for item in row['funding_accounts'])) if funding else ()
-        if top_up == confirmed_top_up and results[-1][2] != Outcome(row['events_served'], row['non_events_served'], row['spent_krw'], breakdown):
+        cap_result = results[-1][2]
+        saved = Outcome(row['events_served'], row['non_events_served'], row['spent_krw'], breakdown, cap_result.episodes)
+        if top_up == confirmed_top_up and cap_result != saved:
             raise ValueError('현재 예산의 대응일과 집행액이 저장된 계산과 일치하지 않습니다.')
         plans[plan][model] = results
 
@@ -218,9 +221,9 @@ def compare_rules(replay, rules, target, max_ordinary=None, *, keep_forecast_pro
     return dict(cases=[first, second], common=common)
 
 
-def compare_forecasts(replay, rule, target, max_ordinary=None):
+def compare_forecasts(replay, rule, target, max_ordinary=None, *, response_cohorts=None):
     """Build forecast-specific budget intervals for one saved alert rule."""
-    case = review(replay, rule, target, max_ordinary, include_profiles=True)
+    case = review(replay, rule, target, max_ordinary, include_profiles=True, response_cohorts=response_cohorts)
     plans = []
     for row in case['rows']:
         forecasts = []

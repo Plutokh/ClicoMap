@@ -50,6 +50,24 @@ def exports(result):
         writer.writerow(['항목','값','단위','구분'])
         for row in result['metrics']:
             writer.writerow(safe([row['label'],row['value'],row['unit'],row['basis']]))
+        if result['kind'] in ('industry_reference', 'incinerator_reference', 'stack_mass', 'road_treatment', 'road_observation', 'road_cleaning_study', 'road_hourly_case', 'exhaust_balance'):
+            extra=''
+            table_basis = {'incinerator_reference': '공표 관측·지급 기록', 'industry_reference': '공개자료와 가동조건',
+                           'stack_mass': '질문 입력으로 계산', 'road_treatment': '사용자 입력·가정으로 계산',
+                           'road_observation': '공표 관측·등록 기록', 'road_cleaning_study': '공표된 전후 실측과 재계산',
+                           'road_hourly_case': '공개 시간별 관측과 전후 비교 계산',
+                           'exhaust_balance': '사용자 조건과 별도 공표자료'}[result['kind']]
+            for title,data in result['tables'].items():
+                if data:extra+='<h2>'+esc(title)+'</h2>'+table(data,list(data[0]))
+                for row in data:writer.writerow(safe([title,json.dumps(row,ensure_ascii=False),'',table_basis]))
+            for row in result['inputs']:writer.writerow(safe([row['label'],row['value'],row['unit'],row['basis']+' · '+row['source']]))
+            html=html.replace('<h2>사용한 조건과 근거</h2>',extra+'<h2>사용한 조건과 근거</h2>',1)
+            doc = result['document']
+            if 'cheongju_extract_sha256' in doc or result['kind'] in ('road_treatment', 'road_observation', 'road_cleaning_study', 'road_hourly_case', 'exhaust_balance'):
+                method = '<p>'+esc(doc['method'])+'</p>'
+                links = ''.join('<li><a href="'+esc(source['url'])+'">'+esc(source['title'])+'</a></li>'
+                                for source in doc['source_snapshot']['sources'] if source['url'].startswith('https://'))
+                html = html.replace('<h2>해석 범위</h2>', method+'<ul>'+links+'</ul><h2>해석 범위</h2>', 1)
         if result['kind']=='voc' or result['kind']=='shore' and result.get('adapter_request',{}).get('fields',{}).get('shore_mode')=='load_scenario_v1':
             extra=''
             for title,data in result.get('tables',{}).items():

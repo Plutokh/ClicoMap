@@ -1,0 +1,425 @@
+{
+  "rows": [
+    {
+      "year": 2021,
+      "facility": "환경시설관리사업소",
+      "address": "북면 문곡리 212",
+      "permit_date_reported": "2003-06-02",
+      "rated_tonnes_per_day": 18,
+      "reported_hours_per_day": 24,
+      "process_reported": "고온소각",
+      "operation_reported": "연속식",
+      "treated_tonnes": 6306,
+      "maintenance_million_krw": 602,
+      "source": {
+        "url": "https://www.recycling-info.or.kr/rrs/stat/envStatDetail.do?menuNo=M130601&bbsId=BBSMSTR_000000000002&nttId=1296&s_nttSj=KEC005",
+        "workbook": "02_06_2021_전국 폐기물 처리업체현황_Ⅰ(생활, 사업장일반, 건설).xlsx",
+        "sheet": "1-가. 공공소각",
+        "row": 75,
+        "archive_sha256": "efd24ca9af1afbb0252b32c8429c9a1ed542c2c0cb281952eaea9083b1bac8cf",
+        "workbook_sha256": "324bd6da625011ef295f8152151794a417608c6c7cea503f583f6fb6788f7c0f"
+      }
+    },
+    {
+      "year": 2022,
+      "facility": "환경시설관리사업소",
+      "address": "북면 문곡리 212",
+      "permit_date_reported": "2003-06-02",
+      "rated_tonnes_per_day": 18,
+      "reported_hours_per_day": 24,
+      "process_reported": "고온소각",
+      "operation_reported": "연속식",
+      "treated_tonnes": 5962.6,
+      "maintenance_million_krw": 2389,
+      "source": {
+        "url": "https://www.recycling-info.or.kr/rrs/stat/envStatDetail.do?menuNo=M130601&bbsId=BBSMSTR_000000000002&nttId=1416&s_nttSj=KEC005",
+        "workbook": "02_06_2022_전국 폐기물 처리업체현황_Ⅰ(생활, 사업장일반, 건설).xlsx",
+        "sheet": "1-가. 공공소각",
+        "row": 77,
+        "archive_sha256": "bf0ce4de69d0e9c1f4da88f6496fbb84f0f2530854b67fa445d6b67d0ddf9993",
+        "workbook_sha256": "19390d6236b3e229eb64650fef238bad1c360ccbc2537e8d3023a49c31dff638"
+      }
+    },
+    {
+      "year": 2023,
+      "facility": "환경자원화시설",
+      "address": "북면 영월로 1339-43",
+      "permit_date_reported": "2023-06-02",
+      "rated_tonnes_per_day": 18,
+      "reported_hours_per_day": 24,
+      "process_reported": "고온소각",
+      "operation_reported": "연속식",
+      "treated_tonnes": 5170.1,
+      "maintenance_million_krw": 2389,
+      "source": {
+        "url": "https://www.recycling-info.or.kr/rrs/stat/envStatDetail.do?menuNo=M130601&bbsId=BBSMSTR_000000000002&nttId=1512&s_nttSj=KEC005",
+        "workbook": "02_06_2023_전국 폐기물 처리업체현황_Ⅰ(생활, 사업장일반, 건설).xlsx",
+        "sheet": "1-가. 공공소각",
+        "row": 77,
+        "archive_sha256": "024f4f5e140b21f9e57c53c2d08ee35979534a2d9db093e4fe1a1bf1fac271b8",
+        "workbook_sha256": "5beffab55580ec83fcaf565fd94700dc430f6686b2e60c08b2ccd4a14f655984"
+      }
+    },
+    {
+      "year": 2024,
+      "facility": "영월군 환경자원화시설",
+      "address": "북면 영월로 1339-43",
+      "permit_date_reported": "2023-06-02",
+      "rated_tonnes_per_day": 18,
+      "reported_hours_per_day": 0,
+      "process_reported": "일반소각",
+      "operation_reported": "연속식",
+      "treated_tonnes": 0,
+      "maintenance_million_krw": 1400,
+      "source": {
+        "url": "https://www.recycling-info.or.kr/rrs/stat/envStatDetail.do?menuNo=M130601&bbsId=BBSMSTR_000000000002&nttId=1596&s_nttSj=KEC005",
+        "workbook": "02_06_2024_전국 폐기물 처리업체현황_Ⅰ(생활, 사업장일반, 건설).xlsx",
+        "sheet": "1-가. 공공소각",
+        "row": 78,
+        "archive_sha256": "9cf153992948ced97f595db0bebb827e55a548ec534fa305b240898ba1cdc6dd",
+        "workbook_sha256": "2fd78d7bc40b1e45d2a8eec63a0b401f2d8213a0fc71564cf7b4e1648228ba4b"
+      }
+    }
+  ],
+  "outsourcing": {
+    "contract_id": "202400213469",
+    "original_krw": 424500000,
+    "amended_krw": 254700000,
+    "amended_date": "2024-10-30",
+    "amendment_krw": -169800000,
+    "reduction_planned_tonnes": 800,
+    "payments": [
+      {
+        "day": "2024-09-09",
+        "advance_krw": 0,
+        "progress_krw": 43820590,
+        "final_krw": 0,
+        "cumulative_krw": 43820590,
+        "balance_krw": 210879410
+      },
+      {
+        "day": "2024-10-07",
+        "advance_krw": 0,
+        "progress_krw": 52099430,
+        "final_krw": 0,
+        "cumulative_krw": 95920020,
+        "balance_krw": 158779980
+      },
+      {
+        "day": "2024-11-06",
+        "advance_krw": 0,
+        "progress_krw": 27422760,
+        "final_krw": 0,
+        "cumulative_krw": 123342780,
+        "balance_krw": 131357220
+      },
+      {
+        "day": "2024-12-06",
+        "advance_krw": 0,
+        "progress_krw": 24151980,
+        "final_krw": 0,
+        "cumulative_krw": 147494760,
+        "balance_krw": 107205240
+      },
+      {
+        "day": "2025-01-24",
+        "advance_krw": 0,
+        "progress_krw": 0,
+        "final_krw": 1027390,
+        "cumulative_krw": 148522150,
+        "balance_krw": 106177850
+      },
+      {
+        "day": "2025-01-24",
+        "advance_krw": 0,
+        "progress_krw": 0,
+        "final_krw": 106177850,
+        "cumulative_krw": 254700000,
+        "balance_krw": 0
+      }
+    ],
+    "source": {
+      "url": "https://www.yw.go.kr/confin/contract/continfo/status/conservice?ctrtAcctBookMngNo=202400213469",
+      "sha256": "5b8e872f29d0ffb18b1420116291dab21a7434c2fe820294b8b85c45383669a7"
+    }
+  },
+  "verified_projects": [
+    {
+      "id": "202100114297",
+      "payments": [
+        {
+          "day": "2021-11-17",
+          "advance_krw": 0,
+          "progress_krw": 0,
+          "final_krw": 12550000,
+          "cumulative_krw": 12550000,
+          "balance_krw": 0
+        }
+      ],
+      "source": {
+        "sha256": "dc082774e72579d369086a1b14554b78c5a8838d40c4f1e1ed4d2d4023e6628f",
+        "url": "https://www.yw.go.kr/confin/contract/continfo/status/conconst?ctrtAcctBookMngNo=202100114297"
+      }
+    },
+    {
+      "id": "202200211943",
+      "payments": [
+        {
+          "day": "2022-06-07",
+          "advance_krw": 0,
+          "progress_krw": 0,
+          "final_krw": 10283000,
+          "cumulative_krw": 10283000,
+          "balance_krw": 0
+        }
+      ],
+      "source": {
+        "sha256": "cb7d0353fca43e5c57f272673d3a9cffdb07abd769417f780f35253f1a7a3243",
+        "url": "https://www.yw.go.kr/confin/contract/continfo/status/conservice?ctrtAcctBookMngNo=202200211943"
+      }
+    },
+    {
+      "id": "202200213806",
+      "payments": [
+        {
+          "day": "2022-09-30",
+          "advance_krw": 0,
+          "progress_krw": 0,
+          "final_krw": 13198000,
+          "cumulative_krw": 13198000,
+          "balance_krw": 0
+        }
+      ],
+      "source": {
+        "sha256": "342706fe98447eb303ac6a85b7a0bc38387eb2c99bb91e849a75633e4406fc95",
+        "url": "https://www.yw.go.kr/confin/contract/continfo/status/conservice?ctrtAcctBookMngNo=202200213806"
+      }
+    },
+    {
+      "id": "202300211384",
+      "payments": [
+        {
+          "day": "2023-05-10",
+          "advance_krw": 0,
+          "progress_krw": 0,
+          "final_krw": 12926000,
+          "cumulative_krw": 12926000,
+          "balance_krw": 0
+        }
+      ],
+      "source": {
+        "sha256": "068102c750acf762a8e3c8206d2f4e8d5a8df61e28e34b2388880da9f099e0ca",
+        "url": "https://www.yw.go.kr/confin/contract/continfo/status/conservice?ctrtAcctBookMngNo=202300211384"
+      }
+    },
+    {
+      "id": "202300112230",
+      "payments": [
+        {
+          "day": "2023-06-30",
+          "advance_krw": 143740000,
+          "progress_krw": 0,
+          "final_krw": 0,
+          "cumulative_krw": 143740000,
+          "balance_krw": 80461000
+        },
+        {
+          "day": "2023-11-14",
+          "advance_krw": 0,
+          "progress_krw": 0,
+          "final_krw": 80461000,
+          "cumulative_krw": 224201000,
+          "balance_krw": 0
+        }
+      ],
+      "source": {
+        "sha256": "a2e49677dc60c955374983d3e77aaf4ed7dc5dc1becb0961e61c28af0d93bf6c",
+        "url": "https://www.yw.go.kr/confin/contract/continfo/status/conconst?ctrtAcctBookMngNo=202300112230"
+      }
+    },
+    {
+      "id": "202300113078",
+      "payments": [
+        {
+          "day": "2023-07-28",
+          "advance_krw": 0,
+          "progress_krw": 0,
+          "final_krw": 11996000,
+          "cumulative_krw": 11996000,
+          "balance_krw": 0
+        }
+      ],
+      "source": {
+        "sha256": "49d46c66997dc1b2d5c73c7b0181416f000574469a6eefb42490dd94db21bc02",
+        "url": "https://www.yw.go.kr/confin/contract/continfo/status/conconst?ctrtAcctBookMngNo=202300113078"
+      }
+    },
+    {
+      "id": "202300314675",
+      "payments": [
+        {
+          "day": "2023-11-13",
+          "advance_krw": 0,
+          "progress_krw": 0,
+          "final_krw": 11871000,
+          "cumulative_krw": 11871000,
+          "balance_krw": 0
+        }
+      ],
+      "source": {
+        "sha256": "914bceead4f8964d16742f435e730d52adf0e4b02f18f75472958a7751c28710",
+        "url": "https://www.yw.go.kr/confin/contract/continfo/status/congoods?ctrtAcctBookMngNo=202300314675"
+      }
+    },
+    {
+      "id": "202400212085",
+      "payments": [
+        {
+          "day": "2024-05-31",
+          "advance_krw": 0,
+          "progress_krw": 0,
+          "final_krw": 7898000,
+          "cumulative_krw": 7898000,
+          "balance_krw": 0
+        }
+      ],
+      "source": {
+        "sha256": "0da78e2c91804e8cb9a24bb53ae83a82b79e9ee5a4037e5668c3d9cf156b1528",
+        "url": "https://www.yw.go.kr/confin/contract/continfo/status/conservice?ctrtAcctBookMngNo=202400212085"
+      }
+    }
+  ],
+  "annual_outsourcing": {
+    "contract_id": "202400210418",
+    "original_krw": 386099800,
+    "amended_krw": 1011479500,
+    "amendments": [
+      {
+        "day": "2024-06-13",
+        "delta_krw": 151837000,
+        "total_krw": 537936800
+      },
+      {
+        "day": "2024-08-12",
+        "delta_krw": 108455000,
+        "total_krw": 646391800
+      },
+      {
+        "day": "2024-10-08",
+        "delta_krw": 151837000,
+        "total_krw": 798228800
+      },
+      {
+        "day": "2024-12-28",
+        "delta_krw": 213250700,
+        "total_krw": 1011479500
+      }
+    ],
+    "shutdown_change_dates": [
+      "2024-08-12",
+      "2024-10-08"
+    ],
+    "payments": [
+      {
+        "day": "2024-03-13",
+        "advance_krw": 0,
+        "progress_krw": 103975800,
+        "final_krw": 0,
+        "cumulative_krw": 103975800,
+        "balance_krw": 907503700
+      },
+      {
+        "day": "2024-04-11",
+        "advance_krw": 0,
+        "progress_krw": 86471170,
+        "final_krw": 0,
+        "cumulative_krw": 190446970,
+        "balance_krw": 821032530
+      },
+      {
+        "day": "2024-05-12",
+        "advance_krw": 0,
+        "progress_krw": 107088460,
+        "final_krw": 0,
+        "cumulative_krw": 297535430,
+        "balance_krw": 713944070
+      },
+      {
+        "day": "2024-06-21",
+        "advance_krw": 0,
+        "progress_krw": 163721500,
+        "final_krw": 0,
+        "cumulative_krw": 461256930,
+        "balance_krw": 550222570
+      },
+      {
+        "day": "2024-09-04",
+        "advance_krw": 0,
+        "progress_krw": 74924730,
+        "final_krw": 0,
+        "cumulative_krw": 536181660,
+        "balance_krw": 475297840
+      },
+      {
+        "day": "2024-09-04",
+        "advance_krw": 0,
+        "progress_krw": 33530270,
+        "final_krw": 0,
+        "cumulative_krw": 569711930,
+        "balance_krw": 441767570
+      },
+      {
+        "day": "2024-09-04",
+        "advance_krw": 0,
+        "progress_krw": 62660960,
+        "final_krw": 0,
+        "cumulative_krw": 632372890,
+        "balance_krw": 379106610
+      },
+      {
+        "day": "2024-10-17",
+        "advance_krw": 0,
+        "progress_krw": 14018910,
+        "final_krw": 0,
+        "cumulative_krw": 646391800,
+        "balance_krw": 365087700
+      },
+      {
+        "day": "2024-10-17",
+        "advance_krw": 0,
+        "progress_krw": 129302360,
+        "final_krw": 0,
+        "cumulative_krw": 775694160,
+        "balance_krw": 235785340
+      },
+      {
+        "day": "2024-10-17",
+        "advance_krw": 0,
+        "progress_krw": 17146570,
+        "final_krw": 0,
+        "cumulative_krw": 792840730,
+        "balance_krw": 218638770
+      },
+      {
+        "day": "2024-12-31",
+        "advance_krw": 0,
+        "progress_krw": 0,
+        "final_krw": 213250700,
+        "cumulative_krw": 1006091430,
+        "balance_krw": 5388070
+      },
+      {
+        "day": "2024-12-31",
+        "advance_krw": 0,
+        "progress_krw": 0,
+        "final_krw": 5388070,
+        "cumulative_krw": 1011479500,
+        "balance_krw": 0
+      }
+    ],
+    "source": {
+      "url": "https://www.yw.go.kr/confin/contract/continfo/status/conservice?ctrtAcctBookMngNo=202400210418",
+      "sha256": "4c318bd7c1f730bf013e0cf24a5b2752a0b229682aaec28dc6ff8cd2b4b8e883"
+    }
+  }
+}

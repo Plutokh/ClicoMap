@@ -3,14 +3,18 @@ import re
 
 from clicomap.planning.forecast_decision import RESPONSE_RULES
 from clicomap.planning.regional_forecast_focus import METHODS
+from clicomap.reporting.forecast_episode_response import summarize as summarize_episodes
+from clicomap.reporting.forecast_vote_episode import compare as compare_episodes
 from clicomap.reporting.forecast_vote_replay import available_models, review
 
 from . import forecast_vote_budget_question as vote_budget
+from . import forecast_vote_episode_goal_question as episode_goal
 
 
 START = '예보 합의 조건 비교'
 BACK = '개별 예보 대응 결과로 돌아가기'
 SAVED = '저장된 예보 모두 사용'
+EPISODE_BACK = '고농도 흐름 전의 예산 결과 보기'
 _NUMBERS = {'한': 1, '두': 2, '세': 3, '네': 4, '다섯': 5}
 _COUNT = r'[0-9]{1,2}|한|두|세|네|다섯'
 _ACTION = (r'(?:대응|시행)(?:해\s*줘|해\s*주세요|하면(?:\s*어때)?|했을\s*때|할까|하기|하는지\s*비교해\s*줘|'
@@ -18,6 +22,41 @@ _ACTION = (r'(?:대응|시행)(?:해\s*줘|해\s*주세요|하면(?:\s*어때)?|
 _SIGNAL = (r'(?:경보(?:를)?\s*(?:내면|내는\s*날(?:에)?만)|'
            r'(?:발동\s*)?기준(?:을|에)?\s*(?:(?:충족|만족|초과)(?:할\s*때(?:만)?|하면)|넘(?:을\s*때(?:만)?|으면))|'
            r'일치(?:할\s*때(?:만)?|하면)|동의(?:할\s*때(?:만)?|하면))')
+
+
+def wants_episodes(text):
+    from .forecast_operation_question import episode_request
+
+    return episode_request(text) or bool(re.search(r'합의|단독\s*예보', text) and episode_request('고농도 '+text))
+
+
+def wants_episode_budget(text):
+    from .forecast_operation_question import episode_budget_request
+
+    return text == episode_goal.OPEN or episode_budget_request(text) or bool(
+        re.search(r'합의|단독\s*예보', text) and episode_budget_request('고농도 '+text))
+
+
+def _episode_reference(text, scope):
+    from .forecast_operation_question import _UNKNOWN
+    from .forecast_uncertainty_intake import models
+
+    view = dict(scope)
+    selected, _ = models(text)
+    if len(selected) == 1 and not _UNKNOWN.search(text):
+        view['reference_model'] = selected[0]
+    elif selected or _UNKNOWN.search(text):
+        view['reference_model'] = 'unknown'
+    return view
+
+
+def _episode_view(text, scope):
+    view = dict(_episode_reference(text, scope), vote_episode=True)
+    settings = scope.get('vote_budget')
+    if settings and (settings['mode'] != 'fixed' or settings.get('trace')):
+        kept = {key: value for key, value in settings.items() if key != 'trace'}
+        view['vote_budget'] = dict(kept, mode='fixed', amount={'reference':'choose'}, needs_target=False)
+    return view
 
 
 def _count(value):
@@ -58,10 +97,24 @@ def requested(text, prior=None):
     old = prior if prior.get('forecast_vote') else {}
     rule, remainder = _named_rule(query, prefix=True)
     if old:
+        if query == episode_goal.BACK and old.get('vote_episode_goal'):
+            return {key: value for key, value in old.items() if key != 'vote_episode_goal'}
+        goal = episode_goal.requested(query, old.get('vote_episode_goal'), old.get('vote_budget'),
+                                      opening=wants_episode_budget(query))
+        if goal is not None:
+            return dict(_episode_reference(query, old), vote_episode_goal=goal)
+        if query == EPISODE_BACK and old.get('vote_episode'):
+            return {key: value for key, value in old.items() if key != 'vote_episode'}
         if query == vote_budget.RETURN:
-            return {key: value for key, value in old.items() if key != 'vote_budget'}
+            return {key: value for key, value in old.items() if key not in ('vote_budget', 'vote_episode')}
+        if wants_episodes(query):
+            return _episode_view(query, {key: value for key, value in old.items() if key != 'vote_episode_goal'})
         if budget := vote_budget.requested(query, old.get('vote_budget')):
-            return {**old, 'vote_budget': budget}
+            view = dict(old, vote_budget=budget)
+            view.pop('vote_episode_goal', None)
+            if budget['mode'] != 'fixed' or budget.get('trace'):
+                view.pop('vote_episode', None)
+            return view
         if reference := re.fullmatch(r'단독\s*예보(?:는|를)?\s*(.+?)\s*(?:으로|로)(?:\s*비교해\s*줘)?[?!.]?', query):
             names, unknown = _names(reference[1])
             model = names[0] if len(names) == 1 and not unknown else 'unknown'
@@ -108,14 +161,16 @@ def requested(text, prior=None):
 
 
 def _minimum_clause(text):
+    if wants_episode_budget(text):
+        return 'vote_episode_goal', episode_goal.requested(text, None, None, opening=True)
     if re.search(r'최소\s*(?:총\s*)?예산', text):
         goal = vote_budget.requested(text, None)
         if goal and goal['mode'] == 'minimum':
-            return goal
+            return 'vote_budget', goal
     return None
 
 
-def _compound_opening(text, separators, recognizes):
+def _compound_opening(text, separators, recognizes, *, only_episodes=False):
     if len(separators) < 2:
         return None, text
     first, last = separators[-2:]
@@ -125,7 +180,7 @@ def _compound_opening(text, separators, recognizes):
     tail = (text[first.end():last.start()].strip(), text[last.end():].strip())
     for vote_text, goal_text in (tail, tail[::-1]):
         goal = _minimum_clause(goal_text)
-        if not goal:
+        if not goal or only_episodes and goal[0] != 'vote_episode_goal':
             continue
         scope = requested(vote_text)
         if not scope or scope['recheck']:
@@ -137,7 +192,10 @@ def _compound_opening(text, separators, recognizes):
             if _minimum_clause(earlier) or previous_vote and not previous_vote['recheck']:
                 return {'recheck': True}, None
             start = separator.end()
-        return {**scope, 'vote_budget': goal}, operating
+        kind, target = goal
+        if kind == 'vote_episode_goal':
+            scope = _episode_reference(goal_text, scope)
+        return {**scope, kind: target}, operating
     return None, text
 
 
@@ -147,10 +205,18 @@ def split_opening(text):
 
     if not re.search(r'일치|동의|개\s*중|개\s*이상|예보\s*합의', text) or not recognizes(text):
         return None, text
-    separators = list(re.finditer(r'(?:[.!?。;；]\s+|[\r\n]+)', text))
+    boundary = r'[.!?。！？;；]\s+|[\r\n]+'
+    separators = list(re.finditer(boundary, text))
     scope, operating = _compound_opening(text, separators, recognizes)
     if scope is not None:
         return scope, operating
+    # Conversational joins are accepted only when both clauses are independently recognized.
+    if wants_episode_budget(text):
+        join = r'\s*[,，]?\s+(?:그리고|이때|그때|이\s*조건으로|같은\s*조건에서)\s+|[,，]\s*(?=예보\s*[0-9]+\s*개)'
+        joined = list(re.finditer(rf'{boundary}|{join}', text))
+        scope, operating = _compound_opening(text, joined, recognizes, only_episodes=True)
+        if scope is not None:
+            return scope, operating
     for separator in reversed(separators):
         leading = text[:separator.start()].strip()
         scope = requested(text[separator.end():])
@@ -192,6 +258,8 @@ def resolve(doc, scope):
         result = review(doc, models=models, required=required, rule=rule, plan=scope['budget_plan'])
     except ValueError as exc:
         return 'prompt', str(exc), ()
+    if 'vote_episode_goal' in scope:
+        return episode_goal.resolve(doc, result, baseline(result, scope.get('reference_model')), scope['vote_episode_goal'])
     if scope.get('vote_budget'):
         return vote_budget.resolve(result, scope['vote_budget'], doc=doc, reference=baseline(result, scope.get('reference_model')))
     return 'result', result, ()
@@ -207,7 +275,17 @@ def summarize(doc, scope):
     status, value, _ = resolve(doc, scope)
     if status == 'prompt':
         return value
+    if status == 'episode_goal':
+        return episode_goal.summarize(value)
     preferred = scope.get('reference_model')
+    if scope.get('vote_episode'):
+        budget = value if status == 'budget' else None
+        vote = value['vote'] if budget is not None else value
+        try:
+            report, labels, amount = compare_episodes(doc, vote, baseline(vote, preferred), budget)
+        except ValueError as exc:
+            return str(exc)
+        return f'{vote["plan"]} · 같은 예산 {amount:,}원\n\n' + summarize_episodes(report, labels)
     if status == 'budget':
         return vote_budget.summarize(value, baseline(value['vote'], preferred))
     stats = value['stats']

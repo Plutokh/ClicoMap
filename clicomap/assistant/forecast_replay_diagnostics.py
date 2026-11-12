@@ -59,6 +59,30 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     from . import forecast_notice_response_weight_input as notice_weights
     from . import forecast_operation_question as operation
     from . import forecast_notice_frontier_question as frontier
+    from . import forecast_notice_day_question as notice_day
+
+    from . import forecast_notice_clock_question as notice_clock
+
+    clock_view = (prior_choice or {}).get('clock_scope')
+    fixed = notice_weights.budget_reply(text, clock_view) if clock_view and clock_view['notice_amount'] is None else None
+    timing = dict(prior_choice, clock_scope=fixed) if fixed else notice_clock.requested(text, prior_choice)
+    if timing:
+        if timing.get('back'):
+            return _view(state, text, '같은 공지 후보의 예보와 대응 비교를 다시 표시합니다.', choice=prior_choice['clock_origin'])
+        resolver = action_rule.resolve if action_review_resolver is None else action_review_resolver
+        scope = timing['clock_scope']
+        document = result['document']
+        if scope.get('notice_clock', {}).get('episode_view'):
+            from .regional_forecast_intake import resolve_region
+
+            region, issue = resolve_region(text, resources.get('regions', []))
+            if issue or region and region != document['region']:
+                return None
+        scope = notice_weights.prepare(document, scope, scope['previous_choice'], scope, resolver)
+        answer = notice_weights.summarize(document, scope, resolver)
+        return _view(state, text, answer, choice=dict(timing, clock_scope=scope))
+    if clock_view:
+        prior_choice = prior_choice['clock_origin']
 
     frontier_view = (prior_choice or {}).get('frontier_scope')
     reply = notice_weights.budget_reply(text, frontier_view) if frontier_view and frontier_view['notice_amount'] is None else None
@@ -82,8 +106,28 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     if frontier_view:
         prior_choice = prior_choice['return_view']['choice']
 
+    if (prior_choice or {}).get('forecast_vote'):
+        from . import forecast_vote_question as vote_question
+
+        episode_budget = vote_question.wants_episode_budget(text)
+        if episode_budget or prior_choice.get('vote_episode_goal') or prior_choice.get('vote_episode') or vote_question.wants_episodes(text):
+            vote = vote_question.requested(text, prior_choice)
+            if vote is not None:
+                from .regional_forecast_intake import resolve_region
+
+                document = result['document']
+                region, issue = resolve_region(text, resources.get('regions', []))
+                if issue or region and region != document['region']:
+                    return None
+                return _view(state, text, vote_question.summarize(document, vote), choice=vote)
+
     operation_view = prior_choice if (prior_choice or {}).get('forecast_operation_pair') else None
     notice_scope = (operation_view or {}).get('notice_scope')
+    if text == notice_day.BACK and (prior_choice or {}).get('notice_return'):
+        return _view(state, text, '같은 공지 후보의 예보 비교를 다시 표시합니다.', choice=prior_choice['notice_return'])
+    if detail := notice_day.from_operation(text, operation_view):
+        resolver = action_rule.resolve if action_review_resolver is None else action_review_resolver
+        return _notice_day_view(state, text, result['document'], detail, resolver)
     budget = notice_weights.budget_reply(text, notice_scope) if notice_scope and notice_scope['notice_amount'] is None else None
     scope = (dict(operation_view['forecast_operation_pair']) if budget else
              notice_operation.requested(text, operation_view, prior_choice) or operation.requested(text, operation_view))
@@ -122,21 +166,9 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     if previous_weight and text == weights.BACK:
         return _view(state, text, '이전 대응 결과를 다시 표시합니다.', choice=previous_weight.get('previous_choice'))
     if (previous_weight or {}).get('notice_weight'):
-        from .forecast_notice_day_question import requested as requested_notice_day
-
-        if detail := requested_notice_day(text, previous_weight):
+        if detail := notice_day.requested(text, previous_weight):
             resolver = action_rule.resolve if action_review_resolver is None else action_review_resolver
-            status, proof, _ = notice_weights.resolve(result['document'], detail, resolver)
-            if status == 'result' and 'day_review' in proof:
-                from .forecast_notice_day_question import summarize
-
-                value = proof['day_review']
-                detail['notice_day'].update(resolved=value.get('day'),
-                                            case=(value.get('case') or {}).get('index', detail['notice_day']['case']))
-                answer = summarize(value, proof['budget'])
-            else:
-                answer = proof if status == 'prompt' else notice_weights.summarize(result['document'], detail, resolver)
-            return _view(state, text, answer, choice=detail)
+            return _notice_day_view(state, text, result['document'], detail, resolver)
     if detail := missed_day.requested(text, previous_weight):
         if focus := detail.get('missed_day'):
             from fractions import Fraction
@@ -261,6 +293,20 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
         outcome += f' {summarize(rows)}.'
     answer = f'{scope}에서 관측 기준에 해당한 날은 {scenario["observed_events"]}일입니다. {outcome} 날짜별 일정에서 다른 비교안도 선택할 수 있습니다.'
     return _view(state,text,answer,filter_name=selected)
+
+
+def _notice_day_view(state, text, doc, detail, resolver):
+    from . import forecast_notice_day_question as day
+    from . import forecast_notice_response_weight_input as weights
+
+    status, proof, _ = weights.resolve(doc, detail, resolver)
+    if status == 'result' and 'day_review' in proof:
+        value, focus = proof['day_review'], detail['notice_day']
+        focus.update(resolved=value.get('day'), case=(value.get('case') or {}).get('index', focus['case']))
+        answer = day.summarize(value, proof['budget'])
+    else:
+        answer = proof if status == 'prompt' else weights.summarize(doc, detail, resolver)
+    return _view(state, text, answer, choice=detail)
 
 
 def _view(state,text,answer,*,filter_name=None,comparison=None,choice=None,clock=None):

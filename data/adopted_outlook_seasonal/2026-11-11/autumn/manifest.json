@@ -1,0 +1,12 @@
+{
+  "seoul-protocol.json": "021f2e874112265506a9b76131dab9b964d8f26be0dd5f05eb630cc05d40045d",
+  "seoul-weather.json": "5f51ee6e6832517f1e8d3f81c3d3abc01e6ff98244ab4dff99732ef22faee43f",
+  "seoul-paired.parquet": "174b91bd9da56776fcec7cf46ffa00a37c37bc5a5e70c3c24cf7946644a6eb46",
+  "seoul-july-overlap.csv": "748a894d4e0aeeabda34a0416428f2d884f6bf1f2f7f8ed0f023d0713f8feddf",
+  "seoul-original-source-check.json": "7c393bffa6260e44be0bf6fe52c50c2bcfe2e05ba8e92f0778ae9a7f1d7fa348",
+  "seoul-evaluation.json": "48ea24c4497e2daffe3605aab94b529f4cead9066999fcc047d006828f957c7c",
+  "gyeongju-protocol.json": "d3cb630eae709cc52f43a5c87bd148f7591c9e5e40a14603ec93ef7d0ea6b51b",
+  "gyeongju-weather.json": "631abae7500099fb63503323b320db79c93a7e9a5d40121da0ad6df958a7fbb5",
+  "gyeongju-paired.parquet": "50102072992e235239b8c4b738847eecdc418c3049b368b39ee23683e45a32e0",
+  "gyeongju-evaluation.json": "d9fad8dff30b9ff1cddf7f2c7ed446d732eb4ff1b32e8ac027170add1e4240f4"
+}

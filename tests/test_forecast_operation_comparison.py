@@ -28,6 +28,10 @@ def test_read_only_question_leaves_new_policy_conditions_to_intake():
     assert requested('Chronos와 Timestral과 비선형 회귀의 정확도·대응을 비교해줘')['issue']
     assert requested(DATES) is None
     assert requested(BASE)['from_base']
+    assert requested('고농도 첫날에는 얼마나 대응했어?')['view'] == 'episodes'
+    assert requested('고농도 첫날 대응을 비교하고 예산을 3억으로 바꿔줘') is None
+    assert requested('고농도 2일 연속일 때만 대응해줘') is None
+    assert requested('고농도 첫날 대응으로 실제 농도가 얼마나 줄었어?') is None
 
 
 def test_accuracy_reversal_and_daily_dispatch_use_one_frozen_policy(monkeypatch):
@@ -80,6 +84,14 @@ def test_accuracy_reversal_and_daily_dispatch_use_one_frozen_policy(monkeypatch)
     scores = follow(dates, SCORE)
     assert scores['forecast_context']['replay_choice']['forecast_operation_pair']['view'] == 'skill'
     assert 'replay_choice' not in follow(scores, BACK)['forecast_context']
+    episode = follow(direct, '고농도 첫날과 이틀 안에는 얼마나 대응했어?')
+    episode_choice = episode['forecast_context']['replay_choice']
+    assert episode_choice['forecast_operation_pair']['view'] == 'episodes'
+    assert episode_choice['forecast_operation_pair']['models'] == PAIR
+    assert '첫날 대응' in episode['messages'][-1]['content'] and '이틀 안 대응' in episode['messages'][-1]['content']
+    for case in report['cases']:
+        counts = report['episodes']['cases'][case['model']]
+        assert counts['first'] + counts['continued'] == case['served']
 
     app = AppTest.from_string('import streamlit as st\n'
                               'from clicomap.dashboard.regional_forecast_answer import render_replay\n'
@@ -92,3 +104,7 @@ def test_accuracy_reversal_and_daily_dispatch_use_one_frozen_policy(monkeypatch)
     app.session_state['choice'] = dates['forecast_context']['replay_choice']
     app.run()
     assert not app.exception and list(app.dataframe[0].value.columns) == ['날짜', '관측 농도', '첫 방법', '둘째 방법']
+    app.session_state['choice'] = episode_choice
+    app.run()
+    assert not app.exception and list(app.dataframe[0].value.columns) == ['예보·변경안', '첫날 대응', '이틀 안 대응', '지속일 대응']
+    assert [row.label for row in app.get('download_button')] == ['고농도 날짜 근거 CSV']

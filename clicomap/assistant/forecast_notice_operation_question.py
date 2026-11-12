@@ -28,7 +28,7 @@ _LENS_REPLY = re.compile(
 
 
 def requested(text, previous, active=None):
-    from .forecast_operation_question import OPEN, requested as operation
+    from .forecast_operation_question import OPEN, episode_request, requested as operation
 
     old = (previous or {}).get('forecast_operation_pair')
     opened = bool((previous or {}).get('notice_scope'))
@@ -62,7 +62,7 @@ def requested(text, previous, active=None):
             scope['skill_high'] = subset
         if metric:
             scope['skill_metric'] = metric
-        if horizons or subset is not None or metric:
+        if not episode_request(text) and (horizons or subset is not None or metric):
             scope['view'] = 'skill'
     return scope
 
@@ -99,7 +99,7 @@ def resolve(doc, current, report, settings):
                     options=options, proposed=pair, case=case)
     key = case['index'], tuple(pair)
     cached = current.get('_notice_operation')
-    if cached is None or cached[0] != key:
+    if cached is None or cached[0] != key or 'episodes' not in cached[1]:
         cached = key, build(doc, current, report, case, pair)
         current['_notice_operation'] = cached
     return dict(result=cached[1], case=case, candidates=cases)

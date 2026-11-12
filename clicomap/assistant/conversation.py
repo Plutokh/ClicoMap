@@ -41,6 +41,7 @@ def _valid_updates(patch,regions,blocked=()):
 def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     s=deepcopy(state or new_state())
     s.pop('policy_tradeoff',None)
+    previous_guidance=s.pop('scope_guidance',None)
     if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
     text=text.strip();today=today or date.today().isoformat();date.fromisoformat(today)
     old=s.get('result')
@@ -88,31 +89,68 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
     pending=_pending_field(prior_prompt)
     if s.get('pending_fixed_quantity'):pending=s['pending_fixed_quantity']+'_quantity'
     if previous_recheck and len(previous_recheck['keys'])==1:pending=previous_recheck['keys'][0]
-    from .feasibility_intake import choices as feasibility_choices,nonincrease,resolve_mass_role,INTENT
+    from .feasibility_intake import choices as feasibility_choices,nonincrease,resolve_mass_role,declared_mass,update_cap_check,INTENT
+    mass_entry=declared_mass(text)
+    if previous_recheck and previous_recheck.get('context',{}).get('declared_target') and re.search(r'새\s*질문|처음부터|다른\s*정책',text):
+        previous_recheck=None;pending=None
+        old_fields.pop('feasibility_recheck',None)
+    confirmed_mass=None
     if previous_recheck and previous_recheck.get('origin')=='feasibility_recheck':
         item=previous_recheck['context'];resolved=False
         if item['kind'] in ('ambiguous_mass_role','invalid_mass'):
             answer=resolve_mass_role(item,text)
             if answer['status']=='confirmed_reduction':patch[item['field']]=answer['tonnes'];resolved=True
             elif answer['status']=='absolute_emission_cap_unavailable':
-                previous_recheck['prompt']='배출량 상한은 기준 배출량과 평가 범위가 필요합니다. 현재 감축 목표로 바꾸지 않습니다. 감축 목표라면 물질·양·단위를 명시해 주세요.'
+                if item.get('declared_target'):
+                    item=dict(item,confirmed_cap=True,amount=answer['amount'],unit=answer['unit'])
+                else:
+                    previous_recheck['prompt']='배출량 상한은 기준 배출량과 평가 범위가 필요합니다. 현재 감축 목표로 바꾸지 않습니다. 감축 목표라면 물질·양·단위를 명시해 주세요.'
         elif item['kind'].startswith('nonincrease_'):
             positive,_,released=nonincrease(text)
             if item['field'] in positive:patch[item['field']]=0.;resolved=True
             elif item['species'] in released:
                 old_fields.pop(item['field'],None);patch['released_nonincrease']='|'.join(sorted(set(filter(None,old_fields.get('released_nonincrease','').split('|')))|set(released)));resolved=True
         if resolved:
-            route=old_route or 'portfolio';patch.pop('policy',None);patch.pop('specialist_kind',None)
-            remaining=[x for x in json.loads(old_fields.get('feasibility_recheck','[]')) if x!=item]
+            if item.get('declared_target'):
+                route=old_route or (route if route=='portfolio' or patch.get('policy') else None)
+                confirmed_mass=(item['species'],patch[item['field']])
+            else:
+                route=old_route or 'portfolio';patch.pop('policy',None);patch.pop('specialist_kind',None)
+            remaining=[x for x in json.loads(old_fields.get('feasibility_recheck','[]')) if x['field']!=item['field']]
             if remaining:old_fields['feasibility_recheck']=json.dumps(remaining,ensure_ascii=False,separators=(',',':'))
             else:old_fields.pop('feasibility_recheck',None)
             patch.pop('feasibility_recheck',None)
             issues=[i for i in issues if getattr(i,'feasibility_context',None)!=item]
             previous_recheck=None;pending=None
         else:
+            if item.get('declared_target'):
+                kept=_valid_updates(patch,resources['regions'],{'minimum_tonnes',item['field'],'feasibility_recheck'})
+                if item.get('confirmed_cap'):
+                    scope_keys={'region','days','years','start','calendar_end','period_months','policy','execution_focus'}
+                    scope_changed=any(old_fields.get(key)!=kept[key] for key in scope_keys&kept.keys())
+                    item=update_cap_check(item,text,scope_changed)
+                    previous_recheck.update(context=item,prompt=item['prompt'])
+                old_fields.update(kept)
+                old_fields['feasibility_recheck']=json.dumps([item],ensure_ascii=False,separators=(',',':'))
+                s['extraction'].update(local_updates=deepcopy(kept),applied_fields=deepcopy(old_fields))
+                if previous_guidance:s['scope_guidance']=previous_guidance
             s['fields']=old_fields;s['route']=old_route;s['pending_recheck']=previous_recheck
             prompt=previous_recheck['prompt'];s['clarification']=dict(prompt=prompt,choices=feasibility_choices(item),reason='감축량과 배출상한 또는 제약의 적용 여부를 임의로 정하지 않습니다.')
             return _say(s,prompt)
+    if mass_entry and not confirmed_mass:
+        field=mass_entry['field']
+        if 'tonnes' in mass_entry:
+            patch[field]=mass_entry['tonnes']
+        elif not any(getattr(issue,'feasibility_context',{}).get('field')==field for issue in issues):
+            from .novice_language import InputIssue
+
+            patch.pop(field,None);patch.pop('minimum_tonnes',None)
+            old_fields.pop(field,None);old_fields.pop('minimum_tonnes',None)
+            patch['feasibility_recheck']=json.dumps([mass_entry],ensure_ascii=False,separators=(',',':'))
+            issue=InputIssue(mass_entry['prompt'],field)
+            issue.feasibility_context=mass_entry
+            issues.append(issue)
+            if previous_guidance:s['scope_guidance']=previous_guidance
     simple=re.fullmatch(r'\s*(-?\d+(?:\.\d+)?)\s*%?\s*',text)
     if simple and pending=='budget_million':
         s['fields']=old_fields;s['route']=old_route
@@ -217,6 +255,28 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
                 ai_route,ai=llm_patch(text,old_fields,resources['regions'],config)
             if not ai and any(proposal['status']=='rejected' for proposal in audit):
                 raise ValueError('원문에서 확인한 AI 제안이 없습니다.')
+            from .portfolio_parse import supports_suggested_route
+
+            proposed_fields={**ai,**patch}
+            if ai_route=='portfolio' and route!=ai_route and not supports_suggested_route(text,proposed_fields):
+                audit.append(dict(key='route',value=ai_route,quote='',status='ignored',
+                    reason='원문에서 자동 배분 모델을 적용할 실행 수단이나 최적화 목표가 확인되지 않음'))
+                ai_route=None
+                # An inferred screen type must not persist as a choice of model
+                # on the next turn when the current policy is outside its scope.
+                for proposal in audit:
+                    key=proposal['key']
+                    route_only = key in ('view_purpose','portfolio_goal') or key.endswith('minimum_tonnes')
+                    if route_only and key in ai and key not in patch:
+                        ai.pop(key)
+                        proposal.update(status='ignored',reason='유지한 정책 경로의 계산 조건이 아님')
+            continuing_guidance=(previous_guidance and not patch.get('policy')
+                and not re.search(r'새\s*질문|처음부터|다른\s*정책',text))
+            if (ai_route=='comparison' and route in (None,'specialist','help')
+                    and (proposed_fields.get('execution_scope')=='outside_supported_menu' or continuing_guidance)):
+                audit.append(dict(key='route',value=ai_route,quote='',status='ignored',
+                    reason='이전 질문의 정책·관측 범위를 변경할 새 실행 수단이 확인되지 않음'))
+                ai_route=None
             s['extraction'].update(ai_updates=deepcopy(ai),proposals=deepcopy(audit),interpreter='compatible_llm')
             for key in patch.keys()&ai.keys():
                 same=patch[key]==ai[key]
@@ -226,7 +286,7 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
                 if not same:s['extraction']['conflicts'].append(dict(field=key,local=patch[key],ai=ai[key],used='local'))
             patch={**ai,**patch}
             if route is None:route=ai_route
-            elif route=='comparison' and ai_route=='portfolio' and not re.search(r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스',text):route=ai_route
+            elif route=='comparison' and ai_route=='portfolio':route=ai_route
         except (ValueError,OSError,TypeError,KeyError) as exc:
             from .provider import ProviderError
             s['extraction']['interpreter']='local_fallback'
@@ -253,6 +313,9 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
         route=old_route;patch.pop('policy',None)
     unparsed_followup=bool(old_route and route is None and not patch and not fresh and text not in choices)
     if unparsed_followup:route=old_route
+    if previous_guidance and not fresh and old_route in ('help',None,'specialist') and route=='comparison' and not patch.get('policy'):
+        if re.match(r'^\s*(?:그럼\s*|아니[요, ]*|이번엔\s*)?(?:\d+\s*년|내년|올해|기간|예산|비용|대상\s*지역)',text):
+            route=old_route
     from .vehicle_policy_intake import explicit_selection
     resolving_vehicle_scope=('vehicle_scope' in old_fields.get('unmodeled_conditions','').split('|') and explicit_selection(text))
     changed=(old_route is not None and route!=old_route and not resolving_vehicle_scope) or bool(re.search(r'새\s*질문|처음부터|다른\s*정책',text))
@@ -465,6 +528,28 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
             decision['prompt']+=' 원래 기준의 판정과 별도로 재정상 지원 물량만 검토할 수도 있습니다.'
         s['clarification']=decision
         return _say(s,note+decision['prompt'])
+    if route in ('help', None, 'specialist'):
+        from .policy_navigation import guidance
+
+        previous_scope=None if fresh else previous_guidance
+        if confirmed_mass:
+            species,tonnes=confirmed_mass
+            prompt='이 목표를 적용할 사업이나 배출원과 평가 기간을 알려주세요.'
+            if previous_scope:s['scope_guidance']=previous_scope
+            s['clarification']=dict(prompt=prompt,choices=[],reason='확인한 감축량을 해당 정책과 같은 기간에 적용합니다.')
+            return _say(s,f'{species} {tonnes*1000:g}kg 감축 목표로 기록했습니다. '+prompt)
+        scoped=guidance(text,previous_scope,region_known=bool(f.get('region')))
+        if scoped:
+            if 'budget_million' not in f and scoped['purpose']=='예산·실행 가능성':
+                from .extraction_grounding import find_money, money_amounts
+
+                if len(set(money_amounts(text)))==1 and (amount:=find_money(text,r'(?:대기질\s*)?사업비(?:가)?')) is not None and amount>=0:
+                    f['budget_million']=amount
+                    s['extraction']['local_updates']['budget_million']=amount
+                    s['extraction']['applied_fields']['budget_million']=amount
+            s['scope_guidance']=scoped
+            s['clarification']=dict(prompt=scoped['prompt'],choices=[],reason='대상과 자료가 일치하는 범위에서 계산할 수 있습니다.')
+            return _say(s,note+scoped['answer'])
     if unparsed_followup and not patch:
         prompt=prior_prompt or '현재 조건은 유지했습니다. 바꾸려는 조건이나 확인할 결과를 조금 더 구체적으로 알려주세요.'
         s['clarification']=dict(prompt=prompt,choices=prior_choices,reason='뜻이 분명하지 않은 후속 문장 때문에 이전 조건을 지우거나 같은 결과를 새로 계산하지 않습니다.')
@@ -499,14 +584,61 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
 def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_review_resolver=None):
     if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
     date.fromisoformat(today or date.today().isoformat())
+    from . import analysis_history_question
+
+    if analysis_history_question.requested(text):
+        return analysis_history_question.respond(state,text.strip())
+    if state and 'view_request' in state:
+        state={key:value for key,value in state.items() if key!='view_request'}
+    pending_mass=((state or {}).get('pending_recheck') or {}).get('context') or {}
+    if (pending_mass.get('declared_target') and not re.search(r'새\s*질문|처음부터|다른\s*정책',text)
+            and re.search(r'기준\s*배출량|시행\s*후\s*(?:예상\s*|가정\s*)?배출량|감축\s*목표로|배출량\s*상한으로',text)):
+        return _respond(state,text,resources,use_llm=use_llm,config=config,today=today)
     from .integrated_policy_tradeoff_question import try_respond as compare_tradeoff
     tradeoff=compare_tradeoff(state,text.strip(),resources)
     if tradeoff is not None:return tradeoff
+    from .road_hourly_question import try_respond as road_hourly
+
+    regions = resources.get('regions', ())
+    hourly = road_hourly(state, text.strip(), regions)
+    if hourly is not None:return hourly
+    from .road_cleaning_study_question import try_respond as road_cleaning_study
+
+    field_study = road_cleaning_study(state, text.strip(), regions)
+    if field_study is not None:return field_study
+    from .road_observation_question import try_respond as road_observation
+
+    observation = road_observation(state, text.strip(), regions)
+    if observation is not None:return observation
     from .forecast_conversation import try_respond as forecast_respond,restore_policy
     forecast=forecast_respond(state,text.strip(),resources,today=today or date.today().isoformat(),
         action_review_resolver=action_review_resolver)
     if forecast is not None:return forecast
     if (state or {}).get('route')=='forecast':state=restore_policy(state)
+    from .road_treatment_question import try_respond as road_treatment
+
+    treatment = road_treatment(state,text.strip(),regions)
+    if treatment is not None:return treatment
+    from .incinerator_question import try_respond as incinerator_reference
+    from .waste_scope_question import try_respond as clarify_waste_scope
+
+    waste = clarify_waste_scope(state, text.strip(), resources)
+    if waste is not None:return waste
+    incinerator = incinerator_reference(state, text.strip(), today or date.today().isoformat())
+    if incinerator is not None:
+        return incinerator
+    from .industrial_reference_question import try_respond as industry_reference
+    industrial=industry_reference(state,text.strip())
+    if industrial is not None:return industrial
+    from .exhaust_balance_question import try_respond as exhaust_balance
+    exhaust=exhaust_balance(state,text.strip(),regions)
+    if exhaust is not None:return exhaust
+    from .stack_mass_question import try_respond as stack_mass
+    stack=stack_mass(state,text.strip())
+    if stack is not None:return stack
+    if (state or {}).get('route') in ('industry_reference', 'incinerator_reference', 'stack_mass', 'road_treatment', 'road_observation', 'road_cleaning_study', 'road_hourly_case', 'exhaust_balance'):
+        state=deepcopy(state)
+        state.update(route=None,fields={},clarification=None)
     from .policy_explanations import classify,mixed,render,explain_only,VERSION
     card=classify(text.strip())
     if card and not mixed(text) and (state or {}).get('route')!='regional_iam' and not re.search(r'공개.{0,15}사례',text):

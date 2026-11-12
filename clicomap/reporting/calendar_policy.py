@@ -93,9 +93,35 @@ def inventory_components(doc):
 
 
 def energy(doc):
-    return [dict(대안=p['name'],연료분포=SHAPES[shape],기준_가스_m3=v['reference_gas_m3'],대안_가스_m3=v['policy_gas_m3'],
-        절감_가스_m3=v['gas_reduction_m3'],연료_변동비절감_원=v['variable_cost_reduction_krw'],단가_원_m3=doc['request']['gas_price_krw_m3'],비용범위=v['price_basis'])
-        for p in doc['candidates'] for shape,v in p['energy_by_shape'].items()]
+    from . import public_heating_rates as public
+
+    request=doc['request']
+    result=[]
+    for plan in doc['candidates']:
+        for shape,v in plan['energy_by_shape'].items():
+            price=request['gas_price_krw_m3']
+            saved=v['variable_cost_reduction_krw']
+            basis=v['price_basis']
+            if price is None:
+                if not plan['quantities'][1]:
+                    price=saved='보일러 실행 없음'
+                elif public.available(request):
+                    price='~'.join(number(rate) for rate in public.RATE_PER_NM3)
+                    saved='~'.join(number(round(value)) for value in public.cost_range(v['gas_reduction_m3']))
+                    basis=public.BASIS
+                else:
+                    price='지역 주택용 단가 필요'
+                    saved='단가를 입력하면 산정'
+            result.append(dict(대안=plan['name'],연료분포=SHAPES[shape],기준_가스_m3=v['reference_gas_m3'],
+                대안_가스_m3=v['policy_gas_m3'],절감_가스_m3=v['gas_reduction_m3'],
+                연료_변동비절감_원=saved,단가_원_m3=price,비용범위=basis))
+    return result
+
+
+def public_rate_sources(doc):
+    from . import public_heating_rates as public
+
+    return public.SOURCES if public.available(doc['request']) and any(p['quantities'][1] for p in doc['candidates']) else ()
 
 
 def targets(doc):
@@ -119,6 +145,8 @@ def present_review(review):
 
 
 def _render(result,history,packet,trace=None):
+    from . import public_heating_rates as public
+
     doc=result['document'];r=doc['request'];esc=lambda v:escape(str(v),quote=True)
     def table(rows):
         if not rows:return '<p>설정한 항목 없음</p>'
@@ -138,6 +166,8 @@ def _render(result,history,packet,trace=None):
     body+=section('물질별 목표와9종 공동 배출 변화',table(targets(doc))+table(effects(doc)))
     if has_inventory(doc):body+=section('별도 동의한 CAPSS공통 연료계수의 대용 시나리오',table(inventory_components(doc)))
     body+=section('연료량·변동비 절감 · 공공지원금과 별도',table(energy(doc)))
+    if rates:=public_rate_sources(doc):
+        body+=section('주택용 변동비 참고 근거',''.join(f'<p><a href="{esc(url)}">{esc(title)}</a></p>' for title,url in rates))
     body+=section('월별 대당 활동량 · 측정값이 아닌 계산',table(doc['unit_response']['monthly_unit_activity']))
     body+=section('비용의 부담주체와 공개 지원표 범위',table(cost_components(doc)))
     body+=section('알려진 부분 효과·추가 근거',table(components(doc))+table(diagnostics(doc)))
@@ -162,6 +192,11 @@ def _render(result,history,packet,trace=None):
             for s,v in values.items():emit(['공동 배출 변화',p['name'],'',s,case,'효과 근거 필요' if v is None else v,'kg','공개 계수·활동 가정의 계산 · 미평가 물질은0 아님'])
         for shape,v in p['energy_by_shape'].items():
             for key,unit in [('reference_gas_m3','m³'),('policy_gas_m3','m³'),('gas_reduction_m3','m³'),('variable_cost_reduction_krw','원')]:emit(['연료량·변동비',p['name'],'','',SHAPES[shape]+' '+key,v[key],unit,v['price_basis']])
+            if rates and p['quantities'][1]:
+                low,high=public.cost_range(v['gas_reduction_m3'])
+                for label,value in [('하단',low),('상단',high)]:
+                    emit(['공시단가 고정 가정 변동비',p['name'],'','',SHAPES[shape]+' '+label,value,'원',
+                          public.BASIS+' · '+', '.join(url for _,url in rates)])
     for row in doc['unit_response']['monthly_unit_activity']:emit(['월별 대당 활동','','','',str(row['year'])+'-'+str(row['month']),row,'','계산 활동량 · 관내 실측 아님'])
     if has_inventory(doc):
         for row in doc['inventory_proxy_components']:

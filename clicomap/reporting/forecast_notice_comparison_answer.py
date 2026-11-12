@@ -1,5 +1,6 @@
 """Read a forecast comparison and the separately simulated response overlap."""
 from .forecast_paired_uncertainty import METRICS
+from .forecast_episode_response import summarize as episode_summary
 
 
 CLOCK = {1: '전날', 2: '이틀 전'}
@@ -9,6 +10,9 @@ MEASURES = {'mae': '낮음', 'coverage': '높음', 'interval': '낮음',
 
 
 def answer(report, scope):
+    if scope.get('view') == 'episodes':
+        labels = {row['model']: row['name'] for row in report['cases']}
+        return f'후보 {report["case"]}번 · 같은 예산 {report["budget"]:,}원\n\n' + episode_summary(report['episodes'], labels)
     left, right = report['cases']
     a, b = left['name'], right['name']
     overlap = report['response_overlap']

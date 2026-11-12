@@ -25,6 +25,12 @@ DYNAMIC=(r'수명|반복.{0,6}운영비|참여율|신청률|접속률|납품|인
  r'매년|해마다|분기마다|참여.{0,8}(?:저조|절반)|유지관리비|고장|폐기|난방기|추가\s*선석|병행')
 OPEN='기간별 실행계획 열기'
 
+
+def includes_other_policy(text):
+    from .policy_focus import outside_menu
+
+    return outside_menu(text) or bool(re.search(r'산업|집진|방지시설|세륜|공사장|세탁소|도료|육상전원|선석|발전소|소각장|영농|비료|농가|암모니아|저장조',text))
+
 def features(text):return [name for name,pattern in FEATURES.items() if re.search(pattern,text,re.I)]
 
 def recognizes(text):
@@ -136,6 +142,11 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
     from .pathway_financing import is_update
     source_ready=bool(draft.get('public_confirmed') and draft.get('source_funding') and is_update(text) and not draft.get('literal_issues'))
     if text==PUBLIC or scope_confirmation or source_ready:
+        if text==PUBLIC and includes_other_policy(s.get('question','')):
+            prompt='요청하신 정책의 비용·효과 자료가 있어야 그 후보로 월별 계획을 계산할 수 있습니다. 시설별 설치·운영비 또는 연간 감축 근거 중 가지고 계신 값을 알려주세요.'
+            s['clarification']=dict(prompt=prompt,choices=[],reason='현재 질문에 명시한 후보를 유지합니다.')
+            s['messages'].append(dict(role='assistant',content=prompt))
+            return s
         from clicomap.planning.pathway_evidence import public_request
         start=draft.get('start')
         budgets=[draft['annual_budgets'].get(y,draft['annual_budgets'].get(str(y))) for y in range(draft.get('years',3))]
@@ -185,9 +196,10 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
     if inputs['issues']:prompt+=' '+inputs['issues'][0]
     if not draft.get('region'):prompt+=' 대상 지역도 선택해 주세요.'
     if re.search(FEATURES['성과 확인 후 분기'],text):prompt+=' 성과 확인 후 증감액은 규칙과 판단 월의 관측값 또는 미래 성공/실패 가정값을 따로 입력합니다.'
-    if re.search(r'산업|집진|방지시설|항만|육상전원|도로|물청소|음식점|조리매연|농가|암모니아',text):prompt+=' 요청한 정책을 버스·보일러로 대체하지 않습니다. 해당 사업의 효과·단가와 월별 계획을 직접 입력하거나 공개 참고 후보와 함께 비교할 수 있습니다.'
+    other=includes_other_policy(s['question'])
+    if other:prompt+=' 해당 사업의 설치·운영비, 시행 물량과 효과 근거를 입력하면 월별 계획에 반영할 수 있습니다.'
     ready=draft.get('region') and draft.get('start') and draft.get('years') and 1<=draft['years']<=5 and not draft.get('input_issues') and all(draft['annual_budgets'].get(y,draft['annual_budgets'].get(str(y))) is not None for y in range(draft['years']))
-    choices=[PUBLIC] if ready and not draft.get('literal_issues') and not re.search(r'산업|항만|집진|농가|음식점|물청소',s['question']) else []
+    choices=[PUBLIC] if ready and not draft.get('literal_issues') and not other else []
     if choices:prompt='공개 참고 후보의 단가·효과와 기본 재고·참여 가정으로 계획을 만들 수 있습니다. 계산 후에도 월별 예산과 정책 조건을 대화로 변경할 수 있습니다.'
     if choices:prompt+=' 현재 비교 기준은 '+draft.get('goal','NOx')+' 누적 직접 감축 최대화입니다. 다른 물질·목표를 원하면 계산 전에 대화로 바꿀 수 있습니다.'
     if choices and any(op['field'] in ('policy_cap','fixed_cost') for op in draft.get('literal_operations',{}).values()):prompt+=' 명시한 정책별 지출 상한·고정 관리비도 함께 적용하며 전체 가용 예산에 금액을 추가하지 않습니다.'

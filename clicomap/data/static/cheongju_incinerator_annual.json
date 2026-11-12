@@ -1,0 +1,50 @@
+[
+  {
+    "year": 2021,
+    "row": 85,
+    "facility": "청주권 광역소각시설",
+    "address": "흥덕구 가로수로 969-1",
+    "permit_date_as_reported": "2009.04.01",
+    "treated_tonnes": 121467,
+    "maintenance_million_krw": 13050,
+    "source": "https://www.recycling-info.or.kr/rrs/stat/envStatDetail.do?menuNo=M130601&bbsId=BBSMSTR_000000000002&nttId=1296&s_nttSj=KEC005",
+    "archive_sha256": "efd24ca9af1afbb0252b32c8429c9a1ed542c2c0cb281952eaea9083b1bac8cf",
+    "workbook_sha256": "324bd6da625011ef295f8152151794a417608c6c7cea503f583f6fb6788f7c0f"
+  },
+  {
+    "year": 2022,
+    "row": 87,
+    "facility": "청주권광역소각시설(1, 2호기)",
+    "address": "청주시 흥덕구 가로수로 969-1",
+    "permit_date_as_reported": "2009.03.15",
+    "treated_tonnes": 116116.5,
+    "maintenance_million_krw": 11333,
+    "source": "https://www.recycling-info.or.kr/rrs/stat/envStatDetail.do?menuNo=M130601&bbsId=BBSMSTR_000000000002&nttId=1416&s_nttSj=KEC005",
+    "archive_sha256": "bf0ce4de69d0e9c1f4da88f6496fbb84f0f2530854b67fa445d6b67d0ddf9993",
+    "workbook_sha256": "19390d6236b3e229eb64650fef238bad1c360ccbc2537e8d3023a49c31dff638"
+  },
+  {
+    "year": 2023,
+    "row": 87,
+    "facility": "청주권광역소각시설(1, 2호기)",
+    "address": "충청북도 청주시 흥덕구 가로수로 969-1",
+    "permit_date_as_reported": "2009.03.15",
+    "treated_tonnes": 122955.2,
+    "maintenance_million_krw": 11407,
+    "source": "https://www.recycling-info.or.kr/rrs/stat/envStatDetail.do?menuNo=M130601&bbsId=BBSMSTR_000000000002&nttId=1512&s_nttSj=KEC005",
+    "archive_sha256": "024f4f5e140b21f9e57c53c2d08ee35979534a2d9db093e4fe1a1bf1fac271b8",
+    "workbook_sha256": "5beffab55580ec83fcaf565fd94700dc430f6686b2e60c08b2ccd4a14f655984"
+  },
+  {
+    "year": 2024,
+    "row": 87,
+    "facility": "청주권광역소각시설(1, 2호기)",
+    "address": "충청북도 청주시 흥덕구 가로수로 969-1",
+    "permit_date_as_reported": "2009.03.15",
+    "treated_tonnes": 126989.3,
+    "maintenance_million_krw": 11407,
+    "source": "https://www.recycling-info.or.kr/rrs/stat/envStatDetail.do?menuNo=M130601&bbsId=BBSMSTR_000000000002&nttId=1596&s_nttSj=KEC005",
+    "archive_sha256": "9cf153992948ced97f595db0bebb827e55a548ec534fa305b240898ba1cdc6dd",
+    "workbook_sha256": "2fd78d7bc40b1e45d2a8eec63a0b401f2d8213a0fc71564cf7b4e1648228ba4b"
+  }
+]

@@ -1,0 +1,218 @@
+{
+  "files": {
+    "forecast-ledger.parquet": "ebe753278344ed5817b96331693a8d9745480e1f049799cac927cabdc699bcb8",
+    "observation-evidence.json": "d0d70ee406c0c7deca5a04722eace37947c2721eb8d20d0f190cd098455318b4",
+    "weather-evidence.json": "20bb1350ea20a85d0b1687b27380d728563ae516d9fabe7da114b2c51b5dcc0e",
+    "official-monthly-comparison.csv": "18341a5aa42abf700c3fb329f1b1a5f6055b86853c1b0e71ae1360b7b2e5e56a",
+    "official-monthly-sources.json": "6bd4a4a37f9296379dd119fc10697e7ebf2a49f4a3a04b9cc832e99306bc73b3"
+  },
+  "protocol_sha256": "32e27cc505d7a358771d11a8558390a4e1da1839ebaa081207488565785c12de",
+  "parent_sha256": "6f120b959c159f677e9bebe7ea513610cd5202fc6511c2c3f4e7199e9eb32d8d",
+  "prepare": {
+    "protocol_sha256": "32e27cc505d7a358771d11a8558390a4e1da1839ebaa081207488565785c12de",
+    "original_ledgers": {
+      "forecast_days.parquet": "6f120b959c159f677e9bebe7ea513610cd5202fc6511c2c3f4e7199e9eb32d8d",
+      "observations.parquet": "2556a45f9a1d38c15ed99bc5a9348bd9033b8c04999e0b9deee4e3e766f77dbb",
+      "regional_metrics.csv": "82b1662b966b0911c9152bf5d617c79163ac1122932808766a86bc03575825ef"
+    },
+    "selection_sha256": "c857b3610ddd237bfd224021950085af60876d834353ed720a17809bbf0700f2",
+    "weather_evidence_sha256": "734868b5bf9134eefbe213f08808da89aec0086329de21a5c4cad03d37959557",
+    "observation_evidence_sha256": "d431ca8a027a1157414d5641b5e9811286509abef81e9791fc988406e4679a8b",
+    "original_input_sources": {
+      "clicomap/data/processed/pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+      "clicomap/data/processed/weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+      "tmp/planning/regional-evidence/sources/airkorea-2026-reviewed.zip": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+      "clicomap/data/processed/station_boundary_crosswalk.parquet": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+      "clicomap/data/processed/era5_validation_2026/era5_sgg_daily_kst_2026-01_2026-02.csv": "a1cc88e61cd02bed8db85ccd57a0b9814a06e19f408797cf1ae878da506bf75d",
+      "tmp/planning/regional-evidence/spring-weather/era5_sgg_daily_kst_2026-03_2026-04.csv": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780"
+    },
+    "panel_quality": {
+      "observed_rows": 6268,
+      "weather_rows": 6268,
+      "valid_pm_days": 6057,
+      "weather_qualified_rows": 6268,
+      "weather_unmatched_rows": 0,
+      "region_count": 2,
+      "duplicate_keys": 0
+    },
+    "replayed_archived_rows": 242,
+    "point_sha256": "e32f0c6696b75a8ebe6b7dd64af4b89c5314071a04df721946c5f70d6070913f",
+    "keys_sha256": "2fcb3d44ad24c3dd1705da5d6356e551a9cef05afab6906e1a92853c558647e2",
+    "contexts_sha256": "5a6fd3d71429c8b8598feec2ea5b8cb8162cac21e35663632fc42b4524d644fd"
+  },
+  "inference": {
+    "code_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+    "weights_revision": "49b26409ac87b5935539a5d8ffe7f397b720db47",
+    "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+    "config_sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+    "package": "1.0.0",
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "threads": 6,
+    "batch_size": 128,
+    "context_days": 96,
+    "seconds": 0.5310000000026776,
+    "input_sha256": "5a6fd3d71429c8b8598feec2ea5b8cb8162cac21e35663632fc42b4524d644fd",
+    "keys_sha256": "2fcb3d44ad24c3dd1705da5d6356e551a9cef05afab6906e1a92853c558647e2",
+    "forecast_sha256": "9f66fc82cb5517a2a1436b61aadabd5cee3be23b5545d105fafcd16d104f815a"
+  },
+  "first_day_parity": 2,
+  "overall": {
+    "41115": {
+      "observed": 90,
+      "within": 79,
+      "mae": 4.3128835466187345,
+      "high": 1,
+      "high_dates": 1,
+      "high_within": 0,
+      "high_above": 1,
+      "high_point": 0,
+      "false_high_point": 1
+    },
+    "47130": {
+      "observed": 92,
+      "within": 77,
+      "mae": 3.553648395582703,
+      "high": 0,
+      "high_dates": 0,
+      "high_within": 0,
+      "high_above": 0,
+      "high_point": 0,
+      "false_high_point": 0
+    }
+  },
+  "monthly": {
+    "41115": {
+      "2026-05": {
+        "observed": 29,
+        "within": 22,
+        "mae": 5.3254131422103095,
+        "high": 1,
+        "high_dates": 1,
+        "high_within": 0,
+        "high_above": 1,
+        "high_point": 0,
+        "false_high_point": 1
+      },
+      "2026-06": {
+        "observed": 30,
+        "within": 28,
+        "mae": 4.666503109212275,
+        "high": 0,
+        "high_dates": 0,
+        "high_within": 0,
+        "high_above": 0,
+        "high_point": 0,
+        "false_high_point": 0
+      },
+      "2026-07": {
+        "observed": 31,
+        "within": 29,
+        "mae": 3.0234659611360906,
+        "high": 0,
+        "high_dates": 0,
+        "high_within": 0,
+        "high_above": 0,
+        "high_point": 0,
+        "false_high_point": 0
+      }
+    },
+    "47130": {
+      "2026-05": {
+        "observed": 31,
+        "within": 27,
+        "mae": 3.0663439792947407,
+        "high": 0,
+        "high_dates": 0,
+        "high_within": 0,
+        "high_above": 0,
+        "high_point": 0,
+        "false_high_point": 0
+      },
+      "2026-06": {
+        "observed": 30,
+        "within": 24,
+        "mae": 3.879536203786365,
+        "high": 0,
+        "high_dates": 0,
+        "high_within": 0,
+        "high_above": 0,
+        "high_point": 0,
+        "false_high_point": 0
+      },
+      "2026-07": {
+        "observed": 31,
+        "within": 26,
+        "mae": 3.7255775136090565,
+        "high": 0,
+        "high_dates": 0,
+        "high_within": 0,
+        "high_above": 0,
+        "high_point": 0,
+        "false_high_point": 0
+      }
+    }
+  },
+  "high_event_traces": {
+    "41115": {
+      "date": "2026-05-02",
+      "method": "ridge_augmented",
+      "intercept": 20.970789514010978,
+      "prior_pm": -1.7053956700061241,
+      "calendar": -0.08895518941974657,
+      "weather": -1.1586090156431845,
+      "floor": 0.0,
+      "center": 18.017829638941922,
+      "upper_increment": 18.373079299926754,
+      "features": {
+        "pm_lag_1": 17.3125,
+        "pm_lag_2": 15.270833333333332,
+        "pm_lag_7": 17.5,
+        "pm_prior_mean_7": 15.824404761904761,
+        "pm_prior_mean_30": 21.40222357606797,
+        "season_sin_1": 0.8724040568049612,
+        "season_cos_1": -0.48878539428899265,
+        "season_sin_2": -0.8528367217694595,
+        "season_cos_2": -0.522177676659508,
+        "weekend": 1.0,
+        "wind_speed_mean_ms_lag_1": 4.89528777,
+        "pblh_m_lag_1": 551.46634801,
+        "precipitation_mm_lag_1": 0.0,
+        "temperature_2m_c_lag_1": 16.25246582,
+        "pm_lag_3": 15.75,
+        "pm_prior_ewm_7": 15.970493798397008,
+        "u10_ms_lag_1": 4.76492627,
+        "v10_ms_lag_1": -0.1833299,
+        "dewpoint_temperature_2m_c_lag_1": 6.41358083,
+        "log_pblh_m_lag_1": 6.31439252295772,
+        "log_precipitation_mm_lag_1": 0.0
+      },
+      "contributions": {
+        "pm_lag_1": -1.9042186315998804,
+        "pm_lag_2": 1.0060497419663836,
+        "pm_lag_7": 0.09796749909207826,
+        "pm_prior_mean_7": -0.16552655767393967,
+        "pm_prior_mean_30": 0.04778462041782754,
+        "season_sin_1": 0.31959414401381336,
+        "season_cos_1": 0.29322405659866824,
+        "season_sin_2": -0.6911660170273074,
+        "season_cos_2": -0.04315056487361902,
+        "weekend": 0.03254319186869824,
+        "wind_speed_mean_ms_lag_1": -2.0422278893270143,
+        "pblh_m_lag_1": 0.05263947710230138,
+        "precipitation_mm_lag_1": -0.4132492486726911,
+        "temperature_2m_c_lag_1": -0.7708870504412441,
+        "pm_lag_3": -0.25505881610992953,
+        "pm_prior_ewm_7": -0.5323935260986642,
+        "u10_ms_lag_1": 1.9592129651466468,
+        "v10_ms_lag_1": -0.04038092931143504,
+        "dewpoint_temperature_2m_c_lag_1": 0.031983883405168036,
+        "log_pblh_m_lag_1": -1.3678538247710494,
+        "log_precipitation_mm_lag_1": 1.432153601226133
+      },
+      "filled_features": {}
+    }
+  },
+  "missing_target_days": 1,
+  "missing_forecast_days": 1
+}
