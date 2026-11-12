@@ -99,14 +99,16 @@ def cap_prompt(species,amount,unit):
 def update_cap_check(issue,text,scope_changed=False):
     """Compare user-provided masses on the same source and period."""
     item = dict(issue)
-    if scope_changed:
+    same_scope = not re.search(r'다른\s*(?:지역|배출원|공장|기간|기준연도)|비교\s*불가',text)
+    if scope_changed or not same_scope:
         item.pop('baseline_tonnes',None)
         item.pop('scenario_tonnes',None)
     stated = set(positive_species(text))
-    same_scope = not re.search(r'다른\s*(?:지역|배출원|공장|기간|기준연도)|비교\s*불가',text)
     if same_scope and (not stated or stated=={item['species']}) and '?' not in text:
         for key,pattern in CAP_INPUTS.items():
             matches = list(pattern.finditer(text))
+            if matches:
+                item.pop(key,None)
             if len(matches)==1 and not re.match(r'\s*(?:/|당|이\s*아니|아니라|말고|대신|이상|이하|미만|초과|정도|내외|[~–])',text[matches[0].end():]):
                 amount = number_value(matches[0][1])
                 if amount>=0:

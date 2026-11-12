@@ -590,6 +590,10 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_r
         return analysis_history_question.respond(state,text.strip())
     if state and 'view_request' in state:
         state={key:value for key,value in state.items() if key!='view_request'}
+    pending_mass=((state or {}).get('pending_recheck') or {}).get('context') or {}
+    if (pending_mass.get('declared_target') and not re.search(r'새\s*질문|처음부터|다른\s*정책',text)
+            and re.search(r'기준\s*배출량|시행\s*후\s*(?:예상\s*|가정\s*)?배출량|감축\s*목표로|배출량\s*상한으로',text)):
+        return _respond(state,text,resources,use_llm=use_llm,config=config,today=today)
     from .integrated_policy_tradeoff_question import try_respond as compare_tradeoff
     tradeoff=compare_tradeoff(state,text.strip(),resources)
     if tradeoff is not None:return tradeoff

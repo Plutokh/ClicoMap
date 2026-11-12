@@ -59,6 +59,14 @@ def test_absolute_cap_uses_baseline_and_checks_post_policy_user_values():
     assert '같은 배출원과 기간' in state['messages'][-1]['content']
 
 
+def test_confirmed_cap_owns_the_reply_when_user_echoes_the_shared_source_scope():
+    state = run(GOAL)
+    state = run('PM2.5 10kg 배출량 상한으로 검토',state)
+    state = run('같은 배출원과 기간의 기준 배출량은 25kg입니다.',state)
+    assert '기준 25kg − 상한 10kg = 15kg' in state['messages'][-1]['content']
+    assert state['pending_recheck']['context']['baseline_tonnes']==.025
+
+
 def test_existing_baseline_below_cap_leaves_headroom():
     state = run('PM2.5 배출량 상한은 10kg입니다.')
     assert '같은 배출원과 기간' in state['clarification']['prompt']
@@ -69,6 +77,7 @@ def test_existing_baseline_below_cap_leaves_headroom():
 
 def test_cap_keeps_waiting_for_a_point_baseline_for_the_same_scope():
     state = run('PM2.5 배출량 상한은 10kg입니다.')
+    state = run('기준 배출량 25kg입니다.',state)
     for text in ('기준 배출량 8kg 이하입니다.','다른 공장의 기준 배출량 8kg입니다.'):
         checked = run(text,state)
         assert 'baseline_tonnes' not in checked['pending_recheck']['context']
