@@ -30,10 +30,9 @@ RESULT_FOCUS_SCRIPT='''<script>
 requestAnimationFrame(() => {
   const input = document.activeElement;
   if (input?.getAttribute('data-testid') === 'stChatInputTextArea') input.blur();
-  const title = document.querySelector('#cw-page-title, .cw-board-title, .cw-answer h2, .st-key-cw_shell h3');
+  const title = document.querySelector('.cw-board-title, .cw-answer h2, .st-key-cw_shell h3');
   if (title) { title.setAttribute('tabindex', '-1'); title.focus({preventScroll: true}); }
-  const mainBlock = document.querySelector('[data-testid="stMainBlockContainer"]');
-  for (let main = mainBlock?.parentElement; main; main = main.parentElement) {
+  for (const main of document.querySelectorAll('[data-testid="stAppScrollToBottomContainer"], [data-testid="stMain"]')) {
     main.scrollTo({top: 0, behavior: 'auto'});
   }
 });
@@ -162,7 +161,7 @@ def _history_page(page=0):
 
 
 def _history_menu():
-    with st.popover('기록',width='stretch'):
+    with st.popover('기록',icon=':material/history:',width='stretch'):
         st.markdown('**지난 대화와 분석**')
         st.button('저장된 분석 비교',key='cw_compare_history',on_click=analysis_sectors.open_view,args=('기록 비교',),width='stretch')
         st.caption('새 대화를 시작해도 기록은 남습니다. 같은 브라우저와 실행 환경에서 다시 열 수 있습니다.' if st.session_state.get('cw_history_durable') else '현재 탭의 기록입니다. 브라우저 저장이 준비되면 자동으로 보관합니다.')
@@ -195,11 +194,9 @@ def _recent_threads():
     try:threads=st.session_state['cw_history_store'].threads(st.session_state['cw_history_owner'])[:3]
     except (OSError,sqlite3.Error,ValueError):return
     if not threads:return
-    with st.container(key='cw_recent'):
-        st.html('<div class="cw-rail-label">최근 대화</div>')
+    with st.popover('이전 검토 이어가기'):
         for thread in threads:
-            title=thread['title']
-            st.button(title,key='cw_recent_'+thread['id'],help=title,on_click=_open_history,args=(thread['id'],),type='tertiary',width='stretch')
+            st.button(thread['title'],key='cw_recent_'+thread['id'],on_click=_open_history,args=(thread['id'],),icon=':material/chat_bubble_outline:',width='stretch')
 
 
 def _send(text,resources,config,use_ai):
@@ -276,24 +273,23 @@ def _display(value):
 
 def _settings():
     from .llm_settings import render as render_settings
-    from . import header, theme
-
-    with st.popover('설정',width='stretch'):
-        theme.render_toggle()
+    with st.popover('설정',icon=':material/tune:',width='stretch'):
         config=render_settings()
         use_ai=st.toggle('AI로 문장 이해',value=True,disabled=config is None,key='cw_use_ai',
             help='연결 정보가 있으면 AI가 명시한 조건만 정리합니다. 수치는 계산 모델이 산출합니다.')
         st.caption('키 없이도 로컬에서 인식할 수 있는 표현과 공개 기록 조회를 사용할 수 있습니다.')
         st.button('세부 모델·기존 비교 화면 열기',key='cw_open_expert',on_click=_open_specialist,width='stretch')
-        st.button('월 배출량 연구 열기',key='open_emission_research',on_click=header._open_emission_research,width='stretch')
     st.session_state['assistant_llm_connection']=config
     return config,bool(config is not None and use_ai)
 
 
 def _welcome():
     st.markdown(
-        '<p class="cw-start-hint">검토할 사업과 궁금한 효과를 적어주세요. 지역·기간·예산은 아는 만큼 입력할 수 있습니다.</p>',
-        unsafe_allow_html=True)
+        '<section class="cw-hero" aria-labelledby="cw-start-title">'
+        '<div class="cw-kicker">지자체 정책 검토</div>'
+        '<h1 id="cw-start-title">어떤 미세먼지 정책을 검토할까요?</h1>'
+        '<p>비교할 사업이나 알고 싶은 효과를 적어주세요. 지역·기간·예산은 아는 만큼만 입력해도 됩니다.</p>'
+        '</section>', unsafe_allow_html=True)
 
 
 def _example_sources():
@@ -413,9 +409,9 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume
     else:bundle=_verified_exports(result)
     with st.container(key=prefix+'_exports'):
         cols=st.columns(3+int(back)+int(conditions)+int(back and result['kind'] in FOLLOWUPS))
-    cols[0].download_button('보고서',bundle['html'],'policy-review.html','text/html',key=prefix+'_html',width='stretch',on_click='ignore')
-    cols[1].download_button('결과 CSV',bundle['csv'],'policy-results.csv','text/csv',key=prefix+'_csv',width='stretch',on_click='ignore')
-    cols[2].download_button('계산 조건',bundle['json'],'policy-calculation.json','application/json',key=prefix+'_json',width='stretch',on_click='ignore')
+    cols[0].download_button('보고서 받기',bundle['html'],'policy-review.html','text/html',key=prefix+'_html',icon=':material/download:',width='stretch',on_click='ignore')
+    cols[1].download_button('결과 표 저장',bundle['csv'],'policy-results.csv','text/csv',key=prefix+'_csv',width='stretch',on_click='ignore')
+    cols[2].download_button('계산 조건 저장',bundle['json'],'policy-calculation.json','application/json',key=prefix+'_json',width='stretch',on_click='ignore')
     if conditions:cols[3].button('사용한 조건·근거 확인',key='cw_to_conditions',on_click=lambda:st.session_state.update(cw_next_view='조건·근거'),width='stretch')
     if back:
         col=cols[3+int(conditions)]
@@ -646,65 +642,6 @@ def _current_result(state, archived, *, split):
             with side:analysis_sectors.render(result,state,review)
 
 
-def _workspace_rail(view, has_result):
-    st.html('<div class="cw-brand"><strong>ClicoMap</strong><span>대기환경 정책 평가</span></div>')
-    with st.container(key='cw_rail_new'):
-        st.button('새 대화',key='cw_new',type='primary',icon=':material/add:',on_click=_reset_chat,width='stretch')
-    analysis_sectors.navigation(view,has_result)
-    with st.container(key='cw_toolbar'):
-        _history_menu()
-        config,use_ai=_settings()
-    _recent_threads()
-    return config,use_ai
-
-
-def _workspace_heading(view, welcome):
-    label=analysis_sectors.location(view)
-    heading='검토할 정책을 알려주세요' if welcome else label
-    path=f'정책 평가 <span aria-hidden="true">/</span> {escape(label)}' if welcome else '정책 평가'
-    st.html(f'<header class="cw-page-heading"><div class="cw-page-path">{path}</div>'
-            f'<h1 id="cw-page-title">{escape(heading)}</h1></header>')
-
-
-def _workspace_view(view,state,archived,resources):
-    if view in ('결과','결과 상세'):
-        _current_result(state,archived,split=view=='결과')
-    elif view=='조건·근거':_conditions(state)
-    elif view=='기록 비교':
-        from .analysis_record_compare import render as compare_records
-        compare_records(st.session_state['cw_history_store'],st.session_state['cw_history_owner'],_open_history)
-    elif view=='대기·건강':
-        from .regional_iam import render as render_iam
-        render_iam(state,compact=True)
-    elif view=='내일 농도':
-        from .next_day_pm import render as render_outlook
-        render_outlook(resources['regions'],analysis_sectors.result_region(state))
-    elif view=='모형 검증':
-        from .ai_model_assurance import render as render_assurance
-        render_assurance(state, resources['regions'], current=bool(st.session_state.get('cw_assurance_focus')))
-    else:
-        _chat(state,resources['regions'])
-        if state.get('route')=='pathway' and not archived:
-            from .policy_pathway_workspace import render_inputs
-            def accept_pathway(request):
-                from clicomap.assistant.pathway_conversation import calculate
-                context=_policy_context(request['region'])
-                updated=calculate(st.session_state['cw_state'],request,context)
-                st.session_state['cw_state']=updated
-                st.session_state['cw_transcript'].extend(deepcopy(updated['messages'][-2:]))
-                _save_history();st.session_state['cw_next_view']='결과';st.rerun()
-            with st.expander('세부 실행조건을 표로 편집'):
-                render_inputs(state,resources,accept_pathway)
-    if state.get('history') and view=='조건·근거':
-        with st.expander('이전 계산 기록'):
-            selected=st.selectbox('이전 계산 선택',range(len(state['history'])),format_func=lambda i:f"계산 {state['history'][i]['revision']} · {state['history'][i]['result']['title']}",key='cw_history_select')
-            old=state['history'][selected]['result']
-            st.caption('이전 입력으로 계산한 기록입니다. 현재 질문의 결과와 구분합니다.')
-            old_revision=state['history'][selected]['revision']
-            st.write(old['summary']);_downloads(old,'cw_past_'+str(old_revision),st.session_state.get('cw_reviews',{}).get(str(old_revision)))
-    if view=='대화':_interpretation(state)
-
-
 def render():
     inject()
     st.session_state.setdefault('cw_state',new_state())
@@ -718,40 +655,89 @@ def render():
             _accept_question(st.session_state['cw_state'].get('question',''),resources['regions'],False,context_mode='new')
             st.session_state['assistant_workflow']='기존 정책 분석'
         legacy();return
-    transition=st.session_state.pop('cw_next_view',None)
-    if transition:st.session_state['cw_view']=transition
-    st.session_state.setdefault('cw_view','내일 농도' if st.query_params.get('view')=='outlook' else '대화')
-    if st.session_state['cw_view']=='AI·계산 검증':st.session_state['cw_view']='모형 검증'
-    archived=st.session_state.get('cw_open_analysis')
-    state=archived['state'] if archived else st.session_state['cw_state']
-    view=st.session_state['cw_view']
-    welcome=not state['messages'] and not archived and view=='대화'
     with st.container(key='cw_shell'):
-        rail,body=st.columns([1,5],gap='small')
-        with rail,st.container(key='cw_sidebar'):
-            config,use_ai=_workspace_rail(view,bool(state.get('result')))
-        with body,st.container(key='cw_main'):
-            _workspace_heading(view,welcome)
-            if st.session_state.get('cw_history_error'):st.caption(st.session_state['cw_history_error'])
-            resources,errors=_resources()
-            for err in errors:st.caption(err)
-            pending=st.session_state.pop('cw_pending',None)
-            if pending:_send(pending,resources,config,use_ai)
-            if archived and view!='기록 비교':
-                st.info('과거 분석 기록입니다. 질문을 보내면 이 조건으로 새 대화를 시작합니다.')
-            if welcome:
-                with st.container(key='cw_start'):
-                    _welcome()
-                    prompt=st.chat_input('검토하고 싶은 사업이나 궁금한 점을 적어주세요.',key='cw_message',max_chars=4000)
-                    render_examples()
-                    _example_sources()
-            else:
-                _workspace_view(view,state,archived,resources)
-            if transition and not welcome:
-                revision=state.get('revision',0)
-                revision=revision if type(revision) is int else 0
-                marker=f'// cw revision {revision}, {transition}\n'
-                st.html(RESULT_FOCUS_SCRIPT.replace('requestAnimationFrame(',marker+'requestAnimationFrame(',1),unsafe_allow_javascript=True)
-    if not welcome:
-        prompt=st.chat_input('바꿀 조건이나 더 알고 싶은 내용을 적어주세요.',key='cw_message',max_chars=4000)
+        with st.container(key='cw_workbench'):
+            navigation,actions=st.columns([3,2],vertical_alignment='center',gap='small')
+            with actions,st.container(key='cw_toolbar'):
+                new,history,settings=st.columns(3,gap='small')
+                with new:
+                    if st.button('새 대화',key='cw_new',icon=':material/add:',width='stretch'):
+                        _reset_chat();st.rerun()
+                with history:_history_menu()
+                with settings:config,use_ai=_settings()
+        if st.session_state.get('cw_history_error'):st.caption(st.session_state['cw_history_error'])
+        resources,errors=_resources()
+        for err in errors:st.caption(err)
+        pending=st.session_state.pop('cw_pending',None)
+        if pending:_send(pending,resources,config,use_ai)
+        transition=st.session_state.pop('cw_next_view',None)
+        if transition:st.session_state['cw_view']=transition
+        st.session_state.setdefault('cw_view','내일 농도' if st.query_params.get('view')=='outlook' else '대화')
+        if st.session_state['cw_view']=='AI·계산 검증':st.session_state['cw_view']='모형 검증'
+        archived=st.session_state.get('cw_open_analysis')
+        state=archived['state'] if archived else st.session_state['cw_state']
+        view=st.session_state['cw_view']
+        if archived and view!='기록 비교':
+            st.info('과거 분석 기록을 보고 있습니다. 질문을 보내면 이 분석의 조건으로 새 대화를 시작하며 원래 기록은 유지합니다.')
+        with navigation:analysis_sectors.navigation(view,bool(state.get('result')))
+        if view in ('결과','결과 상세'):
+            _current_result(state,archived,split=view=='결과')
+        elif view=='조건·근거':_conditions(state)
+        elif view=='기록 비교':
+            from .analysis_record_compare import render as compare_records
+            compare_records(st.session_state['cw_history_store'],st.session_state['cw_history_owner'],_open_history)
+        elif view=='대기·건강':
+            from .regional_iam import render as render_iam
+            render_iam(state,compact=True)
+        elif view=='내일 농도':
+            from .next_day_pm import render as render_outlook
+            render_outlook(resources['regions'],analysis_sectors.result_region(state))
+        elif view=='모형 검증':
+            from .ai_model_assurance import render as render_assurance
+            render_assurance(state, resources['regions'], current=bool(st.session_state.get('cw_assurance_focus')))
+        else:
+            _chat(state,resources['regions'])
+            if state.get('route')=='pathway' and not archived:
+                from .policy_pathway_workspace import render_inputs
+                def accept_pathway(request):
+                    from clicomap.assistant.pathway_conversation import calculate
+                    context=_policy_context(request['region'])
+                    updated=calculate(st.session_state['cw_state'],request,context)
+                    st.session_state['cw_state']=updated
+                    st.session_state['cw_transcript'].extend(deepcopy(updated['messages'][-2:]))
+                    _save_history();st.session_state['cw_next_view']='결과';st.rerun()
+                with st.expander('세부 실행조건을 표로 편집'):
+                    render_inputs(state,resources,accept_pathway)
+        if not state['messages'] and not archived and view=='대화':
+            with st.container(key='cw_start'):
+                introduction,examples=st.columns([5,6],gap='medium',vertical_alignment='center')
+                with introduction:_welcome()
+                with examples:render_examples()
+            with st.container(key='cw_start_actions',horizontal=True):
+                _recent_threads()
+                _example_sources()
+        if state.get('history') and view=='조건·근거':
+            with st.expander('이전 계산 기록'):
+                selected=st.selectbox('이전 계산 선택',range(len(state['history'])),format_func=lambda i:f"계산 {state['history'][i]['revision']} · {state['history'][i]['result']['title']}",key='cw_history_select')
+                old=state['history'][selected]['result']
+                st.caption('이전 입력으로 계산한 기록입니다. 현재 질문의 결과와 구분합니다.')
+                old_revision=state['history'][selected]['revision']
+                st.write(old['summary']);_downloads(old,'cw_past_'+str(old_revision),st.session_state.get('cw_reviews',{}).get(str(old_revision)))
+        if view=='대화':_interpretation(state)
+        footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else '결과를 본 뒤에도 기간·예산·비교할 정책을 이어서 바꿀 수 있습니다.'
+        if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
+        if state.get('route')=='forecast':footnote='보유 날짜의 전망과 관측을 대조합니다. 정책의 예산·시행 조건은 별도로 보존합니다.'
+        if state['messages'] and view not in ('내일 농도','대기·건강','모형 검증','기록 비교') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc','industry_reference')):
+            st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
+        if transition in ('결과','결과 상세','조건·근거','대기·건강','내일 농도','모형 검증','기록 비교'):
+            revision=state.get('revision',0)
+            revision=revision if type(revision) is int else 0
+            # Change only a trusted integer marker so Streamlit reruns this
+            # script for consecutive calculations in the same result view.
+            marker=f'// cw revision {revision}, {transition}\n'
+            st.html(RESULT_FOCUS_SCRIPT.replace('requestAnimationFrame(',marker+'requestAnimationFrame(',1),unsafe_allow_javascript=True)
+    # Root-level Streamlit chat input is pinned to the viewport. Evidence and
+    # long reports can grow without pushing the composer out of reach.
+    placeholder='바꿀 조건이나 더 알고 싶은 내용을 적어주세요.' if state['messages'] else '검토하고 싶은 사업이나 궁금한 점을 적어주세요.'
+    prompt=st.chat_input(placeholder,key='cw_message',max_chars=4000)
     if prompt:_send(prompt,resources,config,use_ai)

@@ -57,7 +57,7 @@ def render_followups(kind):
 
 def render_examples():
     with st.container(key='cw_welcome'):
-        st.html('<h2 class="cw-section-title">예시 질문</h2>')
+        st.markdown('<h2 class="cw-section-title">이런 질문으로 시작해 보세요</h2>', unsafe_allow_html=True)
         purpose = st.segmented_control('예시 분야', list(EXAMPLES), default='사업 설계', required=True,
                                       key='cw_example_purpose', label_visibility='collapsed')
         for index, (title, question) in enumerate(EXAMPLES[purpose]):
@@ -77,13 +77,11 @@ def render_context(state, regions):
     units = {'budget_million': '백만 원', 'days': '일', 'years': '년'}
     facts = [(label, f'{value:g} {units.get(key, "")}'.strip() if isinstance(value, (int, float)) else str(value))
              for key, label in names.items() if (value := fields.get(key)) is not None]
-    region_name = next((r['name'] for r in regions if r['code'] == fields.get('region')), fields.get('waste_region_label'))
+    region_name = next((r['name'] for r in regions if r['code'] == fields.get('region')), None)
     if region_name:
         facts.insert(0, ('지역', region_name))
     if fields.get('sites'):
         facts.insert(0, ('시설 지역', ' · '.join(fields['sites'])))
-    if waste_scope := {'facility': '생활폐기물 시설 소각', 'open_burning': '농업 부산물 노천소각'}.get(fields.get('waste_scope')):
-        facts.append(('소각 유형', waste_scope))
     if fields.get('years') and isinstance(fields['years'], list):
         facts = [(label, ', '.join(map(str, fields['years'])) if label == '기간' else value) for label, value in facts]
     pending = (state.get('pending_recheck') or {}).get('keys', [])

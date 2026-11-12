@@ -19,21 +19,18 @@ def open_view(view, *, from_sector=False):
 
 
 def navigation(view, has_result):
-    with st.container(key='cw_mode_nav'):
-        st.button('대화', key='cw_nav_chat', type='primary' if view == '대화' else 'tertiary',
-                  on_click=open_view, args=('대화',), width='stretch')
+    with st.container(key='cw_mode_nav', horizontal=True, vertical_alignment='center'):
+        st.button('대화', key='cw_nav_chat', type='primary' if view == '대화' else 'tertiary', on_click=open_view, args=('대화',))
         if has_result or view == '결과':
-            st.button('분석 개요', key='cw_nav_analysis', type='primary' if view not in ('대화', '기록 비교') else 'tertiary',
-                      on_click=open_view, args=('결과',), width='stretch')
-        with st.popover('자료 둘러보기', width='stretch'):
-            for key, label in DETAILS[1:]:
-                st.button(label, key='cw_browse_'+key, on_click=open_view, args=(TARGET[key],), width='stretch')
-
-
-def location(view):
-    if view == '결과':
-        return '분석 개요'
-    return next((title for key, title in DETAILS if TARGET[key] == view), view)
+            st.button('분석 전체' if view not in ('대화', '결과') else '분석', key='cw_nav_analysis',
+                      type='primary' if view == '결과' else 'tertiary', on_click=open_view, args=('결과',))
+        if view not in ('대화', '결과'):
+            title = {TARGET[key]: label for key, label in DETAILS}.get(view, view)
+            st.html(f'<span class="cw-location">{escape(title)}</span>')
+        if view != '결과' or not has_result:
+            with st.popover('자료 둘러보기', icon=':material/grid_view:'):
+                for key, label in DETAILS[1:]:
+                    st.button(label, key='cw_browse_'+key, on_click=open_view, args=(TARGET[key],), width='stretch')
 
 
 def result_region(state):
@@ -116,11 +113,10 @@ def summaries(result, state, review=None):
 def render(result, state, review=None):
     notes = summaries(result, state, review)
     with st.container(key='cw_sectors'):
-        st.html('<h2 class="cw-section-title cw-sector-heading">근거와 검증</h2>')
         for key, title in DETAILS:
             value, detail = notes[key]
             with st.container(key='cw_sector_'+key):
                 st.button(title+' 상세 열기', key='cw_sector_open_'+key, on_click=open_view, args=(TARGET[key],),
                           kwargs={'from_sector': True}, width='stretch')
                 st.html(f'<div class="cw-sector-copy"><span>{escape(title)}</span><strong>{escape(value)}</strong>'
-                        f'<small>{escape(detail)}</small><span class="cw-sector-arrow" aria-hidden="true">›</span></div>')
+                        f'<small>{escape(detail)}</small><span class="cw-sector-arrow" aria-hidden="true">↗</span></div>')
