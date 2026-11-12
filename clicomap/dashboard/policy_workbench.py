@@ -68,7 +68,7 @@ def render_examples():
         purpose = st.segmented_control('예시 분야', list(EXAMPLES), default='사업 설계', required=True,
                                       key='cw_example_purpose', label_visibility='collapsed')
         for index, (title, question) in enumerate(EXAMPLES[purpose]):
-            st.button(title, key=f'cw_example_{index}', help=question, on_click=draft, args=(question,), width='stretch')
+            st.button(title, key=f'cw_example_{index}', on_click=draft, args=(question,), width='stretch')
 
 
 def render_context(state, regions):

@@ -56,6 +56,10 @@ def inject():
     .st-key-cw_toolbar [data-testid="stHorizontalBlock"]>[data-testid="stColumn"] {{width:auto!important;min-width:0!important;}}
     .st-key-cw_shell button {{border-radius:5px;}}
     .st-key-cw_shell [data-testid="stButton"] button,.st-key-cw_shell [data-testid="stDownloadButton"] button {{min-height:34px;padding:4px 10px;}}
+    .st-key-cw_shell button [data-testid="stMarkdownContainer"] p,
+    body:has(.st-key-cw_shell) .st-key-app_navigation button [data-testid="stMarkdownContainer"] p {{
+      display:block;margin-block:0;
+    }}
     .st-key-cw_toolbar :is([data-testid="stPopoverButton"],.st-key-cw_new button),
     body:has(.st-key-cw_shell) .st-key-app_navigation [data-testid="stPopoverButton"] {{
       min-width:0;height:var(--cw-control-height);min-height:var(--cw-control-height);
