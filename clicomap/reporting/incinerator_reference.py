@@ -131,6 +131,15 @@ def _focus(sites, years, focus, tables, sources, sentences):
         return ['선택한 연도의 양평 소각시설 운영 결산을 확인하지 못했습니다.']
     if focus == 'observations' and '양평' in sites:
         return ['양평 자료는 같은 배출구에서 공표한 연간 평균끼리 비교합니다. 이 기록으로 정비일 전후의 일별 차이는 확인할 수 없습니다.']
+    if focus == 'monthly_nox' and '양평' in sites:
+        observed = [row for row in tables['양평 배출구 1번 연간 공표 평균'] if row['물질'] == '질소산화물(NOx)']
+        by_year = {row['연도']: row['공표_평균'] for row in observed}
+        tables['양평 질소산화물 연간 공표값'] = [
+            dict(연도=year, NOx_연평균_ppm=by_year.get(year), 월별_자료='공표 파일에 월별 값 없음', 출처=yangpyeong.SOURCE)
+            for year in years]
+        available = ' · '.join(f"{row['연도']}년 {row['공표_평균']:g} ppm" for row in observed)
+        return ['양평 소각시설 배출구 1번의 공개 파일에는 연간 평균만 있습니다. 월별 자료와 월별 결측 여부는 이 파일에서 확인할 수 없습니다.',
+                f'확인한 연평균은 {available}입니다.' if available else '선택한 연도의 연평균도 연결된 파일에서 확인되지 않습니다.']
     if focus == 'sources':
         return ['조회 연도는 자료의 대상 기간입니다. 결산 원표 쪽수와 공표 항목은 아래 표에서 확인할 수 있습니다. 수집일을 별도로 확인할 수 없는 원문에는 날짜를 덧붙이지 않았습니다.']
     return sentences
@@ -242,12 +251,17 @@ def build(sites, years, question, *, daily=None, annual=None, focus=None):
     if sites == ['청주'] and annual is not None and annual['priority']:
         title = '청주 소각시설 · 연간 처리량과 유지관리비'
     if focus is not None:
-        if focus not in ('contracts', 'operating', 'observations', 'sources'):
+        if focus not in ('contracts', 'operating', 'observations', 'sources', 'monthly_nox'):
             raise ValueError('조회할 소각시설 자료 항목을 확인해 주세요.')
         fields['focus'] = focus
         sentences = _focus(sites, years, focus, tables, sources, sentences)
+        if focus == 'monthly_nox' and '양평' in sites:
+            metrics = [_metric(f"양평 {row['연도']}년 질소산화물 연평균", row['NOx_연평균_ppm'], 'ppm',
+                               '배출구 1번 연간 공표 평균', yangpyeong.SOURCE) for row in tables['양평 질소산화물 연간 공표값']]
+            inputs.append(_metric('요청 관측 단위', '월별', '', '사용자가 요청한 집계 단위'))
+            document['method'] = '배출구 1번의 연간 질소산화물 공표값을 조회합니다. 월별 값은 추정하지 않습니다.'
     result = dict(kind=KIND, title=title,
-                  summary=' '.join(sentences if sites == ['청주'] else [*sentences, *limits]), metrics=metrics, inputs=inputs,
+                  summary=' '.join(sentences if sites == ['청주'] or focus == 'monthly_nox' else [*sentences, *limits]), metrics=metrics, inputs=inputs,
                   rows=[], tables=tables, limitations=limits, document=document,
                   adapter_request=dict(fields=fields, question=question))
     result['seal'] = fingerprint(result)

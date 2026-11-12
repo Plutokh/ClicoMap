@@ -236,6 +236,7 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
         for v in re.findall(r'(-?\d+(?:\.\d+)?)\s*%',t):
             if not 0<=float(v)<=100:issues.append('비율은 0~100% 안이어야 합니다. 의도한 비율을 다시 알려주세요.');break
     # Physical inputs with explicit labels/units. New derived inputs are not limited by old widgets.
+    airborne_rate=r'\s*(?:공기\s*)?배출\s*(?:분율|률)\s*(?:은|는|을|를|[:：])?\s*(-?[\d,.]+)\s*%'
     patterns={
       'area_m2':r'(-?[\d,.]+)\s*m2', 'height_m':r'(?:층고|높이)\s*(-?[\d,.]+)\s*m(?![23])',
       'volume_m3':r'(-?[\d,.]+)\s*m3(?!\s*[/·]?\s*h)',
@@ -250,8 +251,8 @@ def local(text, regions, previous_route=None, today=None,*,portfolio_context=Fal
       'quantity':r'(?:사용량|용제|도료)\s*(?:연간?|한\s*해에)?\s*(-?[\d,.]+)\s*(?:L|리터|kg)',
       'base_content':r'(?:기준|기존|전)\s*(?:함유량|함유|VOC)?\s*(-?[\d,.]+)\s*(?:g/L|질량%)',
       'policy_content':r'(?:대안|신규|후)\s*(?:함유량|함유|VOC)?\s*(-?[\d,.]+)\s*(?:g/L|질량%)',
-      'base_airborne':r'(?:기준|기존|전)\s*(?:공기)?배출(?:분율|률)\s*(-?[\d,.]+)\s*%',
-      'policy_airborne':r'(?:대안|신규|후)\s*(?:공기)?배출(?:분율|률)\s*(-?[\d,.]+)\s*%'}
+      'base_airborne':r'(?:기준|기존|전)'+airborne_rate,
+      'policy_airborne':r'(?:대안|신규|후)'+airborne_rate}
     for key,pattern in patterns.items():
         v=_num(t,pattern)
         if v is not None:fields[key]=v

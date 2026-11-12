@@ -519,6 +519,12 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
 def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_review_resolver=None):
     if not isinstance(text,str) or not 1<=len(text.strip())<=4000:raise ValueError('질문을 1~4,000자로 입력하세요.')
     date.fromisoformat(today or date.today().isoformat())
+    from . import analysis_history_question
+
+    if analysis_history_question.requested(text):
+        return analysis_history_question.respond(state,text.strip())
+    if state and 'view_request' in state:
+        state={key:value for key,value in state.items() if key!='view_request'}
     from .integrated_policy_tradeoff_question import try_respond as compare_tradeoff
     tradeoff=compare_tradeoff(state,text.strip(),resources)
     if tradeoff is not None:return tradeoff
@@ -528,6 +534,10 @@ def respond(state,text,resources,*,use_llm=False,config=None,today=None,action_r
     if forecast is not None:return forecast
     if (state or {}).get('route')=='forecast':state=restore_policy(state)
     from .incinerator_question import try_respond as incinerator_reference
+    from .waste_scope_question import try_respond as clarify_waste_scope
+
+    waste = clarify_waste_scope(state, text.strip(), resources)
+    if waste is not None:return waste
     incinerator = incinerator_reference(state, text.strip(), today or date.today().isoformat())
     if incinerator is not None:
         return incinerator

@@ -40,6 +40,11 @@ def try_respond(previous, text, today):
     prior_fields = previous['fields'] if continuing else {}
     daily_followup = '청주' in (sites or prior_fields.get('sites', ())) and daily_conditions.FOLLOW_UP.search(text)
     focus = next((kind for kind, pattern in RECORD_FOCUS if re.search(pattern, text)), None)
+    if ((sites or prior_fields.get('sites', ())) == ['양평']
+            and re.search(r'월별|월\s*단위|달별|결측', text)
+            and re.search(r'질소\s*산화물|NOx|굴뚝|배출구', text, re.I)
+            and ('질소' in text or re.search(r'NOx', text, re.I) or prior_fields.get('focus') == 'monthly_nox')):
+        focus = 'monthly_nox'
     followup = continuing and (FOLLOW_UP.search(text) or daily_followup or focus and not DIFFERENT_PLACE.search(text))
     if HYPOTHETICAL.search(text) or OTHER_POLICY.search(text) or not (historical or followup):
         return None

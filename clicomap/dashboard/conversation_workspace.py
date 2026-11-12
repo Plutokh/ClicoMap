@@ -163,6 +163,7 @@ def _history_page(page=0):
 def _history_menu():
     with st.popover('기록',icon=':material/history:',width='stretch'):
         st.markdown('**지난 대화와 분석**')
+        st.button('저장된 분석 비교',key='cw_compare_history',on_click=analysis_sectors.open_view,args=('기록 비교',),width='stretch')
         st.caption('새 대화를 시작해도 기록은 남습니다. 같은 브라우저와 실행 환경에서 다시 열 수 있습니다.' if st.session_state.get('cw_history_durable') else '현재 탭의 기록입니다. 브라우저 저장이 준비되면 자동으로 보관합니다.')
         query=st.text_input('기록 검색',placeholder='지역이나 질문으로 찾기',key='cw_history_query',on_change=_history_page)
         store=st.session_state['cw_history_store'];owner=st.session_state['cw_history_owner']
@@ -199,7 +200,9 @@ def _recent_threads():
 
 
 def _send(text,resources,config,use_ai):
-    archived=st.session_state.pop('cw_open_analysis',None)
+    from clicomap.assistant.analysis_history_question import requested as compare_history
+
+    archived=None if compare_history(text) else st.session_state.pop('cw_open_analysis',None)
     if archived:
         st.session_state.update(cw_state=deepcopy(archived['state']),cw_reviews=deepcopy(archived['reviews']),
             cw_transcript=deepcopy(archived['transcript']),cw_thread_id=new_id())
@@ -213,21 +216,22 @@ def _send(text,resources,config,use_ai):
     with st.spinner('질문과 자료를 확인하고 있습니다…'):
         state=respond(st.session_state.get('cw_state'),text,resources,config=config,use_llm=use_ai,
             today=datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat(),action_review_resolver=resolve_action_review)
+    requested_view=state.pop('view_request',None)
     st.session_state['cw_state']=state
     st.session_state['cw_transcript'].extend(deepcopy(state['messages'][-2:]))
-    if state.get('result') and state['result']['kind'] in ('comparison','portfolio','requirements','calendar','capacity'):
+    if not requested_view and state.get('result') and state['result']['kind'] in ('comparison','portfolio','requirements','calendar','capacity'):
         reviews=st.session_state.setdefault('cw_reviews',{})
         revision=str(result_revision(state))
         if revision not in reviews:reviews[revision]=_capture_review(state['result'],state.get('extraction'))
         keep={revision,*(str(h['revision']) for h in state['history'])}
         st.session_state['cw_reviews']={k:v for k,v in reviews.items() if k in keep}
-    elif state.get('result') and state['result']['kind']=='pathway' and 'observation_context' not in state['result']:
+    elif not requested_view and state.get('result') and state['result']['kind']=='pathway' and 'observation_context' not in state['result']:
         from clicomap.reporting.policy_pathways import result as pathway_result
         current=state['result'];context=_policy_context(current['document']['request']['region'])
         state['result']=pathway_result(current['document'],current['adapter_request']['question'],
             current.get('comparison_documents'),current.get('comparison_options'),context)
     _save_history()
-    st.session_state['cw_next_view']='결과' if state.get('result') else '대화'
+    st.session_state['cw_next_view']=requested_view or ('결과' if state.get('result') else '대화')
     st.rerun()
 
 
@@ -672,13 +676,16 @@ def render():
         if st.session_state['cw_view']=='AI·계산 검증':st.session_state['cw_view']='모형 검증'
         archived=st.session_state.get('cw_open_analysis')
         state=archived['state'] if archived else st.session_state['cw_state']
-        if archived:
-            st.info('과거 분석 기록을 보고 있습니다. 질문을 보내면 이 분석의 조건으로 새 대화를 시작하며 원래 기록은 유지합니다.')
         view=st.session_state['cw_view']
+        if archived and view!='기록 비교':
+            st.info('과거 분석 기록을 보고 있습니다. 질문을 보내면 이 분석의 조건으로 새 대화를 시작하며 원래 기록은 유지합니다.')
         with navigation:analysis_sectors.navigation(view,bool(state.get('result')))
         if view in ('결과','결과 상세'):
             _current_result(state,archived,split=view=='결과')
         elif view=='조건·근거':_conditions(state)
+        elif view=='기록 비교':
+            from .analysis_record_compare import render as compare_records
+            compare_records(st.session_state['cw_history_store'],st.session_state['cw_history_owner'],_open_history)
         elif view=='대기·건강':
             from .regional_iam import render as render_iam
             render_iam(state,compact=True)
@@ -720,9 +727,9 @@ def render():
         footnote='계획표에서 확인한 실행 조건으로 월별 비용·효과를 계산합니다.' if state.get('route')=='pathway' else '결과를 본 뒤에도 기간·예산·비교할 정책을 이어서 바꿀 수 있습니다.'
         if view=='대기·건강':footnote='공개 연간 사례와 조건부 건강 계산 · 신규 정책에 적용하려면 일치하는 대기모형 근거가 필요합니다.'
         if state.get('route')=='forecast':footnote='보유 날짜의 전망과 관측을 대조합니다. 정책의 예산·시행 조건은 별도로 보존합니다.'
-        if state['messages'] and view not in ('내일 농도','대기·건강','모형 검증') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc','industry_reference')):
+        if state['messages'] and view not in ('내일 농도','대기·건강','모형 검증','기록 비교') and not (view=='결과' and (state.get('result') or {}).get('kind') in ('forecast','forecast_review','pathway','portfolio','comparison','capacity','calendar','requirements','regional_iam','shore','voc','industry_reference')):
             st.markdown('<div class="cw-footnote">'+footnote+'</div>',unsafe_allow_html=True)
-        if transition in ('결과','결과 상세','조건·근거','대기·건강','내일 농도','모형 검증'):
+        if transition in ('결과','결과 상세','조건·근거','대기·건강','내일 농도','모형 검증','기록 비교'):
             revision=state.get('revision',0)
             revision=revision if type(revision) is int else 0
             # Change only a trusted integer marker so Streamlit reruns this

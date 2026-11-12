@@ -22,7 +22,7 @@ def render(result):
         tables = result['tables']
         focus = fields.get('focus')
         labels = {'contracts': '영월 교체·정비 계약금과 지급액', 'operating': '양평군 소각시설 운영·증설 결산',
-                  'observations': '양평 배출구 1번 연간 공표 평균'}
+                  'observations': '양평 배출구 1번 연간 공표 평균', 'monthly_nox': '양평 질소산화물 연간 공표값'}
         selected_table = labels.get(focus)
         if selected_table in tables:
             st.dataframe(tables[selected_table], hide_index=True, width='stretch', height=157)

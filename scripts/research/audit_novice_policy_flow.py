@@ -21,6 +21,8 @@ def questions(path):
 
 
 def disposition(state):
+    if state.get('view_request') == '기록 비교':
+        return '저장 분석 비교'
     if state.get('result'):
         return '계산·공개 기록'
     if state.get('scope_guidance'):
