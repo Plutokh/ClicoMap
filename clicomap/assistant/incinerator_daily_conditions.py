@@ -88,9 +88,13 @@ def select(text, years, previous):
         furnaces = [furnace for furnace in data.FURNACES if furnace[0] in numbers]
     else:
         furnaces = list(previous['furnaces']) if previous else list(data.FURNACES)
-    measures = MEASURE_PATTERN.findall(text)
-    measure = MEASURE_NAMES[measures[-1].lower().replace(' ', '')] if measures else previous['measure'] if previous else 'nox_ppm'
-    return dict(start=start.isoformat(), end=end.isoformat(), furnaces=furnaces, measure=measure)
+    measures = list(dict.fromkeys(MEASURE_NAMES[re.sub(r'\s+', '', name.lower())] for name in MEASURE_PATTERN.findall(text)))
+    if not measures:
+        measures = previous.get('measures', [previous['measure']]) if previous else ['nox_ppm']
+    selection = dict(start=start.isoformat(), end=end.isoformat(), furnaces=furnaces, measure=measures[0])
+    if len(measures) > 1:
+        selection['measures'] = measures
+    return selection
 
 
 def annual_selection(text, years, previous):

@@ -43,7 +43,7 @@ FOLLOWUPS = {
     'portfolio': ('예산을 바꾸고 싶어요', '평가기간을 바꾸고 싶어요'),
     'incinerator_reference': ('자료가 있는 날짜만 비교해 주세요', '자료를 받은 날짜와 공표 대상 연도를 보여주세요'),
     'stack_mass': ('교체 후 가동시간은 [시간 수]시간으로 바꿔줘', '교체 후 유량은 [유량]m³/h로 바꿔줘'),
-    'voc': ('기준 배출분율 [전 비율]%, 대안 배출분율 [후 비율]%로 계산해줘',),
+    'voc': ('기준 배출분율 [전 비율]%, 대안 배출분율 [후 비율]%로 계산해줘', '대안 사용량을 [값·단위]로 바꿔주세요'),
     'road_treatment': ('약제 유효 기간은 [일수]일입니다.', 'A안 일정: [일차], B안 일정: [일차]',
                        'km당 살포비 [금액]원, 회당 별도 출동비 [금액]원'),
     'road_observation': ('2025년만 보여주세요.', '전체 기간으로 보여주세요.', '도로 목록을 보여주세요.'),
@@ -148,10 +148,21 @@ def render_trace(result):
     inputs = result.get('inputs', [])
     visible_inputs = [f"{row['label']} {row['value']} {row.get('unit', '')}".strip()
                       for row in inputs if row.get('value') is not None and isinstance(row['value'], (str, int, float))]
+    method = methods[kind]
+    if kind == 'voc':
+        request = result['document']['request']
+        if request['mode'] == 'material_scenario' and len(request['segments']) == 1:
+            row = request['segments'][0]
+            units = {'mass': 'kg', 'volume': 'L'}
+            amounts = [f"{row[side+'_quantity']:,.6g} {units[row[side+'_basis']]}" for side in ('base', 'policy')]
+            fractions = [row[side+'_airborne_pct'] for side in ('base', 'policy')]
+            visible_inputs = ['사용량 ' + ' → '.join(amounts), '배출분율 ' + (
+                ' → '.join(f'{value:g}%' for value in fractions) if None not in fractions else '확인 필요')]
+            method = '사용량 × 함유량 → 함유 VOC × 배출분율'
     stages = [
         ('검토 조건', ' · '.join(visible_inputs[:2]) or '요청한 지역·기간·정책'),
         ('근거', '계산에 사용한 값·출처' if inputs else '공개 기록과 적용 범위'),
-        ('계산', methods[kind]),
+        ('계산', method),
         ('판정 범위', boundaries.get(kind, '입력 조건의 비교 · 현장 검증 별도')),
     ]
     st.html('<ol class="cw-result-trace" aria-label="검토 조건부터 판정까지">' + ''.join(

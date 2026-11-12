@@ -9,8 +9,8 @@ from .conversation_state import archive_result
 from . import incinerator_daily_conditions as daily_conditions
 
 
-SITE = re.compile(r'(?<![가-힣])(영월|양평|청주)(?=군|읍|시|권|에|은|의|도|\s|[·,.?]|$)')
-SUBJECT = re.compile(r'소각|폐기물\s*처리|여과집진|여과포|굴뚝')
+SITE = re.compile(r'(?<![가-힣])(영월|양평|청주)(?=군|읍|시|권|에|은|의|도|(?:과|와)(?:\s|$)|\s|[·,.?]|$)')
+SUBJECT = re.compile(r'소각|폐기물\s*처리|여과집진|여과포')
 YEAR = re.compile(r'(?<!\d)((?:19|20)\d{2})\s*년')
 RANGE = re.compile(r'(?<!\d)((?:19|20)\d{2})\s*(?:년\s*)?(?:부터|[~∼–—-])\s*((?:19|20)\d{2})\s*년')
 HYPOTHETICAL = re.compile(
@@ -102,8 +102,13 @@ def try_respond(previous, text, today):
                 state['fields']['years'] = chosen_years
         if '청주' not in sites and (focus or fields.get('focus')):
             state['fields']['focus'] = focus or fields['focus']
+        compare_maintenance = {'영월', '양평'} <= set(sites) and bool(
+            re.search(r'유지\s*(?:관리비|비)|운영비|단가', text) or fields.get('compare_maintenance'))
+        if compare_maintenance:
+            state['fields']['compare_maintenance'] = True
         try:
-            state['result'] = build(sites, chosen_years, text, daily=daily, annual=annual, focus=state['fields'].get('focus'))
+            state['result'] = build(sites, chosen_years, text, daily=daily, annual=annual, focus=state['fields'].get('focus'),
+                                    compare_maintenance=compare_maintenance)
         except (OSError, ValueError, KeyError):
             message = '소각시설 공개 자료를 확인할 수 없습니다. 자료를 확인한 뒤 다시 조회해 주세요.'
         else:

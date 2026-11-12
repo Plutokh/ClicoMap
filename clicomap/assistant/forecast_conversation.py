@@ -49,16 +49,26 @@ def restore_policy(state):
     return s
 
 
-def _dates(text, today):
+PARTIAL_DAY = re.compile(r'(?<!\d)(\d{1,2})\s*월\s*(\d{1,2})\s*일')
+DATE_ROLE = re.compile(r'(대상일|기준일|관측일)(?!(?:이|가|은|는)?\s*아(?:니|닙|닌))')
+
+
+def _dates(text, today, previous=None):
     full = re.findall(r'(?<!\d)(20\d{2})\s*(?:년\s*|[-./])(\d{1,2})\s*(?:월\s*|[-./])(\d{1,2})\s*일?',text)
-    if len(full)>1:
+    partial = PARTIAL_DAY.findall(text) if not full and (previous or DATE_ROLE.search(text)) else []
+    if len(full)>1 or len(partial)>1:
         return None,'하루 앞 전망은 대상일 한 날짜씩 확인합니다. 먼저 볼 날짜를 알려주세요.'
-    if full:
-        try: explicit = date(*map(int,full[0]))
+    if full or partial:
+        if partial and not previous:
+            return None,'예측 날짜의 연도도 알려주세요. 예를 들어 2026년 3월 5일 대상일입니다.'
+        parts = full[0] if full else (previous[:4], *partial[0])
+        try: explicit = date(*map(int,parts))
         except ValueError:return None,'달력에 없는 날짜입니다. 예측 대상일을 다시 알려주세요.'
-        if re.search(r'기준|관측일',text):return (explicit+timedelta(days=1)).isoformat(),None
-        if re.search(r'내일|오늘',text):
+        roles = set(DATE_ROLE.findall(text))
+        basis = bool(roles & {'기준일', '관측일'} or not roles and re.search(r'기준(?!일)', text))
+        if '대상일' in roles and basis or re.search(r'내일|오늘',text) and not roles and not basis:
             return None,'적어주신 날짜가 관측 기준일인가요, 예측 대상일인가요? 예: 2026-04-29 기준일 또는 2026-04-30 대상일.'
+        if basis:return (explicit+timedelta(days=1)).isoformat(),None
         return explicit.isoformat(),None
     if '모레' in text:return (date.fromisoformat(today)+timedelta(days=2)).isoformat(),None
     if '내일' in text:return (date.fromisoformat(today)+timedelta(days=1)).isoformat(),None
@@ -115,7 +125,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
         opening_budget, operating, choices = split_combined_budget(intake, draft)
     replay = bool(opening_action or opening_vote or opening_budget or choices) or is_replay_opening or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
                                       and not uncertainty and text not in (LATEST,MODELS,RESUME) and replay_continues(text))
-    from .forecast_review_intake import REVIEW_DAYS,requested as review_requested,respond as review_respond,period as review_period
+    from .forecast_review_intake import MISSING_DAYS,REVIEW_DAYS,requested as review_requested,respond as review_respond,period as review_period
     review_followup=active and (state.get('forecast_context') or {}).get('topic')=='review' and review_requested(text,state.get('forecast_context') or {})
     review_region_followup=False
     if active and (state.get('forecast_context') or {}).get('topic')=='review':
@@ -132,7 +142,8 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     conditional_followup = (active and (state.get('forecast_context') or {}).get('topic')=='conditional'
                             and not re.search(r'새\s*질문|처음부터|다른\s*정책',text)
                             and text not in (LATEST,MODELS,RESUME) and not model)
-    continuation = active and (review_followup or review_region_followup or text in (LATEST,MODELS,RESUME,'90% 기준으로 볼게요') or
+    daily_date_reply = active and (state.get('forecast_context') or {}).get('topic')=='daily' and PARTIAL_DAY.search(text) and DATE_ROLE.search(text)
+    continuation = active and (daily_date_reply or review_followup or review_region_followup or text in (LATEST,MODELS,RESUME,'90% 기준으로 볼게요') or
         bool(re.search(r'예측|예상|전망|범위|과소예측|포함률|정확도|확률|예보|관측|오차',text)) or
         bool(re.fullmatch(r'[\s0-9년월일./-]*(?:기준일|대상일)?[\s0-9년월일./-]*(?:이야|입니다|이에요|야|는)?',text)) or
         bool(re.fullmatch(r'(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주)[가-힣\s]*(?:야|요)?',text)))
@@ -209,6 +220,11 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
                     '출력부 미세조정은 일부 기간의 범위를 소폭 개선했지만 급상승을 놓쳐 기본 모델을 유지했습니다. '
                     '모델 비교 화면에서 기간별 결과와 미세조정·추가 입력의 근거를 확인해 주세요.',[LATEST])
     if review:
+        if context.get('topic')=='review' and MISSING_DAYS.search(text):
+            s = review_respond(s,text,resources,_say)
+            if s.get('result'):
+                s['messages'][-1]['content'] += ' 관측이 없는 날짜는 보간하지 않고 실제 관측이 있는 비교 건수와 구분했습니다.'
+            return s
         from .regional_forecast_intake import should_handle as regional_review
         if regional_review(s,text,resources):return review_respond(s,text,resources,_say)
     if '확률' in text:
@@ -232,7 +248,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     elif re.search(r'서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주',text):
         context.pop('region',None)
         return _say(s,'지역을 확인하지 못했습니다. 시도와 시군구를 함께 알려주세요.')
-    target, issue = _dates(text,today)
+    target, issue = _dates(text,today,context.get('target_date'))
     if issue:
         context.pop('target_date',None)
         return _say(s,issue)

@@ -9,7 +9,7 @@ import streamlit as st
 from clicomap.data_access import cheongju_incinerator as data
 from clicomap.data_access.cheongju_incinerator_annual import YEARS
 from clicomap.reporting.cheongju_incinerator_evidence import (
-    ANNUAL_LIMIT, COVERAGE_TABLE, DAILY_TABLE, LIMIT, PAIR_TABLE, PERMIT_LIMIT, annual_review, review,
+    ANNUAL_LIMIT, COVERAGE_TABLE, DAILY_TABLE, LIMIT, PAIR_DAYS_TABLE, PAIR_TABLE, PERMIT_LIMIT, annual_review, review,
 )
 from .theme import palette, style_fig
 
@@ -108,6 +108,9 @@ def render(selection=None, *, annual=None, show_summary=True):
             st.caption('평균은 두 소각로 모두 처리량이 양수이고, 각각 농도 5종 중 하나 이상 양수인 같은 날짜만 사용합니다. 일별 차이의 중앙값은 2호기 값에서 1호기 값을 뺀 뒤 계산했습니다.')
         else:
             st.caption('같은 날짜의 농도 평균은 두 호기의 유효한 기록이 함께 있어야 계산할 수 있습니다.')
+        if tables.get(PAIR_DAYS_TABLE):
+            with st.expander('요청한 물질의 날짜별 공표값'):
+                st.dataframe(tables[PAIR_DAYS_TABLE], hide_index=True, width='stretch', height=164)
     with quality:
         st.dataframe(tables[COVERAGE_TABLE], hide_index=True, width='stretch')
         if tables[DAILY_TABLE]:

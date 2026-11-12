@@ -107,18 +107,21 @@ def _health(result):
 
 def summaries(result, state, review=None):
     inputs = sum(row.get('value') is not None for row in result.get('inputs', ()))
-    return {
+    notes = {
         'evidence': (f'입력·근거 {inputs}개' if inputs else '사용한 자료 확인', '조건, 출처와 가정'),
-        'health': _health(result),
-        'outlook': _outlook(result, result_region(state)),
         'validation': _validation(result, review),
     }
+    if result['kind'] != 'voc':
+        notes.update(health=_health(result), outlook=_outlook(result, result_region(state)))
+    return notes
 
 
 def render(result, state, review=None):
     notes = summaries(result, state, review)
     with st.container(key='cw_sectors'):
         for key, title in DETAILS:
+            if key not in notes:
+                continue
             value, detail = notes[key]
             with st.container(key='cw_sector_'+key):
                 st.button(title+' 상세 열기', key='cw_sector_open_'+key, on_click=open_view, args=(TARGET[key],),

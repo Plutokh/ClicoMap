@@ -6,6 +6,8 @@ import re
 ACCURACY=r'정확|오차|편향|과소예측|과대예측|포함률|얼마나.*(?:맞|달)|예측.*(?:실제|관측)|(?:실제|관측).*예측'
 FULL=r'(?<!\d)(20\d{2})\s*(?:년\s*|[-./])(\d{1,2})\s*(?:월\s*|[-./])(\d{1,2})\s*일?'
 MONTHS=r'(20\d{2})\s*년\s*(\d{1,2})\s*(?:월\s*(?:부터|~|에서|–|-)|[~–-])\s*(?:(20\d{2})\s*년\s*)?(\d{1,2})\s*월'
+MONTH_DAY_SPAN = re.compile(r'(?<!\d)(\d{1,2})\s*월\s*(\d{1,2})\s*일?\s*(?:부터|~|–|에서|-)\s*(\d{1,2})\s*일')
+MISSING_DAYS = re.compile(r'보간|결측|빠진\s*날짜')
 
 
 FUTURE_WINDOW = (r'(?:내년|내후년)(?:의)?\s*(?:(?:초|말|상반기|하반기|\d{1,2}\s*월)(?:의)?\s*)?'
@@ -27,6 +29,22 @@ def resolve_region(text,regions):
 def period(text,previous=None):
     if re.search(FUTURE_WINDOW,text,re.I):
         return None,'연간 미래 농도 전망은 현재 제공 범위 밖입니다. 예측 정확도는 같은 날짜의 예측과 관측을 비교합니다. 과거 비교를 원하시면 지역과 같은 기간을 알려주세요.'
+    spans = list(MONTH_DAY_SPAN.finditer(text))
+    if spans:
+        years = set(re.findall(r'(?<!\d)(20\d{2})\s*년', text))
+        if not years and previous and previous[0][:4] == previous[1][:4]:
+            years.add(previous[0][:4])
+        if len(spans) != 1 or len(years) != 1:
+            return None, '같은 달에서 비교할 연도와 날짜 범위를 하나 알려주세요.'
+        month, first, last = map(int, spans[0].groups())
+        stated_months = {int(token) for token in re.findall(r'(?<!\d)(\d{1,2})\s*월', text)}
+        if stated_months != {month} or first > last:
+            return None, '같은 달의 시작일과 종료일을 순서대로 알려주세요.'
+        try:
+            year = int(years.pop())
+            return (date(year, month, first).isoformat(), date(year, month, last).isoformat()), None
+        except ValueError:
+            return None, '달력에 없는 날짜입니다. 비교할 기간을 다시 알려주세요.'
     text=re.sub(r'(?<!\d)(20\d{2})[-./](\d{1,2})(?!\d|[-./]\d)',lambda m:m[1]+'년'+m[2]+'월',text)
     if len(re.findall(r'20\d{2}\s*년',text))==1 and len(re.findall(r'\d{1,2}\s*월',text))==1:
         # A region can sit between an explicitly stated year and month.
@@ -67,6 +85,8 @@ def period(text,previous=None):
 
 def requested(text,context):
     if re.search(FUTURE_WINDOW,text,re.I):return True
+    if MONTH_DAY_SPAN.search(text) and re.search(r'전망|예측|예보',text) and re.search(r'실제|관측|실측',text):return True
+    if context.get('topic')=='review' and MISSING_DAYS.search(text):return True
     if (context.get('topic')=='review' or re.search(r'20\d{2}\s*년',text)) and re.search(r'미탐|오탐|놓친|놓쳤|경보|재현율|적중률|포착률|상한|하한|점\s*예측',text):return True
     if re.search(r'내일|오늘|모레|기준일',text):return False
     full=list(re.finditer(FULL,text))

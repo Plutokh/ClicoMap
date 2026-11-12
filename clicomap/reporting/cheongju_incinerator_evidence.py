@@ -1,10 +1,13 @@
 """Translate a dated observation comparison into user-facing evidence."""
+from statistics import fmean
+
 from clicomap.data_access import cheongju_incinerator as data
 from clicomap.data_access import cheongju_incinerator_annual as annual_data
 
 
 DAILY_TABLE = '청주 소각로 일별 공개 기록'
 PAIR_TABLE = '청주 두 소각로의 같은 날 비교'
+PAIR_DAYS_TABLE = '청주 요청 물질의 날짜별 대조'
 COVERAGE_TABLE = '청주 소각로별 자료 범위'
 ANNUAL_TABLE = '청주 두 소각로의 연간 처리량·유지관리비'
 LIMIT = ('굴뚝 농도 차이는 같은 날짜의 관측입니다. 배출량을 구하려면 같은 시간의 배출가스 유량과 가동시간이 필요합니다. '
@@ -18,15 +21,29 @@ def review(selection):
     evidence = data.summarize(selection)
     label, unit = data.MEASURES[selection['measure']]
     comparison = next((row for row in evidence['comparisons'] if row['key'] == selection['measure']), None)
+    measures = selection.get('measures')
     coverage = evidence['coverage']
     summary = []
-    if comparison:
+    if measures and (len(measures) < 2 or measures[0] != selection['measure'] or len(set(measures)) != len(measures)
+                     or any(key not in data.MEASURES for key in measures)):
+        raise ValueError('요청한 청주 굴뚝 농도 항목을 확인해 주세요.')
+    if comparison and measures:
+        by_measure = {row['key']: row for row in evidence['comparisons']}
+        values = [f"{by_measure[key]['label']} 1호기 {by_measure[key]['furnace_1']:g}, "
+                  f"2호기 {by_measure[key]['furnace_2']:g} {by_measure[key]['unit']}" for key in measures]
+        summary.append(f"두 소각로의 같은 날 {comparison['days']}일 평균입니다. {' · '.join(values)}.")
+    elif comparison:
         summary.append(f"두 소각로의 같은 날 {comparison['days']}일을 비교했습니다. {label} 평균은 "
                        f"1호기 {comparison['furnace_1']:g}, 2호기 {comparison['furnace_2']:g}{unit}입니다.")
     elif len(coverage) == 1 and coverage[0]['usable_days']:
         row = coverage[0]
-        summary.append(f"{row['furnace']}의 {label} 평균은 {row['measure_average']:g}{unit}입니다. "
-                       f"농도를 비교할 수 있는 {row['usable_days']}일의 기록을 사용했습니다.")
+        if measures:
+            usable = [day for day in evidence['days'] if day['status'] == data.OBSERVED]
+            values = [f"{data.MEASURES[key][0]} {round(fmean(day[key] for day in usable), 3):g} {data.MEASURES[key][1]}" for key in measures]
+            summary.append(f"{row['furnace']}의 유효 관측 {row['usable_days']}일 평균입니다. {' · '.join(values)}.")
+        else:
+            summary.append(f"{row['furnace']}의 {label} 평균은 {row['measure_average']:g}{unit}입니다. "
+                           f"농도를 비교할 수 있는 {row['usable_days']}일의 기록을 사용했습니다.")
     elif any(row['recorded_days'] for row in coverage):
         summary.append('선택 기간의 원자료는 아래에 표시했습니다. 농도 평균을 비교할 수 있는 날짜 쌍을 확보하지 못했습니다.'
                        if len(coverage) == 2 else '선택 기간에는 원자료가 있지만 농도 평균을 계산할 수 있는 날짜가 없습니다.')
@@ -50,6 +67,16 @@ def review(selection):
                            NOx_ppm=row['nox_ppm'], SOx_ppm=row['sox_ppm'], HCl_ppm=row['hcl_ppm'],
                            CO_ppm=row['co_ppm'], 먼지_mg_m3=row['dust_mg_m3']) for row in evidence['days']],
     }
+    if measures and tuple(selection['furnaces']) == data.FURNACES:
+        by_date = {}
+        for row in evidence['days']:
+            day = by_date.setdefault(row['date'], {'날짜': row['date']})
+            furnace = row['furnace']
+            day[f'{furnace} 상태'] = row['status']
+            for key in measures:
+                name, unit = data.MEASURES[key]
+                day[f'{furnace} {name} ({unit})'] = row[key]
+        tables[PAIR_DAYS_TABLE] = list(by_date.values())
     return evidence, tables, summary
 
 

@@ -145,11 +145,13 @@ def _focus(sites, years, focus, tables, sources, sentences):
     return sentences
 
 
-def build(sites, years, question, *, daily=None, annual=None, focus=None):
+def build(sites, years, question, *, daily=None, annual=None, focus=None, compare_maintenance=False):
     if not sites or len(sites) != len(set(sites)) or set(sites) - CASES.keys():
         raise ValueError('공개 자료에서 조회할 소각시설을 확인해 주세요.')
     if not years or years != sorted(set(years)) or any(type(year) is not int or not 1900 <= year <= 2099 for year in years):
         raise ValueError('조회할 연도를 확인해 주세요.')
+    if compare_maintenance and not {'영월', '양평'} <= set(sites):
+        raise ValueError('유지관리비를 비교할 두 소각시설을 확인해 주세요.')
     metrics, tables, sources, limits, sentences = [], {}, [], [], []
     for site in sites:
         if site == '청주':
@@ -213,6 +215,22 @@ def build(sites, years, question, *, daily=None, annual=None, focus=None):
         sentences.append(f'양평 소각시설 운영 실제 지출은 {expenses}입니다.')
     if settlements and re.search(r'증설|투자|사업비', question):
         limits.append('증설 지출란은 공란이며 예산현액 전액을 다음 해로 넘겨 결산상 해당 연도 지출을 0원으로 확인했습니다. 이월액은 연도별 새 지출에 포함하지 않습니다.')
+    if compare_maintenance:
+        values = {row['label']: row['value'] for row in metrics}
+        comparison = []
+        for year in years:
+            for site in ('영월', '양평'):
+                tonnes = values.get(f'{site} {year}년 소각량')
+                maintenance = values.get(f'{site} {year}년 시설 유지관리비')
+                won = maintenance * 1_000_000 if maintenance is not None else None
+                paid = values.get(f'{site} {year}년 소각시설 운영 지출액')
+                per_tonne = round(won / tonnes) if won is not None and tonnes else None
+                comparison.append(dict(연도=year, 시설=site, 소각량_톤=tonnes, 공표_유지관리비_원=won,
+                                       결산_운영지출_원=paid, 공표_유지관리비_원_톤=per_tonne))
+                if tonnes == 0:
+                    sentences.append(f'{site}의 {year}년 공표 소각량은 0톤이라 톤당 유지관리비를 산출할 수 없습니다.')
+        tables['영월·양평 동일 항목의 유지관리비 비교'] = comparison
+        sentences.append('두 시설의 전국 통계 유지관리비를 같은 열에 놓았습니다. 같은 범위의 결산 운영 지출을 확인한 시설은 양평이며, 영월 위탁 지급은 별도입니다.')
     if sites != ['청주'] and re.search(r'(?<!\d)(?:1[0-2]|0?[1-9])\s*월', question):
         limits.append('영월·양평 자료는 연간 실적으로 요약했습니다. 월별 지급액과 처분 실적은 아래 표에서 확인할 수 있습니다.' if daily
                       else '요약은 연간 실적입니다. 월별 지급액과 처분 실적은 아래 표에서 해당 월을 확인할 수 있습니다.')
@@ -223,6 +241,8 @@ def build(sites, years, question, *, daily=None, annual=None, focus=None):
     document = dict(case_ids=[CASES[site] for site in sites], source_snapshot={'sources': sources},
                     method='연도별 공표값과 실제 지급 내역을 조회하고, 확인된 지급과 처분 자료를 선택 기간에 합산합니다.')
     fields = dict(sites=list(sites), years=list(years))
+    if compare_maintenance:
+        fields['compare_maintenance'] = True
     if daily is not None:
         fields['daily'] = daily
         if annual is not None:
@@ -271,5 +291,6 @@ def build(sites, years, question, *, daily=None, annual=None, focus=None):
 def validate_result(result):
     request = result['adapter_request']
     fields = request['fields']
-    if build(fields['sites'], fields['years'], request['question'], daily=fields.get('daily'), annual=fields.get('annual'), focus=fields.get('focus')) != result:
+    if build(fields['sites'], fields['years'], request['question'], daily=fields.get('daily'), annual=fields.get('annual'),
+             focus=fields.get('focus'), compare_maintenance=fields.get('compare_maintenance', False)) != result:
         raise ValueError('소각시설 공개 실적과 계산 기록이 일치하지 않습니다.')
