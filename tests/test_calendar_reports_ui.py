@@ -80,6 +80,13 @@ def test_calendar_board_presents_fuel_cost_and_separate_observations_with_downlo
     assert not any(c.key==key+'_chart' for c in app.get('plotly_chart'))
     app.chat_input(key='cw_message').set_value('기간을3개월로 바꿔줘').run()
     assert not app.exception and app.session_state['cw_state']['result']['document']['request']['end']=='2027-01-31'
+    app.button(key='cw_nav_chat').click().run()
+    answers=[m.value for m in app.markdown if '**적용 변수**' in m.value]
+    assert len(answers)==2
+    for answer,end in zip(answers,('2027-04-30','2027-01-31')):
+        assert '**평가기간** · 2026-11-01 ~ '+end in answer
+        assert '**보일러 공공지원금** · 대당 600,000원' in answer
+        assert '**보일러 가스 변동단가** · 1,200원/m³' in answer
 
 
 def test_public_tariff_fills_unpriced_reference_without_modifying_the_calculation():

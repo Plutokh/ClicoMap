@@ -325,9 +325,10 @@ def _chat_feed(state):
             message,previous=messages[i],messages[i-1]
             if message['role']!='assistant' or previous['role']!='user':
                 continue
+            turn=previous['content'].strip()
             for j,result in enumerate(results):
-                if (previous['content'].strip()==result.get('adapter_request',{}).get('question')
-                        and message['content'].endswith(result['summary'])):
+                recorded=result.get('adapter_request',{}).get('question') or ''
+                if (recorded==turn or recorded.endswith('\n추가 조건: '+turn)) and message['content'].endswith(result['summary']):
                     matched_turns[i]=results.pop(j)
                     break
         question=''
