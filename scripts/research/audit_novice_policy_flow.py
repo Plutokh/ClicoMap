@@ -34,14 +34,16 @@ def disposition(state):
     return '조건 확인·계산 범위 안내'
 
 
-def run(corpus, output):
+def run(corpus, output, *, expected_questions=200):
     from clicomap.assistant.conversation import new_state, respond
     from clicomap.assistant.conversation_models import validate_result
     from clicomap.dashboard.conversation_workspace import _resources
 
     cases = list(questions(corpus))
-    assert len(cases) == len({turns[0] for _, turns in cases}) == 200
-    assert len({topic for topic, _ in cases}) == 20
+    if len(cases) != expected_questions or len({turns[0] for _, turns in cases}) != expected_questions:
+        raise ValueError(f'중복 없는 첫 질문 {expected_questions}개가 필요합니다.')
+    if not all(topic and all(part.strip() for part in turns) for topic, turns in cases):
+        raise ValueError('모든 질문에 분야와 비어 있지 않은 문장이 필요합니다.')
     resources, warnings = _resources()
     output.mkdir(parents=True)
     summary = Counter()
@@ -72,7 +74,9 @@ def run(corpus, output):
             if index % 20 == 0:
                 print(f'{index}/{len(cases)} · {time.perf_counter() - start:.1f}s', flush=True)
     counts = {str(step): {status: count for (turn, status), count in summary.items() if turn == step} for step in sorted({turn for turn, _ in summary})}
-    report = dict(questions=len(cases), followups=sum(len(turns) - 1 for _, turns in cases), counts=counts, corpus_sha256=hashlib.sha256(corpus.read_bytes()).hexdigest(), live_api=False, warnings=warnings)
+    report = dict(questions=len(cases), followups=sum(len(turns) - 1 for _, turns in cases), counts=counts,
+                  topic_counts=dict(Counter(topic for topic, _ in cases)),
+                  corpus_sha256=hashlib.sha256(corpus.read_bytes()).hexdigest(), live_api=False, warnings=warnings)
     (output / 'summary.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False), flush=True)
 
@@ -81,6 +85,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--corpus', type=Path, default=ROOT / 'data/evaluations/2026-11-12/novice-flow-200.txt')
+    parser.add_argument('--expected-questions', type=int, default=200)
     args = parser.parse_args()
     sys.path.insert(0, str(ROOT))
-    run(args.corpus, args.output)
+    run(args.corpus, args.output, expected_questions=args.expected_questions)
