@@ -318,17 +318,26 @@ def _capabilities():
 def _chat_feed(state):
     with st.container(height=320,border=False,key='cw_chat_feed',autoscroll=True):
         transcript=st.session_state.get('cw_open_analysis',{}).get('transcript') if st.session_state.get('cw_open_analysis') else st.session_state.get('cw_transcript')
-        results=[state.get('result')]+[h.get('result') for h in state.get('history',[])]
-        by_summary={r['summary']:r for r in results if isinstance(r,dict) and r.get('summary')}
+        messages=transcript or state['messages']
+        results=[r for r in [state.get('result'),*(h.get('result') for h in reversed(state.get('history',[])))] if r]
+        matched_turns={}
+        for i in range(len(messages)-1,0,-1):
+            message,previous=messages[i],messages[i-1]
+            if message['role']!='assistant' or previous['role']!='user':
+                continue
+            for j,result in enumerate(results):
+                if (previous['content'].strip()==result.get('adapter_request',{}).get('question')
+                        and message['content'].endswith(result['summary'])):
+                    matched_turns[i]=results.pop(j)
+                    break
         question=''
-        for m in (transcript or state['messages']):
+        for i,m in enumerate(messages):
             with st.chat_message(m['role']):
                 role='검토 답변' if m['role']=='assistant' else '질문'
                 st.html(f'<div class="cw-message-label">{role}</div>')
                 if m['role']=='assistant':
                     from .answer_presentation import render as render_answer
-                    matched=by_summary.get(m['content']) or next((r for text,r in by_summary.items() if m['content'].endswith(text)),None)
-                    render_answer(m['content'],question=question,result=matched)
+                    render_answer(m['content'],question=question,result=matched_turns.get(i))
                 else:
                     question=m['content'];st.markdown(m['content'])
 
@@ -671,7 +680,11 @@ def _current_result(state, archived, *, split):
                     replay_focus=replay.get('replay_diagnostics'),replay_comparison=replay.get('replay_comparison'),
                     replay_choice=replay.get('replay_choice'),replay_clock=replay.get('replay_clock'))
         if split:
-            with side:analysis_sectors.render(result,state,review)
+            from .answer_presentation import render_calculation_inputs
+
+            with side:
+                analysis_sectors.render(result,state,review)
+                render_calculation_inputs(result)
 
 
 def render():
