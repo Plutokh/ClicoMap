@@ -76,7 +76,8 @@ def run(corpus, output, *, expected_questions=200):
     counts = {str(step): {status: count for (turn, status), count in summary.items() if turn == step} for step in sorted({turn for turn, _ in summary})}
     report = dict(questions=len(cases), followups=sum(len(turns) - 1 for _, turns in cases), counts=counts,
                   topic_counts=dict(Counter(topic for topic, _ in cases)),
-                  corpus_sha256=hashlib.sha256(corpus.read_bytes()).hexdigest(), live_api=False, warnings=warnings)
+                  corpus_sha256=hashlib.sha256(corpus.read_text(encoding='utf-8-sig').encode('utf-8')).hexdigest(),
+                  live_api=False, warnings=warnings)
     (output / 'summary.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False), flush=True)
 

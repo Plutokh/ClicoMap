@@ -30,6 +30,10 @@ DIFFERENT_PLACE = re.compile(r'(?:서울|부산|울산|광주|인천|제주|대�
 
 
 def try_respond(previous, text, today):
+    from .policy_navigation import open_burning
+
+    if open_burning(text):
+        return None
     sites = list(dict.fromkeys(SITE.findall(text)))
     continuing = (previous or {}).get('route') == KIND and not re.search(r'새\s*질문|처음부터', text)
     historical = bool(sites and SUBJECT.search(text))

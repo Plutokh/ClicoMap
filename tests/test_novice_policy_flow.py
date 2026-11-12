@@ -38,6 +38,15 @@ def test_pyeongtaek_plant_question_does_not_trigger_taxi_intake():
     assert '발전·에너지' in state['scope_guidance']['topics']
 
 
+def test_farm_open_burning_does_not_use_city_incinerator_records():
+    state = ask('청주시 농촌에서 영농 부산물 파쇄기 대여와 불법 소각 단속 중 미세먼지에 뭐가 더 효과적이에요?')
+    assert state['result'] is None
+    assert state['scope_guidance']['topics'] == ['농축산·야외 소각']
+    assert '피한 노천소각량' in state['messages'][-1]['content']
+    actual = ask('청주시 농촌 인근 광역소각장의 2024년 처리량과 연간 유지비를 톤당으로 보면 얼마예요?')
+    assert actual['result']['kind'] == 'incinerator_reference'
+
+
 def test_prediction_dates_allow_region_between_year_and_month():
     state = ask('2025년 서울 강남구 2월의 관측값과 전날 예측값을 같은 날짜별로 보여줘요.')
     assert state['route'] == 'forecast'
