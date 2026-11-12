@@ -44,6 +44,7 @@ LABELS.update({key+'_minimum_tonnes':species+' 최소 감축량' for species,key
 LABELS.update(primary_pollutant='추천 대표 물질',activity_pct='공통 활동 감소율',industrial_activity_pct='산업 공통 활동 감소율',excluded_policies='비교에서 제외한 정책',included_policies='다시 포함할 정책',decision_context='원래 질문의 평가 관점')
 LABELS.update(unmodeled_conditions='계산에 아직 연결되지 않은 제약',released_conditions='이번 계산에서 명시적으로 제외할 제약')
 LABELS['waived_conditions']='사용자가 이번 계산 범위에서 제외한 제약'
+LABELS['route']='계산 경로'
 from .portfolio_parse import NUMBERS as PORTFOLIO_NUMBERS,TEXT as PORTFOLIO_TEXT,LABELS as PORTFOLIO_LABELS
 NUMBERS.update(PORTFOLIO_NUMBERS);TEXT.update(PORTFOLIO_TEXT);FIELDS=NUMBERS|TEXT;LABELS.update(PORTFOLIO_LABELS)
 from .calendar_intake import NUMBERS as CALENDAR_NUMBERS,TEXT as CALENDAR_TEXT,LABELS as CALENDAR_LABELS
@@ -528,6 +529,7 @@ def llm_patch(text, context, regions, config):
     schema['properties']['updates']['items']['properties']['key']['enum']=sorted(intake_fields)
     result=request_json('사용자의 정책 질문에서 명시된 입력만 추출한다. 답변/예측/추정값/계산값 생성 금지. '
         'route=comparison/portfolio/indoor/voc/shore/specialist/help/null. portfolio는 공개단가 기반 실행대수 선택, 예산별 추천, 지정대수 효과, 물질별 감축목표의 최소 공공지원금 계산이다. '
+        '특정 사업의 비용·배출을 묻거나 측정소·자료·근거를 확인하는 질문은 그 이유만으로 portfolio가 아니다. 명시한 수단과 평가 목적을 유지하라. '
         '감축목표와 최소지원금을 묻는 질문은 예산 한도가 아직 없어도 portfolio이며 objective=min_cost다. 지역·기간·예산이 빠졌다는 이유로 명시된 물질·목표·목적을 누락하지 마라. 필요한 재확인은 프로그램이 한다. '
         'updates는 변경된 키,value,원문인용quote. key는 스키마 enum의 정확한 이름만 쓴다. 목표 물질은 portfolio_goal, NOx 목표질량은 nox_minimum_tonnes, 목적은 objective다. 임의 항목명을 만들지 마라. quote는 이번 사용자 문장에 실제 포함된 문자열만. '
         '키 목록:'+','.join(sorted(intake_fields))+'. 비용 단위 백만원: 5천만원은 50, 1억원은 100, 2천만원은 20이다. 모든 *_minimum_tonnes와 minimum_tonnes는 t단위(kg를1000으로 나눔). portfolio_goal은 우선·목표 물질, objective=min_cost는 목표달성 최소비용, max_reduction은 한도내 최대감축이다. '

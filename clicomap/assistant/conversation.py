@@ -218,6 +218,28 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
                 ai_route,ai=llm_patch(text,old_fields,resources['regions'],config)
             if not ai and any(proposal['status']=='rejected' for proposal in audit):
                 raise ValueError('원문에서 확인한 AI 제안이 없습니다.')
+            from .portfolio_parse import supports_suggested_route
+
+            proposed_fields={**ai,**patch}
+            if ai_route=='portfolio' and route!=ai_route and not supports_suggested_route(text,proposed_fields):
+                audit.append(dict(key='route',value=ai_route,quote='',status='ignored',
+                    reason='원문에서 자동 배분 모델을 적용할 실행 수단이나 최적화 목표가 확인되지 않음'))
+                ai_route=None
+                # An inferred screen type must not persist as a choice of model
+                # on the next turn when the current policy is outside its scope.
+                for proposal in audit:
+                    key=proposal['key']
+                    route_only = key in ('view_purpose','portfolio_goal') or key.endswith('minimum_tonnes')
+                    if route_only and key in ai and key not in patch:
+                        ai.pop(key)
+                        proposal.update(status='ignored',reason='유지한 정책 경로의 계산 조건이 아님')
+            continuing_guidance=(previous_guidance and not patch.get('policy')
+                and not re.search(r'새\s*질문|처음부터|다른\s*정책',text))
+            if (ai_route=='comparison' and route in (None,'specialist','help')
+                    and (proposed_fields.get('execution_scope')=='outside_supported_menu' or continuing_guidance)):
+                audit.append(dict(key='route',value=ai_route,quote='',status='ignored',
+                    reason='이전 질문의 정책·관측 범위를 변경할 새 실행 수단이 확인되지 않음'))
+                ai_route=None
             s['extraction'].update(ai_updates=deepcopy(ai),proposals=deepcopy(audit),interpreter='compatible_llm')
             for key in patch.keys()&ai.keys():
                 same=patch[key]==ai[key]
@@ -227,7 +249,7 @@ def _respond(state,text,resources,*,use_llm=False,config=None,today=None):
                 if not same:s['extraction']['conflicts'].append(dict(field=key,local=patch[key],ai=ai[key],used='local'))
             patch={**ai,**patch}
             if route is None:route=ai_route
-            elif route=='comparison' and ai_route=='portfolio' and not re.search(r'운행\s*제한|통행\s*규제|가동\s*조정|전기차|전기버스',text):route=ai_route
+            elif route=='comparison' and ai_route=='portfolio':route=ai_route
         except (ValueError,OSError,TypeError,KeyError) as exc:
             from .provider import ProviderError
             s['extraction']['interpreter']='local_fallback'
