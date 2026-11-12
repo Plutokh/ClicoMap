@@ -71,8 +71,10 @@ def groq_status(row):
     calls = row['receipts']
     if not any(call['http_attempts'] for call in calls):
         return '앱 내부 처리' if not calls else '호출 전에 종료'
-    if row.get('failure_code') or any(call.get('status') != 'schema_valid' for call in calls):
-        return 'Groq 응답 오류·대체'
+    if any(call.get('status') != 'schema_valid' for call in calls):
+        return 'Groq 오류 후 앱 내부 처리'
+    if row.get('extracted') == 'local_fallback' or row.get('failure_code'):
+        return 'Groq 응답 검토 후 앱 내부 처리'
     return 'Groq 응답 확인'
 
 
@@ -118,13 +120,16 @@ def build(directory, annotations, baseline_path, local_path, groq_path, output, 
     with (output/'scenario-review.csv').open('w',encoding='utf-8-sig',newline='') as stream:
         writer = csv.writer(stream)
         writer.writerow(('질문 번호','차례','분야','상황 번호','지역','질문 목적','질문 원문','기대 동작','기준 버전 의미 판정','검토 기록','수정 후 확인',
-                         '로컬 실행 유형','로컬 계산 경로','로컬 결과 종류','로컬 답변','해석 조건','Groq 연결 결과','Groq 실행 유형','Groq 답변'))
+                         '로컬 실행 유형','로컬 계산 경로','로컬 결과 종류','로컬 답변','로컬 해석 조건','Groq 연결 결과',
+                         '실제 Groq 요청 수','Groq 실행 유형','Groq 계산 경로','Groq 결과 종류','Groq 답변','Groq 해석 조건','해석 조건 일치'))
         for identifier,topic,scenario,region,intent,expect,turns in cases:
             for step,text in enumerate(turns,1):
                 key = (identifier,step)
                 verdict, criterion, note = reviews.get(key, ('의미 검토 대기',expect if step==1 else FOLLOWUP_EXPECTATION,''))
                 row = local[key]
                 live = groq.get(key)
+                live_record = live or {}
+                live_fields = live_record.get('fields')
                 connection = groq_status(live)
                 check = recheck(key,row)
                 if check:
@@ -134,10 +139,14 @@ def build(directory, annotations, baseline_path, local_path, groq_path, output, 
                     changed.append(dict(id=identifier,step=step,question=text,before=baseline[key],after=row))
                 writer.writerow((identifier,step,topic,scenario,region,intent if step==1 else '후속 조건 확인',text,criterion,verdict,note,check,
                                  row['status'],row['route'],row['kind'],row['answer'],json.dumps(row['fields'],ensure_ascii=False),
-                                 connection,(live or {}).get('status'),(live or {}).get('answer')))
+                                 connection,sum(call['http_attempts'] for call in live_record.get('receipts', ())) if live else None,
+                                 live_record.get('status'),live_record.get('route'),live_record.get('kind'),live_record.get('answer'),
+                                 json.dumps(live_fields,ensure_ascii=False) if live_fields is not None else None,
+                                 live_fields == row['fields'] if live_fields is not None else None))
     summary = dict(questions=len(cases),followups=len(expected)-len(cases),groups=len({case[1] for case in cases}),
                    reviewed_turns=len(reviews),semantic_review_remaining=len(expected)-len(reviews),local_changes=len(changed),rechecks=dict(checked),
                    local_errors=sum(row['status']=='실행 오류' for row in local.values()),groq_enabled_turns=len(groq),
+                   groq_interpretation_counts=dict(Counter(groq_status(row) for row in groq.values())),
                    baseline_turns_sha256=sha256((baseline_path/'turns.jsonl').read_bytes()).hexdigest(),
                    local_turns_sha256=sha256((local_path/'turns.jsonl').read_bytes()).hexdigest(),
                    corpus_sha256=sha256((directory/'novice-flow-1000.txt').read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
