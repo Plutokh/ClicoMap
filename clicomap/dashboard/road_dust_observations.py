@@ -8,6 +8,15 @@ from clicomap.data_access.road_dust_observations import PUBLIC_URL, by_segment
 from .theme import style_fig
 
 
+def plot_observations(timestamps, concentrations, registered=()):
+    figure = go.Figure(go.Scatter(x=timestamps, y=concentrations, mode='markers', name='관측 PM10',
+                                  marker=dict(color='#3971bb', size=8)))
+    for timestamp in registered:
+        figure.add_vline(x=timestamp, line_color='#a26032', line_dash='dot')
+    figure.update_layout(height=158, margin=dict(l=5, r=5, t=4, b=6), yaxis_title='PM10 (µg/m³)', yaxis_rangemode='tozero')
+    st.plotly_chart(style_fig(figure), width='stretch', theme=None, config={'displayModeBar': False})
+
+
 def render(region):
     try:
         segments = by_segment(region)
@@ -31,11 +40,7 @@ def render(region):
     if key:
         rows = segments[key]
         st.caption(f'{key[1]} → {key[2]}')
-        figure = go.Figure(go.Scatter(x=[row['date']+' '+row['time'] for row in rows],
-                                      y=[row['pm10_ug_m3'] for row in rows], mode='markers', name='관측 PM10',
-                                      marker=dict(color='#3971bb', size=8)))
-        figure.update_layout(height=158, margin=dict(l=5, r=5, t=4, b=6), yaxis_title='PM10 (µg/m³)', yaxis_rangemode='tozero')
-        st.plotly_chart(style_fig(figure), width='stretch', theme=None, config={'displayModeBar': False})
+        plot_observations([row['date']+' '+row['time'] for row in rows], [row['pm10_ug_m3'] for row in rows])
         st.dataframe([{'측정일시': row['date']+' '+row['time'], 'PM10 (µg/m³)': row['pm10_ug_m3'],
                        '측정거리(km)': row['length_km'], '기온(℃)': row['temperature_c'], '습도(%)': row['humidity_pct']}
                       for row in rows], hide_index=True, height=132, width='stretch')

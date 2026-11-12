@@ -80,6 +80,11 @@ def _validation(result, review):
         score = next((row for row in doc.get('focus_scores', []) if row['model'] == focus.get('reference')), {})
         if score.get('mae') is not None:
             return f"평균 오차 {score['mae']:.2f} µg/m³", f"같은 날짜 실제 관측 {score['n']:,}건과 비교"
+    if result['kind']=='road_observation':
+        return f"공개 관측 {result['metrics'][0]['value']}건", '같은 구간·방향에서 측정한 PM10'
+    if result['kind']=='road_cleaning_study':
+        count = len(result['tables']['도로별 청소 전후 측정'])
+        return f'청소 전후 {count}구간', '이동측정 PM10 · 대조 구간 미확보'
     months = (review or {}).get('observations', {}).get('monthly', [])
     recent = next((row for row in reversed(months) if row['pm25'] is not None), None)
     if recent:

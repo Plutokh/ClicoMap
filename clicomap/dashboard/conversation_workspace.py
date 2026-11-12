@@ -424,6 +424,18 @@ def _downloads(result,prefix='cw',review=None,back=False,conditions=False,resume
 
 
 def _result(result,review=None,*,resume_policy=False,replay_focus=None,replay_comparison=None,replay_choice=None,replay_clock=None,tradeoff=None):
+    if result['kind']=='road_cleaning_study':
+        from .road_cleaning_study_result import render as render_cleaning_study
+
+        render_cleaning_study(result)
+        _downloads(result,back=True,conditions=True)
+        return
+    if result['kind']=='road_observation':
+        from .road_observation_result import render as render_observation
+
+        render_observation(result)
+        _downloads(result,back=True,conditions=True)
+        return
     if result['kind']=='road_treatment':
         from .road_treatment_result import render as render_treatment
 
@@ -612,6 +624,8 @@ def _conditions(state):
         pending=set((state.get('pending_recheck') or {}).get('keys',[]))
         st.dataframe([dict(항목=LABELS.get(k,k),값='재확인 중 · 계산에 사용 보류' if k in pending else _display(v)) for k,v in state['fields'].items() if k not in ('illustrative','reference_period')],hide_index=True)
     else:st.info('먼저 검토할 정책을 대화창에 적어주세요.')
+    if result and result['kind'] in ('road_observation', 'road_cleaning_study'):
+        return
     cols=st.columns(2)
     cols[0].button('예산 변경하기',key='cw_edit_budget',on_click=_queue,args=('예산을 바꾸고 싶어요',),width='stretch')
     cols[1].button('기간 변경하기',key='cw_edit_period',on_click=_queue,args=('평가기간을 바꾸고 싶어요',),width='stretch')

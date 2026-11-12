@@ -325,3 +325,7 @@ scripts/research/certify_regional_service.py text eol=lf
 tests/test_regional_forecast_service.py text eol=lf
 tests/test_regional_forecast_ui.py text eol=lf
 docs/REGIONAL_FORECAST_CONVERSATION_2026-11-05.md text eol=lf
+
+data/road_treatment/2026-11-12/registered-actions.json text eol=lf
+data/road_treatment/2026-11-12/cleaning-study.json text eol=lf
+data/model_comparison/2026-11-12-road-records/* text eol=lf

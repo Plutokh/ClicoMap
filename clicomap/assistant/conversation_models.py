@@ -349,6 +349,12 @@ def validate_result(result):
     if result.get('kind')=='road_treatment':
         from clicomap.reporting.road_treatment import validate_result as check_treatment
         return check_treatment(result)
+    if result.get('kind')=='road_observation':
+        from clicomap.reporting.road_observation import validate_result as check_road_observation
+        return check_road_observation(result)
+    if result.get('kind')=='road_cleaning_study':
+        from clicomap.reporting.road_cleaning_study import validate_result as check_cleaning_study
+        return check_cleaning_study(result)
     if result.get('kind')=='industry_reference':
         from clicomap.reporting.industrial_installation import validate_result as check_industry
         return check_industry(result)
