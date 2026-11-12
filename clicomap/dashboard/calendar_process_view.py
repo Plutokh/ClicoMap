@@ -46,9 +46,9 @@ def _spending(trace, doc, plan):
 
 
 def _show_figure(figure, unit, key, *, mode='group'):
-    figure.update_layout(height=130, barmode=mode, yaxis_title=unit,
+    figure.update_layout(height=116, barmode=mode, yaxis_title=unit,
                          legend=dict(orientation='h', y=1.22, font=dict(size=10)),
-                         margin=dict(l=5, r=8, t=8, b=2), xaxis=dict(type='category', nticks=6))
+                         margin=dict(l=5, r=8, t=8, b=22), xaxis=dict(type='category', nticks=6))
     st.plotly_chart(style_fig(figure), theme=None, width='stretch', key=key, config={'displayModeBar': False})
 
 
