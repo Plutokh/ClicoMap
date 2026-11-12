@@ -31,6 +31,9 @@ def inject():
     body:has(.st-key-cw_shell) .st-key-app_navigation [data-testid="stHorizontalBlock"]:has(.app-brand)>[data-testid="stColumn"]:last-child {{
       flex:0 0 84px!important;width:84px!important;min-width:0!important;
     }}
+    body:has(.st-key-cw_shell) .st-key-app_navigation [data-testid="stMarkdownContainer"]:has(>.app-brand) {{
+      margin-block-end:0!important;
+    }}
     body:has(.st-key-cw_shell) .app-brand {{display:flex;gap:10px;align-items:center;}}
     body:has(.st-key-cw_shell) .app-mark {{position:relative;display:block;width:27px;height:27px;flex:none;background:var(--cw-accent);border-radius:3px;}}
     body:has(.st-key-cw_shell) .app-mark::before {{content:"";position:absolute;inset:7px;border:2px solid var(--cw-paper);border-right-color:transparent;border-radius:50%;}}
