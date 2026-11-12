@@ -16,12 +16,11 @@ def submit(a,text):return a.chat_input(key='cw_message').set_value(text).run()
 
 def test_welcome_chat_auto_results_conditions_and_downloads(app):
     assert not app.exception and len(app.chat_input)==1
-    assert any('어떤 미세먼지 정책' in m.value for m in app.markdown)
-    # Root-level input is rendered in Streamlit's pinned bottom block.
-    bottom=app._tree.children[RootContainer.BOTTOM]
-    assert app.chat_input[0] in list(bottom)
+    assert any('검토할 정책을 알려주세요' in element.proto.body for element in app.get('html'))
+    assert app.chat_input[0] in list(app._tree.children[RootContainer.MAIN])
     submit(app,'나라호 2023년 공개 기록의 전력당 보고 요금은?')
     assert not app.exception and app.session_state['cw_view']=='결과'
+    assert app.chat_input[0] in list(app._tree.children[RootContainer.BOTTOM])
     result=app.session_state['cw_state']['result'];assert result['kind']=='shore'
     assert len(app.get('download_button'))==3
     app.button(key='cw_to_conditions').click().run()

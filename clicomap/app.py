@@ -30,12 +30,13 @@ def main() -> None:
     if mode not in ('Assistant', 'Scenario', 'EmissionForecast'):
         mode = 'Assistant'
     st.session_state['view_mode'] = mode
-    header.render(default_mode=mode, compact=True)
 
     if mode == "Assistant":
         from clicomap.dashboard.conversation_workspace import render as render_assistant
         render_assistant()
         return
+
+    header.render(default_mode=mode, compact=True)
 
     if mode == "Scenario":
         from clicomap.dashboard.planning_workspace import render as render_regional_policy
