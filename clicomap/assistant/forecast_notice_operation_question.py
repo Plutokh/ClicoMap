@@ -74,7 +74,7 @@ def prepare(doc, settings, previous, original, resolver, budget_reply=None):
         return None
     case = settings.get('case') or (original or {}).get('forecast_operation_pair', {}).get('case')
     if case is None:
-        case = (active.get('notice_day') or {}).get('case')
+        case = (active.get('notice_day') or active.get('frontier') or {}).get('case')
     settings['case'] = case
     scope = dict(ratio=None, issue=None, notice_operation=settings)
     if budget_reply is not None:

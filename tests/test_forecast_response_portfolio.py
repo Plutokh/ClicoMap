@@ -54,6 +54,22 @@ def test_explicit_priority_changes_the_affordable_action_without_reordering_date
     assert not left[1]['responded'] and not right[1]['responded']
 
 
+def test_daily_cap_resets_and_partially_funds_a_joint_day_in_priority_order():
+    source = table((70, 70, 70, 70))
+    stats, days = decision.replay_portfolio(source, decision.DEFAULT, 120, 'point', [TRAFFIC, INDUSTRY],
+                                           'parallel', per_alert_budget_krw=60)
+    assert [row['spent_krw'] for row in days] == [40, 40, 40, 0]
+    assert [row['daily_budget_remaining_krw'] for row in days] == [20, 20, 20, 60]
+    assert days[1]['actions'] == {'traffic': 'responded', 'industry': 'daily_limit'}
+    assert days[3]['actions'] == {'traffic': 'budget', 'industry': 'budget'}
+    assert stats['events_served'] == 2 and stats['events_missed_by_daily_limit'] == 0
+    assert stats['action_counts'][1]['daily_limit_blocked'] == 3
+    _, opposite = decision.replay_portfolio(source, decision.DEFAULT, 120, 'point', [INDUSTRY, TRAFFIC],
+                                             'parallel', per_alert_budget_krw=60)
+    assert [row['spent_krw'] for row in opposite] == [60, 60, 0, 0]
+    assert opposite[1]['actions'] == {'industry': 'responded', 'traffic': 'daily_limit'}
+
+
 def test_joint_intake_rechecks_mode_and_priority_and_preserves_independent_thresholds(monkeypatch):
     def forbidden(*args,**kwargs):raise AssertionError('Provider is not involved in archived dispatch')
     monkeypatch.setattr('clicomap.assistant.provider.request_json',forbidden)

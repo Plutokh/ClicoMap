@@ -10,13 +10,15 @@ def expiry_dates(state,key,clock):
                 or dates!=sorted(set(dates)) or state['expiry'][key]!=(dates[-1] if dates else None)):
             raise ValueError('재원의 소멸 달력과 마지막 소멸 월이 다릅니다. 적용 월을 다시 확인해 주세요.')
         return tuple(dates)
+    if key not in state['expiry'] and state['amounts_krw'].get(key)==0:
+        return ()
     end=state['expiry'][key]
     if end is not None and end not in clock:raise ValueError('재원 소멸 월이 평가 기간 밖입니다.')
     return () if end is None else (end,)
 
 
 def declared_account(state,key,clock,pids):
-    grants=state['grants'][key]
+    grants=state['grants'].get(key,{})
     if any(d not in clock for d in grants):raise ValueError('재원 교부 일정이 평가 기간 밖입니다. 날짜를 자동 이동하지 않습니다.')
     values=tuple(grants.get(at,0) for at in clock)
     if sum(values)!=state['amounts_krw'][key]:raise ValueError('재원 총액과 월별 교부액이 다릅니다.')

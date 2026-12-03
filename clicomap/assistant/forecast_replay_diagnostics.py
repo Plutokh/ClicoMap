@@ -10,6 +10,7 @@ MISSED_REASONS = {
     'rule': '경보 기준 미충족',
     'calendar': '조치 운영일 제외',
     'release': '지급 전 집행 가능액 부족',
+    'daily_limit': '발령일별 예산 한도 초과',
     'budget': '남은 총예산 부족',
 }
 FILTERS = {'missed': '놓친 날 전체', **MISSED_REASONS}
@@ -17,6 +18,7 @@ CAUSES = {
     'rule': r'(?:예보|예측|경보)\s*(?:기준\s*)?(?:미충족|미탐|때문|탓)',
     'calendar': r'운영\s*(?:일|요일)(?:\s*(?:제외|제한))?',
     'release': r'지급\s*(?:전|지연)',
+    'daily_limit': r'(?:발령일별|발령일마다|일별|하루)\s*(?:예산\s*)?(?:한도|상한)(?:\s*초과)?',
     'budget': r'(?:총)?예산\s*(?:부족|소진)',
 }
 CAUSE = '|'.join(f'(?P<{reason}>{pattern})' for reason, pattern in CAUSES.items())
@@ -47,7 +49,7 @@ def summarize(rows):
     return ' · '.join(f'{label} {counts[key]}일' for key, label in MISSED_REASONS.items() if counts[key])
 
 
-def try_respond(state, text, resources, *, action_review_resolver=None):
+def try_respond(state, text, resources, *, action_review_resolver=None, config=None):
     result = (state or {}).get('result') or {}
     replay = result.get('document', {}).get('policy_replay')
     if not replay or state.get('clarification'):
@@ -64,7 +66,7 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     from . import forecast_notice_clock_question as notice_clock
 
     clock_view = (prior_choice or {}).get('clock_scope')
-    fixed = notice_weights.budget_reply(text, clock_view) if clock_view and clock_view['notice_amount'] is None else None
+    fixed = notice_weights.budget_reply(text, clock_view) if clock_view else None
     timing = dict(prior_choice, clock_scope=fixed) if fixed else notice_clock.requested(text, prior_choice)
     if timing:
         if timing.get('back'):
@@ -85,7 +87,7 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
         prior_choice = prior_choice['clock_origin']
 
     frontier_view = (prior_choice or {}).get('frontier_scope')
-    reply = notice_weights.budget_reply(text, frontier_view) if frontier_view and frontier_view['notice_amount'] is None else None
+    reply = notice_weights.budget_reply(text, frontier_view) if frontier_view else None
     ranking = dict(frontier_view['frontier']) if reply else frontier.requested(text, prior_choice)
     if ranking is not None:
         from .regional_forecast_intake import resolve_region
@@ -128,7 +130,7 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     if detail := notice_day.from_operation(text, operation_view):
         resolver = action_rule.resolve if action_review_resolver is None else action_review_resolver
         return _notice_day_view(state, text, result['document'], detail, resolver)
-    budget = notice_weights.budget_reply(text, notice_scope) if notice_scope and notice_scope['notice_amount'] is None else None
+    budget = notice_weights.budget_reply(text, notice_scope) if notice_scope else None
     scope = (dict(operation_view['forecast_operation_pair']) if budget else
              notice_operation.requested(text, operation_view, prior_choice) or operation.requested(text, operation_view))
     if scope:
@@ -139,13 +141,13 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
         if issue or region and region != document['region']:
             return None
         previous = operation_view['return_view'] if operation_view else dict(
-            choice=prior_choice, comparison=context.get('replay_comparison'),
+            choice=context['replay_choice'] if frontier_view else prior_choice, comparison=context.get('replay_comparison'),
             clock=context.get('replay_clock'), filter_name=context.get('replay_diagnostics'))
         if scope.get('back'):
             return _view(state, text, '이전 대응 결과를 다시 표시합니다.', **previous)
         if not scope['from_base']:
             resolver = action_rule.resolve if action_review_resolver is None else action_review_resolver
-            fixed_notice = notice_operation.prepare(document, scope, previous['choice'], operation_view, resolver, budget)
+            fixed_notice = notice_operation.prepare(document, scope, frontier_view or previous['choice'], operation_view, resolver, budget)
             if fixed_notice:
                 answer = notice_weights.summarize(document, fixed_notice, resolver)
                 return _view(state, text, answer, choice=dict(forecast_operation_pair=scope, return_view=previous,
@@ -163,6 +165,13 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
     from . import forecast_missed_day_question as missed_day
     from . import forecast_response_weight_question as weights
     previous_weight = prior_choice if (prior_choice or {}).get('response_weight') else None
+    if previous_weight:
+        previous_weight = dict(previous_weight)
+        # Failed edits are pending for that utterance; later views use the last accepted values.
+        previous_weight.pop('combined_issue', None)
+        previous_weight.pop('edit_evidence', None)
+        previous_weight.pop('input_pending', None)
+        previous_weight.pop('input_transformations', None)
     if previous_weight and text == weights.BACK:
         return _view(state, text, '이전 대응 결과를 다시 표시합니다.', choice=previous_weight.get('previous_choice'))
     if (previous_weight or {}).get('notice_weight'):
@@ -183,8 +192,29 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
             focus['resolved'] = evidence.get('day')
             return _view(state, text, missed_day.summarize(evidence), choice=detail)
         return _view(state, text, weights.summary(replay, detail), choice=detail)
-    weight = (weights.requested(text, previous_weight) or notice_weights.budget_reply(text, previous_weight)
+    from . import forecast_weight_edit as weight_edit
+
+    combined = weight_edit.requested(text, previous_weight)
+    weight = (combined or weights.requested(text, previous_weight) or notice_weights.budget_reply(text, previous_weight)
               or notice_weights.date_reply(text, previous_weight))
+    # Existing explicit commands stay cheap. Free wording is interpreted as
+    # typed model operations before the generic forecast path can drop its view.
+    direct_weight=(context.get('replay_choice') or {}).get('response_weight')
+    incomplete=weight and (weight.get('combined_issue') or weight.get('ratio') is None and not weight.get('missed_peak'))
+    if direct_weight and (weight is None or incomplete):
+        from . import provider
+        from .regional_forecast_intake import resolve_region
+
+        region,issue=resolve_region(text,resources.get('regions',[]))
+        if isinstance(config,provider.Connection) and not issue and (not region or region==result['document']['region']):
+            from .forecast_weight_command import attempt
+
+            resolver=action_rule.resolve if action_review_resolver is None else action_review_resolver
+            command=attempt(text,previous_weight,result['document'],config,resolver)
+            if command is not None:
+                updated=_view(state,text,command['answer'],choice=command['scope'])
+                updated['extraction']=command['extraction']
+                return updated
     if weight:
         from .regional_forecast_intake import resolve_region
 
@@ -194,8 +224,21 @@ def try_respond(state, text, resources, *, action_review_resolver=None):
         original = previous_weight.get('previous_choice') if previous_weight else prior_choice
         if text != weights.FROM_BASE and notice_weights.supports(original):
             resolver = action_rule.resolve if action_review_resolver is None else action_review_resolver
+            extraction = None
+            if combined and not combined.get('combined_issue') and config is not None:
+                from .provider import ProviderError
+
+                try:
+                    extraction = weight_edit.interpret(text, combined, config)
+                except (ValueError, OSError, TypeError, KeyError) as error:
+                    failure = error if isinstance(error, ProviderError) else ProviderError('schema_mismatch')
+                    weight = dict(previous_weight, combined_issue=str(failure)+' 두 조건 모두 아직 바꾸지 않았습니다. '+weight_edit.ASK)
+                    extraction = dict(message=text, interpreter='llm_rejected', failure_code=failure.code)
             weight = notice_weights.prepare(result['document'], weight, original, previous_weight, resolver)
-            return _view(state, text, notice_weights.summarize(result['document'], weight, resolver), choice=weight)
+            updated = _view(state, text, notice_weights.summarize(result['document'], weight, resolver), choice=weight)
+            if extraction:
+                updated['extraction'] = extraction
+            return updated
         if text != weights.FROM_BASE and not previous_weight and (
                 (original and not (original.get('rule_comparison') and original.get('rules'))) or context.get('replay_clock')
                 or context.get('replay_comparison')):
@@ -311,6 +354,8 @@ def _notice_day_view(state, text, doc, detail, resolver):
 
 def _view(state,text,answer,*,filter_name=None,comparison=None,choice=None,clock=None):
     updated = deepcopy(state)
+    updated.pop('extraction', None)
+    updated.pop('ai_reply', None)
     context = updated['forecast_context']
     context.pop('replay_diagnostics',None)
     context.pop('replay_comparison',None)

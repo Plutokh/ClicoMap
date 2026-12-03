@@ -36,7 +36,7 @@ def build(notices, regular, early, dated):
             scope = (after['action'], after['notice_day'], after['notice_start'], after['notice_end'])
             by_notice[scope]['cancelled'] += 1
             by_notice[scope]['retained'] += after['spent_krw']
-    return dict(notices=notices, notice_breakdown=tuple(by_notice.values()), stats=stats, rows=rows, balances=balances,
+    return dict(notices=notices, notice_breakdown=tuple(by_notice.values()), stats=stats, rows=rows, balances=balances, runs=records,
                 dated_rows=dated['rows'],
                 cancelled=len(cancelled),
                 retained=sum(row['spent_krw'] for row in cancelled),

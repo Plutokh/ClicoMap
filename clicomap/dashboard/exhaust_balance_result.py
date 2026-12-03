@@ -35,10 +35,10 @@ def render_validation(result):
     _sources(result)
 
 
-def render(result):
+def render(result, *, clarification=None):
     validate_result(result)
     st.subheader(result['title'])
-    st.caption(result['summary'])
+    st.caption(clarification or result['summary'])
     tables = result['tables']
     labels = []
     if RELATIVE in tables:labels.append('입력·산식')

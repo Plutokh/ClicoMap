@@ -88,7 +88,7 @@ def render_inputs(state,resources,on_ready):
 def _render_inputs(state,resources,on_ready):
     suffix=str(state['revision']);draft=state.get('fields',{}).get('pathway_draft',{})
     st.subheader('기간별 실행계획')
-    st.caption('질문의 복잡한 조건을 계획표로 확인합니다. 원문 전체가 자동 반영된 상태는 아닙니다. 아래 값과 사업 범위를 확인한 뒤 계산해 주세요.')
+    st.caption('먼저 필요한 조건과 각 값의 출처를 확인하세요. 월별 교부·시공·가동은 세부 일정에서 조정할 수 있습니다.')
     sources=draft.get('source_funding')
     if sources:
         from clicomap.assistant.pathway_source_funds import SOURCES
@@ -99,10 +99,16 @@ def _render_inputs(state,resources,on_ready):
                 expiry=sources['expiry'].get(source)
                 calendar=sources.get('expiry_calendar',{}).get(source)
                 amount_basis=sources.get('amount_basis',{}).get(source)
+                if calendar:
+                    balance_note=' / '.join(calendar)+' 소멸'
+                elif source in sources['expiry']:
+                    balance_note=expiry+' 소멸' if expiry else '평가기간 이월 가능'
+                else:
+                    balance_note='배정 금액 0원' if amount==0 else '소멸·이월 조건 확인 필요'
                 rows.append(dict(재원=SOURCES[source],금액=f'{amount:,}원' if amount is not None else '총액 확인 필요',
                     금액구분='사용자 총액 · 검증 전' if amount_basis=='declared_total' else '수정한 실행계획 계정의 합계 · 입력 시나리오' if amount_basis=='confirmed_plan_account' else '명시한 월 교부액의 합계',
-                    교부=' / '.join(at+': '+f'{value:,}원' for at,value in sorted(sources['grants'].get(source,{}).items())) or '교부 월 확인 필요',
-                    잔액=' / '.join(calendar)+' 소멸' if calendar else '소멸·이월 조건 확인 필요' if source not in sources['expiry'] else expiry+' 소멸' if expiry else '평가기간 이월 가능',
+                    교부=' / '.join(at+': '+f'{value:,}원' for at,value in sorted(sources['grants'].get(source,{}).items())) or ('교부액 0원' if amount==0 else '교부 월 확인 필요'),
+                    잔액=balance_note,
                     사용후보={'all':'모든 후보','bus':'버스','boiler':'보일러'}.get(sources.get('eligibility',{}).get(source),'단일 후보에 한정 · 여러 후보면 확인 필요'),
                     매칭=str(sources['shares'][source])+'%' if source in sources['shares'] else '독립 재원으로 제시' if sources['mode']=='independent' else '부담 기준 확인 필요'))
             st.dataframe(rows,hide_index=True,width='stretch')
@@ -118,19 +124,28 @@ def _render_inputs(state,resources,on_ready):
     names={x['code']:x['name'] for x in resources.get('regions',[])}
     regions=list(names);region=draft.get('region') or (saved['region'] if saved else None)
     if not regions:st.warning('지역 목록이 필요합니다.');return
+    provided_region=region
+    provided_start=(saved or {}).get('start') or draft.get('start')
     left,right=st.columns(2)
-    region=left.selectbox('대상 지역',regions,index=regions.index(region) if region in regions else regions.index('11680') if '11680' in regions else 0,format_func=lambda x:names[x],key='pathway_region_'+suffix)
-    start=right.date_input('실행계획 시작 월',value=date.fromisoformat((saved['start'] if saved else draft['start'])+'-01') if saved or draft.get('start') else date(date.today().year+1,1,1),key='pathway_start_'+suffix).strftime('%Y-%m')
+    region=left.selectbox('대상 지역',regions,index=regions.index(region) if region in regions else None,format_func=lambda x:names[x],key='pathway_region_'+suffix)
+    left.caption('사용자 입력' if region and (region!=provided_region or not saved) else '저장한 실행계획' if region else '미입력')
+    assumed_start=date(date.today().year+1,1,1)
+    start=right.date_input('실행계획 시작 월',value=date.fromisoformat(provided_start+'-01') if provided_start else assumed_start,key='pathway_start_'+suffix).strftime('%Y-%m')
+    right.caption('검토 가정' if not provided_start and start==assumed_start.strftime('%Y-%m') else '저장한 실행계획' if saved and start==provided_start else '사용자 입력')
     initial_years=min(5,max(1,(saved['months']+11)//12)) if saved else min(5,max(draft.get('years',3),max((int(k)+1 for k in draft.get('annual_budgets',{})),default=1)))
     years=st.number_input('평가 연수',1,5,initial_years,key='pathway_years_'+suffix)
+    st.caption('저장한 실행계획' if saved and years==initial_years else '사용자 입력' if years!=initial_years or draft.get('years') else '검토 가정')
     annual=[]
+    st.markdown('**연차별 가용 예산**')
+    year_columns=st.columns(min(int(years),3))
     for y in range(int(years)):
         value=draft.get('annual_budgets',{}).get(y,draft.get('annual_budgets',{}).get(str(y)))
         if value is None and saved and y*12<saved['months']:value=sum(saved['budget_krw'][y*12:(y+1)*12])
-        annual.append(dict(연차=y+1,가용예산_원=value))
-    st.markdown('**연차별 가용 예산**')
-    annual_frame=st.data_editor(_rows(annual),hide_index=True,disabled=['연차'],key='pathway_annual_'+suffix,
-        column_config={'가용예산_원':st.column_config.NumberColumn('가용예산(원)',min_value=0,step=1000000,required=True)},width='stretch')
+        with year_columns[y%len(year_columns)]:
+            amount=st.number_input(f'{y+1}년 차 가용 예산(원)',min_value=0,value=None if value is None else int(value),
+                                   step=1_000_000,key=f'pathway_annual_{suffix}_{y}')
+            st.caption('미입력' if amount is None else '사용자 입력' if amount!=value or not saved else '저장한 실행계획')
+        annual.append(amount)
     st.caption('각 연차의 시작 월에 예산이 들어오는 계획입니다. 월별 표에서 교부 시점을 바꿀 수 있습니다. 빈 예산은 임의로 채우지 않습니다.')
     carry=st.checkbox('남는 예산을 다음 연차로 이월',value=saved['carryover'] if saved else draft.get('literal_operations',{}).get('carryover',{}).get('value',True),disabled=bool(saved and fiscal_schema(saved)>=3),key='pathway_carry_'+suffix)
     if saved and fiscal_schema(saved)>=3:st.caption('이 계획은 계정별 이월·소멸 조건을 적용합니다. 전체 계정의 이월 여부는 대화로 바꾸거나 입력 파일에서 계정별 조건을 조정할 수 있습니다.')
@@ -160,7 +175,7 @@ def _render_inputs(state,resources,on_ready):
     scope_index=0 if basis!='직접 사업 설계' or saved and kind=='user_declared' and saved['cost_scope']=='public_support' else 1
     scope=st.selectbox('계산 비용 범위',['public_support','project_cost'],index=scope_index,format_func=lambda x:'공공지원 지출' if x=='public_support' else '입력한 설치·운영 사업비',key='pathway_scope_'+('public_' if basis!='직접 사업 설계' else 'custom_')+suffix,disabled=basis!='직접 사업 설계')
     try:
-        values=[_int(x,'연차별 예산') for x in annual_frame['가용예산_원']]
+        values=[_int(x,'연차별 예산') for x in annual]
         from clicomap.planning.pathway_evidence import public_request
         if basis!='직접 사업 설계':
             req=public_request(resources,region,start,values,focus=focus,goal=goal)
@@ -193,25 +208,14 @@ def _render_inputs(state,resources,on_ready):
     if ready:
         if any(p['domain']!='user_design' for p in req['policies']):
             st.warning('공개 참고 후보의 기본 재고와 월 시공 상한은 총예산을 단가로 나눈 계산상 상한입니다. 관내 적격 대상이나 실제 시공 능력의 관측치가 아니므로 현장에 맞게 수정하세요.')
-        key='pathway_detail_'+suffix
-        policy_rows=[]
-        for p in req['policies']:policy_rows.append(dict(정책=p['id'],이름=p['name'],재고=p['stock'],월시공=p['capacity'][0],준비개월=p['lead_months'],효과지연개월=p['lag_months'],상승개월=p['ramp_months'],수명개월=p['life_months'],연저하율=p['decay_annual'],대당월관리원=p['opex_krw'][0]))
         if fiscal_schema(req)>=2:
-            for p,row in zip(req['policies'],policy_rows):row['대당월고정관리원']=p['fixed_opex_krw'][0]
             st.caption('대당월관리원은 가동률에 비례하는 단가입니다. 대당월고정관리원은 가동률0에서도 준공 후 수명 내에 발생합니다. 두 칸에 같은 비용을 중복 입력하지 마세요.')
         if req.get('schema')==5:st.caption('기본 지연·상승 조건은 기존 설치분과 앞선 발주분에 유지합니다. 신규 발주 시점별 조건은 대화 또는 사업 입력 파일에서 조정하세요.')
-        policy_edit=st.data_editor(_rows(policy_rows),hide_index=True,disabled=['정책','이름']+(['효과지연개월','상승개월'] if req.get('schema')==5 else []),key=key,width='stretch')
-        for p,row in zip(req['policies'],policy_edit.to_dict('records')):
-            meta=req['provenance'].get('derived_delivery_bounds',{}).get(p['id'])
-            if meta:
-                if _int(row['재고'],'재고')!=p['stock']:meta['stock']=False
-                if _int(row['월시공'],'시공 상한')!=p['capacity'][0]:meta['capacity']=False
-            if _int(row['월시공'],'시공 상한')!=p['capacity'][0]:p['capacity']=[_int(row['월시공'],'시공 상한')]*req['months']
-            if _int(row['대당월관리원'],'월관리비')!=p['opex_krw'][0]:p['opex_krw']=[_int(row['대당월관리원'],'월관리비')]*req['months']
-            if 'fixed_opex_krw' in p and _int(row['대당월고정관리원'],'월고정 관리비')!=p['fixed_opex_krw'][0]:p['fixed_opex_krw']=[_int(row['대당월고정관리원'],'월고정 관리비')]*req['months']
-            p.update(stock=_int(row['재고'],'재고'),lead_months=_int(row['준비개월'],'준비 개월'),lag_months=_int(row['효과지연개월'],'효과 지연'),ramp_months=float(row['상승개월']),life_months=_int(row['수명개월'],'수명'),decay_annual=float(row['연저하율']))
+        from .pathway_checklist import render as render_checklist
+
+        render_checklist(req,draft,suffix)
+        for p in req['policies']:
             if p['id']=='bus' and p['life_months']>36:st.warning('공개 버스 장치는 효과 근거 범위가36개월입니다. 더 긴 수명 입력은 별도 검증이 필요합니다.');ready=False
-            p['effect_basis']+=' / 위 계획표의 준비·지연·상승·수명·저하율은 사용자 확인 시나리오.'
         with st.expander('월별 교부·시공·참여·가동·발주계획 조정'):
             budget_rows=[dict(월=m,가용예산_원=b) for m,b in zip(months(req['start'],req['months']),req['budget_krw'])]
             budget_edit=st.data_editor(_rows(budget_rows),disabled=['월'],hide_index=True,key='pathway_cash_'+suffix,width='stretch')
@@ -296,11 +300,39 @@ def render_result(result):
     amount=document['discounted_spend_krw' if minimum else 'nominal_spend_krw']
     from clicomap.planning.pathway_service import fiscal_schema
     schema=fiscal_schema(document['request'])
-    spend.metric('현재가치 지출' if minimum else '공공지원 지출' if document['request']['cost_scope']=='public_support' else '사업 지출',f'{amount:,.0f}원' if schema==4 else f'{amount/1e8:,.2f}억원')
+    public_evidence=result['tables'].get('국내 공개 근거와 적용 범위')
+    sector_reference=document['request']['provenance'].get('sector_reference',{})
+    spend.metric('현재가치 지출' if minimum else '공공지원 지출' if document['request']['cost_scope']=='public_support' else '사업 지출',f'{amount:,.0f}원' if schema==4 or public_evidence else f'{amount/1e8:,.2f}억원')
     goal=document['request']['goal']
     low=document['totals'][goal]['low_kg']
-    effect.metric(goal+' 누적 최소 감축',f'{low:,.2f} kg' if low is not None else '근거 확인 필요')
-    units.metric('신규 설치',f"{sum(sum(v) for v in document['orders'].values()):,}대/개소")
+    effect.metric(goal+(' 누적 감축 · 대용 추정' if public_evidence and goal=='PM10' else ' 누적 최소 감축'),f'{low:,.2f} kg' if low is not None else '근거 확인 필요')
+    if sector_reference.get('local_review'):
+        installed=sum(document['orders'].get('industry_control',[]))
+        units.metric('산업 설치 · 도로',f'{installed:,}개소 · 보류')
+    elif sector_reference.get('road_operations'):
+        road_orders=document['orders']
+        installed=sum(road_orders.get('industry_control',[]))
+        extra_days=sum(road_orders.get('road_extra',[]))
+        rental_days=sum(road_orders.get('road_rental',[]))
+        units.metric('산업 설치 · 도로 작업',f'{installed:,}개소 · {extra_days+rental_days:,}일')
+    else:
+        units.metric('신규 설치',f"{sum(sum(v) for v in document['orders'].values()):,}대/개소")
+    annual = result['tables']['연차별 재정·설치 원장']
+    if len(annual)>1:
+        st.markdown('**연도별 집행과 감축**')
+        last_month = {row['month'][:4]: row for row in document['monthly']}
+        annual_rows = []
+        for row in annual:
+            year = row['연도']
+            reduction = last_month[year]['cumulative_low_kg'][goal]
+            annual_rows.append({
+                '연도': year, '가용 예산 (원)': f"{row['가용예산_원']:,.0f}",
+                '지출 (원)': f"{row['합계지출_원']:,.0f}",
+                f'연도 말 {goal} 누적 최소 감축 (kg)': (
+                    f'{reduction:,.2f}' if reduction is not None else '근거 필요'),
+            })
+        st.table(pd.DataFrame(annual_rows).set_index('연도'))
+        st.caption('입력한 예산과 설치·가동 조건으로 계산한 값입니다. 발주와 가동 시점은 월별 실행에서 확인하세요.')
     branching=bool(document['branch_events'])
     fiscal=bool(document.get('policy_spend_limits'));v2=schema>=2;funded=schema>=3;financed=schema==4
     purpose='매칭·집행' if financed else '성과별 예산' if branching and not minimum else '재원 계정' if funded and not minimum else '지출 상한' if fiscal and not minimum else {'max_reduction':'예산 배분','min_cost':'목표 달성','evaluate':'실행 효과'}[document['request']['mode']]
@@ -404,6 +436,8 @@ def render_result(result):
         _history(context or {},'pathway_observation_chart',height=135)
     with evidence:
         with st.container(height=210,border=False):
+            if public_evidence:
+                st.dataframe(public_evidence,hide_index=True,width='stretch')
             for limitation in result['limitations']:st.write('• '+limitation)
             st.dataframe(result['inputs'],hide_index=True,width='stretch')
             st.dataframe(result['tables']['효과 발생 시점'],hide_index=True,width='stretch')

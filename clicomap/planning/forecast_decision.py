@@ -42,7 +42,11 @@ def interpret(text, previous=None, *, focus=None, criteria_stated=False):
     if criteria_stated and focus and focus['subset'] != 'all':
         f.update(event='P80' if focus['subset'] == 'P80' else 'absolute', threshold=focus['threshold'], operator=focus['operator'], basis='condition')
     if re.search(r'경보\s*기준\s*초기화', text): f = deepcopy(DEFAULT); stated = True
-    named = [rule for rule, pattern in [('point', r'점\s*예측'), ('upper', r'상한'), ('lower', r'하한')] if re.search(pattern, text)]
+    named = [rule for rule, pattern in (
+        ('point', r'점\s*예측|(?:예측|예상)\s*중심값'),
+        ('upper', r'(?<![가-힣])상한|(?:예측|구간|범위)(?:값)?\s*상한'),
+        ('lower', r'(?<![가-힣])하한|(?:예측|구간|범위)(?:값)?\s*하한'),
+    ) if re.search(pattern, text)]
     if len(named) == 1:
         f['rule'] = named[0]; stated = True
     elif len(named) > 1 and not re.search(r'비교|모두', text): issue = '경보로 삼을 점예측·상한·하한 중 하나를 알려주세요.'
@@ -87,7 +91,7 @@ def validate_replay(request):
     if not isinstance(request,dict):raise ValueError('대응 일정 조건을 확인해 주세요.')
     request=deepcopy(request)
     common={'budget_krw','rules'}
-    keys=set(request)-{'models','releases','availability','model_comparison','schedule_comparison','clock_comparison'}
+    keys=set(request)-{'models','releases','availability','model_comparison','schedule_comparison','clock_comparison','per_alert_budget_krw'}
     if 'clock_comparison' in request and request['clock_comparison']!='paired':
         raise ValueError('같은 시행안의 자료 시점 비교를 선택해 주세요.')
     if keys in (common|{'actions','allocation'},common|{'actions','allocation','funding'}):
@@ -96,6 +100,8 @@ def validate_replay(request):
         _validate_won(request['daily_cost_krw'])
     else:raise ValueError('대응 조치와 경보 기준을 확인해 주세요.')
     _validate_won(request['budget_krw'])
+    if 'per_alert_budget_krw' in request:
+        _validate_won(request['per_alert_budget_krw'])
     if 'schedule_comparison' in request and (
             request['schedule_comparison']!='combined' or not {'releases','availability'}<=request.keys()):
         raise ValueError('지급 일정과 조치별 운영일을 먼저 지정해 주세요.')
@@ -127,22 +133,32 @@ def replay_schedule(frame,event,request,rule):
     budget=inputs['budget_krw'];daily_cost=inputs['daily_cost_krw']
     ordered=frame.sort_values('date')
     actual,issued,_=flags(ordered,event,rule)
+    daily_limit=inputs.get('per_alert_budget_krw')
+    within_daily_limit=daily_limit is None or daily_cost<=daily_limit
+    eligible=issued & within_daily_limit
     max_days=budget//daily_cost if daily_cost else len(ordered)
-    served=issued & (np.cumsum(issued)<=max_days)
+    served=eligible & (np.cumsum(eligible)<=max_days)
     spend=np.cumsum(served)*daily_cost
     forecast_field={'point':'predicted','upper':'upper','lower':'lower'}[rule]
     daily=[]
     for i,row in enumerate(ordered.itertuples()):
         target=row.date.date()
+        spent=daily_cost if served[i] else 0
         daily.append(dict(date=target.isoformat(),latest_observation_date=(target-timedelta(days=row.horizon)).isoformat(),
             forecast=float(getattr(row,forecast_field)),observed=float(row.observed),observed_event=bool(actual[i]),
-            triggered=bool(issued[i]),responded=bool(served[i]),spent_krw=daily_cost if served[i] else 0,
-            remaining_krw=budget-int(spend[i]),reason='responded' if served[i] else 'budget' if issued[i] else 'rule'))
+            triggered=bool(issued[i]),responded=bool(served[i]),spent_krw=spent,
+            remaining_krw=budget-int(spend[i]),
+            reason='responded' if served[i] else 'budget' if eligible[i] else 'daily_limit' if issued[i] else 'rule'))
+        if daily_limit is not None:
+            daily[-1]['daily_budget_remaining_krw']=daily_limit-spent
     stats=dict(days=len(daily),trigger_days=int(issued.sum()),response_days=int(served.sum()),
-        budget_blocked=int((issued & ~served).sum()),spent_krw=int(served.sum())*daily_cost,
+        budget_blocked=int((eligible & ~served).sum()),spent_krw=int(served.sum())*daily_cost,
         observed_events=int(actual.sum()),events_served=int((actual & served).sum()),
-        events_missed_by_rule=int((actual & ~issued).sum()),events_missed_by_budget=int((actual & issued & ~served).sum()),
+        events_missed_by_rule=int((actual & ~issued).sum()),events_missed_by_budget=int((actual & eligible & ~served).sum()),
         non_events_served=int((~actual & served).sum()))
+    if daily_limit is not None:
+        blocked=issued & ~eligible
+        stats.update(daily_limit_blocked=int(blocked.sum()),events_missed_by_daily_limit=int((actual & blocked).sum()))
     return stats,daily
 
 
@@ -241,7 +257,7 @@ def _agreement_flags(ordered, event, actions, agreement, rules):
 
 def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None, releases=None,
                      availability=None, agreement=None, record_cash=False, action_rules=None, action_frames=None,
-                     action_horizons=None):
+                     action_horizons=None, per_alert_budget_krw=None):
     """Dispatch from the forecast and released balances, then score against observations."""
     ordered = frame.sort_values('date')
     actual, _, _ = flags(ordered, event, rule)
@@ -288,6 +304,10 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
     if availability is not None:
         for stats in by_action.values():
             stats['calendar_blocked'] = 0
+    if per_alert_budget_krw is not None:
+        _validate_won(per_alert_budget_krw)
+        for stats in by_action.values():
+            stats['daily_limit_blocked'] = 0
     top_up = funding is None or funding['top_up'] == 'shared'
     remaining = budget
     cumulative_release = 0
@@ -327,9 +347,14 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
             if action_cash is not None:
                 action_cash[key] = dict(cost_krw=cost, available_krw=available,
                                         shared_krw=available-own, dedicated_krw=own)
+                if per_alert_budget_krw is not None:
+                    action_cash[key]['daily_budget_remaining_krw'] = per_alert_budget_krw-(before-remaining)
             if mode == 'exclusive' and 'responded' in outcomes.values():
                 outcomes[key] = 'priority'
                 stats['priority_blocked'] += 1
+            elif per_alert_budget_krw is not None and before-remaining+cost > per_alert_budget_krw:
+                outcomes[key] = 'daily_limit'
+                stats['daily_limit_blocked'] += 1
             elif cost > available:
                 later = unreleased.get(key, 0) + (unreleased['shared'] if can_draw_shared else 0)
                 reason = 'release' if cost <= available+later else 'budget'
@@ -349,11 +374,13 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
         if responded:
             reason = 'responded'
         else:
-            reason = next((reason for reason in ('release','budget','calendar') if reason in outcomes.values()),'rule')
+            reason = next((reason for reason in ('daily_limit','release','budget','calendar') if reason in outcomes.values()),'rule')
         record = dict(date=day, latest_observation_date=(target-timedelta(days=row.horizon)).isoformat(),
             forecast=float(getattr(row,forecast_field)), observed=float(row.observed), observed_event=bool(actual[i]),
             triggered=triggered, responded=responded, spent_krw=before-remaining, remaining_krw=remaining,
             reason=reason, actions=outcomes)
+        if per_alert_budget_krw is not None:
+            record['daily_budget_remaining_krw'] = per_alert_budget_krw-(before-remaining)
         if action_cash is not None:
             record['action_cash'] = action_cash
         if action_values is not None:
@@ -388,6 +415,9 @@ def replay_portfolio(frame, event, budget, rule, actions, mode, *, funding=None,
     if availability is not None:
         stats.update(calendar_blocked=sum(row['reason']=='calendar' for row in daily),
                      events_missed_by_calendar=sum(row['observed_event'] and row['reason']=='calendar' for row in daily))
+    if per_alert_budget_krw is not None:
+        stats.update(daily_limit_blocked=sum(row['reason']=='daily_limit' for row in daily),
+                     events_missed_by_daily_limit=sum(row['observed_event'] and row['reason']=='daily_limit' for row in daily))
     if funding is not None:
         stats['funding_accounts'] = [dict(account=key, initial_krw=amount,
             spent_krw=amount-balances[key], remaining_krw=balances[key]) for key, amount in planned.items()]

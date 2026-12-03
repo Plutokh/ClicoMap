@@ -43,6 +43,7 @@ def render(review, edge, identity):
     from .conversation_workspace import _queue
     from .forecast_notice_funding_view import _constraints, _edge_label
     from .forecast_notice_search_view import _action_labels
+    from .forecast_record_selection import from_widget, prepare, remember
 
     settings, payment = review['settings'], review['budget_review']['payment_day']
     st.caption(f'공지 후보 {edge["case"]}번 · {_edge_label(edge)}')
@@ -61,9 +62,15 @@ def render(review, edge, identity):
     else:
         index = next(i for i, model in enumerate(models) if model['limiting'])
         if len(models) > 1:
+            key = 'notice_edge_model_' + identity
+            values = {i: model['model'] for i, model in enumerate(models)}
+            preferred = prepare(identity, 'model', key, values)
+            if preferred is not None:
+                index = preferred
             index = st.selectbox('날짜 근거를 볼 예보', range(len(models)), index=index, label_visibility='collapsed',
                                  format_func=lambda i: models[i]['label'] + (' · 목표 판정 변경' if models[i]['limiting'] else ''),
-                                 key='notice_edge_model_' + identity)
+                                 key=key, on_change=from_widget, args=(identity, 'model', key, values))
+        remember(identity, model=models[index]['model'])
         changes = models[index]['rows']
         if changes:
             years = len({row['day'][:4] for row in changes}) > 1

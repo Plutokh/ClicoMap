@@ -68,19 +68,26 @@ def render(value, budget, identity, queue):
     keys = tuple(choices)
     from clicomap.reporting.forecast_notice_cash_evidence import preferred
     from .forecast_notice_cash_view import render as render_cash
+    from .forecast_record_selection import from_widget, prepare, remember
 
     default = preferred(choices, value.get('action')) if value.get('cash') else next((key for key in keys if any(
         row['ledger']['status'] == 'notice_cancelled'
                    for row in choices[key]['models'])), keys[0])
-    action = st.segmented_control('조치', [key[1] for key in keys], default=default[1],
+    options = [key[1] for key in keys]
+    widget_key = 'notice_day_action_' + identity
+    selected = prepare(identity, 'action', widget_key, options)
+    action = st.segmented_control('조치', options, default=selected or default[1],
                                   format_func=RESPONSE_ACTIONS.get, label_visibility='collapsed',
-                                  key='notice_day_action_' + identity) or default[1]
+                                  key=widget_key, on_change=from_widget,
+                                  args=(identity, 'action', widget_key)) or default[1]
+    remember(identity, action=action)
     group = choices[day, action]
     sample = group['models'][0]['ledger']
     st.caption(f'{group["trigger"]} · {RESPONSE_RULES[group["field"]]} · 확정일 {sample["decision_day"]} · 사용 관측 {sample["as_of"]}')
-    panel = st.segmented_control('당일 근거 보기', ('예보·판정', '예약·환급', '예산 흐름'),
-                                 default='예산 흐름' if value.get('cash') else '예보·판정',
-                                 label_visibility='collapsed', key='notice_day_panel_' + identity)
+    from .forecast_record_selection import panel as select_panel
+
+    panel = select_panel(identity, '당일 근거 보기', ('예보·판정', '예약·환급', '예산 흐름'),
+                         '예산 흐름' if value.get('cash') else '예보·판정', 'notice_day_panel_' + identity)
     if panel == '예산 흐름':
         render_cash(value, group, action, budget, identity)
         return

@@ -1,5 +1,6 @@
 """Build and verify the cost, scope and operating-year record shown to users."""
 from copy import deepcopy
+from fractions import Fraction
 from math import ceil
 
 from clicomap.data_access.industrial_installation import load_reference
@@ -20,8 +21,14 @@ def _datum(label, value, unit, basis, source=''):
 
 def result(fields, question):
     case = load_reference()
-    if set(fields) - {'facility', 'species', 'hours_basis', *NUMERIC_INPUTS}:
+    if set(fields) - {'facility', 'species', 'hours_basis', 'input_transformations', *NUMERIC_INPUTS}:
         raise ValueError('방지시설 공개 근거의 입력 범위를 확인해 주세요.')
+    for row in fields.get('input_transformations', []):
+        if (set(row) != {'key', 'quote', 'previous_value', 'multiplier', 'value'}
+                or row['key'] not in NUMERIC_INPUTS or not row['quote'] or row['quote'] not in question
+                or Fraction(str(row['previous_value'])) * Fraction(row['multiplier']) != Fraction(str(row['value']))
+                or fields.get(row['key']) != row['value']):
+            raise ValueError('상대 입력의 변환 기록과 실제 적용값이 다릅니다.')
     facility = next((row for row in case['facilities'] if row['name'] == fields.get('facility')), None)
     if facility is None:
         raise ValueError('공개 기록에 있는 방지시설을 선택해 주세요.')

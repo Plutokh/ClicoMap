@@ -82,6 +82,6 @@ def summarize(before, after, saved):
             changed.append(dict(before=old, after=new,
                                 direct=_paused(saved['before'], old) != _paused(saved['after'], new)))
     before_actions, after_actions = _summaries(before['rows']), _summaries(after['rows'])
-    return dict(before=_metrics(before), after=_metrics(after), changed=changed,
+    return dict(before=_metrics(before), after=_metrics(after), changed=changed, runs={'중단 변경 전': before, '중단 변경 후': after},
                 actions=[dict(action=key, before=metrics, after=after_actions[key]) for key, metrics in before_actions.items()],
                 observed_high_days=before['observed_high_days'], closures=saved)

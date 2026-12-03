@@ -23,7 +23,7 @@ def _number(value,label,lower,upper):
 
 
 def _validate(r):
-    if not isinstance(r,dict) or set(r)!=KEYS:raise ValueError('고정 실행량 효과 계산의 입력 형식을 확인하세요.')
+    if not isinstance(r,dict) or set(r)-{'boiler_planned_quantity'}!=KEYS:raise ValueError('고정 실행량 효과 계산의 입력 형식을 확인하세요.')
     if r['mode']!='fixed_effect' or r['confirmed'] is not True or r['budget_scope']!='public_support_reserve':
         raise ValueError('고정 실행량과 공개자료·가정의 적용 범위를 확인하세요.')
     for key in ('question','region_name'):
@@ -35,7 +35,8 @@ def _validate(r):
         raise ValueError('예산 한도가 있으면0~1조원의 정수 원화 금액으로 알려주세요.')
     if not isinstance(r['goal'],str) or r['goal'] not in {*SPECIES,'all','tradeoffs'}:raise ValueError('확인할 물질 또는 전체 물질을 선택하세요.')
     if type(r['allow_mix']) is not bool:raise ValueError('동시 실행 허용 여부를 확인하세요.')
-    for key in ('bus_quantity','boiler_quantity'):
+    for key in ('bus_quantity','boiler_quantity','boiler_planned_quantity'):
+        if key not in r:continue
         if type(r[key]) is not int or not 0<=r[key]<=1_000_000:raise ValueError('실제로 계산할 대수는0~100만대 정수입니다.')
     for key in ('bus_capacity','boiler_capacity'):
         if r[key] is not None and (type(r[key]) is not int or not 0<=r[key]<=1_000_000):
@@ -64,18 +65,20 @@ def _status(values):
 def assess(material,request):
     r=deepcopy(request);_validate(r)
     q=[r['bus_quantity'],r['boiler_quantity']]
+    planned_boilers=r.get('boiler_planned_quantity')
+    quantity_bounds=[q[0],max(q[1],planned_boilers) if planned_boilers is not None else q[1]]
     # build() only needs a budget to derive *missing capacity*. In this route
     # explicit quantities supply calculation bounds, never inferred local stock.
     bridge={k:deepcopy(r[k]) for k in PORTFOLIO_KEYS}
     bridge['budget_krw']=r['budget_krw'] if r['budget_krw'] is not None else 0
-    for key,value in zip(('bus_capacity','boiler_capacity'),q):
+    for key,value in zip(('bus_capacity','boiler_capacity'),quantity_bounds):
         if bridge[key] is None:bridge[key]=value
     unused=[]
     if q[0]==0:
         for key in ('daily_km','speed_kmh','vehicle_month'):
             if bridge[key] is not None:unused.append(dict(field=key,value=deepcopy(bridge[key]),reason='지정 차량 실행량0대이므로 해당 차량 입력은 효과에 사용하지 않음'))
             bridge[key]=None
-    if q[1]==0:
+    if quantity_bounds[1]==0:
         for key in ('annual_gas_m3','reference_efficiency'):
             if bridge[key] is not None:unused.append(dict(field=key,value=deepcopy(bridge[key]),reason='지정 보일러 실행량0대이므로 해당 보일러 입력은 효과에 사용하지 않음'))
             bridge[key]=None
@@ -119,6 +122,21 @@ def assess(material,request):
 
     requested=candidate(q,'fixed_requested','사용자가 지정한 실행량')
     baseline=candidate([0,0],'fixed_baseline','추가 실행 없음 · 비교 기준')
+    candidates=[requested,baseline]
+    uptake=None
+    if planned_boilers is not None:
+        planned=candidate([q[0],planned_boilers],'fixed_original_plan','당초 보일러 계획 · 가정')
+        requested['roles']=['확인한 보일러 실행량 · 사용자 입력']
+        candidates=[requested,planned,baseline]
+        reduction_changes={}
+        for species in SPECIES:
+            original=planned['minimum_reductions'][species]
+            executed=requested['minimum_reductions'][species]
+            reduction_changes[species]=None if None in (original,executed) else executed-original
+        uptake=dict(planned_id=planned['id'],execution_id=requested['id'],
+                    boiler_change=q[1]-planned_boilers,
+                    public_cost_change_krw=requested['public_cost_krw']-planned['public_cost_krw'],
+                    minimum_reductions_change=reduction_changes)
     contributions=[]
     profiles={'bus_pm_nox':'vehicle','lng_boiler':'boiler'}
     for action,quantity in zip(actions,q):
@@ -140,12 +158,15 @@ def assess(material,request):
         '표시한 제약 판정은 입력 조건의 산술 검토이며 현장 지원자격·실제 집행 가능성·통계적 신뢰도를 검증한 판정이 아닙니다.',
         *material['catalog']['notes']])
     doc=dict(schema=1,kind='fixed_policy_effects',model=VERSION,request=r,unit_response=units,
-        candidates=[requested,baseline],requested_plan_id=requested['id'],best_ids=[],primary_pollutant=r['goal'] if r['goal'] in SPECIES else 'NOx',
+        candidates=candidates,requested_plan_id=requested['id'],best_ids=[],primary_pollutant=r['goal'] if r['goal'] in SPECIES else 'NOx',
         representative_nondominated_ids=[],comparison_trials=[],policy_contributions=contributions,
         unused_inputs=unused,source_snapshot=deepcopy(material),
         versions=dict(model=VERSION,units=UNIT_VERSION,**material['versions']),
         assessment_boundary='지정한 지원 대상 차량·가구의 직접 배출 귀속과 공공지원 예약액. 지역 내 농도/순배출·역외 전이·사회적 편익과 별도',
         conditions=conditions,policy_effect_validated=False,ambient_concentration=None,health_benefit=None,social_benefit_cost_ratio=None)
+    if uptake is not None:
+        doc['uptake_comparison']=uptake
+        conditions.append('당초 물량과 확인 실행량에 같은 기간·대당 조건을 적용했습니다. 변화는 확인 실행안에서 당초 계획안을 뺀 값입니다.')
     doc['seal']=fingerprint(doc)
     return doc
 

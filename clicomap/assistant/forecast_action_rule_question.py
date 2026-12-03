@@ -39,7 +39,7 @@ ACTION_OUTCOMES = {**MISSED_REASONS, 'responded': '대응', 'priority': '조치 
 _FIELD = r'(?P<field>점\s*예측|예상\s*값|예측\s*상한|상한)'
 _CHOICE = r'(?:\s*기준)?(?:\s*(?:으로|로|만|을|를))?'
 _MID = r'(?:\s*(?:하고|이고|그리고|쓰고|적용하고)|\s*[,，])?'
-_END = (r'(?:\s*(?:비교(?:해\s*줘(?:요)?|할래요)?|바꿔\s*줘(?:요)?|볼게요|보고\s*싶어(?:요)?|'
+_END = (r'(?:\s*(?:비교(?:해\s*줘(?:요)?|할래요)?|바꿔\s*줘(?:요)?|바꾸면\s*어때(?:요)?|볼게요|보고\s*싶어(?:요)?|'
         r'써\s*줘(?:요)?|적용해\s*줘(?:요)?))?[?!.]?')
 
 
@@ -320,7 +320,10 @@ def resolve(doc, choice):
                        action_clocks=action_clocks)
         result = replay.review(doc, **request)
         if scope['view'] == 'advance' and action_clocks is not None:
-            return advance_input.resolve(doc, result, scope['advance'], _checked_amount)
+            status, value, options = advance_input.resolve(doc, result, scope['advance'], _checked_amount)
+            if status == 'advance':
+                value = dict(value, implementation_base=result)
+            return status, value, options
         if scope['view'] == 'skill' and action_models is not None:
             return 'skill', dict(result=result), ()
         if scope['view'] == 'accuracy' and action_clocks is not None:
@@ -379,13 +382,15 @@ def _date_answer(value):
         reason = ACTION_OUTCOMES[cause]
         if cause in ('budget', 'release'):
             reason = f'집행 가능액 {side["available"]:,}원이 하루 비용 {evidence["cost"]:,}원보다 적었습니다'
+        if cause == 'daily_limit':
+            reason = f'당일 한도 잔액 {side["daily_available"]:,}원이 하루 비용 {evidence["cost"]:,}원보다 적었습니다'
         change = '추가됐습니다' if after['status'] == 'responded' else '빠졌습니다'
         clocks = (f'마지막 관측은 {before["as_of"]} → {after["as_of"]}입니다. '
                   if result.get('action_clocks') is not None else '')
         lines.append(f'{RESPONSE_ACTIONS[action]} 조치가 {change}. 발동 기준은 {evidence["trigger"]}입니다. '
                      f'공통에서 조치별로 바꾸면 {date_signal(before)} → {date_signal(after)}입니다. '
                      + clocks
-                     + (reason + '.' if cause in ('budget', 'release') else f'미대응 판정은 {reason}입니다.'))
+                     + (reason + '.' if cause in ('budget', 'release', 'daily_limit') else f'미대응 판정은 {reason}입니다.'))
     return ' '.join(lines)
 
 

@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from clicomap.reporting.municipal_brief import validate,REFERENCES
 from clicomap.reporting.adaptive_results import build,STATUS_LABELS
-from clicomap.reporting.policy_portfolio import number
+from clicomap.reporting.policy_portfolio import UPTAKE_TITLE,number
 from .municipal_result_board import _heading,_line
 from .theme import palette,style_fig
 
@@ -19,8 +19,41 @@ def _display(value):
     return str(value)
 
 
-def _table(rows,*,height=None,row_height=None):
-    if rows:st.dataframe(pd.DataFrame([{k:_display(v) for k,v in row.items()} for row in rows]),hide_index=True,width='stretch',height=height or 'auto',row_height=row_height or (22 if height else None))
+def _table(rows,*,height=None,row_height=None,column_config=None):
+    if not rows:
+        return
+    if height is not None:
+        row_height = row_height or 22
+        # Allow the grid to size short tables itself. Reserve room for its header and borders.
+        if len(rows) * row_height + 40 <= height:
+            height = None
+    data = pd.DataFrame([{key: _display(value) for key, value in row.items()} for row in rows])
+    st.dataframe(data, hide_index=True, width='stretch', height=height or 'auto', row_height=row_height,
+                 column_config=column_config)
+
+
+def render_portfolio_summary(plan, request, pollutant, low, high, *, quantity_label='추천 대수 / 후보 상한'):
+    effect_label = f'{pollutant} 순감축 추정'
+    if low is None or high is None:
+        estimate, basis = '전체 효과 미산정', '효과를 확인할 근거가 필요합니다.'
+    elif low == high:
+        estimate, basis = f'{number(low)} t', '평가 기간 누적 · 계산에 적용한 가정 기준'
+    else:
+        effect_label += ' 범위'
+        estimate, basis = f'{number(low)} ~ {number(high)} t', '평가 기간 누적 · 가정별 최솟값~최댓값'
+    quantities = []
+    for label, amount, key in zip(('경유버스 저감장치', 'LNG 보일러'), plan['quantities'],
+                                  ('bus_capacity', 'boiler_capacity')):
+        cap = request.get(key)
+        limit = f'{cap:,}대' if cap is not None else '상한 미입력'
+        quantities.append(f'<span>{label} <strong>{amount:,}대 / {limit}</strong></span>')
+    st.html(
+        '<dl class="cw-portfolio-outcome" aria-label="우선 검토안 요약">'
+        f'<div><dt>{escape(effect_label)}</dt><dd><strong>{escape(estimate)}</strong>'
+        f'<small>{escape(basis)}</small></dd></div>'
+        f'<div><dt>{escape(quantity_label)}</dt><dd class="cw-portfolio-quantities">'
+        + ''.join(quantities) + '</dd></div></dl>'
+    )
 
 
 def _lineage(review):
@@ -41,39 +74,76 @@ def _lineage(review):
     if proposals:
         with st.expander('AI가 제시한 원문·값의 대조 기록'):
             _table([dict(필드=p.get('key',''),원문=p.get('quote',''),제시값=p.get('value'),
-                대조결과={'accepted':'원문 대조 통과','ignored':'적용하지 않음','rejected':'대조 불일치'}.get(p.get('status'),p.get('status','')),
+                대조결과={'accepted':'원문 대조 통과','ignored':'적용하지 않음','rejected':'대조 불일치',
+                      'omitted':'AI가 입력을 누락함'}.get(p.get('status'),p.get('status','')),
                 이유=p.get('reason','')) for p in proposals])
 
 
-def render(review,*,compact=False,open_tradeoff=None):
+def render(review,*,compact=False,open_tradeoff=None,emission_scope=None,open_policy=None):
     validate(review);b=build(review);p=palette();result=review['result'];doc=result['document'];descriptor=b['purpose']
     fixed=b['fixed'];portfolio=result['kind']=='portfolio'
+    uptake=result['tables'].get(UPTAKE_TITLE)
     effect_lookup={(r['plan_id'],r['pollutant']):r for r in b['effects']}
-    def show(rows):_table(rows,height=130 if compact else None)
+    focus=next((r for r in b['allocation_rows'] if r['focused']),None)
+    portfolio_summary=(doc.get('kind')=='municipal_policy_portfolio' and focus is not None
+                       and focus['quantities'] is not None)
+    def show(rows,**options):_table(rows,height=130 if compact else None,**options)
+    def selection_basis():
+        from clicomap.reporting.portfolio_selection import explain
+
+        detail=explain(result)
+        if not detail:
+            st.caption('목표·제약 판정에서 선택한 대안과 비교한 후보를 확인할 수 있습니다.')
+            return
+        show([{'사업': row['name'],'실행 대수':row['quantity'],'대당 지원액 (원)':row['unit_cost'],
+               '배분액 (원)':row['cost'],detail['primary']+' 기여 (kg)':row['contribution_kg'],
+               '추가 실행 조건':' · '.join(detail['constraints'][row['id']]) or '대안 간 효율·제약 비교'}
+              for row in detail['rows']])
+        st.caption(f"예산 잔액 {detail['remaining']:,}원 · 같은 가정에서 각 사업의 감축 기여를 합산했습니다.")
+    def other_policies():
+        from clicomap.assistant.portfolio_options import options
+
+        for index,plan in enumerate(options(result)):
+            label,action=st.columns([5,2],vertical_alignment='center')
+            label.markdown('**'+plan['name']+'** · '+plan['output'])
+            label.caption(plan['needs'])
+            if open_policy:
+                action.button('검토하기',key=f'cw_policy_option_{index}_{result["seal"][:12]}',
+                              on_click=open_policy,args=(plan['question'],),width='stretch')
     def allocation():
         if not compact:_heading('A','지정 실행안의 비용·제약' if fixed else '예산·목표에 따른 실행 대안',descriptor['lead_note'])
+        effect_column = b['primary']+(' 순감축 추정 하한 (t)' if portfolio else ' 순감축 추정 (t)')
+        effect_help = '비교한 가정 중 가장 작은 순감축 추정치입니다.' if portfolio else '입력한 가정으로 계산한 순감축 추정치입니다.'
+        column_config = {effect_column: st.column_config.TextColumn(help=effect_help)}
         rows=[]
         for r in b['allocation_rows']:
             effect=effect_lookup.get((r['id'],b['primary']),{})
-            rows.append(dict(대안=r['label'],실행계획=r['quantity_text'],**{'지원예약액_만원' if portfolio else '총지출_만원':'근거 필요' if r['cost_krw'] is None else number(r['cost_krw']/10000)},
+            rows.append(dict(대안=r['label'],**{effect_column:number(effect.get('minimum_tonnes'))},
+                실행계획=r['quantity_text'],
+                **{'지원예약액_만원' if portfolio else '총지출_만원':'근거 필요' if r['cost_krw'] is None else number(r['cost_krw']/10000)},
                 예산잔액_만원='한도 미입력' if r['remaining_budget_krw'] is None else number(r['remaining_budget_krw']/10000),
-                **{b['primary']+'_최소_t':_display(effect.get('minimum_tonnes'))},제약=STATUS_LABELS.get(r['status'],r['status']),
+                제약=STATUS_LABELS.get(r['status'],r['status']),
                 표시='지정한 실행량' if r['requested'] else '우선 검토안' if r['focused'] else '비교안'))
         def target_table(rows):
-            show([dict(대안=r['plan'],제약=r['constraint'],기준='미설정' if r['status']=='not_set' and r['required'] is None else r['required'],
+            show([dict(대안=r['plan'],제약='별도 최소 감축 기준' if r['constraint']=='물질별 최소 목표' else r['constraint'],
+                **{'적용 기준':'미설정' if r['status']=='not_set' and r['required'] is None else r['required']},
                 계산값=r['calculated'],단위=r['unit'],판정=STATUS_LABELS.get(r['status'],r['status']),설명=r['note']) for r in rows])
         if compact:
             target=descriptor['purpose']=='target'
             choices=['우선안 목표','실행 대안','모든 목표·제약'] if target else ['실행 대안','목표·제약 판정']
+            if portfolio:
+                choices.extend(('배분 근거','다른 사업 검토'))
             for tab,label in zip(st.tabs(choices,key='cw_allocation_tabs_'+result['seal'],default=choices[0]),choices):
                 with tab:
-                    if label=='실행 대안':show(rows)
+                    if label=='실행 대안':show(rows,column_config=column_config)
+                    elif label=='배분 근거':selection_basis()
+                    elif label=='다른 사업 검토':other_policies()
                     elif label=='우선안 목표':
                         focused=[r for r in b['target_rows'] if r['plan_id']==b['focus_id']] or b['target_rows']
                         target_table(sorted(focused,key=lambda r:not ('순감축' in r['constraint'] and r['status']!='not_set')))
                     else:target_table(b['target_rows'])
             return
-        show(rows)
+        show(rows,column_config=column_config)
         st.caption('비용 범위: '+('공공지원금 합계 + 표시된 유지관리 예약액. 실제 총사업비·지자체 자체재원·사회적 B/C와 별도입니다.' if portfolio else '초기비·운영비의 총지출. 순현재비용과 사회적 B/C를 구분합니다.'))
         if fixed:st.caption('지정 수량을 고정했습니다. 예산·상한을 넘더라도 수량을 줄이거나 다른 정책으로 바꾸지 않습니다.')
         if b['target_rows']:
@@ -128,7 +198,6 @@ def render(review,*,compact=False,open_tradeoff=None):
     def physics():
         if not compact:
             _heading('C','무엇을 계산했는지 확인','실행량·기간·활동량·계수·유지 범위')
-        focus=next((r for r in b['allocation_rows'] if r['focused']),None)
         if focus:
             effect=effect_lookup.get((focus['id'],b['primary']),{})
             minimum,maximum=effect.get('minimum_tonnes'),effect.get('maximum_tonnes')
@@ -200,16 +269,63 @@ def render(review,*,compact=False,open_tradeoff=None):
     panels=dict(allocation=allocation,effects=effects,physics=physics,history=history,evidence=evidence)
     if compact:
         with st.container(key='cw_adaptive_board'):
+            pair_fields = result.get('adapter_request',{}).get('fields',{})
+            species = pair_fields.get('joint_review_species','').split('|')
+            short_pair = pair_fields.get('short_pair_scope')=='road_industry_v1' and 1<len(species)<=4
+            board_title = UPTAKE_TITLE if uptake else '단기 정책의 직접 배출과 비용' if short_pair else descriptor['title']
             if open_tradeoff:
                 title, choice = st.columns([3, 2], vertical_alignment='center')
-                title.subheader(b['region']+' · '+descriptor['title'])
+                title.subheader(b['region']+' · '+board_title)
                 choice.button('감축·비용 비교', on_click=open_tradeoff, key='cw_open_policy_tradeoff')
             else:
-                st.subheader(b['region']+' · '+descriptor['title'])
+                st.subheader(b['region']+' · '+board_title)
             status=next((STATUS_LABELS.get(r['status'],r['status']) for r in b['allocation_rows'] if r['focused']),'대안별 조건 확인')
-            st.caption(b['period']+' · '+b['headline']+' · '+status+' · '+('지정 물량 유지' if fixed else '입력 후보 안의 조건부 비교'))
-            with st.container(key='cw_compact_summary'):
-                for col,(label,value,note) in zip(st.columns(len(b['tiles'])),b['tiles']):col.metric(label,value,help=note+' · '+value)
+            if short_pair:
+                from clicomap.reporting.short_comparison import overview
+                from clicomap.assistant.short_comparison import money_text
+
+                condition = doc['request']
+                cap = condition['budget_million']
+                st.caption(f"{b['period']} · {condition['days']}일 · CAPSS {condition['base_year']}년 · "
+                           f"총지출 한도 {money_text(cap) if cap is not None else '미설정'} · 입력 조건에 따른 감축 추정")
+                with st.container(key='cw_short_pair'):
+                    rows = overview(doc,species)
+                    heading = ''.join('<th scope="col">'+escape(key)+'</th>' for key in rows[0])
+                    body = ''.join('<tr>'+''.join('<td>'+escape(value)+'</td>' for value in row.values())+'</tr>' for row in rows)
+                    st.html('<table style="width:100%"><thead><tr>'+heading+'</tr></thead><tbody>'+body+'</tbody></table>')
+            elif uptake:
+                stage=next((row['value'] for row in result['inputs'] if row['label']=='확인한 보일러 실행량의 근거'),'사용자 확인 실행 조건')
+                st.caption(b['period']+' · '+stage)
+                _table([{'항목':row['항목'], '단위':row['단위'], '당초 계획':row['당초계획'],
+                         '확인 실행':row['확인실행'], '변화':row['변화']} for row in uptake],row_height=22)
+                st.caption('변화는 확인 실행안에서 당초 계획안을 뺀 값입니다. 순감축이 음수이면 해당 안에서 배출이 증가합니다.')
+            elif portfolio_summary:
+                st.caption(b['period']+' · '+status+' · 입력 후보 안의 조건부 비교')
+                effect = effect_lookup.get((focus['id'],b['primary']),{})
+                render_portfolio_summary(focus,doc['request'],b['primary'],
+                                         effect.get('minimum_tonnes'),effect.get('maximum_tonnes'))
+            else:
+                st.caption(b['period']+' · '+b['headline']+' · '+status+' · '+('지정 물량 유지' if fixed else '입력 후보 안의 조건부 비교'))
+            tiles = b['tiles']
+            if portfolio_summary:
+                summarized = {'실행량', '평가할 실행량', b['primary']+' 조건부 순감축'}
+                tiles = [tile for tile in tiles if tile[0] not in summarized]
+            if emission_scope:
+                from clicomap.reporting.emission_review import rows as reviewed_emissions
+                from clicomap.reporting.worked_model import _n
+
+                focus = []
+                entries = reviewed_emissions(result,emission_scope)[:2]
+                for entry in entries:
+                    name = (entry['name']+' · ' if len(emission_scope['ids'])>1 else '')+entry['pollutant']
+                    mass = entry['reduction_tonnes']
+                    focus.append((name+' 직접 감축', '산정 보류' if mass is None else f'{_n(mass, 6)} t', entry['reason']))
+                species = tuple(entry['pollutant']+' ' for entry in entries)
+                remaining = [tile for tile in tiles if not tile[0].startswith(species) and tile[1]!='실행량 미연결']
+                tiles = [*focus,*remaining[:max(0, len(tiles)-len(focus))]]
+            if not (short_pair or uptake):
+                with st.container(key='cw_compact_summary'):
+                    for col,(label,value,note) in zip(st.columns(len(tiles)),tiles):col.metric(label,value,help=note+' · '+value)
             labels=dict(allocation='목표 달성' if descriptor['purpose']=='target' else '실행 대안',effects='공동 물질',physics='계산 조건',history='과거 관측',evidence='근거·가정')
             order=descriptor['panels']
             tabs=st.tabs([labels[key] for key in order]+['비용·효과 그래프'],key='cw_adaptive_tabs_'+result['seal'],default=labels[order[0]])

@@ -39,6 +39,7 @@ pydeck==0.9.3
 Pygments==2.21.0
 pyogrio==0.13.0
 pyproj==3.8.0
+pypdf==7.2.0
 pytest==9.1.1
 python-calamine==0.8.2
 python-dateutil==2.9.0.post0

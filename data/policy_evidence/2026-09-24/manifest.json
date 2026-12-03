@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "name": "catalog.json",
+      "sha256": "05a2de9e598225ee26b139e4e3a49b1321140e6494d3ed3231800b939bfc45ec"
+    },
+    {
+      "name": "cases.csv",
+      "sha256": "83feaae00006138c05edc2e6524403067181c9090565ec63ab4b7a158b971aa3"
+    },
+    {
+      "name": "effects.csv",
+      "sha256": "9a2d75c8aa6d8c1cfdefd58cd409ecf8aa1c608d23f3e2013108a4f890686cd9"
+    },
+    {
+      "name": "sources.csv",
+      "sha256": "da04f6a1406f99cc1f52ad635de93ba9acce71ced318ce55445ec04225a48db5"
+    },
+    {
+      "name": "evidence_flat.csv",
+      "sha256": "98fb91f9d02ade8595e8169655c934daa3ae11be359be89f67630af65c0e9943"
+    },
+    {
+      "name": "validation.json",
+      "sha256": "dbd228fb905160386feb2c79942457c5d7d1f29e2f2f55de317e70092c609f91"
+    }
+  ]
+}

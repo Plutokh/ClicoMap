@@ -1,4 +1,7 @@
 """Translate a dated observation comparison into user-facing evidence."""
+from datetime import date
+from math import fsum
+import re
 from statistics import fmean
 
 from clicomap.data_access import cheongju_incinerator as data
@@ -8,13 +11,60 @@ from clicomap.data_access import cheongju_incinerator_annual as annual_data
 DAILY_TABLE = '청주 소각로 일별 공개 기록'
 PAIR_TABLE = '청주 두 소각로의 같은 날 비교'
 PAIR_DAYS_TABLE = '청주 요청 물질의 날짜별 대조'
+MONTH_TABLE = '청주 월별 유효 날짜와 호기 평균'
 COVERAGE_TABLE = '청주 소각로별 자료 범위'
 ANNUAL_TABLE = '청주 두 소각로의 연간 처리량·유지관리비'
+SENSITIVITY_TABLE = '처리량 0톤을 포함·제외한 평균'
+MEASURE_COLUMNS = dict(zip(data.MEASURES, ('NOx_ppm','SOx_ppm','HCl_ppm','CO_ppm','먼지_mg_m3'), strict=True))
+KEEP_DUST_UNIT = re.compile(r'(?:PM\s*(?:2\s*\.?\s*5|10)|초미세먼지)(?:으?로)?\s*(?:바꾸지|변환하지|환산하지)\s*(?:말|않)',re.I)
 LIMIT = ('굴뚝 농도 차이는 같은 날짜의 관측입니다. 배출량을 구하려면 같은 시간의 배출가스 유량과 가동시간이 필요합니다. '
          '정책 감축량이나 비용효과는 시행일·운영일지·실제 지출과 비교 기준을 대조한 뒤 평가할 수 있습니다.')
 ANNUAL_LIMIT = ('전국 폐기물 통계의 유지관리비는 두 소각로를 합한 연간 명목 금액입니다. '
                 '톤당 비용은 같은 연도의 유지관리비를 처리량으로 나눴습니다. 호기별·일별 비용과 가동 조정 추가 지출에는 별도 장부가 필요합니다.')
 PERMIT_LIMIT = '2021년의 시설명과 허가일 표기가 이후 원표와 달라, 2022년 이후와의 증감 계산에서 제외했습니다.'
+
+
+def matched_days(days, furnaces, *, keep_zero_tonnes=False):
+    statuses = (data.OBSERVED, data.ZERO_THROUGHPUT) if keep_zero_tonnes else (data.OBSERVED,)
+    by_date = {}
+    for row in days:
+        if row['status'] in statuses:
+            by_date.setdefault(row['date'], {})[row['furnace']] = row
+    return {day:rows for day,rows in by_date.items() if all(name in rows for name in furnaces)}
+
+
+def zero_throughput_sensitivity(days, selection):
+    measure, furnaces = selection['measure'], selection['furnaces']
+    unit = data.MEASURES[measure][1]
+    included = list(matched_days(days, furnaces, keep_zero_tonnes=True).values())
+    excluded = [rows for rows in included if all(rows[name]['status'] == data.OBSERVED for name in furnaces)]
+    summary = []
+    for name in furnaces:
+        total, filtered = (fsum(rows[name][measure] for rows in group) for group in (included, excluded))
+        original_average = total / len(included) if included else None
+        filtered_average = filtered / len(excluded) if excluded else None
+        summary.append(dict(호기=name, 단위=unit,
+                            원값_포함_일수=len(included), 원값_합계=total, 원값_포함_평균=original_average,
+                            제외_후_일수=len(excluded), 제외_후_합계=filtered, 제외_후_평균=filtered_average,
+                            평균_변화=filtered_average-original_average if excluded else None))
+    return summary
+
+
+def monthly_rows(days, selection):
+    """Compare each month on its own intersection of reported dates."""
+    furnaces, key = selection['furnaces'], selection['measure']
+    first, last = (date.fromisoformat(selection[edge]) for edge in ('start', 'end'))
+    if first.year*12+first.month+1 != last.year*12+last.month:
+        raise ValueError('월별 비교에는 이어지는 두 달이 필요합니다.')
+    matched = matched_days(days, furnaces)
+    result = []
+    for month in (first.isoformat()[:7], last.isoformat()[:7]):
+        eligible = [values for day,values in matched.items() if day[:7]==month]
+        for furnace in furnaces:
+            values = [row[furnace][key] for row in eligible]
+            result.append(dict(월=month, 호기=furnace, 유효_일수=len(values),
+                               평균=round(fmean(values), 3) if values else None, 단위=data.MEASURES[key][1]))
+    return result
 
 
 def review(selection):
@@ -67,6 +117,27 @@ def review(selection):
                            NOx_ppm=row['nox_ppm'], SOx_ppm=row['sox_ppm'], HCl_ppm=row['hcl_ppm'],
                            CO_ppm=row['co_ppm'], 먼지_mg_m3=row['dust_mg_m3']) for row in evidence['days']],
     }
+    if selection.get('show_daily_values') and any(row['recorded_days'] for row in coverage):
+        summary.append('일별 표에는 처리량과 공표된 농도 5종, 각 날짜의 자료 상태를 표시합니다.')
+    if selection.get('compare_months'):
+        tables[MONTH_TABLE] = monthly_rows(evidence['days'], selection)
+        by_month = {row['월']: row['유효_일수'] for row in tables[MONTH_TABLE]}
+        monthly = []
+        for month, count in by_month.items():
+            rows = [row for row in tables[MONTH_TABLE] if row['월']==month and row['평균'] is not None]
+            values = ' · '.join(f"{row['호기']} {row['평균']:g}" for row in rows)
+            monthly.append(f'{month} {count}일 · {values} {unit}' if count else f'{month} 유효 날짜 없음')
+        summary[:1] = [f"{label} 월별 평균입니다. {' / '.join(monthly)}."]
+    if selection.get('zero_sensitivity'):
+        scope = zero_throughput_sensitivity(evidence['days'], selection)
+        tables[SENSITIVITY_TABLE] = scope
+        original, filtered = scope[0]['원값_포함_일수'], scope[0]['제외_후_일수']
+        if original and filtered:
+            values = ' · '.join(f"{row['호기']} {row['원값_포함_평균']:g} → {row['제외_후_평균']:g} {unit}" for row in scope)
+            note = ' 0톤으로 제외할 날짜가 없어 평균은 같습니다.' if original == filtered else ''
+            summary[:1] = [f'원값을 포함한 {original}일과 처리량 0톤을 제외한 {filtered}일의 {label} 평균입니다. {values}.{note}']
+        elif original:
+            summary.insert(0, f'원값 {original}일을 확인했습니다. 처리량 0톤을 제외하면 같은 기준으로 평균을 구할 날이 없습니다.')
     if measures and tuple(selection['furnaces']) == data.FURNACES:
         by_date = {}
         for row in evidence['days']:

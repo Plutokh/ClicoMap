@@ -65,6 +65,15 @@ def _segments(text):
         offset = boundary.end() if boundary else end
 
 
+def weekday_sources(text):
+    scopes = {match.end():match.start() for match in SCOPE.finditer(text)}
+    for key,offset,tail in _segments(text):
+        for match in WEEK.finditer(tail):
+            if not re.match(NEGATIVE,tail[match.end():]):
+                first = scopes.get(offset,offset+match.start())
+                yield key,_weekdays(match['days']),text[first:offset+match.end()]
+
+
 def extract_calendar(text):
     masked = list(text)
     edits = []

@@ -54,6 +54,18 @@ def _side(indices, labels):
     return labels[indices[0]] + (f' 외 {len(indices) - 1}개' if len(indices) > 1 else '')
 
 
+def _case(rows, identity, key, label, container=st):
+    from .forecast_record_selection import from_widget, prepare, remember
+
+    values = {i: row['index'] for i, row in enumerate(rows)}
+    preferred = prepare(identity, 'case', key, values)
+    selected = container.selectbox(label, tuple(values), index=preferred if preferred is not None else 0,
+        format_func=lambda i: case_label(rows[i]), label_visibility='collapsed', key=key,
+        on_change=from_widget, args=(identity, 'case', key, values))
+    remember(identity, case=values[selected])
+    return selected
+
+
 def render(doc, scope, context, identity, resolver, queue):
     st.caption(context)
     status, value, choices = resolve(doc, scope, resolver)
@@ -83,13 +95,13 @@ def render(doc, scope, context, identity, resolver, queue):
             panels = ('현재 배수', '전환점', '예보별', '날짜·비용', '놓친 농도')
             default = ('놓친 농도' if scope.get('missed_peak') else '날짜·비용' if scope.get('compare_notice_dates')
                        else '전환점' if scope.get('switches') else panels[0])
-            panel = st.segmented_control('공지 후보 부담 보기', panels, default=default, label_visibility='collapsed',
-                                         key='notice_weight_panel_' + identity) or default
+            from .forecast_record_selection import panel as select_panel
+
+            panel = select_panel(identity, '공지 후보 부담 보기', panels, default, 'notice_weight_panel_' + identity)
         if panel == '놓친 농도':
             rows = value['eligible']
             chooser, drill = st.columns([3, 2], vertical_alignment='center')
-            selected = chooser.selectbox('농도를 비교할 공지일 조합', range(len(rows)), format_func=lambda i: case_label(rows[i]),
-                                         label_visibility='collapsed', key='notice_weight_peak_case_' + identity)
+            selected = _case(rows, identity, 'notice_weight_peak_case_' + identity, '농도를 비교할 공지일 조합', chooser)
             drill.button('날짜 근거', on_click=queue, args=(f'후보 {rows[selected]["index"]}번 날짜 근거',),
                          key='notice_weight_peak_drill_' + identity)
             _table([{'예보': _model(row['model']), '미대응일': row['missed'], '놓친 최고 농도': peak_label(row)}
@@ -108,8 +120,7 @@ def render(doc, scope, context, identity, resolver, queue):
                 st.info('검토한 배수 범위에서 최저 점수인 공지일 조합은 바뀌지 않습니다.')
         elif panel == '예보별':
             rows = value['eligible']
-            selected = st.selectbox('확인할 공지일 조합', range(len(rows)), format_func=lambda i: _dates(rows[i], years),
-                                    label_visibility='collapsed', key='notice_weight_case_' + identity)
+            selected = _case(rows, identity, 'notice_weight_case_' + identity, '확인할 공지일 조합')
             _table([{'예보': _model(row['model']), '미대응 / 기준 밖': f'{row["missed"]}일 / {row["ordinary"]}일',
                      '집행액': _won(row['spending'])} for row in rows[selected]['forecasts']],
                    label='선택한 공지일 조합의 예보별 대응과 집행액')

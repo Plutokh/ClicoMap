@@ -1,30 +1,17 @@
 """Show one fixed, answer-blind forecast trial and its first actual external reply."""
 import csv
-from hashlib import sha256
 from io import StringIO
-import json
-from pathlib import Path
 
 import plotly.graph_objects as go
 import streamlit as st
 
+from clicomap.data_access.forecast_reply_archive import LABELS, load as load_archive
 from .theme import style_fig
-
-
-DATA = Path(__file__).resolve().parents[2]/'data/model_comparison/2026-11-11'
-LABELS = {'chatgpt_web': 'ChatGPT 웹 Default', 'timestral_pm': 'Timestral 28M 단독', 'persistence': '직전 관측 유지'}
 
 
 @st.cache_data(show_spinner=False)
 def load():
-    manifest = json.loads((DATA/'manifest.json').read_text(encoding='utf-8'))
-    bodies = {name: (DATA/name).read_text(encoding='utf-8') for name in manifest}
-    if any(sha256(body.encode()).hexdigest() != manifest[name] for name, body in bodies.items()):
-        raise ValueError('보관한 외부 답안과 비교 자료의 식별값을 확인하지 못했습니다.')
-    return dict(packet=json.loads(bodies['input-packet.json']), truth=json.loads(bodies['scoring-key.json']),
-                replies=json.loads(bodies['external-replies.json']), report=json.loads(bodies['comparison.json']),
-                protocol=json.loads(bodies['protocol.json']), receipt=json.loads(bodies['chatgpt-receipt.json']),
-                downloads=bodies)
+    return load_archive()
 
 
 def case_rows(evidence):

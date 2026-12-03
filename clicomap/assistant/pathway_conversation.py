@@ -16,13 +16,14 @@ FEATURES={
  '목표·불확실성':r'마감|중간\s*목표|누적|저조|확률|기대값|효과.*범위|부족|목표.*불가능|저하|현재가치|단가.*(?:오르|올라|인하|내려)|가격표|B/C'
 }
 STRONG=r'년차|연차별|첫해|첫\s*해|둘째|셋째|천천히|단계적|이월|불용|매몰|잔존|시나리오\s*트리|성과.*확인|시범|예산.*삭감|효과.*시차|기간별\s*실행계획'
-DYNAMIC=(r'수명|반복.{0,6}운영비|참여율|신청률|접속률|납품|인허가|시운전|준공|정기보수|영농철|성수기|방학|동절기|'
+DYNAMIC=(r'수명|반복.{0,6}운영비|참여율|신청률|접속률|납품(?!사|업체|처)|인허가|시운전|준공|정기보수|영농철|성수기|방학|동절기|'
  r'연말|마감일|중간.{0,5}목표|상반기.*하반기|같은.{0,8}(?:굴뚝|배출원)|감축량.{0,8}겹치|'
  r'월별.{0,8}(?:사용량|실적|가동)|계절.{0,8}(?:사용|지출)|설치까지.{0,8}개월|공사가?.{0,5}개월|'
- r'효과.{0,20}(?:지연|나타|안정|올라|개선|늦)|성과.{0,10}올라|기존.*(?:유지|추가|신규)|이미.*(?:설치|샀|발주)|'
+ r'효과.{0,20}(?:지연|나타|안정|올라|개선|늦)|성과.{0,10}올라|이미.*(?:설치|샀|발주)|'
  r'다음\s*연도|예산.{0,10}(?:모아서|나중)|시점|기간.*다르|지속.*기간|전기료.*오르|연료비.*상승|'
  r'단가.*(?:상승|내려|오르|올라)|가격표|현재가치|관측값|월\s*\d+\s*곳|실제\s*적격|운영률|가동률|'
  r'매년|해마다|분기마다|참여.{0,8}(?:저조|절반)|유지관리비|고장|폐기|난방기|추가\s*선석|병행')
+_EXISTING_AND_NEW = re.compile(r'기존.*(?:유지|추가|신규)')
 OPEN='기간별 실행계획 열기'
 
 
@@ -34,6 +35,12 @@ def includes_other_policy(text):
 def features(text):return [name for name,pattern in FEATURES.items() if re.search(pattern,text,re.I)]
 
 def recognizes(text):
+    from .target_basis import framed_targets,mask_goal_spans
+    from .voc_intake import compares_materials
+
+    text=mask_goal_spans(text,(span for _,span,_,_ in framed_targets(text)))
+    if _EXISTING_AND_NEW.search(text) and not compares_materials(text):
+        return True
     f=features(text)
     return bool(re.search(STRONG+'|'+DYNAMIC+r'|지출\s*상한|월\s*고정\s*(?:관리비|운영비)|용도별\s*(?:예산|교부금)|전용\s*교부금|계정별\s*재원',text,re.I) or len(f)>=3 and re.search(r'사업|정책|설비|집진|항만|보일러|버스|농가|음식점|청소|조리매연|장치',text))
 
@@ -75,6 +82,12 @@ def public_focus(draft,text):
     return current
 
 def try_respond(state,text,resources,*,today,use_llm=False,config=None):
+    from . import pathway_order_windows as support_calendar
+    from . import pathway_objective_intake as objectives
+    from .pathway_edits import try_saved_financing_followup
+
+    saved_edit=try_saved_financing_followup(state,text,use_llm=use_llm,config=config,today=today,regions=resources.get('regions',()))
+    if saved_edit is not None:return saved_edit
     from .pathway_financing_edit import try_respond as financing_edit
     financing=financing_edit(state,text)
     if financing is not None:return financing
@@ -88,13 +101,30 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
     performance=performance_edit(state,text)
     if performance is not None:return performance
     from .pathway_edits import try_edit
-    edited=try_edit(state,text,use_llm=use_llm,config=config)
+    edited=try_edit(state,text,use_llm=use_llm,config=config,today=today)
     if edited is not None:return edited
     old=state or {};active=old.get('route')=='pathway'
     if re.search(r'새\s*질문|처음부터',text) and not recognizes(text):return None
-    if not active and text!=OPEN and not recognizes(text):return None
+    prior_window=old.get('fields',{}).get('pathway_draft',{}).get('support_window') if active else None
+    if not active and text!=OPEN and not recognizes(text) and not support_calendar.recognizes(text):return None
     from .conversation import new_state
     from .conversation_parse import local
+    from .conversation_state import retain_turn
+    from .provider import ProviderError
+
+    window_extraction=None
+    try:
+        window_items=support_calendar.proposals(text,prior_window)
+        window_extraction=support_calendar.verify(text,window_items,config if use_llm else None)
+    except ValueError as error:
+        if not active:
+            hold=new_state();hold['route']='pathway'
+        else:hold=old
+        answer=retain_turn(hold,text,str(error))
+        answer['clarification']=dict(prompt=str(error),choices=[],reason='발주 가능 월과 운영 조건을 확인합니다.')
+        if isinstance(error,ProviderError):
+            answer['extraction']=dict(message=text,interpreter='llm_rejected',failure_code=error.code,ai_updates={},applied_fields={})
+        return answer
     s=deepcopy(old or new_state());prior=s.get('result')
     archive_result(s)
     fresh=bool(re.search(r'새\s*질문|처음부터',text))
@@ -108,6 +138,8 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
     _,patch,issues=local(''.join(period_text),resources.get('regions',[]))
     previous_fields=s.get('fields',{})
     draft=deepcopy(previous_fields.get('pathway_draft',{}));draft.setdefault('annual_budgets',{});draft['annual_budgets'].update(inputs['annual_budgets'])
+    for item in window_items:
+        draft[item['key']]=item['value']
     for source,target in [('region','region'),('years','years'),('portfolio_goal','goal'),('primary_pollutant','goal')]:
         if source in previous_fields and target not in draft:draft[target]=previous_fields[source]
     draft.setdefault('timing',{});draft['timing'].update(inputs['timing'])
@@ -128,6 +160,17 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
         draft['input_issues']=['평가 연수 밖의 연차 예산이 있습니다. 평가 기간과 예산을 맞춰주세요.']
     from .pathway_intake import merge,apply as apply_conditions
     draft=merge(draft,text)
+    start_match=re.search(r'(20\d{2})\s*년\s*(?:(\d{1,2})\s*월)?\s*(?:부터|시작)',text)
+    if start_match and (not draft.get('start') or re.search(r'(?:계획|평가)\s*시작|시작\s*월',text)):
+        month=int(start_match[2] or 1)
+        if 1<=month<=12:draft['start']=f'{start_match[1]}-{month:02d}'
+    had_objective_question=bool(draft.get('objective_pending'))
+    objectives.stage(draft,text)
+    draft.pop('objective_pending',None)
+    objective_plan=None
+    try:objective_plan=objectives.inspect(draft)
+    except objectives.ObjectiveInputError as error:
+        draft['objective_pending']=dict(prompt=str(error),choices=error.choices,index=error.index)
     focus=public_focus(draft,text)
     if focus:draft['public_focus']=focus
     from .pathway_edits import PUBLIC
@@ -141,7 +184,8 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
     scope_confirmation=bool(previous_fields.get('pathway_draft',{}).get('pending_cohort_scope') and text.strip()=='신규 설치분만')
     from .pathway_financing import is_update
     source_ready=bool(draft.get('public_confirmed') and draft.get('source_funding') and is_update(text) and not draft.get('literal_issues'))
-    if text==PUBLIC or scope_confirmation or source_ready:
+    objective_ready=bool(had_objective_question and objective_plan and draft.get('public_confirmed'))
+    if (text==PUBLIC or scope_confirmation or source_ready or objective_ready) and not draft.get('objective_pending'):
         if text==PUBLIC and includes_other_policy(s.get('question','')):
             prompt='요청하신 정책의 비용·효과 자료가 있어야 그 후보로 월별 계획을 계산할 수 있습니다. 시설별 설치·운영비 또는 연간 감축 근거 중 가지고 계신 값을 알려주세요.'
             s['clarification']=dict(prompt=prompt,choices=[],reason='현재 질문에 명시한 후보를 유지합니다.')
@@ -173,10 +217,15 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
                         return s
                 applied=False
                 try:
-                    req=apply_conditions(req,draft)
+                    objective_sources=[]
+                    req=apply_conditions(req,draft,objective_sources=objective_sources)
+                    objective_extraction=objectives.verify(text,objective_sources,s['messages'],config if use_llm else None)
                     applied=True
                     calculated=calculate(s,req)
                 except ValueError as error:
+                    if isinstance(error,ProviderError):
+                        s['extraction']=dict(message=text,interpreter='llm_rejected',read_only=True,
+                                             failure_code=error.code,ai_updates={},applied_fields={})
                     if applied:s['fields']['pathway_request']=req
                     if getattr(error,'operation_keys',None):draft['pending_cohort_scope']=dict(keys=error.operation_keys)
                     choices=['신규 설치분만'] if getattr(error,'operation_keys',None) else getattr(error,'choices',[])
@@ -184,12 +233,10 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
                     s['messages'].append(dict(role='assistant',content=str(error)))
                     return s
                 calculated['messages'][-2]['content']=text
+                if objective_extraction:calculated['extraction']=objective_extraction
                 return calculated
-    start_match=re.search(r'(20\d{2})\s*년\s*(?:(\d{1,2})\s*월)?\s*(?:부터|시작)',text)
-    if start_match and (not draft.get('start') or re.search(r'(?:계획|평가)\s*시작|시작\s*월',text)):
-        month=int(start_match[2] or 1)
-        if 1<=month<=12:draft['start']=f'{start_match[1]}-{month:02d}'
     s['extraction']=dict(interpreter='local_pathway',applied_fields=deepcopy(s['fields']),local_updates=inputs,ai_updates={},conflicts=[],proposals=[])
+    if window_extraction:s['extraction'].update(window_extraction)
     detail=' · '.join(draft['features']) or '예산·설치·효과의 시간 경로'
     prompt='이 질문은 '+detail+'를 함께 확인해야 합니다. 아래 「기간별 실행계획」에서 연차별 예산, 설치 상한, 준비기간, 효과 지연·상승, 수명·관리비를 확인하면 월별 비용과 공동 감축량을 계산합니다.'
     if issues:prompt+=' 원문 확인: '+str(issues[0])
@@ -199,13 +246,37 @@ def try_respond(state,text,resources,*,today,use_llm=False,config=None):
     other=includes_other_policy(s['question'])
     if other:prompt+=' 해당 사업의 설치·운영비, 시행 물량과 효과 근거를 입력하면 월별 계획에 반영할 수 있습니다.'
     ready=draft.get('region') and draft.get('start') and draft.get('years') and 1<=draft['years']<=5 and not draft.get('input_issues') and all(draft['annual_budgets'].get(y,draft['annual_budgets'].get(str(y))) is not None for y in range(draft['years']))
-    choices=[PUBLIC] if ready and not draft.get('literal_issues') and not other else []
+    choices=[PUBLIC] if ready and not draft.get('literal_issues') and not draft.get('objective_pending') and not other else []
     if choices:prompt='공개 참고 후보의 단가·효과와 기본 재고·참여 가정으로 계획을 만들 수 있습니다. 계산 후에도 월별 예산과 정책 조건을 대화로 변경할 수 있습니다.'
-    if choices:prompt+=' 현재 비교 기준은 '+draft.get('goal','NOx')+' 누적 직접 감축 최대화입니다. 다른 물질·목표를 원하면 계산 전에 대화로 바꿀 수 있습니다.'
+    if choices and objective_plan is None:prompt+=' 현재 비교 기준은 '+draft.get('goal','NOx')+' 누적 직접 감축 최대화입니다. 다른 물질·목표를 원하면 계산 전에 대화로 바꿀 수 있습니다.'
     if choices and any(op['field'] in ('policy_cap','fixed_cost') for op in draft.get('literal_operations',{}).values()):prompt+=' 명시한 정책별 지출 상한·고정 관리비도 함께 적용하며 전체 가용 예산에 금액을 추가하지 않습니다.'
     if draft.get('input_issues'):prompt=draft['input_issues'][0]
     elif draft.get('literal_issues'):
         pending=next(iter(draft['literal_issues'].values()));prompt=pending['prompt'];choices=pending.get('choices',[])
+    elif pending:=draft.get('objective_pending'):
+        prompt=pending['prompt'];choices=pending['choices']
+    elif window := draft.get('support_window'):
+        condition='신규 지원·발주 가능 월은 '+support_calendar.describe(window)+'입니다.'
+        if draft.get('start'):
+            condition+=' 연차는 계획 시작월부터 12개월씩 셉니다.'
+        if draft.get('support_keeps_operation'):
+            condition+=' 앞서 준공한 시설은 기존 가동률로 계속 운영하는 조건을 반영했습니다.'
+        if not choices:
+            missing=[]
+            if not draft.get('region'):missing.append('대상 지역')
+            if not draft.get('start'):missing.append('계획 시작 연·월')
+            if not draft.get('years'):missing.append('평가 기간')
+            if not draft.get('public_focus') and not other:missing.append('지원할 사업')
+            if not ready:missing.append('연차별 가용 예산')
+            if other:missing.append('사업별 단가와 효과 근거')
+            prompt=('이어서 '+', '.join(dict.fromkeys(missing))+'을 알려주세요.' if missing else prompt)
+        prompt=condition+' '+prompt
+    if objective_plan and not draft.get('objective_pending'):
+        prompt+='\n\n'+objectives.summary(objective_plan)
+    elif draft.get('objective_steps') and not draft.get('objective_pending'):
+        missing=[label for key,label in (('region','대상 지역'),('start','시작 연·월'),('years','평가 기간')) if not draft.get(key)]
+        if missing:
+            prompt='입력한 감축 목표와 비교 기준을 보관했어요. '+', '.join(missing)+'을 알려주세요.'
     s['clarification']=dict(prompt=prompt,choices=choices,reason='원문에 없는 미래 예산·성능·실적을 만들지 않고 계획표 확인 후 계산합니다.')
     s['messages'].append(dict(role='assistant',content=prompt));s['messages']=s['messages'][-40:]
     return s
@@ -214,14 +285,22 @@ def calculate(state,request,observation_context=None):
     unresolved=state.get('fields',{}).get('pathway_draft',{}).get('literal_issues')
     if unresolved:raise ValueError(next(iter(unresolved.values()))['prompt'])
     from .pathway_source_funds import apply as apply_source_funds
+
+    request=deepcopy(request)
+    has_comparisons='comparisons' in request
+    options=request.pop('comparisons',[])
     request=apply_source_funds(request,state.get('fields',{}).get('pathway_draft',{}))
     draft=deepcopy(state.get('fields',{}).get('pathway_draft',{}))
+    draft.pop('followup_selection',None)
+    draft.pop('followup_anchor',None)
     if 'conversation_source_funding' in request['provenance']:
         draft['source_funding']=deepcopy(request['provenance']['conversation_source_funding'])
     from clicomap.planning.pathway_service import assess
     from clicomap.reporting.policy_pathways import result
     from clicomap.planning.pathway_comparison import build
-    original=deepcopy(request);request=deepcopy(request);options=request.pop('comparisons',[])
+    original=deepcopy(request)
+    if has_comparisons:
+        original['comparisons']=deepcopy(options)
     s=deepcopy(state)
     archive_result(s)
     s['revision']+=1;s['route']='pathway';s['result']=result(assess(request),s.get('question','기간별 정책 실행계획'),build(request,options),options,observation_context)

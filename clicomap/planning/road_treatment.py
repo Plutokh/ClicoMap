@@ -2,6 +2,8 @@
 from collections import Counter
 from math import fsum, isfinite
 
+from .road_treatment_cost import applied_material, material_inputs
+
 
 MAX_DAY = 365
 MAX_APPLICATIONS = 60
@@ -27,6 +29,12 @@ def _mass(bounds, rates):
 def _schedule(option):
     count = _whole(option['visits'], '살포 횟수', MAX_APPLICATIONS)
     dates = option.get('days')
+    if rule := option.get('schedule_rule'):
+        if dates is not None or set(rule) != {'start_day', 'interval_days'}:
+            raise ValueError('직접 지정한 날짜와 반복 살포 간격 중 한 방식을 선택해 주세요.')
+        first = _whole(rule['start_day'], '첫 살포 일차', MAX_DAY)
+        interval = _whole(rule['interval_days'], '반복 살포 간격(일)', MAX_DAY)
+        dates = [first + interval * index for index in range(count)]
     if dates is not None:
         if not isinstance(dates, list) or len(dates) != count:
             raise ValueError('살포 횟수만큼 시행일을 알려주세요. 같은 날 두 번이면 날짜를 두 번 적어주세요.')
@@ -35,10 +43,13 @@ def _schedule(option):
     return dates
 
 
-def _compare_option(option, dates, last_day, total_km, duration, per_km, per_visit, rates):
+def _compare_option(option, dates, last_day, total_km, duration, per_km, per_visit, rates, material):
     length = _number(option['km'], '회당 처리 거리(km)', 0.001, total_km)
     count = option['visits']
     relation = option.get('segment_relation')
+    area = option.get('area_m2_per_visit')
+    if area is not None:
+        _number(area, '회당 실제 살포 면적(m²)', 0.001, length * 1000 * 1000)
     if relation not in (None, 'same', 'disjoint'):
         raise ValueError('같은 구간 반복 또는 겹치지 않는 구간인지 확인해 주세요.')
     if relation == 'disjoint' and length * count > total_km + 1e-9:
@@ -65,13 +76,15 @@ def _compare_option(option, dates, last_day, total_km, duration, per_km, per_vis
                 bounds = [lower, upper]
             rows.append(dict(day=day, visits=visits, applied_km=visits * length, coverage_km=bounds,
                              mass_kg=_mass(bounds, rates), distance_cost_krw=None if per_km is None else visits * length * per_km,
-                             dispatch_cost_krw=None if per_visit is None else visits * per_visit))
+                             dispatch_cost_krw=None if per_visit is None else visits * per_visit,
+                             **applied_material(visits * length, visits, material, area)))
         if duration is not None:
             coverage = [fsum(row['coverage_km'][i] for row in rows) for i in (0, 1)]
     applied_km = length * count
     return dict(applied_km=applied_km, visits=count, coverage_km_days=coverage, mass_kg=_mass(coverage, rates),
                 distance_cost_krw=None if per_km is None else applied_km * per_km,
-                dispatch_cost_krw=None if per_visit is None else count * per_visit, daily=rows)
+                dispatch_cost_krw=None if per_visit is None else count * per_visit, daily=rows,
+                **applied_material(applied_km, count, material, area))
 
 
 def compare(fields):
@@ -99,5 +112,6 @@ def compare(fields):
             rates[species] = baseline * (removal / 100)
     schedules = {name: _schedule(fields[name]) for name in ('A', 'B')}
     last = max(max(schedules['A']), max(schedules['B'])) if all(schedules.values()) else None
-    return {name: _compare_option(fields[name], dates, last, total, duration, distance_rate, dispatch_rate, rates)
+    material = material_inputs(fields)
+    return {name: _compare_option(fields[name], dates, last, total, duration, distance_rate, dispatch_rate, rates, material)
             for name, dates in schedules.items()}

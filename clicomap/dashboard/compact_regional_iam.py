@@ -25,7 +25,7 @@ def _sources(evidence):
             st.link_button(source.get('title',source['id']),source['url'])
 
 
-def _public_body(evidence,observations,assessment,region,key,*,health_first=False,secondary_downloads=False):
+def _public_body(evidence,observations,assessment,region,key,*,health_first=False,history_first=False,secondary_downloads=False):
     names={r['id']:r['name'] for r in evidence['regions']}
     included=lambda code:region=='ALL' or code==region
     shown=[r for r in assessment['rows'] if included(r['region'])]
@@ -87,7 +87,9 @@ def _public_body(evidence,observations,assessment,region,key,*,health_first=Fals
                 st.caption('5개 권역 전체의 참고 원장입니다. 이번 질문의 선택 권역 결과는 아래 보고서 받기에 보존합니다.')
                 _downloads(assessment,observations)
     panels=[('농도·노출',exposure),('건강·편익',health),('과거 관측',history),('검증 현황',validation),('근거·가정',evidence_panel)]
-    if health_first:panels[0],panels[1]=panels[1],panels[0]
+    if history_first:
+        panels[:3]=[('과거 관측',history),('공개 연구 농도·노출',exposure),('공개 연구 건강·편익',health)]
+    elif health_first:panels[0],panels[1]=panels[1],panels[0]
     _panels(panels,key)
 
 
@@ -108,6 +110,8 @@ def render_evidence(state=None,*,bundle=None):
         st.warning('지역 대기·건강 자료의 버전과 지문을 확인하지 못했습니다. 기존 정책 비용·배출 비교는 계속 사용할 수 있습니다.')
         return
     names={r['id']:r['name'] for r in evidence['regions']}
+    current = (state or {}).get('result') or {}
+    project = current.get('kind')=='regional_iam' and current.get('document',{}).get('context',{}).get('mode')=='project'
     code=str((state or {}).get('fields',{}).get('region') or '')
     initial=next((r['id'] for r in evidence['regions'] if code[:2] in r['sgg_prefixes']),'전체')
     title,select=st.columns([3,2],vertical_alignment='center')
@@ -116,15 +120,23 @@ def render_evidence(state=None,*,bundle=None):
         chosen=st.selectbox('살펴볼 수용 권역',options,index=options.index(initial),format_func=lambda x:names.get(x,'5개 권역 합계 · 제주 제외'),key='iam_receptor')
     region='ALL' if chosen=='전체' else chosen
     with title:
-        st.subheader('공개 연간 사례 · '+names.get(region,'5개 권역 합계'))
-        st.caption('2019–2022 정책 묶음 · 2022 기상·2024 인구 이전 가정 · 신규 사업에 미적용')
-    _metrics(assessment,region)
-    _public_body(evidence,observations,assessment,region,'cw_iam_evidence_'+assessment['seal'])
+        if project:
+            st.subheader('과거 관측과 공개 연구 · '+names.get(region,'5개 권역'))
+            st.caption('권역 단위의 참고 자료입니다. 현재 사업의 농도와 건강 영향을 계산하려면 사업 조건에 맞는 대기모형 결과가 필요합니다.')
+        else:
+            st.subheader('공개 연간 사례 · '+names.get(region,'5개 권역 합계'))
+            st.caption('2019–2022 정책 묶음 · 2022 기상·2024 인구 이전 가정 · 신규 사업에 미적용')
+    if not project:
+        _metrics(assessment,region)
+    _public_body(evidence,observations,assessment,region,'cw_iam_evidence_'+assessment['seal']+('_project' if project else ''),history_first=project)
     _downloads(assessment,observations)
 
 
 def render_result(result):
     doc=result['document']
+    if comparison:=doc.get('sensitivity'):
+        _render_sensitivity(result,comparison)
+        return
     if doc['context'].get('mode')=='public_case':
         region=doc['context']['selected_region']
         st.subheader(result['title'])
@@ -133,14 +145,58 @@ def render_result(result):
         _public_body(doc['evidence'],doc['observations'],doc['assessment'],region,'cw_iam_result_'+result['seal'],health_first=True,secondary_downloads=True)
     else:
         st.subheader(result['title'])
-        st.caption('농도·건강 계산 보류 · 이번 사업과 일치하는 대기모형 응답 필요')
+        context=doc['context']
+        if context.get('policy_handoff'):
+            scope=' · '.join(' / '.join(context[key]) for key in ('region','period','implementation'))
+            st.caption(scope)
+        st.caption('농도·건강 계산 보류 · 같은 지역과 기간의 정책 적용·미적용 대기모형 결과가 필요합니다.')
         def requirements():
-            _table(result['tables']['이번 질문에 필요한 연결'],height=180,row_height=32)
+            for row in result['tables']['이번 질문에 필요한 연결']:
+                st.markdown(f"**{row['단계']}** · {row['현재상태']}")
+                st.caption(row['필요자료'])
+            from .analysis_sectors import open_view
+
+            st.button('관련 권역의 과거 관측 보기',key='cw_project_public_observations',
+                      on_click=open_view,args=('대기·건강',))
         def scope():
             st.write(result['summary'])
+            if rows:=result['tables'].get('이어받은 배출·비용 계산'):
+                _table(rows,height=175,row_height=22)
+            if schedule:=result['tables'].get('이전 분석의 지정 시행일'):
+                _table(schedule,height=110)
             for line in result['limitations']:st.write('• '+line)
-            st.write('공개 연간 사례는 상단 대기·건강에서 별도로 살펴볼 수 있습니다. 이틀·전체 주민 조건을 연간·65세 이상으로 대체하지 않습니다.')
-        def inputs():
-            _table([dict(항목=r['label'],입력=r['value'],구분=r['basis'],근거=r['source']) for r in result['inputs']])
-            _sources(doc['evidence'])
-        _panels([('필요 자료',requirements),('계산 범위',scope),('질문의 조건·근거',inputs)],'cw_iam_deferred_'+result['seal'])
+            st.write('대기·건강 참고 자료에서 공개 연구가 다룬 권역, 평가 기간, 대상 인구를 확인할 수 있습니다.')
+        _panels([('필요 자료',requirements),('계산 범위',scope)],'cw_iam_deferred_'+result['seal'],bounded=False)
+
+
+def _render_sensitivity(result,comparison):
+    st.subheader(result['title'])
+    st.write(result['summary'])
+    document=result['document']
+    evidence=document['evidence']
+    variable=comparison['input']['key']
+    names={'exposure':('인구가중 연평균 PM2.5','µg/m³'),'risk':('위험비','배/10µg/m³'),
+           'valuation':('통계적 사망위험 가치','백만원/명 · 2024년 가격')}
+
+    def compare():
+        label,unit=names[variable]
+        st.caption(f"{label} · {comparison['original']:,.4g} → {comparison['input']['value']:,.4g} {unit} · 사용자 가정")
+        values=[]
+        for row in result['tables']['건강 입력 민감도']:
+            precision='+,.2f' if row['비교']=='변화' else ',.2f'
+            values.append({key:format(value,precision) if isinstance(value,float) else value for key,value in row.items()})
+        _table(values,height=132,row_height=24)
+        st.caption('65세 이상 뇌혈관 사망 · 연간 중심값 · 회피 사망의 음수는 기대 사망 증가')
+
+    def fixed():
+        from clicomap.reporting.model_input_policy import rows as input_rows
+
+        _table(input_rows(result),height=162,row_height=26)
+        st.caption('시설의 감축량이나 예산을 바꿀 때는 해당 정책 조건에서 만든 농도 모의 쌍이 필요합니다.')
+
+    def sources():
+        for limitation in result['limitations'][-3:]:
+            st.write(limitation)
+        _sources(evidence)
+
+    _panels([('가정 비교',compare),('고정 입력과 작용',fixed),('근거·범위',sources)],'cw_iam_sensitivity_'+result['seal'])

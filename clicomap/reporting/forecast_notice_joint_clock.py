@@ -60,17 +60,19 @@ def build(doc, current, report, case, selected, pair, mode, *, evidence_day=None
                     options=tuple(row['model'] for row in case['forecasts'] if row['model'] in eligible))
     observations = report['observations']
     target = report['settings'].min_high, report['settings'].max_ordinary
-    models, responses = [], {}
+    models, responses, runs = [], {}, {}
     baseline_runs = candidate_replays(doc, current, report, case, selected, evidence_day=evidence_day)
     for model, comparison, baseline, revisions in baseline_runs:
         ledgers = {'base': baseline}
         proof = {'base': _proof(comparison, baseline, revisions, observations, model)}
+        runs[model] = dict(base=dict(comparison=comparison, ledger=baseline, terms=current['terms']))
         for scenario, (clocks, terms) in variants.items():
             other, ledger, revised = replay_case(doc, current, report, case, dict.fromkeys(clocks, model), clocks, terms,
                                                  evidence_day=evidence_day)
             if other['budget_request'] != comparison['budget_request'] or ledger['observed_high_days'] != report['high']:
                 raise ValueError('두 조치 비교에는 같은 예산과 날짜별 관측이 필요합니다.')
             ledgers[scenario] = ledger
+            runs[model][scenario] = dict(comparison=other, ledger=ledger, terms=terms)
             proof[scenario] = _proof(other, ledger, revised, observations, model)
         summary = {key: _compact(ledger) for key, ledger in ledgers.items()}
         responses.update({f'{model}:{key}': response_dates(values) for key, values in proof.items()})
@@ -87,7 +89,7 @@ def build(doc, current, report, case, selected, pair, mode, *, evidence_day=None
         if evidence_day:
             models[-1]['day_records'] = collect(proof, evidence_day)
     return dict(joint=True, actions=pair, mode=mode, case=case['index'], budget=report['budget'], models=models,
-                timings=change['timings'], high=report['high'], has_target=any(value is not None for value in target),
+                timings=change['timings'], calculation_runs=runs, high=report['high'], has_target=any(value is not None for value in target),
                 recheck=current['recheck'], evidence_day=evidence_day, episodes=episode_response(doc, observations, responses),
                 day_observed=observations[evidence_day][0] if evidence_day else None)
 

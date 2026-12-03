@@ -3,6 +3,9 @@ import csv
 from html import escape
 import io
 import json
+from calendar import monthrange
+from datetime import date
+from math import fsum
 from urllib.parse import urlsplit
 
 from clicomap.scenarios.emission_inventory import SPECIES
@@ -17,6 +20,31 @@ def has_inventory(doc):return 'inventory_fuel_facts' in doc.get('source_snapshot
 
 
 def selected(doc):return next((p for p in doc['candidates'] if p['id']==doc['display_plan_id']),None)
+
+
+def boiler_winter_comparison(doc):
+    """Compare the first winter subset of the sealed boiler activity ledger with the whole window."""
+    units=doc['unit_response']
+    clock=units['calendar']
+    months=[r for r in clock['rows'] if r['month'] in (12,1,2)]
+    def winter_year(row):return row['year']-(row['month']!=12)
+    winter=min(map(winter_year,months))
+    winter_rows=[row for row in months if winter_year(row)==winter]
+    start=max(date.fromisoformat(clock['start']),date(winter,12,1))
+    end=min(date.fromisoformat(clock['end']),date(winter+1,2,monthrange(winter+1,2)[1]))
+    quantity=selected(doc)['quantities'][1]
+    table=[]
+    for shape,column,total_key,label in (('national_monthly','seasonal_reference_gas_m3','seasonal_gas_m3','전국 월별 비중'),
+                                         ('uniform_daily','uniform_reference_gas_m3','uniform_gas_m3','일별 균등')):
+        winter_gas=fsum(row[column] for row in winter_rows)
+        year_gas=clock[total_key]
+        for row in units['boiler_detail']:
+            if row['activity_shape']==shape:
+                annual=row['reduction_kg']*quantity
+                table.append({'물질':row['pollutant'],'연료분포':label,'겨울_시작':start.isoformat(),'겨울_종료':end.isoformat(),
+                              '겨울_대당_기준연료_m3':winter_gas,'연간_대당_기준연료_m3':year_gas,
+                              '겨울_감축_kg':annual*winter_gas/year_gas if year_gas else 0.,'연간_감축_kg':annual})
+    return table
 
 
 def adverse_effects(doc):
@@ -96,6 +124,7 @@ def energy(doc):
     from . import public_heating_rates as public
 
     request=doc['request']
+    sealed_rate=doc['source_snapshot'].get('public_gas_rate')
     result=[]
     for plan in doc['candidates']:
         for shape,v in plan['energy_by_shape'].items():
@@ -105,6 +134,12 @@ def energy(doc):
             if price is None:
                 if not plan['quantities'][1]:
                     price=saved='보일러 실행 없음'
+                elif v.get('monthly_costs'):
+                    price=number(sealed_rate['krw_per_mj'])+'원/MJ × 월별 공급열량'
+                    saved=round(saved)
+                elif 'variable_cost_reduction_range_krw' in v:
+                    price='~'.join(number(rate) for rate in sealed_rate['krw_per_nm3_range'])
+                    saved='~'.join(number(round(value)) for value in v['variable_cost_reduction_range_krw'])
                 elif public.available(request):
                     price='~'.join(number(rate) for rate in public.RATE_PER_NM3)
                     saved='~'.join(number(round(value)) for value in public.cost_range(v['gas_reduction_m3']))
@@ -121,6 +156,11 @@ def energy(doc):
 def public_rate_sources(doc):
     from . import public_heating_rates as public
 
+    if sealed_rate:=doc['source_snapshot'].get('public_gas_rate'):
+        if any('variable_cost_reduction_range_krw' in values or values.get('monthly_costs')
+               for plan in doc['candidates'] for values in plan['energy_by_shape'].values()):
+            return tuple((source['title'],source['url']) for source in sealed_rate['sources'])
+        return ()
     return public.SOURCES if public.available(doc['request']) and any(p['quantities'][1] for p in doc['candidates']) else ()
 
 
@@ -159,6 +199,8 @@ def _render(result,history,packet,trace=None):
     section=lambda title,body:'<section><h2>'+esc(title)+'</h2>'+body+'</section>'
     from .portfolio_evidence import cost_components,diagnostics,components
     body=section('실제 평가 일정과 실행 대안',table(plans(doc)))
+    if seasonal:=result.get('tables',{}).get('겨울·첫 12개월 감축'):
+        body+=section('겨울·첫 12개월 감축',table(seasonal))
     if adverse_effects(doc):body+=section('함께 확인할 물질 증가 · 조건부 계산',table(adverse_effects(doc)))
     if doc.get('model') in FISCAL_MODELS:
         from .fiscal_ledger import funds
@@ -168,6 +210,8 @@ def _render(result,history,packet,trace=None):
     body+=section('연료량·변동비 절감 · 공공지원금과 별도',table(energy(doc)))
     if rates:=public_rate_sources(doc):
         body+=section('주택용 변동비 참고 근거',''.join(f'<p><a href="{esc(url)}">{esc(title)}</a></p>' for title,url in rates))
+    if rows:=result.get('tables',{}).get('월별 공급열량과 연료비'):
+        body+=section('월별 공급열량과 연료비',table(rows))
     body+=section('월별 대당 활동량 · 측정값이 아닌 계산',table(doc['unit_response']['monthly_unit_activity']))
     body+=section('비용의 부담주체와 공개 지원표 범위',table(cost_components(doc)))
     body+=section('알려진 부분 효과·추가 근거',table(components(doc))+table(diagnostics(doc)))
@@ -193,11 +237,24 @@ def _render(result,history,packet,trace=None):
         for shape,v in p['energy_by_shape'].items():
             for key,unit in [('reference_gas_m3','m³'),('policy_gas_m3','m³'),('gas_reduction_m3','m³'),('variable_cost_reduction_krw','원')]:emit(['연료량·변동비',p['name'],'','',SHAPES[shape]+' '+key,v[key],unit,v['price_basis']])
             if rates and p['quantities'][1]:
-                low,high=public.cost_range(v['gas_reduction_m3'])
+                if v.get('monthly_costs'):
+                    for row in v['monthly_costs']:
+                        emit(['월별 공급열량 적용 절감액',p['name'],'','',SHAPES[shape]+' '+row['month'],
+                              row['savings_krw'],'원',v['price_basis']])
+                    continue
+                if 'variable_cost_reduction_range_krw' in v:
+                    low,high=v['variable_cost_reduction_range_krw']
+                    basis=v['price_basis']
+                else:
+                    low,high=public.cost_range(v['gas_reduction_m3'])
+                    basis=public.BASIS
                 for label,value in [('하단',low),('상단',high)]:
                     emit(['공시단가 고정 가정 변동비',p['name'],'','',SHAPES[shape]+' '+label,value,'원',
-                          public.BASIS+' · '+', '.join(url for _,url in rates)])
+                          basis+' · '+', '.join(url for _,url in rates)])
     for row in doc['unit_response']['monthly_unit_activity']:emit(['월별 대당 활동','','','',str(row['year'])+'-'+str(row['month']),row,'','계산 활동량 · 관내 실측 아님'])
+    for row in result.get('tables',{}).get('겨울·첫 12개월 감축',[]):
+        for title,key in (('겨울','겨울_감축_kg'),('첫 12개월','연간_감축_kg')):
+            emit(['겨울·첫 12개월 감축',selected(doc)['name'],'보일러',row['물질'],title,row[key],'kg',row['연료분포']])
     if has_inventory(doc):
         for row in doc['inventory_proxy_components']:
             for key,unit in [('factor_kg_per_1000m3','kg/1000m³ LNG'),('reference_kg','kg'),('scenario_kg','kg'),('reduction_kg','kg')]:

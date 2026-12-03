@@ -10,3 +10,4 @@ pyyaml>=6.0
 pyarrow>=14.0.0  # parquet I/O
 openpyxl>=3.1.0  # xlsx 파싱 (airkorea.xlsx)
 requests>=2.31.0  # 에어코리아 OpenAPI
+pypdf>=7.2,<8  # 사업보고서의 텍스트와 페이지 출처 확인

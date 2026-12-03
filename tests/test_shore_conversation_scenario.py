@@ -29,6 +29,13 @@ def test_explicit_other_site_demand_reaches_the_existing_nonlinear_load_model_an
     assert x['net_nox_kg'] is x['pm25_kg'] is x['capex_krw'] is None
     assert validate_result(result)==result and json.loads(exports(result)['json'])==result
     assert '나라호 2023년 발표 기록은' not in result['summary']
+    from clicomap.reporting.calculation_record import build
+
+    inputs, equations, outputs = build(result)
+    assert '1,000 kWh · 90%' in inputs[0].expression
+    assert '0.4 × 236.4 + 0.6 × 197.45' in equations[0].expression
+    assert equations[-1].analysis_value == f'{x["energy_cost_difference_krw"]:,.0f} 원'
+    assert outputs[-1].expression == f'{x["energy_cost_difference_krw"]:,.0f}원'
 
 
 def test_followup_edits_preserve_other_inputs_and_the_earlier_frozen_result():

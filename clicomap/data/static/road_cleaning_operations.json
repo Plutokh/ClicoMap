@@ -1,0 +1,27 @@
+{
+  "rental": {
+    "contract_date": "2026-02-02",
+    "contract_krw": 56061000,
+    "contract_workdays": 55,
+    "work_hours_per_day": 8,
+    "primary_route_km": 4.2,
+    "contract_url": "https://www.upa.or.kr/info/board/post/view.do?bcIdx=730&idx=16205&mid=0503000000",
+    "contract_sha256": "10c7f39dc7d79242b4a4d48cb32c198557cb8b0c57ebdae6e1f80f768902d093e",
+    "spec_url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01278683&bidPbancOrd=000&fileSeq=2&fileType=&prcmBsneSeCd=03",
+    "spec_sha256": "148464740a89d6a1c07e38013b123d571afaac7de27a7b54a5126711c4ff9b5d"
+  },
+  "annual_activity": {
+    "from_month": "2019-08",
+    "through_month": "2020-07",
+    "cleaning_km_by_vehicle": {"A": 9531, "B": 9161, "C": 9915, "D": 10129, "E": 9933, "F": 9904, "G": 10832},
+    "url": "https://www.data.go.kr/data/15069201/fileData.do?recommendDataYn=Y",
+    "sha256": "d144c3b8250e182cd712ddb2bc20cc63b842fd3f382fa5475ef7805c67783fcd"
+  },
+  "existing_cost": {
+    "gimpo_fuel_krw_per_month": 1500000,
+    "gimpo_service_krw_per_month": 1300000,
+    "gimpo_url": "https://www.gimpocouncil.go.kr/upload/mnts/apndx/a08/A0000008738.pdf",
+    "daegu_driver_krw_per_month": 2500000,
+    "daegu_url": "https://underground.dpfc.or.kr/04_customer_new/sub05_new.php?idx=46&mode=view&page=4&page_mode=&search_category=&search_field=&search_key=&search_post="
+  }
+}

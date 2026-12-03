@@ -60,6 +60,7 @@ def _detail(result, number):
 def render(doc, choice, seal):
     from .conversation_workspace import _queue
     from .forecast_action_rule_view import _resolve_view
+    from .forecast_record_selection import panel as choose_panel, prepare, from_widget, remember
 
     scope = choice['frontier_scope']
     identity = seal[:12] + fingerprint(scope)[:8]
@@ -87,16 +88,20 @@ def render(doc, choice, seal):
     st.caption(f'총예산 {_won(result["budget"])} · {names}' + (f' · 기존 목표 {constraints}' if constraints else ''))
     controls, more = st.columns([4, 2], vertical_alignment='center')
     case = view.get('case')
-    panel = controls.segmented_control('절충 비교 보기', ('후보 비교', '후보 근거'), default='후보 근거' if case else '후보 비교',
-                                       label_visibility='collapsed', key='notice_frontier_panel_' + identity) or '후보 비교'
+    with controls:
+        panel = choose_panel(identity, '절충 비교 보기', ('후보 비교', '후보 근거'),
+                             '후보 근거' if case else '후보 비교', 'notice_frontier_panel_' + identity)
     with more.popover('비교 기준'):
         _pick_options(result, identity, _queue)
     if panel == '후보 근거' and result['rows']:
         keys = tuple(result['rows'])
         start = case or (result['frontier'] or keys)[0]
-        selected = st.selectbox('확인할 후보', keys, index=keys.index(start),
+        key = 'notice_frontier_case_' + identity
+        preferred = prepare(identity, 'case', key, keys)
+        selected = st.selectbox('확인할 후보', keys, index=keys.index(preferred if preferred is not None else start),
                                 format_func=lambda i: case_label(result['rows'][i]), label_visibility='collapsed',
-                                key='notice_frontier_case_' + identity)
+                                key=key, on_change=from_widget, args=(identity, 'case', key))
+        remember(identity, case=selected)
         _detail(result, selected)
     elif result['frontier']:
         st.caption('공지일 순서 · ' + ' / '.join(RESPONSE_ACTIONS[row.action] for row in result['notices']))

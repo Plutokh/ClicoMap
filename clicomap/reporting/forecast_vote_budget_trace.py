@@ -78,7 +78,8 @@ def replay_budget_amounts(doc, vote, comparison, method, amounts, *, record_cash
     profile = comparison['methods'][method]
     for amount, releases in budgets:
         stats, daily = replay_portfolio(lead, doc['decision'], amount, vote['rule'], actions, mode, funding=funding,
-            releases=releases, availability=availability, agreement=agreement, record_cash=record_cash)
+            releases=releases, availability=availability, agreement=agreement, record_cash=record_cash,
+            per_alert_budget_krw=request.get('per_alert_budget_krw'))
         point = outcome_at_budget(profile, amount)
         if (stats['events_served'], stats['non_events_served'], stats['spent_krw']) != (point.events, point.ordinary, point.spent):
             raise ValueError('예산 구간의 대응일과 일별 집행 원장이 일치하는지 확인해 주세요.')

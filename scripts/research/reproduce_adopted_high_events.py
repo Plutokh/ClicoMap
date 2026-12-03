@@ -39,7 +39,7 @@ def read_panel(regions, observations, fingerprints):
     return checked_panel(pd.concat([pm, recent], ignore_index=True), pd.concat(weather, ignore_index=True))[0]
 
 
-def trace_region(panel, choice, archived, days):
+def trace_region(panel, choice, archived, days, *, fit_parameters=None):
     table = panel.sort_values('date')
     target, x = features(table[['date', 'pm25']], table[['date', *WEATHER]])
     previous = x.pm_lag_1
@@ -65,6 +65,11 @@ def trace_region(panel, choice, archived, days):
         elif method != 'ridge_original_features':
             raise ValueError(f'Unknown archived choice: {method}')
         model = Ridge.fit(x.loc[fitting], target.pm25.loc[fitting], choice['alpha'])
+        if fit_parameters is not None:
+            fit_parameters.update({
+                name: dict(median=float(model.median[name]), mean=float(mean), scale=float(scale), coefficient=float(weight))
+                for name, mean, scale, weight in zip(model.columns, model.mean, model.scale, model.coefficient[1:])
+            })
         center = pd.Series(np.maximum(0., model.predict(x)), index=x.index)
         raw = x.loc[days]
         used = raw.fillna(model.median)

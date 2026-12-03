@@ -47,6 +47,11 @@ def render(doc, scope, seal, context):
     from .conversation_workspace import _queue
 
     identity = seal[:12] + fingerprint(scope)[:8]
+    if pending:=scope.get('input_pending'):
+        st.info(pending['prompt'])
+        for index,choice in enumerate(pending['choices']):
+            st.button(choice,key=f'weight_input_recheck_{identity}_{index}',on_click=_queue,args=(choice,))
+        return
     title, back = st.columns([3, 2], vertical_alignment='center')
     notice = scope.get('notice_weight')
     notice_day = scope.get('notice_day')
@@ -91,8 +96,14 @@ def render(doc, scope, seal, context):
         render_day(doc, groups[0], focus, identity, _queue)
         return
     if len(groups) > 1:
+        from .forecast_record_selection import from_widget, prepare, remember
+
+        key = 'response_weight_plan_' + identity
+        preferred = prepare(identity, 'group', key, range(len(groups)))
         selected = st.selectbox('같은 시행 조건', range(len(groups)), format_func=lambda i: plan_label(groups[i]),
-                                label_visibility='collapsed', key='response_weight_plan_' + identity)
+            index=preferred if preferred is not None else 0, label_visibility='collapsed', key=key,
+            on_change=from_widget, args=(identity, 'group', key))
+        remember(identity, group=selected)
     else:
         selected = 0
         st.caption(plan_label(groups[0]))
@@ -103,8 +114,9 @@ def render(doc, scope, seal, context):
     if weight is not None:
         panels = ('현재 배수', '전환점', '놓친 농도')
         default = '놓친 농도' if scope.get('missed_peak') else '전환점' if scope.get('switches') else panels[0]
-        panel = st.segmented_control('대응 부담 보기', panels, default=default, label_visibility='collapsed',
-                                     key='response_weight_panel_' + identity) or default
+        from .forecast_record_selection import panel as select_panel
+
+        panel = select_panel(identity, '대응 부담 보기', panels, default, 'response_weight_panel_' + identity)
     if panel == '놓친 농도':
         rows = group['rows']
         first, second = peak_pair(rows)

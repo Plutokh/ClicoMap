@@ -25,6 +25,13 @@ def _blocked(row):
     return row['status'].startswith(('decision_', 'service_'))
 
 
+def stage_options(models):
+    stages = tuple(stage for stage in STAGES if any(stage in item['ledger'].get('cash_evidence', {}) for item in models))
+    default = next((item['ledger']['status'].split('_', 1)[0] for item in models
+                    if item['ledger']['status'].split('_', 1)[0] in stages), stages[-1] if stages else None)
+    return stages, default
+
+
 def preferred(groups, action=None):
     if action:
         return next(key for key in groups if key[1] == action)

@@ -8,7 +8,7 @@ from clicomap.assistant.conversation import respond
 from clicomap.assistant.forecast_policy_budget_question import BACK, COMPARE_RULE_BUDGETS, CONFIRM_LAST, requested_budget
 from clicomap.assistant.forecast_replay_rule_question import CONFIRM_RULES
 from clicomap.dashboard.forecast_policy_budget_view import rule_budget_csv
-from clicomap.planning.forecast_budget_review import compare_rules
+from clicomap.planning.forecast_budget_review import compare_rules, review
 from clicomap.planning.forecast_decision import DEFAULT, replay_portfolio
 from portfolio_support import resources
 
@@ -44,6 +44,26 @@ def test_shared_budget_uses_exact_intersection_of_disjoint_eligible_ranges():
     replay['daily'][-1]['observed'] += 1
     with pytest.raises(ValueError, match='관측 농도'):
         compare_rules(replay, RULES, 2, 1)
+
+
+def test_total_budget_search_keeps_the_daily_cap_when_replaying_cheaper_options():
+    frame = pd.DataFrame(dict(date=pd.date_range('2026-01-01', periods=4), horizon=1, previous=30,
+                              observed=[20, 50, 50, 50], predicted=[40, 60, 60, 40]))
+    actions = [dict(action='traffic', daily_cost_krw=5, trigger=None),
+               dict(action='water', daily_cost_krw=2, trigger=dict(threshold=55, operator='gt'))]
+    request = dict(budget_krw=20, per_alert_budget_krw=5, actions=actions, allocation='parallel', rules=['point'])
+    stats, trace = replay_portfolio(frame, DEFAULT, 20, 'point', actions, 'parallel', per_alert_budget_krw=5)
+    ids = dict(model='archive', rule='point', plan_id='joint')
+    replay = dict(request=request, scenarios=[dict(**ids, **stats, label='예보', plan='조합')],
+                  daily=[dict(**ids, **row) for row in trace])
+    exact = review(replay, 'point', 2)['rows'][0]['intervals']
+    brute_force = []
+    for budget in range(request['budget_krw']+1):
+        result, _ = replay_portfolio(frame, DEFAULT, budget, 'point', actions, 'parallel', per_alert_budget_krw=5)
+        if result['events_served'] >= 2:
+            brute_force.append(budget)
+    assert brute_force == [budget for start, end in exact for budget in range(start, end+1)]
+    assert exact == [(4, 4), (9, 9), (12, 20)]
 
 
 def test_rule_budget_dialogue_reconfirms_once_and_retains_dates_and_cap(monkeypatch):

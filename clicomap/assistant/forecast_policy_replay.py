@@ -5,16 +5,19 @@ import re
 from clicomap.planning import forecast_decision as decision, forecast_input_clock as clock
 from clicomap.planning import forecast_review_focus as focus
 from clicomap.planning.regional_forecast_focus import METHODS
-from .forecast_replay_actions import action_prompt, read_cost, request_actions, update_actions
+from .forecast_replay_actions import DAILY_LABEL, action_prompt, cost_source, read_cost, request_actions, update_actions
 from .forecast_review_intake import period
 from .forecast_replay_releases import release_prompt, update_releases
 from .forecast_replay_calendar import calendar_prompt, extract_calendar, update_calendar
 from .forecast_replay_pause import GUIDE as PAUSE_GUIDE
 from .forecast_response_funding import funding_prompt, request_funding, update_funding
+from .policy_dates import withdraw_window_edit
 from .regional_forecast_intake import resolve_region
+from .extraction_grounding import MONEY_NUM
+from . import forecast_replay_window as replay_window, provider
 
 
-REPLAY = r'(?:보관|과거|당시|후향)\s*(?:(?:PM\s*2[.]5|농도)\s*)?(?:예측|예보|경보)'
+REPLAY = r'(?:보관(?:된)?|과거|당시|후향)\s*(?:(?:하루\s*(?:앞|전)|1\s*일\s*(?:앞|전)|PM\s*2[.]5|농도)\s*)*(?:예측|예보|경보)'
 RESPONSE = r'시행|집행|대응|가동\s*조정|운행\s*(?:제한|규제)|통행\s*규제|살수|증편'
 RULES = {
     'point': r'점\s*예측|예측\s*(?:중심값|평균값)',
@@ -46,6 +49,17 @@ CHOICES = {
     'effect_constraint': [COST_SCOPE],
 }
 BUDGET_LABEL = r'(?:총\s*)?예산(?:\s*(?:상한|한도))?|총\s*지출\s*한도'
+DAILY_BUDGET_LABEL = (r'예산(?:\s*(?:상한|한도))?\s*[은는]?\s*(?:발령일|대응일|시행일)\s*마다|'
+                      r'(?:발령일|대응일|시행일)\s*(?:당|마다|별)\s*예산(?:\s*(?:상한|한도))?|'
+                      r'(?:일별|일일|하루)\s*(?:대응\s*)?예산(?:\s*(?:상한|한도))?')
+DAILY_BUDGET = re.compile(rf'(?:{DAILY_BUDGET_LABEL})')
+DAILY_BUDGET_MAXIMUM = re.compile(rf'((?:{DAILY_BUDGET_LABEL})\s*(?:은|는|을|를|:)?\s*)최대\s*(?={MONEY_NUM})')
+DAILY_BUDGET_FOLLOWUP = re.compile(
+    rf'(?:그럼\s*)?(?:발령될\s*때마다|경보가\s*나는\s*날마다|대응하는\s*날엔|대응하는\s*날에는|조치하는\s*날마다)\s*'
+    rf'(?:아무리\s*많이\s*써도\s*|많아도\s*|최대\s*)?(?P<amount>{MONEY_NUM}\s*(?:원|억))\s*'
+    r'(?:까지(?:만)?\s*(?:쓰고\s*싶어요|쓰게\s*해\s*줘요?|쓰면\s*돼요|써\s*줘요?|잡아\s*줘요?)|이하로\s*(?:제한해\s*줘요?|잡아\s*줘요?))[.!]?',
+)
+IGNORE_DAILY_BUDGET = '일별 예산 한도를 제외하고 비교'
 COMPARE_REPLAY = '같은 운영안에서 예보 방법 비교'
 COMPARE_ALL = '연결된 예보 방법 모두 비교'
 STOP_COMPARE = '예보 비교 닫기'
@@ -73,8 +87,14 @@ def _comparison_view(text):
 
 
 def recognizes(text):
-    return bool(re.search(REPLAY,text,re.I) and re.search(RESPONSE,text) and
-                re.search(r'예산|비용|경보|때만|날만|때마다|넘으면|초과|이상',text))
+    archived_response = re.search(REPLAY,text,re.I) and re.search(RESPONSE,text) and re.search(
+        r'예산|비용|경보|때만|날만|때마다|넘으면|초과|이상',text)
+    policy_context = re.search(r'조치|대응|차량|운행|가동|청소|미세먼지|고농도|대기질|PM\s*2\.5', text, re.I)
+    reservation = policy_context and re.search(r'예보|예측', text) and re.search(r'예약|사전\s*확정', text) and re.search(r'취소|예약금|비용|지출', text)
+    rule_window = re.search(r'하루\s*기준|1\s*일\s*기준', text) and re.search(
+        r'연속\s*(?:이틀|2\s*일)\s*기준', text) and re.search(r'실행일|시행일|대응일|규칙|비용', text)
+    rest_days = re.search(r'고농도|PM\s*2\.5', text, re.I) and re.search(r'연속.{0,24}(?:할\s*수\s*없|금지)|쉬어야', text) and re.search(r'조치|대응', text)
+    return bool(archived_response or reservation or policy_context and rule_window or rest_days)
 
 
 def followup(text):
@@ -82,6 +102,32 @@ def followup(text):
         return False
     from .forecast_clock_replay_question import requests_comparison as requests_clock
     return requests_clock(text) or _wants_comparison(text) or not re.search(r'예측\s*(?:정확도|오차|모델 비교)',text)
+
+
+def independent_policy_request(text):
+    """A new policy's own quantities and outcome end replay intake."""
+    from .capacity_intake import extract as capacity_inputs
+    from .extraction_grounding import ALIASES
+    from .forecast_replay_actions import ACTION_PATTERN
+    from .policy_navigation import TOPICS
+    from .traffic_intake import short_period
+
+    if re.search(rf'{REPLAY}|예보|경보|발령|보관\s*전망|고농도일\s*(?:대응|조치)|'
+                 r'예측\s*(?:상한|하한|으로\s*대응)|(?:같은|그|아까|앞선|이)\s*(?:분석|시나리오|대응\s*일정)',text):
+        return False
+    _,quantity = capacity_inputs(text)
+    if quantity['count_purpose'] or quantity['joint_request']:
+        return True
+    outcome = re.search(r'배출|감축|저감|편익|지원\s*(?:물량|가구|대수)|교체\s*(?:비용|대상)',text)
+    asks = re.search(r'얼마|몇\s*(?:대|번|일|가구|곳)|비교|계산|분석|평가|검토|추정|예측|가능|알려|보여',text)
+    if not (outcome and asks):
+        return False
+    if ACTION_PATTERN.search(text):
+        days,_ = short_period(text)
+        return days is not None or bool(re.search(r'\d+\s*(?:개월|년간)',text))
+    species = '|'.join(f'(?:{alias})' for alias in ALIASES.values())
+    scope = re.sub(rf'(?<![A-Za-z])(?:{species})(?![A-Za-z\d])',' ',text,flags=re.I)
+    return any(re.search(pattern,scope,re.I) for _,pattern,_,_ in TOPICS)
 
 
 def _clock(text,previous):
@@ -97,8 +143,36 @@ def _clock(text,previous):
     return next(iter(settings.values()),None),None
 
 
+def _daily_followup(state, text, quote, config):
+    value, issue = read_cost('일별 예산 '+quote, DAILY_BUDGET_LABEL)
+    if value is None or not isinstance(config, provider.Connection):
+        return value, issue
+    key = 'per_alert_budget_krw'
+    schema = dict(type='object', additionalProperties=False, required=['field', 'quote'], properties={
+        'field': {'type': 'string', 'enum': [key, 'unknown']}, 'quote': {'type': 'string'},
+    })
+    try:
+        answer = provider.request_json(
+            '보관 예보로 날짜별 정책을 검토하던 사용자의 후속 변경입니다. 발령이나 대응이 있는 하루에 쓰는 최대 조치비이면 '
+            '필드는 per_alert_budget_krw이고 quote에는 금액과 단위를 원문 그대로 인용하세요. '
+            '총예산이나 조치별 일당을 변경하는 것이면 unknown으로 답하세요.',
+            {'question': text, 'scope': '기존 지역과 기간의 예보 대응 일정'}, schema, config=config, timeout_seconds=15)
+        if answer.get('field') != key or answer.get('quote') != quote:
+            raise ValueError('unverified daily cap')
+    except (ValueError, OSError, TypeError, KeyError) as error:
+        code = error.code if isinstance(error, provider.ProviderError) else 'grounding_mismatch'
+        state['extraction'] = dict(message=text, interpreter='local_fallback', failure_code=code)
+        return None, 'AI가 해석한 일별 상한을 원문과 대조하지 못했습니다. 일별 예산 한도를 한 금액으로 다시 알려주세요.'
+    else:
+        applied = {key: value}
+        state['interpreter'] = 'compatible_llm'
+        state['extraction'] = dict(message=text, interpreter='compatible_llm', ai_updates=applied, applied_fields=applied,
+            proposals=[dict(key=key, value=value, quote=quote, status='accepted', reason='당일 지출의 원문 금액과 단위를 대조')])
+    return value, issue
+
+
 def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,opening_action=None,
-            operating_text=None,budget_choices=()):
+            operating_text=None,budget_choices=(),previous_review=None,config=None,previous=None):
     from clicomap.data_access.regional_forecast import REGIONS
     context=state['forecast_context']
     had_policy = context.get('topic') == 'policy_replay' and 'replay_fields' in context
@@ -142,8 +216,35 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
         text = operating_text or ''
     elif expand_methods:
         text=COMPARE_ALL
-    fields=deepcopy(context.get('replay_fields',{}))
+    fields=deepcopy(context.get('replay_fields', previous_review or {}))
     issues=deepcopy(context.get('replay_issues',{}))
+    stored_window = context.get('replay_window_draft') if had_policy else None
+    stored_result = (previous or {}).get('result') or {}
+    withdrawal = withdraw_window_edit(text) if stored_window and stored_result.get('document',{}).get('policy_replay') else None
+    if withdrawal:
+        scope,offset,one_change = withdrawal
+        text = text[offset:]
+        confirmed = replay_window.confirmed_inputs(stored_result)
+        if one_change or not text:
+            fields,issues = confirmed,{}
+        else:
+            fields['window'] = confirmed['window']
+            issues.pop('window',None)
+            if scope=='일정':
+                fields.pop('availability',None)
+                if 'availability' in confirmed:
+                    fields['availability'] = confirmed['availability']
+                issues.pop('availability',None)
+                issues.pop('calendar_exception',None)
+        if not text:
+            from .conversation_state import result_revision
+
+            context.update(replay_fields=fields,replay_issues=issues)
+            context.pop('replay_window_draft',None)
+            state.update(result=stored_result,result_revision=result_revision(previous),view_request='대화',clarification=None)
+            state['messages'].append(dict(role='assistant',content='보류 중인 기간 변경을 취소했어요. 이전 분석 조건을 유지했습니다.'))
+            state['messages'] = state['messages'][-40:]
+            return state
     if budget_choices:
         context['replay_budget_choices'] = list(budget_choices)
         issues['budget_goal'] = '최소 예산을 구할 목표가 두 가지 이상입니다. 어떤 목표로 계산할까요?'
@@ -175,18 +276,42 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
         update('rules', [rule for rule in RULES if rule in known])
     region,region_issue=resolve_region(text,resources.get('regions',[]))
     if region and region not in REGIONS:
-        region_issue='이 일정 재현은 보관 예측이 연결된 여섯 지역 중 한 시군구를 대상으로 합니다.'
+        name = next((row['name'] for row in resources.get('regions', []) if row['code'] == region), region)
+        region_issue=f'{name}의 날짜별 대응을 재현할 보관 자료가 아직 필요합니다. 연결된 지역은 {", ".join(REGIONS.values())}입니다.'
     update('region',region,region_issue)
     release_text,release_changed=update_releases(text,fields,issues)
     changed=changed or release_changed
     calendar_text,calendar_edits,calendar_issue=extract_calendar(release_text)
-    window,date_issue=(None,None) if calendar_issue == PAUSE_GUIDE else period(calendar_text,fields.get('window'))
+    window_draft=context.get('replay_window_draft',{}) if had_policy and not withdrawal and not (
+        region and region!=context['replay_fields'].get('region')) else {}
+    window,date_issue,window_request = replay_window.read_window(calendar_text,fields.get('window'),window_draft)
+    if window_request is None and calendar_issue != PAUSE_GUIDE:
+        window,date_issue=period(calendar_text,fields.get('window'))
+    if withdrawal:
+        if window or date_issue or window_request is not None:
+            state.update(result=stored_result,result_revision=previous.get('result_revision',previous['revision']),view_request='대화')
+            return say(state,'기존 기간을 유지할지 새 기간을 적용할지 하나로 알려주세요.')
+        retained = {} if one_change else {key:row for key,row in stored_window.get('rows',{}).items()
+                    if key not in ('replay_start','replay_end') and not (scope=='일정' and key.startswith('weekdays_'))}
+        window_request = dict(bounds=[],rows=retained,year_quote='')
+        changed = bool(retained)
+    if window_request is not None and previous and (previous.get('result') or {}).get('document',{}).get('policy_replay'):
+        from .conversation_state import result_revision
+
+        say_unconfirmed = say
+
+        def say(state,prompt,choices=(),**kwargs):
+            state.update(result=previous['result'],result_revision=result_revision(previous),view_request='대화')
+            return say_unconfirmed(state,prompt,choices,**kwargs)
     if not window and not date_issue and re.search(r'올해|금년|작년|지난해|재작년|내년|내후년|지난\s*(?:주|달)|다음\s*(?:주|달)',text):
         date_issue='대응을 다시 계산할 과거 기간의 연도와 월을 알려주세요.'
     update('window',list(window) if window else None,date_issue)
     unsupported=re.search(r'격일|격주|공휴일|연속|이틀\s*동안|며칠씩|매월.{0,10}일씩|시간대|연차별|분기별|매칭|유지관리|고정비|자동\s*최적|발령\s*기록|동시에만|모두.{0,10}가능한 날만|묶어서만',calendar_text)
     if unsupported:
         issues['constraint']='현재 비교는 날짜별로 조치를 검토하고 예산을 날짜 순서대로 씁니다. 추가 일정이나 재원 조건을 유지하려면 별도 실행 모형이 필요합니다.'
+        if unsupported[0] == '연속' and re.search(r'일|이틀', calendar_text):
+            issues['constraint'] = ('연속 고농도 기준이나 의무 휴식은 앞선 날짜의 판단과 시행 여부가 다음 날에 영향을 주는 조건입니다. '
+                                    '이 조건을 적용한 시행일을 계산하려면 연속 횟수와 휴식 뒤 다시 시작할 조건을 확인해야 합니다.')
     if text in (SIMPLIFY,SIMPLIFY_MULTI):
         issues.pop('constraint',None);changed=True
     if re.search(r'(?:당일|실제|실측)\s*(?:관측\s*)?(?:농도|관측).{0,28}(?:넘|초과|이상|미만|이하).{0,8}(?:날만|때만|시행|대응)',text):
@@ -199,6 +324,25 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
         issues.pop('effect_constraint',None);changed=True
     prior_scope=fields.get('funding_draft',{}).get('scope')
     budget_text,funding_changed=update_funding(calendar_text,fields,issues)
+    daily_limit_prompt = ''
+    cap_followup = DAILY_BUDGET_FOLLOWUP.fullmatch(text) if had_policy else None
+    if cap_followup or DAILY_BUDGET.search(budget_text):
+        if cap_followup:
+            limit, lim_issue = _daily_followup(state, text, cap_followup['amount'], config)
+            budget_text = ''
+        else:
+            known_limit = DAILY_BUDGET_MAXIMUM.sub(r'\1', budget_text)
+            limit, lim_issue = read_cost(known_limit, DAILY_BUDGET_LABEL)
+            budget_text = DAILY_BUDGET.sub(lambda match: ' ' * len(match[0]), budget_text)
+        if limit is not None:
+            update('per_alert_budget_krw', limit)
+            daily_limit_prompt = f'발령일마다 쓸 수 있는 예산은 {limit:,}원으로 기록했습니다. '
+        else:
+            update('per_alert_budget_krw', error=lim_issue or '발령일 한 번에 쓸 수 있는 예산 상한을 한 금액으로 알려주세요.')
+    if text == IGNORE_DAILY_BUDGET:
+        fields.pop('per_alert_budget_krw', None)
+        issues.pop('per_alert_budget_krw', None)
+        changed = True
     common_threshold,actions_changed=update_actions(budget_text,fields,issues)
     calendar_changed=update_calendar(fields,issues,calendar_edits,calendar_issue) if not unsupported else False
     changed_pauses = calendar_changed and any(field in ('pause', 'resume') for _, field, _ in calendar_edits)
@@ -270,20 +414,41 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     pending_vote = context.get('replay_vote_draft')
     old_fields = context.get('replay_fields', {})
     if pending_vote and 'vote_episode_goal' in pending_vote and any(
-            fields.get(key) != old_fields.get(key) for key in ('budget_krw', 'releases', 'funding_draft', 'window')):
+            fields.get(key) != old_fields.get(key) for key in ('budget_krw', 'per_alert_budget_krw', 'releases', 'funding_draft', 'window')):
         goal = {key: value for key, value in pending_vote['vote_episode_goal'].items()
                 if key not in ('confirm_last', 'confirm_funding')}
         context['replay_vote_draft'] = {**pending_vote, 'vote_episode_goal': goal}
+    if window_request is not None:
+        window_request['prompt'] = date_issue or ''
+        rows = replay_window.inputs(window,window_request,fields,
+            common_threshold if 'threshold' not in issues else '',release_text,calendar_edits,calendar_changed)
+        costs = [('budget_krw','평가 기간 전체 예산 (원)',BUDGET_LABEL,fields.get('budget_krw'))]
+        if len(fields['action_ids'])==1:
+            action = fields['action_ids'][0]
+            costs.append(('daily_cost_krw','해당 조치의 하루 운영비 (원)',DAILY_LABEL,fields['action_costs'].get(action)))
+        else:
+            rows.pop('daily_cost_krw',None)
+        for key,label,pattern,value in costs:
+            if key in issues or value is None or rows.get(key,{}).get('value')!=value:
+                rows.pop(key,None)
+            if key not in issues and value is not None and (quote:=cost_source(budget_text,pattern,value)):
+                rows[key] = dict(key=key,label=label,value=value,quote=quote)
+        window_request['rows'] = rows
+        evidence = stored_window if withdrawal and not one_change else window_draft
+        replay_window.keep_sources(window_request,state['messages'],evidence.get('source_quotes',()))
+        context['replay_window_draft'] = window_request
+    else:
+        context.pop('replay_window_draft',None)
     context.update(replay_fields=fields,replay_issues=issues)
     if 'budget_goal' in issues:
         return say(state, issues['budget_goal'], context['replay_budget_choices'])
-    for key in ('constraint','trigger_source','effect_constraint',*PROMPTS,'models'):
+    for key in ('constraint','trigger_source','effect_constraint','per_alert_budget_krw',*PROMPTS,'models'):
         if key in issues:
             options=[SIMPLIFY_MULTI] if key=='constraint' and len(fields['action_ids'])>1 else CHOICES.get(key,[])
-            return say(state,issues[key],options)
-        if key not in fields and key in PROMPTS:return say(state,PROMPTS[key],CHOICES.get(key,[]))
+            return say(state,daily_limit_prompt+issues[key],options)
+        if key not in fields and key in PROMPTS:return say(state,daily_limit_prompt+PROMPTS[key],CHOICES.get(key,[]))
     prompt,choices=action_prompt(fields,issues)
-    if prompt:return say(state,prompt,choices)
+    if prompt:return say(state,daily_limit_prompt+prompt,choices)
     prompt,choices=funding_prompt(fields,issues)
     if prompt:return say(state,prompt,choices)
     prompt,choices=calendar_prompt(fields,issues)
@@ -306,7 +471,7 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     if not changed and opening_action is None and opening_vote is None and not re.search(r'비교|다시\s*계산|결과',text):
         return say(state,'현재 조건을 유지했습니다. 예산·하루 운영비·경보 기준 중 바꿀 항목을 알려주세요.')
     request=dict(request_actions(fields,structured=bool({'releases','availability'} & fields.keys())),budget_krw=fields['budget_krw'],rules=fields['rules'],**funding)
-    for key in ('releases','availability'):
+    for key in ('releases','availability','per_alert_budget_krw'):
         if key in fields:request[key]=fields[key]
     if fields.get('schedule_comparison') and {'releases','availability'}<=request.keys():
         if any(row['date']>fields['window'][0] for row in request['releases']):
@@ -325,6 +490,27 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
             fields.pop('clock_comparison',None)
     if fields.get('model_comparison'):request['model_comparison']=fields['model_comparison']
     event=dict(decision.DEFAULT,**fields['threshold'],basis='condition',rule=fields['rules'][0])
+    accepted = []
+    if window_request is not None and config is not None and window_request['rows']:
+        from .source_selection import select
+
+        items = list(window_request['rows'].values())
+        try:
+            verification = replay_window.confirmation_text(original_question,items,window_request['year_quote'],
+                                                           state['messages'],window_request['source_quotes'])
+            accepted = select(verification,items,
+                '보관 예보의 평가 시작·종료, 실제 조치 운영 요일, 공통 PM2.5 발령 기준, 전체 예산과 하루 운영비의 역할을 구분하세요. '
+                '짧은 날짜 응답은 해당 날짜 라벨에 대한 확인입니다. 종료 연도의 다음 해는 시작 연도가 기준입니다. '
+                '정정 표현에서 철회된 날짜를 적용하지 마세요. '
+                '원문에 있는 조건을 확인하고 예보·관측·비용 수치를 생성하지 마세요.',config)
+        except provider.ProviderError as error:
+            if previous:
+                state['forecast_context'] = deepcopy(previous.get('forecast_context',{}))
+            state['extraction'] = dict(message=original_question,interpreter='llm_rejected',failure_code=error.code,
+                                       read_only=True,ai_updates={},applied_fields={})
+            return say(state,'AI가 바꿀 조건을 확인하지 못했습니다. 적용할 기간·운영 조건을 다시 알려주세요.')
+        except ValueError as error:
+            return say(state,str(error))
     from clicomap.reporting.forecast_replay_coverage import ReplayCoverageGap
     from clicomap.reporting.regional_forecast import build
     try:
@@ -341,6 +527,13 @@ def respond(state,text,resources,say,*,opening_budget=None,opening_vote=None,ope
     except (OSError,KeyError,TypeError):
         return say(state,'보관 예측 자료를 열지 못했습니다. 입력한 조건을 보존했습니다.')
     state.update(result=result,clarification=None)
+    context.pop('replay_window_draft',None)
+    if accepted:
+        applied = {item['key']:item['value'] for item in accepted}
+        state['interpreter'] = 'compatible_llm'
+        state['extraction'] = dict(message=original_question,interpreter='compatible_llm',ai_updates=applied,applied_fields=applied,
+            proposals=[dict(key=item['key'],value=item['value'],quote=item['quote'],status='accepted',
+                            reason='평가·운영·발령·비용 조건을 입력 원문과 대조') for item in accepted])
     content=result['summary']
     if budget_draft := context.pop('replay_budget_draft', None):
         from .forecast_policy_budget_question import summarize as summarize_budget

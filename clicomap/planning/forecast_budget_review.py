@@ -126,7 +126,8 @@ def review(replay, rule, target, max_ordinary=None, *, top_up_override=None, inc
         if len(days) != row['days'] or sum(day.event for day in days) != row['observed_events']:
             raise ValueError('일별 기록의 관측일과 요약이 일치하지 않습니다.')
         results = plateaus(days, lower, cap, shared or [(start, 0)], exclusive=exclusive,
-                          reserved_releases=reserved, top_up=top_up, response_cohorts=response_cohorts)
+                          reserved_releases=reserved, top_up=top_up, response_cohorts=response_cohorts,
+                          per_alert_budget_krw=request.get('per_alert_budget_krw'))
         breakdown = tuple(sorted((item['account'], item['spent_krw']) for item in row['funding_accounts'])) if funding else ()
         cap_result = results[-1][2]
         saved = Outcome(row['events_served'], row['non_events_served'], row['spent_krw'], breakdown, cap_result.episodes)

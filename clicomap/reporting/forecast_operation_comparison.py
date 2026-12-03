@@ -13,7 +13,7 @@ from .forecast_paired_uncertainty import build as differences, validate_pair
 
 FORECAST_FIELD = {'point': 'predicted', 'upper': 'upper', 'lower': 'lower'}
 STATUS = {'responded': '시행', 'rule': '발동 기준 미충족', 'calendar': '운영일 제외',
-          'release': '지급 전 가용액 부족', 'budget': '가용 예산 부족'}
+          'release': '지급 전 가용액 부족', 'budget': '가용 예산 부족', 'daily_limit': '발령일별 예산 한도 초과'}
 
 
 def groups(replay, pair):

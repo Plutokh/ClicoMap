@@ -90,7 +90,7 @@ def _assess_prepared(material,request,prepared):
         if exists:
             if role not in exists['roles']:exists['roles'].append(role)
             return exists
-        p=_plan(list(q),r,units,role);p['resource_ledger']=_ledger(q,limits)
+        p=_plan(list(q),r,units,role,gas_rate=material.get('public_gas_rate'));p['resource_ledger']=_ledger(q,limits)
         p['constraint_flags']['resources']='fail' if any(item['status']=='fail' for item in p['resource_ledger']) else 'pass' if limits else 'not_set'
         flags=list(p['constraint_flags'].values());p['conditional_constraints_satisfied']=False if 'fail' in flags else None if 'unknown' in flags else True
         plans.append(p);return p

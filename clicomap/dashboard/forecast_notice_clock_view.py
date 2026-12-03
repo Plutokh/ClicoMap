@@ -100,8 +100,8 @@ def render(doc, choice, seal):
     st.caption(f'{RESPONSE_ACTIONS[report["action"]]} · {MODE_LABELS[report["mode"]]} · {before} → {after}')
     panels = ('대응·비용', '고농도 흐름', '달라진 날') if 'episodes' in report else ('대응·비용', '달라진 날')
     default = '고농도 흐름' if report.get('episode_view') and 'episodes' in report else '대응·비용'
-    panel = st.segmented_control('시점 비교 보기', panels, default=default,
-                                 label_visibility='collapsed', key='notice_clock_panel_' + identity)
+    from .forecast_record_selection import panel as choose_panel
+    panel = choose_panel(identity, '시점 비교 보기', panels, default, 'notice_clock_panel_' + identity)
     if panel == '고농도 흐름':
         render_episodes(report['episodes'], episode_labels(report), context, report['budget'], identity)
         return

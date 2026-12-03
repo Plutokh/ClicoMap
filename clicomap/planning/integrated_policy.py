@@ -14,6 +14,8 @@ from .policy_demo import SERVICES, number, _text
 from .documents import fingerprint
 
 VERSION = 'integrated_policy_vector_v1'
+SHORT_DAY_LIMIT = 30
+DATED_DAY_LIMIT = 366
 CONDITIONS = [
     '9종은 정책 하나의 공동 결과입니다. 비용은 정책별로 한 번만 계산합니다.',
     '서로 다른 물질의 톤수와 중첩 입경(TSP·PM10·PM2.5·BC)을 더해 종합 감축량을 만들지 않습니다.',
@@ -28,6 +30,19 @@ def window(request):
     start = date.fromisoformat(request['start'])
     end = start+timedelta(days=request['days']-1) if request['group']=='short' else date(start.year+request['years']-1, 12, 31)
     return start, end
+
+
+def operating_dates(request, candidate):
+    if request.get('schedule_version'):
+        return pd.DatetimeIndex(candidate['active_dates'])
+    start, end = window(request)
+    if request['group']=='short':
+        end = start + timedelta(days=candidate['active_days']-1)
+    return pd.date_range(start, end)
+
+
+def annual_day_fraction(dates):
+    return math.fsum(1/(366 if day.is_leap_year else 365) for day in dates)
 
 
 def _cost(row, request):
@@ -103,9 +118,9 @@ def assess(inventory, request, versions=None):
     schedule=r.get('schedule_version')
     if schedule not in (None,'explicit_active_dates_v1'):raise ValueError('시행 일정 버전을 확인하세요.')
     if schedule and r['group']!='short':raise ValueError('날짜별 시행 일정은 단기 정책만 지원합니다.')
-    for key,limit in [('days',366 if schedule else 30),('years',5)]:
+    for key,limit in [('days',DATED_DAY_LIMIT if schedule else SHORT_DAY_LIMIT),('years',5)]:
         if type(r.get(key)) is not int or not 1<=r[key]<=limit:
-            raise ValueError('단기1~30일·장기1~5년 범위를 확인하세요.')
+            raise ValueError(f'단기 1~{limit}일의 시행 기간을 확인하세요.' if key=='days' else '장기 1~5년의 평가 기간을 확인하세요.')
     number(r.get('discount_pct'),'할인율',0,100)
     number(r.get('budget_million'),'총지출 예산',optional=True)
     if type(r.get('base_year')) is not int or not 2000<=r['base_year']<=2100:
@@ -121,6 +136,10 @@ def assess(inventory, request, versions=None):
         raise ValueError('평가 물질·물질별 목표를 확인하세요.')
     for value in thresholds.values():
         number(value,'물질별 최소 감축량')
+    decision_species = r.get('decision_species',[])
+    if (not isinstance(decision_species,list) or any(not isinstance(s,str) or s not in SPECIES for s in decision_species)
+            or len(set(decision_species))!=len(decision_species)):
+        raise ValueError('비교에 필요한 물질을 확인하세요.')
     candidates = r.get('candidates')
     if not isinstance(candidates,list) or not 2<=len(candidates)<=8:
         raise ValueError('같은 경계의 후보2~8개가 필요합니다.')
@@ -161,9 +180,7 @@ def assess(inventory, request, versions=None):
     result = []; ledger = []
     for row in candidates:
         sectors = POLICY_SECTORS[SERVICES[row['policy']]['engine']]
-        active_end = start+timedelta(days=row['active_days']-1) if r['group']=='short' else end
-        operating_dates=pd.DatetimeIndex(row['active_dates']) if schedule else pd.date_range(start,active_end)
-        share = math.fsum(1/(366 if day.is_leap_year else 365) for day in operating_dates)
+        share = annual_day_fraction(operating_dates(r, row))
         vector = {}
         for species,column in SPECIES.items():
             stock = _inventory(selected,r['region'],r['base_year'],sectors,column)
@@ -177,6 +194,8 @@ def assess(inventory, request, versions=None):
         budget = 'not_set' if r['budget_million'] is None else 'unknown' if gross is None else 'pass' if gross<=r['budget_million'] else 'fail'
         score = effect if r['objective']=='max_reduction' else net if r['objective']=='min_cost' else unit
         checks = [budget,*target_status.values()]
+        if decision_species and any(vector[s] is None for s in decision_species):
+            checks.append('unknown')
         status = 'fail' if 'fail' in checks else 'unknown' if 'unknown' in checks or score is None else 'pass'
         result.append(dict(id=row['id'],name=row['name'],policy=row['policy'],reductions=vector,
             reduction_tonnes=effect,unit_cost_million_per_tonne=unit,
@@ -187,6 +206,9 @@ def assess(inventory, request, versions=None):
     feasible = [x for x in result if x['status']=='pass']
     optimum = (max if r['objective']=='max_reduction' else min)((x['score'] for x in feasible),default=None)
     best = [x['id'] for x in feasible if math.isclose(x['score'],optimum,rel_tol=1e-10,abs_tol=1e-12)]
+    if decision_species and any(row['id']!='baseline' and row['status']!='fail'
+                                and any(row['reductions'][s] is None for s in decision_species) for row in result):
+        best=[]
     for row in result:
         complete = len(row['assessed_species'])==len(SPECIES) and row['net_present_cost_million'] is not None
         others = [x for x in result if x['id']!=row['id']]

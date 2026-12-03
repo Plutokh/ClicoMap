@@ -12,6 +12,7 @@ from clicomap.data_access.forecast_review import METHODS,load
 from clicomap.planning.documents import fingerprint
 from clicomap.planning import forecast_review_focus as focus_contract
 from .forecast_review_summary import legacy,focused
+from .forecast_review_change import restore as restore_changes
 
 VERSION='question_forecast_review_v2'
 LEGACY='question_forecast_review_v1'
@@ -103,7 +104,7 @@ def validate_result(result):
         from .forecast_input_clock import validate_result as check_clock
         return check_clock(result)
     d=result['document'];expected=_build(d['region'],d['start'],d['end'],result['adapter_request']['question'],version=d.get('version'),focus=d.get('focus'))
-    if expected!=result:raise ValueError('예측 오차·포함률·원시 관측 원장과 표시 결과가 다릅니다.')
+    if restore_changes(expected,d)!=result:raise ValueError('예측 오차·포함률·원시 관측 원장과 표시 결과가 다릅니다.')
     return result
 
 

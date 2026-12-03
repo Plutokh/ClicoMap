@@ -21,9 +21,10 @@ sys.path.insert(0, str(ROOT))
 from clicomap.assistant import provider
 from clicomap.assistant.conversation import new_state, respond
 from clicomap.assistant.conversation_models import validate_result
+from clicomap.assistant.grounded_reply import applied_ai_inputs, turn_extraction
 from clicomap.dashboard.conversation_workspace import _resources
 from clicomap.planning.documents import fingerprint
-from scripts.research.audit_novice_policy_flow import disposition, questions
+from scripts.research.audit_novice_policy_flow import UNVERIFIED_RECORD, disposition, first_screen, followup_state, questions
 
 
 CORPUS = ROOT/'data/evaluations/2026-11-12/novice-flow-1000.txt'
@@ -33,6 +34,16 @@ COLLECT = ContextVar('groq_receipts', default=None)
 
 def utc():
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
+
+
+def source_digest():
+    source = ROOT/'clicomap'
+    paths = sorted(p for p in source.rglob('*.py') if p.is_file())
+    digest = hashlib.sha256()
+    for path in paths:
+        digest.update(path.relative_to(ROOT).as_posix().encode('utf-8')+b'\0')
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
 
 
 class Pace:
@@ -108,15 +119,27 @@ def replay(case, resources, connection, baseline):
             result = state.get('result')
             if result:
                 validate_result(result)
-            metadata = state.get('extraction') or {}
+            metadata = turn_extraction(state)
             kind = (result or {}).get('kind')
             fields = state.get('fields') or {}
             local = baseline[identifier, step]
+            record_status = None
+            if result:
+                try:
+                    record_status = first_screen(result, state)
+                except (OSError, ValueError, TypeError, KeyError, IndexError, StopIteration):
+                    record_status = 'error'
             row = dict(id=identifier, topic=topic, step=step, question=question, status=disposition(state),
                        route=state.get('route'), kind=kind, fields=fields, answer=state['messages'][-1]['content'],
                        extracted=metadata.get('interpreter', state.get('interpreter')), conflicts=metadata.get('conflicts', []),
                        failure_code=metadata.get('failure_code'), result_seal=(result or {}).get('seal'), receipts=receipts,
-                       local_route=local['route'], local_kind=local['kind'], local_fields_equal=fields==local['fields'])
+                       accepted_ai_inputs=applied_ai_inputs(state),
+                       accepted_ai_confirmation=bool(metadata.get('confirmed_choice')),
+                       calculation_record=record_status,
+                       rejected_ai_proposals=[{key: item.get(key) for key in ('key', 'quote', 'reason')}
+                                              for item in metadata.get('proposals', ()) if item.get('status')=='rejected'],
+                       local_route=local['route'], local_kind=local['kind'], local_fields_equal=fields==local['fields'],
+                       **followup_state(state))
         except Exception as error:
             row = dict(id=identifier, topic=topic, step=step, question=question, status='실행 오류',
                        error_type=type(error).__name__, receipts=receipts)
@@ -128,10 +151,18 @@ def replay(case, resources, connection, baseline):
 
 def summarize(rows):
     calls = [item for row in rows for item in row['receipts']]
+    handled = lambda row: bool(row.get('accepted_ai_inputs'))
     return dict(turns=len(rows), cases=len({row['id'] for row in rows}),
                 turns_with_http=sum(any(x['http_attempts'] for x in row['receipts']) for row in rows),
                 turns_without_http=sum(not any(x['http_attempts'] for x in row['receipts']) for row in rows),
+                turns_with_valid_model_output=sum(any(x.get('status')=='schema_valid' and 200 in x['http'] for x in row['receipts']) for row in rows),
                 http_attempts=sum(row['http_attempts'] for row in calls), provider_statuses=Counter(row.get('status', 'unknown') for row in calls),
+                turns_with_accepted_ai_inputs=sum(bool(row.get('accepted_ai_inputs')) for row in rows),
+                turns_with_ai_confirmation=sum(bool(row.get('accepted_ai_confirmation')) for row in rows),
+                turns_with_applied_ai=sum(handled(row) for row in rows),
+                history_navigation=sum(row['status']=='저장 분석 비교' for row in rows),
+                turns_reaching_result_with_ai=sum(row['status']=='계산·공개 기록' and handled(row) for row in rows),
+                calculation_records=Counter(row['calculation_record'] for row in rows if row.get('calculation_record')),
                 runtime_errors=sum(row['status']=='실행 오류' for row in rows),
                 result_kind_changes=sum('local_kind' in row and row['kind']!=row['local_kind'] for row in rows),
                 field_changes=sum(row.get('local_fields_equal') is False for row in rows))
@@ -145,6 +176,7 @@ def main():
     parser.add_argument('--seed', type=Path, help='Reuse matching live receipts from a completed subset')
     parser.add_argument('--workers', type=int, choices=(1,2,3), default=2)
     parser.add_argument('--interval', type=float, default=2.25)
+    parser.add_argument('--followups-first', action='store_true', help='Run complete multi-turn journeys before single turns')
     args = parser.parse_args()
     if not 0.5 <= args.interval <= 60:
         raise SystemExit('Groq 요청 간격을 확인해 주세요.')
@@ -162,11 +194,14 @@ def main():
     if selected_ids-expected_ids:
         raise SystemExit('선택한 문항 번호를 확인해 주세요.')
     selected = [case for case in original if case[0] in selected_ids]
+    if args.followups_first:
+        selected.sort(key=lambda case: -len(case[2]))
     resources, warnings = _resources()
     args.output.mkdir(parents=True, exist_ok=True)
     plan_path = args.output/'plan.json'
     head = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     plan = dict(provider='Groq', model=connection.model, today=TODAY, selected=sorted(selected_ids), revision=head,
+                source_sha256=source_digest(),
                 corpus_sha256=hashlib.sha256(CORPUS.read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
                 local_turns_sha256=hashlib.sha256((args.local_audit/'turns.jsonl').read_bytes()).hexdigest(), warnings=warnings)
     if plan_path.exists() and json.loads(plan_path.read_bytes()) != plan:
@@ -198,10 +233,12 @@ def main():
                 done.add(rows[0]['id'])
             if len(done)%20 < args.workers or len(done)==len(selected):
                 print(json.dumps(summarize(all_rows),ensure_ascii=False), flush=True)
-    summary = dict(expected_cases=len(selected), pending=sorted(selected_ids-done), **summarize(all_rows))
+    summary = dict(expected_cases=len(selected), pending=sorted(selected_ids-done),
+                   audited_build_unchanged=source_digest()==plan['source_sha256'], **summarize(all_rows))
     (args.output/'summary.json').write_bytes((json.dumps(summary,ensure_ascii=False,indent=2)+'\n').encode())
     print(json.dumps(summary,ensure_ascii=False), flush=True)
-    return int(bool(summary['pending'] or summary['runtime_errors']))
+    return int(bool(summary['pending'] or summary['runtime_errors'] or not summary['audited_build_unchanged']
+                    or set(summary['calculation_records']) & UNVERIFIED_RECORD))
 
 
 if __name__ == '__main__':

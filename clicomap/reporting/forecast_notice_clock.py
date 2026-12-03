@@ -69,7 +69,7 @@ def build(doc, current, report, case, selected, action, mode, *, evidence_day=No
                     options=tuple(row['model'] for row in case['forecasts'] if row['model'] in eligible))
     observations = report['observations']
     target = report['settings'].min_high, report['settings'].max_ordinary
-    cases, changed, responses = [], [], {}
+    cases, changed, responses, runs = [], [], {}, {}
     baseline = candidate_replays(doc, current, report, case, selected, evidence_day=evidence_day)
     for model, before, base, revisions in baseline:
         after, alt, alt_revisions = replay_case(doc, current, report, case, dict.fromkeys(change['clocks'], model),
@@ -78,6 +78,8 @@ def build(doc, current, report, case, selected, action, mode, *, evidence_day=No
             raise ValueError('두 시행안의 예산과 평가 기준이 일치하지 않습니다.')
         a = _proof(before, base, revisions, observations, model)
         b = _proof(after, alt, alt_revisions, observations, model)
+        runs[model] = dict(before=dict(comparison=before, ledger=base, terms=current['terms']),
+                           after=dict(comparison=after, ledger=alt, terms=change['terms']))
         responses[f'{model}:before'], responses[f'{model}:after'] = response_dates(a), response_dates(b)
         new_high = {day for day in responses[f'{model}:after'] if observations[day][1]}
         old_high = {day for day in responses[f'{model}:before'] if observations[day][1]}
@@ -93,7 +95,7 @@ def build(doc, current, report, case, selected, action, mode, *, evidence_day=No
                                     high=item['observed_high'], before=item, after=other))
     changed.sort(key=lambda item: (not item['high'], item['day'], item['action'], item['model']))
     return dict(case=case['index'], budget=report['budget'], high=report['high'], action=action, mode=mode, models=cases,
-                changed=changed, recheck=current['recheck'], has_target=any(value is not None for value in target),
+                changed=changed, calculation_runs=runs, recheck=current['recheck'], has_target=any(value is not None for value in target),
                 episodes=episode_response(doc, observations, responses),
                 evidence_day=evidence_day, day_observed=observations[evidence_day][0] if evidence_day else None,
                 **{key: value for key, value in change.items() if key not in ('clocks', 'terms')})

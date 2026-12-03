@@ -10,6 +10,48 @@ from fiscal_support import resources
 QUESTION='서울 강남구에서 저소득층 보일러 교체에5천만원을 쓰려는데 몇 가구를 지원할 수 있나요?'
 
 
+@pytest.mark.parametrize('place,code,quantity,announced',[
+    ('서울 강남구','11680',60,None),
+    ('경기 수원시','41110',128,128),
+    ('경기 김포시','41570',128,128),
+])
+def test_added_2025_notice_sources_distinguish_budget_plan_and_actual(place,code,quantity,announced):
+    from clicomap.reporting.calculation_record import build
+
+    r = resources()
+    if code == '41570':
+        r['regions'].append({'code':code,'name':'경기도 김포시'})
+    r['regions'].append({'code':'41115','name':'경기도 수원시팔달구'})
+    wording = '2025년 가정용 친환경 보일러 공고 기준으로 몇 대 지원할 수 있나요?'
+    state = respond(None, f'{place} {wording}', r, today='2026-11-22')
+    result = validate_result(state['result'])
+    assert result['kind'] == 'capacity'
+    doc = result['document']
+    assert doc['request']['region'] == code
+    assert doc['local_program_notice'].get('announced_units') == announced
+    assert doc['conditional_quantity_upper'] == quantity
+    assert not doc['current_remaining_funds_verified']
+    assert all(build(result))
+    if code == '11680':
+        assert '⌊36,000,000 ÷ 600,000⌋' in [row.expression for row in build(result)[1]]
+    elif code == '41110':
+        assert doc['local_program_notice']['dated_remaining']['units'] == 103
+        district = respond(None, f'경기 수원시 팔달구 {wording}', r, today='2026-11-22')
+        assert not district['result']
+    else:
+        from clicomap.assistant.support_capacity import evaluate
+
+        assert doc['reported_support_outcome']['units'] == 94
+        assert '94대' in result['summary']
+        assert 'gimpocouncil.go.kr' in exports(result)['html']
+        adapter = result['adapter_request']
+        prior = evaluate(adapter['fields'],r,adapter['question'],adapter['today'],include_support_outcome=False)
+        assert 'reported_support_outcome' not in prior['document']
+        assert validate_result(prior) == prior
+        before_report = evaluate(adapter['fields'],r,adapter['question'],'2025-12-31')
+        assert 'reported_support_outcome' not in before_report['document']
+
+
 def ask(s,text,r):return respond(s,text,r,today='2026-10-29')
 
 
@@ -28,6 +70,190 @@ def test_novice_count_does_not_invent_horizon_goal_or_physical_defaults():
     assert doc['request']['budget_krw']==50_000_000
     s=ask(s,'예산1억원으로 바꿔줘',r)
     assert s['result']['document']['conditional_quantity_upper']==166
+
+
+def test_matching_local_notice_caps_design_budget_and_preserves_published_operands():
+    from html import escape
+    from clicomap.reporting.calculation_record import build
+
+    r=resources()
+    r['regions']=[*r['regions'],dict(code='11590',name='서울특별시 동작구')]
+    first=respond(None,'서울 동작구 가정용 친환경 보일러 2026년 공고 기준으로 지원금 1억원이면 몇 가구 지원할 수 있어요?',r,today='2026-11-21')
+    result=first['result']
+    validate_result(result)
+    document=result['document']
+    assert document['budget_only_quantity_upper']==166 and document['conditional_quantity_upper']==100
+    assert document['local_program_notice']['announced_units']==100
+    assert document['actual_supported_households'] is None and not document['current_remaining_funds_verified']
+    assert 'min(166, 100)' in [row.expression for row in build(result)[1]]
+    assert escape(document['local_program_notice']['url']) in exports(result)['html']
+    next_turn=respond(first,'예산만 3천만원으로 바꿔줘.',r,today='2026-11-21')
+    assert next_turn['result']['document']['conditional_quantity_upper']==50
+    assert next_turn['result']['document']['local_program_notice']==document['local_program_notice']
+
+
+@pytest.mark.parametrize('city,area,code,qty,budget,ledger', [
+    ('대전','대전 유성구','30000',1_000,600_000_000,'notice_budget_krw'),
+    ('경기 성남','성남시 분당구','41130',69,41_400_000,'notice_budget_krw'),
+    ('전북 전주시','전주시 완산구','45110',226,135_600_000,'notice_implied_ceiling'),
+])
+def test_citywide_boiler_notice_supplies_missing_inputs_without_replacing_a_district(city,area,code,qty,budget,ledger):
+    from clicomap.reporting.calculation_record import build
+
+    r=resources()
+    r['regions'] += [dict(code=code, name=name) for code,name in (
+        ('30200','대전광역시 유성구'),('41135','경기도 성남시분당구'),('41133','경기도 성남시중원구'),
+        ('45111','전라북도 전주시완산구'),('45113','전라북도 전주시덕진구'),
+    )]
+    wording='2025년 가정용 친환경 보일러 공고 기준으로 몇 대 지원할 수 있나요?'
+    state=ask(None,f'{city} {wording}',r)
+    result=validate_result(state['result'])
+    assert result['kind']=='capacity'
+    doc=result['document']
+    assert doc['request']['region']==code and doc['conditional_quantity_upper']==qty
+    assert (doc['fund_ledger'][0]['id'], doc['fund_ledger'][0]['ceiling_krw'])==(ledger,budget)
+    assert doc['actual_supported_households'] is None
+    assert any(f'{budget:,} ÷ 600,000' in row.expression for row in build(result)[1])
+    assert '공고' in exports(result)['html']
+    if code=='41130':
+        assert any(row['label']=='2024년 지원 실적' and row['value']==69 for row in result['inputs'])
+        assert any(row.label=='2024년 공표 지원 실적' for row in build(result)[0])
+        assert '2025년 실제 수혜와 현재 잔여 재원은 별도 확인' in result['summary']
+    if code=='45110':
+        earlier=ask(state,'2024년 공고로 바꿔 주세요.',r)
+        assert earlier['result']['document']['conditional_quantity_upper']==460
+        assert earlier['result']['document']['fund_ledger'][0]['ceiling_krw']==276_000_000
+        assert earlier['history'][-1]['result']['document']['conditional_quantity_upper']==226
+    changed=ask(state,'예산만 3천만원으로 바꿔줘.',r)
+    assert changed['result']['document']['conditional_quantity_upper']==50
+    assert changed['result']['document']['local_program_notice']==doc['local_program_notice']
+    households=ask(None,f'{city} 2025년 가정용 친환경 보일러 공고 기준으로 지원 가능 가구 수 계산해줘',r)
+    assert households['result']['document']['conditional_quantity_upper']==qty
+    outside=ask(None,f'{area} {wording}',r)
+    assert outside['result'] is None and '공고가 없습니다' in outside['clarification']['prompt']
+    wrong_year=ask(None,f"{city} {wording.replace('2025년','2026년')}",r)
+    assert wrong_year['result'] is None and '2026년' in wrong_year['clarification']['prompt']
+    assert 'boiler_notice_only' not in {key for row in r['regions'] for key in row}
+
+
+def test_public_program_uses_declared_year_and_never_projects_other_regions_or_future_notices():
+    r=resources()
+    r['regions']=[*r['regions'],dict(code='11590',name='서울특별시 동작구'),dict(code='47130',name='경상북도 경주시')]
+    question='경주시 가정용 친환경 보일러 공고 기준으로 몇 대 지원할 수 있어요?'
+    missing=respond(None,question,r,today='2026-11-21')
+    assert missing['pending_recheck']['keys']==['year']
+    chosen=respond(missing,'2026년',r,today='2026-11-21')
+    doc=chosen['result']['document']
+    assert doc['conditional_quantity_upper']==100 and doc['fund_ledger'][0]['id']=='notice_implied_ceiling'
+    assert not doc['current_program_verified']
+    future=respond(None,question.replace('공고','2026년 공고'),r,today='2026-01-01')
+    assert future['result'] is None and '함께 확인한 공고가 없습니다' in future['clarification']['prompt']
+    other=respond(None,question.replace('경주시','서울 강남구').replace('공고','2026년 공고'),r,today='2026-11-21')
+    assert other['result'] is None and '함께 확인한 공고가 없습니다' in other['clarification']['prompt']
+
+
+@pytest.mark.parametrize('code,region,place,unit,cap', [
+    ('26350','부산광역시 해운대구','부산 해운대구',600_000,545),
+    ('28260','인천광역시 서구','인천 서구',600_000,400),
+    ('44250','충청남도 계룡시','계룡시',600_000,28),
+    ('47130','경상북도 경주시','경주시',600_000,136),
+    ('47190','경상북도 구미시','구미시',600_000,131),
+    ('11620','서울특별시 관악구','서울 관악구',600_000,220),
+    ('42760','강원도 평창군','평창군',600_000,12),
+    ('45180','전라북도 정읍시','정읍시',600_000,72),
+    ('46880','전라남도 장성군','장성군',600_000,7),
+    ('31200','울산광역시 북구','울산 북구',600_000,120),
+    ('44270','충청남도 당진시','당진시',600_000,72),
+    ('45710','전라북도 완주군','완주군',600_000,20),
+    ('26710','부산광역시 기장군','기장군',600_000,303),
+])
+def test_more_local_boiler_reference_notices(code,region,place,unit,cap):
+    r=resources()
+    r['regions']=[*[row for row in r['regions'] if row['code']!=code],dict(code=code,name=region)]
+    state=ask(None,f'{place} 2025년 가정용 친환경 보일러 공고 기준으로 몇 대 지원할 수 있나요?',r)
+    result=state['result']
+    assert result is not None,state['clarification']
+    validate_result(result)
+    doc=result['document']
+    assert doc['conditional_quantity_upper']==cap and doc['rate']['value_krw']==unit
+    assert doc['actual_supported_households'] is None
+    if code=='28260':
+        assert doc['local_program_notice']['dated_remaining']=={'as_of':'2025-11-26','units':50}
+        assert not doc['current_remaining_funds_verified']
+    if code=='45180':
+        assert doc['local_program_notice']['dated_remaining']=={'as_of':'2025-11-13','units':8}
+        assert not doc['current_remaining_funds_verified']
+    if code in ('31200','44270'):
+        assert '최대 단가 기준' in result['metrics'][0]['label']
+        assert not doc['current_remaining_funds_verified']
+    if code in ('45710','26710'):
+        assert doc['fund_ledger'][0]['id']=='notice_budget_krw'
+        assert doc['fund_ledger'][0]['ceiling_krw']==unit*cap
+    if code=='44270':
+        from clicomap.dashboard.answer_presentation import calculation_inputs
+        from clicomap.reporting.calculation_record import build
+
+        assert doc['fund_ledger'][0]['id']=='notice_budget_krw'
+        assert doc['fund_ledger'][0]['ceiling_krw']==43_200_000
+        assert ('보일러 공공지원금','대당 최대 600,000원 · 충남 당진시 2025년 공고') in calculation_inputs(result)
+        assert any(row.label=='공식 공고 예산' and '43,200,000원' in row.expression for row in build(result)[0])
+        changed=ask(state,'예산만 3천만원으로 바꿔줘.',r)
+        assert changed['result']['document']['conditional_quantity_upper']==50
+        assert len(changed['result']['document']['fund_ledger'])==2
+
+
+def test_seongdong_general_notice_asks_population_and_uses_its_own_unit_rate():
+    r=resources()
+    r['regions']=[*r['regions'],dict(code='11200',name='서울특별시 성동구')]
+    question='서울 성동구 가정용 친환경 보일러 2026년 공고 기준으로 예산 800만원이면 몇 가구 지원할 수 있나요?'
+    pending=ask(None,question,r)
+    assert pending['result'] is None
+    picked=ask(pending,pending['clarification']['choices'][0],r)
+    validate_result(picked['result'])
+    document=picked['result']['document']
+    assert document['rate']['value_krw']==100_000 and document['conditional_quantity_upper']==80
+    assert document['local_program_notice']['announced_units']==160
+    unrelated=ask(None,question.replace('보일러 2026년','보일러 취약계층 2026년'),r)
+    assert unrelated['result'] is None
+
+
+@pytest.mark.parametrize('code,region,place,year,announced,affordable,official_budget', [
+    ('41570','경기도 김포시','김포시',2025,128,100,None),
+    ('41830','경기도 양평군','양평군',2024,31,31,None),
+    ('42130','강원도 원주시','원주시',2024,55,55,None),
+    ('42130','강원도 원주시','원주시',2025,70,70,42_000_000),
+    ('47130','경상북도 경주시','경주시',2024,135,100,None),
+    ('41450','경기도 하남시','하남시',2024,69,69,None),
+    ('44200','충청남도 아산시','아산시',2025,30,30,None),
+    ('28237','인천광역시 부평구','인천 부평구',2025,270,100,None),
+])
+def test_boiler_public_reference_is_used_only_for_its_program(code,region,place,year,announced,affordable,official_budget):
+    r=resources()
+    r['regions']=[*[row for row in r['regions'] if row['code']!=code],dict(code=code,name=region)]
+    q=f'{place} {year}년 가정용 친환경 보일러 공고 기준으로 예산 6천만원이면 몇 대 지원할 수 있나요?'
+    state=ask(None,q,r)
+    result=state['result']
+    assert result is not None,state['clarification']
+    validate_result(result)
+    doc=result['document']
+    assert doc['local_program_notice']['announced_units']==announced
+    assert doc['rate']['value_krw']==600_000
+    assert doc['conditional_quantity_upper']==affordable
+    assert doc['actual_supported_households'] is None
+    if code=='44200':
+        assert '해당 모집 물량 30대' in result['summary']
+        assert '연간 최종 실적은 별도' in result['summary']
+        assert any('4월 모집 공고' in row['basis'] for row in result['inputs'] if row['label']=='공고 보급물량')
+    if code=='28237':
+        assert next(row for row in result['inputs'] if row['label']=='적용 대당 지원금')['source'] == doc['local_program_notice']['rate_url']
+    published=doc['local_program_notice']['published']
+    assert respond(None,q,r,today=published[:4]+'-01-01')['result'] is None
+    budget_inputs=[row for row in result['inputs'] if row['label']=='공고 사업예산']
+    assert [row['value'] for row in budget_inputs]==([] if official_budget is None else [official_budget])
+    if official_budget is not None:
+        assert budget_inputs[0]['basis']=='공고에 명시한 총사업비'
+        assert budget_inputs[0]['source']==doc['local_program_notice']['url']
+    assert ask(None,q.replace(str(year),'2023'),r)['result'] is None
 
 
 @pytest.mark.parametrize('question,upper',[

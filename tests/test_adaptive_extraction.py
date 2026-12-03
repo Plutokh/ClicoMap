@@ -9,6 +9,16 @@ from clicomap.assistant.extraction_grounding import capture_audit,find_money,num
 REGIONS=[dict(code='11680',name='서울특별시 강남구'),dict(code='31140',name='울산광역시 남구'),dict(code='26170',name='부산광역시 남구')]
 
 
+def test_per_day_cost_does_not_supply_a_duration():
+    text = '울산 남구에서 두 조치를 각각 하루 1,500만원, 2,000만원으로 시행하면 예산 1억에서 며칠 할 수 있어요?'
+    _, fields, _ = local(text, REGIONS)
+    assert 'days' not in fields and fields['budget_million'] == 100
+    from clicomap.assistant.extraction_grounding import grounded_numeric
+    assert grounded_numeric('budget_million', 100, '예산 1억', text)
+    _, fields, issues = local('울산 남구에서 이틀 시행하고, 운영비는 하루 2천만원으로 봅니다.', REGIONS)
+    assert fields['days'] == 2 and not issues
+
+
 @pytest.mark.parametrize('phrase,value',[
     ('예산1억5천만원',150.),('예산은 딱5천만원을 넘지 않게',50.),('예산오천만원',50.),
     ('예산일억오천만원',150.),('예산1.5억원',150.),('예산2천5백만원',25.),('예산100만원',1.),
@@ -191,6 +201,29 @@ def test_grounded_ai_physical_data_enters_fields_with_audit(monkeypatch):
     with capture_audit() as trace:route,f=llm_patch(text,{},REGIONS,object())
     assert route=='portfolio' and f['daily_km']==80
     assert trace==[dict(key='daily_km',value=80,quote='하루에80km씩',status='accepted',reason='원문·단위·지원 범위를 확인함')]
+
+
+def test_echoed_context_and_empty_suggestion_do_not_discard_valid_update(monkeypatch):
+    text='예산을 5천만원으로 바꿔줘'
+    context=dict(region='11680',portfolio_goal='NOx')
+    stub(monkeypatch,[dict(key='region',value='서울 강남구',quote='서울 강남구'),
+        dict(key='portfolio_goal',value='NOx',quote='NOx'),dict(key='days',value=None,quote=''),
+        dict(key='budget_million',value=50,quote='예산을 5천만원')])
+    with capture_audit() as trace:route,fields=llm_patch(text,context,REGIONS,object())
+    assert route=='portfolio' and fields=={'budget_million':50}
+    assert [p['status'] for p in trace]==['ignored','ignored','ignored','accepted']
+    stub(monkeypatch,[dict(key='portfolio_goal',value='NOx',quote='NOx')])
+    assert llm_patch('그 조건을 유지해줘',context,REGIONS,object())==(None,{})
+
+
+def test_incomplete_ai_quote_cannot_cancel_a_goal_explicit_in_the_complete_question(monkeypatch):
+    text='서울 강남구에서 예산1억원으로 3년 NOx를 가장 많이 줄이는 정책을 추천해줘.'
+    stub(monkeypatch,[dict(key='objective',value='max_reduction',quote='줄이는 정책을 추천해줘'),
+        dict(key='region',value='서울 강남구',quote='서울 강남구')])
+    with capture_audit() as trace:_,fields=llm_patch(text,{},REGIONS,object())
+    assert fields=={'region':'11680'}
+    assert local(text,REGIONS)[1]['objective']=='max_reduction'
+    assert [p['status'] for p in trace]==['ignored','accepted']
 
 
 def test_ai_wrong_budget_is_rejected_while_confirmed_local_budget_and_other_ai_fields_survive(monkeypatch):

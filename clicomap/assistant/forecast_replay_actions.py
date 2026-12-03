@@ -8,7 +8,7 @@ from .extraction_grounding import MONEY_NUM,find_money
 
 ACTION_TEXT = {
     'traffic': r'(?:차량\s*)?(?:운행|통행)\s*(?:제한|규제)',
-    'industry': r'사업장\s*(?:가동|운영)\s*(?:조정|제한)',
+    'industry': r'(?:사업장|공장)\s*(?:가동|운영)\s*(?:조정|제한)',
     'water': r'(?:도로\s*)?살수',
     'transit': r'(?:대중교통|버스)\s*증편',
 }
@@ -19,8 +19,12 @@ TRIGGER=r'발동\s*(?:기준|조건)'
 BREAK=r'\n|[.!?](?=\s|$)|(?:공통|전체)\s*(?:평가\s*)?(?:농도\s*)?기준'
 
 
+def _cost_prefix(label):
+    return r'(?:'+label+r')\s*(?:은|는|을|를|:)?\s*'
+
+
 def read_cost(text,label):
-    prefix=r'(?:'+label+r')\s*(?:은|는|을|를|:)?\s*'
+    prefix=_cost_prefix(label)
     amounts=list(re.finditer(prefix+r'('+MONEY_NUM+r')\s*(?:원|억)',text))
     if not amounts:
         needs_unit=re.search(prefix+MONEY_NUM+r'\s*(?=[,.!?]|$)',text)
@@ -42,6 +46,14 @@ def read_cost(text,label):
     except (ValueError,OverflowError):
         return None,'금액은 0원 이상의 정수 원 단위로 알려주세요.'
     return won,None
+
+
+def cost_source(text,label,value):
+    """Return a literal labelled cost that agrees with the resolved input."""
+    amount=MONEY_NUM+r'\s*(?:원|억)'
+    correction=rf'\s*(?:에서\s*{amount}\s*(?:으로|로)|(?:이|가|은|는)?\s*(?:아니라|말고)\s*{amount})'
+    match=re.search(_cost_prefix(label)+amount+rf'(?:{correction})?',text)
+    return match[0] if match and read_cost(match[0],label)==(value,None) else None
 
 
 def hydrate(fields):

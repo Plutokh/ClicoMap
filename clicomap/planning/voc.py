@@ -10,6 +10,13 @@ SIDE_KEYS=('basis','quantity','content','airborne_pct')
 SEGMENT_KEYS={'label','evidence','note'}|{p+'_'+k for p in ('base','policy') for k in SIDE_KEYS}
 
 
+def convert_quantity(quantity, unit, density):
+    """Translate the same product quantity between L and kg."""
+    if unit not in ('L','kg') or not math.isfinite(density) or not 0<density<=100:
+        raise ValueError('제품 밀도와 사용량 단위를 확인해 주세요.')
+    return quantity*density if unit=='L' else quantity/density
+
+
 def _text(value,label,required=True):
     if not isinstance(value,str) or len(value)>4000 or (required and not value.strip()):
         raise ValueError(label+'의 설명을4,000자 이내로 입력하세요.')
@@ -58,6 +65,28 @@ def _side(segment,prefix):
         conditional_air_voc_kg=air,remaining_voc_kg=None if air is None else contained-air)
 
 
+def material_rows(segments):
+    """Calculate each material on its own before aggregating comparable streams."""
+    if not 1<=len(segments)<=1000:
+        raise ValueError('1~1,000개 비중복 용제 구간을 입력하세요.')
+    rows=[]
+    for i,s in enumerate(segments,1):
+        if not isinstance(s,dict) or set(s)!=SEGMENT_KEYS:
+            raise ValueError(f'{i}구간 입력 항목을 확인하세요.')
+        for key in ('label','note'):
+            _text(s[key],key)
+        if s['evidence'] not in EVIDENCE:
+            raise ValueError('입력 근거 구분을 확인하세요.')
+        base=_side(s,'base')
+        policy=_side(s,'policy')
+        issues=base['issues']+policy['issues']
+        rows.append(dict(index=i,input_snapshot=deepcopy(s),base=base,policy=policy,issues=issues,
+            contained_voc_change_kg=None if base['contained_voc_kg'] is None or policy['contained_voc_kg'] is None
+                else base['contained_voc_kg']-policy['contained_voc_kg'],
+            air_voc_change_kg=None if issues else base['conditional_air_voc_kg']-policy['conditional_air_voc_kg']))
+    return rows
+
+
 def assess(data,request):
     if not isinstance(request,dict) or set(request)!=KEYS:raise ValueError('VOC 입력 항목을 확인하세요.')
     r=deepcopy(request)
@@ -89,16 +118,7 @@ def assess(data,request):
             recalculated_change_kg_per_year=base-policy)]
     elif r['mode']=='material_scenario':
         if r['record_id'] is not None:raise ValueError('용제 시나리오에 공개 사업의 함유상한·설문·재고계수를 자동 연결하지 않습니다.')
-        if not 1<=len(r['segments'])<=1000:raise ValueError('1~1,000개 비중복 용제 구간을 입력하세요.')
-        rows=[]
-        for i,s in enumerate(r['segments'],1):
-            if not isinstance(s,dict) or set(s)!=SEGMENT_KEYS:raise ValueError(f'{i}구간 입력 항목을 확인하세요.')
-            for key in ('label','note'):_text(s[key],f'{i}구간 '+key)
-            if s['evidence'] not in EVIDENCE:raise ValueError('입력 근거 구분을 확인하세요.')
-            base=_side(s,'base');policy=_side(s,'policy');issues=base['issues']+policy['issues']
-            rows.append(dict(index=i,input_snapshot=deepcopy(s),base=base,policy=policy,issues=issues,
-                contained_voc_change_kg=None if base['contained_voc_kg'] is None or policy['contained_voc_kg'] is None else base['contained_voc_kg']-policy['contained_voc_kg'],
-                air_voc_change_kg=None if issues else base['conditional_air_voc_kg']-policy['conditional_air_voc_kg']))
+        rows=material_rows(r['segments'])
         change=_sum(rows,'air_voc_change_kg');known=[row['air_voc_change_kg'] for row in rows if not row['issues']]
         result.update(complete=all(not row['issues'] for row in rows),segments=len(rows),known_supported_segments=len(known),
             conditional_contained_voc_change_kg=_sum(rows,'contained_voc_change_kg'),conditional_air_voc_change_kg=change,

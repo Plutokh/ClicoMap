@@ -36,15 +36,21 @@ def _pick_group(groups, index, identity, queue):
 
 
 def _dates(report, identity, queue):
+    from .forecast_record_selection import prepare, from_widget, remember
+
     rows = report['changed']
     if not rows:
         st.info('같은 시행안에서 대응 여부나 조치가 달라진 날짜가 없습니다.')
         return
     st.caption(f'고농도일 중 첫 예보만 대응 {report["first_only"]}일 · 둘째만 대응 {report["second_only"]}일')
-    selected = st.selectbox('살펴볼 날짜', [None, *range(len(rows))],
+    key = 'operation_dates_'+identity
+    options = [None, *range(len(rows))]
+    preferred = prepare(identity, 'method', key, options)
+    selected = st.selectbox('살펴볼 날짜', options, index=options.index(preferred),
                             format_func=lambda i: '달라진 날짜 목록' if i is None else
                             f'{rows[i]["day"]} · {rows[i]["observed"]:.1f}µg/m³',
-                            label_visibility='collapsed', key='operation_dates_'+identity)
+                            label_visibility='collapsed', key=key, on_change=from_widget, args=(identity, 'method', key))
+    remember(identity, method=selected)
     if selected is None:
         _table(rows_for_dates(report), label='시행 여부와 조치가 달라진 날짜')
         return
@@ -88,8 +94,10 @@ def render(doc, scope, seal, context):
     st.caption(f'{report["group"]} · 총예산 {_won(report["budget"])} · 관측 기준 {report["high"]}일')
     with st.container(key='cw_operation_controls'):
         controls, selector = (st, None) if len(value['groups']) == 1 else st.columns([4, 2], vertical_alignment='center')
-        panel = controls.segmented_control('비교 보기', tuple(PANELS), default=settings['view'], format_func=PANELS.get,
-                                           label_visibility='collapsed', key='operation_panel_'+identity) or settings['view']
+        from .forecast_record_selection import panel as choose_panel
+
+        with controls:
+            panel = choose_panel(identity, '비교 보기', tuple(PANELS), settings['view'], 'operation_panel_'+identity, format_func=PANELS.get)
         if selector is not None:
             with selector:
                 _pick_group(value['groups'], settings['index'], identity, _queue)

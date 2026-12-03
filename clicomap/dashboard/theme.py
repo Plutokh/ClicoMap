@@ -10,9 +10,9 @@
 
 import streamlit as st
 
-# 라이트 모드 — 기존 디자인 색상 유지
+# 라이트 모드
 _LIGHT = {
-    "bg": "#f5f7f8",
+    "bg": "#ffffff",
     "surface": "#ffffff",
     "surface_alt": "#fafafa",
     "border": "#e8e8e8",
@@ -186,7 +186,32 @@ def inject_css() -> None:
     [data-testid="stMainBlockContainer"], .main .block-container {{
         max-width: 1480px; padding: 2rem 2.2rem 3rem;
     }}
-    [data-testid="stVerticalBlock"] {{ gap: .65rem; }}
+    .stApp {{
+        --app-stack-gap: .625rem;
+        --app-section-gap: .875rem;
+        --app-title-visual-offset: .5rem;
+        --app-caption-visual-offset: .25rem;
+    }}
+    [data-testid="stVerticalBlock"] {{ gap: var(--app-stack-gap); }}
+    /* Keep text blocks inside their own rows, including before another caption. */
+    [data-testid="stVerticalBlock"]
+        > [data-testid="stElementContainer"]
+        > [data-testid="stMarkdown"] :is([data-testid="stMarkdownContainer"],[data-testid="stCaptionContainer"]) {{
+        margin-block-end: 0;
+    }}
+    [data-testid="stVerticalBlock"]
+        > [data-testid="stElementContainer"]:has(:is(h1,h2,h3,h4,h5,h6,[role="heading"],[data-testid="stMarkdownContainer"] p > strong:only-child))
+        + [data-testid="stElementContainer"]:has(:is([data-testid="stDataFrame"],[data-testid="stTable"],[data-testid="stPlotlyChart"],[data-testid="stVegaLiteChart"],[data-testid="stCode"])) {{
+        margin-block-start: var(--app-title-visual-offset);
+    }}
+    [data-testid="stVerticalBlock"]
+        > [data-testid="stElementContainer"]:has([data-testid="stCaptionContainer"])
+        + [data-testid="stElementContainer"]:has(:is([data-testid="stDataFrame"],[data-testid="stTable"],[data-testid="stPlotlyChart"],[data-testid="stVegaLiteChart"])) {{
+        margin-block-start: var(--app-caption-visual-offset);
+    }}
+    [data-testid="stMarkdownContainer"] :is(h2,h3,h4,h5,h6,p:has(>strong:only-child)) + :is(table,[data-testid="stTable"]) {{
+        margin-block-start: var(--app-title-visual-offset);
+    }}
     h1 {{ font-size: clamp(1.6rem, 2.6vw, 2.35rem) !important; line-height: 1.3 !important; word-break: keep-all; }}
     h3 {{ font-size: 1.15rem !important; margin: .3rem 0 !important; }}
     .policy-eyebrow {{ color: {p['accent']}; font-size: .8rem; font-weight: 700; letter-spacing: .06em; margin-top: .8rem; }}

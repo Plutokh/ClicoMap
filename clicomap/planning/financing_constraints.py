@@ -7,7 +7,7 @@ from scipy.sparse import csr_matrix
 from . import funding_accounts as accounts
 from . import policy_pathways_v2 as v2
 from . import policy_pathways_v3 as v3
-from .financing_contracts import COMPONENTS,legacy,matching_groups
+from .financing_contracts import COMPONENTS,is_payment_split,legacy,matching_groups
 
 
 class Rows:
@@ -67,15 +67,17 @@ def system(r,m,grants,components,*,diagnostic=False,soft_minimum=False,physical=
             values.update({j:-1. for (pi,ci,at),j in l['unpaid'].items() if at==t});rows.add(values,0.,0.)
     for _,rule,group in matching_groups(r):
         cost=sum((a[pi,ci,t] for pi,ci,t in group),np.zeros(nq));fixed=sum(b[pi,ci,t] for pi,ci,t in group)
+        # In a scenario shortfall, each payer may still cover its own share of the required cost.
+        independent_shortfall=diagnostic and is_payment_split(rule)
         for fi,fund in enumerate(r['funds']):
             share=rule['shares'].get(fund['id'],0.)
             values={int(j):-float(share*cost[j]) for j in np.flatnonzero(cost)}
             for pi,ci,t in group:
                 j=l['y'].get((fi,pi,ci,t))
                 if j is not None:values[j]=values.get(j,0.)+1.
-                if diagnostic:
+                if diagnostic and not independent_shortfall:
                     j=l['unpaid'][pi,ci,t];values[j]=values.get(j,0.)+share
-            rows.add(values,float(share*fixed),float(share*fixed))
+            rows.add(values,-np.inf if independent_shortfall else float(share*fixed),float(share*fixed))
     if not diagnostic or soft_minimum:
         for i,target in enumerate(r['financing']['minimum_spend']):
             values={nq+fi*n+t:1. for fi,fund in enumerate(r['funds']) if target['fund'] in (None,fund['id'])
@@ -111,7 +113,8 @@ def ledgers(r,q,x,l,components):
         required=float(sum(a[pi,ci,t]@q+b[pi,ci,t] for pi,ci,t in group))
         paid={fund['id']:float(sum(max(0.,x[j]) for pi,ci,t in group if (j:=l['y'].get((fi,pi,ci,t))) is not None)) for fi,fund in enumerate(r['funds'])}
         total=sum(paid.values());gap=max(0.,required-total)
-        deviation=max(abs(paid[f['id']]-rule['shares'].get(f['id'],0.)*total) for f in r['funds'])
+        share_base=required if is_payment_split(rule) else total
+        deviation=max(abs(paid[f['id']]-rule['shares'].get(f['id'],0.)*share_base) for f in r['funds'])
         matching.append(dict(rule=ri,policies=sorted({r['policies'][pi]['id'] for pi,ci,t in group}),components=sorted({COMPONENTS[ci] for pi,ci,t in group}),
             from_month=min(t for pi,ci,t in group),through_month=max(t for pi,ci,t in group),required_cost_krw=required,payment_krw=total,
             unpaid_krw=gap,payments=paid,shares=dict(rule['shares']),maximum_deviation_krw=deviation,
