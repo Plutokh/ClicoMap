@@ -59,6 +59,32 @@ def test_independent_sources_become_accounts_with_calendar_expiry_and_no_extra_m
         assert sum(x['payment_krw']+x['expired_krw'] for x in rows)+rows[-1]['cash_krw']==pytest.approx(sum(fund['grants_krw']))
 
 
+def test_declared_zero_source_does_not_require_an_expiry_month():
+    draft=merge({},'재원별 매칭비율 없음. 국비 0원, 구비 10만원. 구비는2026년10월에10만원 교부. 구비는전체 기간 이월 가능.')
+    assert draft['source_funding']['amounts_krw']==dict(national=0,district=100_000)
+    assert not draft['literal_issues']
+    plan=apply(request(4,start='2026-10',budget_krw=[100_000,0,0,0]),draft)
+    national=next(fund for fund in plan['funds'] if fund['id']=='source_national')
+    assert national['grants_krw']==[0,0,0,0] and national['expiry_months']==[]
+    assert apply_source_funds(plan,draft)==plan
+    from clicomap.assistant.conversation import new_state
+
+    state=new_state()
+    state['fields']['pathway_draft']=draft
+    form_request={**request(4,start='2026-10',budget_krw=[100_000,0,0,0]),'comparisons':[]}
+    result=calculate(state,form_request)
+    assert result['result']['kind']=='pathway'
+    assert result['fields']['pathway_request']['comparisons']==[]
+
+
+def test_independent_district_grants_can_list_years_under_one_source():
+    draft=merge({},'국비 0원. 구비는 전체 기간 이월 가능. 구비는 2027년 1월 1억원, 2028년 1월 2억원, 2029년 1월 3억원 교부입니다. 매칭 없이 각각 지출할 수 있는 독립 재원입니다.')
+    source=draft['source_funding']
+    assert source['mode']=='independent' and not source['shares']
+    assert source['grants']['district']=={'2027-01':100_000_000,'2028-01':200_000_000,'2029-01':300_000_000}
+    assert not draft['literal_issues']
+
+
 def test_required_matching_shares_remain_pending_even_with_all_grant_dates():
     d=source_draft();d=merge(d,'모든 사업은 국비60%와 구비40%를 매칭해야 해.')
     assert d['source_funding']['shares']==dict(national=60.,district=40.)

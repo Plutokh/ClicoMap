@@ -46,9 +46,9 @@ def _spending(trace, doc, plan):
 
 
 def _show_figure(figure, unit, key, *, mode='group'):
-    figure.update_layout(height=116, barmode=mode, yaxis_title=unit,
-                         legend=dict(orientation='h', y=1.22, font=dict(size=10)),
-                         margin=dict(l=5, r=8, t=8, b=22), xaxis=dict(type='category', nticks=6))
+    figure.update_layout(height=140, barmode=mode, yaxis_title=unit,
+                         legend=dict(orientation='h', y=1.04, x=0, font=dict(size=11)),
+                         margin=dict(l=8, r=8, t=26, b=26), xaxis=dict(type='category', nticks=6))
     st.plotly_chart(style_fig(figure), theme=None, width='stretch', key=key, config={'displayModeBar': False})
 
 
@@ -74,14 +74,44 @@ def _activity(trace, key):
     _show_figure(chart, unit, key+'_activity_chart')
 
 
+def _activity_label(case, quantities):
+    bus, boiler = quantities
+    timing = [f'차량 {case["speed_kmh"]:g} km/h'] if bus else []
+    if boiler:
+        timing.append('보일러 연료 '+('월별 비중' if case['activity_shape']=='national_monthly' else '일별 균등'))
+    return ' · '.join(timing) or '추가 실행 없음'
+
+
+def _emission_totals(trace):
+    return tuple(fsum(row[field] for row in trace['rows']) for field in ('reference_kg','scenario_kg'))
+
+
+def render_selected_calculation(result):
+    """Trace the same plan, activity case and pollutant currently displayed in the chart."""
+    selection = st.session_state.get('cw_calendar_visible_case')
+    if not selection or selection[0]!=result['seal']:
+        return
+    _,plan_id,case_id,pollutant = selection
+    doc = result['document']
+    plan = next(row for row in doc['candidates'] if row['id']==plan_id)
+    case = next(row for row in doc['unit_response']['scenarios'] if row['id']==case_id)
+    trace = build(doc,plan,case,pollutant)
+    st.markdown('### 결과 화면에서 선택한 활동 조건')
+    st.caption(f"차량 {plan['quantities'][0]}대 · 보일러 {plan['quantities'][1]}대 · "+_activity_label(case,plan['quantities']))
+    if trace['reduction_kg'] is None:
+        st.caption(f'{pollutant} 순감축을 계산하려면 선택한 정책의 배출계수가 필요합니다.')
+        return
+    before,after = _emission_totals(trace)
+    st.write(f"**{pollutant} 순감축** · 기준 {number(before)} kg − 실행안 {number(after)} kg ≈ {number(trace['reduction_kg'])} kg")
+
+
 def _emissions(trace, pollutant, key):
     rows = trace['rows']
     total = trace['reduction_kg']
     if total is None:
         st.caption(f'{pollutant} · 일부 정책의 계수가 없어 전체 기준·실행안 배출과 순변화를 평가할 수 없습니다.')
     else:
-        reference = fsum(row['reference_kg'] for row in rows)
-        scenario = fsum(row['scenario_kg'] for row in rows)
+        reference,scenario = _emission_totals(trace)
         effect = '순감축' if total > 0 else '순증가' if total < 0 else '변화'
         st.caption(f'선택 물량의 {pollutant} · 기준 {number(reference)}kg → 실행안 {number(scenario)}kg · {effect} {number(abs(total))}kg')
     chart = go.Figure()
@@ -168,7 +198,6 @@ def render(doc, plan, seal):
     request = doc['request']
     scenarios = doc['unit_response']['scenarios']
     key = 'cw_calendar_process_' + seal
-    choice, left, right = st.columns([2.1, 1, 2.5], gap='small')
     plans = {item['id']: item for item in doc['candidates']}
     def plan_label(plan_id):
         item = plans[plan_id]
@@ -178,17 +207,6 @@ def render(doc, plan, seal):
             return '추가 실행 없는 대안'
         return ' · '.join(f'{name} {quantity}대' for name, quantity in zip(('차량', '보일러'), item['quantities']) if quantity)
 
-    selected = choice.selectbox('실행안', plans, index=list(plans).index(plan['id']),
-                                format_func=plan_label, key=key+'_plan')
-    plan = plans[selected]
-    species = tuple(SPECIES)
-    pollutant = left.selectbox('물질', species, index=species.index(request['goal'] if request['goal'] in SPECIES else 'NOx'),
-                               key=key+'_pollutant')
-    bus, boiler = plan['quantities']
-    active_cases = {}
-    for scenario in scenarios:
-        settings = (scenario['speed_kmh'] if bus else None, scenario['activity_shape'] if boiler else None)
-        active_cases.setdefault(settings, scenario)
     def condition_label(settings):
         speed, shape = settings
         labels = [f'{speed:g} km/h'] if speed is not None else []
@@ -196,34 +214,49 @@ def render(doc, plan, seal):
             labels.append('월별 비중' if shape == 'national_monthly' else '일별 균등')
         return ' · '.join(labels) or '추가 실행 없음'
 
-    condition = right.selectbox('활동 조건', active_cases, format_func=condition_label, key=key+'_case_'+selected,
-                                disabled=len(active_cases)==1)
+    with st.container(key='cw_process_toolbar'):
+        step_column, settings, details, compare_plan = st.columns([5, 1.45, 1.35, 1.6],
+                                                                  vertical_alignment='center', gap='small')
+        step = step_column.segmented_control('계산 단계', _STEPS, default=_STEPS[2], required=True,
+                                            label_visibility='collapsed', key=key+'_step')
+        with settings.popover('표시 설정'):
+            selected = st.selectbox('실행안', plans, index=list(plans).index(plan['id']),
+                                    format_func=plan_label, key=key+'_plan')
+            plan = plans[selected]
+            species = tuple(SPECIES)
+            pollutant = st.selectbox('물질', species, index=species.index(request['goal'] if request['goal'] in SPECIES else 'NOx'),
+                                     key=key+'_pollutant')
+            bus, boiler = plan['quantities']
+            active_cases = {}
+            for scenario in scenarios:
+                activity = (scenario['speed_kmh'] if bus else None, scenario['activity_shape'] if boiler else None)
+                active_cases.setdefault(activity, scenario)
+            condition = st.selectbox('활동 조건', active_cases, format_func=condition_label, key=key+'_case_'+selected,
+                                     disabled=len(active_cases)==1)
     case = active_cases[condition]
     try:
         trace = build(doc, plan, case, pollutant)
     except ValueError as exc:
         st.info(str(exc))
         return
-    with st.container(key='cw_process_toolbar'):
-        step_column, details, compare_plan = st.columns([4, 1.25, 1.5], vertical_alignment='center', gap='small')
-        step = step_column.segmented_control('계산 단계', _STEPS, default=_STEPS[2], required=True,
-                                            label_visibility='collapsed', key=key+'_step')
-        if step != _STEPS[3]:
-            with details.popover('월별 계산식'):
-                periods = {row['month']: row for row in trace['rows']}
-                first_active = next((i for i, row in enumerate(trace['rows']) if row['active_days']), 0)
-                month = st.selectbox('확인할 월', list(periods), index=first_active, key=key+'_month')
-                _detail(trace, periods[month], doc, plan, pollutant, case['activity_shape'])
-            if len(plans) > 1:
-                comparison = compare_plan.popover('실행안 차이 보기', key=key+'_compare', on_change='rerun')
-                if comparison.open:
-                    with comparison:
-                        _comparison(doc, plan, case, pollutant, key+'_'+selected)
+    st.session_state['cw_calendar_visible_case'] = (seal,selected,case['id'],pollutant)
+    if step != _STEPS[3]:
+        with details.popover('월별 계산식'):
+            periods = {row['month']: row for row in trace['rows']}
+            first_active = next((i for i, row in enumerate(trace['rows']) if row['active_days']), 0)
+            month = st.selectbox('확인할 월', list(periods), index=first_active, key=key+'_month')
+            _detail(trace, periods[month], doc, plan, pollutant, case['activity_shape'])
+        if len(plans) > 1:
+            comparison = compare_plan.popover('실행안 차이 보기', key=key+'_compare', on_change='rerun')
+            if comparison.open:
+                with comparison:
+                    _comparison(doc, plan, case, pollutant, key+'_'+selected)
     if step == _STEPS[0]:
         _spending(trace, doc, plan)
     elif step == _STEPS[1]:
         _activity(trace, key+'_'+selected)
     elif step == _STEPS[2]:
+        st.caption('그래프의 활동 조건 · '+_activity_label(case,plan['quantities']))
         _emissions(trace, pollutant, key)
     else:
         st.markdown('**산정 범위 · 사업 대상의 직접 배출 변화**')

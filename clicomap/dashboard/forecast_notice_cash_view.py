@@ -2,20 +2,25 @@
 import streamlit as st
 
 from clicomap.reporting.forecast_advance_commitment import STATUS
-from clicomap.reporting.forecast_notice_cash_evidence import STAGES, account_labels, export
+from clicomap.reporting.forecast_notice_cash_evidence import STAGES, account_labels, export, stage_options
 
 from .forecast_policy_budget_view import _table, _won
 
 
 def render(value, group, action, budget, identity):
+    from .forecast_record_selection import from_widget, prepare, remember
+
     models = group['models']
-    stages = tuple(stage for stage in STAGES if any(stage in item['ledger'].get('cash_evidence', {}) for item in models))
+    stages, default = stage_options(models)
     if stages:
-        default = next((item['ledger']['status'].split('_', 1)[0] for item in models
-                        if item['ledger']['status'].split('_', 1)[0] in stages), stages[-1])
-        stage = (st.segmented_control('잔액 확인 시점', stages, default=default, format_func=STAGES.get,
-                                      label_visibility='collapsed', key='notice_cash_stage_' + identity + action)
+        field = 'cash_stage_' + action
+        key = 'notice_cash_stage_' + identity + action
+        selected = prepare(identity, field, key, stages)
+        stage = (st.segmented_control('잔액 확인 시점', stages, default=selected or default, format_func=STAGES.get,
+                                      label_visibility='collapsed', key=key, on_change=from_widget,
+                                      args=(identity, field, key))
                  if len(stages) > 1 else default) or default
+        remember(identity, **{field: stage})
         rows, dates, accounts = [], set(), set()
         for item in models:
             row = item['ledger']

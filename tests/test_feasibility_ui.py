@@ -21,6 +21,11 @@ def test_conditional_feasibility_result_downloads_and_history(monkeypatch,tmp_pa
     result=deepcopy(a.session_state['cw_state']['result']);assert result['document']['model']=='feasibility_calendar_policy_v1'
     assert result['document']['request']['lead_days']==0
     assert a.metric[0].label=='조건부 대표안 지원예약액' and len(a.get('download_button'))==3
+    summary=next(node.proto.body for node in a.get('html') if 'class="cw-portfolio-outcome"' in node.proto.body)
+    assert 'NOx 순감축 추정' in summary and '대표안 대수 / 후보 상한' in summary
+    assert '상한 미입력' in summary
+    assert any('NOx 순감축 추정 하한 (t)' in table.value.columns for table in a.dataframe)
+    assert any({'입력 최소 감축량 (t)','순감축 추정 하한 (t)'}<=set(table.value.columns) for table in a.dataframe)
     assert any('PM2.5' in item.value and '증가' in item.value for item in a.warning)
     thread=a.session_state['cw_thread_id'];a.button(key='cw_new').click().run()
     a.button(key='cw_recent_'+thread).click().run();a.button(key='cw_show_result').click().run()

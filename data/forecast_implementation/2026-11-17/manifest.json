@@ -1,0 +1,13 @@
+{
+  "schema": "forecast_implementation_traces_v2",
+  "source_files": {
+    "forecast_days.parquet": "6f120b959c159f677e9bebe7ea513610cd5202fc6511c2c3f4e7199e9eb32d8d",
+    "observations.parquet": "2556a45f9a1d38c15ed99bc5a9348bd9033b8c04999e0b9deee4e3e766f77dbb",
+    "regional_metrics.csv": "82b1662b966b0911c9152bf5d617c79163ac1122932808766a86bc03575825ef"
+  },
+  "selection_sha256": "c857b3610ddd237bfd224021950085af60876d834353ed720a17809bbf0700f2",
+  "rows": 29875,
+  "regions": 250,
+  "sha256": "0490df7889f4ecb3f0a97c91ec33f0f6c57bc84da42eac2b52d61b2f4ed90ab1",
+  "ridge_parameters_sha256": "7ed3002b5a797fd56b346cbcbcf139b351e9d44525a765cab0f6de1229febd1c"
+}

@@ -52,6 +52,9 @@ def budget_reply(text, previous):
     if parent.get('notice_budget') is None:
         return None
     text = text.strip()
+    previous = dict(previous)
+    previous.pop('combined_issue', None)
+    previous.pop('edit_evidence', None)
     if text in (CURRENT, '기존 예산으로', '현재 예산으로'):
         return dict(previous, notice_amount='current', budget_issue=None, switches=False)
     if text in (MINIMUM, '최소 충족 예산으로', '최소 예산으로'):
@@ -98,6 +101,8 @@ def _fixed_choice(scope):
 
 
 def resolve(doc, scope, resolver):
+    if scope.get('combined_issue'):
+        return 'prompt', scope['combined_issue'], ()
     operation = scope.get('notice_operation')
     frontier = scope.get('frontier')
     clock = scope.get('notice_clock')
@@ -114,7 +119,8 @@ def resolve(doc, scope, resolver):
                   if peak_view else '공지일 후보의 부담을')
         return 'prompt', (scope.get('budget_issue') or f'총예산을 {limit:,}원까지 검토했습니다. '
                           f'어느 한 금액에서 {target} 비교할까요?'), choices
-    status, value, options = resolver(doc, _fixed_choice(scope))
+    fixed = _fixed_choice(scope)
+    status, value, options = resolver(doc, fixed)
     if status != 'advance' or 'notice_search' not in value:
         return 'prompt', value if status == 'prompt' else EXACT, options if status == 'prompt' else ()
     budget = value['amount'] if scope['notice_amount'] == 'current' else scope['notice_amount']
@@ -139,7 +145,7 @@ def resolve(doc, scope, resolver):
             report['frontier_review'] = resolve_frontier(report, frontier)
     except ValueError as exc:
         return 'prompt', str(exc), ()
-    return 'result', report, ()
+    return 'result', dict(report, calculation_source=dict(advance=value, choice=fixed)), ()
 
 
 def summarize(doc, scope, resolver):

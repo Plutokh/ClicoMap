@@ -1,0 +1,103 @@
+[
+  {
+    "area": "충청에너지서비스 충북 공급권역",
+    "region_prefixes": ["4311", "43150", "43720", "43730", "43740", "43745", "43750", "43760", "43770", "43800"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "23.2208",
+    "locator": "2026년 11월 1일 요금표 · 주택용 개별난방",
+    "scope_note": "해당 공급사의 개별난방 사용분입니다. 취사용 단가는 23.4509원/MJ로 별도입니다.",
+    "sources": [
+      {"title": "충청에너지서비스 · 2026년 11월 주택난방 요금표", "url": "https://ebpp.skens.com/cheongju/rate/guide.do"},
+      {"title": "충청에너지서비스 · 공급현황", "url": "https://www.skens.com/cheongju/content/view.do?cate=company&m1=intro&m2=supplystate"}
+    ]
+  },
+  {
+    "area": "강원도시가스 강원 공급권역",
+    "region_prefixes": ["42110", "42190", "42720", "42750", "42770", "51110", "51190", "51720", "51750", "51770"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "24.3314",
+    "locator": "2026년 11월 1일 요금표 · 주택및난방용 개별난방",
+    "sources": [
+      {"title": "강원도시가스 · 2026년 11월 주택난방 요금표", "url": "https://www.skens.com/gangwon/rate/guide.do"},
+      {"title": "강원도시가스 · 공급현황", "url": "https://www.skens.com/gangwon/content/view.do?cate=company&m1=intro&m2=supplystate"}
+    ]
+  },
+  {
+    "area": "영남에너지서비스 구미 공급권역",
+    "region_prefixes": ["47150", "47190", "47250", "47280", "47820", "47840", "47850"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "23.6062",
+    "locator": "2026년 11월 1일 요금표 · 주택난방용 개별난방",
+    "sources": [
+      {"title": "영남에너지서비스(구미) · 2026년 11월 주택난방 요금표", "url": "https://ebpp.skens.com/gumi/rate/guide.do"},
+      {"title": "영남에너지서비스(구미) · 지역별 공급현황", "url": "https://www.skens.com/gumi/content/view.do?cate=company&m1=intro&m2=supplystate"}
+    ]
+  },
+  {
+    "area": "영남에너지서비스 포항 공급권역",
+    "region_prefixes": ["4711", "47770", "47930"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "23.5198",
+    "locator": "2026년 11월 1일 요금표 · 주택용 개별난방용",
+    "sources": [
+      {"title": "영남에너지서비스(포항) · 2026년 11월 주택난방 요금표", "url": "https://ebpp.skens.com/pohang/rate/guide.do"},
+      {"title": "영남에너지서비스 · 경상북도 공급사 안내", "url": "https://www.skens.com/gumi/notice/view.do?form.seq=1860&page.keyword=&page.page=1&page.type="}
+    ]
+  },
+  {
+    "area": "전북에너지서비스 익산·정읍 공급권역",
+    "region_prefixes": ["45140", "45180", "52140", "52180"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "24.7036",
+    "locator": "2026년 11월 1일 요금표 · 주택용 취사난방",
+    "sources": [
+      {"title": "전북에너지서비스 · 2026년 11월 주택난방 요금표", "url": "https://ebpp.skens.com/jeonbuk/rate/guide.do"},
+      {"title": "전북에너지서비스 · 주소별 관리구역", "url": "https://www.skens.com/jeonbuk/content/area.do"}
+    ]
+  },
+  {
+    "area": "전남도시가스 동부 공급권역",
+    "region_prefixes": ["46150", "46230", "46720", "46730", "46770", "46780"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "23.9772",
+    "locator": "2026년 11월 1일 요금표 · 주택 난방용 개별난방",
+    "sources": [
+      {"title": "전남도시가스 · 2026년 11월 주택난방 요금표", "url": "https://ebpp.skens.com/jeonnam/rate/guide.do"},
+      {"title": "전남도시가스 · 지역별 공급현황", "url": "https://www.skens.com/jeonnam/content/view.do?cate=company&m1=intro&m2=supplystate"}
+    ]
+  },
+  {
+    "area": "대성청정에너지 경북 북부 및 군위 공급권역",
+    "region_prefixes": ["27720", "47170", "47210", "47720", "47730", "47900", "47920"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "24.3795",
+    "locator": "2026년 11월 1일 요금표 · 주택용 개별난방 · 변경 후",
+    "sources": [
+      {"title": "대성청정에너지 · 2026년 11월 주택난방 요금표", "url": "https://app.daesungcleanenergy.co.kr/charge/pricetable"},
+      {"title": "대성청정에너지 · 공급권역", "url": "https://www.daesungcleanenergy.co.kr/supply/area"}
+    ]
+  },
+  {
+    "area": "대성에너지 대구·경산 공급권역",
+    "region_prefixes": ["27110", "27140", "27170", "27200", "27230", "27260", "27290", "27710", "47290"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "23.7742",
+    "locator": "2026년 11월 1일 요금단가표 · 주택용 개별난방 · 변경 후",
+    "scope_note": "군위군 및 공급 경계가 다른 칠곡·고령은 이 단가의 자동 적용에서 제외했습니다.",
+    "sources": [
+      {"title": "대성에너지 · 2026년 11월 주택난방 요금단가표", "url": "https://cyber.daesungenergy.com/charge/pricetable"},
+      {"title": "한국가스공사 · 대성에너지 공급 지역", "url": "https://www.kogas.or.kr/site/koGas/1020407040000"}
+    ]
+  },
+  {
+    "area": "경동도시가스 양산 공급권역",
+    "region_prefixes": ["48330"],
+    "effective_date": "2026-07-01",
+    "krw_per_mj": "23.9659",
+    "locator": "2026년 7월 1일 양산지역 요금체계 · 주택난방용 개별난방",
+    "sources": [
+      {"title": "경동도시가스 · 양산지역 요금체계", "url": "https://dev.kdgas.co.kr/kdgas/customer/gasInfo/yangsan.do?mId=001001004003001002"},
+      {"title": "경동도시가스 · 양산시 도시가스 공급규정", "url": "https://dev.kdgas.co.kr/kdgas/contents.do?mId=001002004003000000"}
+    ]
+  }
+]

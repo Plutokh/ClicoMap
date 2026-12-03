@@ -23,6 +23,36 @@ def calculation():
     return ask(s,CONFIRM,r),r
 
 
+def test_boiler_start_month_retains_precision_and_compares_same_annual_ledger():
+    r=resources()
+    s=ask(None,'서울 강남구에서 친환경 보일러 80대를 2027년 10월부터 교체하면 겨울 석 달과 연간 감축량을 각각 보고 싶어요.',r)
+    assert s['fields']['start_month']=='2027-10' and 'start' not in s['fields']
+    assert CONFIRM in s['clarification']['choices']
+    result=ask(s,CONFIRM,r)
+    validate_result(result['result'])
+    tables=result['result']['tables']['겨울·첫 12개월 감축']
+    nox=next(row for row in tables if row['물질']=='NOx' and row['연료분포']=='전국 월별 비중')
+    assert (nox['겨울_시작'],nox['겨울_종료'])==('2027-12-01','2028-02-29')
+    assert nox['겨울_감축_kg']==pytest.approx(25.55648,abs=.005)
+    assert nox['연간_감축_kg']==pytest.approx(46.46,abs=.01)
+    from clicomap.reporting.calculation_record import build
+    from clicomap.reporting.worked_model import substitutions
+    applied,equations,outputs=build(result['result'],worked=substitutions(result['result']))
+    assert '월 계산 기준일 2027-10-01' in applied[0].expression
+    assert [row.expression for row in outputs]==['25.56 kg','46.46 kg'] and len(equations)==2
+    changed=ask(result,'2027년 10월 15일로 시작일을 바꿔줘.',r)
+    assert changed['result']['document']['request']['start']=='2027-10-15'
+    assert changed['fields']['boiler_quantity']==80 and 'start_month' not in changed['fields']
+
+
+def test_winter_and_twelve_month_wording_does_not_require_phased_plan_inputs():
+    r=resources()
+    s=ask(None,'서울 강남구의 LNG 보일러 80대 교체 시작은 2027-10이고, 동절기와 첫 12개월 누적 감축량을 따로 보여주세요.',r)
+    assert s['route']=='portfolio' and s['fields']['start_month']=='2027-10'
+    assert CONFIRM in s['clarification']['choices']
+    assert ask(s,CONFIRM,r)['result']['kind']=='calendar'
+
+
 @pytest.mark.parametrize('item',TEMPORAL,ids=lambda r:r['id'])
 def test_frozen_temporal_requests_keep_real_windows_and_recheck_actual_gaps(item):
     r=resources();s=ask(new_state(),item['question'],r)
@@ -91,6 +121,29 @@ def test_date_tokens_are_not_mistaken_for_month_ranges_and_compound_years_are_no
     assert f['period_months']==6 and not issues
     assert extract('1년6개월간 평가')[0]['period_months']==18
     assert extract('2026년11월15일부터2027년4월10일까지 평가')[0]['calendar_end']=='2027-04-10'
+
+
+def test_complete_months_include_the_last_day_without_assuming_a_season_or_a_district():
+    r = resources()
+    s = ask(new_state(), '경기 성남시 시설 교체 시기를 내년 봄이라고만 정했습니다. 월별 비용 전에 무엇을 확인하나요?', r)
+    assert 'start' not in s['fields']
+    s = ask(s, '2027년 4월부터 6월까지입니다.', r)
+    assert s['fields']['start'] == '2027-04-01'
+    assert s['fields']['calendar_end'] == '2027-06-30'
+    assert s['fields']['period_months'] == 3
+    assert not s['result'] and s['pending_recheck']['keys'] == ['region']
+    assert '2027-06-30' in s['messages'][-1]['content']
+    fields, issues, _ = extract('2027년 12월부터 2028년 2월까지')
+    assert not issues and fields['calendar_end'] == '2028-02-29'
+    assert extract('2027년 12월부터 2월까지')[1]
+
+
+def test_monthly_window_updates_the_evaluated_calendar_and_keeps_fixed_policy_inputs():
+    s, r = calculation()
+    s = ask(s, '2027년 4월부터 6월까지로 변경해줘', r)
+    assert s['result'], s['clarification']
+    request = s['result']['document']['request']
+    assert (request['start'], request['end'], request['boiler_quantity']) == ('2027-04-01', '2027-06-30', 100)
 
 
 def test_confirmed_assumptions_describe_actual_inputs_and_skip_an_unused_vehicle():

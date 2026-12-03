@@ -15,7 +15,7 @@ def render(review):
         st.markdown('<div class="cw-board-top"><div role="heading" aria-level="2" class="cw-board-title">'+escape(b['region'])+' · 예산으로 지원할 수 있는 물량</div><span class="cw-record">계산 기록 '+escape(b['record_id'])+'</span></div>',unsafe_allow_html=True)
         st.info(b['headline'])
         cols=st.columns(3)
-        cols[0].metric('예산상 지원 물량 상한',number(b['quantity'])+'가구분')
+        cols[0].metric(b['quantity_label'],number(b['quantity'])+'가구분')
         cols[1].metric('상한 물량의 지원금',number(b['support_krw'])+'원')
         cols[2].metric('적용 한도 기준 잔액',number(b['remainder_krw'])+'원')
         st.caption('실제 수혜 가구 수·현재 신청 가능성 확인 전 · 전체 설치비와 구분')

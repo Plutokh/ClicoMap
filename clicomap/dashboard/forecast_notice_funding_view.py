@@ -59,6 +59,7 @@ def _constraints(settings):
 def render(review, identity):
     from .conversation_workspace import _queue
     from .forecast_notice_search_view import _action_labels, _short
+    from .forecast_record_selection import from_widget, prepare, remember
 
     if edge := review.get('budget_edge'):
         from .forecast_notice_budget_edge_view import render as render_edge
@@ -89,9 +90,13 @@ def render(review, identity):
     cases = sorted(budget['cases'], key=lambda row: (not row['intervals'], row['intervals'][:1], row['index']))
     years = len({day[:4] for row in cases for day in row['dates']}) > 1
     st.caption('공지일 순서 · ' + ' / '.join(_action_labels(review['notices'])))
-    selected = st.selectbox('예산을 볼 공지일 조합', range(len(cases)), label_visibility='collapsed',
+    key = 'notice_funding_case_' + identity
+    values = {index: row['index'] for index, row in enumerate(cases)}
+    initial = prepare(identity, 'case', key, values)
+    selected = st.selectbox('예산을 볼 공지일 조합', range(len(cases)), index=initial or 0, label_visibility='collapsed',
                             format_func=lambda index: f'{cases[index]["index"]} · {_short(cases[index], years)}',
-                            key='notice_funding_case_' + identity)
+                            key=key, on_change=from_widget, args=(identity, 'case', key, values))
+    remember(identity, case=cases[selected]['index'])
     if panel == '선택 조합 예보별':
         title = '예보'
         data = [(short_model(model), row) for model, row in cases[selected]['by_model'].items()]

@@ -49,6 +49,24 @@ def test_chat_calculation_has_scoped_conditions_and_past_observations_without_op
     assert app.session_state['cw_state']['history'][-1]['result']==old
 
 
+def test_pathway_recalculation_keeps_the_requested_old_brief_seal(app):
+    from clicomap.assistant.conversation_state import result_revision
+    from clicomap.assistant.meeting_brief_question import VIEW, selected_record
+
+    send(app,BASE+CASES['different_lags']);confirm(app)
+    initial = app.session_state['cw_state']
+    original = initial['result']
+    revision = result_revision(initial)
+    send(app,f'2027년3월 보일러 가동률80%로 바꾸고, 계산 기록 #{revision}을 회의용 한 장으로 보여줘.')
+    updated = app.session_state['cw_state']
+    assert app.session_state['cw_view']==VIEW and selected_record(updated)==(revision,original)
+    assert updated['result']['observation_context']['available'] and updated['result']['seal']!=original['seal']
+    boiler = next(policy for policy in updated['result']['document']['request']['policies'] if policy['id']=='boiler')
+    assert boiler['duty'][2]==.8
+    summary = next(node.proto.body for node in app.get('html') if 'cw-calculation-record' in node.proto.body)
+    assert all(heading in summary for heading in ('실제 적용값','숫자를 대입한 식','분석 화면 결과'))
+
+
 def test_performance_question_prioritizes_branch_and_keeps_curve_and_history_tabs(app):
     send(app,BASE+'2027년12월 참여율70%미만이면 2028년1월부터 전체 예산50%, 2027년12월 참여율60%로 가정')
     confirm(app)

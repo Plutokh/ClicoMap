@@ -6,15 +6,48 @@ from clicomap.data_access import yeongwol_filter_payments as payments
 from clicomap.data_access import yeongwol_incinerator_activity as yeongwol
 from clicomap.planning.documents import fingerprint
 from . import cheongju_incinerator_evidence as cheongju
+from . import yangpyeong_incinerator_cost as finance
 
 
 KIND = 'incinerator_reference'
 CASES = {'영월': 'yeongwol_filter_payments_2021_2024', '양평': 'yangpyeong_stack_history', '청주': 'cheongju_incinerator_days'}
 DEFAULT_YEARS = (2023, 2024)
+PAYMENT_TABLE = '영월 요청 월의 실제 지급일과 금액'
+CAPITAL_TABLE = '양평 소각시설 증설 회계 원장'
 
 
 def _source(title, url):
     return dict(title=title, url=url)
+
+
+def _requested_payments(months):
+    activity = yeongwol.load()
+    dates, totals, metrics = [], [], []
+    sources = []
+    for scope, label in yeongwol.OUTSOURCING_LABELS.items():
+        contract = activity[scope]
+        source = contract['source']['url']
+        ledger = yeongwol.reconcile_outsourcing(contract)['payments_by_month']
+        sources.append(_source(f'영월군 {label} 지급 장부', source))
+        for month in months:
+            amount = ledger.get(month)
+            totals.append(dict(구분=label, 지급월=month, 확인_지급액_원=amount))
+            for payment in contract['payments']:
+                if not payment['day'].startswith(month+'-'):
+                    continue
+                parts = (payment['advance_krw'], payment['progress_krw'], payment['final_krw'])
+                dates.append(dict(구분=label, 계약번호=contract['contract_id'], 지급월=month,
+                                  실제_지급일=payment['day'], 선급금_원=parts[0], 기성금_원=parts[1],
+                                  준공금_원=parts[2], 회차_지급액_원=sum(parts)))
+            if len(months) <= 2:
+                metrics.append(_metric(f'{month} {label}', amount, '원',
+                                       '실제 지급일이 속한 달의 장부 합계' if amount is not None else '연결된 장부에 지급 기록 없음',
+                                       source))
+        if len(months) > 2:
+            known = [ledger[month] for month in months if month in ledger]
+            metrics.append(_metric(label+' 기간 확인 지급 합계', sum(known) if known else None, '원',
+                                   f'요청 {len(months)}개월 중 지급 확인 {len(known)}개월', source))
+    return metrics, {'영월 요청 월별 장부 지급액': totals, PAYMENT_TABLE: dates}, sources
 
 
 def _metric(label, value, unit, basis, source=''):
@@ -145,18 +178,85 @@ def _focus(sites, years, focus, tables, sources, sentences):
     return sentences
 
 
-def build(sites, years, question, *, daily=None, annual=None, focus=None, compare_maintenance=False):
+def _finance_result(years, question, settings):
+    if not isinstance(settings, dict) or set(settings) != {'scope', 'places'}:
+        raise ValueError('운영비 조회 범위와 표시 자릿수를 확인해 주세요.')
+    scope, places = settings['scope'], settings['places']
+    if scope not in finance.SCOPES or type(places) is not int or not 0 <= places <= finance.MAX_PLACES:
+        raise ValueError('운영비 조회 범위와 표시 자릿수를 확인해 주세요.')
+    rows = finance.account_rows(years, scope, places)
+    inputs = [_metric('시설', '양평군 하수찌꺼기 소각시설', '', '요청 시설'),
+              _metric('조회 연도', ', '.join(map(str, years)), '년', '공표 자료의 집계 기간'),
+              _metric('비용 범위', finance.SCOPES[scope], '', '요청 집계 항목'),
+              _metric('톤당 비용 소수 자릿수', places, '자리', '나눗셈 후 반올림')]
+    metrics, sources = [], []
+    for row in rows:
+        year = row['연도']
+        if row['소각량_톤'] is not None:
+            inputs.append(_metric(f'{year}년 소각량', row['소각량_톤'], '톤', '해당 연도 시설 소각량', row['소각량_출처']))
+            if report_row := yangpyeong.WASTE_REPORTS.get(year):
+                source_label = f'{year}년 전국 폐기물 통계 · 공공소각 {report_row[1]}행'
+            else:
+                source_label = f'{year}년 양평군 시설 소각 실적'
+            sources.append(_source(source_label, row['소각량_출처']))
+        for label, amount_key, ratio_key, source_key in finance.accounts(scope):
+            amount, ratio, source = row[amount_key], row[ratio_key], row[source_key]
+            if label == '통계 유지관리비' and amount is not None:
+                inputs.append(_metric(f'{year}년 원표 유지관리비', row['유지관리비_백만원'], '백만원', '전국 폐기물 통계의 유지관리비', source))
+            if label == '결산 운영 지출' and amount is not None:
+                locator = f"양평군 결산서 PDF {row['운영_결산_PDF쪽']}쪽 · 하수찌꺼기 소각시설 운영"
+                inputs.append(_metric(f'{year}년 원표 지출액', amount, '원', locator, source))
+                sources.append(_source(f'{year}년 {locator}', source))
+            metrics.append(_metric(f'{year}년 {label}', amount, '원', '공표 금액' if amount is not None else '자료 미확보', source))
+            metrics.append(_metric(f'{year}년 톤당 {label}', ratio, '원/톤',
+                                   '같은 연도 소각량으로 나눈 뒤 반올림' if ratio is not None else '같은 연도 자료 미확보', source))
+    limits = []
+    if scope == 'both':
+        limits.append('전국 통계의 유지관리비와 결산서의 운영 사업 지출은 집계 항목이 다릅니다. 두 금액의 차액은 절감액이나 집행잔액으로 해석할 수 없습니다.')
+    if scope != 'maintenance':
+        limits.append('결산서는 하수찌꺼기 소각시설 운영 행의 지출액을 사용했습니다. 별도 증설 행과 그 이월액은 운영 지출에 포함하지 않습니다.')
+    summary = '양평군 하수찌꺼기 소각시설. ' + finance.describe(rows[-3:], scope, places)
+    if len(rows) > 3:
+        summary += ' 나머지 연도는 상세 표에서 확인할 수 있습니다.'
+    if limits:
+        summary += ' ' + limits[0]
+    method = '전국 통계 유지관리비(백만원) × 1,000,000 = 원. 결산 지출은 원표의 원 단위를 유지합니다. 각 금액을 동일 연도 소각량으로 나눈 뒤 표시 자릿수에서 반올림합니다.'
+    result = dict(kind=KIND, title='양평 소각시설 · 운영비 출처와 톤당 비용', summary=summary, metrics=metrics,
+                  inputs=inputs, rows=[], tables={finance.TABLE: rows}, limitations=limits,
+                  document=dict(case_ids=[CASES['양평']], source_snapshot={'sources': sources}, method=method),
+                  adapter_request=dict(fields=dict(sites=['양평'], years=list(years), finance=settings), question=question))
+    result['seal'] = fingerprint(result)
+    return result
+
+
+def build(sites, years, question, *, daily=None, annual=None, focus=None, compare_maintenance=False, payment_months=None,
+          finance_settings=None):
     if not sites or len(sites) != len(set(sites)) or set(sites) - CASES.keys():
         raise ValueError('공개 자료에서 조회할 소각시설을 확인해 주세요.')
     if not years or years != sorted(set(years)) or any(type(year) is not int or not 1900 <= year <= 2099 for year in years):
         raise ValueError('조회할 연도를 확인해 주세요.')
+    if finance_settings is not None:
+        if sites != ['양평'] or any((daily, annual, focus, compare_maintenance, payment_months)):
+            raise ValueError('양평군 소각시설의 운영비 조회 범위를 확인해 주세요.')
+        return _finance_result(years, question, finance_settings)
     if compare_maintenance and not {'영월', '양평'} <= set(sites):
         raise ValueError('유지관리비를 비교할 두 소각시설을 확인해 주세요.')
+    if payment_months is not None and (sites != ['영월'] or not payment_months
+            or payment_months != sorted(set(payment_months)) or any(
+                not re.fullmatch(r'\d{4}-(?:0[1-9]|1[0-2])', month) or int(month[:4]) not in years for month in payment_months)):
+        raise ValueError('위탁 지급액을 조회할 월을 확인해 주세요.')
     metrics, tables, sources, limits, sentences = [], {}, [], [], []
     for site in sites:
         if site == '청주':
             _, detail, summary = cheongju.review(daily)
             tables.update({title: rows for title, rows in detail.items() if rows})
+            if sensitivity := detail.get(cheongju.SENSITIVITY_TABLE):
+                measure = cheongju.data.MEASURES[daily['measure']][0]
+                for row in sensitivity:
+                    if row['평균_변화'] is not None:
+                        metrics.append(_metric(f"{row['호기']} {measure} 평균 변화", row['평균_변화'], row['단위'],
+                                               '처리량 0톤 제외 후 평균 − 원값 포함 평균', cheongju.data.SOURCE))
+                limits.append('0톤 날짜를 포함한 평균은 공표 원값을 사용한 민감도 비교입니다. 0으로 기록된 농도가 정상 가동 중 관측됐는지는 별도 운영·측정 기록으로 확인해야 합니다.')
             if annual is None or not annual['priority']:
                 sentences.extend(summary)
             if annual is not None:
@@ -231,7 +331,7 @@ def build(sites, years, question, *, daily=None, annual=None, focus=None, compar
                     sentences.append(f'{site}의 {year}년 공표 소각량은 0톤이라 톤당 유지관리비를 산출할 수 없습니다.')
         tables['영월·양평 동일 항목의 유지관리비 비교'] = comparison
         sentences.append('두 시설의 전국 통계 유지관리비를 같은 열에 놓았습니다. 같은 범위의 결산 운영 지출을 확인한 시설은 양평이며, 영월 위탁 지급은 별도입니다.')
-    if sites != ['청주'] and re.search(r'(?<!\d)(?:1[0-2]|0?[1-9])\s*월', question):
+    if sites != ['청주'] and not payment_months and re.search(r'(?<!\d)(?:1[0-2]|0?[1-9])\s*월', question):
         limits.append('영월·양평 자료는 연간 실적으로 요약했습니다. 월별 지급액과 처분 실적은 아래 표에서 확인할 수 있습니다.' if daily
                       else '요약은 연간 실적입니다. 월별 지급액과 처분 실적은 아래 표에서 해당 월을 확인할 수 있습니다.')
     label = '·'.join(sites)
@@ -250,7 +350,11 @@ def build(sites, years, question, *, daily=None, annual=None, focus=None, compar
             inputs.append(_metric('청주 연간 자료', ', '.join(map(str, annual['years'])), '년',
                                   '요청 연도' if annual['priority'] else '비교를 위한 별도 연간 자료'))
             document['cheongju_annual_extract_sha256'] = cheongju.annual_data.HASH
-        if re.search(r'초미세먼지|미세먼지|PM\s*2\s*\.?\s*5|PM\s*10|암모니아|NH\s*3', question, re.I):
+        requested_pollutants = question
+        if daily.get('keep_dust_unit'):
+            sentences.append('굴뚝 먼지는 공표된 원자료 단위 mg/m³로 표시했습니다.')
+            requested_pollutants = cheongju.KEEP_DUST_UNIT.sub('', question)
+        if re.search(r'초미세먼지|미세먼지|PM\s*2\s*\.?\s*5|PM\s*10|암모니아|NH\s*3', requested_pollutants, re.I):
             sentences.insert(0, '청주 원자료에는 PM2.5·PM10 입경별 농도와 암모니아 측정값이 없습니다. 확인된 굴뚝 항목을 아래에 제시합니다.')
         if re.search(r'배출\s*(?:총량|량)|감축\s*량|(?<![a-z])kg(?![a-z])|킬로그램', question, re.I):
             sentences.insert(0, '배출량과 감축량을 계산하려면 날짜별 굴뚝 농도와 같은 시간의 배출가스 유량·가동시간이 필요합니다.')
@@ -264,6 +368,8 @@ def build(sites, years, question, *, daily=None, annual=None, focus=None, compar
         document['cheongju_extract_sha256'] = cheongju.data.HASH
         document['cheongju_source_hashes'] = cheongju.data.RAW_HASHES
         daily_method = '청주는 날짜와 소각로로 기록을 맞추고 처리량이 양수이며 농도 5종 중 값이 있는 날을 비교합니다.'
+        if daily.get('zero_sensitivity'):
+            daily_method += ' 같은 날짜의 원값을 포함한 평균과 처리량 0톤인 날짜를 제외한 평균을 함께 구합니다.'
         document['method'] = daily_method if sites == ['청주'] else document['method'] + ' ' + daily_method
         if annual is not None:
             document['method'] += ' 연간 톤당 유지관리비는 공표된 같은 연도의 연간 유지관리비를 시설 처리량으로 나눕니다.'
@@ -271,7 +377,7 @@ def build(sites, years, question, *, daily=None, annual=None, focus=None, compar
     if sites == ['청주'] and annual is not None and annual['priority']:
         title = '청주 소각시설 · 연간 처리량과 유지관리비'
     if focus is not None:
-        if focus not in ('contracts', 'operating', 'observations', 'sources', 'monthly_nox'):
+        if focus not in ('contracts', 'operating', 'observations', 'sources', 'monthly_nox', 'capital_settlements'):
             raise ValueError('조회할 소각시설 자료 항목을 확인해 주세요.')
         fields['focus'] = focus
         sentences = _focus(sites, years, focus, tables, sources, sentences)
@@ -280,6 +386,47 @@ def build(sites, years, question, *, daily=None, annual=None, focus=None, compar
                                '배출구 1번 연간 공표 평균', yangpyeong.SOURCE) for row in tables['양평 질소산화물 연간 공표값']]
             inputs.append(_metric('요청 관측 단위', '월별', '', '사용자가 요청한 집계 단위'))
             document['method'] = '배출구 1번의 연간 질소산화물 공표값을 조회합니다. 월별 값은 추정하지 않습니다.'
+        if focus == 'capital_settlements':
+            capital = [dict(회계연도=row['회계연도'], 예산현액_원=row['증설_예산현액_원'],
+                            실제지출_원=row['증설_지출_원'], 다음연도_이월액_원=row['증설_다음연도_이월액_원'],
+                            원표_PDF쪽=row['증설_원표_PDF쪽'], 출처=row['출처'])
+                       for row in settlements or []]
+            tables[CAPITAL_TABLE] = capital
+            metrics = [_metric(f"{row['회계연도']}년 증설 실제 지출", row['실제지출_원'], '원',
+                               '양평군 결산서 · 증설', row['출처']) for row in capital]
+            sentences = [f"{row['회계연도']}년 예산현액 {row['예산현액_원']:,}원 · 실제 지출 {row['실제지출_원']:,}원 · "
+                         f"다음 해 이월 {row['다음연도_이월액_원']:,}원." for row in capital]
+            if not sentences:
+                sentences = ['요청한 연도에 연결된 증설 결산 자료를 확인하지 못했습니다.']
+            limits = ['이월된 같은 재원은 여러 해 결산에 반복 표시될 수 있습니다. 사업 집행액은 각 해의 실제 지출로 확인합니다.']
+            document['method'] = '증설 결산의 예산현액·실제 지출·다음 해 이월을 회계연도별로 대조합니다.'
+            title = '양평 소각시설 · 증설 결산'
+    if payment_months:
+        fields['payment_months'] = payment_months
+        metrics, payment_tables, payment_sources = _requested_payments(payment_months)
+        tables = {**payment_tables, **tables}
+        known_urls = {source['url'] for source in payment_sources}
+        document['source_snapshot']['sources'] = payment_sources + [source for source in sources if source['url'] not in known_urls]
+        document['method'] = '두 위탁 계약의 선급·기성·준공 지급을 실제 지급일이 속한 월별로 합산합니다.'
+        displayed_months = ', '.join(payment_months) if len(payment_months) <= 2 else (
+            f'{payment_months[0]}~{payment_months[-1]} 중 {len(payment_months)}개월')
+        inputs.append(_metric('실제 지급월', displayed_months, '', '요청 기간'))
+        dates = payment_tables[PAYMENT_TABLE]
+        sentences = []
+        if len(payment_months) > 2:
+            sentences.append(f'실제 지급월 {displayed_months}을 비교했습니다.')
+            for item in metrics:
+                amount = item['value']
+                payment = f'{amount:,}원' if amount is not None else '장부에서 미확인'
+                sentences.append(f"{item['label']} · {payment}({item['basis']}).")
+        else:
+            for row in payment_tables['영월 요청 월별 장부 지급액']:
+                label, month, amount = (row[key] for key in ('구분', '지급월', '확인_지급액_원'))
+                days = list(dict.fromkeys(item['실제_지급일'] for item in dates if item['구분'] == label and item['지급월'] == month))
+                payment = f'{amount:,}원(지급일 {", ".join(days)})' if amount is not None else '연결 장부에 지급 기록 없음'
+                sentences.append(f'{month} {label} · {payment}.')
+        limits = ['두 계약은 별도로 표시합니다. 지급일은 서비스 제공일이나 위탁 처리일과 다를 수 있습니다.']
+        title = '영월 소각시설 · 실제 지급일 기준 위탁처리비'
     result = dict(kind=KIND, title=title,
                   summary=' '.join(sentences if sites == ['청주'] or focus == 'monthly_nox' else [*sentences, *limits]), metrics=metrics, inputs=inputs,
                   rows=[], tables=tables, limitations=limits, document=document,
@@ -292,5 +439,6 @@ def validate_result(result):
     request = result['adapter_request']
     fields = request['fields']
     if build(fields['sites'], fields['years'], request['question'], daily=fields.get('daily'), annual=fields.get('annual'),
-             focus=fields.get('focus'), compare_maintenance=fields.get('compare_maintenance', False)) != result:
+             focus=fields.get('focus'), compare_maintenance=fields.get('compare_maintenance', False),
+             payment_months=fields.get('payment_months'), finance_settings=fields.get('finance')) != result:
         raise ValueError('소각시설 공개 실적과 계산 기록이 일치하지 않습니다.')

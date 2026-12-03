@@ -228,7 +228,7 @@ def merge(draft,text):
     return merge_sources(result,text)
 
 
-def apply(request,draft,*,preview=False):
+def apply(request,draft,*,preview=False,objective_sources=None):
     from .pathway_edits import edit_request
     from clicomap.planning.pathway_service import months,validate_request
     if draft.get('literal_issues') and not preview:raise ValueError(next(iter(draft['literal_issues'].values()))['prompt'])
@@ -279,7 +279,14 @@ def apply(request,draft,*,preview=False):
     if 'performance_rule' in ops or 'performance_value' in ops:
         from .pathway_performance import apply as apply_performance
         r=apply_performance(r,ops,preview=preview)
+    if window := draft.get('support_window'):
+        from .pathway_order_windows import apply as apply_support_window
+
+        r=apply_support_window(r,window,continues=draft.get('support_keeps_operation',False))
     from .pathway_source_funds import apply as apply_sources
+    from .pathway_objective_intake import apply as apply_objective
+
     r=apply_sources(r,draft,preview=preview)
+    r=apply_objective(r,draft,sources=objective_sources)
     r['provenance'].setdefault('conversation_assumptions',[]).extend('명시한 계획 조건·현장 실측 아님: '+(op['command']+' / 원문 값: '+op['quote'] if 'command' in op else op['quote']) for op in ops.values())
     return validate_request(r)

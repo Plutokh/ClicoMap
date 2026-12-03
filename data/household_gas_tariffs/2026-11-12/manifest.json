@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "extract_sha256": "7f265a788f76164f09a9ce4774acf457c2a380c28b0499eeefb067ce71634933",
+  "source": {
+    "title": "한국가스공사 시도별 용도별 도시가스 소매요금표",
+    "url": "https://www.data.go.kr/data/15157367/fileData.do",
+    "file_id": "FILE_000000007621082",
+    "sha256": "139b13f6cdcba86da981ea6994c07a2efcd4bf8c31bf01281df0ece3054f5ddb",
+    "retrieved_on": "2026-11-12"
+  },
+  "heat_range": {
+    "title": "한국가스공사 도시가스 열량제도",
+    "url": "https://www.kogas.or.kr/site/koGas/1040500000000",
+    "mj_per_nm3": [41.0, 44.4]
+  },
+  "koone": {
+    "title": "코원에너지서비스 서울 주택용 난방 요금표",
+    "url": "https://www.skens.com/koone/rate/guide.do",
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "22.5268",
+    "locator": "서울 탭 · 2026-11-01 · 주택용 난방",
+    "districts": ["11680", "11710", "11740"],
+    "area_url": "https://www.skens.com/koone/content/view.do?cate=company&m1=intro&m2=supplystate"
+  }
+}

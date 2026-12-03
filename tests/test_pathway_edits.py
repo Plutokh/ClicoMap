@@ -12,6 +12,70 @@ def plan():
     return r
 
 
+def _calculated(contract):
+    return calculate(dict(messages=[],fields={},revision=0,result=None,history=[],question='합성 검토'),contract)
+
+
+def test_short_total_budget_followups_inherit_a_single_funding_slot():
+    from clicomap.assistant.conversation import respond
+
+    raw=plan()
+    raw['budget_krw']=[300_000_000]+[0]*23
+    original=_calculated(raw)
+    adjusted=respond(original,'예산만 1억으로 바꿔줘.',{'regions': []})
+    assert adjusted['result']['document']['request']['budget_krw']==[100_000_000]+[0]*23
+    second=respond(adjusted,'그럼 2억으로 해줘.',{'regions': []})
+    assert second['result']['document']['request']['budget_krw']==[200_000_000]+[0]*23
+    assert second['fields']['pathway_request']['policies']==raw['policies']
+    assert second['messages'][-2]['content']=='그럼 2억으로 해줘.'
+
+
+def test_budget_with_multiple_allocations_only_asks_which_year_or_month():
+    from clicomap.assistant.conversation import respond
+
+    old=_calculated(plan())
+    next_state=respond(old,'예산만 1억원으로 바꿔줘.',{'regions': []})
+    assert '연차나 월' in next_state['clarification']['prompt']
+    assert next_state['result']==old['result'] and next_state['fields']['pathway_request']==old['fields']['pathway_request']
+    explained=respond(next_state,'아까 쓴 단가 근거가 뭐야?',{'regions': []})
+    assert explained['result']==old['result'] and explained['clarification']==next_state['clarification']
+    assert '합성 단가' in explained['messages'][-1]['content']
+    fixed=respond(explained,'둘째 해로 해줘.',{'regions': []})
+    assert fixed['fields']['pathway_request']['budget_krw'][0]==100_000
+    assert fixed['fields']['pathway_request']['budget_krw'][12]==100_000_000
+
+
+def test_total_budget_needs_allocation_that_adds_up_or_an_explicit_cancel():
+    from clicomap.assistant.conversation import respond
+
+    data={'regions': []}
+    old=_calculated(plan())
+    total=respond(old,'총 사업비 예산 2억원으로 바꿔줘.',data)
+    assert '전체 예산을 200,000,000원' in total['clarification']['prompt']
+    wrong=respond(total,'첫해 예산은 1억원; 둘째 해 예산은 5천만원',data)
+    assert '150,000,000원' in wrong['clarification']['prompt'] and wrong['result']==old['result']
+    fixed=respond(wrong,'첫해 예산은 1억원; 둘째 해 예산은 1억원',data)
+    assert sum(fixed['fields']['pathway_request']['budget_krw'])==200_000_000
+    cancelled=respond(wrong,'변경 취소',data)
+    assert cancelled['result']==old['result'] and cancelled['clarification'] is None
+
+
+def test_same_policy_is_inherited_after_a_named_property_change():
+    from clicomap.assistant.conversation import respond
+
+    data={'regions': []}
+    initial=_calculated(plan())
+    pending=respond(initial,'그 시설 수명 8년으로 바꿔줘.',data)
+    assert len(pending['clarification']['choices'])==2
+    assert pending['result']==initial['result']
+    selected=respond(pending,'보일러',data)
+    changed=respond(selected,'그 시설 준비기간은 3개월로 바꿔줘.',data)
+    selected, other=changed['fields']['pathway_request']['policies']
+    assert selected['life_months']==96 and selected['lead_months']==3
+    assert other==initial['fields']['pathway_request']['policies'][1]
+    assert changed['fields']['pathway_request']['months']==24
+
+
 def test_disjoint_install_months_and_running_cohorts_stay_distinct():
     original=plan()
     changed,_=edit_request(original,'매년 1·3·5월만 보일러 설치')
@@ -19,6 +83,142 @@ def test_disjoint_install_months_and_running_cohorts_stay_distinct():
     assert changed['policies'][0]['duty']==[1.]*24
     assert changed['policies'][1]==original['policies'][1]
     assert original==plan()
+
+
+def test_relative_support_months_from_chat_keep_the_planned_operation(monkeypatch):
+    from clicomap.assistant import provider
+    from clicomap.assistant.conversation import respond
+    from clicomap.assistant.grounded_reply import applied_ai_inputs
+    from clicomap.assistant.pathway_intake import apply
+    from clicomap.reporting.calculation_record import build
+
+    def choose(_instructions,payload,_schema,**options):
+        assert all(item['quote'] in payload['question'] for item in payload['source_inputs'])
+        return {'input_ids':[item['id'] for item in payload['source_inputs']]}
+
+    monkeypatch.setattr(provider,'request_json',choose)
+    resources={'regions':[dict(name='서울특별시 금천구',code='11545')]}
+    state=respond(None,'서울 금천구에서 3년 중 첫해 10월과 마지막 해 1~2월만 지원하고 그 사이에 멈추는 계획을 평가해 주세요.',
+                  resources,today='2026-12-02',use_llm=True,config=object())
+    assert state['route']=='pathway' and applied_ai_inputs(state)==1
+    state=respond(state,'중간에 중단해도 앞서 바꾼 시설은 계속 운영돼요.',resources,today='2026-12-02',use_llm=True,config=object())
+    draft=state['fields']['pathway_draft']
+    assert draft['support_keeps_operation'] is True and applied_ai_inputs(state)==1
+    assert '계획 시작 연·월' in state['clarification']['prompt']
+    assert '1년차 10월 · 마지막 해 1~2월' in state['messages'][-1]['content']
+    installation=policy(36,existing=[dict(quantity=1,age_months=1,activity_used=0.)])
+    contract=request(36,policies=[installation])
+    governed=apply(contract,draft)
+    assert governed['policies'][0]['duty']==installation['duty']
+    assert [t for t,cap in enumerate(governed['policies'][0]['capacity']) if cap]==[9,24,25]
+    result=calculate(state,governed)['result']
+    rows=result['document']['monthly']
+    assert rows[10]['new_units']['facility']==0 and rows[10]['operation_krw']>0
+    assert [row['월'] for row in result['tables']['신규 지원 가능 월과 기존 가동'] if row['신규지원']=='가능']==[
+        '2027-10','2029-01','2029-02']
+    columns=build(result)
+    assert '2027-10, 2029-01, 2029-02' in columns[0][0].expression
+    assert '33개월 × 0' in columns[1][0].expression and '0 대·개소' in columns[2][0].expression
+
+
+def test_support_window_edits_keep_frozen_orders_and_each_months_original_ceiling():
+    from clicomap.planning.pathway_service import validate_request
+
+    facility=policy(36,capacity=[2]+[4]*8+[7]+[3]*26,orders=[1]+[None]*35)
+    initial=request(36,policies=[facility],frozen_months=1)
+    first,_=edit_request(initial,'첫해 10월과 마지막 해 1~2월만 신규 지원')
+    assert first['policies'][0]['orders'][0]==1 and first['policies'][0]['capacity'][0]==2
+    assert first['policies'][0]['capacity'][9]==7 and first['policies'][0]['capacity'][11]==0
+    changed,_=edit_request(first,'첫해 12월과 마지막 해 1~2월만 신규 지원')
+    assert changed['policies'][0]['capacity'][9]==0 and changed['policies'][0]['capacity'][11]==3
+    assert changed['policies'][0]['duty']==facility['duty']
+    changed['policies'][0]['capacity'][9]=1
+    with pytest.raises(ValueError,match='신규 지원이 닫힌 월'):
+        validate_request(changed)
+
+
+def test_preparation_month_is_not_treated_as_a_support_window():
+    from clicomap.assistant.pathway_order_windows import proposals
+
+    text='첫해 8월에는 공고합니다. 첫해 10월과 마지막 해 1~2월만 신규 지원합니다.'
+    assert proposals(text)[0]['value']['periods']==[
+        {'year':1,'first':10,'last':10}, {'year':'last','first':1,'last':2}]
+
+
+def test_support_year_is_counted_from_the_plan_start_month():
+    initial=request(36,start='2027-04',policies=[policy(36)])
+    changed,_=edit_request(initial,'첫해 10월과 마지막 해 1~2월만 신규 지원')
+    assert changed['provenance']['support_windows']['facility']['months']==['2027-10','2030-01','2030-02']
+    with pytest.raises(ValueError,match='평가 연차 경계'):
+        edit_request(initial,'첫해 3~5월만 지원')
+
+
+def test_independent_policy_support_and_operation_edits_reach_calculation(monkeypatch):
+    from clicomap.assistant import provider
+    from clicomap.assistant.conversation import respond
+    from clicomap.assistant.conversation_state import calculation_source
+    from clicomap.assistant.grounded_reply import applied_ai_inputs
+    from clicomap.reporting.calculation_record import build
+
+    payloads=[]
+    def confirm(_prompt,payload,_schema,**_options):
+        payloads.append(payload)
+        return {'input_ids':[row['id'] for row in payload['source_inputs']]}
+    monkeypatch.setattr(provider,'request_json',confirm)
+    options=dict(use_llm=True,config=object(),today='2026-12-02')
+    original=plan()
+    original['policies'][1]['existing']=[dict(quantity=2,age_months=3,activity_used=0.)]
+    base=_calculated(original)
+    opening=respond(base,'보일러는 첫해 10월만 신규 지원; 버스는 둘째 해 4월만 신규 지원',{},**options)
+    assert applied_ai_inputs(opening)==2 and len(payloads)==1
+    confirmed=calculation_source(opening)['confirmed_inputs']
+    assert [(row['label'],row['value']) for row in confirmed]==[('보일러 신규 지원 가능 월','2027-10'),('버스 신규 지원 가능 월','2028-04')]
+    assert all(row['quote'] in payloads[0]['question'] for row in confirmed)
+    question='보일러는 첫해 12월만 신규 지원하고, 앞서 설치한 버스는 계속 가동해줘.'
+    changed=respond(opening,question,{},**options)
+    saved=changed['result']['document']
+    windows=saved['request']['provenance']['support_windows']
+    assert windows['boiler']['months']==['2027-12'] and not windows['boiler']['keeps_operation']
+    assert windows['bus']['months']==['2028-04'] and windows['bus']['keeps_operation']
+    assert saved['request']['policies'][1]['duty']==original['policies'][1]['duty']
+    assert saved['monthly'][0]['new_units']=={'boiler':0,'bus':0} and saved['monthly'][0]['operation_krw']==200.
+    confirmed=calculation_source(changed)['confirmed_inputs']
+    assert {(row['label'],row['value']) for row in confirmed}=={
+        ('보일러 신규 지원 가능 월','2027-12'),('버스 신규 지원 가능 월','2028-04'),('버스 기존 준공 시설 가동 유지',True)}
+    assert len(payloads)==2 and applied_ai_inputs(changed)==2
+    assert next(row for row in confirmed if row['value']=='2028-04')['source_revision']==opening['revision']
+    inputs, equations, outputs=build(changed['result'])
+    assert '2027-12' in inputs[0].expression and '2028-04' in inputs[1].expression
+    assert any(row.label=='버스 2027-01 준공 시설 가동' and '기존 2 + 계획 중 준공 0' in row.expression for row in equations)
+    assert any(row.label=='버스 2027-01 준공 시설 가동' and '신규 발주 0대·개소 · 계획 가동률 100%'==row.expression for row in outputs)
+
+
+def test_unspecified_operation_scope_asks_only_for_a_policy_and_records_the_answer(monkeypatch):
+    from clicomap.assistant import provider
+    from clicomap.assistant.conversation import respond
+    from clicomap.assistant.conversation_state import calculation_source
+
+    initial,_=edit_request(plan(),'보일러는 첫해 10월만 신규 지원; 버스는 둘째 해 4월만 신규 지원')
+    monkeypatch.setattr(provider,'request_json',lambda _p,b,_s,**_k:{'input_ids':[row['id'] for row in b['source_inputs']]})
+    options=dict(use_llm=True,config=object(),today='2026-12-02')
+    wording='이미 설치한 시설은 그대로 가동해줘.'
+    pending=respond(_calculated(initial),wording,{},**options)
+    assert pending['clarification']['choices']==['보일러','버스']
+    assert not pending['result'] and pending['fields']['pathway_request']==initial
+    done=respond(pending,'보일러',{},**options)
+    windows=done['result']['document']['request']['provenance']['support_windows']
+    assert windows['boiler']['keeps_operation'] and not windows['bus']['keeps_operation']
+    confirmed,=calculation_source(done)['confirmed_inputs']
+    assert confirmed['quote']==wording and confirmed['scope_quote']=='보일러'
+
+
+def test_conflicting_windows_or_requested_shutdown_do_not_overwrite_the_plan():
+    initial,_=edit_request(plan(),'보일러는 첫해 10월만 신규 지원')
+    with pytest.raises(ValueError,match='최종 적용할 월'):
+        edit_request(initial,'보일러는 첫해 11월만 신규 지원; 보일러는 첫해 12월만 신규 지원')
+    with pytest.raises(ValueError,match='가동률을 0%로 둘 기간'):
+        edit_request(initial,'보일러는 첫해 11월만 신규 지원하고, 앞서 설치한 보일러는 운영 중단')
+    assert initial['provenance']['support_windows']['boiler']['months']==['2027-10']
 
 
 def test_policy_specific_operations_and_original_snapshots():

@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "case_id": "seoul-2020-12-11-seasonal-policy",
+  "date": "2020-12-11",
+  "clock": "Asia/Seoul · hour-ending 01–24",
+  "implementation_start": "2020-12-01",
+  "implementation_end": "2021-03-31",
+  "reported_day": {
+    "observed": 74.8,
+    "estimated_without": 76.3
+  },
+  "reported_hour_range": [
+    0.2,
+    6.2
+  ],
+  "rows": [
+    {
+      "hour": 1,
+      "observed": 75.28,
+      "estimated_without": 75.5
+    },
+    {
+      "hour": 2,
+      "observed": 72.0,
+      "estimated_without": 72.3
+    },
+    {
+      "hour": 3,
+      "observed": 71.68,
+      "estimated_without": 71.9
+    },
+    {
+      "hour": 4,
+      "observed": 68.52,
+      "estimated_without": 68.7
+    },
+    {
+      "hour": 5,
+      "observed": 68.68,
+      "estimated_without": 69.0
+    },
+    {
+      "hour": 6,
+      "observed": 67.68,
+      "estimated_without": 68.1
+    },
+    {
+      "hour": 7,
+      "observed": 69.28,
+      "estimated_without": 69.8
+    },
+    {
+      "hour": 8,
+      "observed": 68.96,
+      "estimated_without": 69.7
+    },
+    {
+      "hour": 9,
+      "observed": 72.76,
+      "estimated_without": 73.8
+    },
+    {
+      "hour": 10,
+      "observed": 75.76,
+      "estimated_without": 76.7
+    },
+    {
+      "hour": 11,
+      "observed": 82.56,
+      "estimated_without": 83.6
+    },
+    {
+      "hour": 12,
+      "observed": 79.8,
+      "estimated_without": 81.0
+    },
+    {
+      "hour": 13,
+      "observed": 72.08,
+      "estimated_without": 74.4
+    },
+    {
+      "hour": 14,
+      "observed": 66.6,
+      "estimated_without": 71.0
+    },
+    {
+      "hour": 15,
+      "observed": 69.56,
+      "estimated_without": 75.7
+    },
+    {
+      "hour": 16,
+      "observed": 68.32,
+      "estimated_without": 74.0
+    },
+    {
+      "hour": 17,
+      "observed": 71.92,
+      "estimated_without": 75.3
+    },
+    {
+      "hour": 18,
+      "observed": 74.72,
+      "estimated_without": 77.1
+    },
+    {
+      "hour": 19,
+      "observed": 82.16,
+      "estimated_without": 83.7
+    },
+    {
+      "hour": 20,
+      "observed": 86.24,
+      "estimated_without": 87.5
+    },
+    {
+      "hour": 21,
+      "observed": 89.48,
+      "estimated_without": 90.5
+    },
+    {
+      "hour": 22,
+      "observed": 85.72,
+      "estimated_without": 86.3
+    },
+    {
+      "hour": 23,
+      "observed": 81.52,
+      "estimated_without": 81.9
+    },
+    {
+      "hour": 24,
+      "observed": 74.68,
+      "estimated_without": 75.1
+    }
+  ],
+  "source": {
+    "report": "https://airkorea.or.kr/portal/web/board/7/1326/?pMENU_NO=161&page=21",
+    "pdf": "https://airkorea.or.kr/portal/jfile/readDownloadFile.do?fileId=999999991326&fileSeq=1",
+    "pdf_sha256": "400c2b9123a0e1acd34b05544a9e952d80d96883caf051c6ca7cb0575e9150f6",
+    "pdf_page": 6,
+    "figure_sha256": "2a5f6fa4949e585639ef23bc45e3e49939077fda11b33cef600b402d5d8b28e2",
+    "observation_source_sha256": "fe45af1af741aeac3b1a0a97eb4a991eb459489b991e3fe858f7ec13b8e54c55",
+    "cutoff": "orange series digitized; no independent policy-on outputs in publication"
+  },
+  "station_count": 25
+}

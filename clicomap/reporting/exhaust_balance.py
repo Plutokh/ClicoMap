@@ -50,6 +50,21 @@ def _ratio(fields,key):
     return value
 
 
+def _zero_rows(concentration,flow,duration):
+    rate = 0. if 0 in (concentration,flow) else None if None in (concentration,flow) else round(concentration*flow*100,8)
+    values = [('시간당 배출률',rate,'순농도 배수 × 환기량 배수')]
+    if duration is not None:
+        total = 0. if duration==0 else None if rate is None else round(rate*duration,8)
+        values.append(('기간 총배출량',total,'시간당 배출률 배수 × 가동시간 배수'))
+    available = [(label,value,formula) for label,value,formula in values if value is not None]
+    summary = ' · '.join(f'{label} 기준 대비 {value:.4g}%' for label,value,_ in available)+'입니다.'
+    if rate is None:
+        summary += ' 가동 중 시간당 배출률을 비교하려면 환기량과 순농도가 필요합니다.'
+    elif duration is None:
+        summary += ' 가동시간이 주어지면 기간 총량도 계산할 수 있습니다.'
+    return summary, available
+
+
 def _relative(fields):
     concentration = _ratio(fields,'concentration_ratio')
     flow = _ratio(fields,'flow_ratio')
@@ -60,6 +75,12 @@ def _relative(fields):
             percent=round(value*100,8)
             inputs.append(_input(label,percent,'%','사용자 시나리오 · 기준 100%','질문·후속 입력'))
             rows.append({'단계':label,'기준 대비 (%)':percent,'계산 역할':'동일 단위에서 대안 ÷ 기준'})
+    if fields.get('zero_cases_v2') and 0 in (concentration,flow,duration):
+        summary, available = _zero_rows(concentration,flow,duration)
+        for label,value,formula in available:
+            metrics.append(_metric(label,value,'기준 대비 %',formula))
+            rows.append({'단계':label,'기준 대비 (%)':value,'계산 역할':formula})
+        return summary,metrics,inputs,{RELATIVE:rows}
     multiplier = (None if flow is None else flow*(1 if duration is None else duration))
     endpoint = '시간당 배출률' if duration is None else '기간 총배출량'
     if multiplier is None:

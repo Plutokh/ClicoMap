@@ -114,15 +114,23 @@ def _adjustments(review, identity):
 
 
 def _cases(review, identity, panel):
+    from .forecast_record_selection import from_widget, prepare, remember
+
     rows, notices = review['rows'], review['notices']
     models = review.get('models')
     gaps = bool(review['relaxations'] or review.get('diagnosis'))
     include_year = len({day[:4] for row in rows for day in row['dates']}) > 1
     st.caption('공지일 순서 · ' + ' / '.join(_action_labels(notices)))
     initial = diagnostic_case(review) if gaps else 0
+    key = 'notice_search_case_' + identity
+    values = dict(enumerate(range(1, len(rows)+1)))
+    preferred = prepare(identity, 'case', key, values)
+    if preferred is not None:
+        initial = preferred
     selected = st.selectbox('확인할 공지일 조합', range(len(rows)), index=initial, label_visibility='collapsed',
                             format_func=lambda index: f'{index + 1} · {_short(rows[index], include_year)}',
-                            key='notice_search_case_' + identity)
+                            key=key, on_change=from_widget, args=(identity, 'case', key, values))
+    remember(identity, case=selected+1)
     if panel == '선택 조합 예보별':
         data = [(short_model(model), row) for model, row in rows[selected]['by_model'].items()]
         _results('예보', data, '선택한 공지일 조합의 예보별 대응일과 비용', gaps)

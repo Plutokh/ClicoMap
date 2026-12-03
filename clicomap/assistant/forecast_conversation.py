@@ -16,10 +16,12 @@ POLICY = (r'예산|지원금|규제|운행제한|운행\s*제한|가동\s*조정
           r'정책의|(?:신규|새|제안한)\s*정책|정책\s*(?:효과|적용|후|하면)')
 
 
-def restore_policy(state):
+def restore_policy(state, *, reuse_inputs=True):
     s = deepcopy(state)
     archive_result(s)
     saved = s.pop('forecast_policy',{})
+    if not reuse_inputs:
+        saved = {}
     original_revision = saved.pop('result_revision',None)
     original_seal = saved.pop('result_seal',None)
     for key in SAVED_POLICY_KEYS:
@@ -83,14 +85,38 @@ def _say(s, prompt, choices=(), reason='농도 전망의 날짜·근거와 정�
     return s
 
 
-def try_respond(state, text, resources, *, today, action_review_resolver=None):
-    active = (state or {}).get('route') == 'forecast'
+def _replay_from_review(state, text):
+    """Carry an explicit archived warning rule into the user's operating-cost edit."""
+    from .forecast_replay_actions import ACTION_PATTERN, DAILY_LABEL, read_cost
+
+    prior = (state or {}).get('result') or {}
+    doc = prior.get('document', {})
+    event = doc.get('decision', {})
+    if (prior.get('kind') != 'forecast_review' or doc.get('display_intent') != 'decision'
+            or event.get('event') != 'absolute' or not ACTION_PATTERN.search(text)
+            or re.search(r'새\s*질문|처음부터|다른\s*정책', text)):
+        return None
+    rate, issue = read_cost(text, DAILY_LABEL)
+    if rate is None and issue is None:
+        return None
+    return dict(region=doc['region'], window=[doc['start'], doc['end']], clock=doc['input_clock'],
+                threshold={key: event[key] for key in ('threshold', 'operator')}, rules=[event['rule']],
+                models=[doc['focus']['reference']])
+
+
+def try_respond(state, text, resources, *, today, action_review_resolver=None, config=None):
+    fresh = bool(re.search(r'새\s*질문|처음부터',text))
+    active = (state or {}).get('route') == 'forecast' and not fresh
     from .forecast_uncertainty_intake import BACK as UNCERTAINTY_BACK, models as uncertainty_models, requested as requests_uncertainty
 
     uncertainty = requests_uncertainty(text)
     uncertainty_reply = (active and (state.get('forecast_context') or {}).get('review_display') == 'uncertainty'
                          and (text == UNCERTAINTY_BACK or bool(uncertainty_models(text)[0])))
-    from .forecast_policy_replay import recognizes as replay_requested, followup as replay_continues, respond as replay_respond
+    from .forecast_policy_replay import (followup as replay_continues, independent_policy_request,
+                                         recognizes as replay_requested, respond as replay_respond)
+    if (active and (state.get('forecast_context') or {}).get('topic') in ('policy_replay','conditional')
+            and independent_policy_request(text)):
+        return None
     opening_action, action_operating = None, text
     pending_action = (state.get('forecast_context') or {}).get('replay_action_rule_draft') if active else None
     is_replay_opening = replay_requested(text)
@@ -112,7 +138,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
             opening_vote, vote_operating = revised_vote, ''
     if opening_vote is None and opening_action is None and active and (state.get('forecast_context') or {}).get('topic')=='policy_replay':
         from .forecast_replay_diagnostics import try_respond as diagnose_replay
-        diagnosed=diagnose_replay(state,text,resources,action_review_resolver=action_review_resolver)
+        diagnosed=diagnose_replay(state,text,resources,action_review_resolver=action_review_resolver,config=config)
         if diagnosed is not None:return diagnosed
     from .forecast_policy_budget_question import requested_budget, split_combined_budget
     draft = (state.get('forecast_context') or {}).get('replay_budget_draft') if active else None
@@ -123,9 +149,10 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     choices = []
     if opening_budget is None:
         opening_budget, operating, choices = split_combined_budget(intake, draft)
-    replay = bool(opening_action or opening_vote or opening_budget or choices) or is_replay_opening or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
+    previous_review = _replay_from_review(state, text) if active else None
+    replay = bool(opening_action or opening_vote or opening_budget or choices or previous_review) or is_replay_opening or (active and (state.get('forecast_context') or {}).get('topic')=='policy_replay'
                                       and not uncertainty and text not in (LATEST,MODELS,RESUME) and replay_continues(text))
-    from .forecast_review_intake import MISSING_DAYS,REVIEW_DAYS,requested as review_requested,respond as review_respond,period as review_period
+    from .forecast_review_intake import DATED_REVIEW,MISSING_DAYS,chooses_daily_review,requested as review_requested,respond as review_respond,period as review_period
     review_followup=active and (state.get('forecast_context') or {}).get('topic')=='review' and review_requested(text,state.get('forecast_context') or {})
     review_region_followup=False
     if active and (state.get('forecast_context') or {}).get('topic')=='review':
@@ -134,8 +161,11 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
         review_region_followup=bool(candidate or region_issue)
     model = bool(re.search(r'Timestral|미세\s*조정|파인\s*튜닝|fine.?tun',text,re.I))
     from clicomap.planning.forecast_input_clock import recognizes as clock_requested
-    forecast = bool((re.search(SUBJECT,text,re.I) or clock_requested(text) and re.search(r'관측\s*자료',text)) and re.search(PREDICT,text,re.I))
-    retrospective = bool(re.search(r'20\d{2}\s*년|20\d{2}[-./]\d',text) and re.search(r'관측|실측',text)
+    from .regional_forecast_intake import wants_clock_review
+    clock_scores = wants_clock_review(text)
+    forecast = bool((re.search(SUBJECT,text,re.I) or clock_scores or clock_requested(text) and re.search(r'관측\s*자료',text))
+                    and re.search(PREDICT,text,re.I))
+    retrospective = bool(re.search(r'20\d{2}\s*년|20\d{2}[-./]\d',text) and (re.search(r'관측|실측',text) or DATED_REVIEW.search(text))
                          and re.search(r'예측|예보',text) and review_requested(text,{}))
     conditional = bool(re.search(SUBJECT,text,re.I) and re.search(POLICY,text,re.I)
                        and re.search(r'넘으면|넘을\s*때|이상일\s*때|이상이면|초과하면|높으면|나쁜\s*날만|나쁨일\s*때|발령되면|예보면|고농도일?에만|확률.*(?:넘|이상)',text))
@@ -143,7 +173,8 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
                             and not re.search(r'새\s*질문|처음부터|다른\s*정책',text)
                             and text not in (LATEST,MODELS,RESUME) and not model)
     daily_date_reply = active and (state.get('forecast_context') or {}).get('topic')=='daily' and PARTIAL_DAY.search(text) and DATE_ROLE.search(text)
-    continuation = active and (daily_date_reply or review_followup or review_region_followup or text in (LATEST,MODELS,RESUME,'90% 기준으로 볼게요') or
+    daily_review_reply=active and bool((state.get('forecast_context') or {}).get('episode_review')) and chooses_daily_review(text)
+    continuation = active and (daily_date_reply or daily_review_reply or review_followup or review_region_followup or text in (LATEST,MODELS,RESUME,'90% 기준으로 볼게요') or
         bool(re.search(r'예측|예상|전망|범위|과소예측|포함률|정확도|확률|예보|관측|오차',text)) or
         bool(re.fullmatch(r'[\s0-9년월일./-]*(?:기준일|대상일)?[\s0-9년월일./-]*(?:이야|입니다|이에요|야|는)?',text)) or
         bool(re.fullmatch(r'(?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|전라|경상|제주)[가-힣\s]*(?:야|요)?',text)))
@@ -151,15 +182,14 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
     if not (conditional or conditional_followup or replay) and re.search(POLICY,text,re.I):
         return None
     if not (model or forecast or retrospective or conditional or conditional_followup or continuation or replay or uncertainty
-            or uncertainty_reply or active and text==REVIEW_DAYS or text in (LATEST,MODELS)):
+            or uncertainty_reply or text in (LATEST,MODELS)):
         return None
     s = deepcopy(state or dict(messages=[],fields={},route=None,clarification=None,result=None,revision=0,history=[],question=''))
-    if not active and s.get('route'):
+    if s.get('route') and s['route']!='forecast':
         s['forecast_policy'] = {k:deepcopy(s[k]) for k in SAVED_POLICY_KEYS if k in s}
         if s.get('result'):
             s['forecast_policy'].update(result_revision=result_revision(s),result_seal=s['result']['seal'])
     archive_result(s)
-    fresh = bool(re.search(r'새\s*질문|처음부터',text))
     inherited = None if fresh else s.get('fields',{}).get('region')
     context = deepcopy(s.get('forecast_context',{})) if active and not fresh else dict(region=inherited)
     prior=s.get('result') or {}
@@ -197,7 +227,8 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
             return _say(s, '고농도 첫날·이틀 안·지속일의 최소 예산은 조치에 같은 예보 합의 기준을 적용할 때 계산할 수 있습니다. '
                         '조치마다 다른 예보 기준이나 관측 시점을 유지하려면, 먼저 조치별 대응일과 비용을 비교할 조건을 알려주세요.')
         return replay_respond(s, text, resources, _say, opening_budget=opening_budget, opening_vote=opening_vote,
-                              opening_action=opening_action, operating_text=operating, budget_choices=choices)
+                              opening_action=opening_action, operating_text=operating, budget_choices=choices,
+                              previous_review=previous_review, config=config, previous=state)
     if conditional:
         context.update(topic='conditional',original_question=text)
         return _say(s,'농도에 따라 정책을 켜고 끄는 조건부 실행 요청입니다. 관측 농도, 공식 예보 등급, 모델 초과확률 중 어떤 기준을 쓰려는지 확인해야 합니다. '
@@ -208,7 +239,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
         return _say(s,'발령 조건의 추가 설명을 원문과 함께 보존했습니다. 해당 기간의 관측·예보·확률과 정책을 실행한 날짜의 연결이 있어야 '
                     '발령 횟수·총비용·감축량을 계산할 수 있습니다. 발령 조건을 무시한 고정 기간 계산으로 바꾸지 않습니다. '
                     '별도 정책을 검토하려면 “새 질문”으로 지역·기간·정책을 알려주세요.',[MODELS])
-    review=(review_requested(text,context) or review_region_followup or uncertainty or uncertainty_reply or active and text==REVIEW_DAYS) and not re.search(r'내일|오늘|모레',text)
+    review=(clock_scores or review_requested(text,context) or review_region_followup or uncertainty or uncertainty_reply or daily_review_reply) and not re.search(r'내일|오늘|모레',text)
     if text==MODELS or (model and not uncertainty and context.get('topic')!='review' and review_period(text)[0] is None):review=False
     if context.get('topic')=='review' and re.search(r'현재|실시간',text):
         return _say(s,'실제 자료 공개 시각을 검증한 실시간 예보가 아닙니다. 과거 관측과의 비교이며 공식 예보·정책 발령에 그대로 사용하지 않습니다.')
@@ -221,12 +252,12 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
                     '모델 비교 화면에서 기간별 결과와 미세조정·추가 입력의 근거를 확인해 주세요.',[LATEST])
     if review:
         if context.get('topic')=='review' and MISSING_DAYS.search(text):
-            s = review_respond(s,text,resources,_say)
+            s = review_respond(s,text,resources,_say,config=config)
             if s.get('result'):
                 s['messages'][-1]['content'] += ' 관측이 없는 날짜는 보간하지 않고 실제 관측이 있는 비교 건수와 구분했습니다.'
             return s
         from .regional_forecast_intake import should_handle as regional_review
-        if regional_review(s,text,resources):return review_respond(s,text,resources,_say)
+        if regional_review(s,text,resources):return review_respond(s,text,resources,_say,config=config)
     if '확률' in text:
         context.update(topic='probability',navigate=True)
         return _say(s,'현재 연결된 하루별 자료는 예상 농도와 목표 90% 범위입니다. 이 정보만으로 특정 농도를 넘을 정확한 확률을 계산하지 않습니다. '
@@ -236,7 +267,7 @@ def try_respond(state, text, resources, *, today, action_review_resolver=None):
         context['requested_interval']=text
         return _say(s,'현재 보유한 결합 전망은 목표 90% 범위입니다. 다른 포함 수준의 범위는 별도 보정·검증이 필요해 임의로 넓히거나 바꾸지 않습니다.',
                     ['90% 기준으로 볼게요',MODELS])
-    if review:return review_respond(s,text,resources,_say)
+    if review:return review_respond(s,text,resources,_say,config=config)
     context['topic'] = 'daily'
     context.pop('navigate',None)
     from .region_intake import resolve

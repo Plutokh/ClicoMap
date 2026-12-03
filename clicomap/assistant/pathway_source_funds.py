@@ -7,13 +7,20 @@ from .extraction_grounding import MONEY_NUM,number_value
 SOURCES={'national':'국비','city':'시비','district':'구비','province':'도비','county':'군비','local':'지방비'}
 NAMES={v:k for k,v in SOURCES.items()}
 NAME=r'(?<![가-힣])(?:'+'|'.join(NAMES)+r')(?=은|는|이|가|로|를|와|과|지원|예산|재원|매칭|부담|[-−\d\s:,.·%영공일이삼사오육칠팔구십백천만억조]|$)'
-GRANT='('+NAME+r')\s*(?:은|는)?\s*(20\d{2})\s*년\s*(\d{1,2})\s*월\s*(?:에)?\s*('+MONEY_NUM+r')\s*원\s*교부'
+GRANT_AMOUNT=r'(20\d{2})\s*년\s*(\d{1,2})\s*월\s*(?:에)?\s*('+MONEY_NUM+r')\s*원'
+GRANT='('+NAME+r')\s*(?:은|는)?\s*'+GRANT_AMOUNT+r'\s*교부'
+GRANT_LIST=rf'({NAME})\s*(?:은|는)?\s*(?P<schedule>(?:{GRANT_AMOUNT}\s*[,，]\s*)+{GRANT_AMOUNT})\s*교부'
 
 
 def merge(draft,text):
     from .funding_intake import extract
     r=deepcopy(draft)
-    matches=list(re.finditer(GRANT,text));masked=list(text)
+    single=list(re.finditer(GRANT,text))
+    schedules=list(re.finditer(GRANT_LIST,text))
+    declarations=[(item[1],item[2],item[3],item[4]) for item in single]
+    for schedule in schedules:
+        declarations.extend((schedule[1],item[1],item[2],item[3]) for item in re.finditer(GRANT_AMOUNT,schedule['schedule']))
+    matches=[*single,*schedules];masked=list(text)
     for item in matches:masked[item.start():item.end()]=' '*(item.end()-item.start())
     patch,_=extract(''.join(masked))
     mentioned=bool(re.search(NAME,text))
@@ -46,15 +53,15 @@ def merge(draft,text):
         eligibility[NAMES[match[1]]]='all'
     for match in re.finditer('('+NAME+r')\s*(?:은|는)?\s*(버스|보일러)(?:에)?만\s*사용\s*가능',text):
         eligibility[NAMES[match[1]]]='bus' if match[2]=='버스' else 'boiler'
-    independent=bool(re.search(r'재원별\s*매칭(?:비율)?\s*(?:은|이|가)?\s*없|매칭\s*없음',text))
+    independent=bool(re.search(r'재원별\s*매칭(?:비율)?\s*(?:은|이|가)?\s*없|매칭\s*(?:없음|없이)',text))
     if independent and not state['shares']:
         state['mode']='independent'
     elif '매칭' in text and not independent:state['mode']='matching'
     # Explicit source + month + amount is required; annual totals cannot reveal arrival dates.
     seen={};conflicting=set()
-    for match in matches:
-        key=NAMES[match[1]];month=int(match[3]);amount=number_value(match[4])
-        at=f'{match[2]}-{month:02d}';error_key='grant:'+key+':'+at
+    for source,year,month_text,amount_text in declarations:
+        key=NAMES[source];month=int(month_text);amount=number_value(amount_text)
+        at=f'{year}-{month:02d}';error_key='grant:'+key+':'+at
         if not 1<=month<=12 or amount<0 or amount!=int(amount):
             errors[error_key]=SOURCES[key]+'의 교부 월·금액은 유효한 월과0원 이상 정수로 알려주세요. 이전 교부 조건으로 대신 계산하지 않습니다.';continue
         if (key,at) in seen and seen[key,at]!=amount:
@@ -98,7 +105,7 @@ def merge(draft,text):
         name=SOURCES[key]
         if sum(state['grants'].get(key,{}).values())!=amount:
             issue('grant:'+key,name+f' 총액{amount:,.0f}원과 월별 교부액이 맞아야 합니다. 예: '+name+f'는2027년1월에{amount:,.0f}원 교부. 금액만으로 지급 가능 시점을 가정하지 않습니다.')
-        if key not in state['expiry']:
+        if amount and key not in state['expiry']:
             issue('expiry:'+key,name+' 잔액의 소멸 월 또는 평가기간 이월 조건을 알려주세요. 예: '+name+'는2027년12월 잔액 소멸, 또는 '+name+'는전체 기간 이월 가능.')
     return r
 
@@ -124,12 +131,15 @@ def apply(request,draft,*,preview=False):
     from clicomap.planning.policy_pathways_v3 import promote
     from clicomap.planning.pathway_service import validate_request as validate
     from clicomap.planning.pathway_service import months
+    from clicomap.planning.financing_contracts import is_payment_rule
     from .pathway_source_state import reconcile,expiry_dates
     r,state=reconcile(request,state)
     previous=r['provenance'].get('conversation_source_funding')
+    pay_rules=[rule for rule in r.get('financing',{}).get('matching',[]) if is_payment_rule(rule)]
     if previous==state and (r.get('schema')==4 or r.get('schema')==3 and not requires_v4(state)):
         if r['schema']==4:
             expected=build(r,state,existing=True)
+            expected['financing']['matching'].extend(pay_rules)
             if expected['financing']!=r['financing']:raise ValueError('대화에서 확인한 매칭·집행 조건과 현재 입력이 다릅니다. 기존 조건을 임의로 대체하지 않습니다.')
         return validate(r)
     if r.get('rules') or r['frozen_months']:
@@ -157,9 +167,18 @@ def apply(request,draft,*,preview=False):
     if [sum(f['grants_krw'][t] for f in funds) for t in range(r['months'])]!=r['budget_krw']:
         raise ValueError('출처별 월 교부액 합계와 계획의 월별 총예산이 다릅니다. 추가 수입으로 더하거나 교부 월을 자동 이동하지 않습니다.')
     r['funds']=funds
-    if requires_v4(state):r=build(r,state)
+    if requires_v4(state) or pay_rules:
+        r=build(r,state)
+        finance=r['financing']
+        for rule in pay_rules:
+            for fid,share in rule['shares'].items():
+                if fid not in finance['eligibility'] or share and (
+                        not set(rule['policies'])<=set(finance['eligibility'][fid])
+                        or not set(rule['components'])<=set(finance['eligible_components'][fid])):
+                    raise ValueError('새 재원 조건의 사용 범위가 기존 비용별 지급처와 충돌합니다. 먼저 해당 정책·비용의 지급처를 확인해 주세요.')
+        finance['matching'].extend(pay_rules)
     r['provenance']['conversation_source_funding']=deepcopy(state)
-    note='출처별 교부·소멸·비용별 사용 범위와 매칭·최소 집행액을 명시한 사용자 시나리오입니다. 실제 회계 집행이나 관측 정책효과의 검증이 아닙니다.' if r['schema']==4 else '출처별 재원을 독립 지출 가능 계정으로 명시한 사용자 시나리오입니다. 교부·소멸 월은 입력값이며 필수 매칭 비율은 없다고 제시했습니다.'
+    note='출처별 교부·소멸·비용별 사용 범위와 매칭·최소 집행액을 명시한 사용자 시나리오입니다. 실제 회계 집행이나 관측 정책효과의 검증이 아닙니다.' if requires_v4(state) else '출처별 재원을 독립 지출 가능 계정으로 명시한 사용자 시나리오입니다. 교부·소멸 월은 입력값이며 필수 매칭 비율은 없다고 제시했습니다.'
     assumptions=r['provenance'].setdefault('conversation_assumptions',[])
     if note not in assumptions:assumptions.append(note)
     return validate(r)

@@ -18,9 +18,15 @@ PM10 = re.compile(r'PM\s*10', re.I)
 EARLY = re.compile(r'(?<!\d)0?6\s*시(?!간)')
 ALIGN = re.compile(r'(?P<amount>[+＋−-]?\s*\d+)\s*시간|같은\s*시각|원래\s*시각')
 REFERENCE = re.compile(r'비교|대조|측정소|관측소')
+OTHER_SCOPE = re.compile(r'예보|전망|하면|한다면|하려는데|약제|내일|내년|모레')
 DATE_CHOICE = '2018년 9월 8일로 볼게요'
 STATION_CHOICE = '관악구 측정소와 비교'
 CLOCK_CHOICE = '같은 시각으로 비교'
+
+
+def matches_named_case(text):
+    return bool(PLACE.search(text) and SUBJECT.search(text) and HISTORY.search(text)
+                and not (STUDY.search(text) or OTHER_SCOPE.search(text)))
 
 
 def _station_name(name):
@@ -78,8 +84,8 @@ def _changes(text, fields, stations):
 def try_respond(previous, text, regions):
     old = previous or {}
     active = old.get('route') == KIND and not re.search(r'새\s*질문|처음부터', text)
-    named = PLACE.search(text) and SUBJECT.search(text) and HISTORY.search(text)
-    if STUDY.search(text) or re.search(r'예보|전망|하면|한다면|하려는데|약제|내일|내년|모레', text):
+    named = matches_named_case(text)
+    if STUDY.search(text) or OTHER_SCOPE.search(text):
         return None
     if not named and (not active or not (PM10.search(text) or PM25.search(text) or EARLY.search(text)
             or ALIGN.search(text) or REFERENCE.search(text) or HISTORY.search(text)

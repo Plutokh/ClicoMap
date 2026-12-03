@@ -28,7 +28,9 @@ def try_respond(previous, text, resources):
                                r'\s*(?:이|가|은|는)?\s*(?:아니라|말고|제외)', text)
     budget = re.search(r'예산|비용|집행비|사업비', text)
     method = re.search(r'태우지|피한|태운\s*양|건조\s*중량', text)
-    field_comparison = not facility and open_burning(text) and FIELD_POLICY.search(text) and budget and method
+    compares_effect = re.search(r'효과|감축|저감', text) and re.search(r'비교|중\s|보다|더\s|어느|뭐가', text)
+    field_comparison = not facility and open_burning(text) and FIELD_POLICY.search(text) and (
+        (budget and method) or compares_effect)
     followup = continuing and (field or text == FACILITY or re.fullmatch(r'(?:시설|소각장)(?:\s*소각)?(?:이에요|입니다|이요)?[.!]?', text))
     if not (ambiguous or field_comparison or followup):
         return None
@@ -60,7 +62,7 @@ def try_respond(previous, text, resources):
         answer = ('시설 처리량으로 농경지에서 태운 양을 확인할 수는 없습니다. 시설 소각은 반입·처리 실적과 굴뚝 기록부터, '
                   '노천소각은 작물별로 실제 태운 건조 중량과 날짜부터 확인합니다.\n\n' + question)
         state['clarification'] = dict(prompt=question, choices=[FACILITY, OPEN], reason='소각 유형에 따라 필요한 자료와 계산식이 달라집니다.')
-    elif field and not (facility and excludes_field):
+    elif (field or field_comparison) and not (facility and excludes_field):
         state['fields']['waste_scope'] = 'open_burning'
         state['scope_guidance'] = guidance('농업 부산물 노천소각 방지 비용', region_known=bool(region_label))
         included = '과수원을 포함합니다. ' if '과수원' in text else ''

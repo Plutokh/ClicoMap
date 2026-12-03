@@ -15,6 +15,25 @@ AMBIGUOUS=json.loads((BASE/'ambiguity-questions.json').read_text('utf8'))['cases
 CHANGES=json.loads((BASE/'condition-change-questions.json').read_text('utf8'))['cases']
 
 
+@pytest.mark.parametrize('first,followup,card,expected', [
+    ('하루 한 번에서 세 번으로 늘리면 청소차 효과도 그만큼 늘어요?', '비 오는 날은 빼고 출근 전만 운행합니다.',
+     'road_weather_schedule', '실제 취소일'),
+    ('부두에서 육상전력을 어디에 먼저 연결해야 NOx가 많이 줄까요?', '심야 전기 단가가 더 저렴합니다.',
+     'shore_time_tariff', '감축 1kg당 비용'),
+    ('비료를 바꿀 때 같은 질소 공급량의 암모니아 배출을 보려면?', '첫해에는 여름 논을 빼주세요.',
+     'fertilizer_season_scope', '같은 봄철 필지'),
+    ('항만 화물차를 주행거리 순으로 전기차로 교체하는 이유가 뭐야?', '한 대가 실제로 운행하는 날은 연 220일입니다.',
+     'freight_operating_days', '단기 정책 시행 일수'),
+])
+def test_policy_specific_followup_keeps_the_intended_measure(first, followup, card, expected):
+    data = resources()
+    state = respond(new_state(), first, data)
+    answer = respond(state, followup, data)
+    assert answer['explanation']['card'] == card
+    assert expected in answer['messages'][-1]['content']
+    assert answer['result'] is None
+
+
 @pytest.mark.parametrize('question',PURPOSE,ids=lambda q:q['id'])
 def test_prior_purpose_cases_are_source_bound_and_do_not_hijack_numeric_questions(question):
     text=question['question'];card=classify(text)
@@ -27,6 +46,11 @@ def test_prior_purpose_cases_are_source_bound_and_do_not_hijack_numeric_question
             s=respond(s,'서울 강남구',r,today='2026-10-29')
             assert not s['result'] and '같은 날짜' in s['clarification']['prompt']
             assert 'review_window' not in s['forecast_context']
+        elif question['id']=='X25':
+            assert s['route']=='home_retrofit'
+            assert s['fields']['combined'] and s['fields']['fuel_cost_requested']
+            assert not s['result']['metrics']
+            assert 'fuel_tariff' in s['result']['document']['work']['missing']
         else:assert s==_respond(new_state(),text,r,today='2026-10-29')
     else:
         assert s['explanation']['card']==card and not s['result']
@@ -123,3 +147,43 @@ def test_pure_explanation_never_calls_provider(monkeypatch):
     monkeypatch.setattr(provider,'request_json',fail)
     s=respond(new_state(),'NOx와 암모니아를 줄인 양을 PM2.5 저감량으로 그냥 합쳐도 되나요?',resources(),use_llm=True,config=object(),today='2026-10-29')
     assert s['explanation']['card']=='precursor_conversion'
+
+
+def test_residue_transport_keeps_the_round_trip_and_compares_only_distance_charges():
+    from clicomap.assistant.conversation import respond
+    from clicomap.assistant.conversation_models import validate_result
+    from clicomap.reporting.calculation_record import build
+    from clicomap.dashboard.policy_workbench import context_facts
+
+    r = {'regions': [{'code': '48270', 'name': '경상남도 밀양시'}]}
+    s = respond(None, '경남 밀양시 산림 정비 뒤 나뭇가지를 수거할지 현장 파쇄할지 2년간 운반비와 미세먼지 영향을 비교해줘.', r)
+    s = respond(s, '왕복 운반 거리는 42km입니다.', r)
+    assert s['fields']['round_trip_km'] == 42 and '총 몇 회' in s['clarification']['prompt']
+    assert ('회당 왕복거리', '42 km') in context_facts(s, r['regions'])
+    s = respond(s, '연간 총 60회, km당 단가는 1500원입니다.', r)
+    assert not s['result'] and 'trips' not in s['fields']
+    s = respond(s, '평가 기간에 총 60회입니다.', r)
+    result = validate_result(s['result'])
+    inputs, equations, outputs = build(result)
+    assert any('2년' in item.expression for item in inputs)
+    assert '42 × 60 = 2,520km' in equations[0].expression
+    assert outputs[0].expression == '3,780,000 원'
+
+
+def test_short_followups_preserve_the_actual_forecast_window_and_work_shift():
+    r = {'regions': [{'code': '26440', 'name': '부산광역시 강서구'}]}
+    s = respond(None, '부산 강서구 항만 근로자 작업 조정에 전날 예보를 씁니다. 2025년 2월 PM2.5 예상값 35 초과면 며칠 조정하나요?', r)
+    s = respond(s, '평일 오전 근무만 대상이에요.', r)
+    assert s['explanation']['card'] == 'work_shift_forecast'
+    assert s['fields']['assessment_window'] == ['2025-02-01', '2025-02-28']
+    assert s['fields']['work_shift_scope'] == '평일 오전'
+    assert s['result'] is None and '시간별 농도' in s['messages'][-1]['content']
+
+
+def test_forecast_vote_missing_days_request_preserves_the_three_member_comparison():
+    r = {'regions': [{'code': '26440', 'name': '부산광역시 강서구'}]}
+    s = respond(None, '부산 강서구에서 예보 세 개를 써요. 세 개 중 두 개가 PM2.5 35 초과 예측하면 2025년 2월 대응은 몇 번이에요?', r)
+    s = respond(s, '모델 누락일은 표에서 따로 표시해주세요.', r)
+    assert not s['result'] and s['fields']['missing_forecast_days'] == '별도 표시'
+    assert s['fields']['region'] == '26440' and s['fields']['assessment_window'] == ['2025-02-01', '2025-02-28']
+    assert '세 값이 모두 있는 날' in s['messages'][-1]['content']

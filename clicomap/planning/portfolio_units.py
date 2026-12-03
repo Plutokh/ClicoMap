@@ -35,6 +35,18 @@ def _factor(factors,month,pollutant,speed):
     return emission_factor(r['formula'],speed)*r['pm_scale'],r['id']
 
 
+def boiler_balance(boiler, reference_gas, reference_efficiency, policy_efficiency):
+    """Fuel and direct emission mass for equal useful heat from the same fuel."""
+    policy_gas = reference_gas*reference_efficiency/policy_efficiency
+    detail = []
+    for species, before_factor in boiler['reference_kg_per_1000m3'].items():
+        after_factor = boiler['policy_kg_per_1000m3'][species]
+        before, after = reference_gas*before_factor/1000, policy_gas*after_factor/1000
+        detail.append(dict(pollutant=species, reference_kg=before, scenario_kg=after, reduction_kg=before-after,
+                           reference_ef_kg_1000m3=before_factor, scenario_ef_kg_1000m3=after_factor))
+    return policy_gas,detail
+
+
 def build(catalog,request):
     """Return per-installed-unit scenarios; quantities/costs are optimized later."""
     start,end=window(request)
@@ -73,15 +85,11 @@ def build(catalog,request):
         distance=min(days*daily,remaining);remaining-=distance
         yearly.append(dict(year=year,active_days=days,vehicle_km=distance,
             reference_gas_m3=fuel*days/(366 if isleap(year) else 365)))
-    scenarios=[];bus_effects={};boiler_effects={};bus_detail=[];boiler_detail=[]
+    scenarios=[];bus_effects={};boiler_effects={};bus_detail=[]
     reference_total=math.fsum(r['reference_gas_m3'] for r in yearly)
-    policy_total=reference_total*efficiency/policy_efficiency
-    for species,ef in boiler['reference_kg_per_1000m3'].items():
-        post=boiler['policy_kg_per_1000m3'][species]
-        base=reference_total*ef/1000;alt=policy_total*post/1000
-        boiler_detail.append(dict(pollutant=species,reference_kg=base,scenario_kg=alt,reduction_kg=base-alt,
-            reference_ef_kg_1000m3=ef,scenario_ef_kg_1000m3=post,
-            basis=boiler['evidence'],source_id=boiler['source_id'],locator=boiler['locator']))
+    policy_total,boiler_detail = boiler_balance(boiler,reference_total,efficiency,policy_efficiency)
+    for detail in boiler_detail:
+        detail.update(basis=boiler['evidence'],source_id=boiler['source_id'],locator=boiler['locator'])
     for case_id,speed in zip(case_ids,speeds):
         values={s:None for s in SPECIES}
         for species in ('NOx','PM2.5'):

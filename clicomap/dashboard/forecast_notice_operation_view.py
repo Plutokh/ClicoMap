@@ -18,13 +18,17 @@ from .forecast_policy_budget_view import _table, _won
 
 
 def _dates(report, identity, queue):
+    from .forecast_record_selection import prepare, from_widget, remember
     changed = report['changed']
     if not changed:
         st.info('조치 판정·예약·집행·환급 기록에 차이가 없습니다.')
         return
-    selected = st.selectbox('달라진 시행일과 조치', range(len(changed)), label_visibility='collapsed',
+    key = 'notice_operation_date_' + identity
+    preferred = prepare(identity, 'method', key, range(len(changed)))
+    selected = st.selectbox('달라진 시행일과 조치', range(len(changed)), index=preferred if preferred is not None else 0, label_visibility='collapsed',
                             format_func=lambda i: f'{changed[i][0][0]} · {RESPONSE_ACTIONS[changed[i][0][1]]}',
-                            key='notice_operation_date_' + identity)
+                            key=key, on_change=from_widget, args=(identity, 'method', key))
+    remember(identity, method=selected)
     (day, action), group = changed[selected]
     st.caption(f'{day} 관측 {group["observed"]:.1f}µg/m³ · 사용 관측 {group["models"][0]["ledger"]["as_of"]}')
     cash = st.toggle('예약·환급 보기', key='notice_operation_cash_' + identity)
@@ -37,17 +41,23 @@ def _dates(report, identity, queue):
 
 
 def _skill(report, identity, settings):
+    from .forecast_record_selection import prepare, from_widget, remember
     times = report['skill']
     horizons = tuple(times)
     clock, sample = st.columns([1, 1])
     requested = settings.get('skill_horizon')
     default = requested if requested in horizons else horizons[0]
-    horizon = (clock.segmented_control('예보 관측 시점', horizons, default=default, format_func=CLOCK.get,
-                                   label_visibility='collapsed', key='notice_operation_clock_' + identity)
+    key = 'notice_operation_clock_' + identity
+    chosen = prepare(identity, 'horizon', key, horizons)
+    horizon = (clock.segmented_control('예보 관측 시점', horizons, default=chosen or default, format_func=CLOCK.get,
+                                   label_visibility='collapsed', key=key, on_change=from_widget, args=(identity, 'horizon', key))
                if len(horizons) > 1 else default) or default
-    high = sample.segmented_control('비교할 관측일', (False, True), default=settings.get('skill_high', False),
+    key = 'notice_operation_sample_' + identity
+    chosen = prepare(identity, 'sample', key, (False, True))
+    high = sample.segmented_control('비교할 관측일', (False, True), default=chosen if chosen is not None else settings.get('skill_high', False),
                                     format_func=lambda value: '고농도일' if value else '전체',
-                                    label_visibility='collapsed', key='notice_operation_sample_' + identity) or False
+                                    label_visibility='collapsed', key=key, on_change=from_widget, args=(identity, 'sample', key)) or False
+    remember(identity, horizon=horizon, sample=high)
     current = times[horizon]
     score = current['scores'][high]
     if not score['mae']:
@@ -99,8 +109,11 @@ def render(doc, choice, seal):
     default = settings['view']
     with st.container(key='cw_operation_controls'):
         controls, selector = st.columns([4, 2], vertical_alignment='center')
-        panel = controls.segmented_control('공지 후보 비교 보기', tuple(PANELS), default=default, format_func=PANELS.get,
-                                           label_visibility='collapsed', key='notice_operation_panel_' + identity) or default
+        from .forecast_record_selection import panel as choose_panel
+
+        with controls:
+            panel = choose_panel(identity, '공지 후보 비교 보기', tuple(PANELS), default, 'notice_operation_panel_' + identity,
+                                 format_func=PANELS.get)
         with selector.popover('비교 옵션'):
             st.button('한 조치의 판단 시점', on_click=_queue, args=(CLOCK_COMPARE,), key='notice_operation_clock_compare_' + identity)
             st.button('두 조치의 판단 시점', on_click=_queue, args=(JOINT,), key='notice_operation_joint_clock_' + identity)

@@ -42,7 +42,7 @@ def _validate(r):
     return lead
 
 
-def _plan(q,r,units,role):
+def _plan(q,r,units,role,*,gas_rate=None):
     used=[(a,n) for a,n in zip(units['actions'],q) if n];cases=[c['id'] for c in units['scenarios']]
     effects={c:{s:None if any(a['effects_kg'][c][s] is None for a,n in used) else math.fsum(n*a['effects_kg'][c][s] for a,n in used) for s in SPECIES} for c in cases}
     low={s:None if any(effects[c][s] is None for c in cases) else min(effects[c][s] for c in cases)/1000 for s in SPECIES}
@@ -56,11 +56,29 @@ def _plan(q,r,units,role):
         mix='pass' if r['allow_mix'] or len(used)<=1 else 'fail',
         targets='not_set' if not r['minimum_tonnes'] else 'unknown' if any(low[s] is None for s in r['minimum_tonnes']) else 'pass' if all(low[s]>=target-64*math.ulp(max(abs(low[s]),abs(target))) for s,target in r['minimum_tonnes'].items()) else 'fail')
     energy={}
-    for shape,key in [('national_monthly','seasonal_gas_m3'),('uniform_daily','uniform_gas_m3')]:
+    for shape,key,monthly_key in [('national_monthly','seasonal_gas_m3','seasonal_reference_gas_m3'),
+                                  ('uniform_daily','uniform_gas_m3','uniform_reference_gas_m3')]:
         base=q[1]*units['calendar'][key];post=base*units['resolved']['reference_efficiency']/units['resolved']['policy_efficiency'];saved=base-post
         energy[shape]=dict(reference_gas_m3=base,policy_gas_m3=post,gas_reduction_m3=saved,
             variable_cost_reduction_krw=0. if saved==0 else None if r['gas_price_krw_m3'] is None else saved*r['gas_price_krw_m3'],
             price_basis='미입력' if r['gas_price_krw_m3'] is None else '사용자 가정의 일치 부피 단위 일정 변동단가; 고정료·세금·할인·전력·설비 유지비 제외')
+        if q[1] and gas_rate is not None and r['gas_price_krw_m3'] is None:
+            energy[shape]['price_basis']=gas_rate['basis']
+            if gas_rate.get('monthly_heat'):
+                monthly = []
+                eff = units['resolved']['reference_efficiency']/units['resolved']['policy_efficiency']
+                for row in units['monthly_unit_activity']:
+                    month = f"{row['year']}-{row['month']:02d}"
+                    reference = row[monthly_key]*q[1]
+                    reduction = reference-reference*eff
+                    heat = gas_rate['monthly_heat'][month]
+                    price = gas_rate['krw_per_mj']
+                    monthly.append(dict(month=month,reduction_nm3=reduction,gross_mj_nm3=heat,
+                                        rate_krw_mj=price,savings_krw=reduction*heat*price))
+                energy[shape].update(monthly_costs=monthly,
+                                     variable_cost_reduction_krw=math.fsum(row['savings_krw'] for row in monthly))
+            else:
+                energy[shape]['variable_cost_reduction_range_krw']=sorted(saved*rate for rate in gas_rate['krw_per_nm3_range'])
     return dict(id='calendar_'+fingerprint(q)[:10],quantities=list(q),roles=[role],energy_by_shape=energy,
         name='추가 실행 없음' if not used else ' + '.join(a['name']+' '+str(n)+'대' for a,n in used),
         kind='baseline' if not used else 'single' if len(used)==1 else 'combination',
@@ -96,7 +114,7 @@ def assess(material,request):
         if existing:
             if role not in existing['roles']:existing['roles'].append(role)
             return existing
-        p=_plan(q,r,units,role);plans.append(p);return p
+        p=_plan(q,r,units,role,gas_rate=material.get('public_gas_rate'));plans.append(p);return p
     if fixed:
         best=add([r['bus_quantity'],r['boiler_quantity']],'requested_execution')
     elif r['mode']=='min_cost':

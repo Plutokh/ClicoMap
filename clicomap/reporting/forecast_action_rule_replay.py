@@ -123,6 +123,8 @@ def review(doc, *, models, required, rules, plan=None, amount=None, action_model
     allocation = 'exclusive' if mode == 'exclusive' else 'parallel'
     base_rule = doc['decision']['rule']
     budget_request = dict(rules=[base_rule], actions=actions, allocation=allocation, budget_krw=budget)
+    if 'per_alert_budget_krw' in request:
+        budget_request['per_alert_budget_krw'] = request['per_alert_budget_krw']
     if releases is not None:
         budget_request['releases'] = releases
     if funding and funding['reserves_krw']:
@@ -138,7 +140,8 @@ def review(doc, *, models, required, rules, plan=None, amount=None, action_model
         stats, daily = replay_portfolio(lead, doc['decision'], budget, base_rule, actions, allocation,
             funding=funding, releases=releases, availability=availability,
             agreement=(others, required) if others and sources is None else None,
-            action_rules=mapping, record_cash=True, action_frames=assigned, action_horizons=clocks)
+            action_rules=mapping, record_cash=True, action_frames=assigned, action_horizons=clocks,
+            per_alert_budget_krw=request.get('per_alert_budget_krw'))
         if sources is None:
             title = rule_label(mapping) if key == CUSTOM else f'모두 {RESPONSE_RULES[key]}'
             evidence = {}
@@ -204,12 +207,15 @@ def date_evidence(result, reference, row, action):
     sides = []
     for variant, ledger in zip(variants, (row['old'], row['new']), strict=True):
         votes = ledger.get('votes', {}).get(action)
+        cash = ledger['action_cash'].get(action, {})
         sides.append(dict(status=ledger['actions'][action],
                           forecast=ledger.get('action_forecasts', {}).get(action),
                           field=variant['rules'][action], votes=votes,
                           required=required if votes is not None else None,
                           as_of=ledger.get('action_observation_dates', {}).get(action, ledger.get('latest_observation_date')),
-                          available=ledger['action_cash'].get(action, {}).get('available_krw')))
+                          available=cash.get('available_krw')))
+        if 'daily_budget_remaining_krw' in cash:
+            sides[-1]['daily_available'] = cash['daily_budget_remaining_krw']
     changed = (sides[0]['status'] == 'responded') != (sides[1]['status'] == 'responded')
     non_response = next((side['status'] for side in sides if side['status'] != 'responded'), None)
     return dict(trigger=result['action_triggers'][action], changed=changed,

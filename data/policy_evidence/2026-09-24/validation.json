@@ -1,0 +1,66 @@
+{
+  "status": "passed_catalog_checks_not_model_validation",
+  "collected_on": "2026-09-24",
+  "case_count": 23,
+  "effect_count": 75,
+  "source_count": 19,
+  "country_or_region_count": 10,
+  "domestic_cases": 8,
+  "dependency_group_count": 14,
+  "case_kind_counts": {
+    "implemented_policy": 21,
+    "context_trend": 1,
+    "observed_adoption": 1
+  },
+  "outcome_type_counts": {
+    "emissions": 36,
+    "ambient_concentration": 35,
+    "population_weighted_concentration": 4
+  },
+  "estimate_type_counts": {
+    "official_inventory_accounting": 24,
+    "observed_before_after": 11,
+    "retrospective_atmospheric_model": 16,
+    "official_before_after_emissions": 2,
+    "observational_counterfactual_model": 1,
+    "fleet_emission_counterfactual": 3,
+    "official_summary_method_unspecified": 2,
+    "deweathered_synthetic_control": 3,
+    "traffic_activity_emission_model": 2,
+    "cems_based_before_after_inventory": 3,
+    "triple_difference": 3,
+    "quasi_experimental_time_series": 1,
+    "regression_discontinuity_in_time": 3,
+    "adjusted_ecological_association": 1
+  },
+  "null_point_estimates": 4,
+  "checks": [
+    "sources: unique source_id",
+    "cases: unique case_id",
+    "effects: unique effect_id",
+    "Sources use public HTTPS URLs without embedded credentials",
+    "All cases remain unapproved for model coefficients",
+    "All effects resolve to a case and a source",
+    "Effect scope, method, unit, source locator complete",
+    "Case periods, overlap groups and limitations complete",
+    "Numeric types, intervals, null meanings and unit domains checked",
+    "Five seasonal species subtotals match S01 published totals (not PM2.5 equivalents)",
+    "Mexico positive nonsignificant log estimate retained",
+    "California primary NO2 CI includes zero",
+    "Qualitative/no-detected-effect findings never filled with zero",
+    "KR-SM3 PM2.5_primary: two inventory versions preserved separately",
+    "KR-SM3 SOx: two inventory versions preserved separately",
+    "KR-SM3 NOx: two inventory versions preserved separately",
+    "KR-SM3 VOCs: two inventory versions preserved separately",
+    "No ex ante targets in results",
+    "Every catalog source supports at least one extracted result",
+    "Every case has an extracted finding",
+    "CSV UTF-8 BOM exports round-trip with expected row counts"
+  ],
+  "limitations": [
+    "Source extraction was reviewed manually; original studies were not replicated.",
+    "This is a purposive evidence collection, not a systematic review or meta-analysis.",
+    "No case is approved as a ClicoMap response coefficient.",
+    "Study and policy overlap prohibits treating all rows as independent observations."
+  ]
+}

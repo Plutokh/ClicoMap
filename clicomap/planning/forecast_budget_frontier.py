@@ -28,7 +28,7 @@ class Outcome:
     episodes: int | None = None
 
 
-def _cash_path(days, budget, installments, dedicated, reserved_by_date, exclusive, top_up, response_cohorts):
+def _cash_path(days, budget, installments, dedicated, reserved_by_date, exclusive, top_up, response_cohorts, daily_limit):
     """Return the result and the first additional budget that can change a decision."""
     final_date = installments[-1][0]
     fixed = dict(installments[:-1])
@@ -43,7 +43,10 @@ def _cash_path(days, budget, installments, dedicated, reserved_by_date, exclusiv
         for action, amount in reserved_by_date.get(date, ()):
             reserved[action] += amount
         responded = False
+        day_spent = 0
         for action, cost in offers:
+            if daily_limit is not None and day_spent + cost > daily_limit:
+                continue
             debit = min(reserved.get(action, 0), cost)
             remainder = cost - debit
             can_draw = top_up or action not in reserved
@@ -54,6 +57,7 @@ def _cash_path(days, budget, installments, dedicated, reserved_by_date, exclusiv
                 if debit:
                     reserved[action] -= debit
                 shared_spent = needed
+                day_spent += cost
                 responded = True
                 if exclusive:
                     break
@@ -71,7 +75,7 @@ def _cash_path(days, budget, installments, dedicated, reserved_by_date, exclusiv
 
 
 def plateaus(days, lower, upper, installments, *, exclusive=False, reserved_releases=(), top_up=True,
-             response_cohorts=None):
+             response_cohorts=None, per_alert_budget_krw=None):
     """Follow every affordability breakpoint, preserving gaps and nonmonotone response."""
     if not days or any(a.date >= b.date for a, b in zip(days, days[1:])):
         raise ValueError('예산을 비교할 일별 기록은 날짜순이며 중복이 없어야 합니다.')
@@ -98,6 +102,8 @@ def plateaus(days, lower, upper, installments, *, exclusive=False, reserved_rele
     if (type(lower) is not int or type(upper) is not int or not fixed <= lower <= upper <= 10**14
             or any(type(cost) is not int or cost < 0 for _, _, offers in normalized for _, cost in offers)):
         raise ValueError('예산 구간은 고정된 지급액을 포함한 정수 원 단위여야 합니다.')
+    if per_alert_budget_krw is not None and (type(per_alert_budget_krw) is not int or not 0 <= per_alert_budget_krw <= 10**14):
+        raise ValueError('발령일별 예산 상한은 0원 이상의 정수 원 단위입니다.')
 
     # Below the smallest missed affordability point, every prior debit is identical.
     # Replaying that first changed budget is necessary because later balances can diverge.
@@ -107,7 +113,7 @@ def plateaus(days, lower, upper, installments, *, exclusive=False, reserved_rele
         if len(result) == MAX_PLATEAUS:
             raise ValueError('예산 구간에서 변경 지점이 너무 많습니다. 범위를 좁혀 다시 비교해 주세요.')
         outcome, next_break = _cash_path(normalized, start, installments, dedicated, reserved_by_date,
-                                        exclusive, top_up, response_cohorts)
+                                        exclusive, top_up, response_cohorts, per_alert_budget_krw)
         end = min(upper, next_break - 1) if next_break is not None else upper
         result.append((start, end, outcome))
         start = end + 1

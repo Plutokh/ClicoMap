@@ -157,7 +157,9 @@ def build(review):
     plans=[];effects=[];matrix=[{'물질':s} for s in SPECIES]
     for index,p in enumerate(doc['candidates'],1):
         kind=p.get('kind','candidate');focused=p['id']==focus_id
-        label=('지정 계획' if fixed and p['id']==doc.get('requested_plan_id') else '기준안' if kind=='baseline' or p['id']=='baseline'
+        uptake=doc.get('uptake_comparison',{})
+        label=('당초 보일러 계획' if p['id']==uptake.get('planned_id') else '확인 실행안' if p['id']==uptake.get('execution_id')
+            else '지정 계획' if fixed and p['id']==doc.get('requested_plan_id') else '기준안' if kind=='baseline' or p['id']=='baseline'
             else ('우선 · ' if focused else '')+{'single':'단일','combination':'복합'}.get(kind,p.get('name','후보'))+f' {index}')
         quantities=deepcopy(p.get('quantities'));cost=p.get('public_cost_krw') if execution else None if p.get('gross_cost_million') is None else p['gross_cost_million']*1e6
         npc=None if execution or p.get('net_present_cost_million') is None else p['net_present_cost_million']*1e6

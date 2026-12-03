@@ -64,7 +64,8 @@ def review(doc, *, models, required, rule, plan=None):
     budget = request['budget_krw']
     lead, *others = frames.values()
     stats, daily = replay_portfolio(lead, doc['decision'], budget, rule, actions, mode,
-        funding=funding, releases=releases, availability=availability, agreement=(others, required))
+        funding=funding, releases=releases, availability=availability, agreement=(others, required),
+        per_alert_budget_krw=request.get('per_alert_budget_krw'))
     timings = {row['model']: row['single_median_ms'] for row in doc['cost']['records']
                if row['horizon'] == doc['input_clock']['horizon']}
     timings = {model: timings.get(model) for model in models}
@@ -88,6 +89,8 @@ def review(doc, *, models, required, rule, plan=None):
         raise ValueError('합의에 포함한 예보 중 일부의 단독 시행 결과가 없습니다.')
     serial_ms = sum(timings.values()) if all(value is not None for value in timings.values()) else None
     budget_request = dict(actions=actions, allocation=mode, rules=[rule], budget_krw=budget)
+    if 'per_alert_budget_krw' in request:
+        budget_request['per_alert_budget_krw'] = request['per_alert_budget_krw']
     if releases is not None:
         budget_request['releases'] = releases
     if funding and funding['reserves_krw']:

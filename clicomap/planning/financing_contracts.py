@@ -7,6 +7,18 @@ import numpy as np
 from . import policy_pathways_v3 as v3
 
 COMPONENTS=('capex','variable_opex','fixed_opex')
+PAYMENT_BASIS='사용자가 지정한 비용별 전액 지급처 시나리오 · 실제 회계 집행 아님'
+PAYMENT_SPLIT_BASIS='사용자가 지정한 비용별 재원 분담 시나리오 · 실제 회계 집행 아님'
+
+
+def is_payment_split(rule):
+    return (rule['basis']==PAYMENT_SPLIT_BASIS and len(rule['shares'])>=2 and rule['timing']=='monthly'
+            and rule['scope']=='per_policy' and rule['cost_basis']=='each_component')
+
+
+def is_payment_rule(rule):
+    return is_payment_split(rule) or (rule['basis']==PAYMENT_BASIS and list(rule['shares'].values())==[1.]
+            and rule['timing']=='monthly' and rule['scope']=='per_policy' and rule['cost_basis']=='each_component')
 
 
 def legacy(request):

@@ -49,7 +49,9 @@ def test_both_pollutants_are_present_at_each_date_and_original_units():
     assert PAIR_DAYS_TABLE in exports(result)['html']
     narrowed = ask(221, 2, original)['result']
     assert narrowed['adapter_request']['fields']['daily']['measure'] == 'dust_mg_m3'
-    assert 'PM2.5·PM10 입경별 농도' in narrowed['summary']
+    assert narrowed['adapter_request']['fields']['daily']['measures'] == ['dust_mg_m3', 'co_ppm']
+    assert '공표된 원자료 단위 mg/m³' in narrowed['summary']
+    assert 'PM2.5' not in narrowed['summary']
 
 
 def test_target_date_followup_does_not_turn_negated_issue_date_into_next_day():

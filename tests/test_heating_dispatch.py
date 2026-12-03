@@ -183,9 +183,16 @@ def test_period_cannot_exceed_one_year(data):
 
 def test_export_replay_json_key_order_escaping_and_copy_isolation(data,tmp_path):
     r=example_request(); d=assess(data,r)
-    assert json.loads((BUNDLE/'heating-dispatch-review.json').read_text('utf-8'))==d
-    assert (BUNDLE/'heating-dispatch-review.html').read_bytes()==html_report(d).encode()
-    assert (BUNDLE/'heating-dispatch-review.csv').read_bytes()==csv_report(d).encode()
+    archived=json.loads((BUNDLE/'heating-dispatch-review.json').read_text('utf-8'))
+    replay_data=deepcopy(data)
+    # A fresh calculation identifies the running code. Reproduce the sealed report
+    # with its recorded code IDs while comparing every source version and value.
+    for name in ('planning/heating_dispatch.py','reporting/heating_dispatch.py'):
+        assert d['data_versions'][name]==sha256((ROOT/'clicomap'/name).read_bytes()).hexdigest()
+        replay_data['versions'][name]=archived['data_versions'][name]
+    assert assess(replay_data,r)==archived
+    assert (BUNDLE/'heating-dispatch-review.html').read_bytes()==html_report(archived).encode()
+    assert (BUNDLE/'heating-dispatch-review.csv').read_bytes()==csv_report(archived).encode()
     reopened=json.loads(json.dumps(d,sort_keys=True))
     assert html_report(reopened)==html_report(d) and csv_report(reopened)==csv_report(d)
     exported=list(csv.DictReader(io.StringIO(csv_report(d).lstrip('\ufeff'))))

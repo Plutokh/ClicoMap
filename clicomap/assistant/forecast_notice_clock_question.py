@@ -104,6 +104,7 @@ def requested(text, previous):
             settings['models'] = named
     elif active and (focus := clock_day.requested(text, old.get('day_focus'))):
         settings = dict(old, day_focus=focus)
+        settings.pop('episode_view', None)
     else:
         return None
     scope = dict(active or origin['notice_scope'])
@@ -157,7 +158,8 @@ def resolve(doc, current, report, settings):
         focus = dict(focus, side=side)
     key = (number, tuple(selected), target, mode, day)
     cached = current.get('_notice_clock')
-    if cached is None or cached[0] != key or not ({'episodes', 'prompt'} & cached[1].keys()):
+    if (cached is None or cached[0] != key or not ({'episodes', 'prompt'} & cached[1].keys())
+            or 'prompt' not in cached[1] and 'calculation_runs' not in cached[1]):
         if joint:
             from clicomap.reporting.forecast_notice_joint_clock import build as build_joint
 

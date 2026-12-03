@@ -11,6 +11,14 @@ SEGMENT_KEYS = {'label','hours','load_kw','condition_id','evidence','note'}
 BACKUPS = {'none':'없음','gas_boiler':'LNG 온수보일러','electric_resistance':'전기저항 열원'}
 
 
+def allocate_load(load, heatpump, boiler):
+    """Use the available heat pump output before assigning backup heat."""
+    covered = min(load, heatpump)
+    residual = max(0., load - covered)
+    backup = min(residual, boiler)
+    return covered, backup, max(0., residual - backup)
+
+
 def _number(value, label, maximum=1e6, positive=False):
     if type(value) not in (int,float) or not math.isfinite(value) or value < 0 or value > maximum or (positive and value == 0):
         raise ValueError(label+'의 유한한 값·단위를 확인하세요.')
@@ -105,12 +113,10 @@ def assess(data, request):
         else:
             capacity = _number(performance['reported_capacity_w'],'조건별 능력 W',1e10,True)/1000
             power = _number(performance['reported_effective_power_w'],'조건별 유효소비전력 W',1e10,True)/1000
-            hp_kw = min(load,capacity*units)
-            residual_kw = max(0.,load-hp_kw)
-            backup_kw = min(residual_kw,backup_capacity)
+            hp_kw, backup_kw, unserved_kw = allocate_load(load,capacity*units,backup_capacity)
             runtime = hp_kw/(capacity*units)*h
             hp_heat = hp_kw*h; backup_heat = backup_kw*h
-            unserved = max(0.,residual_kw-backup_kw)*h
+            unserved = unserved_kw*h
             row.update(hp_max_heat_kwh=capacity*units*h,hp_heat_kwh=hp_heat,
                 runtime_h_per_unit=runtime,hp_main_kwh=power*units*runtime,
                 backup_heat_kwh=backup_heat,

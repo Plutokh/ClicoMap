@@ -3,7 +3,7 @@ import re
 
 TEXT={'execution_focus','execution_vehicle','execution_scope'}
 LABELS={'execution_focus':'사용자가 비교하려는 정책 종류','execution_vehicle':'명시한 차량 종류','execution_scope':'자동 배분 두 후보와 다른 기술 요청'}
-OTHER_TECH=r'화물차|트럭|히트펌프|열펌프|LPG|등유|화목|펠릿|연탄|지역난방|기름\s*보일러|전기\s*보일러|단열|창호|리모델링|공기정화|공기청정|정화시설|환기|전동화|전기차|전기버스|수소|조기\s*폐차|산업용|공장|공공청사|중앙\s*난방|살수|도로\s*청소|노면|조리|음식점|축산|축사|분뇨|항만|육상전력'
+OTHER_TECH=r'화물차|트럭|히트펌프|열펌프|LPG|등유|화목|펠릿|연탄|지역난방|기름\s*보일러|전기\s*보일러|단열|창호|리모델링|공기정화|공기청정|정화시설|환기|전동화|전기차|전기버스|수소|조기\s*폐차|산업용|공장|공공청사|중앙\s*난방|살수|도로\s*청소|노면|조리|음식점|축산|축사|분뇨|비료|밑거름|추비|퇴비|항만|육상전력'
 
 def outside_menu(text):
     from .scope_waivers import affirmative_tail

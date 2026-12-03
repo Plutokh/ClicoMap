@@ -8,7 +8,7 @@ from clicomap.planning.forecast_policy_rank_evidence import reversals, trace
 
 
 STATUS = {'responded': '시행', 'rule': '경보 미충족', 'calendar': '운영일 제외',
-          'release': '지급 전', 'budget': '예산 부족', 'priority': '우선순위'}
+          'release': '지급 전', 'budget': '예산 부족', 'daily_limit': '발령일별 한도 초과', 'priority': '우선순위'}
 
 
 def render(replay, result, identity):

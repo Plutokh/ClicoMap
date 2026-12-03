@@ -1,0 +1,28 @@
+[
+  {
+    "area": "전북도시가스 전주 공급권역",
+    "region_prefixes": ["4511", "5211"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "23.1180",
+    "locator": "한국가스공사 2026-11-01 주택용 도매 20.8495 + 전북특별자치도 2026-09-01 전북도시가스 공급비용 2.2685",
+    "scope_note": "두 공표 금액을 합산한 사용량 요율입니다. 전북특별자치도 전체에 적용하지 않습니다.",
+    "sources": [
+      {"title": "한국가스공사 · 2026년 11월 주택용 도매요금", "url": "https://www.kogas.or.kr/site/koGas/1040401010000"},
+      {"title": "전북특별자치도 · 2026년 9월 업체별 소매공급비용 승인", "url": "https://www.jeonbuk.go.kr/newsroom/board/view.jeonbuk?boardId=BBS_0000090&dataSid=669622&menuCd=DOM_000001101000000000"},
+      {"title": "한국가스공사 · 시도별 도시가스사 공급권역", "url": "https://www.kogas.or.kr/site/koGas/1020407040000"}
+    ]
+  },
+  {
+    "area": "군산도시가스 군산 공급권역",
+    "region_prefixes": ["45130", "52130"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "23.1681",
+    "locator": "한국가스공사 2026-11-01 주택용 도매 20.8495 + 전북특별자치도 2026-09-01 군산도시가스 공급비용 2.3186",
+    "scope_note": "두 공표 금액을 합산한 사용량 요율입니다. 전북특별자치도 전체에 적용하지 않습니다.",
+    "sources": [
+      {"title": "한국가스공사 · 2026년 11월 주택용 도매요금", "url": "https://www.kogas.or.kr/site/koGas/1040401010000"},
+      {"title": "전북특별자치도 · 2026년 9월 업체별 소매공급비용 승인", "url": "https://www.jeonbuk.go.kr/newsroom/board/view.jeonbuk?boardId=BBS_0000090&dataSid=669622&menuCd=DOM_000001101000000000"},
+      {"title": "한국가스공사 · 시도별 도시가스사 공급권역", "url": "https://www.kogas.or.kr/site/koGas/1020407040000"}
+    ]
+  }
+]

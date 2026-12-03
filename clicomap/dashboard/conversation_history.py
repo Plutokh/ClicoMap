@@ -16,12 +16,20 @@ from uuid import uuid4
 from zoneinfo import ZoneInfo
 import zlib
 
-from clicomap.assistant.conversation_state import result_revision
+from clicomap.assistant.conversation_state import PENDING_INPUTS, calculation_source, result_revision
+from clicomap.assistant.policy_assessment_pair_calendar import DRAFT as SHORT_PAIR_CALENDAR_DRAFT
 
 STATE_KEYS = frozenset(('messages','fields','route','clarification','result','revision',
-    'history','question','interpreter','extraction','extraction_history',
-    'pending_recheck','pending_cost','pending_fixed_quantity','explanation','explanation_only_scope',
-    'forecast_context','forecast_policy','result_revision','policy_tradeoff','scope_guidance'))
+    'history','question','interpreter','extraction','extraction_history','calculation_input',
+    'pending_recheck','pending_cost','pending_fixed_quantity',PENDING_INPUTS,SHORT_PAIR_CALENDAR_DRAFT,
+    'explanation','explanation_only_scope',
+    'forecast_context','forecast_policy','result_revision','policy_tradeoff','scope_guidance','history_compare',
+    'input_focus','input_disambiguation','input_questions','cost_period_record','purpose_options','purpose_prompt','purpose_kind','purpose_queue','purpose_order',
+    'purpose_remaining','purpose_unselected','purpose_advance','review_draft',
+    'meeting_brief','source_review','emission_review','emission_intent','comparison_display','calendar_scope',
+    'calendar_effect_draft','calendar_pending_effect','carried_calendar',
+    'traffic_calendar_pending_edit','joint_input_draft','joint_decision_input',
+    'joint_case_draft','joint_case_review','joint_case_history','joint_case_history_draft'))
 
 
 def save_signature(thread, state, reviews):
@@ -130,6 +138,8 @@ class HistoryStore:
                     old=new_state();request=result['adapter_request']
                     old.update(result=deepcopy(result),revision=revision,fields=deepcopy(request['fields']),
                         route='portfolio' if result['kind'] in ('requirements','calendar','capacity') else result['kind'],question=request['question'])
+                    if source := calculation_source(state,result,revision=revision):
+                        old['calculation_input']=deepcopy(source)
                     if result['kind']=='forecast':
                         old.update(fields={},forecast_context=dict(topic='daily',**request['fields']))
                     if result['kind']=='forecast_review':
@@ -190,6 +200,24 @@ class HistoryStore:
         if row is None:raise ValueError('이 브라우저에서 열 수 있는 기록이 없습니다.')
         value=_unpack(row['payload'])
         return snapshot(value['state'],value['reviews'],value['transcript'])
+
+    def load_saved_result(self,owner,record_id):
+        """Read a frozen comparison result even if its original package was superseded."""
+        from clicomap.planning.documents import fingerprint
+
+        identifier(owner);identifier(record_id)
+        with self._db() as db:
+            row=db.execute('SELECT thread_id,revision,payload FROM analyses WHERE owner=? AND id=?',(owner,record_id)).fetchone()
+        if row is None:
+            raise ValueError('이 브라우저에서 열 수 있는 기록이 없습니다.')
+        state=_unpack(row['payload'])['state']
+        result=state['result']
+        seal=result['seal']
+        expected_id=hashlib.sha256((row['thread_id']+':'+str(row['revision'])+':'+seal).encode()).hexdigest()[:32]
+        if (result_revision(state)!=row['revision'] or expected_id!=record_id
+                or fingerprint({key:value for key,value in result.items() if key!='seal'})!=seal):
+            raise ValueError('보관한 분석의 지문을 확인할 수 없습니다.')
+        return result
 
 
 def browser_profile():

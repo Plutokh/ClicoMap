@@ -141,6 +141,8 @@ def compare(doc, comparison, terms, *, recheck, amount=None, target=None, max_or
             or max_ordinary is not None and (type(max_ordinary) is not int or not 0 <= max_ordinary <= 999)):
         raise ValueError('고농도일 최소 대응과 평상시 대응 상한을 확인해 주세요.')
     request = comparison['budget_request']
+    if 'per_alert_budget_krw' in request:
+        raise ValueError('발령일별 한도와 사전 예약·취소를 함께 계산하려면 예약금과 환급을 어느 날짜의 한도에 적용할지 정해야 합니다. 현재 결과에서는 발령일별 한도를 적용한 당일 시행 일정을 확인할 수 있습니다.')
     lower, cap, final = budget_domain(request)
     current = cap if amount is None else amount
     installments = adjusted_releases(request, current)

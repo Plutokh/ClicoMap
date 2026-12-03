@@ -71,6 +71,7 @@ def build(doc, base, current, *, pause_reference=None, notice_search=None, notic
     evidence = {}
     search_reports = {}
     effective_models = {}
+    implementation_records = {}
     for model in models:
         if set(base['action_models'].values()) == {model}:
             effective = base
@@ -87,9 +88,10 @@ def build(doc, base, current, *, pause_reference=None, notice_search=None, notic
                                keep_notice_trace=keep_notice_trace)
         if notice_search is not None:
             search_reports[model] = replayed['notice_search']
-            if notice_edge is not None:
-                effective_models[model] = effective
+            effective_models[model] = effective
             continue
+        implementation_records[model] = dict(base=effective, report={
+            key: value for key, value in replayed.items() if key != 'model_review'})
         metrics = {}
         for horizon in horizons:
             frame = frames[horizon][model]
@@ -113,6 +115,7 @@ def build(doc, base, current, *, pause_reference=None, notice_search=None, notic
                and any(row['model'] == model and row['region'] == doc['region'] for row in doc['daily'])]
     if notice_search is not None:
         report = across_models(search_reports, omitted)
+        report['model_inputs'] = effective_models
         if notice_budget is not None:
             report['forecast_evidence'] = _budget_forecast_evidence(doc, frames, models, timings)
         if notice_edge is not None:
@@ -121,4 +124,4 @@ def build(doc, base, current, *, pause_reference=None, notice_search=None, notic
     return dict(rows=rows, horizons=horizons, omitted=omitted, payout_changed=bool(moves), pause_changed=pause_reference is not None,
                 notices=notices, date_evidence=evidence, amount=current['amount'],
                 event_days=current['methods'][ADVANCE]['observed_high_days'], target=current['target'],
-                max_ordinary=current['max_ordinary'], archive_days=len(observed))
+                max_ordinary=current['max_ordinary'], archive_days=len(observed), implementation_records=implementation_records)

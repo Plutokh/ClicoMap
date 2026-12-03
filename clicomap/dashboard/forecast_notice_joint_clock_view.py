@@ -35,22 +35,26 @@ def _dates(model, names, identity):
 
 
 def render(report, identity, context=''):
+    from .forecast_record_selection import prepare, from_widget, remember, panel as choose_panel
     names = labels(report)
     st.caption(f'{MODE_LABELS[report["mode"]]} · 같은 지급일과 중단 공지')
     models = {row['model']: row for row in report['models']}
     first = next(iter(models))
     if len(models)>1:
         left, right = st.columns([1,1])
-        chosen = left.segmented_control('예보', tuple(models), default=first, format_func=lambda key: models[key]['name'],
-                                        label_visibility='collapsed', key='notice_joint_clock_model_' + identity)
+        key = 'notice_joint_clock_model_' + identity
+        preferred = prepare(identity, 'model', key, tuple(models))
+        chosen = left.segmented_control('예보', tuple(models), default=preferred or first, format_func=lambda key: models[key]['name'],
+                                        label_visibility='collapsed', key=key, on_change=from_widget, args=(identity, 'model', key))
     else:
         chosen = first
         right = st
     model = models[chosen or first]
+    remember(identity, model=model['model'])
     panels = ('조합 비교', '고농도 흐름', '달라진 날') if 'episodes' in report else ('조합 비교', '달라진 날')
     default = '고농도 흐름' if report.get('episode_view') and 'episodes' in report else '조합 비교'
-    panel = right.segmented_control('조합 결과', panels, default=default,
-                                    label_visibility='collapsed', key='notice_joint_clock_panel_' + identity)
+    with right:
+        panel = choose_panel(identity, '조합 결과', panels, default, 'notice_joint_clock_panel_' + identity)
     if panel == '고농도 흐름':
         render_episodes(report['episodes'], episode_labels(report, model['model']), context, report['budget'], identity)
         return

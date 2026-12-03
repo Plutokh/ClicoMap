@@ -2,7 +2,7 @@
 import argparse
 from hashlib import sha256
 import json
-from math import isfinite, fsum
+from math import isfinite
 from pathlib import Path
 import sys
 
@@ -12,6 +12,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from clicomap.research_validation.observation_lag import pm_context
+from clicomap.planning.forecast_reply_audit import metrics
 
 
 SOURCE = ROOT/'data/regional_forecast_service/2026-11-05'
@@ -60,16 +61,6 @@ def prepare():
                 local[model] = float(item.predicted)
             truth[case] = dict(region=region, date=day.date().isoformat(), observed=actual, local=local)
     return dict(instructions=INSTRUCTIONS, cases=prompt), dict(sources={name: files[name] for name in names}, cases=truth)
-
-
-def metrics(truth, predictions, keys):
-    pairs = [(truth[key]['observed'], predictions[key]) for key in keys]
-    errors = [guess-actual for actual, guess in pairs]
-    high = [(actual, guess) for actual, guess in pairs if actual > 35]
-    return dict(cases=len(pairs), mae=fsum(abs(value) for value in errors)/len(errors) if errors else None,
-                bias=fsum(errors)/len(errors) if errors else None,
-                high_days=len(high), high_missed=sum(guess <= 35 for _, guess in high),
-                ordinary_false_alarms=sum(actual <= 35 < guess for actual, guess in pairs))
 
 
 def compare(truth, prompt_sha256, replies=None):
