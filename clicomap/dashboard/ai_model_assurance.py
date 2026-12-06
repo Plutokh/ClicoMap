@@ -4,14 +4,31 @@ import streamlit as st
 from clicomap.assistant.assurance import WORKFLOW,status
 
 
-def render(state):
-    st.subheader('AI는 질문을 해석하고, 계산 모델이 수치를 만듭니다')
-    st.caption('LLM의 해석은 달라질 수 있습니다. 최종 수치·요약은 확인된 조건의 계산 기록에서 만들고 재현 검사합니다.')
-    workflow,current,limits=st.tabs(['작동 흐름','이번 질문 검토','보장 범위·한계'])
+def render(state, regions=(), *, current=False):
+    from .policy_process_cases import render as render_cases
+
+    st.subheader('모형 검증과 계산 근거')
+    st.caption('서비스에 쓰는 모형을 실제 관측과 대조하고, 정책 계산은 공개 사례와 함께 확인합니다.')
+    adopted,cases,workflow,current_tab,limits,research=st.tabs(
+        ['채택 모형','공개 사례','작동 흐름','이번 질문 검토','보장 범위·한계','연구 비교'],
+        default='이번 질문 검토' if current else '채택 모형',
+        key='cw_current_evidence_tabs' if current else 'cw_model_evidence_tabs',on_change='rerun')
+    if adopted.open:
+        with adopted:
+            from .adopted_model_view import render_overview
+
+            render_overview(regions, state.get('fields', {}).get('region'))
+    with cases:
+        render_cases()
+    if research.open:
+        with research:
+            from .llm_comparison_view import render as render_comparison
+
+            render_comparison()
     with workflow:
         st.dataframe(WORKFLOW,hide_index=True,width='stretch',height=215)
         st.info('AI 제안은 원문·단위·지원 범위를 확인한 뒤 사용합니다. 검증 불일치나 필수 조건 누락을 찾으면 계산을 보류하고 다시 묻습니다.')
-    with current:
+    with current_tab:
         report=status(state)
         st.dataframe([dict(항목=k,상태=str(v)) for k,v in report.items()],hide_index=True,width='stretch',height=300,row_height=26)
         st.caption('식별값은 재현 입력·계산 기록의 지문이며 정확성 인증이 아닙니다. AI 제안 통과 건수도 최종 채택 건수와 다를 수 있습니다. 충돌하면 로컬 확인값을 우선합니다.')

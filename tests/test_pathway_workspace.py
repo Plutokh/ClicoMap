@@ -24,11 +24,14 @@ def test_staged_question_review_calculation_downloads_and_reopened_history(monke
     assert not a.exception and a.session_state['cw_view']=='결과', [e.value for e in a.error]+[e.value for e in a.warning]+[e.value for e in a.caption]
     state=a.session_state['cw_state'];result=state['result'];assert result['kind']=='pathway'
     assert result['observation_context']['available'] and result['observation_context']['policy_effect'] is False
+    assert 'cw_result_pathway_trend' in {c.key for c in a.get('plotly_chart')}
+    a.button(key='cw_result_details').click().run()
     assert 'pathway_observation_chart' in {c.key for c in a.get('plotly_chart')}
     assert len(result['comparison_documents'])==1
     assert result['document']['request']['budget_krw'][::12]==[30000000,60000000,100000000]
     p=result['document']['request']['policies'][0]
     assert (p['lead_months'],p['lag_months'],p['ramp_months'],p['life_months'])==(1,6,3.,60)
+    a.radio(key='cw_result_detail_tab').set_value('저장').run()
     assert len(a.get('download_button'))==3
     store=HistoryStore(tmp_path/'pathway.sqlite3');owner,thread=new_id(),new_id();store.save(owner,thread,state,{},state['messages'])
     analysis=store.analyses(owner)[0];reopened=store.load(owner,analysis['id'],analysis=True)
@@ -44,8 +47,10 @@ def test_industry_context_does_not_substitute_public_bus_or_boiler(monkeypatch):
 
 
 def test_industry_question_can_choose_mixed_candidates_without_fabricating_values(monkeypatch):
+    from clicomap.dashboard.policy_workbench import EXAMPLES
+
     a=app(monkeypatch)
-    question=ui.EXAMPLES[4][1]
+    question=EXAMPLES['집행 일정'][1][1]
     a.chat_input(key='cw_message').set_value(question).run()
     assert a.radio(key='pathway_basis_1').value=='직접 사업 설계'
     a.radio(key='pathway_basis_1').set_value('공개 참고와 직접 설계 함께').run()
@@ -79,8 +84,10 @@ def test_industry_question_can_choose_mixed_candidates_without_fabricating_value
 
 
 def test_expanded_budget_example_runs_as_declared_scenario(monkeypatch):
+    from clicomap.dashboard.policy_workbench import EXAMPLES
+
     a=app(monkeypatch)
-    a.chat_input(key='cw_message').set_value(ui.EXAMPLES[3][1]).run()
+    a.chat_input(key='cw_message').set_value(EXAMPLES['집행 일정'][0][1]).run()
     assert not a.exception and not a.button(key='pathway_run_1').disabled
     a.button(key='pathway_run_1').click().run()
     assert not a.exception and a.session_state['cw_view']=='결과'

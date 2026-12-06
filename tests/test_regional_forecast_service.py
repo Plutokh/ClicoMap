@@ -112,3 +112,63 @@ def test_lower_bound_decision_uses_the_requested_low_event_operator():
     event=dict(decision.DEFAULT,operator='le',threshold=10.,rule='lower')
     a=decision.score(frame,event)
     assert (a['tp'],a['fn'],a['fp'],a['tn'])==(1,0,1,0)
+
+
+def test_joint_accuracy_information_and_cost_followups_use_the_same_input_clock(tmp_path):
+    from clicomap.assistant.conversation import respond
+    from clicomap.dashboard.answer_presentation import result_sections
+    from clicomap.dashboard.conversation_history import HistoryStore, new_id
+    from scripts.research.audit_question_flows import resources
+
+    data = resources()
+    question = '울산 남구 2026년 3월 PM2.5 정확도, 구간점수, 미탐·오탐과 계산시간을 같이 비교해줘'
+    state = respond(None, question, data, today='2026-11-08')
+    first = state['result']['document']
+    assert first['display_intent'] == 'tradeoff'
+    assert first['input_clock']['horizon'] == 1
+    assert len(first['tradeoffs']) == 5
+    weather = next(row for row in first['tradeoffs'] if row['model'] == 'selected_weather')
+    assert weather['mae'] is not None and weather['single_median_ms'] is None
+    assert '최단 1건 추론시간' in result_sections(state['result'], question)[0]
+
+    state = respond(state, '자료가 하루 지연되면?', data, today='2026-11-08')
+    store = HistoryStore(tmp_path / 'tradeoffs.sqlite3')
+    owner, thread = new_id(), new_id()
+    store.save(owner, thread, state, {}, state['messages'])
+    state = store.load(owner, thread)['state']
+    state = respond(state, '상한 기준으로 볼게', data, today='2026-11-08')
+    result = state['result']
+    document = result['document']
+    assert (document['region'], document['start'], document['end']) == ('31140', '2026-03-01', '2026-03-31')
+    assert document['display_intent'] == 'tradeoff' and document['decision']['rule'] == 'upper'
+    assert len(document['tradeoffs']) == 4
+    for row in document['tradeoffs']:
+        assert row['horizon'] == 2
+        days = [d for d in document['daily'] if d['horizon'] == 2 and d['model'] == row['model']]
+        assert row['n'] == len(days)
+        assert row['mae'] == pytest.approx(sum(abs(d['observed']-d['predicted']) for d in days) / len(days))
+        assert row['hits'] == sum(d['lower'] <= d['observed'] <= d['upper'] for d in days)
+        assert row['width'] == pytest.approx(sum(d['upper'] - d['lower'] for d in days) / len(days))
+        assert row['interval_score'] == pytest.approx(sum(
+            d['upper'] - d['lower'] + 20 * max(d['lower'] - d['observed'], d['observed'] - d['upper'], 0)
+            for d in days) / len(days))
+        assert row['misses'] == sum(d['event'] and not d['alert_upper'] for d in days)
+        assert row['false_alarms'] == sum(not d['event'] and d['alert_upper'] for d in days)
+        timing = next(t for t in document['cost']['records'] if t['model'] == row['model'] and t['horizon'] == 2)
+        assert row['single_median_ms'] == timing['single_median_ms']
+    files = exports(result)
+    assert json.loads(files['json']) == result
+    assert '평균 폭 / 구간점수' in files['html'] and '1건 추론(ms)' in files['html']
+    outside = respond(state, '서울 강남구로 바꿔줘', data, today='2026-11-08')
+    assert outside['result'] is None and outside['forecast_context']['review_display'] == 'tradeoff'
+    assert '6개 지역' in outside['forecast_context']['review_issues']['availability']
+
+
+def test_tradeoff_unavailable_observation_subset_does_not_rank_accuracy():
+    criteria = dict(subset='absolute', threshold=1000., operator='gt', measure='coverage',
+                    reference='timestral_pm', view='high')
+    result = build('31140', '2026-03-01', '2026-03-31', '1000 초과 포함률과 추론시간',
+                   input_clock=dict(DEFAULT, horizon=1), focus=criteria, display_intent='tradeoff')
+    assert [item['value'] for item in result['metrics'][:2]] == [None, None]
+    assert result['metrics'][2]['value'] is not None
+    assert '해당하는 관측이 없어' in result['summary']

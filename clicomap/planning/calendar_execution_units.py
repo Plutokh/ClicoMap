@@ -4,7 +4,7 @@ from datetime import date
 import math
 import pandas as pd
 from .calendar_activity import activity,validate_profile
-from .portfolio_units import build as _resolve_units,_factor
+from .portfolio_units import boiler_balance, build as _resolve_units,_factor
 from .vehicle_cohorts import deterioration
 from clicomap.scenarios.emission_inventory import SPECIES
 
@@ -36,12 +36,11 @@ def build(catalog,request,profile):
             uniform_reference_gas_m3=math.fsum(x['uniform_reference_gas_m3'] for x in selected)))
     scenarios=[];bus_effects={};boiler_effects={};bus_detail=[];boiler_detail=[]
     for shape,gas in (('national_monthly',clock['seasonal_gas_m3']),('uniform_daily',clock['uniform_gas_m3'])):
-        policy=gas*v['reference_efficiency']/v['policy_efficiency']
+        _, combustion = boiler_balance(boiler,gas,v['reference_efficiency'],v['policy_efficiency'])
         boiler_values={s:None for s in SPECIES}
-        for species,ef in boiler['reference_kg_per_1000m3'].items():
-            post=boiler['policy_kg_per_1000m3'][species];base=gas*ef/1000;alt=policy*post/1000
-            boiler_values[species]=base-alt
-            boiler_detail.append(dict(activity_shape=shape,pollutant=species,reference_kg=base,scenario_kg=alt,reduction_kg=base-alt))
+        for row in combustion:
+            boiler_values[row['pollutant']]=row['reduction_kg']
+            boiler_detail.append(dict(activity_shape=shape,**{key:row[key] for key in ('pollutant','reference_kg','scenario_kg','reduction_kg')}))
         for speed in v['speeds_kmh']:
             case=shape+'__speed_'+format(speed,'g');vals={s:None for s in SPECIES}
             for species in ('NOx','PM2.5'):

@@ -1,0 +1,101 @@
+{
+  "classification": "inferred_anonymous_code_match_not_operator_daily_metering",
+  "sources": {
+    "archive": "https://www.kpx.or.kr/board.es?bid=0068&mid=a10109020400&nPage=10",
+    "numeric_codes": "https://kpx.or.kr/boardDownload.es?bid=0045&list_no=51484&seq=16119#page=90",
+    "operator": "https://www.koenergy.kr/kosep/gv/nf/dt/nfdt01/main.do?menuCd=FN0912020207"
+  },
+  "screening_months": [
+    "2018-02",
+    "2018-03",
+    "2018-04"
+  ],
+  "reserved_months": [
+    "2018-05",
+    "2018-06",
+    "2018-07"
+  ],
+  "criteria": {
+    "february_net_share": [
+      0.92,
+      0.97
+    ],
+    "february_peak_mw": [
+      504,
+      560
+    ],
+    "march_and_april_all_samples_zero": true,
+    "maximum_july_net_share_drift": 0.02
+  },
+  "candidate_codes_by_unit": {
+    "1": [
+      "IJ191",
+      "IJ192"
+    ],
+    "2": [
+      "IJ192"
+    ]
+  },
+  "units": [
+    {
+      "unit": 1,
+      "code": "IJ191",
+      "monthly_net_samples_mwh": {
+        "2018-02": 335880.62,
+        "2018-03": 0.0,
+        "2018-04": 0.0,
+        "2018-05": 0.0,
+        "2018-06": 0.0,
+        "2018-07": 348594.58
+      },
+      "net_to_operator_shares": {
+        "2018-02": 0.94117,
+        "2018-07": 0.94598
+      }
+    },
+    {
+      "unit": 2,
+      "code": "IJ192",
+      "monthly_net_samples_mwh": {
+        "2018-02": 345957.81,
+        "2018-03": 0.0,
+        "2018-04": 0.0,
+        "2018-05": 0.0,
+        "2018-06": 0.0,
+        "2018-07": 323754.71
+      },
+      "net_to_operator_shares": {
+        "2018-02": 0.93525,
+        "2018-07": 0.94089
+      }
+    }
+  ],
+  "slots_per_day": 288,
+  "policy_days": 122,
+  "complete_policy_days": 101,
+  "unverified_daily_stack_mass": true,
+  "holdout": {
+    "daily_days": 45,
+    "daily_mae": {
+      "without": 3.234955,
+      "fixed": 3.47187,
+      "wind_adjusted": 3.234955
+    },
+    "era5_downwind_days": 10,
+    "era5_downwind_slots": 87,
+    "era5_downwind_mae": {
+      "without": 5.003803,
+      "adjusted": 5.003803
+    }
+  },
+  "input_sha256": {
+    "operator_monthly": "67f22741adf7a230804102d87e493756128aa01e9eb04e6d12359633c81b5017",
+    "2018-02": "60f2daa27ca8d0d452824c1fb8e9b2f6d289b3ce62722323cc7f2934156cc780",
+    "2018-03": "505d270edc767666cbaa92adb37bb7896777b0f1b857452f2bccee8df36d6e89",
+    "2018-04": "5d440db786507280bf8aeab6ab0fd836bc40be3e97a619c6d5176399f96a5cdf",
+    "2018-05": "e5eeb417e31505476838e474ea0a942b9a6ea9e42cd52c540b6cda6f7829d553",
+    "2018-06": "66fd52ae9de387afa06a6362b361b4d0c8ad6453caee97dd93777bed0fca5921",
+    "2018-07": "89f6d310d68a12e598dd0562243c9aa91685e7b448e59a43aa5b3f2602b9abad"
+  },
+  "daily_proxy_sha256": "7bad463fbb21f66b01fc56c9b893b821eaf57fb7cd0fed5203842c18ee53e9c5"
+}

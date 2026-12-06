@@ -51,9 +51,10 @@ def add_restriction(app):
 
 
 def test_new_session_defaults_to_long_term(app):
-    fresh = AppTest.from_file(str(ROOT / 'clicomap/app.py'), default_timeout=90).run()
+    fresh = AppTest.from_file(str(ROOT / 'clicomap/app.py'), default_timeout=90)
+    fresh.session_state['view_mode'] = 'Scenario'
+    fresh.run()
     assert not fresh.exception
-    fresh.radio(key='view_mode').set_value('Scenario').run()
     assert fresh.radio(key='pw_mode').value == 'long_term'
     assert set(fresh.selectbox(key=ekey(fresh, 'rp_kind')).options) == {'전기차 전환', '사업장 저감시설 도입'}
 

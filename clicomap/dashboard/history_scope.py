@@ -20,7 +20,7 @@ def label(result):
         elif request.get('months'): parts.append(str(start)+' · '+str(request['months'])+'개월')
         else: parts.append(str(start))
     if result.get('kind') == 'forecast_review':
-        purpose = {'decision': '미탐·오탐', 'compute_cost': '추론시간', 'accuracy': '예측 정확도'}.get(doc.get('display_intent'), '예측 정확도')
+        purpose = {'decision': '미탐·오탐', 'compute_cost': '추론시간', 'accuracy': '예측 정확도', 'policy_replay': '대응 일정·비용'}.get(doc.get('display_intent'), '예측 정확도')
         parts.append(purpose)
         if doc.get('display_intent') == 'decision' and isinstance(doc.get('decision'), dict):
             event = doc['decision']; threshold = event.get('threshold')

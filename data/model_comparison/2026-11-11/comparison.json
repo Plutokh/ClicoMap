@@ -1,0 +1,43 @@
+{
+  "expected_cases": 24,
+  "matched_cases": 24,
+  "prompt_sha256": "1e81f160fe5fe2e4578acf9e3f4bd95da2e67413acd76a21904c8bde85cd1a79",
+  "external_models": {
+    "chatgpt_web": "Default (guest session, underlying model version undisclosed)"
+  },
+  "results": {
+    "timestral_pm": {
+      "answered": 24,
+      "matched": {
+        "cases": 24,
+        "mae": 11.201792277594139,
+        "bias": -10.298196417058248,
+        "high_days": 6,
+        "high_missed": 5,
+        "ordinary_false_alarms": 0
+      }
+    },
+    "persistence": {
+      "answered": 24,
+      "matched": {
+        "cases": 24,
+        "mae": 11.17186805620909,
+        "bias": -6.821830412693185,
+        "high_days": 6,
+        "high_missed": 3,
+        "ordinary_false_alarms": 1
+      }
+    },
+    "chatgpt_web": {
+      "answered": 24,
+      "matched": {
+        "cases": 24,
+        "mae": 9.971078849441621,
+        "bias": -8.722885868911684,
+        "high_days": 6,
+        "high_missed": 5,
+        "ordinary_false_alarms": 0
+      }
+    }
+  }
+}

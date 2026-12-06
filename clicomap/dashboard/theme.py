@@ -10,9 +10,9 @@
 
 import streamlit as st
 
-# 라이트 모드 — 기존 디자인 색상 유지
+# 라이트 모드
 _LIGHT = {
-    "bg": "#f5f7f8",
+    "bg": "#ffffff",
     "surface": "#ffffff",
     "surface_alt": "#fafafa",
     "border": "#e8e8e8",
@@ -115,6 +115,24 @@ def inject_css() -> None:
                 font-size: 12px;
                 padding: 3px 8px;
             }}
+            .st-key-app_home button {{
+                position:relative;display:inline-flex;align-items:center;gap:7px;
+                padding:3px 4px 3px 0!important;min-height:32px;border:0;background:transparent;
+                color:{p['text']};
+            }}
+            .st-key-app_home button p {{
+                margin:0;font-size:19px;font-weight:750;line-height:1.2;letter-spacing:-.035em;
+            }}
+            .st-key-app_home button::before {{
+                content:"";width:23px;height:23px;flex:none;border-radius:4px;
+                background:{'#80baa8' if is_dark() else '#395b50'};
+            }}
+            .st-key-app_home button::after {{
+                content:"";position:absolute;left:5px;top:50%;transform:translateY(-50%);
+                width:13px;height:13px;border:2px solid {p['bg']};border-right-color:transparent;border-radius:50%;
+            }}
+            .st-key-app_home button:hover p {{color:{p['accent']};}}
+            .st-key-app_home button:focus-visible {{outline:2px solid {p['accent']};outline-offset:2px;}}
             .stTabs [data-baseweb="tab-list"] {{ gap: 2px; }}
             .stTabs [data-baseweb="tab"] {{ font-size: 12px; padding: 4px 8px; }}
             .element-container {{ margin-bottom: 0.05rem !important; }}
@@ -186,7 +204,32 @@ def inject_css() -> None:
     [data-testid="stMainBlockContainer"], .main .block-container {{
         max-width: 1480px; padding: 2rem 2.2rem 3rem;
     }}
-    [data-testid="stVerticalBlock"] {{ gap: .65rem; }}
+    .stApp {{
+        --app-stack-gap: .625rem;
+        --app-section-gap: .875rem;
+        --app-title-visual-offset: .5rem;
+        --app-caption-visual-offset: .25rem;
+    }}
+    [data-testid="stVerticalBlock"] {{ gap: var(--app-stack-gap); }}
+    /* Keep text blocks inside their own rows, including before another caption. */
+    [data-testid="stVerticalBlock"]
+        > [data-testid="stElementContainer"]
+        > [data-testid="stMarkdown"] :is([data-testid="stMarkdownContainer"],[data-testid="stCaptionContainer"]) {{
+        margin-block-end: 0;
+    }}
+    [data-testid="stVerticalBlock"]
+        > [data-testid="stElementContainer"]:has(:is(h1,h2,h3,h4,h5,h6,[role="heading"],[data-testid="stMarkdownContainer"] p > strong:only-child))
+        + [data-testid="stElementContainer"]:has(:is([data-testid="stDataFrame"],[data-testid="stTable"],[data-testid="stPlotlyChart"],[data-testid="stVegaLiteChart"],[data-testid="stCode"])) {{
+        margin-block-start: var(--app-title-visual-offset);
+    }}
+    [data-testid="stVerticalBlock"]
+        > [data-testid="stElementContainer"]:has([data-testid="stCaptionContainer"])
+        + [data-testid="stElementContainer"]:has(:is([data-testid="stDataFrame"],[data-testid="stTable"],[data-testid="stPlotlyChart"],[data-testid="stVegaLiteChart"])) {{
+        margin-block-start: var(--app-caption-visual-offset);
+    }}
+    [data-testid="stMarkdownContainer"] :is(h2,h3,h4,h5,h6,p:has(>strong:only-child)) + :is(table,[data-testid="stTable"]) {{
+        margin-block-start: var(--app-title-visual-offset);
+    }}
     h1 {{ font-size: clamp(1.6rem, 2.6vw, 2.35rem) !important; line-height: 1.3 !important; word-break: keep-all; }}
     h3 {{ font-size: 1.15rem !important; margin: .3rem 0 !important; }}
     .policy-eyebrow {{ color: {p['accent']}; font-size: .8rem; font-weight: 700; letter-spacing: .06em; margin-top: .8rem; }}

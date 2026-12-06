@@ -16,11 +16,24 @@ METHODS={**LEGACY_METHODS,'head_native':'Timestral 출력부 학습·원시','he
 METHODS['head_cqr']='기존 중심·학습 범위·보정'
 DEFAULT=dict(subset='all',threshold=None,operator=None,measure='error',reference='hybrid_cqr',view='summary')
 ALL=r'전체\s*(?:관측|날짜|사례|오차|평균|포함률)|전체\s*기간(?:의)?\s*(?:오차|정확|과소|포함|범위|관측)|평균\s*(?:정확도|오차)|일반적인\s*날'
+THRESHOLDS=re.compile(r'(?<![A-Za-z0-9.])(-?\d+(?:[.]\d+)?)\s*(?:µg\s*/\s*m(?:³|3)|μg\s*/\s*m(?:³|3)|ug\s*/\s*m3)?\s*(?:을|를|보다)?\s*(초과|이상|넘|미만|이하|높|낮)',re.I)
+OPERATORS={'초과':'gt','넘':'gt','이상':'ge','미만':'lt','이하':'le','높':'gt','낮':'lt'}
 
 
 class FocusIssue(ValueError):
     def __init__(self,message,keys):
         super().__init__(message);self.keys=list(keys)
+
+
+def compare_count_request(text):
+    matches=list(THRESHOLDS.finditer(text))
+    if len(matches)!=2:
+        return None
+    first,second=matches
+    if re.fullmatch(r'\s*(?:에서|대신|말고)\s*',text[first.end():second.start()]) and re.search(
+            r'(?:관측|해당|초과|고농도|채점\s*대상)\s*(?:일\s*수|건수|개수|날짜\s*수)|몇\s*(?:일|건|개)',text[second.end():]):
+        return dict(threshold=float(first[1]),operator=OPERATORS[first[2]])
+    return None
 
 
 def validate(value,*,methods=None):
@@ -63,7 +76,7 @@ def interpret(text,previous=None,*,methods=None,default=None,allow_clock=False,p
     if unknown and parse_reference:raise FocusIssue(unknown[0]+'의 검증된 예측은 현재 비교 원장에 없습니다. 지원하는 예측 방법을 명시해 주세요.',['reference'])
     stated=set(DEFAULT) if reset else set()
     if clock_release:stated.add('input_clock')
-    thresholds=list(re.finditer(r'(?<![A-Za-z0-9.])(-?\d+(?:[.]\d+)?)\s*(?:µg\s*/\s*m(?:³|3)|μg\s*/\s*m(?:³|3)|ug\s*/\s*m3)?\s*(?:을|를|보다)?\s*(초과|이상|넘|미만|이하|높|낮)',text,re.I))
+    thresholds=list(THRESHOLDS.finditer(text))
     for match in thresholds:
         prefix=text[max(0,match.start()-25):match.start()]
         if re.search(r'표본|사례수|개수|건수|일수|비용|예산|참여율|확률',prefix) and not re.search(r'농도|PM\s*2[.]5|고농도',prefix,re.I):
@@ -71,7 +84,19 @@ def interpret(text,previous=None,*,methods=None,default=None,allow_clock=False,p
         if re.search(r'^\s*(?:(?:은|는|이|가)\s*)?(?:아닌|아니|않|지\s*않)',text[match.end():]):raise FocusIssue('부정 표현이 있는 농도 기준입니다. 원하는 초과/이상/미만/이하 조건을 직접 알려주세요.',['threshold','operator'])
     missing_direction=list(re.finditer(r'(?:농도|고농도)\s*(?:기준)?\s*(-?\d+(?:[.]\d+)?)(?![\d.])',text))
     if not thresholds and any(not re.match(r'\s*(?:년|월|일|[-./]\d)',text[m.end():]) for m in missing_direction):raise FocusIssue('농도값의 초과/이상/미만/이하 방향을 함께 알려주세요. 숫자만으로 채점 대상을 정하지 않습니다.',['threshold','operator'])
-    declared={(float(m[1]),{'초과':'gt','넘':'gt','이상':'ge','미만':'lt','이하':'le','높':'gt','낮':'lt'}[m[2]]) for m in thresholds}
+    declared={(float(m[1]),OPERATORS[m[2]]) for m in thresholds}
+    if len(thresholds)==2:
+        old,new=thresholds
+        connector=text[old.end():new.start()]
+        tail=text[new.end():]
+        edit=re.match(r'\s*(?:(?:으)?로\s*)?(?:바꾸|바꿔|바꿀|변경|수정)',tail)
+        if re.fullmatch(r'\s*(?:에서|대신|말고)\s*',connector) and edit and not re.match(r'\s*(?:하)?지\s*(?:않|말|마)',tail[edit.end():]):
+            compare = compare_count_request(text)
+            if compare and not 0<=compare['threshold']<=1000:
+                raise FocusIssue('변경 전 농도 기준도 0~1000µg/m³로 알려주세요.',['threshold','operator'])
+            if not compare and previous is not None and (f['threshold'],f['operator'])!=(float(old[1]),OPERATORS[old[2]]):
+                raise FocusIssue('말씀하신 변경 전 농도 기준이 현재 조건과 다릅니다. 새로 적용할 농도 기준을 직접 알려주세요.',['threshold','operator'])
+            declared={(float(new[1]),OPERATORS[new[2]])}
     p80=bool(re.search(r'P80(?!\d)',text,re.I));onset=bool(re.search(r'급상승|급하강',text));fall='급하강' in text
     if len(declared)>1:raise FocusIssue('서로 다른 농도 기준이 있습니다. 먼저 비교할 기준 하나를 알려주세요. 다른 기준을 생략하지 않습니다.',['threshold','operator'])
     if p80 and (declared or onset):raise FocusIssue('과거P80 초과와 절대 농도·급상승 기준을 구분해 주세요. 농도 기준의 교차는 명시한 절대 농도로 확인합니다.',['threshold','operator'])

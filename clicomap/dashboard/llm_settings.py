@@ -48,4 +48,14 @@ def render():
         if st.button('입력한 API 키 지우기',key='llm_clear_key'):
             st.session_state['llm_clear_pending']=True
             st.rerun()
+        if st.checkbox('OpenAI 연결만 별도로 확인',key='llm_test_openai'):
+            st.caption('OpenAI에 짧은 연결 확인 요청을 보냅니다. 대화의 연결 설정과 저장된 키는 이 확인과 별개입니다.')
+            probe_key=st.text_input('OpenAI 테스트용 API 키',type='password',key='llm_openai_probe_key')
+            probe_model=st.text_input('OpenAI 테스트 모델',value=provider.OPENAI_MODEL,key='llm_openai_probe_model')
+            if st.button('OpenAI 연결 확인',key='llm_openai_probe',disabled=not probe_key.strip()):
+                try:
+                    with st.spinner('OpenAI 연결 확인 중…'):
+                        provider.probe(provider.connection(provider.OPENAI_BASE_URL,probe_model,probe_key))
+                    st.success('OpenAI 연결과 구조화 응답을 확인했습니다.')
+                except ValueError as exc:st.error(str(exc))
     return config

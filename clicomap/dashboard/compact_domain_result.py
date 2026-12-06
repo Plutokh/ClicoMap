@@ -1,32 +1,13 @@
 """Domain-specific result panels over already validated conversation records."""
-from urllib.parse import urlsplit
-
 import numpy as np
+import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from .answer_presentation import VOC_MATERIAL_SIDES, is_voc_material_result, voc_material_label
 from .compact_review_board import _panels,_table
 from .adaptive_result_board import _display
 from .theme import style_fig
-
-
-def _sources(result):
-    doc=result['document'];manifest=doc['source_snapshot']
-    sources=manifest['sources']
-    if isinstance(sources,dict):sources=sources.values()
-    for source in sources:
-        if urlsplit(source.get('url','')).scheme in ('http','https'):
-            st.link_button(source.get('title',source.get('id','공개 출처')),source['url'])
-            if source.get('sha256'):st.caption('자료 지문 '+source['sha256'])
-
-
-def _basis(result):
-    st.write(result['summary'])
-    with st.expander('계산에 전달한 조건'):_table(result['inputs'])
-    with st.expander('계산식과 적용 범위'):
-        st.write(result['document'].get('formula',result['document'].get('method','')))
-        for note in result['limitations']:st.write('• '+note)
-    _sources(result)
 
 
 def _shore(result):
@@ -68,18 +49,31 @@ def _shore(result):
                 _table(result['tables']['명시 목표의 판정'],height=90,row_height=28)
                 st.caption('기술계수를 다른 현장에 전용한 조건부 판정입니다. 전력 공급 NOx를 차감한 순대체량이며, 미충족 시 실행안으로 추천하지 않습니다.')
             panels.insert(0,('NOx 목표 판정',targets))
-    panels.append(('조건·근거',lambda:_basis(result)))
     return status,panels
 
 
 def _voc(result):
-    doc=result['document'];x=doc['result'];material=doc['request']['mode']=='material_scenario'
-    status='명시 사용량·함유량의 물질수지 · 공기 방출·대기화학·건강은 별도' if material else '선택한 사업·연도의 공개 산정식 재계산 · 현장 실측 감축량과 별도'
+    from clicomap.reporting.voc import display
+
+    doc=result['document'];x=doc['result'];material=is_voc_material_result(result)
+    if material:
+        status = ('입력한 비율로 공기 중 배출량을 추정했습니다.' if x['complete'] else
+                  '공기 중 배출량을 비교하려면 기존·신규 용제가 공기로 나가는 비율(%)을 입력해 주세요.')
+    else:
+        status = '선택한 사업·연도의 공개 산정식을 재계산한 결과'
     def balances():
         if material:
-            rows=[{'구분':label,'함유 VOC(kg)':x[prefix+'_contained_voc_kg'],'조건부 공기방출(kg)':_display(x[prefix+'_conditional_air_voc_kg']) if x[prefix+'_conditional_air_voc_kg'] is not None else '공기배출분율 필요'} for prefix,label in [('base','기준'),('policy','대안')]]
-            _table(rows,height=120,row_height=28)
-            st.caption('함유량 감소를 대기 방출 감소로 그대로 대입하지 않습니다. 방출분율은 질문에서 확인한 경우에만 적용합니다.')
+            rows = []
+            for label, metric, difference, missing in (
+                ('재료에 든 VOC (kg)', 'contained_voc_kg', 'conditional_contained_voc_change_kg', '미산출'),
+                ('공기로 나간 VOC 추정량 (kg)', 'conditional_air_voc_kg', 'conditional_air_voc_change_kg',
+                 '공기배출분율 필요'),
+            ):
+                cells = {name: x[f'{side}_{metric}'] for side, name in VOC_MATERIAL_SIDES}
+                cells['기존−신규'] = x[difference]
+                rows.append({'항목': label, **{name: missing if value is None else display(value)
+                                             for name, value in cells.items()}})
+            st.table(pd.DataFrame(rows).set_index('항목'))
         else:
             _table([{'항목':'원문 발표 변화','값(kg/년)':x['reported_change_kg_per_year']},
                 {'항목':'표시 입력·식 재계산','값(kg/년)':x['recalculated_change_kg_per_year']},
@@ -88,7 +82,9 @@ def _voc(result):
         st.write('공개 사업 산정·제품 함유량·조건부 공기방출량은 구분합니다. PM2.5·오존·2차 유기에어로졸·건강편익은 이 물질수지로 자동 계산하지 않습니다.')
         st.write('지원사업 전체의 발표 지원액은 이 현장의 실제 설치비·추가 운영비·편익과 다른 범위입니다.')
         if doc.get('selected_cost_reference'):_table([doc['selected_cost_reference']])
-    panels=[('물질수지' if material else '공개 산정 대조',balances),('상세 원장',lambda:_table(result['rows'])),('비용·대기 영향 경계',limits),('조건·근거',lambda:_basis(result))]
+    ledger = ([dict(row, 항목=voc_material_label(row['항목'])) for row in result['rows']]
+              if material else result['rows'])
+    panels=[('물질수지' if material else '공개 산정 대조',balances),('상세 원장',lambda:_table(ledger)),('비용·대기 영향 경계',limits)]
     targets=result.get('tables',{}).get('명시 목표의 판정')
     if targets:
         if any(row['판정']=='미충족' for row in targets):status+=' · VOC 감축 목표 미충족'
@@ -97,11 +93,24 @@ def _voc(result):
     return status,panels
 
 
-def render(result):
+def render(result, *, actions=None):
+    from clicomap.reporting.voc import display as display_voc
+
     status,panels=_shore(result) if result['kind']=='shore' else _voc(result)
     st.subheader(result['title']);st.caption(status)
+    metrics = result['metrics']
+    if is_voc_material_result(result):
+        metrics = [next(metric for metric in metrics if metric['label']=='공기방출 VOC 감소')]
     with st.container(key='cw_compact_result_summary'):
-        for col,m in zip(st.columns(len(result['metrics'])),result['metrics']):
-            value='공기배출분율 필요' if m['value'] is None and result['kind']=='voc' else '근거 필요' if m['value'] is None else _display(m['value'])+(' '+m['unit'] if m['unit'] else '')
+        for col,m in zip(st.columns(len(metrics)),metrics):
+            formatter=display_voc if result['kind']=='voc' else _display
+            value='공기배출분율 필요' if m['value'] is None and result['kind']=='voc' else '근거 필요' if m['value'] is None else formatter(m['value'])+(' '+m['unit'] if m['unit'] else '')
             col.metric(m['label'],value,help=m['basis'])
-    _panels(panels,'cw_domain_'+result['seal'])
+    if actions:
+        actions()
+    _panels(panels,'cw_domain_'+result['seal'],bounded=False)
+
+
+def render_voc_details(result):
+    _, panels = _voc(result)
+    _panels(panels,'cw_domain_'+result['seal'],bounded=False)

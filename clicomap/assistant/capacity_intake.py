@@ -10,6 +10,78 @@ REFERENCE='과거 지원단가로 신규 사업 물량 계산'
 DESIGN_UNIT='입력한 지원단가로 신규 사업 물량 계산'
 FINANCIAL_ONLY='원래 평가 기준과 별도로 지원 물량만 검토'
 PUBLIC_EFFECT_COST='효과 계산과 지원금을 공개 지원표로 별도 검토'
+NOTICE_SCOPE = re.compile(r'공고(?:문)?\s*(?:(?:를|에)\s*)?(?:기준|참고|대로|보급\s*물량|지원\s*물량)')
+NOTICE_YEAR_EDIT = re.compile(
+    r'(?:그럼\s+|그러면\s+)?(20\d{2})\s*년(?:도)?\s*(?:사업\s*)?공고(?:문)?\s*'
+    r'(?:요|(?:로|기준으로)\s*(?:바꿔|변경해|다시\s*(?:계산해|봐))\s*(?:줘요?|주세요)?)\s*[.?!]?'
+)
+SUPPORT_COUNT = rf'({NUM})\s*(?:가구|대(?!당))'
+PLAN_MENTIONS = (
+    re.compile(rf'(?:지원\s*|보급\s*)?(?:계획|목표|예정)(?:\s*(?:물량|대수))?\s*'
+               rf'(?:은|는|이|가|을|를|만|[:：])?\s*(?:총\s*)?{SUPPORT_COUNT}'),
+    re.compile(rf'{SUPPORT_COUNT}\s*(?:를|을|에|씩)?\s*'
+               r'(?:지원|보급|교체|설치)\s*(?:할|하기로\s*한|하는)\s*(?:계획|예정|목표)'),
+)
+PLAN_BOUND = re.compile(r'(?:최대|상한|최소|적어도)\s*(?:총\s*)?$')
+UNIT_AMOUNT = re.compile(
+    rf'(?:한\s*대당|대당|가구당|(?:공공\s*)?지원\s*단가)'
+    rf'\s*(?:를|을|은|는|이|가|만|[:：])?\s*(?:공공\s*)?'
+    rf'(?:(?:지원금|보조금)\s*(?:을|은|이|는|만|[:：])?\s*)?({MONEY_NUM})\s*원'
+)
+PAID_COUNT = re.compile(
+    r'(?:실제(?:로)?(?:는)?|실적).{0,20}(?:몇\s*(?:대|가구|집)|지원\s*(?:대수|가구\s*수))'
+    r'.{0,14}(?:지급|지원(?:했|됐|받)|설치(?:했|됐)|보급(?:했|됐))'
+    r'|몇\s*(?:대|가구|집).{0,14}(?:지급\s*(?:완료|됐|했|되었)|실제\s*수혜|지원(?:했|됐|받았))'
+)
+
+
+def planned_support_mentions(text):
+    """Identify the number span that belongs to a plan or target."""
+    return [match for pattern in PLAN_MENTIONS for match in pattern.finditer(text)
+            if not PLAN_BOUND.search(text[max(0,match.start(1)-12):match.start(1)])]
+
+
+def asks_paid_count(text):
+    return bool(PAID_COUNT.search(text) and not re.search(r'(?<![가-힣])(?:버스|화물차|트럭|전기차|청소차)',text))
+
+
+def notice_regions(text, regions, previous, *, funding=False):
+    """Admit citywide programme boundaries for scoped financial calculations."""
+    from clicomap.planning.boiler_program_notices import CITY_NOTICE_REGIONS
+    from .region_intake import _belongs, _declared_provinces, _mentioned, _parts, resolve
+
+    active = previous.get('quantity_basis') == 'official_notice_requested'
+    new_notice = '보일러' in text and NOTICE_SCOPE.search(text) and extract(text)[1]['count_purpose']
+    if not (active or new_notice or funding):
+        return regions
+    resolved, _ = resolve(text, regions)
+    declared = _declared_provinces(text)
+    matches = []
+    for code, name in CITY_NOTICE_REGIONS.items():
+        parts = _parts(name)
+        province, city = parts[0], parts[-1]
+        if declared and not _belongs(province, declared):
+            continue
+        alias = city.removesuffix('광역시').removesuffix('시')
+        aliases = {city, alias, alias+'시'}
+        address = '|'.join(re.escape(label) for label in sorted(aliases, key=len, reverse=True))
+        if any(_mentioned(label, text) for label in aliases) or re.search(rf'(?<![가-힣])(?:{address})(?:와|과)\s', text):
+            matches.append((code, name, address))
+    if resolved is None and len(matches) == 1:
+        code, name, address = matches[0]
+        # A district can be named without its suffix even when the general catalogue cannot resolve it.
+        prefix = code[:2] if len(_parts(name)) == 1 else code[:-1]
+        children = [parts[-1].removesuffix('구') for row in regions if row['code'] != code
+                    and row['code'].startswith(prefix)
+                    and (parts := _parts(row['name']))[-1].endswith('구')]
+        if any(_mentioned(child, text) for child in children) or re.search(
+                rf'(?<![가-힣])(?:{address})\s+[가-힣]{{1,8}}(?:구|군)(?=에서|에|의|\s|[,?.!]|$)', text):
+            return regions
+    elif not matches and active and (code := previous.get('region')) in CITY_NOTICE_REGIONS:
+        name = CITY_NOTICE_REGIONS[code]
+    else:
+        return regions
+    return regions if any(row['code'] == code for row in regions) else [*regions, dict(code=code, name=name, boiler_notice_only=True)]
 
 
 def current_program_query(text):
@@ -23,7 +95,7 @@ def unit_reply(text):
 
 def validate(fields):
     import math
-    for key,allowed in [('quantity_mode',{'support_count_v1','effects_requested'}),('quantity_basis',{'design_confirmed','current_program_requested'}),('quantity_scope',{'financial_only_confirmed'})]:
+    for key,allowed in [('quantity_mode',{'support_count_v1','effects_requested'}),('quantity_basis',{'design_confirmed','current_program_requested','official_notice_requested'}),('quantity_scope',{'financial_only_confirmed'})]:
         if key in fields and fields[key] not in allowed:raise ValueError('지원 물량 질문의 계산 범위를 확인하세요.')
     if 'unit_support_krw' in fields:
         value=fields['unit_support_krw']
@@ -53,11 +125,12 @@ def extract(text,*,context=False):
     leave=bool(context and effects and not count_purpose)
     if past or effects or not count_purpose:return {},dict(count_purpose=False,leave_count=leave,past=past,joint_request=quantity and effects)
     fields={'quantity_mode':'support_count_v1'}
-    if current_program_query(text):fields['quantity_basis']='current_program_requested'
+    if NOTICE_SCOPE.search(text):fields['quantity_basis']='official_notice_requested'
+    elif current_program_query(text):fields['quantity_basis']='current_program_requested'
     # These are user-designed public support amounts; an installation price
     # and an existing program entitlement are never inferred from them.
-    matches=list(re.finditer(r'(?:한\s*대당|대당|가구당|(?:공공\s*)?지원\s*단가)\s*(?:를|을|은|는|이|가)?\s*(?:공공\s*)?(?:지원금(?:을|은|이)?|보조금(?:을|은|이)?)?\s*('+NUM+r')\s*(만|천)?\s*원',text))
-    values=[number_value(m[1])*({'만':10000,'천':1000}.get(m[2],1)) for m in matches]
+    matches=list(UNIT_AMOUNT.finditer(text))
+    values=[number_value(m[1]) for m in matches]
     ambiguous=len(set(values))>1 or any(re.match(r'\s*(?:이|가)?\s*(?:아니고|아니라|대신|말고|→)',text[m.end():m.end()+16]) or re.search(r'모르|맞는지|맞나요|불확실',text[m.end():m.end()+22]) for m in matches)
     if values and not ambiguous:fields['unit_support_krw']=values[0]
     budget_ambiguity=bool(re.search('('+MONEY_NUM+r')\s*(?:원)?\s*(?:~|에서|부터)\s*('+MONEY_NUM+r')\s*원',text))
@@ -72,26 +145,52 @@ def extract(text,*,context=False):
         total=budget(re.sub(r'원\s*이면','원으로',remaining))
         if total is not None and (not roles['money_roles'] or roles['aggregate_present']):fields['budget_million']=total
     role_rechecks=[]
-    patterns={'boiler_capacity':r'(?:지원\s*)?적격\s*(?:가구|대수|보일러)?\s*(?:상한|최대)?\s*(?:는|은|가|이|을|를)?\s*('+NUM+r')\s*(?:가구|대|집)',
-        'boiler_quantity':r'(?:지원\s*)?(?:계획|목표)\s*(?:은|는|이|가|을|를)?\s*('+NUM+r')\s*가구',
-        'boiler_applicants':r'(?:신청|참여)\s*(?:가구\s*수|가구|대수)?\s*(?:는|은|가|이|을|를)?\s*('+NUM+r')\s*(?:가구|집|대)'}
-    for key,pattern in patterns.items():
-        roles=list(re.finditer(pattern,text));values=[number_value(m[1]) for m in roles]
-        if len(set(values))>1 or any(re.match(r'\s*(?:에서|~|말고|아니라|아니고|대신|→)',text[m.end():m.end()+18]) for m in roles):role_rechecks.append(key)
+    from .report_attachment import selected_rows, support_plan_candidates, support_report_year
+
+    report_rows = selected_rows(text)
+    plan_text = text.partition('\n\n')[2] if report_rows else text
+    eligible = re.finditer(r'(?:지원\s*)?적격\s*(?:가구|대수|보일러)?\s*(?:상한|최대)?\s*(?:는|은|가|이|을|를)?\s*('+NUM+r')\s*(?:가구|대|집)',text)
+    applicants = re.finditer(r'(?:신청|참여)\s*(?:가구\s*수|가구|대수)?\s*(?:는|은|가|이|을|를)?\s*('+NUM+r')\s*(?:가구|집|대)',text)
+    plan_mentions = planned_support_mentions(plan_text)
+    for key,mentions in [('boiler_capacity',eligible),('boiler_quantity',plan_mentions),('boiler_applicants',applicants)]:
+        roles=list(mentions);values=[number_value(m[1]) for m in roles]
+        if len(set(values))>1 or any(re.match(r'\s*(?:에서|~|말고|아니라|아니고|대신|→)',m.string[m.end():m.end()+18]) for m in roles):role_rechecks.append(key)
         elif values:fields[key]=values[0]
+    if report_rows and not plan_mentions and len(support_plan_candidates(report_rows, support_report_year(text))) > 1:
+        role_rechecks.append('boiler_quantity')
     if 'boiler_applicants' in fields:fields['uptake_basis']='needs_recheck'
     return fields,dict(count_purpose=True,leave_count=False,past=False,joint_request=False,unit_ambiguity=ambiguous,budget_ambiguity=budget_ambiguity,role_rechecks=role_rechecks)
 
 
-def guard(fields,question):
+def guard(fields,question,*,notice=False):
     """Explain unsupported meanings before asking a boiler quantity horizon."""
-    if current_program_query(question):
+    if not notice and current_program_query(question):
         return '현재 신청 가능한 사업과 잔여 재원은 확인 전입니다. 과거 단가를 신규 사업 설계의 참고값으로 쓰는 예산상 물량 계산은 별도로 가능합니다.'
     if fields.get('portfolio_menu')!='supported' and re.search(r'단열|창호|등유|전기\s*보일러|중앙\s*보일러|화물차|트럭|전기버스|히트펌프|공기\s*정화',question):
         return '요청한 기술·시설 또는 결합 사업을 가정용 LNG 보일러 지원단가로 대체하지 않습니다. 해당 사업의 대당 지원 범위와 단가가 필요합니다.'
     if fields.get('budget_scope') in ('total_project_cost','local_only') or re.search(r'국비\s*매칭',question) or fields.get('budget_scope')!='public_support_reserve' and re.search(r'운영비\s*포함',question):
         return '전체 설치·운영비 또는 재원 분담 조건을 공공지원금 단가와 혼동하지 않도록 비용 범위를 먼저 확인해야 합니다.'
     return None
+
+
+def edit_amount_candidates(text, updates, previous):
+    """Confirm changes using the clauses that name their support role."""
+    from .dialogue_updates import _parts
+    from .extraction_grounding import find_money
+
+    labels = {'boiler_quantity':'지원 계획 대수','unit_support_krw':'대당 지원금','budget_million':'지원 사업의 총예산'}
+    keys={key for key in labels if key in updates and updates[key]!=previous.get(key)}
+    if not keys:
+        return []
+    matched={}
+    for clause in _parts(text):
+        roles,_=extract(clause,context=True)
+        roles['budget_million'] = find_money(clause,r'총\s*예산|예산|공공\s*지원금\s*(?:합계|총액)')
+        for key,label in labels.items():
+            if key not in keys or roles.get(key) != updates[key]:
+                continue
+            matched[key]=dict(key=key,value=updates[key],label=label,quote=clause)
+    return list(matched.values()) if keys==matched.keys() else []
 
 
 def transition(old_fields,patch,text,previous_recheck,prior_result):
@@ -102,6 +201,8 @@ def transition(old_fields,patch,text,previous_recheck,prior_result):
     if previous_recheck and previous_recheck.get('origin')=='capacity_effect_quantity' and 'boiler_quantity' in patch:
         patch.update(quantity_mode='effects_requested',view_purpose='effects',execution_mode='fixed',bus_quantity=0.)
     if old.get('quantity_mode')!='support_count_v1' or patch.get('quantity_mode')=='support_count_v1':return old,patch,None
+    if old.get('quantity_basis') == 'official_notice_requested' and (year := NOTICE_YEAR_EDIT.fullmatch(text)):
+        return old, {'year':int(year[1]), 'quantity_mode':'support_count_v1'}, None
     extra,meta=extract(text,context=True)
     if current_program_query(text) and not meta['leave_count'] and not meta['past']:patch.update(quantity_basis='current_program_requested',quantity_mode='support_count_v1')
     if meta['count_purpose']:

@@ -1,0 +1,121 @@
+{
+  "source": {
+    "protocol_sha256": "d3cb630eae709cc52f43a5c87bd148f7591c9e5e40a14603ec93ef7d0ea6b51b",
+    "frozen_inputs": {
+      "protocol_sha256": "32e27cc505d7a358771d11a8558390a4e1da1839ebaa081207488565785c12de",
+      "original_ledgers": {
+        "forecast_days.parquet": "6f120b959c159f677e9bebe7ea513610cd5202fc6511c2c3f4e7199e9eb32d8d",
+        "observations.parquet": "2556a45f9a1d38c15ed99bc5a9348bd9033b8c04999e0b9deee4e3e766f77dbb",
+        "regional_metrics.csv": "82b1662b966b0911c9152bf5d617c79163ac1122932808766a86bc03575825ef"
+      },
+      "selection_sha256": "c857b3610ddd237bfd224021950085af60876d834353ed720a17809bbf0700f2",
+      "weather_evidence_sha256": "734868b5bf9134eefbe213f08808da89aec0086329de21a5c4cad03d37959557",
+      "observation_evidence_sha256": "d431ca8a027a1157414d5641b5e9811286509abef81e9791fc988406e4679a8b",
+      "original_input_sources": {
+        "clicomap/data/processed/pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+        "clicomap/data/processed/weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+        "tmp/planning/regional-evidence/sources/airkorea-2026-reviewed.zip": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+        "clicomap/data/processed/station_boundary_crosswalk.parquet": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+        "clicomap/data/processed/era5_validation_2026/era5_sgg_daily_kst_2026-01_2026-02.csv": "a1cc88e61cd02bed8db85ccd57a0b9814a06e19f408797cf1ae878da506bf75d",
+        "tmp/planning/regional-evidence/spring-weather/era5_sgg_daily_kst_2026-03_2026-04.csv": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780"
+      },
+      "panel_quality": {
+        "observed_rows": 6268,
+        "weather_rows": 6268,
+        "valid_pm_days": 6057,
+        "weather_qualified_rows": 6268,
+        "weather_unmatched_rows": 0,
+        "region_count": 2,
+        "duplicate_keys": 0
+      }
+    },
+    "observation_sha256": "1ba26ec84f9dd4d0f5c8d34b58a442b0ab765d19afa5221c10ea6f7f7ab57abf",
+    "weather_sha256": "7afdc2b33b05d777dd735ec7d10ce7b8b8d96b9c75025cc5edc3cc9f407d2a75",
+    "weather_proof_sha256": "631abae7500099fb63503323b320db79c93a7e9a5d40121da0ad6df958a7fbb5",
+    "baseline_run": {
+      "code_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+      "weights_revision": "49b26409ac87b5935539a5d8ffe7f397b720db47",
+      "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+      "config_sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+      "package": "1.0.0",
+      "torch": "2.15.0+cpu",
+      "device": "cpu",
+      "threads": 6,
+      "batch_size": 128,
+      "context_days": 96,
+      "seconds": 81.76600000000326,
+      "input_sha256": "d0a9d85f149e8f72b3626a00534c4e8fcfa740c0d6f65d958b356d5902e6d469",
+      "keys_sha256": "e45b02120471c9de25b0a6fc8098fdcf6742f85315701216d227288d48bb3407",
+      "forecast_sha256": "eed08bc7832f43295a23c53c60276a2eea3ef7eca9952564788bdee94d5a930f"
+    },
+    "gates": {
+      "41115": {
+        "reconciled": 212,
+        "days": 31,
+        "max_center_shift": 0.3883544226653335,
+        "mean_center_shift": 0.07668708391376558,
+        "field_gate": true,
+        "accepted": false,
+        "last_model": "ridge_augmented"
+      },
+      "47130": {
+        "reconciled": 213,
+        "days": 31,
+        "max_center_shift": 0.15487031979202293,
+        "mean_center_shift": 0.04779639702843474,
+        "field_gate": true,
+        "accepted": true,
+        "last_model": "ridge_augmented"
+      }
+    },
+    "forecast_days": 93,
+    "point_sha256": "fbbe4bf363310c9ae11d2bf34f7353af73b848bbd4be37ed21f2c9e1c5868055",
+    "keys_sha256": "dbb00b276dabdf6a09422fc1893a36129bb50bbd0d88d45d281fce22d7699e81",
+    "input_sha256": "b28edc2901ebe904460e931426976691ae2956437dce838b1ce5b8cfdbc7b4b0"
+  },
+  "inference": {
+    "code_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+    "weights_revision": "49b26409ac87b5935539a5d8ffe7f397b720db47",
+    "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+    "config_sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+    "package": "1.0.0",
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "threads": 3,
+    "batch_size": 128,
+    "context_days": 96,
+    "seconds": 0.25,
+    "input_sha256": "b28edc2901ebe904460e931426976691ae2956437dce838b1ce5b8cfdbc7b4b0",
+    "keys_sha256": "dbb00b276dabdf6a09422fc1893a36129bb50bbd0d88d45d281fce22d7699e81",
+    "forecast_sha256": "4f99a8003fd6af88d8fea0f849e7faede67ea7a560108eb9a6ee4399e8970b47"
+  },
+  "boundary_replayed": 1,
+  "districts": {
+    "47130": {
+      "valid_days": 92,
+      "missing_observation": 0,
+      "missing_forecast": 0,
+      "high": 0,
+      "high_within": 0,
+      "high_above": 0,
+      "forecast": {
+        "n": 92,
+        "days": 92,
+        "high_n": 0,
+        "high_days": 0,
+        "mae": 2.931628976870109,
+        "high_bias": null,
+        "coverage": 0.8043478260869565,
+        "high_coverage": null,
+        "high_inside": 0,
+        "above": 5,
+        "below": 13,
+        "high_above": 0,
+        "high_below": 0,
+        "width": 10.519948505478895,
+        "interval_score": 17.28222985696798
+      }
+    }
+  },
+  "ledger_sha256": "50102072992e235239b8c4b738847eecdc418c3049b368b39ee23683e45a32e0"
+}

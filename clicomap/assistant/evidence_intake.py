@@ -6,7 +6,7 @@ CONFIRM='공개 근거·대용값으로 예비 비교'
 
 def extract(text):
     if text==CONFIRM:return dict(evidence_preference='scenario_allowed',portfolio_basis='references_confirmed')
-    observed=bool(re.search(r'(?:실측(?:\s*자료|\s*값)?|실제\s*자료|(?:우리\s*(?:구|시)|관내)\s*관측값)(?:으로)?\s*만|가정(?:과|·)?\s*대용값\s*없이|대용값(?:과|·)?\s*가정(?:을|은)?\s*사용하지\s*(?:말|않)|대용값(?:과|·)?\s*가정(?:을|은)?\s*사용하면\s*안',text))
+    observed=bool(re.search(r'(?:실측(?:\s*자료|\s*값)?|실제\s*자료|(?:우리\s*(?:구|시)|관내)\s*관측값)(?:으?로)?\s*만|가정(?:과|·)?\s*대용값\s*없이|대용값(?:과|·)?\s*가정(?:을|은)?\s*사용하지\s*(?:말|않)|대용값(?:과|·)?\s*가정(?:을|은)?\s*사용하면\s*안',text))
     refused=bool(re.search(r'(?:가정|대용값|추정값|대용치|시도\s*평균).{0,16}(?:쓰지\s*(?:마|말)|넣지\s*(?:마|말)|사용하지\s*(?:마|말|않)|(?:쓰면|사용하면)\s*안|사용\s*금지|사용하고\s*싶지|동의(?:를)?\s*취소|동의한\s*(?:건|것이)\s*아니)',text))
     if observed or refused:return dict(evidence_preference='observed_only')
     # An entire affirmative clause is required. Questions, double negation and

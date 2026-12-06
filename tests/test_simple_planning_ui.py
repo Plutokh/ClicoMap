@@ -3,15 +3,16 @@ from copy import deepcopy
 
 from streamlit.testing.v1 import AppTest
 
-from planning_support import ROOT, doc, data
+from planning_support import doc, data
 from clicomap.planning.drafts import new_draft
 from clicomap.planning.documents import dumps, parse_document, is_stale
 
 
 def test_first_visit_hides_details_and_uses_engine_defaults(app):
-    fresh = AppTest.from_file(str(ROOT / 'clicomap/app.py'), default_timeout=90).run()
+    fresh = AppTest.from_string(
+        'from clicomap.dashboard.planning_workspace import render\nrender()', default_timeout=90,
+    ).run()
     assert not fresh.exception
-    fresh.radio(key='view_mode').set_value('Scenario').run()
     labels = {'배출 계산', '지역 현황과 자료 출처',
               '입력 방식 변경 · 시행 자료로 세부 산정',
               '세부 설정 · 배출·농도·건강·비용'}

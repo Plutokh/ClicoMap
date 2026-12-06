@@ -1,0 +1,56 @@
+{
+  "facility": "삼천포화력 1·2호기",
+  "government_reported_shutdown": [
+    "2018-03-01",
+    "2018-06-30"
+  ],
+  "units_mw": [
+    560,
+    560
+  ],
+  "period_emission_reduction_tonnes": {
+    "tsp": 61,
+    "sox": 846,
+    "nox": 1793,
+    "pm25_equivalent": 474
+  },
+  "government_maximum_impact_grid": {
+    "label": "고성군 등 경남 최대영향 격자",
+    "mean_reduction": 0.3,
+    "daily_max_reduction": 1.7
+  },
+  "source_notices": [
+    {
+      "title": "산업통상자원부 · 시행 기간과 대상 호기",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/160199/view"
+    },
+    {
+      "title": "한국남동발전 · 호기별 월별 발전 원장",
+      "url": "https://www.koenergy.kr/kosep/gv/nf/dt/nfdt01/main.do?menuCd=FN0912020207"
+    },
+    {
+      "title": "한국남동발전 · 시간별 발전 실적 조회",
+      "url": "https://www.koenergy.kr/kosep/gv/nf/dt/nfdt26/main.do?menuCd=FN0912020221"
+    },
+    {
+      "title": "한국남동발전 · 일별 굴뚝 배출농도 조회",
+      "url": "https://www.koenergy.kr/kosep/gv/nf/dt/nfdt16/main.do?menuCd=FN0912020205"
+    },
+    {
+      "title": "환경부·국립환경과학원 · 삼천포 2기 TMS 기반 기간 감축 집계",
+      "url": "https://clik.nanet.go.kr/clikr-collection/policyinfo/61/687/2018/CLIKC21467939360594227_attach_1.pdf#page=23"
+    },
+    {
+      "title": "환경부·국립환경과학원 · 경남 최대영향 격자 모의",
+      "url": "https://mcee.go.kr/home/web/board/read.do?boardCategoryId=&boardId=920960&boardMasterId=108&decorator=&menuId=&orgCd=&pagerOffset=60&searchKey=&searchValue="
+    },
+    {
+      "title": "전력거래소 · 발전기 코드별 5분 출력",
+      "url": "https://www.kpx.or.kr/board.es?bid=0068&mid=a10109020400&nPage=10"
+    },
+    {
+      "title": "기상청 · 삼천포 AWS 907 지점 이전 (2018-05-15)",
+      "url": "https://www.weather.go.kr/download_01/yearbook_2018.pdf#page=125"
+    }
+  ]
+}

@@ -52,11 +52,23 @@ def test_environment_takes_precedence_and_bad_local_config_is_safe(tmp_path,monk
 
 
 def test_saved_connection_enables_ai_in_fresh_workspace(tmp_path,monkeypatch):
+    from clicomap.dashboard import conversation_workspace as ui
+    from portfolio_support import resources
+
+    monkeypatch.setattr(ui,'_resources',lambda:(resources(),[]))
+    monkeypatch.setenv('CLICOMAP_OUTPUT_ROOT',str(tmp_path))
     monkeypatch.setattr(provider,'LOCAL_CONFIG_PATH',tmp_path/'assistant.local.json')
     for name in ('GROQ_API_KEY','XAI_API_KEY','OPENAI_API_KEY','CLICOMAP_ASSISTANT_BASE_URL','CLICOMAP_ASSISTANT_MODEL','CLICOMAP_ASSISTANT_PROTOCOL'):
         monkeypatch.delenv(name,raising=False)
     provider.save_local_connection(provider.connection('https://example.org/v1','test-model','synthetic-secret'))
-    app=AppTest.from_string('from clicomap.dashboard.conversation_workspace import _settings\n_settings()',default_timeout=30).run()
+    app=AppTest.from_string('from clicomap.dashboard.conversation_workspace import render\nrender()',default_timeout=30).run()
     assert not app.exception and app.toggle(key='cw_use_ai').value
     assert not app.toggle(key='cw_use_ai').disabled
+    assert app.session_state['assistant_llm_connection'].model=='test-model'
+    assert app.button(key='cw_new').label=='새 대화'
+    assert any(panel.label=='설정과 연구 도구' for panel in app.expander)
+    app.toggle(key='cw_use_ai').set_value(False).run()
+    app.run()
+    assert not app.exception
+    assert not app.toggle(key='cw_use_ai').value
     assert app.session_state['assistant_llm_connection'].model=='test-model'

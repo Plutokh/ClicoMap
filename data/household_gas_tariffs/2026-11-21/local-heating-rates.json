@@ -1,0 +1,67 @@
+[
+  {
+    "area": "서울특별시",
+    "region_prefixes": ["11"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "22.5268",
+    "locator": "2026년 11월 1일 요금표 · 주택용 · 조정 후 소비자요금",
+    "sources": [{"title": "서울시 물가정보 · 도시가스 요금표", "url": "https://sftc.seoul.go.kr/seoul/mulga/main/contents.do?menuNo=200012"}]
+  },
+  {
+    "area": "부산광역시",
+    "region_prefixes": ["26"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "23.2186",
+    "locator": "2026년 11월 1일 요금표 · 주택용 개별난방 · 조정 후 소비자요금",
+    "sources": [{"title": "부산광역시 · 도시가스 요금표", "url": "https://www.busan.go.kr/depart/ecnmahpublicfeegas"}]
+  },
+  {
+    "area": "인천광역시",
+    "region_prefixes": ["28"],
+    "effective_date": "2026-08-01",
+    "krw_per_mj": "22.5084",
+    "locator": "2026년 8월 1일 기준 · 주택용 취사·난방 · 소비자요금(A+B)",
+    "sources": [{"title": "인천광역시 · 도시가스요금 가스 사용료", "url": "https://www.incheon.go.kr/eco/ECO020806"}]
+  },
+  {
+    "area": "울산광역시 경동도시가스 공급권역",
+    "region_prefixes": ["31"],
+    "effective_date": "2026-07-01",
+    "krw_per_mj": "22.8770",
+    "locator": "울산지역 요금체계 · 2026년 7월 1일 · 주택난방용 개별난방",
+    "sources": [
+      {"title": "경동도시가스 · 울산지역 요금체계", "url": "https://dev.kdgas.co.kr/kdgas/customer/gasInfo/ulsan.do?mId=001001004003001001"},
+      {"title": "울산광역시 공고 2026-1289 · 소매 공급비용 조정", "url": "https://www.ulsan.go.kr/u/rep/transfer/notice/46625.ulsan?gosiGbn=A&mId=001004002000000000"}
+    ]
+  },
+  {
+    "area": "해양에너지 A권역(광주 5개 구)",
+    "region_prefixes": ["29110", "29140", "29155", "29170", "29200"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "23.2970",
+    "locator": "2026년 11월 1일 · 주택용 주택난방 · 공급권역 A",
+    "scope_note": "취사·난방 겸용 첫 516MJ의 취사 단가와 온압보정은 별도입니다.",
+    "sources": [{"title": "해양에너지 · 도시가스 요금단가", "url": "https://m.hyenergy.co.kr/bizmob/contents/FEE/jsp/FEE_USE0100.jsp"}]
+  },
+  {
+    "area": "해양에너지 B권역(전남 해당 공급지)",
+    "region_prefixes": ["46170", "46710", "46790", "46800", "46820", "46860", "46870", "46880"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "24.3031",
+    "locator": "2026년 11월 1일 · 주택용 주택난방 · 공급권역 B",
+    "scope_note": "해당 공급사의 도시가스 사용가구에 적용합니다. 주소별 공급 여부와 온압보정은 별도입니다.",
+    "sources": [{"title": "해양에너지 · 도시가스 요금단가", "url": "https://m.hyenergy.co.kr/bizmob/contents/FEE/jsp/FEE_USE0100.jsp"}]
+  },
+  {
+    "area": "코원에너지서비스 경기 공급권역",
+    "region_prefixes": ["4113", "41290", "41450", "41500", "41610", "41670"],
+    "effective_date": "2026-11-01",
+    "krw_per_mj": "22.6226",
+    "locator": "경기 요금표 · 2026년 11월 1일 · 주택용 난방",
+    "sources": [
+      {"title": "코원에너지서비스 · 경기 주택난방 요금표", "url": "https://ebpp.skens.com/koone/rate/guide.do?regionSeq=275"},
+      {"title": "코원에너지서비스 · 2026년 11월 요금 공지", "url": "https://www.skens.com/koone/data/view.do?form.seq=1238"},
+      {"title": "코원에너지서비스 · 공급 대상 도시", "url": "https://www.skens.com/koone/trans/moveIn.do"}
+    ]
+  }
+]

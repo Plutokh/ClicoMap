@@ -1,0 +1,105 @@
+{
+  "version": "samcheonpo-shutdown-2018-v1",
+  "timezone": "Asia/Seoul",
+  "plant": {
+    "name": "삼천포화력 1·2호기",
+    "latitude": 34.9117,
+    "longitude": 128.1092
+  },
+  "target": {
+    "name": "통영 무전동",
+    "code": 238411,
+    "latitude": 34.8572,
+    "longitude": 128.4324,
+    "weather_sgg": "48220"
+  },
+  "reference": {
+    "name": "하동 하동읍",
+    "code": 238161,
+    "latitude": 35.0677,
+    "longitude": 127.7514
+  },
+  "wind_station": {
+    "name": "NOAA 통영",
+    "code": "47162099999"
+  },
+  "minimum_observed_hours": 18,
+  "policy": [
+    "2018-03-01",
+    "2018-06-30"
+  ],
+  "baseline_fit": [
+    [
+      "2018-01-01",
+      "2018-02-28"
+    ],
+    [
+      "2018-07-01",
+      "2018-09-30"
+    ]
+  ],
+  "baseline_holdout": [
+    "2018-10-01",
+    "2018-12-31"
+  ],
+  "applied_fit": [
+    "2018-03-01",
+    "2018-04-30"
+  ],
+  "applied_holdout": [
+    "2018-05-01",
+    "2018-06-30"
+  ],
+  "regional_references": {
+    "46150": "순천",
+    "48170": "진주",
+    "48250": "김해"
+  },
+  "ridge_alpha": 10,
+  "baseline_features": [
+    "regional_pm25",
+    "temperature_c",
+    "humidity_pct",
+    "wind_u_ms",
+    "wind_v_ms",
+    "log_mixing_height",
+    "log_rain"
+  ],
+  "min_fit_days": 40,
+  "min_heldout_days": 25,
+  "placebo": {
+    "block_days": 7,
+    "minimum_days_per_block": 5,
+    "interval_quantiles": [
+      0.1,
+      0.9
+    ],
+    "detection_threshold_ug_m3": 1.4
+  },
+  "direction_half_width_deg": 45,
+  "minimum_wind_ms": 1,
+  "minimum_full_day_wind_hours": 18,
+  "paired_min_slots": {
+    "isd": 2,
+    "era5": 4
+  },
+  "bootstrap": {
+    "seed": 235,
+    "replicates": 2000,
+    "block_days": 7
+  },
+  "sources": {
+    "air": "https://www.airkorea.or.kr/web/last_amb_hour_data?pMENU_NO=125",
+    "stations": "https://hub.srpprmc-jeipi.or.kr/api/archive/share-data/files/6729bf9ab5feba837e5bca84/download#page=121",
+    "stack": "https://ca1-clm.edcdn.com/assets/final_climate_analytics_air_pollution_brief_kr_1.pdf?v=1698221180#page=25",
+    "isd": "https://noaa-global-hourly-pds.s3.amazonaws.com/2018/47162099999.csv",
+    "isd_previous": "https://noaa-global-hourly-pds.s3.amazonaws.com/2017/47162099999.csv",
+    "era5": "https://archive-api.open-meteo.com/v1/archive?latitude=34.9117&longitude=128.1092&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_10m%2Cwind_direction_10m&models=era5&wind_speed_unit=ms&timezone=Asia%2FSeoul"
+  },
+  "notes": [
+    "평가 결과를 읽기 전에 관측소, 구간, 보정식을 동결한다. 통영 무전동과 하동읍은 2018년 시간별 PM2.5 관측과 주소가 확인된 관측소 중 삼천포 굴뚝의 양쪽 방위에 놓인 조합이다. 사천읍은 더 가깝지만 굴뚝 반대편에서 비교할 동시 유효 측정소가 지정 조합보다 불리하다. 2018년 고성·남해·삼천포항 국가 확정 PM2.5는 참여하지 않는다. 통영 NOAA 풍향은 3시간 간격이며, 사천 공항 관측은 평가 기간 적용 범위가 부족하다.",
+    "보령과 동일한 구간 및 보정식. 대조 3지역 평균과 통영 ERA5로 비정책 날짜에 Ridge 기준식을 적합하고 3~4월 잔차로 고정 보정과 노출시간에 비례하는 비양수 보정만 적합한다. 5~6월 세 방법을 모두 계산할 수 있는 날짜로 평가. 10~12월 가상 보정에서도 비교한다. 1.4 µg/m³ 기준은 보령과 동일한 위약 검출 비교 기준이며 삼천포의 정부 모의 감축량과 다르다.",
+    "상풍·하풍은 양쪽 지점 방위 조건을 동시에 충족한 시각만 짝짓는다. 양쪽 PM2.5와 같은 시간대 시작 기상을 대조한다. 정상 날짜의 방향별 평균 농도차를 기준으로 하풍에서 음수 초기 잔차 평균만 더한다. 역방향은 참고 대조이고 보정하지 않는다. 복수 굴뚝, 해안 지형과 이격, 2차 생성·수송 시간으로 측정소 격차를 특정 호기 정책 효과로 식별할 수 없다.",
+    "2018년 시행일은 정부 공표 일정이다. 월 단위 발전 실적 0을 일·시간별 계량 또는 TMS 0 관측으로 반복 입력하지 않는다. 기간 집계 배출 감축도 일별 보정의 입력에 넣지 않는다. 평가 오차의 7일 블록 범위는 농도 효과의 신뢰구간이 아니다."
+  ]
+}

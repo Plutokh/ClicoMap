@@ -59,6 +59,8 @@ def test_full_brief_exports_native_record_and_observations_together_with_replay(
     tampered.pop('seal');tampered['seal']=fingerprint(tampered)
     with pytest.raises(ValueError,match='집계'):validate(tampered)
     multi=respond(state,'SOx 최소 감축 목표 0톤; NH3 최소 감축 목표 0톤',r,today='2026-10-28')
+    assert multi['result'] is None and multi['clarification']
+    multi=respond(multi,'차량 SOx 5% 감축; 사업장 SOx 2% 증가; 차량 NH3 0%; 사업장 NH3 0%',r,today='2026-10-28')
     packet=create(multi['result'],context());bundle=exports(packet)
     assert exports(json.loads(bundle['json']))==bundle  # Field sorting must not reorder target labels.
 

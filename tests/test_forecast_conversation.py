@@ -104,6 +104,61 @@ def test_model_questions_stay_out_of_health_intake_and_do_not_call_provider(monk
     assert ask(None,'보일러 지원으로 서울 강남구 주민의 건강편익과 농도 개선을 예측해줘')['route']=='regional_iam'
 
 
+def test_completed_policy_stays_available_after_many_forecast_results():
+    from clicomap.assistant.capacity_intake import REFERENCE
+    from clicomap.dashboard.conversation_history import HistoryStore,new_id
+    from fiscal_support import resources as fiscal_resources
+
+    r=fiscal_resources()
+    def turn(s,text):return respond(s,text,r,today=TODAY)
+    s=turn(None,'서울 강남구 보일러 교체 예산 5천만원이면 몇 가구를 지원하나요?')
+    s=turn(s,REFERENCE);original=deepcopy(s['result']);revision=s['revision']
+    for day in range(1,13):
+        s=turn(s,f'서울 강남구 2026-04-{day:02} PM2.5 예상 범위는?')
+        assert s['result']['kind']=='forecast'
+    assert len(s['history'])==10 and any(h['revision']==revision for h in s['history'])
+    store=HistoryStore();owner,thread=new_id(),new_id()
+    store.save(owner,thread,s,{},s['messages'])
+    forecast=next(row for row in store.analyses(owner) if row['revision']==s['revision'])
+    reopened=store.load(owner,forecast['id'],analysis=True)['state']
+    restored=turn(reopened,RESUME)
+    assert restored['result']==original and restored['result_revision']==revision
+    assert restored['revision']>reopened['revision'] and restored['clarification'] is None
+    store.save(owner,thread,restored,{},restored['messages'])
+    assert len([row for row in store.analyses(owner) if row['title']==original['title']])==1
+    changed=turn(restored,'예산 1억원으로 바꿔줘')
+    assert changed['result']['document']['conditional_quantity_upper']==166
+    assert 'result_revision' not in changed
+    assert any(h['revision']==revision and h['result']==original for h in changed['history'])
+    directly_changed=turn(turn(s,RESUME),'예산 1억원으로 바꿔줘')
+    assert any(h['revision']==revision and h['result']==original for h in directly_changed['history'])
+
+
+def test_legacy_suspended_result_uses_only_a_matching_frozen_request():
+    from clicomap.assistant.capacity_intake import REFERENCE
+    from fiscal_support import resources as fiscal_resources
+
+    r=fiscal_resources()
+    s=respond(None,'서울 강남구 보일러 교체 예산 5천만원이면 몇 가구를 지원하나요?',r,today=TODAY)
+    s=respond(s,REFERENCE,r,today=TODAY);original=deepcopy(s['result'])
+    s=respond(s,'서울 강남구 2026-04-30 PM2.5 예상 범위는?',r,today=TODAY)
+    wrong_seal=deepcopy(s);wrong_seal['forecast_policy']['result_seal']='bad-seal'
+    rejected=respond(wrong_seal,RESUME,r,today=TODAY)
+    assert rejected['result'] is None and '저장된 결과' in rejected['clarification']['prompt']
+    s['forecast_policy'].pop('result_revision');s['forecast_policy'].pop('result_seal')
+    assert respond(s,RESUME,r,today=TODAY)['result']==original
+    s['forecast_policy']['fields']['budget_million']=100
+    assert respond(s,RESUME,r,today=TODAY)['result'] is None
+
+
+def test_a_fresh_forecast_asks_for_a_region_instead_of_inheriting_one():
+    policy=ask(None,'서울 강남구에서 예산 5억원으로 향후 3년간 NOx 정책 조합을 비교해줘')
+    forecast=ask(policy,'새 질문 내일 초미세먼지 농도는?')
+    assert forecast['route']=='forecast' and forecast['forecast_context']['region'] is None
+    assert '어느 시도' in forecast['clarification']['prompt']
+    assert ask(forecast,RESUME)['fields']==policy['fields']
+
+
 def test_probability_and_requested_interval_are_not_invented_from_90_percent_range():
     s=ask(None,'서울 강남구 2026-04-30 PM2.5 예상 범위는?')
     saved=deepcopy(s['result']['document'])

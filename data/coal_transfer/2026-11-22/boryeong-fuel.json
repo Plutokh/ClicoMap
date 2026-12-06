@@ -1,0 +1,374 @@
+{
+  "source": "https://www.data.go.kr/data/15155623/fileData.do",
+  "attachment": "FILE_000000003552079",
+  "source_sha256": "5c6f5564fdc1fe54f122d2824377dd98da7538798becb210a4b03209e5e9ef50",
+  "facility": "보령화력",
+  "fuel": "유연탄",
+  "limits": "발전소 월 합계의 장부 값. 인수식·건식 합산 금지. 컨베이어 통과량·트럭 배차량·같은 석탄의 개별 공정 재통과 여부는 별도.",
+  "records": {
+    "인수식": [
+      {
+        "month": "2024-01",
+        "opening_t": 242138,
+        "receipts_t": 855483,
+        "issues_t": 640717,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 456904,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2024-02",
+        "opening_t": 456904,
+        "receipts_t": 583816,
+        "issues_t": 611156,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 429563,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2024-03",
+        "opening_t": 429563,
+        "receipts_t": 329191,
+        "issues_t": 454064,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 304689,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2024-04",
+        "opening_t": 304689,
+        "receipts_t": 616126,
+        "issues_t": 455468,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 465346,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2024-05",
+        "opening_t": 465346,
+        "receipts_t": 423833,
+        "issues_t": 494314,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 394865,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2024-06",
+        "opening_t": 394865,
+        "receipts_t": 501097,
+        "issues_t": 520810,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 375151,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2024-07",
+        "opening_t": 375151,
+        "receipts_t": 599714,
+        "issues_t": 586709,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 388156,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2024-08",
+        "opening_t": 372197,
+        "receipts_t": 712212,
+        "issues_t": 677017,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 407391,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2024-09",
+        "opening_t": 407391,
+        "receipts_t": 501723,
+        "issues_t": 547295,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 361818,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2024-10",
+        "opening_t": 361818,
+        "receipts_t": 489482,
+        "issues_t": 439678,
+        "other_receipts_t": 0,
+        "other_issues_t": 15,
+        "closing_t": 411607,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2024-11",
+        "opening_t": 411607,
+        "receipts_t": 324047,
+        "issues_t": 451784,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 283869,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2024-12",
+        "opening_t": 283869,
+        "receipts_t": 592849,
+        "issues_t": 489489,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 387229,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2025-01",
+        "opening_t": 387229,
+        "receipts_t": 468455,
+        "issues_t": 396033,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 459650,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2025-02",
+        "opening_t": 459650,
+        "receipts_t": 428138,
+        "issues_t": 368316,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 519471,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2025-03",
+        "opening_t": 519471,
+        "receipts_t": 136042,
+        "issues_t": 363616,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 291896,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2025-04",
+        "opening_t": 291896,
+        "receipts_t": 487923,
+        "issues_t": 367563,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 412256,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2025-05",
+        "opening_t": 412256,
+        "receipts_t": 446483,
+        "issues_t": 402197,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 456541,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2025-06",
+        "opening_t": 456541,
+        "receipts_t": 531296,
+        "issues_t": 487111,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 500725,
+        "balance_residual_t": 1
+      }
+    ],
+    "건식": [
+      {
+        "month": "2024-01",
+        "opening_t": 394873,
+        "receipts_t": 712674,
+        "issues_t": 532782,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 574765,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2024-02",
+        "opening_t": 574765,
+        "receipts_t": 497532,
+        "issues_t": 509948,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 562350,
+        "balance_residual_t": -1
+      },
+      {
+        "month": "2024-03",
+        "opening_t": 562350,
+        "receipts_t": 288839,
+        "issues_t": 389404,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 461785,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2024-04",
+        "opening_t": 461785,
+        "receipts_t": 521232,
+        "issues_t": 383054,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 599963,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2024-05",
+        "opening_t": 599963,
+        "receipts_t": 370330,
+        "issues_t": 427371,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 542922,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2024-06",
+        "opening_t": 542922,
+        "receipts_t": 425197,
+        "issues_t": 442148,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 525970,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2024-07",
+        "opening_t": 525970,
+        "receipts_t": 499224,
+        "issues_t": 488966,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 536228,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2024-08",
+        "opening_t": 522511,
+        "receipts_t": 595810,
+        "issues_t": 558354,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 559967,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2024-09",
+        "opening_t": 559967,
+        "receipts_t": 428606,
+        "issues_t": 457335,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 531238,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2024-10",
+        "opening_t": 531238,
+        "receipts_t": 407678,
+        "issues_t": 368884,
+        "other_receipts_t": 0,
+        "other_issues_t": 13,
+        "closing_t": 570018,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2024-11",
+        "opening_t": 570018,
+        "receipts_t": 280102,
+        "issues_t": 380459,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 469661,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2024-12",
+        "opening_t": 469661,
+        "receipts_t": 502179,
+        "issues_t": 415277,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 556564,
+        "balance_residual_t": -1
+      },
+      {
+        "month": "2025-01",
+        "opening_t": 556564,
+        "receipts_t": 405622,
+        "issues_t": 339366,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 622819,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2025-02",
+        "opening_t": 622819,
+        "receipts_t": 351062,
+        "issues_t": 316033,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 657848,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2025-03",
+        "opening_t": 657848,
+        "receipts_t": 128031,
+        "issues_t": 303522,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 482358,
+        "balance_residual_t": -1
+      },
+      {
+        "month": "2025-04",
+        "opening_t": 482358,
+        "receipts_t": 401802,
+        "issues_t": 301633,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 582527,
+        "balance_residual_t": 0
+      },
+      {
+        "month": "2025-05",
+        "opening_t": 582527,
+        "receipts_t": 371524,
+        "issues_t": 337544,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 616506,
+        "balance_residual_t": 1
+      },
+      {
+        "month": "2025-06",
+        "opening_t": 616506,
+        "receipts_t": 456938,
+        "issues_t": 422574,
+        "other_receipts_t": 0,
+        "other_issues_t": 0,
+        "closing_t": 650870,
+        "balance_residual_t": 0
+      }
+    ]
+  }
+}

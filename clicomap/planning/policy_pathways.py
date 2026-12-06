@@ -9,6 +9,7 @@ from datetime import date
 import math
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
+from .native_milp import run_milp
 from scipy.sparse import csr_matrix
 from .documents import fingerprint
 from clicomap.scenarios.emission_inventory import SPECIES as SPECIES_METADATA
@@ -94,8 +95,10 @@ def validate_request(request):
     if len(ids)!=len(set(ids)):raise ValueError('정책 ID가 중복됩니다.')
     if not isinstance(r['targets'],list) or not isinstance(r['source_limits'],list):raise ValueError('목표와 공통 배출원 상한은 표입니다.')
     for target in r['targets']:
-        if set(target)!= {'month','species','minimum_kg','kind'} or target['species'] not in SPECIES or target['kind'] not in ('cumulative','monthly'):raise ValueError('물질별 목표의 마감 월·누적/당월 구분을 확인하세요.')
+        if set(target)!= {'month','species','minimum_kg','kind'} or target['species'] not in SPECIES or target['kind'] not in ('cumulative','monthly','yearly'):raise ValueError('물질별 목표의 마감 월과 누적·당월·사업연차 구분을 확인하세요.')
         _num(target['month'],'목표 마감 월',0,n-1,True);_num(target['minimum_kg'],'최소 감축 목표',0,1e12)
+        if target['kind']=='yearly' and (target['month']+1)%12:
+            raise ValueError('사업연차 목표의 마감은 사업 시작 월부터 12개월 단위여야 합니다.')
     seen_bounds=set()
     for bound in r['source_limits']:
         if set(bound)!= {'pool','species','monthly_kg'} or bound['species'] not in SPECIES:raise ValueError('공통 배출원 상한을 확인하세요.')
@@ -179,6 +182,13 @@ def _matrices(r,*,cohort=_cohort):
             if q:fixedknown.append(k)
     return dict(n=n,clock=clock,cases=cases,costs=costs,op=op,effects=effects,known=known,fixedcost=fixedcost,fixedop=fixedop,fixedeffect=fixedeffect,fixedknown=fixedknown,bounds=bounds,cohort=cohort)
 
+def target_window(target):
+    """The exact month slice for both optimization and the calculation ledger."""
+    end=target['month']+1
+    lengths={'cumulative':end,'monthly':1,'yearly':12}
+    return slice(end-lengths[target['kind']],end)
+
+
 def _constraints(r,m,budget):
     n=m['n'];nv=len(m['bounds']);rows=[];low=[];high=[]
     def add(row,lo=-np.inf,hi=np.inf):rows.append(row);low.append(lo);high.append(hi)
@@ -188,8 +198,9 @@ def _constraints(r,m,budget):
     for pi,p in enumerate(r['policies']):
         row=np.zeros(nv);row[pi*n:(pi+1)*n]=1;add(row,hi=p['stock'])
     for target in r['targets']:
-        si=SPECIES.index(target['species']);t=target['month'];a=0 if target['kind']=='cumulative' else t
-        for ci in range(len(m['cases'])):add(m['effects'][ci,si,a:t+1].sum(axis=0),lo=target['minimum_kg']-m['fixedeffect'][ci,si,a:t+1].sum())
+        si=SPECIES.index(target['species']);window=target_window(target)
+        for ci in range(len(m['cases'])):
+            add(m['effects'][ci,si,window].sum(axis=0),lo=target['minimum_kg']-m['fixedeffect'][ci,si,window].sum())
     for bound in r['source_limits']:
         si=SPECIES.index(bound['species']);selected=[pi for pi,p in enumerate(r['policies']) if p['pool']==bound['pool']]
         for ci in range(len(m['cases'])):
@@ -223,7 +234,7 @@ def _solve(r,m,budget):
         objective=np.r_[np.zeros(nv),-1.];bounds=[*bounds,(-np.inf,np.inf)]
     else:objective=c
     def run(obj,rs,ls,hs):
-        return milp(obj,integrality=np.r_[np.ones(nv),0] if robust else np.ones(nv),
+        return run_milp(milp,obj,integrality=np.r_[np.ones(nv),0] if robust else np.ones(nv),
             bounds=Bounds(*np.array(bounds).T),constraints=LinearConstraint(csr_matrix(np.array(rs)),np.array(ls),np.array(hs)),options={'time_limit':15.,'mip_rel_gap':0.})
     out=run(objective,rows,lo,hi)
     if out.status!=0 or out.x is None:return None,dict(status='infeasible' if out.status==2 else 'not_proven',solver_status=int(out.status))
@@ -280,10 +291,17 @@ def assess(request,*,cohort=_cohort):
         monthly.append(row)
     targets=[]
     for target in r['targets']:
-        si=SPECIES.index(target['species']);t=target['month'];a=0 if target['kind']=='cumulative' else t
-        value=None if unknown[target['species']] else float(np.min(E[:,si,a:t+1].sum(axis=1)))
+        si=SPECIES.index(target['species']);t=target['month'];window=target_window(target)
+        values=E[:,si,window].sum(axis=1)
+        value=None if unknown[target['species']] else float(np.min(values))
         status='unknown_effect' if value is None else 'pass' if value+1e-5>=target['minimum_kg'] else 'fail'
-        targets.append(dict(**target,value_kg=value,status=status,gap_kg=None if value is None else max(0,target['minimum_kg']-value)))
+        entry=dict(**target,value_kg=value,status=status,gap_kg=None if value is None else max(0,target['minimum_kg']-value))
+        if target['kind']=='yearly' and value is not None:
+            limiting=int(np.argmin(values))
+            entry['scenario_totals_kg']=dict(zip(m['cases'],values.tolist()))
+            entry['limiting_case']=m['cases'][limiting]
+            entry['monthly_kg']=E[limiting,si,window].tolist()
+        targets.append(entry)
         if status!='pass':violations.append(dict(month=t,kind='target',species=target['species'],status=status))
     for pi,p in enumerate(r['policies']):
         orders=q[pi*n:(pi+1)*n]

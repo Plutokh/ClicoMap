@@ -119,7 +119,8 @@ def test_successful_json_with_unexpected_nested_schema_is_separate_failure(monke
 
 
 @pytest.mark.parametrize('status,code',[(401,'http_authentication'),(403,'http_forbidden'),(429,'http_rate_limit'),
-    (400,'http_error'),(500,'http_error'),(503,'http_error'),(301,'redirect_blocked'),(307,'redirect_blocked')])
+    (400,'http_error'),(408,'timeout'),(500,'http_unavailable'),(502,'http_unavailable'),(503,'http_unavailable'),
+    (504,'http_unavailable'),(301,'redirect_blocked'),(307,'redirect_blocked')])
 def test_http_failures_are_not_reported_as_json_or_connection_settings(monkeypatch,status,code):
     def send(*a,**k):raise HTTPError(BASE,status,SECRET+' SENSITIVE_RAW_RESPONSE',None,None)
     monkeypatch.setattr(provider,'urlopen',send)

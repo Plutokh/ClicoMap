@@ -1,0 +1,18 @@
+{
+  "facility": "보령화력 1·2호기",
+  "units_mw": [500, 500],
+  "government_reported_shutdown": ["2018-03-01", "2018-06-30"],
+  "daily_generation_mwh": null,
+  "daily_stack_mass_tonnes": null,
+  "period_emission_reduction_tonnes": {"tsp": 37, "sox": 967, "nox": 1615, "pm25_equivalent": 487},
+  "pm25_equivalent_fractions": {"tsp": 0.66, "sox": 0.345, "nox": 0.079},
+  "government_maximum_impact_grid": {"without": 22.5, "applied": 21.1, "mean_reduction": 1.4, "daily_max_reduction": 7.1},
+  "source_notices": [
+    {"kind": "implementation", "label": "산업통상자원부 · 시행 기간과 대상 호기", "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/160199/view"},
+    {"kind": "operation", "label": "전력거래소 · 2018 전력설비 정지통계, 붙임 1의 정격용량", "url": "https://new.kpx.or.kr/boardDownload.es?bid=0020&list_no=46002&seq=30482#page=53"},
+    {"kind": "assessment", "label": "환경부·국립환경과학원 · 시행 사후평가와 최대영향 격자", "url": "https://mcee.go.kr/home/web/board/read.do?boardId=920960&boardMasterId=108"},
+    {"kind": "emission_table", "label": "국회도서관 보관 · 환경부 보령 2기 배출 삭감표", "url": "https://clik.nanet.go.kr/clikr-collection/policyinfo/61/687/2018/CLIKC21467939360594227_attach_1.pdf#page=23"},
+    {"kind": "observation", "label": "에어코리아 · 대천2동과 비교 지역 최종확정자료", "url": "https://www.airkorea.or.kr/web/last_amb_hour_data?pMENU_NO=125"},
+    {"kind": "weather", "label": "Copernicus ERA5 · 당일 기상 재분석", "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview"}
+  ]
+}

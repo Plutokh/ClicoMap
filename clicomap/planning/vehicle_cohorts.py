@@ -91,7 +91,8 @@ def _validate_factors(factors):
             raise ValueError('배출계수 원문의 출처·해시·페이지가 필요합니다.')
 
 
-def _weighted(cohort, factors, pollutant, bins):
+def weighted_factor(cohort, factors, pollutant, bins):
+    """Look up reviewed speed-dependent factors and weight them by vehicle-km."""
     if not isinstance(bins, list) or not 1 <= len(bins) <= 100:
         raise ValueError('속도별 VKT 비중을 1~100개 입력하세요.')
     if not math.isclose(math.fsum(_number(b['vkt_share'], 'VKT 비중', 0, 1) for b in bins), 1., abs_tol=1e-9):
@@ -154,8 +155,8 @@ def evaluate_cohorts(cohorts, factors, *, inventory_year, assumptions_confirmed)
             raise ValueError('NOx와 PM2.5의 장치 저감률을 각각 명시하세요.')
         for p in POLLUTANTS:
             device = _number(controls[p], p+' 장치 저감률', 0, 1)
-            ef_ref, ref_sources = _weighted(c, factors, p, c['reference_speed_bins'])
-            ef_pol, pol_sources = _weighted(c, factors, p, c['policy_speed_bins'])
+            ef_ref, ref_sources = weighted_factor(c, factors, p, c['reference_speed_bins'])
+            ef_pol, pol_sources = weighted_factor(c, factors, p, c['policy_speed_bins'])
             df = deterioration(c['vehicle_type'], c['fuel'], c['model_month'], inventory_year, p)
             ref_kg, pol_kg = [v * ef * df * (1-device) / 1000 for v,ef in [(reference,ef_ref),(policy,ef_pol)]]
             if not all(math.isfinite(v) for v in (ref_kg, pol_kg)):

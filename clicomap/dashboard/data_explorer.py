@@ -2,7 +2,6 @@
 from .evidence_notes import caption as evidence_caption
 
 import json
-from collections.abc import Mapping
 from urllib.parse import quote
 
 import numpy as np
@@ -13,6 +12,8 @@ import streamlit as st
 
 from clicomap.dashboard import theme
 from clicomap.utils.data_loader import load_pm25_historical, load_sgg_geojson
+from .planning_data import boundary_credit, display_geography
+from .map_layer import selected_geojson_region
 
 
 VALUE_COLUMNS = {'Historical': 'pm25'}
@@ -86,19 +87,8 @@ def build_map(geo, frame, mode, selected=None, focus=False):
         tooltip={'text': '{name}\n{value_label}\n{status}'})
 
 
-def _selected_map_region(event):
-    if not isinstance(event, Mapping):
-        return None
-    selection = event.get('selection', {})
-    objects = selection.get('objects', {}) if isinstance(selection, Mapping) else {}
-    regions = objects.get('regions', []) if isinstance(objects, Mapping) else []
-    if regions and isinstance(regions[-1], Mapping):
-        return regions[-1].get('properties', {}).get('sgg_code')
-    return None
-
-
 def _persist_map_selection(widget_key):
-    code = _selected_map_region(st.session_state.get(widget_key))
+    code = selected_geojson_region(st.session_state.get(widget_key), 'sgg_code')
     if code:
         st.session_state['selected_sgg'] = str(code)
         st.session_state['_map_selection_version'] = int(st.session_state.get('_map_selection_version', 0)) + 1
@@ -226,13 +216,15 @@ def render(mode):
     col_map, col_detail = st.columns([1.4, 1], gap='large')
     with col_map:
         focus = st.toggle('선택 지역 확대', key='explorer_focus', disabled=selected is None)
-        fig = build_map(geo, frame, mode, selected, focus)
+        map_geography, boundary_source = display_geography(geo)
+        fig = build_map(map_geography, frame, mode, selected, focus)
         version = int(st.session_state.get('_map_selection_version', 0))
         map_key = f'explorer_map_{mode}_{year}_{version}'
         st.pydeck_chart(fig, width='stretch', height=480, key=map_key,
             selection_mode='single-object', on_select=lambda: _persist_map_selection(map_key))
         _map_legend()
-        evidence_caption('회색 = 자료 부족 · 진한 테두리 = 선택 지역 · 지역을 누르면 상세 보기')
+        credit = boundary_credit(boundary_source)
+        evidence_caption('회색 = 자료 부족 · 진한 테두리 = 선택 지역 · 지역을 누르면 상세 보기'+(' · '+credit if credit else ''))
     with col_detail:
         _detail(geo, frame, data, mode, year, selected, years)
     missing = frame.loc[frame[value_col].isna()]

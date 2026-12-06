@@ -1,0 +1,42 @@
+{
+  "searched_through": "2026-11-17",
+  "routes_url": "https://www.ulsannamgu.go.kr/aboutNamgu/specificInformation.jsp?searchCode=48",
+  "annual_plan_url": "https://www.ulsannamgu.go.kr/fieldInfo/file/2022-2026.pdf",
+  "settlement_2025": {
+    "url": "https://www.ulsannamgu.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000000259469&fileSn=2",
+    "sha256": "e74ddc422b426fdbb12feb1c9f392c80bd906516f1629c331cc66b594a5bc123",
+    "domestic_waste_spend_krw": 11103181430
+  },
+  "budget_2026": {
+    "url": "https://www.ulsannamgu.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000000241883&fileSn=1",
+    "sha256": "2dcd700a609dc5d80d2b28271bed645337adec4db1b6b45fbc3b10e6ab2474f4",
+    "supplement_url": "https://www.ulsannamgu.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000000259407&fileSn=1",
+    "supplement_sha256": "80f9990c48d6d8cc8159d9e1b0ba5166ed753eafb969594f691e1de8443e3ea6",
+    "cleaning_fleet_budget_count": 28,
+    "sweeper_side_brush_budget_count": 8,
+    "initial_fuel_krw": 158200000,
+    "second_supplement_fuel_krw": 188200000,
+    "repair_krw": 110600000,
+    "sweeper_consumables_krw": 43360000,
+    "side_brush_krw_per_vehicle_month": 130000,
+    "main_brush_krw_per_vehicle_month": 320000
+  },
+  "purchase": {
+    "id": "202500310662",
+    "paid_krw": 319848750,
+    "payment_sha256": "ece11a92ed7f881927fcffa820510035717902724601645228c278d716a75974"
+  },
+  "brush_payments": [
+    {"id": "202400311934", "contract_date": "2024-06-03", "paid_krw": 5078000, "payment_sha256": "8c026c6e4cb09d37286ad9d9f1991f81e397838f5d4f55c386bd298dd94d38a8"},
+    {"id": "202400313441", "contract_date": "2024-11-04", "paid_krw": 9052800, "payment_sha256": "7eb105ff66954ff891ed311558e087030b1d6968cd57b8b1d861dd269c6ff297"},
+    {"id": "202400314122", "contract_date": "2024-12-18", "paid_krw": 5981800, "payment_sha256": "6efef09a513ab60ba25c087f213f23361b3ace365d21e7d62d85ecb0dab7c7a5"},
+    {"id": "202500310514", "contract_date": "2025-01-21", "paid_krw": 9000000, "payment_sha256": "b0a1323d0b488ff35dac6529aec0d56a404c09c2206e0f4988925eb0da53755d"}
+  ],
+  "shorter_rental": {
+    "url": "https://www.junggu.seoul.kr/content.do?cmsid=15511&contractNo=202100211206",
+    "sha256": "2c1e23e22e02121ee31f0b208b7ded9dddb6630d5e84be3c86e704c5e7da7028",
+    "start": "2021-10-25",
+    "completed": "2021-12-20",
+    "paid_krw": 18810000
+  }
+}

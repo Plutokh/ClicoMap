@@ -1,0 +1,96 @@
+{
+  "protocol": {
+    "study": "CleanRoad same-segment repeat measurements after a reported cleaning completion",
+    "created_local_date": "2026-11-11",
+    "first_action_cohort": "2026 Q1",
+    "second_action_cohort": "2026 Q2 when the source has the same fields",
+    "alert_context": "2026 Q1–Q3 reports; Q3 only flags an intervening alert",
+    "threshold_population": "Every entry in the quarterly public threshold-exceedance report; counts refer to entries, not distinct roads",
+    "before_link": "Exact whitespace-normalized province, municipality, road name, local measurement date and published rounded PM10 concentration. The observation must be unique and timed no later than the alert. Reject a match if several measurements meet these conditions.",
+    "completion": "Use the recorded cleaning completion time as the anchor. Keep unregistered completion as missing. Do not infer completed work from a plan or the absence of a row.",
+    "after_link": "First strictly later measurement on the exact directed endpoint pair and same road/municipality, between completion and 90 days after completion. Reject differing lengths beyond max(0.02 km, 1% of anchor length). Ignore repeat observations without the required dates or coordinates.",
+    "intervening_alerts": "Keep a separate flag if the same named road has a later documented alert between the index alert and follow-up. The public records omit routine work and action endpoints, so the follow-up remains descriptive.",
+    "reporting": "Report failures at each link and lag days alongside measured PM10 values, by quarter. Show no causal percentage, PM2.5 conversion, benefit/cost ratio, or assignment to a single cleaning event from this linkage alone.",
+    "observation_query_note": "The public search filters by publication date. Use Jan 1 through Oct 31 in the query and retain actual measurement timestamps. Oct 1 is the analytical cutoff, allowing a 30-day publication buffer. Count later completion windows separately as right-censored."
+  },
+  "protocol_sha256": "06f97a1302e9f5abbfd479c5d085e22905b1fd4f32dcc7916ed4b44615d15b00",
+  "observations": 379,
+  "sources": {
+    "observations.csv": "53e38ded971a4787bf5c7726f3c296793923a9c8451685d506019c583c843f52",
+    "observation-sources.json": "bc6b03974b2b5434de334b4f3d29e4f1339372be9949dee919661593571d2504",
+    "q1-notices.csv": "bb8af05619d99ce23e4cf1c11570fee5692389b415f926cea8bd8b761809181c",
+    "q2-notices.csv": "581d843ee257f0cf11a3e8ae056afa940cc62ba36b1e5e4492aa22039cd9f6cd",
+    "q3-notices.csv": "c1c4f1b08f441f78647657c8177326902082290a19f561125b1d60415d2e4cfe",
+    "2026-q1-actions.pdf": "7add9d457c98bf52d520d1a9a8173895a2b0e124a439cb95f366c3ab831779db",
+    "2026-q2-actions.pdf": "3ef7b96dec99b7eea0cf86cc7be414c741b33303e0eeb18e557370222f3a2109",
+    "2026-q3-actions.pdf": "c3380e11d0fe02bc7950b7e27282dc6ab5b784b27e2598e44ed7513a6df539fb"
+  },
+  "total": {
+    "entries": 118,
+    "registered": 80,
+    "timed": 72,
+    "within_24h": 46,
+    "median_registration_hours": 18.84166666666667,
+    "matched": 26,
+    "status": {
+      "completion_unregistered": 38,
+      "repeat_distance_changed": 28,
+      "matched": 26,
+      "before_district_mismatch": 7,
+      "completion_date_only": 7,
+      "before_not_found": 6,
+      "repeat_not_found": 5,
+      "completion_before_alert": 1
+    },
+    "provinces": 11,
+    "median_repeat_days": 52.43541666666667,
+    "intervening_alerts": 0,
+    "increases": 0,
+    "decreases": 26
+  },
+  "by_quarter": {
+    "q1": {
+      "entries": 88,
+      "registered": 59,
+      "timed": 53,
+      "within_24h": 36,
+      "median_registration_hours": 18.65,
+      "matched": 19,
+      "status": {
+        "completion_unregistered": 29,
+        "matched": 19,
+        "repeat_distance_changed": 16,
+        "before_district_mismatch": 7,
+        "before_not_found": 6,
+        "repeat_not_found": 5,
+        "completion_date_only": 5,
+        "completion_before_alert": 1
+      },
+      "provinces": 11,
+      "median_repeat_days": 46.988194444444446,
+      "intervening_alerts": 0,
+      "increases": 0,
+      "decreases": 19
+    },
+    "q2": {
+      "entries": 30,
+      "registered": 21,
+      "timed": 19,
+      "within_24h": 10,
+      "median_registration_hours": 22.8,
+      "matched": 7,
+      "status": {
+        "repeat_distance_changed": 12,
+        "completion_unregistered": 9,
+        "matched": 7,
+        "completion_date_only": 2
+      },
+      "provinces": 5,
+      "median_repeat_days": 68.85625,
+      "intervening_alerts": 0,
+      "increases": 0,
+      "decreases": 7
+    }
+  },
+  "ledger_sha256": "5e495445ac28ed61ceeeeaa0c4728c696e58d77fb10a59b6af6e9d42c849772d"
+}

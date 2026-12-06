@@ -23,7 +23,7 @@ def evaluate(fields,resources,question,today):
     from .funding_intake import policy_caps,clarification as fiscal_clarification
     pending=fiscal_clarification(fields)
     if pending:raise NeedInput(pending['prompt'],reason=pending['reason'])
-    from clicomap.reporting.calendar_policy import summary,plans,effects
+    from clicomap.reporting.calendar_policy import summary,plans,effects,boiler_winter_comparison
     f=deepcopy(fields);_check_policy_scope(f,question);_check_cost_inputs(f)
     if fiscal and '화물차' in question and f.get('portfolio_menu')!='supported':raise NeedInput('화물차 계수·지원 자격은 버스와 다릅니다. 화물차 실행 경로 연결을 확인하며 버스 계수로 대체하지 않습니다.')
     if not resources.get('portfolio') or not resources.get('seasonal'):raise NeedInput('실행 정책 또는 월별 가스 이용의 공개 근거를 읽지 못했습니다.')
@@ -31,9 +31,13 @@ def evaluate(fields,resources,question,today):
     if f.get('calendar_recheck'):raise NeedInput(f['calendar_recheck'],reason='모호한 평가창을 이전 기간이나 연수로 자동 대체하지 않습니다.')
     if f.get('installed_context'):
         raise NeedInput('이미 설치한 설비는 신규 지원금을 다시 지출하거나 새 장치의 보증기간을 시작하는 것으로 보지 않습니다. 설치일·남은 운행거리와 이번 비용의 범위(기지출·추가 운영비)를 알려주세요. 현재 신규 설치 계산으로 자동 대체하지 않습니다.',reason='기설치 사업의 남은 수명과 증분 비용을 신규 사업과 구분합니다.')
-    start=f.get('start')
+    start_month=f.get('start_month')
+    start=f.get('start') or (start_month+'-01' if start_month else None)
+    seasonal_comparison=f.get('calendar_comparison')=='winter_in_first_year'
+    if seasonal_comparison and not start:
+        raise NeedInput('보일러 교체를 시작하는 연월을 알려주세요. 정확한 교체 시작일을 알고 있으면 날짜로 입력할 수 있습니다.',reason='시작 월과 일자 단위 입력을 구분합니다.')
     if f.get('calendar_season') and not start:
-        raise NeedInput('계절 이름만으로 시작일을 정하지 않습니다. 평가 시작일과 기간을 알려주세요. 예:2026-11-01부터6개월.',reason='겨울의 시작·종료와 실제 설치일을 확인합니다.')
+        raise NeedInput('평가 시작월과 종료월을 알려주세요. 예를 들어 2027년 4월부터 6월까지로 지정할 수 있습니다.',reason='계절을 지정한 경우 실제 평가창과 설치일을 확인합니다.')
     start=start or today
     end=f.get('calendar_end')
     if end is None:
@@ -61,6 +65,10 @@ def evaluate(fields,resources,question,today):
         if all(q is None for q in quantities.values()):raise NeedInput('계산할 버스 장치·LNG 보일러의 대수를 알려주세요. 대당 효과만 먼저 볼 수도 있습니다.',['LNG 보일러1대당 효과부터 보기'])
         quantities={k:0 if q is None else int(q) for k,q in quantities.items()}
     else:quantities=dict(bus_quantity=None,boiler_quantity=None)
+    if seasonal_comparison and (not fixed or quantities['bus_quantity'] or not quantities['boiler_quantity'] or fiscal):
+        raise NeedInput('겨울·연간 비교에 적용할 보일러 교체 대수를 알려주세요.',reason='동일한 보일러 실행안의 월별 효과를 집계합니다.')
+    if seasonal_comparison and end!=(pd.Timestamp(start)+pd.DateOffset(months=12)-pd.Timedelta(days=1)).date().isoformat():
+        raise NeedInput('겨울과 첫 12개월을 함께 보려면 시작 시점부터 12개월로 맞춰 주세요.',reason='두 결과는 같은 실행안의 연간 원장을 사용합니다.')
     mode='feasibility' if feasibility else 'fixed_effect' if fixed else 'min_cost' if f.get('objective')=='min_cost' else 'max_reduction'
     minima={s:float(f[k+'_minimum_tonnes']) for s,k in SPECIES_KEYS.items() if f.get(k+'_minimum_tonnes') is not None}
     goal=None if feasibility else f.get('portfolio_goal') or f.get('primary_pollutant') or ('all' if fixed else next(iter(minima)) if len(minima)==1 else None)
@@ -82,6 +90,15 @@ def evaluate(fields,resources,question,today):
         reference_efficiency=f.get('reference_efficiency'),lead_days=None if f.get('lead_months') is not None else int(f.get('lead_days',30)),
         lead_months=None if f.get('lead_months') is None else int(f['lead_months']),confirmed=True,budget_scope='public_support_reserve',gas_price_krw_m3=f.get('gas_price_krw_m3'),**quantities)
     material=deepcopy(resources['portfolio'])|dict(profile=deepcopy(resources['seasonal']['profile']),seasonal_versions=deepcopy(resources['seasonal']['versions']))
+    gas_rate=material.pop('public_gas_rate',None)
+    if boiler_active and r['boiler_capacity']!=0 and r['gas_price_krw_m3'] is None:
+        if resources.get('household_gas_tariffs'):
+            from clicomap.data_access.household_gas_tariffs import reference
+            gas_rate=reference(resources['household_gas_tariffs'],r['region'],start,today,end=end)
+        if gas_rate is not None:
+            material['public_gas_rate']=gas_rate
+    else:
+        gas_rate=None
     if fiscal:r.update(policy_fund_caps_krw=policy_caps(f),policy_focus=f.get('execution_focus'))
     if proxy:
         if not resources.get('inventory_fuel_proxy'):raise NeedInput('검수한 CAPSS 가정용 LNG 기본계수 자료를 읽지 못했습니다. 대용 효과를 임의로 채우지 않습니다.')
@@ -99,19 +116,38 @@ def evaluate(fields,resources,question,today):
         assumptions=[]
         if (not fiscal or r['policy_focus']!='boiler') and (not fixed or r['bus_quantity']):assumptions.append('차량 제작군'+resolved['vehicle_month']+'·주행량'+str(resolved['daily_km'])+'km/일('+resolved['daily_basis']+')·속도'+str(resolved['speeds_kmh'])+'km/h 경우이며 현재 적격 재고·잔여 운행기간은 미검증입니다')
         if (not fiscal or r['policy_focus']!='vehicle') and (not fixed or r['boiler_quantity']):assumptions.append('보일러는 연'+str(resolved['annual_reference_gas_m3'])+'m³·효율'+format(resolved['reference_efficiency']*100,'g')+'%→'+format(resolved['policy_efficiency']*100,'g')+'%의 입력·명시 가정을 사용하며2025전국 가정용 월별 비중과 일별 균등 사용을 대조합니다. 관내 실측·순수 난방 수요·신뢰구간이 아닙니다')
+        if gas_rate:
+            assumptions.append('가스 변동단가 미입력 시 '+gas_rate['basis'].rstrip('.'))
         if fiscal:
             assumptions.append('질문에서 지정한 정책 종류에 한정하며 넓은 비교도 현재 연결한 대형 경유버스 장치·LNG 보일러 두 후보만 다룹니다')
             assumptions.append('목적별 재원 한도는 공개 지원금과 표시된 유지관리 예약액에 각각 적용합니다. 실제 잔여 재원·분담표·전체 운영비 확인값은 아닙니다. 보일러는2025년 강남구 지원표를 신규 사업 설계에 전용하는 참고 시나리오이며 현재 신청 가능한 사업 확인과 구분합니다')
         lead=str(r['lead_months'])+'달력 개월' if r['lead_months'] is not None else str(r['lead_days'])+'일'
-        raise NeedInput('실제 평가창 '+start+'~'+end+'에서 준비기간 '+lead+' 전 효과는0으로 두고 계산합니다. '+'. '.join(assumptions)+'. 지원예약액은 한 번 반영하며 실제 설치·운영 총비용과 구분합니다. 이 가정으로 예비 계산할까요?',[CONFIRM,'현장 물량을 입력할게요'],reason='계절·설치 시차·관내 적격 재고·실제 지출을 구분합니다.')
+        timing=(f'입력한 시작 월은 {start_month}입니다. 월별 계산 기준일은 {start}로 둡니다. ' if start_month else '')
+        if seasonal_comparison:timing+='첫 12개월 안의 첫 겨울(12~2월 해당 일수)과 전체 12개월을 비교합니다. '
+        raise NeedInput(timing+'평가창 '+start+'–'+end+'에서 준비기간 '+lead+' 전 효과는0으로 두고 계산합니다. '+'. '.join(assumptions)+'. 지원예약액은 한 번 반영하며 실제 설치·운영 총비용과 구분합니다. 이 가정으로 예비 계산할까요?',[CONFIRM,'현장 물량을 입력할게요'],reason='계절·설치 시차·관내 적격 재고·실제 지출을 구분합니다.')
     doc=assess(material,r);chosen=next((p for p in doc['candidates'] if p['id']==doc['display_plan_id']),None);v=doc['unit_response']['resolved']
-    inputs=[_input('지역',r['region_name']),_input('평가 시작일',start,'','사용자 입력 또는 계산일의 달력 출발점'),_input('평가 종료일',end,'','원문 날짜 또는 명시 개월·연수의 달력 계산'),
+    if gas_rate:
+        tariff_source=gas_rate['sources'][1]
+        tariff_citation=tariff_source['title']+' · '+gas_rate['locator']+' · '+tariff_source['url']
+        if monthly_heat:=gas_rate.get('monthly_heat'):
+            price_input=_input('주택난방 공표 변동단가',gas_rate['krw_per_mj'],'원/MJ',gas_rate['basis'],tariff_citation)
+        else:
+            price_input=_input('주택난방 기본 변동단가 범위',gas_rate['krw_per_nm3_range'],'원/Nm³',gas_rate['basis'],tariff_citation)
+    else:
+        price_input=_input('가스 변동단가',r['gas_price_krw_m3'],'원/m³','사용자 입력의 일치 부피 단위 · 미입력 시 임의 요금 적용 없음')
+    start_input=_input('사업 시작 월',start_month,'','사용자 입력 연월 · 월별 계산 기준일 '+start) if start_month else _input('평가 시작일',start,'','사용자 입력 또는 계산일의 달력 출발점')
+    inputs=[_input('지역',r['region_name']),start_input,_input('평가 종료일',end,'','원문 날짜 또는 명시 개월·연수의 달력 계산'),
         _input('준비 완료 후 활동 시작일',v['active_start'],'','실제 달력 월수 또는 준비 일수를 더한 계산'),_input('준비기간',r['lead_months'] if r['lead_months'] is not None else r['lead_days'],'개월' if r['lead_months'] is not None else '일','사용자 입력 또는30일 기본 가정'),
         _input('공공지원 예산 한도',r['budget_krw'],'원','미입력 시 예산 충족 판정 없음'),_input('보일러 연간 기준 연료량',v['annual_reference_gas_m3'],'m³/대/년','사용자 입력 또는 연1000m³ 가정'),
         _input('기준·대안 보일러 효율',[v['reference_efficiency'],v['policy_efficiency']],'비율','사용자 기준 또는80%·연구 적용92.3%'),
         _input('월별 연료 이용 분포','전국2025잠정 가정용 도시가스','','공개 전국 에너지 비중 전용 · 현장 계량기·순수 난방 수요 아님','keei_2026_10_city_gas'),
-        _input('가스 변동단가',r['gas_price_krw_m3'],'원/m³','사용자 입력의 일치 부피 단위 · 미입력 시 임의 요금 적용 없음'),
+        price_input,
         _input('차량 주행거리',v['daily_km'],'km/대/일',v['daily_basis']),_input('차량 속도 경우',v['speeds_kmh'],'km/h','사용자 입력 또는20/30/40 고정속도 가정'),_input('차량 제작군',v['vehicle_month'],'','사용자 입력 또는2005-06 가정 · 현재 지원적격 미검증')]
+    if gas_rate and (monthly_heat:=gas_rate.get('monthly_heat')):
+        heat_source=gas_rate['sources'][0]
+        inputs.insert(inputs.index(price_input)+1,_input('공급사 월별 고위발열량',
+            ' / '.join(f'{month} {value:g}' for month,value in monthly_heat.items()),'MJ/Nm³',
+            gas_rate['heat_supplier']+' 도매 공급 실적 · 개별 가구 고지 열량과 별도',heat_source['url']))
     inputs.extend(_input(a['name']+' 실행 상한',a['capacity'],'대',a['capacity_basis']) for a in doc['unit_response']['actions'])
     if proxy:
         facts=material['inventory_fuel_facts']
@@ -128,5 +164,28 @@ def evaluate(fields,resources,question,today):
     if feasibility:inputs.append(_input('검토 목적','조건을 충족하는 대표 가능안','','우선 물질이나 미입력 예산을 임의로 정하지 않음 · 실제 현장 적격성과 재원은 확인 전'))
     metrics=[_metric('평가창',start+'~'+end,'','실제 날짜·월별 활동량')]
     if chosen:metrics.append(_metric('계획 공공지원예약액',chosen['public_cost_krw'],'원','일회 반영 · 기간에 비례해 나누지 않음 · 총사업비 아님'))
-    return _envelope('calendar','실제 일정의 정책 효과·지원규모',summary(doc),metrics,effects(doc),inputs,doc,doc['conditions'],
-        adapter_request=dict(fields=deepcopy(fields),question=question,today=today),tables={'실행량·지원규모':plans(doc)})
+    answer=summary(doc)
+    tables={'실행량·지원규모':plans(doc)}
+    if seasonal_comparison:
+        comparison=boiler_winter_comparison(doc)
+        tables['겨울·첫 12개월 감축']=comparison
+        nox=next((row for row in comparison if row['물질']=='NOx' and row['연료분포']=='전국 월별 비중'),None)
+        if nox:
+            metrics.extend([_metric('첫 겨울 NOx 순감축',nox['겨울_감축_kg'],'kg','전국 월별 연료 비중 시나리오'),
+                            _metric('첫 12개월 NOx 순감축',nox['연간_감축_kg'],'kg','같은 실행안과 연료 비중 시나리오')])
+            answer=f"보일러 {r['boiler_quantity']}대 교체의 NOx 감축은 첫 겨울 {nox['겨울_감축_kg']:,.2f}kg, 첫 12개월 {nox['연간_감축_kg']:,.2f}kg입니다. 겨울은 {nox['겨울_시작']}–{nox['겨울_종료']}의 해당 범위입니다. "+answer
+    energy=(chosen or {}).get('energy_by_shape',{}).get('national_monthly',{})
+    cost_range=energy.get('variable_cost_reduction_range_krw')
+    if cost_range is not None:
+        lo,hi=(f'{round(value):,}' for value in cost_range)
+        metrics.append(_metric('공표단가 기준 연료 변동비 절감',lo+'~'+hi,'원',gas_rate['basis']))
+        answer+=f' 월별 가스 사용 비중과 {gas_rate["effective_date"]} 공표단가를 적용한 연료 변동비 절감은 {lo}~{hi}원입니다.'
+    elif monthly:=energy.get('monthly_costs'):
+        cost=round(energy['variable_cost_reduction_krw'])
+        metrics.append(_metric('공급열량 기준 연료 변동비 절감',cost,'원',gas_rate['basis']))
+        answer+=f' 월별 공급열량과 {gas_rate["effective_date"]} 공표단가를 적용한 연료 변동비 절감 추정은 {cost:,}원입니다.'
+        tables['월별 공급열량과 연료비']=[dict(월=row['month'],절감_가스_Nm3=row['reduction_nm3'],
+            고위발열량_MJ_Nm3=row['gross_mj_nm3'],공표단가_원_MJ=row['rate_krw_mj'],
+            추정_절감액_원=row['savings_krw']) for row in monthly]
+    return _envelope('calendar','실제 일정의 정책 효과·지원규모',answer,metrics,effects(doc),inputs,doc,doc['conditions'],
+        adapter_request=dict(fields=deepcopy(fields),question=question,today=today),tables=tables)

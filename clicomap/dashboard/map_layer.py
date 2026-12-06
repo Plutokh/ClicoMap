@@ -2,6 +2,18 @@
 from collections.abc import Mapping
 
 
+def selected_geojson_region(event, field):
+    """Read the selected GeoJSON region from a deck.gl regions layer."""
+    if not isinstance(event, Mapping):
+        return None
+    selection = event.get('selection', {})
+    objects = selection.get('objects', {}) if isinstance(selection, Mapping) else {}
+    regions = objects.get('regions', []) if isinstance(objects, Mapping) else []
+    if regions and isinstance(regions[-1], Mapping):
+        return regions[-1].get('properties', {}).get(field)
+    return None
+
+
 def _selected_sgg_from_event(event: object) -> str | None:
     """Streamlit Plotly selection event에서 가장 최근 시군구 코드를 읽는다."""
     if not isinstance(event, Mapping):

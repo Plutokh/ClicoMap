@@ -1,0 +1,49 @@
+{
+  "n": 775,
+  "mae": 0.046589436010609435,
+  "max_absolute": 0.4335195511746903,
+  "max_allowed": 0.3,
+  "passed": false,
+  "worst": {
+    "region": "11320",
+    "target_day": "2026-07-30",
+    "delta_ug_m3": 0.4335195511746903,
+    "components": {
+      "wind_speed_mean_ms": {
+        "reference": 3.25467582,
+        "alternate": 3.25791667,
+        "shift": -0.0022151456670691516
+      },
+      "pblh_m": {
+        "reference": 566.6892039,
+        "alternate": 566.66666667,
+        "shift": 0.00020410621531752327
+      },
+      "precipitation_mm": {
+        "reference": 0.37741661,
+        "alternate": 0.1,
+        "shift": 0.4370735247596418
+      },
+      "temperature_2m_c": {
+        "reference": 28.23779068,
+        "alternate": 28.25833333,
+        "shift": -0.003262066905328709
+      },
+      "u10_ms": {
+        "reference": 3.13577588,
+        "alternate": 3.14001596,
+        "shift": 0.0018292346649371183
+      },
+      "v10_ms": {
+        "reference": 0.35197957,
+        "alternate": 0.3530897,
+        "shift": 0.001645495621179549
+      },
+      "dewpoint_temperature_2m_c": {
+        "reference": 24.74272181,
+        "alternate": 24.76666667,
+        "shift": -0.001755597513986018
+      }
+    }
+  }
+}

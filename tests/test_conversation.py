@@ -154,8 +154,11 @@ def test_ambiguous_cost_target_is_asked_then_applied_to_named_candidate(resource
 
 
 def test_unrelated_followup_never_replays_policy_result(resources):
-    s=ask(comparative(resources),'내일 날씨는 어때?',resources)
-    assert s['result'] is None and s['route']=='help'
+    previous=comparative(resources)
+    s=ask(previous,'내일 날씨는 어때?',resources)
+    assert s['result']==previous['result'] and s['fields']==previous['fields']
+    assert s['result_revision']==previous['revision'] and s['revision']>previous['revision']
+    assert s['view_request']=='대화' and '범위 밖' in s['messages'][-1]['content']
 
 
 @pytest.mark.parametrize('text',['가격연도 2022 할인율 5%','가격 기준연도 2022 할인율 5%'])

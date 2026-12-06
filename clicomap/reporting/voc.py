@@ -8,6 +8,22 @@ from clicomap.planning.documents import dumps,fingerprint
 from clicomap.planning.voc import BASIS
 
 
+def quantity_conversions(result):
+    doc=result['document']
+    if doc['request']['mode']!='material_scenario' or len(doc['rows'])!=1:
+        return {}
+    fields=result['adapter_request']['fields']
+    conversions={}
+    for side in ('base','policy'):
+        snapshot=doc['rows'][0][side]['input_snapshot']
+        unit=fields.get(side+'_quantity_unit',fields.get('quantity_unit'))
+        normalized_unit='L' if snapshot['basis']=='volume' else 'kg'
+        if unit and unit!=normalized_unit and side+'_density' in fields:
+            conversions[side]=dict(quantity=fields.get(side+'_quantity',fields.get('quantity')),unit=unit,
+                                   density=fields[side+'_density'],normalized=snapshot['quantity'],normalized_unit=normalized_unit)
+    return conversions
+
+
 def display(value):
     if value is None:return '미산출'
     if type(value) is bool:return '예' if value else '아니오'

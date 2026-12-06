@@ -30,6 +30,26 @@ def test_fixed_effect_no_budget_retains_exact_quantities_and_source_material():
     assert validate(json.loads(json.dumps(doc)))==doc
 
 
+def test_original_boiler_plan_replays_with_shared_activity_and_its_own_budget_gate():
+    doc=assess(load_portfolio(),request(bus_quantity=0,boiler_quantity=0,boiler_planned_quantity=100,
+                                      annual_gas_m3=1_200,budget_krw=30_000_000))
+    current,original,baseline=doc['candidates']
+    assert original['quantities']==[0,100] and current['quantities']==baseline['quantities']==[0,0]
+    assert original['constraint_statuses']['budget']['status']=='fail'
+    assert current['constraint_statuses']['budget']['status']=='pass'
+    assert doc['unit_response']['resolved']['annual_reference_gas_m3']==1200
+    gas=sum(row['reference_gas_m3'] for row in doc['unit_response']['yearly_unit_activity'])
+    expected=100*gas/1e6*(.81-.243*.8/.923)
+    comparison=doc['uptake_comparison']
+    assert comparison['minimum_reductions_change']['NOx']==pytest.approx(-expected)
+    assert comparison['minimum_reductions_change']['PM2.5']>0
+    assert comparison['minimum_reductions_change']['NH3'] is None
+    assert validate(json.loads(json.dumps(doc)))==doc
+    comparison['public_cost_change_krw']=0
+    doc.pop('seal');doc['seal']=fingerprint(doc)
+    with pytest.raises(ValueError,match='재계산'):validate(doc)
+
+
 def test_over_budget_plan_is_calculated_unchanged_not_scaled_or_optimized():
     d=assess(load_portfolio(),request(budget_krw=50_000_000));p=d['candidates'][0]
     assert p['quantities']==[3,60] and p['public_cost_krw']==83_325_000

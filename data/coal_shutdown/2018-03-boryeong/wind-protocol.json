@@ -1,0 +1,51 @@
+{
+  "version": "boryeong-wind-2018-v1",
+  "calendar": "Asia/Seoul",
+  "plant": {
+    "name": "보령화력 1·2호기",
+    "latitude": 36.4021,
+    "longitude": 126.491
+  },
+  "target": {
+    "code": 534481,
+    "name": "보령 대천2동",
+    "latitude": 36.3531,
+    "longitude": 126.5897
+  },
+  "reference": {
+    "code": 534462,
+    "name": "태안 이원면",
+    "latitude": 36.8697,
+    "longitude": 126.2805
+  },
+  "direction_half_width_deg": 45,
+  "minimum_wind_ms": 1,
+  "minimum_full_day_wind_hours": 18,
+  "paired_min_slots": {
+    "isd": 2,
+    "era5": 4
+  },
+  "bootstrap": {
+    "seed": 235,
+    "replicates": 2000,
+    "block_days": 7
+  },
+  "wind_sources": {
+    "isd": "https://noaa-global-hourly-pds.s3.amazonaws.com/2018/47150099999.csv",
+    "era5": "https://archive-api.open-meteo.com/v1/archive?latitude=36.4021&longitude=126.491&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_10m,wind_direction_10m&models=era5&wind_speed_unit=ms&timezone=Asia%2FSeoul"
+  },
+  "sources": {
+    "air": "https://www.airkorea.or.kr/web/last_amb_hour_data?pMENU_NO=125",
+    "geometry": "https://www.cni.re.kr/main/contents/report/view.do?docId=1517JU036&kind=1&no=23&page=23&projectType=1",
+    "stations": "https://hub.srpprmc-jeipi.or.kr/api/archive/share-data/files/6729bf9ab5feba837e5bca84/download#page=118",
+    "wind_qc": "https://www.ncei.noaa.gov/data/global-hourly/doc/isd-format-document.pdf",
+    "weather_station": "https://data.kma.go.kr/tmeta/stn/selectStnDetail.do?isSelectStn=Y&pgmNo=82&stdStnNo=235"
+  },
+  "rules": [
+    "기존 분석의 날짜 구간 및 기준 예측 고정. 3~4월에서만 시행 보정량을 적합, 5~6월에서 평가. 10~12월은 가짜 시행 진단. 이 후속 분석은 기존 일별 결과를 알고 설계했으므로 새 사례 독립 재현과는 구분.",
+    "ERA5 10m 정시 풍향을 풍상 방향에서 이동 방향(+180°)으로 환산. 에어코리아 24시는 같은 날의 끝이며, 그 시간대의 앞쪽 정시 기상을 사용(예: 대기 01시와 00시 기상). 역전, 횡풍, 저풍속을 별도 취급.",
+    "일별 풍향 보정: 해당 날짜 관측이 유효한 동일 표본에서 고정 보정·보정 없음과 비교. f=대천 방향 각도와 ±45° 이내이면서 풍속 ≥1 m/s인 시간 / 유효 풍향·풍속 자료시간. 3~4월 잔차에 절편 없는 최소제곱, 계수는 ≤0.",
+    "관측소 대조: 보령과 태안이 동시에 반대 역할인 시간만 두 관측을 같은 시간으로 결합. 유효 짝의 산술평균, 날짜 동일 가중치. 1~2월·7~9월에서 방향별 보령−태안 정상 격차, 3~4월에서 순방향 잔차 평균의 음수 부분 보정. 역방향은 대천의 비노출 대조로 기록. NOAA 3시간 실측 주결과, ERA5 10m 정시 자료 재현.",
+    "평가 날짜 기준 7일 블록 복원추출 95% 범위는 보정으로 인한 MAE 변화의 진단. 정책 순효과 신뢰구간으로 사용하지 않는다. 공간적으로 이격된 상풍 지점, 여러 굴뚝 및 2차 생성·지형으로 이 대조는 인과 식별을 보장하지 않는다."
+  ]
+}

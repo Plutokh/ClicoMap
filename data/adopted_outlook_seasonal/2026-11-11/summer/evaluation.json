@@ -1,0 +1,127 @@
+{
+  "protocol_sha256": "5cfbab2ec4d32443fa9b408e4416b12f09bdb5031122dcb544901718bdb71e90",
+  "inputs": {
+    "observations_sha256": "a93a890fd14556ac9efe147c6cccd02f39538272bdaa8b3e0a30b477d15b9f21",
+    "weather_sha256": "7f8655d7949499052a95cef14237be65684a5432c8b6dd7cb63c77173eed2b66",
+    "weather_evidence_sha256": "893440d67b540baea6175c657c517513edc38d73ef75fa83b9e44ad7361d18f1",
+    "protocol_sha256": "5cfbab2ec4d32443fa9b408e4416b12f09bdb5031122dcb544901718bdb71e90",
+    "historical_input_hashes": {
+      "protocol_sha256": "25fa6f3e8743e6386f39b6acf9ec294a4b1f1175704e3a9f534c5c47a3333d97",
+      "weather_parity_sha256": "66957c5ee056dd45aa8f914ee7cac01c288abf2c33197d4e88e062e94961914d",
+      "may_weather_sha256": "40fdc93e09760cbbcb8b358cd7c6bc04e80acdff2418f3de4a0c1c2d8be02c0f",
+      "seoul_observations_sha256": "a93a890fd14556ac9efe147c6cccd02f39538272bdaa8b3e0a30b477d15b9f21",
+      "january_april_input_sha256": {
+        "forecast_days.parquet": "6f120b959c159f677e9bebe7ea513610cd5202fc6511c2c3f4e7199e9eb32d8d",
+        "observations.parquet": "2556a45f9a1d38c15ed99bc5a9348bd9033b8c04999e0b9deee4e3e766f77dbb",
+        "regional_metrics.csv": "82b1662b966b0911c9152bf5d617c79163ac1122932808766a86bc03575825ef"
+      },
+      "model_selection_sha256": "c857b3610ddd237bfd224021950085af60876d834353ed720a17809bbf0700f2",
+      "overlap_observation_scope": "AirKorea derived January-April 2026",
+      "historical_training_inputs": {
+        "clicomap/data/processed/pm25_sgg_daily.parquet": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+        "clicomap/data/processed/weather_sgg_daily.parquet": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc",
+        "tmp/planning/regional-evidence/sources/airkorea-2026-reviewed.zip": "0d70b05c0b24feac605744641edf8484aaf3f45eaf4955d7b23e2788e39f13cb",
+        "clicomap/data/processed/station_boundary_crosswalk.parquet": "f807b71a5175d518e9ec882b3504c3fe13198e1f2f7ad81755cb50b30cc50fdf",
+        "clicomap/data/processed/era5_validation_2026/era5_sgg_daily_kst_2026-01_2026-02.csv": "a1cc88e61cd02bed8db85ccd57a0b9814a06e19f408797cf1ae878da506bf75d",
+        "tmp/planning/regional-evidence/spring-weather/era5_sgg_daily_kst_2026-03_2026-04.csv": "ec608a3dc01c08152988ca2c2759f1e152d192ca330632c39792a687098eb780"
+      },
+      "panel_quality": {
+        "observed_rows": 76825,
+        "weather_rows": 76825,
+        "valid_pm_days": 75367,
+        "weather_qualified_rows": 76825,
+        "weather_unmatched_rows": 0,
+        "region_count": 25,
+        "duplicate_keys": 0
+      }
+    },
+    "may_ledger_sha256": "4ef39e965184bd42dc8c7fc86850fcad55341ce68173a2435cebbda864ec9229",
+    "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+    "replayed_frozen_points": 3761,
+    "pairs_sha256": "8f2a0bea48b79738df67c6413348f728340e3c8da66fc21d2997ea7ee4abca1e",
+    "contexts_sha256": "1dac33bcff0c66db3a6f06f72107751af5a57b9250a837da623684e5e7edb77a",
+    "weather_evidence_original_sha256": "92f7bb96f8dd56ab969d6e7fd741dad684bef4e73d9f68b58ce1e4150d9290d8"
+  },
+  "inference": {
+    "code_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+    "weights_revision": "49b26409ac87b5935539a5d8ffe7f397b720db47",
+    "weights_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+    "config_sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+    "package": "1.0.0",
+    "torch": "2.15.0+cpu",
+    "device": "cpu",
+    "threads": 6,
+    "batch_size": 128,
+    "context_days": 96,
+    "seconds": 5.828000000001339,
+    "input_sha256": "1dac33bcff0c66db3a6f06f72107751af5a57b9250a837da623684e5e7edb77a",
+    "keys_sha256": "8f2a0bea48b79738df67c6413348f728340e3c8da66fc21d2997ea7ee4abca1e",
+    "forecast_sha256": "55c55ebf53418c118bc7a1f94181c75aa104a2e1c1d2d5b5f9460dd0a7f754e0"
+  },
+  "monthly": {
+    "2026-06": {
+      "historical": {
+        "n": 750,
+        "days": 30,
+        "high_n": 13,
+        "high_days": 4,
+        "mae": 4.2597858147731955,
+        "high_bias": -9.62199315113604,
+        "coverage": 0.9453333333333334,
+        "high_coverage": 0.8461538461538461,
+        "high_inside": 11,
+        "above": 3,
+        "below": 38,
+        "high_above": 2,
+        "high_below": 0,
+        "width": 22.760966530680957,
+        "interval_score": 24.423967353341247
+      },
+      "threshold": {
+        "observed": 750,
+        "within": 709,
+        "mae": 4.2597858147731955,
+        "high": 0,
+        "high_dates": 0,
+        "high_within": 0,
+        "high_above": 0,
+        "high_point": 0,
+        "false_high_point": 0
+      }
+    },
+    "2026-07": {
+      "historical": {
+        "n": 775,
+        "days": 31,
+        "high_n": 1,
+        "high_days": 1,
+        "mae": 3.809586800131355,
+        "high_bias": -3.531610567799092,
+        "coverage": 0.9393548387096774,
+        "high_coverage": 1.0,
+        "high_inside": 1,
+        "above": 14,
+        "below": 33,
+        "high_above": 0,
+        "high_below": 0,
+        "width": 18.81320959035425,
+        "interval_score": 20.48468933998573
+      },
+      "threshold": {
+        "observed": 775,
+        "within": 728,
+        "mae": 3.809586800131355,
+        "high": 0,
+        "high_dates": 0,
+        "high_within": 0,
+        "high_above": 0,
+        "high_point": 0,
+        "false_high_point": 0
+      }
+    }
+  },
+  "paired_rows": 1525,
+  "missing_targets": 0,
+  "missing_forecasts": 0,
+  "ledger_sha256": "84ac5d88f4ece2228518d862da1fe021725026a2fbce7b8bd7d5da75ea7927eb"
+}

@@ -11,13 +11,24 @@ class InputIssue(str):
 def budget(text):
     """Return a single spending limit, never a fee or one of several amounts."""
     values=money_amounts(text)
-    unit_price=bool(re.search(r'가구당|대당|개소당|기당|단가|원\s*/\s*(?:가구|대|기|개소)|원씩',text))
+    units=r'(?:가구|대|개소|기|업체|사업장|시설|구간)'
+    unit_price=bool(re.search(rf'{units}\s*당|단가|원\s*/\s*{units}|원씩',text))
     if not unit_price and re.search(r'까지만|한도|상한|최대|만\s*쓰',text):
         support=find_money(text,r'(?:(?:공공\s*)?지원금(?:\s*합계)?|보조금(?:\s*합계)?)')
         if support is not None:return support
+    if len(set(values)) == 1 and not unit_price:
+        prospective = (r'(?:내년|올해|금년|다음\s*해)\s*(?:에\s*쓸\s*)?'
+                       r'(?:대기\s*질\s*|미세먼지\s*|대기오염\s*)?사업\s*비')
+        if not re.search(r'집행(?:액|한)|결산|실지급|국비|도비|시비|군비|구비|자부담', text):
+            if (amount := find_money(text, prospective)) is not None:
+                return amount
+    from .funding_intake import reservations
+
+    if reservations(text):
+        return None
     spending=bool(re.search(r'쓸|쓰(?:려|는|면|고|기|지|겠|느)|투입|지원|배분|사업|계획|정책',text))
     if not spending or unit_price or re.search(r'전기요금|전기료|연료비|운영비|초기비|설치비|민간\s*부담|수입|수익|이자|단가|요금이',text):return None
-    if len(values)==1 and re.search('('+MONEY_NUM+r')\s*원\s*(?:을|를|으로|짜리|까지|이하|만|에|투입|지원)',text):return values[0]
+    if len(values)==1 and re.search('('+MONEY_NUM+r')\s*(?:원|억)\s*(?:을|를|으로|짜리|까지|이하|만|에|투입|지원)',text):return values[0]
     return None
 
 
@@ -53,7 +64,7 @@ def period_issue(text):
 
 
 def budget_reply(text):
-    m=re.fullmatch(r'\s*(?:(?:예산|한도|상한|최대)(?:은|는)?\s*)?('+MONEY_NUM+r')\s*(원|억)\s*(?:으로|로|입니다|이에요|예요|이하|까지)?\s*[.!]?\s*',text)
+    m=re.fullmatch(r'\s*(?:(?:예산|한도|상한|최대)(?:은|는)?\s*)?('+MONEY_NUM+r')\s*(원|억)\s*(?:으로|로|입니다|이에요|이요|예요|요|이하|까지)?\s*[.!]?\s*',text)
     return None if m is None else number_value(m[1])*(100 if m[2]=='억' else 1e-6)
 
 

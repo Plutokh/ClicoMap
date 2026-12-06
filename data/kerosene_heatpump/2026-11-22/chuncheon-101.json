@@ -1,0 +1,34 @@
+{
+  "2023": {
+    "url": "https://www.weather.go.kr/w/weather/land/past-obs/obs-by-element.do?stn=101&yy=2023&obs=07",
+    "sha256": "5bb009e2d4103497fff3eec1fa33b5ee14599f4b3c05c55eb9c5f3cd08d650ef",
+    "present": 365,
+    "missing": 0,
+    "days": [
+      "2023-01-24",
+      "2023-01-25",
+      "2023-12-21",
+      "2023-12-22"
+    ]
+  },
+  "2024": {
+    "url": "https://www.weather.go.kr/w/weather/land/past-obs/obs-by-element.do?stn=101&yy=2024&obs=07",
+    "sha256": "500ea3a09b4efee776f708c8224801aa6d525cd39c3cdb4956452042cdd91ff3",
+    "present": 363,
+    "missing": 3,
+    "days": [
+      "2024-01-23",
+      "2024-01-24"
+    ]
+  },
+  "2025": {
+    "url": "https://www.weather.go.kr/w/weather/land/past-obs/obs-by-element.do?stn=101&yy=2025&obs=07",
+    "sha256": "57b3cfcc3475fbe3357c8e813ee8b91eb51e7eed70218026676f0a77d8e755b4",
+    "present": 362,
+    "missing": 3,
+    "days": [
+      "2025-01-09",
+      "2025-01-10"
+    ]
+  }
+}

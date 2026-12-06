@@ -16,10 +16,28 @@ from uuid import uuid4
 from zoneinfo import ZoneInfo
 import zlib
 
+from clicomap.assistant.conversation_state import PENDING_INPUTS, calculation_source, result_revision
+from clicomap.assistant.policy_assessment_pair_calendar import DRAFT as SHORT_PAIR_CALENDAR_DRAFT
+
 STATE_KEYS = frozenset(('messages','fields','route','clarification','result','revision',
-    'history','question','interpreter','extraction','extraction_history',
-    'pending_recheck','pending_cost','pending_fixed_quantity','explanation','explanation_only_scope',
-    'forecast_context','forecast_policy'))
+    'history','question','interpreter','extraction','extraction_history','calculation_input',
+    'pending_recheck','pending_cost','pending_fixed_quantity',PENDING_INPUTS,SHORT_PAIR_CALENDAR_DRAFT,
+    'explanation','explanation_only_scope',
+    'forecast_context','forecast_policy','result_revision','policy_tradeoff','scope_guidance','history_compare',
+    'input_focus','input_disambiguation','input_questions','cost_period_record','purpose_options','purpose_prompt','purpose_kind','purpose_queue','purpose_order',
+    'purpose_remaining','purpose_unselected','purpose_advance','review_draft',
+    'meeting_brief','source_review','emission_review','emission_intent','comparison_display','calendar_scope',
+    'calendar_effect_draft','calendar_pending_effect','carried_calendar',
+    'traffic_calendar_pending_edit','joint_input_draft','joint_decision_input',
+    'joint_case_draft','joint_case_review','joint_case_history','joint_case_history_draft'))
+
+
+def save_signature(thread, state, reviews):
+    digest = hashlib.sha256()
+    encoder = json.JSONEncoder(ensure_ascii=False, sort_keys=True, allow_nan=False, separators=(',', ':'))
+    for chunk in encoder.iterencode(dict(thread=thread, state=state, reviews=reviews)):
+        digest.update(chunk.encode('utf-8'))
+    return digest.hexdigest()
 
 
 def identifier(value):
@@ -37,9 +55,18 @@ def snapshot(state,reviews,transcript):
     if not isinstance(clean.get('fields'),dict) or type(clean.get('revision')) is not int:
         raise ValueError('대화 기록의 조건을 확인할 수 없습니다.')
     for message in transcript:
-        if set(message)!= {'role','content'} or message['role'] not in ('user','assistant') or not isinstance(message['content'],str):
+        keys=set(message)
+        if (not {'role','content'}<=keys<={'role','content','report_name','is_clarification'}
+                or message['role'] not in ('user','assistant') or not isinstance(message['content'],str)):
             raise ValueError('대화 기록의 문장을 확인할 수 없습니다.')
+        if 'is_clarification' in message and (message['role']!='assistant' or message['is_clarification'] is not True):
+            raise ValueError('대화 기록의 조건 확인 표시를 확인할 수 없습니다.')
+        if 'report_name' in message and (message['role']!='user' or not isinstance(message['report_name'],str)
+                or not 0<len(message['report_name'].strip())<=255):
+            raise ValueError('첨부한 보고서의 이름을 확인할 수 없습니다.')
     result=clean.get('result')
+    if 'result_revision' in clean and (not result or type(clean['result_revision']) is not int or not 0<=clean['result_revision']<=clean['revision']):
+        raise ValueError('계산 결과의 원래 기록을 확인할 수 없습니다.')
     if result:validate_result(result)
     frozen={}
     for key,review in reviews.items():
@@ -100,7 +127,7 @@ class HistoryStore:
         payload=snapshot(state,reviews,transcript)
         title=next((m['content'] for m in transcript if m['role']=='user'),'정책 검토')[:80]
         now=datetime.now(ZoneInfo('Asia/Seoul')).isoformat(timespec='microseconds')
-        records=[(state['revision'],state['result'],True)] if state.get('result') else []
+        records=[(result_revision(state),state['result'],True)] if state.get('result') else []
         records += [(h['revision'],h['result'],False) for h in state.get('history',[])]
         with self._db() as db:
             db.execute('INSERT INTO threads VALUES (?,?,?,?,?,?) ON CONFLICT(owner,id) DO UPDATE SET title=excluded.title,updated=excluded.updated,payload=excluded.payload',
@@ -109,13 +136,19 @@ class HistoryStore:
                 record_id=hashlib.sha256((thread_id+':'+str(revision)+':'+result['seal']).encode()).hexdigest()[:32]
                 review=reviews.get(str(revision))
                 if current:
-                    analysis=deepcopy(payload);analysis['state']['history']=[]
-                    analysis['reviews']={str(revision):deepcopy(review)} if review else {}
+                    analysis=deepcopy(payload)
+                    pinned=state.get('forecast_policy',{}).get('result_revision')
+                    analysis['state']['history']=[h for h in analysis['state'].get('history',[]) if h['revision']==pinned]
+                    analysis['reviews']={key:entry for key,entry in analysis['reviews'].items() if key in (str(revision),str(pinned))}
                 else:
                     from clicomap.assistant.conversation import new_state
                     old=new_state();request=result['adapter_request']
                     old.update(result=deepcopy(result),revision=revision,fields=deepcopy(request['fields']),
                         route='portfolio' if result['kind'] in ('requirements','calendar','capacity') else result['kind'],question=request['question'])
+                    if source := calculation_source(state,result,revision=revision):
+                        old['calculation_input']=deepcopy(source)
+                    if result['kind']=='forecast':
+                        old.update(fields={},forecast_context=dict(topic='daily',**request['fields']))
                     if result['kind']=='forecast_review':
                         fields=request['fields']
                         old.update(route='forecast',fields={},forecast_context=dict(topic='review',region=fields['region'],
@@ -125,6 +158,11 @@ class HistoryStore:
                         if 'review_display' in fields:old['forecast_context']['review_display']=fields['review_display']
                         if fields.get('review_evidence')=='regional6':old['forecast_context']['review_regional_mode']=True
                         if 'review_decision' in fields:old['forecast_context']['review_decision']=deepcopy(fields['review_decision'])
+                        if 'review_policy_replay' in fields:
+                            event=fields['review_decision']
+                            old['forecast_context'].update(topic='policy_replay',replay_fields={**deepcopy(fields['review_policy_replay']),
+                                'region':fields['region'],'window':[fields['review_start'],fields['review_end']],
+                                'clock':deepcopy(fields['input_clock']),'threshold':{k:event[k] for k in ('threshold','operator')}})
                     old['messages']=[dict(role='user',content=request['question']),dict(role='assistant',content=result['summary'])]
                     analysis=dict(state=old,reviews={str(revision):deepcopy(review)} if review else {},transcript=deepcopy(old['messages']))
                 # Never replace an earlier frozen calculation with a later context.
@@ -157,8 +195,9 @@ class HistoryStore:
         if type(offset) is not int or offset<0:raise ValueError('기록 페이지를 확인해 주세요.')
         with self._db() as db:
             self._scope_cache(db,owner)
-            return [dict(r) for r in db.execute('SELECT a.id,a.thread_id,a.title,a.saved,a.revision,t.title AS question,s.label AS scope FROM analyses a JOIN threads t ON a.owner=t.owner AND a.thread_id=t.id LEFT JOIN analysis_scopes s ON a.owner=s.owner AND a.id=s.id WHERE a.owner=? AND (a.title LIKE ? OR t.title LIKE ? OR s.label LIKE ?) ORDER BY a.saved DESC,a.revision DESC LIMIT 100 OFFSET ?',
-                (owner,'%'+query+'%','%'+query+'%','%'+query+'%',offset))]
+            pattern='%'+query+'%'
+            return [dict(r) for r in db.execute('SELECT a.id,a.thread_id,a.title,a.saved,a.revision,t.title AS question,s.label AS scope FROM analyses a JOIN threads t ON a.owner=t.owner AND a.thread_id=t.id LEFT JOIN analysis_scopes s ON a.owner=s.owner AND a.id=s.id WHERE a.owner=? AND (a.title LIKE ? OR t.title LIKE ? OR s.label LIKE ? OR substr(a.saved,1,10) LIKE ?) ORDER BY a.saved DESC,a.revision DESC LIMIT 100 OFFSET ?',
+                (owner,pattern,pattern,pattern,pattern,offset))]
 
     def load(self,owner,record_id,*,analysis=False):
         identifier(owner);identifier(record_id)
@@ -168,6 +207,24 @@ class HistoryStore:
         if row is None:raise ValueError('이 브라우저에서 열 수 있는 기록이 없습니다.')
         value=_unpack(row['payload'])
         return snapshot(value['state'],value['reviews'],value['transcript'])
+
+    def load_saved_result(self,owner,record_id):
+        """Read a frozen comparison result even if its original package was superseded."""
+        from clicomap.planning.documents import fingerprint
+
+        identifier(owner);identifier(record_id)
+        with self._db() as db:
+            row=db.execute('SELECT thread_id,revision,payload FROM analyses WHERE owner=? AND id=?',(owner,record_id)).fetchone()
+        if row is None:
+            raise ValueError('이 브라우저에서 열 수 있는 기록이 없습니다.')
+        state=_unpack(row['payload'])['state']
+        result=state['result']
+        seal=result['seal']
+        expected_id=hashlib.sha256((row['thread_id']+':'+str(row['revision'])+':'+seal).encode()).hexdigest()[:32]
+        if (result_revision(state)!=row['revision'] or expected_id!=record_id
+                or fingerprint({key:value for key,value in result.items() if key!='seal'})!=seal):
+            raise ValueError('보관한 분석의 지문을 확인할 수 없습니다.')
+        return result
 
 
 def browser_profile():

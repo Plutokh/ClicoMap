@@ -14,6 +14,8 @@ def test_comparison_discloses_mean_error_gain_and_high_event_loss_together():
 
 def test_full_period_only_comparison_preserves_default_outlook_and_hides_unused_season():
     app=AppTest.from_string("from clicomap.dashboard.next_day_pm import render\nrender([{'code':'11680','name':'서울 강남구'}])").run(timeout=30)
+    assert not any(widget.key=='outlook_compare_view' for widget in app.selectbox)
+    app.toggle(key='outlook_open_models').set_value(True).run(timeout=30)
     app.selectbox(key='outlook_compare_view').set_value('경량 관측모형').run(timeout=30)
     app.selectbox(key='outlook_compare_period').set_value('2026년 5~10월 · 서울 잠정자료').run(timeout=30)
     assert not app.exception and not any(s.key=='outlook_seoul_season' for s in app.selectbox)

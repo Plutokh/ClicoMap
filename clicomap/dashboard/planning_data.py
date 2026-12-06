@@ -1,4 +1,7 @@
 """Revision-aware UI caches over explicit, read-only product data paths."""
+import gzip
+import json
+
 import pandas as pd
 import streamlit as st
 from clicomap.data_access.paths import DataPaths
@@ -32,6 +35,43 @@ def load_geography():
 @st.cache_data(max_entries=2, show_spinner=False)
 def _load_geography(revision):
     return inputs.read_geography(revision[0])
+
+
+def display_boundary_revisions():
+    reference = DataPaths.from_environment().boundary
+    return file_revision(reference), file_revision(reference.with_name('sgg-display-2025.geojson.gz'))
+
+
+@st.cache_data(max_entries=2,show_spinner=False)
+def _read_display_boundaries(revision):
+    import geopandas as gpd
+
+    with gzip.open(revision[0],'rt',encoding='utf-8') as stream:
+        document = json.load(stream)
+    geometry = gpd.GeoDataFrame.from_features(document['features'],crs=4326).set_index('sgg_code')
+    if (geometry.empty or not geometry.index.is_unique or geometry.geometry.is_empty.any() or not geometry.geometry.is_valid.all()
+            or not geometry.geom_type.isin(('Polygon','MultiPolygon')).all()):
+        raise ValueError('Invalid display geometry')
+    return geometry,document['source']
+
+
+def display_geography(geography=None, *, revisions=None):
+    """Use fine boundaries with the same regional identifiers and labels as the model."""
+    reference, display = revisions or display_boundary_revisions()
+    base = _load_geography(reference) if geography is None else geography
+    if display[1] is not None:
+        try:
+            detailed, source = _read_display_boundaries(display)
+            if set(detailed.index) == set(base.sgg_code):
+                ordered = detailed.loc[base.sgg_code,'geometry'].to_crs(base.crs)
+                return base.set_geometry(ordered.set_axis(base.index)), source
+        except (OSError,ValueError,KeyError,TypeError):
+            pass
+    return base, None
+
+
+def boundary_credit(source):
+    return '[경계 · 국가데이터처 SGIS '+source['reference_date']+']('+source['catalog']+')' if source else ''
 
 
 def load_inputs():

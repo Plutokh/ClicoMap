@@ -92,10 +92,12 @@ def build(region,start,end,question,*,input_clock,focus=None,display_intent='acc
 
 
 def validate_result(result):
+    from .forecast_review_change import restore
+
     d=result['document']
     if d.get('version')!=VERSION:raise ValueError('자료 시점 비교 버전이 다릅니다.')
     expected=build(d['region'],d['start'],d['end'],result['adapter_request']['question'],input_clock=d['input_clock'],focus=d['focus'],display_intent=d['display_intent'])
-    if result!=expected:raise ValueError('자료 시점·원시 예측·보정·표시 점수가 일치하지 않습니다.')
+    if result!=restore(expected,d):raise ValueError('자료 시점·원시 예측·보정·표시 점수가 일치하지 않습니다.')
     return result
 
 

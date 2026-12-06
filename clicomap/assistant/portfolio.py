@@ -5,6 +5,7 @@ import math
 import re
 
 from .portfolio_parse import CONFIRM,MENU
+from .target_basis import legacy_average_rates,legacy_effective_minima
 
 COST_INPUTS={'investment','operating','savings','industrial_investment','industrial_operating','industrial_savings','discount_pct','price_year','tariff','unit_support_krw'}
 
@@ -47,7 +48,7 @@ def _portfolio_v1(fields,resources,question,today):
     from .conversation_models import NeedInput,_envelope,_input,_metric
     from .conversation_parse import SPECIES_KEYS,RATE_FIELDS
     from clicomap.planning.policy_portfolio import assess
-    from clicomap.reporting.policy_portfolio import summary,plan_rows,effect_rows
+    from clicomap.reporting.policy_portfolio import annual_goal_note,summary,plan_rows,effect_rows
     f=deepcopy(fields)
     material=resources.get('portfolio')
     if material is None:raise NeedInput('실행 정책의 공개 근거를 읽지 못했습니다. 자료를 준비한 뒤 다시 검토해 주세요.')
@@ -75,9 +76,10 @@ def _portfolio_v1(fields,resources,question,today):
         raise NeedInput('실행 대수와 예산을 자동 연결한 후보는 현재 대형 경유버스 PM·NOx 장치와 가정용 LNG 보일러 지원입니다. 말씀하신 다른 정책은 이 조합의 계산 후보로 대체하지 않습니다. 연결된 후보로 범위를 정해 검토할까요?',
             [MENU],reason='조사한47개 경로와 자동 계산할 실행 후보를 구분합니다.')
     goal=f.get('portfolio_goal') or f.get('primary_pollutant')
+    averages=legacy_average_rates(f)
     if goal is None:
         if f.get('objective')=='min_cost':
-            declared=[s for s,key in SPECIES_KEYS.items() if f.get(key+'_minimum_tonnes') is not None]
+            declared=[s for s,key in SPECIES_KEYS.items() if f.get(key+'_minimum_tonnes') is not None or s in averages]
             if len(declared)==1:goal=declared[0]
     if goal is None:
         raise NeedInput('무엇을 우선해서 줄일까요? NOx와 직접 PM2.5의 순위는 다를 수 있습니다.',
@@ -104,6 +106,7 @@ def _portfolio_v1(fields,resources,question,today):
     if f.get('minimum_tonnes') is not None:
         if goal=='tradeoffs':raise NeedInput('최소 감축 목표는 어느 물질인가요? 예: NOx 최소0.1톤 또는 PM2.5 최소0.01톤.')
         minima[goal]=float(f['minimum_tonnes'])
+    minima=legacy_effective_minima(f,int(years),minima)
     mode=f.get('objective','max_reduction')
     if mode=='min_unit_cost':raise NeedInput('현재 자동 조합은 예산 내 최대 감축 또는 정해진 목표의 최소 공공지원금을 계산합니다. 어느 기준으로 볼까요?',
         ['NOx 감축량 최대','직접 PM2.5 감축량 최대','최소비용 목표를 입력할게요'])
@@ -131,7 +134,9 @@ def _portfolio_v1(fields,resources,question,today):
     for action in doc['unit_response']['actions']:
         inputs.extend([_input(action['name']+' 상한',action['capacity'],'대',action['capacity_basis']),
             _input(action['name']+' 계획 지원예약액',action['public_cost_krw'],'원/대','공개표를 적용한 설계 지원단가 · 실제 지급액 아님')])
-    inputs.extend(_input(s+' 최소 순감축 목표',v,'t','사용자 동시 제약') for s,v in minima.items())
+    inputs.extend(_input(s+' 연평균 최소 순감축 목표',v*1000,'kg/년','사용자 동시 제약') for s,v in averages.items())
+    inputs.extend(_input(s+' 최소 순감축 목표',v,'t','연평균 목표의 평가기간 환산' if s in averages else '사용자 동시 제약')
+                  for s,v in minima.items())
     if f.get('cost_detail')=='total_project_breakdown':
         inputs.append(_input('총사업비 별도 표시 요청','설치·민간부담·전체 운영비 추가 자료 필요','','미확보 · 공공지원 한도와 구분','지원금 한도를 총사업비 한도로 바꾸지 않음'))
     stages=[dict(stage='emissions',status='partial',reason='실행량×공개 물리계수·시험조건; 미평가 물질과 입경 한계 보존')]
@@ -143,12 +148,24 @@ def _portfolio_v1(fields,resources,question,today):
     if selected:
         best=selected[0];metrics.extend([_metric('우선안 지원예약액',best['public_cost_krw'],'원'),
             _metric('우선안 '+doc['primary_pollutant']+' 최소 경우',best['minimum_reductions'][doc['primary_pollutant']],'t','명시한 속도 경우 중 최소 · 통계적 하한 아님')])
-    return _envelope('portfolio','예산별 실행 정책·조합 검토',summary(doc),metrics,effect_rows(doc),inputs,doc,doc['conditions'],
+        metrics.extend(_metric(s+' 조건부 연평균 순감축',value*1000/years,'kg/년','같은 제한 시나리오의 평가기간 누적값 ÷ 평가 연수')
+                       for s in averages if (value:=best['minimum_reductions'].get(s)) is not None)
+    return _envelope('portfolio','예산별 실행 정책·조합 검토',summary(doc)+annual_goal_note(averages,int(years),minima),metrics,effect_rows(doc),inputs,doc,doc['conditions'],
         adapter_request=dict(fields=deepcopy(fields),question=question,today=today),
         tables={'실행 정책 비교':plan_rows(doc)},stages=stages)
 
 
 def portfolio(fields,resources,question,today):
+    if legacy_average_rates(fields):
+        from .conversation_models import NeedInput
+        from .feasibility_intake import INTENT
+
+        if (fields.get('quantity_mode')=='support_count_v1' or fields.get('feasibility_mode')==INTENT
+                or fields.get('inventory_proxy_basis') or fields.get('calendar_mode') or fields.get('funding_mode')
+                or fields.get('execution_mode')=='fixed'):
+            raise NeedInput('현재 선택한 실행 경로에서는 연평균 목표를 제약으로 적용하는 계산을 확인할 수 없습니다. '
+                            '공공지원금 조합 최적화로 검토할지, 이 경로에 적용할 평가기간 누적 목표를 알려주세요.',
+                            reason='확인한 연평균 목표는 입력표에 보관합니다.')
     if fields.get('quantity_mode')=='support_count_v1':
         from .support_capacity import evaluate
         return evaluate(fields,resources,question,today)
