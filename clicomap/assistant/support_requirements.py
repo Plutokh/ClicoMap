@@ -2,6 +2,7 @@
 from copy import deepcopy
 import math
 from .portfolio_parse import CONFIRM
+from .target_basis import legacy_average_rates,legacy_effective_minima
 
 
 def evaluate(fields,resources,question,today):
@@ -10,6 +11,7 @@ def evaluate(fields,resources,question,today):
     from .portfolio import _check_policy_scope,_check_cost_inputs
     from clicomap.planning.support_requirements import assess,unit_response
     from clicomap.reporting.support_requirements import summary,plans,effects
+    from clicomap.reporting.policy_portfolio import annual_goal_note
     f=deepcopy(fields);_check_policy_scope(f,question);_check_cost_inputs(f)
     if not resources.get('portfolio'):raise NeedInput('실행 단위의 공개 근거를 읽지 못했습니다.')
     if not f.get('region'):raise NeedInput('어느 시도·시군구의 필요한 지원규모를 검토할까요?',['서울 강남구','울산 남구'])
@@ -21,9 +23,12 @@ def evaluate(fields,resources,question,today):
     if f.get('boiler_applicants') is not None and f.get('uptake_basis')!='confirmed_execution':
         raise NeedInput('신청 가구 수와 실제 지원·시공 가능한 상한을 구분해야 합니다. 지원 적격 보일러의 최대 대수를 알려주세요.',field='boiler_capacity')
     minima={s:float(f[k+'_minimum_tonnes']) for s,k in SPECIES_KEYS.items() if f.get(k+'_minimum_tonnes') is not None}
-    goal=f.get('portfolio_goal') or f.get('primary_pollutant') or (next(iter(minima)) if len(minima)==1 else None)
+    averages=legacy_average_rates(f)
+    named=minima.keys()|averages.keys()
+    goal=f.get('portfolio_goal') or f.get('primary_pollutant') or (next(iter(named)) if len(named)==1 else None)
     if goal not in SPECIES_KEYS:raise NeedInput('필요 지원규모를 비교할 우선 물질을 알려주세요. 물질별 톤수를 임의로 합산하지 않습니다.',['NOx 우선','직접 PM2.5 우선'])
     if f.get('minimum_tonnes') is not None:minima[goal]=float(f['minimum_tonnes'])
+    minima=legacy_effective_minima(f,int(f['years']),minima)
     if not minima:raise NeedInput('목표 물질과 최소 감축량을 함께 알려주세요. 예: NOx 최소100kg.')
     if f.get('capacity_mode')=='site' and (f.get('bus_capacity') is None or f.get('boiler_capacity') is None):
         raise NeedInput('현장 지원·시공 상한을 알려주세요. 예: 버스 최대3대, 보일러 최대60대. 해당 대상이 없으면0대라고 적어주세요.')
@@ -52,7 +57,9 @@ def evaluate(fields,resources,question,today):
     inputs=[_input('지역',request['region_name']),_input('평가 시작일',request['start'],'','질문 입력 또는 계산일을 출발점으로 둔 가정'),
         _input('평가기간',request['years'],'년'),_input('공공지원 예산 상한',request['budget_krw'],'원','미입력 시 필요한 지원규모를 상한 없이 역산'),
         _input('역산 범위','연결한 기술·단가 안의 필요 대수','','관내 재고·실행적격 미검증 · 전체 정책 최적해 아님')]
-    inputs.extend(_input(s+' 최소 순감축 목표',v,'t','사용자 동시 제약') for s,v in minima.items())
+    inputs.extend(_input(s+' 연평균 최소 순감축 목표',v*1000,'kg/년','사용자 동시 제약') for s,v in averages.items())
+    inputs.extend(_input(s+' 최소 순감축 목표',v,'t','연평균 목표의 평가기간 환산' if s in averages else '사용자 동시 제약')
+                  for s,v in minima.items())
     for a in doc['unit_response']['actions']:inputs.extend([_input(a['name']+' 지원예약액 단가',a['public_cost_krw'],'원/대','공개 지원표 · 실제 설치·운영 총비용 아님'),_input(a['name']+' 현장 상한',a['capacity'],'대',a['capacity_basis'])])
     resolved=doc['unit_response']['resolved']
     inputs.extend([_input('설치 준비기간',request['lead_days'],'일','사용자 입력 또는30일 검토 가정'),
@@ -65,6 +72,9 @@ def evaluate(fields,resources,question,today):
     if f.get('cost_detail'):inputs.append(_input('총사업비 별도 표시 요청','실제 설치·민간부담·전체 운영비 자료 필요','','지원금 역산과 구분'))
     metrics=[_metric('필요 지원규모 산정',doc['status'],'','근거·물량·예산 범위의 판정')]
     if selected:metrics=[_metric('최소 필요 지원예약액',selected['public_cost_krw'],'원','계산 가능한 연결 후보·설계 시나리오 안의 최소값; 전체 사업비 아님')]
+    if selected:
+        metrics.extend(_metric(s+' 조건부 연평균 순감축',value*1000/f['years'],'kg/년','같은 제한 시나리오의 평가기간 누적값 ÷ 평가 연수')
+                       for s in averages if (value:=selected['minimum_reductions'].get(s)) is not None)
     if doc['budget_gap_krw'] is not None:metrics.append(_metric('입력 예산 대비 부족액',doc['budget_gap_krw'],'원','필요 지원예약액과 선언한 상한 비교'))
-    return _envelope('requirements','감축 목표의 필요 공공지원규모',summary(doc),metrics,effects(doc),inputs,doc,doc['conditions'],
+    return _envelope('requirements','감축 목표의 필요 공공지원규모',summary(doc)+annual_goal_note(averages,int(f['years']),minima),metrics,effects(doc),inputs,doc,doc['conditions'],
         adapter_request=dict(fields=deepcopy(fields),question=question,today=today),tables={'단일·복합 필요 규모':plans(doc)})

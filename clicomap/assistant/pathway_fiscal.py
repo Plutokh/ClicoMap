@@ -1,4 +1,6 @@
 """Quoted fiscal limits: distinct from total cash and physical response."""
+from .conversation_state import archive_result
+
 from copy import deepcopy
 import re
 from .extraction_grounding import MONEY_NUM,number_value
@@ -92,7 +94,7 @@ def try_respond(state,text):
     for key,op in incoming.items():
         unresolved.pop(key,None);unresolved.pop(('policy_cap:' if op['field']=='policy_cap' else 'fixed_cost:')+op['policy'],None)
     unresolved.update(issues)
-    if state.get('result'):s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=state['result'])])[-10:]
+    archive_result(s)
     s['result']=None
     try:
         if unresolved:raise ValueError(next(iter(unresolved.values()))['prompt'])

@@ -5,6 +5,18 @@ from clicomap.planning.forecast_review_focus import METHODS,label
 def metric(name,value,unit,basis):return dict(label=name,value=value,unit=unit,basis=basis)
 
 
+def criteria_label(document):
+    focus=document.get('focus')
+    if not focus:
+        return '전체 유효 관측'
+    use_label=label
+    if document['version']=='question_forecast_review_v3':
+        from clicomap.planning.forecast_input_clock_focus import label as use_label
+    elif document['version']=='question_forecast_review_v4':
+        from clicomap.planning.regional_forecast_focus import label as use_label
+    return use_label(focus)
+
+
 def legacy(doc):
     base=next(s for s in doc['scores'] if s['model']=='hybrid_cqr' and s['subset']=='all')
     summary=f"{doc['region_name']} {doc['start']}~{doc['end']} 학습·보정 밖 과거 비교 {doc['pairs']:,}개 지역·일입니다. 기존 중심·보정 범위의 평균 절대오차 {base['mae']:.2f}µg/m³, 실제 포함률 {base['coverage']:.1%}입니다. 이미 평가한 기간의 후향 검토이며 현재 예보·정책효과 검증이 아닙니다."

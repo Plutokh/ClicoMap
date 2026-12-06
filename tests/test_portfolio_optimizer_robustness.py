@@ -14,13 +14,13 @@ from clicomap.data_access.policy_portfolio import load_portfolio
 from portfolio_support import request
 
 
-def oracle(actions,cases,*,budget,primary='NOx',minimum=None,pools=None,max_policies=None,min_policies=0,allowed=None,min_cost=False):
+def oracle(actions,cases,*,budget,primary='NOx',minimum=None,pools=None,max_policies=None,min_policies=0,allowed=None,min_cost=False,spend_floor=0):
     minimum=minimum or {};pools=pools or {};needed={primary,*minimum}
     feasible=[];n=len(actions)
     for q in product(*(range(a['capacity']+1) for a in actions)):
         used=[a for a,value in zip(actions,q) if value]
         cost=sum(value*a['public_cost_krw'] for a,value in zip(actions,q))
-        if cost>budget or not min_policies<=len(used)<=(n if max_policies is None else max_policies):continue
+        if not spend_floor<=cost<=budget or not min_policies<=len(used)<=(n if max_policies is None else max_policies):continue
         if allowed is not None and any(a['id'] not in allowed for a in used):continue
         if any(sum(value for a,value in zip(actions,q) if a.get('pool')==pool)>cap for pool,cap in pools.items()):continue
         if any(a['effects_kg'][case].get(s) is None for a in used for case in cases for s in needed):continue
@@ -33,9 +33,9 @@ def oracle(actions,cases,*,budget,primary='NOx',minimum=None,pools=None,max_poli
     return min(feasible,key=lambda row:row[0]) if feasible else None
 
 
-def compare(actions,cases,*,budget,primary='NOx',minimum=None,pools=None,max_policies=None,min_policies=0,allowed=None,min_cost=False):
-    expected=oracle(actions,cases,budget=budget,primary=primary,minimum=minimum,pools=pools,max_policies=max_policies,min_policies=min_policies,allowed=allowed,min_cost=min_cost)
-    actual=solve(actions,cases,budget_krw=budget,primary=primary,minimum_kg=minimum,pool_caps=pools,max_policies=max_policies,min_policies=min_policies,allowed=allowed,minimize_cost=min_cost)
+def compare(actions,cases,*,budget,primary='NOx',minimum=None,pools=None,max_policies=None,min_policies=0,allowed=None,min_cost=False,spend_floor=0):
+    expected=oracle(actions,cases,budget=budget,primary=primary,minimum=minimum,pools=pools,max_policies=max_policies,min_policies=min_policies,allowed=allowed,min_cost=min_cost,spend_floor=spend_floor)
+    actual=solve(actions,cases,budget_krw=budget,primary=primary,minimum_kg=minimum,pool_caps=pools,max_policies=max_policies,min_policies=min_policies,allowed=allowed,minimize_cost=min_cost,minimum_spend_krw=spend_floor)
     assert actual['feasible']==(expected is not None)
     if expected:
         assert actual['public_cost_krw']==expected[2]
@@ -43,10 +43,18 @@ def compare(actions,cases,*,budget,primary='NOx',minimum=None,pools=None,max_pol
         assert actual['worst_primary_kg']==expected[3]
         n=len(actions)
         assert sum(value*(n+i+2) for i,value in enumerate(actual['quantities']))==expected[0][2]
-        assert actual['public_cost_krw']<=budget
+        assert spend_floor<=actual['public_cost_krw']<=budget
         for case in cases:
             for s,target in (minimum or {}).items():assert actual['effects_kg'][case][s]>=target
     return actual
+
+
+@pytest.mark.parametrize(('minimum','maximum','total'),[(200,200,200),(201,220,220),(201,219,None),(221,220,None)])
+def test_spending_floor_uses_exact_integer_price_grid(minimum,maximum,total):
+    actions=[dict(id='a',capacity=4,public_cost_krw=100,effects_kg={'base':{'NOx':10}}),
+             dict(id='b',capacity=4,public_cost_krw=60,effects_kg={'base':{'NOx':4}})]
+    actual=compare(actions,['base'],budget=maximum,spend_floor=minimum,min_cost=True)
+    assert actual.get('public_cost_krw')==total
 
 
 @pytest.mark.parametrize('scale',[1e-12,1e-6,1.,1e6])

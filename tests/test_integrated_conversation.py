@@ -13,6 +13,11 @@ from clicomap.assistant.conversation_models import validate_result,_comparison_v
 from clicomap.scenarios.emission_inventory import SPECIES
 
 REGIONS=[dict(code='11680',name='서울특별시 강남구')]
+SHORT_PAIR = ('서울 강남구입니다. 이틀 동안 운행제한과 사업장 가동조정을 비교하려고 합니다. '
+              '예산 1,500만원에서 직접 PM2.5와 NOx를 같이 보고 싶어요.')
+ACTIVITY = '차량 활동량 20% 감소, 사업장 활동량 10% 감소로 가정해 주세요.'
+COSTS = ('차량 초기비 800만원, 일당 운영비 100만원, 일당 절감액 0원; '
+         '사업장 초기비 1200만원, 일당 운영비 200만원, 일당 절감액 0원.')
 
 
 def resources():
@@ -36,6 +41,94 @@ def test_candidate_scoped_species_are_not_copied_to_another_policy_or_voc_model(
     assert fields['vehicle_nox_pct']==10 and fields['vehicle_sox_pct']==5 and fields['vehicle_voc_pct']==8
     assert fields['industrial_nox_pct']==20 and fields['industrial_sox_pct']==-2
     assert 'voc_pct' not in fields and 'reduction_pct' not in fields
+
+
+def test_short_pair_edits_keep_costs_pollutants_and_common_limit_separate():
+    from clicomap.reporting.calculation_record import build
+
+    r=resources()
+    first=ask(None,SHORT_PAIR,r)
+    assert not first['result'] and 'PM2.5, NOx' in first['clarification']['prompt']
+    changed=ask(first,'기간만 사흘로 바꿔주세요.',r)
+    assert changed['fields']['days']==3 and '1,500만원' in changed['clarification']['prompt']
+    partial=ask(changed,ACTIVITY,r)
+    assert all(row['budget_status']=='unknown' for row in partial['result']['document']['candidates'])
+    full=ask(partial,COSTS,r)
+    result=full['result']; validate_result(result)
+    doc=result['document']
+    assert [row['gross_cost_million'] for row in doc['candidates']]==[11,18]
+    assert [row['budget_status'] for row in doc['candidates']]==['pass','fail']
+    assert [row['reductions']['PM2.5'] for row in doc['candidates']]==pytest.approx([.6,.9])
+    inputs,steps,outputs=build(result)
+    assert any('3 ÷ 365' in step.expression for step in steps)
+    assert any(step.expression=='1,200 + 200 × 3' and step.analysis_value=='1,800 만원' for step in steps)
+    assert all(tuple(row.label for row in col)==tuple(row.label for row in inputs) for col in (steps,outputs))
+    assert any('1,500만원' in row.expression for row in inputs)
+    assert any('1,800만원 · 미충족' in item.expression for item in outputs)
+    check=ask(full,'두 대안에 비용을 동일하게 넣었는지 검토해주세요.',r)
+    assert check['result']==result and check['result_revision']==full['revision']
+    assert '입력 금액에 차이' in check['messages'][-1]['content']
+    removed=ask(check,'차량은 빼고 사업장만 남겨주세요.',r)
+    reduced=removed['result']['document']
+    assert reduced['request']['days']==3 and reduced['request']['budget_million']==15
+    assert [row['id'] for row in reduced['candidates']]==['baseline','industrial_operation']
+    assert reduced['candidates'][1]['gross_cost_million']==18
+    inspection=ask(removed,'어떤 조건이 이전 계산과 달라졌는지 보여주세요.',r)
+    assert '없음 → 차량 운행제한' in inspection['messages'][-1]['content']
+    assert inspection['result_revision']==removed['revision']
+    restored=ask(inspection,'차량도 다시 포함해주세요.',r)
+    assert [row['gross_cost_million'] for row in restored['result']['document']['candidates']]==[11,18]
+
+
+def test_short_pair_identifies_missing_cost_or_absent_comparison_without_inventing_input():
+    r=resources()
+    lead='서울 강남구입니다. 이틀 동안 운행제한과 사업장 가동조정을 비교하려고 합니다. '
+    pending=ask(None,lead+'차량은 빼고 사업장만 남기면 기존 기간과 예산을 유지해 다시 계산할 수 있나요?',r)
+    assert pending['route']=='comparison' and pending['fields']['days']==2
+    assert pending['fields']['excluded_policies']=='vehicle_restriction'
+    assert '예산을 알려주세요' in pending['messages'][-1]['content']
+    check=ask(None,lead+'두 대안에 비용을 동일하게 넣었는지 검토해주세요.',r)
+    assert check['result'] is None and '초기비 미입력' in check['messages'][-1]['content']
+    changed=ask(None,lead+'어떤 조건이 이전 계산과 달라졌는지 보여주세요.',r)
+    assert changed['result'] is None and '이전 단기 정책 계산이 이 대화에 없습니다' in changed['messages'][-1]['content']
+    linked=ask(ask(None,SHORT_PAIR,r),ACTIVITY,r)
+    unknown=ask(linked,'차량 운영비 200만원.',r)
+    assert '하루당 얼마' in unknown['clarification']['prompt'] and 'operating' not in unknown['fields']
+
+
+def test_short_pair_rejected_provider_keeps_the_last_verified_calculation(monkeypatch):
+    from clicomap.assistant import provider, source_selection
+
+    r=resources(); previous=ask(ask(None,SHORT_PAIR,r),ACTIVITY,r)
+    def reject(*args, **kwargs):
+        raise provider.ProviderError('schema_mismatch')
+    monkeypatch.setattr(source_selection,'select',reject)
+    config=provider.Connection('https://api.groq.com/openai/v1','example-model','test')
+    rejected=respond(previous,'기간만 사흘로 바꿔주세요.',r,today='2026-10-27',use_llm=True,config=config)
+    assert rejected['result_revision']==previous['revision'] and rejected['result']==previous['result']
+    assert rejected['fields']==previous['fields'] and rejected['extraction']['interpreter']=='llm_rejected'
+
+
+def test_short_pair_real_style_cost_extraction_replays_through_analysis_provenance(monkeypatch):
+    from clicomap.assistant import provider
+    from clicomap.assistant.extraction_grounding import grounded_numeric
+    from clicomap.assistant.interpretation import create, validate
+    from clicomap.assistant.short_comparison import owned_costs
+
+    r=resources()
+    previous=ask(ask(None,SHORT_PAIR,r),ACTIVITY,r)
+    def confirmed(_prompt,payload,_schema,**_):
+        return {'input_ids':[row['id'] for row in payload['source_inputs']]}
+    monkeypatch.setattr(provider,'request_json',confirmed)
+    config=provider.Connection('https://api.groq.com/openai/v1','example-model','test')
+    full=respond(previous,COSTS,r,today='2026-10-27',use_llm=True,config=config)
+    assert full['interpreter']=='compatible_llm'
+    result=full['result']
+    lineage=create(result,full['extraction'])
+    assert validate(lineage,result)==lineage
+    figures,_=owned_costs(COSTS)
+    assert grounded_numeric('industrial_operating',2,figures['industrial_operating'][1],COSTS)
+    assert not grounded_numeric('industrial_operating',1,figures['operating'][1],COSTS)
 
 
 def test_a_secondary_constraint_does_not_create_an_unrequested_primary_constraint():

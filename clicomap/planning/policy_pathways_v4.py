@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 from scipy.optimize import Bounds,LinearConstraint,milp
+from .native_milp import run_milp
 
 from . import policy_pathways as v1
 from . import policy_pathways_v2 as v2
@@ -23,7 +24,7 @@ LIMITS=[*v3.LIMITS,
 
 
 def _run(rows,obj,bounds,integer):
-    return milp(np.asarray(obj),integrality=np.asarray(integer),bounds=Bounds(*np.asarray(bounds).T),
+    return run_milp(milp,np.asarray(obj),integrality=np.asarray(integer),bounds=Bounds(*np.asarray(bounds).T),
                 constraints=LinearConstraint(rows.matrix(),np.asarray(rows.low),np.asarray(rows.high)),
                 options={'time_limit':15.,'mip_rel_gap':0.})
 

@@ -1,0 +1,9 @@
+{
+  "purpose": "Temporally independent PM2.5 validation outside Seoul after the national Jan–Apr 2026 benchmark",
+  "dates": ["2026-05-01", "2026-07-31"],
+  "districts": {"41115": "경기 수원시 팔달구", "47130": "경북 경주시"},
+  "selection": "Choose a locality covered by each verified winter and spring notice before reading any May–July targets. These two locations are case cohorts, with no claim of national representativeness.",
+  "target": "All identified official urban AirKorea stations in each district. A station-day needs at least 18 valid hourly PM2.5 values. Average the eligible station-day observations equally, following the prior national normalization. Preserve unknown or absent values and station counts. Require consistent archive network and boundary matching before using a target.",
+  "replay": "Same frozen district model, prior feature cutoffs, training selection and Timestral weights; same-hour/day boundaries in KST and ERA5 grid weighting. Confirm archived Jan–Apr center and May 1 no-leak interval parity before scoring. The model process receives only past inputs.",
+  "metrics": "Coverage and absolute error for every matched district-day; high count, hits, above upper and threshold detections for >35 µg/m³. Any zero high count leaves high-episode performance unassessed for the given period."
+}

@@ -1,0 +1,18 @@
+{
+  "case": "seoul_green_zone_weather",
+  "districts": ["11110", "11140"],
+  "features": {
+    "temperature_2m_c": "identity",
+    "wind_speed_mean_ms": "identity",
+    "u10_ms": "identity",
+    "v10_ms": "identity",
+    "precipitation_mm": "log1p",
+    "pblh_m": "log1p"
+  },
+  "caliper_rms_sd": 1.0,
+  "minimum_pairs_per_phase": 14,
+  "matching": "Pool the two years' before and placebo days for feature standard deviations. Compare dates within each phase and weekday/weekend type across 2018 and 2019. With the standardized RMS distance caliper, maximize the number of one-to-one pairs, then minimize total distance. Match without observing outcomes. For each outcome and region, retain only pairs with complete observations on both sides and do not rematch.",
+  "weather_gate": "Use the arithmetic mean of two equally weighted districts with finite values, 24 valid KST hours, and no interpolation. Apply feature transforms after spatial aggregation.",
+  "aggregation": "Report before-to-after differences in group means for air and percentage changes for traffic, minus the comparison group's difference, then minus the corresponding 2018 differential. Repeat the calculation with placebo and before phases. Report pair counts and covariate distance even where no contrast is computed.",
+  "interpretation": "Retrospective sensitivity to the set of dates used. ERA5 reanalysis is a modeled weather estimate. Weather matching can alter the sample and does not remove unmeasured confounding or identify a policy effect."
+}

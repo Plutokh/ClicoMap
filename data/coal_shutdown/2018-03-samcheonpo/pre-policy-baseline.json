@@ -1,0 +1,119 @@
+{
+  "version": "shutdown-2018-pre-policy-baseline-v1",
+  "baseline_fit": [
+    [
+      "2018-01-01",
+      "2018-01-31"
+    ],
+    [
+      "2018-02-01",
+      "2018-02-28"
+    ]
+  ],
+  "applied_fit": [
+    "2018-03-01",
+    "2018-04-30"
+  ],
+  "applied_holdout": [
+    "2018-05-01",
+    "2018-06-30"
+  ],
+  "cases": {
+    "boryeong": {
+      "baseline_observation_days": 47,
+      "calibration_days": 61,
+      "wind_full_exposure_shift": -19.742552275027034,
+      "outside_baseline_range_days": 54,
+      "holdout": {
+        "days": 54,
+        "mae": {
+          "without": 21.14084458580412,
+          "fixed": 8.207724237887723,
+          "wind_adjusted": 16.289716381883792
+        },
+        "observed_minus_model_mean": {
+          "without": -21.14084458580412,
+          "fixed": -6.224646579330461,
+          "wind_adjusted": -15.717736090503479
+        }
+      },
+      "wind_error_change_interval": [
+        -6.400050295388357,
+        -3.5604391802368585
+      ],
+      "downwind": {
+        "isd": {
+          "baseline_days": 15,
+          "calibration_days": 7,
+          "holdout_days": 2,
+          "mae": {
+            "without": 1.4999999999999991,
+            "adjusted": 2.297619047142856
+          }
+        },
+        "era5": {
+          "baseline_days": 37,
+          "calibration_days": 17,
+          "holdout_days": 20,
+          "mae": {
+            "without": 5.681691945959459,
+            "adjusted": 5.376391386499999
+          }
+        }
+      },
+      "input_sha256": {
+        "daily": "e75911832d568f75673efa661b6016c853ba49426ecdaf0bedec2da06e0ff84c",
+        "hourly_era5": "ee3e427d103c1a9878c9a16559af11e37851835c40c805d2fe6ac9bee8e70c88",
+        "pairs": "97f5ee6090bf4459c614d54164f69b06520c17fd84fc7eca1e9ec8c495bef391"
+      }
+    },
+    "samcheonpo": {
+      "baseline_observation_days": 50,
+      "calibration_days": 61,
+      "wind_full_exposure_shift": -3.3196479579730074,
+      "outside_baseline_range_days": 58,
+      "holdout": {
+        "days": 58,
+        "mae": {
+          "without": 11.41199984469626,
+          "fixed": 7.0213411659139275,
+          "wind_adjusted": 10.949347758599446
+        },
+        "observed_minus_model_mean": {
+          "without": -11.228761573181396,
+          "fixed": -6.145331227492171,
+          "wind_adjusted": -10.742261441409493
+        }
+      },
+      "wind_error_change_interval": [
+        -0.6501037917111572,
+        -0.2337108476159158
+      ],
+      "downwind": {
+        "isd": {
+          "baseline_days": 21,
+          "calibration_days": 5,
+          "holdout_days": 3,
+          "mae": {
+            "without": null,
+            "adjusted": null
+          }
+        },
+        "era5": {
+          "baseline_days": 34,
+          "calibration_days": 34,
+          "holdout_days": 14,
+          "mae": {
+            "without": 6.470473605294118,
+            "adjusted": 6.470473605294118
+          }
+        }
+      },
+      "input_sha256": {
+        "daily": "86ed292c69353e1ce950bbe18a5dc99519009dc1963865a7c53bac8b63bbfc3b",
+        "hourly_era5": "f49399bd12cb7759fa4fd1d23af24d653d6c85b5660d05fb300bf41e8a7cc96c",
+        "pairs": "7e07cfb0d79b19a7d2bf72814677a0b59e38c81f41be8d90af3a3fe031bb0a06"
+      }
+    }
+  }
+}

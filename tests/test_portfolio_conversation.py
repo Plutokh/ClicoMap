@@ -18,9 +18,9 @@ def calculated():
     return s,r
 
 
-def test_revised_budget_example_uses_declared_budget_and_marks_capacity_as_assumed():
-    from clicomap.dashboard.conversation_workspace import EXAMPLES
-    r=resources();s=respond(new_state(),EXAMPLES[0][1],r,today='2026-10-28')
+def test_declared_budget_and_assumed_capacity_are_separate():
+    question='서울 강남구에서 공공지원금 예산 5억원으로 향후 3년간 어떤 정책을 실행하면 NOx를 가장 많이 줄일 수 있어? 단일 정책과 조합을 비교해줘'
+    r=resources();s=respond(new_state(),question,r,today='2026-10-28')
     assert CONFIRM in s['clarification']['choices']
     s=respond(s,CONFIRM,r,today='2026-10-28')
     assert s['result'],s['clarification']
@@ -28,6 +28,22 @@ def test_revised_budget_example_uses_declared_budget_and_marks_capacity_as_assum
     assert d['request']['budget_krw']==500_000_000
     assert d['request']['bus_capacity'] is None and d['request']['boiler_capacity'] is None
     assert all('가정' in p['capacity_basis'] for p in d['unit_response']['actions'])
+
+
+def test_portfolio_shows_other_policy_calculators_without_transferring_its_support_budget():
+    state,resources=calculated()
+    asked=respond(state,'버스와 보일러 말고 더 다양한 정책은 있어?',resources,today='2026-10-28')
+    assert asked['extraction']['read_only'] and asked['result']==state['result']
+    content=asked['messages'][-1]['content']
+    assert all(name in content for name in ('산업 집진시설·도로 청소','차량 운행제한','도료·용제','항만 육상전력'))
+    industry=asked['clarification']['choices'][0]
+    assert '직접 PM10' in industry and '1억원' not in industry
+    next=respond(asked,industry,resources,today='2026-10-28')
+    assert next['route']=='sector_pathway_setup' and next['fields']['sector_draft']['region']=='11680'
+    assert 'budget' not in next['fields']['sector_draft'] and '총 사업비 예산' in next['clarification']['prompt']
+    why=respond(state,'추천안의 배분 이유를 자세히 알려줘.',resources,today='2026-10-28')
+    assert why['result']==state['result'] and why['extraction']['read_only']
+    assert all(term in why['messages'][-1]['content'] for term in ('예산 잔액','지원예약액','감축 기여'))
 
 
 def test_open_question_no_reduction_rate_and_followup_single_mix_budget():

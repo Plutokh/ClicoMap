@@ -16,7 +16,7 @@ def _sha(path):
     return h.hexdigest()
 
 
-def load_context(region, paths=None):
+def load_context(region, paths=None, *, periods=None):
     paths=paths or DataPaths.from_environment()
     path=paths.processed/'pm25_sgg_daily.parquet'
     before=(file_revision(path),file_revision(paths.boundary))
@@ -33,4 +33,4 @@ def load_context(region, paths=None):
         basis='보관 AirKorea 관측의 기존 시군구 일별 집계. 원문 재수집·측정소 이력 재검증은 이번 화면 작업에서 수행하지 않음.')
     if before!=(file_revision(path),file_revision(paths.boundary)):
         raise ValueError('관측 맥락을 읽는 중 자료가 변경되었습니다.')
-    return build(frame,region,source)
+    return build(frame,region,source,periods=periods)

@@ -21,9 +21,12 @@ def test_response_scope_board_followup_history_and_detail_keep_profiles(monkeypa
     a.chat_input(key='cw_message').set_value('신규 설치분만').run()
     assert not a.exception and a.session_state['cw_view']=='결과'
     out=a.session_state['cw_state']['result'];r=out['document']['request']
+    a.button(key='cw_result_details').click().run()
+    assert not a.exception and a.radio(key='cw_result_detail_tab').value=='결과 표'
     assert r['schema']==5 and a.session_state['pathway_result_tabs']=='효과 적용 범위'
-    assert a.tabs[0].label=='효과 적용 범위'
-    assert any('신규 발주분' in str(df.value.to_dict()) for df in a.dataframe)
+    details=next(node for node in a.main if node.key=='cw_result_detail_content')
+    assert details.tabs[0].label=='효과 적용 범위'
+    assert any('신규 발주분' in str(df.value.to_dict()) for df in details.dataframe)
     a.chat_input(key='cw_message').set_value('2028년1월 예산2억원').run()
     assert not a.exception
     assert a.session_state['cw_state']['result']['document']['request']['cohort_response']==r['cohort_response']

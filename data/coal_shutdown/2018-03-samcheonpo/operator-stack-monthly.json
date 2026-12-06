@@ -1,0 +1,64 @@
+{
+  "grain": "generator_group_monthly_mean_stack_concentration",
+  "source_url": "https://www.koenergy.kr/kosep/gv/nf/dt/nfdt02/main.do?menuCd=FN0912020204",
+  "download_url": "https://www.koenergy.kr/kosep/gv/nf/dt/nfdt02/csvDown.do?menuCd=FN0912020204&pageIndex=1&strOrgNo=&strHoki=&strMonthS=201803&strMonthE=201806&xmlText=",
+  "source_sha256": "e0e3293c1c88a2f979086d5c786b42752ce4063e53fb5c93ab07308ce84af020",
+  "rows": [
+    {
+      "month": "2018-03",
+      "unit_group": "1~4호기",
+      "sox_ppm": 32.0,
+      "nox_ppm": 60.0,
+      "dust_mg_sm3": 4.8
+    },
+    {
+      "month": "2018-03",
+      "unit_group": "5~6호기",
+      "sox_ppm": 87.9,
+      "nox_ppm": 71.6,
+      "dust_mg_sm3": 4.8
+    },
+    {
+      "month": "2018-04",
+      "unit_group": "1~4호기",
+      "sox_ppm": 34.1,
+      "nox_ppm": 56.8,
+      "dust_mg_sm3": 4.1
+    },
+    {
+      "month": "2018-04",
+      "unit_group": "5~6호기",
+      "sox_ppm": 91.7,
+      "nox_ppm": 67.1,
+      "dust_mg_sm3": 4.0
+    },
+    {
+      "month": "2018-05",
+      "unit_group": "1~4호기",
+      "sox_ppm": 29.1,
+      "nox_ppm": 51.0,
+      "dust_mg_sm3": 3.9
+    },
+    {
+      "month": "2018-05",
+      "unit_group": "5~6호기",
+      "sox_ppm": 82.1,
+      "nox_ppm": 72.0,
+      "dust_mg_sm3": 5.4
+    },
+    {
+      "month": "2018-06",
+      "unit_group": "1~4호기",
+      "sox_ppm": 24.4,
+      "nox_ppm": 52.0,
+      "dust_mg_sm3": 3.8
+    },
+    {
+      "month": "2018-06",
+      "unit_group": "5~6호기",
+      "sox_ppm": 84.3,
+      "nox_ppm": 72.5,
+      "dust_mg_sm3": 5.1
+    }
+  ]
+}

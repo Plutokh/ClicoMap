@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "case_id": "seosan-2017-chungnam-industry",
+  "observation_date": "2017-01-13",
+  "observed": 9.79166667,
+  "observed_hours": 24,
+  "model_slot": 13,
+  "base": 62.44538134,
+  "policy": 58.82502314,
+  "baseline_windows": [
+    {
+      "offset": -9,
+      "mean": 71.83855422083391
+    },
+    {
+      "offset": 0,
+      "mean": 62.44538134170131
+    },
+    {
+      "offset": 9,
+      "mean": 46.123274150485905
+    }
+  ],
+  "neighborhood": [
+    43.16131834901599,
+    74.10490178175432
+  ],
+  "trace_clock_verified": false,
+  "model_inventory_year": 2015,
+  "geometry_index_sha256": "e387403a8975d16dd2917a2e9c7627c9141a02a247e1e1cbbcf8896b738b3996",
+  "parent_ledger_sha256": "a61f8c659a6125dbfc29d86f07c083d63962b4df5902ff7e80e4bea6ee4493a6",
+  "source": {
+    "paper": "https://doi.org/10.1371/journal.pone.0347073",
+    "code": "https://github.com/HUKang-2000/LassoCMAQ/blob/f47c171816280676cb6c5258283ba884ba43f39a/LassoCMAQ_Source/app.R",
+    "observation": "https://www.airkorea.or.kr/web/last_amb_hour_data?pMENU_NO=125"
+  }
+}

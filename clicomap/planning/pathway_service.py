@@ -21,13 +21,27 @@ def _engine(request):
     return v1
 
 
-def validate_request(request):return _engine(request).validate_request(request)
+def _check_support_windows(request):
+    provenance=request.get('provenance') if isinstance(request,dict) else None
+    windows=provenance.get('support_windows') if isinstance(provenance,dict) else None
+    if not windows:return request
+    clock=months(request['start'],request['months'])
+    for policy in request['policies']:
+        if policy['id'] not in windows:continue
+        opened=set(windows[policy['id']]['months'])
+        for index,month in enumerate(clock):
+            if index>=request['frozen_months'] and month not in opened and (policy['capacity'][index] or policy['orders'][index]):
+                raise ValueError(f"{policy['name']} {month}은 신규 지원이 닫힌 월입니다. 지원 가능 월부터 바꿔 주세요.")
+    return request
 
 
-def assess(request):return _engine(request).assess(request)
+def validate_request(request):return _check_support_windows(_engine(request).validate_request(request))
 
 
-def validate(document):return _engine(document.get('request')).validate(document)
+def assess(request):return _engine(request).assess(_check_support_windows(request))
+
+
+def validate(document):return _engine(_check_support_windows(document.get('request'))).validate(document)
 
 
 def fiscal_schema(request):

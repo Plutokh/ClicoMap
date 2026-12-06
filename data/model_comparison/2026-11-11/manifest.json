@@ -1,0 +1,9 @@
+{
+  "chatgpt-raw.txt": "bdbaaf7e6b8fd7787472060e704039996f18b735b6e63dcc6a618a11b0722a82",
+  "chatgpt-receipt.json": "0a2ffc19e5822b1b6a09c4c5161ac0ef8a503f45f1ff06cb14a5e900b2779b6d",
+  "comparison.json": "5aee4149faaa24319c024d8461991c8a8e5ebe4ee89d084bf5624fd8549c5cea",
+  "external-replies.json": "5e62541fae8c8ef1115f032154d20e74b0773c5417b73c1b73c676e5c7b7348f",
+  "input-packet.json": "1e81f160fe5fe2e4578acf9e3f4bd95da2e67413acd76a21904c8bde85cd1a79",
+  "protocol.json": "149d90661dd1c3a9c2d33191afdc3866498409a25f1da267210899e8090129e0",
+  "scoring-key.json": "f788e0384b888afe2aa68eba9f27ca7981db8577dc38003e562fa17eb3e6b8f7"
+}

@@ -26,6 +26,14 @@ def test_known_note_is_separate_and_required_clarification_stays_in_body():
     assert not wants_methods('예산 안에서 효과가 큰 정책은?')
 
 
+def test_multiple_calendar_ranges_do_not_render_as_strikethrough():
+    from streamlit.testing.v1 import AppTest
+
+    app = AppTest.from_string('from clicomap.dashboard.answer_presentation import render\n'
+                              'render("평가할 연수(1~3년),1~36개월 또는 실제 시작·종료일을 알려주세요.")').run()
+    assert app.markdown[0].value=='평가할 연수(1–3년),1–36개월 또는 실제 시작·종료일을 알려주세요.'
+
+
 def test_policy_answer_keeps_recommendation_and_missing_evidence_in_main_text():
     text='보일러 지원이 우선 검토안입니다. NOx 순감축 2t입니다. NH3는 효과 근거가 부족합니다. 명시한 경우 중 최소 계산값이며 현장 효과·실행 적합성은 검증 전입니다.'
     body,notes=sections(text)

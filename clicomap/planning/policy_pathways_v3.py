@@ -3,6 +3,7 @@ from copy import deepcopy
 import math
 import numpy as np
 from scipy.optimize import Bounds,LinearConstraint,milp
+from .native_milp import run_milp
 from scipy.sparse import csr_matrix
 from . import policy_pathways as v1
 from . import policy_pathways_v2 as v2
@@ -39,7 +40,7 @@ def validate_request(request):
 
 
 def _run(obj,rows,lo,hi,bounds,integer):
-    return milp(obj,integrality=integer,bounds=Bounds(*np.array(bounds).T),
+    return run_milp(milp,obj,integrality=integer,bounds=Bounds(*np.array(bounds).T),
         constraints=LinearConstraint(csr_matrix(np.array(rows)),np.array(lo),np.array(hi)),options={'time_limit':15.,'mip_rel_gap':0.})
 
 

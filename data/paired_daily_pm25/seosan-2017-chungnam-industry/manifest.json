@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "case_id": "seosan-2017-chungnam-industry",
+  "pollutant": "PM2.5",
+  "unit": "ug/m3",
+  "ledger_sha256": "a61f8c659a6125dbfc29d86f07c083d63962b4df5902ff7e80e4bea6ee4493a6",
+  "station": {
+    "code": "534422",
+    "name": "동문동",
+    "region": "충남 서산시",
+    "longitude": 126.4561,
+    "latitude": 36.7799,
+    "coordinate_source": "https://www.airkorea.or.kr/jfile/readDownloadFile.do?fileId=167cf76a50b11&fileSeq=1",
+    "coordinate_source_page": 381,
+    "coordinate_source_sha256": "0f39d23590ab9f4d718d6e85535f05f725b3b632e1dfe44c8b6e65c1fdf18529"
+  },
+  "model": {
+    "name": "LassoCMAQ",
+    "inventory_year": 2015,
+    "meteorology_year": 2017,
+    "months": [
+      1,
+      4,
+      7,
+      10
+    ],
+    "grid_km": 9,
+    "source_region": "충청남도",
+    "source_sector": "Industry",
+    "base_reduction": 0,
+    "policy_reduction": 0.3,
+    "grid": {
+      "export_grid_index_1based": 3375,
+      "source_grid_id": "51_25",
+      "source_region_label": "Chungnam",
+      "source_map_rounded_baseline": 21.2
+    },
+    "geojson_sha256": "b776706216c8fac3cfd980c312dab057443e2cbbca85bfa92e2492e1b002088a",
+    "exports": [
+      {
+        "name": "chungnam_industry_r00",
+        "reduction": 0.0,
+        "retrieved_at_utc": "2026-09-13T13:47:29.069861+00:00",
+        "sha256": "d8390b7ca80b54910d41aa48eab0ed6f231f592aa0367af6ebaa4c493ce37351",
+        "bytes": 122449937
+      },
+      {
+        "name": "chungnam_industry_r30",
+        "reduction": 0.3,
+        "retrieved_at_utc": "2026-09-13T14:18:56.591762+00:00",
+        "sha256": "122a1004e639b52ae4fa3b01402cbf61b276e8910f55e580c56365c4fc6ad315",
+        "bytes": 122448397
+      }
+    ],
+    "paper": "https://doi.org/10.1371/journal.pone.0347073",
+    "code": "https://github.com/HUKang-2000/LassoCMAQ/blob/f47c171816280676cb6c5258283ba884ba43f39a/LassoCMAQ_Source/app.R",
+    "original_cmaq_archive": "https://doi.org/10.5281/zenodo.21459740",
+    "calendar_basis": "publication_month_order_inferred_no_timestamps",
+    "model_day_timezone_verified": false
+  },
+  "observation": {
+    "provider": "AirKorea",
+    "url": "https://www.airkorea.or.kr/web/last_amb_hour_data?pMENU_NO=125",
+    "local_clock": "Asia/Seoul for dates of hour-ending labels 01–24",
+    "min_valid_hours": 18,
+    "raw_sources": [
+      {
+        "file": "airkorea-534422-2017-01.bin",
+        "sha256": "bc4e982d2773931540a2ba0d23283c537124abf822cb161d8d65fba5bf1d14ef",
+        "source_rows": 744,
+        "url": "https://www.airkorea.or.kr/web/lastAmbHourDataExcel_",
+        "form": {
+          "mang_code": "3",
+          "district": "041",
+          "station_list_": "534422",
+          "station_list_cnt": "1",
+          "flag": "Y",
+          "from_date": "2017-01-01",
+          "to_date": "2017-01-31"
+        }
+      },
+      {
+        "file": "airkorea-534422-2017-04.bin",
+        "sha256": "6234d5fa7a8c10913e6ab975ac941364cd5d8aa56983b0782ada63dfe21c9976",
+        "source_rows": 720,
+        "url": "https://www.airkorea.or.kr/web/lastAmbHourDataExcel_",
+        "form": {
+          "mang_code": "3",
+          "district": "041",
+          "station_list_": "534422",
+          "station_list_cnt": "1",
+          "flag": "Y",
+          "from_date": "2017-04-01",
+          "to_date": "2017-04-30"
+        }
+      },
+      {
+        "file": "airkorea-534422-2017-07.bin",
+        "sha256": "15005275c0f9dc427897a26ad447322c44092430e0fc718dd9afc6d2d58180f5",
+        "source_rows": 744,
+        "url": "https://www.airkorea.or.kr/web/lastAmbHourDataExcel_",
+        "form": {
+          "mang_code": "3",
+          "district": "041",
+          "station_list_": "534422",
+          "station_list_cnt": "1",
+          "flag": "Y",
+          "from_date": "2017-07-01",
+          "to_date": "2017-07-31"
+        }
+      },
+      {
+        "file": "airkorea-534422-2017-10.bin",
+        "sha256": "f69f8212778d18ccb1feb7ce5f06d1eea2de6bf8c4d7f89558c9c2c12056b307",
+        "source_rows": 744,
+        "url": "https://www.airkorea.or.kr/web/lastAmbHourDataExcel_",
+        "form": {
+          "mang_code": "3",
+          "district": "041",
+          "station_list_": "534422",
+          "station_list_cnt": "1",
+          "flag": "Y",
+          "from_date": "2017-10-01",
+          "to_date": "2017-10-31"
+        }
+      }
+    ]
+  },
+  "implemented_policy_verified": false
+}

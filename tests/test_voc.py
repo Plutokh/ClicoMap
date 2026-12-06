@@ -7,7 +7,7 @@ from hashlib import sha256
 
 import pytest
 
-from clicomap.data_access.voc import load_voc,BUNDLE
+from clicomap.data_access.voc import load_voc,BUNDLE,ROOT
 from clicomap.planning.voc import assess,example_request
 from clicomap.planning.documents import dumps,fingerprint
 from clicomap.reporting.voc import summary,html_report,csv_report
@@ -183,9 +183,16 @@ def test_hash_guard_and_default_source_export(data,tmp_path):
     with (tmp_path/'records.json').open('ab') as out:out.write(b' ')
     with pytest.raises(ValueError,match='해시'):load_voc(tmp_path)
     doc=assess(data,example_request())
-    assert (BUNDLE/'voc-review.json').read_text('utf-8')==dumps(doc)+'\n'
-    assert (BUNDLE/'voc-review.html').read_text('utf-8')==html_report(doc)
-    assert (BUNDLE/'voc-review.csv').read_bytes()==csv_report(doc).encode('utf-8')
+    path=BUNDLE/'voc-review.json'
+    archived=json.loads(path.read_text('utf-8'))
+    replay_data=deepcopy(data)
+    for name in ('planning/voc.py','reporting/voc.py'):
+        assert doc['data_versions'][name]==sha256((ROOT/'clicomap'/name).read_bytes()).hexdigest()
+        replay_data['versions'][name]=archived['data_versions'][name]
+    replay=assess(replay_data,example_request())
+    assert path.read_text('utf-8')==dumps(replay)+'\n'
+    assert (BUNDLE/'voc-review.html').read_text('utf-8')==html_report(replay)
+    assert (BUNDLE/'voc-review.csv').read_bytes()==csv_report(replay).encode('utf-8')
     for name,digest in data['audit']['outputs'].items():assert sha256((BUNDLE/name).read_bytes()).hexdigest()==digest
 
 

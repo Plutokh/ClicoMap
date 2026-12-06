@@ -29,6 +29,17 @@ def test_joint_target_keeps_unassessed_bus_scope_and_native_replay():
     assert extra['best_id'] is None
 
 
+def test_monthly_process_identifies_the_inventory_proxy_in_each_activity_shape():
+    from clicomap.reporting.calendar_process import build
+
+    doc=assess(material(),request())
+    plan=selected(doc)
+    for case in doc['unit_response']['scenarios']:
+        trace=build(doc,plan,case,'SOx')
+        assert trace['boiler_proxy'] and trace['boiler_factors'][0]==trace['boiler_factors'][1]
+        assert math.fsum(row['reduction_kg'] for row in trace['rows'])==pytest.approx(plan['scenario_effects_kg'][case['id']]['SOx'])
+
+
 @pytest.mark.parametrize('change',['source','factor','permission','effect'])
 def test_resealing_a_changed_source_or_assumption_does_not_validate(change):
     d=assess(material(),request())

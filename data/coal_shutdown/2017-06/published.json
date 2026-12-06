@@ -1,0 +1,44 @@
+{
+  "implementation": {
+    "start": "2017-06-01",
+    "end": "2017-06-30",
+    "plants": [
+      {"name": "영동", "units": "1·2호기", "capacity_mw": 325},
+      {"name": "보령", "units": "1·2호기", "capacity_mw": 1000},
+      {"name": "서천", "units": "1·2호기", "capacity_mw": 400},
+      {"name": "삼천포", "units": "1·2호기", "capacity_mw": 1120}
+    ],
+    "operator_transition": "영동 1호기는 2017년 6월 30일 연료전환사업을 준공하고 7월 1일 목재펠릿 발전을 시작했습니다.",
+    "operator_url": "https://www.koenergy.kr/kosep/hw/br/yd/ydhw03/main.do?menuCd=BR04020202"
+  },
+  "government": {
+    "url": "https://m.korea.kr/news/policyNewsView.do?newsId=156217134",
+    "source_sha256": "2e7a587a5ae2e3624db6c377281838e2b7fa75231a27a93b5f518c35bfbce624",
+    "scope": "충남 보령·서천 4기",
+    "observed_pm25_reference": 26,
+    "observed_pm25_shutdown": 22,
+    "estimated_pm25_reduction": 0.3,
+    "observed_scope": "반경 70km 안의 관측 집계에서 2015·2016년 6월 평균과 2017년 6월을 비교했습니다.",
+    "modeled_scope": "충남 권역에서 가동·중단 시나리오를 비교한 대기질 모의 결과입니다."
+  },
+  "emissions": {
+    "url": "https://www.jekosae.or.kr/xml/16891/16891.pdf",
+    "source_sha256": "6267c024751e0a2e1c663b76901bd5aaec02abebb29ac41cefe3d701f0b96529",
+    "source_location": "남기표 외(2018), 표 3·4",
+    "scope": "충남 보령·서천 4기",
+    "tsp_tonnes": 14,
+    "sox_tonnes": 361,
+    "nox_tonnes": 644,
+    "pm25_equivalent_tonnes": 141
+  },
+  "published_estimate": {
+    "url": "https://journal.resourceeconomics.or.kr/articles/article/0kDx/",
+    "source_pdf": "https://journal.resourceeconomics.or.kr/articles/pdf/0kDx/erer-2018-027-02-5.pdf",
+    "source_sha256": "1635bed82895ca3649542e7ee95fe9b6ed82814003c64d9b506ba1a632f0cebd",
+    "source_location": "이동규·성재훈(2018), 표 4의 모형 2와 2′ 및 초록",
+    "scope": "영동 인근 강릉 옥천동과 삼척 남양동",
+    "reduction_low": 3.7,
+    "reduction_high": 4.4
+  },
+  "airkorea_url": "https://www.airkorea.or.kr/web/last_amb_hour_data?pMENU_NO=125"
+}

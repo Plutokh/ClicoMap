@@ -222,8 +222,15 @@ def test_workspace_keeps_financing_diagnostics_and_validated_exports_visible(mon
     app.session_state['cw_state']=state
     app.session_state['cw_view']='결과'
     app.run()
-    assert not app.exception and app.tabs[0].label=='매칭·집행'
-    assert {'비용별 매칭','최소 집행','재원 계정','운영비 구성'}<={t.label for t in app.tabs}
-    assert len(app.get('download_button'))==3 and len(app.chat_input)==1
+    assert not app.exception and app.get('plotly_chart')
     if diagnostic:assert any('원래 조건을 충족한 추천안이 아닙니다' in c.value for c in app.caption)
     else:assert app.session_state['cw_state']['result']['document']['status']=='conditional_plan'
+
+    app.button(key='cw_result_details').click().run()
+    assert not app.exception and app.radio(key='cw_result_detail_tab').value=='결과 표'
+    details=next(node for node in app.main if node.key=='cw_result_detail_content')
+    assert details.tabs[0].label=='매칭·집행'
+    assert {'비용별 매칭','최소 집행','재원 계정','운영비 구성'}<={t.label for t in details.tabs}
+
+    app.radio(key='cw_result_detail_tab').set_value('저장').run()
+    assert not app.exception and len(app.get('download_button'))==3 and len(app.chat_input)==1

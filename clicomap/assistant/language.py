@@ -79,7 +79,7 @@ def validate_fields(fields, regions, *, max_days=30):
     return result
 
 
-def _local(text, regions):
+def _local(text, regions, *, calendar_text=None):
     fields, warnings = {}, []
     normalized = _normal(text)
     def short_mentioned(region):
@@ -99,7 +99,7 @@ def _local(text, regions):
         fields.update(region=matches[0]['code'], region_name=matches[0]['name'])
     elif len(matches) > 1:
         warnings.append('지역이 여러 곳이거나 이름이 모호합니다. 한 시군구를 직접 선택해 주세요.')
-    dates,duration_text,incomplete,range_days=_calendar(text)
+    dates,duration_text,incomplete,range_days=_calendar(text if calendar_text is None else calendar_text)
     if incomplete:warnings.append(DATE_UNRESOLVED)
     days = re.search(r'(?<![\d-])(\d+)\s*일(?!\s*(?:부터|까지|에))(?:\s*간)?', duration_text)
     if days:
@@ -160,7 +160,15 @@ def _context(text,fields,kind,previous,mode):
 def interpret(text, regions, previous=None, *, use_llm=False,context_mode='auto',llm_config=None):
     if not isinstance(text, str) or not 1 <= len(text.strip()) <= 4000:
         raise ValueError('질문을 1~4,000자로 입력해 주세요.')
-    fields, kind, warnings = _local(text, regions)
+    from .policy_dates import schedule_text
+    from .vehicle_policy_intake import explicit_restriction
+
+    vehicle_context = explicit_restriction(text) or (context_mode!='new' and (previous or {}).get('policy_kind')=='vehicle_restriction')
+    calendar_text,conflicting_start=schedule_text(text,scenario=vehicle_context and default_question_goal(text)!='historical_review')
+    fields, kind, warnings = _local(text, regions,calendar_text=calendar_text)
+    if conflicting_start:
+        fields.pop('start',None)
+        warnings.append('자료 날짜와 시행 시작일의 역할을 구분해 알려주세요.')
     local_fields=deepcopy(fields)
     resolved,reason,goal=_context(text,fields,kind,previous,context_mode)
     prior={}
@@ -174,6 +182,10 @@ def interpret(text, regions, previous=None, *, use_llm=False,context_mode='auto'
             arguments=(text,regions,dict(previous,fields=deepcopy(prior)) if resolved=='followup' else None)
             response = extract(*arguments,config=llm_config) if llm_config is not None else extract(*arguments)
             extra = validate_fields(response['fields'], regions,max_days=366 if goal=='historical_review' else 30)
+            if calendar_text!=text and extra.get('start')!=local_fields.get('start'):
+                extra.pop('start',None)
+            if calendar_text!=text and extra.get('days')!=local_fields.get('days'):
+                extra.pop('days',None)
             if DATE_UNRESOLVED in warnings or goal=='historical_review':
                 for key in ('start','days'):
                     if key not in local_fields:extra.pop(key,None)
@@ -196,6 +208,7 @@ def interpret(text, regions, previous=None, *, use_llm=False,context_mode='auto'
         if DATE_UNRESOLVED in warnings:
             for key in ('start','days'):
                 if key not in fields:prior.pop(key,None)
+        if conflicting_start:prior.pop('start',None)
         ambiguous=any('지역이 여러 곳' in message for message in warnings)
         old_region=prior.get('region');new_region=fields.get('region',old_region)
         old_target=prior.get('target_group');new_target=fields.get('target_group',old_target)

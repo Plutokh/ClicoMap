@@ -9,13 +9,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from clicomap.planning.regional_forecast_focus import METHODS
+
 from .paths import DataPaths, REPOSITORY
 
 REGIONS = {'31140': '울산 남구', '26440': '부산 강서구', '26290': '부산 남구',
            '44270': '충남 당진시', '46130': '전남 여수시', '44825': '충남 태안군'}
-METHODS = {'timestral_pm': 'Timestral PM·연구 보정', 'boosted_pm': '6지역 PM 비선형 회귀·연구 보정',
-           'ridge_pm': '지역별 PM 선형 회귀·연구 보정', 'persistence': '최신 관측 유지·연구 보정',
-           'selected_weather': '기존 기상 선택·저장 범위'}
 START, END = '2025-01-01', '2026-04-30'
 FILES = ('evidence.json', 'protocol.json', 'raw-quantiles.parquet', 'paired-forecasts.parquet',
          'calibration.json', 'cost.json', 'pm-daily.parquet', 'legacy-weather.parquet')

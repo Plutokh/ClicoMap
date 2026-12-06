@@ -2,8 +2,10 @@
 from copy import deepcopy
 import re
 
-from clicomap.data_access.forecast_input_clock import METHODS
 from . import forecast_review_focus as common
+
+METHODS={'timestral_pm':'Timestral PM 단독·연구 보정','boosted_pm':'PM 비선형 회귀·연구 보정',
+         'ridge_pm':'PM 선형 회귀·연구 보정','persistence':'최신 관측 유지·연구 보정'}
 
 DEFAULT=dict(common.DEFAULT,reference='timestral_pm')
 

@@ -1,0 +1,250 @@
+{
+  "version": "boryeong-wind-2018-v1",
+  "protocol_sha256": "45bc5cbc4bb47f9f702e14b645a52f26949edf4cfd42aea371fdf109c5cbd3cf",
+  "source_sha256": {
+    "airkorea_2018_zip": "ce7e681efdbf08382f2005defccb7f99868170a3de7403eef4bf6519a8812ff4",
+    "era5_hourly": "ee3e427d103c1a9878c9a16559af11e37851835c40c805d2fe6ac9bee8e70c88",
+    "isd": {
+      "isd-boryeong-2017.csv": "03602fd490117f452bea65f3ef3187582f9bc884f7d7b5d26a00a0afa9fe103f",
+      "isd-boryeong-2018.csv": "675ee6f80ab131530097988604ed8e867e6c46e2bd58c7bbeeb16d81eef12435"
+    },
+    "original_daily_inputs": "e75911832d568f75673efa661b6016c853ba49426ecdaf0bedec2da06e0ff84c"
+  },
+  "geometry": {
+    "target": {
+      "bearing_deg": 121.62939633558538,
+      "distance_km": 10.381003338029734
+    },
+    "reference": {
+      "bearing_deg": 340.20114134942617,
+      "distance_km": 55.28316139026557
+    }
+  },
+  "quality": {
+    "air_observed_hours": {
+      "reference": 7999,
+      "target": 8289
+    },
+    "isd_synoptic_records": 2909,
+    "isd_valid_direction_speed": 2516,
+    "common_valid_slots": 2516,
+    "era5_direction_agreement_on_isd_target_slots": 0.8108108108108109
+  },
+  "daily": {
+    "early_days": 61,
+    "fixed_shift": -3.2671725650931815,
+    "wind_full_exposure_shift": -2.047671158069546,
+    "holdout": {
+      "days": 54,
+      "mae": {
+        "without": 4.459612009813587,
+        "fixed": 5.479098405316716,
+        "wind_adjusted": 4.555676651332102
+      },
+      "observed_minus_model_mean": {
+        "without": 0.36252340906075253,
+        "fixed": 3.584675652245371,
+        "wind_adjusted": 0.925000980258868
+      }
+    },
+    "placebo": {
+      "days": 90,
+      "mae": {
+        "without": 5.050529595400091,
+        "fixed": 4.507372827255636,
+        "wind_adjusted": 4.9213662742095465
+      },
+      "observed_minus_model_mean": {
+        "without": -2.29505412116575,
+        "fixed": 0.972118443927432,
+        "wind_adjusted": -1.6124970684759012
+      }
+    },
+    "holdout_improvement_interval": [
+      -0.10653822054603719,
+      0.27534885056585684
+    ],
+    "diagnostics": {
+      "calibration": {
+        "days": 61,
+        "mean_observed_minus_without": -3.2671725650931815,
+        "days_observed_at_or_above_without": 20,
+        "mean_aligned_hours": 5.360655737704918
+      },
+      "may": {
+        "days": 29,
+        "mean_observed_minus_without": -0.8115437795129408,
+        "days_observed_at_or_above_without": 15,
+        "mean_aligned_hours": 5.310344827586207
+      },
+      "june": {
+        "days": 25,
+        "mean_observed_minus_without": 1.724441347806237,
+        "days_observed_at_or_above_without": 17,
+        "mean_aligned_hours": 8.08
+      }
+    },
+    "holdout_fixed_worsened_days": 35,
+    "holdout_fixed_improved_days": 19
+  },
+  "pairs": {
+    "isd": {
+      "target_downwind": {
+        "normal_days": 20,
+        "early_days": 7,
+        "normal_gap": 2.8880952380952385,
+        "early_residual": -3.1857142857142864,
+        "shift_used": -3.1857142857142864,
+        "holdout": {
+          "days": 2,
+          "mae": {
+            "without": 1.5,
+            "adjusted": 2.2976190476190474
+          },
+          "observed_minus_model_mean": {
+            "without": -0.8880952380952394,
+            "adjusted": 2.2976190476190474
+          },
+          "matched_days": 2,
+          "matched_slots": 4,
+          "mean_target_minus_reference": 2.0
+        },
+        "placebo": {
+          "days": 14,
+          "mae": {
+            "without": 3.6823129251700677,
+            "adjusted": 3.5323129251700687
+          },
+          "observed_minus_model_mean": {
+            "without": -1.388095238095239,
+            "adjusted": 1.7976190476190477
+          },
+          "matched_days": 14,
+          "matched_slots": 38,
+          "mean_target_minus_reference": 1.5
+        },
+        "holdout_error_change_interval": null
+      },
+      "target_upwind": {
+        "normal_days": 5,
+        "early_days": 0,
+        "normal_gap": null,
+        "early_residual": null,
+        "shift_used": 0.0,
+        "holdout": {
+          "days": 0,
+          "mae": {
+            "without": null,
+            "adjusted": null
+          },
+          "observed_minus_model_mean": {
+            "without": null,
+            "adjusted": null
+          },
+          "matched_days": 0,
+          "matched_slots": 0,
+          "mean_target_minus_reference": null
+        },
+        "placebo": {
+          "days": 0,
+          "mae": {
+            "without": null,
+            "adjusted": null
+          },
+          "observed_minus_model_mean": {
+            "without": null,
+            "adjusted": null
+          },
+          "matched_days": 1,
+          "matched_slots": 2,
+          "mean_target_minus_reference": 13.5
+        },
+        "holdout_error_change_interval": null
+      }
+    },
+    "era5": {
+      "target_downwind": {
+        "normal_days": 60,
+        "early_days": 17,
+        "normal_gap": 2.067730721602374,
+        "early_residual": 0.7012717628412871,
+        "shift_used": 0.0,
+        "holdout": {
+          "days": 20,
+          "mae": {
+            "without": 5.419618314231149,
+            "adjusted": 5.419618314231149
+          },
+          "observed_minus_model_mean": {
+            "without": 1.3948522509805992,
+            "adjusted": 1.3948522509805992
+          },
+          "matched_days": 20,
+          "matched_slots": 174,
+          "mean_target_minus_reference": 3.4625829725829727
+        },
+        "placebo": {
+          "days": 54,
+          "mae": {
+            "without": 6.69648458816808,
+            "adjusted": 6.69648458816808
+          },
+          "observed_minus_model_mean": {
+            "without": 4.176198118671496,
+            "adjusted": 4.176198118671496
+          },
+          "matched_days": 54,
+          "matched_slots": 506,
+          "mean_target_minus_reference": 6.243928840273869
+        },
+        "holdout_error_change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "target_upwind": {
+        "normal_days": 25,
+        "early_days": 17,
+        "normal_gap": -0.03731080031080012,
+        "early_residual": 3.2913957676310606,
+        "shift_used": 0.0,
+        "holdout": {
+          "days": 17,
+          "mae": {
+            "without": 5.37834498181557,
+            "adjusted": 5.37834498181557
+          },
+          "observed_minus_model_mean": {
+            "without": -1.8395907295319072,
+            "adjusted": -1.8395907295319072
+          },
+          "matched_days": 17,
+          "matched_slots": 118,
+          "mean_target_minus_reference": -1.8769015298427059
+        },
+        "placebo": {
+          "days": 10,
+          "mae": {
+            "without": 7.978892574092574,
+            "adjusted": 7.978892574092574
+          },
+          "observed_minus_model_mean": {
+            "without": 5.115564768564767,
+            "adjusted": 5.115564768564767
+          },
+          "matched_days": 10,
+          "matched_slots": 58,
+          "mean_target_minus_reference": 5.078253968253968
+        },
+        "holdout_error_change_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "ledgers": {
+    "wind-daily.csv": "8fcba010a1800122ecb506ecdeea5df06b5b52eca091e25f2d81241c28bfef11",
+    "wind-pairs.csv": "97f5ee6090bf4459c614d54164f69b06520c17fd84fc7eca1e9ec8c495bef391"
+  }
+}

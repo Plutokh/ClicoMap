@@ -1,4 +1,6 @@
 """Explicit future branch indicators, separate from operational participation."""
+from .conversation_state import archive_result
+
 from copy import deepcopy
 import re
 from .pathway_cohorts import preserve_response
@@ -73,7 +75,7 @@ def try_respond(state,text):
         s['question']=(s.get('question','')+'\n'+text)[-4000:]
         s=calculate(s,updated,context)
     except ValueError as error:
-        if state.get('result'):s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=state['result'])])[-10:]
+        archive_result(s)
         s['result']=None;s['revision']+=1
         if applied:s['fields']['pathway_request']=updated;s['fields'].pop('pending_performance',None)
         else:s['fields']['pending_performance']=commands

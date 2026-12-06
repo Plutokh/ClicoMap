@@ -1,4 +1,6 @@
 """Explicit ring-fenced grant declarations, with timing/expiry confirmation."""
+from .conversation_state import archive_result
+
 from copy import deepcopy
 import re
 from .extraction_grounding import MONEY_NUM,number_value
@@ -135,7 +137,7 @@ def try_respond(state,text):
     if any(op['field']=='fund_grant' for op in operations.values()) and source is None:
         unresolved['fund_source']=dict(prompt='이번 전용 교부액은 기존 공통 재원에서 배정하나요, 추가 교부로 전체 예산도 바꾸나요? 단위와 미래 시점을 유지한 채 재원 출처를 확인합니다.',choices=[ALLOCATE,ADDITIONAL])
     elif source:unresolved.pop('fund_source',None)
-    if state.get('result'):s['history']=(s.get('history',[])+[dict(revision=s['revision'],result=state['result'])])[-10:]
+    archive_result(s)
     s['result']=None
     try:
         if unresolved:raise ValueError(next(iter(unresolved.values()))['prompt'])

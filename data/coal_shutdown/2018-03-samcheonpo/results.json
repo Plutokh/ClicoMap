@@ -1,0 +1,391 @@
+{
+  "version": "samcheonpo-shutdown-2018-v1",
+  "protocol_sha256": "1416c64c3a855e0cbf9dd2a124ce84c95a575ca08922f03a13adac2e60cc1f25",
+  "hashes": {
+    "airkorea_2018_zip": "ce7e681efdbf08382f2005defccb7f99868170a3de7403eef4bf6519a8812ff4",
+    "generation_monthly": "67f22741adf7a230804102d87e493756128aa01e9eb04e6d12359633c81b5017",
+    "hourly_era5": "f49399bd12cb7759fa4fd1d23af24d653d6c85b5660d05fb300bf41e8a7cc96c",
+    "isd": {
+      "isd-47162099999-2017.csv": "cef2a247f3b5ecec0957121f319cbafe40288da83cb563ea3e955fb04f13e994",
+      "isd-47162099999-2018.csv": "3b46492b0801740ec1bdcb199b6372fbc923ca064291c11c81aaf7810953dbb6"
+    },
+    "regional_airkorea_parquet_sha256": "1ef20c16af1ad07bfd74fa58dab8de4d7fda77ae35eb5a5b7fdd50597ecdea71",
+    "era5_parquet_sha256": "ed0099fd08ecd270f7c8b9f57c7a02408a301a0e072a59a36bc28ae01ed45ccc"
+  },
+  "operation": {
+    "monthly": [
+      {
+        "month": "2018-01",
+        "unit_1_mwh": 389751,
+        "unit_2_mwh": 400392,
+        "units_3_to_6_mwh": 1527561
+      },
+      {
+        "month": "2018-02",
+        "unit_1_mwh": 356875,
+        "unit_2_mwh": 369910,
+        "units_3_to_6_mwh": 1371238
+      },
+      {
+        "month": "2018-03",
+        "unit_1_mwh": 0,
+        "unit_2_mwh": 0,
+        "units_3_to_6_mwh": 1503223
+      },
+      {
+        "month": "2018-04",
+        "unit_1_mwh": 0,
+        "unit_2_mwh": 0,
+        "units_3_to_6_mwh": 1337560
+      },
+      {
+        "month": "2018-05",
+        "unit_1_mwh": 0,
+        "unit_2_mwh": 0,
+        "units_3_to_6_mwh": 1419569
+      },
+      {
+        "month": "2018-06",
+        "unit_1_mwh": 0,
+        "unit_2_mwh": 0,
+        "units_3_to_6_mwh": 1492679
+      },
+      {
+        "month": "2018-07",
+        "unit_1_mwh": 368500,
+        "unit_2_mwh": 344094,
+        "units_3_to_6_mwh": 1428346
+      },
+      {
+        "month": "2018-08",
+        "unit_1_mwh": 381036,
+        "unit_2_mwh": 386293,
+        "units_3_to_6_mwh": 1474000
+      },
+      {
+        "month": "2018-09",
+        "unit_1_mwh": 318648,
+        "unit_2_mwh": 370569,
+        "units_3_to_6_mwh": 1301565
+      },
+      {
+        "month": "2018-10",
+        "unit_1_mwh": 374492,
+        "unit_2_mwh": 382643,
+        "units_3_to_6_mwh": 537657
+      },
+      {
+        "month": "2018-11",
+        "unit_1_mwh": 374758,
+        "unit_2_mwh": 403679,
+        "units_3_to_6_mwh": 730914
+      },
+      {
+        "month": "2018-12",
+        "unit_1_mwh": 390204,
+        "unit_2_mwh": 395897,
+        "units_3_to_6_mwh": 1316561
+      }
+    ],
+    "operator_availability": [
+      {
+        "month": "2018-03",
+        "generation": {
+          "record_count": 0,
+          "sha256": "18c18617e5c1d97e71158ecbde05a2687c6f3ad214e8e5c940200a0d24b87adf"
+        },
+        "emissions": {
+          "record_count": 0,
+          "sha256": "210fb0cfc703a008dd5da39c35d210fcd3d1e81a38353e8e8274803caa2d147f"
+        }
+      },
+      {
+        "month": "2018-04",
+        "generation": {
+          "record_count": 0,
+          "sha256": "18c18617e5c1d97e71158ecbde05a2687c6f3ad214e8e5c940200a0d24b87adf"
+        },
+        "emissions": {
+          "record_count": 0,
+          "sha256": "210fb0cfc703a008dd5da39c35d210fcd3d1e81a38353e8e8274803caa2d147f"
+        }
+      },
+      {
+        "month": "2018-05",
+        "generation": {
+          "record_count": 0,
+          "sha256": "18c18617e5c1d97e71158ecbde05a2687c6f3ad214e8e5c940200a0d24b87adf"
+        },
+        "emissions": {
+          "record_count": 0,
+          "sha256": "210fb0cfc703a008dd5da39c35d210fcd3d1e81a38353e8e8274803caa2d147f"
+        }
+      },
+      {
+        "month": "2018-06",
+        "generation": {
+          "record_count": 0,
+          "sha256": "18c18617e5c1d97e71158ecbde05a2687c6f3ad214e8e5c940200a0d24b87adf"
+        },
+        "emissions": {
+          "record_count": 0,
+          "sha256": "210fb0cfc703a008dd5da39c35d210fcd3d1e81a38353e8e8274803caa2d147f"
+        }
+      }
+    ]
+  },
+  "geometry": {
+    "target": {
+      "bearing_deg": 101.52372277262359,
+      "distance_km": 30.096775775173775
+    },
+    "reference": {
+      "bearing_deg": 298.12387494876754,
+      "distance_km": 36.92285680169415
+    }
+  },
+  "air_observation_hours": {
+    "reference": 8520,
+    "target": 8465
+  },
+  "valid_isd_slots": 2786,
+  "baseline_fit_days": 137,
+  "baseline_coefficients": {
+    "intercept": 12.675287263121952,
+    "features": {
+      "regional_pm25": 0.8201394075497762,
+      "temperature_c": -0.06822925756091815,
+      "humidity_pct": -0.060810010872532204,
+      "wind_u_ms": -0.15354773879742942,
+      "wind_v_ms": 0.3190767836519977,
+      "log_mixing_height": -0.41378983503990346,
+      "log_rain": -0.08166697010845839
+    }
+  },
+  "baseline_heldout_scores": {
+    "days": 92,
+    "regional_only": 2.385019,
+    "without": 2.68025
+  },
+  "daily": {
+    "early_days": 61,
+    "fixed_shift": 1.3711958959021988,
+    "wind_full_exposure_shift": 0.0,
+    "holdout": {
+      "days": 58,
+      "mae": {
+        "without": 3.512788863284047,
+        "fixed": 3.7894177438755055,
+        "wind_adjusted": 3.512788863284047
+      },
+      "observed_minus_model_mean": {
+        "without": 0.6362544083624532,
+        "fixed": -0.734941487539745,
+        "wind_adjusted": 0.6362544083624532
+      }
+    },
+    "placebo": {
+      "days": 92,
+      "mae": {
+        "without": 2.6802495055646,
+        "fixed": 3.483794004694926,
+        "wind_adjusted": 2.6802495055646
+      },
+      "observed_minus_model_mean": {
+        "without": -0.9952908925022556,
+        "fixed": -2.366486788404454,
+        "wind_adjusted": -0.9952908925022556
+      }
+    },
+    "holdout_improvement_interval": [
+      0.0,
+      0.0
+    ],
+    "diagnostics": {
+      "calibration": {
+        "days": 61,
+        "mean_observed_minus_without": 1.3711958959021988,
+        "days_observed_at_or_above_without": 26,
+        "mean_aligned_hours": 6.918032786885246
+      },
+      "may": {
+        "days": 28,
+        "mean_observed_minus_without": 0.15965763562777222,
+        "days_observed_at_or_above_without": 14,
+        "mean_aligned_hours": 4.785714285714286
+      },
+      "june": {
+        "days": 30,
+        "mean_observed_minus_without": 1.0810780629148222,
+        "days_observed_at_or_above_without": 15,
+        "mean_aligned_hours": 2.3333333333333335
+      }
+    },
+    "holdout_fixed_worsened_days": 37,
+    "holdout_fixed_improved_days": 21
+  },
+  "pairs": {
+    "isd": {
+      "target_downwind": {
+        "normal_days": 24,
+        "early_days": 5,
+        "normal_gap": 1.133333333333333,
+        "early_residual": null,
+        "shift_used": null,
+        "holdout": {
+          "days": 0,
+          "mae": {
+            "without": null,
+            "adjusted": null
+          },
+          "observed_minus_model_mean": {
+            "without": null,
+            "adjusted": null
+          },
+          "matched_days": 3,
+          "matched_slots": 13,
+          "mean_target_minus_reference": 4.273809523809524
+        },
+        "placebo": {
+          "days": 0,
+          "mae": {
+            "without": null,
+            "adjusted": null
+          },
+          "observed_minus_model_mean": {
+            "without": null,
+            "adjusted": null
+          },
+          "matched_days": 15,
+          "matched_slots": 49,
+          "mean_target_minus_reference": 5.084444444444444
+        },
+        "holdout_error_change_interval": null
+      },
+      "target_upwind": {
+        "normal_days": 21,
+        "early_days": 17,
+        "normal_gap": 10.027210884353742,
+        "early_residual": -6.164465786314527,
+        "shift_used": 0.0,
+        "holdout": {
+          "days": 27,
+          "mae": {
+            "without": 6.1972159234064,
+            "adjusted": 6.1972159234064
+          },
+          "observed_minus_model_mean": {
+            "without": -4.824124464600656,
+            "adjusted": -4.824124464600656
+          },
+          "matched_days": 27,
+          "matched_slots": 82,
+          "mean_target_minus_reference": 5.2030864197530855
+        },
+        "placebo": {
+          "days": 1,
+          "mae": {
+            "without": 7.027210884353742,
+            "adjusted": 7.027210884353742
+          },
+          "observed_minus_model_mean": {
+            "without": -7.027210884353742,
+            "adjusted": -7.027210884353742
+          },
+          "matched_days": 1,
+          "matched_slots": 2,
+          "mean_target_minus_reference": 3.0
+        },
+        "holdout_error_change_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "era5": {
+      "target_downwind": {
+        "normal_days": 46,
+        "early_days": 34,
+        "normal_gap": 3.4799352610490435,
+        "early_residual": 1.3441738358325444,
+        "shift_used": 0.0,
+        "holdout": {
+          "days": 14,
+          "mae": {
+            "without": 5.502490611497022,
+            "adjusted": 5.502490611497022
+          },
+          "observed_minus_model_mean": {
+            "without": 3.053297577540938,
+            "adjusted": 3.053297577540938
+          },
+          "matched_days": 14,
+          "matched_slots": 115,
+          "mean_target_minus_reference": 6.533232838589981
+        },
+        "placebo": {
+          "days": 47,
+          "mae": {
+            "without": 3.7868418293229054,
+            "adjusted": 3.7868418293229054
+          },
+          "observed_minus_model_mean": {
+            "without": 2.306910703736451,
+            "adjusted": 2.306910703736451
+          },
+          "matched_days": 47,
+          "matched_slots": 488,
+          "mean_target_minus_reference": 5.786845964785494
+        },
+        "holdout_error_change_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "target_upwind": {
+        "normal_days": 22,
+        "early_days": 11,
+        "normal_gap": 6.410957098457098,
+        "early_residual": -10.97286186036186,
+        "shift_used": 0.0,
+        "holdout": {
+          "days": 17,
+          "mae": {
+            "without": 5.3308917389799735,
+            "adjusted": 5.3308917389799735
+          },
+          "observed_minus_model_mean": {
+            "without": -5.3308917389799735,
+            "adjusted": -5.3308917389799735
+          },
+          "matched_days": 17,
+          "matched_slots": 144,
+          "mean_target_minus_reference": 1.0800653594771246
+        },
+        "placebo": {
+          "days": 6,
+          "mae": {
+            "without": 7.0619856994856995,
+            "adjusted": 7.0619856994856995
+          },
+          "observed_minus_model_mean": {
+            "without": -4.519290431790432,
+            "adjusted": -4.519290431790432
+          },
+          "matched_days": 6,
+          "matched_slots": 26,
+          "mean_target_minus_reference": 1.8916666666666664
+        },
+        "holdout_error_change_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "ledgers": {
+    "inputs.csv": "86ed292c69353e1ce950bbe18a5dc99519009dc1963865a7c53bac8b63bbfc3b",
+    "daily.csv": "d455208190c96395fe9cf8a5d62df246bc513740245a05c245742e7fdd7c8c13",
+    "pairs.csv": "7e07cfb0d79b19a7d2bf72814677a0b59e38c81f41be8d90af3a3fe031bb0a06"
+  }
+}

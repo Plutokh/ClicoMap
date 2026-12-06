@@ -191,6 +191,133 @@ def test_full_korean_date_is_not_a_duration(text,monkeypatch):
     assert 'days' not in llm_patch(text,{},resources()['regions'],object())[1]
 
 
+@pytest.mark.parametrize('wording',[
+    '배출 자료 관측일은 2026-08-10이고 시행 시작일은 2027-01-04입니다. 시행기간 5일입니다.',
+    '2027-01-04부터 5일간 시행. 2026-08-10은 관측일입니다.',
+])
+def test_reference_date_can_precede_or_follow_the_scenario_date(wording):
+    r=resources()
+    text='서울 강남구 승용차 운행제한. '+wording
+    route,fields,issues=local(text,r['regions'])
+    assert route=='comparison' and not issues
+    assert fields==dict(region='11680',days=5,group='short',policy='vehicle_restriction',start='2027-01-04')
+
+
+@pytest.mark.parametrize(('wording','quote'),[
+    ('확정 집행일은 2025년 9월 이후입니다.','2025년 9월'),
+    ('2025-09-01이 실제 지급일입니다.','2025-09-01'),
+    ('청구일은 2025-08-22, 변경 계약일은 2025-09-01입니다.','2025-09-01'),
+])
+def test_accounting_date_is_not_a_policy_start_when_the_provider_suggests_one(wording,quote,monkeypatch):
+    from clicomap.assistant import provider
+    from clicomap.assistant.extraction_grounding import capture_audit
+
+    monkeypatch.setattr(provider,'request_json',lambda *_a,**_k:dict(route=None,
+        updates=[dict(key='start',value='2025-09-01',quote=quote)]))
+    regions=resources()['regions']
+    _,fields,issues=local(wording,regions)
+    assert not issues and 'start' not in fields and 'year' not in fields
+    with capture_audit() as audit:
+        _,updates=llm_patch(wording,{},regions,object())
+    assert 'start' not in updates and audit[0]['status']=='ignored'
+
+
+def test_accounting_date_range_cannot_replace_an_explicit_policy_window(monkeypatch):
+    from clicomap.assistant import provider
+    from clicomap.assistant.extraction_grounding import capture_audit
+
+    window='2027년 6월부터 2027년 7월까지'
+    text=f'청구일은 2025-09-01~2025-10-01입니다. 서울 강남구 승용차 운행제한을 {window} 시행합니다.'
+    regions=resources()['regions']
+    _,fields,issues=local(text,regions)
+    assert not issues and fields['start']=='2027-06-01' and fields['period_months']==2
+    monkeypatch.setattr(provider,'request_json',lambda *_a,**_k:dict(route=None,
+        updates=[dict(key='start',value='2027-06-01',quote=window)]))
+    with capture_audit() as audit:
+        _,updates=llm_patch(text,{},regions,object())
+    assert updates['start']=='2027-06-01'
+    assert not any(row['status']=='rejected' and row['key']=='start' for row in audit)
+
+
+def test_source_date_requires_start_then_a_date_only_reply_runs_existing_scenario(monkeypatch):
+    from clicomap.assistant import provider
+    from clicomap.reporting.calculation_record import build
+
+    r=resources()
+    start_reply='2027년 1월 4일이에요.'
+    original=('서울 강남구에서 승용차를 5일간 운행제한합니다. 도로 교통량 측정일은 2026-08-10입니다. '
+              'NOx 순감축률 12%. 초기비 200만원, 일당 운영비 100만원, 일당 절감액 0원.')
+    calls=[]
+    def extract(_instructions,payload,_schema,**_options):
+        calls.append(payload['question'])
+        return dict(route=None,updates=[dict(key='start',value='2027-01-04',quote='2027년 1월 4일'),
+                                       dict(key='year',value=2027,quote='2027년 1월 4일')])
+
+    monkeypatch.setattr(provider,'request_json',extract)
+    draft=ask(None,original,r,use_llm=True,config=object())
+    assert draft['pending_recheck']['keys']==['start'] and not calls
+    assert draft['fields']['days']==5 and 'start' not in draft['fields'] and not draft['result']
+    final=ask(draft,start_reply,r,use_llm=True,config=object())
+    assert calls==[start_reply] and final['interpreter']=='compatible_llm'
+    assert final['extraction']['ai_updates']=={'start':'2027-01-04'} and not final['clarification']
+    result=final['result']
+    validate_result(result)
+    assert result['document']['request']['start']=='2027-01-04' and result['document']['request']['days']==5
+    assert [row['value'] for row in result['metrics']]==pytest.approx([.6,7])
+    inputs,equations,outputs=build(result)
+    assert any('2027-01-04 ~ 2027-01-08 · 달력 5일 · 실제 시행 5일'==row.expression for row in inputs)
+    assert any('365 × (5/365)'==row.expression and row.analysis_value=='5 t' for row in equations)
+    assert any('2 + 5 × (1 − 0)'==row.expression and row.analysis_value=='7 백만원' for row in equations)
+    assert [row.expression for row in outputs]==['0.6 t','7 백만원']
+
+
+def test_ai_literal_source_date_is_rejected_without_discarding_verified_duration(monkeypatch):
+    from clicomap.assistant import provider
+    from clicomap.assistant.extraction_grounding import capture_audit
+
+    text=('서울 강남구 승용차 운행제한. 자료 관측일은 2026-08-10이고 '
+          '시행 시작일은 2027-01-04입니다. 시행기간 5일입니다.')
+    def proposals(value,quote):
+        return dict(route='comparison',updates=[dict(key='start',value=value,quote=quote),
+                                                dict(key='days',value=5,quote='시행기간 5일')])
+
+    monkeypatch.setattr(provider,'request_json',lambda *_a,**_k:proposals('2026-08-10','2026-08-10'))
+    with capture_audit() as audit:
+        assert llm_patch(text,{},resources()['regions'],object())[1]=={'days':5}
+        assert any(row['status']=='rejected' and row['key']=='start' for row in audit)
+    monkeypatch.setattr(provider,'request_json',lambda *_a,**_k:proposals('2027-01-04','시행 시작일은 2027-01-04'))
+    assert llm_patch(text,{},resources()['regions'],object())[1]==dict(start='2027-01-04',days=5)
+
+
+@pytest.mark.parametrize('retry_times_out',[False,True])
+def test_explicit_schedule_omission_rechecks_only_missing_fields(monkeypatch,retry_times_out):
+    from clicomap.assistant import provider
+
+    text='서울 강남구 승용차 운행제한. 2027-01-06부터 3일간 시행. 2026-08-10은 관측일입니다.'
+    config=provider.Connection(provider.GROQ_BASE_URL,'demo','fake-key')
+    calls=[]
+
+    def extract(_instructions,payload,_schema,**_options):
+        calls.append(payload)
+        if len(calls)==1:
+            return dict(route=None,updates=[dict(key='days',value=3,quote='3일간')])
+        if retry_times_out:
+            raise provider.ProviderError('timeout')
+        return dict(route=None,updates=[dict(key='start',value='2027-01-06',quote='2027-01-06부터'),
+                                        dict(key='days',value=3,quote='3일간')])
+
+    monkeypatch.setattr(provider,'request_json',extract)
+    state=ask(None,text,resources(),use_llm=True,config=config)
+    assert len(calls)==2 and calls[0]['question']==calls[1]['question']==text
+    assert [row['key'] for row in calls[1]['previous_validation']]==['start']
+    assert state['fields']['start']=='2027-01-06' and state['fields']['days']==3
+    assert '시행 강도' in state['clarification']['prompt']
+    assert state['extraction']['interpreter']=='compatible_llm'
+    expected={'days':3} if retry_times_out else {'start':'2027-01-06','days':3}
+    assert state['extraction']['ai_updates']==expected
+    assert any(row['key']=='start' and row['status']=='omitted' for row in state['extraction']['proposals'])
+
+
 def test_ai_route_cannot_turn_an_activity_reply_into_a_new_investment(monkeypatch):
     from clicomap.assistant import conversation
     r=resources();s=ask(new_state(),'울산 남구에서 이틀 동안 차량 운행제한과 사업장 가동조정을 비교해줘',r)

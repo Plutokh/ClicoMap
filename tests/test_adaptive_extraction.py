@@ -2,11 +2,40 @@
 import json
 import pytest
 
-from clicomap.assistant.conversation_parse import local,llm_patch,RATE_FIELDS,validate
 from clicomap.assistant import provider
+from clicomap.assistant.conversation_parse import local,llm_patch,RATE_FIELDS,validate
 from clicomap.assistant.extraction_grounding import capture_audit,find_money,number_value
 
+
+def test_novice_future_budget_and_ambiguous_city_stay_grounded(monkeypatch):
+    regions=[
+        {'code':'11545','name':'서울특별시 금천구'}, {'code':'41610','name':'경기도 광주시'},
+        {'code':'29110','name':'광주광역시 동구'},
+    ]
+    budget='서울 금천구에서 내년 대기질 사업비가 7억 원이에요.'
+    ambiguous='광주에서 공장 미세먼지를 줄이는 사업을 보고 싶어요.'
+    monkeypatch.setattr(provider,'request_json',lambda *args,**kwargs: {
+        'route':None,'updates':[{'key':'budget_million','value':700,'quote':'내년 대기질 사업비가 7억 원이에요.'}]})
+    assert llm_patch(budget,{},regions,object())[1]['budget_million']==700
+    monkeypatch.setattr(provider,'request_json',lambda *args,**kwargs: {
+        'route':None,'updates':[{'key':'region','value':'29110','quote':'광주'}]})
+    assert llm_patch(ambiguous,{},regions,object())[1]=={}
+    _, fields, issues=local(ambiguous,regions)
+    assert 'region' not in fields and '광주광역시와 경기도 광주시' in issues[0]
+    assert local('경기도 광주에서 검토',regions)[1]['region']=='41610'
+    assert local('광주 동구에서 검토',regions)[1]['region']=='29110'
+
 REGIONS=[dict(code='11680',name='서울특별시 강남구'),dict(code='31140',name='울산광역시 남구'),dict(code='26170',name='부산광역시 남구')]
+
+
+def test_per_day_cost_does_not_supply_a_duration():
+    text = '울산 남구에서 두 조치를 각각 하루 1,500만원, 2,000만원으로 시행하면 예산 1억에서 며칠 할 수 있어요?'
+    _, fields, _ = local(text, REGIONS)
+    assert 'days' not in fields and fields['budget_million'] == 100
+    from clicomap.assistant.extraction_grounding import grounded_numeric
+    assert grounded_numeric('budget_million', 100, '예산 1억', text)
+    _, fields, issues = local('울산 남구에서 이틀 시행하고, 운영비는 하루 2천만원으로 봅니다.', REGIONS)
+    assert fields['days'] == 2 and not issues
 
 
 @pytest.mark.parametrize('phrase,value',[
@@ -69,6 +98,18 @@ def test_primary_goal_is_not_replaced_by_secondary_display_species(monkeypatch,t
     secondary='CO' if ' CO ' in text else 'PM2.5'
     stub(monkeypatch,[dict(key='portfolio_goal',value=secondary,quote=text)])
     with pytest.raises(ValueError):llm_patch(text,{},REGIONS,object())
+
+
+@pytest.mark.parametrize('additive',['만 말고','뿐만 아니라','에 더해'])
+def test_additive_emissions_request_does_not_use_a_single_ai_ranking(additive,monkeypatch):
+    from clicomap.assistant.extraction_grounding import display_species
+
+    text = f'배달 오토바이 300대 전환 지원을 하면 PM2.5{additive} 질소산화물도 얼마나 줄어요?'
+    assert display_species(text)==['PM2.5','NOx']
+    stub(monkeypatch,[dict(key='portfolio_goal',value='PM2.5',quote=text)])
+    _,updates=llm_patch(text,{},REGIONS,object())
+    assert 'portfolio_goal' not in updates
+    assert display_species('PM2.5를 빼고 질소산화물만 계산해 주세요.')==[]
 
 
 def test_policy_both_does_not_create_pollutant_tradeoff():
@@ -175,14 +216,20 @@ def test_ai_region_names_are_resolved_against_grounded_quote(monkeypatch,value):
     assert fields['region']=='11680' and trace[-1]['status']=='accepted'
 
 
-@pytest.mark.parametrize('value,quote,text',[
-    ('부산 남구','울산 남구','울산 남구의 정책'),
-    ('남구','남구','남구의 정책'),
-    ('서울 강남구','서울특별시 강남구','서울특별시 강남구와 부산광역시 남구 비교'),
+@pytest.mark.parametrize('value,quote,text,ambiguous',[
+    ('부산 남구','울산 남구','울산 남구의 정책',False),
+    ('남구','남구','남구의 정책',True),
+    ('서울 강남구','서울특별시 강남구','서울특별시 강남구와 부산광역시 남구 비교',True),
 ])
-def test_ai_region_names_do_not_bypass_ambiguous_or_conflicting_grounding(monkeypatch,value,quote,text):
+def test_ai_region_names_do_not_bypass_ambiguous_or_conflicting_grounding(monkeypatch,value,quote,text,ambiguous):
     stub(monkeypatch,[dict(key='region',value=value,quote=quote)])
-    with pytest.raises(ValueError):llm_patch(text,{},REGIONS,object())
+    if ambiguous:
+        with capture_audit() as trace:
+            assert 'region' not in llm_patch(text,{},REGIONS,object())[1]
+        assert 'region' in getattr(local(text,REGIONS)[2][0],'input_keys',())
+        assert any(event['key']=='region' and event['status']=='ignored' for event in trace)
+    else:
+        with pytest.raises(ValueError):llm_patch(text,{},REGIONS,object())
 
 
 def test_grounded_ai_physical_data_enters_fields_with_audit(monkeypatch):
@@ -191,6 +238,29 @@ def test_grounded_ai_physical_data_enters_fields_with_audit(monkeypatch):
     with capture_audit() as trace:route,f=llm_patch(text,{},REGIONS,object())
     assert route=='portfolio' and f['daily_km']==80
     assert trace==[dict(key='daily_km',value=80,quote='하루에80km씩',status='accepted',reason='원문·단위·지원 범위를 확인함')]
+
+
+def test_echoed_context_and_empty_suggestion_do_not_discard_valid_update(monkeypatch):
+    text='예산을 5천만원으로 바꿔줘'
+    context=dict(region='11680',portfolio_goal='NOx')
+    stub(monkeypatch,[dict(key='region',value='서울 강남구',quote='서울 강남구'),
+        dict(key='portfolio_goal',value='NOx',quote='NOx'),dict(key='days',value=None,quote=''),
+        dict(key='budget_million',value=50,quote='예산을 5천만원')])
+    with capture_audit() as trace:route,fields=llm_patch(text,context,REGIONS,object())
+    assert route=='portfolio' and fields=={'budget_million':50}
+    assert [p['status'] for p in trace]==['ignored','ignored','ignored','accepted']
+    stub(monkeypatch,[dict(key='portfolio_goal',value='NOx',quote='NOx')])
+    assert llm_patch('그 조건을 유지해줘',context,REGIONS,object())==(None,{})
+
+
+def test_incomplete_ai_quote_cannot_cancel_a_goal_explicit_in_the_complete_question(monkeypatch):
+    text='서울 강남구에서 예산1억원으로 3년 NOx를 가장 많이 줄이는 정책을 추천해줘.'
+    stub(monkeypatch,[dict(key='objective',value='max_reduction',quote='줄이는 정책을 추천해줘'),
+        dict(key='region',value='서울 강남구',quote='서울 강남구')])
+    with capture_audit() as trace:_,fields=llm_patch(text,{},REGIONS,object())
+    assert fields=={'region':'11680'}
+    assert local(text,REGIONS)[1]['objective']=='max_reduction'
+    assert [p['status'] for p in trace]==['ignored','accepted']
 
 
 def test_ai_wrong_budget_is_rejected_while_confirmed_local_budget_and_other_ai_fields_survive(monkeypatch):
@@ -205,6 +275,46 @@ def test_ai_wrong_budget_is_rejected_while_confirmed_local_budget_and_other_ai_f
     assert s['extraction']['interpreter']=='compatible_llm'
     assert any(p['key']=='budget_million' and p['status']=='rejected' for p in s['extraction']['proposals'])
     assert s['clarification'] and not s['result']
+
+
+def test_future_project_funds_ground_a_budget_but_historical_cost_does_not():
+    from clicomap.assistant.extraction_grounding import grounded_numeric
+
+    text = '서울 강남구에서 내년 대기질 사업비는 7억 원입니다. 어떤 정책을 비교할까요?'
+    assert local(text, REGIONS)[1]['budget_million'] == 700
+    assert grounded_numeric('budget_million', 700, '내년 대기질 사업비는 7억 원', text)
+    historical = '올해 대기질 사업비 7억원 중 실제 집행액을 보여줘.'
+    assert 'budget_million' not in local(historical, REGIONS)[1]
+    assert not grounded_numeric('budget_million', 700, '사업비 7억원', historical)
+
+
+def test_optional_optimization_is_not_inferred_from_one_payer_cost(monkeypatch):
+    text = '서울 강남구 세탁소 VOC 사업의 자부담을 낮추고, 사용한 공개자료를 보여줘요.'
+    monkeypatch.setattr(provider, 'request_json', lambda *a, **k: {
+        'route': 'voc',
+        'updates': [dict(key='objective', value='min_cost', quote='자부담을 낮추고'),
+                    dict(key='region', value='11680', quote='서울 강남구')],
+    })
+    with capture_audit() as trace:
+        _, fields = llm_patch(text, {}, REGIONS, object())
+    assert fields == {'region': '11680'} and trace[0]['status'] == 'ignored'
+
+
+def test_attendance_frequency_is_not_a_vehicle_schedule(monkeypatch):
+    from clicomap.assistant.conversation import respond
+
+    resources = {'regions': REGIONS}
+    start = '울산 남구 부두 전력과 어린이집 공기 정화를 같은 비용 대비 건강효과로 평가할 수 있나요?'
+    state = respond(None, start, resources, today='2026-12-03')
+    assert state['fields']['decision_context'] == 'health'
+    wording = '어린이집이 12곳이고 아동이 모두 매일 등원하지는 않아요.'
+    monkeypatch.setattr(provider, 'request_json', lambda *a, **k: {
+        'route': 'comparison',
+        'updates': [dict(key='traffic_week', value='all', quote='매일')],
+    })
+    after = respond(state, wording, resources, today='2026-12-03', use_llm=True, config=object())
+    assert after['fields']['decision_context'] == 'health'
+    assert 'traffic_week' not in after['fields'] and after['result'] is None
 
 
 @pytest.mark.parametrize('text,key,value,quote',[

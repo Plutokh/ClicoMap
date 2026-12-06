@@ -27,4 +27,6 @@ def test_financing_is_visible_and_calculation_waits_for_confirmation(monkeypatch
     assert not app.exception and app.session_state['cw_view']=='결과'
     result=app.session_state['cw_state']['result']
     assert result['document']['schema']==3 and {f['name'] for f in result['document']['request']['funds']}=={'국비','구비'}
-    assert len(app.get('download_button'))==3
+    app.button(key='cw_result_details').click().run()
+    app.radio(key='cw_result_detail_tab').set_value('저장').run()
+    assert not app.exception and {button.key for button in app.get('download_button')}=={'cw_html','cw_csv','cw_json'}

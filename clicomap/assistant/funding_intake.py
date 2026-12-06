@@ -1,6 +1,46 @@
 """Explicit fiscal roles and persistent unresolved conditions; no legal approval."""
 import re,math
-from clicomap.assistant.extraction_grounding import MONEY_NUM,number_value
+from clicomap.assistant.extraction_grounding import MONEY_NUM, POLICY_FUND_PREFIXES, number_value
+
+
+_RESERVATION = re.compile(
+    rf'(?<![\d.])(?:최소\s*|적어도\s*)?(?P<number>{MONEY_NUM})\s*(?P<unit>원|억)'
+    r'\s*(?:이상\s*)?(?:을|를)?\s*(?:따로\s*|먼저\s*)?'
+    r'(?:예약|유보|남겨\s*(?:둬|두)|떼어\s*(?:둬|두)|잡아\s*(?:둬|두))'
+    r'(?!\s*(?:안|않|말|(?:하|두)\s*지\s*(?:않|말)))'
+)
+_RELEASE_RESERVATION = re.compile(
+    r'(?:최소\s*)?(?:예약|유보)\s*(?:액|조건)?\s*(?:은|는|을|를)?\s*'
+    r'(?:해제|취소)\s*(?:해|해주세요|해줘|합니다|할게요|하고\s*비교|하고\s*계산)?[.!]?$'
+)
+_RESERVATION_NAMES={'vehicle':'차량','boiler':'보일러','unassigned':'대상 확인이 필요한 사업'}
+_RESERVATION_KEYS={name+'_reserve_krw' for name in _RESERVATION_NAMES}
+_ACTUAL_SPEND = re.compile(r'(?:최소|적어도).{0,18}(?:실제로\s*)?(?:집행해야|지출해야|써야)|실제로\s*(?:집행|지출|사용)(?:할|해야)')
+_HOLDBACK = re.compile(r'(?:실제\s*(?:집행|지출)(?:은|까지)?\s*(?:필요\s*없|안\s*해도)|다른\s*사업에.{0,25}쓰지\s*않|따로\s*남겨\s*둘\s*금액)')
+
+
+def reservations(text):
+    """Find money held for a purpose. It cannot stand in for total funding or actual spend."""
+    if not (re.search(r'예약|유보|남겨|떼어|잡아',text)
+            and re.search(r'예산|지원|보조|재원|사업|정책|집행|배정|보일러|차량|버스|화물차',text)):
+        return []
+    found=[]
+    for match in _RESERVATION.finditer(text):
+        lead=re.split(r'[.!?;\n]|(?:,|，)\s+',text[max(0,match.start()-60):match.start()])[-1]
+        target=re.search(r'(?:저소득(?:층)?(?:\s*가구)?\s*지원|보일러(?:\s*지원)?|차량(?:\s*지원)?|버스(?:\s*지원)?|화물차(?:\s*지원)?)'
+                         r'\s*(?:사업\s*)?(?:에|용으로|몫(?:으로|은|을)?)\s*(?:(?:예산|재원)\s*)?(?:최소|적어도)?\s*$',lead)
+        name='unassigned'
+        if target:
+            noun=target[0]
+            if '보일러' in noun or '저소득' in noun and '보일러' in text:
+                name='boiler'
+            elif re.search(r'차량|버스|화물차',noun):
+                name='vehicle'
+        scale=100_000_000 if match['unit']=='억' else 1
+        amount=number_value(match['number'])*scale
+        value=int(amount) if math.isfinite(amount) and amount.is_integer() else amount
+        found.append(dict(name=name,amount_krw=value,quote=match[0],span=list(match.span())))
+    return found
 
 
 def transfer_intent(text):
@@ -34,7 +74,7 @@ def transfer_intent(text):
 
 def monies(text,label):
     found=[]
-    for m in re.finditer(label+r'\s*(?:(?:은|는|이|가|:|=|최대|상한|한도|총)\s*)*('+MONEY_NUM+r')\s*(원|억)',text):
+    for m in re.finditer(label+r'\s*(?:(?:은|는|이|가|을|를|만|도|:|=|최대|상한|한도|총)\s*)*('+MONEY_NUM+r')\s*(원|억)',text):
         value=number_value(m[1])*(100_000_000 if m[2]=='억' else 1)
         # Preserve invalid signs/fractions for the ordinary validation and
         # clarification layer; text intake must not throw or clamp a value.
@@ -59,8 +99,8 @@ def _roles(text):
         return values[0] if values else None
     intent=transfer_intent(text);unrestricted=intent=='allowed';binding=intent=='forbidden'
     if intent=='recheck':issues.append('재원 전용 허용 여부가 질문·부정·상충 표현으로 남아 있습니다. 확인 전에는 목적별 한도를 풀지 않습니다.')
-    for name,label in [('vehicle',r'(?:차량|버스|화물차)\s*(?:(?:지원|사업)\s*)?(?:(?:전용\s*)?(?:예산|지원금)|전용)'),('boiler',r'보일러\s*(?:(?:지원|사업)\s*)?(?:(?:전용\s*)?(?:예산|지원금)|전용)')]:
-        v=role(label,name)
+    for name,prefix in POLICY_FUND_PREFIXES.items():
+        v=role(prefix+r'(?:(?:(?:전용|총|전체)\s*)?(?:예산|지원금)|전용)',name)
         if v:
             (advisory if unrestricted and not binding else per_policy)[name]=v['amount_krw'];quotes.append(v)
     if unrestricted:
@@ -70,7 +110,17 @@ def _roles(text):
     for name,label in [('national','국비'),('city','시비'),('district','구비'),('province','도비'),('county','군비'),('local','지방비')]:
         v=role(label+r'\s*(?:예산|한도)?',name)
         if v:by_source[name]=v['amount_krw'];quotes.append(v)
-    totals=[v for v in monies(text,r'(?:공공\s*지원(?:금)?\s*)?(?:총\s*예산|전체\s*예산|예산)') if not any(a['span'][0]<=v['span'][0]<a['span'][1] for a in quotes)]
+    reserved=reservations(text)
+    quotes.extend(reserved)
+    for name in _RESERVATION_NAMES:
+        amounts={row['amount_krw'] for row in reserved if row['name']==name}
+        if len(amounts)==1:
+            fields[name+'_reserve_krw']=next(iter(amounts))
+        elif amounts:
+            fields['reserve_amount_recheck']=True
+    totals=[v for v in monies(text,r'(?:공공\s*지원(?:금)?\s*)?(?:총\s*예산|전체\s*예산|예산)')
+            if not any(a['span'][0]<=v['span'][0]<a['span'][1] for a in quotes)
+            and not any(v['span'][0]<a['span'][1] and a['span'][0]<v['span'][1] for a in reserved)]
     total=totals[0] if len({v['amount_krw'] for v in totals})==1 else None
     total_correction=any(re.match(r'\s*(?:은|는|이|가)?\s*(?:아니|아닌)',text[v['span'][1]:v['span'][1]+25]) for v in totals)
     if len({v['amount_krw'] for v in totals})>1 or total_correction:
@@ -102,8 +152,8 @@ from copy import deepcopy
 
 POLICY=('vehicle','boiler')
 SOURCES=('national','city','district','province','county','local')
-NUMBERS={name+'_fund_krw' for name in (*POLICY,*SOURCES)}|{'advisory_'+name+'_fund_krw' for name in POLICY}
-TEXT={'funding_mode','fund_transfer','funding_pending'}
+NUMBERS={name+'_fund_krw' for name in (*POLICY,*SOURCES)}|{'advisory_'+name+'_fund_krw' for name in POLICY}|_RESERVATION_KEYS
+TEXT={'funding_mode','fund_transfer','funding_pending','funding_release','funding_reservation_kind'}
 PENDING={
  'source_shares':'국비·지방비 등 재원별 실제 부담단가와 유지관리 예약액의 분담을 확인해야 합니다.',
  'share_base':'분담 비율의 기준이 전체 사업비인지 공공지원금인지와 유지관리비 포함 범위를 확인해야 합니다.',
@@ -115,11 +165,15 @@ PENDING={
  'aggregate':'현재 적용할 전체 공공지원 예산 한도를 다시 알려주세요. 여러 금액 중 하나를 임의로 고르지 않습니다.',
  'annual_funds':'연도별 예산을 평가기간 전체 재원으로 합치기 전에 회계연도별 설치·지급 일정과 이월 조건을 확인해야 합니다.',
  'restored_caps':'전용 허용을 철회했습니다. 차량·보일러별 실제 한도를 다시 알려주세요. 참고 배분액을 실제 한도로 임의 복구하지 않습니다.',
+ 'reserve_amount':'사업에 따로 남길 금액이 여러 개입니다. 이번에 적용할 금액과 사업을 알려주세요.',
 }
 PENDING.update({name+'_amount':label+' 한도가 여러 값 또는 정정 표현입니다. 실제 적용할 금액을 다시 알려주세요.' for name,label in [('vehicle','차량'),('boiler','보일러'),('national','국비'),('city','시비'),('district','구비'),('province','도비'),('county','군비'),('local','지방비')]})
 
 def extract(text):
  raw,issues,quotes=_roles(text);patch={};pending=[]
+ for key in _RESERVATION_KEYS & raw.keys():patch[key]=raw[key]
+ if raw.get('reserve_amount_recheck'):pending.append('reserve_amount')
+ if _RELEASE_RESERVATION.search(text):patch['funding_release']='reservation'
  for name,val in raw.get('policy_fund_caps_krw',{}).items():patch[name+'_fund_krw']=val
  for name,val in raw.get('source_fund_caps_krw',{}).items():patch[name+'_fund_krw']=val
  for name,val in raw.get('advisory_policy_amounts_krw',{}).items():patch['advisory_'+name+'_fund_krw']=val
@@ -141,12 +195,23 @@ def extract(text):
  if patch:
   patch['funding_mode']='earmarked_calendar_v1'
   if 'public_total_krw' in raw:patch['budget_million']=raw['public_total_krw']/1_000_000
- return patch,dict(aggregate_present='public_total_krw' in raw,money_roles=bool(quotes),quotes=quotes)
+ return patch,dict(aggregate_present='public_total_krw' in raw,money_roles=bool(quotes),quotes=quotes,
+                   reservation_present=bool(raw.keys()&_RESERVATION_KEYS or raw.get('reserve_amount_recheck')))
 
 def adjust_context(old,patch,text=None):
  old=deepcopy(old);patch=deepcopy(patch)
  if not (old.get('funding_mode') or patch.get('funding_mode')):return old,patch
  pending=set(filter(None,old.get('funding_pending','').split('|')))|set(filter(None,patch.get('funding_pending','').split('|')))
+ if patch.pop('funding_release',None)=='reservation':
+  for key in _RESERVATION_KEYS:old.pop(key,None)
+  old.pop('funding_reservation_kind',None)
+  pending.discard('reserve_amount')
+ if (old.keys()|patch.keys())&_RESERVATION_KEYS and text:
+  minimum,holdback=bool(_ACTUAL_SPEND.search(text)),bool(_HOLDBACK.search(text))
+  if minimum!=holdback:
+   patch['funding_reservation_kind']='minimum_spend' if minimum else 'holdback'
+ if patch.keys()&_RESERVATION_KEYS and 'reserve_amount' not in patch.get('funding_pending','').split('|'):
+  pending.discard('reserve_amount')
  for name in (*POLICY,*SOURCES):
   if name+'_fund_krw' in patch and name+'_amount' not in patch.get('funding_pending','').split('|'):pending.discard(name+'_amount')
  if 'budget_million' in patch and 'aggregate' not in patch.get('funding_pending','').split('|'):pending.discard('aggregate')
@@ -164,6 +229,8 @@ def adjust_context(old,patch,text=None):
 LABELS={name+'_fund_krw':label+' 예산 한도' for name,label in [('vehicle','차량'),('boiler','보일러'),('national','국비'),('city','시비'),('district','구비'),('province','도비'),('county','군비'),('local','지방비')]}
 LABELS.update({'advisory_'+name+'_fund_krw':label+' 참고 배분액 · 한도 적용 아님' for name,label in [('vehicle','차량'),('boiler','보일러')]})
 LABELS.update(fund_transfer='목적별 재원 전용 의사',funding_pending='미확인 재원 조건',funding_mode='재원 제약 계산 버전')
+LABELS['funding_reservation_kind']='목적별 예약액의 적용 방식'
+LABELS.update({name+'_reserve_krw':label+' 최소 예약액' for name,label in _RESERVATION_NAMES.items()})
 
 def policy_caps(f):return {name:int(f[name+'_fund_krw']) for name in POLICY if name+'_fund_krw' in f}
 
@@ -175,9 +242,34 @@ def validate_fields(f):
   if not 0<=value<=1_000_000_000_000:raise ValueError('재원 한도는0~1조원입니다.')
  if f.get('funding_mode') not in (None,'earmarked_calendar_v1'):raise ValueError('재원 제약 계산 버전을 확인하세요.')
  if f.get('fund_transfer') not in (None,'allowed','forbidden','recheck'):raise ValueError('재원 전용 의사를 확인하세요.')
+ if f.get('funding_reservation_kind') not in (None,'holdback','minimum_spend'):raise ValueError('재원 예약의 적용 방식을 확인하세요.')
  if 'funding_pending' in f and (not isinstance(f['funding_pending'],str) or set(filter(None,f['funding_pending'].split('|')))-PENDING.keys()):raise ValueError('미확인 재원 조건을 확인하세요.')
 
 def clarification(f):
  pending=list(filter(None,f.get('funding_pending','').split('|')))
+ if 'reserve_amount' in pending:
+  return dict(prompt=PENDING['reserve_amount'],choices=[],reason='금액이 확정되기 전에 가용 예산을 계산하지 않습니다.')
+ if held:=[(label,f[name+'_reserve_krw']) for name,label in _RESERVATION_NAMES.items() if name+'_reserve_krw' in f]:
+  details=', '.join(f'{label} {amount:,.0f}원' for label,amount in held)
+  total=None if 'aggregate' in pending else f.get('budget_million')
+  guidance=f'사업에 따로 남길 예산을 확인했습니다. {details}. '
+  if total is None:
+   guidance+='예약액을 포함한 전체 예산은 얼마인가요?'
+  else:
+   remaining=total*1_000_000-sum(amount for _,amount in held)
+   if remaining<0:
+    guidance+='예약 합계가 전체 예산을 넘습니다. 전체 예산이나 예약액을 확인해 주세요.'
+   else:
+    guidance+=f'예약액을 먼저 남겨두면 다른 사업에 쓸 수 있는 금액은 최대 {remaining:,.0f}원입니다. '
+    mode=f.get('funding_reservation_kind')
+    if mode=='minimum_spend':
+     guidance+='실제 최소 지출로 기록했습니다. 각 사업의 지출 단가와 지원 가능 물량을 확인해야 실행 조합을 비교할 수 있습니다.'
+    elif mode=='holdback':
+     guidance+='다른 사업에 전용할 수 없는 유보액으로 기록했습니다. 실제 사업 물량은 해당 사업의 단가와 실행 상한에 따라 달라집니다.'
+    else:
+     guidance+='예약액을 실제로 지출해야 하는 최소액인지, 다른 사업에 배정하지 않고 남겨둘 금액인지 알려주세요.'
+  other=[PENDING[key] for key in pending if key not in ('reserve_amount','aggregate')]
+  if other:guidance+=' '+' '.join(other)
+  return dict(prompt=guidance,choices=[],reason='별도 예약액과 전체 예산은 집행 가능성과 다릅니다.')
  if not pending:return None
  return dict(prompt=' '.join(PENDING[key] for key in pending),choices=[],reason='합계 예산이 맞더라도 재원별·시점별 조건을 무시해 실행 가능하다고 표시하지 않습니다.')

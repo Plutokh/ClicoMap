@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 from clicomap.scenarios.emission_inventory import SPECIES
 
 KINDS={'baseline':'추가 실행 없음','single':'단일 정책','combination':'복합 정책'}
+UPTAKE_TITLE='당초 보일러 계획과 확인 실행안'
 
 
 def number(value):
@@ -16,10 +17,48 @@ def number(value):
     return f'{value:,.4g}' if abs(value)<1 else f'{value:,.3f}'.rstrip('0').rstrip('.')
 
 
+def annual_goal_note(rates,years,minima):
+    if not rates:
+        return ''
+    return '\n\n연평균 목표 · '+' · '.join(
+        f'{species} {number(rate*1000)}kg/년 × {years}년 = {number(rate*years*1000)}kg'
+        +(f' · 동시 누적 하한 {number(minima[species]*1000)}kg 적용' if minima[species]>rate*years+1e-12 else '')
+        for species,rate in rates.items())
+
+
+def uptake_plans(doc):
+    comparison=doc['uptake_comparison']
+    candidates={plan['id']:plan for plan in doc['candidates']}
+    return candidates[comparison['planned_id']],candidates[comparison['execution_id']]
+
+
+def uptake_rows(doc):
+    planned,executed=uptake_plans(doc)
+    changes=doc['uptake_comparison']
+    rows=[('보일러 물량','대',planned['quantities'][1],executed['quantities'][1],changes['boiler_change']),
+          ('공공지원 예약액','원',planned['public_cost_krw'],executed['public_cost_krw'],changes['public_cost_change_krw'])]
+    for species in dict.fromkeys((doc['primary_pollutant'],'NOx','PM2.5')):
+        before,after=(plan['minimum_reductions'][species] for plan in (planned,executed))
+        change=changes['minimum_reductions_change'][species]
+        rows.append((species+' 직접 순감축','kg',*(None if value is None else value*1000 for value in (before,after,change))))
+    return [dict(항목=label,단위=unit,당초계획=before,확인실행=after,변화=change) for label,unit,before,after,change in rows]
+
+
 def summary(doc):
     r=doc['request']
     if doc.get('model')=='fixed_execution_effects_v1':
         p=next(p for p in doc['candidates'] if p['id']==doc['requested_plan_id'])
+        if 'uptake_comparison' in doc:
+            original,actual=uptake_plans(doc)
+            change=doc['uptake_comparison']
+            text=f"당초 {original['quantities'][1]:,}대 → 확인 실행 {actual['quantities'][1]:,}대. "
+            text+=f"공공지원 예약액 {number(original['public_cost_krw']/10000)}만원 → {number(actual['public_cost_krw']/10000)}만원입니다. "
+            species=doc['primary_pollutant']
+            if (difference:=change['minimum_reductions_change'][species]) is not None:
+                text+=f"{species} 직접 순감축 변화 {difference*1000:+,.3f}kg. "
+            if p['constraint_statuses']['budget']['status']=='fail':
+                text+='확인 실행안도 입력 예산을 초과합니다. '
+            return text+'같은 기간과 대당 계수를 적용한 조건부 비교입니다.'
         text=p['name']+'를 지정한 대수 그대로 계산했습니다. 계획 공공지원예약액 '+number(p['public_cost_krw']/10000)+'만원입니다. '
         focus=r['goal'] if r['goal'] in SPECIES else 'NOx'
         value=p['minimum_reductions'][focus]
@@ -109,6 +148,9 @@ def _render(result,history,packet):
            'NOx 순감축 (t)':p['minimum_reductions']['NOx'],'직접 PM2.5 순감축 (t)':p['minimum_reductions']['PM2.5'],
            '목표':'충족 · 조건 내' if p['feasible'] else '미충족'}) for i,p in enumerate(doc['candidates'])]
     body=panel('실행 정책과 조합',table(compact)+'<p>차량 장치와 취약계층 LNG 보일러 지원의 정수 실행 대수입니다. 표는 읽기 위해 반올림하며 JSON·CSV에 계산 정밀도를 보존합니다.</p>')
+    uptake=result['tables'].get(UPTAKE_TITLE)
+    if uptake:
+        body=panel(UPTAKE_TITLE,table(uptake))+body
     vectors=[dict(안=p['name'],물질=s,최소경우_순감축_t=p['minimum_reductions'][s],최대경우_순감축_t=p['maximum_reductions'][s],
                  상태='추가 근거 필요' if p['minimum_reductions'][s] is None else '조건부 증가' if p['minimum_reductions'][s]<0 else '조건부 산정') for p in doc['candidates'] for s in SPECIES]
     body+=panel('물질별 변화 · 경우 범위',table(vectors))
@@ -134,6 +176,10 @@ def _render(result,history,packet):
     buf=io.StringIO(newline='');writer=csv.writer(buf)
     safe=lambda values:[json.dumps({'text':v},ensure_ascii=False) if isinstance(v,str) else v for v in values]
     writer.writerow(['구분','안','정책','물질','지표','값','단위','근거'])
+    if uptake:
+        for row in uptake:
+            for arm,label in (('당초계획','당초 보일러 계획'),('확인실행','확인 실행안'),('변화','확인 실행안 − 당초 계획안')):
+                writer.writerow(safe([UPTAKE_TITLE,label,'LNG 보일러','',row['항목'],row[arm],row['단위'],'같은 기간과 대당 조건']))
     for p in doc['candidates']:
         writer.writerow(safe(['계획 지원예약액',p['name'],'','', '공공지원 합계',p['public_cost_krw'],'원','국비·지방비 미분리; 전체 사업비 아님']))
         for a,q in zip(doc['unit_response']['actions'],p['quantities']):writer.writerow(safe(['실행량',p['name'],a['name'],'','선정 수량',q,'대',a['capacity_basis']]))

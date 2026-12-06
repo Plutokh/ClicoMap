@@ -1,0 +1,1204 @@
+{
+  "schema": 1,
+  "case_id": "seoul-2018-01-vehicle-rotation",
+  "timezone": "Asia/Seoul",
+  "minimum_observed_hours": 18,
+  "issued_days": [
+    "2018-01-15",
+    "2018-01-17",
+    "2018-01-18"
+  ],
+  "assumed_vehicle_reduction": 0.5,
+  "model_grid_km": 1,
+  "source": {
+    "report": "https://www.kei.re.kr/elibList.es?act=view&c_id=721890&elibName=researchreport&mid=a10101050000",
+    "pdf": "https://library.kei.re.kr/pyxis-api/1/digital-files/49b9c1f1-4cee-49bf-b977-5094ba8add8b",
+    "report_sha256": "de85f3955ef161bc0ad4b0a87dbaafbb82ccc91ec2fe5b828bf52a928a52b9c4",
+    "base_table": "2-54",
+    "change_table": "2-57",
+    "observation": "https://www.airkorea.or.kr/web/last_amb_hour_data?pMENU_NO=123",
+    "observation_sha256": "d3ee1cdf88ee57a94db3ba5bde85365f7c25a484b6d8ee6a6383156dd92cd074",
+    "notices": [
+      "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156248427",
+      "https://news.seoul.go.kr/env/archives/77378",
+      "https://mediahub.seoul.go.kr/archives/1135834"
+    ]
+  },
+  "districts": {
+    "중구": {
+      "station_code": "111121",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 43.86,
+          "change": -0.485,
+          "hours": 24,
+          "observed": 41.333333
+        },
+        {
+          "date": "2018-01-14",
+          "base": 39.57,
+          "change": -0.546,
+          "hours": 24,
+          "observed": 53.666667
+        },
+        {
+          "date": "2018-01-15",
+          "base": 61.93,
+          "change": -0.912,
+          "hours": 24,
+          "observed": 46.5
+        },
+        {
+          "date": "2018-01-16",
+          "base": 93.66,
+          "change": -0.819,
+          "hours": 24,
+          "observed": 75.666667
+        },
+        {
+          "date": "2018-01-17",
+          "base": 66.72,
+          "change": -1.602,
+          "hours": 24,
+          "observed": 77.375
+        },
+        {
+          "date": "2018-01-18",
+          "base": 27.31,
+          "change": -0.588,
+          "hours": 24,
+          "observed": 55.166667
+        }
+      ]
+    },
+    "종로구": {
+      "station_code": "111123",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 40.43,
+          "change": -0.448,
+          "hours": 24,
+          "observed": 37.625
+        },
+        {
+          "date": "2018-01-14",
+          "base": 38.48,
+          "change": -0.507,
+          "hours": 24,
+          "observed": 49.958333
+        },
+        {
+          "date": "2018-01-15",
+          "base": 58.34,
+          "change": -0.801,
+          "hours": 24,
+          "observed": 46.25
+        },
+        {
+          "date": "2018-01-16",
+          "base": 86.05,
+          "change": -0.643,
+          "hours": 24,
+          "observed": 74.208333
+        },
+        {
+          "date": "2018-01-17",
+          "base": 60.68,
+          "change": -1.414,
+          "hours": 24,
+          "observed": 77.333333
+        },
+        {
+          "date": "2018-01-18",
+          "base": 23.22,
+          "change": -0.361,
+          "hours": 23,
+          "observed": 54.869565
+        }
+      ]
+    },
+    "용산구": {
+      "station_code": "111131",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 44.05,
+          "change": -0.349,
+          "hours": 24,
+          "observed": 36.75
+        },
+        {
+          "date": "2018-01-14",
+          "base": 38.68,
+          "change": -0.468,
+          "hours": 24,
+          "observed": 55.875
+        },
+        {
+          "date": "2018-01-15",
+          "base": 65.53,
+          "change": -1.064,
+          "hours": 24,
+          "observed": 53.375
+        },
+        {
+          "date": "2018-01-16",
+          "base": 93.07,
+          "change": -1.041,
+          "hours": 23,
+          "observed": 88.086957
+        },
+        {
+          "date": "2018-01-17",
+          "base": 64.85,
+          "change": -1.8,
+          "hours": 24,
+          "observed": 94.916667
+        },
+        {
+          "date": "2018-01-18",
+          "base": 27.28,
+          "change": -0.583,
+          "hours": 24,
+          "observed": 65.125
+        }
+      ]
+    },
+    "광진구": {
+      "station_code": "111141",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 42.75,
+          "change": -0.296,
+          "hours": 24,
+          "observed": 36.666667
+        },
+        {
+          "date": "2018-01-14",
+          "base": 44.8,
+          "change": -0.479,
+          "hours": 24,
+          "observed": 51.541667
+        },
+        {
+          "date": "2018-01-15",
+          "base": 63.48,
+          "change": -1.068,
+          "hours": 24,
+          "observed": 46.0
+        },
+        {
+          "date": "2018-01-16",
+          "base": 88.42,
+          "change": -0.777,
+          "hours": 24,
+          "observed": 74.666667
+        },
+        {
+          "date": "2018-01-17",
+          "base": 65.7,
+          "change": -2.355,
+          "hours": 24,
+          "observed": 85.375
+        },
+        {
+          "date": "2018-01-18",
+          "base": 27.58,
+          "change": -0.639,
+          "hours": 24,
+          "observed": 54.416667
+        }
+      ]
+    },
+    "성동구": {
+      "station_code": "111142",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 43.4,
+          "change": -0.407,
+          "hours": 24,
+          "observed": 39.625
+        },
+        {
+          "date": "2018-01-14",
+          "base": 42.08,
+          "change": -0.557,
+          "hours": 24,
+          "observed": 51.791667
+        },
+        {
+          "date": "2018-01-15",
+          "base": 62.0,
+          "change": -1.004,
+          "hours": 24,
+          "observed": 53.125
+        },
+        {
+          "date": "2018-01-16",
+          "base": 90.92,
+          "change": -0.959,
+          "hours": 24,
+          "observed": 84.416667
+        },
+        {
+          "date": "2018-01-17",
+          "base": 66.12,
+          "change": -1.934,
+          "hours": 24,
+          "observed": 93.833333
+        },
+        {
+          "date": "2018-01-18",
+          "base": 27.37,
+          "change": -0.529,
+          "hours": 24,
+          "observed": 60.583333
+        }
+      ]
+    },
+    "중랑구": {
+      "station_code": "111151",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 39.75,
+          "change": -0.243,
+          "hours": 24,
+          "observed": 37.083333
+        },
+        {
+          "date": "2018-01-14",
+          "base": 42.05,
+          "change": -0.347,
+          "hours": 24,
+          "observed": 50.916667
+        },
+        {
+          "date": "2018-01-15",
+          "base": 57.15,
+          "change": -0.545,
+          "hours": 24,
+          "observed": 47.166667
+        },
+        {
+          "date": "2018-01-16",
+          "base": 88.04,
+          "change": -0.444,
+          "hours": 24,
+          "observed": 81.25
+        },
+        {
+          "date": "2018-01-17",
+          "base": 66.25,
+          "change": -2.401,
+          "hours": 24,
+          "observed": 89.291667
+        },
+        {
+          "date": "2018-01-18",
+          "base": 26.35,
+          "change": -0.563,
+          "hours": 23,
+          "observed": 61.130435
+        }
+      ]
+    },
+    "동대문구": {
+      "station_code": "111152",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 42.22,
+          "change": -0.514,
+          "hours": 24,
+          "observed": 36.125
+        },
+        {
+          "date": "2018-01-14",
+          "base": 43.24,
+          "change": -0.564,
+          "hours": 24,
+          "observed": 49.458333
+        },
+        {
+          "date": "2018-01-15",
+          "base": 57.71,
+          "change": -0.802,
+          "hours": 24,
+          "observed": 48.583333
+        },
+        {
+          "date": "2018-01-16",
+          "base": 90.85,
+          "change": -0.87,
+          "hours": 24,
+          "observed": 76.0
+        },
+        {
+          "date": "2018-01-17",
+          "base": 66.01,
+          "change": -2.266,
+          "hours": 24,
+          "observed": 78.041667
+        },
+        {
+          "date": "2018-01-18",
+          "base": 27.19,
+          "change": -0.557,
+          "hours": 24,
+          "observed": 52.75
+        }
+      ]
+    },
+    "성북구": {
+      "station_code": "111161",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 40.35,
+          "change": -0.529,
+          "hours": 24,
+          "observed": 40.166667
+        },
+        {
+          "date": "2018-01-14",
+          "base": 40.42,
+          "change": -0.575,
+          "hours": 24,
+          "observed": 54.458333
+        },
+        {
+          "date": "2018-01-15",
+          "base": 55.37,
+          "change": -0.754,
+          "hours": 24,
+          "observed": 50.583333
+        },
+        {
+          "date": "2018-01-16",
+          "base": 89.15,
+          "change": -0.676,
+          "hours": 24,
+          "observed": 86.791667
+        },
+        {
+          "date": "2018-01-17",
+          "base": 57.22,
+          "change": -1.643,
+          "hours": 24,
+          "observed": 90.083333
+        },
+        {
+          "date": "2018-01-18",
+          "base": 23.88,
+          "change": -0.427,
+          "hours": 24,
+          "observed": 58.458333
+        }
+      ]
+    },
+    "도봉구": {
+      "station_code": "111171",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 40.13,
+          "change": -0.592,
+          "hours": 23,
+          "observed": 35.565217
+        },
+        {
+          "date": "2018-01-14",
+          "base": 39.8,
+          "change": -0.58,
+          "hours": 24,
+          "observed": 48.583333
+        },
+        {
+          "date": "2018-01-15",
+          "base": 50.9,
+          "change": -0.641,
+          "hours": 24,
+          "observed": 44.416667
+        },
+        {
+          "date": "2018-01-16",
+          "base": 89.79,
+          "change": -0.372,
+          "hours": 24,
+          "observed": 85.416667
+        },
+        {
+          "date": "2018-01-17",
+          "base": 50.09,
+          "change": -0.958,
+          "hours": 24,
+          "observed": 80.625
+        },
+        {
+          "date": "2018-01-18",
+          "base": 21.87,
+          "change": -0.323,
+          "hours": 24,
+          "observed": 58.041667
+        }
+      ]
+    },
+    "은평구": {
+      "station_code": "111181",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 38.43,
+          "change": -0.377,
+          "hours": 24,
+          "observed": 38.291667
+        },
+        {
+          "date": "2018-01-14",
+          "base": 36.71,
+          "change": -0.477,
+          "hours": 22,
+          "observed": 46.0
+        },
+        {
+          "date": "2018-01-15",
+          "base": 58.2,
+          "change": -0.589,
+          "hours": 24,
+          "observed": 45.083333
+        },
+        {
+          "date": "2018-01-16",
+          "base": 76.81,
+          "change": -0.706,
+          "hours": 23,
+          "observed": 80.956522
+        },
+        {
+          "date": "2018-01-17",
+          "base": 57.75,
+          "change": -0.709,
+          "hours": 22,
+          "observed": 83.772727
+        },
+        {
+          "date": "2018-01-18",
+          "base": 23.86,
+          "change": -0.163,
+          "hours": 24,
+          "observed": 63.916667
+        }
+      ]
+    },
+    "서대문구": {
+      "station_code": "111191",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 42.31,
+          "change": -0.474,
+          "hours": 0,
+          "observed": null
+        },
+        {
+          "date": "2018-01-14",
+          "base": 39.22,
+          "change": -0.515,
+          "hours": 24,
+          "observed": 34.958333
+        },
+        {
+          "date": "2018-01-15",
+          "base": 63.9,
+          "change": -0.792,
+          "hours": 24,
+          "observed": 43.916667
+        },
+        {
+          "date": "2018-01-16",
+          "base": 87.78,
+          "change": -1.005,
+          "hours": 23,
+          "observed": 75.0
+        },
+        {
+          "date": "2018-01-17",
+          "base": 63.81,
+          "change": -1.495,
+          "hours": 23,
+          "observed": 76.956522
+        },
+        {
+          "date": "2018-01-18",
+          "base": 25.3,
+          "change": -0.49,
+          "hours": 24,
+          "observed": 57.625
+        }
+      ]
+    },
+    "마포구": {
+      "station_code": "111201",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 43.68,
+          "change": -0.404,
+          "hours": 24,
+          "observed": 42.416667
+        },
+        {
+          "date": "2018-01-14",
+          "base": 40.17,
+          "change": -0.486,
+          "hours": 24,
+          "observed": 52.916667
+        },
+        {
+          "date": "2018-01-15",
+          "base": 67.8,
+          "change": -0.767,
+          "hours": 24,
+          "observed": 53.083333
+        },
+        {
+          "date": "2018-01-16",
+          "base": 88.92,
+          "change": -0.928,
+          "hours": 24,
+          "observed": 86.375
+        },
+        {
+          "date": "2018-01-17",
+          "base": 64.58,
+          "change": -1.249,
+          "hours": 23,
+          "observed": 93.173913
+        },
+        {
+          "date": "2018-01-18",
+          "base": 26.39,
+          "change": -0.414,
+          "hours": 24,
+          "observed": 62.0
+        }
+      ]
+    },
+    "강서구": {
+      "station_code": "111212",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 44.59,
+          "change": -0.355,
+          "hours": 24,
+          "observed": 45.208333
+        },
+        {
+          "date": "2018-01-14",
+          "base": 41.72,
+          "change": -0.405,
+          "hours": 24,
+          "observed": 57.416667
+        },
+        {
+          "date": "2018-01-15",
+          "base": 71.69,
+          "change": -0.53,
+          "hours": 24,
+          "observed": 58.166667
+        },
+        {
+          "date": "2018-01-16",
+          "base": 92.43,
+          "change": -0.632,
+          "hours": 24,
+          "observed": 95.541667
+        },
+        {
+          "date": "2018-01-17",
+          "base": 62.41,
+          "change": -0.742,
+          "hours": 24,
+          "observed": 83.541667
+        },
+        {
+          "date": "2018-01-18",
+          "base": 27.66,
+          "change": -0.265,
+          "hours": 24,
+          "observed": 59.416667
+        }
+      ]
+    },
+    "구로구": {
+      "station_code": "111221",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 45.03,
+          "change": -0.354,
+          "hours": 24,
+          "observed": 41.833333
+        },
+        {
+          "date": "2018-01-14",
+          "base": 41.42,
+          "change": -0.183,
+          "hours": 24,
+          "observed": 51.75
+        },
+        {
+          "date": "2018-01-15",
+          "base": 72.15,
+          "change": -0.841,
+          "hours": 24,
+          "observed": 58.0
+        },
+        {
+          "date": "2018-01-16",
+          "base": 95.96,
+          "change": -1.146,
+          "hours": 24,
+          "observed": 99.0
+        },
+        {
+          "date": "2018-01-17",
+          "base": 60.1,
+          "change": -0.97,
+          "hours": 24,
+          "observed": 94.75
+        },
+        {
+          "date": "2018-01-18",
+          "base": 28.53,
+          "change": -0.522,
+          "hours": 24,
+          "observed": 63.958333
+        }
+      ]
+    },
+    "영등포구": {
+      "station_code": "111231",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 44.79,
+          "change": -0.363,
+          "hours": 22,
+          "observed": 41.545455
+        },
+        {
+          "date": "2018-01-14",
+          "base": 40.13,
+          "change": -0.417,
+          "hours": 22,
+          "observed": 48.681818
+        },
+        {
+          "date": "2018-01-15",
+          "base": 70.89,
+          "change": -1.23,
+          "hours": 24,
+          "observed": 54.958333
+        },
+        {
+          "date": "2018-01-16",
+          "base": 93.62,
+          "change": -1.136,
+          "hours": 24,
+          "observed": 89.25
+        },
+        {
+          "date": "2018-01-17",
+          "base": 63.41,
+          "change": -1.701,
+          "hours": 24,
+          "observed": 100.25
+        },
+        {
+          "date": "2018-01-18",
+          "base": 28.28,
+          "change": -0.711,
+          "hours": 24,
+          "observed": 65.375
+        }
+      ]
+    },
+    "동작구": {
+      "station_code": "111241",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 44.11,
+          "change": -0.291,
+          "hours": 24,
+          "observed": 46.541667
+        },
+        {
+          "date": "2018-01-14",
+          "base": 38.43,
+          "change": -0.282,
+          "hours": 24,
+          "observed": 59.916667
+        },
+        {
+          "date": "2018-01-15",
+          "base": 69.48,
+          "change": -1.177,
+          "hours": 24,
+          "observed": 51.25
+        },
+        {
+          "date": "2018-01-16",
+          "base": 95.82,
+          "change": -1.329,
+          "hours": 24,
+          "observed": 102.541667
+        },
+        {
+          "date": "2018-01-17",
+          "base": 62.59,
+          "change": -1.448,
+          "hours": 24,
+          "observed": 104.833333
+        },
+        {
+          "date": "2018-01-18",
+          "base": 29.01,
+          "change": -0.705,
+          "hours": 24,
+          "observed": 64.416667
+        }
+      ]
+    },
+    "관악구": {
+      "station_code": "111251",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 42.41,
+          "change": -0.165,
+          "hours": 24,
+          "observed": 44.666667
+        },
+        {
+          "date": "2018-01-14",
+          "base": 38.18,
+          "change": -0.087,
+          "hours": 24,
+          "observed": 55.125
+        },
+        {
+          "date": "2018-01-15",
+          "base": 65.31,
+          "change": -0.912,
+          "hours": 24,
+          "observed": 58.291667
+        },
+        {
+          "date": "2018-01-16",
+          "base": 93.52,
+          "change": -0.944,
+          "hours": 24,
+          "observed": 97.5
+        },
+        {
+          "date": "2018-01-17",
+          "base": 55.92,
+          "change": -0.701,
+          "hours": 24,
+          "observed": 101.166667
+        },
+        {
+          "date": "2018-01-18",
+          "base": 30.42,
+          "change": -0.652,
+          "hours": 24,
+          "observed": 62.166667
+        }
+      ]
+    },
+    "강남구": {
+      "station_code": "111261",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 44.59,
+          "change": -0.264,
+          "hours": 24,
+          "observed": 44.083333
+        },
+        {
+          "date": "2018-01-14",
+          "base": 42.19,
+          "change": -0.34,
+          "hours": 24,
+          "observed": 57.583333
+        },
+        {
+          "date": "2018-01-15",
+          "base": 65.71,
+          "change": -1.676,
+          "hours": 24,
+          "observed": 51.875
+        },
+        {
+          "date": "2018-01-16",
+          "base": 97.06,
+          "change": -1.262,
+          "hours": 24,
+          "observed": 78.25
+        },
+        {
+          "date": "2018-01-17",
+          "base": 58.36,
+          "change": -2.121,
+          "hours": 24,
+          "observed": 88.125
+        },
+        {
+          "date": "2018-01-18",
+          "base": 28.8,
+          "change": -0.811,
+          "hours": 24,
+          "observed": 59.166667
+        }
+      ]
+    },
+    "서초구": {
+      "station_code": "111262",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 43.12,
+          "change": -0.172,
+          "hours": 23,
+          "observed": 43.73913
+        },
+        {
+          "date": "2018-01-14",
+          "base": 38.91,
+          "change": -0.202,
+          "hours": 24,
+          "observed": 52.291667
+        },
+        {
+          "date": "2018-01-15",
+          "base": 61.96,
+          "change": -1.286,
+          "hours": 23,
+          "observed": 50.73913
+        },
+        {
+          "date": "2018-01-16",
+          "base": 97.13,
+          "change": -1.134,
+          "hours": 24,
+          "observed": 90.541667
+        },
+        {
+          "date": "2018-01-17",
+          "base": 53.73,
+          "change": -1.232,
+          "hours": 24,
+          "observed": 91.166667
+        },
+        {
+          "date": "2018-01-18",
+          "base": 28.33,
+          "change": -0.59,
+          "hours": 24,
+          "observed": 62.958333
+        }
+      ]
+    },
+    "송파구": {
+      "station_code": "111273",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 45.03,
+          "change": -0.267,
+          "hours": 24,
+          "observed": 26.291667
+        },
+        {
+          "date": "2018-01-14",
+          "base": 44.82,
+          "change": -0.288,
+          "hours": 24,
+          "observed": 37.333333
+        },
+        {
+          "date": "2018-01-15",
+          "base": 68.89,
+          "change": -1.048,
+          "hours": 24,
+          "observed": 45.625
+        },
+        {
+          "date": "2018-01-16",
+          "base": 95.71,
+          "change": -0.917,
+          "hours": 19,
+          "observed": 72.684211
+        },
+        {
+          "date": "2018-01-17",
+          "base": 60.75,
+          "change": -2.337,
+          "hours": 24,
+          "observed": 88.708333
+        },
+        {
+          "date": "2018-01-18",
+          "base": 29.81,
+          "change": -0.675,
+          "hours": 24,
+          "observed": 56.25
+        }
+      ]
+    },
+    "강동구": {
+      "station_code": "111274",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 42.19,
+          "change": -0.223,
+          "hours": 24,
+          "observed": 40.208333
+        },
+        {
+          "date": "2018-01-14",
+          "base": 43.15,
+          "change": -0.265,
+          "hours": 24,
+          "observed": 55.333333
+        },
+        {
+          "date": "2018-01-15",
+          "base": 63.65,
+          "change": -0.815,
+          "hours": 24,
+          "observed": 48.708333
+        },
+        {
+          "date": "2018-01-16",
+          "base": 90.4,
+          "change": -0.685,
+          "hours": 24,
+          "observed": 83.833333
+        },
+        {
+          "date": "2018-01-17",
+          "base": 66.46,
+          "change": -1.993,
+          "hours": 24,
+          "observed": 95.666667
+        },
+        {
+          "date": "2018-01-18",
+          "base": 28.21,
+          "change": -0.429,
+          "hours": 24,
+          "observed": 63.916667
+        }
+      ]
+    },
+    "금천구": {
+      "station_code": "111281",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 43.82,
+          "change": -0.203,
+          "hours": 24,
+          "observed": 43.083333
+        },
+        {
+          "date": "2018-01-14",
+          "base": 41.52,
+          "change": -0.068,
+          "hours": 24,
+          "observed": 53.916667
+        },
+        {
+          "date": "2018-01-15",
+          "base": 70.86,
+          "change": -0.566,
+          "hours": 24,
+          "observed": 50.958333
+        },
+        {
+          "date": "2018-01-16",
+          "base": 96.38,
+          "change": -0.78,
+          "hours": 24,
+          "observed": 91.125
+        },
+        {
+          "date": "2018-01-17",
+          "base": 59.84,
+          "change": -0.65,
+          "hours": 24,
+          "observed": 88.791667
+        },
+        {
+          "date": "2018-01-18",
+          "base": 30.82,
+          "change": -0.563,
+          "hours": 24,
+          "observed": 56.666667
+        }
+      ]
+    },
+    "강북구": {
+      "station_code": "111291",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 39.52,
+          "change": -0.579,
+          "hours": 24,
+          "observed": 34.333333
+        },
+        {
+          "date": "2018-01-14",
+          "base": 38.39,
+          "change": -0.581,
+          "hours": 24,
+          "observed": 49.0
+        },
+        {
+          "date": "2018-01-15",
+          "base": 52.0,
+          "change": -0.741,
+          "hours": 24,
+          "observed": 36.916667
+        },
+        {
+          "date": "2018-01-16",
+          "base": 87.77,
+          "change": -0.529,
+          "hours": 24,
+          "observed": 71.291667
+        },
+        {
+          "date": "2018-01-17",
+          "base": 49.63,
+          "change": -0.923,
+          "hours": 24,
+          "observed": 68.333333
+        },
+        {
+          "date": "2018-01-18",
+          "base": 21.16,
+          "change": -0.311,
+          "hours": 24,
+          "observed": 48.833333
+        }
+      ]
+    },
+    "양천구": {
+      "station_code": "111301",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 45.25,
+          "change": -0.409,
+          "hours": 24,
+          "observed": 42.041667
+        },
+        {
+          "date": "2018-01-14",
+          "base": 41.89,
+          "change": -0.369,
+          "hours": 24,
+          "observed": 55.916667
+        },
+        {
+          "date": "2018-01-15",
+          "base": 71.72,
+          "change": -0.91,
+          "hours": 24,
+          "observed": 54.458333
+        },
+        {
+          "date": "2018-01-16",
+          "base": 94.09,
+          "change": -1.056,
+          "hours": 24,
+          "observed": 97.0
+        },
+        {
+          "date": "2018-01-17",
+          "base": 62.54,
+          "change": -1.06,
+          "hours": 24,
+          "observed": 89.208333
+        },
+        {
+          "date": "2018-01-18",
+          "base": 28.45,
+          "change": -0.499,
+          "hours": 24,
+          "observed": 59.083333
+        }
+      ]
+    },
+    "노원구": {
+      "station_code": "111311",
+      "rows": [
+        {
+          "date": "2018-01-13",
+          "base": 39.68,
+          "change": -0.292,
+          "hours": 24,
+          "observed": 38.041667
+        },
+        {
+          "date": "2018-01-14",
+          "base": 40.81,
+          "change": -0.368,
+          "hours": 24,
+          "observed": 56.958333
+        },
+        {
+          "date": "2018-01-15",
+          "base": 53.03,
+          "change": -0.46,
+          "hours": 24,
+          "observed": 42.458333
+        },
+        {
+          "date": "2018-01-16",
+          "base": 86.2,
+          "change": -0.344,
+          "hours": 24,
+          "observed": 80.875
+        },
+        {
+          "date": "2018-01-17",
+          "base": 53.68,
+          "change": -1.731,
+          "hours": 23,
+          "observed": 78.869565
+        },
+        {
+          "date": "2018-01-18",
+          "base": 24.44,
+          "change": -0.38,
+          "hours": 24,
+          "observed": 53.291667
+        }
+      ]
+    }
+  }
+}

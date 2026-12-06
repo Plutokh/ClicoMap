@@ -57,10 +57,11 @@ def basis(result,height=180):
 
 def render(result):
     from .verified_export_cache import forecast_bundle
-    from .forecast_review_answer import metric_value
+    from .forecast_review_answer import change_caption,metric_value
     forecast_bundle(result);d=result['document'];f=d['focus']
     st.subheader('자료 시점에 따른 과거 예측 비교')
     st.caption(f"{d['region_name']} · {d['start']}~{d['end']} · {clock_label(d['input_clock'])} · {METHODS[f['reference']]} · {focus_label(f)} · 후향 비교")
+    change_caption(d)
     for column,m in zip(st.columns(3),result['metrics']):column.metric(m['label'],metric_value(m),help=m['basis'])
     default='근거·계산시간' if d['display_intent']=='compute_cost' else '예측·관측' if f['view']=='series' else '질문 기준·고농도' if f['subset']!='all' else '입력 시점 비교'
     general,focused,series,evidence=st.tabs(['입력 시점 비교','질문 기준·고농도','예측·관측','근거·계산시간'],default=default,key='input_clock_tabs_'+result['seal'][:12])

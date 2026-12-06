@@ -75,6 +75,25 @@ def test_negative_and_fractional_fiscal_inputs_are_preserved_for_validation_with
     assert extract('예산1억 대신 예산5천만원으로')[0]=={}
 
 
+@pytest.mark.parametrize('text',[
+    '보일러에 2억 원을 예약하면',
+    '재원에서 보일러 몫으로 적어도 2억원을 따로 남겨 두면',
+    '보일러 사업에 2억원을 먼저 유보하고',
+])
+def test_reservation_phrasing_does_not_adopt_a_total_budget(text):
+    fields,meta=extract(text)
+    assert fields['boiler_reserve_krw']==200_000_000
+    assert meta['reservation_present'] and not meta['aggregate_present']
+
+
+def test_release_requires_an_affirmative_instruction():
+    old,_=extract('총예산 7억원, 보일러에 2억원을 예약해줘')
+    assert 'funding_release' not in extract('예약 조건을 취소하지 말아 주세요.')[0]
+    assert 'boiler_reserve_krw' not in extract('보일러에 2억원을 예약하지 말아요.')[0]
+    new,patch=adjust_context(old,extract('예약 조건을 취소해줘.')[0])
+    assert (new|patch)['budget_million']==700 and 'boiler_reserve_krw' not in new|patch
+
+
 @pytest.mark.parametrize('text,expected',[
     ('LNG 보일러 지원을 해서 NOx를 줄여줘','boiler'),('보일러 사업으로만 줄여줘','boiler'),
     ('버스 PMNOx 장치를 지원해줘','vehicle'),('보일러와 경유버스 장치를 비교해줘','both'),

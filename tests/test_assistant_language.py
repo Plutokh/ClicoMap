@@ -83,6 +83,21 @@ def test_incomplete_date_is_not_completed_by_optional_llm(monkeypatch):
     assert result['fields']['compliance']==70 and 'start' not in result['fields'] and 'days' not in result['fields']
 
 
+def test_observation_date_does_not_become_a_scenario_start_even_with_llm(monkeypatch):
+    from clicomap.assistant import provider
+
+    monkeypatch.setattr(provider,'extract',lambda *a:dict(policy_kind='vehicle_restriction',
+                        fields=dict(start='2026-08-10',days=5)))
+    opening='서울 강남구 승용차 운행제한 시행기간 5일. 교통량 측정일은 2026-08-10입니다.'
+    pending=interpret(opening,regions(),use_llm=True)
+    assert 'start' in pending['unresolved'] and 'start' not in pending['fields']
+    assert pending['fields']['days']==5
+    both=interpret(opening+' 시작일은 2027-01-04입니다.',regions(),use_llm=True)
+    assert both['fields']['start']=='2027-01-04' and both['fields']['days']==5
+    lookup=interpret('서울 강남구 차량규제 이후 실제 공고와 전후 관측을 확인해줘. 관측일 2026-08-10.',regions())
+    assert lookup['question_goal']=='historical_review' and lookup['fields']['start']=='2026-08-10'
+
+
 def test_bounded_historical_purpose_keeps_hypothetical_and_device_questions_separate():
     from clicomap.assistant.language import default_question_goal
     assert default_question_goal('2025년1월22일 비상저감조치의 실제 공고와 전후 관측 알려줘')=='historical_review'

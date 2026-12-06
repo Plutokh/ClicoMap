@@ -76,12 +76,42 @@ def test_real_chat_auto_results_downloads_and_reopen_count_record(monkeypatch,tm
     next(b for b in a.button if b.label==REFERENCE).click().run()
     assert not a.exception and a.session_state['cw_view']=='결과'
     result=deepcopy(a.session_state['cw_state']['result']);assert result['kind']=='capacity'
-    assert a.metric[0].value=='83가구분' and {b.key for b in a.get('download_button')}=={'cw_html','cw_csv','cw_json'}
+    assert a.metric[0].value=='83가구분' and not a.get('download_button')
     assert any(m.label=='당초 계획 부족액' and m.value=='10,000,000원' for m in a.metric)
     assert any('당초100가구계획은유지' in c.value.replace(' ','') for c in a.caption)
+    a.button(key='cw_result_details').click().run()
     assert {'신청·적격·계획','과거 관측','근거·가정'}<={t.label for t in a.tabs}
+    a.radio(key='cw_result_detail_tab').set_value('저장').run()
+    assert {b.key for b in a.get('download_button')}=={'cw_html','cw_csv','cw_json'}
     thread=a.session_state['cw_thread_id'];a.button(key='cw_new').click().run()
     assert not a.session_state['cw_state']['messages'] and a.session_state['llm_api_key']=='synthetic-only'
     a.button(key='cw_recent_'+thread).click().run();a.button(key='cw_show_result').click().run()
     assert not a.exception and a.session_state['cw_state']['result']==result
     assert a.metric[0].value=='83가구분'
+
+
+
+def test_result_screen_returns_from_forecast_to_the_same_policy_record(monkeypatch):
+    from clicomap.assistant.forecast_conversation import RESUME
+
+    monkeypatch.setattr(ui,'_settings',lambda:(None,False))
+    monkeypatch.setattr(ui,'_resources',lambda:(resources(),[]))
+    monkeypatch.setattr(ui,'_observed_context',lambda *args:context())
+    app=AppTest.from_string('from clicomap.dashboard.conversation_workspace import render\nrender()',default_timeout=90).run()
+    app.chat_input(key='cw_message').set_value('서울 강남구 보일러 지원에 예산5천만원이면 몇 가구를 지원할 수 있나요?').run()
+    next(b for b in app.button if b.label==REFERENCE).click().run()
+    initial=deepcopy(app.session_state['cw_state']);revision=str(initial['revision'])
+    review=deepcopy(app.session_state['cw_reviews'][revision])
+    app.chat_input(key='cw_message').set_value('서울 강남구 2026-04-30 PM2.5 예상 범위는?').run()
+    assert app.session_state['cw_state']['result']['kind']=='forecast' and app.session_state['cw_view']=='결과'
+    assert app.button(key='cw_forecast_resume').label==RESUME
+    app.button(key='cw_forecast_resume').click().run()
+    assert not app.exception and app.session_state['cw_view']=='결과'
+    assert app.session_state['cw_state']['result']==initial['result']
+    assert app.session_state['cw_reviews']=={revision:review}
+    assert app.metric[0].value=='83가구분'
+    app.button(key='cw_result_details').click().run()
+    app.radio(key='cw_result_detail_tab').set_value('저장').run()
+    assert len(app.get('download_button'))==3
+    app.chat_input(key='cw_message').set_value('예산 1억원으로 바꿔줘').run()
+    assert not app.exception and app.metric[0].value=='166가구분'

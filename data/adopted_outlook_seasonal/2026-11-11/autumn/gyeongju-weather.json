@@ -1,0 +1,191 @@
+{
+  "protocol_sha256": "d3cb630eae709cc52f43a5c87bd148f7591c9e5e40a14603ec93ef7d0ea6b51b",
+  "files": {
+    "normalized": "7afdc2b33b05d777dd735ec7d10ce7b8b8d96b9c75025cc5edc3cc9f407d2a75",
+    "ncar": "7ef6520ab58d849571ca4c717bc9de2799da81774e16452d1e37cd588fcf278a"
+  },
+  "sources": [
+    {
+      "file": "open-meteo-2026-07.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.25%2C37.25%2C37.25%2C37.5%2C37.5%2C37.5%2C37.75%2C37.75%2C37.75&longitude=126.75%2C127.0%2C127.25%2C126.75%2C127.0%2C127.25%2C126.75%2C127.0%2C127.25&hourly=temperature_2m%2Cdew_point_2m%2Csurface_pressure%2Cwind_speed_10m%2Cwind_direction_10m%2Cboundary_layer_height%2Cprecipitation&start_date=2026-06-30&end_date=2026-07-31&models=era5&elevation=nan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan&cell_selection=nearest&timezone=GMT&wind_speed_unit=ms&timeformat=iso8601",
+      "bytes": 393336,
+      "sha256": "c0ac99a1ae1bafabe65c48c4048a72a085bf5452ab3bc0718a6b5640508b9b22",
+      "request": {
+        "latitude": "37.25,37.25,37.25,37.5,37.5,37.5,37.75,37.75,37.75",
+        "longitude": "126.75,127.0,127.25,126.75,127.0,127.25,126.75,127.0,127.25",
+        "hourly": "temperature_2m,dew_point_2m,surface_pressure,wind_speed_10m,wind_direction_10m,boundary_layer_height,precipitation",
+        "start_date": "2026-06-30",
+        "end_date": "2026-07-31",
+        "models": "era5",
+        "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan",
+        "cell_selection": "nearest",
+        "timezone": "GMT",
+        "wind_speed_unit": "ms",
+        "timeformat": "iso8601"
+      }
+    },
+    {
+      "file": "open-meteo-2026-08.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.25%2C37.25%2C37.25%2C37.5%2C37.5%2C37.5%2C37.75%2C37.75%2C37.75&longitude=126.75%2C127.0%2C127.25%2C126.75%2C127.0%2C127.25%2C126.75%2C127.0%2C127.25&hourly=temperature_2m%2Cdew_point_2m%2Csurface_pressure%2Cwind_speed_10m%2Cwind_direction_10m%2Cboundary_layer_height%2Cprecipitation&start_date=2026-08-01&end_date=2026-08-31&models=era5&elevation=nan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan&cell_selection=nearest&timezone=GMT&wind_speed_unit=ms&timeformat=iso8601",
+      "bytes": 378665,
+      "sha256": "fa66f32baf3be1c6f48746b462fbb7ebd5cc3d231b65445838a91805a67e5226",
+      "request": {
+        "latitude": "37.25,37.25,37.25,37.5,37.5,37.5,37.75,37.75,37.75",
+        "longitude": "126.75,127.0,127.25,126.75,127.0,127.25,126.75,127.0,127.25",
+        "hourly": "temperature_2m,dew_point_2m,surface_pressure,wind_speed_10m,wind_direction_10m,boundary_layer_height,precipitation",
+        "start_date": "2026-08-01",
+        "end_date": "2026-08-31",
+        "models": "era5",
+        "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan",
+        "cell_selection": "nearest",
+        "timezone": "GMT",
+        "wind_speed_unit": "ms",
+        "timeformat": "iso8601"
+      }
+    },
+    {
+      "file": "open-meteo-2026-09.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.25%2C37.25%2C37.25%2C37.5%2C37.5%2C37.5%2C37.75%2C37.75%2C37.75&longitude=126.75%2C127.0%2C127.25%2C126.75%2C127.0%2C127.25%2C126.75%2C127.0%2C127.25&hourly=temperature_2m%2Cdew_point_2m%2Csurface_pressure%2Cwind_speed_10m%2Cwind_direction_10m%2Cboundary_layer_height%2Cprecipitation&start_date=2026-09-01&end_date=2026-09-30&models=era5&elevation=nan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan&cell_selection=nearest&timezone=GMT&wind_speed_unit=ms&timeformat=iso8601",
+      "bytes": 367572,
+      "sha256": "87a740985e921235d4edb4c931bea0edbc8e667776a2b5f0f15e5b85359589e2",
+      "request": {
+        "latitude": "37.25,37.25,37.25,37.5,37.5,37.5,37.75,37.75,37.75",
+        "longitude": "126.75,127.0,127.25,126.75,127.0,127.25,126.75,127.0,127.25",
+        "hourly": "temperature_2m,dew_point_2m,surface_pressure,wind_speed_10m,wind_direction_10m,boundary_layer_height,precipitation",
+        "start_date": "2026-09-01",
+        "end_date": "2026-09-30",
+        "models": "era5",
+        "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan",
+        "cell_selection": "nearest",
+        "timezone": "GMT",
+        "wind_speed_unit": "ms",
+        "timeformat": "iso8601"
+      }
+    },
+    {
+      "file": "open-meteo-2026-10.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.25%2C37.25%2C37.25%2C37.5%2C37.5%2C37.5%2C37.75%2C37.75%2C37.75&longitude=126.75%2C127.0%2C127.25%2C126.75%2C127.0%2C127.25%2C126.75%2C127.0%2C127.25&hourly=temperature_2m%2Cdew_point_2m%2Csurface_pressure%2Cwind_speed_10m%2Cwind_direction_10m%2Cboundary_layer_height%2Cprecipitation&start_date=2026-10-01&end_date=2026-10-31&models=era5&elevation=nan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan&cell_selection=nearest&timezone=GMT&wind_speed_unit=ms&timeformat=iso8601",
+      "bytes": 379161,
+      "sha256": "78d369bdfbd6f970b05f93d2bc054ff365e633f1116f23061d11637c78ac339f",
+      "request": {
+        "latitude": "37.25,37.25,37.25,37.5,37.5,37.5,37.75,37.75,37.75",
+        "longitude": "126.75,127.0,127.25,126.75,127.0,127.25,126.75,127.0,127.25",
+        "hourly": "temperature_2m,dew_point_2m,surface_pressure,wind_speed_10m,wind_direction_10m,boundary_layer_height,precipitation",
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "models": "era5",
+        "elevation": "nan,nan,nan,nan,nan,nan,nan,nan,nan",
+        "cell_selection": "nearest",
+        "timezone": "GMT",
+        "wind_speed_unit": "ms",
+        "timeformat": "iso8601"
+      }
+    },
+    {
+      "file": "open-meteo-2026-07.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.75%2C35.75%2C35.75%2C36.0%2C36.0%2C36.0&longitude=129.0%2C129.25%2C129.5%2C129.0%2C129.25%2C129.5&hourly=temperature_2m%2Cdew_point_2m%2Csurface_pressure%2Cwind_speed_10m%2Cwind_direction_10m%2Cboundary_layer_height%2Cprecipitation&start_date=2026-06-30&end_date=2026-07-31&models=era5&elevation=nan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan&cell_selection=nearest&timezone=GMT&wind_speed_unit=ms&timeformat=iso8601",
+      "bytes": 262644,
+      "sha256": "4c0fd647034013997b193e8c3fbabd823f1fbea8067149c5e57455bc8737843c",
+      "request": {
+        "latitude": "35.75,35.75,35.75,36.0,36.0,36.0",
+        "longitude": "129.0,129.25,129.5,129.0,129.25,129.5",
+        "hourly": "temperature_2m,dew_point_2m,surface_pressure,wind_speed_10m,wind_direction_10m,boundary_layer_height,precipitation",
+        "start_date": "2026-06-30",
+        "end_date": "2026-07-31",
+        "models": "era5",
+        "elevation": "nan,nan,nan,nan,nan,nan",
+        "cell_selection": "nearest",
+        "timezone": "GMT",
+        "wind_speed_unit": "ms",
+        "timeformat": "iso8601"
+      }
+    },
+    {
+      "file": "open-meteo-2026-08.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.75%2C35.75%2C35.75%2C36.0%2C36.0%2C36.0&longitude=129.0%2C129.25%2C129.5%2C129.0%2C129.25%2C129.5&hourly=temperature_2m%2Cdew_point_2m%2Csurface_pressure%2Cwind_speed_10m%2Cwind_direction_10m%2Cboundary_layer_height%2Cprecipitation&start_date=2026-08-01&end_date=2026-08-31&models=era5&elevation=nan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan&cell_selection=nearest&timezone=GMT&wind_speed_unit=ms&timeformat=iso8601",
+      "bytes": 252715,
+      "sha256": "6576db7292d4dd5a70ba87895662d80f6edba05723647687e1c7aaad91400a3f",
+      "request": {
+        "latitude": "35.75,35.75,35.75,36.0,36.0,36.0",
+        "longitude": "129.0,129.25,129.5,129.0,129.25,129.5",
+        "hourly": "temperature_2m,dew_point_2m,surface_pressure,wind_speed_10m,wind_direction_10m,boundary_layer_height,precipitation",
+        "start_date": "2026-08-01",
+        "end_date": "2026-08-31",
+        "models": "era5",
+        "elevation": "nan,nan,nan,nan,nan,nan",
+        "cell_selection": "nearest",
+        "timezone": "GMT",
+        "wind_speed_unit": "ms",
+        "timeformat": "iso8601"
+      }
+    },
+    {
+      "file": "open-meteo-2026-09.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.75%2C35.75%2C35.75%2C36.0%2C36.0%2C36.0&longitude=129.0%2C129.25%2C129.5%2C129.0%2C129.25%2C129.5&hourly=temperature_2m%2Cdew_point_2m%2Csurface_pressure%2Cwind_speed_10m%2Cwind_direction_10m%2Cboundary_layer_height%2Cprecipitation&start_date=2026-09-01&end_date=2026-09-30&models=era5&elevation=nan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan&cell_selection=nearest&timezone=GMT&wind_speed_unit=ms&timeformat=iso8601",
+      "bytes": 244239,
+      "sha256": "f94791dc8f30fee79f2ce5fc64aca6a2a0a88b95aaa900cf6277748a07acc4db",
+      "request": {
+        "latitude": "35.75,35.75,35.75,36.0,36.0,36.0",
+        "longitude": "129.0,129.25,129.5,129.0,129.25,129.5",
+        "hourly": "temperature_2m,dew_point_2m,surface_pressure,wind_speed_10m,wind_direction_10m,boundary_layer_height,precipitation",
+        "start_date": "2026-09-01",
+        "end_date": "2026-09-30",
+        "models": "era5",
+        "elevation": "nan,nan,nan,nan,nan,nan",
+        "cell_selection": "nearest",
+        "timezone": "GMT",
+        "wind_speed_unit": "ms",
+        "timeformat": "iso8601"
+      }
+    },
+    {
+      "file": "open-meteo-2026-10.json",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.75%2C35.75%2C35.75%2C36.0%2C36.0%2C36.0&longitude=129.0%2C129.25%2C129.5%2C129.0%2C129.25%2C129.5&hourly=temperature_2m%2Cdew_point_2m%2Csurface_pressure%2Cwind_speed_10m%2Cwind_direction_10m%2Cboundary_layer_height%2Cprecipitation&start_date=2026-10-01&end_date=2026-10-31&models=era5&elevation=nan%2Cnan%2Cnan%2Cnan%2Cnan%2Cnan&cell_selection=nearest&timezone=GMT&wind_speed_unit=ms&timeformat=iso8601",
+      "bytes": 251672,
+      "sha256": "8c1d9bfac5e99babc446594ee5794bd3e69f4733a3cd94d0aa1219fa7a854733",
+      "request": {
+        "latitude": "35.75,35.75,35.75,36.0,36.0,36.0",
+        "longitude": "129.0,129.25,129.5,129.0,129.25,129.5",
+        "hourly": "temperature_2m,dew_point_2m,surface_pressure,wind_speed_10m,wind_direction_10m,boundary_layer_height,precipitation",
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-31",
+        "models": "era5",
+        "elevation": "nan,nan,nan,nan,nan,nan",
+        "cell_selection": "nearest",
+        "timezone": "GMT",
+        "wind_speed_unit": "ms",
+        "timeformat": "iso8601"
+      }
+    }
+  ],
+  "overlap": {
+    "41115": {
+      "pairs": 31,
+      "field_max": {
+        "temperature_2m_c": 0.03772888333333313,
+        "dewpoint_temperature_2m_c": 0.03862788000000705,
+        "wind_speed_mean_ms": 0.006611976666666575,
+        "u10_ms": 0.012415714759125493,
+        "v10_ms": 0.010194350405498653,
+        "pblh_m": 0.6349519066666574,
+        "precipitation_mm": 0.29437102999999887
+      },
+      "passed": true,
+      "rain_enclosed": 31
+    },
+    "47130": {
+      "pairs": 31,
+      "field_max": {
+        "temperature_2m_c": 0.03408647796319286,
+        "dewpoint_temperature_2m_c": 0.02940962817767101,
+        "wind_speed_mean_ms": 0.0028901086301402756,
+        "u10_ms": 0.003748185292435924,
+        "v10_ms": 0.0053109855712420995,
+        "pblh_m": 0.39380758176980635,
+        "precipitation_mm": 0.15254407576227424
+      },
+      "passed": true,
+      "rain_enclosed": 31
+    }
+  }
+}

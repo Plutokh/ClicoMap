@@ -18,6 +18,18 @@ def metric_value(metric):
     return f'{value:.2f} {unit}'
 
 
+def change_caption(document):
+    if review := document.get('calendar_review'):
+        changed = ' ~ '.join(review['input_window'])
+        earlier = review['previous_input_window']
+        if earlier:
+            changed = ' ~ '.join(earlier)+' → '+changed
+        st.caption(f'달력상 마지막 관측일 · {changed} · 예보 발행 시각은 별도 확인')
+    if comparison := document.get('threshold_review'):
+        base,changed = comparison['base'],comparison['changed']
+        st.caption(f"같은 관측 {comparison['valid_pairs']}건에서 {base['label']} {base['count']}건 → {changed['label']} {changed['count']}건")
+
+
 def series_figure(data):
     """One municipality per chart; a one-day interval still has visible extent."""
     if data.region.nunique()!=1:raise ValueError('시계열 그래프는 구별로 표시합니다. 서로 다른 구를 한 선으로 잇지 않습니다.')
@@ -33,7 +45,9 @@ def series_figure(data):
     if 'selected' in data and not data.selected.all() and data.selected.any():
         chosen=data.loc[data.selected]
         fig.add_scatter(x=chosen.date,y=chosen.observed,name='질문 기준에 해당한 관측',mode='markers',marker=dict(color='#af3f2c',size=7,symbol='diamond'))
-    fig.update_layout(height=132,margin=dict(t=4,b=4),yaxis_title='PM2.5 (µg/m³)',legend=dict(orientation='h',y=-.23))
+    fig.update_xaxes(automargin=True)
+    fig.update_layout(height=240,margin=dict(t=62,b=34),yaxis_title='PM2.5 (µg/m³)',
+                      legend=dict(orientation='h',y=1.02,yanchor='bottom'))
     return fig
 
 
@@ -52,23 +66,35 @@ def basis(result,height=180):
         for text in result['limitations']:st.caption(text.replace('~','–'))
 
 
-def render(result):
+def render(result, *, actions=None, open_conditions=None):
     if result['document'].get('version')=='question_forecast_review_v4':
         from .regional_forecast_answer import render as regional_render
+        if actions:
+            actions()
         return regional_render(result)
     if result['document'].get('version')=='question_forecast_review_v3':
         from .forecast_input_clock_answer import render as clock_render
+        if actions:
+            actions()
         return clock_render(result)
     from .verified_export_cache import forecast_bundle
     forecast_bundle(result);d=result['document']
     st.subheader('학습 밖 기간의 예측·관측 검토')
     focus=d.get('focus')
     criterion=(' · '+criterion_label(focus)+' · '+METHODS[focus['reference']]) if focus else ''
-    st.caption(f"{d['region_name']} · {d['start']}~{d['end']}{criterion} · 후향 비교 · 현재 예보·정책효과 검증 아님")
+    st.caption(f"{d['region_name']} · {d['start']}–{d['end']}{criterion} · 보관 예측과 실제 관측의 비교")
+    change_caption(d)
+    score = next((item for item in d.get('focus_scores',()) if focus and item['model']==focus['reference']), None)
+    series_first = bool(focus and focus['view']=='series')
     a,b,c=st.columns(3)
     if focus:
         for col,m in zip((a,b,c),result['metrics']):
-            col.metric(m['label'],metric_value(m),help=m['basis'])
+            label, value = m['label'], metric_value(m)
+            if label=='실제 관측 포함률':
+                label = '예측 범위에 든 관측'
+                if score and score['n']:
+                    value = f"{score['n']:,}건 중 {score['hits']:,}건"
+            col.metric(label,value,help=m['basis'])
     else:
         a.metric('유효 예측·관측 쌍',f"{d['pairs']:,} 지역·일")
         base=next(x for x in d['scores'] if x['model']=='hybrid_cqr' and x['subset']=='all')
@@ -76,8 +102,11 @@ def render(result):
     question=result['adapter_request']['question'];high_first=bool(re.search(r'고농도|과소|급상승',question))
     if high_first and not focus:
         event=next(x for x in d['scores'] if x['model']=='hybrid_cqr' and x['subset']=='35')
-        c.metric('35 초과 · 기존 보정 포함',f"{event['hits']}/{event['n']} 지역·일" if event['n'] else '해당 관측 없음',help='관측35µg/m³ 초과 기준입니다. 전체 포함률과 구분합니다. 적은 사건으로 일반적인 고농도 정확도를 인증하지 않습니다.')
-    elif not focus:c.metric('기존 보정 실제 포함률',f"{base['coverage']:.1%}")
+        c.metric('고농도 관측의 예측 범위 포함',f"{event['hits']}/{event['n']} 지역·일" if event['n'] else '해당 관측 없음',help='실제로 35µg/m³를 초과한 날 중에서 관측 농도가 기존 보정 예측의 하한과 상한 사이에 든 비율입니다.')
+    elif not focus:c.metric('예측 범위에 들어온 관측',f"{base['coverage']:.1%}")
+    st.caption('포함률은 관측 농도가 예측 하한–상한 사이에 든 비율입니다. 당시 발행 예보의 고농도 적중·미탐을 확인하려면 발행 기록이 필요합니다.')
+    if actions:
+        actions()
     default={'series':'예측·관측','high':'고농도·급상승','summary':'모델별 오차'}[focus['view']] if focus else '고농도·급상승' if high_first else '예측·관측' if re.search(r'그래프|시계열|날짜별|일별',question) else '모델별 오차'
     general,high,series,limits=st.tabs(['모델별 오차','고농도·급상승','예측·관측','학습 경계·한계'],default=default,key='forecast_review_tabs_'+result['seal'][:12])
     def number(v):return None if v is None else round(v,2)
@@ -121,6 +150,25 @@ def render(result):
                 region=st.selectbox('그래프에 표시할 구 · 위 점수는25구 전체 집계',sorted(data.region.unique()),format_func=lambda code:'그래프 지역 · '+names.get(code,code),
                     key='forecast_review_graph_region'+result['seal'][:12],label_visibility='collapsed')
             data=data.loc[data.region.eq(region)]
-        st.plotly_chart(style_fig(series_figure(data)),width='stretch',key='forecast_review_series')
+        picked = data.loc[data['selected']] if 'selected' in data else data
+        table_first = series_first and 'selected' in data and len(picked)<=10
+        if not table_first:
+            st.plotly_chart(style_fig(series_figure(data)),width='stretch',key='forecast_review_series')
+        st.caption('질문 기준에 해당한 날짜 · PM2.5 (µg/m³)' if 'selected' in data else '대상일별 예측·관측 · PM2.5 (µg/m³)')
+        if picked.empty:
+            st.caption('질문 기준에 해당한 날짜가 없습니다.')
+        else:
+            table = picked[['date','observed','predicted','lower','upper']].rename(columns={
+                'date':'대상일','observed':'실제 관측','predicted':'중심 예측','lower':'예측 하한','upper':'예측 상한'})
+            if len(table)<=10:
+                st.table(table.round(2).set_index('대상일'))
+            else:
+                st.dataframe(table.round(2),hide_index=True,width='stretch',height=220)
+        if table_first:
+            with st.expander('조회 기간 전체 시계열'):
+                st.plotly_chart(style_fig(series_figure(data)),width='stretch',key='forecast_review_series')
     with limits:
-        basis(result)
+        if open_conditions:
+            st.button('학습 범위와 자료 한계 확인',on_click=open_conditions,key='cw_forecast_basis')
+        else:
+            basis(result)

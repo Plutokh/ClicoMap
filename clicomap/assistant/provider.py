@@ -17,6 +17,8 @@ GROK_BASE_URL='https://api.x.ai/v1'
 GROK_MODEL='grok-4.3'
 GROQ_BASE_URL='https://api.groq.com/openai/v1'
 GROQ_MODEL='openai/gpt-oss-120b'
+OPENAI_BASE_URL='https://api.openai.com/v1'
+OPENAI_MODEL='gpt-6.2-sol'
 DEFAULT_BASE_URL=GROQ_BASE_URL
 DEFAULT_MODEL=GROQ_MODEL
 LOCAL_CONFIG_PATH=Path(__file__).resolve().parents[2]/'.streamlit'/'assistant.local.json'
@@ -29,6 +31,7 @@ class ProviderErrorCode(str,Enum):
     HTTP_AUTHENTICATION='http_authentication'
     HTTP_FORBIDDEN='http_forbidden'
     HTTP_RATE_LIMIT='http_rate_limit'
+    HTTP_UNAVAILABLE='http_unavailable'
     HTTP_ERROR='http_error'
     REDIRECT_BLOCKED='redirect_blocked'
     RESPONSE_TOO_LARGE='response_too_large'
@@ -40,6 +43,7 @@ class ProviderErrorCode(str,Enum):
     OUTPUT_EMPTY='output_empty'
     OUTPUT_FORMAT='output_format'
     SCHEMA_MISMATCH='schema_mismatch'
+    SOURCE_MISMATCH='source_mismatch'
     PROBE_UNCONFIRMED='probe_unconfirmed'
 
 
@@ -50,6 +54,7 @@ _ERROR_MESSAGES={
     'http_authentication':'AI 인증 요청이 거부되었습니다. 연결 주소와 인증 설정을 확인하세요.',
     'http_forbidden':'AI 요청 권한이 거부되었습니다.',
     'http_rate_limit':'AI 요청 한도에 도달했습니다. 잠시 후 다시 시도하세요.',
+    'http_unavailable':'AI 서버가 일시적으로 요청을 처리하지 못했습니다.',
     'http_error':'AI 서버가 요청을 정상 처리하지 못했습니다.',
     'redirect_blocked':'AI 요청의 주소 이동을 허용하지 않습니다. 연결 주소를 확인하세요.',
     'response_too_large':'AI 응답이 처리할 수 있는 크기를 초과했습니다.',
@@ -61,6 +66,7 @@ _ERROR_MESSAGES={
     'output_empty':'AI가 조건 추출에 사용할 내용을 반환하지 않았습니다.',
     'output_format':'AI 답변에서 완전한 JSON 객체 하나를 확인하지 못했습니다.',
     'schema_mismatch':'AI가 반환한 조건 구조나 값의 형식이 요청한 형식과 다릅니다.',
+    'source_mismatch':'계산에 적용할 조건과 원문 근거를 하나씩 확인해 주세요.',
     'probe_unconfirmed':'서버 연결 후 JSON 점검 응답을 확인하지 못했습니다.',
 }
 
@@ -85,8 +91,8 @@ class Connection:
     api_key:str=field(repr=False)
     protocol:str='chat_completions'
 
-def connection(base_url,model,api_key,protocol='chat_completions'):
-    if not all(isinstance(v,str) for v in (base_url,model,api_key,protocol)):
+def connection(base_url,model,api_key,protocol=None):
+    if not all(isinstance(v,str) for v in (base_url,model,api_key)) or protocol is not None and not isinstance(protocol,str):
         raise ValueError('서버 주소·모델·API 키를 확인하세요.')
     try:
         p=urlsplit(base_url.strip())
@@ -96,6 +102,7 @@ def connection(base_url,model,api_key,protocol='chat_completions'):
         if ':' in host:host='['+host+']'
         base=urlunsplit((p.scheme,host+(':'+str(p.port) if p.port is not None else ''),p.path.rstrip('/'),'',''))
         base.encode('ascii')
+        if protocol is None:protocol='responses' if base==OPENAI_BASE_URL else 'chat_completions'
         if not model.strip() or len(model)>200 or not api_key.strip() or len(api_key)>4096:raise ValueError
         if any(ord(c)<32 or ord(c)==127 for c in model+api_key):raise ValueError
         if protocol not in ('responses','chat_completions'):raise ValueError
@@ -104,10 +111,10 @@ def connection(base_url,model,api_key,protocol='chat_completions'):
     return Connection(base,model.strip(),api_key.strip(),protocol)
 
 def environment_connection():
-    base=os.environ.get('CLICOMAP_ASSISTANT_BASE_URL') or (GROQ_BASE_URL if os.environ.get('GROQ_API_KEY') else GROK_BASE_URL if os.environ.get('XAI_API_KEY') else 'https://api.openai.com/v1')
+    base=os.environ.get('CLICOMAP_ASSISTANT_BASE_URL') or (GROQ_BASE_URL if os.environ.get('GROQ_API_KEY') else GROK_BASE_URL if os.environ.get('XAI_API_KEY') else OPENAI_BASE_URL)
     host=urlsplit(base).hostname;grok=host in ('api.x.ai','us.api.x.ai');groq=host=='api.groq.com'
     protocol=os.environ.get('CLICOMAP_ASSISTANT_PROTOCOL') or (
-        'responses' if base.rstrip('/')=='https://api.openai.com/v1' else 'chat_completions')
+        'responses' if base.rstrip('/')==OPENAI_BASE_URL else 'chat_completions')
     return connection(base,os.environ.get('CLICOMAP_ASSISTANT_MODEL') or (GROQ_MODEL if groq else GROK_MODEL if grok else ''),
         os.environ.get('GROQ_API_KEY' if groq else 'XAI_API_KEY' if grok else 'OPENAI_API_KEY',''),protocol)
 
@@ -194,8 +201,9 @@ def _matches_schema(value,schema,depth=0):
         if not isinstance(properties,dict) or not set(schema.get('required',[]))<=value.keys():return False
         if schema.get('additionalProperties') is False and value.keys()-properties.keys():return False
         return all(_matches_schema(v,properties[k],depth+1) for k,v in value.items() if k in properties)
-    if isinstance(value,list) and 'items' in schema:
-        return all(_matches_schema(v,schema['items'],depth+1) for v in value)
+    if isinstance(value,list):
+        if not schema.get('minItems',0)<=len(value)<=schema.get('maxItems',len(value)):return False
+        if 'items' in schema:return all(_matches_schema(v,schema['items'],depth+1) for v in value)
     return True
 
 
@@ -279,7 +287,10 @@ def request_json(instructions,payload,schema,*,config=None,timeout_seconds=25):
             # Retry once with standard chat fields; never retry auth or redirects.
             if attempt==0 and exc.code in (400,422) and {'chat_template_kwargs','response_format'}&body.keys():
                 body.pop('chat_template_kwargs',None);body.pop('response_format',None);continue
-            code={401:'http_authentication',403:'http_forbidden',429:'http_rate_limit'}.get(exc.code,'redirect_blocked' if 300<=exc.code<400 else 'http_error')
+            if exc.code in (500,502,503,504):
+                raise ProviderError('http_unavailable') from None
+            code={401:'http_authentication',403:'http_forbidden',408:'timeout',429:'http_rate_limit'}.get(
+                exc.code,'redirect_blocked' if 300<=exc.code<400 else 'http_error')
             raise ProviderError(code) from None
         except TimeoutError:raise ProviderError('timeout') from None
         except URLError as exc:raise ProviderError('timeout' if isinstance(exc.reason,TimeoutError) else 'connection') from None

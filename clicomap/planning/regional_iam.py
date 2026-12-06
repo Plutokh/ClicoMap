@@ -148,3 +148,48 @@ def published_assessment(evidence):
     result['status'] = 'published_chemistry_replay_with_conditional_health_transfer'
     result['seal'] = fingerprint(result)
     return result
+
+
+def health_sensitivity(reference, selected, override):
+    """Hold the published case fixed and rerun one hypothetical health input."""
+    fields(override, 'key value quote', '대기·건강 민감도')
+    text(override['quote'],'변경 조건 원문')
+    key = override['key']
+    request = deepcopy(reference['request'])
+    before = [row for row in reference['rows'] if selected in ('ALL',row['region'])]
+    if not before:
+        raise ValueError('대상 권역을 먼저 선택해 주세요.')
+    if key == 'exposure':
+        if selected == 'ALL':
+            raise ValueError('농도 변화에 적용할 한 권역을 알려주세요. 공개 사례의 다른 권역은 유지합니다.')
+        value = number(override['value'],'연평균 PM2.5 변화',-100,100)
+        row = next(row for row in request['exposures']['central'] if row['region']==selected)
+        original = row['delta_pm25_ug_m3']
+        row['delta_pm25_ug_m3'] = value
+    elif key == 'risk':
+        value = number(override['value'],'위험비',.01,10)
+        original = request['risk']['central']
+        # The stress value is one user assumption. A study interval around it
+        # cannot be constructed from the original study's limits.
+        request['risk'].update(low=value,central=value,high=value)
+    elif key == 'valuation':
+        value = number(override['value'],'2024년 가격 사망위험 가치',0,1e6)
+        original = request['valuation']['central']
+        request['valuation'].update(low=value,central=value,high=value)
+    else:
+        raise ValueError('비교할 건강 입력 하나를 알려주세요.')
+    if key in ('risk','valuation') and selected!='ALL':
+        # A change requested for one receptor must not leak to the other four.
+        request['population']=[row for row in request['population'] if row['region']==selected]
+        request['exposures']['central']=[row for row in request['exposures']['central'] if row['region']==selected]
+    request['assumptions'].append('사용자가 지정한 한 변수의 중심값 민감도. 범위는 이 분석에서 재추정하지 않음.')
+    after=annual_health(request)
+
+    def totals(rows):
+        return dict(deaths=math.fsum(r['avoided_deaths']['central'] for r in rows),
+                    benefit=math.fsum(r['benefit_pv_million_krw']['central'] for r in rows)/100)
+
+    initial=totals(before)
+    changed=totals([row for row in after['rows'] if selected in ('ALL',row['region'])])
+    return dict(input=deepcopy(override),original=original,reference=initial,scenario=changed,
+                difference={metric:changed[metric]-initial[metric] for metric in initial},assessment=after)

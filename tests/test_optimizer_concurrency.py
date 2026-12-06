@@ -26,6 +26,7 @@ def test_concurrent_sessions_never_overlap_native_milp_entry(monkeypatch):
     start = Barrier(8)
 
     def native(**kwargs):
+        assert kwargs['options'].get('threads') == (1 if sys.platform == 'win32' else None)
         with guard:
             state['active'] += 1
             state['peak'] = max(state['peak'], state['active'])

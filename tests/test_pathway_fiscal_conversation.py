@@ -21,6 +21,46 @@ def test_first_question_enforces_earmarks_instead_of_replacing_with_total_budget
     saved=exports(s['result']);assert json.loads(saved['json'])==s['result'] and '정책별 지출 상한' in saved['html']
 
 
+@pytest.mark.parametrize('wording', [
+    '네, 그 기준으로 계산해 주세요.',
+    '공개 단가와 효과 계수로 계산해 주세요.',
+])
+def test_grounded_public_plan_confirmation_matches_clicking_the_offered_choice(monkeypatch, wording):
+    from clicomap.assistant import provider
+    from clicomap.assistant.conversation import respond
+    from clicomap.assistant.conversation_models import validate_result
+    from compound_pathway_support import resources
+
+    state = ask(None, BASE)
+    expected = ask(state, PUBLIC)
+    assert state['clarification']['choices'] == [PUBLIC] and expected['result']
+    config = provider.Connection('https://api.groq.com/openai/v1', 'test-key', 'test-model')
+
+    def accept(_instructions, payload, _schema, **_options):
+        assert payload['question'] == wording and payload['offered_option'] == PUBLIC
+        return {'accepted': True}
+
+    monkeypatch.setattr(provider, 'request_json', accept)
+    completed = respond(state, wording, resources(), today='2026-11-04', use_llm=True, config=config)
+    validate_result(completed['result'])
+    assert completed['extraction']['confirmed_choice'] == PUBLIC
+    assert completed['messages'][-2]['content'] == wording
+    assert completed['result']['document']['request'] == expected['result']['document']['request']
+
+
+@pytest.mark.parametrize('wording', [
+    '공개 단가와 효과 계수로 계산해도 될까요?',
+    '공개 단가는 쓰지 말고 계산해 주세요.',
+])
+def test_question_or_prohibition_does_not_select_public_plan(monkeypatch, wording):
+    from clicomap.assistant import provider
+    from clicomap.assistant.grounded_reply import confirmed_choice
+
+    config = provider.Connection('https://api.groq.com/openai/v1', 'test-key', 'test-model')
+    monkeypatch.setattr(provider, 'request_json', lambda *_args, **_options: pytest.fail('not consent'))
+    assert confirmed_choice(ask(None, BASE), wording, config) is None
+
+
 def test_cap_update_keeps_other_policy_limit_and_prior_analysis():
     s=capped();old=deepcopy(s['result'])
     s=ask(s,'첫해 버스 지출 상한4천만원')

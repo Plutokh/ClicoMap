@@ -1,0 +1,10 @@
+{
+  "study": "Summer extension of the unchanged adopted next-day PM2.5 outlook",
+  "created_local_date": "2026-11-11",
+  "targets": {"start": "2026-06-01", "end": "2026-07-31", "scope": "same Seoul 25 districts"},
+  "selection": "Use the contiguous months with the required NCAR ERA5 fields, chosen before scoring the adopted model on these months. Seoul observations were public and available to earlier model studies. This is a retrospective check of an already fixed deployment recipe.",
+  "inputs": "Reuse frozen January-April AirKorea and May Seoul observation inputs plus June-July provisional Seoul station daily PM2.5. Missing days remain missing. Use archived NCAR ERA5 surface analysis plus convective and large-scale hourly precipitation on the original 0.25 degree grid, district polygon weights, and KST 01-24 aggregation. Require 24 hourly values for each day of the preceding weather window.",
+  "recipe": "Reuse archived regional model selection and tuning parameters, training through June 2024, and the unchanged 96-day Timestral 28M window and interval offsets around the frozen point forecast. Verify the earlier frozen point and May evidence before scoring. No fitting, recalibration, or outcome-dependent selection on June-July.",
+  "comparison": "Score the adopted model on paired observed district-days, month by month. Report MAE, empirical coverage, range width, and interval score. Report local training P80 and strict observed PM2.5 >35 separately, including how many distinct dates, observations in the range, above-upper misses, and observed and predicted threshold exceedance on the point forecast. Name missing inputs and targets and do not use missing targets as successes or failures.",
+  "limits": "The observation and ERA5 inputs are available after the fact. Multiple districts can share the same pollution episode. This measures concentration prediction on one set of locations and dates. It does not establish operational warning accuracy or a causal policy effect."
+}
