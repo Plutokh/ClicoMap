@@ -53,7 +53,7 @@ Get-Content .\clicomap\data\processed\gfas_v12\regional_v2\collection_progress.j
 
 ## 다음 단계와 사용자 준비
 
-1. ADS 설정 저장·인증 시험 완료. 새 환경에서는 [ADS API 안내](https://ads.atmosphere.copernicus.eu/how-to-api)의 `url:`·`key:`를 `C:\Users\ekh29\.adsapirc.txt`에 저장한다. 기존 ERA5용 `.cdsapirc.txt`는 유지한다.
+1. ADS 설정 저장·인증 시험 완료. 새 환경에서는 [ADS API 안내](https://ads.atmosphere.copernicus.eu/how-to-api)의 `url:`·`key:`를 사용자 홈의 `.adsapirc.txt`에 저장한다. 기존 ERA5용 `.cdsapirc.txt`는 유지한다.
 2. 지역 추출 대조를 통과해 장기 수집을 시작했다. 진행 JSON의 전 기간 완료와 통합 CSV 품질을 확인한 뒤 새 모델 실험으로 이동한다.
 3. [ADS v1.2](https://ads.atmosphere.copernicus.eu/datasets/cams-global-fire-emissions-gfas)는 **2025-12-03까지**다. 이후 v1.4.2는 [공식 이전 안내](https://forum.ecmwf.int/t/changes-to-cams-global-biomass-burning-emissions-based-on-fire-radiative-power-gfas-data-availability-on-ads-and-ecmwf-data-portal/14325)에 따라 ECMWF Data Portal 권한이 추가로 필요하다. 이번 동의만으로 이 권한도 있다고 가정하지 않는다.
 4. 버전 간 위성/시간집계 차이, 상층풍·수송, 높이 기준과 게시 지연을 확인한다. 과거 자료만 사용하는 예측 특징과 사건 사후분석을 분리한다.

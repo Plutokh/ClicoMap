@@ -1,0 +1,78 @@
+{
+  "repository": "Plutokh/ClicoMap",
+  "commit": "88d7da534ce020593b06093f2990a42bd94a9fcc",
+  "artifacts": [
+    {
+      "group": "historical-replay",
+      "path": "data/pm_model_revision/2026-10-14/associations.parquet",
+      "size_bytes": 11863720,
+      "sha256": "aa4fe306329ecfb2e95a09c1c3f61641b350e1108e72044d489246b61dfd3850"
+    },
+    {
+      "group": "historical-replay",
+      "path": "data/pm_model_revision/2026-10-14/event_predictions.csv",
+      "size_bytes": 8054556,
+      "sha256": "401cb0972fbde24d37037b1dacc580ad72e54a854db8a0dc6e65c6ede0b7ccc8"
+    },
+    {
+      "group": "historical-replay",
+      "path": "data/pm_model_revision/2026-10-14/metrics.csv",
+      "size_bytes": 4592642,
+      "sha256": "25045b79e4d2eec65828e7d82d00adb4491645d81d79d15cfa0e0ac57e63879b"
+    },
+    {
+      "group": "historical-replay",
+      "path": "data/pm_model_revision/2026-10-14/predictions.parquet",
+      "size_bytes": 38620743,
+      "sha256": "4f300c867bc887bb7ea3c610db1dfab44880eabb60c8ea2b848fa865ffd89e2f"
+    },
+    {
+      "group": "historical-replay",
+      "path": "data/pm_v4_revision/2026-10-15/predictions.parquet",
+      "size_bytes": 20275443,
+      "sha256": "8182702ae3f92b4b0c12a65c97d1a754964308a31bcda9e62a006a5ac7d5279e"
+    },
+    {
+      "group": "research-audits",
+      "path": "data/cohort_scope/2026-11-05/final.json",
+      "size_bytes": 4968788,
+      "sha256": "e886f28fa95ee81536aedec9cd044ba31aa5b6c6d7cb8943898abb7cd9c1ee09"
+    },
+    {
+      "group": "research-audits",
+      "path": "data/cohort_scope/2026-11-05/first.json",
+      "size_bytes": 4574348,
+      "sha256": "7d3cf243fd3f609b76aefec611796502adcf7b209077bf2428e4a8259b954b98"
+    },
+    {
+      "group": "research-audits",
+      "path": "data/cohort_scope/2026-11-05/release.json",
+      "size_bytes": 4968790,
+      "sha256": "ae78f0c37d95ecdbc04b85dfbb21e7d4805342825bac95fb4d3951b9b3e85309"
+    },
+    {
+      "group": "research-audits",
+      "path": "data/financing_intake/2026-11-05/final.json",
+      "size_bytes": 6305534,
+      "sha256": "1cf5f5555495c6005981568243d608f1d4e5325965b4e9fbe6f86468797495a5"
+    },
+    {
+      "group": "research-audits",
+      "path": "data/financing_intake/2026-11-05/first.json",
+      "size_bytes": 5481383,
+      "sha256": "0c6661dbb00730b630f6a6f8de76854b6ed198102b672706d830fd61926d1be1"
+    },
+    {
+      "group": "research-audits",
+      "path": "data/financing_intake/2026-11-05/release.json",
+      "size_bytes": 6305536,
+      "sha256": "cd242462dff80672c89ac30f5e34ffa6bf9b33c0b249c1d72ffe77034e179979"
+    },
+    {
+      "group": "research-audits",
+      "path": "data/timestral_hindcast/2026-11-03/paired_forecasts_2025.parquet",
+      "size_bytes": 5631625,
+      "sha256": "e94267b4eabec2cb7be7b4cec660f052cfa65bfe7b1c9a236ea4b518c2dc208c"
+    }
+  ]
+}

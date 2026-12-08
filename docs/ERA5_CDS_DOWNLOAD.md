@@ -91,7 +91,7 @@ CDS 원본은 시간별 격자 NetCDF이고, 기존 `pipeline weather` 명령이
 # 원격 요청 없는 계획 확인
 .\.venv-policy\Scripts\python.exe -m clicomap.pipeline.era5_collect --start 2018-01 --end 2025-12
 # 이 컴퓨터의 사용자 설정 파일; 다른 환경에서는 실제 경로로 변경
-$env:CDSAPI_RC = 'C:\Users\ekh29\.cdsapirc.txt'
+$env:CDSAPI_RC = Join-Path $env:USERPROFILE '.cdsapirc.txt'
 # 다운로드 → 원본 검수 → 전체 CSV 변환 (이미 실행 중이면 다시 시작하지 않는다)
 .\.venv-policy\Scripts\python.exe -u -X utf8 -m clicomap.pipeline.era5_collect --start 2018-01 --end 2025-12 --workers 2 --run
 ```
