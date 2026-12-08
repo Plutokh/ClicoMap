@@ -37,4 +37,4 @@ AI는 질문과 후속 답변을 구조화합니다. 계산 엔진은 확정된 
 
 기본 화면에 필요한 소규모 근거와 테스트 예시는 Git에 포함합니다. 대용량 과거 재현 원장과 연구 검증 자료는 필요할 때 별도로 복원합니다. 원기관에서 받은 자료와 학습 모형의 준비 방법도 데이터 안내에서 확인할 수 있습니다. [데이터 준비](docs/DATA_MANAGEMENT.md)
 
-[변경 기록](CHANGELOG.md) · [상세 사용법](docs/UI_GUIDE.md)
+[모형 검증과 계산 재현](docs/MODEL_VERIFICATION.md) · [변경 기록](CHANGELOG.md) · [상세 사용법](docs/UI_GUIDE.md)
