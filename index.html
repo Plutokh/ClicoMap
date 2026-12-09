@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="미세먼지 예측구간과 정책 모의를 탐색하고 사업 예산서로 지원 물량을 계산하는 ClicoMap 체험판">
+  <title>ClicoMap 공개 체험</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="shell mast"><a class="wordmark" href="./">ClicoMap</a><a class="quiet" href="https://github.com/Plutokh/ClicoMap">프로젝트 GitHub ↗</a></header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div><p class="eyebrow">지자체 미세먼지 정책 검토 도구</p><h1 id="title">미세먼지 정책,<br>조건을 바꿔 직접 검토하기</h1></div>
+      <p>포스터에 실린 세 사례를 직접 실행하는 공개 체험판입니다. 농도 예측은 보관된 과거 평가 자료를 사용합니다.</p>
+    </section>
+    <div class="tabs" role="tablist" aria-label="체험 사례">
+      <button type="button" role="tab" aria-selected="true" aria-controls="policy-panel" id="policy-tab">정책 농도 지도</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="forecast-panel" id="forecast-tab" tabindex="-1">하루 앞 예측</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="budget-panel" id="budget-tab" tabindex="-1">PDF로 지원 물량</button>
+    </div>
+    <section role="tabpanel" id="policy-panel" aria-labelledby="policy-tab" class="panel">
+      <p class="eyebrow">정책 시행·미시행 비교</p><h2>충남 산업 배출 감축</h2>
+      <p class="summary">감축률을 바꾸거나 지도에서 지역을 골라, 같은 기상에서 농도가 어떻게 달라지는지 확인해 보세요.</p>
+      <div class="controls policy-controls">
+        <label for="rate">충남 산업 배출 감축률 <output id="rate-number" for="rate">15%</output><input type="range" id="rate" min="0" max="30" step="1" value="15"></label>
+        <label for="region">농도를 볼 지역<select id="region"></select></label>
+      </div>
+      <div class="results three" aria-live="polite">
+        <div><span>미시행 모의</span><strong id="level-before">—</strong></div>
+        <div><span>시행 모의</span><strong id="level-after">—</strong></div>
+        <div class="highlight"><span>농도 변화</span><strong id="level-delta">—</strong></div>
+      </div>
+      <div class="map-wrap"><canvas id="map" aria-label="전국 시도별 PM2.5 모의 변화 지도. 지역 선택 메뉴에서도 비교 가능" role="img"></canvas></div>
+      <p class="caption">진한 파랑일수록 큰 농도 감소. 점은 감축 설정 지역. 변화량은 반올림 전 값 기준.</p>
+      <p class="footnote">2015년 배출목록, 2017년 기상, 대표 4개월 평균을 이용한 모의. 감축률 0~30% 사이에서 보간. <a href="https://doi.org/10.1371/journal.pone.0347073">LassoCMAQ 연구 ↗</a></p>
+    </section>
+    <section role="tabpanel" id="forecast-panel" aria-labelledby="forecast-tab" class="panel" hidden>
+      <p class="eyebrow">보관 예측과 관측 대조</p><h2>강남구 하루 앞 PM₂.₅ 예측</h2>
+      <p class="summary">2026년 3월 1~14일 중 날짜를 골라 예측 중심값과 목표 90% 예측구간을 관측값과 비교해 보세요.</p>
+      <div class="controls forecast-controls"><label for="forecast-date">예측 대상일<select id="forecast-date"></select></label></div>
+      <div class="results three" aria-live="polite">
+        <div><span>중심 예측</span><strong id="forecast-center">—</strong></div>
+        <div class="highlight"><span>목표 90% 예측구간</span><strong id="forecast-range">—</strong></div>
+        <div><span>실제 관측</span><strong id="forecast-observed">—</strong></div>
+      </div>
+      <div class="chart-wrap"><canvas id="forecast-chart" aria-label="강남구 3월 1~14일 예측 및 관측 시계열" role="img"></canvas></div>
+      <p class="legend"><span class="key band">목표 90% 예측구간</span><span class="key forecast">중심 예측</span><span class="key observed">관측</span></p>
+      <p id="coverage" class="caption"></p>
+      <p class="footnote">위 구간은 하루 앞 농도의 예상 범위입니다. 포스터의 95% 신뢰구간은 전국 고농도일 관측 포함률 개선폭에 대한 별도 지표입니다.</p>
+    </section>
+    <section role="tabpanel" id="budget-panel" aria-labelledby="budget-tab" class="panel" hidden>
+      <p class="eyebrow">공공지원사업 검토</p><h2>예산서 PDF로 지원 물량 계산</h2>
+      <p class="summary">텍스트가 있는 예산서 PDF에서 쪽을 고른 뒤 예산과 대당 지원금을 확인해 보세요. 파일은 이 브라우저 안에서 읽습니다.</p>
+      <div class="controls budget-controls">
+        <label for="report-file">PDF 파일<input type="file" id="report-file" accept="application/pdf,.pdf"></label>
+        <label for="report-page">읽을 쪽<input id="report-page" type="number" min="1" max="10000" value="8"></label>
+        <div class="actions"><button type="button" id="sample">합천군 예산서 불러오기</button><button type="button" id="extract" class="solid">해당 쪽 읽기</button></div>
+      </div>
+      <p id="pdf-status" class="caption" role="status">예시 파일을 바로 불러오거나, 자신의 PDF 파일을 선택할 수 있습니다.</p>
+      <details id="report-source" hidden><summary>PDF에서 읽은 문구와 쪽수</summary><div id="report-quotes"></div><pre id="report-text" hidden></pre></details>
+      <form id="budget-form" class="controls budget-amounts">
+        <label for="budget">공공지원 예산 (원)<input id="budget" type="number" inputmode="numeric" min="0" max="10000000000000" step="1" required></label>
+        <label for="subsidy">대당 공공지원금 (원)<input id="subsidy" type="number" inputmode="numeric" min="1" max="10000000000000" step="1" required></label>
+        <button class="solid" type="submit">지원 물량 계산</button>
+      </form>
+      <div id="budget-answer" hidden>
+        <div class="results three" aria-live="polite">
+          <div class="highlight"><span>예산상 최대 지원 물량</span><strong id="capacity"></strong></div>
+          <div><span>상한 물량의 지원금</span><strong id="expense"></strong></div>
+          <div><span>예산 잔액</span><strong id="balance"></strong></div>
+        </div>
+        <p id="budget-formula" class="caption"></p>
+      </div>
+      <p class="footnote">가구당 보일러 1대를 가정한 재정 상한입니다. 실제 집행 물량은 신청·자격 등 사업 조건에 따라 달라집니다. <a href="https://www.hc.go.kr/_res/portal/data/pdf/h05010/2024/24.pdf#page=8">합천군 원문 8쪽 ↗</a></p>
+    </section>
+    <p id="load-error" role="alert" hidden>체험 자료를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>
+  </main>
+  <footer class="shell footer">ClicoMap 공개 체험 <span>이건희 · KAIST 융합인재학부</span></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
