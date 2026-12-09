@@ -52,7 +52,7 @@ def _load(obs_revision, weather_revision, boundary_revision, context_revision, g
         revisions, revision_source = load_event_revision(Path(obs_revision[0]).parents[1],codes,
             day-pd.Timedelta(days=7),day+pd.Timedelta(days=7))
     except OSError:
-        revision_status = '보완 분석 원장이 없어 기존 모형과 실측을 표시합니다.'
+        revision_status = '보완 분석 원장이 없어 기존 모형과 실측을 표시합니다. 원장은 저장소의 데이터 준비 안내에서 복원할 수 있습니다.'
     except (ValueError,KeyError):
         revision_status = '보완 분석의 출처·시간 분리 기록을 확인하지 못해 기존 모형과 실측을 표시합니다.'
     v4_replay=None;v4_status=None
@@ -61,7 +61,10 @@ def _load(obs_revision, weather_revision, boundary_revision, context_revision, g
             from clicomap.data_access.v4_replay import load_window
             v4_frame,v4_meta=load_window(Path(obs_revision[0]).parents[1],codes,day-pd.Timedelta(days=7),day+pd.Timedelta(days=7))
             if not v4_frame.empty:v4_replay=(v4_frame,v4_meta)
-        except (OSError,ValueError,KeyError):v4_status='v4 출처·시간 분리 검증 실패: 이전 모형 자료를 표시합니다.'
+        except FileNotFoundError:
+            v4_status = 'v4 재현 원장이 없습니다. 저장소의 데이터 준비 안내에서 복원할 수 있습니다.'
+        except (OSError, ValueError, KeyError):
+            v4_status = 'v4 출처·시간 분리 검증에 실패했습니다. 이전 모형 자료를 표시합니다.'
     payload,daily=prepare_event_replay(observed,weather,geo,region,event,context,copollutants=copollutants,predictions=predictions,revisions=revisions,v4_replay=v4_replay)
     if v4_replay:
         prediction_source=revision_source=v4_replay[1];payload['model_protocol']='v4_matched'

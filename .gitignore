@@ -109,3 +109,17 @@ clicomap/data/earth_engine/
 # Regional IAM primary-source snapshots stay local; normalized facts are versioned.
 /data/regional_iam/*/*.html
 /data/regional_iam/*/*.jpg
+
+# Optional release artifacts restored via scripts/fetch_external_data.py.
+/data/pm_model_revision/2026-10-14/associations.parquet
+/data/pm_model_revision/2026-10-14/event_predictions.csv
+/data/pm_model_revision/2026-10-14/metrics.csv
+/data/pm_model_revision/2026-10-14/predictions.parquet
+/data/pm_v4_revision/2026-10-15/predictions.parquet
+/data/cohort_scope/2026-11-05/final.json
+/data/cohort_scope/2026-11-05/first.json
+/data/cohort_scope/2026-11-05/release.json
+/data/financing_intake/2026-11-05/final.json
+/data/financing_intake/2026-11-05/first.json
+/data/financing_intake/2026-11-05/release.json
+/data/timestral_hindcast/2026-11-03/paired_forecasts_2025.parquet

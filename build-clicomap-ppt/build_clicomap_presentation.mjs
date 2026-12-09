@@ -1,8 +1,10 @@
 import fs from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { Presentation, PresentationFile } from "@oai/artifact-tool";
 
-const OUT_DIR = "C:/Users/ekh29/Desktop/ClicoMap/build-clicomap-ppt/output";
-const OUT_PPTX = "C:/Users/ekh29/Desktop/ClicoMap/ClicoMap_IAM_Comparison_Presentation.pptx";
+const OUT_DIR = fileURLToPath(new URL("./output", import.meta.url));
+const OUT_PPTX = fileURLToPath(new URL("../ClicoMap_IAM_Comparison_Presentation.pptx", import.meta.url));
 const W = 1280;
 const H = 720;
 const FONT = "Malgun Gothic";
@@ -405,10 +407,10 @@ async function main() {
 
   for (const [index, slide] of p.slides.items.entries()) {
     const png = await p.export({ slide, format: "png", scale: 1 });
-    await writeBlob(`${OUT_DIR}/slide-${String(index + 1).padStart(2, "0")}.png`, png);
+    await writeBlob(join(OUT_DIR, `slide-${String(index + 1).padStart(2, "0")}.png`), png);
   }
   const montage = await p.export({ format: "webp", montage: true, scale: 1 });
-  await writeBlob(`${OUT_DIR}/deck-montage.webp`, montage);
+  await writeBlob(join(OUT_DIR, "deck-montage.webp"), montage);
   const pptx = await PresentationFile.exportPptx(p);
   await pptx.save(OUT_PPTX);
 }

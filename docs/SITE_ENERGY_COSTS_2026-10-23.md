@@ -78,7 +78,7 @@ KEA2015 열회수 첨부와 ESCO협회 상세는 정상 공개 동작에서 로�
 # 정상 Windows TLS; 고정 원문이 이미 있으면 SHA만 확인
 & scripts/research/collect_site_energy.ps1
 # 숫자 셀 검토·원문 SHA 확인 후 새 동결 묶음 구성; 기존과 다르면 실패
-& 'C:/Users/ekh29/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' scripts/research/build_site_energy.py
+.venv-policy/Scripts/python.exe scripts/research/build_site_energy.py
 .venv-policy/Scripts/python.exe scripts/research/export_site_energy.py
 .venv-policy/Scripts/python.exe -m pytest -q tests/test_site_energy.py tests/test_power_actuals.py tests/test_energy_profiles.py
 ```

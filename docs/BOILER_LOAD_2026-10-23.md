@@ -44,8 +44,8 @@
 `data/boiler_load/2026-10-23/`의 `records.json`, `source_manifest.json`, `audit.json`에 측정값·제외 사유·원문 위치·SHA256·취득시각을 보존한다. `review.ipynb`는3개 감사 셀을 표준 Python 순차 실행기로 실행한 동반 문서다. Jupyter 커널 실행을 주장하지 않는다. 같은 폴더의 예시 보고서3형식은 동일 입력과 버전에서 재현할 수 있다.
 
 ```powershell
-# 원본 XLSX는 bundled Python/openpyxl로 읽기만 한다.
-& 'C:/Users/ekh29/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' scripts/research/build_boiler_load.py
+# 원본 XLSX는 프로젝트 가상환경의 openpyxl로 읽기만 한다.
+.venv-policy/Scripts/python.exe scripts/research/build_boiler_load.py
 .venv-policy/Scripts/python.exe scripts/research/collect_boiler_load.py
 .venv-policy/Scripts/python.exe scripts/research/export_boiler_load.py
 .venv-policy/Scripts/python.exe -m pytest -q tests/test_boiler_load.py tests/test_boiler_load_ui.py
