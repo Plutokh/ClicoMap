@@ -2,7 +2,7 @@
 
 from math import fsum, isfinite, ulp
 
-from .portfolio_optimizer import solve
+from .portfolio_optimizer import MAX_ACTIONS, solve
 from clicomap.scenarios.emission_inventory import SPECIES
 
 
@@ -10,6 +10,7 @@ SECTORS = {'vehicle':'차량', 'industrial':'산업', 'shop':'소규모 상가',
            'port':'항만', 'heating':'난방', 'construction':'공사장', 'farm':'농축산', 'other':'기타'}
 UNITS = {'대', '곳', '구간', '척', '건'}
 SCOPES = {'municipal':'지자체 부담', 'public':'공공지원금', 'project':'총사업비'}
+SCOPES['allocation'] = '지원금·직접 발주액'
 SITE_SECTORS = {'industrial','shop','construction','farm'}
 SECTOR_UNITS = {'vehicle':'대', 'industrial':'곳', 'shop':'곳', 'construction':'곳', 'farm':'곳', 'road':'구간', 'port':'척'}
 REQUIRED = {'region','region_name','years','scope','budget'}
@@ -148,7 +149,7 @@ def validate(fields):
     for key,value in fields.items():
         if key in sizes and not _number(value,*sizes[key],integer=True):
             raise ValueError('기간·예산·사업장 수의 범위와 단위를 확인해 주세요.')
-        if key=='scope' and value not in SCOPES:
+        if key=='scope' and (value not in SCOPES or value=='allocation' and not fields.get('catalog_mode')):
             raise ValueError('사업비가 어느 부담 범위인지 확인해 주세요.')
         if key=='decision':
             if not decision_parts(value)[0]:
@@ -169,9 +170,9 @@ def validate(fields):
                 raise ValueError('비교안에 적용할 목표·기준·사업장 상한·단가를 확인해 주세요.')
             if candidate_cost_field(slot) and slot.split(':')[1] not in candidates:
                 raise ValueError('단가를 적용할 비교안의 후보를 확인해 주세요.')
-    if len(candidates)>12 or len(targets.keys()|averages.keys())>4 or any(
+    if len(candidates)>MAX_ACTIONS or len(targets.keys()|averages.keys())>4 or any(
             key.startswith(('target:',AVERAGE_TARGET_PREFIX)) and key.split(':',1)[1] not in SPECIES for key in fields):
-        raise ValueError('한 번에 후보 12개와 물질별 목표 4개까지 검토할 수 있습니다.')
+        raise ValueError(f'한 번에 후보 {MAX_ACTIONS}개와 물질별 목표 4개까지 검토할 수 있습니다.')
     if any(not _number(value,0,1e9) for value in (*targets.values(),*averages.values())):
         raise ValueError('최소 순감축 목표를 0 이상의 kg으로 알려주세요.')
     if any(not _number(value,1,1e6,integer=True) for value in floors.values()) or set(pending)-set(SECTORS):

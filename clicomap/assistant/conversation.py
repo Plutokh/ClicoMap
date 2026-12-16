@@ -2611,6 +2611,11 @@ def _respond_turn(state,text,resources,*,use_llm=False,config=None,today=None,ac
         answer['messages'][-2]['content']=wording
         answer['extraction']['message']=wording
         return answer
+    from .catalog_allocation import try_respond as allocate_budget
+
+    if answer:=allocate_budget(previous,request,resources['regions']):
+        answer['messages'][-2]['content']=wording
+        return answer
     from .portfolio_options import try_respond as review_portfolio_options
 
     if answer:=review_portfolio_options(previous,request):
