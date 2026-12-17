@@ -17,9 +17,61 @@ def _table(rows,height='auto'):
     st.dataframe(table,hide_index=True,width='stretch',height=height)
 
 
+def _allocation(result):
+    tables = result['tables']
+    work = result['document']['work']
+    plan = work['plans'][0]
+    chosen = tables['정책별 배분']
+    st.markdown(result['summary'])
+    tabs = st.tabs(['예산·기여도','예산별·단일 비교' if work.get('other') else '단일 사업과 비교','공동 배출','선택 근거','전체 경로','계산 방식'])
+    with tabs[0]:
+        if chosen:
+            import pandas as pd
+            data = pd.DataFrame(chosen)
+            st.dataframe(data,hide_index=True,width='stretch',
+                         column_config={'예산 비중(%)':st.column_config.ProgressColumn(
+                             '예산 비중',format='%.1f%%',min_value=0,max_value=100)})
+        else:
+            _table(tables['후보별 선택 근거'],235)
+        st.caption('이어서 “예산을 9,500만원으로”, “굴착기 최대 2대”, “버스 제외”, “NOx 최대화”처럼 변경할 수 있습니다.')
+    with tabs[1]:
+        _table(tables['단일 사업과 비교'])
+        st.caption('단일 사업은 한 종류만 허용하고, 복수 사업 수 조건만 해제합니다. 필수 물량과 물질별 하한은 유지합니다.')
+        if alternatives:=tables.get('사업별 단독 시행'):
+            _table(alternatives,225)
+    with tabs[2]:
+        _table(tables['공동 배출'],290)
+        st.caption(result['limitations'][-1])
+    with tabs[3]:
+        if sources:=tables.get('추가 사업 근거'):
+            refs = {row['사업']:row for row in sources}
+            options = sorted(refs,key=lambda name:not plan.get('quantities',{}).get(name))
+            ref = refs[st.selectbox('추가 사업의 공개자료와 가정',options)]
+            st.markdown(f"**공개자료**　{ref['공개자료']} · 비교 상한 {ref['참고 상한']}")
+            st.caption('적용 가정　'+ref['적용 가정'])
+            st.markdown('　'.join(f'[{label}]({url})' for label,url in ref['출처'].items()))
+        _table(tables['후보별 선택 근거'],245)
+    with tabs[4]:
+        st.caption('같은 기간과 비용 범위의 단가·가용 물량·직접 감축계수가 있으면 새 사업을 대화에서 추가할 수 있습니다.')
+        st.code('산업 A공장: 단위 비용 3천만원, 최대 1곳, PM10 150kg, NOx 30kg',language=None)
+        _table(work['review'],265)
+    with tabs[5]:
+        st.caption('사업별 정수 물량 x, 단가 c, 예산 B, 감축 하단 e, 시행 여부 y, 상한 U')
+        cost = result['adapter_request']['fields'].get('least_cost')
+        st.latex(r'\min\sum_i c_i x_i' if cost else r'\max\sum_i e_{i,'+plan['primary']+r'} x_i')
+        st.latex(r'\sum_i c_i x_i\le B,\quad y_i\le x_i\le U_i y_i,\quad \sum_i e_{ip} x_i \ge T_p')
+        st.caption('물질별 목표 T를 모두 충족한 뒤 동률이면 '+('감축이 큰' if cost else '지출이 적은')+' 조합을 선택합니다.')
+        _table([{'조건':i['label'],'적용값':str(i['value'])+i['unit'],'근거':i['basis']} for i in result['inputs']],212)
+        for limit in result['limitations']:
+            st.caption(limit)
+
+
 def render(result,*,case_change_notice=None):
     validate_result(result)
     st.subheader(result['title'])
+    if result['adapter_request']['fields'].get('catalog_mode'):
+        _allocation(result)
+        return
     if case_change_notice:
         st.caption(case_change_notice)
     st.markdown(result['summary'])

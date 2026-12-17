@@ -83,11 +83,14 @@ def columns(result,plan_label=None,*,compact_cost=False):
     qty={name:count for name,count in chosen['quantities'].items() if count}
     allocations=' · '.join(f'{name} {count}{rows[name]["unit"]}' for name,count in qty.items())
     inputs.append(EquationValue('선택 물량 · '+chosen['label'],allocations or '선택 0'))
-    for name in tuple(qty)[:3]:
+    for name in (tuple(qty) if fields.get('catalog_mode') else tuple(qty)[:3]):
         row=rows[name]
         coeffs=' · '.join(f'{s} {n(v)}'+('kg' if v is not None else '') for s in species for v in (row['effects'].get(s),))
         annual=' · 연간 감축 계수' if row.get('effect_basis')=='annual' else ''
         inputs.append(EquationValue(name+' 단위당',f"{n(row['cost'])}원 · {coeffs}{annual}"))
+        if 'reference_capacity' in row:
+            inputs.append(EquationValue(name+' 공개자료',row['source']))
+            inputs.append(EquationValue(name+' 적용 가정',row['assumption']))
     scale,unit=(1_000_000,'백만원') if compact_cost else (1,'원')
     cost_terms=[f"{count} × {n(rows[name]['cost']/scale)}" for name,count in qty.items()]
     amount=sum(count*rows[name]['cost'] for name,count in qty.items())/scale
@@ -109,7 +112,15 @@ def columns(result,plan_label=None,*,compact_cost=False):
         if conversion:=average_goal_conversion(work,fields.get('years'),s):
             cell=EquationValue(cell.label,cell.expression+'\n연평균 목표 환산 '+conversion)
         equations.append(cell)
-    counts=[count for name,count in qty.items() if rows[name]['sector'] in SITE_SECTORS]
+    if fields.get('catalog_mode'):
+        equations.append(EquationValue('배분 기준','각 실행안의 감축 하단 × 정수 물량 · 산업시설 합계 ≤ '
+                                      +str(fields.get('industry_cap',2))+'곳 · 같은 대상의 중복 산정 제외 가정'))
+        if 'diesel_cap' in fields:
+            from clicomap.planning.program_references import DIESEL
+            used = ' + '.join(str(qty.get(k,0)) for k in DIESEL)
+            equations.append(EquationValue('조기폐차 + DPF',f"{used} ≤ {fields['diesel_cap']}대"))
+    counts=[count for name,count in qty.items() if rows[name]['sector'] in SITE_SECTORS and
+            (not fields.get('catalog_mode') or rows[name]['unit']=='곳')]
     if 'site_cap' in fields:
         cell=_substitution('선택 사업장 수',[n(count) for count in counts],sum(counts),chosen['site_count'],'곳')
         equations.append(EquationValue(cell.label,cell.expression+f" ≤ {n(fields['site_cap'])}곳"))

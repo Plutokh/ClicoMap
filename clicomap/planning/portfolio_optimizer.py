@@ -11,6 +11,7 @@ from scipy.optimize import Bounds,LinearConstraint,milp
 from .native_milp import NATIVE_MILP_LOCK as _NATIVE_MILP_LOCK, run_milp
 
 VERSION='integer_policy_portfolio_v1'
+MAX_ACTIONS = 96  # 47 routes, including alternative execution methods and local projects
 
 
 def solve(actions,scenarios,*,budget_krw,primary,minimum_kg=None,pool_caps=None,
@@ -19,7 +20,7 @@ def solve(actions,scenarios,*,budget_krw,primary,minimum_kg=None,pool_caps=None,
     """Maximize worst declared-scenario effect, then minimize spend and quantities."""
     minimum_kg=minimum_kg or {};pool_caps=pool_caps or {};minimum_quantities=minimum_quantities or {}
     n=len(actions)
-    if not 1<=n<=12 or len({a['id'] for a in actions})!=n or not scenarios or len(set(scenarios))!=len(scenarios):
+    if not 1<=n<=MAX_ACTIONS or len({a['id'] for a in actions})!=n or not scenarios or len(set(scenarios))!=len(scenarios):
         raise ValueError('정책 후보·시나리오 식별자를 확인하세요.')
     if type(budget_krw) not in (int,float) or not math.isfinite(budget_krw) or budget_krw<0:
         raise ValueError('공공지원 예산을 확인하세요.')

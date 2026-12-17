@@ -97,9 +97,12 @@ def _portfolio_v1(fields,resources,question,today):
         if f.get('daily_km') is None:missing.append('버스 주행량은2025 시도 경유 승합차 평균을 전용합니다')
         if f.get('speed_kmh') is None:missing.append('차량 속도20·30·40km/h를 가정해 비교합니다')
         if f.get('annual_gas_m3') is None:missing.append('보일러 연료량은연1000m³/대 검토 가정입니다')
-        raise NeedInput('이번 자동 배분은 대형 경유버스 PM·NOx 장치와 가정용 LNG 콘덴싱 보일러 지원 두 정책만 비교합니다. 다른 정책 전체 중 최적안이나 지역 대기농도·건강 편익의 최대화를 판정하는 계산은 아닙니다. 공개 지원단가·배출계수로 실행 대수를 계산하겠습니다. '+'. '.join(missing)+
+        choices=[CONFIRM,'현장 물량을 입력할게요']
+        if not f.get('execution_focus') and not f.get('portfolio_menu'):
+            choices.insert(0,'다른 정책도 포함해서 다시 최적화해줘')
+        raise NeedInput('어떤 범위로 비교할까요? 전체 정책을 검토하면 같은 비용 범위에서 감축 계수를 확인한 사업을 함께 비교합니다. 경유버스와 LNG 보일러만 검토할 때의 조건은 다음과 같습니다. '+'. '.join(missing)+
             '. 기존 보일러 효율80%·대안92.3%, 설치 준비30일과 선정 장치의 제1종 시험기준 적용도 기본 검토 조건입니다. 변경할 값은 대화로 알려주세요. 이 조건으로 예비 비교할까요?',
-            [CONFIRM,'현장 물량을 입력할게요'],reason='실제 자료·연구 대용·현장 미확보 가정을 먼저 표시합니다. 공공지원금 합계이며 실제 집행·전체 사업비는 아닙니다.')
+            choices,reason='실제 자료·연구 대용·현장 미확보 가정을 먼저 표시합니다. 공공지원금 합계이며 실제 집행·전체 사업비는 아닙니다.')
     raw=f['budget_million']*1_000_000
     if not math.isclose(raw,round(raw),abs_tol=1e-4,rel_tol=0):raise NeedInput('예산을 정수 원 단위로 알려주세요.')
     minima={s:float(f[key+'_minimum_tonnes']) for s,key in SPECIES_KEYS.items() if f.get(key+'_minimum_tonnes') is not None}
