@@ -2,12 +2,14 @@
 from copy import deepcopy
 
 from clicomap.data_access.allocation_catalog import load
-from clicomap.planning.catalog_allocation import assess
+from clicomap.planning.catalog_allocation import assess, preview
+from clicomap.planning.program_references import DIESEL
 from clicomap.planning.documents import fingerprint
 from clicomap.planning.joint_targets import SCOPES, spend_limits
 from clicomap.scenarios.emission_inventory import SPECIES
 
-VERSION = 'catalog-allocation-v1'
+LEGACY = 'catalog-allocation-v1'
+VERSION = 'catalog-allocation-v2'
 
 
 def kg(v):
@@ -18,6 +20,28 @@ def kg(v):
 
 def selected(plan, rows):
     return ' · '.join(f"{k} {q}{rows[k]['unit']}" for k,q in plan.get('quantities',{}).items() if q)
+
+
+def example_options(fields):
+    """Suggest affordable standalone actions before asking for an objective."""
+    choices = preview(fields,load(fields['region']))
+    lines, goals, seen = [], [], set()
+    for s in ('PM2.5','PM10','NOx','VOC','SOx','TSP','NH3','CO','BC'):
+        options = sorted((r for r in choices if r['species']==s),key=lambda r:-r['low'])
+        if not options:
+            continue
+        goals.append(s+' 최대화')
+        best = next((r for r in options if r['name'] not in seen),None)
+        if best is None:
+            continue
+        seen.add(best['name'])
+        if len(lines)<5:
+            lines.append(f"- {s} · {best['name']} {best['quantity']}{best['unit']} · "
+                         f"{best['cost']:,}원 · {kg(best['low'])}kg")
+    if not lines:
+        return '',[]
+    return ('예산 안에서 한 사업씩 시행할 때의 예시입니다. 공개 단가와 물량 가정에 따른 하단 추정이며, '
+            '물질 간 순위는 매기지 않습니다.\n\n'+'\n'.join(lines)),goals
 
 
 def reason(row, plan, fields):
@@ -32,6 +56,9 @@ def reason(row, plan, fields):
     q = plan['quantities'].get(row['name'],0)
     if q:
         return '선택 · 상한 도달' if q==row['capacity'] else '선택'
+    if (row['name'] in DIESEL and 'diesel_cap' in fields and
+            sum(plan['quantities'].get(k,0) for k in DIESEL)>=fields['diesel_cap']):
+        return '조기폐차·DPF 합계 상한 도달'
     if row['sector']=='industrial' and plan['industry_count']>=fields.get('industry_cap',2):
         return '산업시설 공통 상한 도달'
     if row['effects'][plan['primary']]<=0:
@@ -69,6 +96,21 @@ def answer(fields, work):
             lines.append(f"- 단일 사업 최선 대비 {kg(diff)}kg "+('추가 감축' if diff>0 else '차이' if diff==0 else '차이 · 복수 선택 제한 적용'))
     else:
         lines.append('- 단일 사업으로는 해당 필수 조건 충족 불가')
+    if work.get('alternatives') and fields.get('min_count',0)<=1:
+        seen, suggestions = set(), []
+        for a in work['alternatives']:
+            if a['sector'] in seen or plan['quantities'].get(a['name']) and sum(q>0 for q in plan['quantities'].values())==1:
+                continue
+            seen.add(a['sector'])
+            suggestions.append(f"{a['name']} {a['quantity']}{a['unit']} ({kg(a['low'])}kg)")
+            if len(suggestions)==2:
+                break
+        if suggestions:
+            lines.append('- 각각 단독 시행 시 '+s+' · '+' / '.join(suggestions))
+    for k,q in plan['quantities'].items():
+        r = rows[k]
+        if q and 'reference_capacity' in r:
+            lines.append(f"- {k} 가정 · "+r['assumption'].split(' · 공개 규모')[0])
     if other:=work.get('other'):
         if other['feasible']:
             lines.append(f"- {other['budget']:,}원일 때 {kg(other['total'])}kg · 첫 예산 대비 {other['total']-low:+,.2f}kg")
@@ -82,8 +124,12 @@ def answer(fields, work):
     return '\n\n'.join([lines[0],'\n'.join(lines[1:-1]),lines[-1]])
 
 
-def build(fields, question):
+def build(fields, question, *, version=None):
+    if version not in (None,LEGACY,VERSION):
+        raise ValueError('정책 배분 자료 버전을 확인해 주세요.')
     bundle = load(fields['region'])
+    if version==LEGACY:
+        bundle['legacy'] = True
     work = assess(fields,bundle)
     rows, plan = work['rows'],work['plans'][0]
     s = plan['primary']
@@ -132,6 +178,20 @@ def build(fields, question):
         metrics=metrics,inputs=inputs,rows=[],limitations=limits,
         tables={'정책별 배분':breakdown,'단일 사업과 비교':comparison,'공동 배출':effects,
                 '후보별 선택 근거':evidence,'전체 경로 검토':work['review']},
-        document=dict(version=VERSION,work=work),adapter_request=dict(fields=deepcopy(fields),question=question))
+        document=dict(version=version or VERSION,work=work),adapter_request=dict(fields=deepcopy(fields),question=question))
+    if version!=LEGACY:
+        limits.insert(0,'추가 사업은 공고·실적의 물량을 비교 상한으로 썼습니다. 해당 지역의 잔여 물량·금년도 지원 자격은 미확인입니다. '
+                      '단가는 각 자료의 명목 원화이고 사업마다 감축을 인정한 기간이 다릅니다.')
+        result['tables']['사업별 단독 시행'] = [
+            {'분야':a['sector'],'단독 대안':a['name'],'물량':f"{a['quantity']}{a['unit']}",
+             '지출(원)':a['cost'],s+' 하단(kg)':a['low'],s+' 상단(kg)':a['high']}
+            for a in work['alternatives']]
+        result['tables']['추가 사업 근거'] = [
+            {'사업':k,'공개자료':r['source'],'단가(원)':r['cost'],
+             '참고 상한':f"{r['reference_capacity']}{r['unit']}",'적용 가정':r['assumption'],
+             '출처':r['sources']} for k,r in rows.items() if 'reference_capacity' in r]
+        if 'diesel_cap' in fields:
+            inputs.append(dict(label='조기폐차·DPF 공동 상한',value=fields['diesel_cap'],unit='대',
+                               basis='사용자 지정',source='대화'))
     result['seal'] = fingerprint(result)
     return result

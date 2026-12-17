@@ -37,11 +37,20 @@ def _allocation(result):
     with tabs[1]:
         _table(tables['단일 사업과 비교'])
         st.caption('단일 사업은 한 종류만 허용하고, 복수 사업 수 조건만 해제합니다. 필수 물량과 물질별 하한은 유지합니다.')
+        if alternatives:=tables.get('사업별 단독 시행'):
+            _table(alternatives,225)
     with tabs[2]:
         _table(tables['공동 배출'],290)
         st.caption(result['limitations'][-1])
     with tabs[3]:
-        _table(tables['후보별 선택 근거'],305)
+        if sources:=tables.get('추가 사업 근거'):
+            refs = {row['사업']:row for row in sources}
+            options = sorted(refs,key=lambda name:not plan.get('quantities',{}).get(name))
+            ref = refs[st.selectbox('추가 사업의 공개자료와 가정',options)]
+            st.markdown(f"**공개자료**　{ref['공개자료']} · 비교 상한 {ref['참고 상한']}")
+            st.caption('적용 가정　'+ref['적용 가정'])
+            st.markdown('　'.join(f'[{label}]({url})' for label,url in ref['출처'].items()))
+        _table(tables['후보별 선택 근거'],245)
     with tabs[4]:
         st.caption('같은 기간과 비용 범위의 단가·가용 물량·직접 감축계수가 있으면 새 사업을 대화에서 추가할 수 있습니다.')
         st.code('산업 A공장: 단위 비용 3천만원, 최대 1곳, PM10 150kg, NOx 30kg',language=None)

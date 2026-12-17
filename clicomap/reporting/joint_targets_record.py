@@ -88,6 +88,9 @@ def columns(result,plan_label=None,*,compact_cost=False):
         coeffs=' · '.join(f'{s} {n(v)}'+('kg' if v is not None else '') for s in species for v in (row['effects'].get(s),))
         annual=' · 연간 감축 계수' if row.get('effect_basis')=='annual' else ''
         inputs.append(EquationValue(name+' 단위당',f"{n(row['cost'])}원 · {coeffs}{annual}"))
+        if 'reference_capacity' in row:
+            inputs.append(EquationValue(name+' 공개자료',row['source']))
+            inputs.append(EquationValue(name+' 적용 가정',row['assumption']))
     scale,unit=(1_000_000,'백만원') if compact_cost else (1,'원')
     cost_terms=[f"{count} × {n(rows[name]['cost']/scale)}" for name,count in qty.items()]
     amount=sum(count*rows[name]['cost'] for name,count in qty.items())/scale
@@ -112,6 +115,10 @@ def columns(result,plan_label=None,*,compact_cost=False):
     if fields.get('catalog_mode'):
         equations.append(EquationValue('배분 기준','각 실행안의 감축 하단 × 정수 물량 · 산업시설 합계 ≤ '
                                       +str(fields.get('industry_cap',2))+'곳 · 같은 대상의 중복 산정 제외 가정'))
+        if 'diesel_cap' in fields:
+            from clicomap.planning.program_references import DIESEL
+            used = ' + '.join(str(qty.get(k,0)) for k in DIESEL)
+            equations.append(EquationValue('조기폐차 + DPF',f"{used} ≤ {fields['diesel_cap']}대"))
     counts=[count for name,count in qty.items() if rows[name]['sector'] in SITE_SECTORS and
             (not fields.get('catalog_mode') or rows[name]['unit']=='곳')]
     if 'site_cap' in fields:

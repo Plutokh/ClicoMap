@@ -2,7 +2,8 @@
 from math import fsum
 
 from .allocation_catalog import options
-from .joint_targets import validate, spend_limits, SITE_SECTORS
+from .joint_targets import validate, spend_limits, SITE_SECTORS, SECTORS
+from .program_references import DIESEL, LOCAL_FACTORS
 from .portfolio_optimizer import MAX_ACTIONS, solve
 from clicomap.scenarios.emission_inventory import SPECIES
 
@@ -28,9 +29,20 @@ def _prepare(fields, bundle, needed):
     if set(floors)-lookup.keys():
         raise ValueError('필수 사업의 단가와 감축 근거를 먼저 알려주세요.')
     caps = fields.get('caps',{})
+    if any(type(v) is not int or not 0<=v<=1_000_000
+           for v in (*caps.values(),fields.get('diesel_cap',0))):
+        raise ValueError('대상 물량 상한을 0~100만 사이 정수로 알려주세요.')
+    for name, values in fields.get('unit_kg',{}).items():
+        if name not in LOCAL_FACTORS or not set(values)<=set(SPECIES):
+            raise ValueError('현장 감축량을 적용할 사업과 물질을 확인해 주세요.')
     for r in rows:
         name = r['name']
         gaps = []
+        if r.get('condition'):
+            gaps.append(r['condition'])
+        if 'reference_capacity' in r:
+            r['assumption'] += ' · 공개 규모는 비교 상한, 현지 잔여 물량 미확인'
+            r['capacity'] = min(r['capacity'],max(0,spend_limits(fields)[1]//r['cost']))
         if name=='경유버스 저감장치' and fields['years']>3:
             gaps.append('3년 초과 장치 성능 근거 필요')
         if fields.get('only') and name not in fields['only'] and name not in custom:
@@ -48,6 +60,8 @@ def _prepare(fields, bundle, needed):
         if name in caps:
             r['capacity'] = min(r['capacity'],caps[name])
             r['assumption'] += f" · 사용자 상한 {caps[name]}{r['unit']}"
+        if name in DIESEL and 'diesel_cap' in fields:
+            r['assumption'] += f" · 조기폐차·DPF 합계 {fields['diesel_cap']}대 이하"
         if r['sector']=='industrial':
             r['capacity'] = min(r['capacity'],fields.get('industry_cap',2))
         r.update(gaps=gaps, floor=floors.get(name,0))
@@ -74,6 +88,8 @@ def _plan(rows, fields, primary, targets, single=False):
                                 {k:1 for k,r in active.items() if r['sector']=='industrial'})}
     if 'site_cap' in fields:
         constraints['sites'] = (fields['site_cap'],{k:1 for k,r in active.items() if _site(r)})
+    if 'diesel_cap' in fields:
+        constraints['diesel'] = (fields['diesel_cap'],{k:1 for k in DIESEL if k in active})
     choice = solve(actions, ['low','high'], primary=primary, budget_krw=budget,
                    minimum_spend_krw=minimum, minimum_kg=targets, min_policies=low, max_policies=high,
                    minimum_quantities={k:r['floor'] for k,r in active.items() if r['floor']},
@@ -98,6 +114,46 @@ def _site(row):
     return row['sector'] in SITE_SECTORS and row['unit']=='곳'
 
 
+def individual_choices(fields, rows, species, targets):
+    """Single-project comparators. Relax only the number of different actions."""
+    minimum, budget = spend_limits(fields)
+    mandatory = {name for name,r in rows.items() if r['floor']}
+    choices = []
+    for name,r in rows.items():
+        if r['gaps'] or mandatory-{name} or fields.get('max_count')==0:
+            continue
+        cap = min(r['capacity'], budget//r['cost'])
+        if _site(r):
+            cap = min(cap, fields.get('site_cap',cap))
+        if name in DIESEL:
+            cap = min(cap, fields.get('diesel_cap',cap))
+        if cap<max(1,r['floor']) or cap*r['cost']<minimum:
+            continue
+        if any(cap*r['effects'][p]<target for p,target in targets.items()):
+            continue
+        # Account for a minimum-cost question without changing its objective.
+        if fields.get('least_cost'):
+            lo = max(1,r['floor'])
+            while lo<cap:
+                mid = (lo+cap)//2
+                if mid*r['cost']>=minimum and all(mid*r['effects'][p]>=t for p,t in targets.items()):
+                    cap = mid
+                else:
+                    lo = mid+1
+        for s in species:
+            if r['effects'].get(s,0)>0:
+                choices.append(dict(name=name, sector=SECTORS[r['sector']], quantity=cap, unit=r['unit'],
+                                    cost=cap*r['cost'], species=s, low=cap*r['effects'][s],
+                                    high=cap*r['upper'][s]))
+    return choices
+
+
+def preview(fields,bundle):
+    _,targets,_,_ = validate(fields)
+    rows,_ = _prepare(fields,bundle,list(targets))
+    return individual_choices(fields, rows, SPECIES, targets)
+
+
 def assess(fields,bundle):
     primary = fields['decision'].split(':')[1]
     _,targets,_,_ = validate(fields)
@@ -114,7 +170,14 @@ def assess(fields,bundle):
         if not reason and not matched:
             reason = (' · '.join(dict.fromkeys(g for r in related for g in r['gaps'])) or
                       ('직접 배출량과 합산 불가' if p['endpoint']!='emissions' else '같은 예산 범위의 단가·물량·직접 감축량 필요'))
+        if matched and reason:
+            matched.append(reason)
         review.append({'분야':p['sector'],'정책 경로':p['name'],'산정 후보 또는 보류 사유':', '.join(matched) or reason,
                        '현장 확인 항목':p['needs']})
-    return dict(rows=rows,plans=plans,targets=targets,decision=fields['decision'],species=species,
-                review=review,questions=[],plan_evidence=True,status='partial')
+    result = dict(rows=rows,plans=plans,targets=targets,decision=fields['decision'],species=species,
+                  review=review,questions=[],plan_evidence=True,status='partial')
+    if not bundle.get('legacy'):
+        choices = individual_choices(fields, rows, [primary], targets)
+        result['alternatives'] = sorted(choices, key=lambda a:(a['cost'],-a['low'])
+                                        if fields.get('least_cost') else (-a['low'],a['cost']))
+    return result

@@ -9,6 +9,7 @@ from . import excavator_upgrade as excavator
 from . import forklift_priority as forklift
 from . import portfolio_units, sector_public_reference
 from .industrial_installation_reference import benchmark
+from .program_references import programs
 from .ulsan_namgu_road_reference import REGION
 
 
@@ -113,4 +114,8 @@ def options(fields, bundle):
             unavailable.update(dict.fromkeys(paths, bundle['unavailable'][key]))
     if fields['region'] == REGION:
         unavailable['road_cleaning'] = '울산 남구의 단축 임차·추가 배차 여력 미확인'
+    if not bundle.get('legacy'):
+        rows.extend(programs(fields,bundle.get('transport')))
+        if 'transport' not in bundle:
+            unavailable['building_efficiency'] = '난방 연소계수 자료 파일 필요'
     return rows, unavailable

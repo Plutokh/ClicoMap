@@ -236,7 +236,7 @@ def effect_source(row,species):
 def build(fields,question,*,work=None,version=None):
     if fields.get('catalog_mode'):
         from .catalog_allocation import build as allocate
-        return allocate(fields,question)
+        return allocate(fields,question,version=version)
     if work is None:
         work=assess(fields,common_menu=version==COMMON_MENU_VERSION)
     if version is None and (work.get('case_profiles') or any(plan.get('case_limits') for plan in work['plans'])):
@@ -338,7 +338,7 @@ def validate_result(result):
     request=result['adapter_request']
     version=result['document']['version']
     if request['fields'].get('catalog_mode'):
-        if result!=build(request['fields'],request['question']):
+        if result!=build(request['fields'],request['question'],version=version):
             raise ValueError('사업별 배분과 계산 기록이 일치하지 않습니다.')
         return
     if version not in (COMMON_MENU_VERSION,PLAN_EVIDENCE_VERSION,CASE_CONDITIONS_VERSION) or result!=build(request['fields'],request['question'],version=version):

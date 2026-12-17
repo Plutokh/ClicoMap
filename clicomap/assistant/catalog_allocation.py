@@ -5,7 +5,9 @@ import re
 
 from clicomap.planning.joint_targets import validate, unpack
 from clicomap.reporting.joint_targets import build
-from clicomap.reporting.catalog_allocation import kg, selected
+from clicomap.reporting.catalog_allocation import kg, selected, example_options
+from clicomap.planning.program_references import AMP, DIESEL, LOCAL_FACTORS, SHOP_UNITS, SHREDDING, HOUSING, FERTILIZER
+from .novice_language import negative_budget_issue
 from .conversation_state import archive_result, retain_turn
 from .extraction_grounding import ALIASES, money_amounts
 from .region_intake import resolve
@@ -16,7 +18,21 @@ AIM = re.compile(r'최적|추천|배분|우선순위|제일|가장|최대|어떤
 MONEY = re.compile(r'예산|사업비|지원금|[0-9만천억]\s*원|\d\s*억')
 SPECIES = {key:re.compile(r'(?<![A-Za-z])(?:'+pattern+r')(?![A-Za-z0-9])',re.I)
            for key,pattern in ALIASES.items()}
+PROGRAMS = {
+    DIESEL[0]:r'(?:노후\s*경유차\s*)?조기\s*폐차',
+    DIESEL[1]:r'(?:경유차\s*)?매연\s*저감\s*장치|DPF',
+    SHOP_UNITS[0]:r'(?:음식점\s*)?조리\s*매연(?:\s*집진)?|직화구이(?:\s*음식점)?|음식점',
+    SHOP_UNITS[1]:r'세탁소?(?:\s*용제\s*회수)?|회수\s*건조기',
+    SHOP_UNITS[2]:r'(?:주유소\s*)?유증기\s*회수|주유소',
+    AMP:r'(?:선박\s*)?육상\s*전(?:력|원)(?:공급설비)?|\bAMP',
+    SHREDDING:r'(?:영농\s*(?:부산물|잔재물)\s*)?파쇄',
+    HOUSING:r'(?:주택\s*)?(?:난방|에너지)\s*효율\s*개선|주택\s*단열|창호\s*개선',
+    FERTILIZER:r'(?:마늘\s*)?깊이\s*거름\s*주기|심층\s*시비',
+    LOCAL_FACTORS[0]:r'(?:가스\s*열펌프|GHP)(?:\s*저감장치)?',
+    LOCAL_FACTORS[1]:r'(?:항만\s*)?야드\s*트랙터(?:\s*전동화)?',
+}
 NAMES = {
+    **PROGRAMS,
     '경유버스 저감장치':r'(?:경유)?버스(?:\s*저감장치)?',
     'LNG 보일러':r'(?:LNG\s*)?보일러', '굴착기 엔진교체':r'굴[착삭]기(?:\s*엔진교체)?',
     '전기 지게차':r'(?:전기\s*)?지게차','산업 여과집진':r'(?:산업\s*)?여과집진(?:기)?',
@@ -27,7 +43,7 @@ NAMES = {
 GROUPS = {'산업':r'산업(?:시설|시설물|\s*방지시설)?|공장|집진기',
           '청소차':r'도로\s*(?:먼지|청소)|청소차'}
 COUNT = r'(\d+|한|두|세|네|다섯)'
-QUANTITY = r'(?:개소|대|일|곳|건|구간|척)'
+QUANTITY = r'(?:개소|대|일|곳|건|구간|척|선석|가구)'
 
 
 def _count(value):
@@ -44,6 +60,8 @@ def _names(text, local):
 
 
 def _intent(text, previous):
+    if negative_budget_issue(text) or re.search(r'[-−]\s*\d+\s*(?:억|만|원)',text):
+        return False
     if previous.get('route') and not re.match(r'^새\s*(질문|대화)',text):
         if previous.get('route')=='portfolio' and ALL.search(text):
             return bool(re.search(r'재계산|다시|최적|포함|확대|배분|넓혀|조합',text))
@@ -56,6 +74,18 @@ def _intent(text, previous):
                  r'국비|구비|시비|도비|군비|지방비|재원|이월|전용|목적\s*보조|편성|배정된|전액|두\s*후보',text,re.I):
         return False
     if ALL.search(text) and (AIM.search(text) or MONEY.search(text) or re.search(r'검토|같이\s*비교',text)):
+        return True
+    if (MONEY.search(text) and re.search(r'추천|최적|배분|제안',text)
+            and re.search(r'제외|빼고|말고',text) and _names(text,())):
+        return True
+    programs = set(_names(text,())) & PROGRAMS.keys()
+    if programs and MONEY.search(text) and re.search(r'최적|배분|조합|추천|단독\s*비교',text) and not re.search(
+            r'용제량|판매량|회수율|함유량|노즐|사용량|배출분율|원육|항차|연료량|부하율|절감액|조리량|분담|전환비',text):
+        return True
+    if (MONEY.search(text) and not _names(text,()) and re.search(r'정책|사업',text)
+            and re.search(r'추천|최적|배분',text)
+            and re.search(r'암모니아|NH[3₃]|휘발성\s*유기화합물|VOCs?',text,re.I)
+            and not re.search(r'농장|축산|분뇨|비료|도료|용제|인쇄|공정|도장|연간|매년',text)):
         return True
     # Keep the detailed fleet intake for activity, relative dates and existing
     # support mandates. Its first option can extend the confirmed scope.
@@ -73,9 +103,9 @@ def _intent(text, previous):
         return (sum(bool(re.search(v,text,re.I)) for v in (*NAMES.values(),*GROUPS.values()))>=3
                 and all(x not in text for x in ('공사장','항만','선박','가동','운영비','차량')))
     if (SPECIES['NOx'].search(text) or SPECIES['PM2.5'].search(text)) and not re.search(
-            r'배분|최적|분야|나눠|골라|어디에|후보|우선순위|사업\s*추천|투자',text):
+            r'배분|최적|분야|나눠|골라|어디에|후보|우선순위|(?:사업|정책)(?:을|을\s*좀)?\s*추천|투자',text):
         return False
-    return bool(re.search(r'정책|사업|미세먼지|대기질|조합|배분|최적화|저감|줄이|줄여|줄일|뭐\s*할|어디에|어떻게\s*쓰',text))
+    return bool(re.search(r'정책|사업|미세먼지|대기질|조합|배분|최적화|저감|줄이|줄여|줄일|뭐\s*할|어디에|어떻게\s*쓰|뭘\s*할',text))
 
 
 def _evidence_question(text, result):
@@ -106,8 +136,14 @@ def _recall(state, text, names):
         return None
     w = result['document']['work']
     plan,single = w['plans']
-    if not names and (detail:=_evidence_question(text,result)):
+    if (not names or names==[AMP] and '왜' in text) and (detail:=_evidence_question(text,result)):
         return detail
+    if names and re.search(r'공개자료|출처|근거|가정|어떻게\s*계산|물량은',text):
+        details = [f"- {k} · {r['cost']:,}원/{r['unit']} · 상한 {r['capacity']}{r['unit']}\n"
+                   f"  - 근거 · {r['source']}\n  - 가정 · {r['assumption']}"
+                   for k,r in w['rows'].items() if k in names]
+        if details:
+            return '\n'.join(details)
     if re.search(r'(?:다른|나머지|가능한|어떤|비교할|더\s*많은)\s*(?:후보|사업|정책|대안)|후보\s*목록',text):
         s = plan['primary']
         available = [f"- {k} · {r['cost']:,}원/{r['unit']} · {s} {kg(r['effects'][s])}kg/{r['unit']}"
@@ -161,7 +197,8 @@ def _limits(text, fields, local, opening):
         fields['exclude'] = sorted(set(fields.get('exclude',[])) | set(names))
         for name in names:
             fields.pop('floor:'+name,None)
-    elif names and (opening and not ALL.search(text) or re.search(r'만\s*(?:으로|최적|비교|검토|선택|고려|보자|해줘)',text)):
+    elif names and (opening and not ALL.search(text) and not re.search(r'(?:최대|최소|상한)\s*\d+\s*'+QUANTITY,text)
+                    or re.search(r'만\s*(?:으로|최적|비교|검토|선택|고려|보자|해줘)',text)):
         fields['only'] = names
     elif names and re.search(r'추가해',text):
         fields['exclude'] = sorted(set(fields.get('exclude',[]))-set(names))
@@ -194,7 +231,9 @@ def _limits(text, fields, local, opening):
                 raise ValueError('시설 전체 하한은 구체적인 사업 이름과 최소 물량으로 알려주세요.')
             fields[k] = qty
             continue
-        unit = local[k]['unit'] if k in local else '일' if k.startswith('청소차') else '곳' if k.startswith('산업') else '대'
+        unit = (local[k]['unit'] if k in local else '일' if k.startswith('청소차') else
+                '곳' if k.startswith('산업') or k in SHOP_UNITS or k==FERTILIZER else '가구' if k==HOUSING else
+                '선석' if k==AMP else '건' if k==SHREDDING else '대')
         if match[3].replace('개소','곳')!=unit:
             raise ValueError(f'{k} 물량은 {unit} 단위로 알려주세요.')
         if floor or not match[1] and match[4] not in ('까지','이하'):
@@ -237,8 +276,42 @@ def _objective(text, fields):
         fields['decision'] = 'max:'+next(iter(targets))
 
 
+def _reference_inputs(fields,text):
+    """Keep site effects and programme caps separate from totals and budget edits."""
+    combined = re.search(r'(?:노후\s*경유차|조기폐차[·와과/ ]+DPF)\s*(?:합계|전체|합쳐서|합쳐|총)\s*(?:최대|상한)?\s*(\d+)\s*대',text,re.I)
+    if combined:
+        fields['diesel_cap'] = int(combined[1])
+        text = text.replace(combined[0],' ')
+    area = re.search(r'마늘\s*(?:재배)?\s*(?:면적)?(?:은|는|을|를)?\s*(\d+(?:\.\d+)?)\s*(?:ha|㏊|헥타르)',text,re.I)
+    if area:
+        if not 0<float(area[1])<=1.6:
+            raise ValueError('시범 1곳의 마늘 재배면적은 0 초과 1.6ha 이하로 알려주세요.')
+        fields['garlic_ha'] = float(area[1])
+        text = text.replace(area[0],' ')
+    burn = re.search(r'소각\s*대체(?:율|비율|분)(?:은|는|을|를)?\s*(\d+(?:\.\d+)?)\s*%',text)
+    if burn:
+        if float(burn[1])>100:
+            raise ValueError('소각 대체율은 0~100%로 알려주세요.')
+        fields['burn_share'] = float(burn[1])
+        text = text.replace(burn[0],' ')
+    if re.search(r'대당',text):
+        names = set(_names(text,())) & set(LOCAL_FACTORS)
+        if not names and len(fields.get('only',[]))==1:
+            names = set(fields['only']) & set(LOCAL_FACTORS)
+        coef = re.search(r'대당\s*(?:기간\s*)?('+'|'.join(ALIASES.values())+r')\s*(?:감축량)?\s*(\d+(?:\.\d+)?)\s*kg(?![/A-Za-z])',text,re.I)
+        s = next((s for s,p in SPECIES.items() if coef and p.fullmatch(coef[1])),None)
+        if len(names)!=1 or not s or re.search(r'연간|매년|년당|최소|이상|이하|목표',text):
+            raise ValueError('현장 입력은 한 사업씩 “GHP 대당 기간 NOx 15kg”처럼 평가기간 전체의 대당 감축량으로 알려주세요.')
+        fields.setdefault('unit_kg',{}).setdefault(names.pop(),{})[s] = float(coef[2])
+        fields.setdefault('decision','max:'+s)
+        text = text.replace(coef[0],' ')
+    return text
+
+
 def _edit(fields,text,regions,opening):
-    old = fields.copy()
+    if negative_budget_issue(text) or re.search(r'[-−]\s*\d+\s*(?:억|만|원)',text):
+        raise ValueError('예산은 음수가 될 수 없습니다. 0원 이상의 금액을 알려주세요.')
+    old = deepcopy(fields)
     local = unpack(fields)[0]
     if ':' in text and re.search(r'단위\s*비용|단가',text):
         items = extract(text,local,opening=True,base={},reviews={})
@@ -259,6 +332,20 @@ def _edit(fields,text,regions,opening):
         raise ValueError(str(problem))
     if region:
         fields.update(region=region,region_name=next(r['name'] for r in regions if r['code']==region))
+    if fields.get('only')==[SHREDDING] and re.fullmatch(r'\s*\d+(?:\.\d+)?\s*%\s*',text):
+        text = '소각 대체율 '+text
+    if (fields.get('only')==[FERTILIZER] or fields.get('decision')=='max:NH3') and re.fullmatch(r'\s*\d+(?:\.\d+)?\s*(?:ha|㏊|헥타르)\s*',text,re.I):
+        text = '마늘 면적 '+text
+    if len(fields.get('only',[]))==1 and fields['only'][0] in LOCAL_FACTORS and 'decision' in fields:
+        focus = fields['decision'].split(':')[1]
+        if re.fullmatch(r'\s*\d+(?:\.\d+)?\s*kg\s*',text,re.I) and focus not in fields.get('unit_kg',{}).get(fields['only'][0],{}):
+            text = '대당 기간 '+focus+' '+text
+    if old.get('region') and fields['region']!=old['region']:
+        for key in ('burn_share','garlic_ha','diesel_cap','unit_kg'):
+            fields.pop(key,None)
+    if re.search(r'\d+\s*년',text):
+        fields.pop('unit_kg',None)
+    text = _reference_inputs(fields,text)
     if re.search(r'대당|단위\s*비용|단가|원씩|연간\s*예산|매년|첫해|둘째|개월|년\s*[0-9]+\s*월|연차별|월별|하루|이틀|일간|주간',text):
         raise ValueError('여기서는 전체 기간의 한도와 사업별 물량을 비교합니다. 연차별 집행은 “새 질문”으로 기간별 계획을 시작해 주세요.')
     amounts = money_amounts(re.sub(r'억(?=이고|인데|이면|에|이야|이내|짜리|만큼)', '억원', text))
@@ -300,6 +387,9 @@ def _edit(fields,text,regions,opening):
         raise ValueError('공통 평가 기간을 연 단위로 하나만 알려주세요.')
     if years:
         fields['years'] = int(years[0])
+    if (old.get('unit_kg') and 'unit_kg' not in fields and
+            all(old.get(k)==fields.get(k) for k in ('years','region','start'))):
+        fields['unit_kg'] = old['unit_kg']
     if local and any(k in fields and fields[k]!=old[k] for k in ('years','region','scope') if k in old):
         raise ValueError('사용자 사업의 기간·지역·비용 범위가 달라집니다. 새 질문에서 변경한 단가와 기간 감축량을 함께 입력해 주세요.')
     _limits(text,fields,local,opening)
@@ -314,7 +404,28 @@ def _missing(fields):
         ('decision','어떤 물질을 가장 많이 줄일까요? 물질마다 감축 계수가 달라 따로 계산합니다.',
          ['직접 PM10 최대화','직접 PM2.5 최대화','NOx 최대화'])]:
         if key not in fields:
+            if key=='decision':
+                examples,goals = example_options(fields)
+                if examples:
+                    prompt += '\n\n'+examples
+                    choices = goals
             return dict(prompt=prompt,choices=choices,reason='입력한 나머지 조건은 그대로 유지합니다.')
+    if (fields.get('only')==[SHREDDING] and fields['decision']=='max:TSP' and fields['region']=='41820'
+            and 'burn_share' not in fields and fields['scope']=='allocation'):
+        return dict(prompt='가평의 파쇄 물량 중 실제 소각을 대체하는 비율이 얼마인가요? “소각 대체율 30%”처럼 알려주세요.',
+                    choices=[],reason='군 자료는 총먼지 기준 소각 회피 잠재량만 제공합니다.')
+    if (fields['decision']=='max:NH3' and fields['region'] not in ('45130','52130') and not fields.get('garlic_ha')
+            and (fields.get('only')==[FERTILIZER] or not fields.get('only') and not unpack(fields)[0])
+            and FERTILIZER not in fields.get('exclude',[]) and fields['budget']>=15_000_000):
+        return dict(prompt='깊이거름주기를 시행할 마늘 재배면적은 몇 ha인가요? 시범사업 1곳 기준 1.6ha까지 비교합니다.',
+                    choices=[],reason='마늘의 암모니아 감축계수를 양파에 적용하지 않습니다.')
+    for name in LOCAL_FACTORS:
+        if fields.get('only')!=[name] or name==LOCAL_FACTORS[1] and not fields['region'].startswith('26'):
+            continue
+        for s in [fields['decision'].split(':')[1],*unpack(fields)[1]]:
+            if s not in fields.get('unit_kg',{}).get(name,{}):
+                return dict(prompt=f"{name}의 대당 {s} 감축량을 평가기간 전체 기준으로 알려주세요. “대당 기간 {s} 15kg”처럼 입력할 수 있어요.",
+                            choices=[],reason='공고 단가와 계획 물량을 유지합니다. 예시 숫자는 계산에 쓰지 않습니다.')
     if fields.get('least_cost') and not unpack(fields)[1]:
         return dict(prompt='최소비용으로 달성할 물질과 감축량을 알려주세요.',choices=[],reason='예산 한도 안에서 목표 달성 비용을 비교합니다.')
     return None
