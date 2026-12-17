@@ -53,7 +53,8 @@ def _allocation(result):
         _table(tables['후보별 선택 근거'],245)
     with tabs[4]:
         st.caption('같은 기간과 비용 범위의 단가·가용 물량·직접 감축계수가 있으면 새 사업을 대화에서 추가할 수 있습니다.')
-        st.code('산업 A공장: 단위 비용 3천만원, 최대 1곳, PM10 150kg, NOx 30kg',language=None)
+        st.code('산업 A공장: 단위 비용 3천만원, 최대 1곳, PM10 150kg, NOx 30kg',
+                language=None, wrap_lines=True)
         _table(work['review'],265)
     with tabs[5]:
         st.caption('사업별 정수 물량 x, 단가 c, 예산 B, 감축 하단 e, 시행 여부 y, 상한 U')
