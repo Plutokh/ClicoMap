@@ -149,7 +149,8 @@ def inject_css() -> None:
             /* ── 테마 색상 ── */
             .stApp {{ background-color: {p['bg']}; }}
             header[data-testid="stHeader"] {{ background: {p['bg']}; }}
-            .stApp, .stApp p, .stApp span, .stApp label, .stApp li,
+            /* 코드 안의 글자색은 Streamlit이 코드 배경과 함께 정한다. */
+            .stApp, .stApp p, .stApp span:not(:where(code *)), .stApp label, .stApp li,
             [data-testid="stMarkdownContainer"] {{ color: {p['text']}; }}
             [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {{
                 color: {p['text_muted']} !important;

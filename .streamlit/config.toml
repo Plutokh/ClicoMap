@@ -1,6 +1,11 @@
 [theme]
+base = "light"
 primaryColor = "#1a7a9a"
 backgroundColor = "#ffffff"
 secondaryBackgroundColor = "#f8f9fa"
 textColor = "#1a1a1a"
+codeBackgroundColor = "#f5f7f8"
+codeTextColor = "#1a1a1a"
+dataframeHeaderBackgroundColor = "#f3f6f5"
+dataframeBorderColor = "#d9e2df"
 font = "sans serif"

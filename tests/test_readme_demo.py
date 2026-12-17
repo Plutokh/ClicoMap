@@ -1,3 +1,4 @@
+import tomllib
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
@@ -6,6 +7,26 @@ from clicomap.assistant import provider
 
 
 APP = Path(__file__).resolve().parents[1] / "clicomap/app.py"
+
+
+def test_demo_native_tables_and_examples_have_readable_light_colors():
+    # The native grid paints its own canvas, independently of the page CSS.
+    config = APP.parents[1] / ".streamlit/config.toml"
+    theme = tomllib.loads(config.read_text(encoding="utf-8"))["theme"]
+    assert theme["base"] == "light"
+
+    def luminance(key):
+        rgb = bytes.fromhex(theme[key].removeprefix("#"))
+        channels = (value / 255 for value in rgb)
+        linear = (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in channels)
+        return sum(c * w for c, w in zip(linear, (.2126, .7152, .0722), strict=True))
+
+    for surface, text in (
+        ("backgroundColor", "textColor"),
+        ("dataframeHeaderBackgroundColor", "textColor"),
+        ("codeBackgroundColor", "codeTextColor"),
+    ):
+        assert (luminance(surface) + .05) / (luminance(text) + .05) >= 4.5, surface
 
 
 def test_readme_voc_demo_runs_without_credentials(monkeypatch, tmp_path):
